@@ -1,0 +1,711 @@
+/*
+ * Horizon Robotics
+ *
+ *  Copyright (C) 2022-2024 Horizon Robotics Inc.
+ *  All rights reserved.
+ *  Author: zhe01.zhang<zhe01.zhang@horizon.cc>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ */
+#include <stdio.h>
+#include <stdint.h>
+#include <mqueue.h>
+// #include <sys/time.h>
+// #include <sys/osal_ioctl.h>
+#include "diag_lib_internal.h"
+#include "diag_lib_osal.h"
+// #include "logging.h"
+#include "test_libs.h"
+#include "sample_stl.h"
+#include "mmc_stl.h"
+#include "vdsp_stl.h"
+// #include "apbtimer_stl.h"
+#include "hwspinlock_stl.h"
+#include "mailbox_stl.h"
+#include "mdma_stl.h"
+// #include "gmac_stl.h"
+// #include "spi_stl.h"
+// #include "xpcs_stl.h"
+#include "gpio_stl.h"
+
+
+#include "stl_service.h"
+
+
+static int32_t stl_run_state;
+static int32_t module_index[ModuleId_Max] = { 0 };
+static uint8_t module_location[ModuleId_Max] = { 0 };
+static int32_t module_init_status[ModuleId_Max] = {0};
+
+/*global stl test case array, Y: (run stl) N:(not run stl)*/
+struct user_stl_run g_stl_array[USER_STL_MAX] = {
+    // {(uint16_t)ModuleId_AcoreDiag1, sample_stl_init, sample_stl_handle, sample_stl_deinit, sample_stl_inject, sample_stl_selfcheck, sample_stl_clear, NULL,         (uint16_t)Permit_No_Ok},
+    // {(uint16_t)ModuleId_Emmc0, mmc_stl_init, mmc_stl_handle, mmc_stl_deinit, mmc_stl_inject, mmc_stl_selfcheck, mmc_stl_clear, NULL,                                (uint16_t)Permit_No_Ok},
+    // {(uint16_t)ModuleId_Timer0, apbtimer_stl_init, apbtimer_stl_handle, apbtimer_stl_deinit, apbtimer_stl_inject, apbtimer_stl_selfcheck, apbtimer_stl_clear, NULL, (uint16_t)Permit_No_Ok},
+    // {(uint16_t)ModuleId_Timer1, apbtimer_stl_init, apbtimer_stl_handle, apbtimer_stl_deinit, apbtimer_stl_inject, apbtimer_stl_selfcheck, apbtimer_stl_clear, NULL, (uint16_t)Permit_No_Ok},
+    // {(uint16_t)ModuleId_Timer2, apbtimer_stl_init, apbtimer_stl_handle, apbtimer_stl_deinit, apbtimer_stl_inject, apbtimer_stl_selfcheck, apbtimer_stl_clear, NULL, (uint16_t)Permit_No_Ok},
+    // {(uint16_t)ModuleId_Timer3, apbtimer_stl_init, apbtimer_stl_handle, apbtimer_stl_deinit, apbtimer_stl_inject, apbtimer_stl_selfcheck, apbtimer_stl_clear, NULL, (uint16_t)Permit_No_Ok},
+    // {(uint16_t)ModuleId_Timer4, apbtimer_stl_init, apbtimer_stl_handle, apbtimer_stl_deinit, apbtimer_stl_inject, apbtimer_stl_selfcheck, apbtimer_stl_clear, NULL, (uint16_t)Permit_No_Ok},
+    // {(uint16_t)ModuleId_Timer5, apbtimer_stl_init, apbtimer_stl_handle, apbtimer_stl_deinit, apbtimer_stl_inject, apbtimer_stl_selfcheck, apbtimer_stl_clear, NULL, (uint16_t)Permit_No_Ok},
+    {(uint16_t)ModuleId_Vdsp0, vdsp_stl_init, vdsp_stl_handle, vdsp_stl_deinit, vdsp_stl_inject, vdsp_stl_selfcheck, vdsp_stl_clear, NULL,                          (uint16_t)Permit_No_Ok},
+    {(uint16_t)ModuleId_Mailbox3, mailbox_stl_init, mailbox_stl_handle, mailbox_stl_deinit, mailbox_stl_inject, mailbox_stl_selfcheck, mailbox_stl_clear,     NULL, (uint16_t)Permit_No_Ok},
+    {(uint16_t)ModuleId_Mailbox4, mailbox_stl_init, mailbox_stl_handle, mailbox_stl_deinit, mailbox_stl_inject, mailbox_stl_selfcheck, mailbox_stl_clear,     NULL, (uint16_t)Permit_No_Ok},
+    {(uint16_t)ModuleId_Hwspinlock1, hwspinlock_stl_init, hwspinlock_stl_handle, hwspinlock_stl_deinit, hwspinlock_stl_inject, hwspinlock_stl_selfcheck, hwspinlock_stl_clear, NULL, (uint16_t)Permit_No_Ok},
+    {(uint16_t)ModuleId_Hwspinlock2, hwspinlock_stl_init, hwspinlock_stl_handle, hwspinlock_stl_deinit, hwspinlock_stl_inject, hwspinlock_stl_selfcheck, hwspinlock_stl_clear, NULL, (uint16_t)Permit_No_Ok},
+    {(uint16_t)ModuleId_Mdma2, mdma_stl_init, mdma_stl_handle, mdma_stl_deinit, mdma_stl_inject, mdma_stl_selfcheck, mdma_stl_clear, NULL,                          (uint16_t)Permit_No_Ok},
+    {(uint16_t)ModuleId_Mdma3, mdma_stl_init, mdma_stl_handle, mdma_stl_deinit, mdma_stl_inject, mdma_stl_selfcheck, mdma_stl_clear, NULL,                          (uint16_t)Permit_No_Ok},
+    // {(uint16_t)ModuleId_Gmac1, gmac_stl_init, gmac_stl_handle, gmac_stl_deinit, gmac_stl_inject, gmac_stl_selfcheck, gmac_stl_clear, NULL,                          (uint16_t)Permit_No_Ok},
+    // {(uint16_t)ModuleId_Gmac2, gmac_stl_init, gmac_stl_handle, gmac_stl_deinit, gmac_stl_inject, gmac_stl_selfcheck, gmac_stl_clear, NULL,                          (uint16_t)Permit_No_Ok},
+    // {(uint16_t)ModuleId_Spi0, spi_stl_init, spi_stl_handle, spi_stl_deinit, spi_stl_inject, spi_stl_selfcheck, spi_stl_clear, NULL,                                 (uint16_t)Permit_No_Ok},
+    // {(uint16_t)ModuleId_Xpcs0, xpcs_stl_init, xpcs_stl_handle, xpcs_stl_deinit, xpcs_stl_inject, xpcs_stl_selfcheck, xpcs_stl_clear, NULL,                          (uint16_t)Permit_No_Ok},
+    // {(uint16_t)ModuleId_Xpcs1, xpcs_stl_init, xpcs_stl_handle, xpcs_stl_deinit, xpcs_stl_inject, xpcs_stl_selfcheck, xpcs_stl_clear, NULL,                          (uint16_t)Permit_No_Ok},
+    {(uint16_t)ModuleId_Gpio0, gpio_stl_init, gpio_stl_handle, gpio_stl_deinit, gpio_stl_inject, gpio_stl_selfcheck, gpio_stl_clear, gpio_stl_periodic_check,       (uint16_t)Permit_No_Ok},
+    {(uint16_t)ModuleId_Gpio1, gpio_stl_init, gpio_stl_handle, gpio_stl_deinit, gpio_stl_inject, gpio_stl_selfcheck, gpio_stl_clear, gpio_stl_periodic_check,       (uint16_t)Permit_No_Ok},
+    {(uint16_t)ModuleId_Gpio2, gpio_stl_init, gpio_stl_handle, gpio_stl_deinit, gpio_stl_inject, gpio_stl_selfcheck, gpio_stl_clear, gpio_stl_periodic_check,       (uint16_t)Permit_No_Ok},
+    {(uint16_t)ModuleId_Gpio3, gpio_stl_init, gpio_stl_handle, gpio_stl_deinit, gpio_stl_inject, gpio_stl_selfcheck, gpio_stl_clear, gpio_stl_periodic_check,       (uint16_t)Permit_No_Ok},
+};
+
+/**
+* @NO{S20E02C01U}
+* @brief Determine whether stl should be loaded;
+*
+* @param[in] index
+* @param[out] None
+*
+* @retval "= 0": success
+* @retval "< 0": Failure
+*
+* @data_read None
+* @data_updated None
+*
+* @callgraph
+* @callergraph
+* @design
+*/
+//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+static void user_stl_load(void)
+{
+    struct stl_permit_info stl_run_permit = {0};
+    int32_t flags;
+    int32_t fd;
+    int32_t ret = -1;
+    int32_t i;
+
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    flags = (int32_t)O_CREAT | (int32_t)O_TRUNC | (int32_t)O_RDWR;
+    if ((fd = open("/dev/diag_dev", flags, 0666)) < 0) {
+        pr_err("open diag dev error, fd:%d\n", fd);
+        return;
+    }
+    for (i = 0; i < USER_STL_MAX; i++) {
+        stl_run_permit.module_id = g_stl_array[i].module_id;
+        stl_run_permit.permit = 0;
+        ret = osal_ioctl(fd, IOCS_GET_STL_RUN, (&stl_run_permit), sizeof(stl_run_permit));
+        if (ret < 0) {
+            pr_err("osal_ioctl diag dev IOCS_GET_STL_RUN error, ret:%d\n", ret);
+            close(fd);
+            return;
+        }
+        if (stl_run_permit.permit == (uint16_t)Permit_Ok) {
+            pr_info(" stl load: module_id:%d\n", stl_run_permit.module_id);
+            g_stl_array[i].run_permit = (uint16_t)Permit_Ok;
+        }
+    }
+    close(fd);
+    return;
+}
+
+/**
+* @NO{S20E02C01U}
+* @brief Get the permit of module_id;
+*
+* @param[in] module_id
+* @param[out] permit
+*
+* @retval "= 0": success
+* @retval "< 0": Failure
+*
+* @data_read None
+* @data_updated None
+*
+* @callgraph
+* @callergraph
+* @design
+*/
+//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+static enum stl_run_permit_u user_stl_run_permit(uint16_t module_id, uint16_t *permit)
+{
+    struct stl_permit_info stl_run_permit = {0};
+    int32_t flags;
+    int32_t fd;
+    int32_t ret = -1;
+/* for test only */
+    *permit = (uint16_t)STL_RUN_OK;
+    return STL_RUN_OK;
+    // *permit = (uint16_t)STL_RUN_NOT_OK;
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    // flags = (int32_t)O_CREAT | (int32_t)O_TRUNC | (int32_t)O_RDWR;
+    // if ((fd = open("/dev/diag_dev", flags, 0666)) < 0) {
+    //     pr_err("open diag dev error\n");
+    //     return STL_RUN_NOT_OK;
+    // }
+
+    // stl_run_permit.module_id = module_id;
+    // ret = osal_ioctl(fd, IOCS_GET_PERMIT_INFO, &stl_run_permit);
+    // if (ret < 0) {
+    //     pr_err("osal_ioctl diag dev IOCS_GET_PERMIT_INFO error, ret:%d\n", ret);
+    //     close(fd);
+    //     return STL_RUN_NOT_OK;
+    // }
+    // *permit = stl_run_permit.permit;
+    // close(fd);
+    // if (stl_run_permit.permit == (uint16_t)STL_RUN_NOT_OK) {
+    //     pr_warn("moduleid(%d) hasn't permit to run stl\n", module_id);
+    //     return STL_RUN_NOT_OK;
+    // }
+    // return STL_RUN_OK;
+}
+
+/**
+* @NO{S20E02C01U}
+* @brief Get the location of module_id;
+*
+* @param[in] module_id
+* @param[out] None
+*
+* @retval "USER_SPACE_LOC": user space
+* @retval "KERNEL_SPACE_LOC": kernel space
+*
+* @data_read None
+* @data_updated None
+*
+* @callgraph
+* @callergraph
+* @design
+*/
+uint8_t stl_location_module_id(uint16_t module_id)
+{
+    int32_t i;
+
+    for (i = 0; i < USER_STL_MAX; i++) {
+        if (g_stl_array[i].module_id != module_id) {
+            continue;
+        }
+        return (uint8_t)USER_SPACE_LOC;
+    }
+    return (uint8_t)KERNEL_SPACE_LOC;
+}
+
+/**
+* @NO{S20E02C01U}
+* @brief Set the stl of module_id location;
+*
+* @param[in] module_id
+* @param[in] stl_loc
+* @param[out] None
+*
+* @return None
+*
+* @data_read None
+* @data_updated None
+*
+* @callgraph
+* @callergraph
+* @design
+*/
+//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+static void stl_set_location_module_id(uint16_t module_id, uint8_t stl_loc)
+{
+    int32_t fd;
+    int32_t ret = -1;
+    uint16_t moduleid = module_id;
+    int32_t flags;
+
+    if (module_id >= (uint16_t)ModuleId_Max || stl_loc == (uint8_t)0 || stl_loc > (uint8_t)KERNEL_SPACE_LOC) {
+        pr_err("stl_set_location_module_id(%d) failed, stl_loc:%d\n", module_id, stl_loc);
+        return;
+    }
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    flags = (int32_t)O_CREAT | (int32_t)O_TRUNC | (int32_t)O_RDWR;
+    if ((fd = open("/dev/diag_dev", flags, 0666)) < 0) {
+        pr_err("stl_set_location_module_id open diag dev error\n");
+        return;
+    }
+
+    module_location[module_id] = stl_loc;
+    ret = osal_ioctl(fd, IOCS_STL_MODULEID_FUNC, &moduleid, sizeof(moduleid));
+    if (ret < 0) {
+        pr_err("osal_ioctl diag dev IOCS_STL_MODULEID_FUNC error, ret:%d\n", ret);
+        close(fd);
+        return;
+    }
+    close(fd);
+    return;
+}
+
+/**
+* @NO{S20E02C01U}
+* @brief Periodic self check;
+*
+* @param[in] None
+* @param[out] None
+*
+* @return None
+*
+* @data_read None
+* @data_updated None
+*
+* @callgraph
+* @callergraph
+* @design
+*/
+void user_stl_periodic_check(void)
+{
+    uint16_t permit = (uint16_t)STL_RUN_NOT_OK;
+    struct user_stl_run *stl_func;
+    struct user_stl_func stl_fc = {0};
+    uint8_t payload[MAX_PAYLOAD_SIZE];
+    int32_t ret = -1;
+    int32_t i;
+
+    for (i = 0; i < USER_STL_MAX; i++) {
+        stl_func = &g_stl_array[i];
+        if (NULL == stl_func->stl_periodic_check_sta_u){
+            continue;
+        }
+        if (module_init_status[stl_func->module_id] != STL_INIT_OK) {
+            continue;
+        }
+        // Determine if stl needs to be executed
+        (void)user_stl_run_permit(stl_func->module_id, &permit);
+        if (permit == (uint16_t)STL_RUN_NOT_OK) {
+            continue;
+        }
+        stl_fc.module_id = stl_func->module_id;
+        stl_fc.private_data = stl_func->private_data;
+        ret = stl_func->stl_periodic_check_sta_u(&stl_fc);
+        if (ret) {
+            //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+            //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+            //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+            //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+            payload[0] = (uint8_t)((stl_fc.module_id & 0xFF00) >> 8);
+            //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+            //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+            //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+            //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+            payload[1] = (uint8_t)(stl_fc.module_id & 0xFF);
+            (void)hb_send_software_event_payload(ModuleId_AcoreDiag0, EventId_PeriodCheckFail, NCF_LEVEL, EventStaFail, payload);
+        }
+    }
+    return;
+}
+
+/**
+* @NO{S20E02C01U}
+* @brief init the uio_fd about the stl driver;
+*
+* @param[in] index_id: the num of id
+* @param[out] None
+*
+* @retval "> 0": success
+* @retval "< 0": Failure
+*
+* @data_read None
+* @data_updated None
+*
+* @callgraph
+* @callergraph
+* @design
+*/
+static int32_t stl_fd_init(int32_t index_id)
+{
+    struct user_stl_run *stl_func;
+    struct user_stl_func stl_fc = {0};
+    int32_t fd = -1;
+
+    stl_func = &g_stl_array[index_id];
+    if (stl_func->stl_init_u == NULL) {
+        pr_err("[warn]moduleid (%d) stl_init_func is NULL\n", stl_func->module_id);
+        return -1;
+    }
+    stl_fc.module_id = stl_func->module_id;
+    stl_fc.access_addr = stl_func->access_addr;
+    stl_fc.access_size = stl_func->access_size;
+
+    fd = stl_func->stl_init_u(&stl_fc);
+    if (fd < 0) {
+        pr_err("[warn]moduleid (%d) stl_init_func failed\n", stl_func->module_id);
+        return -2;
+    }
+
+    stl_func->private_data = stl_fc.private_data;
+    pr_info( "moduleid %d stl_init_func successfully\n", stl_func->module_id);
+    return fd;
+}
+
+/**
+* @NO{S20E02C01I}
+* @brief get the running status of stl service;
+*
+* @param[in] None
+* @param[out] None
+*
+* @retval "= 1": STL_ON_SELFCHECK
+* @retval "= 2": STL_OFF_SELFCHECK
+*
+* @data_read None
+* @data_updated None
+*
+* @callgraph
+* @callergraph
+* @design
+*/
+int32_t stl_get_stl_status(void)
+{
+    return stl_run_state;
+}
+
+/**
+* @NO{S20E02C01I}
+* @brief set the running status of stl service;
+*
+* @param[in] stl_status : user stl running para
+* @param[out] None
+*
+* @return None
+*
+* @data_read None
+* @data_updated None
+*
+* @callgraph
+* @callergraph
+* @design
+*/
+void stl_set_stl_status(int32_t stl_status)
+{
+    stl_run_state = stl_status;
+}
+
+static void stl_location_init(void)
+{
+    int32_t j;
+
+    for (j = 1; j < (int32_t)ModuleId_Max; j++) {
+        module_location[j] = (uint8_t)KERNEL_SPACE_LOC;
+    }
+}
+
+/**
+ * @NO{S20E02C01I}
+ * @brief init all the uio_fd of the stl
+ *
+ * @param[in] None
+ * @param[out] None
+ *
+ * @return None
+ *
+ * @data_read None
+ * @data_updated None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+void user_stl_init(void)
+{
+    uint16_t permit = (uint16_t)STL_RUN_NOT_OK;
+    uint16_t module_id;
+    int32_t ret = -1;
+    int32_t i;
+
+    pr_info("ALL user_stl_init begin\n");
+    stl_location_init();
+    user_stl_load();
+    for (i = 0; i < USER_STL_MAX; i++) {
+        // Determine if stl needs to be loaded
+        if (g_stl_array[i].run_permit == (uint16_t)Permit_No_Ok) {
+            continue;
+        }
+        module_id = g_stl_array[i].module_id;
+        stl_set_location_module_id(module_id, (uint8_t)USER_SPACE_LOC);
+        // Determine if stl needs to be executed
+        (void)user_stl_run_permit(module_id, &permit);
+        if (permit == (uint16_t)STL_RUN_NOT_OK && module_id != (uint16_t)ModuleId_Gmac1 &&
+            module_id != (uint16_t)ModuleId_Gmac2 && module_id != (uint16_t)ModuleId_Xpcs0 &&
+            module_id != (uint16_t)ModuleId_Xpcs1) {
+            continue;
+        }
+        module_index[module_id] = i;
+        ret = stl_fd_init(i);
+        if (ret < 0) {
+            continue;
+        }
+        module_init_status[module_id] = STL_INIT_OK;
+    }
+    pr_info( "All user_stl_init end\n");
+}
+
+/**
+* @NO{S20E02C01I}
+* @brief call the user_stl_handler from the stl driver;
+*
+* @param[in] stl_info: the struct of the stl info
+* @param[out] None
+*
+* @retval "= 0": success
+* @retval "< 0": Failure
+*
+* @data_read None
+* @data_updated None
+*
+* @callgraph
+* @callergraph
+* @design
+*/
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF
+//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+int32_t user_stl_handle(struct user_stl_func *stl_info)
+{
+    uint16_t permit = (uint16_t)STL_RUN_NOT_OK;
+    struct user_stl_run *stl_func;
+    uint16_t module_id = stl_info->module_id;
+    int32_t index_id;
+    int32_t ret = -1;
+
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+    if (module_init_status[module_id] != (uint16_t)STL_INIT_OK) {
+        pr_err("module_id =%d dosn't init ok, can't handle fault\n", module_id);
+        return -3;
+    }
+    pr_info("Begin user_stl_handle, module_id =%d\n", module_id);
+    index_id = module_index[module_id];
+    stl_func = &g_stl_array[index_id];
+    (void)user_stl_run_permit(module_id, &permit);
+    if ((uint16_t)STL_RUN_NOT_OK == permit) {
+        pr_err("module_id(%d) driver is not ready, so stl_handler_u dosn't allow to used\n", module_id);
+        return -2;
+    }
+    ret = stl_func->stl_handler_u(stl_info);
+    return ret;
+}
+
+/**
+ * @NO{S20E02C01I}
+ * @brief deinit all the uio_fd of the stl
+ *
+ * @param[in] None
+ * @param[out] None
+ *
+ * @return None
+ *
+ * @data_read None
+ * @data_updated None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+void user_stl_deinit(void)
+{
+    struct user_stl_func stl_fc = {0};
+    struct user_stl_run *stl_func;
+    int32_t ret;
+    int32_t i;
+
+    for (i = 0; i < USER_STL_MAX; i++) {
+        // Determine if stl needs to be executed
+        if (g_stl_array[i].run_permit == (uint16_t)Permit_No_Ok) {
+            continue;
+        }
+        stl_func = &g_stl_array[i];
+        ret = stl_func->stl_deinit_u(&stl_fc);
+        if (ret == 0) {
+            module_init_status[stl_func->module_id] = 0;
+        }
+    }
+}
+
+/**
+* @NO{S20E02C01I}
+* @brief call the inject_func from the stl driver;
+*
+* @param[in] stl_info: the struct of the stl info
+* @param[out] None
+*
+* @retval "= 0": success
+* @retval "< 0": Failure
+*
+* @data_read None
+* @data_updated None
+*
+* @callgraph
+* @callergraph
+* @design
+*/
+//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+int32_t user_stl_inject(struct user_stl_func *stl_info)
+{
+    struct user_stl_run *stl_func;
+    struct user_stl_func stl_fc = {0};
+    uint16_t permit = (uint16_t)STL_RUN_NOT_OK;
+    int32_t index_id;
+    int32_t ret = -1;
+
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+    if (module_init_status[stl_info->module_id] != (uint16_t)STL_INIT_OK) {
+        pr_err("module_id =%d dosn't init ok, can't inject fault\n", stl_info->module_id);
+        return -3;
+    }
+    pr_info("Begin user_stl_inject, module_id =%d\n", stl_info->module_id);
+    index_id = module_index[stl_info->module_id];
+    stl_func = &g_stl_array[index_id];
+    stl_fc.module_id = stl_info->module_id;
+    stl_fc.fchm_info = stl_info->fchm_info;
+    stl_fc.source_id = stl_info->source_id;
+    stl_fc.err_bit = stl_info->err_bit;
+    (void)user_stl_run_permit(stl_info->module_id, &permit);
+    if ((uint16_t)STL_RUN_OK == permit) {
+        ret = stl_func->stl_inject_u(&stl_fc);
+    } else {
+        pr_err("module_id(%d) stl driver is not ready, so stl_inject_u dosn't allow to used\n", stl_func->module_id);
+    }
+    return ret;
+}
+
+/**
+* @NO{S20E02C01I}
+* @brief call the clear_func from the stl driver;
+*
+* @param[in] stl_info: the struct of the stl info
+* @param[out] None
+*
+* @retval "= 0": success
+* @retval "< 0": Failure
+*
+* @data_read None
+* @data_updated None
+*
+* @callgraph
+* @callergraph
+* @design
+*/
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF
+//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+int32_t user_stl_clear(struct user_stl_func *stl_info)
+{
+    struct user_stl_func stl_fc = {0};
+    struct user_stl_run *stl_func;
+    uint16_t permit = (uint16_t)STL_RUN_NOT_OK;
+    uint16_t module_id = stl_info->module_id;
+    int32_t index_id;
+    int32_t ret = -1;
+
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+    if (module_init_status[module_id] != (uint16_t)STL_INIT_OK) {
+        pr_err("module_id =%d dosn't init ok, can't claer fault\n", module_id);
+        return -3;
+    }
+    pr_info("Begin user_stl_clear, module_id =%d\n", module_id);
+    index_id = module_index[module_id];
+    stl_func = &g_stl_array[index_id];
+    if (stl_func == NULL) {
+        pr_err("moduleid%d stl_func is NULL\n", module_id);
+        return -1;
+    }
+    stl_fc.module_id = module_id;
+    stl_fc.fchm_info = stl_info->fchm_info;
+    stl_fc.source_id = stl_info->source_id;
+    stl_fc.err_bit = stl_info->err_bit;
+    (void)user_stl_run_permit(module_id, &permit);
+    if ((uint16_t)STL_RUN_OK == permit) {
+        ret = stl_func->stl_clear_fusa_sta_u(&stl_fc);
+    }
+    return ret;
+}
+
+/**
+ * @NO{S20E02C01I}
+ * @brief Run the func of user_stl_selfcheck
+ *
+ * @param[in] struct user_stl_func
+ * @param[out] None
+ *
+ * @return None
+ *
+ * @data_read None
+ * @data_updated None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+static void run_user_stl_selfcheck(struct user_stl_run *stl_func)
+{
+    struct user_stl_func stl_fc = {0};
+    int32_t ret = -1;
+
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+    if (module_init_status[stl_func->module_id] != (uint16_t)STL_INIT_OK) {
+        pr_err("module_id =%d init failed, can't run selfcheck\n", stl_func->module_id);
+        return;
+    }
+    stl_fc.module_id = stl_func->module_id;
+    ret = stl_func->stl_selfcheck_u(&stl_fc);
+    if (ret) {
+        pr_err("moduleid(%d) stl_selfcheck_u failed, ret:%d\n", stl_func->module_id, ret);
+    }
+}
+
+/**
+ * @NO{S20E02C01I}
+ * @brief begin to call all the selfcheck of the stl
+ *
+ * @param[in] None
+ * @param[out] None
+ *
+ * @return None
+ *
+ * @data_read None
+ * @data_updated None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+void user_stl_selfcheck(void)
+{
+    uint16_t permit = (uint16_t)STL_RUN_NOT_OK;
+    struct user_stl_run *stl_func;
+    int32_t i;
+
+    pr_info("All user stl selfcheck begin\n");
+    stl_run_state = STL_ON_SELFCHECK;
+    for (i = 0; i < USER_STL_MAX; i++) {
+        // Determine if stl needs to be executed
+        if (g_stl_array[i].run_permit == (uint16_t)Permit_No_Ok) {
+            continue;
+        }
+        stl_func = &g_stl_array[i];
+        (void)user_stl_run_permit(stl_func->module_id, &permit);
+        if ((uint16_t)STL_RUN_NOT_OK == permit) {
+            pr_warn("moduleid%d stl driver is not ready, so stl_selfcheck_u dosn't allow to used\n", stl_func->module_id);
+            continue;
+        }
+        (void)run_user_stl_selfcheck(stl_func);
+    }
+    pr_info("All user stl selfcheck end\n");
+}

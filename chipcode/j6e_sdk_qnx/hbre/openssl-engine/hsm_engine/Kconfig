@@ -1,0 +1,14 @@
+menu "hsm_engine"
+
+config HB_PKG_HSM_ENGINE
+    depends on HB_COMP_HBRE
+    select HB_PKG_EXTERNAL
+    select HB_PKG_HSM_CRYPTO
+    bool "Build hsm_engine driver"
+    default y
+
+config HB_PKG_HSM_ENGINE_PATH
+    depends on HB_PKG_HSM_ENGINE
+    string "Path to hsm_engine driver"
+    default "hbre/openssl-engine/hsm_engine"
+endmenu

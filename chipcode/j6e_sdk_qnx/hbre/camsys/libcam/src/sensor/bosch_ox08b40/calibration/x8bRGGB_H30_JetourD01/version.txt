@@ -1,0 +1,5 @@
+version: V2.0_241030
+
+MD5: ef9e8ab3d40afc9346fa5bdbab55b182
+
+Lib_Name : lib_OX8B_H30_JetourD01.so

@@ -1,0 +1,15 @@
+ifndef QCONFIG
+QCONFIG=qconfig.mk
+endif
+include $(QCONFIG)
+include $(MKFILES_ROOT)/qmacros.mk
+SRC_BIN_DIR = $(PROJECT_ROOT)/usr/bin
+DEST_DIR = $(PROJECT_ROOT)/../../../install/aarch64le/bin/
+
+
+clean:
+
+all: install
+
+install:
+	cp $(SRC_BIN_DIR)/hobot-log $(SRC_BIN_DIR)/hobot-log-start $(SRC_BIN_DIR)/hobot-init-hb_hsm_log_server.sh $(DEST_DIR)

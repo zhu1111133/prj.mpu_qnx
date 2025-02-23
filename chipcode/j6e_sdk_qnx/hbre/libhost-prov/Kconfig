@@ -1,0 +1,12 @@
+menu "libhost-prov"
+
+config HB_PKG_LIBHOST_PROV
+    bool "Build package libhost-prov"
+    default y
+
+config HB_PKG_LIBHOST_PROV_PATH
+    depends on HB_PKG_LIBHOST_PROV
+    string "Path to package libhost-prov"
+    default "hbre/libhost-prov"
+
+endmenu

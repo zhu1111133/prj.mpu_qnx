@@ -1,0 +1,22 @@
+{
+	"host": {
+		"enable": 1,
+		"phy": 0,
+		"lane": 4,
+		"datatype": "0x2c",
+		"mclk": 24,
+		"mipiclk": 4800,
+		"fps": 30,
+		"width": 1920,
+		"height": 1080,
+		"linelenth": 4440,
+		"framelenth": 3003,
+		"settle": 0,
+		"hsa": 0,
+		"hbp": 0,
+		"hsd": 0,
+		"vc_num": 2,
+		"vc0_index": 0,
+		"vc1_index": 1
+	}
+}

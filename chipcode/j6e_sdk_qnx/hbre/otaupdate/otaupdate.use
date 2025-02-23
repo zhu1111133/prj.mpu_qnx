@@ -1,0 +1,8 @@
+Otaupdate Sample.
+
+Syntax
+%C  &
+
+Examples:
+
+ota_tool -p

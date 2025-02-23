@@ -1,0 +1,45 @@
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/src/vio_interface
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/src/vio_interface/sth
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/src/vio_interface/pym
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/src/vio_interface/gdc
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/src/vio_interface/ynr
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/src/vio_interface/utils
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/src/vio_interface/vin
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/src/vio_interface/isp
+
+EXTRA_INCVPATH += $(PROJECT_ROOT)/include
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../include
+EXTRA_INCVPATH += $(PROJECT_ROOT)/src/vio_interface
+EXTRA_INCVPATH += $(PROJECT_ROOT)/src/vio_interface/sth
+EXTRA_INCVPATH += $(PROJECT_ROOT)/src/vio_interface/pym
+EXTRA_INCVPATH += $(PROJECT_ROOT)/src/vio_interface/gdc
+EXTRA_INCVPATH += $(PROJECT_ROOT)/src/vio_interface/ynr
+EXTRA_INCVPATH += $(PROJECT_ROOT)/src/vio_interface/utils
+EXTRA_INCVPATH += $(PROJECT_ROOT)/src/vio_interface/vin
+EXTRA_INCVPATH += $(PROJECT_ROOT)/src/vio_interface/isp
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../libvpf/include/
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../libvpf/src/vpf/
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../libvpf/include
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../libvpf/src/include
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../libvpf/src/vpf
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../libvpf/src/vpf/utils
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../libvpf/src/vpf/interface
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../libvpf/src/vpf/vin
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../libvpf/src/vpf/pym
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../libvpf/src/vpf/gdc
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../libvpf/src/vpf/ynr
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../libvpf/src/vpf/isp
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../libvpf/src/vpf/codec
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../libvpf/src/vpf/idu
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../libvpf/src/vpf/isp/tool
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../libvpf/src/vpf/isp/include
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../libvpf/src/vpf/isp/tuning/caldata/generate_lib/
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../libvpf/src/vpf/isp/tuning/caldata/json2c/
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../libvpf/src/vpf/sth
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../libvpf/src/vpf/idu/adapter
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../libvpf/src/vpf/idu/adapter/utility
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../libcam/include
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../../libhbmem/inc/
+
+
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../external/liblog/include

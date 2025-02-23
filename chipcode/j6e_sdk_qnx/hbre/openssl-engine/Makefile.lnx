@@ -1,0 +1,30 @@
+include Makefile.in
+
+.PHONY: all hsm_crypto hsm_engine tee_engine install deb clean
+all: hsm_crypto hsm_engine tee_engine install deb
+
+hsm_crypto:
+	$(Q)$(MAKE) -C hsm_crypto
+
+hsm_engine: hsm_crypto
+	$(Q)$(MAKE) -C hsm_engine
+
+tee_engine: hsm_crypto
+	$(Q)$(MAKE) -C tee_engine
+
+clean:
+	$(Q)$(MAKE) clean -C hsm_crypto
+	$(Q)$(MAKE) clean -C hsm_engine
+	$(Q)$(MAKE) clean -C tee_engine
+	rm -f ${PRODUCT_DEB_DIR}/**/openssl-engine*.deb
+	rm -f ${PRODUCT_DEB_DIR}/**/openssl-engine*.tar.xz
+
+ifneq (${MODULE_OUT_DIR},)
+	$(Q)rm -rf ${MODULE_OUT_DIR}/*
+endif
+
+install:
+	$(Q)$(MAKE) install -C hsm_crypto
+	$(Q)$(MAKE) install -C hsm_engine
+	$(Q)$(MAKE) install -C tee_engine
+

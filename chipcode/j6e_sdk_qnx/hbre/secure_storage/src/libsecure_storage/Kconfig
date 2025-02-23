@@ -1,0 +1,14 @@
+menu "libsecure_storage"
+
+config HB_PKG_LIBSECURE_STORAGE
+    depends on HB_COMP_HBRE
+    select HB_PKG_EXTERNAL
+    select HB_PKG_HSM_CRYPTO
+    bool "Build libsecure_storage driver"
+    default y
+
+config HB_PKG_LIBSECURE_STORAGE_PATH
+    depends on HB_PKG_LIBSECURE_STORAGE
+    string "Path to libsecure_storage driver"
+    default "hbre/secure_storage/src/libsecure_storage"
+endmenu
