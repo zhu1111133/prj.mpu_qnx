@@ -1,0 +1,26 @@
+menu "fdbus"
+
+config HB_PKG_FDBUS
+    bool "Build package FDBUS"
+    default y
+
+config HB_PKG_FDBUS_VERSION
+    depends on HB_PKG_FDBUS
+    string "deb version"
+    default "1.0.0"
+
+config HB_PKG_FDBUS_DEV_DEB
+    depends on HB_PKG_FDBUS
+    bool "dev-deb"
+    default y
+
+config HB_PKG_FDBUS_RUNTIME_DEB
+    depends on HB_PKG_FDBUS
+    bool "runtime-deb"
+    default y
+
+config HB_PKG_FDBUS_PATH
+    string "Path to package FDBUS"
+    default "boschadpter/packages/fdbus"
+
+endmenu

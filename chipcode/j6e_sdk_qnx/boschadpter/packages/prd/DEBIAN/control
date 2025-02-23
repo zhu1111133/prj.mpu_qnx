@@ -1,0 +1,6 @@
+Package: PKG_NAME
+Version: PKG_VERSION
+Depends: PKG_DEPEND
+Architecture: PKG_ARCH
+Maintainer: zhongxin.wang@cn.bosch.com
+Description: Contains app_monitor. It is used to monitor app startup and shutdown
