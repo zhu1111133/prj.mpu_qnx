@@ -1,0 +1,3 @@
+./leds <req_or_not> <gpionum>
+or
+./leds <req_or_not> <gpionum> <val>

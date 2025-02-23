@@ -1,0 +1,13 @@
+menu "ufs_health"
+
+config HB_PKG_UFS_HEALTH
+    depends on HB_COMP_HARDWARE
+    bool "Build ufs health lib"
+    default y
+
+config HB_PKG_UFS_HEALTH_PATH
+    depends on HB_PKG_UFS_HEALTH
+    string "Path to ufs health lib"
+    default "hardware/basesys-qnx/ufs"
+
+endmenu

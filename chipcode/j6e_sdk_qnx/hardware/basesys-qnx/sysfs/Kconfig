@@ -1,0 +1,13 @@
+menu "libmiscfs"
+
+config HB_PKG_LIBMISCFS
+    depends on HB_COMP_HARDWARE
+    bool "Build libmiscfs"
+    default y
+
+config HB_PKG_LIBMISCFS_PATH
+    depends on HB_PKG_LIBMISCFS
+    string "Path to libmiscfs"
+    default "hardware/basesys-qnx/sysfs"
+
+endmenu

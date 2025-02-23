@@ -1,0 +1,3 @@
+*.o
+*.dep
+aarch64/le/vdsp

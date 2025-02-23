@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Hobot printf drivers
+#
+
+comment "Hobot printf Drivers"
+
+menu "pinctrl"
+
+config HB_PKG_PINCTRL
+    depends on  HB_COMP_HARDWARE
+    select HB_PKG_LIBMISCFS
+    select HB_PKG_LIBLOG
+    select HB_PKG_LIBOF
+    bool "Build printf Driver"
+    default y
+
+config HB_PKG_PINCTRL_PATH
+    depends on HB_PKG_PINCTRL
+    string "Path to printf driver"
+    default "hardware/basesys-qnx/pinctrl"
+
+endmenu

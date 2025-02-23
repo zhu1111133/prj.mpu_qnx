@@ -1,0 +1,9 @@
+LIST=CPU camsys
+EXCLUDE_OBJS=diag_linux.o fchm_linux.o acore_mcu_heart_linux.o hobot-uio-linux.o hb_mbox.o acore_pwm_heart.o stl_lnx.o hobot-uio.o  fusa_regmap_dev_lnx.o fusa_regmap_lnx.o
+ifndef QRECURSE
+QRECURSE=recurse.mk
+ifdef QCONFIG
+QRDIR=$(dir $(QCONFIG))
+endif
+endif
+include $(QRDIR)$(QRECURSE)

@@ -1,0 +1,7 @@
+cpu/
+**.o
+**.dep
+**.so
+**.a
+**.pinfo
+**/aarch64/

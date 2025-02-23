@@ -1,0 +1,16 @@
+Bosch Uary Sample.
+
+
+Syntax
+
+
+Options:
+    -r	uart read test.
+	-l	uart loop test.
+	
+	
+Examples:
+    ./uart_test /dev/ser1 -r  ，get uart /dev/ser1 read data
+	./uart_test /dev/ser1 -l  ，uart /dev/ser1 loop test
+	./uart_test /dev/ser1 111  ，uart /dev/ser1 write 111
+

@@ -1,0 +1,77 @@
+/***************************************************************************
+ *                      COPYRIGHT NOTICE
+ *             Copyright (c) 2019 - 2023 Horizon Robotics, Inc.
+ *                     All rights reserved.
+ ***************************************************************************/
+
+#ifndef HOBOT_VIDEOSYS_DEV_H
+#define HOBOT_VIDEOSYS_DEV_H
+
+#ifdef __linux__
+#include <linux/cdev.h>
+#include <linux/wait.h>
+#include <linux/regmap.h>
+#include <linux/mfd/syscon-ipc.h>
+#endif
+
+#if defined(CONFIG_HOBOT_VIDEOSYS_STL) || defined(CONFIG_HOBOT_VIDEOSYS_STL_MODULE)
+#include <linux/hobot_diag.h>
+#include <linux/semaphore.h>
+#endif
+
+#include "osal.h"
+
+#define VIDEO_RST 0
+#define MJPEG_RST 1
+
+#if defined(CONFIG_HOBOT_VIDEOSYS_STL) || defined(CONFIG_HOBOT_VIDEOSYS_STL_MODULE)
+struct videosys_stl_support {
+	uint32_t parity_decoder_enable;
+	uint32_t fault_injection_en;
+};
+
+struct self_test_bit_info_s {
+	uint32_t set_err;
+	uint32_t po_bit_err;
+	enum diag_videosys_module_eventid event_id;
+	enum diag_msg_level err_level;
+	int32_t subevent_err_id;
+	const char *name;
+};
+#endif
+
+struct videosys_dev {
+	void __iomem *base_reg;
+	resource_size_t regs_start;
+	resource_size_t regs_end;
+	struct regmap *regmaps;
+	osal_sem_t rst_sem;
+	struct reset_control *vpu_rst;
+	struct reset_control *jpu_rst;
+	/* fusa features */
+#if defined(CONFIG_HOBOT_VIDEOSYS_STL) || defined(CONFIG_HOBOT_VIDEOSYS_STL_MODULE)
+	uint32_t set_err_testing;
+	osal_sem_t stl_sem;
+	struct videosys_stl_support feature_support;
+	struct videosys_stl_ops *hobot_videosys_stl_ops;
+	struct self_test_bit_info_s mission_self_test;
+	uint32_t inject_test_status;
+	uint32_t test_type;
+#endif
+};
+
+#if defined(CONFIG_HOBOT_VIDEOSYS_STL) || defined(CONFIG_HOBOT_VIDEOSYS_STL_MODULE)
+/* Helpers to program the hobot videosys fusa */
+struct videosys_stl_ops {
+	int32_t (*stl_init)(void *dev);
+	int32_t (*stl_deinit)(const void *dev);
+	int32_t (*stl_ioctl)(void *dev, void __user *data);
+	int32_t (*stl_interrupt)(void *dev_id);
+	void (*stl_rback_compare)(uint32_t value, uint32_t check_value, int32_t offset);
+};
+#endif
+
+int32_t videosys_set_module_reset(uint32_t module);
+int32_t hobot_videosys_module_init(void);
+
+#endif//HOBOT_VIDEOSYS_DEV_H

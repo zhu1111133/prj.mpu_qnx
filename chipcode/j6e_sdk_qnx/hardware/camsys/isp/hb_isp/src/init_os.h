@@ -1,0 +1,1 @@
+int32_t get_hw_id_os(void *data, uint32_t *phw_id);

@@ -1,0 +1,7 @@
+# HOBOT videoIDU configuration
+
+config HOBOT_IDU_VNODE
+       tristate "HOBOT videoIDU driver support"
+       help
+         If you have an videostitich devices
+         say Y or M here, otherwise say N.

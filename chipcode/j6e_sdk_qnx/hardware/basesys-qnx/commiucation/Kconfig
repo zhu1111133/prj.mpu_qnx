@@ -1,0 +1,15 @@
+comment "Hobot commiucation driver"
+
+menu "commiucation"
+
+config HB_PKG_COMMIUCATION
+    depends on  HB_COMP_HARDWARE
+    bool "Build commiucation"
+    default y
+
+config HB_PKG_COMMIUCATION_PATH
+    depends on HB_PKG_COMMIUCATION
+    string "Path to commiucation"
+    default "hardware/basesys-qnx/commiucation"
+
+endmenu

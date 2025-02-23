@@ -1,0 +1,14 @@
+LIST=CPU videosys
+SRC_PATHS := $(shell find . -name '*_linux.c' -o -name '*_freertos.c' -o -name '*_lnx.c')
+SRC_FILES := $(notdir $(SRC_PATHS))
+LINUX_OBJS := $(patsubst %.c,%.o,$(SRC_FILES))
+
+EXCLUDE_OBJS := $(LINUX_OBJS) 
+
+ifndef QRECURSE
+QRECURSE=recurse.mk
+ifdef QCONFIG
+QRDIR=$(dir $(QCONFIG))
+endif
+endif
+include $(QRDIR)$(QRECURSE)
