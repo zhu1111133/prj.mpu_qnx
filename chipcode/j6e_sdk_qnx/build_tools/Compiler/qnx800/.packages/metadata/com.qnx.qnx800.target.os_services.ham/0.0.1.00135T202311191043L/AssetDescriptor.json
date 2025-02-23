@@ -1,0 +1,178 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "addon",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.os_services.ham/0.0.1.00135T202311191043L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "p6TzAwIbO7gLlBoY2eIDykUZxgM2nY/C8ksgxfhqjgmn8dk3UHkTy5E1kJU/Si/2vwhGfvJ9QGuD5TFtvYmTrQ==",
+      "size": "1255"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.os_services.ham/0.0.1.00135T202311191043L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "KV9PmOq39WNRyYe/wXH2uVSseM8FHXt6C5xlG3XX2WOmeSucNaDxWj1C6vxYBy7bUgXfFuzv5QzOPBvlHBSPcQ==",
+      "size": "714"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libham.a",
+      "arch": "x86_64",
+      "size": "816468",
+      "digestSHA512": "OnzPrrY+cHVE7XBVr/ACcq6V6BOG6rDZtxYYK6ua8m13ih6lOhsbGdjFJDUlZLg3zmyHeszsfh18rB5kuwHgQQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libham.a",
+      "arch": "aarch64le",
+      "size": "834356",
+      "digestSHA512": "6/ZviaeIVSCZHQmT8LCgD/hB9iD+KqaikF3Jol/C/CcriBZMY7RIi1Jw4s4rb8Y9lm+PKnrvv5XeYt/lHqyOBA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libham.so.2.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "194680",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "FWoIGIbU/Osmc4roogqH3/W5lW+jI1S1265v+pYbOQn71cWjRxoFH94AUwq6jmj4EoH/OnPsKoSz1iNBUoTj2Q=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libham.so.2",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "40472",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "tyoVp8nwc3gZmG6VgVg/kuJtIfepEvvcd3YJSXsCXKqXQjoUzgZMKI+aXb6lhaXfLimX5u47lBvG55Wm7txP9Q==",
+      "buildID": "8382f96cd118e7b5936250dab13dcb22",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libham.so.2.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "192048",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "BjCdDvWtw2JjjEUga352DP+FFo78uAB+jSDVZzxFeyDnpz20FKKcSJhTNq5yeQuBPipJsT+dMGzJUdcRYM6cSQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libham.so.2",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "39480",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "txCdcsxpfk22iKTgcL8pl3KzBEBKvgCgIBVNKr4JiMg9UKEjKcFRxXYA/pdjsU3X7bFODaiaq9X1REWWoJmukw==",
+      "buildID": "519ff83a6e6e77d5e73a1fda49e62a7c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/ham.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "425168",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "5XCStG++GFxD6YOZO5JylxTG555Kto4jminYgVo+nuFE8MGWwTLjmjl1WxsxEhfkvhG5fPcQEyS+kEv+EXf6qg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/ham",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "116024",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ZRN0SMZDU0iCBDCvntJFY4ItA/sQDiapdL6cjWgUnzd6upLx8sMbY6MxqnwswuDH6SOSHU+pKPsIv+SOs81O7g==",
+      "buildID": "3208d0eda76c471018c3960c568f1f55",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/ham.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "426320",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "P6iHDEM5HTxz66KeCLE3vqfyuGd/69EqM4Sv5rb9jVkP3yS7izDMzrlNTpbkKrcbrRigtn29Fetaq3dA86Ze8g=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/ham",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "117904",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "hJW4iD0ppHXig0OcfoMC0v3kLDLagc6ytkR8vroqZQ6iADPc2xmA1Nt32Jgljukn3a2FDv/3MuIfyhv6U1VMmg==",
+      "buildID": "f5955c079bbbc58822be2754bace7998",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/hamctrl.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "28584",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Jg71/fB83hV96oesRi35jkuFk0u5XrsmpxjtWjb0XzsaB1od3p+6RnITtFJJBz/uVcBy8fEX0GK2Ikx4AV8LFw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/hamctrl",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "12520",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "UVhudPnqWGVOllirm2/lk8/rMSoTENlVFqUPMZuZ+gy7iJH2bmJvB3d4yrpsneFk/06pyrZcPw3UV4t67pKJCQ==",
+      "buildID": "7338d5ae5e4338f8196cfdbf49026432",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/hamctrl.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "29632",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "uAJqJJSEtOi2Gk4cj4W0Tw1focNDKMuCu+4OlcfLt0tNuz8PdOWkxWBxSqU+SOLPlUokrpgN8PhaaGhW8GIoWg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/hamctrl",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "13504",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "V5w5ntOe08wBIxxY5QCXNMLKjFQ+epz/2AenWXRn84/sVB1+zXnfB4C5xk3986JVNAnv90Uj1Nn+3oPZn82vnA==",
+      "buildID": "128ac817dbf3a3356e31b135bd1263c3",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/usr/include/ha/ham.h",
+      "size": "9565",
+      "digestSHA512": "7mNeYsUOq+N3E+T+l6pXd8+A7XT5JyxHNNdaPp0vvn/rqnJgD9RKdK8cPbw+JBEjK4NuiPf8ckC80+XqYU1/Dg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/ha/ham_msg.h",
+      "size": "12660",
+      "digestSHA512": "5GhDLSPYRiwt3E718YMfXCXlyCxA+dHBVdWwNfJGbE5b+ktp7XBy+RCAQuS1RkmJayW285K+Fu/we67YCLUKrQ==",
+      "runtime": "false"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.os_services.ham/0.0.1.00135T202311191043L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6444",
+      "digestSHA512": "scrK5lUQDnnlrJq4ZETmYctkp/d27ev6Hhf2AtcoSblz9uZDIVIEXF1+8+fBFXwW7wyefKhnxcem76gq300bVA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libham.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "11",
+      "linkto": "libham.so.2",
+      "digestSHA512": "Mg7IBB+BJC1IFwbFm6kVS50Bgwd/bvDaCawfoVRTE5QdVoAOsS3K3xbn2MaT8UemLGkwb97D17hsy5qyE3RyFA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libham.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "11",
+      "linkto": "libham.so.2",
+      "digestSHA512": "Mg7IBB+BJC1IFwbFm6kVS50Bgwd/bvDaCawfoVRTE5QdVoAOsS3K3xbn2MaT8UemLGkwb97D17hsy5qyE3RyFA=="
+    }
+  ]
+}

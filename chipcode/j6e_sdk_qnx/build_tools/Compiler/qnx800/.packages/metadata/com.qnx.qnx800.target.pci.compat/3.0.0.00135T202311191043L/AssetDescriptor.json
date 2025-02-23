@@ -1,0 +1,80 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.pci.compat/3.0.0.00135T202311191043L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "sAWbiX5gezdZFFu24qzoUqcbwHEk+mu9cfgrbcJ6CneKI8KR6MlcqVKfoJsIkdwDrfNjspAqpmcG+jimr6Psng==",
+      "size": "1381"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.pci.compat/3.0.0.00135T202311191043L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "FWIKQ8bCYcCmtEjx6C7IDLiAS6JTwZ9p4xUpdZ6BMIVL1QiD93tY9Px6JoLYl8IwqMMh15N4XgJ1ZxkiLH9U4Q==",
+      "size": "367"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/pci/pci_bkwd_compat.so.3.0.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "88824",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "M0RQ7xS9jmzvjlyaAMm314PeCLZDeGQkoANa049VVfAxY0qJQIeYCS0jgdXEXov9rS+5/VVS5njc3YqIPODqxA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/pci/pci_bkwd_compat.so.3.0",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "28056",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "yCI3wZpN2KuHjZoMcKjaZl6mFuVRu6PPk4i0Fr+NzS/8+oDS+o+R47OCHUpm79MtEoCVMp/Cr+IMXKSQ8WnNSA==",
+      "buildID": "ddb6fa55b74ffb944f18c9dcb2fbd00a",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/pci/pci_bkwd_compat.so.3.0.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "89984",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "aG+1iR5O3SrjG/4ROCi9G7e+u+monvrsyK/gzLSCffnc57fQPtrUp68/zsK2iucXqL2uHxe3cJQhrj1t6V0N1A=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/pci/pci_bkwd_compat.so.3.0",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "29104",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "bXEKs26GKmI7UhYzhXVK+4FmLMYP0q9lCw35j7iAJlmnq0P7DJn4VclSKOR1z4rXhIMMAoQK3ghWqjNtia1hmQ==",
+      "buildID": "2b1b35808bfebb892547efd4be69998a",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.pci.compat/3.0.0.00135T202311191043L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6444",
+      "digestSHA512": "scrK5lUQDnnlrJq4ZETmYctkp/d27ev6Hhf2AtcoSblz9uZDIVIEXF1+8+fBFXwW7wyefKhnxcem76gq300bVA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/pci/pci_bkwd_compat.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "22",
+      "linkto": "pci_bkwd_compat.so.3.0",
+      "digestSHA512": "k5jjnIfoJpGsUJZUfPDKLx/2L7Y3UDslB2CViPVbm9FxLgBzDVOLzEraJ3Xd1nLmfE5hWH0a/nZNIsw4eaqhwA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/pci/pci_bkwd_compat.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "22",
+      "linkto": "pci_bkwd_compat.so.3.0",
+      "digestSHA512": "k5jjnIfoJpGsUJZUfPDKLx/2L7Y3UDslB2CViPVbm9FxLgBzDVOLzEraJ3Xd1nLmfE5hWH0a/nZNIsw4eaqhwA=="
+    }
+  ]
+}

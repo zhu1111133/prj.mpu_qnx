@@ -1,0 +1,110 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.pci.lib/3.0.0.00135T202311191043L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "Noig7zC87O1s+GARNzrl5mCkb8FrQim5i5CJGVX7sjJEkvzHG4ENE1omTat8YwSRcpXbQ8dM7ilnQ2+t+qyLQg==",
+      "size": "1345"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.pci.lib/3.0.0.00135T202311191043L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "k26R76YQadJGNiguxGnFBTxIn/uYjHhpw9wd40FZRzCabvgKRCnnO2+IH0FXpXFvOjUjUJnpI5C1rCMZUMVDsw==",
+      "size": "452"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libpci.so.3.0.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "1096080",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "3xPj3iJUzWrGpQyO6oEKVUF3qCh/rZeFAORigVKBAYFNahyJ4+fTUmxMzQJljbpInDAHVXLitK+YnubHDB1kfw=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libpci.so.3.0",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "194064",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "JETjU+8Mo38Zt2OKTe6Q5lFq9cfeqJMCRx9t9DJNRlh2hVFXMk3tnTLjoezN5rMU+M2Z61QbyNAYecddZpRsTQ==",
+      "buildID": "b90d76f7e1232069a5c18fa95c308338",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libpci.so.3.0.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "1115440",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "IZRNvQXKntP7znfqtoQUNbIjx7LZqTunppdpevqwqP9jZ7nS5p9VSTaifELMgIRgjihKykDGzbY5E6nOxgcl4w=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libpci.so.3.0",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "203080",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "c70E1CFixkwxugcZBZA4uewksOiWqE0NPaEMP40cwTTh0hh7tI8kh3L28i8UBPShVRFsPZ8LDbm6Ueq6e9GpLQ==",
+      "buildID": "3e77f28c065db57f762b4086a47d3e2e",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/usr/include/pci/pci.h",
+      "size": "60289",
+      "digestSHA512": "ojrhc+l/alEGqUlFlNGMGJz5FGd99yiGfG6pgJ8pVHdzTOl2S5WPlAdBICSrhQZACJkzbyXaNO7GAO+7SxCT9g==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/pci/pci_id.h",
+      "size": "110660",
+      "digestSHA512": "f0xbwY7vZ72GGMolcY4d6oRO+0IUu55bHgzLGZoQiQZsgewDLllLZKb8BBQSGsZf7aOxJ9SQO7b4tXvDls+Vig==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/pci/pci_ccode.h",
+      "size": "23252",
+      "digestSHA512": "kMkh8wqwlHsfSXRpfQuwdJF3/R0BOW0rLw2KMPrm8tLvAm/6kDtQSZoSFhrDDUGGZqnYoHq8JT37vKXlTX1eVw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/pci/pci_did_QNX.h",
+      "size": "2128",
+      "digestSHA512": "s+S3+Qy7SWXxq4/O0+gr9X0C9uGzw6by48orJIPjL82BZ2C6kjz2BJUEkziygf8kAY02+uBPxusFImMAYskabw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/pci/memchunk.h",
+      "size": "4012",
+      "digestSHA512": "P/hcfxi7ihCmT4b4yEBNYpbZNSYlIqSdOiDOkXlTd3j3jihjBCmPyrKhY8EVadU+oR/Jt/Cyz53BOvb4k9etcw==",
+      "runtime": "false"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.pci.lib/3.0.0.00135T202311191043L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6444",
+      "digestSHA512": "scrK5lUQDnnlrJq4ZETmYctkp/d27ev6Hhf2AtcoSblz9uZDIVIEXF1+8+fBFXwW7wyefKhnxcem76gq300bVA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libpci.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "13",
+      "linkto": "libpci.so.3.0",
+      "digestSHA512": "iZaI52XyygfYohZm3lRvpyLDcZFZdiCwggN12gK7NnOArtbaCxoFKhRgUljt9QgB6y8+5AFEvMowBxd3BOCYgg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libpci.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "13",
+      "linkto": "libpci.so.3.0",
+      "digestSHA512": "iZaI52XyygfYohZm3lRvpyLDcZFZdiCwggN12gK7NnOArtbaCxoFKhRgUljt9QgB6y8+5AFEvMowBxd3BOCYgg=="
+    }
+  ]
+}

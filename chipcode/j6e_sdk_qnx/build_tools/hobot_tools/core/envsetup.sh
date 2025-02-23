@@ -1,0 +1,152 @@
+#!/bin/bash
+# This file contains public environment variables
+
+export HR_TOP_DIR=`pwd`
+
+if [[ "$1" == "lunch" ]] || [[ "$1" == "CHIP_DIR="* && "$2" == *"defconfig" ]];then
+    if (set -x; make clean && make "$@"); then
+        echo "Configuration created from " "$@"
+    else
+        echo "Configuration failed! Abort!"
+        return
+    fi
+fi
+
+is_in_docker=$(ps -o comm= 1 | grep -Eq "systemd|init" || echo "in_docker")
+
+# if not in docker, set qnx config
+if [ -z "$is_in_docker" ];then
+    for var in QNX_HOST QNX_TARGET MAKEFLAGS; do
+        if ! grep -q "^export $var=" .config; then
+            echo "export $var=${!var}" >> .config
+        else
+            sed -i "s|^export $var=.*|export $var=${!var}|" .config
+        fi
+    done
+fi
+
+# .config depends on previous declaration of SRC directories and partition names
+if [ ! -f ${HR_TOP_DIR}/.config ];then
+    echo "Please run make menuconfig, and config project!"
+    return
+fi
+source ${HR_TOP_DIR}/.config
+
+function printconfig()
+{
+    if [ -n "$1" ];then
+        str=$(export|grep "$1=")
+        echo $1=${str#*=}
+    fi
+}
+
+# add tools and script directory to system PATH
+export PYTHONPATH="${SRC_CORE_SCRIPTS_DIR}":\
+"${SRC_PARTITION_TOOLS_DIR}":\
+"${SRC_KBUILD_TOOLS_DIR}":\
+"${PYTHONPATH}"
+
+export PATH="${SRC_CORE_SCRIPTS_DIR}":\
+"${SRC_PARTITION_TOOLS_DIR}":\
+"${SRC_SDK_TOOLS_DIR}":\
+"${SRC_OTA_TOOLS_DIR}":\
+"${SRC_MISC_TOOLS_DIR}":\
+"${SRC_BEAR_TOOLS_DIR}":\
+"${SRC_ROOTFS_DIR}/source/scripts/":\
+"${PATH}"
+
+export CCACHE_DIR="${HR_TOP_DIR}/out/.ccache"
+mkdir -p "${CCACHE_DIR}"
+if [[ "$1" == full ]];then
+    # configure ccache
+    if [ ${HR_CCACHE_SUPPORT} = "true" ]
+    then
+        echo "ccache function on."
+        export CCACHE_COMMAND=ccache
+        ${CCACHE_COMMAND} -M 10G
+        # export CROSS_COMPILE="${SRC_PREBUILTS_DIR}/host/ccache/bin/ccache $CROSS_COMPILE"
+        export APPEND_CXX_OPTIONS="-DCMAKE_CXX_COMPILER="${CCACHE_COMMAND}" -DCMAKE_CXX_COMPILER_ARG1="${CROSS_COMPILE}g++" -DCMAKE_C_COMPILER="${CCACHE_COMMAND}" -DCMAKE_C_COMPILER_ARG1="${CROSS_COMPILE}gcc""
+    else
+        echo "ccache function off."
+        export APPEND_CXX_OPTIONS=""
+        export CCACHE_COMMAND=""
+    fi
+
+    # check rootfs before usage
+    # bash "${SRC_ROOTFS_DIR}/source/scripts/make_rootfs.sh"
+
+    # download package
+    bash "${SRC_CORE_SCRIPTS_DIR}/install_deb_pkg.sh" || {
+        echo "deb package download failed : $?"
+        exit 1
+    }
+
+    # parse partition table for OTA build
+    GPTParse.py -p
+
+    # configure python environment
+    # cd ${OUTPUT_DIR}
+    if [ ! -z "$is_in_docker" ];then
+        py_venv_path="${HOME}/.local/build-python3-env"
+    else
+        py_venv_path="${HOME}/.local/build-python3-env"
+    fi
+    py_venv_activate="${py_venv_path}/bin/activate"
+
+    function py_ver_satisfied()
+    {
+        origPy3Ver="$(python3 --version 2>&1)"
+        origPy3Ver=${origPy3Ver#* }
+        ver_nums=(${origPy3Ver//./ })
+        # requirement: ver_nums[0]: Major >= 3, ver_nums[1]: Minior >= 8
+        if [ "${ver_nums[0]}" -lt 3 ] || [ "${ver_nums[1]}" -lt 8 ];then
+            echo 0
+        else
+            echo 1
+        fi
+    }
+    RED="\033[0;31m"
+    GREEN="\033[0;32m"
+    NC="\033[0m"
+
+    if [ ! -f "${py_venv_activate}" ];then
+        echo -e "Python3 virtual environment is ${RED}NOT${NC} properly set up!"
+        echo -e "Executing \"bash install_host_deps.sh\""
+        bash build_tools/hobot_tools/install_host_deps.sh || {
+            echo -e "bash install_host_deps.sh ${RED}FAILED${NC} with error: $?!"
+            return 1
+        }
+    fi
+    source "${py_venv_activate}"
+
+    if [ "$(py_ver_satisfied)" -ne 1 ];then
+        echo -e "Python virtual environment corrupted! Python version less than Python3.8!"
+        echo -e "${RED}REMOVING${NC} virtual environment and retry venv setup!"
+        deactivate
+        (set -x; rm -rf ${py_venv_path})
+        echo -e "Executing \"bash install_host_deps.sh\""
+        bash build_tools/hobot_tools/install_host_deps.sh || {
+            echo -e "bash install_host_deps.sh ${RED}FAILED${NC} with error: $?!"
+            return 1
+        }
+        source "${py_venv_activate}"
+    fi
+    echo -e "Python virtual environment set up ${GREEN}successful${NC}, use bash cmd: \"deactivate\" to exit."
+fi
+# configure compilation parameter completion
+complete -W "all cleanall diskimg otapackage bootloader uboot kernel hbre system info testapp external debs sdk yocto bootpkg docker" build.sh
+
+echo "========================================="
+printconfig BOARD_CONFIG
+printconfig ARCH
+printconfig CROSS_COMPILE
+printconfig HR_TARGET_VENDOR
+printconfig HR_TARGET_PROJECT
+printconfig HR_TARGET_MODE
+printconfig HR_TARGET_BIT
+echo "========================================="
+
+# Define shortcut functions
+source ${SRC_CORE_SCRIPTS_DIR}/handle_shortcuts.sh
+export MENUCONFIG_ENVSETUP="true"
+echo "========================================="

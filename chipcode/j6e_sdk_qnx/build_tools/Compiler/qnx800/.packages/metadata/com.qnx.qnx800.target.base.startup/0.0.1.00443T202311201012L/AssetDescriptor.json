@@ -1,0 +1,50 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.startup/0.0.1.00443T202311201012L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "BPkW17S1GvkbPHFvdaT8jwmZIsOOCuh0l1c9GhkJ2LDHdBjq+nQ+e7NNVbgwBkAkMn1xYdKZ7hFh2a2ViQxfMA==",
+      "size": "1144"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.startup/0.0.1.00443T202311201012L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "x94r/Gse/QMYgtjV1S/iESqwFTU+bA5H50yQQ2KW1YyPD8t2H2TG3wZCG2El6KhhDFayjxlZFJFHhbiXSjkQkw==",
+      "size": "119"
+    },
+    {
+      "name": "target/qnx/x86_64/boot/sys/startup-apic",
+      "arch": "x86_64",
+      "useInfo": "false",
+      "size": "1916256",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "EBkBUnNUAHyaMdytFuVFCTp4vyJLV+uWlGYrBLnVlSYraPTYnRSNv0bsHsJAjQWVMQKqfMCeWRWkwJAduHNCNA==",
+      "hasSymbols": "true",
+      "buildID": "f606a68c003176a4ac8a53ffac04c0dc",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/boot/sys/startup-x86",
+      "arch": "x86_64",
+      "useInfo": "false",
+      "size": "1945744",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "/YKL0b+6toj5KjxfFuQ0MASvwHUcCLRxzvOixPjYRlYRHmVqpm4dQOnlF3/mTSdzcxnA6tq4QWi8k3tWhcnkAA==",
+      "hasSymbols": "true",
+      "buildID": "a389dd9589fb0b5984963ed9dd76d921",
+      "runtime": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.startup/0.0.1.00443T202311201012L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "137",
+      "digestSHA512": "kep5TRVI0kSgwLdwsGbRs10bj5Q5w3kaSQ3cAv0Rn5WYR+3aBD0TFpiEKcu7uIo3y+N4G16VLrfFRmmupFixWQ=="
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.fs.qcfs/0.0.1.00135T202311191043L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "rsMLPGpLg7GRFfe3nptNy+Iu2R7vw1PnxJMa4Eb79XVt90+o9Jy0uw/UMo5+GXEylGcMp1wVzyHnwvdAbSdiDg==",
+      "size": "1184"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.fs.qcfs/0.0.1.00135T202311191043L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "2KC+LwZeD3Dc7+qToZHex3cctJ9xT1LXd9Ua/U2Z4FYOIR1dVdOYDDPUIANE/sz267eywCFQ9OdnYgsiIEgJnw==",
+      "size": "239"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/fs_qcfs.h",
+      "f.subsystem": "Core Filesystems",
+      "size": "12489",
+      "digestSHA512": "p+hTdKnqN1CPQTWAIaRlNmLYIn5EdpuM5fQLRiF1+0nWItENV1ceBEc9qnfOIWbt5AVEQnGM/VsFvCmjh9N3aw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/fs-qcfs.so.sym",
+      "f.subsystem": "Core Filesystems",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "352264",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "BVnfbAqnHT13D9m3JDmHcT5Z89jZEL3jMcoZDNT1aA6yHrWEw7TWZzDu/MtvmWx3eqCy/Hr/DR6t16f7RzBWgw=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/fs-qcfs.so",
+      "f.subsystem": "Core Filesystems",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "54432",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "im7FNZ7h5m+5pF41xDcHZf6AX7jxf9yYxJ3qb4CM5x2xBp0lQ6vpmkKKaTI8vWAZN/1aeHP9SenJgoyZN0wK/Q==",
+      "buildID": "b2857c314095ffb970e21f2a2aa314c9",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/fs-qcfs.so.sym",
+      "f.subsystem": "Core Filesystems",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "361656",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "0uM0QvVl+VgmjhK2ytjs5dl6jSgPtwjUsM77rvCTE+s6AmWKPhIl+/s8zYse3rdQUm1ILuPo+Zd56XEd+bVO+A=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/fs-qcfs.so",
+      "f.subsystem": "Core Filesystems",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "60288",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "xMOLF48yGOKT9/5YKGoo8hoToXlwfOF5fa2q8vcF2q0sPomCCtnST/dSbOYK2ffcaBlpc6eK8rXCJN7xc7Ulvw==",
+      "buildID": "a6ef09d92ac1f64d67d66a306183c501",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.fs.qcfs/0.0.1.00135T202311191043L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6444",
+      "digestSHA512": "scrK5lUQDnnlrJq4ZETmYctkp/d27ev6Hhf2AtcoSblz9uZDIVIEXF1+8+fBFXwW7wyefKhnxcem76gq300bVA=="
+    }
+  ]
+}

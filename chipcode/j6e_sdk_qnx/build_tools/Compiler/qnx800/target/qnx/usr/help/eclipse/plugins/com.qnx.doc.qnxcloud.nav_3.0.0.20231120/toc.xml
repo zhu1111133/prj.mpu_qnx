@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?NLS  TYPE="org.eclipse.help.toc"?>
+<!-- ATTENTION: If you modify the TOC here to add, remove, or change
+     the order of content, ensure that you do the same for the
+     corresponding WebHelp master map (qnxcloud.master.ditamap)-->
+<toc label="QNX in the Cloud" topic="topic/bookset.html">
+    <!-- QNX Amazon Machine Image -->
+    <topic label="QNX Amazon Machine Image" href="../com.qnx.doc.qnx_cloud/topic/about_ami.html">
+        <link toc="../com.qnx.doc.qnx_cloud/main.xml" />
+    </topic>
+</toc>

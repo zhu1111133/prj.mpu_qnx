@@ -1,0 +1,43 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "component",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.target.pci.core.group",
+  "name": "QNX® SDP 8.0 Connectivity - PCI Core",
+  "version": "3.0.0.00135T202311191043L",
+  "locale": "en",
+  "properties": {
+    "update.matchExp": "providedCapabilities.exists(pc | pc.namespace == 'package' && pc.name == 'com.qnx.qnx800.target.pci.core.group' && pc.version < '3.0.0.00135T202311191043L')",
+    "com.qnx.category": "Connectivity",
+    "f.subsystem": "Connectivity",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 135 - November 19, 2023",
+    "com.qnx.buildTag": "jenkins-QNXOS_800-135",
+    "com.qnx.buildNumber": "135",
+    "com.qnx.buildTimestamp": "202311191043",
+    "product": "QNX Software Development Platform"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "buildversion: com.qnx.qnx800.target.pci.core.group (8.0.135)",
+    "primary: com.qnx.qnx800.target.pci.core.group (3.0.0.0135202311191043)"
+  ],
+  "requires": [
+    "package: com.qnx.qnx800.target.pci.hw.x86 (~3)",
+    "package: com.qnx.qnx800.target.pci.server (~3)",
+    "package: com.qnx.qnx800.target.pci.utils (~3)",
+    "package: com.qnx.qnx800.target.pci.lib (~3)",
+    "package: com.qnx.qnx800.target.pci.compat (~3)",
+    "package: com.qnx.qnx800.target.pci.capabilities (~3)",
+    "package: com.qnx.qnx800.target.pci.debug (~3)",
+    "package: com.qnx.qnx800.target.pci.uisupport (~3)",
+    "package: com.qnx.qnx800.target.pci.srvrmod_misc (~3)",
+    "package: com.qnx.qnx800.target.pci.srvrmod_event (~3)",
+    "package: com.qnx.qnx800.target.pci.srvrmod_error_handling (~3)",
+    "eula: qdl (0.4)"
+  ]
+}

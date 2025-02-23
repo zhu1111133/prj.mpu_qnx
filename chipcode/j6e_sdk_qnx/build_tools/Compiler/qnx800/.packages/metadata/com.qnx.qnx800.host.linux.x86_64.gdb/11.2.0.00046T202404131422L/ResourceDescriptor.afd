@@ -1,0 +1,35 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "host",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.host.linux.x86_64.gdb",
+  "name": "Tools - GDB (Linux 64-bit)",
+  "description": "Contains GDB for Linux 64-bit hosts",
+  "version": "11.2.0.00046T202404131422L",
+  "locale": "en",
+  "properties": {
+    "f.subsystem": "Not Runtime",
+    "f.swtype": "N/A",
+    "com.qnx.category": "Tools",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 46 - April 13, 2024",
+    "com.qnx.buildTag": "jenkins-800-Tools_GDB_X.Y.Z-46",
+    "com.qnx.buildNumber": "46",
+    "com.qnx.buildTimestamp": "202404131422",
+    "product": "QNX Software Development Platform",
+    "f.support": "Full"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "buildversion: com.qnx.qnx800.host.linux.x86_64.gdb (8.0.46)",
+    "primary: com.qnx.qnx800.host.linux.x86_64.gdb (11.2.0.046202404131422)"
+  ],
+  "requires": [
+    "remove-package: com.qnx.qnx800.host.linux.x86_64.gdb (=<8.2.1.00107T202103202026E) [?]",
+    "eula: qdl (0.4)"
+  ]
+}

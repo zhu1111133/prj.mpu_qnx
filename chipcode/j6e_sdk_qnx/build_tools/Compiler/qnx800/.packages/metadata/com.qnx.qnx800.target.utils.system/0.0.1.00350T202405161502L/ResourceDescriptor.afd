@@ -1,0 +1,46 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "component",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.target.utils.system",
+  "name": "QNX® SDP 8.0 Utilities - System",
+  "version": "0.0.1.00350T202405161502L",
+  "locale": "en",
+  "properties": {
+    "f.support": "Full",
+    "f.swtype": "I",
+    "f.engage": "A",
+    "com.qnx.category": "OS Utilities",
+    "f.subsystem": "OS Utilities",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 350 - May 16, 2024",
+    "com.qnx.buildTag": "jenkins-QNXOS_800-350",
+    "com.qnx.buildNumber": "350",
+    "com.qnx.buildTimestamp": "202405161502",
+    "product": "QNX Software Development Platform"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "buildversion: com.qnx.qnx800.target.utils.system (8.0.350)",
+    "binary: on (0.0.1.0350202405161502)",
+    "binary: confstr (0.0.1.0350202405161502)",
+    "binary: getfacl (0.0.1.0350202405161502)",
+    "binary: getconf (0.0.1.0350202405161502)",
+    "binary: pidin (0.0.1.0350202405161502)",
+    "binary: setfacl (0.0.1.0350202405161502)",
+    "binary: slay (0.0.1.0350202405161502)",
+    "binary: coreinfo (0.0.1.0350202405161502)",
+    "binary: use (0.0.1.0350202405161502)",
+    "primary: com.qnx.qnx800.target.utils.system (0.0.1.0350202405161502)"
+  ],
+  "requires": [
+    "binary: dumpifs",
+    "eula: qdl (0.4)",
+    "library: libc.so.6",
+    "library: libgcc_s.so.1"
+  ]
+}

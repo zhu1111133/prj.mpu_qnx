@@ -1,0 +1,54 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "component",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.target.pci.capabilities",
+  "name": "QNX® SDP 8.0 Connectivity - PCI Capabilities",
+  "version": "3.0.0.00135T202311191043L",
+  "locale": "en",
+  "properties": {
+    "update.matchExp": "providedCapabilities.exists(pc | pc.namespace == 'package' && pc.name == 'com.qnx.qnx800.target.pci.capabilities' && pc.version < '3.0.0.00135T202311191043L')",
+    "f.support": "Full",
+    "f.swtype": "I",
+    "com.qnx.category": "Connectivity",
+    "f.subsystem": "Connectivity",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 135 - November 19, 2023",
+    "com.qnx.buildTag": "jenkins-QNXOS_800-135",
+    "com.qnx.buildNumber": "135",
+    "com.qnx.buildTimestamp": "202311191043",
+    "product": "QNX Software Development Platform"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "buildversion: com.qnx.qnx800.target.pci.capabilities (8.0.135)",
+    "library: pci_cap_0x01.so.3.0 (3.0.0.0135202311191043)",
+    "library: pci_cap_0x04.so.3.0 (3.0.0.0135202311191043)",
+    "library: pci_cap_0x05.so.3.0 (3.0.0.0135202311191043)",
+    "library: pci_cap_0x07.so.3.0 (3.0.0.0135202311191043)",
+    "library: pci_cap_0x09_ffffffff.so.3.0 (3.0.0.0135202311191043)",
+    "library: pci_cap_0x0d.so.3.0 (3.0.0.0135202311191043)",
+    "library: pci_cap_0x10_16c3abcd.so.3.0 (3.0.0.0135202311191043)",
+    "library: pci_cap_0x10_19570400.so.3.0 (3.0.0.0135202311191043)",
+    "library: pci_cap_0x10.so.3.0 (3.0.0.0135202311191043)",
+    "library: pci_cap_0x11.so.3.0 (3.0.0.0135202311191043)",
+    "library: pci_cap_0x11_ffffffff.so.3.0 (3.0.0.0135202311191043)",
+    "library: pci_cap_0x12.so.3.0 (3.0.0.0135202311191043)",
+    "library: pci_cap_0x13.so.3.0 (3.0.0.0135202311191043)",
+    "library: pcie_xcap_0x0001.so.3.0 (3.0.0.0135202311191043)",
+    "library: pcie_xcap_0x0003.so.3.0 (3.0.0.0135202311191043)",
+    "library: pcie_xcap_0x000b_ffffffff.so.3.0 (3.0.0.0135202311191043)",
+    "library: pcie_xcap_0x0015.so.3.0 (3.0.0.0135202311191043)",
+    "primary: com.qnx.qnx800.target.pci.capabilities (3.0.0.0135202311191043)"
+  ],
+  "requires": [
+    "package: com.qnx.qnx800.target.pci.core.group (~3)",
+    "eula: qdl (0.4)",
+    "library: libc.so.6",
+    "library: libgcc_s.so.1"
+  ]
+}

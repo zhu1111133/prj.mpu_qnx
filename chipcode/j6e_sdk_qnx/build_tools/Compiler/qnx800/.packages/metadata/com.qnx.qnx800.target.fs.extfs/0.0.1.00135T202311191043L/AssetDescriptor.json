@@ -1,0 +1,75 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.fs.extfs/0.0.1.00135T202311191043L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "RNNcXowiyihQNaQjmjg0UZhpcwwjQHvsyJgvZonMl1mDCu+9ceY7hEP+OIK3L/+RcOPNi5dsgP6pYRr1c68VFA==",
+      "size": "1174"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.fs.extfs/0.0.1.00135T202311191043L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "ORNWPdXDORENZuT0b9edM4xeRxFT/Mi7UzD5SCCcw0+L6jH+MbHW1ByYJ73K08PTXDmawlVJV4dxXtPx6SCbtA==",
+      "size": "239"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/fs_ext2.h",
+      "f.subsystem": "Compatibility Filesystems",
+      "size": "13172",
+      "digestSHA512": "ZRav7PsanWt3PTn8jwjpDH8lgG6kQb9TtbVU5FLdRclTujJyGx45WfJ1pjnk7qA4iKGhVLcRQxnmdKd+/Z6AUg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/fs-ext2.so.sym",
+      "f.subsystem": "Compatibility Filesystems",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "390528",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "obf1IIa6S0UZqlAnTMOb3h8uurgOmST+Bddmrd7u5v98lmaAqLG6TMZMHtkjt2HPWSqwczw/LZYIZq+88RStLg=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/fs-ext2.so",
+      "f.subsystem": "Compatibility Filesystems",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "65904",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ZGT+YIbF2TQs4bwXLYpGNvYaHatS/pnIaeyYRpXbG686oI+bLF0qb3Vm15yGEOytCjKKJNWmj0El+7DUNXd5jA==",
+      "buildID": "3fa4ebfd3ce96180905e0cfcfb777b35",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/fs-ext2.so.sym",
+      "f.subsystem": "Compatibility Filesystems",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "390016",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "rcHLQA9R2osmLrB9HkDsOAhJ1Gj5mXqXvl6/pXOxG41jioSFnwRCbxKsC1PdqxhS1KHlWrxSFqXS2sI2R1DmMA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/fs-ext2.so",
+      "f.subsystem": "Compatibility Filesystems",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "67408",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Lvc1eOj0m8Ha0vH7+ZMyLywhMfy8/FL7FiKpwV6ooFpQTkzLhI5VWWpkKHk2iXpVK5ittwnXVib9ySZ5Pb0SBw==",
+      "buildID": "23509c9d1335245bd46f456b16f27534",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.fs.extfs/0.0.1.00135T202311191043L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6444",
+      "digestSHA512": "scrK5lUQDnnlrJq4ZETmYctkp/d27ev6Hhf2AtcoSblz9uZDIVIEXF1+8+fBFXwW7wyefKhnxcem76gq300bVA=="
+    }
+  ]
+}

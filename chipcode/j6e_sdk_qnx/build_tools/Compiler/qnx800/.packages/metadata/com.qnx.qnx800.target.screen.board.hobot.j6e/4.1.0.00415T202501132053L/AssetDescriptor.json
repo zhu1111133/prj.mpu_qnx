@@ -1,0 +1,154 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "addon",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.board.hobot.j6e/4.1.0.00415T202501132053L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1949",
+      "digestSHA512": "T2cGOu1zl+cfyUyArOAq7jOGSo8gi8aW5TuLO2whmX8Js9H1/bOsb1E65pVizXQaFvBTGBYoR4maYky0ddpKjQ=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.board.hobot.j6e/4.1.0.00415T202501132053L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "824",
+      "digestSHA512": "JOOYRD7ch+iPNodl79eI0hj9Ue/YNEFbaeHL9T7rc4Tk/pD3GcjguLLykbNVr9MMljmaJmanA4uOiniJWvvJ0w=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/graphics/j6e-debug/libmali-cl_g.so.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "f.swtype": "N/A",
+      "size": "173520496",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "lYnM8i5oVbbmgR+UT1iwZR8icWnZewfcGXOMhIYA5uBRYKGCpxawMlZ4tnkJk4Ce99Tr0XeBVmS78YC6a7LotA==",
+      "buildID": "fd9c671d4f104d124bb3d076d60635d471188d9f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/graphics/j6e-debug/libmali-cl_g.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "71108752",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "rqEbmQHjqzLfG4mjNGS/CYiQrbnj87jdpWX5yMUSb37DYFxqWZirOHcIfn22iMxfZnPMU2tc3Cr7PQaPAP4QNg==",
+      "buildID": "fd9c671d4f104d124bb3d076d60635d471188d9f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/graphics/j6e-debug/libmali-gles_g.so.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "f.swtype": "N/A",
+      "size": "116875672",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "6uCHwtv0EjR01sN4KCLf1YQ8p9+Beb5TPjjIwvvBnEvcvvxYIBhvC+YG17KXrvSmc8VEgCM4nzVnvlQbYcv+Iw==",
+      "buildID": "32d8bcbc8379d4098c7ce89e8914a6dc29ef60ab",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/graphics/j6e-debug/libmali-gles_g.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "43467392",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "AB+0eFRH4/0Xn+N9et9lv+WMruYw8ruwm6c65PsBj8begD4dhktlkyj36jkLQTr85dTzi2rVFK8KsED1xl9whQ==",
+      "buildID": "32d8bcbc8379d4098c7ce89e8914a6dc29ef60ab",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/graphics/j6e-debug/libmali-kbase-TBAX_g.so.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "f.swtype": "N/A",
+      "size": "3659040",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ftvCsmyqH5cLwTait5B2rT7uEsOk8Qh6fzGHDCjrfHXS5LAdQg/ppgpHEF1HcR3pv5gJCZRAseCOvJhBYgBqeQ==",
+      "buildID": "d0418bbf4a25c14fda213b202c0179cd",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/graphics/j6e-debug/libmali-kbase-TBAX_g.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "1018136",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "r1/RDTQi2bvvV4M85/xYWhXFhnveAZDTmhzjmYEgEABr6M486iCeJtyksaocKvpMB/3GJwZ/ohEW7OReBrX1Mg==",
+      "buildID": "d0418bbf4a25c14fda213b202c0179cd",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/graphics/j6e/libmali-cl.so.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "f.swtype": "N/A",
+      "size": "70372288",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "nR2qCrOmva/PtALpDn/sW7mXgC7SMfIiYpt/0Ui9LxP+4rHAqXDtaDzV1MF0HEpghvhhzBhj6W9WBMzjo4aBbA==",
+      "buildID": "5a6db5b341eb860f25e8fcf7347594db1eecd1be",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/graphics/j6e/libmali-cl.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "56878424",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "B355I+a0bN3hDQLFBP86ocJ+bODlBkvsF7j34/ykXk9WyvMArzD3T/qzJWLr8ADn4PcLsk7ylR7QWFWYCfRgxw==",
+      "buildID": "5a6db5b341eb860f25e8fcf7347594db1eecd1be",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/graphics/j6e/libmali-gles.so.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "f.swtype": "N/A",
+      "size": "31266448",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "9hIRNFR8hmx2EAZhf/0XVlPhxZRN2MoGNiO+nNAEycWiV8hCKjUWKJKa1Za9R40QNgR6pUMBVSKaeDLBcY0M4g==",
+      "buildID": "1ed867ce3ae9c9662cd17b020c2588e203838e43",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/graphics/j6e/libmali-gles.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "25920056",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ljHp6dZRd2kJyeJY6Cxann6GVmw+Pdq9xjHPLxVlIGLKhUiiFGPPJmIDgup6yKQPHoD7tqaOlJ1v34+rL9wBmA==",
+      "buildID": "1ed867ce3ae9c9662cd17b020c2588e203838e43",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/graphics/j6e/libmali-kbase-TBAX.so.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "f.swtype": "N/A",
+      "size": "2473888",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "KHGVLSpEubGF61XPavXSiabhgYQXZG4RCF8tiP77duhmL6wjGiMGpTxMwEhXARFG+MpsjOIWRrmIu9gpllyVNQ==",
+      "buildID": "eaecd6c8bafbf25bcb71153e98e6d9e2",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/graphics/j6e/libmali-kbase-TBAX.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "370792",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "mzD6PmB4IsvzHYEH1NgLu3VkdbKKCR8iDkvdqRY9QLWc7nLQdxEcFTjfUU4P0s89hzIcSr86FqVoKz1n7gBy4A==",
+      "buildID": "eaecd6c8bafbf25bcb71153e98e6d9e2",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.board.hobot.j6e/4.1.0.00415T202501132053L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "48",
+      "digestSHA512": "puFnBo3L1uwfzyFblCeBhQvE1AMsdoUWmLL7vDcOg01ChfbuHZkFO118l2ZpS9Zyin8Av0h1YhBEKhMKiHDjAg=="
+    }
+  ]
+}

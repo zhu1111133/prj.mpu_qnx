@@ -1,0 +1,6 @@
+JOB_NAME=800-Tools_heartbeat
+BUILD_NUMBER=44
+CODE LOCATION=git@gitlab.rim.net:qnx/tools/heartbeat.git
+
+CODE REVISION=8c2a4402bde2b34824d3d1fe14d1bb97878c51e5
+

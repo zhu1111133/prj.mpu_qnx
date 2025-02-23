@@ -1,0 +1,57 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.microkernel.kdumper/0.0.1.00135T202311191043L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "BD2icFEMjnevQXmbqa5S2WXjAL2KXINl8UJ0kmNn4JFvHZhQe+eh1eAey4VHnQhSKqDLydeOjTbSmBsFS1XC9Q==",
+      "size": "1087"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.microkernel.kdumper/0.0.1.00135T202311191043L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "yZtPZj20yaQAX/GElAWbp8zFsz+tTz5JHbuxmKKU7aqjRyzWfpAJVFAma3iOluKO8fW1L4D4hdizZS0Wa9QL6A==",
+      "size": "148"
+    },
+    {
+      "name": "target/qnx/x86_64/boot/sys/kdumper",
+      "arch": "x86_64",
+      "useInfo": "false",
+      "size": "926072",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "G4z7pfQlMFc5K/+VS5of2J1LJLRY+ugKyO1W7O6UY4nb+gCrqn0r+QUZ5b3EnCVhzDzA7plwoHLLiIJCztnPzA==",
+      "hasSymbols": "true",
+      "buildID": "81f5fde6b060d9168db60e4876d7c9d9",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/boot/sys/kdumper",
+      "arch": "aarch64le",
+      "useInfo": "false",
+      "size": "945056",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "q8m68ZNSQCJAlIC9dIGIH5pNlTrZgbh0mmkx3ailNy+IoUN4PKzdYq5ei7A0E5pisdRMJ8nMjuGZ/KfAEf20sQ==",
+      "hasSymbols": "true",
+      "buildID": "5f236dde4bb3aea7799e715a5e799686",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/kdump.h",
+      "useInfo": "false",
+      "size": "1639",
+      "digestSHA512": "x9LQQL6ELm1IAjjvLxwld2+i4WJB5fKvOrrw+0tm9i5nZ8khVTgTZNBb/aUL2q1rgVy+fMMiPSWotVKiBo2grw==",
+      "runtime": "false"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.microkernel.kdumper/0.0.1.00135T202311191043L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6444",
+      "digestSHA512": "scrK5lUQDnnlrJq4ZETmYctkp/d27ev6Hhf2AtcoSblz9uZDIVIEXF1+8+fBFXwW7wyefKhnxcem76gq300bVA=="
+    }
+  ]
+}

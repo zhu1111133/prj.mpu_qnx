@@ -1,0 +1,340 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.notify_fd/4.1.0.00333T202410041604L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1466",
+      "digestSHA512": "rqDxu1/0z3gKQPdDPJ+w9Tqi8TVTy8prD+gHkzLhipe7idAsujcxcqsJ1yiH/Ku2S3dM7ukCfNJI8lf8jmeKtQ=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.notify_fd/4.1.0.00333T202410041604L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1563",
+      "digestSHA512": "Tp4CoOpL8dO+vHPHr8hKzlz6X1v3HXZJMF7qACoh8vJj5kAb9g1FMZLd5nEPpoVxt3KgD0gzvFYy7UG/8pccYA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libepoll.a",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "159780",
+      "digestSHA512": "XGGdt0+0rv1WD+BSGq5krb+hc8UBMJj9uJdFzq1rc4tZpbxo6+oT0OqKeLtwHe14BSuGGnww6ZFZfLVEBbVS2Q=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libepoll.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "f.swtype": "N/A",
+      "size": "94504",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "7EkRnb1UCT8Sfyl3BUbYybknSl+6koUxo/2kCE3hMiLJ/s15dqoXeHlnvsbNy5D/4lMKq2/R7fHkuMr6sIP+aA==",
+      "buildID": "f2c4d2792a7341bea4ba797067fe48b0",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libepoll.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "24240",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "rDqDWy9svJVYp1e/Q0zwkpe+civFv8Yq06qZNm7vxs9qZBDgzYeLaFakZJ0AXdkqMrQ+QNDF9vGJRZFWszD3AA==",
+      "buildID": "f2c4d2792a7341bea4ba797067fe48b0",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libeventfd.a",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "148908",
+      "digestSHA512": "vBJ4VvSxZ6bUuURtwOtSes6SxXqVmInYn8iKgl0V93abIhAaRTsmxSGJyTcZNe+dDtZY79H2fl2a/N5eA26U+Q=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libeventfd.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "f.swtype": "N/A",
+      "size": "94376",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Wsdb6n1PNELqr2RSDG3+IKtAbvcnq5E9Ngsx8vUHGzDgwQdQ7J4lG+cPXjLHlSa6fp1o8CHNhPbuE1LE7np2jw==",
+      "buildID": "2fbca3fd44eb458d14a056f59210714f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libeventfd.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "28616",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "fFRGBAAcK9oqEnkNwTCZOVScaAwTUmgxq0Ju5GMgp0yrUwlMtv6Xb33M2lqEl7fXLGQcfdrvz1jN6SkmyJqaEw==",
+      "buildID": "2fbca3fd44eb458d14a056f59210714f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libsignalfd.a",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "161024",
+      "digestSHA512": "LDeqadBD5fY83CbpBqREn2U6CI5L9aEPenHaCunWWCdZbm0OGqrrWOSwv+H4lSZEoD+2srjC/BEthtN+VFkdlw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libsignalfd.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "f.swtype": "N/A",
+      "size": "99168",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Mv5ccKdRT3MsawJagKJV7R+hN+Lanm0282Rb0z7ZjLTTPmPuadCfRuWJiJbkwnw0lvPLtw+HnoDCC4Sf4bMzQA==",
+      "buildID": "3f62547e80309dc01e0c4d3cb20c2046",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libsignalfd.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "28536",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "jkEo20OcbpBPJlSEjoQnsRgBrNOLQrX+GhfNHPuZqsaY2+GbDcfJrWWDAXuOQEIwRIDQxxvtb7UIzelMlbjkWQ==",
+      "buildID": "3f62547e80309dc01e0c4d3cb20c2046",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtimerfd.a",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "138712",
+      "digestSHA512": "gUo7etF3A/EWbUPugcVYqIViSG6AVG0FMBOX9jn635hv/uLJD5TWzx8gh41KC1HofXcUJ8FBkMr29SyoZ8XUdw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtimerfd.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "f.swtype": "N/A",
+      "size": "84952",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "S9oy7JFhnS/GF3EezvihRVI8EmUfVviY3D9lMLpxApq/8NtK4zAY55mguOCGz2YLFCBsNtx4iSllz9R1r+SU9w==",
+      "buildID": "6c8122be6dc187715f73bd587d13b897",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtimerfd.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "23848",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "LUOhQvkOvY6PxZmCbTpmXQPxRT4jT+dIyCCuLKDH8glF/5unnir4vgB2gmoD1mOQe+yQZYCa547sieQ+/jwe0w==",
+      "buildID": "6c8122be6dc187715f73bd587d13b897",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/epoll.h",
+      "runtime": "true",
+      "size": "2700",
+      "digestSHA512": "JVime6MwXW/alnqSaZ7FjggMvvt2PLb8HzGHlvoEpGpWWcZusA4cX1aKt7Gbuoyip9gJxEWIN16Bdvvf930WrQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/sys/eventfd.h",
+      "runtime": "true",
+      "size": "1648",
+      "digestSHA512": "bTECc0uA0zRmEO/ZT9Y4w955zpEkH2g2YMur0v58fY9YuninFirSGGnO0IDsaFFQvHITasXqgPUtGqX8NOt91w=="
+    },
+    {
+      "name": "target/qnx/usr/include/sys/signalfd.h",
+      "runtime": "true",
+      "size": "2473",
+      "digestSHA512": "rLGYSAiXvaB3yfepA1ZsTDTifbVkRH+180fy1wcBs39ZLfB9VYCEfB6Nc2g87nGL2Wn5z/gu6PYizhiC3VLKBQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/sys/timerfd.h",
+      "runtime": "true",
+      "size": "1455",
+      "digestSHA512": "aYSBoKGrjwNILH2LrD5el/YkDpkf+2CyTtp0AAmm01P7oY4OAOXDzTMrEWucwvKlpvBpz8+eWnAY4ZTxi5gi2Q=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libepoll.a",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "157556",
+      "digestSHA512": "Hjl14UtN/PO+8q1VW3yr45ErTcajfmY1t8aK16AdCTRd84UQT7YpQCZZ5+PIBBY1LD961yFSHDYfwRMedF9m3g=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libepoll.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "true",
+      "f.swtype": "N/A",
+      "size": "93904",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "rlU3zhUINaOajUt2ZpL/NTKx4X63nhSAtl+d9JNqMHiFlpeuk38ClPtYCYgfFLDatLALxe0FzLDh/RtHirYKHQ==",
+      "buildID": "58f4f9eeca3d43c9b738214f4fd1b48b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libepoll.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "23176",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "LNOvrUOAVVrdNkXgxw47cX6lL8h4i52lFBSI6ppwsgefNzSFQgAnYG2PnDYAwkRqqC3P7ZBj39+0e4tqRS9iLQ==",
+      "buildID": "58f4f9eeca3d43c9b738214f4fd1b48b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libeventfd.a",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "145892",
+      "digestSHA512": "gf90LmWyDKlIDRJ4z2VneYiZQxfVJAkSfLdg3IMYCM3mGaOOw31+ZERTTYTwzv6oSEeUgXpju+rPkUpaMOqBDg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libeventfd.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "true",
+      "f.swtype": "N/A",
+      "size": "89440",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "fBTtTfkMj9QclSJVXoI/eIyabAsk0eofKwoK+NWJ89PXKEqi2MaLVxmvvZW1G1e8L0XcvJzijoGUNxvIsrDDvQ==",
+      "buildID": "228dd853a8282150464c380ded6aaa25",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libeventfd.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "23456",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "iRpmFG+t2XQxiczJyH05SxSiq1gWuqCWPbHDoCPxsjReg89AUs7zF8F4oti7jPz8jhLH1ZUfjt9Qvvdp/ArR/A==",
+      "buildID": "228dd853a8282150464c380ded6aaa25",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libsignalfd.a",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "160424",
+      "digestSHA512": "U531aNb/W9mjGu9CnCeJUJE1222UlFhKbcYDVWgHJFNVeJS//63/47vvgOVlL4G0lmf2/vM4dYCCLAVkxYkLtA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libsignalfd.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "true",
+      "f.swtype": "N/A",
+      "size": "98600",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "WqX1+dDF8E7vXX5aUJoWCPT6dP6DkwxY2/WSn46LB0DX2qqAzLPBqVobwD/yVZD73YnW5nGKSQa/mEsfdHVGGA==",
+      "buildID": "00292f0af34b3c69f644e38ef1cd0666",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libsignalfd.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "27448",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "dRlcfelgVmHkJCq9Wyv+FjEoWSy2AiRvhbqFJi6qW/W3w4HDZe/OQnaSfULbmiGr4VNIRAiUBodADdRhWqVDOA==",
+      "buildID": "00292f0af34b3c69f644e38ef1cd0666",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtimerfd.a",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "136840",
+      "digestSHA512": "UrYlIZWu1No65FgePrEzlIHBV+Miup4L96dSAJ3y0DPKFNJoKL2BpVkWE9ebRQstgW66ZoRzssn0qYeqE4ph4A=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtimerfd.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "true",
+      "f.swtype": "N/A",
+      "size": "84312",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "mvXcr/Rv1Qjq4QNzMidrmYOXfGYzD/tHz0k1GeZ9deRKztBwDSWbkQOY6sBcK2rCtpZ2aOqNeXGUlQtPvq7Upw==",
+      "buildID": "cb3f2222514c086b838feb24bf7cbf8c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtimerfd.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "22784",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "C8N0AMsIQOHDvd9w9eAagmQFnUMVivv3vxRklwsWEQuhUcMQXcBCzr6+fIvWeN3B7/W5W/gngzgRKgdqbWJI2w==",
+      "buildID": "cb3f2222514c086b838feb24bf7cbf8c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.notify_fd/4.1.0.00333T202410041604L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "48",
+      "digestSHA512": "/LC4j1WIdjW5xFAq8OzPbzf4zKwtDIkywGr0i6MeiY+L8FxQ41P29YVaYH4XHnNic0Jjl/+nLWac31xcE9IpvA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libepoll.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "24160",
+      "linkto": "libepoll.so.1",
+      "digestSHA512": "m6L79Am5TuTPQNabWMmzvHDmLvYbgF7U4tJItYCj4/yF8iG0kx0Y/eMIbM3TZAwgUI99OqC+hYCCNpfO2x9/zQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libeventfd.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "28544",
+      "linkto": "libeventfd.so.1",
+      "digestSHA512": "OQSorWP7hai8rkWsTKVOM9PZ60Gljae2ZGEBZz35rVin1YqHsoAyuZOMCl89hPNHlVn4QXBQ4wkHs4fjK3ZB/g=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libsignalfd.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "28464",
+      "linkto": "libsignalfd.so.1",
+      "digestSHA512": "mqpD7xxED8dqlQDxpNyhsIEMZiYv3NRioslsqszJFCgL2eEuB9t2nO+6cZVLuUrHs1DY3lw5z+0EuKP9WWtgdw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtimerfd.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "23776",
+      "linkto": "libtimerfd.so.1",
+      "digestSHA512": "pyhRUEhPayfethGLvHdpl4RwmzRSdcD1Vr1oD1Fy0tGS2/ceHM5i/O8t6/uMwHMQBtrkAZ5juhds7By4nKt2RQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libepoll.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "23096",
+      "linkto": "libepoll.so.1",
+      "digestSHA512": "m6L79Am5TuTPQNabWMmzvHDmLvYbgF7U4tJItYCj4/yF8iG0kx0Y/eMIbM3TZAwgUI99OqC+hYCCNpfO2x9/zQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libeventfd.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "23384",
+      "linkto": "libeventfd.so.1",
+      "digestSHA512": "OQSorWP7hai8rkWsTKVOM9PZ60Gljae2ZGEBZz35rVin1YqHsoAyuZOMCl89hPNHlVn4QXBQ4wkHs4fjK3ZB/g=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libsignalfd.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "27376",
+      "linkto": "libsignalfd.so.1",
+      "digestSHA512": "mqpD7xxED8dqlQDxpNyhsIEMZiYv3NRioslsqszJFCgL2eEuB9t2nO+6cZVLuUrHs1DY3lw5z+0EuKP9WWtgdw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtimerfd.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "22712",
+      "linkto": "libtimerfd.so.1",
+      "digestSHA512": "pyhRUEhPayfethGLvHdpl4RwmzRSdcD1Vr1oD1Fy0tGS2/ceHM5i/O8t6/uMwHMQBtrkAZ5juhds7By4nKt2RQ=="
+    }
+  ]
+}

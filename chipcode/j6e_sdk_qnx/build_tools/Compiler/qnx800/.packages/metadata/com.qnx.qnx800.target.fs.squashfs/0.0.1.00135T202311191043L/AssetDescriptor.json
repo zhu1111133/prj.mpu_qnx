@@ -1,0 +1,68 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.fs.squashfs/0.0.1.00135T202311191043L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "ilJj3YvZxB/+h31FGexsck8sSaJRy3hQCtFPh7NtV4nJyawafnTBij694u84VEQftJe8GeXkkZbLzDdMZG3nhg==",
+      "size": "1179"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.fs.squashfs/0.0.1.00135T202311191043L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "SSfD7vyN3cIZKDbXsgywh4nQgcox1gTYx6W8UZPZHrtS1KspLcVeY/jaqw8Gl8E4h/XF/GbepOsxctES3sUjIg==",
+      "size": "210"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/fs-squash.so.sym",
+      "f.subsystem": "Compatibility Filesystems",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "224248",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Cq2WZLumEbSkH0cF/wdmBiZ96YtP7CT26zKHo0AXhziicE5k42rmLZJbK5+scuYzaCwlESESRrxRGgqDq2OIUg=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/fs-squash.so",
+      "f.subsystem": "Compatibility Filesystems",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "40944",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "L4vEL4fcU9nLPHFCeiKYIBeAApTsRuTICFBxD8MUa2YV0IZr+Tl6cWPVLAruMfE24iCFozGFl0rq49uKmY0U3A==",
+      "buildID": "0c0660c5975a46813f8c6b2a77076c6d",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/fs-squash.so.sym",
+      "f.subsystem": "Compatibility Filesystems",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "224536",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "YJGbb7zSP1RYLvGIszI5lOyK9kmsQspOlYGCQ8Nx9d0ZouighQddqyABtwtW/2aPJiH1I1An/ufXahdcAX7C6A=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/fs-squash.so",
+      "f.subsystem": "Compatibility Filesystems",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "41976",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "26SH2w/jwyus5N9xN825NuJjeI8c0aHgG3jhU76Y2KwPZhp7OJlI7aAGnpaNI9duAzbJr7O7KDYsXUl573Y9VQ==",
+      "buildID": "db183237d327f51edd22d9c2f3821527",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.fs.squashfs/0.0.1.00135T202311191043L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6444",
+      "digestSHA512": "scrK5lUQDnnlrJq4ZETmYctkp/d27ev6Hhf2AtcoSblz9uZDIVIEXF1+8+fBFXwW7wyefKhnxcem76gq300bVA=="
+    }
+  ]
+}

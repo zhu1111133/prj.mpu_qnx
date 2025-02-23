@@ -1,0 +1,1000 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.iosock/0.0.2.00417T202407041502L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "kAG36P9rGP2IIHYNC7yQi7qMQ1qbieDNx8W0xPr9iHDHSm0dOr4e/c6pGQ0hmTh52WiyjKlqPi3n6BghoUF6Rw==",
+      "size": "1513"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.iosock/0.0.2.00417T202407041502L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "dM9TtMf55l6QLZnoUuf+eCiHAohCnBMdkCcEdr9aPcYtqhdtt+cwQTDa4XLwWJ0YmOTkjHzmsdPlrkWWNciTiw==",
+      "size": "6004"
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/io-sock.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "26902768",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "/78haxvv8kMV6VJ7TTpGlqUV0xSVeBa2f61aJyhpKU3Ttusf+RyXGnjOPmjblAN3F50ithIUGLRAYkGQXRpuXw=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/io-sock",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "5494040",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "qlJbtZ10Q7NIQtlIWygfXXJpS0jjgGOgGm/zG+qLqqs0RekXnYWs5tgozFSrkSctLkEGfPuPkgmvg34xq0tv5A==",
+      "buildID": "9057002b3b0d9612f313ac69d92425a2",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/io-sock.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "27932544",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "BbXgmldARV2LcKKnU8Gj1/M0PGqSy2bfw8StXArE31zkZodQCrcKl+9ENrnlm2wAHaXXC9swIOsVbc24NA8Yug=="
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/io-sock",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "5532472",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "QJVYAIQTKeTwFHcNlXiWbNSXdbq3ggKHVWpDIEpuXW0jKUB6KXEgQJFmCs+qsm5iXFfRr54fYzbULgsA3z968w==",
+      "buildID": "46b95d0e1e7596473af85c7a8d7ab1d1",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/io-sock-diag.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "28303072",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "NgQlSaq1tByXa0zKvEk2Ofeh4HsIfHpqNFJ7EdB1q9mCjKKkp84+AGshLwHrwYKGDwbsAIEe32sS/pdRLK5VQw=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/io-sock-diag",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "6038768",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "FaavDfil4EwFSh7/EFDFD0hkCr3yyQEsbc7oq+s8t1ibiL2iIWjg7iCruyss4CCQNI7ULB0GPdAfzZBm9arTTA==",
+      "buildID": "5915914c737f23f9d34af09a19132c62",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/io-sock-diag.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "29354312",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "JR16T7U6PMCX16zVb0hM7stW9W0Y6YShOViRITRYAVonMG8R49ZxhVhPVCjRuO/e6fCtq6XRNjg3fysR3dWsmg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/io-sock-diag",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "6076000",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "iwwOB1P+/GLiId3SsIyOvsuH3WhUX3FrDdYgT6B10JQd2s49RtbWceRXr7UTRkD4PC1TG+sbi8DgPcMtwSB2dA==",
+      "buildID": "61a1c598c991f1c37d008529302bd511",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libsocket.so.4.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "1387736",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "E6Xxg102QkmQUNGkC327ArWKVuXFy58xd9zXPdbryQo5gAfIg6aX/c+ITcBpIutF7H4Y4ChfOa644pnUGgfT3Q=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libsocket.so.4",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "332664",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "4aL8p1pH8nRCygDx0CULCvafI4k7/gBJOXcf6z9GdBINuN8sYbX56ZLp8U2i7LsAl6BmEPETXcSuW2Zc7fGMPg==",
+      "buildID": "60f5f7454b19e8b6aa726c1e4413e95f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libsocket.so.4.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "1375160",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "/mwWXE8wNMw4+cQKK9qqv+6tvHHEM4i/b4CLeedeheuVezKd7ntVSMHINyKLMzXs/DKgl4gWLz2cjbgJyQmfcA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libsocket.so.4",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "329152",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "1HCtPqRcNeqmUDJbYiLv8uCASnI6BQWoVYYOf3HWoSSa734oWPsq/vxhTpmbyyXa9fgutvXk2ObArVJiY+z3VA==",
+      "buildID": "2300b14faa912ff43155a3973287f07c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libipsec.a",
+      "arch": "x86_64",
+      "size": "186670",
+      "digestSHA512": "asl4jQogd/A618I/ggtnwjf4mX88an7cHRwyVlqyC2e7djzsz4kV3WdhSATMX7x/C28AKVA762p8JnaRhFGZmw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libipsec.a",
+      "arch": "aarch64le",
+      "size": "179358",
+      "digestSHA512": "Nc+787Q+RPYXWp8OH5AelxSZZkHdiH9mNEVpVmdjybKE57Gmxe9u7bhD79/d4I3EeJNtNiEqALKYKVMOr21K5w==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/ifaddrs.h",
+      "size": "2520",
+      "digestSHA512": "1sFc+zw4j+89y1MN2Mwm7/NclFKYHSwMgUuedDcFwgvq44TWapgO7erKyG9IqX7S4f+5Gd4Lustxdme+0ZGPqw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/io-sock.h",
+      "size": "1301",
+      "digestSHA512": "0LeA+bhW3UpppYTUuTdPj14t4624YF8GihvzrxKFv0FlY/oGj21FfLhbuv/LkDAnn7r8Kh1gjr8DIsOiNQbQTQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/jail.h",
+      "size": "2705",
+      "digestSHA512": "N6O7zny2VSF9zd5vIrdCP1HLk2Hv+GlsSWXE75jlxaUb73GTUu4qI/AFJLfZ9fKwrZNKOS3Tf0f03O9V7zcwBA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/kvm.h",
+      "size": "4579",
+      "digestSHA512": "oexKcPS+fFmdMPGeNeHqUVSsnYG9Ec5qRAiJeS9SrYWEZaxKtLCWOGahfXJrw4Ot465wQ0QRRQTn1eQ4P/NDBQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netdb.h",
+      "size": "12222",
+      "digestSHA512": "/2tuOZmS2B3t3WT47cw9aAYNvYGKodawce6j3Ig+q8Tk6+LnTdw/ONkG3ZTahZnx1AmkbM3Ye/HpEoejt3yOiA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/nlist.h",
+      "size": "2564",
+      "digestSHA512": "n2HOwIomCZrIAuo+ObrCjx+LEmOiOpq2n1NW0UAD6Zq3otBa6CnnPPMgmLVB+R1vCe6rZY8UlznlgN5rSgP4Cg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/nsswitch.h",
+      "size": "7780",
+      "digestSHA512": "zsNDQa2qaxYvQus5AdvlBhvvZCtPGCyYPwqg74YJkYLJuuon5Y/KXipo5/SSgngrEuMHQKQmvU7LbqCyt3r6zg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/resolv.h",
+      "size": "19546",
+      "digestSHA512": "sSMZpGP4JVZ9Li+bJi/y873THo9hslEF5WeEntHtffUXlxAIvce2hj5ei4HDBBqhG1GhtVlsSoXvDzCp4Hn+/A==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/arpa/ftp.h",
+      "size": "3684",
+      "digestSHA512": "48M43X5XYp57uzGY7tGWiBXDxcoGnv/n+mKX+CK58ed1m3InHMdEn4/h3GujCricO10q/det2DDtC/uJxuyHaw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/arpa/inet.h",
+      "size": "6930",
+      "digestSHA512": "FgM4j4fISAOuTYR3Gv7zCOc/ApAs4JzFhsmyKD83jEjOAEP7ClVXiEmW4JAtIGnIsXW5ZawYQhT3GGqqYV/OHw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/arpa/nameser.h",
+      "size": "25748",
+      "digestSHA512": "F51aJlwU1ro58YBTJYRdsS/MXXxYe/mu567EUP5xmW1Q869M1PYQbXHCp3J7FnSej6wISmUaCH/jCBlldPdi5g==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/arpa/nameser_compat.h",
+      "size": "7777",
+      "digestSHA512": "686hWk91cVA8k3M9qJtzascrGp9Yp0iPCdXs11dCYPbbxI0NtiMOnZahK74ThQZLvsRxjGwKL3wf65uUF178TQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/arpa/telnet.h",
+      "size": "11366",
+      "digestSHA512": "FV9VFYv/qmCHNrFq4NrXKUNH63FAAxJNf3uxe4i1Cg3hCsojNrmIlBiGGelE6MjORwKfMJ7u4BAb4f2khu9P5g==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/arpa/tftp.h",
+      "size": "3167",
+      "digestSHA512": "tNhHwAVAJRWiNWJtqsctpSVINfaPCfWFTeWkjLi06qVNNL/WWf8Q9XhRiTiCsx7rbCV3pzADHH5+P9MC3D/Pvw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/io-sock/ptp.h",
+      "size": "3355",
+      "digestSHA512": "LFsDLyYWg+Nhb5Gkyl75iTa10hLgRn8nco+744mMYR2RJ50cTrxVo8TJ/bi/WW1sJEz4Fg97jaGADPYybfTxRA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/io-sock/types_fbsd.h",
+      "size": "3539",
+      "digestSHA512": "g6MQWZY/jNnUgTOgL7XmVAbRSsFzrzyIyODSzYkNyGsQsrbwvT49dyQ/o0gX/MyXsOOJRfkYVENMMOazDft1vQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net80211/ieee80211_crypto.h",
+      "size": "10798",
+      "digestSHA512": "9WmN4xJmZTwceQd8HTw8SCebDdr2rembqfnyWMECnkyBYhA+hc2r4n38cVEHPw34Til4A8WccqgdX4TKVC8ASw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net80211/ieee80211_freebsd.h",
+      "size": "24924",
+      "digestSHA512": "AAcoG0bWA3KKAdT9uugXJVqXj5hU38T4Do/jbasKmSCcqhpJGoa3cwLkY+6AjawP8enE/k9gOqSCNEZBt8HdDQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net80211/_ieee80211.h",
+      "size": "26352",
+      "digestSHA512": "ifj9yYD4KNwxvov+1avCqtS+WvucCfgAInRCo7BiYX8RnY9kxVhyHSwezYtNdjiCHSv1nNE5JhCVIWKPx0oo5g==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net80211/ieee80211.h",
+      "size": "56124",
+      "digestSHA512": "hvLqF9ZmgYaEutHvpjYzhdjAcf3o6qTDHm5N6618UwLpBZk8VP1vr/lcvC6rcns6Et275GKl1SuAtWaLUvastQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net80211/ieee80211_ioctl.h",
+      "size": "38358",
+      "digestSHA512": "J6z0yN/U++onYzfOVMl2FV4OQFK1+7EFUP9FT8DamxrA0GpvxZfSJDYuyV7FdFwUrmJH3DycQ3N6M4/+KLL6zg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net80211/ieee80211_mesh.h",
+      "size": "20266",
+      "digestSHA512": "0Q3cOw5m3LDRVQoENXd7x283o3HkK4KrK7vKraOkqmdgLD1ABlcMOb6Lc6g4ADqETHSGa9MMiN5S2YbM3Ol05w==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net80211/ieee80211_superg.h",
+      "size": "5746",
+      "digestSHA512": "HO3GIeSBjFj3WvBXkyxjii0nkpWdC2uu5eTLfQfW2ysh7So3tQJWLEv0B6hD/rLVbEJDCbaquCdirab3jkT0aA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net80211/ieee80211_tdma.h",
+      "size": "4339",
+      "digestSHA512": "8SQjjD7hJcP8JuFljUPXh1xMfS901i1Ff8uOaNuIKte6eYHE0XhjbfOYCUqWTKYesxMciu0WPV7rRdMi43F/NA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/bpfdesc.h",
+      "size": "6972",
+      "digestSHA512": "nJ4k9r2KIMMJesI7rkGbtry1sdA4L/yD6FPiIU5Ym4ReinunlmxahK+ES31oMUY8BVmPI4y7McyUYEexmuDv9w==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/bpf.h",
+      "size": "16963",
+      "digestSHA512": "eAKvVMEOUgwEYf3lhA7liiRZohDFup+6uHVMXRA5LJcA8I1HSb7Mtmtv2/lXLGY1LEBdK613bxfJJ5CJvjeWHQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/dlt.h",
+      "size": "45582",
+      "digestSHA512": "LFBBUfUNhpRNtUdtrh4HB5kpLEFbrP2UNtZjONtg2apvmDVLnJQmBNWLmKYUzlqKSmIjU9IqFsKorxFpvrKQtQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/ethernet.h",
+      "size": "23403",
+      "digestSHA512": "Dz56jK2i1mtSjHEHHBF1XGHjOwgkwq4puit4K99BbnXPqTLBrnH+IDbW4SCIUz1hzCCN0tZSTQAi0o5IEPL2Rg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/firewire.h",
+      "size": "4226",
+      "digestSHA512": "tfTqUZXR7gUlG13cR9TYTU8CebLMl+uCNrdgkhz4ApcQpsigYjGgsrFE7HPgE2XoFeP5V67afeq0IJgytTUEQw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/ieee8023ad_lacp.h",
+      "size": "9640",
+      "digestSHA512": "sj6Nj4PERC48RKfoES9nZpbwhuDq+Znx42kP6BwwArKCjOlRuNKCpkHPbivtNhCi42S5GsO8QcgF1o0Ardt6fw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/if_arp.h",
+      "size": "5736",
+      "digestSHA512": "t6q+LADXUvgRy90O7N2yQjN93k4MayQwHrFTvp0jOGBKXgPqecwawkEMOCHYffcErJ5QUbQZhF31PqMtT5QlEw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/if_bridgevar.h",
+      "size": "12562",
+      "digestSHA512": "D+MUsDRlpcA5BrcQY4cJ4ikgvj2uN692VWXyBmxk5YDd1qO8BTjxhl4BTAhLLiupSfLLw4S5+OBtRL8h8NyDVw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/if_dl.h",
+      "size": "3940",
+      "digestSHA512": "t4Ehjrb/edy35H1XR6D3QrPTLm8ELdXAb7tExC8upgY6WMpcX6AYsgT3To64q63nO3+Kf0kKAgzviqZpdYZ2Pw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/if_gif.h",
+      "size": "4360",
+      "digestSHA512": "6nZnUMU981THbiRF70RbY/6QtIxExBgolvEk5rXfNrRwocTsqvRIaVZqQo+RrQjrOvEh1i7diIE6BoVs/sTUGg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/if_gre.h",
+      "size": "6320",
+      "digestSHA512": "gF04mVqsRZ0UJGbGbKmo+prD8m9g+gcsTGwATNJ2b+5PFZ/t8UTzKkjJ4ayzePsjdQa1C3+9J7xxCUy9EDCXgg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/if.h",
+      "size": "23315",
+      "digestSHA512": "24U9lpua3++B8foTVG0eNPlN8rmCqWGX5KqzXuVi4zWBn5P8ZIJPrgKamOcrAj+5tLB8lj/GBm5bk9n3ZynLIQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/if_ipsec.h",
+      "size": "1848",
+      "digestSHA512": "wnzywiM1q+a2aNW4+9uVin1fvPwx7LKU6v0d/7+KpkM8moW1j6mIN8rs2IGPyZf7anS3XIYXrsWdUUeRJ/Oi2A==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/if_lagg.h",
+      "size": "9337",
+      "digestSHA512": "cLLdwb3VU2doZ/MSSORKjT8acymFkLswN3fB71QUuKfRZu3BsJMrXIKM+eUIAjnkuTp4Iul5c5dCDwzmZxZrug==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/if_llc.h",
+      "size": "4832",
+      "digestSHA512": "ZvFsbKdajczE9p5ssUZnMwHxwL6Ah2arHv8J/YmAwWd13U26obCioT2uE9/uIGrCKRAiXv7T5jEifGq2c6BM4Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/if_media.h",
+      "size": "38053",
+      "digestSHA512": "wIsZHSKO0iUI1EaiKiJBDacjrNL9DQl1TO2o7H/eO9w9PjlOVgLIuyEhHjEz2T4ldyatbThmE1nhJeIL3pwwkw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/if_pflog.h",
+      "size": "2785",
+      "digestSHA512": "O/2xp6JOZIsEpR1MAFmogWzbC/bZof7VnriQHQvExlMssLoyyeoK9zjjFVWe40a+L9lZuUoHkDt3CHWOgkAXVg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/if_pfsync.h",
+      "size": "7264",
+      "digestSHA512": "WWUWDkaTVeX2p6l0+wq92aQD+EWm3BISZTF7JyYsnPoFlgxagSSJ4JEiin61NgzNtRMLWxQy5ZP9+wAAJJhyYw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/if_tap.h",
+      "size": "2792",
+      "digestSHA512": "McvGVGrsfX4w6j9Qo006Y0URoRiDkxF/cSD0y/+ZsmBxLAKV5jCPDjoI7xDcGOP+7YJ11SmVNrVbf8Ss32tI7w==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/if_tun.h",
+      "size": "1653",
+      "digestSHA512": "7jmOvEs3RxvREqxEsHSOizeCfB8QQ4ZbqTN+MkR9kHaiUCXJbuHXRKnLrN3nhULxXS/NBhFI8tBr+l8dZ0XWcg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/if_types.h",
+      "size": "12738",
+      "digestSHA512": "crMri1bm54lwYWkkByuUwiSidMFUz8Zy3rXPcC3DIkk2ldog4Ub9suhE3FLj1p0kTK0cXeTMTYGkm55FrR8mfA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/if_vlan_var.h",
+      "size": "7148",
+      "digestSHA512": "acmt7s59xAsXCOZRHUci8aEFufusXeDyrhz+JfvSQXCsgzcXQWxoP6J6ly3CBFEPkDQjcHq+LWAyF2fzEY2T2A==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/if_vxlan.h",
+      "size": "5021",
+      "digestSHA512": "ex229xu+Il8M9m3XryC9oN5aong5SdU1p2PE+xKej9ZTKDTXsC6IZ36uLC//M/onbK4gN3UzunWEdQzys2wWHQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet6/in6.h",
+      "size": "27657",
+      "digestSHA512": "OkO2fv+DGLMj1ZV8g/N8RY+34FL+JCzxbSKb4QTABwMXzLKHQ5jjO6u+wWmqdwPgtnlZGuTNX7Qp0xieuIoLIQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet6/in6_ifattach.h",
+      "size": "2527",
+      "digestSHA512": "JUwKV9WFmLBPQ2cBzGNc++byl3LOlChJ13j/fU5UAfsCkCJnnhNx7SUpLJdpokQR6f53uDJoZ8487pvVqb5EFg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet6/in6_pcb.h",
+      "size": "5992",
+      "digestSHA512": "vHizu5OLx+/jxDZxsd5zO45WmptENLjnNB7KzGZneFhZtHBZUpGbFQk71pHJBnuzAH+CK+zlOuIR/V0zgUiJBA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet6/in6_var.h",
+      "size": "32769",
+      "digestSHA512": "mVabw7CHxLl01PkHvpj3VymUNqQoYGAVNFO5SidD6cITjl0f9x+kmCok4l0H2cfqnf3aIawZ7hBYoYZhoik6bA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet6/ip6_ecn.h",
+      "size": "2152",
+      "digestSHA512": "qj3LC2b/s0PmHCK1O/+qK9vvvdsi6hrddtg/T0MKEnpxgK4AHb/5WTQ8l/eepzWD9CcaMbmZ4cIpy9DbR5KfSg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet6/ip6_mroute.h",
+      "size": "10213",
+      "digestSHA512": "xxTMbj6EebsET57ntGxkwr06uOWsbYXT0ohFQgmqiimZOM35Go53VU219B+i36uc+01JBJ8ItYVpojIeqesemg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet6/ip6protosw.h",
+      "size": "5194",
+      "digestSHA512": "/107JXp959jlB0YW2T6IEGOLe6yPV/0srkGbLD7Zn8W/Ub4XCVtP/Sa7EtwGEkljE/g9EUtjps3NpKhAvzk5DQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet6/ip6_var.h",
+      "size": "17080",
+      "digestSHA512": "j7pIFxM1JYxnu7Za5L5SIPWGGN4cvo6UXzUQNKqF/r8gMRATeUcTOH8HJbcYkM1JGPNa+rFa79YYViOjZqtGYw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet6/mld6_var.h",
+      "size": "6842",
+      "digestSHA512": "yMsySAJWtoTxFYcfbudhyRuUb+3ros/TNwQGinLxmd3bPiyCBQulV5munhCddxVCVQWUz7lHG6wh/SODxJl8qg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet6/nd6.h",
+      "size": "15846",
+      "digestSHA512": "TRueyAClYBlb5Vz3kiatFZDY9nPnfngnEVK1mCtwfMMtZY5dvSxU6QR5D0BeATPMSxpZHd2OA+R1jsY9VWI+1Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet6/pim6.h",
+      "size": "2851",
+      "digestSHA512": "DNoJgI6cdtSUcFaP1uxkfFfW1ikUhUS1m2Bf1dXYU4YMtqbS1K3KvqU4ec8Vz3hQHcimGWYj0lKysQ0g+8eAgw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet6/pim6_var.h",
+      "size": "2730",
+      "digestSHA512": "lkgD57h7hWYQWVHgg4VMQHLiWGHamZVUczVKhqW1MSyVkizQGM5bQHW2e02lRivSToIT3D3kBd0N3Tyw646Bfg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet6/raw_ip6.h",
+      "size": "2686",
+      "digestSHA512": "5NqLOuzDzP3n0nDv4FryA4kQUaPZJA06W8mAnWDcNrznpWGaAckjjEh0AmTMJiSt90O0x7MqrSpjnVWJ4D6NkQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet6/scope6_var.h",
+      "size": "3254",
+      "digestSHA512": "/agnv3qKWpginb+Wfvqr7UebXqtJ1fi2LaGoArki4rL6eJQK+KTIBnLEqKcy0OFXLf8yzHM7lCKIAqI5qXZTNQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet6/tcp6_var.h",
+      "size": "4077",
+      "digestSHA512": "LmDFJjDcguXKh11N8lXc0rJtPNqWHrPb2nVdvmBGpLzsxwEfrKBQSnvh4oQxk54f9p/Bqj7ZYHtAqbfioQ1B3A==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet6/udp6_var.h",
+      "size": "3828",
+      "digestSHA512": "8Np83J4+MpmZjjCQ04pejVMF8JwJZSzu3q4FWvHxbcQ5Apbaavvb7H6n/WfiJ9VpBIejA21Ie0OpIUXwyJDtXA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/icmp6.h",
+      "size": "27885",
+      "digestSHA512": "cp9fI9lTvPxR5gMVuVscF/rx5pv08VUUW0u62iLNhT8KauRRnszXv2Vu0GFPG/Sd1/3pAHRBL3yf9LH0Pug6UA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/icmp_var.h",
+      "size": "4066",
+      "digestSHA512": "CcM204iv21wbAbaEr3QBOjPq1cMgfAt1L9yAhUdkzdFnQfq84Bzjec7MP+pd52rLY7bhk1xcIQxrXLksJFoqKw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/if_ether.h",
+      "size": "4931",
+      "digestSHA512": "wSjn24/rRdfBRi2rOJu9jBt1yOZcTvPp5RIK528woHIALLI4MJ4xF32rUW5wrU1kkbKZslCsszKVYHSf2Go99Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/igmp.h",
+      "size": "5680",
+      "digestSHA512": "8vhIJ0rYOSP1Kn2PqyOjcV/pNjRzTdlXkrzZ6E45AKy/Da7hSForjFVOylTjwGF9MswzlEV/tHaV6t5LLWZmbg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/igmp_var.h",
+      "size": "9098",
+      "digestSHA512": "PxfnS3jACB0t2keQUx03+0oDw+akKokQI3LK1XFd6PkvWsLx5b5lzkOYvBc25fOKYlOPoEVjoRnL006EuoNISw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/in.h",
+      "size": "28132",
+      "digestSHA512": "qREUVPXau9sbk88NoVjcsgbl0khc1xKQmFSXl3pVw93NLslO4pzBhszheDFEhTmx/UnFSPtk8BKkQuLypVKY5w==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/in_systm.h",
+      "size": "2966",
+      "digestSHA512": "TwVpIIZYkV80foSTalzZ4qFS0Ssvsa+ru09i/fwWERXwjVKDh9NChNMEoSYcg1reZekHE8YZGTajBiJdlnk5DQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/in_var.h",
+      "size": "16395",
+      "digestSHA512": "OipSDNek6IhLKDwo/lQ5ZJmjkvFiHrwSIyhU7Ze4i+qKLQeYMaCASdl+Z7w9GLpR+LZ6KXrlTcH3tpy8kc29Vg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/ip6.h",
+      "size": "9662",
+      "digestSHA512": "ThGDCQ/T7JvdldE250tItHadJDvAngMj4AP+zq4rVuU2Y5o6fvpI0Ct76cVmW+WOgfqmJWERhCBjMRTTgnrcBA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/ip_carp.h",
+      "size": "7145",
+      "digestSHA512": "5ZHyaS4oqEGqDf4XvZtXxYasENk4nfuTP1WCJGES/+IomH/IS7HnV7YtCgqXZDK3anrBNB2fUb1XhTHbBAT0hg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/ip_ecn.h",
+      "size": "2343",
+      "digestSHA512": "Y7fO0f4Dz8aJbP0ifroic6CyjMwNqeHUQiislfgewin0cr90H+Bu66iPiZgDwjODreEwe5GgSYNMuyKuOmFDbA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/ip_encap.h",
+      "size": "3400",
+      "digestSHA512": "3ZQvfAtGhOe5mwBWWuPvPl3ECpcttYGeaKUflnn3e+nG99svmc0jdPTcW66pvjPAvpAoW33lqYeG37aADhZ1hw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/ip_fw.h",
+      "size": "35964",
+      "digestSHA512": "oL7hLG/xyfhc9Yp0AJM1YGFljBFXPo4ngeiYNF05504eZVUQFf9NOhCVQiN4QRVJXydEvLUxNTkWvitEniUjlQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/ip.h",
+      "size": "7980",
+      "digestSHA512": "ekf/AWa4AvOtGUZ+xn0oFyb0zTkJ7FRrS5ovQjus7m6QUn9p79gwr6sCV6R9scWukpvSG7TK0sy/D1srFyCpLg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/ip_icmp.h",
+      "size": "8928",
+      "digestSHA512": "I5tq+RkkNpKFB7rW3PnmqlSOtJQFz0gOnQEPcWf7Lyynd75mCBaIiiFIONYmRhDhceoY16hMGPTvpGzDEW4/lw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/ip_mroute.h",
+      "size": "14191",
+      "digestSHA512": "WThpp6Paihma+yj2REfnKuLxZ6Sp1iE6KGtAmoeRtYub8a9LEgNnTVErwFkr4Jm1S1FIwKGl3c/qViiJmWvD+Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/ip_var.h",
+      "size": "12313",
+      "digestSHA512": "4H1QLpVBw+aI9j+eiWAiIn2cOzN/QMLbz0k0iwVO1Ea3rY+iMsp+YF/glT9VkavpLbM3ZTSzT1Z4M2XOzuZBXg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/pim.h",
+      "size": "4697",
+      "digestSHA512": "9HbzAq6bU+Do22aPz18BC4Gd/lmBNMfMsSu03dz3uF6RF+H+udbZbpzpQ0GEtgh7uSdwd0FG5+EtYMXHuroO2w==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/pim_var.h",
+      "size": "3413",
+      "digestSHA512": "FGXgyurCAoC4pSUG4TZKOoDKvL/HGK7Mu2iqTDGXKZQ+hI6K6oM02ugeL/30X4zVLD/zND56En5HohAihsG5Kw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/sctp_constants.h",
+      "size": "35300",
+      "digestSHA512": "/TvrhUnMlJM6wcI7aqglmG5AoXAjkqpzG5wPulmQmaSP0EGMQ5wRg5GwVa1wAsGIIdSbiILFY0SEZHa7MLtXxg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/sctp.h",
+      "size": "24204",
+      "digestSHA512": "KTnV3WUH4du035aCE5uLh2z6ba7ODYVakwMiCboTrMptrrpaF/HsNME6uH9RJCdE8CwFkwLEC5fTYX71+r+ubw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/sctp_uio.h",
+      "size": "39194",
+      "digestSHA512": "vSnvAV0ZYsNtvwInZdfDLRQsRDN8JrNjszjjB/YMsbFi+r7zeHn9xMLbCr5QewEkFQCrgsH8KIh5aRe0bIlDog==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/tcp_fsm.h",
+      "size": "4556",
+      "digestSHA512": "3CVwMhu6fKblyl0GIAwLhIEta1yAgkSz6qDijvE7C2tC9jNyzYKMDp9aFHdZy/5/Ojx6i6dSBeGL/RQ3D0xsAg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/tcp.h",
+      "size": "21951",
+      "digestSHA512": "/l3FfSNIyr7Ud2BFxu7anLOOvbfAzc//pbHVG83SlsydWOa3M2olfz36VJWjKJxZRal4MwdThgAfEwVI1yxHLw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/tcp_seq.h",
+      "size": "3892",
+      "digestSHA512": "wXJavhhOWHkyRoXXPWNqmeT4Fri0JBg3U+G/iqPvyDbvO06hBWsISfdDrXRQ3Z8hxoj8+SD9RqyNW0boXiYEPg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/tcp_syncache.h",
+      "size": "5597",
+      "digestSHA512": "q9KkH//xd/kHQZdavjRSgfd+d/JddG6QS9QUC9j8h/3g1yA2GDyBSo7h6UwyHvAGy8c36CQxPf6I699LINoAiA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/tcp_timer.h",
+      "size": "9919",
+      "digestSHA512": "sFOXvBw+bbt4xZwolQtdaqgVTDLmh8/Ah5OZFn4EXZJly6SZ9oUilP8sR/QdjsdLhl7tJmDjhxA4lHK5WMPIQg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/tcp_var.h",
+      "size": "47571",
+      "digestSHA512": "Q/ZVifhn/LqGmZwjykKQ95sRQ9BYnrfMPb82HcEPhtDfKTDOY3H5JHdSafp5DVPdF9xSmenunRoLszkufnvktw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/udp.h",
+      "size": "2748",
+      "digestSHA512": "gJilV7d4zT6uzNYNE8+iipiz1/iJlMxFHWaUtYCCMrc8FfrZO16U8R+o6limgg8DuqhD1CJA+ydJ6YriZxoCfw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netinet/udp_var.h",
+      "size": "7053",
+      "digestSHA512": "1TIhiJ2/HPJu2Np8sdXcCXOxrWOR69p3SHhmcbIRDJERscfmedmn3emzeSAl9PGlCVM3xAcU/vVNIbSBxwLHfw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netipsec/ah_var.h",
+      "size": "3372",
+      "digestSHA512": "F2ZyrxExxGMHArBQDPlTJHaMokXQizabutOpUoO4KicEatHDfPN2eSaTJItqTSg6ZKnwPHWGm9UmEJ0H3L9nUw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netipsec/esp_var.h",
+      "size": "3529",
+      "digestSHA512": "2X0uw/dh2I2GuasnXXoXuRr2ajtI2tGQznyRFr5UqpuvFApV9q3kRccO5fIe/OK/zd7Q7qTTHEsRTUZrmDWuNQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netipsec/ipcomp_var.h",
+      "size": "3556",
+      "digestSHA512": "5xVkE4ch+hjvrId5CuDKK1RKx/l//R60pXdtl2OeXeSaWuPPpEgq3BV9T3SYvq/50y+7UekfimN0LXwkW0GW5A==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netipsec/ipsec6.h",
+      "size": "3476",
+      "digestSHA512": "4DREfpL51BgrCxG/tGNLb3EuQU6+An11bI8fVcQCeU10Zskgx3x+TOTxtTF1P1ekpL2eZZ/znlElPUeWcE1+4A==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netipsec/ipsec.h",
+      "size": "12755",
+      "digestSHA512": "bCInTu19FSp5T9I8rzrvWnbXwtvc5uajaJHZjY+WnF+BaNW33Yxw2WHt7j4JPCEQOz0dKLJwP6vu3kNcwtaMgg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netipsec/ipsec_support.h",
+      "size": "7578",
+      "digestSHA512": "j084lhQZZ1H5h5fZGKPgjTdTKUtzIQpLNSX3N8GMl0O0O/RdZgQIq4bLSTc3ttkyj5BRXeU62Oq6V06MH7nJEA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netipsec/keydb.h",
+      "size": "8702",
+      "digestSHA512": "Oz117xkReZc9LEe0YRkQiDmpOragyLfQrY01ECSXXPqbN3+wx7IrIDSmIHXeValHTgbNQNBfZeD/cKUY/IZwcw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netipsec/key_debug.h",
+      "size": "4385",
+      "digestSHA512": "209YjLeWyIFCOmyZ2nKf/HtsAXYhHjctkQQw8/KoKXLtTxPgEwGvdUHz0CM+tzmVrajd0bGOX0WVZrbfN/c+lw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netipsec/key.h",
+      "size": "3996",
+      "digestSHA512": "VanZnaJZjjB/dNwr+HDXUJVrBdeXRbmms6vULJ5ORrNbePG1xhJyY6LfRIGNpxOiNHtkWBiEXRD+KdAYe+MGfQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netipsec/keysock.h",
+      "size": "3631",
+      "digestSHA512": "h3uJ3wfO7T3OD6pWWXnGjWLPrufL0snAfJQ94/587N8dIRfd4oLTAUf3MULuJ/A7IUCgYnVGqZtCt0/HHqJn/w==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netipsec/key_var.h",
+      "size": "2628",
+      "digestSHA512": "g1Vo+cqs7wM/EmUNP7w9lr3FkDUoCwMV89gkCeq9WOKZtExHVPor/2ZpDdJjFQXhZLVqR3JXVO8kinNNRBzvYA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/netbyte.h",
+      "size": "4888",
+      "digestSHA512": "ZOtzoUmw+n4xjR4uYRaC+Pv1+5f1wtY7SgwR5ZRIC5x//loLdP7i+2WtmCdniRjgI7+CcnqtavPmCtX5QfIdNw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/netisr.h",
+      "size": "9670",
+      "digestSHA512": "3hmQi9WM8rF+fC24IOovxdWMO/KS5MmqsA7hUqXXf4u2nP18N7MllI6KdMKgi0F7hk4SW44AbOc9BtxLd2gSAw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netpfil/pf/pf_altq.h",
+      "size": "7596",
+      "digestSHA512": "0qdeSVEUfiqYMGc8E1pZg/8HM1lEk2KXNv25At8HzuPxbieS4HvCZIdbBWsSFXPYmkkqORm3JxtANpfhkXn4Yw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netpfil/pf/pf.h",
+      "size": "20312",
+      "digestSHA512": "4qUUM5UAOQOyQI/5RfeHFwBvt4t2z+k8WDNFp0g7YD3jvoSK+c+G9ueGidzM9iFoSQN+Bs686tYxAIsn/llGnw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/netpfil/pf/pf_mtag.h",
+      "size": "2491",
+      "digestSHA512": "OO71IOYN5/UIwKdKzyIq5bIbYtI89rr1gUg5VADiXhSH1H5lJcFUCbJjhBYQ41wv8bbMbeHWGglyrbuj3XYOAw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/pfkeyv2.h",
+      "size": "15510",
+      "digestSHA512": "YsYaiCwgElARecUPBS4XhuE0rQg1zOXwFFx0eG/39NBY5E04p4k8MGvEY/a3SBobflYnB0ZmrchoOMVq+4dmow==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/pfvar.h",
+      "size": "64711",
+      "digestSHA512": "PP/IPJW1Pego7Qlnlqp8uuM+xaNovoZGrN6IHv7f54uGntm6emyhAdA8f5JFaJfEQOYlff7tMviHfIYdihZyrw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/route.h",
+      "size": "17397",
+      "digestSHA512": "RKFJbBIFd5w589dpL0sQHdlY+Eb4+nQvg/8SkKpALaWSEKP7ZQOtKJruxSMpkncqz041+XjZr/OX3RQRasvAnQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/sff8436.h",
+      "size": "8696",
+      "digestSHA512": "NPOr+N1kxHrcSzQQ5zfuiyGVgaIo+bvvATgU0hLufgMmqp7M6c6FwySsbmEQRJjUiXEVPOkZ4QnMCmQsOA4vMA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/sff8472.h",
+      "size": "19590",
+      "digestSHA512": "2wUbfC6esVESFuV+DUYzO7jk0HkmNz4zrfU91cLUFWJprzROPFRcC3yFCHvaIv0DBdyuJbEApQct9SQPADQXtg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/net/vnet.h",
+      "size": "15561",
+      "digestSHA512": "M7mgyNmyRvO5XD2yCr56sR86D3ccFCSoZxWdHYhTtEHtRNM3MC/CJcAoS/GHlGVZizypi4VIPJMpgdjRZbTwaA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/nfs/rpcv2.h",
+      "size": "6698",
+      "digestSHA512": "TMr/363Pq9Efty/tzvF8SFB7T/Kk9gE0TTLZYU7LPFCrGQ+hI1q5ysf6QYMNOjPAqmJawRPo5lY0sJ078f4lng==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/_bitset.h",
+      "size": "2778",
+      "digestSHA512": "btr8efQGJb4eVoisLwYQGx/4i6ziF1nnvsVV+JTx4cU8dxsB77FK/rXuffMg3W6hWN0EKI7CTvb0z3fcAauJ9w==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/ck.h",
+      "size": "574",
+      "digestSHA512": "/eCTcqFFo390bnwqANftyqZQsKdbk46h1yICt1gRLw2lkmf5fJ4tvxMAP/bFlTCEJ4i/PLzuk417ABsw3NYDtQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/counter.h",
+      "size": "3274",
+      "digestSHA512": "A2opZua783ucMWIrpPBkxtpWKm1BVx6f3Agrnyy6jIvYzCPYtraCspp0Tto5jXxmTOvWwoVJ88kuEMd8ryZJxg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/dcmd_ip.h",
+      "size": "2826",
+      "digestSHA512": "dJF10e954GTeVBV8M+Yvd3sFeCOdL7ZTmG6d9tDo0XvqCT0lEqqSDGCFIsDlFZQVd1irRZRpt7P7n8mLMyxcDA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/_eventhandler.h",
+      "size": "3061",
+      "digestSHA512": "FDB847H3Tl66YVkrMtTEJoe3/az5qnVN0GZUVVMZnp6v0lIS9nEXcexjTaONa+lxsVxmpazya5ZFcWZodPqF5Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/ioccom.h",
+      "size": "4456",
+      "digestSHA512": "0mDmW/dRhHdhN4t8SSoJRPTl8uZQX1LNL2ADJxCWKIP7TWj9n0yH3iFHxAyPH4NJ8I3+AAowLZe9+z1Rth9seA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/jail.h",
+      "size": "17240",
+      "digestSHA512": "zU/D+NtNcOa7zINXe7IJ8e+ss2pEGNXbZzwXFHUe55ZhcogqcMkw3RTHke2cOV/tRav4KqFllnnOGoiJdCqi8A==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/nlist_aout.h",
+      "size": "4909",
+      "digestSHA512": "rg0tDjI56ecfjHvQ3/hqpzysWDx5X8SZPSY34aOQzepGm7bFUxeXOeX/jbbXxsi8DFXnbGVD9IECSd4w3vySQA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/_sockaddr_storage.h",
+      "size": "2865",
+      "digestSHA512": "hBW0L/H8n0m3rsWmxNO62WrovhV/qw8w3mHSAoZmGtmodEXr0sJYNhLwCxAAC3FA+PlvutA0VI2hksmv47zZEg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/socket.h",
+      "size": "26832",
+      "digestSHA512": "BLeOeQNwsTQjzT9rypE4Rg4+Psn68iSKFWJuiyi28C7wBEcjrLIgWEmVqI5aHASmHZsI9vbQRRG6/GUyTx0iGA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/socket_chk.h",
+      "size": "12559",
+      "digestSHA512": "0s9BnzSRwf6as89thmnK6IELID/vNj+wMrHoFXXE9iH6S92+foKsIM8nXiHePRVMOt1DkJ0XAWOGOeQaHkQLtg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/socketvar.h",
+      "size": "20540",
+      "digestSHA512": "mW/T6r855eD8i5hjK3Sb/SIEBoKVikzfKZFlNGXLEjdQSxaYsPCM44MAO/PeOtMFRB7gpdhKk635/uqeyF7qbg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/sockio.h",
+      "size": "8651",
+      "digestSHA512": "2RxtSq9V7xCaj2B1O0u/SHe+WZK31XEIf3Jy6L3CBv+DbJWMrDjdHvDts8vqdjXmwEig64IdeUx4f67Ie2HzQw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/sysctl.h",
+      "size": "50250",
+      "digestSHA512": "m1at0AstXmze/ZfYvYVzoaA91BN9Hsf9+avFoEoCfZK9g4U76EAj07Cneyu6YxdqgMi6JRgsDgPBmBZk8W6/9w==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/tree.h",
+      "size": "38394",
+      "digestSHA512": "bp/t+2cXy6w0fNAattSO3/P7WSjDh7DI3xFUhtk4LMe5fO1aGu6ZReMtNwN//qpthbaqSzTF0CgByPznG8YoYA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/ucred.h",
+      "size": "6206",
+      "digestSHA512": "7NBiiOMdn0aOmizIMwojWZfqMHInWQ1ASsPhAMTIq2jJ2sGpdNHH5xsfzFPV8I2k9aEshJm7QMonXMRfP5RGDw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/un.h",
+      "size": "3417",
+      "digestSHA512": "y5NdhmSigS4uL8sxgkdPBX1l4sGCmUpZLDGnXJVJhMJDbex0gdzMMbCIXm2pj0khNoOc6WS/Z/rWiJ07wyuvig==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/etc/hosts",
+      "size": "1019",
+      "digestSHA512": "NkCe+2DKMv1JmSuakCC1WqlclTDFSPXfAmIgEV6k05b6YxiAimZBpA88iyo8/FoOcZzDs3jmkSjhQLpemE0vdw==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/etc/networks",
+      "size": "298",
+      "digestSHA512": "Y3qK1Bz5Ea1qApwi/K5uYn7aBWSobxGgX4/nNey74I8u0qg61vER2nbsVC6mwffeHzv5+zIpU1ELpNORHndobw==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/etc/nsswitch.conf",
+      "size": "260",
+      "digestSHA512": "SJD2LwBD/EdTFjyTf6VXsLHfcbp0CTDc8V9Sq7fuaGCVjoNDdDAGnLlBh53rBC6syMJXhpZRBiBWRphPctelGA==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/etc/protocols",
+      "size": "6382",
+      "digestSHA512": "Ice5Ck4UgffTg4BfE6KvpxzF8olzbQ7KfWZxGvLpYpPYOft02dcGDszbBBYrqVB8e2LjEyxynHyzHod5k5eOpA==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/etc/services",
+      "size": "72588",
+      "digestSHA512": "dDayEwDjZvel/c7OPYPtoq+4130wYnSfTTSWJKxVH35tWIBvabc0OmT4Z/+yIdEUGjiZw2W3IItpik6P2kgFhA==",
+      "runtime": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.iosock/0.0.2.00417T202407041502L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6560",
+      "digestSHA512": "NAIlwyDKKOeD1wZr+sjwVsU0a+wUjFrsgvzRzWmMjpufrIGkxAp9s9FvJhx7QHm1tooDYcq4kSqRmrj2o+HtzQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libsocket.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "14",
+      "linkto": "libsocket.so.4",
+      "digestSHA512": "4j41UXEboKciW6fW8VwIhS5ZeQabXWUJcnuvG4V/gTNkyutsmRR2/x+ZYbXqRTPPiwoBiHmMalTECJkZo2Kbcg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libsocket.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "14",
+      "linkto": "libsocket.so.4",
+      "digestSHA512": "4j41UXEboKciW6fW8VwIhS5ZeQabXWUJcnuvG4V/gTNkyutsmRR2/x+ZYbXqRTPPiwoBiHmMalTECJkZo2Kbcg=="
+    }
+  ]
+}

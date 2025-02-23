@@ -1,0 +1,70 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.libbacktrace/0.0.1.00019T202311181555L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "9Rrsw5O6ZC46XyNc4fOcZ7fX/4C/4CnUpvw7A0smZ62yw3YEv4Vl2mrzas1eGkCFnNIUF9aKR1SZnwG7L4pjpA==",
+      "size": "1483"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.libbacktrace/0.0.1.00019T202311181555L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "fMEdc35NxW8gJJPXnRVnENAyWf+8HYVugqGvW34TffK7E790XwvUnqkg4lmrlfdlLwvZP0T6nOAM+is9MGX+0w==",
+      "size": "202"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libbacktrace.so.1",
+      "arch": "x86_64",
+      "hasSymbols": "true",
+      "runtime": "true",
+      "useInfo": "true",
+      "size": "12896",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "dACOourdgIJsqjZKiQmDgrXzu3Fd/JCYzy2DgV3a5iBOWgaInSjLdSZnC31As/DkhBUlFtjrSNnm2rTlIB5QAA==",
+      "buildID": "c34ea657e7a78dbe4f070df4446e58a1"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libbacktrace.so.1",
+      "arch": "aarch64le",
+      "hasSymbols": "true",
+      "runtime": "true",
+      "useInfo": "true",
+      "size": "18288",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "HO3EruHc2mrV8VLwPOKXxSouz6KGHngyjnqmihURcBRBgKt+qWEEYK8mdinJX3haPGBz6oW0AFBlrrlK00C/2g==",
+      "buildID": "e2d7533a6c4b2d04d9b8fb536692b61a"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.libbacktrace/0.0.1.00019T202311181555L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "197",
+      "digestSHA512": "JcyY3ITWVk5FgoCEPqx44061jNoUqHPYvYQEIaYmuAGSIA/CZhU/k+DcaetnFAybLthrQwzysXFCtI031nHOzQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libbacktrace.so",
+      "arch": "x86_64",
+      "hasSymbols": "true",
+      "runtime": "true",
+      "useInfo": "true",
+      "size": "17",
+      "linkto": "libbacktrace.so.1",
+      "digestSHA512": "0GKwDc6kiMRiMN5vFokvHcHhaWfKGJgMxfFU5x0ktYYhJQV6cXiWXqveMpvZxImLDa2hnGyNt+5Vm+ynHPPsBg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libbacktrace.so",
+      "arch": "aarch64le",
+      "hasSymbols": "true",
+      "runtime": "true",
+      "useInfo": "true",
+      "size": "17",
+      "linkto": "libbacktrace.so.1",
+      "digestSHA512": "0GKwDc6kiMRiMN5vFokvHcHhaWfKGJgMxfFU5x0ktYYhJQV6cXiWXqveMpvZxImLDa2hnGyNt+5Vm+ynHPPsBg=="
+    }
+  ]
+}

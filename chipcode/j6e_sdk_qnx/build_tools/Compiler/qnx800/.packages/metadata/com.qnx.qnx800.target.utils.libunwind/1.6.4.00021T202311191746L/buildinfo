@@ -1,0 +1,11 @@
+
+
+Build Info:
+	JLEVEL:			80
+	QNX_HOST:		/opt/qnx800_ga/host/linux/x86_64
+	QNX_TARGET:		/opt/qnx800_ga/target/qnx
+	MAKEFLAGS:		-I/opt/qnx800_ga/target/qnx/usr/include
+	LD_LIBRARY_PATH: 
+	PATH: /opt/qnx800_ga/host/linux/x86_64/usr/bin:/home/builder/.qnx/bin:/opt/qnx800_ga/jre/bin:/opt/qnx800_ga/host/common/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+	Repository: git@gitlab.rim.net:qnx/tools/libunwind.git - SHA:ae3536414c7b5b505bbf4ca1dc284c72902fd342
+

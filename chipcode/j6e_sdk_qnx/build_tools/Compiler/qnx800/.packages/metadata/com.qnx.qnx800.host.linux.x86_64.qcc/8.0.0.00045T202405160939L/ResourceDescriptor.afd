@@ -1,0 +1,34 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "host",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.host.linux.x86_64.qcc",
+  "name": "Tools - QCC Compiler Interfaces (Linux 64-bit)",
+  "description": "Contains the compiler interfaces (qcc and q++) and configuration files for Linux 64-bit hosts",
+  "version": "8.0.0.00045T202405160939L",
+  "locale": "en",
+  "properties": {
+    "f.subsystem": "Not Runtime",
+    "f.swtype": "I",
+    "com.qnx.category": "Tools",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0.0 Build 45 - May 16, 2024",
+    "com.qnx.buildTag": "jenkins-800-Tools_QCC_X.Y.Z-45",
+    "com.qnx.buildNumber": "45",
+    "com.qnx.buildTimestamp": "202405160939",
+    "product": "QNX Software Development Platform",
+    "f.support": "Full"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "buildversion: com.qnx.qnx800.host.linux.x86_64.qcc (8.0.45)",
+    "primary: com.qnx.qnx800.host.linux.x86_64.qcc (8.0.0.045202405160939)"
+  ],
+  "requires": [
+    "eula: qdl (0.4)"
+  ]
+}
