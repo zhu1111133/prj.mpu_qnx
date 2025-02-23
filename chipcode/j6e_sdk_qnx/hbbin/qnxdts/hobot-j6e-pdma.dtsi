@@ -1,0 +1,297 @@
+
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Horizon Robotics J6E PDMA device tree source
+ *
+ * Copyright (C) 2023 Horizon Robotics Co,.Ltd.
+ */
+
+/ {
+	soc {
+		pdma0_channel: pdma0_channel {
+			#address-cells = <2>;
+			#size-cells = <2>;
+			ranges;
+			pdma0chan0: pdma0chan0 {
+				reg = <0x0 0x39091000 0x0 0x300>;
+				dev_id = <0>;
+				handshake = <0>;
+				tx = <0>;
+				ack_cnt = <0>;
+				dev_name = "uart0 rx";
+				mode = "lli";
+			};
+
+			pdma0chan1: pdma0chan1 {
+				reg = <0x0 0x39091000 0x0 0x300>;
+				dev_id = <0>;
+				handshake = <1>;
+				tx = <1>;
+				ack_cnt = <0>;
+				dev_name = "uart0 tx";
+				mode = "lli";
+			};
+
+			pdma0chan2: pdma0chan2 {
+				reg = <0x0 0x39092000 0x0 0x300>;
+				dev_id = <1>;
+				handshake = <2>;
+				tx = <0>;
+				ack_cnt = <0>;
+				dev_name = "uart1 rx";
+				mode = "lli";
+			};
+
+			pdma0chan3: pdma0chan3 {
+				reg = <0x0 0x39092000 0x0 0x300>;
+				dev_id = <1>;
+				handshake = <3>;
+				tx = <1>;
+				ack_cnt = <0>;
+				dev_name = "uart1 tx";
+				mode = "lli";
+			};
+
+			pdma0chan4: pdma0chan4 {
+				reg = <0x0 0x39093000 0x0 0x300>;
+				dev_id = <2>;
+				handshake = <4>;
+				tx = <0>;
+				ack_cnt = <0>;
+				dev_name = "uart2 rx";
+				mode = "lli";
+			};
+
+			pdma0chan5: pdma0chan5 {
+				reg = <0x0 0x39093000 0x0 0x300>;
+				dev_id = <2>;
+				handshake = <5>;
+				tx = <1>;
+				ack_cnt = <0>;
+				dev_name = "uart2 tx";
+				mode = "lli";
+			};
+
+			pdma0chan6: pdma0chan6 {
+				reg = <0x0 0x39094000 0x0 0x300>;
+				dev_id = <3>;
+				handshake = <6>;
+				tx = <0>;
+				ack_cnt = <0>;
+				dev_name = "uart3 rx";
+				mode = "lli";
+			};
+
+			pdma0chan7: pdma0chan7 {
+				reg = <0x0 0x39094000 0x0 0x300>;
+				dev_id = <3>;
+				handshake = <7>;
+				tx = <1>;
+				ack_cnt = <0>;
+				dev_name = "uart3 tx";
+				mode = "lli";
+			};
+
+			pdma0chan8: pdma0chan8 {
+				reg = <0x0 0x39095000 0x0 0x300>;
+				dev_id = <4>;
+				handshake = <8>;
+				tx = <0>;
+				ack_cnt = <0>;
+				dev_name = "spi0 rx";
+				mode = "lli";
+			};
+
+			pdma0chan9: pdma0chan9 {
+				reg = <0x0 0x39095000 0x0 0x300>;
+				dev_id = <4>;
+				handshake = <9>;
+				tx = <1>;
+				ack_cnt = <0>;
+				dev_name = "spi0 tx";
+				mode = "lli";
+			};
+
+			pdma0chan10: pdma0chan10 {
+				reg = <0x0 0x39096000 0x0 0x300>;
+				dev_id = <5>;
+				handshake = <10>;
+				tx = <0>;
+				ack_cnt = <0>;
+				dev_name = "spi1 rx";
+				mode = "lli";
+			};
+
+			pdma0chan11: pdma0chan11 {
+				reg = <0x0 0x39096000 0x0 0x300>;
+				dev_id = <5>;
+				handshake = <11>;
+				tx = <1>;
+				ack_cnt = <0>;
+				dev_name = "spi1 tx";
+				mode = "lli";
+			};
+
+			pdma0chan12: pdma0chan12 {
+				reg = <0x0 0x39097000 0x0 0x300>;
+				dev_id = <6>;
+				handshake = <12>;
+				tx = <0>;
+				ack_cnt = <0>;
+				dev_name = "pcm0 rx";
+				mode = "lli";
+			};
+
+			pdma0chan13: pdma0chan13 {
+				reg = <0x0 0x39097000 0x0 0x300>;
+				dev_id = <6>;
+				handshake = <13>;
+				tx = <1>;
+				ack_cnt = <0>;
+				dev_name = "pcm0 tx";
+				mode = "lli";
+			};
+
+			pdma0chan14: pdma0chan14 {
+				reg = <0x0 0x39098000 0x0 0x300>;
+				dev_id = <7>;
+				handshake = <14>;
+				tx = <0>;
+				ack_cnt = <0>;
+				dev_name = "pcm1 rx";
+				mode = "lli";
+			};
+
+			pdma0chan15: pdma0chan15 {
+				reg = <0x0 0x39098000 0x0 0x300>;
+				dev_id = <7>;
+				handshake = <15>;
+				tx = <1>;
+				ack_cnt = <0>;
+				dev_name = "pcm1 tx";
+				mode = "lli";
+			};
+
+			pdma0chan16: pdma0chan16 {
+				reg = <0x0 0x39099000 0x0 0x300>;
+				dev_id = <8>;
+				handshake = <16>;
+				tx = <0>;
+				ack_cnt = <0>;
+				dev_name = "i2c0 rx";
+				mode = "lli";
+			};
+
+			pdma0chan17: pdma0chan17 {
+				reg = <0x0 0x39099000 0x0 0x300>;
+				dev_id = <8>;
+				handshake = <17>;
+				tx = <1>;
+				ack_cnt = <0>;
+				dev_name = "i2c0 tx";
+				mode = "lli";
+			};
+
+			pdma0chan18: pdma0chan18 {
+				reg = <0x0 0x3909a000 0x0 0x300>;
+				dev_id = <9>;
+				handshake = <18>;
+				tx = <0>;
+				ack_cnt = <0>;
+				dev_name = "i2c1 rx";
+				mode = "lli";
+			};
+
+			pdma0chan19: pdma0chan19 {
+				reg = <0x0 0x3909a000 0x0 0x300>;
+				dev_id = <9>;
+				handshake = <19>;
+				tx = <1>;
+				ack_cnt = <0>;
+				dev_name = "i2c1 tx";
+				mode = "lli";
+			};
+
+			pdma0chan20: pdma0chan20 {
+				reg = <0x0 0x3909b000 0x0 0x300>;
+				dev_id = <10>;
+				handshake = <20>;
+				tx = <0>;
+				ack_cnt = <0>;
+				dev_name = "i2c2 rx";
+				mode = "lli";
+			};
+
+			pdma0chan21: pdma0chan21 {
+				reg = <0x0 0x3909b000 0x0 0x300>;
+				dev_id = <10>;
+				handshake = <21>;
+				tx = <1>;
+				ack_cnt = <0>;
+				dev_name = "i2c2 tx";
+				mode = "lli";
+			};
+
+			pdma0chan22: pdma0chan22 {
+				reg = <0x0 0x3909c000 0x0 0x300>;
+				dev_id = <11>;
+				handshake = <22>;
+				tx = <0>;
+				ack_cnt = <0>;
+				dev_name = "i2c3 rx";
+				mode = "lli";
+			};
+
+			pdma0chan23: pdma0chan23 {
+				reg = <0x0 0x3909c000 0x0 0x300>;
+				dev_id = <11>;
+				handshake = <23>;
+				tx = <1>;
+				ack_cnt = <0>;
+				dev_name = "i2c3 tx";
+				mode = "lli";
+			};
+
+			pdma0chan24: pdma0chan24 {
+				reg = <0x0 0x3909d000 0x0 0x300>;
+				dev_id = <12>;
+				handshake = <24>;
+				tx = <0>;
+				ack_cnt = <0>;
+				dev_name = "i2c4 rx";
+				mode = "lli";
+			};
+
+			pdma0chan25: pdma0chan25 {
+				reg = <0x0 0x3909d000 0x0 0x300>;
+				dev_id = <12>;
+				handshake = <25>;
+				tx = <1>;
+				ack_cnt = <0>;
+				dev_name = "i2c4 tx";
+				mode = "lli";
+			};
+
+			pdma0chan26: pdma0chan26 {
+				reg = <0x0 0x3909e000 0x0 0x300>;
+				dev_id = <13>;
+				handshake = <26>;
+				tx = <0>;
+				ack_cnt = <0>;
+				dev_name = "i2c5 rx";
+				mode = "lli";
+			};
+
+			pdma0chan27: pdma0chan27 {
+				reg = <0x0 0x3909e000 0x0 0x300>;
+				dev_id = <13>;
+				handshake = <27>;
+				tx = <1>;
+				ack_cnt = <0>;
+				dev_name = "i2c5 tx";
+				mode = "lli";
+			};
+		};
+	};
+};
+

@@ -1,0 +1,12 @@
+#ifndef _HOBOT_J6E_PERF_H
+#define _HOBOT_J6E_PERF_H
+
+#define PERF_IDX_FAKE_FOR_TEST (0)
+#define PERF_IDX_BPU0_DFS (1)
+#define PERF_IDX_CPU_CLUST0_DFS (2)
+#define PERF_IDX_CPU_CLUST1_DFS (3)
+#define PERF_IDX_DDR0_DFS (4)
+#define PERF_IDX_DDR1_DFS (5)
+#define PERF_IDX_DDR2_DFS (6)
+
+#endif

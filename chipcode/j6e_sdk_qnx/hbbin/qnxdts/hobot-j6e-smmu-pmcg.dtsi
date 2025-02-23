@@ -1,0 +1,136 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Hobot J6E RTL0.9 ECO2 FPGA board device tree
+ *
+ * Copyright (C) 2023 Horizon Robotics Co,.Ltd.
+ */
+
+/ {
+	soc {
+			smmu_test: smmu_test {
+				status = "okay";
+				compatible = "hobot,hobot-smmu-test";
+				iommus = <&media_bottom_smmu 0x10>;    //sid
+				//iommu-cfgs = <0x08>;
+				//pasid-num-bits = <8>;
+				//ssid-reg-base = <0x36010000 0x10000>;
+				//regmap-reg = <&video_sys_reg>; //0x36010000
+				//ssid_enable;
+				//iommu_same_ssid = <1>;
+				//iommu_ssid = <0x1>, <0x2>;
+				//iommu-cfgs-ssid = <0x14>, <0x20>;  // <ssid reg offset>
+				reserved-num = <1>;    //direct map region num
+				reserved-iova = <0xF0000000 0x10000000>;
+				indirect-reserved-num = <2>;
+				indirect-reserved-iova = <0x0 0xD0000000 0x0 0x10000000>,
+							<0x0 0x40000000 0x0 0x10000000>;
+				indirect-reserved-paddr = <0x0 0x10000000 0x0 0x10000000>,
+							<0x0 0x20000000 0x0 0x10000000>;
+				unuse_iova_num = <2>;
+				unuse_iova = <0xE0000000 0x10000000>, <0xA0000000 0x10000000>;
+			};
+
+        //camsys smmu
+		cam_smmu_tcu_pmcg: cam_smmu_tcu_pmcg {
+				status = "okay";
+				compatible = "arm,smmu-v3-pmcg";
+				interrupt-parent = <&gic>;
+				reg = <0x0 0x38c02000 0x0 0x1000>,
+						<0x0 0x38c22000 0x0 0x1000>;
+				interrupts = <GIC_SPI CAMERASYS_SMMU_PMU_TCU_INTR CAMERASYS_SMMU_PMU_TCU_INTR_TRIG_TYPE>;
+		};
+
+		cam_smmu_tbu_pmcg: cam_smmu_tbu_pmcg {
+				status = "okay";
+				compatible = "arm,smmu-v3-pmcg";
+				interrupt-parent = <&gic>;
+				reg = <0x0 0x38c42000 0x0 0x1000>,
+						<0x0 0x38c52000 0x0 0x1000>;
+				interrupts = <GIC_SPI CAMERASYS_SMMU_PMU_TBU_INTR CAMERASYS_SMMU_PMU_TBU_INTR_TRIG_TYPE>;
+		};
+
+		//media bottom smmu
+		media_bot_smmu_tcu_pmcg: media_bot_smmu_tcu_pmcg {
+				status = "okay";
+				compatible = "arm,smmu-v3-pmcg";
+				interrupt-parent = <&gic>;
+				reg = <0x0 0x2a002000 0x0 0x1000>,
+						<0x0 0x2a022000 0x0 0x1000>;
+				interrupts = <GIC_SPI MEDIABOTSYS_SMMU_TCU_INTR MEDIABOTSYS_SMMU_TCU_INTR_TRIG_TYPE>;
+		};
+
+		media_bot_smmu_tbu_pmcg: media_bot_smmu_tbu_pmcg {
+				status = "okay";
+				compatible = "arm,smmu-v3-pmcg";
+				interrupt-parent = <&gic>;
+				reg = <0x0 0x2a042000 0x0 0x1000>,
+						<0x0 0x2a052000 0x0 0x1000>;
+				interrupts = <GIC_SPI MEDIABOTSYS_SMMU_TBU_INTR MEDIABOTSYS_SMMU_TBU_INTR_TRIG_TYPE>;
+		};
+
+		//hsisys smmu
+		hsi_smmu_tcu_pmcg: hsi_smmu_tcu_pmcg {
+				status = "okay";
+				compatible = "arm,smmu-v3-pmcg";
+				interrupt-parent = <&gic>;
+				reg = <0x0 0x33902000 0x0 0x1000>,
+						<0x0 0x33922000 0x0 0x1000>;
+				interrupts = <GIC_SPI HSISYS_SMMU_TCU_INTR HSISYS_SMMU_TCU_INTR_TRIG_TYPE>;
+		};
+
+		hsi_smmu_tbu0_pmcg: hsi_smmu_tbu0_pmcg {
+				status = "okay";
+				compatible = "arm,smmu-v3-pmcg";
+				interrupt-parent = <&gic>;
+				reg = <0x0 0x33942000 0x0 0x1000>,
+						<0x0 0x33952000 0x0 0x1000>;
+				interrupts = <GIC_SPI HSISYS_SMMU_TBU_INTR_0 HSISYS_SMMU_TBU_INTR_0_TRIG_TYPE>;
+		};
+
+		hsi_smmu_tbu1_pmcg: hsi_smmu_tbu1_pmcg {
+				status = "okay";
+				compatible = "arm,smmu-v3-pmcg";
+				interrupt-parent = <&gic>;
+				reg = <0x0 0x33962000 0x0 0x1000>,
+						<0x0 0x33972000 0x0 0x1000>;
+				interrupts = <GIC_SPI HSISYS_SMMU_TBU_INTR_1 HSISYS_SMMU_TBU_INTR_1_TRIG_TYPE>;
+		};
+
+		//bpusys smmu
+		bpu_smmu_tcu_pmcg: bpu_smmu_tcu_pmcg {
+				status = "okay";
+				compatible = "arm,smmu-v3-pmcg";
+				interrupt-parent = <&gic>;
+				reg = <0x0 0x28c02000 0x0 0x1000>,
+						<0x0 0x28c22000 0x0 0x1000>;
+				interrupts = <GIC_SPI BPUSYS_MMU600AE_PMU_TCU_INTR BPUSYS_MMU600AE_PMU_TCU_INTR_TRIG_TYPE>;
+		};
+
+		bpu_smmu_tbu0_pmcg: bpu_smmu_tbu0_pmcg {
+				status = "okay";
+				compatible = "arm,smmu-v3-pmcg";
+				interrupt-parent = <&gic>;
+				reg = <0x0 0x28c42000 0x0 0x1000>,
+						<0x0 0x28c52000 0x0 0x1000>;
+				interrupts = <GIC_SPI BPUSYS_MMU600AE_PMU_TBU_INTR_0 BPUSYS_MMU600AE_PMU_TBU_INTR_0_TRIG_TYPE>;
+		};
+
+		bpu_smmu_tbu1_pmcg: bpu_smmu_tbu1_pmcg {
+				status = "okay";
+				compatible = "arm,smmu-v3-pmcg";
+				interrupt-parent = <&gic>;
+				reg = <0x0 0x28c62000 0x0 0x1000>,
+						<0x0 0x28c72000 0x0 0x1000>;
+				interrupts = <GIC_SPI BPUSYS_MMU600AE_PMU_TBU_INTR_1 BPUSYS_MMU600AE_PMU_TBU_INTR_1_TRIG_TYPE>;
+		};
+
+		bpu_smmu_tbu2_pmcg: bpu_smmu_tbu2_pmcg {
+				status = "okay";
+				compatible = "arm,smmu-v3-pmcg";
+				interrupt-parent = <&gic>;
+				reg = <0x0 0x28c82000 0x0 0x1000>,
+						<0x0 0x28c92000 0x0 0x1000>;
+				interrupts = <GIC_SPI BPUSYS_MMU600AE_PMU_TBU_INTR_2 BPUSYS_MMU600AE_PMU_TBU_INTR_2_TRIG_TYPE>;
+		};
+	};
+};

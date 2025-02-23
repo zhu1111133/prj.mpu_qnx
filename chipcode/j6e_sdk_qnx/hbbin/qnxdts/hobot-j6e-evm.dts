@@ -1,0 +1,188 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Horizon Robotics J6E Evaluation Module Board device tree
+ *
+ * Copyright (C) 2023 Horizon Robotics Co,.Ltd.
+ */
+
+/dts-v1/;
+
+#include "hobot-j6e-soc.dtsi"
+
+&peri_port0{
+	status = "okay";
+	io-ext-reset-hog {
+		gpio-hog;
+		gpios = <23 GPIO_ACTIVE_HIGH>;
+		output-high;
+		line-name = "io-ext-reset";
+	};
+};
+
+/ {
+	compatible = "hobot,j6e-evm";
+	model = "Horizon Robotics J6E Evaluation Module Board";
+
+	aliases {
+		mmc0 = &mmc0;
+		pdma0 = &pdma0;
+		watchdog0 = &watchdog0;
+		watchdog1 = &watchdog1;
+		watchdog2 = &watchdog2;
+		watchdog3 = &watchdog3;
+		watchdog4 = &watchdog4;
+		watchdog5 = &watchdog5;
+		dmac0 = &dmac0;
+		dmac1 = &dmac1;
+		ethernet0 = &ethernet0;
+		ethernet1 = &ethernet1;
+		i2c0 = &i2c0;
+		i2c1 = &i2c1;
+		i2c2 = &i2c2;
+		i2c3 = &i2c3;
+		i2c4 = &i2c4;
+		i2c5 = &i2c5;
+	};
+
+	soc {
+		snd_loop: snd_loop {
+			status = "okay";
+			model = "j6e-loop";
+			compatible = "hobot, j6-snd-loop";
+			work_mode = <0>;/*0:hal-duplex; 1:full-duplex*/
+			mclk_set = <24576000>;
+			mono_mode = <1>;
+			dai-link@0 {
+				dai-format = "dsp_a"; //"i2s"/"dsp_a"
+				link-name = "j6dailink0";
+				cpu {
+						sound-dai = <&i2s0>;
+				};
+				codec {
+						sound-dai = <&dummy_codec>;
+				};
+			};
+			dai-link@1 {
+				dai-format = "dsp_a"; //"i2s"/"dsp_a"
+				bitclock-master;
+				frame-master;
+				link-name = "j6dailink1";
+				cpu {
+						sound-dai = <&i2s1>;
+				};
+				codec {
+						sound-dai = <&dummy_codec>;
+				};
+			};
+		};
+	};
+};
+
+&usb_phy {
+	status = "okay";
+};
+
+&i2s0 {
+	status = "okay";
+};
+
+&i2s1 {
+	status = "okay";
+};
+
+&a78_stl {
+	status = "okay";
+};
+
+&ethernet0 {
+	phy-handle = <&phy1>;
+	hobot,managed = "sgmii-autoneg";
+	pinctrl-names = "default";
+	pinctrl-0 = <&peri_emac>;
+	mdio {
+		#address-cells = <0x1>;
+		#size-cells = <0x0>;
+		phy1: phy@1 {
+			compatible = "ethernet-phy-ieee802.3-c22";
+			reg = <0xe>;
+		};
+	};
+};
+
+&bpu0 {
+	iommu_same_sid = <1>;
+};
+
+&cam_gpio0{
+	status = "okay";
+};
+
+&video_gpio0{
+	status = "okay";
+};
+
+&hobot_pcie_rc0 {
+	refclk-mode = <1>;
+};
+
+&hobot_pcie_rc1 {
+	refclk-mode = <1>;
+};
+
+&hobot_pcie_ep0 {
+	refclk-mode = <1>;
+};
+
+&hobot_pcie_ep1 {
+	refclk-mode = <1>;
+};
+
+&dwc3 {
+	dr_mode = "otg";
+	extcon = <&usb_phy>;
+};
+
+&hsis0 {
+	refclk-mode = <1>;
+};
+
+&i2c3 {
+	status = "okay";
+	gpio_exp_76: gpio@76 {
+		compatible = "ti,tca9539";
+		reg = <0x76>;
+		gpio-controller;
+		#gpio-cells = <2>;
+		// interrupt-controller;
+		// interrupt-parent = <&peri_port1>;
+		// interrupts = <1 IRQ_TYPE_EDGE_FALLING>;
+		io-ser-reset0 {
+			gpio-hog;
+			gpios = <0 GPIO_ACTIVE_HIGH>;
+			output-high;
+			line-name = "io-ser-reset0";
+		};
+		io-ser-reset1 {
+			gpio-hog;
+			gpios = <1 GPIO_ACTIVE_HIGH>;
+			output-high;
+			line-name = "io-ser-reset1";
+		};
+		io-ser-reset2 {
+			gpio-hog;
+			gpios = <2 GPIO_ACTIVE_HIGH>;
+			output-high;
+			line-name = "io-ser-reset2";
+		};
+		io-ser-reset3 {
+			gpio-hog;
+			gpios = <3 GPIO_ACTIVE_HIGH>;
+			output-high;
+			line-name = "io-ser-reset3";
+		};
+	};
+};
+
+#include "hobot-j6e-evm-camsys.dtsi"
+#include "hobot-j6e-pm.dtsi"
+#include "hobot-j6e-videosys.dtsi"
