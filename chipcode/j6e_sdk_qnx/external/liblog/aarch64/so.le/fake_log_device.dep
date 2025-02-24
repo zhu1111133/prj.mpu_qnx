@@ -1,0 +1,5 @@
+fake_log_device.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/liblog/fake_log_device.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/liblog/include/logd.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/liblog/include/uio.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/liblog/include/android/log.h
