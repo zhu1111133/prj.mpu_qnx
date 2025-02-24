@@ -1,0 +1,4 @@
+list_func.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/server/src/manager/list_func.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/server/inc/manager/list_func.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/server/inc/common/log_list.h

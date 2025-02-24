@@ -1,0 +1,3 @@
+pr_cali.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/tuning_tool/src/pr_cali.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/tuning_tool/src/pr_comp.h

@@ -1,0 +1,17 @@
+hb_tool_server.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/server/src/hb_tool_server.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/server/inc/manager/list_func.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/server/inc/manager/buf_manager.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/include/hb_tool_server.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/server/inc/common/log_list.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/server/inc/manager/receive_buf.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/server/inc/common/server_cmd.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/server/inc/sys/system_mutex.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/server/inc/socket/socket_manager.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/server/inc/socket/socket.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/include/event2/bufferevent.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/target/build/include/event2/event-config.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/include/event2/util.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/include/event2/buffer.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/include/event2/listener.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/include/event2/event.h

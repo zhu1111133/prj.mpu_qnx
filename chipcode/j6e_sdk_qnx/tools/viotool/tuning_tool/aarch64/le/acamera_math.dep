@@ -1,0 +1,3 @@
+acamera_math.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/tuning_tool/src/acamera_math.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/tuning_tool/src/3a_acamera_math.h

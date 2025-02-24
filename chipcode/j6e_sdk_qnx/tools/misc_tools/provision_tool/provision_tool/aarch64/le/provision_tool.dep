@@ -1,0 +1,6 @@
+provision_tool.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/misc_tools/provision_tool/provision_tool/src/provision_tool.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/misc_tools/provision_tool/provision_tool/../../../..//hbre/libhost-prov/include/hb_host_prov.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/misc_tools/provision_tool/provision_tool/../../../..//hbre/libautosense/include/hb_autosense.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/misc_tools/provision_tool/provision_tool/../../../..//hbre/liblifecycle/include/hb_lifecycle.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/misc_tools/provision_tool/provision_tool/../../../..//hbre/libhsm-prov/include/hb_hsm_prov.h
