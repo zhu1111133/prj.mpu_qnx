@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Horizon Robotics J6E Matrix A Development Board device tree
+ *
+ * Copyright (C) 2023 Horizon Robotics Co,.Ltd.
+ */
+
+#include "hobot-j6e-soc.dtsi"
+
+/ {
+	model = "J6E Starfish SIP Board";
+	compatible = "hobot,j6e-starfish-sip";
+
+	soc: soc {
+		eth0: eth0 {
+			status = "disabled";
+			phy1: phy@1 {
+				compatible = "ethernet-phy-ieee802.3-c45";
+				reg = <0x3>;
+			};
+		};
+	};
+};
+
+&serial0 {
+	status = "okay";
+	reg = <0x0 0x394B0000 0x0 0x10000>;
+};
+
+&hsis0 {
+	status = "okay";
+	refclk-mode = <0>; /* 0:internal; 1:external; */
+};
+
+&eth1 {
+	status = "okay";
+};
+
+&mmc0 {
+	status = "okay";
+	hs200-tuning-point= <13>;
+};
+
+&ufs {
+	status = "disable";
+};
+
+&usbglue {
+	status = "okay";
+};
+
+&dwc3 {
+	status = "okay";
+	/* Dual-Role Device */
+	dr_mode = "peripheral";
+};
+
+&i2c0 {
+	status = "okay";
+};
+
+&video_port0{
+	status = "okay";
+	io-ext-reset-hog {
+		gpio-hog;
+		gpios = <0 GPIO_ACTIVE_HIGH>;
+		output-high;
+		line-name = "io-ext-reset";
+	};
+};
+

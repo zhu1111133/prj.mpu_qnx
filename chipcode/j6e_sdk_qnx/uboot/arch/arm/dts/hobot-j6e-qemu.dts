@@ -1,0 +1,348 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Horizon Robotics J6E Virtual Platform device tree
+ *
+ * Copyright (C) 2023 Horizon Robotics Co,.Ltd.
+ */
+
+/dts-v1/;
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/hobot/hobot_j6e_rst.h>
+#include <dt-bindings/hobot/hobot_j6e_pd.h>
+#include <dt-bindings/hobot/hobot_j6e_clk.h>
+#include <dt-bindings/gpio/gpio.h>
+#include "hobot-pinctrl-j6e.dtsi"
+
+/ {
+	model = "Horizon Robotics J6E Virtual Board";
+	compatible = "hobot,j6e-virt";
+	#address-cells = <2>;
+	#size-cells = <2>;
+	interrupt-parent = <&gic>;
+
+	chosen {
+		stdout-path = "serial0:115200n8";
+		initial-devices = &board_type;
+		mmc-path = &mmc0;
+	};
+	optee {
+		compatible = "linaro,optee-tz";
+		method = "smc";
+	};
+	memory {
+		reg = <0x0 0x80000000 0x0 0x80000000>;
+		device_type = "memory";
+	};
+
+	aliases {
+		serial0 = &serial0;
+		serial1 = &serial1;
+		serial2 = &serial2;
+		serial3 = &serial3;
+		mmc0 = &mmc0;
+	};
+
+	gic: interrupt-controller@30800000 {
+		compatible = "arm,gic-v3";
+		#interrupt-cells = <3>;
+		#address-cells = <2>;
+		#size-cells = <2>;
+		interrupt-controller;
+		reg = <0x0 0x29c00000 0x0 0x10000
+			0x0 0x29c80000 0x0 0xc0000>;
+		interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH>;
+	};
+
+	psci {
+		compatible = "arm,psci-0.2";
+		method = "smc";
+	};
+
+	hb_sci: hb_sci@boot_flags {
+		compatible = "hobot,j6-sci", "syscon", "simple-bus";
+		reg = <0x0 0x80000000 0x0 0x1000>;
+		method = "smc";
+		u-boot,dm-pre-reloc;
+		fid = <0x82000009>;
+		r_cmd = <0x00>;
+		w_cmd = <0x01>;
+		u_cmd = <0x02>;
+		version = <1 0 0>;
+	};
+	board_type: board_type {
+		compatible = "hobot,adc-type";
+		board_type_array =
+			<0 40 0 40 0x123 0 0 0 0 0 0 0 0 0 0>,
+			<0 40 0 40 0x234 0 0 0 0 0 0 0 0 0 0>;
+		hardware_array = "j6e-qemu", "matrix6";
+		ethact_array = "default";
+		sub_board_name = "default";
+		sub_board_version = "default";
+		sub_board_j6 = "default";
+		net_eth0_ipaddr = "192.168.1.10";
+		net_eth1_ipaddr = "192.168.2.10";
+		pcie_mode = "default";
+		board_name_array = "j6e-qemu";
+		label_array = "j6e-qemu-kernel", "j6e-qemu-kernel-test";
+	};
+	virtio_mmio@8000e00 {
+		compatible = "virtio,mmio";
+		reg = <0x00000000 0x08000e00 0x00000000 0x00000200>;
+		interrupts = <0x00000000 0x00000076 0x00000001>;
+		dma-coherent;
+        };
+	virtio_mmio@8000c00 {
+		compatible = "virtio,mmio";
+		reg = <0x00000000 0x08000c00 0x00000000 0x00000200>;
+		interrupts = <0x00000000 0x00000075 0x00000001>;
+		dma-coherent;
+        };
+	virtio_mmio@8000a00 {
+		compatible = "virtio,mmio";
+		reg = <0x00000000 0x08000a00 0x00000000 0x00000200>;
+		interrupts = <0x00000000 0x00000074 0x00000001>;
+		dma-coherent;
+        };
+	virtio_mmio@8000800 {
+		compatible = "virtio,mmio";
+		reg = <0x00000000 0x08000800 0x00000000 0x00000200>;
+		interrupts = <0x00000000 0x00000073 0x00000001>;
+		dma-coherent;
+        };
+	virtio_mmio@8000600 {
+		compatible = "virtio,mmio";
+		reg = <0x00000000 0x08000600 0x00000000 0x00000200>;
+		interrupts = <0x00000000 0x00000072 0x00000001>;
+		dma-coherent;
+        };
+	virtio_mmio@8000400 {
+		compatible = "virtio,mmio";
+		reg = <0x00000000 0x08000400 0x00000000 0x00000200>;
+		interrupts = <0x00000000 0x00000071 0x00000001>;
+		dma-coherent;
+        };
+	virtio_mmio@8000200 {
+		compatible = "virtio,mmio";
+		reg = <0x00000000 0x08000200 0x00000000 0x00000200>;
+		interrupts = <0x00000000 0x00000070 0x00000001>;
+		dma-coherent;
+        };
+	virtio_mmio@8000000 {
+		compatible = "virtio,mmio";
+		reg = <0x00000000 0x08000000 0x00000000 0x00000200>;
+		interrupts = <0x00000000 0x0000006f 0x00000001>;
+		dma-coherent;
+		};
+	soc:soc {
+		compatible = "simple-bus";
+		#address-cells = <2>;
+		#size-cells = <2>;
+		u-boot,dm-spl;
+		ranges;
+
+		mmc0: sdhci@3A0E0000 {
+			compatible = "hobot,sd4hc";
+			reg = <0x0 0x3A0E0000 0x0 0x10000>;
+			interrupts = <0 120 4>;
+			bus-width = <8>;
+			sdhci-caps-mask = <0xffffffff 0xffffffff>;
+			sdhci-caps = <0x00000070 0x156ac800>;	// for 3.3V SD
+			//sdhci-caps = <0x00000070 0x546ec800>;	// for 1.8V eMMC
+			max-frequency = <200000000>;
+			cap-mmc-highspeed;
+			mmc-hs200-1_8v;
+			non-removable;
+			no-sdio;
+			no-sd;
+			u-boot,dm-spl;
+			cdns,phy-input-delay-sd-default = <8>;
+			cdns,phy-input-delay-mmc-highspeed = <3>;
+			cdns,phy-input-delay-mmc-ddr = <3>;
+			cdns,phy-dll-delay-strobe = <33>; /* for hs400 */
+			cdns,phy-dll-delay-sdclk = <45>;
+			cdns,phy-dll-delay-sdclk-hsmmc = <45>; /* golden for hs400 */
+			status = "okay";
+		};
+
+		usb0: usb0@3A000000 {
+			compatible = "hobot,j6x-dwc3";
+			reg = <0x0 0x3A000000 0x0 0x10000>;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			ranges;
+
+			dwc3_0: usb@3A8A0000 {
+				compatible = "snps,dwc3";
+				reg = <0x0 0x3A8A0000 0x0 0x10000>;
+				interrupts = <0 132 4>;
+				interrupt-names = "dwc_usb3";
+				#stream-id-cells = <1>;
+				snps,quirk-frame-length-adjustment = <0x20>;
+				snps,refclk_fladj;
+				snps,enable_guctl1_resume_quirk;
+				snps,enable_guctl1_ipd_quirk;
+				snps,xhci-stream-quirk;
+				dr_mode = "host";
+				phy-names = "usb3-phy";
+				/* dma-coherent; */
+			};
+		};
+
+		serial0: uart@3A0A0000 {
+			compatible = "snps,dw-apb-uart";
+			reg = <0x0 0x3A0A0000 0x0 0x10000>;
+			reg-shift = <2>;
+			reg-io-width = <4>;
+			interrupts = <GIC_SPI 41 IRQ_TYPE_LEVEL_HIGH>;
+			clock-frequency = <192000000>; //192MHz
+			u-boot,dm-pre-reloc;
+			status = "okay";
+		};
+
+		serial1: uart@3A0B0000 {
+			compatible = "snps,dw-apb-uart";
+			reg = <0x0 0x3A0B0000 0x0 0x10000>;
+			reg-shift = <2>;
+			reg-io-width = <4>;
+			interrupts = <GIC_SPI 42 IRQ_TYPE_LEVEL_HIGH>;
+			clock-frequency = <192000000>;
+			u-boot,dm-pre-reloc;
+			status = "okay";
+		};
+
+		serial2: uart@3A0C0000 {
+			compatible = "snps,dw-apb-uart";
+			reg = <0x0 0x3A0C0000 0x0 0x10000>;
+			reg-shift = <2>;
+			reg-io-width = <4>;
+			interrupts = <GIC_SPI 42 IRQ_TYPE_LEVEL_HIGH>;
+			clock-frequency = <192000000>;
+			u-boot,dm-pre-reloc;
+			status = "okay";
+		};
+
+		serial3: uart@3A0D0000 {
+			compatible = "snps,dw-apb-uart";
+			reg = <0x0 0x3A0D0000 0x0 0x10000>;
+			reg-shift = <2>;
+			reg-io-width = <4>;
+			interrupts = <GIC_SPI 42 IRQ_TYPE_LEVEL_HIGH>;
+			clock-frequency = <192000000>;
+			u-boot,dm-pre-reloc;
+			status = "okay";
+		};
+
+		pcie@34000000 {
+			compatible = "pci-host-ecam-generic";
+			device_type = "pci";
+			reg = <0x0 0x34000000 0x0 0x400000>;
+			#address-cells = <3>;
+			#size-cells = <2>;
+			ranges = <0x02000000 0 0x40000000 0 0x40000000 0 0x40000000
+						0x03000000 0x80 0x00000000 0x80 0x00000000 0x80 0x00000000>;
+			bus-range = <0x0 0xff>;
+			dma-coherent;
+			#interrupt-cells = <1>;
+			status = "okay";
+		};
+
+		mcu_sram: mcu_sram {
+			compatible = "mmio-sram";
+			reg = <0x0 0x0c800000 0x0 0x600000>;
+
+			#address-cells = <1>;
+			#size-cells = <1>;
+			ranges = <0 0x0 0x0c800000 0x600000>;
+		};
+
+		ipc_instance0: ipc_instance0 {
+			status = "okay";
+			compatible = "hobot,hobot-ipc";
+			mbox-names = "mbox-chan";
+			/***********[mbox]---[chan]----[tx]----[rx]***********/
+			mboxes = <&mailbox0	11	27	11>;
+			instance = <0>;
+			data_local_addr = /bits/ 64 <0xb4b00000>;
+			data_remote_addr = /bits/ 64 <0xb4d08000>;
+			data_size = <0x208000>;
+			ctrl_local_addr = /bits/ 64 <0xb4f10000>;
+			ctrl_remote_addr = /bits/ 64 <0xb4f10a00>;
+			ctrl_size = <0xa00>;
+		};
+
+		mailbox0: mailbox0@29f00000 {
+			status = "okay";
+			#mbox-cells = <3>;
+			compatible = "hobot,hobot-pl320";
+			reg = <0 0x29f00000 0 0x1000>;
+		};
+	};
+};
+
+
+&pinctrl_peri {
+	pinctrl_test_default: pinctrl_test_default {
+		pinmux {
+			function = "peri_i2c5";
+			groups = "peri_i2c5_scl", "peri_i2c5_sda";
+		};
+		pinconf {
+			groups = "peri_i2c5_scl", "peri_i2c5_sda";
+			drive-strength = <7>;
+			bias-pull-down;
+			input-disable;
+			low-power-disable;
+			slew-rate = <1>;
+			input-schmitt-disable;
+		};
+	};
+
+	pinctrl_test_sleep: pinctrl_test_sleep {
+		pinmux {
+			function = "peri_gpio";
+			groups = "peri_i2c5_scl", "peri_i2c5_sda";
+		};
+		pinconf {
+			groups = "peri_i2c5_scl", "peri_i2c5_sda";
+			drive-strength = <1>;
+			bias-pull-up;
+			input-enable;
+			low-power-enable;
+			slew-rate = <0>;
+			input-schmitt-enable;
+		};
+	};
+};
+
+&soc{
+	pinctrl_test: pinctrl_test {
+		compatible = "horizon, j6-pinctrl-test";
+		pinctrl-names = "default", "sleep";
+		pinctrl-0 = <&pinctrl_test_default>;
+		pinctrl-1 = <&pinctrl_test_sleep>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+	};
+};
+
+
+&soc{
+	gpio_test: gpio_test {
+		compatible = "hobot, test-gpio";
+		pairs = <2>;
+		test-times = <5>;
+		test-delay = <500>;
+		in-gpios = <
+			&peri_port0 19 GPIO_ACTIVE_HIGH
+			&peri_port0 20 GPIO_ACTIVE_HIGH
+			>;
+		out-gpios = <
+			&peri_port0 21 GPIO_ACTIVE_HIGH
+			&peri_port0 22 GPIO_ACTIVE_HIGH
+			>;
+		status = "okay";
+	};
+};
+
+
+#include "hobot-j6e-scmi.dtsi"

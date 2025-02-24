@@ -1,0 +1,9 @@
+if TARGET_VIRT
+
+config SYS_BOARD
+	default "j6-qemu"
+
+config SYS_VENDOR
+	default "hobot"
+
+endif

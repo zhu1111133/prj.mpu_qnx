@@ -1,0 +1,109 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Horizon Robotics J6P Virt Platform device tree
+ *
+ * Copyright (C) 2023 Horizon Robotics Co,.Ltd.
+ */
+
+/dts-v1/;
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+
+/ {
+	model = "Horizon Robotics J6P FPGA Verification Board";
+	compatible = "hobot,j6p-fpga";
+	#address-cells = <2>;
+	#size-cells = <2>;
+	interrupt-parent = <&gic>;
+
+	chosen {
+		stdout-path = "serial0:115200n8";
+	};
+
+	memory {
+		reg = <0x30 0x00000000 0x1 0x00000000>;
+		device_type = "memory";
+	};
+
+	aliases {
+		serial0 = &serial0;
+	};
+
+	gic: interrupt-controller@30B00000 {
+		compatible = "arm,gic-v3";
+		#interrupt-cells = <3>;
+		#address-cells = <2>;
+		#size-cells = <2>;
+		interrupt-controller;
+		reg = <0x00 0x30B00000 0x00 0x10000>,
+			<0x00 0x30B60000 0x00 0x10000>;
+		interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH>;
+		its: its@30290000 {
+			compatible = "arm,gic-v3-its";
+			msi-controller;
+			reg = <0x0 0x30290000 0x0 0x10000>;
+		};
+	};
+
+	psci {
+		compatible = "arm,psci-0.2";
+		method = "smc";
+	};
+
+	soc {
+		compatible = "simple-bus";
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		serial0: uart@23400000 {
+			compatible = "snps,dw-apb-uart";
+			reg = <0x0 0x23400000 0x0 0x10000>;
+			reg-shift = <2>;
+			reg-io-width = <4>;
+			interrupts = <GIC_SPI 23 IRQ_TYPE_LEVEL_HIGH>;
+			clock-frequency = <24000000>; //24MHz
+			u-boot,dm-pre-reloc;
+			status = "okay";
+		};
+
+		hobot_pcie0: ep@0x33060000 {
+			status = "okay";
+			compatible = "hobot,pcie";
+			reg = <0 0x34000000 0 0x400000>, /* dbi registers */
+				  <0x80 0x0 0x40 0x0>, /* PCI address space */
+				  <0x0 0x33060000 0x0 0x2000>, /* pcie apb */
+				  <0 0x33000000 0 0x1000>; /* hsi sys reg */
+			reg-names = "dbi", "config", "apb", "sysreg";
+			interrupts = <0 216 0x4>, <0 217 0x4>, <0 218 0x4>, <0 219 0x4>, /* inta, intb, intc, intd */
+						 <0 220 0x4>, <0 221 0x4>, <0 222 0x4>, <0 223 0x4>, /* edma0 - edma3 */
+						 <0 224 0x4>, <0 225 0x4>, <0 224 0x4>, <0 225 0x4>, /* edma4 - edma7 */
+						 <0 228 0x4>, <0 229 0x4>, <0 230 0x4>, <0 231 0x4>, /* edma8 - edma11 */
+						 <0 232 0x4>, <0 233 0x4>, <0 234 0x4>, <0 235 0x4>; /* edma12 - edma15 */
+			num-lanes = <2>;
+			num-ib-windows = <32>;
+			num-ob-windows = <32>;
+			//use-internal-refclk;
+			ctl-index = <0>;
+		};
+
+		hobot_pcie1: ep@0x33070000 {
+			status = "disabled";
+			compatible = "hobot,pcie";
+			reg = <0 0x34400000 0 0x400000>, /* dbi registers */
+				  <0xC0 0x0 0x40 0x0>, /* PCI address space */
+				  <0x0 0x33070000 0x0 0x1000>, /* pcie apb */
+				  <0 0x33000000 0 0x1000>; /* hsi sys reg */
+			reg-names = "dbi", "config", "apb", "sysreg";
+			interrupts = <0 236 0x4>, <0 237 0x4>, <0 238 0x4>, <0 239 0x4>, /* inta, intb, intc, intd */
+						 <0 240 0x4>, <0 241 0x4>, <0 242 0x4>, <0 243 0x4>, /* edma0 - edma3 */
+						 <0 244 0x4>, <0 245 0x4>, <0 244 0x4>, <0 245 0x4>, /* edma4 - edma7 */
+						 <0 248 0x4>, <0 249 0x4>, <0 250 0x4>, <0 251 0x4>, /* edma8 - edma11 */
+						 <0 252 0x4>, <0 253 0x4>, <0 254 0x4>, <0 255 0x4>; /* edma12 - edma15 */
+			num-lanes = <2>;
+			num-ib-windows = <32>;
+			num-ob-windows = <32>;
+			//use-internal-refclk;
+			ctl-index = <1>;
+		};
+	};
+};
