@@ -1,0 +1,17 @@
+menu "hb-hsm-test"
+
+config HB_PKG_HB_HSM_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_LIBLOG
+    select HB_PKG_LIBAUTOSENSE
+    select HB_PKG_LIBEFUSE
+    select HB_PKG_LIBLIFECYCLE
+    bool "Build libhsm testcase"
+    default y
+
+config HB_PKG_HB_HSM_TEST_PATH
+    depends on HB_PKG_HB_HSM_TEST
+    string "Path to hsm libhsm testcase"
+    default "test/qualitytest/source/S06_Security_System/intergrationtest/hb_hsm_test/"
+
+endmenu

@@ -1,0 +1,15 @@
+menu "libhbcgroup-api-test"
+
+config HB_PKG_LIBHBCGROUP_API_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_LIBHBCGROUP
+    select HB_PKG_HB_LIBGTEST
+    bool "Build libhbcgroup api testcase"
+    default y
+
+config HB_PKG_LIBHBCGROUP_API_TEST_PATH
+    depends on HB_PKG_LIBHBCGROUP_API_TEST
+    string "Path to libhbcgroup api testcase"
+    default "test/qualitytest/source/S21_Runtime/S21E11_Cgroup/api_test/"
+
+endmenu

@@ -1,0 +1,138 @@
+# case of api: hbn_xxx readme
+_echo:----hbn_camera_api----
+
+# api: hbn_camera_create
+#	args: port,sensor_name,sensor_addr,eeprom_addr,serial_addr,
+#		sensor_mode,fps,width,height,extra_mode,config_index,
+#		calib_lname,end_flag,
+#		mipi_en,rx_en,lane,phy,datatype,mipiclk,vc,end_flag,
+#		mipi_tx,lane,mipiclk,vpg,endflag,
+_echo:hbn_camera_create:port,sensor_name,sensor_addr,eeprom_addr,serial_addr,sensor_mode,fps,width,height,extra_mode,config_index,calib_lname,end_flag,mipi_en,rx_en,lane,phy,datatype,mipiclk,vc,end_flag,mipi_tx,lane,mipiclk,vpg,endflag,
+# api: hbn_camera_destroy
+#	args: port
+_echo:hbn_camera_destroy:port
+# api: hbn_camera_attach_to_vin
+#	args: port,flow
+_echo:hbn_camera_attach_to_vin:port,flow
+# api: hbn_camera_detach_from_vin
+#	args: port
+_echo:hbn_camera_detach_from_vin:port
+# api: hbn_camera_attach_to_deserial
+#	args: port,index,link
+_echo:hbn_camera_attach_to_deserial:port,index,link
+# api: hbn_camera_detach_from_deserial
+#	args: port
+_echo:hbn_camera_detach_from_deserial:port
+# api: hbn_camera_start
+#	args: port
+_echo:hbn_camera_start:port
+# api: hbn_camera_stop
+#	args: port
+_echo:hbn_camera_stop:port
+# api: hbn_camera_reset
+#	args: port
+_echo:hbn_camera_release:port
+# api: hbn_camera_change_fps
+#	args: port,fps
+_echo:hbn_camera_change:port,fps
+# api: hbn_camera_read_register
+#	args: port,type,addr
+_echo:hbn_camera_read_register:port,type,addr
+# api: hbn_camera_parse_emb
+#	args: port,emb_size(-2 no check,-1 to check,0 default),emb_data,...
+_echo:hbn_camera_parse_emb:port,emb_size(-2 no check,-1 to check,0 default),emb_data,...
+# api: hbn_camera_update_ae_info
+#	args: port,line,again,dgain
+_echo:hbn_camera_update_ae_info:port,line,again,dgain
+# api: hbn_camera_get_sns_info
+#	args: port,type
+_echo:hbn_camera_get_sns_info:port,type
+# api: hbn_camera_get_status
+#	args: port,check,inited,started,diag_enable,recov_enable,link_status,recoving
+_echo:hbn_camera_get_status:port,check,inited,started,diag_enable,recov_enable,link_status,recoving
+# api: hbn_camera_get_version
+#	args: port,type,check,name,version
+_echo:hbn_camera_get_version:port,type,check,name,version
+# api: hbn_camera_get_handle
+#	args: flow,port
+_echo:hbn_camera_get_handle:flow,port
+# api: hbn_camera_init_cfg
+#	args: cam_config
+_echo:hbn_camera_init_cfg:cam_config
+
+# api: hbn_deserial_create
+#	args: index,deserial_name,deserial_addr,link_map,
+#		poc_name,poc_addr,poc_map,poc_end_flag,
+#		link_desp0,link_desp1,link_desp2,link_desp3,
+#		trig_pin0,end_flag
+#		mipi_en,rx_en,lane,phy,datatype,mipiclk,vc,end_flag,
+#		mipi_tx,lane,mipiclk,vpg,endflag,
+_echo:hbn_deserial_create:index,deserial_name,deserial_addr,link_map,poc_name,poc_addr,poc_map,poc_end_flag,link_desp0,link_desp1,link_desp2,link_desp3,trig_pin0,end_flag,mipi_en,rx_en,lane,phy,datatype,mipiclk,vc,end_flag,mipi_tx,lane,mipiclk,vpg,endflag,
+# api: hbn_deserial_destroy
+#	args: index
+_echo:hbn_deserial_destroy:index
+# api: hbn_deserial_attach_to_vin
+#	args: index,link,flow
+_echo:hbn_deserial_attach_to_vin:index,link,flow
+# api: hbn_deserial_detach_from_vin
+#	args: index,link
+_echo:hbn_deserial_detach_from_vin:index,link
+
+# api: hbn_txser_create
+#	args: index,txser_name,txser_addr,link_map,
+#		end_flag
+_echo:hbn_txser_create:index,txser_name,txser_addr,link_map,end_flag
+# api: hbn_txser_destroy
+#	args: index
+_echo:hbn_txser_destroy:index
+# api: hbn_txser_attach_to_vin
+#	args: index,csi,flow
+_echo:hbn_txser_attach_to_vin:index,csi,flow
+# api: hbn_txser_detach_from_vin
+#	args: index,csi
+_echo:hbn_txser_detach_from_vin:index,csi
+# api: hbn_vflow_create_cfg
+#	args: vpm_config
+
+_echo:hbn_vflow_create_cfg:vpm_config
+# api: hbn_vflow_destroy
+#	args: flow(null for all)
+_echo:hbn_vflow_destroy:flow(null for all)
+# api: hbn_vflow_start
+# 	args: flow(null for all)
+_echo:hbn_vflow_start:flow(null for all)
+# api: hbn_vflow_stop
+# 	args: flow(null for all)
+_echo:hbn_vflow_stop:flow(null for all)
+# api: hbn_vnode_getframe
+# 	args: img_id,flow,node_type,node_index,ochn,img_type,
+#       PS: node_type=11: HB_VIN
+_echo:hbn_vnode_getframe:img_id,flow,node_type,node_index,ochn,img_type,
+# api: hbn_vnode_releaseframe
+# 	args: img_id(null for all)
+_echo:hbn_vnode_releaseframe:img_id(null for all)
+# api: frame_img_show
+# 	args: img_id(null for all)
+_echo:frame_img_show:img_id(null for all)
+# api: frame_img_dump
+# 	args: img_id(null for all),dump_name
+_echo:frame_img_dump:img_id(null for all),dump_name
+
+# fun: loop_start
+#	args: loop count(<=0 forever)
+_echo:loop_start:loop count(<=0 forever)
+# fun: loop_stop
+#	args: null
+_echo:loop_end
+# fun: sleep
+#	args: s
+_echo:sleep:s
+# fun: msleep
+#	args: ms
+_echo:msleep:ms
+# fun: usleep
+#	args: us
+_echo:msleep:us
+# fun: echo
+#	args: string
+_echo:echo:string

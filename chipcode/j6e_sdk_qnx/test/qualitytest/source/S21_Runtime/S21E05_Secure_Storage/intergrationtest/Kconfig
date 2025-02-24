@@ -1,0 +1,15 @@
+menu "securestorage-test"
+
+config HB_PKG_SECURESTORAGE_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_SECURE_STORAGE
+    select HB_PKG_HB_LIBGTEST
+    bool "Build secure storage testcase"
+    default y
+
+config HB_PKG_SECURESTORAGE_TEST_PATH
+    depends on HB_PKG_SECURESTORAGE_TEST
+    string "Path to secure storage testcase"
+    default "test/qualitytest/source/S21_Runtime/S21E05_Secure_Storage/intergrationtest/"
+
+endmenu

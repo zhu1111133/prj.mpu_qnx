@@ -1,0 +1,23 @@
+menu "libvio-test"
+
+config HB_PKG_LIBVIO_TEST
+    #depends on HB_COMP_QUALITYTEST
+    select HB_PKG_LIBVPF
+	select HB_PKG_LIBVPFHL
+	select HB_PKG_LIBVIO
+	select HB_PKG_LIBDISP
+	#select HB_PKG_LIBGPU
+	#select HB_PKG_LIBBPU
+	select HB_PKG_LIBMM
+	select HB_PKG_LIBHBPLAYER
+    select HB_PKG_LIBHBPOWERCTL
+    #select HB_PKG_HB_LIBGTEST
+    bool "Build libvio testcase"
+    default y
+
+config HB_PKG_LIBVIO_TEST_PATH
+    depends on HB_PKG_LIBVIO_TEST
+    string "Path to libvio testcase"
+    default "test/qualitytest/source/S09_VPS/intergrationtest/"
+
+endmenu

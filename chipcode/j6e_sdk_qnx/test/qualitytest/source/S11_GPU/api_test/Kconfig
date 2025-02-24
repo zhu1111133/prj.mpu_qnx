@@ -1,0 +1,18 @@
+menu "gpu-api-test"
+
+config HB_PKG_GPU_API_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_HB_LIBGTEST
+    select HB_PKG_LIBHBMEM
+    select HB_PKG_LIBGPU
+    select HB_PKG_LIBWAYLAND
+    select HB_PKG_LIBDRM
+    bool "Build gpu api testcase"
+    default y
+
+config HB_PKG_GPU_API_TEST_PATH
+    depends on HB_PKG_GPU_API_TEST
+    string "Path to gpu api testcase"
+    default "test/qualitytest/source/S11_GPU/api_test"
+
+endmenu

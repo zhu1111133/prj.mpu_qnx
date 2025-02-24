@@ -1,0 +1,33 @@
+{
+    "pipeline0": {
+        "pym_node0": {
+            "common": {
+                "hw_id": 0,
+                "pym_mode": 3,
+                "output_buf_num": 6
+            },
+            "chn": {
+                "src_in_width": 640,
+                "src_in_height": 448,
+                "src_in_stride_y": 640,
+                "src_in_stride_uv": 640,
+                "ds_roi_en": 1,
+                "ds_roi_uv_bypass": 0,
+                "ds_roi": [
+                    {
+                        "ds_roi_layer": 0,
+                        "ds_roi_sel": 0,
+                        "ds_roi_start_top": 0,
+                        "ds_roi_start_left": 0,
+                        "ds_roi_region_width": 640,
+                        "ds_roi_region_height": 448,
+                        "ds_roi_wstride_y": 640,
+                        "ds_roi_wstride_uv": 640,
+                        "ds_roi_out_width": 640,
+                        "ds_roi_out_height": 448
+                    }
+                ]
+            }
+        }
+    }
+}

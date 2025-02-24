@@ -1,0 +1,22 @@
+menu "libvio-api-test"
+
+config HB_PKG_LIBVIO_API_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_LIBVPF
+	select HB_PKG_LIBVPFHL
+	select HB_PKG_LIBVIO
+	select HB_PKG_LIBDISP
+	select HB_PKG_LIBGPU
+	select HB_PKG_LIBBPU
+	select HB_PKG_LIBMM
+    select HB_PKG_HB_LIBGTEST
+    select HB_PKG_LIBHBPLAYER
+    bool "Build libvio-api testcase"
+    default y
+
+config HB_PKG_LIBVIO_API_TEST_PATH
+    depends on HB_PKG_LIBVIO_API_TEST
+    string "Path to libvio-api testcase"
+    default "test/qualitytest/source/S09_VPS/api_test/single_api_test/"
+
+endmenu

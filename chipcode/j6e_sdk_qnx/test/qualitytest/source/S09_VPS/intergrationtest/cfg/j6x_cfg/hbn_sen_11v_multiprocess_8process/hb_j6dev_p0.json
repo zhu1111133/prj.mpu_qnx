@@ -1,0 +1,30 @@
+{
+	"comment": "1v 3840x2160 1v 1920x1280 ovx3c(lce fov100) raw12 -> max96712 sub-board",
+    "deserial_1": {
+        "deserial_name": "max96712",
+        "deserial_addr": "0x29",
+        "deserial_gpio": {
+            "camerr_pin": [4, 6, 8, 10],
+            "trig_pin": [5]
+        },
+        "link_desp": ["ovx3cstd:4@16896","ovx3cstd:4@16896","ovx3cstd:4@16896","ovx3cstd:4@16896"],
+        "poc": {
+            "poc_addr": "0x28",
+            "poc_map": "0x3210"
+        }
+    },
+    "port_3": {
+        "sensor_name": "ovx3cstd",
+        "serial_addr": "0x41",
+        "sensor_addr": "0x11",
+        "eeprom_addr": "0x51",
+        "sensor_mode": 5,
+        "fps": 30,
+        "width": 1920,
+        "height": 1280,
+        "extra_mode": 4,
+        "config_index": 16896,
+        "deserial_index": 1,
+        "deserial_port": 0
+    }
+}

@@ -1,0 +1,14 @@
+menu "osal-test"
+
+config HB_PKG_OSAL_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_KERNEL
+    bool "Build OSAL testcase"
+    default y
+
+config HB_PKG_OSAL_TEST_PATH
+    depends on HB_PKG_OSAL_TEST
+    string "Path to OSAL testcase"
+    default "test/qualitytest/source/S21_Runtime/S21E13_OSAL/api_test"
+
+endmenu

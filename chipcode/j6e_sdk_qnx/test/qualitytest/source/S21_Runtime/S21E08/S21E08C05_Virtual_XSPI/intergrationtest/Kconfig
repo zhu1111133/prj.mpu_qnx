@@ -1,0 +1,13 @@
+menu "vspiflash-test"
+
+config HB_PKG_VSPIFLASH_TEST
+    depends on HB_COMP_QUALITYTEST
+    bool "Build VSPIFLASH testcase"
+    default y
+
+config HB_PKG_VSPIFLASH_TEST_PATH
+    depends on HB_PKG_VSPIFLASH_TEST
+    string "Path to VSPIFLASH testcase"
+    default "test/qualitytest/source/S21_Runtime/S21E08/S21E08C05_Virtual_XSPI/intergrationtest"
+
+endmenu

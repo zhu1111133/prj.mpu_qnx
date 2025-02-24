@@ -1,0 +1,11 @@
+Acore ipc_test_case.cpp case分类
+
+
+CPU & MCU   定制模式 (case57-75)  
+CPU & VDSP  默认模式 (case76-93)
+CPU & VDSP  定制模式 (case94-112)
+VDSP & MCU  定制模式  (case113-131)
+VDSP0 & VDSP1 默认模式 (case132-149)
+VDSP0 & VDSP1 定制模式 (case150-168)
+VM0 & VM1     默认模式 (case169-186)
+VM0 & VM1     定制模式 (case187-205)

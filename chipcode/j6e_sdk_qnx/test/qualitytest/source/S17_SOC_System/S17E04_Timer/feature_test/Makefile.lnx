@@ -1,0 +1,34 @@
+ifeq ($(CROSS_COMPILE), )
+CROSS_COMPILE = aarch64-linux-gnu-
+endif
+CC  = $(CROSS_COMPILE)gcc
+CXX = $(CROSS_COMPILE)g++
+
+target = ./create_delete_timer
+
+INCS += -I./
+
+CFLAGS = -W -O0 -fPIC $(INCS)
+ifneq ($(ASAN), )
+    CFLAGS += -fsanitize=address -fsanitize=leak -fsanitize-recover=address
+endif
+
+LIBS = -lpthread
+
+SOURCES = create_delete_timer.c
+SOURCES += $(wildcard ./*.c)
+
+objects=$(patsubst %.c,%.o,$(patsubst %.cpp,%.o,$(SOURCES)))
+
+%.o : %.cpp
+	$(CXX) $(CFLAGS) $(LIBS) -c $< -o $@
+%.o : %.c
+	$(CC) $(CFLAGS) $(LIBS) -c $< -o $@
+
+$(target) : $(objects)
+	$(CC) $^ -o $@  $(LDFLAGS) $(CFLAGS) $(LIBS)
+	rm -rf $(objects)
+
+clean :
+	rm -rf $(target)
+	rm -rf $(objects)

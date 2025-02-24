@@ -1,0 +1,30 @@
+# 通过内核驱动测试acore dma的功能
+void print_info(){
+	test_debug(TAG, "test_chn: c");
+	test_debug(TAG, "test_loop: l");
+	test_debug(TAG, "test_buf_alloc: a     --0: dma_alloc_coherent, 1: dma_pool, 2: api, kmalloc");
+	test_debug(TAG, "test_buf_map: m       --0: dma_map_page, 1: dma_map_single");
+	test_debug(TAG, "max_buf_size: s       --0: test dma transfer: dma1 not max buf size, 1: dma1 use max buf size");
+	test_debug(TAG, "test_dma_pace: p      --0: DDR->SRAM, 1: SRAM->DDR, 2: DDR->DDR, 3: SRAM->SRAM");
+}
+
+#安装DMA测试驱动程序
+rm -rf /userdata/log/*
+cd /mnt/test/qualitytest/source/S17_os_Soc_Subsystem/S17E03_DMA/acore_dma_driver/
+insmod hobot_acore_dma.ko
+rmmod hobot_acore_dma.ko
+
+# 测试用例执行示例
+#dma0 chn0: loop 1000 times, coherent, map_page
+./test_acore_dma -c 1 -l 1000 -a 0 -m 0
+
+#dma0 chn0~3: loop 1000 times, coherent
+./test_acore_dma -c 15 -l 1000 -a 0 -m 0 -s 0
+
+#dma0 chn0: loop 1000 times, kmalloc, dma_map_single, DDR->DDR
+./test_acore_dma -c 1 -l 100000 -a 2 -m 1 -p 2
+
+#dma0 chn0: loop 1000 times, dma_pool, dma_map_page, SRAM->DDR
+./test_acore_dma -c 1 -l 100000 -a 1 -m 0 -p 1
+
+

@@ -1,0 +1,15 @@
+menu "libipcfhal-test"
+
+config HB_PKG_LIBIPCFHAL_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_LIBIPCFHAL
+    select HB_PKG_HB_LIBGTEST
+    bool "Build libipcfhal test"
+    default y
+
+config HB_PKG_LIBIPCFHAL_TEST_PATH
+    depends on HB_PKG_LIBIPCFHAL_TEST
+    string "Path to libipcfhal test"
+    default "test/qualitytest/source/S17_SOC_System/S17E09_IPC/intergrationtest/libipcfhal_test"
+
+endmenu

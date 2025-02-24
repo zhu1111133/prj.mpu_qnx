@@ -1,0 +1,19 @@
+menu "display-test"
+
+config HB_PKG_DISPLAY_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_LIBDISP
+    select HB_PKG_LIBVIO
+    select HB_PKG_LIBHBMEM
+    select HB_PKG_LIBLOG
+    select HB_PKG_LIBDRM
+    select HB_PKG_HB_LIBGTEST
+    bool "Build display testcase"
+    default y
+
+config HB_PKG_DISPLAY_TEST_PATH
+    depends on HB_PKG_DISPLAY_TEST
+    string "Path to display testcase"
+    default "test/qualitytest/source/S12_Display/intergrationtest"
+
+endmenu

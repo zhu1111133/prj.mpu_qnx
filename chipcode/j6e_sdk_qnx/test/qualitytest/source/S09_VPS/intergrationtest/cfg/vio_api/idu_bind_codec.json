@@ -1,0 +1,25 @@
+{
+    "pipeline0": {
+        "bind": [
+            {
+                "source": "idu_node0",
+                "src_out_channel": 1,
+                "destination": "codec_node0",
+                "dst_input_channel": 0
+            }
+        ],
+        "idu_node0": {
+            "idu_node_id": 0,
+            "cfg_file": "/app/testcase/S09_VPS/testsuite/cfg/idu_hbn_cfg/vnode_hbn_pym_send_idu_mipitx_1080p/idu_config.json"
+        },
+        "codec_node0": {
+            "input_width": 640,
+            "input_height": 480,
+            "output_width": 640,
+            "output_height": 480,
+            "buf_num": 8,
+            "fb_buf_num": 8,
+            "channel_idx": 0
+        }
+    }
+}

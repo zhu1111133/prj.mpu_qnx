@@ -1,0 +1,44 @@
+{
+    "inputRes": [
+        1920,
+        1376
+    ],
+    "param": {
+        "fov": 192.0,
+        "diameter": 1376,
+        "offsetX": 0,
+        "offsetY": 0
+    },
+    "outputRes": [
+        400,
+        778
+    ],
+    "transformations": [
+        {
+            "transformation": "Custom",
+            "position": [
+                0,
+                0,
+                400,
+                778
+            ],
+            "ptz": [
+                0,
+                0,
+                1
+            ],
+            "roi": {
+                "x": 0,
+                "y": 0,
+                "w": 400,
+                "h": 778
+            },
+            "param": {
+                "customTransformation": "/app/bin/vps/vpm/cfg/j6x_cfg/hbn_4v_cpe4_ddr_gdc_bind_sth_apa/camera_2_gdc.txt"
+            }
+        }
+    ],
+    "mode": "semiplanar420",
+    "eccMode": "eccDisabled",
+    "colourspace": "yuv"
+}

@@ -1,0 +1,17 @@
+menu "bpu-os-test"
+
+config HB_PKG_BPU_OS_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_LIBBPU
+    select HB_PKG_LIBHBMEM
+    select HB_PKG_HB_LIBGTEST
+    select HB_PKG_LIBHB_CRYPTO
+    bool "Build libbpu os testcase"
+    default y
+
+config HB_PKG_BPU_OS_TEST_PATH
+    depends on HB_PKG_BPU_OS_TEST
+    string "Path to libbpu os testcase"
+    default "test/qualitytest/source/S04_BPU/feature_test"
+
+endmenu

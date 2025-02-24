@@ -1,0 +1,9 @@
+gps_time.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/src/gps_time.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/../../../../../../../external/liblog/include/logging.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/../../../../../../../external/liblog/include/log.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/../../../../../../../external/liblog/include/uio.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/../../../../../../../external/liblog/include/logd.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/../../../../../../../external/liblog/include/android/log.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/../../../../../../../external/liblog/include/./ratelimit.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/src/gps_time.h

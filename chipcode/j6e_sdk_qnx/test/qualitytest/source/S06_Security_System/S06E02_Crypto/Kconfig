@@ -1,0 +1,16 @@
+menu "libhbcrypto-test"
+
+config HB_PKG_LIBHBCRYPTO_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_LIBHB_CRYPTO
+	select HB_PKG_OPENSSL_ENGINE
+    select HB_PKG_LIBLOG
+    bool "Build libhbcrypto testcase"
+    default y
+
+config HB_PKG_LIBHBCRYPTO_TEST_PATH
+    depends on HB_PKG_LIBHBCRYPTO_TEST
+    string "Path to libhbcrypto testcase"
+    default "test/qualitytest/source/S06_Security_System/S06E02_Crypto"
+
+endmenu

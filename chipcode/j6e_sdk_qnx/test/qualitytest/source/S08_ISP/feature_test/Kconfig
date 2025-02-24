@@ -1,0 +1,16 @@
+menu "isp-test"
+
+config HB_PKG_ISP_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_LIBVIO
+    select HB_PKG_HB_LIBGTEST
+    select HB_PKG_LIBHBPLAYER
+    bool "Build isp testcase"
+    default y
+
+config HB_PKG_ISP_TEST_PATH
+    depends on HB_PKG_ISP_TEST
+    string "Path to isp testcase"
+    default "test/qualitytest/source/S08_ISP/feature_test"
+
+endmenu

@@ -1,0 +1,14 @@
+menu "bl31-feature-test"
+
+config HB_PKG_BL31_FEATURE_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_KERNEL
+    bool "Build bl31 intergration testcase"
+    default y
+
+config HB_PKG_BL31_FEATURE_TEST_PATH
+    depends on HB_PKG_BL31_FEATURE_TEST
+    string "Path to bl31 feature testcase"
+    default "test/qualitytest/source/S02_Boot_Update/S02E01_BL31/feature_test/"
+
+endmenu

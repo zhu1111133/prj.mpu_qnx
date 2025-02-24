@@ -1,0 +1,485 @@
+{
+	"log_level": 0,
+	"config_num": 48,
+	"config_num_max":256,
+	"config_0": {
+		"name": "cpu2cpu_ins5ch0",
+		"instance": 5,
+		"channel": 0,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_1": {
+		"name": "cpu2cpu_ins5ch1",
+		"instance": 5,
+		"channel": 1,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_2": {
+		"name": "cpu2cpu_ins5ch2",
+		"instance": 5,
+		"channel": 2,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_3": {
+		"name": "cpu2cpu_ins5ch3",
+		"instance": 5,
+		"channel": 3,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_4": {
+		"name": "cpu2cpu_ins5ch4",
+		"instance": 5,
+		"channel": 4,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_5": {
+		"name": "cpu2cpu_ins5ch5",
+		"instance": 5,
+		"channel": 5,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_6": {
+		"name": "cpu2cpu_ins5ch6",
+		"instance": 5,
+		"channel": 6,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_7": {
+		"name": "cpu2cpu_ins5ch7",
+		"instance": 5,
+		"channel": 7,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_8": {
+		"name": "cpu2cpu_ins6ch0",
+		"instance": 6,
+		"channel": 0,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_9": {
+		"name": "cpu2cpu_ins6ch1",
+		"instance": 6,
+		"channel": 1,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_10": {
+		"name": "cpu2cpu_ins6ch2",
+		"instance": 6,
+		"channel": 2,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_11": {
+		"name": "cpu2cpu_ins6ch3",
+		"instance": 6,
+		"channel": 3,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_12": {
+		"name": "cpu2cpu_ins6ch4",
+		"instance": 6,
+		"channel": 4,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_13": {
+		"name": "cpu2cpu_ins6ch5",
+		"instance": 6,
+		"channel": 5,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_14": {
+		"name": "cpu2cpu_ins6ch6",
+		"instance": 6,
+		"channel": 6,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_15": {
+		"name": "cpu2cpu_ins6ch7",
+		"instance": 6,
+		"channel": 7,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_16": {
+		"name": "cpu2mcu_ins1ch0",
+		"instance": 1,
+		"channel": 0,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_17": {
+		"name": "cpu2mcu_ins1ch1",
+		"instance": 1,
+		"channel": 1,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_18": {
+		"name": "cpu2mcu_ins1ch2",
+		"instance": 1,
+		"channel": 2,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_19": {
+		"name": "cpu2mcu_ins1ch3",
+		"instance": 1,
+		"channel": 3,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_20": {
+		"name": "cpu2mcu_ins1ch4",
+		"instance": 1,
+		"channel": 4,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_21": {
+		"name": "cpu2mcu_ins1ch5",
+		"instance": 1,
+		"channel": 5,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_22": {
+		"name": "cpu2mcu_ins1ch6",
+		"instance": 1,
+		"channel": 6,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_23": {
+		"name": "cpu2mcu_ins1ch7",
+		"instance": 1,
+		"channel": 7,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_24": {
+		"name": "cpu2mcu_ins0ch0",
+		"instance": 0,
+		"channel": 0,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_25": {
+		"name": "cpu2mcu_ins0ch1",
+		"instance": 0,
+		"channel": 1,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_26": {
+		"name": "cpu2mcu_ins0ch2",
+		"instance": 0,
+		"channel": 2,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_27": {
+		"name": "cpu2mcu_ins0ch3",
+		"instance": 0,
+		"channel": 3,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_28": {
+		"name": "cpu2mcu_ins0ch4",
+		"instance": 0,
+		"channel": 4,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_29": {
+		"name": "cpu2mcu_ins0ch5",
+		"instance": 0,
+		"channel": 5,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_30": {
+		"name": "cpu2mcu_ins0ch6",
+		"instance": 0,
+		"channel": 6,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_31": {
+		"name": "cpu2mcu_ins0ch7",
+		"instance": 0,
+		"channel": 7,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_32": {
+		"name": "cpu2vdsp_ins24ch0",
+		"instance": 24,
+		"channel": 0,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_33": {
+		"name": "cpu2vdsp_ins24ch1",
+		"instance": 24,
+		"channel": 1,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_34": {
+		"name": "cpu2vdsp_ins24ch2",
+		"instance": 24,
+		"channel": 2,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_35": {
+		"name": "cpu2vdsp_ins24ch3",
+		"instance": 24,
+		"channel": 3,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_36": {
+		"name": "cpu2vdsp_ins24ch4",
+		"instance": 24,
+		"channel": 4,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_37": {
+		"name": "cpu2vdsp_ins24ch5",
+		"instance": 24,
+		"channel": 5,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_38": {
+		"name": "cpu2vdsp_ins24ch6",
+		"instance": 24,
+		"channel": 6,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_39": {
+		"name": "cpu2vdsp_ins24ch7",
+		"instance": 24,
+		"channel": 7,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_40": {
+		"name": "cpu2mcu_ins3ch0",
+		"instance": 3,
+		"channel": 0,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_41": {
+		"name": "cpu2mcu_ins3ch1",
+		"instance": 3,
+		"channel": 1,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_42": {
+		"name": "cpu2mcu_ins3ch2",
+		"instance": 3,
+		"channel": 2,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_43": {
+		"name": "cpu2mcu_ins3ch3",
+		"instance": 3,
+		"channel": 3,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_44": {
+		"name": "cpu2mcu_ins3ch4",
+		"instance": 3,
+		"channel": 4,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_45": {
+		"name": "cpu2mcu_ins3ch5",
+		"instance": 3,
+		"channel": 5,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_46": {
+		"name": "cpu2mcu_ins3ch6",
+		"instance": 3,
+		"channel": 6,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	},
+	"config_47": {
+		"name": "cpu2mcu_ins3ch7",
+		"instance": 3,
+		"channel": 7,
+		"pkg_size_max": 4096,
+		"fifo_size": 64000,
+		"fifo_type": 0,
+		"ipcf_dev_path":"/dev/ipcdrv",
+		"ipcf_dev_name":"ipcdrv"
+	}
+}

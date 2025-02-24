@@ -1,0 +1,13 @@
+menu "i2c-test"
+
+config HB_PKG_I2C_TEST
+    depends on HB_COMP_QUALITYTEST
+    bool "Build I2C intergration testcase"
+    default y
+
+config HB_PKG_I2C_TEST_PATH
+    depends on HB_PKG_I2C_TEST
+    string "Path to I2C api testcase"
+    default "test/qualitytest/source/S16_Peripheral/S16E02_I2C/intergrationtest"
+
+endmenu

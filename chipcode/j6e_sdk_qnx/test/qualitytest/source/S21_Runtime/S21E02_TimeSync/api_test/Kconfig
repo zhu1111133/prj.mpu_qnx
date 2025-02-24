@@ -1,0 +1,14 @@
+menu "libtimesynchal-api-test"
+
+config HB_PKG_LIBTIMESYNCHAL_API_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_LIBTIMESYNCHAL
+    bool "Build libtimesynchal api testcase"
+    default y
+
+config HB_PKG_LIBTIMESYNCHAL_API_TEST_PATH
+    depends on HB_PKG_LIBTIMESYNCHAL_API_TEST
+    string "Path to libtimesynchal api testcase"
+    default "test/qualitytest/source/S21_Runtime/S21E02_TimeSync/api_test"
+
+endmenu

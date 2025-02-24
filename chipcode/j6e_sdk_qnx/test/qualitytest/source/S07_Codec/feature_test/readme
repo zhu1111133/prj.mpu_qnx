@@ -1,0 +1,57 @@
+
+程序编译
+1、配置以下2个变量
+TARGET_TMPROOTFS_DIR=提测镜像包里appsdk/usr路径
+CROSS_COMPILE=提测镜像包里appsdk/toolchain/${gcc目录}/bin/aarch64-linux-gnu-
+2、make clean
+3、make
+
+code:
+    说明:
+    1.在服务器上执行make,编译cpp
+    2.生成的test_codec和start.sh上传到板子上，放在同一级目录
+    3.新建/userdata/codec目录，把资源包res.zip上传到同一级目录下，运行：unzip res.zip
+    4.把md5目录下的md5文件传倒codec目录下
+    5.运行start.sh
+
+    运行单个用例
+    sh start MediaCodecTestFunc.test_encoding_case_h265_3840x2160_420p_qp_map
+    运行整个用例
+    sh start all
+    运行某一类
+    sh start MediaCodecTestFunc.*
+    sh start MediaCodecJpegTest.*
+    sh start MediaCodecMJpegTest.* 
+    sh start MediaCodecAudioTest.* 
+
+    备注：
+    1.查看脚本跑完的最后的md5值，不一致的md5会爆出来，查看图片是否正常即可
+    2.脚本包含H265，Jpeg，Mjpeg，audio模块的大部分用例，除了休眠唤醒和查看日志的几条用例，可以再用例表的最后查看
+
+
+muxer:
+    运行前的准备：
+    1.把common_cfg目录传到当前目录
+    2.把video.zip传到当前目录
+    3.把XPPXROC-939.zip中的文件解压放在当前目录
+    4执行 解压 video.zip XPPXROC-939.zip，将音视频文件拷贝到当前目录
+    5.把.sh脚本放在当前目录
+    common_cfg:  文件文件目录，运行时上传整个目录到板子
+
+    start.sh:
+    可以全量运行（除了其中几个用其他脚本运行的用例和多进程共享的用例）
+    *.sh （运行其他几个测试用例）
+
+    video.zip：   用例中需要用到的音频视频输入，运行时整个包放到板子即可
+    XPPXROC-939.zip：用例中需要用到的需要修复的mp4文件
+
+
+recorder
+    common_cfg:  文件文件目录，运行时上传整个目录到板子
+
+
+    start.sh:
+    可以全量运行（除了其中几个用其他脚本运行的用例和多进程共享的用例）
+    1: run Video recording  (需接入0233)
+    2: run Audio recording   （需要接入音频接收器）
+    ex： sh start.sh 1

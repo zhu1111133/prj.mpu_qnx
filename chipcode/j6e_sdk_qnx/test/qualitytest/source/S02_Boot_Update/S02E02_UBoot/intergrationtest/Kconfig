@@ -1,0 +1,13 @@
+menu "S02E02_UBOOT-intergrationtest"
+
+config HB_PKG_S02E02_UBOOT_INTERGRATIONTEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_KERNEL
+    bool "Build S02E02_UBOOT intergration testcase"
+    default y
+
+config HB_PKG_S02E02_UBOOT_INTERGRATIONTEST_PATH
+    depends on HB_PKG_S02E02_UBOOT_INTERGRATIONTEST
+    string "Path to S02E02_UBOOT intergration testcase"
+    default "test/qualitytest/source/S02_Boot_Update/S02E02_UBoot/intergrationtest/"
+endmenu

@@ -1,0 +1,17 @@
+menu "hsm-engine-test"
+
+config HB_PKG_HSM_ENGINE_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_HB_LIBGTEST
+    select HB_PKG_LIBSSL
+    select HB_PKG_SECURE_STORAGE
+    select HB_PKG_OPENSSL_ENGINE
+    bool "Build hsm openssl engine testcase"
+    default y
+
+config HB_PKG_HSM_ENGINE_TEST_PATH
+    depends on HB_PKG_HSM_ENGINE_TEST
+    string "Path to hsm openssl engine testcase"
+    default "test/qualitytest/source/S06_Security_System/intergrationtest/hsm_engine_test/"
+
+endmenu

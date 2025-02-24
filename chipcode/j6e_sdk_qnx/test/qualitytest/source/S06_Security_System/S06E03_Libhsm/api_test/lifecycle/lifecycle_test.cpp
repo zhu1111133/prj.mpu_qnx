@@ -1,0 +1,389 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <gtest/gtest.h>
+extern "C" {
+	#include <tee_client_api.h>
+	#include <hb_lifecycle.h>
+	#include <common_log.h>
+}
+#define TAG "[LifecycleTest]"
+using namespace ::testing;
+class HbLifecycleTest:public testing::Test {
+protected:
+	static void SetUpTestCase(){
+          	std::cout << "SetUp HbLifecycleTest API Test case" << std::endl;
+	}
+	static void TearDownTestCase(){
+          	std::cout << "TearDown HbLifecycleTest API Test case" << std::endl;
+	}
+	virtual void SetUp(){
+	}
+	virtual void TearDown(){
+	}
+public:
+	void *nop;
+};
+#define FPGA_ENV 1
+//case id QT-S06-API-30007
+TEST_F (HbLifecycleTest, LifecycleReadTest)
+{
+	TEEC_Result Res;
+	uint32_t state;
+	Res = hb_lifecycle_read(&state);
+	EXPECT_EQ(Res, (uint32_t)TEEC_SUCCESS);
+	return;
+}
+#ifdef FPGA_ENV
+//case id QT-S06-API-30008
+TEST_F (HbLifecycleTest, LifecycleReadRetryTest)
+{
+	uint32_t i;
+	TEEC_Result Res;
+	uint32_t state;
+	for(i=0;i<100;i++){
+		Res = hb_lifecycle_read(&state);
+		EXPECT_EQ(Res, (uint32_t)TEEC_SUCCESS);
+	}
+	return;
+}
+//case id QT-S06-API-30009
+TEST_F (HbLifecycleTest, LifecycleReadNullTest)
+{
+	TEEC_Result Res;
+	Res = hb_lifecycle_read(NULL);
+	EXPECT_EQ(Res, (uint32_t)TEEC_ERROR_BAD_PARAMETERS);//错误码？
+	return;
+}
+//case id QT-S06-API-30010
+TEST_F (HbLifecycleTest, LifecycleForkReadTest)
+{
+	TEEC_Result Res;
+	uint32_t state;
+	pid_t pid;
+	pid = fork();
+	if (pid > 0) {
+		Res = hb_lifecycle_read(&state);
+		EXPECT_EQ(Res, (uint32_t)TEEC_SUCCESS);
+	}
+	else if (pid == 0) {
+		pid=fork();
+		if(pid == 0){
+			Res = hb_lifecycle_read(&state);
+			EXPECT_EQ(Res, (uint32_t)TEEC_SUCCESS);
+			exit(0);
+		}
+		else if (pid > 0){
+			Res = hb_lifecycle_read(&state);
+			EXPECT_EQ(Res, (uint32_t)TEEC_SUCCESS);
+			exit(0);
+		}
+	}
+	else {
+		test_err(TAG, "fork error");
+		exit(0);
+	}
+	return;
+}
+//case id QT-S06-API-30011 先读当前阶段
+TEST_F (HbLifecycleTest, LifecycleWriteDowngradeTest)
+{
+	TEEC_Result Res;
+	uint32_t sta;
+	uint32_t state ;
+	uint32_t statere;
+	Res = hb_lifecycle_read(&sta);
+	EXPECT_EQ(Res, (uint32_t)TEEC_SUCCESS);
+	for(state = sta; state >= LIFECYCLE_ATE;state--) {
+		Res = hb_lifecycle_write(state);
+		EXPECT_EQ(Res, (uint32_t)TEEC_SUCCESS);//报错
+		Res = hb_lifecycle_read(&statere);
+		EXPECT_EQ(Res, (uint32_t)TEEC_SUCCESS);
+		EXPECT_EQ(state, statere);
+		state--;
+	}
+	return;
+}
+//case id QT-S06-API-30012 先读当前阶段
+TEST_F (HbLifecycleTest, LifecycleWriteUpgradeTest)
+{
+	TEEC_Result Res;
+	uint32_t sta;
+	uint32_t state;
+	uint32_t statere;
+	Res = hb_lifecycle_read(&sta);
+	EXPECT_EQ(Res, (uint32_t)TEEC_SUCCESS);
+	for(state = sta;state <= LIFECYCLE_OHP;state++) {
+		Res = hb_lifecycle_write(state);
+		EXPECT_EQ(Res, (uint32_t)TEEC_SUCCESS);
+		Res = hb_lifecycle_read(&statere);
+		EXPECT_EQ(Res, (uint32_t)TEEC_SUCCESS);
+		EXPECT_EQ(state, statere);
+		state++;
+	}
+	return;
+}
+//case id QT-S06-API-30013
+TEST_F (HbLifecycleTest, LifecycleWriteErrValueTest)
+{
+	TEEC_Result Res;
+	uint32_t state = -1;
+	Res = hb_lifecycle_write(state);
+	EXPECT_EQ(Res, (uint32_t)TEEC_ERROR_BAD_PARAMETERS);
+	return;
+}
+//case id QT-S06-API-30014
+TEST_F (HbLifecycleTest, LifecycleWriteErrValue5Test)
+{
+	TEEC_Result Res;
+	uint32_t state = 5;
+	Res = hb_lifecycle_write(state);
+	EXPECT_EQ(Res, (uint32_t)TEEC_ERROR_BAD_PARAMETERS);
+	return;
+}
+//case id QT-S06-API-30015
+TEST_F (HbLifecycleTest, LifecycleWriteRetryTest)
+{
+	uint32_t i;
+	TEEC_Result Res;
+	uint32_t state = 0;
+	for(i=0;i<100;i++){
+		Res = hb_lifecycle_write(state);
+		EXPECT_EQ(Res, (uint32_t)TEEC_ERROR_BAD_PARAMETERS);
+	}
+	return;
+}
+TEST_F (HbLifecycleTest, LifecycleWriteTest)
+{
+	TEEC_Result Res;
+	uint32_t state = LIFECYCLE_RKG;;
+	uint32_t statere;
+	uint32_t state_early = LIFECYCLE_RKG;
+	while(state < LIFECYCLE_IFD) {
+		Res = hb_lifecycle_write(state);
+		EXPECT_EQ(Res, (uint32_t)TEEC_SUCCESS);
+		Res = hb_lifecycle_read(&statere);
+		EXPECT_EQ(Res, (uint32_t)TEEC_SUCCESS);
+		EXPECT_EQ(state, statere);
+		state++;
+	}
+	while(state <= LIFECYCLE_RIP) {
+		Res = hb_lifecycle_write(state);
+		EXPECT_EQ(Res, (uint32_t)TEEC_ERROR_ACCESS_DENIED);
+		state++;
+	}
+	for(state_early = LIFECYCLE_ATE; state_early < LIFECYCLE_RIP; state_early++) {
+          	test_debug(TAG, "State is %d", state_early);
+		if(state_early < LIFECYCLE_OHP)
+		{
+			Res = hb_lifecycle_write(state_early);
+			EXPECT_EQ(Res, (uint32_t)TEEC_ERROR_ACCESS_DENIED);
+		} else if(state_early == LIFECYCLE_OHP) {
+			Res = hb_lifecycle_write(state_early);
+			EXPECT_EQ(Res, (uint32_t)TEEC_SUCCESS);
+		} else {
+			Res = hb_lifecycle_write(state_early);
+			EXPECT_EQ(Res, (uint32_t)TEEC_ERROR_ACCESS_DENIED);
+		}
+	}
+	return;
+}
+TEST_F (HbLifecycleTest, LifecycleAuthWriteTest)
+{
+	TEEC_Result Res;
+	uint32_t state = LIFECYCLE_RKG;;
+	uint32_t statere;
+	uint8_t Iv[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb };
+	uint8_t Nouce[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff,
+				0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff };
+    uint8_t Gmac[] = { 0x87, 0xc2, 0xe0, 0xd9, 0xe1, 0x22, 0x08, 0x19, 0x21, 0x02, 0x8f, 0x49, 0x0b, 0x11, 0xc5, 0x07 };
+	Nouce[0]++;
+	Res = hb_lifecycle_auth_write(state, Nouce, sizeof(Nouce), Iv, sizeof(Iv), Gmac, sizeof(Gmac));
+	EXPECT_EQ(Res, (uint32_t)TEEC_ERROR_ACCESS_DENIED);
+	Nouce[0]--;
+	for(state = LIFECYCLE_IFD; state < LIFECYCLE_RIP; state++) {
+          	test_debug(TAG, "State is %d", state);
+		Res = hb_lifecycle_auth_write(state, Nouce, sizeof(Nouce), Iv, sizeof(Iv), Gmac, sizeof(Gmac));
+		EXPECT_EQ(Res, (uint32_t)TEEC_SUCCESS);
+		Res = hb_lifecycle_read(&statere);
+		EXPECT_EQ(Res, (uint32_t)TEEC_SUCCESS);
+		EXPECT_EQ(statere, state);
+		Res = hb_lifecycle_auth_write(state - 1, Nouce, sizeof(Nouce), Iv, sizeof(Iv), Gmac, sizeof(Gmac));
+		EXPECT_EQ(Res, (uint32_t)TEEC_ERROR_ACCESS_DENIED);
+	}
+	return;
+}
+//case id QT-S06-API-30060 Gmac 需要改确认 hb_lifecycle_auth_write测试策略
+TEST_F (HbLifecycleTest, LifecycleAuthWriteUpgradeTest)
+{
+	TEEC_Result Res;
+	uint32_t state = LIFECYCLE_RKG;;
+	uint32_t statere;
+	uint8_t Iv[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb };
+	uint8_t Nouce[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff,
+				0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff };
+    uint8_t Gmac[] = { 0x87, 0xc2, 0xe0, 0xd9, 0xe1, 0x22, 0x08, 0x19, 0x21, 0x02, 0x8f, 0x49, 0x0b, 0x11, 0xc5, 0x07 };
+	for(state = LIFECYCLE_IFD; state <= LIFECYCLE_RIP; state++) {
+		test_debug(TAG, "State is %d", state);
+		Res = hb_lifecycle_auth_write(state, Nouce, sizeof(Nouce), Iv, sizeof(Iv), Gmac, sizeof(Gmac));
+		EXPECT_EQ(Res, (uint32_t)TEEC_SUCCESS);
+		Res = hb_lifecycle_read(&statere);
+		EXPECT_EQ(Res, (uint32_t)TEEC_SUCCESS);
+		EXPECT_EQ(statere, state);
+	}
+	return;
+}
+//case id QT-S06-API-30062，先读当前阶段
+TEST_F (HbLifecycleTest, LifecycleAuthWriteDownTest)
+{
+	TEEC_Result Res;
+	uint32_t statere;
+	uint32_t state = LIFECYCLE_RKG;;
+	uint8_t Iv[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb };
+	uint8_t Nouce[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff,
+				0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff };
+    uint8_t Gmac[] = { 0x87, 0xc2, 0xe0, 0xd9, 0xe1, 0x22, 0x08, 0x19, 0x21, 0x02, 0x8f, 0x49, 0x0b, 0x11, 0xc5, 0x07 };
+	Res = hb_lifecycle_read(&statere);
+	for(state = statere; state > LIFECYCLE_IFD; state--) {
+		test_debug(TAG, "State is %d", state);
+		Res = hb_lifecycle_auth_write(state, Nouce, sizeof(Nouce), Iv, sizeof(Iv), Gmac, sizeof(Gmac));
+		EXPECT_NE(Res, (uint32_t)TEEC_SUCCESS);
+	}
+	return;
+}
+//case id QT-S06-API-30063
+TEST_F (HbLifecycleTest, LifecycleAuthWriteRetryTest)
+{
+	TEEC_Result Res;
+	uint32_t state = LIFECYCLE_RKG;;
+	uint8_t Iv[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb };
+	uint8_t Nouce[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff,
+				0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff };
+    uint8_t Gmac[] = { 0x87, 0xc2, 0xe0, 0xd9, 0xe1, 0x22, 0x08, 0x19, 0x21, 0x02, 0x8f, 0x49, 0x0b, 0x11, 0xc5, 0x07 };
+	for(state = LIFECYCLE_IFD; state < LIFECYCLE_RIP; state++) {
+		test_debug(TAG, "State is %d", state);
+		for(int i = 0;i<100;i++){
+			Res = hb_lifecycle_auth_write(state, Nouce, sizeof(Nouce), Iv, sizeof(Iv), Gmac, sizeof(Gmac));
+			EXPECT_EQ(Res, (uint32_t)TEEC_ERROR_ACCESS_DENIED);
+		}
+	}
+	return;
+}
+//case id QT-S06-API-30064 待定
+TEST_F (HbLifecycleTest, LifecycleAuthWriteState4Test)
+{
+	TEEC_Result Res;
+	uint32_t state = 4;
+	uint8_t Iv[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb };
+	uint8_t Nouce[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff,
+				0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff };
+    uint8_t Gmac[] = { 0x87, 0xc2, 0xe0, 0xd9, 0xe1, 0x22, 0x08, 0x19, 0x21, 0x02, 0x8f, 0x49, 0x0b, 0x11, 0xc5, 0x07 };
+	Res = hb_lifecycle_auth_write(state, Nouce, sizeof(Nouce), Iv, sizeof(Iv), Gmac, sizeof(Gmac));
+	EXPECT_EQ(Res, (uint32_t)TEEC_ERROR_BAD_PARAMETERS);
+	return;
+}
+//case id QT-S06-API-30065
+TEST_F (HbLifecycleTest, LifecycleAuthWriteState8Test)
+{
+	TEEC_Result Res;
+	uint32_t state = 8;
+	uint8_t Iv[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb };
+	uint8_t Nouce[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff,
+				0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff };
+    uint8_t Gmac[] = { 0x87, 0xc2, 0xe0, 0xd9, 0xe1, 0x22, 0x08, 0x19, 0x21, 0x02, 0x8f, 0x49, 0x0b, 0x11, 0xc5, 0x07 };
+	Res = hb_lifecycle_auth_write(state, Nouce, sizeof(Nouce), Iv, sizeof(Iv), Gmac, sizeof(Gmac));
+	EXPECT_EQ(Res, (uint32_t)TEEC_ERROR_BAD_PARAMETERS);
+	return;
+}
+//case id QT-S06-API-30066
+TEST_F (HbLifecycleTest, LifecycleAuthWriteNouceNullTest)
+{
+	TEEC_Result Res;
+	uint32_t state = LIFECYCLE_RKG;;
+	uint8_t Iv[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb };
+	uint8_t Nouce[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff,
+				0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff };
+    uint8_t Gmac[] = { 0x87, 0xc2, 0xe0, 0xd9, 0xe1, 0x22, 0x08, 0x19, 0x21, 0x02, 0x8f, 0x49, 0x0b, 0x11, 0xc5, 0x07 };
+	Res = hb_lifecycle_auth_write(state, NULL, sizeof(Nouce), Iv, sizeof(Iv), Gmac, sizeof(Gmac));
+	EXPECT_EQ(Res, (uint32_t)TEEC_ERROR_BAD_PARAMETERS);
+	return;
+}
+//case id QT-S06-API-30067
+TEST_F (HbLifecycleTest, LifecycleAuthWriteNouceNo32Test)
+{
+	TEEC_Result Res;
+	uint32_t state = LIFECYCLE_RKG;;
+	uint8_t Iv[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb };
+	uint8_t Nouce[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff,
+				0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff };
+    uint8_t Gmac[] = { 0x87, 0xc2, 0xe0, 0xd9, 0xe1, 0x22, 0x08, 0x19, 0x21, 0x02, 0x8f, 0x49, 0x0b, 0x11, 0xc5, 0x07 };
+	Res = hb_lifecycle_auth_write(state, Nouce, sizeof(Gmac), Iv, sizeof(Iv), Gmac, sizeof(Gmac));
+	EXPECT_EQ(Res, (uint32_t)TEEC_ERROR_BAD_PARAMETERS);
+	return;
+}
+//case id QT-S06-API-30068
+TEST_F (HbLifecycleTest, LifecycleAuthWriteIvNullTest)
+{
+	TEEC_Result Res;
+	uint32_t state = LIFECYCLE_RKG;;
+	uint8_t Iv[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb };
+	uint8_t Nouce[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff,
+				0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff };
+    uint8_t Gmac[] = { 0x87, 0xc2, 0xe0, 0xd9, 0xe1, 0x22, 0x08, 0x19, 0x21, 0x02, 0x8f, 0x49, 0x0b, 0x11, 0xc5, 0x07 };
+	Res = hb_lifecycle_auth_write(state, Nouce, sizeof(Nouce), NULL, sizeof(Iv), Gmac, sizeof(Gmac));
+	EXPECT_EQ(Res, (uint32_t)TEEC_ERROR_BAD_PARAMETERS);
+	return;
+}
+//case id QT-S06-API-30069
+TEST_F (HbLifecycleTest, LifecycleAuthWriteIvNo12Test)
+{
+	TEEC_Result Res;
+	uint32_t state = LIFECYCLE_RKG;;
+	uint8_t Iv[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb };
+	uint8_t Nouce[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff,
+				0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff };
+    uint8_t Gmac[] = { 0x87, 0xc2, 0xe0, 0xd9, 0xe1, 0x22, 0x08, 0x19, 0x21, 0x02, 0x8f, 0x49, 0x0b, 0x11, 0xc5, 0x07 };
+	Res = hb_lifecycle_auth_write(state, Nouce, sizeof(Nouce), Iv, sizeof(Gmac), Gmac, sizeof(Gmac));
+	EXPECT_EQ(Res, (uint32_t)TEEC_ERROR_BAD_PARAMETERS);
+	return;
+}
+//case id QT-S06-API-30070
+TEST_F (HbLifecycleTest, LifecycleAuthWriteGmacNullTest)
+{
+	TEEC_Result Res;
+	uint32_t state = LIFECYCLE_RKG;;
+	uint8_t Iv[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb };
+	uint8_t Nouce[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff,
+				0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff };
+    uint8_t Gmac[] = { 0x87, 0xc2, 0xe0, 0xd9, 0xe1, 0x22, 0x08, 0x19, 0x21, 0x02, 0x8f, 0x49, 0x0b, 0x11, 0xc5, 0x07 };
+	Res = hb_lifecycle_auth_write(state, Nouce, sizeof(Nouce), Iv, sizeof(Iv), NULL, sizeof(Gmac));
+	EXPECT_EQ(Res, (uint32_t)TEEC_ERROR_BAD_PARAMETERS);
+	return;
+}
+//case id QT-S06-API-30071
+TEST_F (HbLifecycleTest, LifecycleAuthWriteGmacErrorValueTest)
+{
+	TEEC_Result Res;
+	uint32_t state = LIFECYCLE_RKG;;
+	uint8_t Iv[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb };
+	uint8_t Nouce[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff,
+				0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff };
+    uint8_t Gmac[] = { 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 255 };
+	Res = hb_lifecycle_auth_write(state, Nouce, sizeof(Nouce), Iv, sizeof(Iv), Gmac, sizeof(Gmac));
+	EXPECT_EQ(Res, (uint32_t)TEEC_ERROR_ACCESS_DENIED);
+	return;
+}
+//case id QT-S06-API-30072
+TEST_F (HbLifecycleTest, LifecycleAuthWriteGmacNo16Test)
+{
+	TEEC_Result Res;
+	uint32_t state = LIFECYCLE_RKG;;
+	uint8_t Iv[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb };
+	uint8_t Nouce[] = { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff,
+				0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0x00, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff };
+    uint8_t Gmac[] = { 0x87, 0xc2, 0xe0, 0xd9, 0xe1, 0x22, 0x08, 0x19, 0x21, 0x02, 0x8f, 0x49, 0x0b, 0x11, 0xc5, 0x07 };
+	Res = hb_lifecycle_auth_write(state, Nouce, sizeof(Nouce), Iv, sizeof(Iv), Gmac, sizeof(Gmac)+1);
+	EXPECT_EQ(Res, (uint32_t)TEEC_ERROR_BAD_PARAMETERS);
+	return;
+}
+#endif

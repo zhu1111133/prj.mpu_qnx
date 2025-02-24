@@ -1,0 +1,18 @@
+menu "libmm-test"
+
+config HB_PKG_LIBMM_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_LIBMM
+    select HB_PKG_LIBVIO
+    select HB_PKG_LIBHBMEM
+    select HB_PKG_LIBLOG
+    select HB_PKG_HB_LIBGTEST
+    bool "Build libmm testcase"
+    default y
+
+config HB_PKG_LIBMM_TEST_PATH
+    depends on HB_PKG_LIBMM_TEST
+    string "Path to libmm testcase"
+    default "test/qualitytest/source/S07_Codec/intergrationtest"
+
+endmenu

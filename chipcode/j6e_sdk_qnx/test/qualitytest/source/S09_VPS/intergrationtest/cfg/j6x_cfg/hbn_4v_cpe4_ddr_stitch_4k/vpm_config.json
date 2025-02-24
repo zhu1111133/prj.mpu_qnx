@@ -1,0 +1,8 @@
+{
+    "pipeline0": {
+        "sth_node0": {
+            "sth_node_id": 0,
+            "cfg_file": "/app/bin/vps/vpm/cfg/j6x_cfg/hbn_4v_cpe4_ddr_stitch_4k/stitch_config.json"
+        }
+    }
+}

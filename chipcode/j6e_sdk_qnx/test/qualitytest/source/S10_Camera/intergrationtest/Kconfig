@@ -1,0 +1,15 @@
+menu "libcam-test"
+
+config HB_PKG_LIBCAM_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_LIBCAM
+    select HB_PKG_LIBHBPLAYER
+    bool "Build libcam testcase"
+    default y
+
+config HB_PKG_LIBCAM_TEST_PATH
+    depends on HB_PKG_LIBCAM_TEST
+    string "Path to libcam testcase"
+    default "test/qualitytest/source/S10_Camera/intergrationtest/"
+
+endmenu

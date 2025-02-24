@@ -1,0 +1,49 @@
+include Makefile.in
+
+#OUT_DIR = ${MODULE_OUT_DIR}/test
+export OUT_DIR=${MODULE_OUT_DIR}/test
+USE_PTHREAD      = yes
+
+INCS += -I${SRC_HIJACK_ROOTFS_DIR}/host_dev/usr/include
+LDFLAGS += -L${SRC_HIJACK_ROOTFS_DIR}/tmp-files/usr/lib/aarch64-linux-gnu
+LDFLAGS += -L${MODULE_OUT_DIR}/test/lib
+
+LIBS  += -lgtest -lgtest_main
+LIBS  += -lautosense -lefuse -llifecycle -lteec -lcrypto -lalog
+LIBS  += -lpthread
+CFLAGS += -g
+
+ifeq ($(USE_PTHREAD), yes)
+    LIBS  += -lpthread
+endif
+
+CSRCS = $(wildcard ./*.c)
+COBJS = $(patsubst ./%,${OUT_DIR}/%,$(CSRCS:.c=.o))
+CPPSRCS = $(wildcard *.cpp)
+CPPTARGETS = $(patsubst %.cpp,${OUT_DIR}/%,$(CPPSRCS))
+
+.PHONY: all clean install
+all: $(C_OBJECT) $(CPPTARGETS) install
+
+$(CPPTARGETS):${OUT_DIR}/%:%.cpp
+	@mkdir -p $(abspath $(dir $@))
+	@echo CC $@
+	@$(CXX) $(CFLAGS) $(INCS) $< $(LDFLAGS) $(LIBS) -o $@
+
+$(C_OBJECT): $(COBJS)
+	@mkdir -p $(abspath $(dir $@))
+	@echo CC $@
+	@$(CC) $(CFLAGS) $(INCS) $^ $(LDFLAGS) $(LIBS) -o $@
+
+${OUT_DIR}/%.o:./%.c
+	@mkdir -p $(abspath $(dir $@))
+	@echo CC $@
+	@$(CC) $(CFLAGS) $(INCS) -c $< $(LDFLAGS) $(LIBS) -o $@
+
+clean:
+	rm -f $(COBJS) $(C_OBJECT)
+	rm -rf $(CPPTARGETS)
+
+install:
+	$(Q)install -d ${TEST_INSTALL_DIR}/testcase/S06_Security_System/bin/
+	install -m 0755 $(CPPTARGETS) ${TEST_INSTALL_DIR}/testcase/S06_Security_System/bin/

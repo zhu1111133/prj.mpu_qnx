@@ -1,0 +1,15 @@
+menu "libupdate-api-test"
+
+config HB_PKG_LIBUPDATE_API_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_OTAUPDATE
+    select HB_PKG_HB_LIBGTEST
+    bool "Build lib ota update testcase"
+    default y
+
+config HB_PKG_LIBUPDATE_API_TEST_PATH
+    depends on HB_PKG_LIBUPDATE_API_TEST
+    string "Path to lib ota update testcase"
+    default "test/qualitytest/source/S21_Runtime/S21E03_OTA/api_test"
+
+endmenu

@@ -1,0 +1,18 @@
+# case of api: hbn_txser_destroy
+# api: hbn_txser_destroy
+# 	args: port
+
+# 1. ok
+# 1.1 ok tmax9295e
+0=hbn_txser_create:0,tmax9295e,0x40,0;
+0=hbn_txser_destroy:0
+
+# 2. error handle
+-65537=hbn_txser_destroy:0
+
+# 3. loop test
+loop_start:10000
+0=hbn_txser_create:0,tmax9295e,0x40,0;
+0=hbn_txser_destroy:0
+loop_end
+

@@ -1,0 +1,5 @@
+utils.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_stitch_sample/src/utils.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_stitch_sample/../../../../../../../hardware/minsys-qnx/prebuilt/usr/include/cJSON.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_stitch_sample/src/utils.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_stitch_sample/../../../../../../../hbre/camsys/libvio/include/hb_videostitch_interface.h

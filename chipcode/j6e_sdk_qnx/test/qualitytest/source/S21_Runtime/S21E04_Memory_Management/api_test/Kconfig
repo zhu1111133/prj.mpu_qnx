@@ -1,0 +1,15 @@
+menu "libhbmem-api-test"
+
+config HB_PKG_LIBHBMEM_API_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_LIBHBMEM
+    select HB_PKG_HB_LIBGTEST
+    bool "Build libhbmem api testcase"
+    default y
+
+config HB_PKG_LIBHBMEM_API_TEST_PATH
+    depends on HB_PKG_LIBHBMEM_API_TEST
+    string "Path to libhbmem api testcase"
+    default "test/qualitytest/source/S21_Runtime/S21E04_Memory_Management/api_test/"
+
+endmenu

@@ -1,0 +1,9 @@
+LIST=CPU
+EXCLUDE_OBJS= bpu_hack_process.o bpu_queque.o bpu_os_hbrt4.o bpu_os_libbpu.o bpu_os_src.o bpu_os_main.o isp_test.o  main_md5.o multi_media_process.o bpu_dnn.o vpm_codec_case.o vin_test_case.o vpm_bpu_case.o cam_diag_inject.o 
+ifndef QRECURSE
+QRECURSE=recurse.mk
+ifdef QCONFIG
+QRDIR=$(dir $(QCONFIG))
+endif
+endif
+include $(QRDIR)$(QRECURSE)

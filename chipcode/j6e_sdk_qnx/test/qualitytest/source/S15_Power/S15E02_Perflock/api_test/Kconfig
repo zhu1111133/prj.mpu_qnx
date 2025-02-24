@@ -1,0 +1,15 @@
+menu "perflock-api-test"
+
+config HB_PKG_PERFLOCK_API_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_HB_LIBGTEST
+    select HB_PKG_PERFLOCK
+    bool "Build libperflock api testcase"
+    default y
+
+config HB_PKG_PERFLOCK_API_TEST_PATH
+    depends on HB_PKG_PERFLOCK_API_TEST
+    string "Path to libperflock testcase"
+    default "test/qualitytest/source/S15_Power/S15E02_Perflock/api_test/"
+
+endmenu

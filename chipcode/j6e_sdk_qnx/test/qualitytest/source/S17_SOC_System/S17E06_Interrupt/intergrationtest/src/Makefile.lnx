@@ -1,0 +1,25 @@
+obj-m :=hobot_router_test.o
+
+SRC_DIR ?= $(shell pwd)
+
+SH_FILE = ./install_ko.sh
+
+KERNEL_DIR := ${OUTPUT_BUILD_DIR}/kernel
+
+ccflags-y += -I$(srctree)/../hobot-drivers/interrupt/
+
+OBJECT = ${SRC_DIR}/hobot_router_test.ko
+
+.PHONY: build clean install
+
+build:
+	$(MAKE) -C $(KERNEL_DIR) M=$(SRC_DIR) modules
+
+clean:
+	$(MAKE) -C $(KERNEL_DIR) M=$(SRC_DIR) clean
+
+install:
+	$(Q)install -d ${TEST_INSTALL_DIR}/testcase/S17_SOC_System/S17E06_Interrupt/bin/
+	install -m 0644 $(OBJECT) ${TEST_INSTALL_DIR}/testcase/S17_SOC_System/S17E06_Interrupt/bin/
+	$(Q)install -d ${TEST_INSTALL_DIR}/testcase/S17_SOC_System/S17E06_Interrupt/testsuite/
+	install -m 0755 ${SH_FILE} ${TEST_INSTALL_DIR}/testcase/S17_SOC_System/S17E06_Interrupt/testsuite/

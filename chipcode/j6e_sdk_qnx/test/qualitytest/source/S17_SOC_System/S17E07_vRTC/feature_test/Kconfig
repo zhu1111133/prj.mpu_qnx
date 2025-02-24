@@ -1,0 +1,13 @@
+menu "vrtc-test"
+
+config HB_PKG_VRTC_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_KERNEL
+    bool "Build vrtc testcase"
+    default y
+
+config HB_PKG_VRTC_TEST_PATH
+    depends on HB_PKG_VRTC_TEST
+    string "Path to vrtc testcase"
+    default "test/qualitytest/source/S17_SOC_System/S17E07_vRTC/feature_test"
+endmenu

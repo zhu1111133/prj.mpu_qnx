@@ -1,0 +1,14 @@
+menu "gnss-fw-sample"
+
+config HB_PKG_GNSS_FW_SAMPLE
+    depends on HB_COMP_SAMPLE
+    select HB_PKG_GPIO
+    bool "Build package gnss-fw-sample"
+    default y
+
+config HB_PKG_GNSS_FW_SAMPLE_PATH
+    depends on HB_PKG_GNSS_FW_SAMPLE
+    string "Path to package gnss-fw-sample"
+    default "test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample"
+
+endmenu

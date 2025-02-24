@@ -1,0 +1,3 @@
+canhal_get.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/canhal_sample/src/canhal_get.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/canhal_sample/../../../../../../../install/usr/include/canhal/hobot_can_hal.h

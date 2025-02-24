@@ -1,0 +1,18 @@
+{
+
+	"config_num": 1,
+	"config_0": {
+		"chanName": "cpu2cpu_ins5ch0",
+		"instanceID": 5,
+		"chanID": 0,
+		"send_size": 1024,
+		"send_num": 1,
+		"send_delay": 1000,
+		"test_per": 0,
+		"use_irq": 1,
+		"use_mdma":1,
+		"cpu_recv_status":0,
+        "mcu_recv_status":0
+
+	}
+}
