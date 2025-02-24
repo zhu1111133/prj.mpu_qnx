@@ -1,0 +1,10 @@
+{
+	"HB_APDP_common": {
+		"components":[],
+		"fs_type": null,
+		"medium": "nor",
+		"ota_is_update": false,
+		"part_type": "PERMANENT",
+		"size": "256k"
+	}
+}

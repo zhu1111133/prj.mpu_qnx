@@ -1,0 +1,15 @@
+{
+	"spl_recovery": {
+		"components":[],
+		"post_cmd":[
+			"cp ${PRODUCT_IMAGE_DIR}/spl.img ${PRODUCT_IMAGE_DIR}/spl_r.img"
+		],
+		"medium": "nor",
+		"fs_type": null,
+		"load_addr": "0x08000000",
+		"entry_addr": "0x08000000",
+		"part_type": "PERMANENT",
+		"magic": "HSPL",
+		"size": "768k"
+	}
+}

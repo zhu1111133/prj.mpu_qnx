@@ -1,0 +1,10 @@
+{
+	"edr_starfish_common": {
+		"components":[],
+		"fs_type": "ext4",
+		"medium": "emmc",
+		"ota_is_update": false,
+		"part_type": "PERMANENT",
+		"size": "10240m"
+	}
+}

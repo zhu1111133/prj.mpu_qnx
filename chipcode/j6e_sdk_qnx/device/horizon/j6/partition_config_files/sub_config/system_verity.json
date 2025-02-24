@@ -1,0 +1,9 @@
+{
+	"system_verity_common": {
+		"part_type": "AB",
+		"ota_is_update": true,
+		"ota_update_mode": "image",
+		"medium": "emmc",
+		"size": "128m"
+	}
+}

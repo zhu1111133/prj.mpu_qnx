@@ -1,0 +1,18 @@
+{
+	"persist_starfish_common": {
+		"components":[],
+		"fs_type": "ext4",
+		"medium": "emmc",
+		"ota_is_update": false,
+		"part_type": "PERMANENT",
+		"size": "128m"
+	},
+	"persist_midtrim": {
+		"components":[],
+		"fs_type": "ext4",
+		"medium": "emmc",
+		"ota_is_update": false,
+		"part_type": "PERMANENT",
+		"size": "256m"
+	}
+}

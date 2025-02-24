@@ -1,0 +1,17 @@
+{
+	"scp_common": {
+        "components":["${TARGET_DEPLOY_DIR}/scp/scp.bin:512k"],
+		"post_cmd":[
+			"cp ${PRODUCT_IMAGE_DIR}/scp.img ${PRODUCT_IMAGE_DIR}/scp_signed.img",
+			"pack_flash_img.py add_sign --image ${PRODUCT_IMAGE_DIR}/scp_signed.img --img_split_size 2097152 --sign_size 2048 --key ${PART_SIGN_KEY} --is_kms_enabled ${PART_BUILD_WITH_KMS_KEYS}"
+		],
+		"fs_type": null,
+		"medium": "nor",
+		"load_addr": "0x0CD40000",
+		"entry_addr": "0x0CD40000",
+		"ota_is_update": true,
+		"part_type": "AB",
+		"magic": "HSCP",
+		"size": "512k"
+	}
+}
