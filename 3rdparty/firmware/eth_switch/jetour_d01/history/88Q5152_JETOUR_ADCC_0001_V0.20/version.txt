@@ -1,0 +1,37 @@
+-------------------------------------------------------------------------------------------------------------
+| Part Number |    Name	      |     FileName                                     | Security | Delivery Date |
+-------------------------------------------------------------------------------------------------------------
+|    N.A.     |    MARVELL    | 88Q5152_JETOUR_ADCC_0001_V0.20.bin               |     N    |   2024/10/31  |
+
+###################################################################################################################################################################################
+#                                                          Firmware Package Change Log                                                                                            #
+###################################################################################################################################################################################
+#            V0.10    2024/06/26      1) Development image from Marvell (FW version : v4.07007.7 (2024-02-05))                                                                    #
+#            V0.13    2023/07/16      1) VTU Add Vlan54 for port 0,1,2,3,4,6                                                                                                      #
+#                                     2) VTU Add Vlan55 for port 0,1,2,3,4,6                                                                                                      #
+#                                     3) VTU Add Vlan56 for port 0,1,2,3,4,6                                                                                                      #
+#                                     4) VTU Add Vlan57 for port 0,1,2,3,4,6                                                                                                      #
+#                                     5) VTU Add Vlan61 for port 0,1,2,3,4,6                                                                                                      #
+#                                     6) VTU Add Vlan62 for port 0,1,2,3,4,6                                                                                                      #
+#                                     7) VTU Add Vlan69 for port 0,1,2,3,4,6                                                                                                      #
+#                                     8) VTU Add Vlan71 for port 0,1,2,3,4,6                                                                                                      #
+#                                     9) VTU Add Vlan72 for port 0,1,2,3,4,6                                                                                                      #
+#                                    10) ATU Add 02:50:51:00:00:01 for port7(R)                                                                                                   #
+#                                    11) ATU Add 02:50:51:00:00:0B for port6(A)                                                                                                   #
+#                                    12) Switch Port6, Config SGMII, Jumbo1522+802.1QMode(Secure) Disable LED                                                                     #
+#                                    13) Switch Port7, Config RGMII, ForcedLinkUp Forced1000M, 802.1QMode(Secure), Disable LED                                                    #
+#                                    14) Switch Port1 IntPHY, Config 1000M, Slave, Jumbo1522, 802.1QMode(Secure), Disable LED                                                     #
+#                                    15) Switch Port2 IntPHY, Config 1000M, Slave, Jumbo1522, 802.1QMode(Secure), Disable LED                                                     #
+#                                    16) Switch Port3 IntPHY, Config 100M, Slave, Jumbo1522, 802.1QMode(Secure), DiscardUntagged, Disable LED                                     #
+#            V0.14    2024/07/25      1) Switch Port2 IntPHY, change Mode to Master                                                                                               #
+#                                     2) Switch Port3 IntPHY, change Mode to Master                                                                                               #
+#            V0.15    2024/08/26      1) Switch Port3, Disable DiscardUntagged                                                                                                    #
+#                                     2) Switch Port7, Jumbo1522                                                                                                                  #
+#                                     3) Switch Port7, Disable ForcedLinkUp, Disable Forced1000M                                                                                  #
+#                                     3) PTP Enable, Add Port7 Master                                                                                                             #
+#            V0.16    2024/08/30      1) VTU, 71:71, change egress mode, Port0 Unmodified , Port1 Unmodified , Port6 Unmodified                                                   #
+#            V0.17    2024/09/03      1) Switch Port6,7,1,2,3, Disable SA_Learning and flush ATU before staic ATU configuration, then enable SA_Learning of Switch Port6,7,1,2,3  #
+#            V0.18    2024/09/10      1) PTP Disable, Delete Port7 Master                                                                                                         #
+#            V0.19    2024/09/30      1) Drop ipv6 by TCAM                                                                                                                        #
+#            v0.20    2024/10/31      1) Configure ATU according to [ADCC Ethernet Communication Parameter Specification_V1.2(For D01)-202401018]                                 #                                                                                                                       #
+###################################################################################################################################################################################
