@@ -1,0 +1,8 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/usr/lib/
+INSTALLNAME=libstartup.a
+NAME=libstartup.a
+USER=skc1kor
+HOST=5295c7abab9d
+DATE=2025/02/24-17:57:08-CST
+DESCRIPTION=startup library

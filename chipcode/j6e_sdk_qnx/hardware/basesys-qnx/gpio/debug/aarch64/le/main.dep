@@ -1,0 +1,3 @@
+main.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/gpio/debug/main.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/gpio/debug/../gpio_client/public/libgpio.h

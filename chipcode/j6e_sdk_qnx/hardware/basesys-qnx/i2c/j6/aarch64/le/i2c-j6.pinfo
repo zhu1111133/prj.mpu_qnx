@@ -1,0 +1,8 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/sbin/
+INSTALLNAME=i2c-j6
+NAME=i2c-j6
+USER=skc1kor
+HOST=2a3a8f8e0000
+DATE=2025/02/24-16:12:07-CST
+DESCRIPTION=J6 I2C protocol driver

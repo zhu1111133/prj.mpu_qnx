@@ -1,0 +1,8 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/sbin/
+INSTALLNAME=comm_test
+NAME=comm_test
+USER=skc1kor
+HOST=2a3a8f8e0000
+DATE=2025/02/24-16:12:15-CST
+DESCRIPTION=J6 comm test application

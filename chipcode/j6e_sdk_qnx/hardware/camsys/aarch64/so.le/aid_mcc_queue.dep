@@ -1,0 +1,5 @@
+aid_mcc_queue.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/src/mechanism/aid_mcc_queue.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/mechanism/aid_mcc_queue.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/types/aid_error.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/types/aid_types.h

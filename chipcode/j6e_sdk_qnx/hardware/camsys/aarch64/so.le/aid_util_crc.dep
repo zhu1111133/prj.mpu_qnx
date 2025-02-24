@@ -1,0 +1,4 @@
+aid_util_crc.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/src/util/aid_util_crc.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/util/aid_util_crc.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/types/aid_types.h

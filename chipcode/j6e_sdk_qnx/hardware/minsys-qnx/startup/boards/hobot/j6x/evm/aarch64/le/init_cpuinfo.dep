@@ -1,0 +1,7 @@
+init_cpuinfo.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/minsys-qnx/startup/boards/hobot/j6x/init_cpuinfo.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/minsys-qnx/startup/boards/../../../../install/usr/include/startup.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/minsys-qnx/startup/boards/../../../../install/usr/include/sys/startup.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/minsys-qnx/startup/boards/../../../../install/usr/include/aarch64/cpu_startup.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/minsys-qnx/startup/boards/../../../../install/usr/include/arm/armboth_startup.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/minsys-qnx/startup/boards/../../../../install/usr/include/sys/restore_ifs.h

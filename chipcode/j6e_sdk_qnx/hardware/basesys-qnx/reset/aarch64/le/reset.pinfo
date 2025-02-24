@@ -1,0 +1,8 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/sbin/
+INSTALLNAME=reset
+NAME=reset
+USER=skc1kor
+HOST=2a3a8f8e0000
+DATE=2025/02/24-16:12:19-CST
+DESCRIPTION=hobot regmap reset driver

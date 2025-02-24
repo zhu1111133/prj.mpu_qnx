@@ -1,0 +1,3 @@
+rbtree.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/basesys-common/remoteproc/../../osal/linux_compat/rbtree.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/basesys-common/remoteproc/../../osal/linux_compat/rbtree.h
