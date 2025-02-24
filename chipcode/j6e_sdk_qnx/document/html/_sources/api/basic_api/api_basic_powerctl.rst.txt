@@ -1,0 +1,59 @@
+Powerctl介绍
+-----------------------------
+
+Powerctl提供hb_powerctl_reboot接口，用于实现设备的安全重启或下电功能，安全下电前，实现对重要信息落盘，及根文件系统read only的保护。
+
+该模块生成的链接库是libpowerctl.so。
+需要的头文件是：hb_powerctl.h。
+
+头文件包含了对hb_powerctl_reboot的声明，对cmd的定义如下：
+
+.. code:: c
+
+        #define RESTART         0   /* CMD  RESTART */
+        #define POWEROFF        1   /* CMD  POWEROFF */
+
+
+Powerctl API说明
+~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_powerctl_reboot(uint32_t cmd, char \*arg)
+
+【参数描述】
+
+- [IN] cmd：命令参数 (目前仅支持参数RESTART或POWEROFF)
+
+- [IN] arg：用户参数 (此参数为预留，默认填写NULL)
+
+【返回值】
+
+- 0：成功
+
+- -1：失败
+
+【功能描述】
+
+安全重启或下电统一接口
+
+
+
+
+
+
+
+【示例代码】
+
+.. code:: c
+
+    #include "hb_powerctl.h"
+
+    int32_t main(int32_t argc, char *argv[])
+    {
+        int32_t ret;
+
+        ret = hb_powerctl_reboot(POWEROFF,NULL);
+
+        return ret;
+    }

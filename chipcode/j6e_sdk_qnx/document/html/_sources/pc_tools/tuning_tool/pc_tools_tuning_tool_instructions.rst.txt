@@ -1,0 +1,36 @@
+control-tool使用说明
+=======================
+
+调试工具启动：
+
+a.进入tuning 目录，cd /app/utils/tuning\_tool/control_tool
+
+b.按照交互界面提示，执行启动脚本 sh server\_isp\*\_8000.sh，j6
+isp硬件具有两个ip核，每个核可以单独运行，若需要启动isp的控制则运行脚本sh
+server\_isp0\_8000.sh.
+
+启动方式如图所示。
+
+|image6|
+
+启动control-tool示意图
+
+脚本会自动识别板子ip, 默认检查eth1网卡ip地址。若需要修改为启动eth0
+网卡，修改脚本eth\_id=eth0。修改位置如图所示。
+
+
+|image7|
+
+修改通信地址示意图
+
+|image8|
+
+控制界面示意图
+
+
+.. |image6| image:: media/image6.png
+   
+.. |image7| image:: media/image7.png
+   
+.. |image8| image:: media/image8.png
+   

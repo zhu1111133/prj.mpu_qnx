@@ -1,0 +1,1246 @@
+vio typical sample
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+功能概述
+----------------
+本sample提供全链路场景4V使用演示，实现多路VIO接入，逐级经过PYM、GDC、STITCH、IDU模块处理。
+
+
+软件架构说明
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+本sample调用VIO API以及IDU API来实现整个数据通路，实现多路camera接入，经过GDC，STITCH拼接后，送图给IDU。
+
+软件控制图如下：
+
+.. image:: media/vio_typical_sample/vio_typical_sample_soft.png
+
+
+硬件数据流说明
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+场景的图中已经标明硬件连接关系。
+
+4V 场景如下：
+
+.. image:: media/vio_typical_sample/4V.png
+
+
+11V 场景如下：
+
+.. image:: media/vio_full_link_sample/11V.png
+
+
+代码位置及目录结构
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+sample代码位置在SDK工程目录 ``{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_typical_sample``。
+
+目录结构如下：
+
+.. code-block:: bash
+
+    vio_typical_sample/
+        ├── Kconfig
+        ├── Makefile
+        ├── Makefile.in
+        ├── cfg                              # JSON files
+        ├── lib                              # dynamic libraries
+        |   ├── libhbucp.so
+        |   └── ...
+        ├── res
+        |   └── fcos.hbm                     # model hbm file
+        └── src
+            ├── include
+            ├── utils                        # utility codes
+            |   ├── bpu_dnn.cpp
+            |   ├── codec_common.cpp
+            |   └── ...
+            ├── vio_complex_sample.c       # core code
+            ├── run_vio_typical_sample.sh  # sample execution script
+            └── Makefile
+
+
+根目录包含 ``Kconfig`` 和外部接口的 ``Makefile``， ``Kconfig`` 用于控制本sample是否加入整体编译；
+根目录中的cfg目录包含本sample用到的JSON配置文件；
+lib目录包含本sample用到的动态库；res目录包含本sample用到的hbm模型文件。
+src目录下的 ``Makefile`` 用于src目录下的编译；
+
+``vio_complex_sample.c`` 是main入口的所在文件；
+
+``run_vio_typical_sample.sh`` 是本sample在板端的运行脚本；
+
+src目录中的include目录为头文件所在目录；utils目录包含一些功能性代码。
+
+API流程说明
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+API流程图如下：
+
+.. image:: media/vio_typical_sample/api_flow.png
+
+
+主干代码：
+
+.. code:: c
+
+	int main(int argc, char *argv[]) {
+	  int ret = 0;
+	  pthread_t thid[HB_VIO_PIPELINE_MAX];
+	  uint32_t pipe_id[HB_VIO_PIPELINE_MAX];
+	  pthread_t stitch_worker_thid;
+
+	  signal(SIGINT, get_exit_signal);
+
+	  // get opts
+	  ret = get_opts_for_vio(argc, argv);
+	  if (ret < 0) {
+		vio_print_err("get opts err!\n");
+		return -1;
+	  }
+	  dp_worker_init();
+	  start_timer();
+	#ifdef ENABLE_BPU
+	  if (g_bpu_enable_mask > 0) {
+		ret = bpu_dnn_init(g_bpu_hbm);
+		if (ret < 0) {
+		  vio_print_err("bpu_hbm_init\n");
+		  goto err;
+		}
+	  }
+	#endif
+
+	  ret = disp_init();
+	  if (ret < 0) {
+		vio_print_err("disp_init\n");
+		goto err;
+	  }
+	  ret = hb_vio_init(g_vpm_config);
+	  if (ret < 0) {
+		vio_print_err("hb_vio_init\n");
+		goto err;
+	  }
+
+	  ret = hb_cam_init(0, g_cam_config);
+	  if (ret < 0) {
+		hb_vio_deinit();
+		vio_print_err("hb_cam_init\n");
+		goto err;
+	  }
+
+	  ret = init_gdc_stitch();
+	  if (ret < 0) {
+		vio_print_err("hb_gdc_stitch_init\n");
+		goto err;
+	  }
+
+	#ifdef ENABLE_HBPLAYER
+	  vio_typical_sample_event = hb_tool_start_transfer(0);
+	  if (vio_typical_sample_event != NULL) {
+		hb_tool_event_setcb(vio_typical_sample_event, NULL, NULL, NULL, NULL, NULL);
+	  } else {
+		vio_print_err("vio_typical_sample_event is NULL\n");
+		ret = -1;
+		goto err;
+	  }
+	#endif
+
+	#ifdef ENABLE_LOOPBACK
+	  ret = wait_idu_tx_flow_ready();
+	  if (ret < 0) {
+		hb_cam_deinit(0);
+		hb_vio_deinit();
+		disp_deinit();
+		vio_print_err("wait_idu_tx_flow_ready\n");
+		goto err;
+	  }
+	#endif
+
+	  for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+		if (((g_port_mask >> id) & 0x0001) == 0)
+		  continue;
+
+		ret = hb_vio_start_pipeline(id);
+		if (ret < 0) {
+		  hb_cam_deinit(0);
+		  hb_vio_deinit();
+		  vio_print_err("hb_vio_start_pipeline\n");
+		  goto err;
+		} else {
+		  vio_print_info("hb_vio_start_pipeline done\n");
+		}
+		ret = hb_cam_start(id);
+		if (ret < 0) {
+		  hb_vio_stop_pipeline(id);
+		  hb_cam_deinit(0);
+		  hb_vio_deinit();
+		  vio_print_err("hb_cam_start\n");
+		  goto err;
+		}
+
+		pipe_id[id] = id;
+		g_stitch_res.running = 1;
+		ret = pthread_create(&thid[id], NULL, vio_worker_thread,
+							 (void *)(&pipe_id[id]));
+
+		vio_print_dbg("pipe(%d)Test vio work thread---running.\n", id);
+	  }
+
+	  ret = pthread_create(&stitch_worker_thid, NULL,
+						   stitch_inner_process_worker_thread,
+						   (void *)(&g_stitch_res));
+	  printf("Test stitch_inner_process wosrk thread %lu---running.\n",
+			 stitch_worker_thid);
+	  pthread_join(stitch_worker_thid, NULL);
+
+	  for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+		if (((g_port_mask >> id) & 0x0001) == 0)
+		  continue;
+		pthread_join(thid[id], NULL);
+		vio_print_dbg("pipe(%d)Test vio work thread---join done.\n", id);
+	  }
+
+	  dp_worker_deinit();
+
+	  vio_test_info("disp_deinit start\n");
+	  ret |= disp_deinit();
+
+	  for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+		if (((g_port_mask >> id) & 0x0001) == 0)
+		  continue;
+
+		ret = hb_cam_stop(id);
+		if (ret < 0) {
+		  hb_vio_stop_pipeline(id);
+		  hb_cam_deinit(0);
+		  hb_vio_deinit();
+		  vio_print_err("hb_cam_stop\n");
+		  goto err;
+		}
+		ret = hb_vio_stop_pipeline(id);
+		if (ret < 0) {
+		  hb_cam_deinit(0);
+		  hb_vio_deinit();
+		  vio_print_err("hb_vio_stop_pipeline\n");
+		  goto err;
+		}
+	  }
+
+
+	#ifdef ENABLE_BPU
+	  if (g_bpu_enable_mask > 0) {
+		bpu_dnn_deinit();
+	  }
+	#endif
+
+
+	  vio_test_info("deinit_gdc_stitch start\n");
+	  ret |= deinit_gdc_stitch();
+	  vio_test_info("deinit_gdc_stitch end\n");
+	  ret |= hb_cam_deinit(0);
+	  vio_test_info("hb_vio_deinit start\n");
+	  ret |= hb_vio_deinit();
+
+	err:
+	  return ret;
+	}
+
+获取及处理数据的代码：
+
+.. code:: c
+
+	int vio_cim_gdc_worker_func(uint32_t pipe_id, int loop_count) {
+
+	  int ret;
+	  hb_vio_buffer_t temp_buf;
+
+	  ret = hb_cam_get_data(pipe_id, HB_CAM_YUV_DATA, &temp_buf);
+	  if (ret < 0) {
+		vio_test_dbg("hb_vio_get_data HB_VIO_PYM_DATA_V3 error!\n");
+		return -1;
+	  }
+	  temp_buf.img_addr.stride_size = temp_buf.img_addr.width;
+
+	  ret = gdc_process_4Stitch(pipe_id, &temp_buf);
+	  if (ret < 0) {
+		vio_test_dbg("gdc_process_4Stitch in pym_gdc_4Stitch failed\n");
+	  }
+
+	  ret = hb_cam_free_data(pipe_id, HB_CAM_YUV_DATA, &temp_buf);
+	  if (ret < 0) {
+		vio_test_dbg("err:pipe(%u)free cim dma data type(%d) failed.\n", pipe_id,
+					 HB_CAM_YUV_DATA);
+		return -1;
+	  }
+	  vio_test_dbg("Pipe(%u)cim dma free data type %d done.\n", pipe_id,
+				   HB_CAM_YUV_DATA);
+
+	  return ret;
+	}
+	static int gdc_process_4Stitch(uint32_t pipe_id, hb_vio_buffer_t *data_buf) {
+	  int ret = 0;
+	  if (data_buf == NULL) {
+		vio_test_dbg("invaild param in gdc_process_4Stitch.");
+		return -1;
+	  }
+
+	  hb_vio_buffer_t *buf = data_buf;
+	  hb_vio_buffer_t dst_buf;
+
+	  buf_trans_controler *buf_ctl = g_src_buf_ctl[pipe_id];
+	  if (buf_ctl == NULL) {
+		vio_test_dbg("gdc trans ctl was null, check.\n");
+		return -1;
+	  }
+
+	  vio_test_dbg("STITCH: pipe(%u)file read done, gdc_process start\n", pipe_id);
+
+	  // if there done buf after stitch, free it
+	  // free -> gdc process -> ready -> stitch -> Done -> free
+	  buf_ctl_en_lock(buf_ctl);
+	  if (!vio_test_list_empty(&buf_ctl->buf_queue[DONE])) {
+		queue_node_t *buf_node = (queue_node_t *)pop_queue(buf_ctl, DONE);
+		if (buf_node != NULL) {
+		  dst_buf = buf_node->normal_buf;
+		  hb_vio_free_gdcbuf(pipe_id, &dst_buf);
+		  push_queue(buf_ctl, &(buf_node->node), FREE);
+
+		  vio_test_dbg("STITCH: GDC DONE trans to FREE Pipe(%d)type(%d)frame(%d)"
+					   "buf_idx(%d) w x h(%dx%d) addr0 %p addr1 %p pddr0 %lx pddr1 "
+					   "%lx (FREE_Q %d READY_Q %d DONE_Q %d)\n",
+					   dst_buf.img_info.pipeline_id, dst_buf.img_info.data_type,
+					   dst_buf.img_info.frame_id, dst_buf.img_info.buf_index,
+					   dst_buf.img_addr.width, dst_buf.img_addr.height,
+					   dst_buf.img_addr.addr[0], dst_buf.img_addr.addr[1],
+					   dst_buf.img_addr.paddr[0], dst_buf.img_addr.paddr[1],
+					   buf_ctl->queued_count[FREE], buf_ctl->queued_count[READY],
+					   buf_ctl->queued_count[DONE]);
+		}
+	  }
+	  buf_ctl_un_lock(buf_ctl);
+
+	  pthread_mutex_lock(&g_stitchTest_lock);
+	  vio_test_dbg("Pipe(%u) Try to run :: hb_vio_run_gdc.\n", pipe_id);
+	  ret = hb_vio_run_gdc(pipe_id, buf, &dst_buf, 0);
+	  pthread_mutex_unlock(&g_stitchTest_lock);
+
+	  if (ret < 0) {
+		buf_ctl_en_lock(buf_ctl);
+		vio_test_dbg("STITCH: hb_vio_gdc_process failed. Free src buf.gdc "
+					 "ctl(FREE_Q %d READY_Q %d DONE_Q %d)\n",
+					 buf_ctl->queued_count[FREE], buf_ctl->queued_count[READY],
+					 buf_ctl->queued_count[DONE]);
+		buf_ctl_un_lock(buf_ctl);
+		return -1;
+	  }
+
+	  buf_ctl_en_lock(buf_ctl);
+	  if (buf_ctl->queued_count[READY] < 2) {
+		queue_node_t *buf_node = (queue_node_t *)pop_queue(buf_ctl, FREE);
+		if (buf_node != NULL) {
+		  buf_node->normal_buf = dst_buf;
+		  push_queue(buf_ctl, &(buf_node->node), READY);
+		  vio_test_dbg("STITCH: GDC FREE trans to READY pipe(%d)type(%d)frame(%d)"
+					   "buf_idx(%d) w x h(%dx%d) addr0 %p addr1 %p pddr0 %lx pddr1 "
+					   "%lx(FREE_Q %d READY_Q %d DONE_Q %d)\n",
+					   pipe_id, dst_buf.img_info.data_type,
+					   dst_buf.img_info.frame_id, dst_buf.img_info.buf_index,
+					   dst_buf.img_addr.width, dst_buf.img_addr.height,
+					   dst_buf.img_addr.addr[0], dst_buf.img_addr.addr[1],
+					   dst_buf.img_addr.paddr[0], dst_buf.img_addr.paddr[1],
+					   buf_ctl->queued_count[FREE], buf_ctl->queued_count[READY],
+					   buf_ctl->queued_count[DONE]);
+		} else {
+		  buf_ctl_un_lock(buf_ctl);
+		  vio_test_dbg(
+			  "STITCH: gdc trans free node was null, release dst buf. retry !!!\n");
+		  hb_vio_free_gdcbuf(pipe_id, &dst_buf);
+		  return 0;
+		}
+	  } else {
+		vio_test_dbg("STITCH: Pipe(%u)Gdc READY buf >= 2, release the new "
+					 "buf.(FREE_Q %d READY_Q %d DONE_Q %d)\n",
+					 pipe_id, buf_ctl->queued_count[FREE],
+					 buf_ctl->queued_count[READY], buf_ctl->queued_count[DONE]);
+		hb_vio_free_gdcbuf(pipe_id, &dst_buf);
+	  }
+	  buf_ctl_un_lock(buf_ctl);
+	  vio_test_dbg("STITCH: pipe(%d) Gdc process and push to stitch done \n",
+				   pipe_id);
+	  return 0;
+	}
+	int stitch_inner_process(stitch_resource_t *stitch_res) {
+	  int ret;
+	  if (stitch_res == NULL) {
+		vio_test_dbg("stitch_inner_process stitch_res NULL.\n");
+		return -1;
+	  }
+
+	  if (stitch_res->dst_buf_ctl == NULL) {
+		vio_test_dbg("stitch_inner_process dst_buf_ctl NULL.\n");
+		return -1;
+	  }
+
+	  uint32_t stitch_out_w = stitch_res->out_w;
+	  uint32_t stitch_out_h = stitch_res->out_h;
+
+	  if (stitch_out_w > 3840 || stitch_out_h > 2160 || stitch_out_w == 0 ||
+		  stitch_out_h == 0) {
+		vio_test_dbg("stitch_inner_process invaild stitch out size %d x %d\n",
+					 stitch_out_w, stitch_out_h);
+		return -1;
+	  }
+
+	  uint32_t roinum = stitch_res->roi_num;
+	  roi_cfg_t *roi_cfg = stitch_res->roi_cfg;
+
+	  cgp_addr_t *cgp_addr = &(stitch_res->cgp_addr);
+	  lut_table_t *lut_table = &(stitch_res->lut_table);
+	  vio_test_dbg(
+		  "STITCH: stitch_inner_process roinum %d cgp_addr %lx, lut_table %lx\n",
+		  roinum, (uintptr_t)cgp_addr, (uintptr_t)lut_table);
+
+	  result_addr_t *result_addr = NULL;
+	  queue_node_t *stitch_src_node[STITCH_SRC_IMAGE_CH] = {NULL, NULL, NULL, NULL};
+	  frameinfo_t frameinfo;
+
+	  // dst buf
+	  buf_ctl_en_lock(stitch_res->dst_buf_ctl);
+	  queue_node_t *stitch_dst_node =
+		  (queue_node_t *)pop_queue(stitch_res->dst_buf_ctl, FREE);
+
+	  if (stitch_dst_node != NULL) {
+		result_addr = &(stitch_dst_node->result_addr);
+		vio_test_info("STITCH: stitch_dst_node get free -> buf %d vaddr0 %p vaddr1 "
+					  "%p pddr0 %lx pddr1 %lx(FREE_Q %d READY_Q %d DONE_Q %d)\n",
+					  stitch_dst_node->node_id, result_addr->virt_img[0],
+					  result_addr->virt_img[1], result_addr->pa_img[0],
+					  result_addr->pa_img[1],
+					  stitch_res->dst_buf_ctl->queued_count[FREE],
+					  stitch_res->dst_buf_ctl->queued_count[READY],
+					  stitch_res->dst_buf_ctl->queued_count[DONE]);
+		buf_ctl_un_lock(stitch_res->dst_buf_ctl);
+	  } else {
+		vio_test_dbg("stitch_dst_node null failed.\n");
+		buf_ctl_un_lock(stitch_res->dst_buf_ctl);
+		return -1;
+	  }
+
+	  // try to get src buf in a limit time
+	  struct timeval time_now;
+	  struct timeval time_update;
+
+	  int64_t time_start_ms;
+	  int64_t time_update_ms;
+	  int64_t timeout = 500;
+
+	  uint32_t frame_all_ready = 0;
+	  uint32_t frame_state[STITCH_SRC_IMAGE_CH] = {0, 0, 0, 0};
+
+	  gettimeofday(&time_now, NULL);
+	  time_start_ms = time_now.tv_sec * 1000 + time_now.tv_usec / 1000;
+	  gettimeofday(&time_update, NULL);
+	  time_update_ms = time_update.tv_sec * 1000 + time_update.tv_usec / 1000;
+
+	  while ((time_update_ms - time_start_ms < timeout)) {
+		for (uint32_t i = 0; i < STITCH_SRC_IMAGE_CH; i++) {
+		  if (stitch_src_node[i] == NULL) {
+			buf_ctl_en_lock(stitch_res->src_buf_ctl[i]);
+			stitch_src_node[i] =
+				(queue_node_t *)pop_queue(stitch_res->src_buf_ctl[i], READY);
+			buf_ctl_un_lock(stitch_res->src_buf_ctl[i]);
+		  }
+		  if (stitch_src_node[i] != NULL && frame_state[i] == 0) {
+			frame_state[i] = 1;
+			frame_all_ready++;
+			vio_test_dbg("STITCH: check Total %d  Ready SRC chn %d. buf %d addr0 "
+						 "%p addr1 %p pddr0 %lx pddr1 %lx\n",
+						 frame_all_ready, i,
+						 stitch_src_node[i]->normal_buf.img_info.buf_index,
+						 stitch_src_node[i]->normal_buf.img_addr.addr[0],
+						 stitch_src_node[i]->normal_buf.img_addr.addr[1],
+						 stitch_src_node[i]->normal_buf.img_addr.paddr[0],
+						 stitch_src_node[i]->normal_buf.img_addr.paddr[1]);
+		  }
+		  usleep(500);
+		  gettimeofday(&time_update, NULL);
+		  time_update_ms = time_update.tv_sec * 1000 + time_update.tv_usec / 1000;
+		}
+		if (frame_all_ready == STITCH_SRC_IMAGE_CH && frame_state[0] == 1 &&
+			frame_state[1] == 1 && frame_state[2] == 1 && frame_state[3] == 1) {
+		  vio_test_dbg("STITCH: Total %u Ready SRC chn[0] = %d chn[1] = %d chn[2] "
+					   "= %d chn[3] = %d in %llu ms\n",
+					   frame_all_ready, frame_state[0], frame_state[1],
+					   frame_state[2], frame_state[3],
+					   time_update_ms - time_start_ms);
+		  break;
+		}
+	  }
+
+	  // frame missing, push back
+	  if (frame_all_ready != STITCH_SRC_IMAGE_CH) {
+		for (uint32_t i = 0; i < STITCH_SRC_IMAGE_CH; i++) {
+		  if (stitch_src_node[i] != NULL) {
+			buf_ctl_en_lock(stitch_res->src_buf_ctl[i]);
+			push_queue(stitch_res->src_buf_ctl[i], &(stitch_src_node[i]->node),
+					   DONE); // Push to done for free real gdc buf
+			vio_test_dbg("STITCH: Frame missing -> stitch_src_node %d push "
+						 "buf_index %d  back to FREE. addr0 %p addr1 %p pddr0 %lx "
+						 "pddr1 %lx(FREE_Q %d READY_Q %d DONE_Q %d)\n",
+						 i, stitch_src_node[i]->normal_buf.img_info.buf_index,
+						 stitch_src_node[i]->normal_buf.img_addr.addr[0],
+						 stitch_src_node[i]->normal_buf.img_addr.addr[1],
+						 stitch_src_node[i]->normal_buf.img_addr.paddr[0],
+						 stitch_src_node[i]->normal_buf.img_addr.paddr[1],
+						 stitch_res->dst_buf_ctl->queued_count[FREE],
+						 stitch_res->dst_buf_ctl->queued_count[READY],
+						 stitch_res->dst_buf_ctl->queued_count[DONE]);
+			buf_ctl_un_lock(stitch_res->src_buf_ctl[i]);
+		  }
+		}
+
+		buf_ctl_en_lock(stitch_res->dst_buf_ctl);
+		push_queue(stitch_res->dst_buf_ctl, &(stitch_dst_node->node),
+				   FREE); // stitch dst node include the real buf, just push to free
+		vio_test_dbg("STITCH: Frame missing -> stitch_dst push buf_index %d back "
+					 "to FREE.addr0 %p addr1 %p pddr0 %lx pddr1 %lx(FREE_Q %d "
+					 "READY_Q %d DONE_Q %d)\n",
+					 stitch_dst_node->node_id,
+					 stitch_dst_node->result_addr.virt_img[0],
+					 stitch_dst_node->result_addr.virt_img[1],
+					 stitch_dst_node->result_addr.pa_img[0],
+					 stitch_dst_node->result_addr.pa_img[1],
+					 stitch_res->dst_buf_ctl->queued_count[FREE],
+					 stitch_res->dst_buf_ctl->queued_count[READY],
+					 stitch_res->dst_buf_ctl->queued_count[DONE]);
+		buf_ctl_un_lock(stitch_res->dst_buf_ctl);
+		return -1;
+	  }
+	  // TODO judge the relate buf time
+
+	  frameinfo.frame_num = PIC_ID_ALL;
+	  frameinfo.frame_ready = PIC_ID_ALL;
+	  for (uint32_t i = 0; i < STITCH_SRC_IMAGE_CH; i++) {
+		frameinfo.frame[i].pic_id = i;
+		frameinfo.frame[i].buf_index =
+			stitch_src_node[i]->normal_buf.img_info.buf_index;
+		frameinfo.frame[i].height = stitch_src_node[i]->normal_buf.img_addr.height;
+		frameinfo.frame[i].width = stitch_src_node[i]->normal_buf.img_addr.width;
+		frameinfo.frame[i].y_stride =
+			stitch_src_node[i]->normal_buf.img_addr.stride_size;
+		frameinfo.frame[i].y_size = stitch_src_node[i]->normal_buf.img_info.size[0];
+		frameinfo.frame[i].uv_stride =
+			stitch_src_node[i]->normal_buf.img_addr.stride_size;
+		frameinfo.frame[i].uv_size =
+			stitch_src_node[i]->normal_buf.img_info.size[1];
+		frameinfo.frame[i].phy_y_addr =
+			stitch_src_node[i]->normal_buf.img_addr.paddr[0];
+		frameinfo.frame[i].phy_uv_addr =
+			stitch_src_node[i]->normal_buf.img_addr.paddr[1];
+		frameinfo.frame[i].virt_y_addr =
+			stitch_src_node[i]->normal_buf.img_addr.addr[0];
+		frameinfo.frame[i].virt_uv_addr =
+			stitch_src_node[i]->normal_buf.img_addr.addr[1];
+		vio_test_dbg("STITCH: Stitch src node %d buf%d w x h = %d x %d stride %d, "
+					 "vaddr0 %p vaddr1 %p paddr0 %lx paddr1 %lx\n",
+					 i, stitch_src_node[i]->normal_buf.img_info.buf_index,
+					 stitch_src_node[i]->normal_buf.img_addr.width,
+					 stitch_src_node[i]->normal_buf.img_addr.height,
+					 stitch_src_node[i]->normal_buf.img_addr.stride_size,
+					 stitch_src_node[i]->normal_buf.img_addr.addr[0],
+					 stitch_src_node[i]->normal_buf.img_addr.addr[1],
+					 stitch_src_node[i]->normal_buf.img_addr.paddr[0],
+					 stitch_src_node[i]->normal_buf.img_addr.paddr[1]);
+	  }
+
+	  struct timeval before_stitch_run_time;
+	  gettimeofday(&before_stitch_run_time, NULL);
+
+	  frame_t dst_frame;
+	  sth_mode_ctrl_t mode_ctrl;
+	  mode_ctrl.working_mode = 0;
+	  mode_ctrl.obuf_num = 0;
+
+	  dst_frame.buf_index = 0;
+	  dst_frame.virt_y_addr = result_addr->virt_img[0];
+	  dst_frame.virt_uv_addr = result_addr->virt_img[1];
+
+	  ret = hb_videostitch_set_cfg(mode_ctrl, roinum, roi_cfg, lut_table, NULL);
+	  if (ret < 0) {
+		printf("set_cfg error: ret = %d\n", ret);
+	  } else {
+		ret = hb_videostitch_blending_process(frameinfo.frame_num, frameinfo.frame,
+											  &dst_frame);
+		if (ret < 0) {
+		  printf("process error: ret = %d\n", ret);
+		}
+	  }
+
+	  struct timeval after_stitch_run_time;
+	  gettimeofday(&after_stitch_run_time, NULL);
+
+	  vio_test_info("STITCH: hb_videostitch_process Cost %lu ms\n",
+					time_cost_ms(&before_stitch_run_time, &after_stitch_run_time));
+
+	  static int loop_stitch = 0;
+	  if (ret == 0) {
+		vio_test_dbg("STITCH: stitch process sucess. Dst buf %d out w x h %d x %d "
+					 "add0 %p size0 %d addr1 %p size1 %d\n",
+					 stitch_dst_node->node_id, stitch_out_w, stitch_out_h,
+					 result_addr->virt_img[0], result_addr->size[0],
+					 result_addr->virt_img[1], result_addr->size[1]);
+
+		uint64_t vaddr = (uint64_t)result_addr->virt_img[0];
+		uint64_t size = result_addr->size[0];
+
+		ret = hb_mem_invalidate_buf_with_vaddr(vaddr, size);
+		if (ret < 0) {
+		  vio_test_err("stitch invalid dst 0 failed\n");
+		}
+
+		vaddr = (uint64_t)result_addr->virt_img[1];
+		size = result_addr->size[1];
+
+		ret = hb_mem_invalidate_buf_with_vaddr(vaddr, size);
+		if (ret < 0) {
+		  vio_test_err("stitch invalid dst 1 failed\n");
+		}
+
+		buf_ctl_en_lock(stitch_res->dst_buf_ctl);
+		push_queue(stitch_res->dst_buf_ctl, &(stitch_dst_node->node), DONE);
+		vio_test_info("STITCH: stitch_dst_node push done -> (FREE_Q %d READY_Q %d "
+					  "DONE_Q %d)\n",
+					  g_stitch_res.dst_buf_ctl->queued_count[FREE],
+					  g_stitch_res.dst_buf_ctl->queued_count[READY],
+					  g_stitch_res.dst_buf_ctl->queued_count[DONE]);
+		buf_ctl_un_lock(stitch_res->dst_buf_ctl);
+		sem_post(&g_idu_sem);
+
+	  } else {
+		vio_test_dbg("STITCH: stitch hb_videostitch_process failed.\n");
+	  }
+	  loop_stitch++;
+
+	  for (uint32_t i = 0; i < STITCH_SRC_IMAGE_CH; i++) {
+		buf_ctl_en_lock(stitch_res->src_buf_ctl[i]);
+		push_queue(stitch_res->src_buf_ctl[i], &(stitch_src_node[i]->node), DONE);
+		vio_test_dbg(
+			"STITCH: stitch_src_node %d push buf_index %d  back to DONE. addr0 %p "
+			"addr1 %p pddr0 %lx pddr1 %lx(FREE_Q %d READY_Q %d DONE_Q %d)\n",
+			i, stitch_src_node[i]->normal_buf.img_info.buf_index,
+			stitch_src_node[i]->normal_buf.img_addr.addr[0],
+			stitch_src_node[i]->normal_buf.img_addr.addr[1],
+			stitch_src_node[i]->normal_buf.img_addr.paddr[0],
+			stitch_src_node[i]->normal_buf.img_addr.paddr[1],
+			stitch_res->dst_buf_ctl->queued_count[FREE],
+			stitch_res->dst_buf_ctl->queued_count[READY],
+			stitch_res->dst_buf_ctl->queued_count[DONE]);
+		buf_ctl_un_lock(stitch_res->src_buf_ctl[i]);
+	  }
+
+	  if (ret) {
+		vio_test_dbg("STITCH: hb_videostitch_process failed.\n");
+		return -1;
+	  }
+	  return 0;
+	}
+	void *idu_feedback_loopback_work_func(void *data) 
+	{
+
+	  channel_base_cfg_t ichn_cfg[IDU_ICHN_NUM] = {
+		  0,
+	  };
+	  output_cfg_t output_cfg = {0};
+	  struct hb_mem_graphic_buf_t out_buf = {0};
+	  hbn_vnode_image_t img[IDU_ICHN_NUM] = {
+		  0,
+	  };
+	  uint32_t frame_cnt = 0;
+	  uint32_t i = 0;
+	  int32_t disp_done = 0;
+	  uint32_t bpp, stride, vstride;
+	  disp_sample_params_t *param = (disp_sample_params_t *)data;
+	  int32_t ret = 0;
+	  param->flow_end = 0;
+	  param->flow_ready = 0;
+	  hb_vio_buffer_t dst_buf = {0};
+	  queue_node_t *stitch_dst_node;
+	  result_addr_t *result_addr;
+	  dp_info_t dump_info = {0};
+
+	  for (i = 0; i < IDU_ICHN_NUM; i++) {
+		memset(&ichn_cfg[i], 0, sizeof(channel_base_cfg_t));
+		ret = hb_disp_get_channel_cfg_id(i, &ichn_cfg[i], param->idu_id);
+
+		if (ret) {
+		  param->ret = ret;
+		  vio_print_err("disp failed to get channel%d config[%d]\n", i, ret);
+		  return NULL;
+		}
+		vio_test_info("check channel%d buffer wxh=%dx%d\n", i, ichn_cfg[i].width,
+					  ichn_cfg[i].height);
+		if (ichn_cfg[i].enable != 1) {
+		  continue;
+		}
+		bpp = 12;
+		stride = bpp * ichn_cfg[i].width;
+		vstride = ichn_cfg[i].height;
+
+		ret = hbn_alloc_graphic_buffer(&img[i], ichn_cfg[i].width,
+									   ichn_cfg[i].height, 0, ichn_cfg[i].format);
+		if (ret) {
+		  param->ret = ret;
+		  vio_print_err("failed to alloc channel%d input buffer[%d]\n", i, ret);
+		  goto err_idu_loopback;
+		}
+
+		ret = hb_disp_check_video_bufaddr_valid_id(stride * vstride, i,
+												   param->idu_id);
+		if (ret) {
+		  param->ret = ret;
+		  vio_print_err("idu %d,failed to check channel%d buffer vaild[%d]\n",
+						param->idu_id, i, ret);
+		  goto err_idu_loopback;
+		}
+	  }
+
+	  ret = hb_disp_get_output_cfg_id(&output_cfg, param->idu_id);
+	  if (ret) {
+		param->ret = ret;
+		vio_print_err("failed to get idu%d output config[%d]\n", param->idu_id,
+					  ret);
+		goto err_idu_loopback;
+	  }
+
+	  if ((output_cfg.csi_tx_cfg.enable || output_cfg.dsi_cfg.enable)) {
+		if (output_cfg.enable) {
+		  if (output_cfg.wb_cfg.enable)
+			param->flow_ready = 1;
+		  while (param->flow_end == 0 && (int)frame_cnt < g_loop_count && elapsed_time() < g_exec_time) {
+			sem_wait(&g_idu_sem);
+			if (param->flow_ready != 1)
+			  break;
+			for (i = 0; i < IDU_ICHN_NUM; i++) {
+			  if (ichn_cfg[i].enable != 1) {
+				continue;
+			  }
+			  buf_ctl_en_lock(g_stitch_res.dst_buf_ctl);
+			  stitch_dst_node =
+				  (queue_node_t *)pop_queue(g_stitch_res.dst_buf_ctl, DONE);
+			  result_addr = &(stitch_dst_node->result_addr);
+			  vio_test_info("STITCH: stitch_dst_node get done -> (FREE_Q %d READY_Q "
+						   "%d DONE_Q %d)\n",
+						   g_stitch_res.dst_buf_ctl->queued_count[FREE],
+						   g_stitch_res.dst_buf_ctl->queued_count[READY],
+						   g_stitch_res.dst_buf_ctl->queued_count[DONE]);
+			  buf_ctl_un_lock(g_stitch_res.dst_buf_ctl);
+
+			  vio_test_info("[L%d] setvideo buffer i=%d, addr0 = %p\n", frame_cnt,
+							i, result_addr->virt_img[0]);
+			  ret = hb_disp_set_video_bufaddr_id(param->idu_id, i,
+												 result_addr->virt_img[0],
+												 result_addr->virt_img[1]);
+			  if (ret) {
+				param->ret = ret;
+				vio_print_err("failed to set channel%d buffer[%d]\n", i, ret);
+				goto err_idu_loopback;
+			  }
+			}
+
+			if (frame_cnt == 0) {
+			  ret = hb_disp_start_id(param->idu_id);
+			  if (ret) {
+				param->ret = ret;
+				vio_print_err("failed to start idu%d [%d]\n", param->idu_id, ret);
+				goto err_idu_loopback;
+			  }
+			}
+			if (output_cfg.wb_cfg.enable) {
+			  vio_test_dbg("[L%d]try get capture buffer\n", frame_cnt);
+			  ret = hb_disp_get_capture_buf_id(param->idu_id, 30000, &out_buf);
+			  if (ret) {
+				param->ret = ret;
+				vio_print_err("failed to get idu%d output buffer[%d]\n",
+							  param->idu_id, ret);
+				goto err_idu_loopback;
+			  }
+
+			  buf_ctl_en_lock(g_stitch_res.dst_buf_ctl);
+			  push_queue(g_stitch_res.dst_buf_ctl, &(stitch_dst_node->node), FREE);
+			  vio_test_info("STITCH: stitch_dst_node done to free -> (FREE_Q %d "
+						   "READY_Q %d DONE_Q %d)\n",
+						   g_stitch_res.dst_buf_ctl->queued_count[FREE],
+						   g_stitch_res.dst_buf_ctl->queued_count[READY],
+						   g_stitch_res.dst_buf_ctl->queued_count[DONE]);
+			  buf_ctl_un_lock(g_stitch_res.dst_buf_ctl);
+
+			  vio_test_info("[L%d] get idu%d output buffer[%p]\n", frame_cnt,
+							param->idu_id, (char *)out_buf.virt_addr[0]);
+			  ret = hb_mem_invalidate_buf_with_vaddr((uint64_t)out_buf.virt_addr[0],
+													 out_buf.size[0]);
+			  if (ret < 0) {
+				vio_test_err("idu invalid dst 0 failed\n");
+			  }
+			  ret = hb_mem_invalidate_buf_with_vaddr((uint64_t)out_buf.virt_addr[1],
+													 out_buf.size[1]);
+			  if (ret < 0) {
+				vio_test_err("idu invalid dst 1 failed\n");
+			  }
+			  if (g_pym_save > (int)frame_cnt) {
+				//worker thread dump
+				dump_info.pipe_id = 0;
+				dump_info.enable = NORMAL_BUF_DUMP;
+				dst_buf.img_addr.stride_size = ichn_cfg[0].width;
+				dst_buf.img_addr.width = ichn_cfg[0].width;
+				dst_buf.img_addr.height = ichn_cfg[0].height;
+				dst_buf.img_info.pipeline_id = 0;
+				dst_buf.img_info.frame_id = frame_cnt;
+				dst_buf.img_addr.addr[0] = (char *)out_buf.virt_addr[0];
+				dst_buf.img_addr.addr[1] = (char *)out_buf.virt_addr[1];
+				dst_buf.img_info.img_format = HB_YUV420SP;
+				dst_buf.img_info.size[0] = out_buf.size[0];
+				dst_buf.img_info.size[1] = out_buf.size[1];
+				memcpy(&dump_info.buf, &dst_buf, sizeof(hb_vio_buffer_t));
+				dp_worker_data_process(&dump_info);
+			  }
+
+	#ifdef ENABLE_HBPLAYER
+			  if (g_pym_show_layer >= PYM_DS0_DATA &&
+				  g_pym_show_layer < PYM_INVAILD_DATA) {
+
+				dst_buf.img_addr.stride_size = ichn_cfg[0].width;
+				dst_buf.img_addr.width = ichn_cfg[0].width;
+				dst_buf.img_addr.height = ichn_cfg[0].height;
+				dst_buf.img_info.pipeline_id = 0;
+				// dst_buf.img_info.buf_index = ;
+				dst_buf.img_info.frame_id = frame_cnt;
+				dst_buf.img_addr.addr[0] = (char *)out_buf.virt_addr[0];
+				dst_buf.img_addr.addr[1] = (char *)out_buf.virt_addr[1];
+				dst_buf.img_info.img_format = HB_YUV420SP;
+				dst_buf.img_info.size[0] = out_buf.size[0];
+				dst_buf.img_info.size[1] = out_buf.size[1];
+				normal_img_hbplayer_show((void *)vio_typical_sample_event,
+										 &dst_buf);
+			  }
+	#endif
+
+			  ret = hb_disp_release_capture_buf_id(param->idu_id, &out_buf);
+			  if (ret) {
+				param->ret = ret;
+				vio_print_err("failed to release idu%d output buffer[%d]\n",
+							  param->idu_id, ret);
+				goto err_idu_loopback;
+			  }
+
+			} else {
+			  if (output_cfg.oneshot_en) {
+				ret = hb_disp_set_disp_oneshot_trigger_id(param->idu_id);
+				if (ret) {
+				  param->ret = ret;
+				  vio_print_err("failed to set idu%d oneshot[%d]\n", i, ret);
+				  goto err_idu_loopback;
+				}
+				do {
+				  disp_done = hb_disp_get_display_done_id(param->idu_id);
+				} while (disp_done == 0);
+
+				if (disp_done < 0) {
+				  param->ret = disp_done;
+				  vio_print_err("failed to get idu%d oneshot done[%d]\n",
+								param->idu_id, disp_done);
+				  goto err_idu_loopback;
+				}
+				param->flow_ready = 1;
+				vio_print_dbg("get idu%d oneshot done[%d]\n", param->idu_id,
+							  disp_done);
+			  } else {
+				ret = hb_disp_get_disp_done_sync_id(param->idu_id, 1);
+				if (ret) {
+				  param->ret = ret;
+				  vio_print_err("failed to wait idu%d vsync [%d]\n", param->idu_id,
+								ret);
+				  goto err_idu_loopback;
+				}
+				param->flow_ready = 1; // wait for dphy start
+			  }
+			}
+
+			frame_cnt++;
+			usleep(100);
+		  }
+
+		  if ((int)frame_cnt == g_loop_count) {
+			vio_print_dbg("Reach maximum loops: %d\n", g_loop_count);
+		  } else if (g_loop_count != 0) {
+			vio_print_dbg("Reach maximum execution time: %dms.\n", g_exec_time);
+		  }
+		  g_stitch_res.running = 0;
+
+		} else {
+		  ret = hb_disp_start_id(param->idu_id);
+		  if (ret) {
+			param->ret = ret;
+			vio_print_err("failed to start idu%d [%d]\n", param->idu_id, ret);
+			goto err_idu_loopback;
+		  }
+		  do {
+			usleep(1000);
+		  } while (param->flow_end == 0);
+		}
+	  } else {
+
+		vio_print_err("loopback case should't disable csi or dsi\n");
+	  }
+
+	  ret = hb_disp_stop_id(param->idu_id);
+	  if (ret) {
+		param->ret = ret;
+		vio_print_err("failed to stop idu%d [%d]\n", param->idu_id, ret);
+		goto err_idu_loopback;
+	  }
+
+	err_idu_loopback:
+	  for (i = 0; i < IDU_ICHN_NUM; i++) {
+		if (ichn_cfg[i].enable != 1) {
+		  continue;
+		}
+		hb_mem_free_buf_with_vaddr((uint64_t)img[i].buffer.virt_addr[0]);
+	  }
+
+	  return NULL;
+	}
+
+编译
+-----------
+编译环境
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+本sample的编译环境使用SDK中的build工具，请参考： :doc:`Build环境建立 <../../j6_sysdev/build/j6_sysdev_build>`。
+
+
+编译说明
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+本sample编译依赖系统相关的头文件：
+
+.. code:: c
+
+	#include "hb_vin_data_info.h"
+	#include "hb_vpm_data_info.h"
+	#include "hb_vio_interface.h"
+	#include "hb_camera_interface.h"
+	#include "hb_mem_mgr.h"
+	#include "hbn_idu_cfg.h"
+	#include "hbn_vpf_interface.h"
+	#include "idu_interface.h"
+	#include "hb_videostitch_interface.h"
+
+使用BPU时，需要BPU模型处理相关的头文件：
+
+.. code:: c
+
+	#include "base/algorithm.h"
+	#include "base/perception_common.h"
+	#include "hobot/dnn/hb_dnn.h"
+	#include "hobot/hb_ucp.h"
+	#include "hobot/hb_ucp_sys.h"
+
+使用VPU时，需要MM&CODEC系统相关的头文件：
+
+.. code:: c
+
+    #include "hb_media_codec.h"
+    #include "hb_media_error.h"
+    #include <libavformat/avformat.h>
+    #include <libavutil/timestamp.h>
+
+使用hbplayer时，需要hbplayer相关的头文件：
+
+.. code:: c
+
+    #include "hb_tool_server.h"
+
+sample编译依赖的库：
+
+.. code:: c
+
+	LIBS += -lvio -lpthread -lalog -lhbmem -lidu
+
+使能BPU编译依赖的库：
+
+.. code:: c
+
+	LIBS += -lbpu -ldnn -lopencv_world -lhlog -lhbucp
+
+.. note::
+
+    当前本sample中使用的dnn版本： **ucp_j6-v3.0.6_daily040101815**
+
+使能MM&Codec编译依赖的库：
+
+.. code:: c
+
+    LIBS += -lmultimedia -lavformat -lavcodec -lavutil -lswresample
+
+使能hbplayer编译依赖的库：
+
+.. code:: c
+
+    LIBS += -lhbplayer
+
+编译命令：
+
+.. code:: bash
+
+    # 进入SDK所在目录{sdk_dir}，并source构建环境（参见上）。
+    # 编译本sample:
+    bdm libvio-typical-sample
+    # 输出文件:
+    {sdk_dir}/out/debug-qnx-64/build/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_typical_sample
+
+
+运行
+-----------
+
+支持平台
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+Matrix 6E/M
+
+硬件环境搭建
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+接口连接如下：
+
+.. image:: media/vio_typical_sample/hardware.png
+
+
+模组：联创模组OVX8B、OVX3C，SENSING-ISX031。
+
+具体型号：
+
+主前视联创x8b：LCE_M24F121D12_S1ROT8E5；
+
+窄前视联创x8b：LCE_M24F30D12_S1ROT8E5；
+
+后视联创x3c：LCE_GM24F60D12_S2T0E6；
+
+4个周视联创x3c：LCE_GM24F103D12_S2R8T0E6；
+
+4个环视森云isx031c：SENSING_M24F190D4_SOROT7。
+
+
+连接方式：
+
+一路OVX8B FOV120通过4合1线束的A口连接到板子的DES1；
+
+一路OVX8B FOV30通过4合1线束的C口连接到板子的DES1；
+
+一路OVX3C FOV60通过4合1线束的D口连接到板子的DES1；
+
+四路OVX3C FOV100通过通过4合1线束的ABCD口连接到板子的DES2；
+
+四路ISX031C通过4合1线束的ABCD口连接到板子的DES3。
+
+
+板端部署及配置
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+刷写系统软件镜像后，本sample的可执行文件位于板端： ``/app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/bin/``；
+
+需要用到的资源：
+
+- 需要用到的配置文件位于板端： ``/app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/cfg/``；
+
+- 需要用到的资源文件位于板端： ``/app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/res/``；
+
+- 需要用到的第三方库位于板端： ``/app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/lib/``；
+
+运行指南
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+运行方法
+"""""""""""""""""
+
+4V测试命令，可直接执行提供的sample运行脚本：
+
+.. code:: shell
+
+    bash /app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/bin/run_vio_typical_sample.sh
+
+或使用完整指令：
+
+.. code:: shell
+
+	export LD_LIBRARY_PATH=/app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/lib:$LD_LIBRARY_PATH
+	/app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/bin/vio_typical_sample \
+	-v /app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/cfg/4v_cpe4_031c_cim4_ddr_gdc0_stitch/vpm_config.json \
+	-c /app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/cfg/4v_cpe4_031c_cim4_ddr_gdc0_stitch/hb_j6dev.json \
+	-i /app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/cfg/4v_cpe4_031c_cim4_ddr_gdc0_stitch/idu_config.json \
+	-a /app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/cfg/4v_cpe4_031c_cim4_ddr_gdc0_stitch/stitch_four_in_one_1080p.json \
+	-m 3840 -t 30000 -e 0
+
+
+以上是默认配置，切换不同模组需要替换不同的camera配置。
+
+如果使用的模组型号是SENSING_M24F190D4_S2R0T8:
+
+使用完整指令：
+
+.. code:: shell
+
+	export LD_LIBRARY_PATH=/app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/lib:$LD_LIBRARY_PATH
+	/app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/bin/vio_typical_sample \
+	-v /app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/cfg/4v_cpe4_031c_cim4_ddr_gdc0_stitch/vpm_config.json \
+	-c /app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/cfg/4v_cpe4_031c_cim4_ddr_gdc0_stitch/hb_j6dev_adt.json \
+	-i /app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/cfg/4v_cpe4_031c_cim4_ddr_gdc0_stitch/idu_config.json \
+	-a /app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/cfg/4v_cpe4_031c_cim4_ddr_gdc0_stitch/stitch_four_in_one_1080p.json \
+	-m 3840 -t 30000 -e 0
+
+如果使用的模组型号是HIKVISION_M24F196D4_S2R0T8E5:
+
+使用完整指令：
+
+.. code:: shell
+
+	export LD_LIBRARY_PATH=/app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/lib:$LD_LIBRARY_PATH
+	/app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/bin/vio_typical_sample \
+	-v /app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/cfg/4v_cpe4_031c_cim4_ddr_gdc0_stitch/vpm_config.json \
+	-c /app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/cfg/4v_cpe4_031c_cim4_ddr_gdc0_stitch/hb_j6dev_4v_96712_4x_isx031_hik.json \
+	-i /app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/cfg/4v_cpe4_031c_cim4_ddr_gdc0_stitch/idu_config.json \
+	-a /app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/cfg/4v_cpe4_031c_cim4_ddr_gdc0_stitch/stitch_four_in_one_1080p.json \
+	-m 3840 -t 30000 -e 0
+
+
+本sample支持和另外一个vio_full_link_sample分两个进程同时运行，得到11V场景。
+11V测试命令，首先把前面7V跑起来，直接运行脚本：
+
+.. code:: shell
+
+    bash /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/bin/run_vio_full_link_sample_7V.sh
+	
+然后再开一个终端，把最后的4V环视场景跑起来，运行脚本：
+
+.. code:: shell
+
+    bash /app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/bin/run_vio_typical_sample.sh
+
+需要注意的是，连hobot player的时候，目前只能看到7V的图。如果想看后面4V，可以先启动后面4V的脚本，再启动7V的脚本。
+
+.. note::
+
+    如果要强制停止，需要两次ctrl+c操作。原因是hobot player使用了libevent库，第一次ctrl+c操作被它吃掉了。
+	
+运行命令行说明
+"""""""""""""""""
+
+``vio_typical_sample`` ：应用程序名字。
+
+下面的表格是具体参数的说明：
+
+================ ====================================================================================== ================
+	参数名                                                用法                                			 是否必需
+================ ====================================================================================== ================
+  -v               指定VIO的配置文件                                                                		  是
+  -c               指定camera的配置文件                                                                		  是
+  -i               指定idu的配置文件                                                                   		  是
+  -a               指定stitch的配置文件                                                                		  是  
+  -m               pipeline的掩码，bit0代表pipeline0，bit1代表pipeline1，以此类推                			  是
+  -l               循环获取数据帧数                                                                    		  否
+  -s               开启dump，代表需要保存到当前运行目录下的数据帧数 										  否
+  -t               程序运行时间（单位毫秒，不建议与-l参数同时使用，使用其中一个即可）                         否
+  -e               指定hbplayer显示，默认为-1，代表不使用hbplayer，设为0表示使用hbplayer          			  否
+================ ====================================================================================== ================
+
+
+例如上面的4V测试命令：
+
+.. code:: shell
+
+	export LD_LIBRARY_PATH=/app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/lib:$LD_LIBRARY_PATH
+	/app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/bin/vio_typical_sample \
+	-v /app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/cfg/4v_cpe4_031c_cim4_ddr_gdc0_stitch/vpm_config.json \
+	-c /app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/cfg/4v_cpe4_031c_cim4_ddr_gdc0_stitch/hb_j6dev.json \
+	-i /app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/cfg/4v_cpe4_031c_cim4_ddr_gdc0_stitch/idu_config.json \
+	-a /app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/cfg/4v_cpe4_031c_cim4_ddr_gdc0_stitch/stitch_four_in_one_1080p.json \
+	-m 3840 -t 5000 -e 0 -s 1
+
+``-v`` 参数是 ``/app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/cfg/4v_cpe4_031c_cim4_ddr_gdc0_stitch/vpm_config.json``，代表VIO配置文件的所在位置，json里面的具体配置可参考VPS配置文件说明。
+
+``-c`` 参数是 ``/app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/cfg/4v_cpe4_031c_cim4_ddr_gdc0_stitch/hb_j6dev.json``，代表camera的配置文件的所在位置，json里面的具体配置可参考J6X camera配置文件说明。
+
+``-i`` 参数是 ``/app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/cfg/4v_cpe4_031c_cim4_ddr_gdc0_stitch/idu_config.json``，代表idu配置文件的所在位置，json里面的具体配置可参考idu配置文件说明。
+
+``-a`` 参数是 ``/app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/cfg/4v_cpe4_031c_cim4_ddr_gdc0_stitch/stitch_four_in_one_1080p.json``，代表stitch配置文件的所在位置，json里面的具体配置可参考VPS配置文件说明。
+
+``-m`` 参数是3840，表示使能pipe8，pipe9，pipe10，pipe11的数据流。
+
+``-t`` 参数是5000，表示运行5秒。
+
+``-s`` 参数表示dump前面多少帧的数据。
+
+``-e`` 参数是0，表示通过hbplayer工具实时数据。
+
+可增加 ``-t`` 参数，例如 ``-t 10000`` 表示程序获取数据的最长运行时间为10000ms。
+当 ``-t`` 参数与 ``-l`` 参数同时使用时，各线程在满足其中任意一个条件，即已获取指定的数据帧数或者已达到指定的运行时间后就会退出，一般情况下不建议同时使用这两个参数。
+
+运行结果说明
+"""""""""""""""""
+
+sample运行时，通过下面的命令可以看到每个IP的帧率：
+
+.. code:: bash
+
+    cat  /sys/class/vps/flow/fps
+
+sample运行时的主要执行日志如下：
+
+- 全链路场景处理、hbplayer看图：
+
+.. image:: media/vio_typical_sample/hbplayer_show4V_typical.png
+
+- 运行结束正常退出：
+
+.. image:: media/vio_typical_sample/4v_pass.png
+
+
+查看运行时的帧率如下:
+
+4V场景如下：
+
+.. image:: media/vio_typical_sample/4v_fps.png
+
+
+11V场景如下：
+
+.. image:: media/vio_full_link_sample/11v_fps.png
+
+
+
+通过 ``-t 10000`` 指定运行时间为10000ms，测试结果如下，10000ms后线程正常退出：
+
+.. image:: media/vio_typical_sample/4v_time_pass.png
+
+看图结果
+"""""""""""""""""
+
+本sample支持通过hbplayer工具进行看图。首先在hbplayer中设置平台、IP地址等相关参数：
+
+.. image:: media/vio_typical_sample/hbplayer_set.png
+
+执行命令后，点击hbplayer左侧栏中的connect即可完成连接并在右侧界面看到实时全链路场景图像：
+
+4V场景如下：
+
+.. image:: media/vio_typical_sample/hbplayer_show4V_typical.png
+
+
+11V场景如下：
+
+需要分别连两次hobotplayer，分别查看7V和4V的情况，4V在上面已经展示，如下是7V的情况：
+
+.. image:: media/vio_full_link_sample/hbplayer_show7V.png
+
+
+当满足 ``-l`` 或 ``-t`` 参数指定的条件后，sample将自动退出运行，也可通过 ``Ctrl+C`` 手动结束运行。
+
+

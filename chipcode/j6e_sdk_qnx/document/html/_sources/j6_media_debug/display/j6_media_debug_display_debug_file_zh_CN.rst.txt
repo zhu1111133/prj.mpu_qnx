@@ -1,0 +1,96 @@
+调试方法
+==============
+
+IDU的调试方法
+-----------------------
+
+IDU的调试节点
+~~~~~~~~~~~~~~~~
+
+-  使能寄存器配置跟踪信息：
+
+.. code:: shell
+
+	echo 1 > /sys/kernel/debug/idu_hw0/trace_log
+	echo 1 > /sys/kernel/debug/idu_hw1/trace_log
+
+-  查看IDU配置信息：
+
+.. code:: shell
+
+	cat /sys/kernel/debug/idu_hw0/config
+	cat /sys/kernel/debug/idu_hw1/config
+
+IDU驱动debug日志开启方法
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: shell
+
+	echo -n "file hobot_idu_vnode_ops.c +p" > /sys/kernel/debug/dynamic_debug/control
+	echo -n "file hb_idu_hw.c +p" > /sys/kernel/debug/dynamic_debug/control
+
+IDU回写调试方法
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+当需要检查IDU输出图像是否正常，可按照以下步骤进行分析：
+
+-  修改IDU配置文件，打开回写功能，参考配置如下，回写点配置为后处理输出，回写格式为NV12
+
+.. code:: shell
+
+	"writeback":
+	{
+		"enable": 1,
+		"src_sel": 1,
+		"format": 8
+	},
+
+
+-  确保显示应用运行后，执行以下命令，输入的frame_num为保存图像的帧数，最多支持30帧，图像保存到/userdata目录，可以查看保存的图片文件效果是否符合预期
+
+.. code:: shell
+
+	echo ${frame_num} > /sys/kernel/debug/idu_vnode0/dump_file
+	或
+	echo ${frame_num} > /sys/kernel/debug/idu_vnode1/dump_file
+
+MIPI CSI TX的调试方法
+----------------------
+
+MIPI CSI TX的调试节点
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+-  查看MIPI CSI TX配置信息：
+
+.. code:: shell
+
+	cat /sys/kernel/debug/mipi_csi_dev0/config
+	cat /sys/kernel/debug/mipi_csi_dev1/config
+
+MIPI CSI TX驱动debug日志开启方法
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: shell
+
+	echo -n "file hb_mipi_csi_device_debug.c +p" > /sys/kernel/debug/dynamic_debug/control
+
+MIPI DSI的调试方法
+----------------------
+
+MIPI DSI的调试节点
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+-  查看MIPI DSI配置信息：
+
+.. code:: shell
+
+	cat /sys/kernel/debug/mipi_dsi_host0/config
+	cat /sys/kernel/debug/mipi_dsi_host1/config
+
+MIPI DSI驱动debug日志开启方法
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: shell
+
+	echo -n "file hb_mipi_dsi_host_ops.c +p" > /sys/kernel/debug/dynamic_debug/control
+

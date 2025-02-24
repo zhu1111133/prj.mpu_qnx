@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>3.3. 工具的使用方法</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=86549ac9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="4. GDC GUI工具使用指南" href="../gdc_gui_tool/index.html" />
+    <link rel="prev" title="3.2. convert_tool工具介绍" href="pc_tools_gdc_convert_tool_tool_introduce.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#pc_tools/gdc_convert_tool/pc_tools_gdc_convert_tool_tool_guide" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 3.3. 工具的使用方法 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v0.3.0" href="">v0.3.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X平台PC工具使用手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3. </span>ConvertTool工具使用指南</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../download_tool/index.html" class="md-nav__link">1. J6X烧录工具使用指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../tuning_tool/index.html" class="md-nav__link">2. 摄像头调优工具</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">3. ConvertTool工具使用指南</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="pc_tools_gdc_convert_tool_introduce.html" class="md-nav__link">3.1. 介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="pc_tools_gdc_convert_tool_tool_introduce.html" class="md-nav__link">3.2. convert_tool工具介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.3. 工具的使用方法 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3.3. 工具的使用方法</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#pc-tools-gdc-convert-tool-pc-tools-gdc-convert-tool-tool-guide--page-root" class="md-nav__link">3.3. 工具的使用方法</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#apa" class="md-nav__link">3.3.1. APA场景</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#pc" class="md-nav__link">3.3.1.1. PC端工具</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.3.1.1.1. 配置方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.3.1.1.2. 执行方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.3.1.1.3. 输出文件说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#roi" class="md-nav__link">3.3.1.1.4. 拼接ROI划分说明如下</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.3.1.1.5. 参考代码</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">3.3.1.2. 板端验证</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#bsp-sample" class="md-nav__link">3.3.1.2.1. 使用BSP sample验证</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">3.3.1.2.1.1. 配置方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">3.3.1.2.1.2. 执行方法</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#rotate" class="md-nav__link">3.3.2. Rotate场景</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">3.3.2.1. PC端工具</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">3.3.2.1.1. 配置方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">3.3.2.1.2. 执行方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.3.2.1.3. 输出文件说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">3.3.2.2. 板端运行效果</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#undistort" class="md-nav__link">3.3.3. Undistort场景</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">3.3.3.1. PC端工具</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">3.3.3.1.1. 配置方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id16" class="md-nav__link">3.3.3.1.2. 执行方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id17" class="md-nav__link">3.3.3.1.3. 输出文件说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id18" class="md-nav__link">3.3.3.2. 板端运行效果</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#transform" class="md-nav__link">3.3.4. Transform场景</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id19" class="md-nav__link">3.3.4.1. PC端工具</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id20" class="md-nav__link">3.3.4.1.1. 配置方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id21" class="md-nav__link">3.3.4.1.2. 执行方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id22" class="md-nav__link">3.3.4.1.3. 输出文件说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id23" class="md-nav__link">3.3.4.2. 板端运行效果</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#crop" class="md-nav__link">3.3.5. Crop场景</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id24" class="md-nav__link">3.3.5.1. PC端工具</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id25" class="md-nav__link">3.3.5.1.1. 配置方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id26" class="md-nav__link">3.3.5.1.2. 执行方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id27" class="md-nav__link">3.3.5.1.3. 输出文件说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id28" class="md-nav__link">3.3.5.2. 板端运行效果</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#blur" class="md-nav__link">3.3.6. Blur场景</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id29" class="md-nav__link">3.3.6.1. PC端工具</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id30" class="md-nav__link">3.3.6.1.1. 配置方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id31" class="md-nav__link">3.3.6.1.2. 执行方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id32" class="md-nav__link">3.3.6.1.3. 输出文件说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id33" class="md-nav__link">3.3.6.2. 板端运行效果</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#cylinder" class="md-nav__link">3.3.7. Cylinder场景</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id34" class="md-nav__link">3.3.7.1. PC端工具</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id35" class="md-nav__link">3.3.7.1.1. 配置方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id36" class="md-nav__link">3.3.7.1.2. 执行方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id37" class="md-nav__link">3.3.7.1.3. 输出文件说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id38" class="md-nav__link">3.3.7.2. 板端运行效果</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#apa" class="md-nav__link">3.3.1. APA场景</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#rotate" class="md-nav__link">3.3.2. Rotate场景</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#undistort" class="md-nav__link">3.3.3. Undistort场景</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#transform" class="md-nav__link">3.3.4. Transform场景</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#crop" class="md-nav__link">3.3.5. Crop场景</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#blur" class="md-nav__link">3.3.6. Blur场景</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#cylinder" class="md-nav__link">3.3.7. Cylinder场景</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gdc_gui_tool/index.html" class="md-nav__link">4. GDC GUI工具使用指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../camera_tool/index.html" class="md-nav__link">5. J6X Camera接入评估工具使用指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hobotplayer/index.html" class="md-nav__link">6. hbplayer使用介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../vdsp_cadence_tool/index.html" class="md-nav__link">7. VDSP Cadence 工具</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../release_note/index.html" class="md-nav__link">发行说明</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#pc-tools-gdc-convert-tool-pc-tools-gdc-convert-tool-tool-guide--page-root" class="md-nav__link">3.3. 工具的使用方法</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#apa" class="md-nav__link">3.3.1. APA场景</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#pc" class="md-nav__link">3.3.1.1. PC端工具</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.3.1.1.1. 配置方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.3.1.1.2. 执行方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.3.1.1.3. 输出文件说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#roi" class="md-nav__link">3.3.1.1.4. 拼接ROI划分说明如下</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.3.1.1.5. 参考代码</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">3.3.1.2. 板端验证</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#bsp-sample" class="md-nav__link">3.3.1.2.1. 使用BSP sample验证</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">3.3.1.2.1.1. 配置方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">3.3.1.2.1.2. 执行方法</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#rotate" class="md-nav__link">3.3.2. Rotate场景</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">3.3.2.1. PC端工具</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">3.3.2.1.1. 配置方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">3.3.2.1.2. 执行方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.3.2.1.3. 输出文件说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">3.3.2.2. 板端运行效果</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#undistort" class="md-nav__link">3.3.3. Undistort场景</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">3.3.3.1. PC端工具</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">3.3.3.1.1. 配置方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id16" class="md-nav__link">3.3.3.1.2. 执行方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id17" class="md-nav__link">3.3.3.1.3. 输出文件说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id18" class="md-nav__link">3.3.3.2. 板端运行效果</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#transform" class="md-nav__link">3.3.4. Transform场景</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id19" class="md-nav__link">3.3.4.1. PC端工具</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id20" class="md-nav__link">3.3.4.1.1. 配置方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id21" class="md-nav__link">3.3.4.1.2. 执行方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id22" class="md-nav__link">3.3.4.1.3. 输出文件说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id23" class="md-nav__link">3.3.4.2. 板端运行效果</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#crop" class="md-nav__link">3.3.5. Crop场景</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id24" class="md-nav__link">3.3.5.1. PC端工具</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id25" class="md-nav__link">3.3.5.1.1. 配置方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id26" class="md-nav__link">3.3.5.1.2. 执行方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id27" class="md-nav__link">3.3.5.1.3. 输出文件说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id28" class="md-nav__link">3.3.5.2. 板端运行效果</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#blur" class="md-nav__link">3.3.6. Blur场景</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id29" class="md-nav__link">3.3.6.1. PC端工具</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id30" class="md-nav__link">3.3.6.1.1. 配置方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id31" class="md-nav__link">3.3.6.1.2. 执行方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id32" class="md-nav__link">3.3.6.1.3. 输出文件说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id33" class="md-nav__link">3.3.6.2. 板端运行效果</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#cylinder" class="md-nav__link">3.3.7. Cylinder场景</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id34" class="md-nav__link">3.3.7.1. PC端工具</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id35" class="md-nav__link">3.3.7.1.1. 配置方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id36" class="md-nav__link">3.3.7.1.2. 执行方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id37" class="md-nav__link">3.3.7.1.3. 输出文件说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id38" class="md-nav__link">3.3.7.2. 板端运行效果</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="id1">
+<h1 id="pc-tools-gdc-convert-tool-pc-tools-gdc-convert-tool-tool-guide--page-root"><span class="section-number">3.3. </span>工具的使用方法<a class="headerlink" href="#pc-tools-gdc-convert-tool-pc-tools-gdc-convert-tool-tool-guide--page-root" title="Link to this heading">¶</a></h1>
+<div class="line-block">
+<div class="line">下方工具的使用方法仅描述windows版的使用方法，ubuntu版本使用方法和windows版是一致的。</div>
+<div class="line">下面按照场景的不同分别介绍工具的配置及执行方法。</div>
+</div>
+<section id="apa">
+<span id="gdc-convert-tool-apa"></span><h2 id="apa"><span class="section-number">3.3.1. </span>APA场景<a class="headerlink" href="#apa" title="Link to this heading">¶</a></h2>
+<section id="pc">
+<h3 id="pc"><span class="section-number">3.3.1.1. </span>PC端工具<a class="headerlink" href="#pc" title="Link to this heading">¶</a></h3>
+<section id="id2">
+<h4 id="id2"><span class="section-number">3.3.1.1.1. </span>配置方法<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">configs/apa目录下有5个配置文件，分别为相机标定参数文件（camera_0.json，camera_1.json，camera_2.json，camera_3.json）和apa场景配置文件（global.json）。</div>
+<div class="line">相机标定参数文件（camera_x.json）格式说明如下：</div>
+</div>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>key1</strong></p></th>
+<th class="head"><p><strong>key1-1</strong></p></th>
+<th class="head"><p><strong>value-type</strong></p></th>
+<th class="head"><p><strong>说明</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>camera_x</p></td>
+<td></td>
+<td><p>float</p></td>
+<td><p>camera在ccs坐标系中的x坐标</p></td>
+</tr>
+<tr class="row-odd"><td><p>camera_y</p></td>
+<td></td>
+<td><p>float</p></td>
+<td><p>camera在ccs坐标系中的y坐标</p></td>
+</tr>
+<tr class="row-even"><td><p>camera_z</p></td>
+<td></td>
+<td><p>float</p></td>
+<td><p>camera在ccs坐标系中的z坐标</p></td>
+</tr>
+<tr class="row-odd"><td><p>pitch</p></td>
+<td></td>
+<td><p>float</p></td>
+<td><p>俯仰角</p></td>
+</tr>
+<tr class="row-even"><td><p>yaw</p></td>
+<td></td>
+<td><p>float</p></td>
+<td><p>航向角</p></td>
+</tr>
+<tr class="row-odd"><td><p>roll</p></td>
+<td></td>
+<td><p>float</p></td>
+<td><p>横滚角</p></td>
+</tr>
+<tr class="row-even"><td><p>center_u</p></td>
+<td></td>
+<td><p>float</p></td>
+<td><p>内参中心点u坐标</p></td>
+</tr>
+<tr class="row-odd"><td><p>center_v</p></td>
+<td></td>
+<td><p>float</p></td>
+<td><p>内参中心点v坐标</p></td>
+</tr>
+<tr class="row-even"><td><p>distort</p></td>
+<td></td>
+<td><p>std::vector&lt;float&gt;</p></td>
+<td><p>内参畸变系数</p></td>
+</tr>
+<tr class="row-odd"><td><p>focal_u</p></td>
+<td></td>
+<td><p>float</p></td>
+<td><p>内参焦距u</p></td>
+</tr>
+<tr class="row-even"><td><p>focal_v</p></td>
+<td></td>
+<td><p>float</p></td>
+<td><p>内参焦距v</p></td>
+</tr>
+<tr class="row-odd"><td><p>fov</p></td>
+<td></td>
+<td><p>float</p></td>
+<td><p>视场角</p></td>
+</tr>
+<tr class="row-even"><td><p>image_height</p></td>
+<td></td>
+<td><p>int</p></td>
+<td><p>图像像素高度</p></td>
+</tr>
+<tr class="row-odd"><td><p>image_width</p></td>
+<td></td>
+<td><p>int</p></td>
+<td><p>图像像素宽度</p></td>
+</tr>
+<tr class="row-even"><td><p>type</p></td>
+<td></td>
+<td><p>int</p></td>
+<td><p>相机类型，0窄角，1鱼眼</p></td>
+</tr>
+<tr class="row-odd"><td><p>valid_height</p></td>
+<td></td>
+<td><p>std::vector&lt;int&gt;</p></td>
+<td><p>有效像素高度</p></td>
+</tr>
+<tr class="row-even"><td rowspan="2"><p>vcs</p></td>
+<td><p>rotation</p></td>
+<td><p>std::vector&lt;float&gt;</p></td>
+<td><p>ccs在vcs中的姿态</p></td>
+</tr>
+<tr class="row-odd"><td><p>translation</p></td>
+<td><p>std::vector&lt;float&gt;</p></td>
+<td><p>ccs在vcs中的位置</p></td>
+</tr>
+<tr class="row-even"><td><p>version</p></td>
+<td></td>
+<td><p>int</p></td>
+<td><p>版本号</p></td>
+</tr>
+</tbody>
+</table>
+<div class="line-block">
+<div class="line">apa场景配置文件global.json文件格式说明：</div>
+</div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"input"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"stitch_image_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">896</span><span class="p">,</span><span class="w">    </span><span class="c1">// stitch图宽度，单位：像素</span>
+<span class="w">        </span><span class="nt">"stitch_image_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">896</span><span class="p">,</span><span class="w">   </span><span class="c1">// stitch图高度，单位：像素</span>
+<span class="w">        </span><span class="nt">"range_head"</span><span class="p">:</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span><span class="w">    </span><span class="c1">// 车头距离stitch图顶端距离，单位：米</span>
+<span class="w">        </span><span class="nt">"range_rear"</span><span class="p">:</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span><span class="w">    </span><span class="c1">// 车尾距离stitch图下端距离，单位：米</span>
+<span class="w">        </span><span class="nt">"blend_stride"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="w">    </span><span class="c1">// 融合区域宽度，单位：像素</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h4 id="id3"><span class="section-number">3.3.1.1.2. </span>执行方法<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">通过命令提示符执行： <code class="docutils literal notranslate"><span class="pre">convert_tool.exe</span> <span class="pre">-m</span> <span class="pre">0</span> <span class="pre">-i</span> <span class="pre">configs\apa</span></code> 。</div>
+<div class="line">输出示例：</div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[I]APA Scene
+[I] - stitch_image_width: 896
+[I] - stitch_image_height: 896
+[I] - range_head: 5
+[I] - range_rear: 5
+[I] - blend_stride: 10
+[I]load camera parameters...
+[I] configs\apa\camera_0.json -&gt; bottom
+[I] configs\apa\camera_1.json -&gt; top
+[I] configs\apa\camera_2.json -&gt; left
+[I] configs\apa\camera_3.json -&gt; right
+[I]Create output directory output success
+[W]gdc align up16, rows: 778, cols: 400, ipm_width: 916, ipm_height: 896
+[I]writing output\camera_2_gdc.txt...
+[I]writing output\camera_2_gdc_layout.json...
+[I]writing output\camera_2_gdc_cfg.bin...
+[W]gdc align up16, rows: 780, cols: 400, ipm_width: 916, ipm_height: 896
+[I]writing output\camera_3_gdc.txt...
+[I]writing output\camera_3_gdc_layout.json...
+[I]writing output\camera_3_gdc_cfg.bin...
+[I]writing output\camera_0_gdc.txt...
+[I]writing output\camera_0_gdc_layout.json...
+[I]writing output\camera_0_gdc_cfg.bin...
+[I]writing output\camera_1_gdc.txt...
+[I]writing output\camera_1_gdc_layout.json...
+[I]writing output\camera_1_gdc_cfg.bin...
+[I]writing output\vpm_config.json...
+[I]writing output\stitch_config.json...
+[I]writing output\blend_alpha.bin...
+[I]writing output\blend_beta.bin...
+[I]Success
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h4 id="id4"><span class="section-number">3.3.1.1.3. </span>输出文件说明<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h4>
+<dl class="simple">
+<dt>gdc参考点文件：</dt><dd><ul class="simple">
+<li><p>camera_0_gdc.txt</p></li>
+<li><p>camera_1_gdc.txt</p></li>
+<li><p>camera_2_gdc.txt</p></li>
+<li><p>camera_3_gdc.txt</p></li>
+</ul>
+</dd>
+<dt>gdc layout文件：</dt><dd><ul class="simple">
+<li><p>camera_0_gdc_layout.json</p></li>
+<li><p>camera_1_gdc_layout.json</p></li>
+<li><p>camera_2_gdc_layout.json</p></li>
+<li><p>camera_3_gdc_layout.json</p></li>
+</ul>
+</dd>
+<dt>gdc bin文件：</dt><dd><ul class="simple">
+<li><p>camera_0_gdc_cfg.bin</p></li>
+</ul>
+</dd>
+<dt>拼接配置文件：</dt><dd><ul class="simple">
+<li><p>stitch_config.json</p></li>
+</ul>
+</dd>
+</dl>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"src_nums"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"src0_w"</span><span class="p">:</span><span class="w"> </span><span class="mi">896</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"src0_h"</span><span class="p">:</span><span class="w"> </span><span class="mi">298</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"src1_w"</span><span class="p">:</span><span class="w"> </span><span class="mi">896</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"src1_h"</span><span class="p">:</span><span class="w"> </span><span class="mi">298</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"src2_w"</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"src2_h"</span><span class="p">:</span><span class="w"> </span><span class="mi">778</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"src3_w"</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"src3_h"</span><span class="p">:</span><span class="w"> </span><span class="mi">780</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"dst_w"</span><span class="p">:</span><span class="w"> </span><span class="mi">896</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"dst_h"</span><span class="p">:</span><span class="w"> </span><span class="mi">896</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"alpha_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./blend_alpha.bin"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"beta_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./blend_beta.bin"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"alpha_file_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">373052</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"beta_file_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"roi_region"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"roi"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"num"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src0_idx"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src0_x"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src0_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src1_idx"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src1_x"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src1_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"dst_x"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"dst_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">390</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">778</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"direct"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"UVen"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"margin"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"margin_inv"</span><span class="p">:</span><span class="w"> </span><span class="mi">1638</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src0_gain_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">256</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src0_gain_u"</span><span class="p">:</span><span class="w"> </span><span class="mi">256</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src0_gain_v"</span><span class="p">:</span><span class="w"> </span><span class="mi">256</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src1_gain_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">256</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src1_gain_u"</span><span class="p">:</span><span class="w"> </span><span class="mi">256</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src1_gain_v"</span><span class="p">:</span><span class="w"> </span><span class="mi">256</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">        </span><span class="err">...</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<dl class="simple">
+<dt>拼接lut文件：</dt><dd><ul class="simple">
+<li><dl class="simple">
+<dt>blend_alpha.bin</dt><dd><p>alpha融合模式下对应的lut表文件</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>blend_beta.bin</dt><dd><p>与alpha对应的beta文件（此场景中实际并未使用）</p>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+<dt>vpm配置文件：</dt><dd><ul class="simple">
+<li><dl class="simple">
+<dt>vpm_config.json</dt><dd><p>此文件包含4路pipeline对应的gdc相关配置</p>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+</dl>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"pipeline0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"gdc"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"fb_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"input_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1376</span><span class="p">,</span><span class="w">    </span><span class="c1">// 输入图像高度</span>
+<span class="w">                </span><span class="nt">"input_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span><span class="w">     </span><span class="c1">// 输入图像宽度</span>
+<span class="w">                </span><span class="nt">"output_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">298</span><span class="p">,</span><span class="w">    </span><span class="c1">// 输出图像高度</span>
+<span class="w">                </span><span class="nt">"output_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">896</span><span class="w">      </span><span class="c1">// 输出图像宽度</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="err">...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="roi">
+<h4 id="roi"><span class="section-number">3.3.1.1.4. </span>拼接ROI划分说明如下<a class="headerlink" href="#roi" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line"><em>注: ROI尺寸坐标与相机校准参数有关，此数据仅供参考</em></div>
+</div>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>ROI划分</p></th>
+<th class="head"><p>拼接效果</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="image4" src="../../_images/image412.png"/></p></td>
+<td><p><img alt="image5" src="../../_images/image510.png"/></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h4 id="id5"><span class="section-number">3.3.1.1.5. </span>参考代码<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h4>
+<p>gdc相关系统软件调用时序：</p>
+<p><img alt="image19" src="../../_images/image195.png"/></p>
+<p>stitch相关系统软件调用时序：</p>
+<p><img alt="image20" src="../../_images/image205.png"/></p>
+<p>拼接配置文件的使用参考代码：</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">stitch_image_width_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">json</span><span class="p">[</span><span class="s">"base"</span><span class="p">].</span><span class="n">value</span><span class="p">(</span><span class="s">"dst_w"</span><span class="p">,</span><span class="w"> </span><span class="mi">896</span><span class="p">);</span>
+<span class="n">stitch_image_height_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">json</span><span class="p">[</span><span class="s">"base"</span><span class="p">].</span><span class="n">value</span><span class="p">(</span><span class="s">"dst_h"</span><span class="p">,</span><span class="w"> </span><span class="mi">896</span><span class="p">);</span>
+<span class="n">src_w</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">json</span><span class="p">[</span><span class="s">"base"</span><span class="p">].</span><span class="n">value</span><span class="p">(</span><span class="s">"src0_w"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="n">src_h</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">json</span><span class="p">[</span><span class="s">"base"</span><span class="p">].</span><span class="n">value</span><span class="p">(</span><span class="s">"src0_h"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="n">src_w</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">json</span><span class="p">[</span><span class="s">"base"</span><span class="p">].</span><span class="n">value</span><span class="p">(</span><span class="s">"src1_w"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="n">src_h</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">json</span><span class="p">[</span><span class="s">"base"</span><span class="p">].</span><span class="n">value</span><span class="p">(</span><span class="s">"src1_h"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="n">src_w</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">json</span><span class="p">[</span><span class="s">"base"</span><span class="p">].</span><span class="n">value</span><span class="p">(</span><span class="s">"src2_w"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="n">src_h</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">json</span><span class="p">[</span><span class="s">"base"</span><span class="p">].</span><span class="n">value</span><span class="p">(</span><span class="s">"src2_h"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="n">src_w</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">json</span><span class="p">[</span><span class="s">"base"</span><span class="p">].</span><span class="n">value</span><span class="p">(</span><span class="s">"src3_w"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="n">src_h</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">json</span><span class="p">[</span><span class="s">"base"</span><span class="p">].</span><span class="n">value</span><span class="p">(</span><span class="s">"src3_h"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">roi</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">rois</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// index</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// src0</span>
+<span class="w">    </span><span class="n">LOGI</span><span class="p">(</span><span class="s">"stitch roi num: {}"</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">src_rect</span><span class="p">.</span><span class="n">src0_idx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">roi</span><span class="p">[</span><span class="s">"src0_idx"</span><span class="p">];</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">src_rect</span><span class="p">.</span><span class="n">src0_x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">roi</span><span class="p">[</span><span class="s">"src0_x"</span><span class="p">];</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">src_rect</span><span class="p">.</span><span class="n">src0_y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">roi</span><span class="p">[</span><span class="s">"src0_y"</span><span class="p">];</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">src_rect</span><span class="p">.</span><span class="n">src0_w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">src_w</span><span class="p">[</span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">src_rect</span><span class="p">.</span><span class="n">src0_idx</span><span class="p">];</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">src_rect</span><span class="p">.</span><span class="n">src0_h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">src_h</span><span class="p">[</span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">src_rect</span><span class="p">.</span><span class="n">src0_idx</span><span class="p">];</span>
+<span class="w">    </span><span class="c1">// src1</span>
+<span class="w">    </span><span class="n">LOGI</span><span class="p">(</span><span class="s">"stitch roi num: {}"</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">src_rect</span><span class="p">.</span><span class="n">src1_idx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">roi</span><span class="p">[</span><span class="s">"src1_idx"</span><span class="p">];</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">src_rect</span><span class="p">.</span><span class="n">src1_x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">roi</span><span class="p">[</span><span class="s">"src1_x"</span><span class="p">];</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">src_rect</span><span class="p">.</span><span class="n">src1_y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">roi</span><span class="p">[</span><span class="s">"src1_y"</span><span class="p">];</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">src_rect</span><span class="p">.</span><span class="n">src1_w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">src_w</span><span class="p">[</span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">src_rect</span><span class="p">.</span><span class="n">src1_idx</span><span class="p">];</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">src_rect</span><span class="p">.</span><span class="n">src1_h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">src_h</span><span class="p">[</span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">src_rect</span><span class="p">.</span><span class="n">src1_idx</span><span class="p">];</span>
+<span class="w">    </span><span class="c1">// dst</span>
+<span class="w">    </span><span class="n">LOGI</span><span class="p">(</span><span class="s">"stitch roi num: {}"</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">dst_rect</span><span class="p">.</span><span class="n">dst_xpos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">roi</span><span class="p">[</span><span class="s">"dst_x"</span><span class="p">];</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">dst_rect</span><span class="p">.</span><span class="n">dst_ypos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">roi</span><span class="p">[</span><span class="s">"dst_y"</span><span class="p">];</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">dst_rect</span><span class="p">.</span><span class="n">roi_w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">roi</span><span class="p">[</span><span class="s">"width"</span><span class="p">];</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">dst_rect</span><span class="p">.</span><span class="n">roi_h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">roi</span><span class="p">[</span><span class="s">"height"</span><span class="p">];</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">dst_rect</span><span class="p">.</span><span class="n">dst_w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stitch_image_width_</span><span class="p">;</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">dst_rect</span><span class="p">.</span><span class="n">dst_h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stitch_image_height_</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// ctrl</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">ctrl</span><span class="p">.</span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">roi</span><span class="p">[</span><span class="s">"mode"</span><span class="p">];</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">ctrl</span><span class="p">.</span><span class="n">direct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">roi</span><span class="p">[</span><span class="s">"direct"</span><span class="p">];</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">ctrl</span><span class="p">.</span><span class="n">uven</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">roi</span><span class="p">[</span><span class="s">"UVen"</span><span class="p">];</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">ctrl</span><span class="p">.</span><span class="n">margin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">roi</span><span class="p">[</span><span class="s">"margin"</span><span class="p">];</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">ctrl</span><span class="p">.</span><span class="n">margin_inv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">roi</span><span class="p">[</span><span class="s">"margin_inv"</span><span class="p">];</span>
+<span class="w">    </span><span class="c1">// gain</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">src_gain</span><span class="p">.</span><span class="n">src0_gain_y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">roi</span><span class="p">[</span><span class="s">"src0_gain_y"</span><span class="p">];</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">src_gain</span><span class="p">.</span><span class="n">src1_gain_y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">roi</span><span class="p">[</span><span class="s">"src1_gain_y"</span><span class="p">];</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">src_gain</span><span class="p">.</span><span class="n">src0_gain_u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">roi</span><span class="p">[</span><span class="s">"src0_gain_u"</span><span class="p">];</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">src_gain</span><span class="p">.</span><span class="n">src1_gain_u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">roi</span><span class="p">[</span><span class="s">"src1_gain_u"</span><span class="p">];</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">src_gain</span><span class="p">.</span><span class="n">src0_gain_v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">roi</span><span class="p">[</span><span class="s">"src0_gain_v"</span><span class="p">];</span>
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">-&gt;</span><span class="n">src_gain</span><span class="p">.</span><span class="n">src1_gain_v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">roi</span><span class="p">[</span><span class="s">"src1_gain_v"</span><span class="p">];</span>
+
+<span class="w">    </span><span class="n">roi_cfg</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="n">i</span><span class="o">++</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id6">
+<h3 id="id6"><span class="section-number">3.3.1.2. </span>板端验证<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<section id="bsp-sample">
+<h4 id="bsp-sample"><span class="section-number">3.3.1.2.1. </span>使用BSP sample验证<a class="headerlink" href="#bsp-sample" title="Link to this heading">¶</a></h4>
+<section id="id7">
+<h5 id="id7"><span class="section-number">3.3.1.2.1.1. </span>配置方法<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h5>
+<p>拷贝更新输出的配置文件到板端sample res目录，包括：</p>
+<dl class="simple">
+<dt>更新配置json：</dt><dd><ul class="simple">
+<li><p>stitch_config.json</p></li>
+<li><p>vpm_config.json</p></li>
+</ul>
+</dd>
+<dt>更新gdc配置：</dt><dd><ul class="simple">
+<li><p>camera_0_gdc_cfg.bin</p></li>
+<li><p>camera_1_gdc_cfg.bin</p></li>
+<li><p>camera_2_gdc_cfg.bin</p></li>
+<li><p>camera_3_gdc_cfg.bin</p></li>
+</ul>
+</dd>
+<dt>拷贝stitch lut表（在stitch_config.json中指定lut文件名）：</dt><dd><ul class="simple">
+<li><p>blend_alpha.bin</p></li>
+<li><p>blend_beta.bin</p></li>
+</ul>
+</dd>
+</dl>
+<p><img alt="image21" src="../../_images/image2113.png"/></p>
+</section>
+<section id="id8">
+<h5 id="id8"><span class="section-number">3.3.1.2.1.2. </span>执行方法<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h5>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_stitch_sample/bin/libvio_hal_gdc_stitch_sample<span class="w"> </span>-s<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_stitch_sample/res/stitch_config.json<span class="w"> </span>-v<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_stitch_sample/res/vpm_config.json<span class="w"> </span>-d<span class="w"> </span><span class="m">3</span>
+</pre></div>
+</div>
+<p>输出示例：</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>root@hobot:~# /app/sample/S83_Sample/S83E04_Module/gdc_stitch_sample/bin/libvio_hal_gdc_stitch_sample -s /app/sample/S83_Sample/S83E04_Module/gdc_stitch_sample/res/stitch_config.json -v /app/sample/S83_Sample/S83E04_Module/gdc_stitch_sample/res/vpm_config.json
+cfg_file = /app/sample/S83_Sample/S83E04_Module/gdc_stitch_sample/res/stitch_config.json
+vpm_cfg = /app/sample/S83_Sample/S83E04_Module/gdc_stitch_sample/res/vpm_config.json
+vio get gdc_buffer success,pipeline=0
+vio get gdc_buffer success,pipeline=1
+vio get gdc_buffer success,pipeline=2
+vio get gdc_buffer success,pipeline=3
+vio get gdc_buffer success,pipeline=0
+vio get gdc_buffer success,pipeline=1
+vio get gdc_buffer success,pipeline=2
+vio get gdc_buffer success,pipeline=3
+vio get gdc_buffer success,pipeline=0
+vio get gdc_buffer success,pipeline=1
+vio get gdc_buffer success,pipeline=2
+vio get gdc_buffer success,pipeline=3
+vio get gdc_buffer success,pipeline=0
+vio get gdc_buffer success,pipeline=1
+vio get gdc_buffer success,pipeline=2
+vio get gdc_buffer success,pipeline=3
+vio get gdc_buffer success,pipeline=0
+vio get gdc_buffer success,pipeline=1
+vio get gdc_buffer success,pipeline=2
+vio get gdc_buffer success,pipeline=3
+GDC &amp; STITCH TEST PASSED
+</pre></div>
+</div>
+<p>执行结果示例：</p>
+<p><img alt="image6" src="../../_images/image616.png"/></p>
+</section>
+</section>
+</section>
+</section>
+<section id="rotate">
+<h2 id="rotate"><span class="section-number">3.3.2. </span>Rotate场景<a class="headerlink" href="#rotate" title="Link to this heading">¶</a></h2>
+<section id="id9">
+<h3 id="id9"><span class="section-number">3.3.2.1. </span>PC端工具<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<section id="id10">
+<h4 id="id10"><span class="section-number">3.3.2.1.1. </span>配置方法<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">configs/rotate目录下只有一个rotate场景配置文件（global.json）。</div>
+<div class="line">rotate场景配置文件global.json文件格式说明：</div>
+</div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"input"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"image_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span><span class="w">    </span><span class="c1">// 待旋转图像宽度</span>
+<span class="w">        </span><span class="nt">"image_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1080</span><span class="p">,</span><span class="w">    </span><span class="c1">// 待旋转图像高度</span>
+<span class="w">        </span><span class="nt">"rotation"</span><span class="p">:</span><span class="w"> </span><span class="mi">90</span><span class="w">    </span><span class="c1">// 旋转角度：0，90，180，270</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id11">
+<h4 id="id11"><span class="section-number">3.3.2.1.2. </span>执行方法<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">通过命令提示符执行： <code class="docutils literal notranslate"><span class="pre">convert_tool.exe</span> <span class="pre">-m</span> <span class="pre">1</span> <span class="pre">-i</span> <span class="pre">configs\rotate</span></code> 。</div>
+<div class="line">输出示例：</div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[I]Rotate Scene
+[I] - image_width: 1920
+[I] - image_height: 1080
+[I] - rotation: 90
+[I]Create output directory output success
+[I]writing output/gdc_layout.json...
+[I]writing output/gdc_cfg.bin...
+[I]writing output/vpm_config.json...
+[I]Success
+</pre></div>
+</div>
+</section>
+<section id="id12">
+<h4 id="id12"><span class="section-number">3.3.2.1.3. </span>输出文件说明<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h4>
+<dl class="simple">
+<dt>gdc layout文件：</dt><dd><ul class="simple">
+<li><p>gdc_layout.json</p></li>
+</ul>
+</dd>
+<dt>gdc bin文件：</dt><dd><ul class="simple">
+<li><p>gdc_cfg.bin</p></li>
+</ul>
+</dd>
+<dt>vpm配置文件：</dt><dd><ul class="simple">
+<li><p>vpm_config.json</p></li>
+</ul>
+</dd>
+</dl>
+<p>参考APA场景中的格式说明。</p>
+</section>
+</section>
+<section id="id13">
+<h3 id="id13"><span class="section-number">3.3.2.2. </span>板端运行效果<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
+<p>执行结果示例：</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>处理前</p></th>
+<th class="head"><p>处理后</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="image7" src="../../_images/image712.png"/></p></td>
+<td><p><img alt="image8" src="../../_images/image89.png"/></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="undistort">
+<h2 id="undistort"><span class="section-number">3.3.3. </span>Undistort场景<a class="headerlink" href="#undistort" title="Link to this heading">¶</a></h2>
+<section id="id14">
+<h3 id="id14"><span class="section-number">3.3.3.1. </span>PC端工具<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
+<section id="id15">
+<h4 id="id15"><span class="section-number">3.3.3.1.1. </span>配置方法<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">configs/undistort目录下有摄像头参数文件（camera_0.json）和undistort场景配置文件（global.json）。</div>
+<div class="line">undistort场景配置文件global.json文件格式说明：</div>
+</div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"input"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"camera_configs"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./configs/undistort/camera_0.json"</span><span class="w">    </span><span class="c1">// 相机参数</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id16">
+<h4 id="id16"><span class="section-number">3.3.3.1.2. </span>执行方法<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">通过命令提示符执行： <code class="docutils literal notranslate"><span class="pre">convert_tool.exe</span> <span class="pre">-m</span> <span class="pre">2</span> <span class="pre">-i</span> <span class="pre">configs\undistort</span></code> 。</div>
+<div class="line">输出示例：</div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[I]Undistort Scene
+[I] - camera_configs: ./configs/undistort/camera_0.json
+[I]load camera parameters...
+[I] - image_width: 1920
+[I] - image_height: 1376
+[I] - location: bottom
+[I]Create output directory output success
+[I]writing output/gdc_custom_points.txt...
+[I]writing output/gdc_layout.json...
+[I]writing output/gdc_cfg.bin...
+[I]writing output/vpm_config.json...
+[I]Success
+</pre></div>
+</div>
+</section>
+<section id="id17">
+<h4 id="id17"><span class="section-number">3.3.3.1.3. </span>输出文件说明<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h4>
+<dl class="simple">
+<dt>gdc参考点文件：</dt><dd><ul class="simple">
+<li><p>gdc_custom_points.txt</p></li>
+</ul>
+</dd>
+<dt>gdc layout文件：</dt><dd><ul class="simple">
+<li><p>gdc_layout.json</p></li>
+</ul>
+</dd>
+<dt>gdc bin文件：</dt><dd><ul class="simple">
+<li><p>gdc_cfg.bin</p></li>
+</ul>
+</dd>
+<dt>vpm配置文件：</dt><dd><ul class="simple">
+<li><p>vpm_config.json</p></li>
+</ul>
+</dd>
+</dl>
+<p>参考APA场景中的格式说明。</p>
+</section>
+</section>
+<section id="id18">
+<h3 id="id18"><span class="section-number">3.3.3.2. </span>板端运行效果<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h3>
+<p>执行结果示例：</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>处理前</p></th>
+<th class="head"><p>处理后</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="image9" src="../../_images/image910.png"/></p></td>
+<td><p><img alt="image10" src="../../_images/image107.png"/></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="transform">
+<h2 id="transform"><span class="section-number">3.3.4. </span>Transform场景<a class="headerlink" href="#transform" title="Link to this heading">¶</a></h2>
+<section id="id19">
+<h3 id="id19"><span class="section-number">3.3.4.1. </span>PC端工具<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h3>
+<section id="id20">
+<h4 id="id20"><span class="section-number">3.3.4.1.1. </span>配置方法<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">configs/transform目录下有摄像头参数文件（camera_0.json）和transform场景配置文件（global.json）。</div>
+<div class="line">transform场景配置文件global.json文件格式说明：</div>
+</div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"input"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"camera_configs"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./configs/transform/camera_0.json"</span><span class="p">,</span><span class="w">    </span><span class="c1">// 指定摄像头参数文件</span>
+<span class="w">        </span><span class="nt">"ipm_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">896</span><span class="p">,</span><span class="w">    </span><span class="c1">// ipm图像宽度，单位：像素</span>
+<span class="w">        </span><span class="nt">"ipm_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">896</span><span class="p">,</span><span class="w">    </span><span class="c1">// ipm图像高度，单位：像素</span>
+<span class="w">        </span><span class="nt">"scale"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.016724147</span><span class="p">,</span><span class="w">    </span><span class="c1">// scale值，单位：米/像素</span>
+<span class="w">        </span><span class="nt">"center_offset"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.4</span><span class="p">,</span><span class="w">    </span><span class="c1">// vcs原点距离车辆几何中心的距离，单位：米</span>
+<span class="w">        </span><span class="nt">"roi"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">// 图像在ipm图的x坐标</span>
+<span class="w">            </span><span class="nt">"y"</span><span class="p">:</span><span class="w"> </span><span class="mi">598</span><span class="p">,</span><span class="w">    </span><span class="c1">// 图像在ipm图的y坐标</span>
+<span class="w">            </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">896</span><span class="p">,</span><span class="w">    </span><span class="c1">// 图像在ipm图中的宽度</span>
+<span class="w">            </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">298</span><span class="w">    </span><span class="c1">// 图像在ipm图中的高度</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>“scale”值的计算方法：</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>scale = （车头到IPM拼接图上的距离（米） + 车尾到IPM图下边界的距离（米） + 车身长度）/ ipm_height
+</pre></div>
+</div>
+</section>
+<section id="id21">
+<h4 id="id21"><span class="section-number">3.3.4.1.2. </span>执行方法<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">通过命令提示符执行： <code class="docutils literal notranslate"><span class="pre">convert_tool.exe</span> <span class="pre">-m</span> <span class="pre">3</span> <span class="pre">-i</span> <span class="pre">configs\transform</span></code> 。</div>
+<div class="line">输出示例：</div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[I]Transform Scene
+[I] - camera_configs: ./configs/transform/camera_0.json
+[I] - ipm_width: 896
+[I] - ipm_height: 896
+[I] - scale: 0.0167241
+[I] - center_offset: 1.4
+[I] - roi:
+[I]   x: 0, y: 598, width: 896, height: 298
+[I]load camera parameters...
+[I] - location: bottom
+[I]Create output directory output success
+[I]writing output/gdc_custom_points.txt...
+[I]writing output/gdc_layout.json...
+[I]writing output/gdc_cfg.bin...
+[I]writing output/vpm_config.json...
+[I]Success
+</pre></div>
+</div>
+</section>
+<section id="id22">
+<h4 id="id22"><span class="section-number">3.3.4.1.3. </span>输出文件说明<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h4>
+<dl class="simple">
+<dt>gdc参考点文件：</dt><dd><ul class="simple">
+<li><p>gdc_custom_points.txt</p></li>
+</ul>
+</dd>
+<dt>gdc layout文件：</dt><dd><ul class="simple">
+<li><p>gdc_layout.json</p></li>
+</ul>
+</dd>
+<dt>gdc bin文件：</dt><dd><ul class="simple">
+<li><p>gdc_cfg.bin</p></li>
+</ul>
+</dd>
+<dt>vpm配置文件：</dt><dd><ul class="simple">
+<li><p>vpm_config.json</p></li>
+</ul>
+</dd>
+</dl>
+<p>参考APA场景中的格式说明。</p>
+</section>
+</section>
+<section id="id23">
+<h3 id="id23"><span class="section-number">3.3.4.2. </span>板端运行效果<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h3>
+<p>执行结果示例：</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>处理前</p></th>
+<th class="head"><p>处理后</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="image11" src="../../_images/image1114.png"/></p></td>
+<td><p><img alt="image12" src="../../_images/image129.png"/></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="crop">
+<h2 id="crop"><span class="section-number">3.3.5. </span>Crop场景<a class="headerlink" href="#crop" title="Link to this heading">¶</a></h2>
+<section id="id24">
+<h3 id="id24"><span class="section-number">3.3.5.1. </span>PC端工具<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h3>
+<section id="id25">
+<h4 id="id25"><span class="section-number">3.3.5.1.1. </span>配置方法<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">configs/crop目录下只有一个crop场景配置文件（global.json）。</div>
+<div class="line">crop场景配置文件global.json文件格式说明：</div>
+</div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"input"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"image_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span><span class="w">    </span><span class="c1">// 待裁剪图像宽度，单位：像素</span>
+<span class="w">        </span><span class="nt">"image_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1080</span><span class="p">,</span><span class="w">    </span><span class="c1">// 待裁剪图像高度，单位：像素</span>
+<span class="w">        </span><span class="nt">"roi"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w">    </span><span class="c1">// 裁剪区域起始x坐标，单位：像素</span>
+<span class="w">            </span><span class="nt">"y"</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w">    </span><span class="c1">// 裁剪区域起始y坐标，单位：像素</span>
+<span class="w">            </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="p">,</span><span class="w">    </span><span class="c1">// 裁剪区域宽度，单位：像素</span>
+<span class="w">            </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="w">    </span><span class="c1">// 裁剪区域高度，单位：像素</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id26">
+<h4 id="id26"><span class="section-number">3.3.5.1.2. </span>执行方法<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">通过命令提示符执行： <code class="docutils literal notranslate"><span class="pre">convert_tool.exe</span> <span class="pre">-m</span> <span class="pre">4</span> <span class="pre">-i</span> <span class="pre">configs\crop</span></code> 。</div>
+<div class="line">输出示例：</div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[I]Crop Scene
+[I] - image_width: 1920
+[I] - image_height: 1080
+[I] - crop roi:
+[I]   x: 100, y: 100, width: 400, height: 400
+[I]Create output directory output success
+[I]writing output/stitch_config.json...
+[I]writing output/blend_alpha.bin...
+[I]writing output/blend_beta.bin...
+[I]Success
+</pre></div>
+</div>
+</section>
+<section id="id27">
+<h4 id="id27"><span class="section-number">3.3.5.1.3. </span>输出文件说明<a class="headerlink" href="#id27" title="Link to this heading">¶</a></h4>
+<dl class="simple">
+<dt>拼接配置文件：</dt><dd><ul class="simple">
+<li><p>stitch_config.json</p></li>
+</ul>
+</dd>
+</dl>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"src_nums"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"src0_w"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"src0_h"</span><span class="p">:</span><span class="w"> </span><span class="mi">1080</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"dst_w"</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"dst_h"</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"roi_region"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"roi"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"num"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src0_idx"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src0_x"</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src0_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src1_idx"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src1_x"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src1_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"dst_x"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"dst_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"direct"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"UVen"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"margin"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"margin_inv"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src0_gain_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">256</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src0_gain_u"</span><span class="p">:</span><span class="w"> </span><span class="mi">256</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src0_gain_v"</span><span class="p">:</span><span class="w"> </span><span class="mi">256</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src1_gain_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">256</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src1_gain_u"</span><span class="p">:</span><span class="w"> </span><span class="mi">256</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src1_gain_v"</span><span class="p">:</span><span class="w"> </span><span class="mi">256</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<dl class="simple">
+<dt>拼接lut文件：</dt><dd><ul class="simple">
+<li><dl class="simple">
+<dt>blend_alpha.bin</dt><dd><p>alpha融合模式下对应的lut表文件</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>blend_beta.bin</dt><dd><p>与alpha对应的beta文件（此场景中实际并未使用）</p>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+</dl>
+</section>
+</section>
+<section id="id28">
+<h3 id="id28"><span class="section-number">3.3.5.2. </span>板端运行效果<a class="headerlink" href="#id28" title="Link to this heading">¶</a></h3>
+<p>执行结果示例：</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>处理前</p></th>
+<th class="head"><p>处理后</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="image13" src="../../_images/image137.png"/></p></td>
+<td><p><img alt="image14" src="../../_images/image147.png"/></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="blur">
+<h2 id="blur"><span class="section-number">3.3.6. </span>Blur场景<a class="headerlink" href="#blur" title="Link to this heading">¶</a></h2>
+<section id="id29">
+<h3 id="id29"><span class="section-number">3.3.6.1. </span>PC端工具<a class="headerlink" href="#id29" title="Link to this heading">¶</a></h3>
+<section id="id30">
+<h4 id="id30"><span class="section-number">3.3.6.1.1. </span>配置方法<a class="headerlink" href="#id30" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">configs/blur目录下只有一个blur场景配置文件（global.json）。</div>
+<div class="line">blur场景配置文件global.json文件格式说明：</div>
+</div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"input"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"image_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span><span class="w">    </span><span class="c1">// 图像宽度，单位：像素</span>
+<span class="w">        </span><span class="nt">"image_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1080</span><span class="p">,</span><span class="w">    </span><span class="c1">// 图像高度，单位：像素</span>
+<span class="w">        </span><span class="nt">"blur"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">    </span><span class="c1">// 模糊区域列表</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="mi">140</span><span class="p">,</span><span class="w">    </span><span class="c1">// 模糊位置起始x坐标，单位：像素</span>
+<span class="w">                </span><span class="nt">"y"</span><span class="p">:</span><span class="w"> </span><span class="mi">630</span><span class="p">,</span><span class="w">    </span><span class="c1">// 模糊位置起始y坐标，单位：像素</span>
+<span class="w">                </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">110</span><span class="p">,</span><span class="w">    </span><span class="c1">// 模糊位置宽度，单位：像素</span>
+<span class="w">                </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">35</span><span class="w">    </span><span class="c1">// 模糊位置高度，单位：像素</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="mi">930</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"y"</span><span class="p">:</span><span class="w"> </span><span class="mi">630</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">115</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">35</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id31">
+<h4 id="id31"><span class="section-number">3.3.6.1.2. </span>执行方法<a class="headerlink" href="#id31" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">通过命令提示符执行： <code class="docutils literal notranslate"><span class="pre">convert_tool.exe</span> <span class="pre">-m</span> <span class="pre">5</span> <span class="pre">-i</span> <span class="pre">configs\blur</span></code> 。</div>
+<div class="line">输出示例：</div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[I]Blur Scene
+[I] - image_width: 1920
+[I] - image_height: 1080
+[I] - blur roi:
+[I]   [0] x: 140, y: 630, width: 110, height: 35
+[I]   [1] x: 930, y: 630, width: 115, height: 35
+[I]Create output directory output success
+[I]writing output/stitch_config.json...
+[I]writing output/blend_alpha.bin...
+[I]writing output/blend_beta.bin...
+[I]Success
+</pre></div>
+</div>
+</section>
+<section id="id32">
+<h4 id="id32"><span class="section-number">3.3.6.1.3. </span>输出文件说明<a class="headerlink" href="#id32" title="Link to this heading">¶</a></h4>
+<dl class="simple">
+<dt>拼接配置文件：</dt><dd><ul class="simple">
+<li><dl class="simple">
+<dt>stitch_config.json</dt><dd><p>参照Crop场景文件格式说明</p>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+<dt>拼接lut文件：</dt><dd><ul class="simple">
+<li><dl class="simple">
+<dt>blend_alpha.bin</dt><dd><p>alpha融合模式下对应的lut表文件</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>blend_beta.bin</dt><dd><p>与alpha对应的beta文件（此场景中实际并未使用）</p>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+</dl>
+</section>
+</section>
+<section id="id33">
+<h3 id="id33"><span class="section-number">3.3.6.2. </span>板端运行效果<a class="headerlink" href="#id33" title="Link to this heading">¶</a></h3>
+<p>执行结果示例：</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>处理前</p></th>
+<th class="head"><p>处理后</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="image15" src="../../_images/image155.png"/></p></td>
+<td><p><img alt="image16" src="../../_images/image166.png"/></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="cylinder">
+<h2 id="cylinder"><span class="section-number">3.3.7. </span>Cylinder场景<a class="headerlink" href="#cylinder" title="Link to this heading">¶</a></h2>
+<section id="id34">
+<h3 id="id34"><span class="section-number">3.3.7.1. </span>PC端工具<a class="headerlink" href="#id34" title="Link to this heading">¶</a></h3>
+<section id="id35">
+<h4 id="id35"><span class="section-number">3.3.7.1.1. </span>配置方法<a class="headerlink" href="#id35" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">configs/cylinder目录下有2个配置文件，分别为摄像头参数文件（camera_0.json）和cylinder场景配置文件（global.json）。</div>
+<div class="line">cylinder场景配置文件global.json文件格式说明：</div>
+</div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"input"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"camera_configs"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./configs/cylinder/camera_0.json"</span><span class="p">,</span><span class="w">    </span><span class="c1">// 相机参数</span>
+<span class="w">        </span><span class="nt">"cylinder_image_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1408</span><span class="p">,</span><span class="w">    </span><span class="c1">// cylinder图像宽度，单位：像素</span>
+<span class="w">        </span><span class="nt">"cylinder_image_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1152</span><span class="p">,</span><span class="w">    </span><span class="c1">// cylinder图像高度，单位：像素</span>
+<span class="w">        </span><span class="nt">"focal"</span><span class="p">:</span><span class="w"> </span><span class="mf">440.0</span><span class="p">,</span><span class="w">    </span><span class="c1">// cylinder焦点坐标，单位：像素</span>
+<span class="w">        </span><span class="nt">"cx"</span><span class="p">:</span><span class="w"> </span><span class="mf">704.0</span><span class="p">,</span><span class="w">    </span><span class="c1">// cylinder中心点x坐标,一般为宽度的一半，单位：像素</span>
+<span class="w">        </span><span class="nt">"cy"</span><span class="p">:</span><span class="w"> </span><span class="mf">576.0</span><span class="w">    </span><span class="c1">// cylindder中心点y坐标，单位：像素</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id36">
+<h4 id="id36"><span class="section-number">3.3.7.1.2. </span>执行方法<a class="headerlink" href="#id36" title="Link to this heading">¶</a></h4>
+<div class="line-block">
+<div class="line">通过命令提示符执行： <code class="docutils literal notranslate"><span class="pre">convert_tool.exe</span> <span class="pre">-m</span> <span class="pre">6</span> <span class="pre">-i</span> <span class="pre">configs\cylinder</span></code> 。</div>
+<div class="line">输出示例：</div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[I]Cylinder Scene
+[I] - camera_configs: ./configs/cylinder/camera_0.json
+[I] - cylinder_image_width: 1408
+[I] - cylinder_image_height: 1152
+[I] - focal: 440
+[I] - cx: 704
+[I] - cy: 576
+[I]load camera parameters...
+[I] ./configs/cylinder/camera_0.json -&gt; bottom
+[I]Create output directory output success
+[I]writing output/gdc_custom_points.txt...
+[I]writing output/gdc_layout.json...
+[I]writing output/gdc_cfg.bin...
+[I]writing output/vpm_config.json...
+[I]Success
+</pre></div>
+</div>
+</section>
+<section id="id37">
+<h4 id="id37"><span class="section-number">3.3.7.1.3. </span>输出文件说明<a class="headerlink" href="#id37" title="Link to this heading">¶</a></h4>
+<dl class="simple">
+<dt>gdc参考点文件：</dt><dd><ul class="simple">
+<li><p>gdc_custom_points.txt</p></li>
+</ul>
+</dd>
+<dt>gdc layout文件：</dt><dd><ul class="simple">
+<li><p>gdc_layout.json</p></li>
+</ul>
+</dd>
+<dt>gdc bin文件：</dt><dd><ul class="simple">
+<li><p>gdc_cfg.bin</p></li>
+</ul>
+</dd>
+<dt>vpm配置文件：</dt><dd><ul class="simple">
+<li><p>vpm_config.json</p></li>
+</ul>
+</dd>
+</dl>
+<p>参考APA场景中的格式说明。</p>
+</section>
+</section>
+<section id="id38">
+<h3 id="id38"><span class="section-number">3.3.7.2. </span>板端运行效果<a class="headerlink" href="#id38" title="Link to this heading">¶</a></h3>
+<p>执行结果示例：</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>处理前</p></th>
+<th class="head"><p>处理后</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="image17" src="../../_images/image175.png"/></p></td>
+<td><p><img alt="image18" src="../../_images/image186.png"/></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="pc_tools_gdc_convert_tool_tool_introduce.html" title="3.2. convert_tool工具介绍"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.2. </span>convert_tool工具介绍 </span>
+              </div>
+            </a>
+          
+          
+            <a href="../gdc_gui_tool/index.html" title="4. GDC GUI工具使用指南"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">4. </span>GDC GUI工具使用指南 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

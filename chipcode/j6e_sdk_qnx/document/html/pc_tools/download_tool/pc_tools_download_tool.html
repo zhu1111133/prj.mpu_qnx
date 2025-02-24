@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.1. 烧录工具基本介绍</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=86549ac9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="2. 摄像头调优工具" href="../tuning_tool/index.html" />
+    <link rel="prev" title="1. J6X烧录工具使用指南" href="index.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#pc_tools/download_tool/pc_tools_download_tool" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 1.1. 烧录工具基本介绍 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v0.3.0" href="">v0.3.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X平台PC工具使用手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>J6X烧录工具使用指南</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. J6X烧录工具使用指南</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.1. 烧录工具基本介绍 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.1. 烧录工具基本介绍</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#pc-tools-download-tool-pc-tools-download-tool--page-root" class="md-nav__link">1.1. 烧录工具基本介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.1.1. 工具获取</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.1.2. 应用场景</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.1.3. 基本操作介绍</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.1.4. 升级配置介绍</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.1.5. 板端选择介绍</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.1.6. 其他配置介绍</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.2. 升级流程详细介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">1.2.1. 初次使用时必要注意事项</a>
+        </li>
+        <li class="md-nav__item"><a href="#usb-uart-uboot" class="md-nav__link">1.2.2. usb /uart／uboot下载模式</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">1.2.2.1. 烧写原理</a>
+        </li>
+        <li class="md-nav__item"><a href="#usb" class="md-nav__link">1.2.2.2. usb烧写步骤</a>
+        </li>
+        <li class="md-nav__item"><a href="#uart" class="md-nav__link">1.2.2.3. uart烧写步骤</a>
+        </li>
+        <li class="md-nav__item"><a href="#uboot" class="md-nav__link">1.2.2.4. uboot烧写步骤</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#ota" class="md-nav__link">1.2.3. ota下载模式</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">1.2.3.1. 烧写原理</a>
+        </li>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">1.2.3.2. 烧写步骤</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">1.2.4. 命令行版本介绍</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#json" class="md-nav__link">1.3. json配置文件介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id17" class="md-nav__link">1.3.1. 烧录工具基本设置</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#faq" class="md-nav__link">1.4. FAQ</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#uart-usbloadboot" class="md-nav__link">1.4.1. uart/usb阶段load的boot文件写入存储介质了吗？</a>
+        </li>
+        <li class="md-nav__item"><a href="#ubuntu-ui" class="md-nav__link">1.4.2. ubuntu ui 启动失败</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id2" class="md-nav__link">1.1.1. 工具获取</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id3" class="md-nav__link">1.1.2. 应用场景</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id4" class="md-nav__link">1.1.3. 基本操作介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id5" class="md-nav__link">1.1.4. 升级配置介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id6" class="md-nav__link">1.1.5. 板端选择介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id7" class="md-nav__link">1.1.6. 其他配置介绍</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id8" class="md-nav__link">1.2. 升级流程详细介绍</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id10" class="md-nav__link">1.2.1. 初次使用时必要注意事项</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#usb-uart-uboot" class="md-nav__link">1.2.2. usb /uart／uboot下载模式</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#ota" class="md-nav__link">1.2.3. ota下载模式</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id15" class="md-nav__link">1.2.4. 命令行版本介绍</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#json" class="md-nav__link">1.3. json配置文件介绍</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id17" class="md-nav__link">1.3.1. 烧录工具基本设置</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#faq" class="md-nav__link">1.4. FAQ</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#uart-usbloadboot" class="md-nav__link">1.4.1. uart/usb阶段load的boot文件写入存储介质了吗？</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#ubuntu-ui" class="md-nav__link">1.4.2. ubuntu ui 启动失败</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../tuning_tool/index.html" class="md-nav__link">2. 摄像头调优工具</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gdc_convert_tool/index.html" class="md-nav__link">3. ConvertTool工具使用指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gdc_gui_tool/index.html" class="md-nav__link">4. GDC GUI工具使用指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../camera_tool/index.html" class="md-nav__link">5. J6X Camera接入评估工具使用指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hobotplayer/index.html" class="md-nav__link">6. hbplayer使用介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../vdsp_cadence_tool/index.html" class="md-nav__link">7. VDSP Cadence 工具</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../release_note/index.html" class="md-nav__link">发行说明</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#pc-tools-download-tool-pc-tools-download-tool--page-root" class="md-nav__link">1.1. 烧录工具基本介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.1.1. 工具获取</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.1.2. 应用场景</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.1.3. 基本操作介绍</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.1.4. 升级配置介绍</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.1.5. 板端选择介绍</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.1.6. 其他配置介绍</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.2. 升级流程详细介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">1.2.1. 初次使用时必要注意事项</a>
+        </li>
+        <li class="md-nav__item"><a href="#usb-uart-uboot" class="md-nav__link">1.2.2. usb /uart／uboot下载模式</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">1.2.2.1. 烧写原理</a>
+        </li>
+        <li class="md-nav__item"><a href="#usb" class="md-nav__link">1.2.2.2. usb烧写步骤</a>
+        </li>
+        <li class="md-nav__item"><a href="#uart" class="md-nav__link">1.2.2.3. uart烧写步骤</a>
+        </li>
+        <li class="md-nav__item"><a href="#uboot" class="md-nav__link">1.2.2.4. uboot烧写步骤</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#ota" class="md-nav__link">1.2.3. ota下载模式</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">1.2.3.1. 烧写原理</a>
+        </li>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">1.2.3.2. 烧写步骤</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">1.2.4. 命令行版本介绍</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#json" class="md-nav__link">1.3. json配置文件介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id17" class="md-nav__link">1.3.1. 烧录工具基本设置</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#faq" class="md-nav__link">1.4. FAQ</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#uart-usbloadboot" class="md-nav__link">1.4.1. uart/usb阶段load的boot文件写入存储介质了吗？</a>
+        </li>
+        <li class="md-nav__item"><a href="#ubuntu-ui" class="md-nav__link">1.4.2. ubuntu ui 启动失败</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="id1">
+<h1 id="pc-tools-download-tool-pc-tools-download-tool--page-root"><span class="section-number">1.1. </span>烧录工具基本介绍<a class="headerlink" href="#pc-tools-download-tool-pc-tools-download-tool--page-root" title="Link to this heading">¶</a></h1>
+<section id="id2">
+<h2 id="id2"><span class="section-number">1.1.1. </span>工具获取<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>请联系地平线销服人员获取工具包，烧录工具在windows_ui、ubuntu_ui、ubuntu_cmd目录下。</p>
+<p>windows PC第一次使用fastboot，请安装驱动。驱动在SDK目录下img_packages/provision_tool/provision_tool/dh-robotics-winusb.zip，解压后管理员执行install_driver.bat即可。</p>
+</section>
+<section id="id3">
+<h2 id="id3"><span class="section-number">1.1.2. </span>应用场景<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>在不同的应用场景下选择不同的下载模式会提高你的升级效率。所以开始烧录前前可以先确认一下板卡的状态（变砖、有完整uboot、有完整系统）。所有可支持的下载模式类型包括：“usb”、“uart”、“uboot”、“ota”：</p>
+<ol class="arabic simple">
+<li><p>usb/uart下载模式（空片和变砖烧录方式），应用在板子进不去uboot等异常情况，推荐使用usb。使用前请将板子拨码成对应启动模式。</p></li>
+<li><p>uboot下载模式，板子中保留有完整的uboot并能成功启动并进入uboot下的烧写方式。</p></li>
+<li><p>ota下载模式，板子可以有完整可启动的系统并原本镜像支持ota升级。</p></li>
+</ol>
+<p>如果不清楚板端原有镜像或是状态，建议使用usb升级。</p>
+</section>
+<section id="id4">
+<h2 id="id4"><span class="section-number">1.1.3. </span>基本操作介绍<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<p>烧录工具支持windows10 64位和ubuntu18.04及以上版本</p>
+<p>用户以压缩包的形式下载到工程文件，需要在对应平台内解压。</p>
+<p>解压J6x工具集对应文件后，打开文件：</p>
+<ol class="arabic simple">
+<li><p>windows平台：双击navigation.exe文件打开，导航栏左侧选择烧录工具。</p></li>
+<li><p>linux平台gui：需要在终端中sudo ./navigation --no-sandbox运行软件，导航栏左侧选择烧录工具。</p></li>
+<li><p>linux平台cli：需要在终端中sudo ./hbupdate，运行软件</p></li>
+</ol>
+<p>参数选择将在本章之后的内容说明，不同下载方式及对应参数选择见 <a class="reference internal" href="#id8"><span class="std std-ref">升级流程详细介绍</span></a></p>
+<p>主界面如下：</p>
+<img alt="../../_images/image116.png" src="../../_images/image116.png"/>
+<hr class="docutils"/>
+<p>将各种参数配置后点击开始升级（对板子进行烧写）。</p>
+<p>目前产品选择只有一款芯片。语言切换在右上角，鼠标点击切换中英文。</p>
+<p>点击保存可以保存当前界面内容。</p>
+</section>
+<section id="id5">
+<h2 id="id5"><span class="section-number">1.1.4. </span>升级配置介绍<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<img alt="../../_images/image214.png" src="../../_images/image214.png"/>
+<p>升级配置包括：下载模式、下载方式、存储介质、nosecure/secure/secure_ohp切换。</p>
+<p><strong>下载模式：</strong></p>
+<p>J6x可支持：ota、uboot、uart、usb。</p>
+<p><strong>下载方式：</strong></p>
+<p>注意这里下载方式可以理解为传输方式。J6x可支持“fastboot(usb)”、“fastboot(udp)”、“sftp”。</p>
+<p>选择“usb”下载模式后，选择下载方式，只支持”fastboot(usb)”。</p>
+<p>在选择“uart”下载模式后，选择下载方式，只支持”fastboot(udp)”。</p>
+<p>在选择“uboot”下载模式后，选择下载方式，可选择”fastboot(usb)”、“fastboot(udp)”。</p>
+<p>在选择“ota”下载模式后，选择下载方式，只支持”sftp”。</p>
+<p><strong>存储介质：</strong></p>
+<p>这里代表acore的镜像存储位置，可选ufs、emmc两种介质。mcu镜像都存放在norflash中。</p>
+<p><strong>secure/nosecure切换：</strong></p>
+<p>根据板子lifecycle选择。</p>
+</section>
+<section id="id6">
+<h2 id="id6"><span class="section-number">1.1.5. </span>板端选择介绍<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<img alt="../../_images/image45.png" src="../../_images/image45.png"/>
+<p>不同的下载模式、下载方式的选择对应不同的界面。上图展示的是全部可配项。</p>
+<p>板端选择全部内容包括：“选择镜像”，“acore串口”，“波特率”，“mcu串口”，“hsm串口”，“CP_IP”，“子网掩码”，“网关地址”，“MAC”。</p>
+<p><strong>选择镜像：</strong></p>
+<p>选择要烧录的镜像，ota下载模式选择*.zip文件，其他模式选择完整镜像文件夹。</p>
+<p><strong>acore串口：</strong></p>
+<p>在uart、uboot下载模式需要配置。</p>
+<p><strong>mcu串口、hsm串口：</strong></p>
+<p>在uart下载模式需要配置。</p>
+<p><strong>波特率：</strong></p>
+<p>板端所用串口的波特率。</p>
+<p><strong>CP IP地址（板端IP地址）：</strong></p>
+<p>fastboot(udp)、sftp下载方式需要此项，此处填写板端ip。</p>
+<p><strong>MAC地址：</strong></p>
+<p>在fastboot(udp)下载方式中，此处填写uboot命令行下设置的MAC地址，格式为：12个16进制数以”:”隔开，如00:05:01:02:03:04</p>
+<p><strong>子网掩码：</strong></p>
+<p>在fastboot(udp)下载方式中，此处填写uboot命令行下设置的子网掩码。</p>
+<p><strong>网关地址：</strong></p>
+<p>在fastboot(udp)下载方式中，此处填写uboot命令行下设置的网关地址。</p>
+</section>
+<section id="id7">
+<h2 id="id7"><span class="section-number">1.1.6. </span>其他配置介绍<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<img alt="../../_images/image54.png" src="../../_images/image54.png"/>
+<p>点击右侧箭头即可展开或收起其他配置界面。目前可以选择不同分区进行升级，默认选择全部分区。</p>
+</section>
+</section>
+<section id="id8">
+<span id="id9"></span><h1 id="id8"><span class="section-number">1.2. </span>升级流程详细介绍<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h1>
+<section id="id10">
+<h2 id="id10"><span class="section-number">1.2.1. </span>初次使用时必要注意事项<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h2>
+<p><strong>注意事项：</strong></p>
+<ol class="arabic simple">
+<li><p>如果串口设置重复，点击”开始升级”之后会提示错误。</p></li>
+<li><p>在需要网络时候，请确定设备ip和pc的ip保持在同一网段，网段内不能有重复ip，两边网关和掩码相等。</p></li>
+<li><p>升级需要确认设备是否为secure产品，烧写对应镜像，否则烧写后系统无法启动。</p></li>
+<li><p>uart/usb 下载模式请将板子拨码拨置对应启动模式。</p></li>
+</ol>
+<p><strong>使用建议：</strong></p>
+<ol class="arabic simple">
+<li><p>系统可以完全启动的情况下，建议使用ota升级方式。</p></li>
+<li><p>在需要网络下载的情况下，尽量选择网线直连</p></li>
+</ol>
+</section>
+<section id="usb-uart-uboot">
+<h2 id="usb-uart-uboot"><span class="section-number">1.2.2. </span>usb /uart／uboot下载模式<a class="headerlink" href="#usb-uart-uboot" title="Link to this heading">¶</a></h2>
+<section id="id11">
+<h3 id="id11"><span class="section-number">1.2.2.1. </span>烧写原理<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
+<p>usb下载模式通过dfu命令将sbl、spl、ddr等二进制文件写入SRAM或者ddr后启动进入uboot下，最后将需要的镜像写入存储介质中。</p>
+<p>uart下载模式通过Xmodem协议将sbl、spl、ddr等二进制文件写入SRAM或者ddr后启动进入uboot下，最后将需要的镜像写入存储介质中。</p>
+<p>uboot下载模式是在系统有完整uboot的条件下，进入uboot后将需要的镜像写入存储介质中。进入uboot后可以下载系统完整镜像，也可以单独下载uboot、app、system等分区镜像。</p>
+</section>
+<section id="usb">
+<h3 id="usb"><span class="section-number">1.2.2.2. </span>usb烧写步骤<a class="headerlink" href="#usb" title="Link to this heading">¶</a></h3>
+<p>烧写前请将板子拨码置usb启动模式后复位重启。</p>
+<ol class="arabic simple">
+<li><p>选择产品</p></li>
+</ol>
+<img alt="../../_images/usb_1.png" src="../../_images/usb_1.png"/>
+<ol class="arabic simple" start="2">
+<li><p>选择下载模式usb</p></li>
+</ol>
+<img alt="../../_images/usb_2.png" src="../../_images/usb_2.png"/>
+<ol class="arabic simple" start="3">
+<li><p>下载方式只支持fastboot(usb)</p></li>
+</ol>
+<img alt="../../_images/usb_3.png" src="../../_images/usb_3.png"/>
+<ol class="arabic simple" start="4">
+<li><p>选择烧写的介质</p></li>
+</ol>
+<img alt="../../_images/usb_4.png" src="../../_images/usb_4.png"/>
+<ol class="arabic simple" start="5">
+<li><p>选择整体镜像文件夹，选择文件夹请包含img_packages 和 xmodem_tools。</p></li>
+</ol>
+<img alt="../../_images/usb_5.png" src="../../_images/usb_5.png"/>
+<ol class="arabic simple" start="6">
+<li><p>在升级成功后会提示如下：</p></li>
+</ol>
+<img alt="../../_images/usb_6.png" src="../../_images/usb_6.png"/>
+</section>
+<section id="uart">
+<h3 id="uart"><span class="section-number">1.2.2.3. </span>uart烧写步骤<a class="headerlink" href="#uart" title="Link to this heading">¶</a></h3>
+<p>烧写前请将板子拨码置uart启动模式后复位重启。</p>
+<ol class="arabic simple">
+<li><p>选择产品</p></li>
+</ol>
+<img alt="../../_images/uart_1.png" src="../../_images/uart_1.png"/>
+<ol class="arabic simple" start="2">
+<li><p>选择下载模式uart</p></li>
+</ol>
+<img alt="../../_images/uart_2.png" src="../../_images/uart_2.png"/>
+<ol class="arabic simple" start="3">
+<li><p>下载方式只支持fastboot(udp)</p></li>
+</ol>
+<img alt="../../_images/uart_3.png" src="../../_images/uart_3.png"/>
+<ol class="arabic simple" start="4">
+<li><p>选择烧写的介质</p></li>
+</ol>
+<img alt="../../_images/uart_4.png" src="../../_images/uart_4.png"/>
+<ol class="arabic simple" start="5">
+<li><p>选择整体镜像文件夹。选择文件夹请包含img_packages 和 xmodem_tools。</p></li>
+</ol>
+<img alt="../../_images/uart_5.png" src="../../_images/uart_5.png"/>
+<ol class="arabic simple" start="6">
+<li><p>选择acore、mcu、hsm串口以及波特率</p></li>
+</ol>
+<img alt="../../_images/uart_6.png" src="../../_images/uart_6.png"/>
+<ol class="arabic simple" start="7">
+<li><p>配置板端IP相关内容</p></li>
+</ol>
+<img alt="../../_images/uart_7.png" src="../../_images/uart_7.png"/>
+<ol class="arabic simple" start="6">
+<li><p>在升级成功后会提示如下：</p></li>
+</ol>
+<img alt="../../_images/usb_6.png" src="../../_images/usb_6.png"/>
+</section>
+<section id="uboot">
+<h3 id="uboot"><span class="section-number">1.2.2.4. </span>uboot烧写步骤<a class="headerlink" href="#uboot" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>选择产品</p></li>
+</ol>
+<img alt="../../_images/uboot_1.png" src="../../_images/uboot_1.png"/>
+<ol class="arabic simple" start="2">
+<li><p>选择下载模式uboot</p></li>
+</ol>
+<img alt="../../_images/uboot_2.png" src="../../_images/uboot_2.png"/>
+<ol class="arabic simple" start="3">
+<li><p>下载方式可以选择fastboot(usb)、fastboot(udp)</p></li>
+</ol>
+<img alt="../../_images/uboot_3.png" src="../../_images/uboot_3.png"/>
+<ol class="arabic simple" start="4">
+<li><p>选择烧写的介质</p></li>
+</ol>
+<img alt="../../_images/uboot_4.png" src="../../_images/uboot_4.png"/>
+<ol class="arabic simple" start="5">
+<li><p>选择整体镜像文件夹，选择文件夹请包含img_packages。</p></li>
+</ol>
+<img alt="../../_images/uboot_5.png" src="../../_images/uboot_5.png"/>
+<ol class="arabic simple" start="6">
+<li><p>选择acore串口以及波特率</p></li>
+</ol>
+<img alt="../../_images/uboot_6.png" src="../../_images/uboot_6.png"/>
+<ol class="arabic simple" start="7">
+<li><p>fastboot(udp)下载方式需要配置板端IP相关内容</p></li>
+</ol>
+<img alt="../../_images/uboot_7.png" src="../../_images/uboot_7.png"/>
+<ol class="arabic simple" start="8">
+<li><p>在升级成功后会提示如下：</p></li>
+</ol>
+<img alt="../../_images/usb_6.png" src="../../_images/usb_6.png"/>
+</section>
+</section>
+<section id="ota">
+<h2 id="ota"><span class="section-number">1.2.3. </span>ota下载模式<a class="headerlink" href="#ota" title="Link to this heading">¶</a></h2>
+<section id="id12">
+<span id="id13"></span><h3 id="id12"><span class="section-number">1.2.3.1. </span>烧写原理<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
+<p>ota下载模式要保证板端和PC网络是通的，并且板端可以ssh登录。工具把zip文件拷贝到板端并执行ota命令。</p>
+</section>
+<section id="id14">
+<h3 id="id14"><span class="section-number">1.2.3.2. </span>烧写步骤<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>选择产品类型 J6</p></li>
+</ol>
+<img alt="../../_images/ota_1.png" src="../../_images/ota_1.png"/>
+<ol class="arabic simple" start="2">
+<li><p>选择下载模式ota，下载方式sftp</p></li>
+</ol>
+<img alt="../../_images/ota_2.png" src="../../_images/ota_2.png"/>
+<ol class="arabic simple" start="3">
+<li><p>选择需要升级文件（.zip）</p></li>
+</ol>
+<p>nosecure选择all_in_one_full.zip。</p>
+<p>secure选择all_in_one_full_signed.zip。</p>
+<p>在secure模式使用ota升级前请在kernel下执行下列命令：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#切换flash鉴权模式</span>
+rmmod<span class="w"> </span>hobot_vspi_debug
+modprobe<span class="w"> </span>hobot_vspi
+</pre></div>
+</div>
+<img alt="../../_images/ota_3.png" src="../../_images/ota_3.png"/>
+<ol class="arabic simple" start="4">
+<li><p>板端配置、pc配置：这里只需要配置 CP IP 的地址，CP IP的地址需要和板子系统里设置的IP一致，并且和PC在同一网段可以ping通。</p></li>
+</ol>
+<img alt="../../_images/ota_4.png" src="../../_images/ota_4.png"/>
+<ol class="arabic simple" start="5">
+<li><p>升级成功后会有如下提示</p></li>
+</ol>
+<img alt="../../_images/usb_6.png" src="../../_images/usb_6.png"/>
+</section>
+</section>
+<section id="id15">
+<h2 id="id15"><span class="section-number">1.2.4. </span>命令行版本介绍<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h2>
+<p>命令行其实是将界面的各种参数手动填写到update_config_linux.json文件中。</p>
+<p>ui的相关配置会保存到resources/app/artifacts/x86_64-*/hbupdate/data/update_config_linux.json中。</p>
+<p>命令行配置可以参考ui自动生成的json。</p>
+<p>json字段如下：</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"product_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"J6"</span><span class="p">,</span>
+<span class="nt">"board_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"j6"</span><span class="p">,</span>
+<span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"uart"</span><span class="p">,</span>
+<span class="nt">"ddr_type"</span><span class="p">:</span><span class="s2">"misc"</span><span class="p">,</span>
+<span class="nt">"media"</span><span class="p">:</span><span class="s2">"emmc"</span><span class="p">,</span>
+<span class="nt">"if_secure"</span><span class="p">:</span><span class="kc">n</span><span class="err">osecure</span><span class="p">,</span>
+<span class="nt">"ddr_example"</span><span class="p">:[</span><span class="s2">"lpddr4-micron-2666-ff10"</span><span class="p">,</span><span class="w"> </span><span class="s2">"lpddr4-hynix-3200-610"</span><span class="p">,</span><span class="w"> </span><span class="s2">"lpddr4-micron-2666-ff10"</span><span class="p">,</span><span class="w"> </span><span class="s2">"lpddr4x-micron"</span><span class="p">,</span><span class="w"> </span><span class="s2">"ddr4-micron-3200-aaaa"</span><span class="p">,</span><span class="w"> </span><span class="s2">"ddr4-samsung-2666-bbbb"</span><span class="p">,</span><span class="w"> </span><span class="s2">"lpddr4-hynix-2666-608"</span><span class="p">,</span><span class="w"> </span><span class="s2">"lpddr4-samsung-3200-110"</span><span class="p">,</span><span class="w"> </span><span class="s2">"choose"</span><span class="p">],</span>
+<span class="nt">"download_mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fastboot(usb)"</span><span class="p">,</span>
+<span class="nt">"upfiles"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"C:\\Users\\Horizon\\Downloads\\dev-j6-sdk"</span><span class="p">],</span>
+<span class="nt">"boot_check"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="nt">"com_output"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="nt">"tftp_root"</span><span class="p">:</span><span class="s2">""</span><span class="p">,</span>
+<span class="nt">"com"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"COM43"</span><span class="p">],</span>
+<span class="nt">"mcu_com"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"COM41"</span><span class="p">],</span>
+<span class="nt">"hsm_com"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"COM44"</span><span class="p">],</span>
+<span class="nt">"baudrate"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"921600"</span><span class="p">],</span>
+<span class="nt">"pc_ip"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"192.168.1.11"</span><span class="p">],</span>
+<span class="nt">"cp_ip"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"192.168.1.11"</span><span class="p">],</span>
+<span class="nt">"ap_ip"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"00:01:02:03:04:"</span><span class="p">],</span>
+<span class="nt">"netmask"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"255.255.255.0"</span><span class="p">],</span>
+<span class="nt">"gateway"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"192.168.1.1"</span><span class="p">],</span>
+<span class="nt">"soc_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="nt">"ipv6"</span><span class="p">:</span><span class="kc">false</span><span class="p">,</span>
+<span class="nt">"partition_backup"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="nt">"erase_scrub"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="nt">"segmentation"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="nt">"erase_partition"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">""</span><span class="p">],</span>
+<span class="nt">"select_partition_list"</span><span class="p">:</span><span class="w"> </span><span class="s2">"all"</span><span class="p">,</span>
+<span class="nt">"language_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"中文"</span>
+</pre></div>
+</div>
+<p>其中需要更改的字段如下：</p>
+<p>“mode”：可填写 uart，usb，uboot，ota。</p>
+<p>“media”：可填写 emmc，ufs。</p>
+<p>“if_secure”：可填写nosecure, secure, secure_ohp</p>
+<p>“upfiles”：填写升级所用文件夹/zip（和上文ui界面选项对应）</p>
+<p>“download_mode”：可填写fastboot(udp)，fastboot(usb)，sftp。（和mode对应，参考上文ui选项）。</p>
+<p>“com”，”mcu_com”，”hsm_com”：acore，mcu，hsm串口。</p>
+<p>“soc_num”：升级板卡数量。</p>
+<p>“pc_ip”，”cp_ip”，”ap_ip”，”netmask”，”gateway”：IP相关。</p>
+<p>“select_partition_list”：选择升级的分区。</p>
+</section>
+</section>
+<section id="json">
+<span id="id16"></span><h1 id="json"><span class="section-number">1.3. </span>json配置文件介绍<a class="headerlink" href="#json" title="Link to this heading">¶</a></h1>
+<p>在烧录工具中配有JSON文件，里边包含所有可升级产品的升级信息。JSON文件随烧录工具一同发布，正常使用时不建议客户自行修改。</p>
+<p>本章对一些关键配置进行举例说明。</p>
+<section id="id17">
+<h2 id="id17"><span class="section-number">1.3.1. </span>烧录工具基本设置<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h2>
+<p>data/config.json文件中：</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"mcu_bin"</span><span class="p">:</span><span class="nt">"mcu.bin"</span>
+<span class="nt">"mcu_img"</span><span class="p">:</span><span class="s2">"mcu.img"</span>
+</pre></div>
+</div>
+<p>在对应board id找不到时候会用json中的文件名。</p>
+<p>data/board_config/j6/boot_config中，json文件描述如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>├──<span class="w"> </span>boot_file
+├──<span class="w"> </span>fastboot_burn_se.json<span class="w"> </span>//<span class="w"> </span>nosecure<span class="w"> </span>板卡需要烧录的镜像
+├──<span class="w"> </span>fastboot_burn_nose.json<span class="w"> </span>//<span class="w"> </span>secure<span class="w"> </span>板卡需要烧录的镜像
+├──<span class="w"> </span>j6_boot_nose.json<span class="w"> </span>//<span class="w"> </span>no<span class="w"> </span>secure<span class="w"> </span>板卡启动到uboot需要的镜像
+└──<span class="w"> </span>j6_boot_se.json<span class="w"> </span>//<span class="w"> </span>secure<span class="w"> </span>板卡启动到uboot需要的镜像
+</pre></div>
+</div>
+<p>如果需要增加、修改分区，请修改fastboot_burn*.json。请保证json内容正确性。</p>
+<p>json字段如下：</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fpt.img"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"partition"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"hb_vspiflash"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"partition_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hb_vspiflash"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"changetype"</span><span class="p">:</span><span class="s2">"mtd"</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="err">...</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gpt_main.img"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"partition"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"gpt"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"partition_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gpt"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"changetype"</span><span class="p">:</span><span class="s2">"blk"</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vbmeta.img"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"partition"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"vbmeta_a"</span><span class="p">,</span><span class="w"> </span><span class="s2">"vbmeta_b"</span><span class="p">],</span>
+<span class="w">   </span><span class="nt">"partition_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vbmeta"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"changetype"</span><span class="p">:</span><span class="s2">"blk"</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="w">   </span><span class="err">...</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<p>file: 在img_packages中的文件名。</p>
+<p>partition: 板端具体分区。</p>
+<p>partition_name: 修改ui界面”选择分区“。</p>
+<p>changetype: mtd 切换为mcu存储介质。 blk 切换为acore存储介质。</p>
+</section>
+</section>
+<section id="faq">
+<h1 id="faq"><span class="section-number">1.4. </span>FAQ<a class="headerlink" href="#faq" title="Link to this heading">¶</a></h1>
+<section id="uart-usbloadboot">
+<h2 id="uart-usbloadboot"><span class="section-number">1.4.1. </span>uart/usb阶段load的boot文件写入存储介质了吗？<a class="headerlink" href="#uart-usbloadboot" title="Link to this heading">¶</a></h2>
+<p>答案是没有。</p>
+<p>说明：uart/usb下载模式升级所load的boot文件，从客户自己选的packages包中来搜索；然后通过xmodem或者dfu传到SRAM/DDR中，在uboot起来后，将要升级的镜像写入不同介质中。</p>
+</section>
+<section id="ubuntu-ui">
+<h2 id="ubuntu-ui"><span class="section-number">1.4.2. </span>ubuntu ui 启动失败<a class="headerlink" href="#ubuntu-ui" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>确认加了--no-sandbox以及sudo。</p></li>
+<li><p>如果出现authoriztion required,but no authorization portocol specified 报错，请执行xhost +。</p></li>
+</ol>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="index.html" title="1. J6X烧录工具使用指南"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1. </span>J6X烧录工具使用指南 </span>
+              </div>
+            </a>
+          
+          
+            <a href="../tuning_tool/index.html" title="2. 摄像头调优工具"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">2. </span>摄像头调优工具 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

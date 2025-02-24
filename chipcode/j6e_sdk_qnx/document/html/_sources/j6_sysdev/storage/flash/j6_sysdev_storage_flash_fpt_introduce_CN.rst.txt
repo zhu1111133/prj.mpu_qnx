@@ -1,0 +1,119 @@
+J6X fpt分区内容详细介绍
+=========================================
+
+J6X fpt分区中包含的二级分区如下表所示。主要包括IVT_HSM、XSPICP、flash_key、IVT_HOST四种结构类型二级分区。
+
+================== ================== ============ ==================================================================
+ **二级分区**        **起始地址**       **大小**      **用途** 
+================== ================== ============ ==================================================================
+IVT_HSM            0                  128B         放置 ivt for hsm
+IVT_HSM_bak        0x80               128B         放置 ivt for hsm backup
+XSPICP_a           0x100              512B         放置 XSPI 参数A，用于bootroom中flash切高速
+XSPICP_bak         0x300              512B         放置 XSPI 参数B，用于bootroom中flash切高速
+flash_key          0x500              256B         放置 flash 烧写验签公钥
+flash_key_bak      0x600              256B         放置 flash 烧写验签公钥
+IVT_HOST_a         0x700              512B         Host 的 ivt a 分区镜像信息
+IVT_HOST_b         0x900              512B         Host 的 ivt b 分区镜像信息
+IVT_HOST_R         0xb00              512B         Host 的 ivt recovery 分区镜像信息
+IVT_HSM_RAW        0xd00              128B         IVT_HSM分区镜像的明文副本，仅nonscure版本存在该镜像
+IVT_HSM_RAW_bak    0xd80              128B         IVT_HSM_bak分区镜像的明文副本，仅nonscure版本存在该镜像
+================== ================== ============ ==================================================================
+
+
+IVT_HSM
+-----------
+
+IVT_HSM和IVT_HSM_bak存的加密后的密文，IVT_HSM_RAW和IVT_HSM_RAW_bak存的明文副本，这四个分区的数据都是128字节，具体的数据结构如下：
+
+.. code-block:: C
+
+    struct VirtXspi_IvtHsm_t {
+        uint8 tag;
+        uint8 rsvd1;
+        uint16 version;
+        uint32 xspicp_pos[2];
+        uint32 hsmfw_pos[2];
+        uint32 hsmrca_pos[3];
+        uint32 kimg_pos[3];
+        uint32 sbl_pos[3];
+        uint32 misc_pos;
+        uint8 rsvd2[40];
+        uint32 boot_cfg;
+        uint32 lifecycle_cfg;
+        uint32 crc_ref;
+        uint8 mac_ref[16];
+    };
+
+
+IVT_HOST
+-------------
+
+IVT fot host 主要有3份，主要指定A分区，B分区以及recovery分区各个镜像的位置。具体数据结构定义如下：
+
+.. code-block:: C
+
+    struct Image_Info_t {
+        uint32 image_addr;
+        uint8 image_name[IMAGE_NAME_LEN];
+    };
+
+    struct VirtXspi_IvtHost_t {
+        uint8 ivt_tag;
+        uint8 reserved1;
+        uint16 ivt_ver;
+        uint32 ivt_len;
+        struct Image_Info_t host_image[16];
+        uint16 spl_load_map;
+        uint16 mcu_load_map;
+        uint32 config;
+        struct Image_Info_t spl_image_info;
+        struct Image_Info_t misc_info;
+        struct Image_Info_t apdp_info;
+        uint8 hsm_load_image1_name[IMAGE_NAME_LEN]; /*store name for ivt */
+        uint8 hsm_load_image2_name[IMAGE_NAME_LEN]; /*store name for hsmfw */
+        uint8 hsm_load_image3_name[IMAGE_NAME_LEN]; /*store name for hsmrca */
+        uint8 hsm_load_image4_name[IMAGE_NAME_LEN]; /*store name for kimg */
+        uint8 reserved2[32];
+        uint32 crc;
+        uint8 cmac[16];
+    };
+
+
+XSPICP
+-------------
+
+放置xSPI的参数，主要用于bootroom中flash切换到高速模式时使用。具体的数据结构如下：
+
+.. code-block:: C
+
+    #define CONF_INST_MAX_NUM          10
+    struct flash_xspicp_t {
+        /* flash info */
+        struct flash_info_t flash_info;
+
+        /*xspi ctrl config*/
+        struct com_inst_t conf_seq[CONF_INST_MAX_NUM];
+        uint32_t global_seq_cfg;      /* for all */
+        uint32_t read_seq_cfg0;       /* for nor flash */
+        uint32_t read_seq_cfg1;       /* for nor flash */
+        uint32_t read_seq_cfg2;       /* for hyper flash */
+
+        /* traing */
+        uint32_t trn_data_pos;
+        uint32_t trn_data_len;
+        uint32_t trn_data_crc;
+        uint8_t trn_mode;             /* 0: skip training, 1: try training, 2: force training */        
+        uint8_t trn_flag;             /* 0: training fail, 1: training pass */  
+        uint8_t trn_step;             /* the training step*/ 
+        uint8_t trn_start;
+        uint8_t trn_end;
+        uint8_t best_txdly;
+        uint8_t best_rxdly;
+    };
+   
+
+flash_key
+-------------
+
+flash烧写验签公钥，256字节数据，无数据结构。
+

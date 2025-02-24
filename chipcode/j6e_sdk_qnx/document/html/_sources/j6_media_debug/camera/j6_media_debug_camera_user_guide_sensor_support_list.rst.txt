@@ -1,0 +1,231 @@
+支持模组列表
+===============
+
+.. _hb_cam_list:
+
+
+J6 Camera架构中，模组支持以sensor库的形式体现：每个sensor一个lib<sensor>.so，并在camera配置中通过sensor_name字段选择：一个sensor(对应一个so)可有多颗Camera模组形式，即多种使用同一sensor做成的模组，使用同一sensor库进行支持。
+
+J6各sensor库源码位于目录：hbre/camsys/libcam/src/sensor。
+
+每个lib<sensor>.so库，一般对应有1个源码文件夹：
+
+-  **hbre/camsys/libcam/src/sensor/<sensor>** -- sensor驱动库主体，其内有需要的.c/.h源码，生成lib<sensor>.so。
+
+.. note::
+   默认上述sensor库目录下每个<sensor>子目录都会对应都生成一个lib<sensor>.so库，前代继承的驱动库(以.c/.h文件形式)可以按上述目录结构新建立子目录，放置即可自动编译，同时支持编译的过滤控制，通过notuse列表过滤：
+
+   **hbre/camsys/libcam/src/sensor/notuse** -- 每行<sensor>对应一个不编译的库文件夹。
+
+..
+
+以下为目前J6平台支持的模组列表，此处仅列出建议使用的std库且已调好效果的模组:
+
+.. _sensor_std_support_list:
+
+基于上述统一Sensor库的实现要求，增加新的sensorstd库以支持原有模组，以下为当前支持列表：
+
+========== ======== ======================= ================================= ========== ================================== ====
+Sensor库   公共说明 功能支持: config_index  模组列表: extra_mode              模组(外观) 效果库                             备注
+========== ======== ======================= ================================= ========== ================================== ====
+ar0820std  支持诊断 b2: B_TEST_PATTERN      0: SUNNY_M25F120D12_S1R8T2        |image60|  -                                  emode_mode 宏名字后面带 E 的是表示支持sensor errb诊断的，不带E的不支持。
+
+                    b8: B_TRIG_STANDARD
+
+                    b9: B_TRIG_SHUTTER_SYNC
+
+                    b12: B_MIRROR
+
+                    b13: B_FLIP
+\                                           1: SENSING_M27F120D12_S0R0T7      |image61|  -
+\                                           2: SUNNY_M25F120D12_S0R8T7E0      |image62|  -
+\                                           3: GALAXY_M25F120D12G2_S1R5T3E0   |image83|  lib_CW_A82GB_A120_065_L_W20.so
+\                                           4: GALAXY_M25F30D12G2_S1R5T3E0    |image83|  lib_CW_A82GB_A30_017_L_W20.so
+ar0233std  支持诊断 b2: B_TEST_PATTERN      0: SENSING_M27F216D12_S0R0T7      暂无       -
+
+                    b8: B_TRIG_STANDARD
+
+                    b9: B_TRIG_SHUTTER_SYNC
+\                                           1: SENSING_M27F100D12_S0R0T7      |image63|  -
+\                                           2: SUNNY_M25F100D12_S2R7T8        |image64|  -
+\                                           3: SUNNY_M25F123D12_S2R5T8        |image65|  -
+\                                           4: GALAXY_M25F123D12G1_S2R5T8E0   |image84|  lib_CW_A23GB_O99_65_L_NG_W20.so
+ovx8bstd   支持诊断 b0: B_AE_DISABLE        0: SENSING_M24F120D12_S0R0T8E5    |image66|  -
+
+                    b1: B_AWB_DISABLE
+
+                    b2: B_TEST_PATTERN
+
+                    b8: B_TRIG_STANDARD
+
+                    b9: B_TRIG_SHUTTER_SYNC
+
+                    b11: B_DUAL_ROI
+
+                    b12: B_MIRROR
+
+                    b13: B_FLIP
+
+                    b14: B_PWL_24BIT
+\                                           1: SUNNY_M24F120D12_S1R8T7E5      |image67|  -
+
+                                                                              |image68|
+\                                           2: SUNNY_M24F30D12_S1R8T7E5       |image69|  -
+
+                                                                              |image70|
+\                                           3: LCE_M24F121D12_S1R0T8E5        |image71|  lib_CL_OX8GB_L121_067_L.so
+\                                           4: LCE_M24F30D12_S1R0T8E5         |image72|  lib_CL_OX8GB_L030_017_L.so
+\                                           5: SENSING_M24F120D12_S0R0T7E5    暂无       -
+\                                           6: OFILM_M24F120D12_S1R8T7E5      暂无       -
+\                                           7: TXD_M24F120D12_S1R8T4E6        暂无       -
+\                                           8: HIKVISION_M24F120D12_S1R0T8E5  暂无       -
+\                                           9: HIKVISION_M24F30D12_S1R0T8E5   暂无       -
+ovx3cstd   支持诊断 b0: B_AE_DISABLE        0: SENSING_GM27F216D12_S0R0T8E5   |image73|  -
+
+                    b1: B_AWB_DISABLE
+
+                    b2: B_TEST_PATTERN
+
+                    b8: B_TRIG_STANDARD
+
+                    b9: B_TRIG_SHUTTER_SYNC
+
+                    b12: B_MIRROR
+
+                    b13: B_FLIP
+
+                    b14: B_PWL_24BIT
+\                                           1: GALAXY_GM24F100D12_S2R5T8E3    |image74|  lib_CH_OX3GB_O100_065_L.so
+\                                           2: SUNNY_GM24F100D12_S2R5T8E3     |image75|  -
+\                                           3: SUNNY_GM24F60D12_S2R5T8E3      |image76|  -
+\                                           4: LCE_GM24F103D12_S2R8T0E6       |image77|  lib_CL_OX3GB_L103_067_L.so
+\                                           5: SENSING_GM24F106D12_S0R0T8E5   |image78|  -
+\                                           6: OFILM_GM24F106D12_S0R3T0E6     暂无       -
+\                                           7: OFILM_GM24F106D12_S2R3T0E6     暂无       -
+\                                           8: LCE_GM24F60D12_S2T0E6          暂无       -
+\                                           9: SENSING_GM24F106D12_S0R0T7E5   暂无       -
+\                                           10: HIKVISION_M24F100D12_S2R8T0E6 暂无       -
+\                                           11: HIKVISION_M24F60D12_S2R8T0E6  暂无       -
+isx031std  支持诊断 b2: B_TEST_PATTERN      0：HK_M24F217D4_S2R0T8            暂无       YUV模组无tuning so
+
+                    b9: B_TRIG_SHUTTER_SYNC
+
+                    b10: B_TRIG_EXTERNAL
+\                                           1：SENSING_M24F190D4_S0R0T7       |image79|  YUV模组无tuning so
+\                                           2：SENSING_M24F190D4_S2R0T8       |image80|  YUV模组无tuning so
+\                                           3：WHETRON_M24F190D4_S2R0T8       暂无       YUV模组无tuning so
+\                                           4：HIKVISION_M24F196D4P1A1_S2T8E5 暂无       YUV模组无tuning so
+\                                           5：HIKVISION_M24F196D4_S2R0T8E5   暂无       YUV模组无tuning so
+\                                           6：LCE_M24F195D4P0A2_S2R8T0E6N2   暂无       YUV模组无tuning so
+ov2311std  无       b3: B_DPHY_PORTB        0：ZH_M27D4I1_S0R0                |image81|  YUV模组无tuning so                 双路接入max9296时需要json中配置"poc_addr"为0xFF;
+
+                    b4: B_DPHY_COPY
+\                                           1：INVO_M24D10_S2R0L3             暂无       YUV模组无tuning so
+imx390cstd 无       b10: B_TRIG_EXTERNAL    0：SENSING_M24F120D4_S0R0T7       |image82|  YUV模组无tuning so
+========== ======== ======================= ================================= ========== ================================== ====
+
+
+上述std类型的驱动库支持对应模组自由组合接入，但在使用时需根据实际硬件连接关系进行配置使用，多个模组接入同一解串设备时，需对应的正确配置 deserial_index 与 deserial_port。
+
+在组合接入时还需注意带宽限制与部分时序的要求，需要满足相应要求才可正常使用，目前对于同一解串接入多颗模组时，已验证的部分典型组合有如下：
+
+- 3V混合(CPHY): 2xovx8bstd + 1xovx3cstd, 2xar0820std + 1xar0233std;
+- 4V混合(CPHY): 3xovx8bstd + 1xovx3cstd, 2xovx8bstd + 2xovx3cstd; 3xar0820std + 1xar0233std;
+- 4V同类(CDPHY): 4xovx3cstd, 4xisx031std;
+
+对于多路高分辨率模组接入同一解串场景，其带宽与数据时序会对接入有重要影响，对于有些混合的组合可能不能直接使用，还需要进行调试与开发适配。
+
+
+.. note::
+   除上述列出的Camera外，还有部分原模组驱动的继承 支持，以下列出供参考(有编译输出so以供使用，停止维护更新)：
+   
+   -  ar0820
+   
+   -  ar0233
+   
+   -  ovx8b
+   
+   -  ovx3c
+   
+   另外还有一类非实际模组的虚拟sensor库，用于loopback或回灌时使用：
+   
+   -  dummy
+   
+   以上为基本sensor驱动库支持，主要为对配置`extra_mode`与`config_index`标准化定义之后的std驱动库。
+
+
+.. |image60| image:: media/image61.png
+   
+   
+.. |image61| image:: media/image62.png
+   
+   
+.. |image62| image:: media/image63.png
+   
+   
+.. |image63| image:: media/image64.png
+   
+   
+.. |image64| image:: media/image65.png
+   
+   
+.. |image65| image:: media/image66.png
+   
+   
+.. |image66| image:: media/image67.png
+   
+   
+.. |image67| image:: media/image68.png
+   
+   
+.. |image68| image:: media/image69.png
+   
+   
+.. |image69| image:: media/image70.png
+   
+   
+.. |image70| image:: media/image71.png
+   
+   
+.. |image71| image:: media/image72.jpeg
+   
+   
+.. |image72| image:: media/image73.jpeg
+   
+   
+.. |image73| image:: media/image74.png
+   
+   
+.. |image74| image:: media/image75.jpeg
+   
+   
+.. |image75| image:: media/image76.png
+   
+   
+.. |image76| image:: media/image77.png
+   
+   
+.. |image77| image:: media/image78.jpeg
+   
+   
+.. |image78| image:: media/image79.jpeg
+   
+   
+.. |image79| image:: media/image80.jpeg
+   
+   
+.. |image80| image:: media/image81.jpeg
+   
+   
+.. |image81| image:: media/image82.png
+   
+   
+.. |image82| image:: media/image83.png
+   
+   
+.. |image83| image:: media/image84.jpeg
+   
+   
+.. |image84| image:: media/image85.jpeg
+   
+   

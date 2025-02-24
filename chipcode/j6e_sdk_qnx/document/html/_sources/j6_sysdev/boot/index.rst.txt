@@ -1,0 +1,10 @@
+.. generated toc file
+
+Boot
+=====
+
+.. toctree::
+   :caption: Contents:
+
+   ./j6_sysdev_boot_bootmode.rst
+   ./j6_sysdev_boot_ubootdevelop.rst

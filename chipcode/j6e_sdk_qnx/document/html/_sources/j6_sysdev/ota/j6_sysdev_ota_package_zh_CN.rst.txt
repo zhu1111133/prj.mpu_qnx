@@ -1,0 +1,426 @@
+OTA 升级包介绍
+==============
+
+升级包结构
+----------
+
+
+.. code:: bash
+
+   Archive:  all_in_one_full_signed.zip
+     Length      Date    Time    Name
+   ---------  ---------- -----   ----
+        1497  10-23-2024 02:12   gpt.conf
+       10433  10-23-2024 02:12   data.json
+      526336  10-23-2024 01:52   HSM_FW_signed.img
+      264192  10-23-2024 01:52   HSM_RCA_signed.img
+      264192  10-23-2024 01:52   keyimage_signed.img
+      264192  10-23-2024 01:52   SBL_signed.img
+      526336  10-23-2024 01:52   scp_signed.img
+      526336  10-23-2024 01:52   spl_signed.img
+     1837056  10-23-2024 01:52   MCU_J6E_Galaxy_V1.0_signed.img
+     1837056  10-23-2024 01:52   MCU_J6M_Brandy_V2.0_signed.img
+     1837056  10-23-2024 01:52   MCU_J6E_SIP_Starfish_V2.0_signed.img
+     1837056  10-23-2024 01:52   MCU_J6M_SIP_Starfish_V2.0_signed.img
+     2099200  10-23-2024 01:52   MCU_J6M_Matrix_V1.0_signed.img
+     2099200  10-23-2024 01:52   MCU_J6M_Matrix_V2.0_signed.img
+     2099200  10-23-2024 01:52   MCU_J6M_EVM_V1.0_signed.img
+     2099200  10-23-2024 01:52   MCU_J6M_Matrix_V1.1_signed.img
+     2099200  10-23-2024 01:52   MCU_J6M_SIP_Matrix_V1.0_signed.img
+     2099200  10-23-2024 01:52   MCU_J6M_SIP_Matrix_V1.1_signed.img
+     2099200  10-23-2024 01:52   MCU_J6M_SIP_Matrix_V2.0_signed.img
+     2099200  10-23-2024 01:52   MCU_J6M_Matrix_GALAXY_V1.1_signed.img
+     2099200  10-23-2024 01:52   MCU_J6E_Matrix_V1.0_signed.img
+     2099200  10-23-2024 01:52   MCU_J6E_Matrix_V2.0_signed.img
+     2099200  10-23-2024 01:52   MCU_J6E_EVM_V1.0_signed.img
+     2099200  10-23-2024 01:52   MCU_J6E_Matrix_V1.1_signed.img
+     2099200  10-23-2024 01:52   MCU_J6E_SIP_Matrix_V1.0_signed.img
+     2099200  10-23-2024 01:52   MCU_J6E_SIP_Matrix_V1.1_signed.img
+     2099200  10-23-2024 01:52   MCU_J6E_SIP_Matrix_V2.0_signed.img
+      252576  10-23-2024 01:52   acore_cfg.img
+      367744  10-23-2024 01:52   bl31.img
+      981984  10-23-2024 01:52   optee.img
+     1280928  10-23-2024 01:52   uboot.img
+        2752  10-23-2024 02:02   vbmeta.img
+    62914560  10-23-2024 02:01   boot.img
+   1287127040  10-23-2024 02:01   system.img
+   314048512  10-23-2024 02:01   basesystem.img
+   104857600  10-23-2024 02:01   system_verity.img
+   1717043200  10-23-2024 02:01   middleware.img
+   4294967295  10-23-2024 02:02   app.img
+      310696  10-23-2024 01:47   ota_process
+    --------                     -------
+   7825374625                     39 files
+
+
++-------------+--------------+
+| 文件        | 描述         |
++-------------+--------------+
+| gpt.conf    | 分区表文件   |
++-------------+--------------+
+| data.json   | OTA 配置文件 |
++-------------+--------------+
+| \*.img      | 各分区镜像   |
++-------------+--------------+
+| ota_process | OTA 烧写程序 |
++-------------+--------------+
+
+
+升级包类型
+----------
+在j6x系统中，ota升级包分为系统包和应用包。
+系统包：根据ota时的升级分区配置可以分为单独flash镜像包、单独块设备(emmc & ufs)镜像包，或者混合类型包。
+应用包：指app应用镜像包，不依赖于系统包，可以单独升级。
+
+
+OTA 配置文件
+------------
+
+OTA 升级包中包含配置文件 `data.json` 。该文件编译时生成，其中了包含该升级包升级分区、镜像信息。
+
+通用配置
+
++-------------------------+----------+----------------------------------+
+| 配置                    | 类型     | 功能                             |
++-------------------------+----------+----------------------------------+
+| antirollbackUpdate_host | bool     | 写host antirollback              |
++-------------------------+----------+----------------------------------+
+| antirollbackUpdate_hsm  | bool     | 写hsm antirollback               |
++-------------------------+----------+----------------------------------+
+| backup_dir              | str      | HSM备份目录                      |
++-------------------------+----------+----------------------------------+
+| sys_version             | str      | 系统软件版本                     |
++-------------------------+----------+----------------------------------+
+| ab_sync                 | bool     | reserved字段,默认固定false       |
++-------------------------+----------+----------------------------------+
+| nor_sign                | bool     | Nor Flash镜像签名校验开关        |
++-------------------------+----------+----------------------------------+
+| update_partition        | arr[str] | 升级分区                         |
++-------------------------+----------+----------------------------------+
+| partition_info          | arr[obj] | 各分区配置                       |
++-------------------------+----------+----------------------------------+
+
+各分区配置（partition_info）
+
++----------------+----------+------------------------------------------------------------------------------------------------------------------------+
+| 配置           | 类型     | 功能                                                                                                                   |
++----------------+----------+------------------------------------------------------------------------------------------------------------------------+
+| md5sum         | arr[obj] | 各镜像MD5值                                                                                                            |
++----------------+----------+------------------------------------------------------------------------------------------------------------------------+
+| md5_scope      | arr[obj] | 各镜像MD5校验长度                                                                                                      |
++----------------+----------+------------------------------------------------------------------------------------------------------------------------+
+| medium         | str      | 所在外存介质(nor/emmc)                                                                                                 |
++----------------+----------+------------------------------------------------------------------------------------------------------------------------+
+| part_type      | str      | 分区类型(AB/BAK)                                                                                                       |
++----------------+----------+------------------------------------------------------------------------------------------------------------------------+
+| have_anti_ver  | bool     | 使能/失能该镜像antirollback                                                                                            |
++----------------+----------+------------------------------------------------------------------------------------------------------------------------+
+| upgrade_method | str      | 升级方式(image/diff)                                                                                                   |
++----------------+----------+------------------------------------------------------------------------------------------------------------------------+
+| imgname        | str      | 镜像名，其中可以使用${var}来动态引用 /sys/class/boardinfo/var 的内容。其中var可替换为任意/sys/class/boardinfo/下的文件 |
++----------------+----------+------------------------------------------------------------------------------------------------------------------------+
+
+
+.. code:: json
+
+   {
+       "antirollbackUpdate_host": true,
+       "antirollbackUpdate_hsm": false,
+       "backup_dir": "/tmp/ota/backup",
+       "sys_version": "LNX-PL4.0-WB-20241023 debug 20241023-015246",
+       "ab_sync": false,
+       "update_partition": [
+           "HSM_FW",
+           "HSM_RCA",
+           "keyimage",
+           "SBL",
+           "scp",
+           "spl",
+           "MCU",
+           "acore_cfg",
+           "bl31",
+           "optee",
+           "uboot",
+           "vbmeta",
+           "boot",
+           "system",
+           "basesystem",
+           "system_verity",
+           "middleware",
+           "app"
+       ],
+       "nor_sign": true,
+       "partition_info": {
+           "HSM_FW": {
+               "md5sum": {
+                   "HSM_FW_signed.img": "6a3a05e468b871d616956f6c8bffb0ed"
+               },
+               "md5_scope": {
+                   "HSM_FW_signed.img": 524288
+               },
+               "medium": "nor",
+               "part_type": "BAK",
+               "have_anti_ver": null,
+               "upgrade_method": "image",
+               "imgname": "HSM_FW_signed.img"
+           },
+           "HSM_RCA": {
+               "md5sum": {
+                   "HSM_RCA_signed.img": "7b1932a9c4d8303fc5038368f87dffbb"
+               },
+               "md5_scope": {
+                   "HSM_RCA_signed.img": 262144
+               },
+               "medium": "nor",
+               "part_type": "BAK",
+               "have_anti_ver": null,
+               "upgrade_method": "image",
+               "imgname": "HSM_RCA_signed.img"
+           },
+           "keyimage": {
+               "md5sum": {
+                   "keyimage_signed.img": "21ed6a7acb30f4eda4d95b3ee3faac8e"
+               },
+               "md5_scope": {
+                   "keyimage_signed.img": 262144
+               },
+               "medium": "nor",
+               "part_type": "BAK",
+               "have_anti_ver": null,
+               "upgrade_method": "image",
+               "imgname": "keyimage_signed.img"
+           },
+           "SBL": {
+               "md5sum": {
+                   "SBL_signed.img": "5d378a6e65d8feeec8f9ac1ad52c1475"
+               },
+               "md5_scope": {
+                   "SBL_signed.img": 262144
+               },
+               "medium": "nor",
+               "part_type": "BAK",
+               "have_anti_ver": null,
+               "upgrade_method": "image",
+               "imgname": "SBL_signed.img"
+           },
+           "scp": {
+               "md5sum": {
+                   "scp_signed.img": "0ee05153c0725a26a54d30041b1330b3"
+               },
+               "md5_scope": {
+                   "scp_signed.img": 524288
+               },
+               "medium": "nor",
+               "part_type": "AB",
+               "have_anti_ver": null,
+               "upgrade_method": "image",
+               "imgname": "scp_signed.img"
+           },
+           "spl": {
+               "md5sum": {
+                   "spl_signed.img": "4977796a89d029e3e906933fc2fd7c12"
+               },
+               "md5_scope": {
+                   "spl_signed.img": 524288
+               },
+               "medium": "nor",
+               "part_type": "AB",
+               "have_anti_ver": null,
+               "upgrade_method": "image",
+               "imgname": "spl_signed.img"
+           },
+           "MCU": {
+               "md5sum": {
+                   "MCU_J6E_Galaxy_V1.0_signed.img": "26993fc440230909fbb7f157a6d337d0",
+                   "MCU_J6M_Brandy_V2.0_signed.img": "d7447746f20e7975f366f155ec5d7d68",
+                   "MCU_J6E_SIP_Starfish_V2.0_signed.img": "e8f99322a1273121ca85c8ef91769657",
+                   "MCU_J6M_SIP_Starfish_V2.0_signed.img": "d2b42c7c5ab7016257f87cbddba60a19",
+                   "MCU_J6M_Matrix_V1.0_signed.img": "22acfa923307739e9b38f4266d4dd289",
+                   "MCU_J6M_Matrix_V2.0_signed.img": "b9620e34a54e30f26fb27a40d71748a8",
+                   "MCU_J6M_EVM_V1.0_signed.img": "f4752bb80b882b6cf0466ca8a9ee149c",
+                   "MCU_J6M_Matrix_V1.1_signed.img": "4e81b081dfa1794d104f144169e688f8",
+                   "MCU_J6M_SIP_Matrix_V1.0_signed.img": "b9fe52b1ebf4b741a1868ceb67129406",
+                   "MCU_J6M_SIP_Matrix_V1.1_signed.img": "55d95a3c9307c383a60e5fde7354106f",
+                   "MCU_J6M_SIP_Matrix_V2.0_signed.img": "18b234957215f9e8f5011e7872e1d3c1",
+                   "MCU_J6M_Matrix_GALAXY_V1.1_signed.img": "2c3b299b69b1b7d83a60c836a82d5528",
+                   "MCU_J6E_Matrix_V1.0_signed.img": "22acfa923307739e9b38f4266d4dd289",
+                   "MCU_J6E_Matrix_V2.0_signed.img": "b9620e34a54e30f26fb27a40d71748a8",
+                   "MCU_J6E_EVM_V1.0_signed.img": "f4752bb80b882b6cf0466ca8a9ee149c",
+                   "MCU_J6E_Matrix_V1.1_signed.img": "4e81b081dfa1794d104f144169e688f8",
+                   "MCU_J6E_SIP_Matrix_V1.0_signed.img": "b9fe52b1ebf4b741a1868ceb67129406",
+                   "MCU_J6E_SIP_Matrix_V1.1_signed.img": "55d95a3c9307c383a60e5fde7354106f",
+                   "MCU_J6E_SIP_Matrix_V2.0_signed.img": "18b234957215f9e8f5011e7872e1d3c1"
+               },
+               "md5_scope": {
+                   "MCU_J6E_Galaxy_V1.0_signed.img": 1835008,
+                   "MCU_J6M_Brandy_V2.0_signed.img": 1835008,
+                   "MCU_J6E_SIP_Starfish_V2.0_signed.img": 1835008,
+                   "MCU_J6M_SIP_Starfish_V2.0_signed.img": 1835008,
+                   "MCU_J6M_Matrix_V1.0_signed.img": 2097152,
+                   "MCU_J6M_Matrix_V2.0_signed.img": 2097152,
+                   "MCU_J6M_EVM_V1.0_signed.img": 2097152,
+                   "MCU_J6M_Matrix_V1.1_signed.img": 2097152,
+                   "MCU_J6M_SIP_Matrix_V1.0_signed.img": 2097152,
+                   "MCU_J6M_SIP_Matrix_V1.1_signed.img": 2097152,
+                   "MCU_J6M_SIP_Matrix_V2.0_signed.img": 2097152,
+                   "MCU_J6M_Matrix_GALAXY_V1.1_signed.img": 2097152,
+                   "MCU_J6E_Matrix_V1.0_signed.img": 2097152,
+                   "MCU_J6E_Matrix_V2.0_signed.img": 2097152,
+                   "MCU_J6E_EVM_V1.0_signed.img": 2097152,
+                   "MCU_J6E_Matrix_V1.1_signed.img": 2097152,
+                   "MCU_J6E_SIP_Matrix_V1.0_signed.img": 2097152,
+                   "MCU_J6E_SIP_Matrix_V1.1_signed.img": 2097152,
+                   "MCU_J6E_SIP_Matrix_V2.0_signed.img": 2097152
+               },
+               "medium": "nor",
+               "part_type": "AB",
+               "have_anti_ver": null,
+               "upgrade_method": "image",
+               "imgname": "MCU_${board_name}_signed.img"
+           },
+           "acore_cfg": {
+               "md5sum": {
+                   "acore_cfg.img": "d5bbbdc499fb60b61af581dcc9c1252a"
+               },
+               "md5_scope": {
+                   "acore_cfg.img": 252576
+               },
+               "medium": "emmc",
+               "part_type": "AB",
+               "have_anti_ver": null,
+               "upgrade_method": "image",
+               "imgname": "acore_cfg.img"
+           },
+           "bl31": {
+               "md5sum": {
+                   "bl31.img": "4c66042e95fbe19b492c835521279890"
+               },
+               "md5_scope": {
+                   "bl31.img": 367744
+               },
+               "medium": "emmc",
+               "part_type": "AB",
+               "have_anti_ver": null,
+               "upgrade_method": "image",
+               "imgname": "bl31.img"
+           },
+           "optee": {
+               "md5sum": {
+                   "optee.img": "7d66c9a351c321b76fedb2dc0d9e5933"
+               },
+               "md5_scope": {
+                   "optee.img": 981984
+               },
+               "medium": "emmc",
+               "part_type": "AB",
+               "have_anti_ver": null,
+               "upgrade_method": "image",
+               "imgname": "optee.img"
+           },
+           "uboot": {
+               "md5sum": {
+                   "uboot.img": "b6f34f1b2fa23715852c53c410ef0590"
+               },
+               "md5_scope": {
+                   "uboot.img": 1280928
+               },
+               "medium": "emmc",
+               "part_type": "AB",
+               "have_anti_ver": null,
+               "upgrade_method": "image",
+               "imgname": "uboot.img"
+           },
+           "vbmeta": {
+               "md5sum": {
+                   "vbmeta.img": "63ae762f95fff70e5804ce56707c311f"
+               },
+               "md5_scope": {
+                   "vbmeta.img": 2752
+               },
+               "medium": "emmc",
+               "part_type": "AB",
+               "have_anti_ver": true,
+               "upgrade_method": "image",
+               "imgname": "vbmeta.img"
+           },
+           "boot": {
+               "md5sum": {
+                   "boot.img": "eb3b995bd5e4034d7e04f7f7bb52fec3"
+               },
+               "md5_scope": {
+                   "boot.img": 62914560
+               },
+               "medium": "emmc",
+               "part_type": "AB",
+               "have_anti_ver": null,
+               "upgrade_method": "image",
+               "imgname": "boot.img"
+           },
+           "system": {
+               "md5sum": {
+                   "system.img": "6d04d691cbf2e2ce45326f12b8e60a4f"
+               },
+               "md5_scope": {
+                   "system.img": 1287127040
+               },
+               "medium": "emmc",
+               "part_type": "AB",
+               "have_anti_ver": null,
+               "upgrade_method": "image",
+               "imgname": "system.img"
+           },
+           "basesystem": {
+               "md5sum": {
+                   "basesystem.img": "1b6eab950a4303f0fa6d5433208ec118"
+               },
+               "md5_scope": {
+                   "basesystem.img": 314048512
+               },
+               "medium": "emmc",
+               "part_type": "AB",
+               "have_anti_ver": null,
+               "upgrade_method": "image",
+               "imgname": "basesystem.img"
+           },
+           "system_verity": {
+               "md5sum": {
+                   "system_verity.img": "b9544e469bac18efc2b7084b5cc1d9d9"
+               },
+               "md5_scope": {
+                   "system_verity.img": 104857600
+               },
+               "medium": "emmc",
+               "part_type": "AB",
+               "have_anti_ver": null,
+               "upgrade_method": "image",
+               "imgname": "system_verity.img"
+           },
+           "middleware": {
+               "md5sum": {
+                   "middleware.img": "627d50f8b9178c3c337903a132303d82"
+               },
+               "md5_scope": {
+                   "middleware.img": 1717043200
+               },
+               "medium": "emmc",
+               "part_type": "AB",
+               "have_anti_ver": null,
+               "upgrade_method": "image",
+               "imgname": "middleware.img"
+           },
+           "app": { 
+               "md5sum": {
+                   "app.img": "226665be9b5b836e94bfbee5565df129"
+               },
+               "md5_scope": {
+                   "app.img": 4831313920
+               },
+               "medium": "emmc",
+               "part_type": "AB",
+               "have_anti_ver": null,
+               "upgrade_method": "image",
+               "imgname": "app.img"
+           }
+       }
+   }
+

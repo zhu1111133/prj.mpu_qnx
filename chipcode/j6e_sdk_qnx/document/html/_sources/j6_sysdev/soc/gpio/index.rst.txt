@@ -1,0 +1,11 @@
+.. generated toc file
+
+GPIO & PinCtrl
+===============
+
+.. toctree::
+   :caption: Contents:
+
+   ./j6_sysdev_soc_gpio_debug_gpio_use.rst
+   ./j6_sysdev_soc_gpio_debug_pinctrl_use.rst
+   ./j6_sysdev_soc_gpio_debug_gpio_pinctrl_FAQ.rst

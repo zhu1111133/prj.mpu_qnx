@@ -1,0 +1,386 @@
+镜像烧写工具使用
+===================
+
+镜像烧写流程介绍
+~~~~~~~~~~~~~~~~~~~
+
+地平线升级工具
+-------------------------
+
+简介
+^^^^^^^^^^^^^^^
+
+目前烧写工具支持windows10 64位系统和ubuntu18.04以上系统。用户需将系统对应的烧写文件压缩包下载并解压，按镜像烧写流程介绍进行操作。
+
+Windows版本
+^^^^^^^^^^^^^^^^^^
+
+解压 j6_tools_*.zip 文件，进入windows_ui后解压navigation-win32-x64.zip。进入navigation-win32-x64后，双击执行目录里的navigation.exe。log文件存放在解压后的resources/app/artifacts/x86_64-win64/hbupdate/log目录中。
+
+推荐修改 resources/app/artifacts/x86_64-win64/hbupdate/data/config.json 中 "mcu_bin", "mcu_img"两个字段为要烧录的mcu文件名。
+
+Linux版本
+^^^^^^^^^^^^^^^^
+
+解压 j6_tools_*.zip 文件，ubuntu_ui中是图形界面，ubuntu_cmd中是命令行接口。解压对应的*.tar获得对应工具。
+
+图形界面
+""""""""""
+
+.. code:: shell
+
+		cd navigation-linux-x64
+		sudo ./navigation --no-sandbox
+
+log文件存放在解压后的resources/app/artifacts/x86_64-linux/hbupdate/log目录。
+
+推荐修改 resources/app/artifacts/x86_64-linux/hbupdate/data/config.json 中 "mcu_bin", "mcu_img"两个字段为要烧录的mcu文件名。
+
+命令行
+"""""""""
+
+.. code:: shell
+
+		cd hbupdate
+		sudo ./hbupdate
+
+log文件存放在hbupdate/log目录。
+
+推荐修改 hbupdate/data/config.json 中 "mcu_bin", "mcu_img"两个字段为要烧录的mcu文件名。
+
+镜像烧写流程
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+1. 选择产品类型（目前只有一款芯片）;
+
+|image12|
+
+2. 下载配置；
+
+|image13|
+
+3. 板端选择（目前只支持单板烧录）；
+
+|image14|
+
+4. 开始升级
+
+|image15|
+
+
+使用建议和常见问题
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+1) 使用之前请阅读使用手册；
+
+2) 当单板无法启动时，可以使用usb下载模式烧录救砖。
+
+.. _dfu_usage:
+
+DFU
+-------------
+
+在单板无法正常启动时（无法正常进入U-Boot），可以使用DFU启动到U-Boot下，再使用Fastboot烧录所需镜像。
+
+工具准备：
+
+1) Windows下DFU工具下载路径\ https://dfu-util.sourceforge.net/ \ 。
+
+2) Ubuntu安装方式
+
+        .. code:: shell
+
+                apt-get install dfu-util
+
+不同的启动方式（secure和non-secure）所需要的镜像和下载方式都不相同，使用DFU启动前请确认板上拨码开关所对应的启动方式。
+
+non-secure
+^^^^^^^^^^^^^^
+
+下载准备：
+
+1) 检查拨码确认板子处于non-secure烧录模式，下载并解压发布包，启动所需的bin文件在xmodem_tools/out/j6e/evm中
+
+2) 板子上电或者按键reset，当观察到下面的打印时表示板子进入了USB下载模式
+
+        .. code:: text
+
+                I:Bootrom v1.0.8-5211228 (Tue, 02 Jan 2024 14:40:46 +0800)
+                4442-5353-4d33-484e-474e-4853-4348-5348-4852-4c4f-4e42-444e
+                usb>>>
+                high speed config #1: Device Firmware Upgrade Gadget
+                UUUUUUUUUUUUUUU
+
+下载脚本：
+
+1) 下载并解压发布包，xmodem_tools下提供了Linux和Windows下载的参考脚本（Linux下注意USB的权限问题）
+
+2) Windows: usb_serial_download.bat，使用方式：usb_serial_download.bat mcu_bin，mcu_bin为实际要烧写的mcu的镜像名称
+
+3) Linux: usb_serial_download.sh，使用方式：sudo usb_serial_download.sh
+
+secure
+^^^^^^^^^^^^^^
+
+下载准备：
+
+1) 检查拨码确认板子处于secure烧录模式，下载并解压发布包，启动所需的img文件在img_packages目录下，HSM相关文件在xmodem_tools中
+
+2) 板子上电或者按键reset，当观察到下面的打印时表示板子进入了USB下载模式
+
+        .. code:: text
+
+                I:Bootrom v1.0.8-5211228 (Tue, 02 Jan 2024 14:40:46 +0800)
+                4442-5353-4d33-484e-474e-4853-4348-5348-4852-4c4f-4e42-444e
+                usb>>>
+                high speed config #1: Device Firmware Upgrade Gadget
+                UUUUUUUUUUUUUUU
+
+下载脚本：
+
+1) 下载并解压发布包，xmodem_tools下提供了Linux和Windows下载的参考脚本（注：需要把所有镜像放在与脚本相同的目录下, 镜像在img_packages目录）
+
+2) Windows: usb_serial_download_secure.bat，使用方式：usb_serial_download_secure.bat mcu_img
+
+3) Linux: usb_serial_download_secure.sh，使用方式：sudo usb_serial_download_secure.sh
+
+UART
+-------
+
+在单板无法正常启动时，可以使用uart启动到uboot下，再使用fastboot烧录所需镜像。
+
+烧录准备：
+
+1) 调整板上DIP开关至UART启动模式，波特率921600，具体可参看 :doc:`快速部署指南 <j6_dvb_user_quick_start>` 。
+
+2) 下载并解压发布包。
+
+3) 连接HSM、MCU、Acore串口。
+
+观察板端各串口的打印，通过xmodem方式传输镜像。具体传输的文件可以参考，上文dfu相关镜像。
+
+若设备支持通过ftdi复位，可以使用脚本 ftdi_io_reset.py <uart node> 去复位设备。
+
+Fastboot(udp)
+--------------
+
+进入方式
+^^^^^^^^^^^
+
+.. _kernel内-1:
+
+Kernel内
+""""""""""""
+
+.. code:: shell
+
+        reboot
+
+按回车进入uboot
+
+.. _uboot内-1:
+
+UBoot内
+""""""""""""
+
+.. code:: shell
+
+        fastboot udp
+
+使用方法
+^^^^^^^^^^^
+
+开发板通过上述方法进入Fastboot模式，并通过ethernet连接至PC；使用Fastboot烧写镜像。
+
+单板端命令
+^^^^^^^^^^^^^
+
+#配置单板ip：
+
+.. code:: shell
+
+        setenv ipaddr xx.xx.xx.xx
+        setenv gatewayip xx.xx.xx.xx
+        setenv netmask xx.xx.xx.x
+        saveenv
+
+#查看mmc分区表：
+
+.. code:: shell
+
+        mmc part
+
+#查看ufs分区表：
+
+.. code:: shell
+
+        scsi part
+
+#查看mtd分区表：
+
+.. code:: shell
+
+        mtd list
+
+PC端命令
+^^^^^^^^^^^
+
+可以单独操作某一分区。下面命令中的"xx.xx.xx.xx"为板端IP。
+
+#更新norflash相关分区：
+
+.. code:: shell
+
+        fastboot -s udp:xx.xx.xx.xx:5554 oem interface:mtd
+
+#更新emmc相关分区：
+
+.. code:: shell
+
+        fastboot -s udp:xx.xx.xx.xx:5554 oem interface:blk
+        fastboot -s udp:xx.xx.xx.xx:5554 oem bootdevice:mmc
+
+#更新ufs相关分区：
+
+.. code:: shell
+
+        fastboot -s udp:xx.xx.xx.xx:5554 oem interface:blk
+        fastboot -s udp:xx.xx.xx.xx:5554 oem bootdevice:scsi
+
+#单独烧写分区命令：
+
+.. code:: shell
+
+        fastboot -s udp:xx.xx.xx.xx:5554 flash -S 32M [part] [file]
+
+#其中part为分区名，file为要烧录的文件，如下：
+
+.. code:: shell
+
+        fastboot -s udp:xx.xx.xx.xx:5554 flash -S 32M system_a system.img
+
+.. _fastboot_usb:
+
+Fastboot(USB)
+--------------
+
+进入方式
+^^^^^^^^^^^
+
+.. _kernel内 -1:
+
+Kernel内
+""""""""""""
+
+.. code:: shell
+
+        reboot
+
+按回车进入U-Boot
+
+.. _uboot内 -1:
+
+U-Boot内
+""""""""""""
+
+.. code:: shell
+
+        fastboot 0
+
+使用方法
+^^^^^^^^^^^
+
+开发板通过上述方法进入Fastboot模式，并通过USB连接至PC，使用Fastboot烧写镜像。
+
+单板端命令
+^^^^^^^^^^^^^
+
+#查看mmc分区表：
+
+.. code:: shell
+
+        mmc part
+
+#查看mtd分区表：
+
+.. code:: shell
+
+        mtd list
+
+PC端命令
+^^^^^^^^^^^
+
+#查看Fastboot设备（Linux下需要root权限，或者通过udev规则设置USB权限）：
+
+.. code:: shell
+
+        fastboot devices
+
+可以单独操作某一分区，例如：
+
+#更新Flash相关分区：
+
+.. code:: shell
+
+        fastboot oem interface:mtd
+
+#更新eMMC相关分区：
+
+.. code:: shell
+
+        fastboot oem interface:blk
+        fastboot oem bootdevice:mmc
+
+#更新UFS相关分区：
+
+.. code:: shell
+
+        fastboot oem interface:blk
+        fastboot oem bootdevice:scsi
+
+#单独烧写分区命令：
+
+.. code:: shell
+
+        fastboot flash [part] [file]
+
+#其中part为分区名，file为要烧录的文件，如下：
+
+.. code:: shell
+
+        fastboot flash system_a system.img
+
+.. _使用建议和常见问题-1:
+
+使用建议和常见问题
+---------------------
+
+1) 使用之前务必仔细阅读使用手册；
+
+2) 镜像的文件名不支持中文，不能有空格，最好是简单的全英文加下划线；
+
+3) 为了增加镜像下载的速度和成功率，fastboot(udp)模式下板子与PC直连，尤其不要用无线网络与板子通讯；
+
+4) 配置网络的时候要仔细确认板子的网络和pc的网卡地址是在一个子网；
+
+5) 若网络不通，请关闭防火墙再尝试。
+
+.. |image12| image:: ./media/image13.png
+   
+..    
+.. |image13| image:: ./media/image14.png
+   
+..    
+.. |image14| image:: ./media/image15.png
+   
+..    
+.. |image15| image:: ./media/image16.png
+   
+..    
+.. |image16| image:: ./media/image17.png
+   
+..    
+.. |image17| image:: ./media/image18.png
+   
+..    
+

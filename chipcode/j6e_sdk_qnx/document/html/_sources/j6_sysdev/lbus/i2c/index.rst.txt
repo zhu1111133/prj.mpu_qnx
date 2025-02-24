@@ -1,0 +1,9 @@
+.. generated toc file
+
+I2C
+====
+
+.. toctree::
+   :caption: Contents:
+
+   ./j6_sysdev_lbus_i2c.rst

@@ -1,0 +1,79 @@
+应用方案
+===========
+
+参考J6目前提供的API，有2种方案可实现上述需求。
+
+应用API方案
+--------------
+
+系统软件提供libidu.so给应用使用，应用可直接调用API实现IDU和MIPI TX的初始化与配置
+
+.. image:: ./media/image10_zh_CN.png
+   :align: center
+   :alt:
+
+**应用（例如前视）需实现：**
+
+-  配置idu_config.json，用于配置IDU和MIPI TX的各项参数;
+
+-  调用libidu.so的api进行idu和MIPI TX配置:
+
+   -  hb_disp_init_dev_cfg(0, "/path/to/idu_config.json");
+
+   -  hb_disp_start_id(0);
+
+-  调用libvio接口，获取pym或gdc输出buffer，设置到对应IDU图层
+
+   -  hb_disp_set_video_bufaddr_id(0, 0, addry, NULL);
+
+-  是否使能回写功能
+
+   - 是：调用libidu接口，获取回写buffer
+
+      -  hb_disp_get_capture_buf_id(0, 3000, &out_buf);
+
+      -  hb_disp_release_capture_buf_id(0, &out_buf);
+
+   - 否：调用libidu接口，等待一帧完成信号
+
+      -  hb_disp_get_disp_done_sync_id(0, 1);
+
+-  应用退出：
+
+   -  hb_disp_stop_id(0);
+
+   -  hb_disp_close_id(0);
+
+
+API详见:
+:doc:`媒体接口 <../../api/media_api/api_media_display>`
+
+绑定通路方案
+---------------
+
+支持将IDU配置文件加入VPM配置，配置绑定通路，通过libvio接口进行IDU和MIPI TX的初始化，底层驱动自动获取前级模块输出进行显示
+
+.. image:: ./media/image11_zh_CN.png
+   :align: center
+   :alt:
+
+**应用程序需实现:**
+
+-  配置vpm_config.json，用于配置IDU绑定通路
+
+-  配置idu_config.json，用于配置IDU和MIPI TX的各项参数
+
+-  调用libvio接口，初始化及使能通路所有模块，底层IDU驱动会按配置的通路信息自动获取前级模块输出buffer进行显示输出
+
+方案对比
+-----------
+
+====================  ===========================================  ========================================
+对比项                应用API方案                                   绑定通路方案
+====================  ===========================================  ========================================
+应用软件              增加API调用，可以单独对IDU、MIPI TX进行控制      无额外API调用，只能按照配置文件的设置执行
+系统软件              依赖上层设置图层数据                             驱动自动获取前级输出数据
+图像是否可修改        可取图修改后写回IDU显示                           不可修改
+====================  ===========================================  ========================================
+
+

@@ -1,0 +1,721 @@
+应用场景
+===============
+
+GDC各种使用场景在板端API层次大致是相同的流程，只是在生成bin文件时的所使用的配置文件（layout.json）不同。
+
+变换模式有Affine，Equisolid，Equisolid（cylinder），Equidistant，Custom，\
+Keystone+dewarping六种变换供选择，这些模式与软件中的变换模式对应关系见 :ref:`transformation_t <transformation_t>` 描述。
+
+下表是各个变换的用途：
+
+==============================================  =======================================================================================================================
+         变换模式                                   用途            
+==============================================  =======================================================================================================================
+Affine                                   		一种线性变换，简单的图像旋转功能，没有畸变校正                                                              
+Equisolid                                       全景变换，变换网格最大                            
+Equisolid(cylinder)                             圆柱形变换                                      
+Equidistant                                     等距变换，变换后的距离等距。                               
+Custom									        用户定制变换
+Keystone+dewarping  							相对于Equidistant，dewarp_keystone 多了两个参数trapezoid_left_angle，和trapezoid_right_angle。默认情况下这两个参数90度，效果和Equidistant一样。
+==============================================  =======================================================================================================================
+
+其中，比较常用的是affine和custom模式，将在下文中进行具体介绍。
+
+场景分析：
+
+1.如果只需要图像旋转这种简单场景，则使用的是GDC的affine变换模式，只需要配置文件（layout.json）即可。
+
+2.如果需要图像畸变校正或者视角变换，则需要使用custom模式，同时需要坐标点文件（config.txt）配合custom的（layout.json）使用。
+
+总体使用流程见下图：
+
+|image0|
+
+（1）如果需要用custom模式即用户定制变换模式，地平线提供两种工具（需要提供camera内外参）以生成所需的坐标点文件（config.txt），分别适用于畸变校正和俯视变换校正场景，详见 :ref:`畸变校正工具生成custom坐标点 <distortion_custom>` 和 :ref:`俯视图工具生成custom坐标点 <top_view_custom>`。
+
+.. attention::
+
+   camera内参一般camera厂商中会提供，外参需要标定得到。
+
+（2）GDC GUI
+tool可供调试参数使用，用户可将jpeg图片导入到仿真工具界面UI，设置输入输出，输入ROI等；选择变换模式，如custom变换，选择custom变换需要的坐标点文件config.txt。仿真成功并达到满意效果后，可生成layout.json文件或GDC
+cfg bin 二进制序列。
+
+.. attention::
+
+   如果是custom模式，仿真生成的layout.json里面需要指向config.txt的板子中的路径。
+
+（3）GDC cfg bin可由GDC GUI
+tool直接生成，也可使用layout.json。在板端读取指定路径下的layout.json，解析layout.json的参数，调用libvio
+API, hb_vio_gen_gdc_cfg会调用libgdcbin库，把这些解析好的参数生成GDC
+cfg bin 二进制序列。
+
+.. attention::
+
+   在解析layout.json时，可参考{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_sample/src/gdc_json_parser.h文件提供的API。
+
+（4）设置GDC cfg bin后可连续处理多张图片，直到需要更改GDC cfg bin。
+
+单路旋转
+-----------
+
+场景属于GDC回灌流程，见下面硬件流程图：
+
+|image1|
+
+使用方法
+~~~~~~~~~~~
+
+该场景使用的是GDC的Affine变换模式，不需要custom坐标点文件。
+
+1.准备一个layout文件，可参考板端 ``/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_0_affine.json`` 。
+
+2.修改layout文件，可参考板端 ``/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_90_affine.json``，相对于不做旋转的情况，旋转90度，需要做如下修改：
+
+transformation：修改为Affine。
+
+rotation：修改为90。
+
+outputRes和position的height和width都需要对调（90度和270度需要）。
+
+不旋转的layout配置文件如下：
+
+.. code:: json
+
+    {
+        "inputRes": [
+            1920,
+            1080
+        ],
+        "param": {
+            "fov": 180,
+            "diameter": 1080,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "outputRes": [
+            1920,
+            1080
+        ],
+        "transformations": [
+            {
+                "transformation": "Affine",
+                "position": [
+                    0,
+                    0,
+                    1920,
+                    1080
+                ],
+                "param": {
+                    "rotation": 0
+                },
+                "ptz": [
+                    0,
+                    0,
+                    1.03
+                ],
+                "roi": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 1920,
+                    "h": 1080
+                }
+            }
+        ],
+        "mode": "semiplanar420",
+        "eccMode": "eccDisabled",
+        "colourspace": "yuv"
+    }
+
+旋转90度的layout配置文件如下：
+
+.. code:: json
+
+    {
+        "inputRes": [
+            1920,
+            1080
+        ],
+        "param": {
+            "fov": 180,
+            "diameter": 1080,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "outputRes": [
+            1080,
+            1920
+        ],
+        "transformations": [
+            {
+                "transformation": "Affine",
+                "position": [
+                    0,
+                    0,
+                    1080,
+                    1920
+                ],
+                "param": {
+                    "rotation": 90
+                },
+                "ptz": [
+                    0,
+                    0,
+                    1.03
+                ],
+                "roi": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 1920,
+                    "h": 1080
+                }
+            }
+        ],
+        "mode": "semiplanar420",
+        "eccMode": "eccDisabled",
+        "colourspace": "yuv"
+    }
+
+3. 在J6板子上运行：
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample \
+    -v /app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p_rotate_90/vpm_config.json \
+    -g /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_90_affine.json \
+    -y /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv -p 0 -l 1 -s 1 -d 90
+
+
+.. _sample_code1:
+
+涉及参考代码
+~~~~~~~~~~~~~~~
+具体代码见 :ref:`参考代码 <gdc_ref_code>` 。
+
+除了通过解析layout文件的参数这种方法，应用程序也可以直接设置结构体，涉及的差异部分参考代码如下：
+
+.. code:: c
+
+   int gdc_generate_binary(uint16_t w, uint16_t h, uint16_t rotation, char *buffer)
+   {
+       int ret = 0;
+       void *cfg_buf = NULL;
+       uint64_t config_size;
+
+       param_t gdc_param = {
+           .format = FMT_SEMIPLANAR_420,
+           .in = { 1920, 1080 },           //variable
+           .out = { 1080, 1920 },          //variable
+           .x_offset = 0,
+           .y_offset = 0,
+           .diameter = 1080,               //variable
+           .fov = 180,
+       };
+
+       window_t windows = {
+           .out_r = { 0, 0, 1080, 1920 },  //variable
+           .transform = AFFINE,
+           .input_roi_r = { 0, 0, 1920, 1080 },    //variable
+           .pan = 0,
+           .tilt = 0,
+           .zoom = 1.03,
+           .strength = 1.0,
+           .strengthY = 1.0,
+           .angle = 90,                    //variable
+           .elevation = 0,
+           .azimuth = 0,
+           .keep_ratio = 1,
+           .FOV_h = 90,
+           .FOV_w = 90,
+           .cylindricity_y = 0,
+           .cylindricity_x = 0,
+           .trapezoid_left_angle = 90,
+           .trapezoid_right_angle = 90,
+       };
+
+       
+       gdc_param.in.w = w;
+       gdc_param.in.h = h;
+       gdc_param.diameter = h;
+       windows.input_roi_r.w = w;
+       windows.input_roi_r.h = h;
+       windows.angle = rotation;
+
+       if (rotation == 90 || rotation == 270) {
+           gdc_param.out.w = h;
+           gdc_param.out.h = w;
+           windows.out_r.w = h;
+           windows.out_r.h = w;
+       } else {
+           gdc_param.out.w = w;
+           gdc_param.out.h = h;
+           windows.out_r.w = w;
+           windows.out_r.h = h;
+       }
+
+       ret = hb_vio_gen_gdc_cfg(&gdc_param, &windows, 1,
+                           &cfg_buf,
+                           &config_size);
+       if (ret < 0) {
+           vio_err("gdc cfg bin generate failed.\n");
+           return -HB_ERR_VPS_ROTATE;
+       }
+
+       if (cfg_buf) {
+           if (buffer && config_size < BINARY_ALLOC_SIZE) {
+               memcpy(buffer, cfg_buf, config_size);
+               ret = (int32_t)config_size;
+           } else {
+               vio_err("buffer null or gdc bin gen size(%lu) too large\n", config_size);
+               ret = -HB_VIO_GDC_BAD_VALUE;
+           }
+
+           hb_vio_free_gdc_cfg(cfg_buf);
+           vio_dbg("free config_buf %p size(%lu)\n", cfg_buf, config_size);
+           cfg_buf = NULL;
+       }
+
+       return ret;
+   } 
+
+.. _ioput_result:
+
+输入输出结果
+~~~~~~~~~~~~~~~
+
+输入：
+
+|image2|
+
+实际操作输出后，查看dump的图片gdc_out_1088_1920_1.yuv。
+
+|image4|
+
+注意：1920x1080的图片旋转后的width是1080，底下分配buffer和设置都会把这个size
+align到16对齐，也就是1080变成1088，所以上图最右边的图片绿边是正常现象。
+
+单路畸变校正
+---------------
+
+场景属于GDC回灌流程，见下面硬件流程图：
+
+|image5|
+
+.. _使用方法-1:
+
+使用方法
+~~~~~~~~~~~
+
+该场景使用的是GDC的custom变换模式，需要custom坐标点文件。主要差异是transformation参数是Custom，以及customTransformation参数为坐标点文件路径，见下面：
+
+.. code:: json
+
+    {
+        "inputRes": [
+            1280,
+            720
+        ],
+        "param": {
+            "fov": 192,
+            "diameter": 720,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "outputRes": [
+            560,
+            258
+        ],
+        "transformations": [
+            {
+                "transformation": "Custom",
+                "position": [
+                    0,
+                    0,
+                    560,
+                    258
+                ],
+                "ptz": [
+                    0,
+                    0,
+                    1
+                ],
+                "roi": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 560,
+                    "h": 258
+                },
+                "param": {
+                    "customTransformation": "/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/camera_0_gdc_config_3.1.txt"
+                }
+            }
+        ],
+        "mode": "semiplanar420",
+        "eccMode": "eccDisabled",
+        "colourspace": "yuv"
+    }
+
+为了达到畸变校正，需要经过以下步骤：
+
+1.生成GDC custom坐标点。
+
+2.仿真查看效果及导出layout.json。
+
+3.实际板子运行。
+
+单路畸变校正的核心流程是通过工具获得GDC custom坐标点，生成GDC
+custom坐标点目前有两种工具，畸变校正和俯视变换校正。
+
+.. _distortion_custom:
+
+畸变校正工具生成custom坐标点
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+工具所需环境：python3和opencv。
+
+功能：输入camera内外参及畸变图片，生成gdc畸变校正所需的坐标点文件和校正后图片。
+
+其中，GDC相关工具包括：
+
+gdc-tool-gui: **gdc-tool-gui-0.23-76-windows.zip**
+
+gdc-tool-distortion-correction: **custom.py**
+
+gdc-tool-vertical-view: **tool-gdc_sucess_run_example.rar**
+
+使用流程：
+
+（1）准备一个输入图，比如test.bmp，再准备提供的custom.py，准备相机的内参及畸变参数。
+
+（2）修改custom.py中内容，图片文件及相机内参、畸变参数。
+
+修改custom.py，指定输入要校正的图片的位置。
+
+|image6|
+
+修改相机内参、畸变参数：fx，cx，fy，cy是相机内参，k1，k2，p1，p2，k3是畸变参数。
+
+|image7|
+
+（3）执行程序，得到custom_config坐标点txt文件及校正后的图片。
+
+执行python脚本，就可以获得custom_config坐标点txt文件及校正后的图片。
+
+.. code:: bash
+
+   /mnt/d/gdc-only_python_change$ cp test.bmp  /home/xxx/
+   /mnt/d/gdc-only_python_change$ python3  ./custom.py
+   /mnt/d/gdc-only_python_change$ ls
+   5.jpg  custom.py  custom_config.txt  test.bmp
+
+执行完之后见如下图，可以在同一目录下得到名字为5的结果图及custom_config.txt文件。
+
+|image8|
+
+|image9|
+
+上面左图是输入的图片，右图是输出校正后的。
+
+.. _top_view_custom:
+
+俯视图工具生成custom坐标点
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+工具所需环境：python3和opencv
+
+功能：输入camera内外参及畸变图片，生成gdc畸变校正所需的坐标点文件和校正后图片。
+
+其中，GDC相关工具包括：
+
+gdc-tool-gui: **gdc-tool-gui-0.23-76-windows.zip**
+
+gdc-tool-distortion-correction: **custom.py**
+
+gdc-tool-vertical-view: **tool-gdc_sucess_run_example.rar**
+
+使用流程：
+
+（1）解压工具包，准备相机内外参信息。
+
+|image10|
+
+（2）进入test_ipm_data目录，见下图，比如可以看到camera_0.json文件，里面是camera的内外参信息，需要用户标定得到。修改此文件中的内外参信息，工具会把此json文件作为输入生成GDC
+custom坐标点txt文件。
+
+.. code:: bash
+
+   /mnt/d/tool-gdc/tool$ ls test_ipm_data/
+   back.jpg  camera_0.json  camera_1.json  camera_2.json  camera_3.json  front.jpg  left.jpg  right.jpg
+
+（3）执行sh ./build_x64.sh, 见如下执行：
+
+.. code:: bash
+
+   /mnt/d/tool-gdc/tool$ sh  ./build_x64.sh
+
+（4）执行./run_gdc_gen_test.sh，见如下执行：
+
+如果遇到权限问题，先执行chmod +x run_gdc_gen_test.sh。
+
+.. code:: bash
+
+   /mnt/d/tool-gdc/tool$ ./run_gdc_gen_test.sh
+
+（5）得到txt文件，为GDC custom坐标点。
+
+GDC GUI tool仿真
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+有了gdc custom坐标点文件及原jpeg图片，可以进行仿真。下面以鱼眼720p为例，进行实际仿真的讲解。
+
+选择输入图片进行仿真，如下图。
+
+|image11|
+
+|image12|
+
+|image13|
+
+选择custom变换及导入custom坐标点文件。
+
+|image14|
+
+|image15|
+
+UI界面上配置参数，输入输出及roi大小等，选择apply跑出输出图片效果。如下图中的1标识红框。
+
+|image16|
+
+最后选择save导出layout.json文件，如上图中的2标识红框。
+
+板端运行
+^^^^^^^^^^^^^^^
+
+有了这个custom坐标点文件及layout.json文件可以进行实际板子运行。准备的三个素材：1280x720
+yuv420的鱼眼图，layout.json，GDC custom坐标点文件config.txt。
+
+|image17|
+
+把三个素材拷贝到gdc_sample素材文件路径： ``/app/sample/S83_Sample/S83E04_Module/gdc_sample/res``，\
+或者也可以直接使用此路径下提供的参考素材文件。
+
+|image18|
+
+注意vpm_config.json中输出buffer大小修改为560x258：
+
+.. code:: bash
+
+   {
+     "pipeline0": {
+           "gdc": {
+                   "input_width": 1280,
+                   "input_height": 720,
+                   "output_width": 560,
+                   "output_height": 258,
+                   "buf_num": 8,
+                   "fb_buf_num": 8
+           }
+     }
+   }
+
+运行命令，见下图：
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample \
+    -v /app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_720p/vpm_config_560x258.json \
+    -g /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/camera_0_layout.json \
+    -y /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/720p_fisheye_0.yuv -p 0 -l 1 -s 1
+
+可在当前路径下查看输出的dump yuv图片：
+
+|image21|
+
+.. _涉及参考代码-1:
+
+涉及参考代码
+~~~~~~~~~~~~~~~
+
+涉及的代码大部分和 :ref:`参考代码 <gdc_ref_code>` 相同，由于该场景用的是custom变换，和 **单路旋转** 相比，layout配置文件不一样，里面配置了custom变换模式。主要在gdc_json_parser.c里面有调用路径差别：
+
+.. code:: c
+
+    //调用路径gdc_feedback_func->gdc_cfg_bin_update->gdc_cfg_bin_gen-> gdc_parse_json
+    ARM_GDC_API int gdc_parse_json(const char *buf, param_t *param, window_t **wnds, uint32_t *wnd_cnt) {
+        int ret = 0;
+        const char *name;
+        const char *value;
+        size_t len = strlen(buf);
+        if (buf[0] != '{' || buf[len - 1] != '}') {
+            ret = -1;
+        }
+        buf++;
+        while ((ret = get_json_item(&buf, &name, &value)) > 0) {
+            if (names_match(name, "inputRes")) {
+                get_res(value, &param->in);
+            } else if (names_match(name, "outputRes")) {
+                get_res(value, &param->out);
+            } else if (names_match(name, "param")) {
+                get_param(value, param);
+            } else if (names_match(name, "transformations")) {
+                get_windows(value, wnds, wnd_cnt);
+            } else if (names_match(name, "mode")) {
+                ret = get_frame_format(value, &param->format);
+            }
+        }
+        // 如果是custom变换，需要读取custom坐标点，并进行坐标点有效性检查。
+        for (uint32_t i = 0; i < *wnd_cnt; i++) {
+            if ((*wnds)[i].transform == CUSTOM) {
+                FILE *cf = fopen((*wnds)[i].custom_file, "r");
+                if (!cf) {
+                    fprintf(stderr, "ERROR: Can't open custom transformation parameters file %s\n", (*wnds)[i].custom_file);
+                    return -2;
+                }
+                ret = parse_custom_transformation(cf, &(*wnds)[i]);
+                fclose(cf);
+            } else {
+                (*wnds)[i].custom.full_tile_calc = 0;
+            }
+        }
+
+
+       return ret;
+   }
+
+.. _apa_scheme:   
+   
+APA场景
+----------
+
+此场景主要用于周视四路camera接入时，可将四路camera使用GDC进行畸变校正后使用stitch拼接为俯视图。
+
+见下面硬件流程图：
+
+|image22|
+
+上图场景中，有调试效果和实际通路两个流程。调试效果流程属于GDC回灌流程；实际通路流程属于模块间处理流程。图上convert-tool工具可通过camera内外参生成GDC，stitch配置文件。
+
+.. _使用方法-2:
+
+使用方法
+~~~~~~~~~~~
+此部分具体可参考ConvertTool工具使用指南中的 :ref:`APA场景 <gdc_convert_tool_apa>` 。
+
+工具所需环境：板端功能：输入camera内外参及global.json文件，生成gdc畸变校正所需的坐标点文件，还有stitch的配置文件。
+
+其中，GDC相关工具包括：
+
+gdc-tool-gui: **gdc-tool-gui-0.23-76-windows.zip**
+
+gdc-tool-distortion-correction: **custom.py**
+
+gdc-tool-vertical-view: **tool-gdc_sucess_run_example.rar**
+
+调试效果流程
+^^^^^^^^^^^^^^^^^^^
+
+使用convert-tool工具生成gdc配置文件与拼接roi配置、lut表，如下图的红框部分：
+
+|image23|
+
+1.板端解压convert-tool，准备4个camera内外参json文件和global的json配置文件。
+
+global.json文件格式说明如下：
+
+.. code:: json
+
+    {
+        "input": {
+            "stitch_image_width": 896,
+            "stitch_image_height": 896,
+            "range_head": 5.0,
+            "range_rear": 5.0,
+            "blend_stride": 10
+        }
+    }
+
+2.执行./convert_tool -m 0 -i configs/apa，生成如下文件：
+
+更新配置json：
+    - stitch_config.json
+    - vpm_config.json
+
+更新gdc配置：
+    - camera_0_gdc_cfg.bin
+    - camera_1_gdc_cfg.bin
+    - camera_2_gdc_cfg.bin
+    - camera_3_gdc_cfg.bin
+
+拷贝stitch lut表（在stitch_config.json中指定lut文件名）：
+    - blend_alpha.bin
+    - blend_beta.bin 
+
+3.测试生成的这些文件的效果，拷贝更新输出的配置文件到板端sample res目录。
+
+
+执行指令：
+
+.. code:: bash
+
+    /app/sample/S83_Sample/S83E04_Module/gdc_stitch_sample/bin/libvio_hal_gdc_stitch_sample -s /app/sample/S83_Sample/S83E04_Module/gdc_stitch_sample/res/stitch_config.json -v /app/sample/S83_Sample/S83E04_Module/gdc_stitch_sample/res/vpm_config.json -d 3
+
+输出示例：
+
+.. code:: none
+
+    root@hobot:~# /app/sample/S83_Sample/S83E04_Module/gdc_stitch_sample/bin/libvio_hal_gdc_stitch_sample -s /app/sample/S83_Sample/S83E04_Module/gdc_stitch_sample/res/stitch_config.json -v /app/sample/S83_Sample/S83E04_Module/gdc_stitch_sample/res/vpm_config.json
+    cfg_file = /app/sample/S83_Sample/S83E04_Module/gdc_stitch_sample/res/stitch_config.json
+    vpm_cfg = /app/sample/S83_Sample/S83E04_Module/gdc_stitch_sample/res/vpm_config.json
+    vio get gdc_buffer success,pipeline=0
+    vio get gdc_buffer success,pipeline=1
+    vio get gdc_buffer success,pipeline=2
+    vio get gdc_buffer success,pipeline=3
+    vio get gdc_buffer success,pipeline=0
+    vio get gdc_buffer success,pipeline=1
+    vio get gdc_buffer success,pipeline=2
+    vio get gdc_buffer success,pipeline=3
+    vio get gdc_buffer success,pipeline=0
+    vio get gdc_buffer success,pipeline=1
+    vio get gdc_buffer success,pipeline=2
+    vio get gdc_buffer success,pipeline=3
+    vio get gdc_buffer success,pipeline=0
+    vio get gdc_buffer success,pipeline=1
+    vio get gdc_buffer success,pipeline=2
+    vio get gdc_buffer success,pipeline=3
+    vio get gdc_buffer success,pipeline=0
+    vio get gdc_buffer success,pipeline=1
+    vio get gdc_buffer success,pipeline=2
+    vio get gdc_buffer success,pipeline=3
+    GDC & STITCH TEST PASSED
+
+执行结果示例：
+
+4.执行命令，在同样的目录下查看生成的结果图如下：
+
+|image26|
+
+
+.. |image0| image:: media/4-1.png
+.. |image1| image:: media/4-2.png
+.. |image2| image:: media/4-3.png
+.. |image4| image:: media/4-5.png
+.. |image5| image:: media/4-6.png
+.. |image6| image:: media/4-7.png
+.. |image7| image:: media/4-8.png
+.. |image8| image:: media/4-9.png
+.. |image9| image:: media/4-10.png
+.. |image10| image:: media/4-11.png
+.. |image11| image:: media/4-12.png
+.. |image12| image:: media/4-13.png
+.. |image13| image:: media/4-14.png
+.. |image14| image:: media/4-15.png
+.. |image15| image:: media/4-16.png
+.. |image16| image:: media/4-17.png
+.. |image17| image:: media/4-18.png
+.. |image18| image:: media/4-19.png
+.. |image21| image:: media/4-22.png
+.. |image22| image:: media/4-23.png
+.. |image23| image:: media/4-24.png
+.. |image25| image:: media/4-26.png
+.. |image26| image:: media/4-27.png
+

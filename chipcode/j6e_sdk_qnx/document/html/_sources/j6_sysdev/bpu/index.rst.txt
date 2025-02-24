@@ -1,0 +1,9 @@
+.. generated toc file
+
+BPU
+====
+
+.. toctree::
+   :caption: Contents:
+
+   ./j6_sysdev_bpu_sysfs.rst

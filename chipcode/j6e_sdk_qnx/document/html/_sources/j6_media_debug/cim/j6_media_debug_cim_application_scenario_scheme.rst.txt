@@ -1,0 +1,17 @@
+应用场景
+===============
+- CIM接入4路RAW sensor，OTF输出至ISP：
+
+.. image:: media/CIM_image2.png
+
+- CIM接入4路RAW sensor，DDR输出至ISP：
+
+.. image:: media/CIM_image3.png
+
+- CIM接入4路RAW sensor，一路OTF输出ISP，三路DDR输出至另一个ISP：
+
+.. image:: media/CIM_image4.png
+
+- CIM接入4路YUV sensor，DDR输出至PYM：
+
+.. image:: media/CIM_image5.png

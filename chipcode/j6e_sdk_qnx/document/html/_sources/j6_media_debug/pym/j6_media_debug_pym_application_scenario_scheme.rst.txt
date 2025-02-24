@@ -1,0 +1,16 @@
+应用场景
+===============
+直连通路
+-----------
+- 4V典型场景：
+
+.. image:: media/4V_pym_scenario.png
+
+- API调用流程：
+
+.. image:: media/pym_api_workflow.png
+
+回灌场景
+-----------
+回灌场景请参考 :doc:`pym_sample <../../sample_doc/platform_samples/sample_doc_platform_samples_pym_sample>` 。
+

@@ -1,0 +1,677 @@
+IDU配置文件
+==============
+
+IDU配置文件如下，包含节点"idu0"和"idu1"，当只需要使用一个IDU时，可删除另外一个节点。
+
+.. code:: shell
+
+   {
+	"idu0":
+	{
+		"channel0_config":
+		{
+			"ch_en": 1,
+			"pri": 0,
+			"src_width": 1920,
+			"src_height": 1080,
+			"format": 11,
+			"xpos": 0,
+			"ypos": 0,
+			"alpha_sel": 0,
+			"overmode": 0,
+			"alpha_en": 0,
+			"alpha": 255,
+			"keycolor_low": 0,
+			"keycolor_high": 0,
+			"crop_x": 0,
+			"crop_y": 0,
+			"crop_width": 1920,
+			"crop_height": 1080,
+			"upscale_config":
+			{
+				"up_scaling_enable": 0,
+				"dst_width": 1920,
+				"dst_height": 1080
+			},
+			"rotation": 0
+		},
+		"channel1_config":
+		{
+			"ch_en": 0,
+			"pri": 1,
+			"src_width": 1920,
+			"src_height": 1080,
+			"format": 8,
+			"xpos": 1920,
+			"ypos": 0,
+			"alpha_sel": 0,
+			"overmode": 0,
+			"alpha_en": 0,
+			"alpha": 255,
+			"keycolor_low": 0,
+			"keycolor_high": 0,
+			"crop_x": 0,
+			"crop_y": 0,
+			"crop_width": 1920,
+			"crop_height": 1080,
+			"upscale_config":
+			{
+				"up_scaling_enable": 0,
+				"dst_width": 1920,
+				"dst_height": 1080
+			},
+			"rotation": 0
+		},
+		"channel2_config":
+		{
+			"ch_en": 0,
+			"pri": 2,
+			"src_width": 32,
+			"src_height": 32,
+			"format": 3,
+			"xpos": 0,
+			"ypos": 0,
+			"alpha_sel": 0,
+			"overmode": 0,
+			"alpha_en": 0,
+			"alpha": 255,
+			"keycolor_low": 0,
+			"keycolor_high": 0,
+			"crop_x": 0,
+			"crop_y": 0,
+			"crop_width": 32,
+			"crop_height": 32,
+			"rotation": 0,
+			"big_endian": 0,
+			"rgb565_to_rgb888": 0
+		},
+		"channel3_config":
+		{
+			"ch_en": 0,
+			"pri": 3,
+			"src_width": 32,
+			"src_height": 32,
+			"format": 3,
+			"xpos": 0,
+			"ypos": 0,
+			"alpha_sel": 0,
+			"overmode": 0,
+			"alpha_en": 0,
+			"alpha": 255,
+			"keycolor_low": 0,
+			"keycolor_high": 0,
+			"crop_x": 0,
+			"crop_y": 0,
+			"crop_width": 32,
+			"crop_height": 32,
+			"rotation": 0,
+			"big_endian": 0,
+			"rgb565_to_rgb888": 0
+		},
+		"channel4_config":
+		{
+			"ch_en": 0,
+			"pri": 4,
+			"src_width": 1920,
+			"src_height": 1080,
+			"format": 8,
+			"xpos": 0,
+			"ypos": 1080,
+			"alpha_sel": 0,
+			"overmode": 0,
+			"alpha_en": 0,
+			"alpha": 255,
+			"keycolor_low": 0,
+			"keycolor_high": 0,
+			"crop_x": 0,
+			"crop_y": 0,
+			"crop_width": 1920,
+			"crop_height": 1080,
+			"upscale_config":
+			{
+				"up_scaling_enable": 0,
+				"dst_width": 1920,
+				"dst_height": 1080
+			},
+			"rotation": 0
+		},
+		"channel5_config":
+		{
+			"ch_en": 0,
+			"pri": 5,
+			"src_width": 1920,
+			"src_height": 1080,
+			"format": 8,
+			"xpos": 1920,
+			"ypos": 1080,
+			"alpha_sel": 0,
+			"overmode": 0,
+			"alpha_en": 0,
+			"alpha": 255,
+			"keycolor_low": 0,
+			"keycolor_high": 0,
+			"crop_x": 0,
+			"crop_y": 0,
+			"crop_width": 1920,
+			"crop_height": 1080,
+			"upscale_config":
+			{
+				"up_scaling_enable": 0,
+				"dst_width": 1920,
+				"dst_height": 1080
+			},
+			"rotation": 0
+		},
+		"timing_config":
+		{
+			"hbp": 822,
+			"hfp": 1000,
+			"hs": 5,
+			"vbp": 31,
+			"vfp": 205,
+			"vs": 5,
+			"vfp_cnt": 0,
+			"pixel_rate": 148500
+		},
+		"outputconfig":
+		{
+			"output_mode": 0,
+			"enable": 1,
+			"panel_width": 1920,
+			"panel_height": 1080,
+			"backlight_level": 10,
+			"out_format": 0,
+			"bg_color": 0,
+			"bg_mode": 2,
+			"contrast_en": 0,
+			"contrast_val": 0,
+			"bright_en": 0,
+			"bright_val": 0,
+			"off_contrast": 0,
+			"sat_en": 0,
+			"sat_val": 0,
+			"hue_en": 0,
+			"theta_sign": 0,
+			"theta_abs": 0,
+			"dithering_en": 0,
+			"dithering_flag": 0,
+			"gamma_en": 0,
+			"gamma_val": 0,
+			"one_shot": 0,
+			"csi_tx_channel":
+			{
+				"enable": 1,
+				"lanes": 4,
+				"fps": 30,
+				"datatype": 2,
+				"mipiclk": 4800,
+				"width": 1920,
+				"height": 1080,
+				"linelenth": 4000,
+				"framelenth": 2500,
+				"ipi_lines": 1321,
+				"settle": 0,
+				"vpg": 0,
+				"channel_num": 1,
+				"lpclk_mode": 1,
+				"vpg_mode": 0,
+				"vpg_hsyncpkt_en": 0,
+				"bypass_en": 0,
+				"bypass_sel": 0
+			},
+			"dsi_host_channel":
+			{
+				"enable": 0,
+				"lanes": 4,
+				"mipiclk": 4800,
+				"eotp_rx_en": 0,
+				"eotp_tx_en": 0,
+				"cntmode": 1,
+				"color_coding": 8,
+				"channel": 0,
+				"cmd_channel": 0,
+				"hsync_low": 0,
+				"vsync_low": 0,
+				"dataen_low": 0,
+				"width": 1920,
+				"height": 1080,
+				"hsa": 44,
+				"hbp": 148,
+				"hline": 5500,
+				"vsa": 5,
+				"vbp": 36,
+				"vfp": 4,
+				"video_mode": 2,
+				"vpg": 0
+			},
+			"writeback":
+			{
+				"enable": 0,
+				"src_sel": 0,
+				"format": 8
+			},
+			"board": {
+				"board_type": 0,
+				"config": "NULL"
+			}
+
+		}
+	},
+	"idu1":
+	{
+		"channel0_config":
+		{
+			"ch_en": 1,
+			"pri": 0,
+			"src_width": 1920,
+			"src_height": 1080,
+			"format": 11,
+			"xpos": 0,
+			"ypos": 0,
+			"alpha_sel": 0,
+			"overmode": 0,
+			"alpha_en": 0,
+			"alpha": 255,
+			"keycolor_low": 0,
+			"keycolor_high": 0,
+			"crop_x": 0,
+			"crop_y": 0,
+			"crop_width": 1920,
+			"crop_height": 1080,
+			"upscale_config":
+			{
+				"up_scaling_enable": 0,
+				"dst_width": 1920,
+				"dst_height": 1080
+			},
+			"rotation": 0
+		},
+		"channel1_config":
+		{
+			"ch_en": 1,
+			"pri": 1,
+			"src_width": 1920,
+			"src_height": 1080,
+			"format": 11,
+			"xpos": 0,
+			"ypos": 1080,
+			"alpha_sel": 0,
+			"overmode": 0,
+			"alpha_en": 0,
+			"alpha": 255,
+			"keycolor_low": 0,
+			"keycolor_high": 0,
+			"crop_x": 0,
+			"crop_y": 0,
+			"crop_width": 1920,
+			"crop_height": 1080,
+			"upscale_config":
+			{
+				"up_scaling_enable": 0,
+				"dst_width": 1920,
+				"dst_height": 1080
+			},
+			"rotation": 0
+		},
+		"channel2_config":
+		{
+			"ch_en": 0,
+			"pri": 2,
+			"src_width": 32,
+			"src_height": 32,
+			"format": 3,
+			"xpos": 0,
+			"ypos": 0,
+			"alpha_sel": 0,
+			"overmode": 0,
+			"alpha_en": 0,
+			"alpha": 255,
+			"keycolor_low": 0,
+			"keycolor_high": 0,
+			"crop_x": 0,
+			"crop_y": 0,
+			"crop_width": 32,
+			"crop_height": 32,
+			"rotation": 0,
+			"big_endian": 0,
+			"rgb565_to_rgb888": 0
+		},
+		"channel3_config":
+		{
+			"ch_en": 0,
+			"pri": 3,
+			"src_width": 32,
+			"src_height": 32,
+			"format": 3,
+			"xpos": 0,
+			"ypos": 0,
+			"alpha_sel": 0,
+			"overmode": 0,
+			"alpha_en": 0,
+			"alpha": 255,
+			"keycolor_low": 0,
+			"keycolor_high": 0,
+			"crop_x": 0,
+			"crop_y": 0,
+			"crop_width": 32,
+			"crop_height": 32,
+			"rotation": 0,
+			"big_endian": 0,
+			"rgb565_to_rgb888": 0
+		},
+		"channel4_config":
+		{
+			"ch_en": 0,
+			"pri": 4,
+			"src_width": 1920,
+			"src_height": 1080,
+			"format": 8,
+			"xpos": 0,
+			"ypos": 1080,
+			"alpha_sel": 0,
+			"overmode": 0,
+			"alpha_en": 0,
+			"alpha": 255,
+			"keycolor_low": 0,
+			"keycolor_high": 0,
+			"crop_x": 0,
+			"crop_y": 0,
+			"crop_width": 1920,
+			"crop_height": 1080,
+			"upscale_config":
+			{
+				"up_scaling_enable": 0,
+				"dst_width": 1920,
+				"dst_height": 1080
+			},
+			"rotation": 0
+		},
+		"channel5_config":
+		{
+			"ch_en": 0,
+			"pri": 5,
+			"src_width": 1920,
+			"src_height": 1080,
+			"format": 8,
+			"xpos": 1920,
+			"ypos": 1080,
+			"alpha_sel": 0,
+			"overmode": 0,
+			"alpha_en": 0,
+			"alpha": 255,
+			"keycolor_low": 0,
+			"keycolor_high": 0,
+			"crop_x": 0,
+			"crop_y": 0,
+			"crop_width": 1920,
+			"crop_height": 1080,
+			"upscale_config":
+			{
+				"up_scaling_enable": 0,
+				"dst_width": 1920,
+				"dst_height": 1080
+			},
+			"rotation": 0
+		},
+        	"timing_config":
+		{
+			"hbp":148,
+			"hfp":88,
+			"hs":44,
+			"vbp":48,
+			"vfp":22,
+			"vs":20,
+			"vfp_cnt":0,
+			"pixel_rate":148500
+		},
+		"outputconfig":
+		{
+			"output_mode": 0,
+			"enable": 1,
+			"panel_width": 1920,
+			"panel_height": 2160,
+			"backlight_level": 10,
+			"out_format": 0,
+			"bg_color": 0,
+			"bg_mode": 2,
+			"contrast_en": 0,
+			"contrast_val": 0,
+			"bright_en": 0,
+			"bright_val": 0,
+			"off_contrast": 0,
+			"sat_en": 0,
+			"sat_val": 0,
+			"hue_en": 0,
+			"theta_sign": 0,
+			"theta_abs": 0,
+			"dithering_en": 0,
+			"dithering_flag": 0,
+			"gamma_en": 0,
+			"gamma_val": 0,
+			"one_shot": 0,
+			"csi_tx_channel":
+			{
+				"enable": 1,
+				"lanes": 4,
+				"fps": 30,
+				"datatype": 2,
+				"mipiclk": 4800,
+				"width": 1920,
+				"height": 2160,
+				"linelenth": 4000,
+				"framelenth": 2500,
+				"ipi_lines": 2250,
+				"settle": 0,
+				"vpg": 0,
+				"channel_num": 1,
+				"lpclk_mode": 1,
+				"vpg_mode": 0,
+				"vpg_hsyncpkt_en": 0,
+				"bypass_en": 0,
+				"bypass_sel": 0
+			},
+			"dsi_host_channel":
+			{
+				"enable": 0,
+				"lanes": 4,
+				"mipiclk": 4800,
+				"eotp_rx_en": 0,
+				"eotp_tx_en": 0,
+				"cntmode": 1,
+				"color_coding": 8,
+				"channel": 0,
+				"cmd_channel": 0,
+				"hsync_low": 0,
+				"vsync_low": 0,
+				"dataen_low": 0,
+				"width": 1920,
+				"height": 1080,
+				"hsa": 44,
+				"hbp": 148,
+				"hline": 5500,
+				"vsa": 5,
+				"vbp": 36,
+				"vfp": 4,
+				"video_mode": 2,
+				"vpg": 0
+			},
+			"writeback":
+			{
+				"enable": 0,
+				"src_sel": 0,
+				"format": 8
+			},
+			"board": {
+				"board_type": 0,
+				"config": "NULL"
+			}
+
+		}
+	}
+    }
+
+
+.. _关于timing配置的说明:
+
+关于timing配置的说明
+-----------------------
+
+目前默认IDU时钟是600M，支持小数分频，理论上任意频率都可以通过配置分频系数获得，当需要的帧率已知时，可以根据如下公示计算blanking的大小。
+| fps=pclk\*1000000/((hfp+hbp+width)*\ (height+vfp+vbp))
+| 1080P@30fps的参考timing配置如下
+
+============= ============= ======= ======= ====== ======= ======= ====== ========== ======
+width         height        hfp     hbp     hs     hfp     hbp     hs     pclk(MHz)  fps
+============= ============= ======= ======= ====== ======= ======= ====== ========== ======
+1920          1080          1000    822     5      31      205     5      148.5      30
+============= ============= ======= ======= ====== ======= ======= ====== ========== ======
+
+| 硬件上这6个blanking参数均为12bit，因此最大可配置值均为4095，超过该值会报错。
+
+
+关于通道的配置说明
+----------------------
+
+-  通道优先级("pri"字段)
+
+   强烈推荐按照以上配置文件中的默认值进行配置。不能有两个图层具有相同的优先级（即使在另外一个图层不使能的情况下也会影响当前图层显示，显示硬件IP决定）
+
+-  图层使能和关闭
+
+   运行时关闭不使用的图层("enable"字段配置为0)，以节省系统带宽。只要通道使能，不管是否使用，硬件都会按时通过AXI总线到DDR上取该层数据。
+
+-  upscale的配置
+
+   -  当upscale关闭的情况下，无需进行其他配置
+
+   -  当upscale开启，需要确保放大目标宽高大于等于crop的宽高
+
+关于输出的配置
+-----------------
+
+-  output_mode：0表示默认MIPI CSI输出，1表示MIPI DSI输出
+
+-  out_format：默认配置成0，自动根据MIPI CSI TX的datatype或MIPI DSI的color coding配置不同的输出格式
+
+-  输出配置中包含MIPI CSI TX、MIPI DSI、回写、以及子板的配置，其中子板非必需项。
+
+IDU详细配置说明
+-----------------
+更多详细配置参考： :ref:`显示子系统配置文件说明 <idu_config_description>`
+
+关于绑定场景vpm配置文件说明
+--------------------------------
+
+.. code:: shell
+
+        {
+                "pipeline0": {
+                        "bind": [
+                        {
+                                "source": "pym_node0",
+                                "src_out_channel": 0,
+                                "destination": "idu_node0",
+                                "dst_input_channel": 0
+                        }
+                        ],
+                        "pym_node0": {
+                        "common": {
+                                "hw_id": 0,
+                                "pym_mode": 3,
+                                "output_buf_num": 6,
+                                "layer_num_trans_next": 0
+                        },
+                        "chn": {
+                                "src_in_width": 1920,
+                                "src_in_height": 1080,
+                                "src_in_stride_y": 1920,
+                                "src_in_stride_uv": 1920,
+                                "ds_roi_en": 1,
+                                "ds_roi_uv_bypass": 0,
+                                "ds_roi": [
+                                {
+                                        "ds_roi_layer": 0,
+                                        "ds_roi_sel": 0,
+                                        "ds_roi_start_top": 0,
+                                        "ds_roi_start_left": 0,
+                                        "ds_roi_region_width": 1920,
+                                        "ds_roi_region_height": 1080,
+                                        "ds_roi_wstride_y": 1920,
+                                        "ds_roi_wstride_uv": 1920,
+                                        "ds_roi_out_width": 1920,
+                                        "ds_roi_out_height": 1080
+                                },
+                                {
+                                        "ds_roi_layer": 0,
+                                        "ds_roi_sel": 0,
+                                        "ds_roi_start_top": 20,
+                                        "ds_roi_start_left": 16,
+                                        "ds_roi_region_width": 900,
+                                        "ds_roi_region_height": 600,
+                                        "ds_roi_wstride_y": 700,
+                                        "ds_roi_wstride_uv": 700,
+                                        "ds_roi_out_width": 700,
+                                        "ds_roi_out_height": 500
+                                },
+                                {
+                                        "ds_roi_layer": 0,
+                                        "ds_roi_sel": 0,
+                                        "ds_roi_start_top": 8,
+                                        "ds_roi_start_left": 48,
+                                        "ds_roi_region_width": 720,
+                                        "ds_roi_region_height": 480,
+                                        "ds_roi_wstride_y": 640,
+                                        "ds_roi_wstride_uv": 640,
+                                        "ds_roi_out_width": 640,
+                                        "ds_roi_out_height": 320
+                                },
+                                {
+                                        "ds_roi_layer": 0,
+                                        "ds_roi_sel": 0,
+                                        "ds_roi_start_top": 18,
+                                        "ds_roi_start_left": 24,
+                                        "ds_roi_region_width": 520,
+                                        "ds_roi_region_height": 450,
+                                        "ds_roi_wstride_y": 320,
+                                        "ds_roi_wstride_uv": 320,
+                                        "ds_roi_out_width": 320,
+                                        "ds_roi_out_height": 160
+                                },
+                                {
+                                        "ds_roi_layer": 0,
+                                        "ds_roi_sel": 0,
+                                        "ds_roi_start_top": 0,
+                                        "ds_roi_start_left": 0,
+                                        "ds_roi_region_width": 520,
+                                        "ds_roi_region_height": 450,
+                                        "ds_roi_wstride_y": 512,
+                                        "ds_roi_wstride_uv": 512,
+                                        "ds_roi_out_width": 512,
+                                        "ds_roi_out_height": 240
+                                },
+                                {
+                                        "ds_roi_layer": 0,
+                                        "ds_roi_sel": 0,
+                                        "ds_roi_start_top": 0,
+                                        "ds_roi_start_left": 10,
+                                        "ds_roi_region_width": 520,
+                                        "ds_roi_region_height": 450,
+                                        "ds_roi_wstride_y": 122,
+                                        "ds_roi_wstride_uv": 122,
+                                        "ds_roi_out_width": 122,
+                                        "ds_roi_out_height": 32
+                                }
+                                ]
+                        }
+                        },
+                        "idu_node0": {
+                                "idu_node_id": 0,
+                                "hw_id": 0,
+                                "cfg_file": "/path/to/idu_config.json"
+                        }
+                }
+        }
+
+
+-  bind配置"dst_input_channel"字段：IDU输入图层，可配置0-5，其中2、3两个图层为RGB图层，其余为YUV图层，需要根据前级模块输出格式，选择对应的图层进行绑定。例如上述配置文件中，只能选择0、1、4、5四个图层绑定PYM模块输出
+-  idu_node0配置"hw_id"字段：IDU硬件编号，可配置0-1

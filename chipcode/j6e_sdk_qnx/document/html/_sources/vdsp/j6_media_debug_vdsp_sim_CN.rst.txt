@@ -1,0 +1,40 @@
+.. _header_vdsp_sim:
+
+仿真环境和硬件性能
+=====================
+
+.. _header_vdsp_sim_analysis:
+
+仿真分析
+-----------
+
+用户可直接在Xplorer中进行与硬件无关的软件仿真，与硬件运行的区别主要是需要选择不同LSP，具体可参考文档Xtensa®
+Instruction Set Simulator (ISS) User's Guide。
+
+.. _header_vdsp_lsp_select:
+
+LSP的选择
+------------
+
+软件仿真环境下LSP需要选择下图所示的文件。
+
+.. image:: ./media/image_1.png
+   :align: center 
+   :alt: 
+
+.. _header_vdsp_software_sim:
+
+软件仿真下的性能分析
+-----------------------
+
+软件仿真环境下的性能分析请参考GNU Profiler User's Guide。
+
+.. _header_vdsp_hardware_sim:
+
+VDSP硬件性能分析
+-------------------
+
+VDSP硬件性能分析请参考Xtensa® Software Development Toolkit User's
+Guide。
+
+.. _header_vdsp_sim_bottom:

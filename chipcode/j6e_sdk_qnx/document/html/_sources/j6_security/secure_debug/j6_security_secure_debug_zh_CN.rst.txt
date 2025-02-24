@@ -1,0 +1,549 @@
+**J6X Secure Debug使用手册**
+
+引言
+================
+
+简言
+--------------
+
+本文主要是介绍J6X Secure Debug的使用方法。主要是介绍Host Secure
+Debug鉴权，Boot Debug的使用方法和Debug相关的efuse
+bit。着重介绍用户如何使用Secure
+Debug功能打开相应的调试功能，进行调试工作。
+
+术语约束
+-----------------
+
+================ ==================================
+术语/缩写            定义 & 缩写术语
+  Term/Acronym     Definition & Abbreviated Terms
+================ ==================================
+JTAG             Joint Test Action Group
+DAP              Debug Adapter Protocol
+LC                  LifeCycle
+================ ==================================
+
+Host Secure Debug鉴权
+=============================
+
+总体方案
+---------------
+
+.. image:: media/image1.jpg
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+JTAG可以连接到HSM DAP与HOST DAP两个DAP，通过HSM
+DAP可以访问auth_reg寄存器组与auth_ram
+sram，用于进行鉴权。通过Host侧鉴权之后，JTAG可以访问Host
+DAP，进而访问各个核心以及IP，对各个核心以及IP进行调试。
+
+LifeCycle与Efuse对于Host Secure Debug的控制
+---------------------------------------------------
+
++------+------------------------------------+----------------------------+----------+---------+--------------------------+----------+
+|  LC  |  Password(Hardware Implementation)                                         |  Software Authentication                      |
++      +------------------------------------+----------------------------+----------+---------+--------------------------+----------+
+|      |  Debug_Disable                                                             |  Debug_Disable                                |
++      +------------------------------------+----------------------------+----------+---------+--------------------------+----------+
+|      | 2'b00                              | 2'b01                      | 2'b1x    | 2'b00   | 2'b01                    | 2'b1x    |
++======+====================================+============================+==========+=========+==========================+==========+
+| ATE  | Enable                             | Enable                     | Disable  | Enable  | Enable                   | Disable  |
++------+------------------------------------+----------------------------+----------+---------+--------------------------+----------+
+| HKP  | Enable                             | Enable                     | Disable  | Enable  | Enable                   | Disable  |
++------+------------------------------------+----------------------------+----------+---------+--------------------------+----------+
+| RKG  | Enable                             | Enable                     | Disable  | Enable  | Enable                   | Disable  |
++------+------------------------------------+----------------------------+----------+---------+--------------------------+----------+
+| HIP  | Enable                             | Enable                     | Disable  | Enable  | Enable                   | Disable  |
++------+------------------------------------+----------------------------+----------+---------+--------------------------+----------+
+| OHP  | Enable                             | Enable                     | Disable  | Enable  | Enable                   | Disable  |
++------+------------------------------------+----------------------------+----------+---------+--------------------------+----------+
+|  IFD |  Enable                            |  Debug Authentication Key  |  Disable |  Enable |  Software Authentication |  Disable |
++------+------------------------------------+----------------------------+----------+---------+--------------------------+----------+
+|  RMA |  Enable                            |  Debug Authentication Key  |  Disable |  Enable |  Software Authentication |  Disable |
++------+------------------------------------+----------------------------+----------+---------+--------------------------+----------+
+| RIP  | Disable                            | Disable                    | Disable  | Disable | Disable                  | Disable  |
++------+------------------------------------+----------------------------+----------+---------+--------------------------+----------+
+
+当Debug_Disable为2'b1x时，Debug通路无法打开。当LC到达RIP时，Debug通路也无法打开。当Debug_Disable为2'b00时，在LC到达RIP之前可以直接打开Debug通路，无需鉴权。当Debug_Disable为2'b01时，LC在达到OHP及之前，可以直接打开Debug通路，无需鉴权。当Debug_Disable为2'b01时，LC在IFD或RMA时，可以通过相应的鉴权手段，打开相应的Debug通路。
+
+综上所述，如果要求通过鉴权之后才能够进行Debug，需要将LifeCycle升级到IFD之后并且将Debug_Disable烧写成2'b01。如果不进行LifeCycle升级与Debug_Disable烧写，那么就可以在不通过鉴权的情况下进行Debug，可能产生信息安全问题。
+
+LifeCycle升级到IFD的方式，参考 :ref:`Lifecycle使用方法 <Lifecycleusage>`。
+
+dap_dbgen_disable, dap_niden_disable, dap_spiden_disable, dap_spniden_disable四个efuse bit全部置1可以完全关闭Host Debug。
+
+auth_reg与auth_ram介绍
+-----------------------------------
+
+auth_reg
+++++++++++++++
+
+auth_reg是一组用于Secure
+Debug的寄存器，既可以用于硬件鉴权，又可以用于软件鉴权。具体的使用过程已经被封装在了Secure
+Debug脚本当中，以下内容作为介绍。
+
+偏移：
+
+040h-04Fh：用于调试器写入password（进行硬件鉴权），密文文本（进行对称挑战应答）的位置，供鉴权模块验证身份。
+
+050h-05Fh：用于放置软件鉴权过程中生成的随机数，供调试器读出后进行加密（进行对称挑战应答）或签名（进行非对称挑战应答）。也用于放置软件获取的UID。
+
+060h：用于放置调试器需要发出的鉴权指令。
+
+bit9：获取UID的命令。
+
+bit8：对称鉴权时使用的密钥类型，1为AES密钥，0为SM4密钥。
+
+bit[7:5]：需要打开的Debug区域。2'b01为Host Debug。
+
+bit[4:3]：鉴权的方式。2'b00为password鉴权，2'b01为对称挑战应答鉴权，2'b10为非对称挑战应答鉴权。
+
+bit[2:1]：正在进行的指令。2'b00为获取随机数，2'b01为打开Debug通路，2'b10为关闭Debug通路，2'b11为证书认证（仅在非对称挑战应答中有效）。
+
+064h：用于记录当前的鉴权状态。
+
+bit[22]：配置错误。上一条发出的指令不合法。
+
+bit[21]：获取随机数结果。数值为1时，获取随机数失败。
+
+bit[20]：证书校验结果。数值为1时，证书校验通过。
+
+bit[18]：host debug结果。数值为1时，host debug通过。
+
+068h：Debug指令处理状态标志。数值为1时，正在处理上一条指令。
+
+06Ch：硬件鉴权开启标志位。写入1时，触发硬件鉴权。
+
+350h：软件鉴权开启标志位。写入1时，触发软件鉴权。
+
+auth_ram
+++++++++++++++++++
+
+auth_ram是一个主要用于放置鉴权过程中产生的长数据的SRAM。用于非对称鉴权，可以用于放置非对称鉴权中用到的证书，随机数以及签名。
+
+鉴权流程
+------------------
+
+使用Password进行鉴权
+++++++++++++++++++++++++++++
+
+操作方法
+
+以劳德巴赫调试器为例。
+
+.. image:: media/image2.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+.. image:: media/image3.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+需要使用的工具如上图所示。
+
+首先执行j6e_hsm_auth.cmm打开对于Host的Debug权限控制。
+
+然后对于MCU Domain调试执行j6e_attatch_mcu.cmm，连接上Host MCU核心。对于Main Domain调试执行j6e_a78_6core.cmm，连接上Host Main核心。
+
+注意：调试Main Domain需要暂停CPU时，需要先执行以下命令关闭watchdog，避免触发重启。
+
+.. code:: bash
+
+   stl_config_l2fchm_fault 21 165 0 0
+   stl_config_l2fchm_fault 21 166 0 0
+
+
+对于Debug内容的变更
+
+在LC进入IFD与RMA时，需要通过密钥鉴权才能打开Debug通路。需要更新j6e_hsm_auth.cmm内容，在触发硬件鉴权之前，向Password寄存器中写入写在Efuse当中的Debug Authentication Key。
+
+内容简介
+
+j6e_hsm_auth.cmm当中的内容是通过访问auth_reg，进行鉴权操作。在LC处于OHP以及之前，其操作为向寄存器中写入相应的鉴权指令，配置指令为Host passwd鉴权，之后触发硬件鉴权。
+
+j6e_attatch_mcu.cmm当中的内容为连接MCU，并且打开各种的调试开关，配置环境，下载MCU镜像。
+
+j6e_a78_6core.cmm当中的内容为连接Main Domain。
+
+对称鉴权
++++++++++++++++
+
+操作方法
+
+以windows的TRACE32调试器为例。
+
+.. image:: media/image3.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+需要的脚本如上图所示。
+
+将sysdebug.py当中的ctypes.cdll.LoadLibrary('xxx/t32api64.dll')当中的dll路径更换为自己的路径，通常在trace32的路径下。
+
+首先执行sysdebug.py打开对于Host的Debug权限控制。
+
+然后对于MCU Domain调试执行j6e_attatch_mcu.cmm，连接上Host MCU核心。对于Main Domain调试执行j6e_a78_6core.cmm，连接上Host Main核心。
+
+注意：调试Main Domain需要暂停CPU时，需要先执行以下命令关闭watchdog，避免触发重启。
+
+.. code:: bash
+
+   stl_config_l2fchm_fault 21 165 0 0
+   stl_config_l2fchm_fault 21 166 0 0
+
+
+对于Debug内容的变更
+
+要使得加密结果的正确，要使得sysdebug.py中的变量key与储存在板端的Debug Authentication Key保持一致。
+
+为了保障Debug Authentication Key的安全性，sysdebug.py当中的函数encrypt应该替换为与操作者隔离的服务器中执行的程序，只交换随机数信息以及密文信息。以上操作方法仅作为示例。
+
+内容简介
+
+对称鉴权挑战应答的流程如下图所示。
+
+.. image:: media/image4.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+非对称鉴权
+++++++++++++++++
+
+操作方法
+
+以windows的TRACE32调试器为例。
+
+.. image:: media/image3.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+需要的脚本如上图所示。
+
+将asydebug.py当中的ctypes.cdll.LoadLibrary('xxx/t32api64.dll')当中的dll路径更换为自己的路径，通常在trace32的路径下。
+
+首先执行asydebug.py打开对于Host的Debug权限控制。
+
+然后对于MCU Domain调试执行j6e_attatch_mcu.cmm，连接上Host MCU核心。对于Main Domain调试执行j6e_a78_6core.cmm，连接上Host Main核心。
+
+注意：调试Main Domain需要暂停CPU时，需要先执行以下命令关闭watchdog，避免触发重启。
+
+.. code:: bash
+
+   stl_config_l2fchm_fault 21 165 0 0
+   stl_config_l2fchm_fault 21 166 0 0
+
+
+对于Debug内容的变更
+
+在asydebug_part1.cmm的asydebug/ec_usercertificate.der处需要使用der格式的由keyimage当中的ecdsa-p256证书签出的证书。asydebug.py脚本当中使用的私钥为该证书对应的私钥。
+
+为了保证私钥的安全性，asydebug.py当中的secure_debug_sign函数应该由与操作者隔离的服务器中执行的程序替换，只交换随机数信息以及签名信息。以上操作方法仅作为示例。
+
+内容简介
+
+非对称鉴权挑战应答的流程如下图所示。
+
+.. image:: media/image5.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+Boot Debug
+===================
+
+总体方案
+--------------------
+
+J6提供了一种对于分区进行校验的配置调试开关的机制。J6在启动过程中会读取HB_APDP分区的信息，使用keyimage当中的ecdsa-p256证书，以及Unique id进行校验。校验通过，会将HB_APDP分区当中的调试开关信息读出，供后面各个程序检查是否需要进入debug模式。
+
+HB_APDP的生成
+--------------------
+
+.. image:: media/image6.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+uidlist.txt当中记录着所有该次生成HB_APDP分区镜像能够支持的UID。perm当中记录着权限信息。执行make_hb_apdp.sh脚本即可生成相应的HB_APDP分区镜像。另外，需要keyimage当中的ecdsa-p256证书对应的私钥进行签名，用以进行镜像校验。
+
+其中的perm为一个32bit的二进制文件。里面每个bit代表着一个可以配置的功能的权限。具体支持的权限参考 :ref:`已经支持的权限控制 <support_apdp_perm>`。
+
+其中的uidlist.txt为包含着需要支持的UID的列表，每个UID长度16字节。可以从/sys/class/boardinfo/soc_uid中获取，并按如下命令转换为打包脚本所需的信息。
+
+.. code:: bash
+
+  cat /sys/class/boardinfo/soc_uid
+  //获取uid xxxxxxx
+  echo xxxxxxx >> uidlist.txt
+
+.. _support_apdp_perm:
+
+已经支持的权限控制
+-------------------------
+
+目前软件没有检查的HB_APDP的权限信息。
+
+Debug使用的Efuse bit
+==================================
+
++---------------+------------------------------------------------------+--------------------------+
+| Bank number   | Description                                          | Region name              |
++===============+======================================================+==========================+
+| Bank65-Bank68 | Debug Authentication Key                             | Debug Authentication Key |
++---------------+------------------------------------------------------+--------------------------+
+|  Bank105      |  [19:18]:Debug_Disable                               |  CustomerConfBank105     |
+|               |                                                      |                          |
+|               |  2'b00:enable debug without authentication           |                          |
+|               |                                                      |                          |
+|               |  2'b01:enable debug when authentication passed       |                          |
+|               |                                                      |                          |
+|               |  2'b1x:disable debug                                 |                          |
+|               |                                                      |                          |
+|               |  [21:20]:Debug_Method_Select                         |                          |
+|               |                                                      |                          |
+|               |  2'b00:magic number password authentication          |                          |
+|               |                                                      |                          |
+|               |  Others:symmetric challenge-response authentication  |                          |
+|               |                                                      |                          |
+|               |  [27:26]:hsm_debug_disable                           |                          |
+|               |                                                      |                          |
+|               |  2'b00:enable HSM debug                              |                          |
+|               |                                                      |                          |
+|               |  Others:disable HSM debug                            |                          |
+|               |                                                      |                          |
+|               |  [28]:gpu_dbgen_disable                              |                          |
+|               |                                                      |                          |
+|               |  1'b0:gpu dbgen enable                               |                          |
+|               |                                                      |                          |
+|               |  1'b1:gpu dbgen disable                              |                          |
+|               |                                                      |                          |
+|               |  [29]:gpu_niden_disable                              |                          |
+|               |                                                      |                          |
+|               |  1'b0:gpu niden enable                               |                          |
+|               |                                                      |                          |
+|               |  1'b1:gpu niden disable                              |                          |
++---------------+------------------------------------------------------+--------------------------+
+|  Bank106      |  [0]:cpu_mp4_dbgen_disable                           |  CustomerConfBank106     |
+|               |                                                      |                          |
+|               |  1'b0:MP4 A78 dbgen enable                           |                          |
+|               |                                                      |                          |
+|               |  1'b1:MP4 A78 dbgen disable                          |                          |
+|               |                                                      |                          |
+|               |  [1]:cpu_mp4_niden_disable                           |                          |
+|               |                                                      |                          |
+|               |  1'b0:MP4 A78 niden enable                           |                          |
+|               |                                                      |                          |
+|               |  1'b1:MP4 A78 niden disable                          |                          |
+|               |                                                      |                          |
+|               |  [2]:cpu_mp4_spiden_disable                          |                          |
+|               |                                                      |                          |
+|               |  1'b0:MP4 A78 spiden enable                          |                          |
+|               |                                                      |                          |
+|               |  1'b1:MP4 A78 spiden disable                         |                          |
+|               |                                                      |                          |
+|               |  [3]:cpu_mp4_spniden_disable                         |                          |
+|               |                                                      |                          |
+|               |  1'b0:MP4 A78 spniden enable                         |                          |
+|               |                                                      |                          |
+|               |  1'b1:MP4 A78 spniden disable                        |                          |
+|               |                                                      |                          |
+|               |  [15]:cpu_mp2_dbgen_disable                          |                          |
+|               |                                                      |                          |
+|               |  1'b0:MP2 A78 dbgen enable                           |                          |
+|               |                                                      |                          |
+|               |  1'b1:MP2 A78 dbgen disable                          |                          |
+|               |                                                      |                          |
+|               |  [16]:cpu_mp2_niden_disable                          |                          |
+|               |                                                      |                          |
+|               |  1'b0:MP2 A78 niden enable                           |                          |
+|               |                                                      |                          |
+|               |  1'b1:MP2 A78 niden disable                          |                          |
+|               |                                                      |                          |
+|               |  [17]:cpu_mp2_spiden_disable                         |                          |
+|               |                                                      |                          |
+|               |  1'b0:MP2 A78 spiden enable                          |                          |
+|               |                                                      |                          |
+|               |  1'b1:MP2 A78 spiden disable                         |                          |
+|               |                                                      |                          |
+|               |  [18]:cpu_mp2_spniden_disable                        |                          |
+|               |                                                      |                          |
+|               |  1'b0:MP2 A78 spniden enable                         |                          |
+|               |                                                      |                          |
+|               |  1'b1:MP2 A78 spniden disable                        |                          |
+|               |                                                      |                          |
+|               |  [20]:cpu_csight_dbgen_disable                       |                          |
+|               |                                                      |                          |
+|               |  1'b0:cpu csight dbgen enable                        |                          |
+|               |                                                      |                          |
+|               |  1'b1:cpu csight dbgen disable                       |                          |
+|               |                                                      |                          |
+|               |  [21]:cpu_csight_niden_disable                       |                          |
+|               |                                                      |                          |
+|               |  1'b0:cpu csight niden enable                        |                          |
+|               |                                                      |                          |
+|               |  1'b1:cpu csight niden disable                       |                          |
+|               |                                                      |                          |
+|               |  [22]:cpu_csight_spiden_disable                      |                          |
+|               |                                                      |                          |
+|               |  1'b0:cpu csight spiden enable                       |                          |
+|               |                                                      |                          |
+|               |  1'b1:cpu csight spiden disable                      |                          |
+|               |                                                      |                          |
+|               |  [23]:cpu_csight_spniden_disable                     |                          |
+|               |                                                      |                          |
+|               |  1'b0:cpu csight spniden enable                      |                          |
+|               |                                                      |                          |
+|               |  1'b1:cpu csight spniden disable                     |                          |
+|               |                                                      |                          |
+|               |  [24]:vdsp_dbgen_disable                             |                          |
+|               |                                                      |                          |
+|               |  1'b0:vdsp Q8 dbgen enable                           |                          |
+|               |                                                      |                          |
+|               |  1'b1:vdsp Q8 dbgen disable                          |                          |
+|               |                                                      |                          |
+|               |  [25]:vdsp_niden_disable                             |                          |
+|               |                                                      |                          |
+|               |  1'b0:vdsp Q8 niden enable                           |                          |
+|               |                                                      |                          |
+|               |  1'b1:vdsp Q8 niden disable                          |                          |
+|               |                                                      |                          |
+|               |  [26]:vdsp_spiden_disable                            |                          |
+|               |                                                      |                          |
+|               |  1'b0:vdsp Q8 spiden enable                          |                          |
+|               |                                                      |                          |
+|               |  1'b1:vdsp Q8 spiden disable                         |                          |
+|               |                                                      |                          |
+|               |  [27]:vdsp_spniden_disable                           |                          |
+|               |                                                      |                          |
+|               |  1'b0:vdsp Q8 spniden enable                         |                          |
+|               |                                                      |                          |
+|               |  1'b1:vdsp Q8 spniden disable                        |                          |
+|               |                                                      |                          |
+|               |  [28]:vdsp_csight_dbgen_disable                      |                          |
+|               |                                                      |                          |
+|               |  1'b0:vdsp csight dbgen enable                       |                          |
+|               |                                                      |                          |
+|               |  1'b1:vdsp csight dbgen disable                      |                          |
+|               |                                                      |                          |
+|               |  [29]:vdsp_csight_niden_disable                      |                          |
+|               |                                                      |                          |
+|               |  1'b0:vdsp csight niden enable                       |                          |
+|               |                                                      |                          |
+|               |  1'b1:vdsp csight niden disable                      |                          |
+|               |                                                      |                          |
+|               |  [30]:vdsp_csight_spiden_disable                     |                          |
+|               |                                                      |                          |
+|               |  1'b0:vdsp csight spiden enable                      |                          |
+|               |                                                      |                          |
+|               |  1'b1:vdsp csight spiden disable                     |                          |
+|               |                                                      |                          |
+|               |  [31]:dap_dbgen_disable                              |                          |
+|               |                                                      |                          |
+|               |  1'b0:dap dbgen enable                               |                          |
+|               |                                                      |                          |
+|               |  1'b1:dap dbgen disable                              |                          |
++---------------+------------------------------------------------------+--------------------------+
+|  Bank107      |  [0]:dap_niden_disable                               |  CustomerConfBank107     |
+|               |                                                      |                          |
+|               |  1'b0:dap niden enable                               |                          |
+|               |                                                      |                          |
+|               |  1'b1:dap niden disable                              |                          |
+|               |                                                      |                          |
+|               |  [1]:dap_spiden_disable                              |                          |
+|               |                                                      |                          |
+|               |  1'b0:dap spiden enable                              |                          |
+|               |                                                      |                          |
+|               |  1'b1:dap spiden disable                             |                          |
+|               |                                                      |                          |
+|               |  [2]:dap_spniden_disable                             |                          |
+|               |                                                      |                          |
+|               |  1'b0:dap spniden enable                             |                          |
+|               |                                                      |                          |
+|               |  1'b1:dap spniden disable                            |                          |
+|               |                                                      |                          |
+|               |  [3]:mcu_clu0_dbgen_disable                          |                          |
+|               |                                                      |                          |
+|               |  1'b0:mcu clu0 dbgen enable                          |                          |
+|               |                                                      |                          |
+|               |  1'b1:mcu clu0 dbgen disable                         |                          |
+|               |                                                      |                          |
+|               |  [4]:mcu_clu0_niden_disable                          |                          |
+|               |                                                      |                          |
+|               |  1'b0:mcu clu0 niden enable                          |                          |
+|               |                                                      |                          |
+|               |  1'b1:mcu clu0 niden disable                         |                          |
+|               |                                                      |                          |
+|               |  [5]:mcu_clu0_hiden_disable                          |                          |
+|               |                                                      |                          |
+|               |  1'b0:mcu clu0 hiden enable                          |                          |
+|               |                                                      |                          |
+|               |  1'b1:mcu clu0 hiden disable                         |                          |
+|               |                                                      |                          |
+|               |  [6]:mcu_clu0_hniden_disable                         |                          |
+|               |                                                      |                          |
+|               |  1'b0:mcu clu0 hniden enable                         |                          |
+|               |                                                      |                          |
+|               |  1'b1:mcu clu0 hniden disable                        |                          |
+|               |                                                      |                          |
+|               |  [7]:mcu_clu1_dbgen_disable                          |                          |
+|               |                                                      |                          |
+|               |  1'b0:mcu clu1 dbgen enable                          |                          |
+|               |                                                      |                          |
+|               |  1'b1:mcu clu1 dbgen disable                         |                          |
+|               |                                                      |                          |
+|               |  [8]:mcu_clu1_niden_disable                          |                          |
+|               |                                                      |                          |
+|               |  1'b0:mcu clu1 niden enable                          |                          |
+|               |                                                      |                          |
+|               |  1'b1:mcu clu1 niden disable                         |                          |
+|               |                                                      |                          |
+|               |  [9]:mcu_clu1_hiden_disable                          |                          |
+|               |                                                      |                          |
+|               |  1'b0:mcu clu1 hiden enable                          |                          |
+|               |                                                      |                          |
+|               |  1'b1:mcu clu1 hiden disable                         |                          |
+|               |                                                      |                          |
+|               |  [10]:mcu_clu1_hniden_disable                        |                          |
+|               |                                                      |                          |
+|               |  1'b0:mcu clu1 hniden enable                         |                          |
+|               |                                                      |                          |
+|               |  1'b1:mcu clu1 hniden disable                        |                          |
+|               |                                                      |                          |
+|               |  [15]:boundaryscan_disable                           |                          |
+|               |                                                      |                          |
+|               |  1'b0:boundary scan enable                           |                          |
+|               |                                                      |                          |
+|               |  1'b1:boundary scan disable                          |                          |
+|               |                                                      |                          |
+|               |  [16]:cmn_niden_disable                              |                          |
+|               |                                                      |                          |
+|               |  1'b0:cmn niden enable                               |                          |
+|               |                                                      |                          |
+|               |  1'b1:cm niden disable                               |                          |
+|               |                                                      |                          |
+|               |  [17]:cmn_spniden_disable                            |                          |
+|               |                                                      |                          |
+|               |  1'b0:cmn spniden enable                             |                          |
+|               |                                                      |                          |
+|               |  1'b1:cm spniden disable                             |                          |
+|               |                                                      |                          |
+|               |  [18]:cmn_dbgen_disable                              |                          |
+|               |                                                      |                          |
+|               |  1'b0:cmn dbgen enable                               |                          |
+|               |                                                      |                          |
+|               |  1'b1:cmn dbgen disable                              |                          |
+|               |                                                      |                          |
+|               |  [19]:cmn_spiden_disable                             |                          |
+|               |                                                      |                          |
+|               |  1'b0:cmn spiden enable                              |                          |
+|               |                                                      |                          |
+|               |  1'b1:cm spiden disable                              |                          |
++---------------+------------------------------------------------------+--------------------------+
+

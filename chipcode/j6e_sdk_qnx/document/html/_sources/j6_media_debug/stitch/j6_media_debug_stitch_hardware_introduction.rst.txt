@@ -1,0 +1,24 @@
+硬件IP 介绍
+===============
+
+简介
+-----------
+stitch是一个可配置的图像拼接计算单元，可以完成多幅图像之间的融合拼接，主要应用于自动泊车场景下的360度环视图像拼接。stitch基于ROI进行计算，每个ROI可以完成两幅源图像的alpha-beta blending融合, 并将其写入目标图像指定的ROI中，这种融合拼接方式可以使得拼接过渡更加自然，同时stitch还支持Y、U、V各通道的增益调节，可以实现源图像间的亮度、色度均衡，进一步提升拼接效果。此外stitch支持用户输入自定义像素级alpha-beta权重值，基此可实现多种融合效果，如背景虚化、图像水印等。
+
+
+硬件工作模式
+---------------
+- Online blnding: 无需输入LUT表，硬件自动进行融合拼接，要求ROI w=h；该模式下硬件依据配置参数中的过渡带宽度、方向等，自动计算出每个像素点的alpha、beta权重值。
+- Alpha blending: 需要输入alpha LUT表，硬件读取DDR中的alpha权重值进行加权融合; 其中alpha LUT表中存储着该ROI中每个像素点的alpha权重值。对于每个像素点硬件会分别读取y、uv、alpha的值进行加权融合。
+- Alpha-beta blending: 需要输入alpha、beta LUT表，硬件读取DDR中的alpha、beta权重值进行加权融合。
+- Src copy: 不需要输入LUT表，硬件直接拷贝src0。
+- Src alpha copy: 需要alpha LUT表，硬件读取DDR中的alpha权重值并进行融合src0。
+
+其中，LUT表指的是融合拼接权重参数buf
+
+硬件拼接示意图
+-----------------
+
+.. image:: media/2-2.png
+
+通过使用图片上的两个源ROI进行不同blend mode的拼接，最终输出对应的ROI结果

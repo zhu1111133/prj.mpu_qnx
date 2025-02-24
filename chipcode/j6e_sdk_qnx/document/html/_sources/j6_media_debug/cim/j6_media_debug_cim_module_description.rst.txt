@@ -1,0 +1,7 @@
+CIM模块概述
+===========
+CIM（Camera Interface Manager）是一种专门用来接收MIPI-RX IPI图像数据的硬件。\
+CIM负责同时接入多路图像数据，并改变MIPI IPI接口的时序以匹配后级硬件或DDR的输入时序要求，将图像通过硬件直连或DDR形式提供给ISP和PYM。
+
+.. image:: media/CIM_image1.png
+

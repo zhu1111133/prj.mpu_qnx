@@ -1,0 +1,77 @@
+引言
+================
+
+简言
+--------------
+
+QNX支持使用Security Policies进行MAC控制。本文将介绍Security Policies配置方法，值得注意的是本文提供的是基础配置示例，用户需要根据自身需求灵活配置。
+
+术语约束
+-----------------
+
+================ ==================================
+术语/缩写            定义 & 缩写术语
+  Term/Acronym     Definition & Abbreviated Terms
+================ ==================================
+MAC               Mandatory Access Control
+================ ==================================
+
+J6X Security Policies 开关
+=============================
+
+开启Security Policies
+-----------------------
+
+1.打开Security Policies服务
+
+Security Policies需要使用的软件有secpol、secpolgenerate、secpollaunch、secpolmonitor、secpolpush以及相应的动态库。这些软件已经完成了集成。
+
+.. image:: media/image1.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+在J6X源码的hardware/minsys-qnx/images/hobot_j6e.build当中的启动逻辑中去除secpolpush的注释，即可开启Security Policies。
+
+.. image:: media/image2.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+2.重新编译J6X完整镜像
+
+参考 :doc:`Build环境建立 <../../j6_sysdev/build/j6_sysdev_build>` 重新编译J6X完整镜像。
+
+3.烧写J6X完整镜像至开发板
+
+参考 :doc:`镜像烧写工具使用 <../../j6_dvb_user/j6_dvb_user_image_burning>` 将以上编译好的J6X完整镜像，烧写至开发板中。
+
+关闭Security Policies
+-----------------------
+
+默认情况下，Security Policies就是处于关闭状态。
+
+开启Security Policies后，只能重新使用未开启Security Policies的镜像升级后，才能够关闭Security Policies。
+
+默认Security Policies策略
+=============================
+
+在hbre/hbutils/security_policies目录下，提供了一个基本的不限制权限的Security Policies策略。在系统编译时，该策略会被编译，保存到/proc/boot/secpol.bin下，作为默认策略进行工作。
+
+策略的加载过程如下：
+
+1.J6X源码编译阶段，编译policy.txt，将生成secpol.bin文件。
+
+2.J6X rootfs制作阶段，会将secpol.bin文件放到/proc/boot/secpol.bin路径下。
+
+3.开机加载过程，secpolpush执行时，会将默认的策略进行加载。
+
+Security Policies模式
+=============================
+
+Security Policies除了权限控制外，还提供了一些调试的功能。可以使用secpolgenerate开启。
+
+执行secpolgenerate后，会在/dev/secpolgenerate/errors下打印当前策略下从现在起执行过程中出现的权限错误，并且会阻止错误执行。
+
+执行secpolgenerate -u -t 30后，会在/dev/secpolgenerate/policy下打印当前策略下从现在起执行过程中另外使用的权限，并且不会影响程序执行。
+
