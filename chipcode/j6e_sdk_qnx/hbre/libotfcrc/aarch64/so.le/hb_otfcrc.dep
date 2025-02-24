@@ -1,0 +1,6 @@
+hb_otfcrc.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libotfcrc/src/hb_otfcrc.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libotfcrc/../../external/optee_client/public/tee_client_api.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libotfcrc/src/hb_otfcrc_pta.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libotfcrc/include/hb_otfcrc.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libotfcrc/src/logging.h

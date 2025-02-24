@@ -1,0 +1,10 @@
+matrix_protocol.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/virt_can/src/basic_comp/protocol_impl/matrix_protocol.cpp \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/virt_can/src/basic_comp/protocol_impl/matrix_protocol.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/virt_can/src/basic_comp/protocol.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/virt_can/src/type_def.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/virt_can/include/canhal/msg_type.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/virt_can/include/canhal/can_hal_type_def.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/virt_can/src/utils/log_utils.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/virt_can/src/utils/time_utils.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/virt_can/src/utils/time_utils.h

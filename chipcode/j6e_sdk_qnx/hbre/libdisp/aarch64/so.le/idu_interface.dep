@@ -1,0 +1,27 @@
+idu_interface.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/src/idu_interface.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/../libhbmem/inc/hb_mem_mgr.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/../camsys/libvpf/include/hbn_error.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/../camsys/libvpf/include/hbn_vpf_data_info.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/../camsys/include/hb_gdc_data_info.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/../camsys/include/hb_gdc_cfg.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/../camsys/libvpf/include/hbn_vpf_interface.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/../camsys/libvpf/include/hbn_error.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/../camsys/libvpf/src/vpf/idu/hbn_idu_vnode.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/../camsys/libvpf/src/vpf/vpf_inter_interface.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/../camsys/libvpf/src/vpf/vpf_inter_data_info.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/../camsys/libvpf/include/hbn_vpf_data_info.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/../camsys/libvpf/src/vpf/interface/chip_module_interface.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/../camsys/libvpf/src/vpf/vpf_inter_data_info.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/../camsys/libvpf/src/vpf/idu/hbn_idu_cfg_api.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/../camsys/libvpf/include/hbn_idu_cfg.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/../../install/usr/include/cJSON.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/inc/log_utils.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/../../external/liblog/include/logging.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/../../external/liblog/include/log.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/../../external/liblog/include/uio.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/../../external/liblog/include/logd.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/../../external/liblog/include/android/log.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/../../external/liblog/include/./ratelimit.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/inc/idu_interface.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libdisp/inc/hb_disp_interface.h

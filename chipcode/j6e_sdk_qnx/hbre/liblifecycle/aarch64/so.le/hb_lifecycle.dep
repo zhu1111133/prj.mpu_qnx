@@ -1,0 +1,6 @@
+hb_lifecycle.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/liblifecycle/src/hb_lifecycle.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/liblifecycle/../../external/optee_client/public/tee_client_api.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/liblifecycle/src/hb_lifecycle_pta.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/liblifecycle/include/hb_lifecycle.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/liblifecycle/src/logging.h

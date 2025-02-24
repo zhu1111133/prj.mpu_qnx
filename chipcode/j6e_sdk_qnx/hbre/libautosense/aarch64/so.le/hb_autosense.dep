@@ -1,0 +1,6 @@
+hb_autosense.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libautosense/src/hb_autosense.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libautosense/../../external/optee_client/public/tee_client_api.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libautosense/include/hb_autosense.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libautosense/src/hb_autosense_pta.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libautosense/src/logging.h

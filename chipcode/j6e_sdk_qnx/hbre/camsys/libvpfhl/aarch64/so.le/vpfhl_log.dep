@@ -1,0 +1,9 @@
+vpfhl_log.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/src/vpfhl/utils/vpfhl_log.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/../../../external/liblog/include/log.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/../../../external/liblog/include/uio.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/../../../external/liblog/include/logd.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/../../../external/liblog/include/android/log.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/../../../external/liblog/include/logging.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/../../../external/liblog/include/./ratelimit.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/src/vpfhl/utils/vpfhl_log.h

@@ -1,0 +1,2 @@
+hrut_remoteproc_log.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/hbutils/log/hrut_remoteproc_log.c

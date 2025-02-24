@@ -1,0 +1,10 @@
+hb_secure_storage_host.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/libsecure_storage/secure_storage/hb_secure_storage_host.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/libsecure_storage/../../../../external/optee_client/public/tee_client_api.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/libsecure_storage/../../include/optee/hb_secure_storage_ta.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/libsecure_storage/../../include/hb_secure_storage_host.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/libsecure_storage/../../include/hb_st_key_manager.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/libsecure_storage/../../../../external/liblog/include/log.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/libsecure_storage/../../../../external/liblog/include/uio.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/libsecure_storage/../../../../external/liblog/include/logd.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/libsecure_storage/../../../../external/liblog/include/android/log.h

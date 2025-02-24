@@ -1,0 +1,8 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/lib/
+INSTALLNAME=libhost-provS.a
+NAME=libhost-provS.a
+USER=skc1kor
+HOST=2a3a8f8e0000
+DATE=2025/02/24-16:10:36-CST
+DESCRIPTION= Hobot host-prov Library.

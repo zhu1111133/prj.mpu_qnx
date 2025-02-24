@@ -1,0 +1,5 @@
+openssl_patch.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/openssl-engine/hsm_engine/src/openssl_patch.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/openssl-engine/hsm_engine/../include/openssl/crypto/evp.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/openssl-engine/hsm_engine/../include/openssl/internal/refcount.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/openssl-engine/hsm_engine/include/hsm_engine.h

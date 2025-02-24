@@ -1,0 +1,34 @@
+media_recorder_app.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/media_recorder/media_recorder_app.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../inc/hb_media_error.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../inc/hb_media_basic_types.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/media_recorder/media_recorder_app.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../inc/hb_media_recorder.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../inc/hb_media_codec.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../inc/hb_media_muxer.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/media_recorder/media_recorder_task.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../inc/hb_media_codec.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../inc/hb_media_muxer.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/vdi/vdi_osal.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/vpuapi/vputypes.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/libvio/include/hb_vio_interface.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/libcam/include/hb_camera_data_info.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/libcam/include/OmniviIsion_Sensor_CustomData.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/libvio/include/hb_vin_data_info.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/libvio/include/hb_vpm_data_info.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/include/hb_gdc_data_info.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/include/hb_gdc_cfg.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/libvio/include/bosch_vio_interface.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/libcam/include/bosch_camera_interface.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/libcam/include/hb_camera_data_config.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/libcam/include/hb_camera_data_vpf.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/libvpf/include/hbn_vin_cfg.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/libcam/include/hb_camera_data_info.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/libcam/include/hb_camera_error.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/libvpf/include/hbn_error.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/libvpf/include/hbn_vpf_data_info.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../libhbmem/inc/hb_mem_mgr.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/libvio/include/bosch_def.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/libcam/include/MAX96717F_CustmData.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/libcam/include/MAX96724_CustomData.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/libcam/include/OmniviIsion_Sensor_CustomData.h

@@ -1,0 +1,3 @@
+hsm_log.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/hbutils/log/hsm_log/hsm_log.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/hbutils/log/hsm_log/../../../../external/optee_client/public/tee_client_api.h

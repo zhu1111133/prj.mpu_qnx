@@ -1,0 +1,6 @@
+hb_efuse.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libefuse/src/hb_efuse.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libefuse/../../external/optee_client/public/tee_client_api.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libefuse/include/hb_efuse.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libefuse/src/hb_efuse_pta.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/libefuse/src/logging.h

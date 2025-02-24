@@ -1,0 +1,9 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/lib/
+INSTALLNAME=libhsm_crypto.so.1
+NAME=libhsm_crypto.so
+USER=skc1kor
+HOST=2a3a8f8e0000
+DATE=2025/02/24-16:10:21-CST
+SYMLINK=libhsm_crypto.so
+DESCRIPTION= Hobot Opemssl Engine Library.

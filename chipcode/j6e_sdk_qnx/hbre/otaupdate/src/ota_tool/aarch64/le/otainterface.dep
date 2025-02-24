@@ -1,0 +1,3 @@
+otainterface.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/otaupdate/src/ota_tool/otainterface.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/otaupdate/src/ota_tool/../../include/hobot_ota_hl.h

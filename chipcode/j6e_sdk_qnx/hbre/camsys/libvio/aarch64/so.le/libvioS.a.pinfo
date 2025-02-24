@@ -1,0 +1,8 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/lib/
+INSTALLNAME=libvioS.a
+NAME=libvioS.a
+USER=skc1kor
+HOST=5295c7abab9d
+DATE=2025/02/24-17:57:52-CST
+DESCRIPTION=VIO library for XJ3/J5/J6

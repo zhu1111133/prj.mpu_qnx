@@ -1,0 +1,24 @@
+hb_vpfhl_interface.o: \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/src/vpfhl/hb_vpfhl_interface.c \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/include/hb_vpfhl_interface.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/../libvpf/include/hbn_vpf_interface.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/../../libhbmem/inc/hb_mem_mgr.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/../libvpf/include/hbn_error.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/../libvpf/include/hbn_vpf_data_info.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/../../camsys/include/hb_gdc_data_info.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/../../camsys/include/hb_gdc_cfg.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/../libvpf/include/hbn_sth_cfg.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/include/hb_vpfhl_common.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/src/vpfhl/pym/pym_ex.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/../../camsys/libvpf/src/vpf/pym/pym_cfg.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/../libvpf/include/hbn_pym_cfg.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/src/vpfhl/gdc/gdc_ex.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/../../camsys/libvpf/src/vpf/gdc/gdc_cfg.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/../../camsys/include/hb_gdc_cfg.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/src/vpfhl/sth/sth_ex.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/src/vpfhl/utils/vpfhl_log.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/../libvpf/src/vpf/vpf_inter_interface.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/../libvpf/src/vpf/vpf_inter_data_info.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/../libvpf/include/hbn_vpf_data_info.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/../libvpf/src/vpf/interface/chip_module_interface.h \
+ /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpfhl/../libvpf/src/vpf/vpf_inter_data_info.h
