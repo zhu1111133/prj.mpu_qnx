@@ -1,0 +1,16 @@
+{
+	"port_number": 1,
+	"bus_num": [3],
+	"interface_type": 3,
+	"port_0": {
+		"width": 1920,
+		"height": 1080,
+		"fps": 30,
+		"format": "yuv422"
+	},
+	"serial": {
+		"serial_addr": "0x42",
+		"serial_name": "max96717",
+		"work_mode": 1
+	}
+}
