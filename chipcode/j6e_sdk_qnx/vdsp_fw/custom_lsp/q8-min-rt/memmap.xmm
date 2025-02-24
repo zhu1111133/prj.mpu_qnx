@@ -1,0 +1,108 @@
+//  Memory map file to generate linker scripts for programs without board I/O.
+
+// Customer ID=18345; Build=0xa4cd1; Copyright (c) 2004-2015 Cadence Design Systems, Inc.
+//
+// Permission is hereby granted, free of charge, to any person obtaining
+// a copy of this software and associated documentation files (the
+// "Software"), to deal in the Software without restriction, including
+// without limitation the rights to use, copy, modify, merge, publish,
+// distribute, sublicense, and/or sell copies of the Software, and to
+// permit persons to whom the Software is furnished to do so, subject to
+// the following conditions:
+//
+// The above copyright notice and this permission notice shall be included
+// in all copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+// EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+// MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+// IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+// CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+// TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+// SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+// A memory map is a sequence of memory descriptions and
+// optional parameter assignments.
+//
+// Each memory description has the following format:
+//   BEGIN <name>
+//     <addr> [,<paddr>] : <mem-type> : <mem-name> : <size> [,<psize>]
+//                       : [writable] [,executable] [,device] ;
+//     <segment>*
+//   END <name>
+//
+// where each <segment> description has the following format:
+//     <seg-name> : F|C : <start-addr> - <end-addr> [ : STACK ] [ : HEAP ]
+//                : <section-name>* ;
+//
+// Each parameter assignment is a keyword/value pair in the following format:
+//   <keyword> = <value>                (no spaces in <value>)
+// or
+//   <keyword> = "<value>"              (spaces allowed in <value>)
+//
+// The following primitives are also defined:
+//   PLACE SECTIONS( <section-name>* ) { WITH_SECTION(<section-name>)
+//                                       | IN_SEGMENT(<seg-name>) }
+//
+//   NOLOAD <section-name1> [ <section-name2> ... ]
+//
+// Please refer to the Xtensa LSP Reference Manual for more details.
+//
+VECSELECT=0x1
+VECRESET=0x8080000
+VECBASE=0x8081000
+INCLUDE_DV_SECTIONS=true
+
+BEGIN dram0
+0x8000000: dataRam : dram0 : 0x40000 : writable ;
+ dram0_0 : C : 0x8000000 - 0x803ffff : .dram0.rodata .dram0.data .resource_table .stl.data .dram0.bss;
+END dram0
+
+BEGIN dram1
+0x8040000: dataRam : dram1 : 0x40000 : writable ;
+ dram1_0 : C : 0x8040000 - 0x807ffff : .dram1.rodata .dram1.data .dram1.bss;
+END dram1
+
+BEGIN iram0
+0x8080000: instRam : iram0 : 0x10000 : executable, writable ;
+ iram0_0 : F : 0x8080000 - 0x8080fff : .ResetVector.text .ResetHandler.literal .ResetHandler.text;
+ iram0_1 : F : 0x8081000 - 0x8081fff : .DispatchVector.text .DispatchHandler.literal .DispatchHandler.text;
+ iram0_2 : C : 0x8082000 - 0x808ffff : .iram0.literal .iram0.text .stl.iram0.literal .stl.iram0.text .stl.noncached.literal .stl.noncached.text;
+END iram0
+
+BEGIN sram
+0xF0000000: sysram : sram : 0x3FDE000 : executable, writable ;
+ sram0 : F : 0xF0000000 - 0xF0000177 : .WindowVectors.text;
+ sram1 : C : 0xF0000178 - 0xF000017f : .Level2InterruptVector.literal;
+ sram2 : F : 0xF0000180 - 0xF00001b7 : .Level2InterruptVector.text;
+ sram3 : C : 0xF00001b8 - 0xF00001bf : .Level3InterruptVector.literal;
+ sram4 : F : 0xF00001c0 - 0xF00001f7 : .Level3InterruptVector.text;
+ sram5 : C : 0xF00001f8 - 0xF00001ff : .Level4InterruptVector.literal;
+ sram6 : F : 0xF0000200 - 0xF0000237 : .Level4InterruptVector.text;
+ sram7 : C : 0xF0000238 - 0xF000023f : .Level5InterruptVector.literal;
+ sram8 : F : 0xF0000240 - 0xF0000277 : .Level5InterruptVector.text;
+ sram9 : C : 0xF0000278 - 0xF000027f : .DebugExceptionVector.literal;
+ sram10 : F : 0xF0000280 - 0xF00002b7 : .DebugExceptionVector.text;
+ sram11 : C : 0xF00002b8 - 0xF00002bf : .NMIExceptionVector.literal;
+ sram12 : F : 0xF00002c0 - 0xF00002f7 : .NMIExceptionVector.text;
+ sram13 : C : 0xF00002f8 - 0xF00002ff : .KernelExceptionVector.literal;
+ sram14 : F : 0xF0000300 - 0xF0000337 : .KernelExceptionVector.text;
+ sram15 : C : 0xF0000338 - 0xF000033f : .UserExceptionVector.literal;
+ sram16 : F : 0xF0000340 - 0xF0000377 : .UserExceptionVector.text;
+ sram17 : C : 0xF0000378 - 0xF00003bf : .DoubleExceptionVector.literal;
+ sram18 : F : 0xF00003c0 - 0xF00003ff : .DoubleExceptionVector.text;
+ sram19 : C : 0xF0000400 - 0xF3FDDFFF : STACK :  HEAP : .stl.literal .stl.text .sram.rodata .clib.rodata .rtos.rodata .rodata .sram.literal .literal .rtos.literal .clib.literal .sram.text .text .clib.text .rtos.text .clib.data .clib.percpu.data .rtos.percpu.data .rtos.data .sram.data .data __llvm_prf_names .clib.bss .clib.percpu.bss .rtos.percpu.bss .rtos.bss .sram.bss .bss ;
+END sram
+
+BEGIN noncached
+0xF3FDE000: sysram : noncached : 0x22000 : executable, writable, uncached ;
+ noncached_0 : C : 0xF3FDE000 - 0xF3FEDFFF : .ipcmem;
+ noncached_1 : C : 0xF3FEE000 - 0xF3FEFFFF : .logbuffer;
+ noncached_2 : C : 0xF3FF0000 - 0xF3FFFFFF : .noncached.rodata .noncached.literal .noncached.text  .noncached.data .stl.noncached.data ;
+END noncached
+
+BEGIN ipcfnoncached
+0xB5600000: sysram : ipcfnoncached : 0xA00000 : writable, uncached ;
+ ipcfnoncached_0 : C : 0xB5600000 - 0xB5FFFFFF : .ipcfhalmem;
+END ipcfnoncached
