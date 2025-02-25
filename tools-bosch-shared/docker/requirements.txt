@@ -1,0 +1,14 @@
+cffi==1.15.1
+cryptography==40.0.2
+progressbar==2.5
+pycparser==2.21
+pyelftools==0.29
+meson==0.63.0
+ninja==1.11.1
+GitPython==3.1.41
+sel4-deps==0.3.1
+cmake==3.24.3
+fastecdsa
+pyopenssl
+numpy
+openpyxl
