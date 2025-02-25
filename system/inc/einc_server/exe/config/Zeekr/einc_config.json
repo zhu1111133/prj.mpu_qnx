@@ -1,0 +1,41 @@
+{
+  "UserName": "INC",
+
+  "Nodes" :
+  [
+    {
+      "Node_id"    : 2,
+      "TargetNode" : "MASTER_MCU",
+      "INC_TYPE"   : "UDP",
+
+      "Config"     :
+      {
+        "SouceIP": "10.43.0.28",
+        "SourceAsyncPort": 34501,
+        "SourceSyncPort": 34503,
+
+        "TargetIP": "10.43.0.147",
+        "TargetAsyncPort": 34502,
+        "TargetSyncPort": 34504
+      }
+
+    },
+    {
+      "Node_id"    : 3,
+      "TargetNode" : "TC377",
+      "INC_TYPE"   : "UDP",
+
+      "Config"     :
+      {
+        "SouceIP": "10.43.0.28",
+        "SourceAsyncPort": 34517,
+        "SourceSyncPort" : 34519,
+
+        "TargetIP": "10.43.0.148",
+        "TargetAsyncPort": 34517,
+        "TargetSyncPort": 34519
+      }
+
+    }
+  ]
+}

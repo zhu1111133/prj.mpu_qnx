@@ -1,0 +1,91 @@
+
+
+/// ==============================================================================
+/// C O P Y R I G H T
+/// ------------------------------------------------------------------------------
+/// Copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+///
+/// The reproduction, distribution and utilization of this file as
+/// well as the communication of its contents to others without express
+/// authorization is prohibited. Offenders will be held liable for the
+/// payment of damages. All rights reserved in the event of the grant
+/// of a patent, utility model or design.
+/// ==============================================================================
+
+/// @file         src/lib/app/eventservice.cpp
+/// @brief
+/// @copyright    Robert Bosch GmbH 2022
+/// @author       XQU7SGH
+/// @version
+/// @remarks
+
+#include "eventservice.hpp"
+#include <sstream>
+#include <iomanip>
+
+namespace bosch
+{
+namespace bsw
+{
+namespace swupdate
+{
+namespace app
+{
+EventService::EventService(swupdate::com::Event::Ptr eventPtr, const String& name)
+    : Service{}
+    , m_endflag{false}
+    , m_worker{}
+    , m_funcMap{}
+    , m_eventPtr{std::move(eventPtr)}
+    , m_event{*m_eventPtr.get()}
+    , m_funcMapMutex{}
+    , m_threadName{name}
+{
+}
+void EventService::start()
+{
+    m_worker = Thread(&EventService::Recv, this);
+}
+
+void EventService::stop()
+{
+    m_endflag = true;
+    m_event.end();
+    m_worker.join();
+}
+
+void EventService::Recv()
+{
+    bosch::bsw::swupdate::utl::ThreadHelper::setThreadName(m_threadName);
+    while (!m_endflag) {
+        const auto msg = m_event.recv();
+        const auto p = msg.get();
+        if (p != nullptr) {
+            // WarnL << "msg id: " << (UInt32)msg->getMsgId() << ", msg src id: " << (UInt32)msg->getSrcId()
+            //       << ", msg type: " << (UInt32)msg->getMsgType() << ", seq id: " << (UInt32)msg->getSeqId();
+            if (m_funcMap.count(msg->getMsgId()) != 0U) {
+                m_funcMap[msg->getMsgId()](*msg.get());
+            }
+            else {
+                std::stringstream ss;
+                ss << std::setw(2) << std::setfill('0') << std::hex << (UInt32)msg->getMsgId();
+                WarnL << "EventService: msg is not registered: 0x" << ss.str();
+            }
+        }
+    }
+}
+void EventService::registerEventCallback(MsgId msgId, std::function<void(Message&)>&& func)
+{
+    const std::lock_guard<Mutex> lock{m_funcMapMutex};
+    if (m_funcMap.count(msgId) > 0) {
+        std::ignore = m_funcMap.erase(msgId);
+        InfoL << "msgid already in the map, and remove it";
+    }
+    /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
+    std::ignore = m_funcMap.emplace(msgId, func);
+}
+
+}  // namespace app
+}  // namespace swupdate
+}  // namespace bsw
+}  // namespace bosch

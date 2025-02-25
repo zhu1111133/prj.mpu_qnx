@@ -1,0 +1,148 @@
+@startuml
+title
+<i>OTA Reboot Sequence (Draft 0.3)
+end title
+
+actor OTAEngine
+
+entity "<b><color : red>OTA Client" as OTA
+entity "<b><color : blue>UCM" as UCM
+entity "<b><color : blue>LCM(Soc Master)" as LCMM
+entity "<b><color : blue>LCM(Soc Slave)" as LCMS
+entity "<b><color : blue>MCU(Master)" as MCUM
+entity "<b><color : blue>MCU(Slave)" as MCUS
+
+
+== OTA ==
+
+
+
+group #F0FFFF Package Downloading
+
+    OTAEngine -> OTA: <color:red >/ready
+    OTA --> OTAEngine : code 200
+
+    OTAEngine -> OTA  :<color:red > /getinfo?dev={device_name}
+    OTA --> OTAEngine: {"adcc_sv": "V1.0.0", \n" adcc_hv": "12345678", \n"adcc_blv": "87654321", \n"adcc_sn": "0987654",\n"adcc_partnum ": "intest123456", \n"adcc_supplier": "intest"\n}
+    OTAEngine ->OTAEngine : Download package into /update/
+
+end
+
+group #F0FFFF Pre-Programming
+
+OTAEngine -> OTA  : <color:red > /ecuupgrade?dev={name}
+
+note over  OTA  #FFFFF0: Can't do block action
+note over  OTA  :   {\n"cdts": [\n{\n"key": "Speed",\n"operator": "<",\n"value": "3"\n},\n{\n"key": "Gear",\n"operator": "=",\n"value": "P"\n},\n{\n"key": "Battery",\n"operator": ">",\n"value": "80"\n}\n],\n"config": "/data/images/update.zip"\n}\n
+OTA-->OTA: Trigger Start update
+OTA --> OTAEngine : {"config":"/update/"}
+
+OTA-> OTA: PreCondition Check
+
+OTAEngine -> OTA  : <color:red > /ecuupgraderesult?dev={name}
+alt   <color:green >  Check condition OK
+    OTA --> OTAEngine : {"name":"xxxx",\n"result":"upgrading",\n"err"：n}
+end
+
+alt  <color:red >  Check condition NG
+
+    OTA --> OTAEngine : {"name":"xxxx",\n"result":"fail",\n"err"：n}
+end
+
+
+
+
+
+noteover  OTA,MCUS #FFFF0F: The time of disconnect with tester should in 1s.
+group #FFFFF0 reboot + MCUs enter bootloader +  SOC enter Update mode
+
+activate LCMM
+group #FFFFFF change mode update
+OTA->LCMM: SysModeRequest(kSWUpdate + clientID) Request Reboot all ECUs
+LCMM->LCMM: next mode is update mode
+LCMM-->MCUM : next mode is bootloader mode
+LCMM-->MCUS : next mode is bootloader mode
+end
+
+LCMM->MCUM: reboot+ enter bootloader
+MCUM -> LCMM : safety shutdown
+noteover LCMM,MCUM: reference safety shutdown
+
+LCMM->MCUS: reboot + enter bootloader
+MCUS -> LCMS : safety shutdown
+noteover LCMS,MCUS: reference safety shutdown
+deactivate LCMM
+end
+
+end
+
+note across  #FF00FF: All ECUs Reboot (Master/Slave Orin/MCU/Ethernet Switch)
+
+group #F0FFFF Programming
+    OTA->OTA:Package Process reference: OTAProcess.puml
+    UCM -> LCMM : StartUpdateSession()
+    UCM -> LCMM : PrepareUpdate()
+    UCM-> UCM: <color blue> 2.switch to the inactive chain temporarily. <e.g. switch_bootchain.json>
+end
+
+group #F0FFFF Post-Programming
+
+group #FFFFF0 reboot + MCUs enter bootloader +  SOC enter Update mode
+
+activate LCMM
+group #FFFFFF change mode update
+OTA->LCMM: SysModeRequest(kNormal + clientID) Request Reboot all ECUs
+
+LCMM->LCMM: next mode is update mode
+LCMM-->MCUM : next mode is bootloader mode
+LCMM-->MCUS : next mode is bootloader mode
+end
+
+LCMM->MCUM: reboot+ enter bootloader
+MCUM -> LCMM : safety shutdown
+noteover LCMM,MCUM: reference safety shutdown
+
+LCMM->MCUS: reboot + enter bootloader
+MCUS -> LCMS : safety shutdown
+noteover LCMS,MCUS: reference safety shutdown
+deactivate LCMM
+end
+
+note across  #FF00FF: All ECUs Reboot (Master/Slave Orin/MCU/Ethernet Switch)
+
+UCM-> UCM: <color blue> perform boot health check.
+
+UCM -> LCMM : VerifyUpdate()
+
+group if  health check pass and sm verify ok
+  UCM-> UCM: <color blue> Configure the default bootchain based on the boot health check result. <e.g. set_default_chain.json>
+end
+
+end
+
+box "SOC Master" #LightYellow
+    participant UCM
+    participant OTA
+    participant LCMM
+
+end box
+
+
+box "SOC Slave" #LightPink
+    participant LCMS
+end box
+
+box "MCU Master" #LightBlue
+    participant MCUM
+
+end box
+
+box "MCU Slave" #LightGreen
+    participant MCUS
+end box
+
+
+
+
+
+@enduml

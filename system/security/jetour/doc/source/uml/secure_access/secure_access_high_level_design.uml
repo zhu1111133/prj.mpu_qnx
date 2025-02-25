@@ -1,0 +1,34 @@
+@startuml
+
+hide footbox
+
+
+skinparam {
+    componentStyle uml2
+    participantPadding 60
+    SequenceGroupBodyBackgroundColor #FFFFFF40
+}
+
+
+
+participant "Diagnostics\nTester" as diag
+participant "ECU(Server)\n" as server
+
+
+diag -> server ++: (1) Seed Request
+  activate diag
+  
+  server -> server : (2) Generate Random Seed
+    activate server
+    deactivate server
+  return  (3) Send Seed
+diag -> diag: (4) Caculate Token
+  activate diag
+  deactivate diag
+diag -> server++:
+  server -> server: (6) Verify Token
+  activate server
+  deactivate server
+  return (7) Verify Result
+
+@enduml

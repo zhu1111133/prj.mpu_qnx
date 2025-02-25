@@ -1,0 +1,10 @@
+MDiag/gtest/build
+MDiag/gtest/UT
+SDiag/gtest/build
+SDiag/gtest/UT
+EvM/gtest/build
+EvM/gtest/UT
+Tools/EvMCfgGenerator/__pycache__
+Tools/EvMCfgGenerator/cfg
+Tools/EvMCfgGenerator/log.txt
+.vscode

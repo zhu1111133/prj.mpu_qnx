@@ -1,0 +1,27 @@
+import AUTOSAR.StdTypes.double
+import AUTOSAR.StdTypes.float
+import AUTOSAR.StdTypes.int16_t
+import AUTOSAR.StdTypes.int32_t
+import AUTOSAR.StdTypes.int8_t
+import AUTOSAR.StdTypes.string
+import AUTOSAR.StdTypes.uint16_t
+import AUTOSAR.StdTypes.uint32_t
+import AUTOSAR.StdTypes.uint8_t
+import AUTOSAR.StdTypes.uint64_t
+import AUTOSAR.StdTypes.int64_t
+  
+package PsisDemo{
+    interface<PerKeyValueStorage> test_metadata_if {
+
+        minimumSustainedSize = 1024
+        redundancy = REDUNDANT
+        updateStrategy = DELETE
+        dataElement demo_key of uint32_t = {
+            updateStrategy = KEEP_EXISTING
+        }
+    }
+    
+    component Test_ara_per {
+        require demo_name  for test_metadata_if
+    }
+}

@@ -1,0 +1,52 @@
+' EcuStateSync
+' --------------------
+'
+' Check that STM is ready for an diagnostic reset
+!pragma teoz true
+@startuml
+
+title EcuStateSync@PowerON
+
+
+box Master SOC #LightGray
+participant ESM_M as ESM_M
+participant EINC_M as EINC_M
+end box
+
+box Slave SOC #LightGray
+
+participant EINC_S as EINC_S
+participant ESM_S as ESM_S
+end box
+
+activate EINC_M
+alt :last get slave state:90s
+ESM_M --> ESM_M:every 1s
+ESM_M --> EINC_M:
+EINC_M -[#blue]> EINC_S:reqSlaveSocMode(SUBID_SLAVE_SOC_MOD_REQ::0x0D)
+EINC_S--> EINC_M:sendSocModeToMaster(SUBID_SLAVE_SOC_MODE_RSP::0x0C)
+alt :sys_mode equal
+ESM_M -> ESM_M:startHlAppFg
+else
+ESM_M -> ESM_M: log error only check BSW process
+
+end
+else 90s timeout
+ESM_M --> ESM_M:only check BSW process integration
+end
+
+
+activate EINC_S
+EINC_S --> EINC_S:every 1s
+EINC_S -[#Green]> EINC_M:reqMasterSOCMode(SUBID_MASTER_SOC_MODE_REQ::0x0B)
+EINC_M--> EINC_S:sendEcuModeToSlave(SUBID_SLAVE_SOC_MODE_RSP::0x0A)
+
+alt :m_sysmodeRead == m_sysmodeRecv
+ESM_S -> ESM_S:startHlAppFg
+else
+ESM_S -> ESM_S: log error
+end
+
+destroy EINC_M
+destroy EINC_S
+@enduml

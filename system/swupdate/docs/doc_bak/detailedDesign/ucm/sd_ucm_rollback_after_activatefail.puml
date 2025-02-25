@@ -1,0 +1,80 @@
+@startuml
+
+title
+<i>UCM Rollback after activate failed sequence
+
+
+end title
+
+boundary "<b><color : red>UCM Master" as UCMM
+
+entity "<b>UCMProvider" as UCMP
+
+entity "<b>ComponentsManager" as CM
+entity "<b>FunctionManager" as FM
+
+participant "<b><color : blue>FuncCampaign" as FunC
+
+participant "<b><color : green>CampaignPhaseActivating" as CPA
+participant "<b><color : green>CampaignPhaseRevert" as CPR
+participant "<b><color : green>CampaignPhaseCancel" as CPCancel
+participant "<b><color : green>DriveUpdateProvider" as DuP
+
+entity "<b>PkgMgr" as PM
+entity "<b>OtaPersistence" as OTAP
+' boundary "<b><color : red>MCU Service" as MCU
+
+== Activate failed ==
+DuP ->> CPA --++: Res: kFuncStartActivating
+CPA ->> UCMP ++: Res: kPmActivate
+CPA -> FunC ++--: changeSts(StsId::kReverting)
+
+note over FunC: PhaseId::kReverting
+FunC -> CPA !!: delete
+deactivate CPA
+UCMP ->> UCMM ++: Res: kPmActivate
+deactivate UCMP
+deactivate UCMM
+
+FunC -> CPR **: new (PhaseId::kReverting)
+note over CPR: StsId::kIdle
+deactivate FunC
+
+
+== Rollback ==
+UCMM ->> UCMP ++: Req: Rollback()
+UCMP ->> FM --++: Req: kPmRollback
+FM -> CPR ++: Req: kPmRollback
+deactivate FM
+
+CPR -> PM: getSocArtifact()
+
+par parallel
+
+group #LightGreen Rollback Software
+CPR ->> DuP ++--: Req: kFuncCancelAsRollback
+note over DuP: do nothing
+DuP -> CPR: Res: kFuncCancelAsRollback
+deactivate CPR
+end
+
+end
+
+note over CPR: all finish
+
+CPR ->> UCMP ++: Res: kPmRollback
+
+
+CPR -> FunC ++--: changeSts(StsId::kDone)
+
+note over FunC: PhaseId::kIdle
+FunC -> CPR !!: delete
+deactivate FunC
+deactivate CPR
+UCMP ->> UCMM ++: Res: kPmRollback
+deactivate UCMP
+deactivate UCMM
+
+== wait for reboot ==
+
+@enduml

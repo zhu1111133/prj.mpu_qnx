@@ -1,0 +1,91 @@
+@startuml
+title Standard alive token exchange
+
+participant PlatformHealthManagement as PHM
+participant HeartbeatTimer as TM
+participant SupervisionHandler as SH
+participant AliveSupervision as AS
+participant EventHandler as EH
+participant Subsystem1 as SS1 #00C0FF
+participant Subsystem2 as SS2 #00C0FF
+participant IFPlugin1 as IP1 #00C0FF
+participant IFPlugin2 as IP2 #00C0FF
+
+== Initial registration ==
+
+SH -> EH: registerClient(SupervisionHandler)
+
+SS1 -> EH: registerClient(Subsystem1, true)
+EH ->> SH: EV_EH_CLIENT_REGISTERED, Subsystem1
+SH ->> AS: EV_EH_CLIENT_REGISTERED, Subsystem1
+AS -> AS: Add "Subsystem1" to supervised components list
+
+SS2 -> EH: registerClient(Subsystem2, false)
+
+IP1 -> EH: intRegisterAtEventHandler(IFPlugin1, true)
+EH ->> SH: EV_EH_CLIENT_REGISTERED, IFPlugin1
+SH ->> AS: EV_EH_CLIENT_REGISTERED, IFPlugin1
+AS -> AS: Add "IFPlugin1" to supervised components list
+
+IP2 -> EH: intRegisterAtEventHandler(IFPlugin2, false)
+
+== Cylic alive supervision and heartbeat reporting  ==
+
+loop
+  alt Initial hearbeat
+    SH ->> AS: EV_SH_HEARTBEAT_TIMER_EXPIRED
+  else Periodic hearbeat
+    TM -> TM: Heartbeat timer expired
+    TM ->> AS: EV_SH_HEARTBEAT_TIMER_EXPIRED
+  end
+
+  AS -> AS: Is expected response token list empty?
+
+  alt true
+    == Alive token transmission ==
+    AS -> AS: Copy all entries from supervised components\nlist to expected response token list
+    AS -> AS: Start heartbeat timer
+
+    AS ->> EH: EV_SH_ALIVE_TOKEN
+
+    EH ->> SS1: EV_SH_ALIVE_TOKEN
+    EH ->> SS2: EV_SH_ALIVE_TOKEN
+    note right
+      Subsystem2 is not supervised and therefore no
+      EV_SH_ALIVE_TOKEN_RESPONSE event is sent
+    end note
+    EH ->> IP1: EV_SH_ALIVE_TOKEN
+    EH ->> IP2: EV_SH_ALIVE_TOKEN
+    note right
+      IFPlugin2 is not supervised and therefore no
+      EV_SH_ALIVE_TOKEN_RESPONSE event is sent
+    end note
+
+    == Alive token reception ==
+
+    SS1 ->> EH: EV_SH_ALIVE_TOKEN_RESPONSE, Subsystem1
+    EH ->> SH: EV_SH_ALIVE_TOKEN_RESPONSE, Subsystem1
+    SH ->> AS: EV_SH_ALIVE_TOKEN_RESPONSE, Subsystem1
+    AS -> AS: Remove "Subsystem1" from expected response token list
+
+    AS -> AS: Is expected response token list empty?
+    note left
+        This check results to FALSE for this use case and therefore nothing happens here
+    end note
+
+    IP1 ->> EH: EV_SH_ALIVE_TOKEN_RESPONSE, IFPlugin1
+    EH ->> SH: EV_SH_ALIVE_TOKEN_RESPONSE, IFPlugin1
+    SH ->> AS: EV_SH_ALIVE_TOKEN_RESPONSE, IFPlugin1
+    AS -> AS: Remove "IFPlugin1" from expected response token list
+
+    AS -> AS: Is expected response token list empty?
+
+    alt #LightGreen true
+      AS -> SH: reportAliveSupervisionHeartbeat()
+      SH -> PHM: reportCheckpoint()
+    end
+  else #EA8998 false
+    AS -> AS: Print DLT log for an Alive-Supervision failure\nwith the name(s) of the failed component(s)
+  end
+end
+@enduml

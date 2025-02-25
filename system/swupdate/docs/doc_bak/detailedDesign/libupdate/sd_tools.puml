@@ -1,0 +1,84 @@
+@startuml
+participant "Main" as Main
+participant "hobot_ota_hl" as ota_hl
+participant "hobot_ota_ll" as ota_ll
+participant "ota_utils" as ota_uti
+
+
+Main -> Main: update_all_img(const char *zip_path)
+activate Main
+== 获取AB面 ==
+note over Main: 获取A B 面信息，2 是C 面，如果是2，则认为是A
+Main -> ota_hl ++ : slot = otaGetPartition(&slot)
+ota_hl->ota_uti ++: ota_get_cur_slot()
+ota_uti->ota_uti : read(/proc/cmdline)
+return a : 0 , b : 1, c : 2
+return
+
+== 对hsm image 进行校验 ==
+note over Main: 对hsm image进行初始化
+Main -> Main ++ : ota_verify_secure_img(zip_path)
+Main -> ota_hl ++ : otaInitSecImg(char * zip_path, ota_sec_info_t *sec_info)
+ota_hl ->ota_ll ++: ota_sec_uncompress(char * zip_path, const char *img)
+return
+note over ota_ll: 获取hsm的初始化信息，获取cert的信息
+ota_hl ->ota_ll ++: ota_hsm_init(ota_sec_img_t *img_info)
+
+return
+return
+
+alt loop
+note over ota_hl: 对hsm的image 使用ECDSA算法校验
+Main -> ota_hl ++: ota_ecc_p256_sign()
+return
+end
+
+
+Main -> ota_hl ++ : otaVerifySecImg()
+note over ota_hl: 如果SEC_UPDATE 定义了，会去进行校验
+return
+return
+
+
+== 触发升级 ==
+Main -> ota_hl ++ : otaRequestStart(const char *zip_path, ota_update_owner_e owner)
+note over ota_uti : 创建文件锁，防止多次触发升级
+ota_hl->ota_uti ++: get_file_lock
+return
+
+note over ota_uti: 不太清楚什么作用
+ota_hl -> ota_uti ++ :  ota_set_owner()
+return
+note over ota_hl: 创建一个pipe 用来和fork的子进程进行通讯，获取升级结果
+ota_hl -> ota_hl : create thread (pipe_communicate)
+ota_hl-->newThread: pipe_communicate
+
+loop
+    newThread -> newThread:  read result from pipe
+end
+
+ota_hl --> ChildProcess ++:  fork()
+
+return
+return
+
+
+ChildProcess->ota_hl ++: ota_process(zip_path))
+
+ota_hl->ota_hl: mkdir /tmp/process/
+
+note over ota_hl: 从升级包中获取升级引擎ota_process
+ota_hl->ota_uti ++ : get_ota_process
+
+ota_uti->ota_uti : uncompress_one(ota_process)
+
+note over ota_hl: 执行升级程序
+ota_uti->ota_uti: execve(ota_process)
+
+note right ota_uti: reference hr_ota_proces_sd.puml
+
+return
+
+
+deactivate Main
+@enduml

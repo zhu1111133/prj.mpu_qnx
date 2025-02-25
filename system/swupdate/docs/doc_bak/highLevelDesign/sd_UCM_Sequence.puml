@@ -1,0 +1,39 @@
+@startuml
+title
+<i>UCM Sequence (Release 1.0)
+end title
+
+entity "<b><color : green>UCM Master" as UCMM
+entity "<b><color : green>UCM" as UCM
+entity "<b><color : blue>libupdate.so" as LIB
+
+
+==update==
+
+group #FFFFF0  Process (安装)
+UCMM -> UCM ++:开始升级
+UCM->UCM: 升级包处理/安装
+UCM -> LIB: 升级
+LIB -> LIB: 升级A核和R核
+return
+return
+end
+
+
+group #FFFFF0  Activating(软件激活)
+alt 升级成功
+UCMM-> UCM ++: activate
+UCM -> LIB: 切面
+LIB -> LIB: A核和R核同时切面
+deactivate UCM
+else 升级失败
+UCMM->UCM ++: revert
+UCM -> LIB: 回滚
+LIB -> LIB: 修复非活动面
+deactivate UCM
+end
+end
+
+==normal==
+
+@enduml

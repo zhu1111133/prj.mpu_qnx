@@ -1,0 +1,109 @@
+@startuml
+
+title
+<i>FLA Revert sequence
+
+end title
+
+boundary "<b><color : red>UCM Master" as UCMM
+
+entity "<b>FLAUcmProvider" as FLAUCMP
+
+entity "<b>ComponentsManager" as CM
+entity "<b>FunctionManager" as FM
+participant "<b><color : blue>FuncIdle" as FunI
+participant "<b><color : blue>FuncCampaign" as FunC
+participant "<b><color : green>CampaignPhaseCheck" as CPCheck
+participant "<b><color : green>CampaignPhaseReverting" as CPRevert
+
+participant "<b>PackageManager" as PM
+
+entity "<b>EthernetUpdater" as ETHR
+entity "<b>EsmRequester" as ESMR
+entity "<b>EsmInterfaceProxy" as ESMP
+
+entity "<b>MCUUpdater" as MCUR
+participant "<b><color : green>McuUpdateRequest" as MCUUpdateR
+participant "<b><color : green>McuUpdateMessageRequest" as MCUUpdateMsgR
+
+boundary "<b><color : red>DoIP Service" as MCU
+
+
+== Revert ==
+UCMM ->> FLAUCMP ++: Revert()
+FLAUCMP ->> FM --++: Req: kPmRevert
+FM ->> FunI --++: Req: kPmRevert
+
+FunI -> FM --: changeFunc(FuncId::kCampaign)
+FM -> FunI !!:  delete
+FM -> FunC : new (FuncId::kCampaign)
+deactivate FM
+
+activate FunC
+FunC -> FunC ++--: changePhase(PhaseId::kCheck)
+FunC -> CPCheck **: new (PhaseId::kCheck)
+note over CPCheck: StsId::kIdle
+deactivate FunC
+
+note over FM: as FuncId changed, continue to handle the req
+FM -> FunC ++: Req: kPmRevert
+FunC -> CPCheck ++: Req: kPmRevert
+CPCheck ->> FM ++: sendEvent(FM, kPmRevert)
+deactivate FM
+
+CPCheck -> FunC --: changeSts(StsId::kDone)
+note over FunC: PhaseId::kRevert
+FunC -> CPCheck !!: delete
+
+FunC -> CPRevert **: new (PhaseId::kRevert)
+deactivate FunC
+note over CPRevert: StsId::kIdle
+
+FM -> FunC ++: Req: kPmRevert
+FunC -> CPRevert --++: Req: kPmRevert
+CPRevert -> PM ++: clear()
+deactivate PM
+CPRevert -> PM ++: parsePackage(UpdaterPkgType::BackUp)
+deactivate PM
+CPRevert -> PM++: getEcuUpdatePkgPath(ArtifactType::Ethnet)
+deactivate PM
+par parallel
+
+group #LightGreen Revert ethernet
+CPRevert ->> ETHR ++: Req : kFuncCancelAsRevert
+deactivate CPRevert
+
+ETHR ->> ESMR ++: Req: kEthFWStartUpdate
+ESMR ->> ESMP ++: GetEsmSwitchFwVersion()
+ESMR ->> ESMP --: SwitchFwUpdate(ethpkg_path)
+deactivate ESMP
+deactivate ESMR
+
+ETHR ->> ESMR ++: Req: kEthFWResultRead
+ESMR ->> ESMP ++: GetSwitchFwUpdateState()
+ESMR <<- ESMP --: Res: kEthFWResultRead
+deactivate ETHR
+
+ETHR <<- ESMR ++--: Res: kEthFWResultRead
+opt if in progress continue call Req: kEthFWResultRead
+ETHR ->> ESMR ++: Req: kEthFWResultRead
+deactivate ESMR
+else call  Res: kFuncCancelAsRevert
+ETHR ->> CPRevert ++--: Res: kFuncCancelAsRevert
+CPRevert ->> CPRevert ++--#FFBBBB: revertResult()
+deactivate CPRevert
+end
+end
+
+
+end
+
+
+CPRevert ->> FLAUCMP --++: Res: kPmRevert
+FLAUCMP ->> UCMM --++: Res: kPmRevert
+
+CPRevert -> FunC --++: changePhase(PhaseId::kDone)
+note over FunC: PhaseId::kDone
+FunC -> CPRevert !!: delete
+
+@enduml

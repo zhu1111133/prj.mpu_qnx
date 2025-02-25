@@ -1,0 +1,15 @@
+﻿Object Identifier,Object Heading,Object Text,DA_Status_Wave3,DA_CFR_Index,RB_SSLClassification,RB_Component,DA_Wave4_Implemented
+SWRS-89,"DOIP upgrade package structure with reference to the package requirements of Nvidia, AP, and Chery",,Requirement,Draft,QM,Relevant,CNWVIII-18608 
+SWRS-203,,"The ECU program file should be in the CBF (Chery Binary Format) format.The structure of the upgrade package shall be as follows. The outermost layer is the customer's upgrade package, the middle is the AdapterAutoSar Vechile package, and the inside is the NV upgrade package. The AP package format package, refer to the AdapterAutoSar standard.The upgrade package format of NVIDIA upgrade, please refer to NVIDIA's PDK, DRIVE UPDATE 3 chapter.
+The customer upgrade package format refers to ""OTA Development Access Specification_EEA5.0_V0.8_20220612.docx""",Requirement,Draft,QM,Relevant,CNWVIII-18608 
+SWRS-204,DOIP/OTA Control and Management of Upgrade Sequences,,Requirement,Draft,QM,NA,CNWVIII-18610 
+SWRS-205,,"UCM/UCMM shall support separating into the pre-programming (programming prepara-tion), programming (software and data downloading), and post-programming (final processing) steps  in OTA and DOIP.",Requirement,Draft,QM,NA,CNWVIII-18610 
+SWRS-206,,UCM/UCMM shall support Master SOC and Slave SOC parallel programming in OTA and DOIP.,Requirement,Draft,QM,NA,CNWVIII-18610 
+SWRS-232,OTA,,Heading,Draft,QM,NA,CNWVIII-18646
+SWRS-233,"OTA upgrade package structure with reference to the package requirements of Nvidia, AP, and Chery",,Requirement,Draft,QM,NA,CNWVIII-18627
+SWRS-234,,The OTA pacakage shall be same with the DOIP package structure.,Requirement,Draft,QM,NA,CNWVIII-18627
+SWRS-235,OTA Client adapter tranform package between Update Engine and UCM master,,Requirement,Draft,QM,NA,CNWVIII-18641 
+SWRS-236,,The OTA Client shall support read package from update partion.,Requirement,Draft,QM,NA,CNWVIII-18641 
+SWRS-237,OTA Client adapter tranform control message between Update Engine and UCM master,,Requirement,Draft,QM,NA,CNWVIII-18647 
+SWRS-238,,"The OTA Client shall support this api follow defined in follow link:
+https://sites.inside-share4.bosch.com/sites/154667/_layouts/15/WopiFrame2.aspx?sourcedoc=%7BF31F2821-7D0E-4B3D-BCCA-1A70FEA688EB%7D&file=OTA%E5%BC%80%E5%8F%91%E6%8E%A5%E5%85%A5%E8%A7%84%E8%8C%83_EEA5.0_V0.8_20220612.docx&action=default&DefaultItemOpen=1",Requirement,Draft,QM,NA,CNWVIII-18647 

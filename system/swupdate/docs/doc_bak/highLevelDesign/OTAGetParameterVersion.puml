@@ -1,0 +1,33 @@
+@startuml
+
+title
+<i>OTA Get Parameter Software Version
+end title
+
+actor user
+entity "<b><color : green>OTA Client" as OTAC
+entity "<b><color : green>Variant Requester" as VarReq
+entity "<b><color : green>Parameter Requester" as ParaReq
+entity "<b><color : red>Variant Service" as VarSer
+entity "<b><color : red>Parameter Manager" as ParaMgr
+
+
+user -> OTAC: <color : red> Get /getinfo?dev=adcc
+
+
+
+OTAC -> VarReq : Req: kFunGetVariantInfo
+VarReq -> VarSer ++: GetSysInfo()
+note over VarSer: {\n"adcc_blv":"XC-CT-Chery_FBL_M_Rel7.7",\n"adcc_hv":"0.0.2",\n"adcc_partnum":"702000045AA",\n"adcc_sn":"10_702000045AA_11_1ME_12_",\n"adcc_supplier":"1ME",\n"adcc_sv":"00.00.01"\n}
+return
+
+OTAC -> ParaReq : Req: kFunGetParameterInfo
+
+ParaReq -> ParaMgr ++: GetParameterSoftwareNumber()
+return 00.00.03
+
+OTAC -> OTAC ++-- : updateFullSoftwareVersion()
+note over OTAC: {\n"adcc_blv":"XC-CT-Chery_FBL_M_Rel7.7",\n"adcc_hv":"0.0.2",\n"adcc_partnum":"702000045AA",\n"adcc_sn":"10_702000045AA_11_1ME_12_",\n"adcc_supplier":"1ME",\n"adcc_sv":"00.00.01_00.00.03"\n}
+
+
+@enduml

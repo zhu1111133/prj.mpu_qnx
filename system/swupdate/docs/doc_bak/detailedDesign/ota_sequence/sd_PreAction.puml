@@ -1,0 +1,80 @@
+@startuml
+
+title
+
+end title
+
+actor user
+entity "<b>ComponentsManager" as CM
+entity "<b>FunctionManager" as FM
+participant "<b><color : blue>FuncIdle" as FunI
+
+
+'participant "<b>FuncSync" as FunS
+participant "<b><color : blue>FuncCampaign" as FunC
+participant "<b><color : green>CampaignPhaseCheck" as CVCK
+
+entity "<b>StmRequester" as StmR
+participant "<b><color : green>CampaignPhaseVp" as CPVp
+participant "<b><color : green>CampaignPhasePreAction" as CPPreA
+participant "<b>PackageManager" as PM
+entity "<b>UCMMRequester" as UCMMR
+
+boundary "<b><color : red>UCM Master" as UCMM
+
+== <color:red >reboot ==
+
+CM->FM ++ :start
+FM->FM ++: buildFunc
+FM-> FunI **:new (FuncId::kIdle)
+return :m_currentFunction
+return
+
+CM->StmR ++: start()
+StmR->FM++:Req:StmEnterUpdateMode
+deactivate StmR
+
+FM->FunI ++: Req:StmEnterUpdateMode
+return FuncId::kCampaign
+
+FM->FunI !!:  delete
+FM->FunC **: new (FuncId::kCampaign)
+
+FunC->FunC ++: init(PhaseId::kCheck)
+FunC->FunC ++: buildPhase (PhaseId::kCheck)
+FunC-> CVCK ** : new (PhaseId::kCheck)
+note over CVCK: StsId::kIdle
+FunC->CVCK ++: Req: StmEnterUpdateMode
+return PhaseId::kPreAction
+FunC->CVCK !!:  delete
+FunC->FunC ++--: buildPhase (PhaseId::kPreAction)
+FunC-> CPPreA ** : new (PhaseId::kPreAction)
+note over CPPreA: StsId::kIdle
+
+FunC->CPPreA ++: Req: kFuncStartPreAction
+CPPreA->PM: parsePreAction()
+CPPreA->CPPreA++--: processPreAction()
+return PhaseId::kVp
+FunC->CPPreA !!:  delete
+
+FunC-> CPVp ** : new (PhaseId::kPV)
+note over CPVp: StsId::kIdle
+FunC->CPVp ++: Req: kFuncStartVehiclePackage
+CPVp->PM ++: parsePackage
+PM->PM: checkSpace()
+PM->PM: extractPackage()
+return
+
+CPVp->CPVp ++: TransferVehiclePackage
+CPVp->UCMMR ++: Req: kFuncTransferVehiclePackage
+CPVp->CPVp: changeSts(StsId::kWorking)
+note over CPVp: StsId::kWorking
+
+UCMMR->UCMM ++: TransferVehiclePackage
+
+return
+return Res: kFuncTransferVehiclePackage
+return
+return
+
+@enduml

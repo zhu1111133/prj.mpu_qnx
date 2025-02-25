@@ -1,0 +1,36 @@
+@startuml
+skinparam sequence {
+ArrowColor #DarkRed
+ActorBorderColor #DarkRed
+LifeLineBorderColor #DarkRed
+
+ParticipantBorderColor #DarkRed
+ParticipantBackgroundColor #FEFECE
+'PartitionBorderThickness 5
+
+ActorBackgroundColor #FEFECE
+}
+Package MDiag{
+    class Diagpacter{
+        IMessageIdHandler(const T_VdfPayload &vendorRequest,\nT_VdfPayload &vendorResponse):int32_t;
+    }
+
+
+    Package Camera{
+
+        Diagpacter <|-- ReadHwVersion
+        Diagpacter <|-- ReadSwVersion
+    }
+    Package diag.rbcommon.proxy
+    {
+        class DiagVarintClient{
+            getSOCVersion():std::string;
+            getHwVersion():std::string;
+        }
+        ReadHwVersion -[dashed]-> DiagVarintClient
+        ReadSwVersion -[dashed]-> DiagVarintClient
+    }
+
+}
+
+@enduml

@@ -1,0 +1,107 @@
+namespace PrdFlatBuffer;
+
+enum Clear : byte
+{
+    ALL = 0,
+    NONE
+}
+
+table Environment
+{
+    envvar : string;
+    clear : Clear;    
+}
+
+enum DependencyType : byte
+{ 
+    RUNNING = 0,
+    TERMINATED
+}
+
+enum DependencyState : byte
+{
+    STATELESS,
+    SESSION
+}
+
+table Dependency
+{
+    type : DependencyType;
+    state : DependencyState;
+    component : string;
+}
+
+enum ResetLevel : byte
+{
+    SOC = 0,
+    SERVICE_ONLY,
+    NO_RST
+}
+
+enum LaunchedBy : byte
+{
+    EM = 0,
+    Others
+}
+
+enum ShutdownType : byte
+{
+    SELF = 0,
+    KILL
+}
+
+enum MonitorTimeout : byte
+{
+    MONITOR_PROCESS_DONE = 0,
+    COLLECT_ONCE
+}
+
+enum MonitorTimeoutAction : byte
+{
+    NO_ACTION = 0,
+    FOLLOW_RESET_LEVEL,
+    // FORCE_RESET_SOC
+}
+
+enum PolicySched : byte
+{
+    SCHED_FIFO = 0,
+    SCHED_RR,
+    SCHED_OTHER,
+    SCHED_NOT_SPECIFIED
+}
+
+table Component
+{
+    component : string;
+    command : string;
+    arguments : string;
+    environment : Environment;
+    dependencies : [Dependency];
+    attempts : int32 = 0;
+    oneshot : bool = false;
+    reset_level : ResetLevel = NO_RST;
+    launched_by : LaunchedBy = EM;
+    shutdown_type : ShutdownType = SELF;
+    monitored_keyword : string;
+    monitor_timeout : MonitorTimeout = MONITOR_PROCESS_DONE;
+    monitor_timeout_action : MonitorTimeoutAction = NO_ACTION;
+    runmask : uint32 = 0;
+    user_group : string;
+    secpol_type : string;
+    priority : int32 = -1;
+    policy : PolicySched = SCHED_NOT_SPECIFIED;
+    enter : int32 = 2000;
+    exit : int32 = 2000;
+    memory : int64 = -1;
+    heap : int64 = -1;
+    stack : int64 = -1;
+    cpu : int64 = -1;
+}
+
+table PrdCfg
+{
+    components : [Component];
+}
+
+root_type PrdCfg;

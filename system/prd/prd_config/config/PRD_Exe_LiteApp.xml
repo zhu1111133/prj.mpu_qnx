@@ -1,0 +1,10 @@
+<component name="Exe_LiteApp">
+    <command>/opt/app/liteapp/fota/sysi/bin/Exe_LiteApp</command>
+    <args>-c /opt/app/liteapp/fota/sysi/etc/liteconfig.ini</args>
+    <envvar>LD_LIBRARY_PATH=/opt/app/swupdate:/opt/app/liteapp/fota/sysi/lib</envvar>
+    <reset_level>SERVICE_ONLY</reset_level>
+    <monitored_keyword>Exe_LiteApp</monitored_keyword>
+    <attempt>10</attempt>
+    <runmask>1</runmask>
+    <shutdown_type>KILL</shutdown_type>
+</component>

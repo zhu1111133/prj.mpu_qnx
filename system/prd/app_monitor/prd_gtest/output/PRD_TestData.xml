@@ -1,0 +1,140 @@
+<component name="lcm">
+	<command>/bin/on</command>
+	<args>-T susd_controller_t /usr/bin/susd_controller</args>
+	<envvar clear="none"></envvar>
+	<oneshot>false</oneshot>
+	
+	<reset_level>SERVICE_ONLY</reset_level>
+	<launched_by>Others</launched_by>
+	<type>susd_controller_t</type>
+</component>
+
+<component name="cameradiag">
+	<command>/usr/bin/cameradiag</command>
+	<depend type="terminated">slm_normal_ready</depend>
+	<oneshot>false</oneshot>
+	
+	<reset_level>SERVICE_ONLY</reset_level>
+	<user>cameradiag:cameradiag</user>
+	<type>cameradiag_t</type>
+</component>
+
+<component name="oneshot_app">
+	<command>/usr/bin/cameradiag</command>
+	<depend type="terminated">slm_normal_ready</depend>
+	<oneshot>false</oneshot>
+	
+	<user>cameradiag:cameradiag</user>
+	<type>cameradiag_t</type>
+</component>
+
+<component name="being_dependent_app">
+	<command>/usr/bin/being_dependent_app</command>
+	<oneshot>false</oneshot>	
+	
+</component>
+
+<component name="being_dependent_session_root">
+	<command>/usr/bin/being_dependent_app</command>
+	<oneshot>false</oneshot>	
+	
+</component>
+
+<component name="resetsoc_app">
+	<command>/usr/bin/cameradiag</command>
+	<depend type="terminated">slm_normal_ready</depend>
+	<depend type="running">being_dependent_app</depend>
+	<oneshot>false</oneshot>
+	
+	<reset_level>SOC</reset_level>
+	<user>cameradiag:cameradiag</user>
+	<type>cameradiag_t</type>
+</component>
+
+<component name="being_dependent_app_attempt_zero">
+	<command>/usr/bin/being_dependent_app</command>
+	<oneshot>false</oneshot>	
+	
+	<attempt>0</attempt>
+</component>
+
+<component name="resetsoc_app_attempt_zero">
+	<command>/usr/bin/cameradiag</command>
+	<depend type="terminated">slm_normal_ready</depend>
+	<depend type="running">being_dependent_app</depend>
+	<oneshot>false</oneshot>
+	
+	<reset_level>SOC</reset_level>
+	<user>cameradiag:cameradiag</user>
+	<type>cameradiag_t</type>
+	<attempt>0</attempt>
+</component>
+
+<component name="self_app_resetsoc">
+	<command>/usr/bin/cameradiag</command>
+	<depend type="terminated">slm_normal_ready</depend>
+	<depend type="running">being_dependent_app</depend>
+	<oneshot>false</oneshot>
+	
+	<launched_by>Others</launched_by>
+	<reset_level>SOC</reset_level>
+	<user>cameradiag:cameradiag</user>
+	<type>cameradiag_t</type>
+</component>
+
+<component name="with_keyword_app">
+	<command>/bin/on</command>
+	<args>-T with_keyword_app_t /usr/bin/with_keyword_app</args>
+	<envvar clear="none"></envvar>
+	<oneshot>false</oneshot>
+	
+	<reset_level>SERVICE_ONLY</reset_level>
+	<monitored_keyword>with_keyword_app</monitored_keyword>	
+	<launched_by>Others</launched_by>
+	<type>with_keyword_app_t</type>
+</component>
+
+<component name="without_keyword_app">
+	<command>/bin/without_keyword_app</command>
+	<envvar clear="none"></envvar>
+	<oneshot>false</oneshot>
+	
+	<reset_level>SERVICE_ONLY</reset_level>
+	<launched_by>Others</launched_by>
+	<type>susd_controller_t</type>
+</component>
+
+<component name="monitor_timeout_action_being_set_app">
+	<command>/bin/without_keyword_app</command>
+	<envvar clear="none"></envvar>
+	<oneshot>false</oneshot>
+	
+	<reset_level>SERVICE_ONLY</reset_level>
+	<launched_by>Others</launched_by>
+	<monitor_timeout>FOLLOW_RESET_LEVEL</monitor_timeout>	
+	<type>susd_controller_t</type>
+</component>
+
+<component name="report_app">
+	<command>/bin/report_app</command>
+	<oneshot>false</oneshot>
+</component>
+
+<component name="session_app">
+	<command>/bin/report_app</command>
+	<oneshot>false</oneshot>
+	<depend type="running" state="session">being_dependent_app</depend>
+
+</component>
+
+<component name="session_app1">
+	<command>/bin/report_app</command>
+	<oneshot>false</oneshot>
+	<depend type="running" state="session">being_dependent_app</depend>
+</component>
+
+<component name="leaf_app_dependon_2_session">
+	<command>/bin/report_app</command>
+	<oneshot>false</oneshot>
+	<depend type="running" state="session">being_dependent_app</depend>
+</component>

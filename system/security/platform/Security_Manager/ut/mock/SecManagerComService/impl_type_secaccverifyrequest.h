@@ -1,0 +1,30 @@
+#ifndef IMPL_TYPE_SECACCVERIFYREQUEST_H
+#define IMPL_TYPE_SECACCVERIFYREQUEST_H
+/***********************************************************************************************************************
+ *
+ * COPYRIGHT RESERVED, Robert Bosch GmbH, 2018. All rights reserved.
+ * The reproduction, distribution and utilization of this document as well as the communication of its contents to
+ * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.
+ * All rights reserved in the event of the grant of a patent, utility model or design.
+ *
+ ***********************************************************************************************************************
+ *
+ * \\file    impl_type_secaccverifyrequest.h
+ * \\authors This file was generated with VRTE DataTypes Generator 
+ *
+ **********************************************************************************************************************/
+#include <ara/core/vector.h>
+#include <cstdint>
+
+/***********************************************************************************************************************
+ *
+ * Typedefs
+ *
+ **********************************************************************************************************************/
+using secaccverifyrequest = struct secaccverifyrequest {
+                               uint32_t sec_level;
+                               ara::core::Vector<uint8_t> cmac_str;
+                             };
+
+#endif
+

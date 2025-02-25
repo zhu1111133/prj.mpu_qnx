@@ -1,0 +1,489 @@
+diff --git a/gtest/googlemock/include/gmock/gmock-matchers.h b/gtest/googlemock/include/gmock/gmock-matchers.h
+index 86be9c1..d32049a 100644
+--- a/gtest/googlemock/include/gmock/gmock-matchers.h
++++ b/gtest/googlemock/include/gmock/gmock-matchers.h
+@@ -3127,11 +3127,25 @@ class FieldsAreMatcherImpl<Struct, IndexSequence<I...>>
+ 
+     std::vector<StringMatchResultListener> inner_listener(sizeof...(I));
+ 
++// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
++// googletest_baremetal modification start
++// @reason This is bug of GHS that cannot parse conditional operator.
++// Check UTAC-168 for more detail.
++// @author uyu1hc
++#if defined(GTEST_OS_BARE_METAL) && (__GHS_VERSION_NUMBER <= 202115)
++     (void)std::initializer_list<int>{(
++        failed_pos == ~size_t{} && !std::get<I>(matchers_).MatchAndExplain(
++                                        std::get<I>(tuple), &inner_listener[I])
++             ? failed_pos = I
++             : 0, 0)...};
++#else
+     VariadicExpand(
+         {failed_pos == ~size_t{} && !std::get<I>(matchers_).MatchAndExplain(
+                                         std::get<I>(tuple), &inner_listener[I])
+              ? failed_pos = I
+              : 0 ...});
++#endif
++// googletest_baremetal modification end 
+     if (failed_pos != ~size_t{}) {
+       *listener << "whose field #" << failed_pos << " does not match";
+       PrintIfNotEmpty(inner_listener[failed_pos].str(), listener->stream());
+@@ -5296,7 +5310,14 @@ PolymorphicMatcher<internal::ExceptionMatcherImpl<Err>> ThrowsMessage(
+   class full_name : public ::testing::internal::MatcherBaseImpl<               \
+                         full_name<GMOCK_INTERNAL_MATCHER_TYPE_PARAMS(args)>> { \
+    public:                                                                     \
+-    using full_name::MatcherBaseImpl::MatcherBaseImpl;                         \
++/* Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.               \
++ * googletest_baremetal modification start                                          \
++ * @reason Original syntax does not standardize. Using full namespace of base  \
++ * class instead                                                               \
++ * @author uyu1hc */                                                           \
++    using ::testing::internal::MatcherBaseImpl<                                \
++      full_name<GMOCK_INTERNAL_MATCHER_TYPE_PARAMS(args)>>::MatcherBaseImpl;   \
++/* googletest_baremetal modification end */                                         \
+     template <typename arg_type>                                               \
+     class gmock_Impl : public ::testing::MatcherInterface<const arg_type&> {   \
+      public:                                                                   \
+diff --git a/gtest/googlemock/include/gmock/gmock-nice-strict.h b/gtest/googlemock/include/gmock/gmock-nice-strict.h
+index b03b770..a313861 100644
+--- a/gtest/googlemock/include/gmock/gmock-nice-strict.h
++++ b/gtest/googlemock/include/gmock/gmock-nice-strict.h
+@@ -134,8 +134,20 @@ class StrictMockImpl {
+ 
+ template <class MockClass>
+ class GTEST_INTERNAL_EMPTY_BASE_CLASS NiceMock
++// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
++// googletest_baremetal modification start
++// @reason GHS add 4 bytes for a pointer to a virtual inheritance table in
++// case MockClass has virtual destructor.
++// Check UTAC-200 for more detail.
++// @author uyu1hc
++#if defined(GTEST_OS_BARE_METAL) && defined(__ghs)
++    : public MockClass,
++      private internal::NiceMockImpl<MockClass> {
++#else
+     : private internal::NiceMockImpl<MockClass>,
+       public MockClass {
++#endif
++// googletest_baremetal modification end
+  public:
+   static_assert(!internal::HasStrictnessModifier<MockClass>(),
+                 "Can't apply NiceMock to a class hierarchy that already has a "
+@@ -174,8 +186,20 @@ class GTEST_INTERNAL_EMPTY_BASE_CLASS NiceMock
+ 
+ template <class MockClass>
+ class GTEST_INTERNAL_EMPTY_BASE_CLASS NaggyMock
++// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
++// googletest_baremetal modification start
++// @reason GHS add 4 bytes for a pointer to a virtual inheritance table in
++// case MockClass has virtual destructor.
++// Check UTAC-200 for more detail.
++// @author uyu1hc
++#if defined(GTEST_OS_BARE_METAL) && defined(__ghs)
++    : public MockClass,
++      private internal::NaggyMockImpl<MockClass> {
++#else
+     : private internal::NaggyMockImpl<MockClass>,
+       public MockClass {
++#endif
++// googletest_baremetal modification end
+   static_assert(!internal::HasStrictnessModifier<MockClass>(),
+                 "Can't apply NaggyMock to a class hierarchy that already has a "
+                 "strictness modifier. See "
+@@ -215,8 +239,20 @@ class GTEST_INTERNAL_EMPTY_BASE_CLASS NaggyMock
+ 
+ template <class MockClass>
+ class GTEST_INTERNAL_EMPTY_BASE_CLASS StrictMock
++// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
++// googletest_baremetal modification start
++// @reason GHS add 4 bytes for a pointer to a virtual inheritance table in
++// case MockClass has virtual destructor.
++// Check UTAC-200 for more detail.
++// @author uyu1hc
++#if defined(GTEST_OS_BARE_METAL) && defined(__ghs)
++    : public MockClass,
++      private internal::StrictMockImpl<MockClass> {
++#else
+     : private internal::StrictMockImpl<MockClass>,
+       public MockClass {
++#endif
++// googletest_baremetal modification end
+  public:
+   static_assert(
+       !internal::HasStrictnessModifier<MockClass>(),
+diff --git a/gtest/googlemock/src/gmock-spec-builders.cc b/gtest/googlemock/src/gmock-spec-builders.cc
+index c7266a3..531d646 100644
+--- a/gtest/googlemock/src/gmock-spec-builders.cc
++++ b/gtest/googlemock/src/gmock-spec-builders.cc
+@@ -652,8 +652,19 @@ class MockObjectRegistry {
+       // RUN_ALL_TESTS() has already returned when this destructor is
+       // called.  Therefore we cannot use the normal Google Test
+       // failure reporting mechanism.
++
++// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
++// googletest_baremetal modification start
++// @reason _exit is not available in GTEST_OS_BARE_METAL (e.g. AURIX or ARM). 
++// _Exit is more standard.
++// @author uyu1hc
++#ifdef GTEST_OS_BARE_METAL
++      _Exit(1);
++#else
+       _exit(1);  // We cannot call exit() as it is not reentrant and
+                  // may already have been called.
++#endif
++// googletest_baremetal modification end 
+     }
+   }
+ 
+diff --git a/gtest/googletest/include/gtest/gtest-matchers.h b/gtest/googletest/include/gtest/gtest-matchers.h
+index 9fa34a0..b119c15 100644
+--- a/gtest/googletest/include/gtest/gtest-matchers.h
++++ b/gtest/googletest/include/gtest/gtest-matchers.h
+@@ -378,8 +378,23 @@ class MatcherBase : private MatcherDescriberInterface {
+     // from the impl, but some users really want to get their impl back when
+     // they call GetDescriber().
+     // We use std::get on a tuple as a workaround of not having `if constexpr`.
++
++    // Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
++    // googletest_baremetal modification start
++    // @reason This modification to make GoogleTest work with CANTATA version < 9.5.
++    // CANTATA cannot parse decltype(&P::Get(m)) for ARMClang. Check UTAC-215 for
++    // more detail.
++    // @author uyu1hc
++#if defined(__QAS_CANTATA__) && defined(__ARMCC_VERSION)
++    const auto customMatcherDescriber = &P::Get(m);
++    nop(customMatcherDescriber);
++    return std::get<(
++        std::is_convertible<decltype(customMatcherDescriber),
++#else
+     return std::get<(
+         std::is_convertible<decltype(&P::Get(m)),
++#endif
++    // googletest_baremetal modification end
+                             const MatcherDescriberInterface*>::value
+             ? 1
+             : 0)>(std::make_tuple(&m, &P::Get(m)));
+diff --git a/gtest/googletest/include/gtest/internal/custom/gtest-port.h b/gtest/googletest/include/gtest/internal/custom/gtest-port.h
+index db02881..5af6326 100644
+--- a/gtest/googletest/include/gtest/internal/custom/gtest-port.h
++++ b/gtest/googletest/include/gtest/internal/custom/gtest-port.h
+@@ -34,4 +34,13 @@
+ #ifndef GOOGLETEST_INCLUDE_GTEST_INTERNAL_CUSTOM_GTEST_PORT_H_
+ #define GOOGLETEST_INCLUDE_GTEST_INTERNAL_CUSTOM_GTEST_PORT_H_
+ 
++// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
++// googletest_baremetal modification start
++// @reason Helper function to suppress warning for unused variable
++// @author uyu1hc
++namespace testing {
++template <class T> inline void nop(const T&) {}
++}
++// googletest_baremetal modification end
++
+ #endif  // GOOGLETEST_INCLUDE_GTEST_INTERNAL_CUSTOM_GTEST_PORT_H_
+diff --git a/gtest/googletest/include/gtest/internal/gtest-port.h b/gtest/googletest/include/gtest/internal/gtest-port.h
+index 0953a78..d1f88e7 100644
+--- a/gtest/googletest/include/gtest/internal/gtest-port.h
++++ b/gtest/googletest/include/gtest/internal/gtest-port.h
+@@ -267,7 +267,22 @@
+ #include <limits>
+ #include <type_traits>
+ 
+-#ifndef _WIN32_WCE
++// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
++// googletest_baremetal modification start
++// @reason Backward compatible with old version
++// @author uyu1hc
++#ifdef BARE_METAL
++# warning "BARE_METAL was changed to GTEST_OS_BARE_METAL!"
++# define GTEST_OS_BARE_METAL BARE_METAL
++#endif
++// googletest_baremetal modification end
++
++// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
++// googletest_baremetal modification start
++// @reason Libraries are not available in GTEST_OS_BARE_METAL too
++// @author uyu1hc
++#if !defined(_WIN32_WCE) && !defined(GTEST_OS_BARE_METAL)
++// googletest_baremetal modification end 
+ # include <sys/types.h>
+ # include <sys/stat.h>
+ #endif  // !_WIN32_WCE
+@@ -363,6 +378,14 @@ typedef struct _RTL_CRITICAL_SECTION GTEST_CRITICAL_SECTION;
+ #include <unistd.h>
+ // Xtensa toolchains define strcasecmp in the string.h header instead of
+ // strings.h. string.h is already included.
++
++// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
++// googletest_baremetal modification start
++// @reason Libraries are not available in GTEST_OS_BARE_METAL
++// @author uyu1hc
++#elif GTEST_OS_BARE_METAL
++// Include nothing
++// googletest_baremetal modification end 
+ #else
+ // This assumes that non-Windows OSes provide unistd.h. For OSes where this
+ // is not the case, we need to include headers that provide the functions
+@@ -792,7 +815,13 @@ typedef struct _RTL_CRITICAL_SECTION GTEST_CRITICAL_SECTION;
+ 
+ // _LIBCPP_VERSION is defined by the libc++ library from the LLVM project.
+ #if !defined(GTEST_HAS_CXXABI_H_)
+-# if defined(__GLIBCXX__) || (defined(_LIBCPP_VERSION) && !defined(_MSC_VER))
++// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
++// googletest_baremetal modification start
++// @reason ARMClang also define _LIBCPP_VERSION as it is LLVM based,
++// but cxxabi.h is not available
++// @author uyu1hc
++# if defined(__GLIBCXX__) || (defined(_LIBCPP_VERSION) && !defined(_MSC_VER) && !defined(GTEST_OS_BARE_METAL))
++// googletest_baremetal modification end
+ #  define GTEST_HAS_CXXABI_H_ 1
+ # else
+ #  define GTEST_HAS_CXXABI_H_ 0
+@@ -2033,6 +2062,33 @@ inline char* StrDup(const char* src) { return strdup(src); }
+ inline int RmDir(const char* dir) { return rmdir(dir); }
+ inline bool IsDir(const StatStruct& st) { return S_ISDIR(st.st_mode); }
+ 
++// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
++// googletest_baremetal modification start
++// @reason These functions are not a standard C++ and not available for
++// GTEST_OS_BARE_METAL. They need to be adapted/implemented or need to
++// return a constant value to be compilable.
++// @author uyu1hc
++#elif GTEST_OS_BARE_METAL
++inline int DoIsATTY(int fd) {
++  nop(fd);
++  return 0;
++}
++inline int StrCaseCmp(const char* s1, const char* s2) {
++  return strcasecmp(s1, s2);
++}
++inline char* StrDup(const char* src) {
++  char* buffer;
++  const size_t len = strlen(src) + 1;
++
++  buffer = static_cast<char*>(malloc(len));
++
++  if (buffer) {
++    memcpy(buffer, src, len);
++  }
++  return buffer;
++}
++// googletest_baremetal modification end 
++
+ #else
+ 
+ typedef struct stat StatStruct;
+@@ -2068,8 +2124,13 @@ GTEST_DISABLE_MSC_DEPRECATED_PUSH_()
+ // StrError() aren't needed on Windows CE at this time and thus not
+ // defined there.
+ 
++// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
++// googletest_baremetal modification start
++// @reason ChDir(), FReopen(), FDOpen(), Read(), Write(), Close(),
++// and StrError() aren't needed on GTEST_OS_BARE_METAL too
++// @author uyu1hc
+ #if !GTEST_OS_WINDOWS_MOBILE && !GTEST_OS_WINDOWS_PHONE && \
+-    !GTEST_OS_WINDOWS_RT && !GTEST_OS_ESP8266 && !GTEST_OS_XTENSA
++    !GTEST_OS_WINDOWS_RT && !GTEST_OS_ESP8266 && !GTEST_OS_XTENSA && !GTEST_OS_BARE_METAL
+ inline int ChDir(const char* dir) { return chdir(dir); }
+ #endif
+ inline FILE* FOpen(const char* path, const char* mode) {
+@@ -2083,14 +2144,15 @@ inline FILE* FOpen(const char* path, const char* mode) {
+   return fopen(path, mode);
+ #endif  // GTEST_OS_WINDOWS && !GTEST_OS_WINDOWS_MINGW
+ }
+-#if !GTEST_OS_WINDOWS_MOBILE
++#if !GTEST_OS_WINDOWS_MOBILE && !GTEST_OS_BARE_METAL
+ inline FILE *FReopen(const char* path, const char* mode, FILE* stream) {
+   return freopen(path, mode, stream);
+ }
+ inline FILE* FDOpen(int fd, const char* mode) { return fdopen(fd, mode); }
+ #endif
+ inline int FClose(FILE* fp) { return fclose(fp); }
+-#if !GTEST_OS_WINDOWS_MOBILE
++#if !GTEST_OS_WINDOWS_MOBILE && !GTEST_OS_BARE_METAL
++// googletest_baremetal modification end
+ inline int Read(int fd, void* buf, unsigned int count) {
+   return static_cast<int>(read(fd, buf, count));
+ }
+diff --git a/gtest/googletest/src/gtest-filepath.cc b/gtest/googletest/src/gtest-filepath.cc
+index 0b56294..b3bb5da 100644
+--- a/gtest/googletest/src/gtest-filepath.cc
++++ b/gtest/googletest/src/gtest-filepath.cc
+@@ -91,10 +91,15 @@ static bool IsPathSeparator(char c) {
+ }
+ 
+ // Returns the current working directory, or "" if unsuccessful.
++// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
++// googletest_baremetal modification start
++// @reason There is no file structure in GTEST_OS_BARE_METAL too
++// @author uyu1hc
+ FilePath FilePath::GetCurrentDir() {
+ #if GTEST_OS_WINDOWS_MOBILE || GTEST_OS_WINDOWS_PHONE ||         \
+     GTEST_OS_WINDOWS_RT || GTEST_OS_ESP8266 || GTEST_OS_ESP32 || \
+-    GTEST_OS_XTENSA
++    GTEST_OS_XTENSA || GTEST_OS_BARE_METAL
++// googletest_baremetal modification end    
+   // These platforms do not have a current directory, so we just return
+   // something reasonable.
+   return FilePath(kCurrentDirectoryString);
+@@ -209,6 +214,13 @@ bool FilePath::FileOrDirectoryExists() const {
+   const DWORD attributes = GetFileAttributes(unicode);
+   delete [] unicode;
+   return attributes != kInvalidFileAttributes;
++// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
++// googletest_baremetal modification start
++// @reason POSIX API is not available in GTEST_OS_BARE_METAL
++// @author uyu1hc
++#elif GTEST_OS_BARE_METAL
++  return false;
++// googletest_baremetal modification end
+ #else
+   posix::StatStruct file_stat{};
+   return posix::Stat(pathname_.c_str(), &file_stat) == 0;
+@@ -236,6 +248,14 @@ bool FilePath::DirectoryExists() const {
+       (attributes & FILE_ATTRIBUTE_DIRECTORY)) {
+     result = true;
+   }
++// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
++// googletest_baremetal modification start
++// @reason POSIX API is not available in GTEST_OS_BARE_METAL
++// @author uyu1hc  
++#elif GTEST_OS_BARE_METAL
++  nop(path);
++  result = false;
++// googletest_baremetal modification end  
+ #else
+   posix::StatStruct file_stat{};
+   result = posix::Stat(path.c_str(), &file_stat) == 0 &&
+@@ -324,7 +344,13 @@ bool FilePath::CreateFolder() const {
+   delete [] unicode;
+ #elif GTEST_OS_WINDOWS
+   int result = _mkdir(pathname_.c_str());
+-#elif GTEST_OS_ESP8266 || GTEST_OS_XTENSA
++
++// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
++// googletest_baremetal modification start
++// @reason There is no file structure in GTEST_OS_BARE_METAL too
++// @author uyu1hc  
++#elif GTEST_OS_ESP8266 || GTEST_OS_XTENSA || GTEST_OS_BARE_METAL
++// googletest_baremetal modification end
+   // do nothing
+   int result = 0;
+ #else
+diff --git a/gtest/googletest/src/gtest-port.cc b/gtest/googletest/src/gtest-port.cc
+index 53a4d37..605fc41 100644
+--- a/gtest/googletest/src/gtest-port.cc
++++ b/gtest/googletest/src/gtest-port.cc
+@@ -46,6 +46,14 @@
+ # ifdef _MSC_VER
+ #  include <crtdbg.h>
+ # endif  // _MSC_VER
++// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
++// googletest_baremetal modification start
++// @reason Exclude POSIX API include for GTEST_OS_BARE_METAL since it is
++// not available.
++// @author uyu1hc
++#elif GTEST_OS_BARE_METAL
++// Include nothing
++// googletest_baremetal modification end
+ #else
+ # include <unistd.h>
+ #endif  // GTEST_OS_WINDOWS
+@@ -93,7 +101,13 @@ namespace internal {
+ // MSVC and C++Builder do not provide a definition of STDERR_FILENO.
+ const int kStdOutFileno = 1;
+ const int kStdErrFileno = 2;
+-#else
++// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
++// googletest_baremetal modification start
++// @reason Does not define stream for system that does not have stream
++// redirection
++// @author uyu1hc
++#elif GTEST_HAS_STREAM_REDIRECTION
++// googletest_baremetal modification end
+ const int kStdOutFileno = STDOUT_FILENO;
+ const int kStdErrFileno = STDERR_FILENO;
+ #endif  // _MSC_VER
+diff --git a/gtest/googletest/src/gtest.cc b/gtest/googletest/src/gtest.cc
+index 21c611a..f699595 100644
+--- a/gtest/googletest/src/gtest.cc
++++ b/gtest/googletest/src/gtest.cc
+@@ -95,6 +95,14 @@
+ #  include <sys/time.h>  // NOLINT
+ # endif  // GTEST_OS_WINDOWS_MINGW
+ 
++// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
++// googletest_baremetal modification start
++// @reason Libraries are not available, since embedded CPUs (e.g. AURIX or ARM Cores) not always have RTCs.
++// @author uyu1hc
++#elif GTEST_OS_BARE_METAL
++// Include nothing 
++// googletest_baremetal modification end
++
+ #else
+ 
+ // cpplint thinks that the header is already included, so we want to
+@@ -1032,6 +1040,12 @@ std::string UnitTestImpl::CurrentOsStackTraceExceptTop(int skip_count) {
+ }
+ 
+ // A helper class for measuring elapsed times.
++
++// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
++// googletest_baremetal modification start
++// @reason Disable timming feature, since is not always available in GTEST_OS_BARE_METAL
++// @author uyu1hc
++#ifndef GTEST_OS_BARE_METAL
+ class Timer {
+  public:
+   Timer() : start_(std::chrono::steady_clock::now()) {}
+@@ -1056,6 +1070,18 @@ TimeInMillis GetTimeInMillis() {
+              std::chrono::system_clock::from_time_t(0))
+       .count();
+ }
++#else // GTEST_OS_BARE_METAL
++class Timer {
++ public:
++  TimeInMillis Elapsed() {
++    return 0;
++  }
++};
++TimeInMillis GetTimeInMillis() {
++  return 0;
++}
++#endif // !GTEST_OS_BARE_METAL
++// googletest_baremetal modification end
+ 
+ // Utilities
+ 
+@@ -3277,8 +3303,13 @@ static void ColoredPrintf(GTestColor color, const char *fmt, ...) {
+   va_list args;
+   va_start(args, fmt);
+ 
++// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
++// googletest_baremetal modification start
++// @reason No coloured output for GTEST_OS_BARE_METAL
++// @author uyu1hc
+ #if GTEST_OS_WINDOWS_MOBILE || GTEST_OS_ZOS || GTEST_OS_IOS || \
+-    GTEST_OS_WINDOWS_PHONE || GTEST_OS_WINDOWS_RT || defined(ESP_PLATFORM)
++    GTEST_OS_WINDOWS_PHONE || GTEST_OS_WINDOWS_RT || defined(ESP_PLATFORM) || GTEST_OS_BARE_METAL
++// googletest_baremetal modification end    
+   const bool use_color = AlwaysFalse();
+ #else
+   static const bool in_color_mode =
+@@ -4087,7 +4118,14 @@ std::string FormatTimeInMillisAsSeconds(TimeInMillis ms) {
+ }
+ 
+ static bool PortableLocaltime(time_t seconds, struct tm* out) {
+-#if defined(_MSC_VER)
++// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
++// googletest_baremetal modification start
++// @reason Ingore timing feature for GTEST_OS_BARE_METAL
++// @author uyu1hc
++#if defined(GTEST_OS_BARE_METAL)
++  return false;
++#elif defined(_MSC_VER)
++// googletest_baremetal modification end
+   return localtime_s(out, &seconds) == 0;
+ #elif defined(__MINGW32__) || defined(__MINGW64__)
+   // MINGW <time.h> provides neither localtime_r nor localtime_s, but uses

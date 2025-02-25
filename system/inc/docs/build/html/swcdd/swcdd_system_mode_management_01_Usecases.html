@@ -1,0 +1,139 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Mode Management &mdash; Bosch China DACC BSW 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/bosch.css?v=3f1c34a4" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.csstabs.css" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js?v=359c27e9"></script>
+      <script src="../_static/doctools.js?v=888ff710"></script>
+      <script src="../_static/sphinx_highlight.js?v=4825356b"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980b9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Bosch China DACC BSW
+              <img src="../_static/Bosch-logotype.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">SWCDD</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_00_cover.html">1. Software Concept and Design Description: &lt;INC&gt;</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_01_Purpose_of_this_document.html">2. Purpose of this Document</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_02_Introduction_to_the_subsystem.html">3. Introduction to the Subsystem / Component</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_03_List_of_Terms_and_Abbreviations.html">4. List of Terms and Abbreviations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_04_Architecture_Driving_Requirement_Groups.html">5. Architecture Driving Requirement Groups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_05_Usecases.html">6. Use Cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_06_High_Level_Design.html">7. High Level Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_07_Detailed_Design.html">8. Detailed Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_08_Verification_Testing_Debugging.html">9. Verification, Testing &amp; Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_09_Requirements_to_other_Components.html">10. Requirements to Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_10_Source_Code_Reference.html">11. Source Code Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_11_References_and_Related_Documents.html">12. References and Related Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_12_Contacts.html">13. SWCDD Contacts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_13_amendments.html">14. Amendments</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980b9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Bosch China DACC BSW</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">System Mode Management</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="system-mode-management">
+<h1>System Mode Management<a class="headerlink" href="#system-mode-management" title="Permalink to this heading"></a></h1>
+<p class="plantuml">
+<img src="../_images/plantuml-7b49345b65294d6c017a9d4d11fa0399f27a810d.png" alt="&#64;startuml
+
+left to right direction
+
+actor SM
+
+rectangle &quot;LCM EINC Channel Dispatcher&quot; {
+  usecase &quot;         Send EINC Msg to MCU        &quot; as 2701_keystore
+  usecase &quot;         receive EINC Msg to MCU     &quot; as 2701_RPMB
+
+}
+
+SM  -d---&gt; 2701_keystore
+SM  -d---&gt; 2701_RPMB
+
+
+&#64;enduml
+"/>
+</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020-2024, Robert Bosch GmbH.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

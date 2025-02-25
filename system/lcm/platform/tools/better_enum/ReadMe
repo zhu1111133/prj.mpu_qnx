@@ -1,0 +1,16 @@
+Sample:
+./better_enum --input_dir=../../py_enum/ --output_dir=../../include/gen/ --default_namespaces=stm
+
+Warning:
+the c++ header files are already generated to compiled path, not work to execute better_enum by hand anymore
+
+The right way:
+call function defined in cmake to generate the header files
+"
+generate_py_enum(
+    INPUT_DIR
+        ${STM_CORE_DIR}/py_enum
+    DEFAULT_NS
+        stm
+)
+"

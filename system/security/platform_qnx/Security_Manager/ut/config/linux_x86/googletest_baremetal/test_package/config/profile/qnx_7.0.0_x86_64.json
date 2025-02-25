@@ -1,0 +1,17 @@
+{
+    "build": {
+        "build_dir_name": "qnx_7.0.0_x86_64",
+        "linker_flags": "qcc.qualification.profile.cmake",
+        "executable_extension": ""
+    },
+    "run": {
+        "machine_type": "qnx",
+        "machine_config": {
+            "host": "localhost",
+            "port": 2222,
+            "username": "qnxuser",
+            "password": "qnxuser"
+        }
+    },
+    "supports_options_tests": true
+}

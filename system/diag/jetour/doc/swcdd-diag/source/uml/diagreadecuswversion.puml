@@ -1,0 +1,76 @@
+@startuml uml
+
+'theme
+skinparam sequence {
+ArrowColor #DarkRed
+ActorBorderColor #DarkRed
+LifeLineBorderColor #DarkRed
+
+ParticipantBorderColor #DarkRed
+ParticipantBackgroundColor #FEFECE
+'PartitionBorderThickness 5
+
+ActorBackgroundColor #FEFECE
+}
+skinparam Shadowing true
+
+actor tester
+
+box "A Core"
+participant "rb-dm" as dm
+participant "rbDiag of MDiag" as rbDiag
+participant "ReadSwVersion of MDiag" as handler
+participant "DiagVariantClient of MDiag" as client
+participant "VariantServer" as var
+end box
+
+tester -> dm ++: Req: 22 F1 95
+dm -> rbDiag --++: Read
+rbDiag -> rbDiag ++ : vProcessMessage
+alt msgid not in T_factories
+    rbDiag --> rbDiag : return DIA_FAILED
+    dm <-- rbDiag ++ : kConditionsNotCorrect
+    tester <- dm -- : 7f 22 31
+else find factory successful
+    rbDiag -> handler **: createInstance
+    rbDiag -> handler ++ : IMessageIdHandler
+    handler -> client ++ : GetSysInfo
+    client -> client ++ : fetchAndUpdateSysInfo
+    alt sysInfo is not ready (sysInfo is empty at first time)
+        client -> client : findAndSubscribeVariant
+        alt variant service find success
+            client -> var ++ : GetSysInfo
+            alt variant server resp in 20s
+                client <-- var -- : sw version
+                client -> client : set sysInfo and set sysInfo ready is true
+                client --> client : return true
+            else variant server do not resp over 20s
+                client --> client : return false
+            end
+        else
+            client --> client : return false
+        end
+    else sysInfo is ready
+        client --> client -- : return true
+    end
+    alt fetchAndUpdateSysInfo return true
+        client -> client : get sw version of sysInfo
+    end
+    handler <-- client -- : return sw version string
+    alt version string is empty
+        rbDiag <-- handler : retCode error
+        rbDiag --> rbDiag : return DIA_FAILED
+    else
+        rbDiag <-- handler -- : retCode success and sw version string set DIA_SUCCESS
+        rbDiag --> rbDiag -- : return DIA_SUCCESS
+    end
+    rbDiag -> handler !! : delete
+    alt DIA_FAILED
+         dm <-- rbDiag ++ : kConditionsNotCorrect
+        tester <- dm -- : 7f 22 22
+    else DIA_SUCCESS
+         dm <-- rbDiag --++ : soc sw version string
+        tester <- dm --: Resp: 62 F1 95 [XX1 XX2 ...]
+    end
+end
+@enduml

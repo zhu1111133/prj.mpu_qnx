@@ -1,0 +1,191 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9. Verification, Testing &amp; Debugging &mdash; Bosch China DACC BSW 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/bosch.css?v=3f1c34a4" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.csstabs.css" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js?v=359c27e9"></script>
+      <script src="../_static/doctools.js?v=888ff710"></script>
+      <script src="../_static/sphinx_highlight.js?v=4825356b"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="10. Requirements to Components" href="swcdd_09_Requirements_to_other_Components.html" />
+    <link rel="prev" title="8. Detailed Design" href="swcdd_07_Detailed_Design.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980b9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Bosch China DACC BSW
+              <img src="../_static/Bosch-logotype.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">SWCDD</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="swcdd_00_cover.html">1. Software Concept and Design Description: &lt;INC&gt;</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_01_Purpose_of_this_document.html">2. Purpose of this Document</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_02_Introduction_to_the_subsystem.html">3. Introduction to the Subsystem / Component</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_03_List_of_Terms_and_Abbreviations.html">4. List of Terms and Abbreviations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_04_Architecture_Driving_Requirement_Groups.html">5. Architecture Driving Requirement Groups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_05_Usecases.html">6. Use Cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_06_High_Level_Design.html">7. High Level Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_07_Detailed_Design.html">8. Detailed Design</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">9. Verification, Testing &amp; Debugging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#iso-26262-performing-a-sw-safety-analysis-a-dependent-failure-analysis">9.1. [ISO 26262] Performing a SW Safety Analysis / a Dependent Failure Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#iso-26262-verification-results-of-the-sw-architectural-design-for-specific-aspects">9.2. [ISO 26262] Verification results of the SW Architectural Design for specific aspects</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_09_Requirements_to_other_Components.html">10. Requirements to Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_10_Source_Code_Reference.html">11. Source Code Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_11_References_and_Related_Documents.html">12. References and Related Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_12_Contacts.html">13. SWCDD Contacts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_13_amendments.html">14. Amendments</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980b9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Bosch China DACC BSW</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">9. </span>Verification, Testing &amp; Debugging</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="verification-testing-debugging">
+<span id="swcdd-verification-testing-debugging"></span><h1><span class="section-number">9. </span>Verification, Testing &amp; Debugging<a class="headerlink" href="#verification-testing-debugging" title="Permalink to this heading"></a></h1>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Involve test team for review.</p>
+<p>Notes:</p>
+<ul class="simple">
+<li><p>Verification criteria are defined in the RM process outside this
+template (if relevant they can be listed in
+<a class="reference internal" href="swcdd_04_Architecture_Driving_Requirement_Groups.html#swcdd-architecture-driving-requirement-groups"><span class="std std-ref">Architecture Driving Requirement Groups</span></a>). Also the
+test specification is a separate document.</p></li>
+</ul>
+<p>List interfaces to read out runtime information for subsystem
+analysis (e.g. also Traces-Classes for used trace tool incl.
+description)</p>
+</div>
+<p>Test features (e.g. automated tests, unit tests, etc.) and special test
+equipment needed for testing and debugging.</p>
+<section id="iso-26262-performing-a-sw-safety-analysis-a-dependent-failure-analysis">
+<span id="swcdd-iso-26262-performing-a-sw-safety-analysis-a-dependent-failure-analysis"></span><h2><span class="section-number">9.1. </span>[ISO 26262] Performing a SW Safety Analysis / a Dependent Failure Analysis<a class="headerlink" href="#iso-26262-performing-a-sw-safety-analysis-a-dependent-failure-analysis" title="Permalink to this heading"></a></h2>
+<div class="admonition caution">
+<p class="admonition-title">Caution</p>
+<blockquote>
+<div><a class="reference internal image-reference" href="../_images/iso_26262.jpg"><img alt="ISO 26262" src="../_images/iso_26262.jpg" style="width: 200px;" /></a>
+</div></blockquote>
+<p><span class="red">Note:</span> addressing</p>
+<ul class="simple">
+<li><p>ISO 26262-6:2018:7.4.10</p></li>
+<li><p>ISO 26262-6:2018:7.4.11</p></li>
+</ul>
+<p>A SW Safety Analysis that identifies or confirms safety-related SW parts and supports specification and
+verifies efficiency of safety mechanisms (SW failures). Please provide a link to the results of both here.</p>
+<ul class="simple">
+<li><p>Link to results of SW Safety Analysis: <strong>&lt;link&gt;</strong></p></li>
+<li><p>Link to results of Dependent Failure Analysis: <strong>&lt;link&gt;</strong></p></li>
+</ul>
+<p>If new hazards have been introduced by the SW architectural design and are not covered by existing safety
+goals, they shall be documented here and evaluated in an additional hazard analysis and risk assessment
+(provide the link if H&amp;R was updated). Furthermore, a new H&amp;R confirmation review must be performed.</p>
+</div>
+</section>
+<section id="iso-26262-verification-results-of-the-sw-architectural-design-for-specific-aspects">
+<span id="swcdd-iso-26262-verification-results-of-the-sw-architectural-design-for-specific-aspects"></span><h2><span class="section-number">9.2. </span>[ISO 26262] Verification results of the SW Architectural Design for specific aspects<a class="headerlink" href="#iso-26262-verification-results-of-the-sw-architectural-design-for-specific-aspects" title="Permalink to this heading"></a></h2>
+<div class="admonition caution">
+<p class="admonition-title">Caution</p>
+<blockquote>
+<div><a class="reference internal image-reference" href="../_images/iso_26262.jpg"><img alt="ISO 26262" src="../_images/iso_26262.jpg" style="width: 200px;" /></a>
+</div></blockquote>
+<p><span class="red">Note:</span> addressing</p>
+<ul class="simple">
+<li><p>ISO 26262-6:2018:7.4.14</p></li>
+<li><p>ISO 26262-6:2018:7.4.9d</p></li>
+</ul>
+<p>Add links here referencing verification results and eventual additional analysis documents that were
+created for the verification of the SW architecture, e.g. when control and data flow analyses are performed
+to prove the suitability of the dynamic design for safety-relevant functions.</p>
+<p>Note: Verification report for the inspection review of this document shall not be added here.
+This section is intended to collect verification reports of specific aspects of the architectural design
+only. The final release of the architecture will be based on this document as well as the partial
+verification reports linked here.</p>
+<ul class="simple">
+<li><p>Link to verification results of SW Architectural Design: <strong>&lt;link&gt;</strong></p></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="swcdd_07_Detailed_Design.html" class="btn btn-neutral float-left" title="8. Detailed Design" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="swcdd_09_Requirements_to_other_Components.html" class="btn btn-neutral float-right" title="10. Requirements to Components" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020-2025, Robert Bosch GmbH.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

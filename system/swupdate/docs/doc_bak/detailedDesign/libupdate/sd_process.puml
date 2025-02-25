@@ -1,0 +1,148 @@
+@startuml
+
+participant "Main" as Main
+participant "up_partition" as part
+participant "up_update" as update
+participant "hobot_ota_ll" as ota_ll
+participant "ota_utils" as ota_uti
+participant "ota_boot_control" as ota_boot
+
+Main->Main++: ota_update_process(zip_path)
+note over Main:
+Main->part++: set_result(PROCESS)
+return
+
+Main->update ++: ota_get_package_path(zip_path)
+update->update ++: loop all files in the (zip_path) that split by ";"
+
+
+return
+return
+
+Main->update++ :ota_start_upgrade()
+
+note over update: 检查格式是否是zip
+update->update : ota_check_package()
+
+note over update: 获取image的总size
+update->update : ota_get_img_size()
+
+note over update: 删除升级包的临时空间
+update->update : clear_ota_unzip_dir()
+
+loop
+note over update: 根据不同的名字，匹配不同的升级方法,目前有4种\n all_in_one\n app/APP \n middleware \n param
+end
+
+alt pkg_name match "all_in_one"
+    update->update++: ota_system_img()
+    update->update++: get_boot_mode()
+    update->ota_uti++: read /proc/cmdline key:hobotboot.mode=XXX
+    return
+    return boot mode
+
+    alt NORMAL_MODE
+        update->update ++ : ota_update_system_normal()
+        note over update: 确保/ota 目录已经挂载 通过df -P -k /ota | grep /ota
+        update->update:  ota_check_mount_point(/ota)
+        note over update: 解压升级包/ota/unzip_dir ，解压前会检查空间是否足够
+        update ->update: unzip_ota_file
+        update -> update: ota_parse_config_file(ota/unzip_dir/data.json)
+        note right update: { antirollbackUpdate_host: "XXX", \n antirollbackUpdate_hsm:"XXX", \n sys_version: "XXX",\n old_sys_version:"XXX",\nbackup_dir:"XXX",\n update_partition:[ {\n  partition_info:[{media:"XX",\n part_type:"XX",\n imgname: "XXX",\n md5sum: "XXX" }]} }
+
+        note over update: 检测是否是系统image 带boot和vbmeta
+        update->update: ota_verify_system_image()
+
+        note over update: 检测gpt.conf种的信息
+        update->update: verify_gpt_config()
+
+        note over update: 验证系统版本/etc/version
+        update->update: verify_sys_version()
+
+        note over update: 防止回滚
+        update->update: verify_antirollback_version()
+
+        note over update: 设置烧写flag
+        update->update: ota_set_up_status(BURN)
+        update->update: ota_set_system_up_status(BURN)
+
+        note over update: 获取当前要刷写的slot
+        update->ota_uti: ota_get_update_slot
+
+        note over update: 设置不能boot的slot
+        update->ota_boot: ota_set_slot_unbootable
+
+        note over update: 分区更新
+        update ->part: ota_update_partiong(unzip_dir)
+
+        loop 循环每一个分区
+            alt 分区是全量
+                part->part ++: ota_update_image()
+                note over part : 生成分区名字
+                part->part:get_part_device_name()
+                note over part: 检查文件是否是image或者bin
+                part->ota_uti:ota_check_file()
+
+                note over part : 把HSM的image dump成img
+                part->part: ota_dump_partition()
+
+                note over part: 刷写,emmc 按照10M 的block块刷写, NOR 按照1M刷写
+
+                part->part: ota_file_to_file()
+
+                note over part : 对image进行 checksum的校验
+                part->part: verify_image_checksum_with_part()
+                return
+            else 分区是差分
+                part->part ++: ota_update_image_inc()
+                note over part : 生成分区名字
+                part->part:get_part_device_name()
+
+                note over part : 对当前面的image进行 checksum的校验，作为还原的旧image
+                part->part: verify_image_checksum_with_part()
+
+                note over part: 检查文件是否是img, 注意:bin 文件不做差分
+                part->ota_uti:ota_check_file()
+
+                note over part : 差分还原,输入当前面的分区路径，差分image路径，输出非活动面的分区路径
+                part->ota_uti:hpathz(cur slot image path,delta image path, dest slot partition path)
+
+                note over part : 对刷写完的image进行校验
+                part->part: verify_image_checksum_with_part()
+
+            end
+        end
+
+        note over update: 不知道干啥
+        update->update: ota_set_part_array()
+
+        return
+
+
+    else RECOVERY_MODE
+        update->update ++ : ota_update_system_recovery()
+        return
+    end
+
+    return
+
+end
+
+alt pkg_name match "app"
+
+end
+
+alt pkg_name match "middleware"
+
+end
+
+alt pkg_name match "param"
+
+end
+
+return
+
+
+
+
+@enduml

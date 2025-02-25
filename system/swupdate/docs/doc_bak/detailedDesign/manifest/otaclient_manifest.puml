@@ -1,0 +1,24 @@
+{
+    "totalsize": 5636572865,
+    "artefact_type": "zip",
+    "create_date": "2023-12-13 16:48:42.643221",
+    "manifest_version": "1.1.2",
+    "variant": {
+        "internal_build_id": "WAVE3-W3_SWUPDATE-202312131625CST-FULL-NM185",
+        "soc_p_variant": "WAVE3-SOC-develop_6.0.7_R2306-202312131625CST-Master",
+        "soc_s_variant": "WAVE3-SOC-develop_6.0.7_R2306-202312131625CST-Slave"
+    },
+    "upgrade_type": "full",
+    "enableclone": 1,
+    "enablerollback": 1,
+    "otaAutoReset": 1,
+    "preaction": {
+        "program_name": "release_space",
+        "arguments": "-i 2 -p 6400",
+        "sync": 0
+    },
+    "postaction": {
+        "program_name": "restart",
+        "sync": 1
+    }
+}

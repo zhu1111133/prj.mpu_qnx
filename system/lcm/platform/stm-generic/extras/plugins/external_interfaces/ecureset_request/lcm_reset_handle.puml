@@ -1,0 +1,46 @@
+@startuml
+
+
+participant DIA order 4
+
+box "LCM" #lightblue
+participant FsmManagerOsm order 1
+participant SehEcuRstReq order 2
+participant ECUResetRequest order 3
+participant FsmMachineFg order 0
+end box
+== ECUResetRequest contructor ==
+ECUResetRequest -> ECUResetRequest: Read rapid shutdown form persist
+ECUResetRequest [#red]-> FsmManagerOsm: ReqMsg:rapidShutdownFlg
+FsmManagerOsm [#red]-> ECUResetRequest: RspMsg:rapidShutdownaccept
+
+== DIA RequestReset ==
+DIA -> ECUResetRequest: RequestReset(resetType, id, metaInfo)
+
+group #lightgreen ResetIsPossible
+  SehEcuRstReq -[hidden]> SehEcuRstReq
+  ECUResetRequest [#red]-> SehEcuRstReq: ReqMsg:MsgRequestReset
+  SehEcuRstReq -> SehEcuRstReq:handle reset type
+  SehEcuRstReq [#red]-> FsmManagerOsm:ReqMsg:requestDiagnosticReset
+  FsmManagerOsm [#red]-> SehEcuRstReq:RspMsg:responseDiagnosticReset
+
+  SehEcuRstReq  [#red]-> ECUResetRequest:RspMsg:MsgRequestReset->accept
+  ECUResetRequest -> DIA: success
+else #pink Reset not allowed
+  SehEcuRstReq  [#red]-> ECUResetRequest:RspMsg:MsgRequestReset->reject
+  ECUResetRequest -> DIA: kResetTypeNotSupported
+end
+
+== DIA ExecuteReset (currently only a single Softwarecluster available)==
+DIA -> ECUResetRequest: ExecuteReset(metaInfo)
+ECUResetRequest [#red]-> SehEcuRstReq:ReqMsg:requestDiagnosticReset
+
+    group #white kHardReset
+    else #lightGrey kSoftReset
+    else #DarkGrey kKeyOffOn
+    end
+SehEcuRstReq [#red]-> FsmMachineFg:MachineFg:Restart
+== DIA EnableRapidShutdown ==
+ECUResetRequest [#red]-> FsmManagerOsm: Msg:rapidShutdownFlg
+FsmManagerOsm [#red]-> ECUResetRequest: Msg:rapidShutdownaccept
+@enduml

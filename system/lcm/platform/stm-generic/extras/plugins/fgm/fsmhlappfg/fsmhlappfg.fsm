@@ -1,0 +1,167 @@
+// FSMName must be lower case since CC naming convention for files do not allow CamelCase
+FSMName fsmhlappfg
+Context contextapplicationstate
+Initial TOPLEVEL {}
+Version FunctionGroup HlAppFG state machine 08/2019 STM Team
+{
+    (TOPLEVEL)
+    [
+        Default     Off     {}
+    ]
+    {
+        //<event>               <NextState> <guard> <event> <action>
+        evSetStateFailed        ErrorState  {}      {}      {}
+    }
+
+    Off : TOPLEVEL
+    [
+    ]
+    {
+        //<event>                   <NextState> <guard> <event> <action>
+        evSetHlAppFgOn            *           {}      {}      {requestSetStateOn}
+        evSetStateSuccessOn         On          {}      {}      {}
+        evSetStateFailedOn          ErrorState  {}      {}      {}
+
+        evSetHlAppFgHIL           *           {}      {}      {requestSetStateHIL}
+        evSetStateSuccessHIL        HIL         {}      {}      {}
+        evSetStateFailedHIL         ErrorState  {}      {}      {}
+
+        evSetHlAppFgHOL           *           {}      {}      {requestSetStateHOL}
+        evSetStateSuccessHOL        HOL         {}      {}      {}
+        evSetStateFailedHOL         ErrorState  {}      {}      {}
+
+        evSetHlAppFgSWUpdate      *           {}      {}      {requestSetStateSWUpdate}
+        evSetStateSuccessSWUpdate   SWUpdate    {}      {}      {}
+        evSetStateFailedSWUpdate    ErrorState  {}      {}      {}
+
+        evSetHlAppFgDV            *           {}      {}      {requestSetStateDV}
+        evSetStateSuccessDV         DV          {}      {}      {}
+        evSetStateFailedDV          ErrorState  {}      {}      {}
+
+        evSetHlAppFgCF            *           {}      {}      {requestSetStateCF}
+        evSetStateSuccessCF         CF          {}      {}      {}
+        evSetStateFailedCF          ErrorState  {}      {}      {}
+
+        evSetHlAppFgEOL           *           {}      {}      {requestSetStateEOL}
+        evSetStateSuccessEOL        EOL         {}      {}      {}
+        evSetStateFailedEOL         ErrorState  {}      {}      {}
+
+        evSetHlAppFgRCM           *           {}      {}      {requestSetStateRCM}
+        evSetStateSuccessRCM        RCM         {}      {}      {}
+        evSetStateFailedRCM         ErrorState  {}      {}      {}
+
+        evSetHlAppFgCalibrate     *           {}      {}      {requestSetStateCalibrate}
+        evSetStateSuccessCalibrate  Calibrate   {}      {}      {}
+        evSetStateFailedCalibrate   ErrorState  {}      {}      {}
+
+        evSetHlAppFgVerify        *           {}      {}      {requestSetStateVerify}
+        evSetStateSuccessVerify     Verify      {}      {}      {}
+        evSetStateFailedVerify      ErrorState  {}      {}      {}
+    }
+
+    On : TOPLEVEL
+    [
+    ]
+    {
+        //<event>                   <NextState> <guard> <event> <action>
+        evSetHlAppFgOff           *           {}      {}      {requestSetStateOff}
+        evSetStateSuccessOff        Off         {}      {}      {}
+        evSetStateFailedOff         ErrorState  {}      {}      {}
+        evSetHlAppFgCF            *           {}      {}      {requestSetStateCF}
+        evSetStateSuccessCF         CF          {}      {}      {}
+        evSetStateFailedCF          ErrorState  {}      {}      {}
+    }
+    HIL : TOPLEVEL
+    [
+    ]
+    {
+        //<event>                   <NextState> <guard> <event> <action>
+        evSetHlAppFgOff           *           {}      {}      {requestSetStateOff}
+        evSetStateSuccessOff        Off         {}      {}      {}
+        evSetStateFailedOff         ErrorState  {}      {}      {}
+    }
+    HOL : TOPLEVEL
+    [
+    ]
+    {
+        //<event>                   <NextState> <guard> <event> <action>
+        evSetHlAppFgOff           *           {}      {}      {requestSetStateOff}
+        evSetStateSuccessOff        Off         {}      {}      {}
+        evSetStateFailedOff         ErrorState  {}      {}      {}
+    }
+    SWUpdate : TOPLEVEL
+    [
+    ]
+    {
+        //<event>                   <NextState> <guard> <event> <action>
+        evSetHlAppFgOff           *           {}      {}      {requestSetStateOff}
+        evSetStateSuccessOff        Off         {}      {}      {}
+        evSetStateFailedOff         ErrorState  {}      {}      {}
+    }
+    DV : TOPLEVEL
+    [
+    ]
+    {
+        //<event>                   <NextState> <guard> <event> <action>
+        evSetHlAppFgOff           *           {}      {}      {requestSetStateOff}
+        evSetStateSuccessOff        Off         {}      {}      {}
+        evSetStateFailedOff         ErrorState  {}      {}      {}
+    }
+    CF : TOPLEVEL
+    [
+    ]
+    {
+        //<event>                   <NextState> <guard> <event> <action>
+        evSetHlAppFgOff           *           {}      {}      {requestSetStateOff}
+        evSetStateSuccessOff        Off         {}      {}      {}
+        evSetStateFailedOff         ErrorState  {}      {}      {}
+        evSetHlAppFgOn             *           {}      {}      {requestSetStateOn}
+        evSetStateSuccessOn         On          {}      {}      {}
+        evSetStateFailedOn          ErrorState  {}      {}      {}
+    }
+    EOL : TOPLEVEL
+    [
+    ]
+    {
+        //<event>                   <NextState> <guard> <event> <action>
+        evSetHlAppFgOff           *           {}      {}      {requestSetStateOff}
+        evSetStateSuccessOff        Off         {}      {}      {}
+        evSetStateFailedOff         ErrorState  {}      {}      {}
+    }
+    RCM : TOPLEVEL
+    [
+    ]
+    {
+        //<event>                   <NextState> <guard> <event> <action>
+        evSetHlAppFgOff           *           {}      {}      {requestSetStateOff}
+        evSetStateSuccessOff        Off         {}      {}      {}
+        evSetStateFailedOff         ErrorState  {}      {}      {}
+    }
+    Calibrate : TOPLEVEL
+    [
+    ]
+    {
+        //<event>                   <NextState> <guard> <event> <action>
+        evSetHlAppFgOff           *           {}      {}      {requestSetStateOff}
+        evSetStateSuccessOff        Off         {}      {}      {}
+        evSetStateFailedOff         ErrorState  {}      {}      {}
+    }
+    Verify : TOPLEVEL
+    [
+    ]
+    {
+        evSetHlAppFgOff       *           {}      {}      {requestSetStateOff}
+        evSetStateSuccessOff    Off         {}      {}      {}
+        evSetStateFailedOff     ErrorState  {}      {}      {}
+    }
+    ErrorState : TOPLEVEL
+    [
+    ]
+    {
+        //<event>               <NextState> <guard> <event> <action>
+        evSetHlAppFgOn        *           {}      {}      {requestSetStateOn}
+        evSetStateSuccessOn     On          {}      {}      {}
+        evSetHlAppFgOff       *           {}      {}      {requestSetStateOff}
+        evSetStateSuccessOff    Off         {}      {}      {}
+    }
+}

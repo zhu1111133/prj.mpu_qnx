@@ -1,0 +1,92 @@
+@startuml uml
+
+'theme
+skinparam component {
+ArrowColor #DarkRed
+ActorBorderColor #DarkRed
+LifeLineBorderColor #DarkRed
+
+ParticipantBorderColor #DarkRed
+ParticipantBackgroundColor #FEFECE
+ActorBackgroundColor #FEFECE
+
+BackgroundColor<<evm>> YellowGreen
+}
+skinparam Shadowing true
+
+title Packages - EvM Component Diagram
+
+skinparam node {
+BackgroundColor #LightBlue
+}
+
+legend top right
+<font color=YellowGreen>  ■ </font>  EvM Module
+<font color=LightYellow>  ■ </font>  BSW Module
+<font color=Orange>  ■ </font>  ASW Module
+<font color=DarkRed>——</font> Event Report
+<font color=Green>——</font> Event Report
+<font color=Gray>——</font> Diag Comm
+<font color=Blue>——</font> NvM related
+endlegend
+
+node "MCU Domain" {
+
+    component "                     rbEvM                     " as rbEvM <<evm>>
+    component "Dem" as Dem <<evm>>
+    component "FiM" as FiM <<evm>>
+    component "rba_DemBfm" as BFM <<evm>>
+    component " Dcm " as Dcm #LightYellow
+    component " NvM " as NvM #LightYellow
+    component " Activities " as ASW #Orange
+    component " SWCs " as SWCs #LightYellow
+    component "Mcu FCT" as McuFCT #Orange
+    component " FUSA " as FUSA #LightYellow
+    component "    BSWs    " as BSWs #LightYellow
+    component "INC Wrapper" as INCWrapper #LightYellow
+
+    rbEvM -right-> INCWrapper #Green
+    rbEvM <-right- INCWrapper #DarkRed
+    rbEvM -down-> Dem #DarkRed
+    rbEvM <-up- SWCs #DarkRed
+    rbEvM <-up- FUSA #DarkRed
+    rbEvM  <-down- FiM #Green
+    ASW -down-> rbEvM #DarkRed
+    rbEvM -up-> McuFCT #Green
+    Dem <-down- BSWs #DarkRed
+    Dem -down-> BFM #DarkRed
+    NvM <-right-> Dem #Blue
+    NvM <-down-> BFM #Blue
+    BFM  <-right-> Dcm #Gray
+    Dem <-down-> Dcm #Gray
+    Dem -right-> FiM #Green
+    rbEvM <-down-> NvM #Blue
+}
+
+node "Soc Domain" {
+
+    component "INC Service" as INCService #LightYellow
+    component "EvM Service" as EvM <<evm>>
+    component "HardWare Monitor" as HwMonitor #LightYellow
+    component "LCM" as LCM #LightYellow
+    component "NetCom" as NetCom #LightYellow
+    component "Activities" as Activities #Orange
+    component "Soc FCT" as SocFCT #Orange
+    component "ESME" as ESME #Orange
+    component "Camera" as Camera #Orange
+
+    EvM <-up- Camera #DarkRed
+    EvM <-up- ESME #DarkRed
+    EvM -up-> SocFCT #Green
+    EvM <-up- Activities #DarkRed
+    EvM <-down- HwMonitor #DarkRed
+    EvM <-down- LCM #DarkRed
+    EvM <-down- NetCom #DarkRed
+    INCService -right-> EvM #Green
+    INCService <-right- EvM #DarkRed
+}
+
+
+INCWrapper <-right-> INCService : eth
+
+@enduml

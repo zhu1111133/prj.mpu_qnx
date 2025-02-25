@@ -1,0 +1,19 @@
+{
+    "build": {
+        "build_dir_name": "armclang_6.6.4_armv8-a_cortex-a53",
+        "linker_flags": "armclang6_a53.qualification.profile.cmake",
+        "executable_extension": ".elf"
+    },
+    "run": {
+        "machine_type": "trace32",
+        "machine_config": {
+            "cpu": "CortexA53",
+            "simulator": {
+                "binary": "t32marm.exe",
+                "config_file": "config.t32",
+                "cmm_file": "t32.cmm"
+            }
+        }
+    },
+    "supports_options_tests": false
+}

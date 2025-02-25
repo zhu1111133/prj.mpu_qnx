@@ -1,0 +1,90 @@
+@startuml
+package Supervision_Handler {
+  class SupervisionHandler #00C0FF {
+    #CEventLoop : m_events
+    #eh::CIEventHandler& : m_eh
+    +SupervisionHandler(eh::CIEventHandler&)
+  }
+
+  class AliveSupervision #00D000 {
+  }
+}
+
+package Supervision_Handler_Project {
+  class SupervisionHandlerProject #00C0FF {
+    #ara::phm::SupervisedEntity& : m_supervisedEntityStm
+    +reportAliveSupervisionHeartbeat()
+  }
+}
+
+package Platform_Health_Management {
+  class SupervisedEntity {
+    +ReportCheckpoint()
+  }
+}
+
+package Event_Handler {
+  class CIEvenHandler {
+    +registerClient(..., <color:red>const std::string& f_name, bool f_isSupervised<color:black>)
+    +intRegisterAtEventHandler(..., <color:red>const std::string& f_name, bool f_isSupervised<color:black>)
+    +intRemoveClientAtEventHandler(..., <color:red>const std::string& f_name, bool f_isSupervised<color:black>)
+  }
+}
+
+package Common {
+  note top of CEventLoop : The CEventLoop class is intentionally not chosen\nto interact with the SupervisionHandler. Class\nCIEventHandler is the better option. See the\ndetailed design of the "Alive-Supervision".
+  class CEventLoop {
+    +CEventLoop()
+    +push()
+  }
+
+  class CIEvenAcceptor {
+    +acceptEvent()
+  }
+}
+
+package Interface_Plugin_XYZ {
+  class CXYZ {
+    #CEventLoop : m_events
+    #eh::CIEventHandler& : m_eh
+    +XYZ(eh::CIEventHandler&)
+  }
+}
+
+package Subsystem_ABC {
+  class CABC {
+    #CEventLoop : m_events
+    #eh::CIEventHandler& : m_eh
+    +ABC(eh::CIEventHandler&)
+  }
+}
+
+Supervision_Handler_Project -[hidden]d-> Platform_Health_Management
+Platform_Health_Management -[hidden]r-> Supervision_Handler
+Supervision_Handler_Project -[hidden]r--> Event_Handler
+Event_Handler -[hidden]d--> Subsystem_ABC
+Subsystem_ABC -[hidden]r-> Interface_Plugin_XYZ
+Supervision_Handler -[hidden]r--> Common
+
+CEventLoop -[hidden]r-> CIEvenAcceptor
+SupervisionHandler -[hidden]d-> AliveSupervision
+
+CIEvenHandler -d-|> CIEvenAcceptor 
+CIEvenHandler "1" o-d--> CEventLoop
+
+SupervisionHandler "1" o-d-> AliveSupervision
+SupervisionHandlerProject -d-|> SupervisionHandler
+SupervisionHandlerProject "1" o-d-> SupervisedEntity
+
+SupervisionHandler -r-|> CIEvenAcceptor
+SupervisionHandler "1" o-r-> CEventLoop
+SupervisionHandler "1" o-r-> CIEvenHandler
+
+CABC -u-|> CIEvenAcceptor
+CABC "1" o-u-> CEventLoop
+CABC "1" o-u-> CIEvenHandler
+
+CXYZ "1" o-u-> CEventLoop
+CXYZ "1" o-u-> CIEvenHandler
+
+@enduml

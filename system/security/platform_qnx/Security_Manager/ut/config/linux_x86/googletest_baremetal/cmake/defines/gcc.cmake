@@ -1,0 +1,12 @@
+list(APPEND GTEST_DEFINES
+    GTEST_HAS_CLONE=0
+    GTEST_HAS_EXCEPTIONS=0
+    GTEST_HAS_POSIX_RE=0
+    GTEST_HAS_PTHREAD=0
+    GTEST_HAS_RTTI=0
+    GTEST_HAS_STD_WSTRING=0
+    GTEST_HAS_SEH=0
+    # Death test is activated automatically based on platform
+    # and it requires GTEST_HAS_STREAM_REDIRECTION to work.
+    # GTEST_HAS_STREAM_REDIRECTION=0 
+)

@@ -1,0 +1,8 @@
+import RB.EincInterfacePackage.EincInterface
+
+package RB.EincClientComponentPackage{
+	component EincClientComponent {
+		provide RPortEinc for EincInterface
+	}
+	
+}

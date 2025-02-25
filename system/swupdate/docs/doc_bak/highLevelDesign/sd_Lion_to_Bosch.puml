@@ -1,0 +1,174 @@
+@startuml
+title
+<i>Sequence between Lion and Bosch (0.2)
+end title
+
+actor user
+entity "<b><color : blue>LiteApp(Lion)" as LiteApp
+entity "<b><color : green>LiteAppLib.so(Bosch)" as LiteLib
+entity "<b><color : green>Exe_OTAClient" as OTAC
+
+
+group #F0FFFF 升级准备 (正常模式/升级模式)
+    user->LiteApp++: 程序启动
+
+    note over LiteApp: 智能ECU初始化
+        LiteApp->LiteLib++: int32_t lionOtaOemInit(void)
+        note right LiteLib : 系统启动时，如果ADCC的Upgrade还没有ready，bosch不允许调用其他接口，进行查询或者触发升级。\nBosch准备把LionOtaOemInit做成同步，等ADCC完全ready后返回,如果系统异常，无法自恢复,需要保证这个接口一个能返回。
+
+        loop 是否超时或者已经获取到初始化结果
+            LiteLib->OTAC: 查询是否初始化完成
+        end
+        return ErrorCode 需要判断这个ErrorCode，如果成功，说明初始化成功，如果失败，返回对应的ErrorCode
+
+    note over LiteApp: 注册升级进度的回调接口
+        LiteApp->LiteLib++: int32_t lionOtaRegisterUpgradeProgressCallback
+        LiteLib->LiteLib: set m_UpgradeProgressCallback 
+        return ErrorCode
+
+    note over LiteApp: 注册升级结果的回调接口
+        LiteApp->LiteLib++: int32_t lionOtaRegisterUpgradeResultCallback
+        LiteLib->LiteLib: set m_UpgradeResultCallback
+        return ErrorCode
+
+    note over LiteApp: 获取零件版本信息/同步接口
+        note over LiteApp: <color:red>  此接口参数个数和文档不一致，文档中没有len,应该文档错误
+        LiteApp->LiteLib++: void lionOtaDidRead(pstEcuId,待读取的DID,读出的DID信息,DID信息长度)
+
+        LiteLib->OTAC++: did读取
+        return did值
+
+        return ErrorCode
+end
+
+group #F0F0F0 升级中
+
+      note over LiteApp: 执行智能ECU的升级/异步接口
+            note over LiteApp: <color:red> QA : To Lion\n 这个接口缺少一个rsa的path.	RSA文件方案待定；雄狮王工确认
+            LiteApp->LiteLib++: int32_t lionOtaDoUpgrade(pstEcuId, imagePath)
+
+            LiteLib->OTAC++: 触发升级
+            OTAC->OTAC: 校验+进升级模式
+            return
+
+            return ErrorCode
+
+==重启 <color:red>进入<color:green>升级模式==
+
+    note over LiteApp: 查询智能ECU的升级进度
+        LiteApp->LiteLib++: int32_t lionOtaGetUpgradeProgress(pstEcuId, iProgress)
+
+        LiteLib->OTAC++: 查询升级进度
+        return 升级进度
+
+        return ErrorCode
+
+    note over LiteApp: 查询智能ECU的升级结果
+        note over LiteApp:  升级中，返回一个升级过程中的状态码
+        LiteApp->LiteLib++: int32_t lionOtaGetUpgradeResult(pstEcuId, iResult)
+        LiteLib->OTAC++: 查询升级结果
+        return 查询升级结果
+        return ErrorCode/ UPGRADING
+end
+
+==安装成功==
+group #F0F0FF 重启前激活 
+
+    OTAC->OTAC: 切换分区
+
+    user->LiteApp: 设备下电
+
+    note over LiteApp: 智能ECU反初始化
+    LiteApp->LiteLib++: void lionOtaOemDeinit()
+    return ErrorCode
+
+    OTAC->OTAC: 重启
+
+return
+
+==重启 <color:red>保持<color:green>升级模式==
+
+end
+group #F0F0FF 重启后激活 
+    user->LiteApp++: 程序启动
+
+
+    note over LiteApp: 智能ECU初始化
+        LiteApp->LiteLib++: int32_t lionOtaOemInit(void)
+  
+        loop 是否超时或者已经获取到初始化结果
+            LiteLib->OTAC: 查询是否初始化完成
+        end
+        return ErrorCode 需要判断这个ErrorCode，如果成功，说明初始化成功，如果失败，返回对应的ErrorCode
+
+    note over LiteApp: 注册升级进度的回调接口
+        LiteApp->LiteLib++: int32_t lionOtaRegisterUpgradeProgressCallback
+        LiteLib->LiteLib: set m_UpgradeProgressCallback 
+        return ErrorCode
+
+    note over LiteApp: 注册升级结果的回调接口
+        LiteApp->LiteLib++: int32_t lionOtaRegisterUpgradeResultCallback
+        LiteLib->LiteLib: set m_UpgradeResultCallback
+        return ErrorCode
+
+
+    LiteLib->OTAC++: 获取升级结果，如果在升级中，主动callback 通知lion
+    return
+    note over LiteLib :  如果升级结果没有变化，但是升级进度有变化，只需要回调升级进度就可以了.
+    OTAC->OTAC: 检查分区切换
+    LiteLib->LiteApp: UpgradeResultCallback(pstEcuId,current_result : <color green> WRITEDONE)
+    LiteLib->LiteApp: UpgradeProgressCallback(pstEcuId,current_progress : 100)
+
+    LiteApp->LiteApp:拿到WRITEDONE的结果后，需要触发重启激活功能。<color:red> 不用切面
+
+    LiteApp->LiteLib++: void lionOtaUpdateAndReboot()
+    LiteLib->OTAC++: 重启
+    OTAC->OTAC: 复制hsm back到main+重启
+    return
+    return
+
+end
+
+==重启 <color:red>退出<color:green>升级模式==
+group #F0F0FF 重启全功能使能
+    user->LiteApp++: 程序启动
+
+
+    note over LiteApp: 智能ECU初始化
+        LiteApp->LiteLib++: int32_t lionOtaOemInit(void)
+
+        loop 是否超时或者已经获取到初始化结果
+            LiteLib->OTAC: 查询是否初始化完成
+        end
+        return ErrorCode 需要判断这个ErrorCode，如果成功，说明初始化成功，如果失败，返回对应的ErrorCode
+
+    note over LiteApp: 注册升级进度的回调接口
+        LiteApp->LiteLib++: int32_t lionOtaRegisterUpgradeProgressCallback
+        LiteLib->LiteLib: set m_UpgradeProgressCallback
+        return ErrorCode
+
+    note over LiteApp: 注册升级结果的回调接口
+        LiteApp->LiteLib++: int32_t lionOtaRegisterUpgradeResultCallback
+        LiteLib->LiteLib: set m_UpgradeResultCallback
+        return ErrorCode
+
+
+    LiteLib->OTAC++: 获取升级结果，如果在升级中，主动callback 通知lion
+    return
+    note over LiteLib :  如果升级结果没有变化，但是升级进度有变化，只需要回调升级进度就可以了.
+    LiteLib->LiteApp: UpgradeResultCallback(pstEcuId,current_result : <color green>SUCCEED)
+    LiteLib->LiteApp: UpgradeProgressCallback(pstEcuId,current_progress : 100)
+
+end
+
+
+box "Exe_LiteApp" #F0FFF0
+    participant LiteApp
+    participant LiteLib
+end box
+
+box "Exe_OTAClient" #LightBlue
+    participant OTAC
+
+end box
+@enduml

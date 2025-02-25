@@ -1,0 +1,22 @@
+@startjson
+{
+    "general": {
+        "manifest_format": "json",
+        "manifest_version": "20-11",
+        "maximum_supported_ucm_version": "20-11",
+        "minimum_supported_ucm_version": "20-11"
+    },
+    "security_values": {
+        "crypto_object_reference": "Crypto Object Reference",
+        "crypto_object_size": 2134,
+        "crypto_object_type": "CryptoObjectType",
+        "hash_algorithm": "SHA-2 256",
+        "sec_operation_type": "verify",
+        "security_config": 123,
+        "signature_algorithm": "Ed25519",
+        "signature_size": 12345,
+        "signature_value": "3425sadgfgsdgfsdfgsdfgsd"
+    },
+    "update_manifest": "{\"action\": \"install\", \"artifacts\": [{\"artifact_address\": \"file:///\", \"artifact_compression\": \"none\", \"artifact_deployed_size\": 234653, \"artifact_format\": \"tar\", \"artifact_id\": 0, \"artifact_install_configuration\": {\"installer_input_value\": \"0\"}, \"artifact_package_size\": 841728, \"artifact_security\": {\"certificate_size\": 1234, \"certificate_value\": \"1234\", \"checksum_type\": \"SHA-2 256\", \"checksum_value\": \"1234\", \"cmac_id\": 2134, \"secure_configuration\": \"1234\", \"security_value\": \"27fbf99d23a5fa825be8ac8ca24c84a6747688f0e868fa5892cc497a840f4e59\"}, \"artifact_source\": \"kLocalPacket\", \"artifact_target\": \"/opt\", \"artifact_type\": \"kApplication\"}], \"dependencies\": {\"Item\": [{\"name\": \"swp2\", \"type\": \"SoftwareCluster\", \"version_code\": \"f91d9eb84e55f4e1c01c9c9361084d21272b84a0f91d9eb84e55f4e1c01c9c9361084d21272b84a0f91d9eb84e55f4e1c01c9c9361084d21272b84a0f91d9ebd\", \"version_name\": \"2.1.1\"}]}, \"failure_configuration\": {\"script\": 0, \"stm_request\": \"default\"}, \"name\": \"default\", \"number_of_artifacts\": 1, \"packager_id\": 2387642, \"post_verification_reboot\": true, \"postinstall_configuration\": {\"script\": 0, \"stm_request\": \"default\"}, \"pre_activate_reboot\": true, \"preconditions\": {\"Item\": [{\"name\": \"swp0\", \"version_code\": \"f91d9eb84e55f4e1c01c9c9361084d21272b84a0f91d9eb84e55f4e1c01c9c9361084d21272b84a0f91d9eb84e55f4e1c01c9c9361084d21272b84a0f91d9ebd\", \"version_name\": \"1.1.1\"}]}, \"preinstall_configuration\": {\"script\": 0, \"stm_request\": \"default\"}, \"rollback_configuration\": {\"script\": 0, \"stm_request\": \"default\"}, \"time_stamp\": 1235, \"total_received_artifacts_size\": 2345234523, \"verification_configuration\": [], \"version_code\": \"f91d9eb84e55f4e1c01c9c9361084d21272b84a0f91d9eb84e55f4e1c01c9c9361084d21272b84a0f91d9eb84e55f4e1c01c9c9361084d21272b84a0f91d9ebd\", \"typeapproval\": \"India\", \"license\": \"VRTE\", \"releasenotes\": \"Draft\", \"version_name\": \"1.0.1\"}"
+}
+@endjson

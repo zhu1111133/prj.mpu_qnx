@@ -1,0 +1,182 @@
+@startuml
+title
+<i>OTA Approval Sequence(Released 1.0)
+end title
+legend top
+OTA Approval Sequence
+
+Actor color define:
+blue : ota vendor
+green : bosch bsw
+red : bosch vrte
+end legend
+
+actor User
+
+entity "<b><color : green>OTA Client (Adapter)" as OTA
+entity "<b><color : green>Vehicle Driver Interface" as VDI
+entity "<b><color : red>UCM Master" as UCMM
+entity "<b><color : green>Vehicle State Manager" as VSM
+entity "<b><color : red>UCM (Orin A)" as UCMA
+entity "<b><color : red>UCM (Orin B)" as UCMB
+entity "<b><color : red>Flashing Adapter (Orin A)" as FA
+entity "<b><color : red>MCU (A)" as MCUA
+entity "<b><color : red>MCU (B)" as MCUB
+entity "<b><color : red>Ethernet Switch AAP" as ES
+
+entity "<b><color : green>SystemInfo Service" as VS
+
+activate OTA
+UCMM --> OTA: : TransferState = kIdle
+note over OTA:This API not be used.
+OTA-> UCMM: GetSwClusterInfo (out swcluster_info of SwClusterInfoVectorType)
+
+
+alt #F0FFFF Wave3 Proposal B
+OTA-> VS :GetSysBuildInfo(out buildinfo of BuildInfo)
+VS-->OTA: BuildInfo() \n <color blue> system_info_interface.hadl
+end
+
+OTA->OTA : BackendComputeUpdateAndDependencies()
+activate UCMM
+OTA -> UCMM : TransferVehiclePackage (in size of uint64_t, out transfer_id of TransferIdType)
+UCMM->VDI: :CampaignState=VehiclePackage_Transferring
+UCMM --> OTA: : TransferState = kTransferring
+UCMM --> OTA: : transfer_id
+deactivate UCMM
+
+loop
+note over OTA: LocalPacket the artefact is in the software package.
+OTA -> UCMM : TransferData (in transfer_id, in data , in blockCounter ,out error_code)
+UCMM --> OTA: :transferDataReturn
+end
+
+activate UCMM
+OTA -> UCMM :transferExit(transferId)
+UCMM -->OTA: transferExitReturn
+deactivate UCMM
+
+UCMM->UCMM: TemporaryStoreVehiclePackageManifest
+
+UCMM->UCMM: <color gray>ManifestAuthentication(Signature)
+
+UCMM->UCMM: ParseSWCLPackageManisfests(): ((UCM Slave1 Id, SWCLPackageBSize),( UCM slave2 Id, SWCLPackageBSize ))
+
+UCMM->VDI: :CampaignState = VehiclePackage_Transferring
+deactivate OTA
+
+note across:  Approval (of the Software Package Transfer)
+
+opt Vehicle Safety condition
+VSM --> UCMM : subcribe(SafetyConditions)
+VSM -> UCMM: SafetyState(SafetyStatesVector)
+end
+
+opt Driver notification
+
+UCMM --> VDI : :ApprovalRequired = True
+UCMM --> VDI : :CampaignState = VehiclePackage_Transferring
+UCMM --> VDI : :subscribe(SafetyConditions)
+
+activate VDI
+VDI -> UCMM: GetSwClusterDescription(out SoftwareClusterDescriptions of SwDescVectorType)
+activate UCMM
+
+
+alt #FFFFF0 AP Stander
+note over UCMM : This Infomation is from the manifest.
+UCMM ->UCMA: GetSwClusterDescription()
+UCMA --> UCMM: :SwDescVectorType
+UCMM ->UCMB: GetSwClusterDescription()
+UCMB --> UCMM: :SwDescVectorType
+end
+
+note over UCMM : 	struct SwDescType {\nName of SwNameType \nVersion of StrongRevisionLabelString \nTypeApproval of string \nLicense of string \nReleaseNotes of string \nSize of uint64_t }
+UCMM -->VDI ::SwDescVectorType
+
+deactivate UCMM
+note over  UCMM #FFF0FF :  Follow interfaces define in sample_ucm_vehicledriver-instance.hadl
+
+VDI ->UCMM: GetSwPackagesDescription
+UCMM->UCMM: Get Metadata from Vehicle Package Manifest()
+UCMM --> VDI: :SwDescVectorType
+UCMM ->UCMM: WaitApproval()
+
+alt #FFFFF0 AP Stander
+User->VDI: Approval
+VDI-> UCMM: DriverApproval(in Approval, in SafetyStates, out error_code)
+end
+
+alt #FFF0FF Wave3 Proposal
+VDI-> UCMM: DriverApproval(true , [Safe], out error_code)
+end
+
+deactivate UCMM
+deactivate VDI
+end
+
+UCMM --> VDI : :CampaignState = VehiclePackage_Transferring
+par  #0Ff000 Package Transfer
+note across #FFF00F: The transfer sequence reference the "OTATransfer.puml"
+end
+
+note across  : Approval (of the Processing)
+UCMM --> VDI : :CampaignState = VehiclePackage_Transferring
+UCMM -> UCMM : ParseVehiclePackageManifest()
+UCMM -> UCMM : CheckVehicleSWCLDDepenencies
+
+opt Vehicle Driver notification for processing
+
+activate VDI
+UCMM --> VDI : :CampaignState = VehiclePackage_Transferring
+UCMM --> VDI : :ApprovalRequired = True
+UCMM ->UCMM: WaitApproval()
+User->VDI: Approval
+VDI-> UCMM: DriverApproval(in Approval, in SafetyStates, out error_code)
+
+
+activate UCMM
+VDI->UCMM: GetSwProcessProgress
+UCMM --> VDI: :Progress
+deactivate VDI
+deactivate UCMM
+end
+
+opt Vehicle Safety condition
+VSM --> UCMM : subcribe(SafetyConditions)
+UCMM-->User : SafetyStatesVector
+UCMM ->UCMM: Wait for Safe conditions()
+
+VSM -> UCMM: SafetyState(SafetyStatesVector)
+UCMM-->User:SafetyStatesVector
+end
+
+UCMM --> VDI : :CampaignState = Processing
+
+par  #0Ff000 Process could be performed in parallel
+note across  #FFF00F: The transfer sequence reference the "OTAProcess.puml"
+end
+note across: Approval (of the Activation)
+UCMM --> VDI : :CampaignState = Processing
+
+opt Vehicle Driver notification for processing
+activate VDI
+UCMM --> VDI : :ApprovalRequired = True
+UCMM ->UCMM: WaitApproval()
+User->VDI: Approval
+VDI-> UCMM: DriverApproval(in Approval, in SafetyStates, out error_code)
+
+deactivate VDI
+opt Check Vehicle Safety conditions before/during activation
+VSM --> UCMM : subcribe(SafetyConditions)
+VSM-->UCMM : :SafeToUpdate = True
+end
+
+UCMM --> VDI : :CampaignState = Activating
+par  #0Ff000 Activations could be performed in parallel
+note across #FFF00F: The activate sequence reference the "OTAActivating.puml"
+end
+
+
+@enduml
+

@@ -1,0 +1,27 @@
+{
+  "components" : [
+  {
+    "component" : "Exe_LiteApp",
+    "command" : "/opt/app/liteapp/fota/sysi/bin/Exe_LiteApp",
+    "arguments" : "-c /opt/app/liteapp/fota/sysi/etc/liteconfig.ini",
+    "environment" : 
+    {
+        "envvar" : "LD_LIBRARY_PATH=/opt/app/swupdate:/opt/app/liteapp/fota/sysi/lib",
+        "clear" : 0
+    },
+    "oneshot" : false,
+    "attempts" : 10,
+    "reset_level" : "SERVICE_ONLY",
+    "monitored_keyword" : "Exe_LiteApp",
+    "shutdown_type" : "KILL",
+    "runmask" : 0,
+    "priority" : -1,
+    "enter" : 2000,
+    "exit" : 2000,
+    "memory" : -1,
+    "heap" : -1,
+    "stack" : -1,
+    "cpu" : -1
+  }
+  ]
+}

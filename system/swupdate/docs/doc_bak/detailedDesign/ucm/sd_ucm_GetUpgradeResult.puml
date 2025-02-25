@@ -1,0 +1,78 @@
+@startuml
+title
+<i>UCM Update sequence
+
+end title
+
+boundary "<b><color : red>UCM Master" as UCMM
+entity "<b>UCMMProvider" as UCMMP
+participant "<b><color : blue>FuncIdle" as FunI
+participant "<b><color : green>CampaignPhaseSwp" as CPSwp
+participant "<b><color : green>CampaignPhaseUpdating" as CPU
+participant "<b><color : green>CampaignPhaseActiving" as CPA
+
+participant "<b><color : green>CampaignPhaseCancel" as CPCancel
+entity "<b>UcmPersistence" as UCMP
+
+== idle update  ==
+UCMM->UCMMP++: GetUpgradeResult()
+UCMMP->FunI++: Req: kPmGetUpgradeResult
+FunI->UCMP ++: getUpdatingResult
+
+return kInstallSuccessed /kInstallFailed / kIdle /kActivated
+return kInstallSuccessed /kInstallFailed/ kIdle / kActivated
+
+return kInstallSuccessed /kInstallFailed/ kIdle /kActivated
+
+== package transfer  ==
+UCMM->UCMMP++: GetUpgradeResult()
+UCMMP->CPSwp++: Req: kPmGetUpgradeResult
+CPSwp->UCMP ++: getUpdatingResult
+
+return kInstalling
+return kInstalling
+return kInstalling
+
+
+== package unzip/install  ==
+UCMM->UCMMP++: GetUpgradeResult()
+UCMMP->CPU++: Req: kPmGetUpgradeResult
+CPU->UCMP ++: getUpdatingResult
+
+return kInstalling
+return kInstalling
+return kInstalling
+
+== package Install sts:kUpdating  ==
+UCMM->UCMMP++: GetUpgradeResult()
+UCMMP->CPU++: Req: kPmGetUpgradeResult
+CPU->UCMP ++: getUpdatingResult
+
+return kInstalling
+return kInstalling
+return kInstalling
+
+== package Activate sts:kActivating  ==
+
+UCMM->UCMMP++: GetUpgradeResult()
+UCMMP->CPA++: Req: kPmGetUpgradeResult
+CPA->UCMP ++: getUpdatingResult
+
+return kInstalling
+return kInstalling
+return kInstalling
+
+
+== package Cancel   ==
+UCMM->UCMMP++: GetUpgradeResult()
+UCMMP->CPCancel++: Req: kPmGetUpgradeResult
+CPCancel->UCMP ++: getUpdatingResult
+
+return kActivating
+return kActivating
+return kActivating
+
+
+
+
+@enduml

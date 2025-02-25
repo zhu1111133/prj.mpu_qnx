@@ -1,0 +1,16 @@
+@startuml
+
+start
+if (isASWStartBefore?) then (yes)
+else if (isShutdownRecved) then(yes)
+else if (isCloneInfoGet?) then (no)
+else if (isCloneRunning?) then (yes)
+else if (isVMInitdone?) then (no)
+else (isEcuModeNormalOrCF?)
+#palegreen:ASWPrecheckSuccess;
+detach
+endif
+#red:ASWPrecheckFailed;
+
+@enduml
+

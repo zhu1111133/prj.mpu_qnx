@@ -1,0 +1,6 @@
+# Qualification build dir
+build
+# Conan-generated
+CMakeUserPresets.json
+# Python cache files
+__pycache__

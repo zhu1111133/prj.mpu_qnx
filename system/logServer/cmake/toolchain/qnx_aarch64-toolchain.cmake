@@ -1,0 +1,21 @@
+set(CMAKE_SYSTEM_NAME QNX)
+set(CMAKE_SYSTEM_PROCESSOR aarch64)
+
+get_filename_component(CURRENT_DIR ${CMAKE_CURRENT_SOURCE_DIR} REALPATH)
+set(TOOLCHAIN_PREFIX ${CURRENT_DIR}/../../chipcode/driveos/qnx_sdp71/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx7.1.0-)
+if(EXISTS "${TOOLCHAIN_PREFIX}")
+    message(STATUS "Toolchain path exists: ${TOOLCHAIN_PREFIX}")
+else()
+
+    message(STATUS "Toolchain path does not exist. Current directory: ${CURRENT_DIR}")
+endif()
+
+set(CMAKE_C_COMPILER ${TOOLCHAIN_PREFIX}gcc)
+set(CMAKE_CXX_COMPILER ${TOOLCHAIN_PREFIX}g++)
+set(CMAKE_LINKER ${TOOLCHAIN_PREFIX}ld)
+set(CMAKE_AR ${TOOLCHAIN_PREFIX}ar)
+set(CMAKE_NM ${TOOLCHAIN_PREFIX}nm)
+set(CMAKE_OBJCOPY ${TOOLCHAIN_PREFIX}objcopy)
+set(CMAKE_OBJDUMP ${TOOLCHAIN_PREFIX}objdump)
+set(CMAKE_RANLIB ${TOOLCHAIN_PREFIX}ranlib)
+set(CMAKE_STRIP ${TOOLCHAIN_PREFIX}strip)

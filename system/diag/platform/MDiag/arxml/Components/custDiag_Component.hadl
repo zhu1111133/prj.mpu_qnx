@@ -1,0 +1,24 @@
+import AUTOSAR.StdTypes.uint8_t
+import Diag.ClearDtc.Interfaces.Svi_DiagClearDtc
+
+
+package RB.Pt.Diag.Components {
+	interface<PerKeyValueStorage> Svi_Diag_Psis
+    {
+        minimumSustainedSize = 1024
+        redundancy = REDUNDANT
+        updateStrategy = KEEP_EXISTING
+        dataElement UpdateFlag of uint8_t = 
+        {
+            updateStrategy = KEEP_EXISTING
+        }		
+    }
+
+	component custDiag {
+		/* psis */
+		require PP_Psis_CustDiag for Svi_Diag_Psis
+		
+		provide PP_Diag_Clear_DTC for Svi_DiagClearDtc
+
+	}	
+}

@@ -1,0 +1,91 @@
+@startuml uml
+
+'theme
+skinparam component {
+ArrowColor #DarkRed
+ActorBorderColor #DarkRed
+LifeLineBorderColor #DarkRed
+
+ParticipantBorderColor #DarkRed
+ParticipantBackgroundColor #FEFECE
+ActorBackgroundColor #FEFECE
+
+BackgroundColor<<canModule>> LightYellow
+BackgroundColor<<diagModule>> YellowGreen
+BackgroundColor<<autosarModule>> LightYellow
+BackgroundColor<<Other Module>> LightYellow
+BackgroundColor<<apModule>> LightYellow
+}
+skinparam Shadowing true
+
+title Packages - Diagnostic Component Diagram
+
+skinparam node {
+BackgroundColor #LightBlue
+}
+
+legend top right
+<font color=YellowGreen>■</font> Diagnostic Module
+<font color=LightYellow>■</font> Other Module
+endlegend
+actor DoipTester
+node "MCU Domain" {
+    
+    component "DiagServiceHandler " as DiagService <<diagModule>>
+    component "       PDUR       " as PDUR #LightYellow
+    component "Dcm" as Dcm <<diagModule>> 
+    component "Dem" as Dem <<diagModule>> 
+    component "Can Stack" as Can <<canModule>>
+    component "Doip Stack" as Doip <<canModule>>
+    component "        INC Wrapper    " as inc #LightYellow
+    component "DiagAppHandler" as diag <<diagModule>>
+    component "        LCM      " as LCM #LightYellow
+    component "        Serurity      " as Serurity #LightYellow
+    component "        Variant      " as Variant #LightYellow
+    PDUR <-up-> DiagService
+    diag <-right-> DiagService 
+    inc <-up-> DiagService
+    Can <-[dashed]up-> PDUR
+    Doip <-[dashed]up-> PDUR
+    Dcm <-up-> PDUR
+    Dcm <--> DiagService
+    Dcm <-left-> Dem
+    diag <-down-> LCM
+    diag <-down-> Serurity
+    diag <-left-> Variant
+
+}
+
+node "Main Domain" {
+
+    component "              DiagService                " as mdiag <<diagModule>>
+    component "ara::rbdm" as dm <<diagModule>>
+    component "  INC Service    " as einc #LightYellow
+    component " Thermal " as Thermal #LightYellow
+    component "LogServer" as LogServer #LightYellow
+    component "Security" as Security #LightYellow
+    component "ARA::Com Gateway" as Gateway #LightYellow
+    component "Camera" as Camera #LightYellow
+    component "Variant Service" as VariantService #LightYellow
+    component "ESM" as Esm #LightYellow
+    component "BSP" as BSP #LightYellow
+    component "Dv Servive" as DvServive #LightYellow
+    
+    mdiag <-down-> dm : ara::com
+    mdiag <-down-> Camera : ara::com
+    mdiag <-down-> VariantService : ara::com
+    mdiag <-down-> BSP : ara::com
+    mdiag <-down-> einc : ara::com
+    mdiag <-up-> Thermal : ara::com
+    mdiag <-up-> LogServer : ara::com
+    mdiag <-up-> Security : ara::com
+    mdiag <-up-> Gateway : ara::com
+    mdiag <-up-> Esm : ara::com
+    mdiag <-right->DvServive : ara::com
+}
+einc <-up-> inc : Ethernet
+DoipTester <-up-> dm
+Tester <-[dashed]up-> Can
+Tester <-[dashed]up-> Doip
+
+@enduml

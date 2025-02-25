@@ -1,0 +1,74 @@
+@startuml
+title
+<i>Package Transfers to UCMM
+end title
+legend top
+Actor color define:
+blue : ota vendor
+green : bosch bsw
+red : bosch vrte
+end legend
+
+
+entity "<b><color : blue>OTA Engine(ADCC [Sub DA])" as OE
+entity "<b><color : green>OTA Client (Adapter)" as OTA
+entity "<b><color : red>UCM Master" as UCMM
+entity "<b><color : red>UCM" as UCM
+entity "<b><color : green>Vehicle Driver Interface" as VDI
+entity "<b><color : green>Vehicle State Manager" as VSM
+
+
+OE -> OTA  : <color:red > /ecuupgrade?dev={name}
+note over  OTA  #FFFFF0: Can't do block action
+OTA --> OE : {“config"”:"/cache/update/"}
+
+loop
+OE -> OTA  : <color:red > /ecuupgraderesult?dev={name}
+OTA --> OE : {"name":"xxxx",\n"result":"upgrading",\n"err"：n}
+end
+
+
+OTA -> OTA: Image exist check()
+
+group if Image not exist
+    note over  OTA  #FFFF00 : reference : OTAErrorHandler
+end
+
+group #F0FFFF Vehicle Package Transfers
+
+    OTA -> UCMM : transferVehiclePackage(Size) // vehiclepkg.tar
+
+    loop
+    OTA -> UCMM :transferData(transferId, block, blockCounter)
+    end
+    OTA -> UCMM :transferExit(transferId)
+
+    UCMM -> UCMM: TemporaryStoreVehiclePackageManifest
+    UCMM -> UCMM: ManifestAuthentication
+    UCMM -> UCMM: ParseSWCLPackageManisfests
+end
+
+alt Vehicle Safety condition
+VSM-> UCMM:SafetyState(SafetyStatesVector)
+end
+
+alt Driver notification (ApprovalRequired==False)
+end
+group #F0FFFF SWCL Package Transfers
+note over  OTA  #FFFFF0 : Software package name : OrinMaster/OrinSlave/MCUSlave/MCUMaster/EthernetSwitch
+    UCMM --> OTA ::RequestedPackage == "SlaveOrin"
+    
+    OTA-> UCMM: TransferStart("SlaveOrin") 
+    UCMM-> UCM: TransferStart(Slave  Orin PackageASize)
+    UCM->UCM: checkAvailableMemory
+    OTA-> UCMM: transferData
+    note over OTA ,UCM #FF0F0F: OPL: \n The Master Orin package will be sent between OTA and UCM twice through ara::com,It will waste more time and may not meet the customer's request for upgrade time.\n But we don't know how much more time it will take. UCM needs to give a time, such as 1GB ->20M(compress), how much time will it take after two ara::com transmissions?
+    UCMM->UCM: transferData
+    UCM->UCM:PackageAuthentication(PackageSignature)
+
+    OTA-> UCMM:transferExit
+    UCMM->UCM: transferExit
+    note over OTA ,UCM #FF0F0F: OPL: \n UCM need save another copy of Master Orin package into partition /update/,\n so this will waste more space, and we have no enough space for save copied package.
+    UCM->UCM: ConsistencyCheck(Checksum)
+end
+@enduml

@@ -1,0 +1,64 @@
+@startuml
+skinparam sequence {
+ArrowColor #DarkRed
+ActorBorderColor #DarkRed
+LifeLineBorderColor #DarkRed
+
+ParticipantBorderColor #DarkRed
+ParticipantBackgroundColor #FEFECE
+'PartitionBorderThickness 5
+
+ActorBackgroundColor #FEFECE
+}
+skinparam Shadowing true
+
+box MCU
+participant "BswM" as BswM
+participant "DEM " as DEM
+participant "rbEvM\nevmFidHandler" as evmFidHandler
+participant "rbEvM\nevmEventHandler" as evmEventHandler
+participant "rbEvM\nevmDispatcher" as evmDispatcher
+participant "EINC_MCU " as EINC_MCU
+end box
+
+
+|||
+== Init ==
+|||
+
+BswM -> evmEventHandler : EvM_Init( )
+activate evmEventHandler
+evmEventHandler -> evmDispatcher : EvM_Dispatcher_Init( )
+activate evmDispatcher
+evmDispatcher -> EINC_MCU : Inc_ChnOpenCbkReg( )
+deactivate evmDispatcher
+evmEventHandler -> evmEventHandler : EvM_EventHandler_Init( )
+activate evmEventHandler
+deactivate evmEventHandler
+evmEventHandler -> DEM : Dem_RestartOperationCycle( )
+evmEventHandler -> DEM : Dem_Init( )
+evmEventHandler -> evmEventHandler : EvM_EnableCondition_Init( )
+activate evmEventHandler
+deactivate evmEventHandler
+evmEventHandler -> evmEventHandler : EvM_EventMask_init( )
+activate evmEventHandler
+evmEventHandler -> evmEventHandler : EvM_EventMask_updateEventMask( )
+activate evmEventHandler
+deactivate evmEventHandler
+deactivate evmEventHandler
+evmEventHandler -> evmFidHandler : EvM_FidHandler_Init( )
+activate evmFidHandler
+evmFidHandler -> evmFidHandler : EvM_FidHandler_FailureReactionInit( )
+evmFidHandler -> evmFidHandler : FiM_Init( )
+deactivate evmFidHandler
+evmEventHandler -> evmEventHandler : EvM_OemSpecifics_Init( )
+activate evmEventHandler
+evmEventHandler -> evmEventHandler : EvM_EventMonitor_Init( )
+activate evmEventHandler
+deactivate evmEventHandler
+deactivate evmEventHandler
+deactivate evmEventHandler
+deactivate evmEventHandler
+
+
+@enduml

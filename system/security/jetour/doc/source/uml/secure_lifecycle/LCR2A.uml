@@ -1,0 +1,58 @@
+@startuml sequence
+
+skinparam {
+    componentStyle uml2
+    SequenceGroupBodyBackgroundColor #FFFFFF40
+    'DefaultFontName sans
+    'DefaultMonospacedFontName Consolas
+}
+
+hide footbox
+
+box "SOC" 
+participant "ARA:GetLifeCycle\n" as ara
+participant "Exe_SecManager\n" as SecService
+end box
+
+
+box "TEE" 
+    participant "TA\n" as ta
+end box
+
+box "MCU" 
+participant "Security_Service\n" as mcu_sec
+end box
+
+box "HSM" 
+participant "HSM\n" as hsm
+end box
+
+ara -> SecService ++: Get lifecycle
+SecService -> mcu_sec ++: Get lifecycle
+    mcu_sec -> hsm ++: Get lifecycle
+    return result
+return result
+
+alt result.status != "success"
+    SecService -> ta++ : hb_lifecycle_read
+        ta -> hsm ++: get lifecycle
+        return lifecycle
+    return lifecycle
+alt lifecycle == "IFD"
+    SecService -> ta++ : hb_autosense_read
+        ta -> hsm ++: get efuse bank value
+        return efuse flag
+    return efuse flag
+    alt flag == "enable"
+        SecService --> ara: RETURN
+    else
+        SecService --> ara: SERIES
+    end
+else
+    SecService --> ara: lifecycle
+end
+else
+    SecService --> ara: result.lifecycle
+end
+
+@enduml

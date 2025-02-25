@@ -1,0 +1,71 @@
+@startuml
+
+title
+<i>FLA Activate sequence
+
+end title
+
+boundary "<b><color : red>UCM Master" as UCMM
+
+entity "<b>FLAUcmProvider" as FLAUCMP
+
+entity "<b>ComponentsManager" as CM
+entity "<b>FunctionManager" as FM
+participant "<b><color : blue>FuncIdle" as FunI
+participant "<b><color : blue>FuncCampaign" as FunC
+participant "<b><color : green>CampaignPhaseCheck" as CPCheck
+participant "<b><color : green>CampaignPhaseActivating" as CPActive
+
+entity "<b>OtaPersistence" as OTAP
+
+
+== reboot ==
+CM -> FM ++ :start
+FM -> FM ++: buildFunc
+FM -> FunI **:new (FuncId::kIdle)
+return :m_currentFunction
+return
+deactivate FM
+
+
+== Activate ==
+UCMM ->> FLAUCMP ++: Activate()
+FLAUCMP ->> FM --++: Req: kPmActivate
+FM ->> FunI --++: Req: kPmActivate
+
+FunI -> FM --: changeFunc(FuncId::kCampaign)
+FM -> FunI !!:  delete
+FM -> FunC : new (FuncId::kCampaign)
+deactivate FM
+
+activate FunC
+FunC -> FunC ++--: changePhase(PhaseId::kCheck)
+FunC -> CPCheck **: new (PhaseId::kCheck)
+note over CPCheck: StsId::kIdle
+deactivate FunC
+
+note over FM: as FuncId changed, continue to handle the req
+FM -> FunC ++: Req: kPmActivate
+FunC -> CPCheck ++: Req: kPmActivate
+CPCheck ->> FM ++: sendEvent(FM, kPmActivate)
+deactivate FM
+
+CPCheck -> FunC --: changeSts(StsId::kDone)
+note over FunC: PhaseId::kActivating
+FunC -> CPCheck !!: delete
+
+FunC -> CPActive **: new (PhaseId::kActivating)
+deactivate FunC
+note over CPActive: StsId::kIdle
+
+FM -> FunC ++: Req: kPmActivate
+FunC -> CPActive --++: Req: kPmActivate
+note over CPActive: do nothing
+CPActive ->> FLAUCMP --++: Res: kPmActivate
+FLAUCMP ->> UCMM --++: Res: kPmActivate
+
+CPActive -> FunC --++: changePhase(PhaseId::kDone)
+note over FunC: PhaseId::kDone
+FunC -> CPActive !!: delete
+
+@enduml

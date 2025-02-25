@@ -1,0 +1,222 @@
+@startuml
+
+title
+<i>Paramter Manager sequence
+
+end title
+actor OS
+
+boundary "<b><color : red>UCM Client" as UCMC
+entity "<b>ComponentsManager" as CM
+entity "<b>ParamProvider" as PAR
+
+entity "<b>FunctionManager" as FM
+
+
+participant "<b><color : blue>FuncIdle" as FunI
+participant "<b><color : blue>FuncCampaign" as FunC
+participant "<b><color : green>CampaignPhaseIntegrityCheck" as CPCheck
+participant "<b><color : green>CampaignPhaseActivating" as CPActive
+participant "<b><color : green>CampaignPhaseCancel" as CPCancel
+
+entity "<b>Persistence" as OTAP
+
+entity "<b>ParamSecurityRequester" as SEC
+entity "<b>ParamStmRequester" as STM
+
+boundary "<b><color : red>STM Service" as STMS
+boundary "<b><color : red>SEC Service" as SECS
+
+== os start  ==
+
+OS->CM ++: start
+
+CM->SEC ++: start
+return
+
+CM->STM ++: start
+return
+
+CM -> FM  **: new
+
+FM -> FunI : new (FuncId::kIdel)
+CM->FM ++: start
+FM->FunI ++: kParameteIntegerityCheck
+FunI -> FunC **: new (FuncId::kCampaign)
+
+return
+return
+
+FunC->FunC ++: kParameteIntegerityCheck
+FunC -> FunC : changePhase(PhaseId::IntegrityCheck)
+FunC -> CPCheck **: new (PhaseId::IntegrityCheck)
+FunC ->CPCheck ++: kParameteIntegerityCheck
+
+note over CPCheck: StsId::kIdle
+
+
+CPCheck->CPCheck: startIntegrityCheck
+
+
+==installParameterCheck===
+CPCheck->CPCheck ++: installParameterCheck
+return
+alt if install_parameter.zip  exist
+    CPCheck-->SEC : kSecurityHashCal(install_parameter.zip)
+    note over CPCheck: StsId::kInstallParameterCheck
+    SEC-->CPCheck: new_hash_value
+    CPCheck->CPCheck: read new manifest.json
+
+    alt if hash value check not ok
+        note over CPCheck: install_parameter_flag = false
+        CPCheck->CPCheck++: backUpParameterCheck
+
+        return
+    end
+else
+
+    note over CPCheck: install_parameter_flag = false
+    CPCheck->CPCheck++: backUpParameterCheck
+
+    return
+end
+return
+
+==backUpParameterCheck ==
+
+CPCheck->CPCheck ++: backUpParameterCheck
+alt if backup_parameter.zip  exist
+    CPCheck-->SEC : kSecurityHashCal(backup_parameter.zip)
+    note over CPCheck: StsId::kBackupParameterCheck
+    SEC-->CPCheck: new_hash_value
+
+    alt if hash value check not ok
+        note over CPCheck: backup_parameter_flag = false
+        CPCheck->CPCheck++: recoveryPkg
+
+        return
+    end
+else
+
+    note over CPCheck: backup_parameter_flag = false
+    CPCheck->CPCheck++: recoveryPkg
+
+    return
+end
+return
+
+==recoveryPkg ==
+alt if install_parameter_flag and backup_parameter_flag
+   CPCheck -> CPCheck --: changeSts(StsId::kDone)
+   note over CPCheck: StsId::kDone
+else not install_parameter_flag and backup_parameter_flag
+
+    CPCheck -> CPCheck: Copy backup_parameter.zip to install_parameter.zip
+   CPCheck -> CPCheck --: changeSts(StsId::kDone)
+   note over CPCheck: StsId::kDone
+
+else install_parameter_flag and not backup_parameter_flag
+    CPCheck -> CPCheck --: changeSts(StsId::kRecoveryByInstall)
+   CPCheck -> CPCheck --: changeSts(StsId::kDone)
+   note over CPCheck: StsId::kDone
+else
+     note over CPCheck: StsId::Failed
+     CPCheck -> FunC --: changeSts(StsId::Failed)
+     note over FunC: PhaseId::kIdle
+
+     FunC -> FunC : changePhase(PhaseId::CampaignPhaseCancel)
+
+     FunC -> CPCancel **: new (PhaseId::CampaignPhaseCancel)
+     note over CPCancel: StsId::Init
+     CPCancel->STMS: <color:red > Notify STM Failed
+
+     note over CPCancel: StsId::Init
+     CPCancel->CPCancel: changeSts(StsId::kDone)
+     CPCancel->FunI
+end
+
+
+FunC -> FunC : changePhase(PhaseId::CampaignPhaseActivating)
+FunC -> CPActive **: new (PhaseId::CampaignPhaseActivating)
+note over CPActive: StsId::kIdle
+FunC-> CPActive++: kParameteDecompress
+CPActive->CPActive: startDecompress
+
+note over CPActive: StsId::Decompress
+CPActive -> CPActive ++ : changeSts(StsId::Decompress)
+CPActive->CPActive: Decompress install_parameter.zip to /tmp/
+note over CPActive: StsId::Verify
+CPActive -> CPActive : changeSts(StsId::Verify)
+loop all files
+
+    CPActive-->SEC : kSecurityHashCal(file)
+    SEC-->CPActive: new_hash_value
+    CPActive->CPActive: compare the hash
+    alt not same
+             FunC -> FunC : changePhase(PhaseId::CampaignPhaseCancel)
+
+             FunC -> CPCancel **: new (PhaseId::CampaignPhaseCancel)
+             note over CPCancel: StsId::Init
+             CPCancel->STMS: <color:red > Notify STM Failed
+              CPCancel->CPCancel: changeSts(StsId::kDone)
+              CPCancel->FunI:
+    end
+end
+
+
+note over CPActive: StsId::Done
+CPActive->STMS: <color:green > Notify STM Success
+
+CPActive->CPActive: changeSts(StsId::kDone)
+return
+
+CM->PAR ++: start
+return
+return
+
+
+
+
+
+== GetInfo  ==
+
+UCMC->PAR++: GetParameterSoftwareNumber
+PAR->FunI: kParameterVersionReadReq
+note over PAR: <color red>  if buildinfo not exist or build parse failed, version is ""
+FunI->PAR: kParameterVersionReadRes
+return version(00.00.03)
+
+== Install ==
+
+UCMC->PAR++: InstallNewParameter
+PAR->FunI: kParameterInstallReq
+note over FunI: Verify the install_parameter.zip
+FunI->FM: kParameteDecompress
+FM->FunI : kParameteDecompress
+FunI -> FunC **: new (FuncId::kCampaign)
+
+FunC->CPActive++: kParameteIntegerityCheck
+CPActive->CPActive: startDecompress
+note over CPActive: reference the sequence above
+FunI->PAR: kParameterInstallRes
+return
+
+
+== Rollback ==
+PAR->FunI++: kParameterRollbackReq
+FunI->FunI: Copy backup_parameter.zip to install_parameter.zip
+FunI->FunI: Verify the install_parameter.zip
+FunI->SECS ++: GetHash(install_parameter.zip)
+FunI->PAR: kParameterRollbackRes
+return
+
+== Finish ==
+PAR->FunI++: kParameterFinishReq
+FunI->FunI: Copy install_parameter.zip to backup_parameter.zip
+FunI->FunI: Verify the backup_parameter.zip
+FunI->SECS ++: GetHash(backup_parameter.zip)
+
+FunI->PAR: kParameterFinishRes
+return
+
+@enduml

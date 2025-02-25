@@ -1,0 +1,3 @@
+// define version for variant service
+#define VARIANT_VERSION_MAJOR @variant_service_VERSION_MAJOR@
+#define VARIANT_VERSION_MINOR @variant_service_VERSION_MINOR@

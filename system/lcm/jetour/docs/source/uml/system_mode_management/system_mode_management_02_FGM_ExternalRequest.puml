@@ -1,0 +1,53 @@
+@startuml
+
+
+box "StateManagement" #lightblue
+participant "External Component" order 1
+participant "FunctionGroupManager" order 2
+end box
+participant "EXM" order 3
+participant "EventHandler" order 4
+
+== startup ==
+"EventHandler" -[#Black]> "FunctionGroupManager" : int32FGStateRegister(clFGStateResponse&)
+"FunctionGroupManager" -[#Black]> "EventHandler" : register handle()
+== normal operation ==
+"FunctionGroupManager" -[#Black]> "EXM" : setState(FG1,  "On")
+"EXM" -[#Black]> "FunctionGroupManager" : callback(FG1,  "On")
+"FunctionGroupManager" -[#Black]> "EventHandler" : callback(clFGStateResponse)
+"EventHandler" -[#Black]> "External Component" : FunctionGroupState_FG1(FG1,  "On")
+note right
+if registered to this 
+event, note: this 
+event is sent via 
+ara::com interface 
+IFAAPS_STM_StateManagement
+end note
+== acquire FG control by external component ==
+"External Component" -[#Black]> "EventHandler" : RequestState_FG1("Update")
+"EventHandler" -[#Black]> "FunctionGroupManager" : vFGStateRequest("FG1", "Update", clFGStateResponse&)
+"FunctionGroupManager" -[#Black]> "EXM" : setState(FG1,  "Update")
+"EXM" -[#Black]> "FunctionGroupManager" : callback(FG1,  "Update")
+"FunctionGroupManager" -[#Black]> "EventHandler" : callback(clFGStateResponse)
+"EventHandler" -[#Black]> "External Component" : FunctionGroupState_FG1(FG1,  "Update")
+note right
+if registered to this 
+event, note: this 
+event is sent via 
+ara::com interface 
+IFAAPS_STM_StateManagement
+end note
+"External Component" -[#Black]> "EventHandler" : ReleaseState_FG1("Update")
+"EventHandler" -[#Black]> "FunctionGroupManager" : vFGStateRelease("FG1", "Update", clFGStateResponse&)
+"FunctionGroupManager" -[#Black]> "EXM" : setState(FG1,  "On")
+"EXM" -[#Black]> "FunctionGroupManager" : callback(FG1,  "On")
+"FunctionGroupManager" -[#Black]> "EventHandler" : callback(clFGStateResponse)
+"EventHandler" -[#Black]> "External Component" : FunctionGroupState_FG1(FG1,  "On")
+note right
+if registered to this 
+event, note: this 
+event is sent via 
+ara::com interface 
+IFAAPS_STM_StateManagement
+end note
+@enduml

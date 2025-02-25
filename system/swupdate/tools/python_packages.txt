@@ -1,0 +1,18 @@
+# Base package required to install other dependencies
+wheel==0.36.2
+
+# required to build documentation
+sphinx==4.3.1
+sphinx-git==11.0.0
+sphinx-rtd-theme==1.0.0
+sphinx-test-reports==0.3.6
+sphinx-panels==0.6.0
+sphinx_copybutton==0.5.0
+sphinxcontrib-needs==0.7.7
+sphinxcontrib-plantuml==0.21
+sphinxcontrib-svg2pdfconverter==1.2.0
+myst_parser==0.16.1
+mistune==0.8.4 # mistune >= 2.0.0 is incompatible with sphinx 4.2.0
+breathe==4.31.0
+m2r2==0.3.1
+CairoSVG==2.5.2

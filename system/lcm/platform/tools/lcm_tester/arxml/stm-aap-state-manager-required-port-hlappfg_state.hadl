@@ -1,0 +1,10 @@
+import RB.VRTE.StateManagement.TriggerInOut_StateHlAppFG
+
+package RB.VRTE.StateManagementProvidedPorts namespace ara.sm
+{
+    //Ports for the component state interface
+    component STM_HlAppFG_cmp
+    {
+        require RP_TriggerInOut_StateHlAppFG for TriggerInOut_StateHlAppFG
+    }
+}

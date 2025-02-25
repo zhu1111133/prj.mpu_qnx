@@ -1,0 +1,71 @@
+@startuml
+
+title
+<i>UCM Finish sequence
+
+
+end title
+
+boundary "<b><color : red>UCM Master" as UCMM
+
+entity "<b>UCMProvider" as UCMP
+
+entity "<b>ComponentsManager" as CM
+entity "<b>FunctionManager" as FM
+
+participant "<b><color : blue>FuncCampaign" as FunC
+
+participant "<b><color : green>CampaignPhaseActivating" as CPA
+participant "<b><color : green>DriveUpdateProvider" as DuP
+
+entity "<b>PkgMgr" as PM
+entity "<b>OtaPersistence" as OTAP
+
+' boundary "<b><color : red>MCU Service" as MCU
+
+== Activate sucessfully ==
+DuP ->> CPA --++: Res: kFuncStartActivating
+CPA ->> UCMP ++: Res: kPmActivate
+
+deactivate CPA
+UCMP ->> UCMM ++: Res: kPmActivate
+deactivate UCMP
+deactivate UCMM
+
+
+== Finish ==
+UCMM ->> UCMP ++: Req: Finish()
+UCMP ->> FM --++: Req: kPmFinish
+FM -> CPA ++: Req: kPmFinish
+deactivate FM
+
+CPA -> PM: getSocArtifact()
+CPA -> PM: getParameterArtifact()
+
+par parallel
+
+group #LightGreen Finish Software install
+CPA ->> DuP ++--: Req: kFuncStartFinishing
+opt is clone flag configured?
+DuP -> DuP ++--: Clone()
+end
+DuP ->> CPA: Res: kFuncStartFinishing
+end
+
+end
+
+note over CPA: all finish
+
+
+CPA ->> UCMP ++: Res: kPmFinish
+CPA -> FunC ++--: changeSts(StsId::kDone)
+
+note over FunC: PhaseId::kIdle
+FunC -> CPA !!: delete
+deactivate FunC
+deactivate CPA
+UCMP ->> UCMM ++: Res: kPmFinish
+deactivate UCMP
+deactivate UCMM
+
+@enduml

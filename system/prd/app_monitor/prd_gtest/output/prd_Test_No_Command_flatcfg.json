@@ -1,0 +1,26 @@
+{
+  "components" : [
+  {
+    "component" : "lcm",
+    "arguments" : "-T susd_controller_t /usr/bin/susd_controller",
+    "environment" : 
+    {
+            "clear" : 1
+    },
+    "oneshot" : false,
+    "attempts" : 0,
+    "reset_level" : "SERVICE_ONLY",
+    "launched_by" : "Others",
+    "monitor_timeout_action" : "NO_ACTION",
+    "runmask" : 0,
+    "priority" : -1,
+    "enter" : 2000,
+    "exit" : 2000,
+    "memory" : -1,
+    "heap" : -1,
+    "stack" : -1,
+    "cpu" : -1,
+    "secpol_type" : "susd_controller_t"
+  }
+  ]
+}

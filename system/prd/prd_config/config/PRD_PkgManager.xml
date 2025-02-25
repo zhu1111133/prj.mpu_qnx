@@ -1,0 +1,10 @@
+<component name="Exe_PkgManager">
+    <command>/opt/app/pkgmanager/bin/Exe_PkgManager</command>
+    <args>-i 1 -n UCM1</args>
+    <envvar>LD_LIBRARY_PATH=/opt/vrte/lib:/usr/lib:/lib:/proc/boot:/opt/vrte/usr/lib:/usr/hobot/lib ECUCFG_ENV_VAR_ROOTFOLDER=/opt/app/pkgmanager/etc/ecu-cfg MALLOC_LOCK_RETRY=0 DLT_PIPE_DIR=/data/</envvar>
+    <reset_level>SERVICE_ONLY</reset_level>
+    <monitored_keyword>Exe_PkgManager</monitored_keyword>
+    <attempt>10</attempt>
+    <runmask>1</runmask>
+    <shutdown_type>KILL</shutdown_type>
+</component>

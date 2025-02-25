@@ -1,0 +1,70 @@
+@startuml
+
+title
+
+end title
+
+actor user
+entity "<b>ComponentsManager" as CM
+entity "<b>FunctionManager" as FM
+participant "<b><color : blue>FuncIdle" as FunI
+
+
+'participant "<b>FuncSync" as FunS
+participant "<b><color : blue>FuncCampaign" as FunC
+participant "<b><color : green>CampaignPhaseCheck" as CVCK
+
+entity "<b>StmRequester" as StmR
+participant "<b><color : green>CampaignPhasePostAction" as CPPostA
+participant "<b><color : green>CampaignPhaseActivate" as CPActivate
+participant "<b>PackageManager" as PM
+entity "<b>UCMMRequester" as UCMMR
+
+boundary "<b><color : red>UCM Master" as UCMM
+
+== <color:red >reboot ==
+
+CM->FM ++ :start
+FM->FM ++: buildFunc
+FM-> FunI **:new (FuncId::kIdle)
+return :m_currentFunction
+return
+
+CM->StmR ++: start()
+StmR->FM++:Req:StmExitUpdateMode
+deactivate StmR
+
+FM->FunI ++: Req:StmExitUpdateMode
+return FuncId::kCampaign
+
+FM->FunI !!:  delete
+FM->FunC **: new (FuncId::kCampaign)
+
+FunC->FunC ++: init(PhaseId::kCheck)
+FunC->FunC ++: buildPhase (PhaseId::kCheck)
+FunC-> CVCK ** : new (PhaseId::kCheck)
+note over CVCK: StsId::kIdle
+FunC->CVCK ++: Req: StmExitUpdateMode
+return PhaseId::kActivating
+FunC->CVCK !!:  delete
+FunC->FunC ++--: buildPhase (PhaseId::kActivating)
+FunC-> CPActivate ** : new (PhaseId::kActivating)
+
+FunC->CPActivate: Req: kFuncStartActivating
+CPActivate->UCMMR ++: Req: kFuncStartActivating
+UCMMR->UCMM: Activate()
+UCMMR->FunC--: Req: kUcmmUpdateFinish
+FunC->CPActivate++: Req: kUcmmUpdateFinish
+CPActivate->CPActivate++--: updateFinish()
+return PhaseId::kPostAction
+
+FunC->CPActivate !!:  delete
+FunC-> CPPostA ** : new (PhaseId::kPostAction)
+FunC->CPPostA ++: Req: kFuncStartPostAction
+CPPostA->PM: parsePostAction()
+CPPostA->CPPostA++--: processPostAction()
+CPPostA->StmR: Req: kFuncSystemReboot(only for DOIP)
+return  PhaseId::kIdle
+
+
+@enduml

@@ -1,0 +1,7 @@
+; Enable this when linking with the retarget code to visualize printf / std::cout output:
+TERM.METHOD SingleE m_OutputPort_ui8 m_InputPort_ui8
+WinPOS 0% 0% 50% 100%
+TERM
+TERM.WRITE E:m_OutputPort_ui8 "&reportFile"
+WinPOS 50% 0% 50% 100%
+SCREEN.ALways

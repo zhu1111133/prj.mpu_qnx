@@ -1,0 +1,100 @@
+@startuml
+
+
+participant EXM order 1
+participant PHM order 18
+participant DIA order 19
+participant NM order 20
+participant UCM order 21
+participant "SmControlApplication" as app order 22
+
+box StateManagement #LightBlue
+    participant main order 2
+    participant FGM order 3
+    participant SMM order 5
+    participant SH order 12
+    participant RecoveryActionIF order 13
+    participant UpdateRequestIF order 14
+    participant NetworkStateIF order 15
+    participant EcuResetRequestIF order 16
+    participant UpdateAllowedIF order 17
+
+activate EXM
+
+== STM fixed startup sequence ==
+
+EXM -> main : exec 
+activate main
+
+main -> main : load needed\n plugins
+
+note over FGM, UpdateAllowedIF
+    main will start all other SoftwareComponents and 
+    plugins containing provided or required interfaces.
+end note 
+
+activate FGM 
+activate SMM 
+activate SH 
+activate UpdateRequestIF
+activate RecoveryActionIF
+activate NetworkStateIF
+activate EcuResetRequestIF
+activate UpdateAllowedIF
+
+FGM <-> EXM : start communication\n via StateClient
+
+EXM -> PHM : exec
+activate PHM
+SH <-> PHM : start communication\n and CheckPoints
+EXM <- main : kRunning \n(via ExecutionClient)
+RecoveryActionIF <-> PHM : start communication
+
+create participant Controller order 6
+SMM -> Controller : create
+activate Controller
+
+create participant "RequestState\nfor Controller" as reqController order 7
+SMM ->> reqController : create
+activate reqController
+
+create participant "TriggerOut_Controller" as triggController order 8
+SMM ->> triggController : create
+activate triggController
+
+end box
+
+== Whenever SmControlApplication is started ==
+
+EXM -> app : exec
+activate app 
+
+app <-> reqController : communication for\n state requests
+app <-> triggController : communication for\n notifications
+
+note over SMM, app 
+    For each configured StateMachine its own serivce interfaces
+    will be offered, and the SmControllerApplication (or any other
+    AUTOSAR Adaptive Application) can register and interact with them.
+end note 
+
+== If the project configures NM ==
+
+EXM -> NM : exec
+activate NM
+NetworkStateIF <-> NM : communication for \n NmNetworkHandle state changes
+
+== If the project configures DIA ==
+
+EXM -> DIA : exec
+activate DIA
+EcuResetRequestIF <-> DIA : communication for \n EcuResetRequest
+
+== If the project configures UCM ==
+
+EXM -> UCM : exec
+activate UCM 
+UpdateRequestIF <-> UCM : communication for \n performing an \nupdate session
+UpdateAllowedIF <-> app : additional logic needed\n for allowing update session
+
+@enduml
