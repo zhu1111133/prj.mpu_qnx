@@ -94,6 +94,12 @@ autosar_adaptive/vrte_tool/java_jre/lib/modules filter=lfs diff=lfs merge=lfs -t
 autosar_adaptive/vrte_qnx/prebuilds/x86_64/sdk/lib/libflatbuffers.a filter=lfs diff=lfs merge=lfs -text
 autosar_adaptive/vrte_tool_r2408_qnx8/java_jre/lib/src.zip filter=lfs diff=lfs merge=lfs -text
 autosar_adaptive/vrte_tool_r2408_qnx8/java_jre/lib/modules filter=lfs diff=lfs merge=lfs -text
+autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/lib/libflatbuffers.a filter=lfs diff=lfs merge=lfs -text
+autosar_adaptive/vrte_qnx/prebuilds/x86_64/sdk/lib/libflatbuffers.a filter=lfs diff=lfs merge=lfs -text
+autosar_adaptive/vrte_tool_r2408_qnx8/java_jre/lib/modules filter=lfs diff=lfs merge=lfs -text
+autosar_adaptive/vrte_tool_r2408_qnx8/java_jre/lib/src.zip filter=lfs diff=lfs merge=lfs -text
+autosar_adaptive/vrte_tool/java_jre/lib/modules filter=lfs diff=lfs merge=lfs -text
+autosar_adaptive/vrte_tool/java_jre/lib/src.zip filter=lfs diff=lfs merge=lfs -text
 *.tar.gz filter=lfs diff=lfs merge=lfs -text
 *.deb filter=lfs diff=lfs merge=lfs -text
 *.bin filter=lfs diff=lfs merge=lfs -text
