@@ -1,0 +1,78 @@
+import AUTOSAR.StdTypes.uint8_t
+import AUTOSAR.StdTypes.bool
+
+package RB.Pt.MWGw.Interfaces namespace rb.aradiaggw{
+
+	enum SensorId of uint8_t {         // Sensor identification
+	    SI_UNKNOWN = 0,                // default: Sensor not recognized
+	    IMU,                           // Not Support，bosch config 0
+	    FRONT_LIDAR,                   // Front Lidar Module(FLM) 
+	    LEFT_LIDAR,                    // Front Left Lidar Module(FLLM) 
+	    RIGHT_LIDAR,                   // Front Right Lidar Module(FRLM)
+	    SIDE_VIEW_CAMERA_FRONT_TELE,   // Front Long View Camera(FLVC)
+	    SIDE_VIEW_CAMERA_FRONT_WIDE,   // Front Wide View Camera(FWVC)
+	    SIDE_VIEW_CAMERA_FRONT_LEFT,   // Left Front Wing Camera(LFWC)
+	    SIDE_VIEW_CAMERA_FRONT_RIGHT,  // Right Front Wing Camera(RFWC)
+	    SIDE_VIEW_CAMERA_REAR_LEFT,    // Left Rear Wing Camera(LRWC)
+	    SIDE_VIEW_CAMERA_REAR_RIGHT,   // Right RearWing Camera(RRWC)
+	    SIDE_VIEW_CAMERA_REAR,         // Rear Center Camera(RCC)
+	    SURROUND_VIEW_CAMERA_FRONT,    // Front Center Around View Camera(FCAVC)
+	    SURROUND_VIEW_CAMERA_REAR,     // Rear Center Around View Camera(RCAVC)
+	    SURROUND_VIEW_CAMERA_LEFT,     // Left Side Around View Camera(LSAVC)
+	    SURROUND_VIEW_CAMERA_RIGHT,    // Right Side Around View Camera(RSAVC)
+		SENSOR_ID_MAX
+	}
+
+	enum CalibStatus of uint8_t // calibration status
+	{
+		CS_UNKNOWN = 0,  // unknown
+		CALIB_SUCCESS,   // calibration success
+		ON_CALIB,        // on calibration
+		CALIB_FAIL,      // calibration failed   
+		UNCONFIG,        // no configuration
+		AFTERSALES_FAIL, // after sales failed
+		CALIB_STATUS_MAX
+	}
+
+	enum RoutineID of uint8_t // routineID
+	{ 
+		RI_UNKNOWN = 0,         // no define
+		EOL_CALIBRATION,        // 0x4081 
+		AFTERSALES_CALIBRATION, // 0x4082
+		TARGET_INQUIRE,         // 0x4083
+		TARGET_CAPTURE,         // 0x4088 
+		ONLINE_CALIBRATION,     // 0x4084
+		ROUTINE_ID_MAX
+	}
+
+	enum SubFunction of uint8_t {       // subfunction
+	    SF_UNCONFIG = 0,                // defalut
+	    START_ROUTINE,                  // 0x01 start calibration 
+	    REQUEST_ROUTINE_RESULTS,        // 0x03 request result
+	    SUB_FUNCTION_MAX
+	}
+
+	struct DignoseRequest {
+		routine_id of RoutineID                    // routineId     
+	    sub_function of SubFunction                // sub function
+	    sensor_ids of vector<SensorId>             // sensor id
+	    room_number of uint8_t                     // calibration room default:0xFF invalid
+		target_ids of uint8_t                      // target id  
+	}
+
+	struct DignoseResponse {
+		routine_id of RoutineID                    // routineId     
+	    sub_function of SubFunction                // sub function
+	    sensor_ids of vector<SensorId>             // sensor id
+	    calib_status of vector<CalibStatus>        // response for RequestRoutineResults
+	    all_calib_status of CalibStatus            // all sensor id calibration status
+	    side_targets of vector<uint8_t>            // 0x4083:to be collected for side target
+	    surround_targets of vector<uint8_t>        // 0x4083:to be collected for round target
+		is_capture_success of uint8_t              // 0x4088:result of  all targets
+		is_verification of bool                    // response for StartRoutine
+	}
+
+	interface Calibration namespace rb.aradiaggw {		
+		method calibration(in parameter of DignoseRequest, out ret of DignoseResponse)		
+	}
+}
