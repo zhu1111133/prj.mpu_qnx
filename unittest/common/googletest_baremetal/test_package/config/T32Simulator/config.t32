@@ -1,0 +1,12 @@
+; Environment variables
+OS=
+ID=T32
+
+; USB information 
+PBI=SIM
+USB
+
+; Using screen or not. Set to OFF for environment that does not has GUI like WSL, Docker
+; comgit stment out it for debugging."
+SCREEN=OFF
+${1}
