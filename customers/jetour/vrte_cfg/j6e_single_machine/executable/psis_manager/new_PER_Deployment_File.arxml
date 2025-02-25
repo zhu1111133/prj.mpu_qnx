@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>W3</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>PersistencyKeyValueStorages</SHORT-NAME>
+                  <ELEMENTS>
+                    <PERSISTENCY-KEY-VALUE-STORAGE>
+                      <SHORT-NAME>PsisServerSWC_RADIOPORT_PKVS</SHORT-NAME>
+                      <MINIMUM-SUSTAINED-SIZE>1024</MINIMUM-SUSTAINED-SIZE>
+                      <REDUNDANCY-HANDLINGS>
+                        <PERSISTENCY-REDUNDANCY-CRC>
+                          <ALGORITHM-FAMILY>CRC_ETHERNET</ALGORITHM-FAMILY>
+                          <LENGTH>32</LENGTH>
+                        </PERSISTENCY-REDUNDANCY-CRC>
+                        <PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                          <M>2</M>
+                          <N>3</N>
+                        </PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                      </REDUNDANCY-HANDLINGS>
+                      <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                      <VERSION>1.0.0-0</VERSION>
+                      <URI>service:db:csv:/persist/KV/RADIOPORT.csv</URI>
+                    </PERSISTENCY-KEY-VALUE-STORAGE>
+                    <PERSISTENCY-KEY-VALUE-STORAGE>
+                      <SHORT-NAME>PsisServerSWC_sample_PKVS</SHORT-NAME>
+                      <MINIMUM-SUSTAINED-SIZE>1024</MINIMUM-SUSTAINED-SIZE>
+                      <REDUNDANCY-HANDLINGS>
+                        <PERSISTENCY-REDUNDANCY-CRC>
+                          <ALGORITHM-FAMILY>CRC_ETHERNET</ALGORITHM-FAMILY>
+                          <LENGTH>32</LENGTH>
+                        </PERSISTENCY-REDUNDANCY-CRC>
+                        <PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                          <M>2</M>
+                          <N>3</N>
+                        </PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                      </REDUNDANCY-HANDLINGS>
+                      <UPDATE-STRATEGY>DELETE</UPDATE-STRATEGY>
+                      <VERSION>1.0.0-0</VERSION>
+                      <KEY-VALUE-PAIRS>
+                        <PERSISTENCY-KEY-VALUE-PAIR>
+                          <SHORT-NAME>SAMPLE_INT8_MIN</SHORT-NAME>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <INIT-VALUE>
+                            <NUMERICAL-VALUE-SPECIFICATION>
+                              <SHORT-LABEL>NumericalValueSpecification_0</SHORT-LABEL>
+                              <VALUE>0</VALUE>
+                            </NUMERICAL-VALUE-SPECIFICATION>
+                          </INIT-VALUE>
+                          <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int8_t</VALUE-DATA-TYPE-REF>
+                        </PERSISTENCY-KEY-VALUE-PAIR>
+                        <PERSISTENCY-KEY-VALUE-PAIR>
+                          <SHORT-NAME>checksum__</SHORT-NAME>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <INIT-VALUE>
+                            <NUMERICAL-VALUE-SPECIFICATION>
+                              <SHORT-LABEL>NumericalValueSpecification_0</SHORT-LABEL>
+                              <VALUE>0</VALUE>
+                            </NUMERICAL-VALUE-SPECIFICATION>
+                          </INIT-VALUE>
+                          <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint32_t</VALUE-DATA-TYPE-REF>
+                        </PERSISTENCY-KEY-VALUE-PAIR>
+                      </KEY-VALUE-PAIRS>
+                      <URI>service:db:csv:/persist/KV/sample.csv</URI>
+                    </PERSISTENCY-KEY-VALUE-STORAGE>
+                    <PERSISTENCY-KEY-VALUE-STORAGE>
+                      <SHORT-NAME>PsisServerSWC_bosch_metadata_PKVS</SHORT-NAME>
+                      <MINIMUM-SUSTAINED-SIZE>1024</MINIMUM-SUSTAINED-SIZE>
+                      <REDUNDANCY-HANDLINGS>
+                        <PERSISTENCY-REDUNDANCY-CRC>
+                          <ALGORITHM-FAMILY>CRC_ETHERNET</ALGORITHM-FAMILY>
+                          <LENGTH>32</LENGTH>
+                        </PERSISTENCY-REDUNDANCY-CRC>
+                        <PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                          <M>2</M>
+                          <N>3</N>
+                        </PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                      </REDUNDANCY-HANDLINGS>
+                      <UPDATE-STRATEGY>DELETE</UPDATE-STRATEGY>
+                      <VERSION>1.0.0-0</VERSION>
+                      <KEY-VALUE-PAIRS>
+                        <PERSISTENCY-KEY-VALUE-PAIR>
+                          <SHORT-NAME>MD_VERSION_MAJOR</SHORT-NAME>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <INIT-VALUE>
+                            <NUMERICAL-VALUE-SPECIFICATION>
+                              <SHORT-LABEL>NumericalValueSpecification_0</SHORT-LABEL>
+                              <VALUE>1</VALUE>
+                            </NUMERICAL-VALUE-SPECIFICATION>
+                          </INIT-VALUE>
+                          <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</VALUE-DATA-TYPE-REF>
+                        </PERSISTENCY-KEY-VALUE-PAIR>
+                        <PERSISTENCY-KEY-VALUE-PAIR>
+                          <SHORT-NAME>MD_VERSION_MINOR</SHORT-NAME>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <INIT-VALUE>
+                            <NUMERICAL-VALUE-SPECIFICATION>
+                              <SHORT-LABEL>NumericalValueSpecification_0</SHORT-LABEL>
+                              <VALUE>0</VALUE>
+                            </NUMERICAL-VALUE-SPECIFICATION>
+                          </INIT-VALUE>
+                          <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</VALUE-DATA-TYPE-REF>
+                        </PERSISTENCY-KEY-VALUE-PAIR>
+                        <PERSISTENCY-KEY-VALUE-PAIR>
+                          <SHORT-NAME>checksum__</SHORT-NAME>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <INIT-VALUE>
+                            <NUMERICAL-VALUE-SPECIFICATION>
+                              <SHORT-LABEL>NumericalValueSpecification_0</SHORT-LABEL>
+                              <VALUE>0</VALUE>
+                            </NUMERICAL-VALUE-SPECIFICATION>
+                          </INIT-VALUE>
+                          <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint32_t</VALUE-DATA-TYPE-REF>
+                        </PERSISTENCY-KEY-VALUE-PAIR>
+                      </KEY-VALUE-PAIRS>
+                      <URI>service:db:csv:/persist/KV/bosch_metadata.csv</URI>
+                    </PERSISTENCY-KEY-VALUE-STORAGE>
+                    <PERSISTENCY-KEY-VALUE-STORAGE>
+                      <SHORT-NAME>PsisServerSWC_cus_metadata_PKVS</SHORT-NAME>
+                      <MINIMUM-SUSTAINED-SIZE>1024</MINIMUM-SUSTAINED-SIZE>
+                      <REDUNDANCY-HANDLINGS>
+                        <PERSISTENCY-REDUNDANCY-CRC>
+                          <ALGORITHM-FAMILY>CRC_ETHERNET</ALGORITHM-FAMILY>
+                          <LENGTH>32</LENGTH>
+                        </PERSISTENCY-REDUNDANCY-CRC>
+                        <PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                          <M>2</M>
+                          <N>3</N>
+                        </PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                      </REDUNDANCY-HANDLINGS>
+                      <UPDATE-STRATEGY>DELETE</UPDATE-STRATEGY>
+                      <VERSION>1.0.0-0</VERSION>
+                      <KEY-VALUE-PAIRS>
+                        <PERSISTENCY-KEY-VALUE-PAIR>
+                          <SHORT-NAME>MD_VERSION_MAJOR</SHORT-NAME>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <INIT-VALUE>
+                            <NUMERICAL-VALUE-SPECIFICATION>
+                              <SHORT-LABEL>NumericalValueSpecification_0</SHORT-LABEL>
+                              <VALUE>1</VALUE>
+                            </NUMERICAL-VALUE-SPECIFICATION>
+                          </INIT-VALUE>
+                          <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</VALUE-DATA-TYPE-REF>
+                        </PERSISTENCY-KEY-VALUE-PAIR>
+                        <PERSISTENCY-KEY-VALUE-PAIR>
+                          <SHORT-NAME>MD_VERSION_MINOR</SHORT-NAME>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <INIT-VALUE>
+                            <NUMERICAL-VALUE-SPECIFICATION>
+                              <SHORT-LABEL>NumericalValueSpecification_0</SHORT-LABEL>
+                              <VALUE>0</VALUE>
+                            </NUMERICAL-VALUE-SPECIFICATION>
+                          </INIT-VALUE>
+                          <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</VALUE-DATA-TYPE-REF>
+                        </PERSISTENCY-KEY-VALUE-PAIR>
+                        <PERSISTENCY-KEY-VALUE-PAIR>
+                          <SHORT-NAME>checksum__</SHORT-NAME>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <INIT-VALUE>
+                            <NUMERICAL-VALUE-SPECIFICATION>
+                              <SHORT-LABEL>NumericalValueSpecification_0</SHORT-LABEL>
+                              <VALUE>0</VALUE>
+                            </NUMERICAL-VALUE-SPECIFICATION>
+                          </INIT-VALUE>
+                          <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint32_t</VALUE-DATA-TYPE-REF>
+                        </PERSISTENCY-KEY-VALUE-PAIR>
+                      </KEY-VALUE-PAIRS>
+                      <URI>service:db:csv:/persist/KV/cus_metadata.csv</URI>
+                    </PERSISTENCY-KEY-VALUE-STORAGE>
+                    <PERSISTENCY-KEY-VALUE-STORAGE>
+                      <SHORT-NAME>PsisServerSWC_RADIOPORTTYPE_PKVS</SHORT-NAME>
+                      <MINIMUM-SUSTAINED-SIZE>1024</MINIMUM-SUSTAINED-SIZE>
+                      <REDUNDANCY-HANDLINGS>
+                        <PERSISTENCY-REDUNDANCY-CRC>
+                          <ALGORITHM-FAMILY>CRC_ETHERNET</ALGORITHM-FAMILY>
+                          <LENGTH>32</LENGTH>
+                        </PERSISTENCY-REDUNDANCY-CRC>
+                        <PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                          <M>2</M>
+                          <N>3</N>
+                        </PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                      </REDUNDANCY-HANDLINGS>
+                      <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                      <VERSION>1.0.0-0</VERSION>
+                      <KEY-VALUE-PAIRS>
+                        <PERSISTENCY-KEY-VALUE-PAIR>
+                          <SHORT-NAME>FM1</SHORT-NAME>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <INIT-VALUE>
+                            <NUMERICAL-VALUE-SPECIFICATION>
+                              <SHORT-LABEL>NumericalValueSpecification_0</SHORT-LABEL>
+                              <VALUE>10</VALUE>
+                            </NUMERICAL-VALUE-SPECIFICATION>
+                          </INIT-VALUE>
+                          <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</VALUE-DATA-TYPE-REF>
+                        </PERSISTENCY-KEY-VALUE-PAIR>
+                        <PERSISTENCY-KEY-VALUE-PAIR>
+                          <SHORT-NAME>FM2</SHORT-NAME>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <INIT-VALUE>
+                            <NUMERICAL-VALUE-SPECIFICATION>
+                              <SHORT-LABEL>NumericalValueSpecification_0</SHORT-LABEL>
+                              <VALUE>10</VALUE>
+                            </NUMERICAL-VALUE-SPECIFICATION>
+                          </INIT-VALUE>
+                          <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</VALUE-DATA-TYPE-REF>
+                        </PERSISTENCY-KEY-VALUE-PAIR>
+                      </KEY-VALUE-PAIRS>
+                      <URI>service:db:csv:/persist/KV/RADIOPORTTYPE.csv</URI>
+                    </PERSISTENCY-KEY-VALUE-STORAGE>
+                    <PERSISTENCY-KEY-VALUE-STORAGE>
+                      <SHORT-NAME>PsisServerSWC_car_cfg_PKVS</SHORT-NAME>
+                      <MINIMUM-SUSTAINED-SIZE>1024</MINIMUM-SUSTAINED-SIZE>
+                      <REDUNDANCY-HANDLINGS>
+                        <PERSISTENCY-REDUNDANCY-CRC>
+                          <ALGORITHM-FAMILY>CRC_ETHERNET</ALGORITHM-FAMILY>
+                          <LENGTH>32</LENGTH>
+                        </PERSISTENCY-REDUNDANCY-CRC>
+                        <PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                          <M>2</M>
+                          <N>3</N>
+                        </PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                      </REDUNDANCY-HANDLINGS>
+                      <UPDATE-STRATEGY>DELETE</UPDATE-STRATEGY>
+                      <VERSION>1.0.0-0</VERSION>
+                      <URI>service:db:csv:/persist/KV/car_cfg.csv</URI>
+                    </PERSISTENCY-KEY-VALUE-STORAGE>
+                    <PERSISTENCY-KEY-VALUE-STORAGE>
+                      <SHORT-NAME>PsisServerSWC_diag_usr_PKVS</SHORT-NAME>
+                      <MINIMUM-SUSTAINED-SIZE>1024</MINIMUM-SUSTAINED-SIZE>
+                      <REDUNDANCY-HANDLINGS>
+                        <PERSISTENCY-REDUNDANCY-CRC>
+                          <ALGORITHM-FAMILY>CRC_ETHERNET</ALGORITHM-FAMILY>
+                          <LENGTH>32</LENGTH>
+                        </PERSISTENCY-REDUNDANCY-CRC>
+                        <PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                          <M>2</M>
+                          <N>3</N>
+                        </PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                      </REDUNDANCY-HANDLINGS>
+                      <UPDATE-STRATEGY>DELETE</UPDATE-STRATEGY>
+                      <VERSION>1.0.0-0</VERSION>
+                      <URI>service:db:csv:/persist/KV/diag_usr.csv</URI>
+                    </PERSISTENCY-KEY-VALUE-STORAGE>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>PersistencyPortPrototypeToKeyValueStorageMappings</SHORT-NAME>
+                  <ELEMENTS>
+                    <PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                      <SHORT-NAME>PsisServerSWC_RADIOPORT_MAPPING</SHORT-NAME>
+                      <PORT-PROTOTYPE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/W3/Executables/Exe_PsisServer/Exe_PsisServer_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/rb/vrte/PsisServerSWC/RADIOPORT</TARGET-PORT-PROTOTYPE-REF>
+                      </PORT-PROTOTYPE-IREF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_PsisServer</PROCESS-REF>
+                      <KEY-VALUE-STORAGE-REF DEST="PERSISTENCY-KEY-VALUE-STORAGE">/RB/VRTE/W3/PersistencyKeyValueStorages/PsisServerSWC_RADIOPORT_PKVS</KEY-VALUE-STORAGE-REF>
+                    </PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                    <PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                      <SHORT-NAME>PsisServerSWC_sample_MAPPING</SHORT-NAME>
+                      <PORT-PROTOTYPE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/W3/Executables/Exe_PsisServer/Exe_PsisServer_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/rb/vrte/PsisServerSWC/sample</TARGET-PORT-PROTOTYPE-REF>
+                      </PORT-PROTOTYPE-IREF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_PsisServer</PROCESS-REF>
+                      <KEY-VALUE-STORAGE-REF DEST="PERSISTENCY-KEY-VALUE-STORAGE">/RB/VRTE/W3/PersistencyKeyValueStorages/PsisServerSWC_sample_PKVS</KEY-VALUE-STORAGE-REF>
+                    </PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                    <PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                      <SHORT-NAME>PsisServerSWC_bosch_metadata_MAPPING</SHORT-NAME>
+                      <PORT-PROTOTYPE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/W3/Executables/Exe_PsisServer/Exe_PsisServer_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/rb/vrte/PsisServerSWC/bosch_metadata</TARGET-PORT-PROTOTYPE-REF>
+                      </PORT-PROTOTYPE-IREF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_PsisServer</PROCESS-REF>
+                      <KEY-VALUE-STORAGE-REF DEST="PERSISTENCY-KEY-VALUE-STORAGE">/RB/VRTE/W3/PersistencyKeyValueStorages/PsisServerSWC_bosch_metadata_PKVS</KEY-VALUE-STORAGE-REF>
+                    </PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                    <PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                      <SHORT-NAME>PsisServerSWC_cus_metadata_MAPPING</SHORT-NAME>
+                      <PORT-PROTOTYPE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/W3/Executables/Exe_PsisServer/Exe_PsisServer_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/rb/vrte/PsisServerSWC/cus_metadata</TARGET-PORT-PROTOTYPE-REF>
+                      </PORT-PROTOTYPE-IREF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_PsisServer</PROCESS-REF>
+                      <KEY-VALUE-STORAGE-REF DEST="PERSISTENCY-KEY-VALUE-STORAGE">/RB/VRTE/W3/PersistencyKeyValueStorages/PsisServerSWC_cus_metadata_PKVS</KEY-VALUE-STORAGE-REF>
+                    </PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                    <PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                      <SHORT-NAME>PsisServerSWC_RADIOPORTTYPE_MAPPING</SHORT-NAME>
+                      <PORT-PROTOTYPE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/W3/Executables/Exe_PsisServer/Exe_PsisServer_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/rb/vrte/PsisServerSWC/RADIOPORTTYPE</TARGET-PORT-PROTOTYPE-REF>
+                      </PORT-PROTOTYPE-IREF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_PsisServer</PROCESS-REF>
+                      <KEY-VALUE-STORAGE-REF DEST="PERSISTENCY-KEY-VALUE-STORAGE">/RB/VRTE/W3/PersistencyKeyValueStorages/PsisServerSWC_RADIOPORTTYPE_PKVS</KEY-VALUE-STORAGE-REF>
+                    </PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                    <PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                      <SHORT-NAME>PsisServerSWC_car_cfg_MAPPING</SHORT-NAME>
+                      <PORT-PROTOTYPE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/W3/Executables/Exe_PsisServer/Exe_PsisServer_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/rb/vrte/PsisServerSWC/car_cfg</TARGET-PORT-PROTOTYPE-REF>
+                      </PORT-PROTOTYPE-IREF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_PsisServer</PROCESS-REF>
+                      <KEY-VALUE-STORAGE-REF DEST="PERSISTENCY-KEY-VALUE-STORAGE">/RB/VRTE/W3/PersistencyKeyValueStorages/PsisServerSWC_car_cfg_PKVS</KEY-VALUE-STORAGE-REF>
+                    </PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                    <PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                      <SHORT-NAME>PsisServerSWC_diag_usr_MAPPING</SHORT-NAME>
+                      <PORT-PROTOTYPE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/W3/Executables/Exe_PsisServer/Exe_PsisServer_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/rb/vrte/PsisServerSWC/diag_usr</TARGET-PORT-PROTOTYPE-REF>
+                      </PORT-PROTOTYPE-IREF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_PsisServer</PROCESS-REF>
+                      <KEY-VALUE-STORAGE-REF DEST="PERSISTENCY-KEY-VALUE-STORAGE">/RB/VRTE/W3/PersistencyKeyValueStorages/PsisServerSWC_diag_usr_PKVS</KEY-VALUE-STORAGE-REF>
+                    </PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>PersistencyFileStorages</SHORT-NAME>
+                  <ELEMENTS>
+                    <PERSISTENCY-FILE-STORAGE>
+                      <SHORT-NAME>PsisServerSWC_FileStorage1_R_Port_PFS</SHORT-NAME>
+                      <MINIMUM-SUSTAINED-SIZE>1024</MINIMUM-SUSTAINED-SIZE>
+                      <REDUNDANCY-HANDLINGS>
+                        <PERSISTENCY-REDUNDANCY-CRC>
+                          <ALGORITHM-FAMILY>CRC_ETHERNET</ALGORITHM-FAMILY>
+                          <LENGTH>32</LENGTH>
+                        </PERSISTENCY-REDUNDANCY-CRC>
+                        <PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                          <M>2</M>
+                          <N>3</N>
+                        </PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                      </REDUNDANCY-HANDLINGS>
+                      <UPDATE-STRATEGY>DELETE</UPDATE-STRATEGY>
+                      <VERSION>1.0.0-0</VERSION>
+                      <FILES>
+                        <PERSISTENCY-FILE>
+                          <SHORT-NAME>File_01</SHORT-NAME>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <CONTENT-URI>/opt/app/psisServer/psis_server_file/file_01</CONTENT-URI>
+                          <FILE-NAME>File_01</FILE-NAME>
+                        </PERSISTENCY-FILE>
+                        <PERSISTENCY-FILE>
+                          <SHORT-NAME>File_02</SHORT-NAME>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <CONTENT-URI>/opt/app/psisServer/psis_server_file/file_02</CONTENT-URI>
+                          <FILE-NAME>File_02</FILE-NAME>
+                        </PERSISTENCY-FILE>
+                      </FILES>
+                      <URI>/persist/FS/FileStorage1_R_Port</URI>
+                    </PERSISTENCY-FILE-STORAGE>
+                    <PERSISTENCY-FILE-STORAGE>
+                      <SHORT-NAME>PsisServerSWC_FileStorage2_R_Port_PFS</SHORT-NAME>
+                      <MINIMUM-SUSTAINED-SIZE>1024</MINIMUM-SUSTAINED-SIZE>
+                      <REDUNDANCY-HANDLINGS>
+                        <PERSISTENCY-REDUNDANCY-CRC>
+                          <ALGORITHM-FAMILY>CRC_ETHERNET</ALGORITHM-FAMILY>
+                          <LENGTH>32</LENGTH>
+                        </PERSISTENCY-REDUNDANCY-CRC>
+                        <PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                          <M>2</M>
+                          <N>3</N>
+                        </PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                      </REDUNDANCY-HANDLINGS>
+                      <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                      <VERSION>1.0.0-0</VERSION>
+                      <FILES>
+                        <PERSISTENCY-FILE>
+                          <SHORT-NAME>File_03</SHORT-NAME>
+                          <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                          <CONTENT-URI>/opt/app/psisServer/psis_server_file/file_03</CONTENT-URI>
+                          <FILE-NAME>File_03</FILE-NAME>
+                        </PERSISTENCY-FILE>
+                        <PERSISTENCY-FILE>
+                          <SHORT-NAME>File_04</SHORT-NAME>
+                          <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                          <CONTENT-URI>/opt/app/psisServer/psis_server_file/file_04</CONTENT-URI>
+                          <FILE-NAME>File_04</FILE-NAME>
+                        </PERSISTENCY-FILE>
+                      </FILES>
+                      <URI>/persist/FS/FileStorage2_R_Port</URI>
+                    </PERSISTENCY-FILE-STORAGE>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>PersistencyPortPrototypeToFileStorageMappings</SHORT-NAME>
+                  <ELEMENTS>
+                    <PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                      <SHORT-NAME>PsisServerSWC_FileStorage1_R_Port_MAPPING</SHORT-NAME>
+                      <PORT-PROTOTYPE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/W3/Executables/Exe_PsisServer/Exe_PsisServer_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/rb/vrte/PsisServerSWC/FileStorage1_R_Port</TARGET-PORT-PROTOTYPE-REF>
+                      </PORT-PROTOTYPE-IREF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_PsisServer</PROCESS-REF>
+                      <FILE-STORAGE-REF DEST="PERSISTENCY-FILE-STORAGE">/RB/VRTE/W3/PersistencyFileStorages/PsisServerSWC_FileStorage1_R_Port_PFS</FILE-STORAGE-REF>
+                    </PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                    <PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                      <SHORT-NAME>PsisServerSWC_FileStorage2_R_Port_MAPPING</SHORT-NAME>
+                      <PORT-PROTOTYPE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/W3/Executables/Exe_PsisServer/Exe_PsisServer_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/rb/vrte/PsisServerSWC/FileStorage2_R_Port</TARGET-PORT-PROTOTYPE-REF>
+                      </PORT-PROTOTYPE-IREF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_PsisServer</PROCESS-REF>
+                      <FILE-STORAGE-REF DEST="PERSISTENCY-FILE-STORAGE">/RB/VRTE/W3/PersistencyFileStorages/PsisServerSWC_FileStorage2_R_Port_PFS</FILE-STORAGE-REF>
+                    </PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

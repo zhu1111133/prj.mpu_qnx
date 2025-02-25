@@ -1,0 +1,13 @@
+package RB.Pt.Esme_IF.Components {
+
+    interface<PhmSupervisedEntity> esme_if_phm
+    {
+        checkpoint loop_alive = 10
+    } 
+
+    component Exe_ESME_IF_RootSwComponent
+    {
+        require Prototype0 for esme_if_phm
+    }
+
+}

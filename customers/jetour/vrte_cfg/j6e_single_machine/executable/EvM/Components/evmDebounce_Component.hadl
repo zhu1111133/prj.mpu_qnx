@@ -1,0 +1,9 @@
+import RB.Pt.Diag.Interfaces.Svi_SocEventData
+
+package RB.Pt.EvM.Components {
+	
+	component evmDebounce {
+		
+		require RP_Svi_SocEventData for Svi_SocEventData
+	}	
+}

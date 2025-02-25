@@ -1,0 +1,8 @@
+import RB.EsmInterfacePackage.EsmInterface
+
+package RB.Pt.esmTest.Components {
+	
+	component esmTestHandler {
+		require RP_EthInterface for EsmInterface
+	}	
+}

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>PersistencyKeyValueStorages</SHORT-NAME>
+              <ELEMENTS>
+                <PERSISTENCY-KEY-VALUE-STORAGE>
+                  <SHORT-NAME>SecManagerRootSWC_SecureProperty_PKVS</SHORT-NAME>
+                  <MINIMUM-SUSTAINED-SIZE>1024</MINIMUM-SUSTAINED-SIZE>
+                  <REDUNDANCY-HANDLINGS>
+                    <PERSISTENCY-REDUNDANCY-CRC>
+                      <ALGORITHM-FAMILY>CRC_ETHERNET</ALGORITHM-FAMILY>
+                      <LENGTH>32</LENGTH>
+                    </PERSISTENCY-REDUNDANCY-CRC>
+                    <PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                      <M>2</M>
+                      <N>3</N>
+                    </PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                  </REDUNDANCY-HANDLINGS>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <VERSION>1.0.0-0</VERSION>
+                  <KEY-VALUE-PAIRS>
+                    <PERSISTENCY-KEY-VALUE-PAIR>
+                      <SHORT-NAME>SecureFlag</SHORT-NAME>
+                      <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                      <INIT-VALUE>
+                        <NUMERICAL-VALUE-SPECIFICATION>
+                          <SHORT-LABEL>NumericalValueSpecification_0</SHORT-LABEL>
+                          <VALUE>0</VALUE>
+                        </NUMERICAL-VALUE-SPECIFICATION>
+                      </INIT-VALUE>
+                      <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</VALUE-DATA-TYPE-REF>
+                    </PERSISTENCY-KEY-VALUE-PAIR>
+                  </KEY-VALUE-PAIRS>
+                  <URI>service:db:csv:/persist/KV/SecureProperty.csv</URI>
+                </PERSISTENCY-KEY-VALUE-STORAGE>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>PersistencyPortPrototypeToKeyValueStorageMappings</SHORT-NAME>
+              <ELEMENTS>
+                <PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                  <SHORT-NAME>SecManagerRootSWC_SecureProperty_MAPPING</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/W3/Executables/Exe_SecManager/Exe_SecManager_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/rb/vrte/SecManagerRootSWC/SecureProperty</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_SecManager</PROCESS-REF>
+                  <KEY-VALUE-STORAGE-REF DEST="PERSISTENCY-KEY-VALUE-STORAGE">/RB/VRTE/PersistencyKeyValueStorages/SecManagerRootSWC_SecureProperty_PKVS</KEY-VALUE-STORAGE-REF>
+                </PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

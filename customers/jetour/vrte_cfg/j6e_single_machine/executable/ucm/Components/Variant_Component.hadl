@@ -1,0 +1,8 @@
+import com.bosch.wave3.sysinfo.SysInfoInterface
+
+package ucm_app {
+		component Variant_SWC {
+			require RPort_Systeminfo for SysInfoInterface
+			}
+			
+}

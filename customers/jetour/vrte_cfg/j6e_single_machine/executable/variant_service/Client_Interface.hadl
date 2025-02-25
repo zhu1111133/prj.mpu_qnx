@@ -1,0 +1,9 @@
+import com.bosch.wave3.variant.VariantInterface
+import com.bosch.wave3.sysinfo.SysInfoInterface
+
+package rb.vrte{
+	component MyVariantClientSWC{
+		require R_CALIBRATION_API for VariantInterface
+		require R_SYS_INFO_API for SysInfoInterface
+    }
+}

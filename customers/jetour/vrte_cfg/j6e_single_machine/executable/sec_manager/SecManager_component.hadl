@@ -1,0 +1,23 @@
+import AUTOSAR.StdTypes.uint8_t
+import RB.EincInterfacePackage.EincInterface
+import com.bosch.wave3.sec_manager.SecManagerInterface
+
+package rb.vrte
+{
+    interface<PerKeyValueStorage> secm_per_SecureProperty_if 
+    {
+        minimumSustainedSize = 1024
+        redundancy = REDUNDANT
+        updateStrategy = DELETE
+        dataElement SecureFlag of uint8_t = 
+        {
+            updateStrategy = KEEP_EXISTING
+        }
+    }
+
+    component SecManagerRootSWC{
+        require SecureProperty for secm_per_SecureProperty_if
+        require RP_EincInterfaceDeploy for EincInterface
+        provide RP_SecManagerInterfaceDeploy for SecManagerInterface
+    }
+}

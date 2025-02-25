@@ -1,0 +1,11 @@
+import AUTOSAR.StdTypes.uint8_t
+import Diag.ClearDtc.Interfaces.Svi_DiagClearDtc
+
+
+package RB.Pt.Diag.Components {
+
+	component custDiag {
+
+		provide PP_Diag_Clear_DTC for Svi_DiagClearDtc
+	}	
+}

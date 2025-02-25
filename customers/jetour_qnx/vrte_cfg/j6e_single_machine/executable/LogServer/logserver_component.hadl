@@ -1,0 +1,8 @@
+
+package rb.vrte.logServer {
+	
+	component logServerSWC{
+
+    }
+
+}

@@ -1,0 +1,9 @@
+package RB.EincPhmPackage {
+	
+	interface<PhmSupervisedEntity> eincphmif {
+        checkpoint einc_checkpoing_1 = 88
+    }
+    component EincPhmComponent{
+			require Prototype0 for eincphmif
+    }
+}
