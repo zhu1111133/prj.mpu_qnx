@@ -1,0 +1,17 @@
+CONAN_SETTINGS_COMPILER_VERSION=12.2
+CONAN_SETTINGS_SYSTEM_VERSION=8.0
+ 
+
+[settings]
+os=Linux
+arch=x86_64
+os_build=Linux
+arch_build=x86_64
+compiler=gcc
+compiler.version=8
+compiler.libcxx=libstdc++11
+build_type=Debug
+ 
+
+
+

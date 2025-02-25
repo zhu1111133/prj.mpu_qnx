@@ -1,0 +1,40 @@
+[  0%] Building C object rpu/delivery/cdd/CMakeFiles/cdd.dir/src/cdd.c.o
+/workspaces/prj.hsw_ti_uc/rpu/delivery/cdd/src/cdd.c:5:6: warning: #warning THIS IS A WARNING IN GCC [-Wcpp]
+     #warning THIS IS A WARNING IN GCC
+      ^~~~~~~
+[  1%] Linking C static library libcdd.a
+[  1%] Built target cdd
+[  1%] Building C object rpu/delivery/mcal/CMakeFiles/Mcal.dir/src/Mcal.c.o
+[  2%] Linking C static library libMcal.a
+[  2%] Built target Mcal
+[  2%] Building C object rpu/delivery/hsm/CMakeFiles/hsm.dir/src/hsm.c.o
+[  3%] Linking C static library libhsm.a
+[  3%] Built target hsm
+[  4%] Building C object rpu/delivery/hsw/CMakeFiles/hsw.dir/src/hsw.c.o
+[  4%] Linking C static library libhsw.a
+[  4%] Built target hsw
+[  5%] Building C object rpu/delivery/safety_mntr/CMakeFiles/safety_mntr.dir/src/safety_mntr.c.o
+[  6%] Linking C static library libsafety_mntr.a
+[  6%] Built target safety_mntr
+[  6%] Building C object rpu/delivery/mcal_cfg/CMakeFiles/Mcal_cfg.dir/src/Mcal_cfg.c.o
+[  7%] Linking C static library libMcal_cfg.a
+[  7%] Built target Mcal_cfg
+Scanning dependencies of target csl_init
+[  7%] Building ASM object rpu/environment/j721e_apl/csl/CMakeFiles/csl_init.dir/arch/r5/src/startup/boot.asm.o
+gcc-8: warning: /workspaces/prj.hsw_ti_uc/rpu/tools/builder/csl/arch/r5/src/startup/boot.asm: linker input file unused because linking not done
+[  8%] Building ASM object rpu/environment/j721e_apl/csl/CMakeFiles/csl_init.dir/arch/r5/src/startup/r5_startup.asm.o
+gcc-8: warning: /workspaces/prj.hsw_ti_uc/rpu/tools/builder/csl/arch/r5/src/startup/r5_startup.asm: linker input file unused because linking not done
+[  9%] Building ASM object rpu/environment/j721e_apl/csl/CMakeFiles/csl_init.dir/arch/r5/src/startup/resetvecs.asm.o
+gcc-8: warning: /workspaces/prj.hsw_ti_uc/rpu/tools/builder/csl/arch/r5/src/startup/resetvecs.asm: linker input file unused because linking not done
+[  9%] Building C object rpu/environment/j721e_apl/csl/CMakeFiles/csl_init.dir/arch/r5/src/startup/startup.c.o
+/workspaces/prj.hsw_ti_uc/rpu/tools/builder/csl/arch/r5/src/startup/startup.c:72:58: warning: ‘gCslR5MpuCfg’ initialized and declared ‘extern’
+ extern const CSL_ArmR5MpuRegionCfg __attribute__((weak)) gCslR5MpuCfg[CSL_ARM_R5F_MPU_REGIONS_MAX] =
+                                                          ^~~~~~~~~~~~
+AGENT_LOCALPATH/software/Driving/fbg_build/dasy_dpc_apl/include/../../../dpc_apl/component/fsi/Cfg_Prj/rbDyNet/cfg/PrvNet/FrSensor/Common_FrSensor/gen/RFC_VFC/rbNetCom_x_BusInputDefCAN_3.h:68: warning: "RBNET_X_INTERNAL_CAN_3_ADAS_WARNTYP_FCWAEB_CAN_NETWORK_CHANNEL_CAN_RX_RESERVED" redefined
+             #define RBNET_X_INTERNAL_CAN_3_ADAS_WARNTYP_FCWAEB_CAN_NETWORK_CHANNEL_CAN_RX_RESERVED (7)
+
+[ 10%] Linking C static library libcsl_init.a
+/usr/bin/ar: CMakeFiles/csl_init.dir/arch/r5/src/startup/boot.asm.o: No such file or directory
+make[2]: *** [rpu/environment/j721e_apl/csl/CMakeFiles/csl_init.dir/build.make:143: rpu/environment/j721e_apl/csl/libcsl_init.a] Error 1
+make[1]: *** [CMakeFiles/Makefile2:458: rpu/environment/j721e_apl/csl/CMakeFiles/csl_init.dir/all] Error 2
+make: *** [Makefile:136: all] Error 2

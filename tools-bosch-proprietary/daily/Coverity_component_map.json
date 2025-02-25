@@ -1,0 +1,4029 @@
+{
+  "version" : 1,
+  "name" : "GWM_IHU_V35",
+  "description" : "",
+  "forceDeleteComponents" : false,
+  "components" : [ {
+    "name" : "ADIT",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Architecture",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Architecture_FDBus",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Architecture_GNSS",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Architecture_Protobuf",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Audio",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Autolink",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Autosar",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Autosar_Diagnostic",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Autosar_Fusa",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Autosar_Security",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "BSP",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "BSP_AndroidDevice",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "BSP_Bootcontrol",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "BSP_BufferRender",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "BSP_Camera",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "BSP_Display",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "BSP_Ethernet",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "BSP_FileSystem",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "BSP_GNSS",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "BSP_Kernel",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "BSP_Partition",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "BSP_QNXSystem",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "BSP_Recovery",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "BSP_Security",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "BSP_Sensor",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "BSP_TZconfiguration",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "BSP_Thermal",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "BSP_Touch",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "BSP_Tuner",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "BSP_USB",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "BSP_WIFI",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "BaseSW_QNX",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "BeanTechs",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Bluetooth",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Bosch",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "CAP",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Camera",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "CoreFunctions",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "CustomerDiagnostic_Android",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "CustomerDiagnostic_AutoSAR",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "CustomerDiagnostic_QNX",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Cypress",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "DLT_ErrorMemory",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Display_Manager",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "DriverAssistance",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "ETAS",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Ethernet",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "FOTA",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Generated",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Google_Android",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Harman",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "INC",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Infotainment",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Integration",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "LCM",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "NONE",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Other",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Persistency",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "ProductionDiagnostic_Android",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "ProductionDiagnostic_AutoSAR",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "ProductionDiagnostic_QNX",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Production_Programming",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "QComm_Android",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "QNX",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "QNX_Autolink",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "QNX_Tooling",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "QTI",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "RTC",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Reception_MTT",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "SecurityFunctions",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "TestSuites",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "ThunderSoft_Autolink",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "ThunderSoft_BSP",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Tuner",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "UBlox",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "USB_Upgrade",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Variant_Handling",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Vector",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Vehicle",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "Warp_Gate",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  }, {
+    "name" : "WIFI",
+    "defaultOwner" : null,
+    "rbacSettings" : [ ]
+  } ],
+  "fileRules" : [ {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/A2_permissions_map/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/art/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/bionic/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/bootable/bootloader/edk2/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/LINUX/android/bootable/recovery/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/build/blueprint/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/build/kati/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/build/make/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/build/soong/.*"
+  }, {
+    "componentName" : "NONE",
+    "pathPattern" : ".*/built-in_quality/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/cts/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/dalvik/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/developers/build/.*"
+  }, {
+    "componentName" : "BSP_BufferRender",
+    "pathPattern" : ".*/development/samples/ApiDemos/src/com/example/android/apis/app/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/development/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/adit/sepolicy/.*"
+  }, {
+    "componentName" : "BSP_USB",
+    "pathPattern" : ".*/device/bosch/gwm/sepolicy/usbhal/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/device/bosch/gwm/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/bosch/sepolicy/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/common/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/generic/arm64/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/generic/armv7-a-neon/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/generic/car/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/generic/common/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/generic/goldfish/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/generic/goldfish-opengl/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/generic/mini-emulator-arm64/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/generic/mini-emulator-armv7-a-neon/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/generic/mini-emulator-x86/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/generic/mini-emulator-x86_64/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/generic/qemu/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/generic/uml/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/generic/x86/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/generic/x86_64/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/google/atv/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/google/contexthub/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/google/cuttlefish/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/google/cuttlefish_common/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/google/cuttlefish_kernel/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/google/cuttlefish_vmm/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/google/vrservices/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/google/wahoo/.*"
+  }, {
+    "componentName" : "BSP_WIFI",
+    "pathPattern" : ".*/device/qcom/common/automotive/device/overlay/frameworks/base/core/res/res/values/.*"
+  }, {
+    "componentName" : "BSP_Sensor",
+    "pathPattern" : ".*/device/qcom/common/rootdir/etc/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/qcom/common/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/qcom/msm8909/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/qcom/msm8909go/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/qcom/msm8996/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/qcom/msmnile/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/qcom/msmnile_au/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/qcom/msmnile_gvmgh/.*"
+  }, {
+    "componentName" : "BSP_WIFI",
+    "pathPattern" : ".*/device/qcom/msmnile_gvmq/wlan_cypress/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/qcom/msmnile_gvmq/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/qcom/msmnile_tb/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/qcom/qssi/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/qcom/sdm845/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/qcom/sdmshrike_au/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/qcom/sepolicy/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/qcom/sm6150/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/qcom/sm6150_au/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/qcom/sm6150_au_gvmq/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/qcom/wlan/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/device/sample/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/ARMComputeLibrary/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/ImageMagick/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/Microsoft-GSL/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/Reactive-Extensions/RxCpp/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/aac/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/adeb/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/adhd/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/android-clat/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/androidplot/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/ant-glob/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/antlr/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/apache-commons-bcel/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/apache-commons-compress/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/apache-commons-math/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/apache-harmony/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/apache-http/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/apache-xml/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/archive-patcher/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/arm-neon-tests/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/arm-optimized-routines/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/autotest/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/avb/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/bcc/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/blktrace/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/boringssl/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/bouncycastle/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/brotli/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/bsdiff/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/bzip2/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/caliper/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/can-utils/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/capstone/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/catch2/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/cblas/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/chromium-libpac/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/chromium-trace/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/chromium-webview/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/clang/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/cldr/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/cmockery/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/cn-cbor/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/compiler-rt/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/conscrypt/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/crcalc/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/cros/system_api/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/curl/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/dagger2/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/deqp/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/deqp-deps/SPIRV-Headers/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/deqp-deps/SPIRV-Tools/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/deqp-deps/glslang/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/desugar/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/dexmaker/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/dlmalloc/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/dng_sdk/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/dnsmasq/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/doclava/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/dokka/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/drm_hwcomposer/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/droiddriver/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/drrickorang/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/dtc/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/dynamic_depth/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/e2fsprogs/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/easymock/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/eigen/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/elfutils/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/emma/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/epid-sdk/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/error_prone/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/expat/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/f2fs-tools/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/fdlibm/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/fec/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/flac/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/flatbuffers/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/fonttools/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/freetype/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/fsck_msdos/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/fsverity-utils/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/gemmlowp/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/gflags/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/giflib/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/glide/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/golang-protobuf/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/google-benchmark/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/google-breakpad/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/google-fonts/arbutus-slab/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/google-fonts/arvo/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/google-fonts/carrois-gothic-sc/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/google-fonts/coming-soon/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/google-fonts/cutive-mono/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/google-fonts/dancing-script/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/google-fonts/lato/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/google-fonts/rubik/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/google-fonts/source-sans-pro/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/google-fruit/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/google-styleguide/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/googletest/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/gptfdisk/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/grpc-grpc/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/grpc-grpc-java/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/guava/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/guice/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/hamcrest/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/harfbuzz_ng/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/honggfuzz/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/hyphenation-patterns/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/icu/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/image_io/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/ims/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/iperf3/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/iproute2/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/ipsec-tools/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/iptables/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/iputils/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/iw/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/jacoco/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/jarjar/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/javaparser/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/javapoet/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/javasqlite/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/jcommander/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/jdiff/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/jemalloc/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/jemalloc_new/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/jline/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/jsilver/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/jsmn/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/json-c/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/jsoncpp/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/jsr305/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/jsr330/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/junit/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/junit-params/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/kernel-headers/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/kmod/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/kotlinc/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/ksoap2/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libaom/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libavc/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libbackup/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libbrillo/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libcap/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libcap-ng/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libchrome/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libcups/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libcxx/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libcxxabi/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libdaemon/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libdivsufsort/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libdrm/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libese/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libevent/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libexif/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libffi/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libgsm/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libhevc/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libjpeg-turbo/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libkmsxx/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libldac/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libmpeg2/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libmtp/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libnetfilter_conntrack/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libnfnetlink/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libnl/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libogg/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libopus/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libpcap/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libphonenumber/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libpng/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libprotobuf-mutator/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libtextclassifier/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libunwind/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libunwind_llvm/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libusb/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libusb-compat/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libutf/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libvpx/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libvterm/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libxaac/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libxcam/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libxkbcommon/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libxml2/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/libyuv/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/linux-kselftest/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/llvm/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/lmfit/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/ltp/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/lua/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/lz4/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/lzma/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/markdown/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/mdnsresponder/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/mesa3d/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/minigbm/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/minijail/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/mksh/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/mmc-utils/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/mockftpserver/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/mockito/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/mockwebserver/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/modp_b64/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/mp4parser/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/mtpd/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/nanohttpd/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/nanopb-c/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/naver-fonts/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/neon_2_sse/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/neven/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/newfs_msdos/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/nfacct/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/nist-pkits/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/nist-sip/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/nos/host/generic/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/noto-fonts/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/oauth/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/objenesis/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/oj-libjdwp/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/okhttp/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/one-true-awk/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/open-avb/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/opencensus-java/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/openssh/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/owasp/sanitizer/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/parameter-framework/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/pcre/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/pdfium/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/perf_data_converter/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/perfetto/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/piex/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/ply/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/ppp/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/proguard/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/protobuf/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/protobuf-javalite/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/puffin/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/Pillow/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/apitools/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/appdirs/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/atomicwrites/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/attrs/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/cachetools/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/cpython2/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/cpython3/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/dateutil/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/dill/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/enum/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/enum34/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/funcsigs/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/future/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/futures/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/gapic-google-cloud-pubsub-v1/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/google-api-python-client/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/google-auth/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/google-auth-httplib2/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/google-cloud-core/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/google-cloud-pubsub/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/google-gax/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/googleapis/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/grpc-google-iam-v1/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/grpcio/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/httplib2/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/matplotlib/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/mock/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/more-itertools/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/numpy/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/oauth2client/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/olefile/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/packaging/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/parse/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/pluggy/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/ply/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/proto-google-cloud-pubsub-v1/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/protobuf/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/py/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/pyasn1/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/pyasn1-modules/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/pyparsing/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/pytest/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/requests/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/rsa/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/scipy/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/setuptools/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/six/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/python/uritemplates/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/rapidjson/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/rappor/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/replicaisland/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/rmi4utils/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/robolectric/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/robolectric-shadows/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/roboto-fonts/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/rootdev/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/scapy/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/scrypt/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/seccomp-tests/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/selinux/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/setupcompat/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/setupdesign/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/sfntly/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/shaderc/spirv-headers/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/shflags/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/skia/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/skqp/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/sl4a/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/slf4j/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/smali/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/snakeyaml/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/sonic/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/sonivox/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/speex/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/spirv-llvm/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/sqlite/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/squashfs-tools/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/strace/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/stressapptest/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/subsampling-scale-image-view/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/swiftshader/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/syzkaller/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/tagsoup/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/tcpdump/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/tensorflow/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/testng/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/tinyalsa/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/tinycompress/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/tinyxml/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/tinyxml2/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/toolchain-utils/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/toybox/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/tremolo/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/turbine/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/u-boot/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/ukey2/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/unicode/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/universal-tween-engine/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/v4l2_codec2/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/v8/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/vboot_reference/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/virglrenderer/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/vixl/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/vogar/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/volley/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/vulkan-headers/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/vulkan-validation-layers/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/walt/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/wayland/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/wayland-protocols/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/webp/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/webrtc/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/wpa_supplicant_8/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/wycheproof/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/xmp_toolkit/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/xz-embedded/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/xz-java/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/yapf/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/zlib/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/zopfli/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/external/zxing/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/LINUX/android/frameworks/av/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/LINUX/android/frameworks/base/media/jni/.*"
+  }, {
+    "componentName" : "BSP_WIFI",
+    "pathPattern" : ".*/frameworks/base/media/java/android/media/.*"
+  }, {
+    "componentName" : "BSP_WIFI",
+    "pathPattern" : ".*/frameworks/base/services/core/java/com/android/server/connectivity/tethering/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/LINUX/android/frameworks/base/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/compile/libbcc/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/compile/mclinker/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/compile/slang/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/data-binding/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/frameworks/ex/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/frameworks/hardware/interfaces/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/layoutlib/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/minikin/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/ml/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/multidex/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/frameworks/native/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/opt/bitmap/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/opt/calendar/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/frameworks/opt/car/services/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/frameworks/opt/car/setupwizard/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/opt/chips/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/opt/colorpicker/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/opt/datetimepicker/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/opt/gamesdk/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/opt/net/ethernet/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/opt/net/ike/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/opt/net/ims/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/opt/net/voip/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/opt/net/wifi/libwifi_hal/.*"
+  }, {
+    "componentName" : "BSP_WIFI",
+    "pathPattern" : ".*/frameworks/opt/net/wifi/service/java/com/android/server/wifi/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/opt/net/wifi/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/opt/photoviewer/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/opt/setupwizard/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/opt/telephony/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/opt/timezonepicker/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/opt/vcard/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/rs/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/frameworks/wilhelm/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/gmplatform/pal/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/graphics/weston/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/hardware/broadcom/libbt/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/hardware/broadcom/wlan/.*"
+  }, {
+    "componentName" : "Cypress",
+    "pathPattern" : ".*/hardware/cypress/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/hardware/google/apf/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/hardware/google/av/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/hardware/google/easel/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/hardware/google/interfaces/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/LINUX/android/hardware/interfaces/audio/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/LINUX/android/hardware/interfaces/automotive/vehicle/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/LINUX/android/hardware/interfaces/bluetooth/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/LINUX/android/hardware/interfaces/camera/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/LINUX/android/hardware/interfaces/cas/1.0/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/LINUX/android/hardware/interfaces/configstore/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/LINUX/android/hardware/interfaces/confirmationui/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/LINUX/android/hardware/interfaces/graphics/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/LINUX/android/hardware/interfaces/health/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/LINUX/android/hardware/interfaces/keymaster/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/LINUX/android/hardware/interfaces/light/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/LINUX/android/hardware/interfaces/renderscript/1.0/default/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/LINUX/android/hardware/interfaces/sensors/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/LINUX/android/hardware/interfaces/soundtrigger/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/LINUX/android/hardware/interfaces/thermal/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/LINUX/android/hardware/interfaces/wifi/1.2/default/.*"
+  }, {
+    "componentName" : "BSP_WIFI",
+    "pathPattern" : ".*/LINUX/android/hardware/interfaces/wifi/1.2/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/LINUX/android/hardware/interfaces/wifi/*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/LINUX/android/hardware/interfaces/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/hardware/invensense/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/hardware/libhardware/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/hardware/libhardware_legacy/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/hardware/qcom/audio/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/hardware/qcom/bootctrl/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/hardware/qcom/bt/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/hardware/qcom/display/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/hardware/qcom/gps/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/hardware/qcom/media/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/hardware/qcom/wlan/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/hardware/ril/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/hardware/u-blox/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/kernel/configs/.*"
+  }, {
+    "componentName" : "BSP_AndroidDevice",
+    "pathPattern" : ".*/kernel/msm-4.14/arch/arm64/boot/dts/qcom/.*"
+  }, {
+    "componentName" : "BSP_AndroidDevice",
+    "pathPattern" : ".*/kernel/msm-4.14/arch/arm64/configs/vendor/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/arch/arm64/crypto/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/arch/arm64/kernel/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/arch/arm64/mm/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/block/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/crypto/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/android/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/base/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/block/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/bus/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/char/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/clk/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/clocksource/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/cpuidle/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/dax/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/devfreq/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/dma/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/dma-buf/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/firmware/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/gpio/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/gpu/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/hid/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/hwspinlock/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/i2c/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/input/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/iommu/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/irqchip/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/md/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/media/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/mfd/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/misc/lkdtm.*.c"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/misc/memory_state_time.c"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/misc/qseecom.c"
+  }, {
+    "componentName" : "BSP_Tuner",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/misc/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/mmc/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/net/bonding/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/net/can/spi/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/net/dummy.c"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/net/loopback.c"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/net/phy/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/net/ppp/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/net/tun.c"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/net/usb/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/net/virtio_net.c"
+  }, {
+    "componentName" : "Cypress",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/net/wireless/bcmdhd/.*"
+  }, {
+    "componentName" : "BSP_Tuner",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/net/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/of/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/pci/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/perf/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/pinctrl/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/platform/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/power/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/reset/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/rpmsg/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/rtc/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/scsi/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/soc/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/spi/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/spmi/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/staging/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/staging/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/thermal/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/tty/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/usb/core/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/usb/dwc3/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/usb/gadget/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/usb/host/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/usb/isp1760/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/usb/pd/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/usb/phy/.*"
+  }, {
+    "componentName" : "BSP_USB",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/usb/.*"
+  }, {
+    "componentName" : "BSP_USB",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/usbcharge/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/video/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/virtio/.*"
+  }, {
+    "componentName" : "BSP_Kernel",
+    "pathPattern" : ".*/kernel/msm-4.14/drivers/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/include/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/init/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/kernel/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/lib/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/mm/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/net/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/scripts/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/security/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/sound/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/usr/.*"
+  }, {
+    "componentName" : "Google_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/fs/exfat/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/kernel/msm-4.14/fs/.*"
+  }, {
+    "componentName" : "BSP_Kernel",
+    "pathPattern" : ".*/kernel/msm-4.14/techpack/display/.*"
+  }, {
+    "componentName" : "BSP_Kernel",
+    "pathPattern" : ".*/kernel/msm-4.14/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/libcore/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/libnativehelper/.*"
+  }, {
+    "componentName" : "Generated",
+    "pathPattern" : ".*/LINUX/android/out/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/BasicSmsReceiver/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/packages/apps/Bluetooth/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Browser2/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Calendar/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Camera2/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Car/Dialer/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Car/Hvac/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Car/LatinIME/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Car/Launcher/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Car/LensPicker/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Car/LocalMediaPlayer/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Car/Media/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Car/Messenger/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Car/Overview/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Car/Radio/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Car/Settings/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Car/Stream/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Car/SystemUpdater/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Car/libs/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/CarrierConfig/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/CellBroadcastReceiver/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/CertInstaller/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Contacts/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/DeskClock/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/DevCamera/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Dialer/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/DocumentsUI/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Email/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/EmergencyInfo/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Gallery/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Gallery2/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/HTMLViewer/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/KeyChain/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Launcher3/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/LegacyCamera/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/ManagedProvisioning/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Messaging/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Music/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/MusicFX/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Nfc/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/OneTimeInitializer/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/PermissionController/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/PhoneCommon/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Protips/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Provision/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/QuickSearchBox/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/SafetyRegulatoryInfo/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/SampleLocationAttribution/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/SecureElement/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Settings/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/SettingsIntelligence/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/SoundRecorder/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/SpareParts/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Stk/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/StorageManager/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/TV/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Tag/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Terminal/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Test/connectivity/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/ThemePicker/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/TimeZoneData/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/TimeZoneUpdater/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/Traceur/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/TvSettings/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/UnifiedEmail/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/UniversalMediaPlayer/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/WallpaperPicker/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/apps/WallpaperPicker2/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/inputmethods/LatinIME/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/inputmethods/OpenWnn/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/packages/modules/CaptivePortalLogini/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/packages/modules/ExtServices/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/packages/modules/ModuleMetadata/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/packages/modules/NetworkPermissionConfig/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/packages/modules/NetworkStack/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/packages/modules/TestModule/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/packages/providers/ApplicationsProvider/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/packages/providers/BlockedNumberProvider/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/packages/providers/BookmarkProvider/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/packages/providers/CalendarProvider/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/packages/providers/CallLogProvider/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/packages/providers/ContactsProvider/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/packages/providers/DownloadProvider/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/packages/providers/MediaProvider/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/packages/providers/PartnerBookmarksProvider/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/packages/providers/TelephonyProvider/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/packages/providers/TvProvider/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/packages/providers/UserDictionaryProvider/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/packages/screensavers/Basic/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/packages/screensavers/PhotoTable/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/packages/screensavers/WebView/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/packages/services/AlternativeNetworkAccess/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/packages/services/BuiltInPrintService/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/packages/services/Car/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/packages/services/Mms/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/packages/services/Telecomm/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/packages/services/Telephony/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/packages/wallpapers/LivePicker/.*"
+  }, {
+    "componentName" : "BSP_Camera",
+    "pathPattern" : ".*/pdk/apps/TestingCamera2/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/pdk/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/platform_testing/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/abi-dumps/ndk/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/abi-dumps/vndk/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/android-emulator/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/asuite/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/build-tools/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/bundletool/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/checkcolor/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/checkstyle/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/clang-tools/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/clang/host/darwin-x86/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/clang/host/linux-x86/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/devtools/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/fuchsia_sdk/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/gcc/darwin-x86/aarch64/aarch64-linux-android-4.9/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/gcc/darwin-x86/arm/arm-linux-androideabi-4.9/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/gcc/darwin-x86/host/i686-apple-darwin-4.2.1/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/gcc/darwin-x86/mips/mips64el-linux-android-4.9/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/gcc/darwin-x86/x86/x86_64-linux-android-4.9/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/gcc/linux-x86/host/x86_64-w64-mingw32-4.8/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/gcc/linux-x86/mips/mips64el-linux-android-4.9/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/gcc/linux-x86/x86/x86_64-linux-android-4.9/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/gdb/darwin-x86/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/gdb/linux-x86/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/go/darwin-x86/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/go/linux-x86/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/gradle-plugin/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/jdk/jdk8/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/jdk/jdk9/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/ktlint/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/manifest-merger/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/maven_repo/android/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/maven_repo/bumptech/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/misc/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/ndk/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/python/darwin-x86/2.7.5/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/python/linux-x86/2.7.5/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/qemu-kernel/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/r8/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/sdk/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/tools/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/vndk/v27/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/prebuilts/vndk/v28/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/releaseinfo/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/sdk/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/shortcut-fe/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/apex/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/ashmemd/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/bpf/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/bpfprogs/.*"
+  }, {
+    "componentName" : "Cypress",
+    "pathPattern" : ".*/system/bt/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/system/ca-certificates/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/chre/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/connectivity/wificond/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/system/connectivity/wifilogd/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/core/fs_mgr/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/system/core/libbacktrace/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/system/core/libpixelflinger/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/system/core/libunwindstack/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/core/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/extras/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/gatekeeper/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/gsid/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/system/hardware/interfaces/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/hwservicemanager/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/iorap/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/keymaster/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/libfmq/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/libhidl/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/libhwbinder/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/libsysprop/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/libufdt/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/libvintf/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/linkerconfig/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/system/media/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/system/netd/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/system/nfc/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/nvram/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/security/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/sepolicy/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/server_configurable_flags/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/testing/gtest_extras/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/timezone/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/tools/aidl/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/tools/hidl/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/tools/sysprop/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/tools/xsdc/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/system/ucontainer/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/system/update_engine/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/system/vold/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/test/framework/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/test/mlts/benchmark/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/test/mlts/models/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/test/suite_harness/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/test/vti/alert/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/test/vti/dashboard/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/test/vti/fuzz_test_serving/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/test/vti/test_serving/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/test/vts/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/test/vts-testcase/bosch_hal/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/test/vts-testcase/fuzz/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/test/vts-testcase/hal/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/test/vts-testcase/hal-trace/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/test/vts-testcase/kernel/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/test/vts-testcase/kernel/android-bsp-test/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/test/vts-testcase/kernel/virtio-sound-test/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/test/vts-testcase/nbu/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/test/vts-testcase/pal/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/test/vts-testcase/performance/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/test/vts-testcase/security/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/test/vts-testcase/vndk/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/toolchain/benchmark/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/toolchain/pgo-profiles/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/tools/acloud/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/tools/apksig/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/tools/apkzlib/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/tools/asuite/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/tools/dexter/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/tools/external/fat32lib/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/tools/external/gradle/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/tools/external_updater/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/tools/loganalysis/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/tools/metalava/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/tools/ndkports/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/tools/repohooks/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/tools/security/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/tools/test/connectivity/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/tools/test/graphicsbenchmark/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/tools/tradefederation/contrib/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/tools/tradefederation/core/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/tools/trebuchet/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/tools/vendor/google_prebuilts/arc/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_BM_Bosch/bootmanager/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_BM_Bosch/platform_headers/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_BM_Bosch/service_bootmanager_lib/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_BM_Bosch/startup/.*"
+  }, {
+    "componentName" : "Autosar_Diagnostic",
+    "pathPattern" : ".*/autosar/VIP_Bootloader/bosch/bootloader_services/diagGw/.*"
+  }, {
+    "componentName" : "Autosar_Diagnostic",
+    "pathPattern" : ".*/autosar/VIP_Bootloader/bosch/bootloader_services/diagProxy/.*"
+  }, {
+    "componentName" : "Autosar_Diagnostic",
+    "pathPattern" : ".*/autosar/VIP_Bootloader/bosch/bootloader_services/diagR/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Bootloader/bosch/bootloader_services/.*"
+  }, {
+    "componentName" : "CAP",
+    "pathPattern" : ".*/autosar/VIP_Bootloader/bosch/bosch_mcal/mcal_rh850/.*"
+  }, {
+    "componentName" : "Generated",
+    "pathPattern" : ".*/autosar/VIP_Bootloader/bosch/bosch_mcal/mcal_rh850_cfg/.*"
+  }, {
+    "componentName" : "ETAS",
+    "pathPattern" : ".*/autosar/VIP_Bootloader/bosch/bosch_mcal/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Bootloader/bosch/bosch_services/inc_tp/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Bootloader/bosch/platform_headers/.*"
+  }, {
+    "componentName" : "Autosar_Diagnostic",
+    "pathPattern" : ".*/autosar/VIP_Bootloader/bosch/platform_src/CustomerDiagnostics/.*"
+  }, {
+    "componentName" : "Autosar_Security",
+    "pathPattern" : ".*/autosar/VIP_Bootloader/bosch/platform_src/HSMKeyMgr/.*"
+  }, {
+    "componentName" : "TestSuites",
+    "pathPattern" : ".*/autosar/VIP_Bootloader/bosch/platform_src/platformIvi/CDD_ErrorMemory/iTest/.*"
+  }, {
+    "componentName" : "TestSuites",
+    "pathPattern" : ".*/autosar/VIP_Bootloader/bosch/platform_src/platformIvi/CDD_XTM/iTestIf/.*"
+  }, {
+    "componentName" : "TestSuites",
+    "pathPattern" : ".*/autosar/VIP_Bootloader/bosch/platform_src/platformIvi/ECUAL.WHLTICKS/iTest/.*"
+  }, {
+    "componentName" : "Autosar_Fusa",
+    "pathPattern" : ".*/autosar/VIP_Bootloader/bosch/platform_src/Safety_Applications/.*"
+  }, {
+    "componentName" : "Autosar_Security",
+    "pathPattern" : ".*/autosar/VIP_Bootloader/bosch/platform_src/SecOCHandler/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Bootloader/bosch/platform_src/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Bootloader/bosch/service_bootmanager_lib/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Bootloader/bosch/startup/.*"
+  }, {
+    "componentName" : "Generated",
+    "pathPattern" : ".*/autosar/VIP_Bootloader/vector_fbl/.*"
+  }, {
+    "componentName" : "CAP",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/bosch_mcal/mcal_rh850/.*"
+  }, {
+    "componentName" : "Generated",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/bosch_mcal/mcal_rh850_cfg/.*"
+  }, {
+    "componentName" : "ETAS",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/bosch_mcal/.*"
+  }, {
+    "componentName" : "Generated",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/vector_bsw_v71_cfg/GenData/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/vector_bsw_v71_cfg/genincludes/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/vector_bsw_v71_cfg/includes/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/vector_bsw_v71_cfg/memmap/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/vector_bsw_v71_cfg/Source/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/vector_bsw_v71_cfg/Stubs/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/vector_bsw_v71_cfg/Os_Callouts/.*"
+  }, {
+    "componentName" : "Generated",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/vector_bsw_v51ev_cfg/GenData/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/vector_bsw_v51ev_cfg/genincludes/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/vector_bsw_v51ev_cfg/includes/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/vector_bsw_v51ev_cfg/memmap/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/vector_bsw_v51ev_cfg/Source/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/vector_bsw_v51ev_cfg/Stubs/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/vector_bsw_v51ev_cfg/Os_Callouts/.*"
+  }, {
+    "componentName" : "Generated",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/vector_bsw_b01_cfg/GenData/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/vector_bsw_b01_cfg/genincludes/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/vector_bsw_b01_cfg/includes/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/vector_bsw_b01_cfg/memmap/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/vector_bsw_b01_cfg/Source/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/vector_bsw_b01_cfg/Stubs/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Cfg_Bosch/vector_bsw_b01_cfg/Os_Callouts/.*"
+  }, {
+    "componentName" : "Generated",
+    "pathPattern" : ".*/autosar/VIP_Target_Bosch/lib/platform_lib/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/autosar/VIP_Target_Bosch/src/autolink/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Target_Bosch/src/bosch_restricted/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Target_Bosch/src/bosch_restricted/Inttest/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Target_Bosch/src/bosch_restricted/platformCluster/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Target_Bosch/src/bosch_restricted/platformClusterCfg/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/autosar/VIP_Target_Bosch/src/common-data-types/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Target_Bosch/src/inc_tp/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Target_Bosch/src/platform_headers/.*"
+  }, {
+    "componentName" : "Autosar_Diagnostic",
+    "pathPattern" : ".*/autosar/VIP_Target_Bosch/src/platform_src/CustomerDiagnostics/.*"
+  }, {
+    "componentName" : "Autosar_Security",
+    "pathPattern" : ".*/autosar/VIP_Target_Bosch/src/platform_src/HSMKeyMgr/.*"
+  }, {
+    "componentName" : "TestSuites",
+    "pathPattern" : ".*/autosar/VIP_Target_Bosch/src/platform_src/platformIvi/CDD_ErrorMemory/iTest/.*"
+  }, {
+    "componentName" : "TestSuites",
+    "pathPattern" : ".*/autosar/VIP_Target_Bosch/src/platform_src/platformIvi/CDD_XTM/iTestIf/.*"
+  }, {
+    "componentName" : "TestSuites",
+    "pathPattern" : ".*/autosar/VIP_Target_Bosch/src/platform_src/platformIvi/ECUAL.WHLTICKS/iTest/.*"
+  }, {
+    "componentName" : "Autosar_Fusa",
+    "pathPattern" : ".*/autosar/VIP_Target_Bosch/src/platform_src/Safety_Applications/.*"
+  }, {
+    "componentName" : "Autosar_Security",
+    "pathPattern" : ".*/autosar/VIP_Target_Bosch/src/platform_src/SecOCHandler/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Target_Bosch/src/platform_src/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Target_Bosch/src/service_bootmanager_lib/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Target_Bosch/src/startup/.*"
+  }, {
+    "componentName" : "Generated",
+    "pathPattern" : ".*/autosar/VIP_Target_Bosch/vector_bsw/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Build/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/VIP_Testsuite_Bosch/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/bosch/prebuilts/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/build_id/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/autosar/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/dsp/base-post-processing/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/dsp/bosch/bosch-qc-dsp-modules/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/dsp/bosch/bosch-qc-dsp-prebuilt/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/dsp/bosch/qc-dsp/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/dsp/noise-management/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/dsp/premium-post-processing/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/hsm/startup/.*"
+  }, {
+    "componentName" : "Generated",
+    "pathPattern" : ".*/hsm/vector/BSW/.*"
+  }, {
+    "componentName" : "Generated",
+    "pathPattern" : ".*/hsm/vector/ConfigHSMUpdater/Appl/GenData/.*"
+  }, {
+    "componentName" : "Generated",
+    "pathPattern" : ".*/hsm/vector/ConfigHSMUpdater/Appl/Source/.*"
+  }, {
+    "componentName" : "Generated",
+    "pathPattern" : ".*/hsm/vector/Demo/Appl/GenData/.*"
+  }, {
+    "componentName" : "Autosar_Security",
+    "pathPattern" : ".*/hsm/vector/.*"
+  }, {
+    "componentName" : "Autosar",
+    "pathPattern" : ".*/hsm/.*"
+  }, {
+    "componentName" : "NONE",
+    "pathPattern" : ".*/pc/bosch/dlt-clients/.*"
+  }, {
+    "componentName" : "QNX_Autolink",
+    "pathPattern" : ".*/qnx/bosch-qnx/3rdparty/.*"
+  }, {
+    "componentName" : "BaseSW_QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/bsp/dev_volt/.*"
+  }, {
+    "componentName" : "BSP_Display",
+    "pathPattern" : ".*/qnx/bosch-qnx/bsp/disp_reg_reload/.*"
+  }, {
+    "componentName" : "BSP_Display",
+    "pathPattern" : ".*/qnx/bosch-qnx/bsp/dispi2clib/.*"
+  }, {
+    "componentName" : "BSP_Display",
+    "pathPattern" : ".*/qnx/bosch-qnx/bsp/dispirq/.*"
+  }, {
+    "componentName" : "BSP_Display",
+    "pathPattern" : ".*/qnx/bosch-qnx/bsp/display/.*"
+  }, {
+    "componentName" : "BSP_Display",
+    "pathPattern" : ".*/qnx/bosch-qnx/bsp/display-config/.*"
+  }, {
+    "componentName" : "BaseSW_QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/bsp/input/.*"
+  }, {
+    "componentName" : "BaseSW_QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/bsp/rm-frontends/i2c-frontend/.*"
+  }, {
+    "componentName" : "BaseSW_QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/bsp/supply_handling/.*"
+  }, {
+    "componentName" : "BaseSW_QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/bsp/tuner-driver/.*"
+  }, {
+    "componentName" : "BSP",
+    "pathPattern" : ".*/qnx/bosch-qnx/bsp/variant_handle/.*"
+  }, {
+    "componentName" : "BaseSW_QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/bsp/wakeup/.*"
+  }, {
+    "componentName" : "BaseSW_QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/bsp/watchdog/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/qnx/bosch-qnx/cluster/app/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/qnx/bosch-qnx/cluster/chimeplayer/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/qnx/bosch-qnx/cluster/libs/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/qnx/bosch-qnx/cluster/service/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/cluster/safetyapps/asm-config-sender/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/cluster/safetyapps/common-data-types/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/cluster/safetyapps/dpu-connection-verifier/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/cluster/safetyapps/inc-dispatcher/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/cluster/safetyapps/signature-unit-controller/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/cluster/safetyapps/soc-bootmode-sender/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/common/headers/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/common/lib-bootctrl/.*"
+  }, {
+    "componentName" : "DriverAssistance",
+    "pathPattern" : ".*/qnx/bosch-qnx/driver-assist/.*"
+  }, {
+    "componentName" : "NONE",
+    "pathPattern" : ".*/qnx/bosch-qnx/errmem/.*"
+  }, {
+    "componentName" : "TestSuites",
+    "pathPattern" : ".*/qnx/bosch-qnx/external/protobuf/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/firmware/ethernet-switch-firmware/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/firmware/gnss-firmware/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/firmware/sxm_firmware/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/firmware/tuner-firmware/.*"
+  }, {
+    "componentName" : "Architecture",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/architecture/.*"
+  }, {
+    "componentName" : "Audio",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/audio/a2bstack/.*"
+  }, {
+    "componentName" : "Audio",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/audio/ams-management/.*"
+  }, {
+    "componentName" : "Audio",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/audio/audioclient/.*"
+  }, {
+    "componentName" : "Audio",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/audio/audiomanagement/.*"
+  }, {
+    "componentName" : "Audio",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/audio/audiovariant/.*"
+  }, {
+    "componentName" : "Audio",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/audio/echo-noise-cancellation/.*"
+  }, {
+    "componentName" : "Audio",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/audio/jack2/.*"
+  }, {
+    "componentName" : "Audio",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/audio/virtio-sound/.*"
+  }, {
+    "componentName" : "CoreFunctions",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/diagnostics/.*"
+  }, {
+    "componentName" : "Display_Manager",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/dispctrl/.*"
+  }, {
+    "componentName" : "DLT_ErrorMemory",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/dlt-daemon/.*"
+  }, {
+    "componentName" : "DLT_ErrorMemory",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/dlt-meta/.*"
+  }, {
+    "componentName" : "Ethernet",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/esm/.*"
+  }, {
+    "componentName" : "DLT_ErrorMemory",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/inc-dlt-adapter/.*"
+  }, {
+    "componentName" : "LCM",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/lcm/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/lcm_channel_dispatcher/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/location_sensors/.*"
+  }, {
+    "componentName" : "CoreFunctions",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/mini_lcm/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/network-configuration/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/openwfd-config-provider/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/qnx-driver-monitor/.*"
+  }, {
+    "componentName" : "Infotainment",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/reception/mercury_tuner_rtos_proxy/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/screen-config-provider/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/screen-detect/.*"
+  }, {
+    "componentName" : "SecurityFunctions",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/security/.*"
+  }, {
+    "componentName" : "BeanTechs",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/security_beantech/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/susd-util/.*"
+  }, {
+    "componentName" : "USB_Upgrade",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/swupdate/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/swupdate-client/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/swupdate-clientdevice/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/swupdate-clientemmc/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/swupdate-common/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/swupdate-viewcontroller/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/swupmgr/.*"
+  }, {
+    "componentName" : "USB_Upgrade",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/tinyui/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/housekeeping/thermal/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/inc_tp/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/pal-impl/bootctrl/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/pal-impl/lcm_client/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/pal-impl/pal-diagnostics/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/pal-impl/sxm-pal/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/pal-impl/thermal-pal/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/platform/api/.*"
+  }, {
+    "componentName" : "CustomerDiagnostic_QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/platform/diag_server/.*"
+  }, {
+    "componentName" : "DLT_ErrorMemory",
+    "pathPattern" : ".*/qnx/bosch-qnx/platform/errmem/.*"
+  }, {
+    "componentName" : "Architecture_FDBus",
+    "pathPattern" : ".*/qnx/bosch-qnx/platform/fdbus/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/platform/fdbus-example/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/platform/image_server/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/platform/inc_server/.*"
+  }, {
+    "componentName" : "INC",
+    "pathPattern" : ".*/qnx/bosch-qnx/platform/inc_tp/.*"
+  }, {
+    "componentName" : "Architecture_Protobuf",
+    "pathPattern" : ".*/qnx/bosch-qnx/platform/protobuf/.*"
+  }, {
+    "componentName" : "Persistency",
+    "pathPattern" : ".*/qnx/bosch-qnx/platform/psis_manager/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/platform/qnx_interfaces/.*"
+  }, {
+    "componentName" : "RTC",
+    "pathPattern" : ".*/qnx/bosch-qnx/platform/smart_service/.*"
+  }, {
+    "componentName" : "Variant_Handling",
+    "pathPattern" : ".*/qnx/bosch-qnx/platform/variant_service/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/prebuilt/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/qcom_qnx/.*"
+  }, {
+    "componentName" : "Architecture",
+    "pathPattern" : ".*/qnx/bosch-qnx/qnx_interfaces/.*"
+  }, {
+    "componentName" : "Vehicle",
+    "pathPattern" : ".*/qnx/bosch-qnx/service/vehicle-service/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/test/a2b/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/test/bsp/configuration/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/test/bsp/qti-drivers/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/test/bsp/qvm/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/test/bsp/tuner/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/test/bsp/virtualization/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/test/bsp/vk-gl-cts/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/test/component/architecture/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/test/component/audio/jack2/.*"
+  }, {
+    "componentName" : "CoreFunctions",
+    "pathPattern" : ".*/qnx/bosch-qnx/test/component/diagnostics/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/test/component/dlt-daemon/.*"
+  }, {
+    "componentName" : "DriverAssistance",
+    "pathPattern" : ".*/qnx/bosch-qnx/test/component/driver-assist/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/test/component/esm/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/test/component/lcm/.*"
+  }, {
+    "componentName" : "Infotainment",
+    "pathPattern" : ".*/qnx/bosch-qnx/test/component/reception/mercury_tuner_rtos_proxy/.*"
+  }, {
+    "componentName" : "Architecture",
+    "pathPattern" : ".*/qnx/bosch-qnx/test/component/security/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/test/component/swupdate/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/test/component/sxm/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/bosch-qnx/test/component/thermal/.*"
+  }, {
+    "componentName" : "NONE",
+    "pathPattern" : ".*/qnx/bosch-qnx/test/rts/.*"
+  }, {
+    "componentName" : "TestSuites",
+    "pathPattern" : ".*/qnx/bosch-qnx/unittest/mocks/.*"
+  }, {
+    "componentName" : "Architecture",
+    "pathPattern" : ".*/qnx/buildCentral/.*"
+  }, {
+    "componentName" : "Reception_MTT",
+    "pathPattern" : ".*/qnx/qc-tools/.*"
+  }, {
+    "componentName" : "BaseSW_QNX",
+    "pathPattern" : ".*/qnx/qcom/qcom-snpe-zip/.*"
+  }, {
+    "componentName" : "BSP_TZconfiguration",
+    "pathPattern" : ".*/qnx/qcom_boot/tz_8155/trustzone_images/core/settings/buses/qup_accesscontrol/qupv3/config/.*"
+  }, {
+    "componentName" : "BSP_Partition",
+    "pathPattern" : ".*/qnx/qcom_boot/common/config/.*"
+  }, {
+    "componentName" : "BSP_Security",
+    "pathPattern" : ".*/qnx/qcom_boot/common/sectools/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_boot/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/amc/data/data/ethernet/emac/driver/core/.*"
+  }, {
+    "componentName" : "Ethernet",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/amc/data/data/ethernet/emac/driver/nw_drv_if/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/amc/data/data/ethernet/emac/driver/utils/ptp/.*"
+  }, {
+    "componentName" : "BSP_Ethernet",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/amc/data/data/ethernet/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/inc/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/audio/audio_driver_vm/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/audio/audio_driver/acdb_lib/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/audio/audio_driver/acdbrtc_lib/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/audio/audio_driver/ams_lib/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/audio/audio_driver/apr_lib/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/audio/audio_driver/cdc_lib/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/audio/audio_driver/csd_ipc/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/audio/audio_driver/csd_lib/Mainline/modules/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/audio/audio_driver/csd_lib/Mainline/modules/utils/q6atl/src/csd_q6atl_main.c"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/audio/audio_driver/mcm_lib/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/audio/audio_driver/merc_flasher/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/audio/audio_driver/rtpd_ipc/rtpdIpcClient/rtpd_proxy.c"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/audio/audio_driver/rtpd_lib/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/audio/audio_driver/utils/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/audio/audio_omx/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/audio/qnx_audio/src/hardware/deva/ctrl/qc/deva_rtp.c"
+  }, {
+    "componentName" : "ADIT",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/audio/qnx_audio/src/hardware/deva/ctrl/qc/deva_playback.c"
+  }, {
+    "componentName" : "ADIT",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/audio/qnx_audio/src/hardware/deva/ctrl/qc/deva_generic_platform.c"
+  }, {
+    "componentName" : "Audio",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/audio/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/buffer_share_tests/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/buffer_share_tests2/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/camera/ais/CameraConfig/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/camera/ais/CameraDevice/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/camera/ais/CameraMulticlient/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/camera/ais/CameraPlatform/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/camera/ais/CameraQueue/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/camera/ais/Common/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/camera/ais/Engine/src/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/camera/ais/HWDrivers/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/camera/ais/ImagingInputs/ImagingInputDriver/.*"
+  }, {
+    "componentName" : "BSP_Camera",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/camera/ais/ImagingInputs/SensorLibs/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/camera/ais/PostProc/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/camera/ais/test/ais_platform/.*"
+  }, {
+    "componentName" : "BSP_Camera",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/camera/ais/test/fdbus_test/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/camera/ais/test/qcarcam/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/camera/ais/test/qcarcam_test/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/camera/ais/test/test_util/.*"
+  }, {
+    "componentName" : "BSP_Camera",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/camera/ais/.*"
+  }, {
+    "componentName" : "Camera",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/camera/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/mm-bufferq/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/multimedia/.*"
+  }, {
+    "componentName" : "BSP_QNXSystem",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/platform/hwdrivers/smmu_target_config/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/platform/power/thermal/common/src/.*"
+  }, {
+    "componentName" : "BSP_Display",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/platform/services/applications/ssplash/.*"
+  }, {
+    "componentName" : "BSP_Recovery",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/platform/services/applications/bosch_gptutil/.*"
+  }, {
+    "componentName" : "BSP_Recovery",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/platform/services/applications/bosch_qtd/.*"
+  }, {
+    "componentName" : "BSP_Recovery",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/platform/services/applications/bosch_recovery/.*"
+  }, {
+    "componentName" : "BSP_Recovery",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/platform/services/applications/bosch_swdl/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/platform/services/applications/.*"
+  }, {
+    "componentName" : "QTI",
+     "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/platform/services/daemons/pil_service/src/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/platform/qal/clients/fastrpc_lib/src/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/platform/utilities/disk_accessor/.*"
+  }, {
+    "componentName" : "BSP_Security",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/platform/utilities/libavb/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/platform/utilities/mem_utils/pmem_client/base/.*"
+  }, {
+    "componentName" : "BSP_Touch",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/platform/utilities/mtouch/cp720p/.*"
+  }, {
+    "componentName" : "BSP_Touch",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/platform/utilities/mtouch/ivi1080p/.*"
+  }, {
+    "componentName" : "BSP_Touch",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/platform/utilities/mtouch/ivi1920x720/.*"
+  }, {
+    "componentName" : "BSP_Touch",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/platform/utilities/mtouch/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/AMSS/qml/.*"
+  }, {
+    "componentName" : "BSP_QNXSystem",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/boards/core/dalconfig/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/boards/display/common/bridge_chip/drv/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/boards/display/common/bridge_chip/plugins/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/boards/display/common/bridge_chip/server/.*"
+  }, {
+    "componentName" : "BSP_Display",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/boards/display/common/panels/bridge_ds90uh983q_ub948q_l0/.*"
+  }, {
+    "componentName" : "BSP_Display",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/boards/display/common/panels/bridge_ds90uh983q_ub948q_l1/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/boards/display/common/panels/DANX7625_DP_QC_0/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/boards/display/common/panels/DANX7625_DP_QC_1/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/boards/display/common/panels/DANX7625_DP_QC_2/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/boards/display/common/panels/DANX7625_DP_QC_3/.*"
+  }, {
+    "componentName" : "BSP_Display",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/boards/display/common/panels/DDS90UB981Q_FPD_QC_0/.*"
+  }, {
+    "componentName" : "BSP_Display",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/boards/display/common/panels/DDS90UB981Q_FPD_QC_1/.*"
+  }, {
+    "componentName" : "BSP_Display",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/boards/display/common/panels/DDS90UB981Q_FPD_QC_2/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/boards/display/common/panels/DP_COMMON_MST_QC/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/boards/display/common/panels/DP_COMMON_QC/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/boards/display/common/panels/DP1_COMMON_QC/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/boards/display/common/panels/DSI_COMMON_QC_0/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/boards/display/common/panels/SDANX7625x2_DPx2_QC/.*"
+  }, {
+    "componentName" : "BSP_Display",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/boards/display/common/panels/gwm_dp_disp_bosch_l0/.*"
+  }, {
+    "componentName" : "BSP_Display",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/boards/display/common/panels/gwm_dp_disp_bosch_l1/.*"
+  }, {
+    "componentName" : "BSP_Display",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/boards/display/.*"
+  }, {
+    "componentName" : "Generated",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/install/.*"
+  }, {
+    "componentName" : "BSP_QNXSystem",
+    "pathPattern" : ".*/qnx/qcom_qnx/apps/qnx_ap/target/hypervisor/host/.*"
+  }, {
+    "componentName" : "QTI",
+    "pathPattern" : ".*/qnx/qcom_qnx/.*"
+  }, {
+    "componentName" : "QNX_Tooling",
+    "pathPattern" : ".*/qnx/qnx-sdp/.*"
+  }, {
+    "componentName" : "QNX_Tooling",
+    "pathPattern" : ".*/qnx/qnx-sdp-patchset/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/qnx/rb_share/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/vendor/adit/housekeeping/dlt-daemon/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/vendor/adit/housekeeping/dlt-meta/.*"
+  }, {
+    "componentName" : "QNX",
+    "pathPattern" : ".*/vendor/adit/udc-hub-hotplug/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/vendor/autolink/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/vendor/autolink/proprietary/hardware/interfaces/uds/.*"
+  }, {
+    "componentName" : "WIFI",
+    "pathPattern" : ".*/vendor/bosch/android_common/nonsignal_test/wifi/.*"
+  }, {
+    "componentName" : "Bluetooth",
+    "pathPattern" : ".*/vendor/bosch/android_common/nonsignal_test/.*"
+  }, {
+    "componentName" : "Vehicle",
+    "pathPattern" : ".*/vendor/bosch/android_common/printk_log/.*"
+  }, {
+    "componentName" : "Tuner",
+    "pathPattern" : ".*/vendor/bosch/android_common/utf8_encoding/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/vendor/bosch/android_common/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/vendor/bosch/api/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/vendor/bosch/android_interfaces/.*"
+  }, {
+    "componentName" : "Architecture",
+    "pathPattern" : ".*/vendor/bosch/bootcontrol/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/vendor/bosch/errmem/.*"
+  }, {
+    "componentName" : "Google_Android",
+    "pathPattern" : ".*/vendor/bosch/exfat/.*"
+  }, {
+    "componentName" : "Architecture_FDBus",
+    "pathPattern" : ".*/vendor/bosch/fdbus/.*"
+  }, {
+    "componentName" : "Audio",
+    "pathPattern" : ".*/vendor/bosch/hal/audio/.*"
+  }, {
+    "componentName" : "Vehicle",
+    "pathPattern" : ".*/vendor/bosch/hal/automotive/vehicle/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/vendor/bosch/hal/automotive/.*"
+  }, {
+    "componentName" : "Tuner",
+    "pathPattern" : ".*/vendor/bosch/hal/broadcastradio/.*"
+  }, {
+    "componentName" : "Google_Android",
+    "pathPattern" : ".*/vendor/bosch/hal/camera/.*"
+  }, {
+    "componentName" : "CustomerDiagnostic_Android",
+    "pathPattern" : ".*/vendor/bosch/hal/diag/.*"
+  }, {
+    "componentName" : "Google_Android",
+    "pathPattern" : ".*/vendor/bosch/hal/display/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/vendor/bosch/hal/ffsd/.*"
+  }, {
+    "componentName" : "UBlox",
+    "pathPattern" : ".*/vendor/bosch/hal/gnss/android/1.0/.*"
+  }, {
+    "componentName" : "Architecture_GNSS",
+    "pathPattern" : ".*/vendor/bosch/hal/gnss/version/.*"
+  }, {
+    "componentName" : "DLT_ErrorMemory",
+    "pathPattern" : ".*/vendor/bosch/hal/log/.*"
+  }, {
+    "componentName" : "Tuner",
+    "pathPattern" : ".*/vendor/bosch/hal/receiverbasesoftware/.*"
+  }, {
+    "componentName" : "BSP_Sensor",
+    "pathPattern" : ".*/vendor/bosch/hal/sensors/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/vendor/bosch/hal/thermal/.*"
+  }, {
+    "componentName" : "Google_Android",
+    "pathPattern" : ".*/vendor/bosch/hal/usb/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/vendor/bosch/hal/videocat/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/vendor/bosch/interfaces/broadcastradio/.*"
+  }, {
+    "componentName" : "BSP_Display",
+    "pathPattern" : ".*/vendor/bosch/interfaces/display/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/vendor/bosch/interfaces/ffsd/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/vendor/bosch/interfaces/lcm/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/vendor/bosch/interfaces/network-configuration/.*"
+  }, {
+    "componentName" : "Infotainment",
+    "pathPattern" : ".*/vendor/bosch/interfaces/receiverbasesoftware/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/vendor/bosch/interfaces/thermal/.*"
+  }, {
+    "componentName" : "Audio",
+    "pathPattern" : ".*/vendor/bosch/iviinc/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/vendor/bosch/lcm/lcm_generic/.*"
+  }, {
+    "componentName" : "Google_Android",
+    "pathPattern" : ".*/vendor/bosch/ntfs/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/vendor/bosch/packages/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/vendor/bosch/pal/sxm/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/vendor/bosch/pal/vendor-diagnostics/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/vendor/bosch/pal/voltage/.*"
+  }, {
+    "componentName" : "DLT_ErrorMemory",
+    "pathPattern" : ".*/vendor/bosch/platform/dlt-daemon/.*"
+  }, {
+    "componentName" : "LCM",
+    "pathPattern" : ".*/vendor/bosch/platform/lcm/.*"
+  }, {
+    "componentName" : "Variant_Handling",
+    "pathPattern" : ".*/vendor/bosch/platform/variant_service/.*"
+  }, {
+    "componentName" : "Warp_Gate",
+    "pathPattern" : ".*/vendor/bosch/platform/warp_gate/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/vendor/bosch/prebuilt/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/vendor/bosch/security/.*"
+  }, {
+    "componentName" : "RTC",
+    "pathPattern" : ".*/vendor/bosch/smartservice/.*"
+  }, {
+    "componentName" : "Integration",
+    "pathPattern" : ".*/vendor/bosch/tools-bosch-shared/.*"
+  }, {
+    "componentName" : "TestSuites",
+    "pathPattern" : ".*/vendor/bosch/unittest/mock/.*"
+  }, {
+    "componentName" : "TestSuites",
+    "pathPattern" : ".*/vendor/bosch/vehiclets/.*"
+  }, {
+    "componentName" : "Bosch",
+    "pathPattern" : ".*/vendor/bosch/virtualization/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/codeaurora/commonsys/packages/apps/Dialer/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/codeaurora/commonsys/telephony/.*"
+  }, {
+    "componentName" : "Cypress",
+    "pathPattern" : ".*/vendor/cypress/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/google/androidautolib/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/vendor/harman/prebuilt/avb/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/vendor/harman/prebuilt/doip/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/vendor/harman/prebuilt/someip/.*"
+  }, {
+    "componentName" : "Autolink",
+    "pathPattern" : ".*/vendor/harman/prebuilt/uds/.*"
+  }, {
+    "componentName" : "NONE",
+    "pathPattern" : ".*/vendor/hanvon/hanvon-ime/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/audio/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/audio-hal/primary-hal/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/audio-kernel/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/commonsys-intf/display/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/commonsys/cryptfs_hw/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/commonsys/dataservices/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/commonsys/dpm/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/commonsys/fm/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/core-utils/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/data-ipa-cfg-mgr/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/data-kernel/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/dataservices/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/dpm/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/earlyservices/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/fm/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/healthd-ext/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/hsi2s-kernel/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/interfaces/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/location/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/mmc-utils/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/power/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/ptp-virtual/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/recovery-ext/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/softap/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/thermal-engine/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/thermal-hal/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/time-services/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/tools/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/usb/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/wlan/fw-api/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/wlan/qca-wifi-host-cmn/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/wlan/qcacld-3.0/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/opensource/wlan/utils/sigma-dut/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/proprietary/mm-bufferq/.*"
+  }, {
+    "componentName" : "BSP_WIFI",
+    "pathPattern" : ".*/vendor/qcom/proprietary/wlan/common-tools/wifilearner/hidl/1.0/.*"
+  }, {
+    "componentName" : "QComm_Android",
+    "pathPattern" : ".*/vendor/qcom/proprietary/.*"
+  }, {
+    "componentName" : "ThunderSoft_Autolink",
+    "pathPattern" : ".*/vendor/ts/.*"
+  } ]
+}

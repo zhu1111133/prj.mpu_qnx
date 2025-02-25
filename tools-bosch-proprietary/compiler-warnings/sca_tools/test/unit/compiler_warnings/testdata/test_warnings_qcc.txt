@@ -1,0 +1,40 @@
+[ 14%] Building C object components/qnx_ipc/CMakeFiles/ipc_qnx.dir/src/ipc_echo_test.c.o
+/home/iom2kor/adip_conan_poc_V1/components/qnx_ipc/src/ipc_echo_test.c:104:2: warning: #warning THIS IS MY WARNING [-Wcpp]
+ #warning THIS IS MY WARNING
+  ^
+/home/iom2kor/adip_conan_poc_V1/components/qnx_ipc/src/ipc_echo_test.c:110:2: warning: #warning THIS IS MY WARNING [-Wcpp]
+ #warning THIS IS MY WARNING
+  ^
+[ 28%] Building C object components/qnx_ipc/CMakeFiles/ipc_qnx.dir/src/ipc_testsetup.c.o
+/home/iom2kor/adip_conan_poc_V1/components/qnx_ipc/src/ipc_testsetup.c:72:2: warning: #warning THIS IS MY WARNING [-Wcpp]
+ #warning THIS IS MY WARNING
+  ^
+/home/iom2kor/adip_conan_poc_V1/components/qnx_ipc/src/ipc_testsetup.c:109:2: warning: #warning THIS IS MY WARNING [-Wcpp]
+ #warning THIS IS MY WARNING
+  ^
+/home/iom2kor/adip_conan_poc_V1/components/qnx_ipc/src/ipc_testsetup.c: In function 'rpmsg_responderFxn':
+/home/iom2kor/adip_conan_poc_V1/components/qnx_ipc/src/ipc_testsetup.c:167:2: warning: #warning THIS IS MY WARNING [-Wcpp]
+ #warning THIS IS MY WARNING
+  ^
+[ 42%] Building C object components/qnx_ipc/CMakeFiles/ipc_qnx.dir/src/ipc_utils.c.o
+/home/iom2kor/adip_conan_poc_V1/components/qnx_ipc/src/ipc_utils.c:49:2: warning: #warning THIS IS MY WARNING [-Wcpp]
+ #warning THIS IS MY WARNING
+  ^
+/home/iom2kor/adip_conan_poc_V1/components/qnx_ipc/src/ipc_utils.c:59:2: warning: #warning THIS IS MY WARNING [-Wcpp]
+ #warning THIS IS MY WARNING
+  ^
+[ 57%] Linking C static library ../../lib/libipc_qnx.a
+[ 57%] Built target ipc_qnx
+[ 71%] Building C object components/qnx_ipc/CMakeFiles/ipc.dir/src/ipc_test.c.o
+/home/iom2kor/adip_conan_poc_V1/components/qnx_ipc/src/ipc_test.c: In function 'main':
+/home/iom2kor/adip_conan_poc_V1/components/qnx_ipc/src/ipc_test.c:63:6: warning: #warning THIS IS MY WARNING [-Wcpp]
+     #warning THIS IS MY WARNING
+      ^
+[ 85%] Linking C executable ../../bin/ipc
+/qnx-toolchain/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx7.1.0-ld: warning: -z relro-Wl ignored
+/qnx-toolchain/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx7.1.0-ld: warning: -z now-shared ignored
+/qnx-toolchain/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx7.1.0-ld: warning: -z relro-Wl ignored
+/qnx-toolchain/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx7.1.0-ld: warning: -z now-shared ignored
+[ 85%] Built target ipc
+[100%] Building IFS Image
+[100%] Built target ifs

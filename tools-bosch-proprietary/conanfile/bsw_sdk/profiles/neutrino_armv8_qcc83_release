@@ -1,0 +1,4 @@
+include(neutrino_armv8_qcc83_debug)
+
+[settings]
+build_type=Release

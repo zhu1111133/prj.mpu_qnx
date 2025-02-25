@@ -1,0 +1,18 @@
+{
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "type": "object",
+    "title": "Schema for the QAC_COMPILER_EXTRA_OPTIONS parameter",
+    "description": "[v1] Threshold file for a collection of tools",
+    "minProperties": 1,
+    "patternProperties": {
+        "^.*$": {
+            "type": "array",
+            "items": [
+                {
+                  "type": "string"
+                }
+            ]
+        }
+    },
+    "additionalProperties": false
+}

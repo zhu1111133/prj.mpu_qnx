@@ -1,0 +1,18 @@
+[ 50%] Linking CXX executable bin\test_app.elf
+[C:\TCC\Tools\metaware_toolkit\2022.09_WIN64\MetaWare\arc\bin\ccac.exe] (Warning) No matching library found, defaulting to ev71_base.  To eliminate this warning, specify -Hlib=ev71_base
+[ldac] (Warning) In file C:/Users/KMP6ABT/Documents/hello.o:
+|       section ".c6xabi.attributes"(#767) has an unrecognized type: 0x70000003
+[ldac] (Warning) In file C:/Users/KMP6ABT/Documents/hello.o:
+|       section ".TI.symbol.alias"(#804) has an unrecognized type: 0x7f000006
+[ldac] (Warning) In file C:/Users/KMP6ABT/Documents/hello.o:
+|       section ".TI.section.flags"(#1005) has an unrecognized type: 0x7f000005
+[62/159] Building C object /foo/file.o
+/foo/file1.c:2515:20: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  if(x < (MIN_INT8 << 1))
+          ~~~~~~~~ ^
+/foo/file2.c:2523:20: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  if(x < (MIN_INT8 << 1))
+          ~~~~~~~~ ^
+/foo/file2.c:2531:20: warning: shifting a negative signed value is undefined [-Wshift-negative-value]
+  if(x < (MIN_INT8 << 1))
+          ~~~~~~~~ ^

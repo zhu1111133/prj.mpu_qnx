@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<acf xmlversion="2.0.0">
+  <components>
+    <component name="qacpp" target="C++" version="latest"/>
+    <component name="dataflow" target="C_CPP" version="latest"/>
+    <component name="mta" target="C_CPP" version="latest"/>
+    <component name="rcma" target="C_CPP" version="latest"/>
+    <component name="certcppcm" target="C++" version="latest"/>
+  </components>
+  <component_settings>
+    <input_to component="qacpp" target="C++" version="latest">
+      <option name="-d " argument="RB_BUILD_SCA()=true"/>
+      <option name="-d " argument="RB_BUILD_SCA_HELIX()=true"/>
+      <option name="-c++03exceptionspecification" argument="-"/>
+      <option name="-prodoption " argument="df::analyse_header_functions=intra"/>
+      <option name="-threshold " argument="STPAR>=6:6000"/>
+      <option name="-threshold " argument="STPAR>=10:6001"/>
+      <option name="-threshold " argument="STCYC>20:6002"/>
+      <option name="-threshold " argument="STCYC>30:6003"/>
+      <option name="-threshold " argument="STPTH>=1000:6004"/>
+      <option name="-threshold " argument="STPTH>=10000:6005"/>
+      <option name="-threshold " argument="STMIF>=4:6006"/>
+      <option name="-threshold " argument="STMIF>=9:6007"/>
+      <option name="-threshold " argument="STST3>=75:6008"/>
+      <option name="-threshold " argument="STST3>=100:6009"/>
+    </input_to>
+    <input_to component="dataflow" target="C_CPP" version="latest">
+      <option name="-prodoption " argument="df::query_timeout=50"/>
+      <option name="-prodoption " argument="df::function_timeout=10000"/>
+      <option name="-prodoption " argument="df::inter=1"/>
+    </input_to>
+  </component_settings>
+</acf>

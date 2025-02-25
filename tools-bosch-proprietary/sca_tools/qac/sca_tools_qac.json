@@ -1,0 +1,151 @@
+{
+    "LICENSE_SERVERS": [
+        "5065@rb-lic-rlm-prqa-gl.de.bosch.com",
+        "5065@rb-lic-rlm-prqa-cc.de.bosch.com",
+        "5065@rb-lic-rlm-prqa2.de.bosch.com"
+    ],
+    "QAC_CONFIG_PATH": "tools-bosch-proprietary/sca_tools/qac/qac_config",
+    "ACF_FILE": [
+        "config/acf/helix2023.2_C_V23.0_H2023.2_CBosch_project_j6e.acf",
+        "config/acf/helix2023.2_CPP_2.6.1.acf"
+    ],
+    "RCF_FILE": [
+        "config/rcf/helix2023.2_C_V23.0_H2023.2_CBosch_project.rcf",
+        "config/rcf/helix2023.2_CPP_2.6.1.rcf"
+    ],
+    "USER_MESSAGES": [
+        "user_library/user_messages/helix2023.2_C_V23.0_H2023.2_CBosch_messages_j6e.xml",
+        "user_library/user_messages/helix2023.2_CPP_2.6.1_messages.xml"
+    ],
+    "ANALYZE_PARAMS": "--file-based-analysis --force-complete --show-timings --retry 2 --assemble-support-analytics --generate-preprocessed-source",
+    "QAC_WITH_SUMMARY": true,
+    "QAC_WITH_ANALYSIS": true,
+    "QAC_WITH_NATIVE_HTML_REPORT": true,
+    "CODEOWNERS_FILE": "CODEOWNERS.txt",
+    "QAC_MODULES": [
+        "qacpp",
+        "qac"
+    ],
+    "QAC_SYNC_PATH_BLACKLIST": [
+        "autosar_adaptive/",
+        "build-python3-env/",
+        "chipcode/",
+        "customers/",
+        "system/diag/platform/EvMTest/",
+        "system/esm/esmTestEntity/",
+        "system/inc/doc/",
+        "system/inc/einc_client/",
+        "system/inc/gtest/",
+        "system/inc/interface/",
+        "system/inc/protocol/3rdparty/",
+        "system/inc/protocol/ut/",
+        "system/lcm/jetour/include/",
+        "system/lcm/jetour/main.cpp",
+        "system/lcm/jetour/tests/",
+        "system/lcm/platform/fake_libraries/",
+        "system/lcm/platform/mcu_proxy/",
+        "system/lcm/platform/tests/",
+        "system/lcm/platform/tools/",
+        "system/logServer/test/",
+        "system/security/platform/Security_Manager/SecManagerClient",
+        "system/swupdate/3rdparty/",
+        "system/swupdate/prebuild/",
+        "system/swupdate/src/app/lionDemo/",
+        "system/swupdate/src/app/lite_app/",
+        "system/swupdate/src/app/Recovery_Linux/",
+        "system/swupdate/src/app/Ucm/Components/DriveUpdater/",
+        "system/swupdate/src/utils/json/",
+        "system/variant-service/3rd/",
+        "system/variant-service/client/",
+        "system/variant-service/interfaces/",
+        "system/variant-service/libfs/test/sample.cpp",
+        "system/security/platform_qnx/Security_Manager/SecManagerClient"
+    ],
+    "QAC_ANALYSIS_PATH_BLACKLIST": [
+        "autosar_adaptive/",
+        "build-python3-env/",
+        "chipcode/",
+        "customers/",
+        "system/diag/jetour/Common/inc/ADCC_SensorInfo_FdbServer.h",
+        "system/diag/jetour/Common/inc/ADCC_SensorInfo_stub.h",
+        "system/diag/platform/Common/inc/fdbus_someip_data_type.h",
+        "system/diag/platform/Common/inc/VHM_Alm_FdbClient.h",
+        "system/diag/platform/Common/inc/VHM_Alm_proxy.h",
+        "system/diag/platform/EvMTest/",
+        "system/esm/esmTestEntity/",
+        "system/inc/doc/",
+        "system/inc/einc_client/",
+        "system/inc/gtest/",
+        "system/inc/interface/",
+        "system/inc/protocol/3rdparty/",
+        "system/inc/protocol/ut/",
+        "system/lcm/jetour/include/",
+        "system/lcm/jetour/tests/",
+        "system/lcm/platform/fake_libraries/",
+        "system/lcm/platform/mcu_proxy/",
+        "system/lcm/platform/tests/",
+        "system/lcm/platform/tools/",
+        "system/logServer/test/",
+        "system/security/platform/Security_Manager/SecManagerClient",
+        "system/swupdate/3rdparty/",
+        "system/swupdate/prebuild/",
+        "system/swupdate/src/app/lionDemo/",
+        "system/swupdate/src/app/lite_app/",
+        "system/swupdate/src/app/Recovery_Linux/",
+        "system/swupdate/src/app/Ucm/Components/DriveUpdater/",
+        "system/swupdate/src/utils/json/",
+        "system/variant-service/3rd/",
+        "system/variant-service/client/",
+        "system/variant-service/interfaces/",
+        "system/security/platform_qnx/Security_Manager/SecManagerClient"
+    ],
+    "SKIP_EXIT_ON_BUILD_RETURN_CODES": [],
+    "SKIP_EXIT_ON_ANALYSIS_RETURN_CODES": [],
+    "acore_jetour_D01_debug_A0_standard": {
+        "QAC_PROJECT_PATH": "tools-bosch-proprietary/sca_tools/qac_output/acore_jetour_D01_debug_A0_standard",
+        "SYNC_TYPE": "MONITOR",
+        "SYNC_BUILD_COMMAND": "./build.sh -P jetour -v D01 -t debug -b A0 -m all -s standard -M -H",
+        "COMPILER_LIST": [
+            "config/cct/C_GNU_12.2_GCC_aarch64-none-linux-gnu_x64_201710.cct",
+            "config/cct/CPP_GNU_12.2_GCC_aarch64-none-linux-gnu_x64_201703.cct"
+        ],
+        "QAC_COMPILER_EXTRA_OPTIONS": [
+            {
+                "system": [
+                    "-si chipcode/j6e_sdk/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/aarch64-none-linux-gnu/include/c++/12.2.1",
+                    "-si chipcode/j6e_sdk/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/aarch64-none-linux-gnu/include/c++/12.2.1/aarch64-none-linux-gnu",
+                    "-si chipcode/j6e_sdk/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/aarch64-none-linux-gnu/include/c++/12.2.1/backward",
+                    "-si chipcode/j6e_sdk/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/lib/gcc/aarch64-none-linux-gnu/12.2.1/include",
+                    "-si chipcode/j6e_sdk/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/lib/gcc/aarch64-none-linux-gnu/12.2.1/include-fixed",
+                    "-si chipcode/j6e_sdk/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/aarch64-none-linux-gnu/include",
+                    "-si chipcode/j6e_sdk/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/aarch64-none-linux-gnu/libc/usr/include"
+                ]
+            }
+        ]
+    },
+    "acore_jetour_D01_debug_A0_qnx_standard": {
+        "QAC_PROJECT_PATH": "tools-bosch-proprietary/sca_tools/qac_output/acore_jetour_D01_debug_A0_qnx_standard",
+        "SYNC_TYPE": "MONITOR",
+        "SYNC_BUILD_COMMAND": "./build.sh -P jetour_qnx -v D01 -t debug -b A0 -m all -s standard -H",
+        "COMPILER_LIST": [
+            "config/cct/C_GNU_12.2_QNX_aarch64le_x64_201710.cct",
+            "config/cct/CPP_GNU_12.2_QNX_aarch64le_x64_201703.cct"
+        ],
+        "QAC_COMPILER_EXTRA_OPTIONS": [
+            {
+                "system": [
+                    "-si chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/usr/include/c++/v1",
+                    "-si chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/usr/include",
+                    "-si chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/host/linux/x86_64/usr/lib/gcc/aarch64-unknown-nto-qnx8.0.0/12.2.0/include",
+                    "-si autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include",
+                    "-si autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include/ara/exec",
+                    "-si autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include/ara/phm",
+                    "-si autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include/com",
+                    "-si autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include/ldr",
+                    "-si autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include/rep",
+                    "-si autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/include/utils"
+                ]
+            }
+        ]
+    }
+}

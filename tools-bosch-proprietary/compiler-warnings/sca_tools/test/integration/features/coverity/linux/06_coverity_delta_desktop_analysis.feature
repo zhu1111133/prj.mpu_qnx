@@ -1,0 +1,54 @@
+# =============================================================================
+#  C O P Y R I G H T
+# -----------------------------------------------------------------------------
+#  Copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+#
+#  This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
+#  distribution is an offensive act against international law and may be
+#  prosecuted under federal law. Its content is company confidential.
+# =============================================================================
+#  Filename: 06_coverity_delta_desktop_analysis.feature
+# ----------------------------------------------------------------------------
+
+Feature: Run desktop analysis and get a preview report
+
+  As a sca_tools tester
+  I want to create a report for a given Coverity project for each config key (combination of coverity version, compiler)
+  using delta analysis in order to test whether the reports are created in all format and with expected content.
+
+  Scenario Outline: Report is created
+    Given a clean coverity project
+    And a json config for <config_key>
+      | key                                 | value                                                                              |
+      | COMPILE_COMMANDS_BUILD_COMMAND      | bash -c "%(project_root)s/cmake_build.sh variant1"                                 |
+      | COVERITY_PROJECT_PATH               | %(test_root)s/test/integration/bin//%(config_key)s_linux_delta_run_desktop         |
+      | COMPILE_COMMANDS_JSON               | %(project_root)s/build/variant1_gcc_linux/compile_commands.json                    |
+      | COVERITY_COMMIT_URL                 | https://abt-coverity1.de.bosch.com:8443                                            |
+      | COVERITY_COMMIT_STREAM              | sca_tools_integration_tests_%(config_key)s                                        |
+    Then create, perform desktop analysis and export a report for config <config_key> using delta project analysis
+    And get a preview report for config <config_key>
+
+    @2020.12 @all
+    Examples: Perform an analysis of changed files and create reports for 2020.12 version
+      | config_key                   |
+      | coverity_gcc_coverity2020.12 |
+
+    @2021.06 @all
+    Examples: Perform an analysis of changed files and create reports for 2021.06 version
+      | config_key                   |
+      | coverity_gcc_coverity2021.06 |
+
+    @2021.12 @all
+    Examples: Perform an analysis of changed files and create reports for 2021.12 version
+      | config_key                   |
+      | coverity_gcc_coverity2021.12 |
+
+    @2022.06 @all
+    Examples: Perform an analysis of changed files and create reports for 2022.06 version
+      | config_key                   |
+      | coverity_gcc_coverity2022.06 |
+
+    @2022.12 @all
+    Examples: Perform an analysis of changed files and create reports for 2022.12 version
+      | config_key                   |
+      | coverity_gcc_coverity2022.12 |

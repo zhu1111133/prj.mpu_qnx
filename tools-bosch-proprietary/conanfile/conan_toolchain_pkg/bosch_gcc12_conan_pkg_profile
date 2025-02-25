@@ -1,0 +1,10 @@
+[env]
+
+[settings]
+os=Linux
+compiler=gcc
+
+
+[options]
+
+[build_requires]

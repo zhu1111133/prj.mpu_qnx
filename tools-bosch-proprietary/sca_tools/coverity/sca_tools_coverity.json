@@ -1,0 +1,80 @@
+{
+    "COVERITY_COMMIT_URL": "https://abt-coverity1.de.bosch.com:8443",
+    "COV_ANALYZE_OPTION_LIST": [
+        "--jobs auto",
+        "--enable-constraint-fpp",
+        "--enable-virtual",
+        "--enable-fnptr",
+        "--security",
+        "--concurrency",
+        "--enable-callgraph-metrics",
+        "--rule",
+        "--disable-parse-warnings",
+        "--enable-exceptions"
+    ],
+    "COV_BUILD_OPTION_LIST": [
+        "--emit-complementary-info"
+    ],
+    "COVERITY_WITH_NATIVE_HTML_REPORT": true,
+    "COVERITY_WITH_ISSUES": true,
+    "COVERITY_WITH_MERGED_REPORT": true,
+    "COVERITY_WITH_PREVIEW": true,
+    "MAXIMUM_PARALLEL_WORKERS": 8,
+    "CODEOWNERS_FILE": "CODEOWNERS.txt",
+    "TRANSLATION_UNITS_BLACKLIST": [
+        "autosar_adaptive/",
+        "build-python3-env/",
+        "chipcode/",
+        "customers/",
+        "system/diag/jetour/Common/inc/ADCC_SensorInfo_FdbServer\\.h",
+        "system/diag/jetour/Common/inc/ADCC_SensorInfo_stub\\.h",
+        "system/diag/platform/Common/inc/fdbus_someip_data_type\\.h",
+        "system/diag/platform/Common/inc/VHM_Alm_FdbClient\\.h",
+        "system/diag/platform/Common/inc/VHM_Alm_proxy\\.h",
+        "system/diag/platform/EvMTest/",
+        "system/esm/esmTestEntity/",
+        "system/inc/doc/",
+        "system/inc/einc_client/",
+        "system/inc/gtest/",
+        "system/inc/interface/",
+        "system/inc/protocol/3rdparty/",
+        "system/inc/protocol/ut/",
+        "system/lcm/jetour/include/",
+        "system/lcm/jetour/main\\.cpp",
+        "system/lcm/jetour/tests/",
+        "system/lcm/platform/fake_libraries/",
+        "system/lcm/platform/mcu_proxy/",
+        "system/lcm/platform/tests/",
+        "system/lcm/platform/tools/",
+        "system/logServer/test/",
+        "system/security/platform/Security_Manager/SecManagerClient",
+        "system/swupdate/3rdparty/",
+        "system/swupdate/prebuild/",
+        "system/swupdate/src/app/lionDemo/",
+        "system/swupdate/src/app/lite_app/",
+        "system/swupdate/src/app/Recovery_Linux/",
+        "system/swupdate/src/app/Ucm/Components/DriveUpdater/",
+        "system/swupdate/src/utils/json/",
+        "system/variant-service/3rd/",
+        "system/variant-service/client/",
+        "system/variant-service/interfaces/",
+        "system/variant-service/libfs/test/sample\\.cpp",
+        "system/security/platform_qnx/Security_Manager/SecManagerClient"
+    ],
+    "acore_jetour_D01_debug_A0_standard": {
+        "COVERITY_PROJECT_PATH": "tools-bosch-proprietary/sca_tools/coverity_output/acore_jetour_D01_debug_A0_standard",
+        "BUILD_COMMAND": "./build.sh -P jetour -v D01 -t debug -b A0 -m all -s standard -M -H",
+        "COVERITY_COMMIT_STREAM": "middletrim_xccn_j6e_bsw_develop",
+        "COMPILER_LIST": [
+            "--compiler gcc --comptype gcc --template"
+        ]
+    },
+    "acore_jetour_D01_debug_A0_qnx_standard": {
+        "COVERITY_PROJECT_PATH": "tools-bosch-proprietary/sca_tools/coverity_output/acore_jetour_D01_debug_A0_qnx_standard",
+        "BUILD_COMMAND": "./build.sh -P jetour_qnx -v D01 -t debug -b A0 -m all -s standard -H",
+        "COVERITY_COMMIT_STREAM": "middletrim_xccn_j6e_bsw_develop",
+        "COMPILER_LIST": [
+            "--compiler qcc --comptype qnxcc --template"
+        ]
+    }
+}

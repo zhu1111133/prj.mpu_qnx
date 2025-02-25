@@ -1,0 +1,321 @@
+#!groovy
+
+@Library('doit@0.7.4') _
+
+toolCollectionXml = '''
+<ToolCollection>
+  <ToolCollectionName>python</ToolCollectionName>
+  <Responsible>CC-ADPJ-DoitSoftwareQualityTeam@bcn.bosch.com</Responsible>
+  <Version>999</Version>
+  <Date>2020-01-01</Date>
+  <ZipDirectory>TCC/ZippedTools</ZipDirectory>
+  <IndicatorDirectory>TCC</IndicatorDirectory>
+  <Tools>
+    <Tool>
+      <ToolName>python3</ToolName>
+      <SourcePath>TCC/Tools/python3/3.9.1-1_WIN64</SourcePath>
+      <Mirror>No</Mirror>
+    </Tool>
+  </Tools>
+</ToolCollection>
+'''
+credentialsId = 'ccad_hive_sys_user_ssh'
+pypiRepositoryUrl = 'https://rb-artifactory.bosch.com/artifactory/api/pypi/pypi-bios-local'
+pythonDockerImage = 'rb-dtr.de.bosch.com/swqa/python:3.9'
+scaRepoUrl = 'ssh://git@sourcecode.socialcoding.bosch.com:7999/cdf/sca_tools.git'
+venvVersion = '20.0.12'
+linuxNodeLabels = 'osd6 && docker-host'
+windowsNodeLabels = 'windows'
+pythonWinExe = ''
+pythonLinuxExe = 'python3'
+pythonVenvExe = 'python'
+withPythonImage = ''
+scaToolsDockerContainerParameters = "--net=host -u 0:0 --security-opt seccomp:unconfined --entrypoint ''"
+scaToolsRelPath = 'sca_tools'
+reportsRelPath = 'reports'
+reportsUnitRelPath = "${reportsRelPath}/unit"
+
+properties([buildDiscarder(logRotator(daysToKeepStr: '30'))])
+
+def getOs() {
+    return isUnix() ? "Linux" : "Windows"
+}
+
+def getRequirementsFile() {
+    return params.DEPENDENCY_MINIMAL_VERSIONS ? "requirements-dev-min.txt" : "requirements-dev.txt"
+}
+
+def prepareEnvironment() {
+    def os = getOs()
+
+    if (os.equals("Windows")) {
+        def tccToolsCollectionFile = "${env.WORKSPACE}\\_TCC_tool_collection.xml"
+        def pythonPathEnvName = 'TCCPATH_python3'
+        writeFile(file: tccToolsCollectionFile, text: toolCollectionXml)
+
+        bat("""
+            rem Environment variables have to be set for initialization script
+            set ITC2_BINARY=C:\\TCC\\itc2\\itc2.exe
+            rem Install Python
+            %ITC2_BINARY% install "${tccToolsCollectionFile}" -d "${env.WORKSPACE}" -t bat
+            call "${env.WORKSPACE}\\TCC_ToolPaths.bat"
+            echo %${pythonPathEnvName}% > ${env.WORKSPACE}\\${pythonPathEnvName}.txt
+        """)
+
+        pythonPath = readFile("${env.WORKSPACE}\\${pythonPathEnvName}.txt").trim()
+        pythonWinExe = "${pythonPath}\\python.exe"
+    }
+    else {
+        docker.image(pythonDockerImage).pull()
+        withPythonImage = docker.image(pythonDockerImage)
+    }
+}
+
+def runUnitTests(scaToolsDir) {
+    def os = getOs()
+    def reportsUnitDir = "${env.WORKSPACE}/${reportsUnitRelPath}"
+    def pythonExe = isUnix() ? pythonLinuxExe : pythonVenvExe
+    def pythonUnitTestCommand = [
+        pythonExe,
+        '-m coverage',
+        'run',
+        '--branch',
+        '-m xmlrunner',
+        '-o',
+        reportsUnitDir
+    ].join(' ')
+
+    try {
+        catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+            dir(scaToolsDir) {
+                if (os.equals("Windows")) {
+                    bat("""
+                        MD ${reportsUnitDir}
+                        ${pythonUnitTestCommand}
+                    """)
+                }
+                else {
+                    sh("""
+                        mkdir -p ${reportsUnitDir}
+                        ${pythonUnitTestCommand}
+                    """)
+                }
+            }
+        }
+    } finally {
+        junit(allowEmptyResults: true, testResults: "${reportsUnitRelPath}/TEST*.xml")
+    }
+}
+
+def generateReports(scaToolsDir) {
+    def os = getOs()
+    def reportsDir = "${env.WORKSPACE}/${reportsRelPath}"
+    def coverageDir = "${reportsDir}/covhtml"
+    def pythonExe = isUnix() ? pythonLinuxExe : pythonVenvExe
+    def pythonCoverageHtmlCommand = [
+        pythonExe,
+        '-m coverage',
+        'html',
+        '-d',
+        coverageDir
+    ].join(' ')
+
+    try {
+        dir(scaToolsDir) {
+            if (os.equals("Windows")) {
+                reportsDir = reportsDir.replaceAll('/', '\\\\')
+                bat("""
+                    ${pythonCoverageHtmlCommand}
+                """)
+            }
+            else {
+                sh("""
+                    ${pythonCoverageHtmlCommand}
+                """)
+            }
+        }
+    } finally {
+        publishHTML (target: [
+            allowMissing: false,
+            alwaysLinkToLastBuild: false,
+            keepAll: true,
+            reportDir: "${coverageDir}",
+            reportFiles: 'index.html',
+            reportName: "Coverage Report on ${os}"
+        ])
+    }
+}
+
+def runLinters(projectDir) {
+    def pythonExe = isUnix() ? pythonLinuxExe : pythonVenvExe
+    def reportsDir = "${env.WORKSPACE}\\${reportsRelPath}"
+    def pylintCmd = "pylint --output-format=parseable --reports=no"
+    def swqModuleName = 'swq'
+    def testModuleName = 'test'
+    def pycodestyleCmd = 'pycodestyle'
+
+    dir(projectDir) {
+        bat("MD ${reportsDir}")
+
+        catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+           bat("${pythonExe} -m ${pycodestyleCmd} ${projectDir} > ${reportsDir}\\pycodestyle.log")
+        }
+        catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+            bat("${pythonExe} -m ${pylintCmd} --rcfile=${swqModuleName}\\.pylintrc --jobs=0 ${swqModuleName} --exit-zero > ${swqModuleName}\\pylint.log")
+        }
+        catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+            bat("${pythonExe} -m ${pylintCmd} --rcfile=${testModuleName}\\.pylintrc --jobs=0 ${testModuleName} --exit-zero > ${testModuleName}\\pylint.log")
+        }
+    }
+
+    recordIssues(
+        enabledForFailure: true,
+        qualityGates: [[threshold: 1, type: 'TOTAL', unstable: false]],
+        tool: pep8(pattern: "**\\pycodestyle.log"),
+    )
+    recordIssues(
+        enabledForFailure: true,
+        sourceDirectory: 'sca_tools',
+        qualityGates: [
+            [threshold: 1, type: 'TOTAL_HIGH', unstable: false]
+        ],
+        tool: pyLint(pattern: "**\\pylint.log"),
+    )
+}
+
+def validateLinksInDocumentation(projectDir) {
+    def docDir = "${projectDir}\\doc"
+    def reportsDir = "${env.WORKSPACE}\\${reportsRelPath}"
+    def pythonExe = isUnix() ? pythonLinuxExe : pythonVenvExe
+
+    try {
+        dir(projectDir) {
+            bat("${pythonExe} ${docDir}\\helpers\\validate_links.py --dir ${docDir} > ${reportsDir}\\links_validator.html")
+        }
+    } finally {
+        publishHTML (target: [
+            allowMissing: false,
+            alwaysLinkToLastBuild: false,
+            keepAll: true,
+            reportDir: "${reportsDir}",
+            reportFiles: 'links_validator.html',
+            reportName: 'Links Validator'
+        ])
+    }
+}
+
+def uploadSCATools(projectDir) {
+    def pythonExe = isUnix() ? pythonLinuxExe : pythonVenvExe
+
+    dir(projectDir) {
+        bat("${pythonExe} -m build ${projectDir}")
+        withCredentials([
+            usernamePassword(
+                usernameVariable: 'TECHNICAL_USERNAME',
+                passwordVariable: 'TECHNICAL_PASSWORD',
+                credentialsId: env.AUTO_USER_USERNAME_PASSWORD_ID
+            )
+        ]) {
+            bat("${pythonExe} -m twine upload --repository-url ${pypiRepositoryUrl} --username ${TECHNICAL_USERNAME} --password ${TECHNICAL_PASSWORD} --verbose --disable-progress-bar dist/**")
+        }
+    }
+}
+
+properties([
+    parameters([
+        booleanParam(
+            name: 'DEPENDENCY_MINIMAL_VERSIONS',
+            defaultValue: false,
+            description: 'SCA Tools Python dependencies with minimal supported versions'
+        )
+    ])
+])
+
+parallel (
+        Windows: {
+            node(windowsNodeLabels) {
+                cleanWs()
+                def projectDir = "${env.WORKSPACE}\\sca_tools"
+                def versionFromSCM = env.TAG_NAME
+                def versionFromSCA = ''
+
+                stage('Checkout SCA Tools - Windows') {
+                    dir(projectDir) {
+                        checkout scm
+                    }
+                }
+
+                stage('Prepare environment - Windows') {
+                    prepareEnvironment()
+                }
+
+                stage('Run Tests and Linters - Windows') {
+                    doit.withPython(
+                        path: "${pythonWinExe}",
+                        requirementsFiles: ["${projectDir}\\" + getRequirementsFile()],
+                        venvVersion: "${venvVersion}"
+                    ) {
+                        stage('Run pylint and pycodestyle - Windows') {
+                            runLinters(projectDir)
+                        }
+
+                        stage('Run Unit Tests - Windows') {
+                            runUnitTests(projectDir)
+                        }
+
+                        stage('Generate Reports - Windows') {
+                            generateReports(projectDir)
+                        }
+
+                        stage('Validate Links - Windows') {
+                            validateLinksInDocumentation(projectDir)
+                        }
+
+                        versionFromSCA = python(args: "${projectDir}\\sca_tools.py --version", returnStdout: true).split('\n')[-1].trim()
+
+                        if (versionFromSCM == versionFromSCA) {
+                            stage('Build and upload SCA Tools - Windows') {
+                                uploadSCATools(projectDir)
+                            }
+                        }
+                    }
+                }
+            }
+    },
+    Linux: {
+        node(linuxNodeLabels) {
+            cleanWs()
+            def projectDir = "${env.WORKSPACE}/sca_tools"
+
+            stage('Checkout SCA Tools - Linux') {
+                dir(projectDir) {
+                    checkout scm
+                }
+            }
+
+            stage('Prepare environment - Linux') {
+                prepareEnvironment()
+            }
+
+            stage('Run Unit Tests - Linux') {
+                def requirementsFile = getRequirementsFile()
+                withPythonImage.inside(scaToolsDockerContainerParameters) {
+                    dir(projectDir) {
+                        withCredentials([
+                            usernameColonPassword(credentialsId: env.AUTO_USER_USERNAME_PASSWORD_ID, variable: 'USERPASS')
+                        ]) {
+                            withEnv(["pythonLinux=${pythonLinuxExe}", "requirementsFile=${requirementsFile}"]) {
+                                sh('''
+                                    export PIP_INDEX_URL=https://${USERPASS}@rb-artifactory.bosch.com/artifactory/api/pypi/python-remote/simple
+                                    ${pythonLinux} -m pip install -r ${requirementsFile}
+                                ''')
+                            }
+                        }
+                    }
+
+                    runUnitTests(projectDir)
+                }
+            }
+        }
+    }
+)
