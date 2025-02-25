@@ -1,0 +1,10 @@
+.. |SWAD| replace:: Software Architectur Documentation
+
+.. _Ref_sw_design_process: https://abt-prolib.de.bosch.com/stages/#/workspace/381/_vv/process/activity/_DHk0gOR5FAS7earngfBtMw
+.. _Ref_sw_integration_process: https://abt-prolib.de.bosch.com/stages/#/workspace/381/_vv/process/activity/_l6qYAEGRFAi7earngfBtMw
+.. _Ref_swad_temp: https://abt-prolib.de.bosch.com/stages/#/workspace/381/_vv/process/guidance/_bRhWwBZuEmmw66SadyAocQ
+.. _Ref_sw_design_rules: https://inside-docupedia.bosch.com/confluence/x/kAy8Og
+.. _Ref_epl_glossary: https://inside-docupedia.bosch.com/confluence/x/v57rm
+.. _Ref_CCR_template: https://abt-prolib.de.bosch.com/stages/#/workspace/388/_vv/process/guidance/_zQDSwLu0m6Ke95XbFH-Uzw
+.. _Ref_decision_template: https://abt-prolib.de.bosch.com/stages/#/workspace/388/_vv/process/guidance/_yl7YQDgl-2W387yUlOWIjA
+.. _Ref_DDDs: https://inside-docupedia.bosch.com/confluence2/display/XCJ6EHW/03.SW+ARC+DDD

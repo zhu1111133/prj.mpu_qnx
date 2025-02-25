@@ -1,0 +1,8 @@
+.. |UDS| replace:: Unit Design Specification
+
+.. _Ref_sw_design_process_stages: https://abt-prolib.de.bosch.com/stages/#/workspace/381/_vv/process/activity/_DHk0gOR5FAS7earngfBtMw
+.. _Ref_sw_design_rules: https://inside-docupedia.bosch.com/confluence/display/cmarchitecture/Software+Design+and+Development+Rules
+.. _Ref_sw_coding_rules: https://inside-docupedia.bosch.com/confluence/display/OneCMEPL/Coding+Rules
+.. _Ref_sw_construction_process_stages: https://abt-prolib.de.bosch.com/stages/#/workspace/381/_vv/process/activity/_mic7gIZ_Eo6w66SadyAocQ
+.. _SWCDD_XYZ: <add link to the SWCDD eg. Confluence>
+
