@@ -1,0 +1,41 @@
+@startuml Field_Classes
+!pragma teoz true
+
+title FieldPublisher and -Subscriber Classes\n
+
+class FieldLoanPublisherPtmpLayer<size_t NLoans> {
+    +bool activateSubscriber(PtmpEndpoint&, size_t)
+    +void sendData<TMsg>(PtmpEndpoint&, SamplePtr<TMsg>, bool)
+    +ReturnCode startOfferSubscription(PtmpEndpoint&)
+    +ReturnCode receive<TMsg>(PtmpEndpoint&, TMsg&, PtpEndpoint&)
+    -{static} constexpr uint64_t InternalDebitorState = 1UL << 63
+    -{static} constexpr size_t InternalDebitorIdx = PIPC_MAX_USERS_PER_PROVIDER - 1U
+    -Optional<LoanId> currentLoanId_
+}
+
+class LoanPublisherPtmpLayer<size_t NLoans> {
+}
+
+class FieldLoanPublisher<T, size_t NSubscribers, size_t MaxLoans> {
+    using FieldLoanPublisher = pub_sub::LoanPublisher<T, NSubscribers, MaxLoans, FieldLoanPublisherPtmpLayer<MaxLoans>>
+}
+
+class LoanPublisher<typename T, size_t NSubscribers, size_t MaxLoans, typename PtmpLayer> {
+}
+
+FieldLoanPublisher *-down- FieldLoanPublisherPtmpLayer : Template Parameter
+FieldLoanPublisherPtmpLayer --|> LoanPublisherPtmpLayer
+FieldLoanPublisher -down-|> LoanPublisher
+
+
+class FieldLoanSubscriber<T> {
+    using FieldLoanSubscriber = pub_sub::LoanSubscriber<T>
+}
+
+class LoanSubscriber<T> {
+}
+
+FieldLoanSubscriber -down-|> LoanSubscriber
+
+
+@enduml

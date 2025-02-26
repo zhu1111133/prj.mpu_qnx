@@ -1,0 +1,23 @@
+# ********************************************************************************************************************
+# * COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+# * The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+# * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+# * All rights reserved in the event of the grant of a patent, utility model or design.                              *
+# ********************************************************************************************************************
+# Authenticates to project feeds depending on organization.
+# ========================================================================
+
+steps:
+  - ${{ if eq(variables['System.CollectionUri'], 'https://dev.azure.com/bosch-denso-common/') }}:
+    - task: PipAuthenticate@1
+      displayName: "Common: Pip Authenticate python and python-common"
+      inputs:
+        artifactFeeds: 'VRTE-Infrastructure/python,python-common'
+
+  # Any other organization than common requires correctly configured service connection
+  # with same name for proper feed authentication
+  - ${{ if ne(variables['System.CollectionUri'], 'https://dev.azure.com/bosch-denso-common/') }}:
+    - task: PipAuthenticate@1
+      displayName: "Other org: Pip Authenticate for common org"
+      inputs:
+        pythonDownloadServiceConnections: bosch-denso-common-org-python-combined-feed-access-service-connection

@@ -1,0 +1,158 @@
+@startuml
+'=============================================================================
+' C O P Y R I G H T
+'-----------------------------------------------------------------------------
+' copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=============================================================================
+
+skinparam ParticipantBackgroundColor White
+skinparam ParticipantFontSize 17
+skinparam DatabaseBackgroundColor White
+skinparam DatabaseFontSize 17
+skinparam BoundaryBackgroundColor Orange
+skinparam CollectionsBackgroundColor LightGrey
+skinparam ArrowColor Black
+
+box "SC: PHM Library"
+    participant SupervisedEntity
+    participant SupervisedEntityImpl
+end box
+box "SC: FlatCfg"
+    participant FlatCfg
+    participant PHMFlatBuffer
+end box
+box "SC: Interface Application"
+    participant SupervisedEntityIfAppl
+    participant "RingBufferHelper" as RingBuffApp
+end box
+box "SC: Timers"
+    participant "OsClock" as OsClockApp
+end box
+box "SC: Inter Process Comm."
+    participant "SharedMemory" as SharedMemLib
+end box
+
+boundary "process border"
+
+collections "SC: Daemon / Factory" as daemon
+box "SC: Inter Process Comm."
+    database "OS: shared memory" as Buffer
+    participant "SharedMemory" as SharedMemDaemon
+end box
+box "SC: Timers"
+    participant OsClock
+end box
+box "SC: Interface Application"
+    participant SupervisedEntityIfDaemon
+    participant RingBufferHelper
+    participant CheckpointObserver
+end box
+box "SC: Supervision"
+    participant ICheckpointSupervision
+end box
+
+== Construction order (object linking) ==
+
+daemon -> SupervisedEntityIfDaemon : sharedMemSize = calculateSizeOfDataExchange(k_size)
+daemon -> SharedMemDaemon : SharedMemory('InterfacePath', sharedMemSize)
+activate SharedMemDaemon
+daemon -> SharedMemDaemon : create()
+SharedMemDaemon --> Buffer
+activate Buffer
+daemon -> SharedMemDaemon : data = getPointer()
+daemon -> SupervisedEntityIfDaemon : SupervisedEntityIfDaemon(data, 'InterfacePath')
+activate SupervisedEntityIfDaemon
+SupervisedEntityIfDaemon -> RingBufferHelper : RingBufferHelper(data.RingBufferInfo)
+activate RingBufferHelper
+SupervisedEntityIfDaemon -> RingBufferHelper : initialize()
+RingBufferHelper --> Buffer : set init data
+daemon -> CheckpointObserver : CheckpointObserver('Checkpoint Name', id)
+activate CheckpointObserver
+daemon -> SupervisedEntityIfDaemon : attachCheckpoint(checkpoint)
+daemon -> ICheckpointSupervision : Alive,Deadline,Logical(...)
+activate ICheckpointSupervision
+ICheckpointSupervision -> CheckpointObserver : attachObserver(*this)
+
+-> SupervisedEntity : SupervisedEntity('instanceSpecifier')
+activate SupervisedEntity
+SupervisedEntity -> SupervisedEntityImpl
+activate SupervisedEntityImpl
+SupervisedEntityImpl -> FlatCfg **
+SupervisedEntityImpl -> FlatCfg ++ : getSwClusterList()
+return List of accessible SW clusters
+SupervisedEntityImpl -> FlatCfg ++ : load(SW cluster)
+return pointer_to_loaded_SW_cluster
+SupervisedEntityImpl -> PHMFlatBuffer ++ : GetPHMEcuCfg(pointer_to_loaded_SW_cluster)
+return pointer to FlatBuffers data
+SupervisedEntityImpl -> FlatCfg ++ : read interface path value
+return interface_path
+SupervisedEntityImpl -> FlatCfg !!
+
+alt #LightGreen success fetch information
+    SupervisedEntityImpl --> SupervisedEntityIfAppl : sharedMemSize = calculateSizeOfDataExchange(k_size)
+    SupervisedEntityImpl --> SharedMemLib : SharedMemory(interface_path, sharedMemSize)
+    activate SharedMemLib
+    SupervisedEntityImpl -> SharedMemLib : data = getPointer()
+    alt #LightGreen data available
+        SupervisedEntityImpl -> SupervisedEntityIfAppl : SupervisedEntityIfAppl(data)
+        activate SupervisedEntityIfAppl
+        SupervisedEntityIfAppl -> RingBuffApp : RingBufferHelper(data.RingBufferInfo)
+        activate RingBuffApp
+    else #Pink data == nullptr
+    end alt
+else #Pink fetch failed
+end alt
+
+== Examplary order of events (the library and daemon are running asynchronously) ==
+
+group#Gold Report Checkpoint - library side
+    -> SupervisedEntity : **ReportCheckpoint(checkpointId)**
+    alt #LightGreen SupervisedEntityImpl available
+        SupervisedEntity -> SupervisedEntityImpl : reportCheckpoint(checkpointId)
+        SupervisedEntityImpl -> SupervisedEntityIfAppl : reportCheckpoint(checkpointId)
+        SupervisedEntityIfAppl -> RingBuffApp : isOverflow = getOverflowIndication()
+        alt #LightGreen isOverflow == false
+            SupervisedEntityIfAppl -> OsClockApp : timestamp = getMonotonicSystemClock()
+            SupervisedEntityIfAppl -> RingBuffApp : writeIndex = getWriteIndex()
+            RingBuffApp <--> Buffer : retrieve data
+            SupervisedEntityIfAppl --> SupervisedEntityIfAppl : Store checkpointId and timestamp in RingBuffer
+            RingBuffApp --> Buffer : write
+            SupervisedEntityIfAppl -> RingBuffApp : incrementWriteIndex()
+            RingBuffApp --> Buffer : write
+            SupervisedEntityImpl <- SupervisedEntityIfAppl : success
+            SupervisedEntity <- SupervisedEntityImpl : void (success)
+            <- SupervisedEntity : void (success)
+        else #Pink isOverflow == true
+            SupervisedEntityImpl <- SupervisedEntityIfAppl : failed
+            SupervisedEntity <- SupervisedEntityImpl : kInvalidArgument (placeholder error)
+            <- SupervisedEntity : kInvalidArgument (placeholder error)
+        end alt
+    else #Pink SupervisedEntityImpl NOT available
+        <- SupervisedEntity : kInvalidArgument (placeholder error)
+    end alt
+end group
+
+daemon -> daemon : cyclic()
+daemon -> OsClock ++ : getMonotonicSystemClock()
+return syncTimestamp
+daemon -> SupervisedEntityIfDaemon : checkForNewData(syncTimestamp)
+group #Gold ref[cyclic() execution of PhmDaemon]
+    Buffer -[hidden]-> ICheckpointSupervision
+    SupervisedEntityIfDaemon -[hidden]-> SupervisedEntityIfDaemon
+    note left
+        Read all Supervised Entity Daemon Interfaces
+        Forward Data from SupervisedEntityIfDaemon to CheckpointObserver
+        Forward Data from CheckpointObserver to ICheckpointSupervisions
+    end note
+end group
+daemon <- SupervisedEntityIfDaemon : return
+
+footer File: %filename()
+
+@enduml

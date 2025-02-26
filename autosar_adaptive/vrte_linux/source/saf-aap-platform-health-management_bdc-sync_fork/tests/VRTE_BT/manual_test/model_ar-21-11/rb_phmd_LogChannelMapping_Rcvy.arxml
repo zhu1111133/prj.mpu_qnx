@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>DltLogChannelToProcessMappings</SHORT-NAME>
+      <ELEMENTS>
+        <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+          <SHORT-NAME>rb_phmd_LogChannelMapping_Rcvy</SHORT-NAME>
+          <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/Machines/DltContext_PHM_Rcvy</DLT-CONTEXT-REF>
+          <DLT-LOG-SINK-REFS>
+            <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/Machines/testframework_LogAndTraceInstantiation_rb_phmd_DltLogChannel</DLT-LOG-SINK-REF>
+          </DLT-LOG-SINK-REFS>
+          <PROCESS-REF DEST="PROCESS">/rb_phmd_processes/rb_phmd</PROCESS-REF>
+        </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

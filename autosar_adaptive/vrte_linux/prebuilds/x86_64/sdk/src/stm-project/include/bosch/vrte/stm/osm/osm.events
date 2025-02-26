@@ -1,0 +1,37 @@
+@STATEMACHINE | EV_ID_OSM_STATEMACHINE_CORE_INTERFACE | 20
+
+########################################################################################################################
+#
+########################################################################################################################
+@EVENT | EV_OSM_FSM_PREPARE_SHUTDOWN_TIMEOUT | EV_VERSION | EV_OSM | EV_LOGGING_ON | EV_ID_OSM_STATEMACHINE_CORE           | 0x300000000
+
+########################################################################################################################
+# Outcoming events for new state enter and reach
+########################################################################################################################
+@EVENT | EV_OSM_STATE_CALIBRATE_ENTERED         | EV_VERSION | EV_OSM | EV_LOGGING_ON | EV_ID_OSM_STATEMACHINE_1              | 0x000000009
+@EVENT | EV_OSM_STATE_CALIBRATE_REACHED         | EV_VERSION | EV_OSM | EV_LOGGING_ON | EV_ID_OSM_STATEMACHINE_1              | 0x00000000A
+@EVENT | EV_OSM_STATE_DIAGNOSTIC_ENTERED        | EV_VERSION | EV_OSM | EV_LOGGING_ON | EV_ID_OSM_STATEMACHINE_1              | 0x00000000B
+@EVENT | EV_OSM_STATE_DIAGNOSTIC_REACHED        | EV_VERSION | EV_OSM | EV_LOGGING_ON | EV_ID_OSM_STATEMACHINE_1              | 0x00000000C
+@EVENT | EV_OSM_STATE_DIAGNOSTICRESET_ENTERED   | EV_VERSION | EV_OSM | EV_LOGGING_ON | EV_ID_OSM_STATEMACHINE_1              | 0x00000000D
+@EVENT | EV_OSM_STATE_DIAGNOSTICRESET_REACHED   | EV_VERSION | EV_OSM | EV_LOGGING_ON | EV_ID_OSM_STATEMACHINE_1              | 0x00000000E
+
+########################################################################################################################
+# Outcoming events for start update SOTA
+########################################################################################################################
+@EVENT | EV_OSM_START_UPDATE_OK              | EV_VERSION | EV_OSM | EV_LOGGING_ON | EV_ID_OSM_STATEMACHINE_1              | 0x11000000D
+@EVENT | EV_OSM_START_UPDATE_REQ_NOK         | EV_VERSION | EV_OSM | EV_LOGGING_ON | EV_ID_OSM_STATEMACHINE_1              | 0x11000000E
+@EVENT | EV_OSM_UPDATE_EXIT                  | EV_VERSION | EV_OSM | EV_LOGGING_ON | EV_ID_OSM_STATEMACHINE_1              | 0x110000011
+
+########################################################################################################################
+# Outcoming events for start Diagnostic Reset
+########################################################################################################################
+@EVENT | EV_OSM_REQUEST_RESET_OK             | EV_VERSION | EV_OSM | EV_LOGGING_ON | EV_ID_OSM_STATEMACHINE_1              | 0x11000000F
+@EVENT | EV_OSM_REQUEST_RESET_NOK            | EV_VERSION | EV_OSM | EV_LOGGING_ON | EV_ID_OSM_STATEMACHINE_1              | 0x110000010
+
+########################################################################################################################
+# Event receive from EH for TriggerIN/OUT
+########################################################################################################################
+@EVENT | EV_EH_OSM_REQUEST_STATE_CALIBRATE          | EV_VERSION | EV_EH  | EV_LOGGING_ON | EV_ID_OSM_STATEMACHINE_CORE_INTERFACE | 0x110000008
+@EVENT | EV_EH_OSM_REQUEST_STATE_DIAGNOSTIC         | EV_VERSION | EV_EH  | EV_LOGGING_ON | EV_ID_OSM_STATEMACHINE_CORE_INTERFACE | 0x110000009
+@EVENT | EV_EH_OSM_REQUEST_STATE_RUN                | EV_VERSION | EV_EH  | EV_LOGGING_ON | EV_ID_OSM_STATEMACHINE_CORE_INTERFACE | 0x11000000A
+@EVENT | EV_EH_OSM_REQUEST_STATE_DIAGNOSTICRESET    | EV_VERSION | EV_EH  | EV_LOGGING_ON | EV_ID_OSM_STATEMACHINE_CORE_INTERFACE | 0x11000000B

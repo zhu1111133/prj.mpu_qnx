@@ -1,0 +1,39 @@
+@startuml
+'Copyright (c) 2021 Robert Bosch GmbH. All rights reserved.
+title MonitorInternalDebouncing ClearDTC
+
+skinparam wrapWidth 200
+
+actor "myEventMonitor\n:ASW" as myEventMonitor
+participant "m_monitor\n:ara::diag::Monitor" as m_monitor
+participant "m_monitor->impl\n:CMonitorInternalDebouncing" as CMonitorInternalDebouncing
+boundary "monitorSkeleton\n:CAraComRbDiagMonitorSkeleton" as monitorSkeleton
+
+]->> monitorSkeleton : ara::com method call initMonitor()
+monitorSkeleton -> monitorSkeleton++ : initMonitor(kClear)
+  monitorSkeleton -> CMonitorInternalDebouncing++ : initMonitor(kClear)
+    CMonitorInternalDebouncing -> CMonitorInternalDebouncing: newStatus = kTestNotCompletedThisOperationCycle
+    opt newStatus != m_eventStatus
+      CMonitorInternalDebouncing -> CMonitorInternalDebouncing: m_eventStatus = newStatus
+      CMonitorInternalDebouncing -> monitorSkeleton++ : updateEventStatus(m_eventStatus)
+        monitorSkeleton -> monitorSkeleton++: EventStatus.Update(f_newStatus)
+          monitorSkeleton ->>]: Publish new EventStatus value
+          return
+        return
+    end
+
+    CMonitorInternalDebouncing -> m_monitor++ : m_initMonitor: lambda function(kClear)
+    group lambda function: [initMonitor](f_reason) { ... }
+      opt f_reason != kDisabled
+        m_monitor -> myEventMonitor++ : initMonitor(f_reason)
+          myEventMonitor -> myEventMonitor : reset internal debouncing
+          return
+      end
+    end
+    return
+
+    return
+  return
+note right: No ara::com method call return here, because initMonitor() is a fire & forget method
+
+@enduml

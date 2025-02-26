@@ -1,0 +1,26 @@
+package RB.VRTE {
+	
+
+
+interface <CryptoKeySlotInterface> CKI_PersistencyMachineKeyslotTestIF {
+   allocateShadowCopy = false
+   cryptoAlgId = "0"
+   cryptoObjectType = SYMMETRIC_KEY
+   slotCapacity = 100
+   slotType = MACHINE
+}
+
+interface <CryptoProviderInterface> CPI_PerTestProvIF {
+	
+}
+
+
+component SWC_PersistencyMachineKeyslotTest {
+	require RP_PersistencyMachineKeyslotTest for CKI_PersistencyMachineKeyslotTestIF
+	require RP_PersistencyMachineKeyslotTestProvider for CPI_PerTestProvIF
+}
+
+
+
+
+}

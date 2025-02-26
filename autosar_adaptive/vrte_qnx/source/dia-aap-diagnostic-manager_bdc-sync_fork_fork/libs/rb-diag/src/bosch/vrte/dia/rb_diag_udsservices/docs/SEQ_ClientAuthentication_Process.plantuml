@@ -1,0 +1,100 @@
+@startuml ClientAuthenticationProcess
+'Copyright (c) 2023 ETAS GmbH. All rights reserved.
+
+participant "Swc1::\nAuthenticationApplication" as asw
+participant "ara::diag::\nExternalAuthentication" as extAuthentication
+participant "ara::diag::\nClientAuthentication" as clientAuthentication
+participant "ara::diag::\nClientAuthentication::Impl" as impl
+participant "ara::diag::\nClientAuthenticationHandle" as clientAuthenticationHandle
+boundary "bosch::vrte::dia::rb_diag_udsservices::ara::com::authentication::proxy::AuthenticationProxy \nm_authenticationProxy" as proxy
+
+
+==Processing of method Authenticate==
+asw -> asw++
+    asw -> extAuthentication++: clientAuthentication = Get(address)
+        ref over extAuthentication, clientAuthentication, impl
+            See ClientAuthentication interface Lifecycle
+        end ref
+    return
+
+    asw -> clientAuthentication++ : Authenticate(userRoles)
+        clientAuthentication -> impl++: authenticate(userRoles)
+            impl -> proxy++: authenticate(m_clientSourceAddress, userRoles)
+            proxy->>]: call ara::com
+            return
+            ref over clientAuthentication, impl, clientAuthenticationHandle
+                see ClientAuthenticationHandle interface Lifecycle
+            end ref
+            impl -> clientAuthenticationHandle++: ClientAuthenticationHandle(ClientAuthenticationHandleImplAuthenticate)
+            return ara::core::Result<ClientAuthenticationHandle>
+        return ara::core::Result<ClientAuthenticationHandle>
+    return ara::core::Result<ClientAuthenticationHandle>
+return
+
+==Processing of method OverrideDefaultRoles==
+asw -> asw++
+    asw -> extAuthentication++: clientAuthentication = Get(address)
+        ref over extAuthentication, clientAuthentication, impl
+            See ClientAuthentication interface Lifecycle
+        end ref
+    return
+
+    asw -> clientAuthentication++ : OverrideDefaultRoles(userRoles, timeout)
+        clientAuthentication -> impl++: OverrideDefaultRoles(userRoles, timeout)
+            impl -> proxy++: overrideDefaultRoles(m_clientSourceAddress, userRoles, timeout)
+            proxy->>]: call ara::com
+            return
+            ref over clientAuthentication, impl, clientAuthenticationHandle
+                see ClientAuthenticationHandle interface Lifecycle
+            end ref
+            impl -> clientAuthenticationHandle++: ClientAuthenticationHandle(ClientAuthenticationHandleImplOverrideDefaultRoles)
+            return ara::core::Result<ClientAuthenticationHandle>
+        return ara::core::Result<ClientAuthenticationHandle>
+    return ara::core::Result<ClientAuthenticationHandle>
+return
+
+==Processing of method SetNotifier==
+
+asw -> asw++
+    asw -> extAuthentication++: clientAuthentication = Get(address)
+        ref over extAuthentication, clientAuthentication, impl
+            See ClientAuthentication interface Lifecycle
+        end ref
+    return
+
+    asw -> clientAuthentication++ : SetNotifier(notifier)
+        clientAuthentication -> impl++: setNotifier(notifier)
+        impl -> impl: m_authStateNotifier = notifier
+            impl -> proxy++: m_authenticationStateNotifier.SetReceiveHandler(authenticationStateCallbackHandler)
+            return
+        return
+    return
+...
+
+ ]->> impl++: authenticationStateCallbackHandler
+ note right: Callback called by ara::com
+    impl ->impl++: m_authStateNotifier(authState)
+        note right: Call the registered notifier function
+        impl -> asw++: notifier(authState)
+        return
+    return
+return
+
+==Processing of method GetState==
+
+asw -> asw++
+    asw -> extAuthentication++: clientAuthentication = Get(address)
+        ref over extAuthentication, clientAuthentication, impl
+            See ClientAuthentication interface Lifecycle
+        end ref
+    return
+
+    asw -> clientAuthentication++ : GetState()
+        clientAuthentication -> impl++: getState()
+            impl -> proxy++: getState(m_clientSourceAddress)
+            proxy->>]: call ara::com
+            return ara::core::Result<DiagnosticAuthState>
+        return ara::core::Result<DiagnosticAuthState>
+    return ara::core::Result<DiagnosticAuthState>
+return
+@enduml

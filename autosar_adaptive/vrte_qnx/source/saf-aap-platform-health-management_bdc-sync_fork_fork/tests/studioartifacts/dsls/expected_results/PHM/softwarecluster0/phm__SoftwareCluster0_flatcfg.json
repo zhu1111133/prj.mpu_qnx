@@ -1,0 +1,1977 @@
+{
+  "functionCluster" : "PHM",
+  "versionMajor" : 6,
+  "versionMinor" : 0,
+  "Process" : [ {
+    "ruleContextKey" : "/Process_ContributionSM/proc_SM",
+    "index" : 0,
+    "shortName" : "proc_SM",
+    "executableName" : "exe_SM",
+    "autosarPath" : "/Process_ContributionSM/proc_SM",
+    "processType" : "STM_PROCESS",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    }, {
+      "ruleContextKey" : "2",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State2"
+    } ],
+    "processExecutionErrors" : [ {
+      "ruleContextKey" : "0",
+      "processExecutionError" : 0
+    }, {
+      "ruleContextKey" : "1",
+      "processExecutionError" : 0
+    }, {
+      "ruleContextKey" : "2",
+      "processExecutionError" : 0
+    } ]
+  }, {
+    "ruleContextKey" : "/Process_Contribution0/proc_se0a",
+    "index" : 1,
+    "shortName" : "proc_se0a",
+    "executableName" : "exe0",
+    "autosarPath" : "/Process_Contribution0/proc_se0a",
+    "processType" : "REGULAR_PROCESS",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    }, {
+      "ruleContextKey" : "2",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State2"
+    }, {
+      "ruleContextKey" : "3",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State3"
+    } ],
+    "processExecutionErrors" : [ {
+      "ruleContextKey" : "0",
+      "processExecutionError" : 0
+    }, {
+      "ruleContextKey" : "1",
+      "processExecutionError" : 0
+    }, {
+      "ruleContextKey" : "2",
+      "processExecutionError" : 0
+    }, {
+      "ruleContextKey" : "3",
+      "processExecutionError" : 0
+    } ]
+  }, {
+    "ruleContextKey" : "/Process_Contribution0/proc_se0b",
+    "index" : 2,
+    "shortName" : "proc_se0b",
+    "executableName" : "exe0",
+    "autosarPath" : "/Process_Contribution0/proc_se0b",
+    "processType" : "REGULAR_PROCESS",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    }, {
+      "ruleContextKey" : "2",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State2"
+    }, {
+      "ruleContextKey" : "3",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State3"
+    } ],
+    "processExecutionErrors" : [ {
+      "ruleContextKey" : "0",
+      "processExecutionError" : 0
+    }, {
+      "ruleContextKey" : "1",
+      "processExecutionError" : 0
+    }, {
+      "ruleContextKey" : "2",
+      "processExecutionError" : 0
+    }, {
+      "ruleContextKey" : "3",
+      "processExecutionError" : 0
+    } ]
+  }, {
+    "ruleContextKey" : "/Process_Contribution1/proc_se1a",
+    "index" : 3,
+    "shortName" : "proc_se1a",
+    "executableName" : "exe1",
+    "autosarPath" : "/Process_Contribution1/proc_se1a",
+    "processType" : "REGULAR_PROCESS",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    }, {
+      "ruleContextKey" : "2",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State2"
+    }, {
+      "ruleContextKey" : "3",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State3"
+    }, {
+      "ruleContextKey" : "4",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State4"
+    }, {
+      "ruleContextKey" : "5",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State5"
+    }, {
+      "ruleContextKey" : "6",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State6"
+    }, {
+      "ruleContextKey" : "7",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State7"
+    }, {
+      "ruleContextKey" : "8",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State8"
+    } ],
+    "processExecutionErrors" : [ {
+      "ruleContextKey" : "0",
+      "processExecutionError" : 0
+    }, {
+      "ruleContextKey" : "1",
+      "processExecutionError" : 0
+    }, {
+      "ruleContextKey" : "2",
+      "processExecutionError" : 0
+    }, {
+      "ruleContextKey" : "3",
+      "processExecutionError" : 0
+    }, {
+      "ruleContextKey" : "4",
+      "processExecutionError" : 0
+    }, {
+      "ruleContextKey" : "5",
+      "processExecutionError" : 0
+    }, {
+      "ruleContextKey" : "6",
+      "processExecutionError" : 0
+    }, {
+      "ruleContextKey" : "7",
+      "processExecutionError" : 0
+    }, {
+      "ruleContextKey" : "8",
+      "processExecutionError" : 0
+    } ]
+  }, {
+    "ruleContextKey" : "/SoftwareClusters0/Process_Hitchhikers_Guide_says_there_is_an_art_to_flying_The_knack_lies_in_learning_how_to_throw_yourself_at_the_ground_and_miss",
+    "index" : 4,
+    "shortName" : "Process_Hitchhikers_Guide_says_there_is_an_art_to_flying_The_knack_lies_in_learning_how_to_throw_yourself_at_the_ground_and_miss",
+    "executableName" : "exe0",
+    "autosarPath" : "/SoftwareClusters0/Process_Hitchhikers_Guide_says_there_is_an_art_to_flying_The_knack_lies_in_learning_how_to_throw_yourself_at_the_ground_and_miss",
+    "processType" : "REGULAR_PROCESS",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    } ],
+    "processExecutionErrors" : [ {
+      "ruleContextKey" : "0",
+      "processExecutionError" : 0
+    } ]
+  }, {
+    "ruleContextKey" : "/Process_Contribution0/process0",
+    "index" : 5,
+    "shortName" : "process0",
+    "executableName" : "exe_pee",
+    "autosarPath" : "/Process_Contribution0/process0",
+    "processType" : "REGULAR_PROCESS",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    }, {
+      "ruleContextKey" : "2",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State2"
+    } ],
+    "processExecutionErrors" : [ {
+      "ruleContextKey" : "0",
+      "processExecutionError" : 0
+    }, {
+      "ruleContextKey" : "1",
+      "processExecutionError" : 0
+    }, {
+      "ruleContextKey" : "2",
+      "processExecutionError" : 100
+    } ]
+  }, {
+    "ruleContextKey" : "/Process_Contribution0/process1",
+    "index" : 6,
+    "shortName" : "process1",
+    "executableName" : "exe_pee",
+    "autosarPath" : "/Process_Contribution0/process1",
+    "processType" : "REGULAR_PROCESS",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    } ],
+    "processExecutionErrors" : [ {
+      "ruleContextKey" : "0",
+      "processExecutionError" : 4294967295
+    } ]
+  } ],
+  "PhmSupervisedEntityInterface" : [ {
+    "ruleContextKey" : "0",
+    "instanceSpecifier" : "exe1/RootSwComponentPrototype_se1/se1_port_0",
+    "processShortName" : "proc_se1a",
+    "portPrototype" : "se1_port_0",
+    "interfacePath" : "phm_proc_se1a_6136726f9a25d1f6",
+    "refProcessIndex" : 3,
+    "permittedUid" : 10
+  }, {
+    "ruleContextKey" : "1",
+    "instanceSpecifier" : "exe_SM/RootSwComponentPrototype_sm/se1_port_0",
+    "processShortName" : "proc_SM",
+    "portPrototype" : "se1_port_0",
+    "interfacePath" : "phm_proc_SM_817853fb4d53ee51",
+    "refProcessIndex" : 0,
+    "permittedUid" : 0
+  }, {
+    "ruleContextKey" : "2",
+    "instanceSpecifier" : "exe0/RootSwComponentPrototype_exe0/Composition1/se0_procNameMaxChar",
+    "processShortName" : "Process_Hitchhikers_Guide_says_there_is_an_art_to_flying_The_knack_lies_in_learning_how_to_throw_yourself_at_the_ground_and_miss",
+    "portPrototype" : "se0_procNameMaxChar",
+    "interfacePath" : "phm_Process_Hitchhikers_Guide_says_there_is_an_art_to_flying_The_knack_lies_in_learning_how_to_throw_yourself_at_the_ground_and_miss_7d264f212407844e",
+    "refProcessIndex" : 4,
+    "permittedUid" : 42
+  }, {
+    "ruleContextKey" : "3",
+    "instanceSpecifier" : "exe0/RootSwComponentPrototype_exe0/Composition1/se0_port_0",
+    "processShortName" : "proc_se0b",
+    "portPrototype" : "se0_port_0",
+    "interfacePath" : "phm_proc_se0b_1f73bb36b40bdb8e",
+    "refProcessIndex" : 2,
+    "permittedUid" : 42000
+  }, {
+    "ruleContextKey" : "4",
+    "instanceSpecifier" : "exe0/RootSwComponentPrototype_exe0/Composition1/se0_port_0",
+    "processShortName" : "proc_se0a",
+    "portPrototype" : "se0_port_0",
+    "interfacePath" : "phm_proc_se0a_1f73bb36b40bdb8e",
+    "refProcessIndex" : 1,
+    "permittedUid" : 1
+  }, {
+    "ruleContextKey" : "5",
+    "instanceSpecifier" : "exe0/RootSwComponentPrototype_exe0/Composition2/se0_port_0",
+    "processShortName" : "proc_se0a",
+    "portPrototype" : "se0_port_0",
+    "interfacePath" : "phm_proc_se0a_6fba71d773b48847",
+    "refProcessIndex" : 1,
+    "permittedUid" : 1
+  }, {
+    "ruleContextKey" : "6",
+    "instanceSpecifier" : "exe0/RootSwComponentPrototype_exe0/Composition1/se0_port_1",
+    "processShortName" : "proc_se0a",
+    "portPrototype" : "se0_port_1",
+    "interfacePath" : "phm_proc_se0a_2264d69f790263b1",
+    "refProcessIndex" : 1,
+    "permittedUid" : 1
+  }, {
+    "ruleContextKey" : "7",
+    "instanceSpecifier" : "exe_pee/RootSwComponentPrototype_exe_pee/se_procExexError_port_0",
+    "processShortName" : "process0",
+    "portPrototype" : "se_procExexError_port_0",
+    "interfacePath" : "phm_process0_cd820822dae3595",
+    "refProcessIndex" : 5,
+    "permittedUid" : 65533
+  }, {
+    "ruleContextKey" : "8",
+    "instanceSpecifier" : "exe_pee/RootSwComponentPrototype_exe_pee/se_procExexError_port_0",
+    "processShortName" : "process1",
+    "portPrototype" : "se_procExexError_port_0",
+    "interfacePath" : "phm_process1_cd820822dae3595",
+    "refProcessIndex" : 6,
+    "permittedUid" : 1
+  } ],
+  "PhmSupervisionCheckpoint" : [ {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_se1a_port_0_CP_2",
+    "shortName" : "SupervisionCheckpoint_se1a_port_0_CP_2",
+    "checkpointId" : 2,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_se1a_port_0_CP_0",
+    "shortName" : "SupervisionCheckpoint_se1a_port_0_CP_0",
+    "checkpointId" : 0,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_se1a_port_0_CP_1",
+    "shortName" : "SupervisionCheckpoint_se1a_port_0_CP_1",
+    "checkpointId" : 1,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_sm_port_0_CP_1",
+    "shortName" : "SupervisionCheckpoint_sm_port_0_CP_1",
+    "checkpointId" : 1,
+    "refInterfaceIndex" : 1
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_sm_port_0_CP_2",
+    "shortName" : "SupervisionCheckpoint_sm_port_0_CP_2",
+    "checkpointId" : 2,
+    "refInterfaceIndex" : 1
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_0",
+    "shortName" : "SupervisionCheckpoint_0",
+    "checkpointId" : 0,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_1",
+    "shortName" : "SupervisionCheckpoint_1",
+    "checkpointId" : 1,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_2",
+    "shortName" : "SupervisionCheckpoint_2",
+    "checkpointId" : 2,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_3",
+    "shortName" : "SupervisionCheckpoint_3",
+    "checkpointId" : 3,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_4",
+    "shortName" : "SupervisionCheckpoint_4",
+    "checkpointId" : 4,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_5",
+    "shortName" : "SupervisionCheckpoint_5",
+    "checkpointId" : 5,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_6",
+    "shortName" : "SupervisionCheckpoint_6",
+    "checkpointId" : 6,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_7",
+    "shortName" : "SupervisionCheckpoint_7",
+    "checkpointId" : 7,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_8",
+    "shortName" : "SupervisionCheckpoint_8",
+    "checkpointId" : 8,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_9",
+    "shortName" : "SupervisionCheckpoint_9",
+    "checkpointId" : 9,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_10",
+    "shortName" : "SupervisionCheckpoint_10",
+    "checkpointId" : 10,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_11",
+    "shortName" : "SupervisionCheckpoint_11",
+    "checkpointId" : 11,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_12",
+    "shortName" : "SupervisionCheckpoint_12",
+    "checkpointId" : 12,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_13",
+    "shortName" : "SupervisionCheckpoint_13",
+    "checkpointId" : 13,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_14",
+    "shortName" : "SupervisionCheckpoint_14",
+    "checkpointId" : 14,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_15",
+    "shortName" : "SupervisionCheckpoint_15",
+    "checkpointId" : 15,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_16",
+    "shortName" : "SupervisionCheckpoint_16",
+    "checkpointId" : 16,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_18",
+    "shortName" : "SupervisionCheckpoint_18",
+    "checkpointId" : 18,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_17",
+    "shortName" : "SupervisionCheckpoint_17",
+    "checkpointId" : 17,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_19",
+    "shortName" : "SupervisionCheckpoint_19",
+    "checkpointId" : 19,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_20",
+    "shortName" : "SupervisionCheckpoint_20",
+    "checkpointId" : 20,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_21",
+    "shortName" : "SupervisionCheckpoint_21",
+    "checkpointId" : 21,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_22",
+    "shortName" : "SupervisionCheckpoint_22",
+    "checkpointId" : 22,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_23",
+    "shortName" : "SupervisionCheckpoint_23",
+    "checkpointId" : 23,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_se1a_port_0_CP_3",
+    "shortName" : "SupervisionCheckpoint_se1a_port_0_CP_3",
+    "checkpointId" : 3,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_se1a_port_0_CP_4",
+    "shortName" : "SupervisionCheckpoint_se1a_port_0_CP_4",
+    "checkpointId" : 4,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_se1a_port_0_CP_5",
+    "shortName" : "SupervisionCheckpoint_se1a_port_0_CP_5",
+    "checkpointId" : 5,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_se1a_port_0_CP_6",
+    "shortName" : "SupervisionCheckpoint_se1a_port_0_CP_6",
+    "checkpointId" : 6,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/SupervisionCheckpoint_LongProcess_42",
+    "shortName" : "SupervisionCheckpoint_LongProcess_42",
+    "checkpointId" : 42,
+    "refInterfaceIndex" : 2
+  }, {
+    "ruleContextKey" : "/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/SupervisionCheckpoint_se0b_port0_1",
+    "shortName" : "SupervisionCheckpoint_se0b_port0_1",
+    "checkpointId" : 1,
+    "refInterfaceIndex" : 3
+  }, {
+    "ruleContextKey" : "/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/SupervisionCheckpoint_se0b_port0_0",
+    "shortName" : "SupervisionCheckpoint_se0b_port0_0",
+    "checkpointId" : 0,
+    "refInterfaceIndex" : 3
+  }, {
+    "ruleContextKey" : "/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/SupervisionCheckpoint_se0a_port0_0_Comp1",
+    "shortName" : "SupervisionCheckpoint_se0a_port0_0_Comp1",
+    "checkpointId" : 0,
+    "refInterfaceIndex" : 4
+  }, {
+    "ruleContextKey" : "/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/SupervisionCheckpoint_se0a_port0_0_Comp2",
+    "shortName" : "SupervisionCheckpoint_se0a_port0_0_Comp2",
+    "checkpointId" : 0,
+    "refInterfaceIndex" : 5
+  }, {
+    "ruleContextKey" : "/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/SupervisionCheckpoint_se0a_port0_1",
+    "shortName" : "SupervisionCheckpoint_se0a_port0_1",
+    "checkpointId" : 1,
+    "refInterfaceIndex" : 4
+  }, {
+    "ruleContextKey" : "/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/SupervisionCheckpoint_se0a_port1_1",
+    "shortName" : "SupervisionCheckpoint_se0a_port1_1",
+    "checkpointId" : 1,
+    "refInterfaceIndex" : 6
+  }, {
+    "ruleContextKey" : "/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/SupervisionCheckpoint_se0a_port1_2",
+    "shortName" : "SupervisionCheckpoint_se0a_port1_2",
+    "checkpointId" : 2,
+    "refInterfaceIndex" : 6
+  }, {
+    "ruleContextKey" : "/PhmContributionExecutionError_SwCluster/PhmContributionExecutionError_SwCluster/SupervisionCheckpoint_process0",
+    "shortName" : "SupervisionCheckpoint_process0",
+    "checkpointId" : 0,
+    "refInterfaceIndex" : 7
+  }, {
+    "ruleContextKey" : "/PhmContributionExecutionError_SwCluster/PhmContributionExecutionError_SwCluster/SupervisionCheckpoint_process1",
+    "shortName" : "SupervisionCheckpoint_process1",
+    "checkpointId" : 1,
+    "refInterfaceIndex" : 8
+  } ],
+  "PhmCheckpointTransition" : [ {
+    "ruleContextKey" : "Transition_se1a_port0_CP_0_to_1",
+    "refSourceCPIndex" : 1,
+    "refTargetCPIndex" : 2,
+    "infoSource" : "$.PhmSupervisionCheckpoint[1]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[2]"
+  }, {
+    "ruleContextKey" : "Transition_se1a_port0_CP_0_to_1",
+    "refSourceCPIndex" : 1,
+    "refTargetCPIndex" : 2,
+    "infoSource" : "$.PhmSupervisionCheckpoint[1]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[2]"
+  }, {
+    "ruleContextKey" : "Transition_se1a_port0_CP_0_to_1",
+    "refSourceCPIndex" : 1,
+    "refTargetCPIndex" : 2,
+    "infoSource" : "$.PhmSupervisionCheckpoint[1]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[2]"
+  }, {
+    "ruleContextKey" : "Transition_se1a_port0_CP_1_to_2",
+    "refSourceCPIndex" : 2,
+    "refTargetCPIndex" : 0,
+    "infoSource" : "$.PhmSupervisionCheckpoint[2]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[0]"
+  }, {
+    "ruleContextKey" : "Transition_1_2",
+    "refSourceCPIndex" : 6,
+    "refTargetCPIndex" : 7,
+    "infoSource" : "$.PhmSupervisionCheckpoint[6]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[7]"
+  }, {
+    "ruleContextKey" : "Transition_2_3",
+    "refSourceCPIndex" : 7,
+    "refTargetCPIndex" : 8,
+    "infoSource" : "$.PhmSupervisionCheckpoint[7]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[8]"
+  }, {
+    "ruleContextKey" : "Transition_3_2",
+    "refSourceCPIndex" : 8,
+    "refTargetCPIndex" : 7,
+    "infoSource" : "$.PhmSupervisionCheckpoint[8]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[7]"
+  }, {
+    "ruleContextKey" : "Transition_4_6",
+    "refSourceCPIndex" : 9,
+    "refTargetCPIndex" : 11,
+    "infoSource" : "$.PhmSupervisionCheckpoint[9]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[11]"
+  }, {
+    "ruleContextKey" : "Transition_6_7",
+    "refSourceCPIndex" : 11,
+    "refTargetCPIndex" : 12,
+    "infoSource" : "$.PhmSupervisionCheckpoint[11]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[12]"
+  }, {
+    "ruleContextKey" : "Transition_6_8",
+    "refSourceCPIndex" : 11,
+    "refTargetCPIndex" : 13,
+    "infoSource" : "$.PhmSupervisionCheckpoint[11]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[13]"
+  }, {
+    "ruleContextKey" : "Transition_8_6",
+    "refSourceCPIndex" : 13,
+    "refTargetCPIndex" : 11,
+    "infoSource" : "$.PhmSupervisionCheckpoint[13]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[11]"
+  }, {
+    "ruleContextKey" : "Transition_8_12",
+    "refSourceCPIndex" : 13,
+    "refTargetCPIndex" : 17,
+    "infoSource" : "$.PhmSupervisionCheckpoint[13]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[17]"
+  }, {
+    "ruleContextKey" : "Transition_8_10",
+    "refSourceCPIndex" : 13,
+    "refTargetCPIndex" : 15,
+    "infoSource" : "$.PhmSupervisionCheckpoint[13]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[15]"
+  }, {
+    "ruleContextKey" : "Transition_12_0",
+    "refSourceCPIndex" : 17,
+    "refTargetCPIndex" : 5,
+    "infoSource" : "$.PhmSupervisionCheckpoint[17]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[5]"
+  }, {
+    "ruleContextKey" : "Transition_5_9",
+    "refSourceCPIndex" : 10,
+    "refTargetCPIndex" : 14,
+    "infoSource" : "$.PhmSupervisionCheckpoint[10]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[14]"
+  }, {
+    "ruleContextKey" : "Transition_9_11",
+    "refSourceCPIndex" : 14,
+    "refTargetCPIndex" : 16,
+    "infoSource" : "$.PhmSupervisionCheckpoint[14]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[16]"
+  }, {
+    "ruleContextKey" : "Transition_12_6",
+    "refSourceCPIndex" : 17,
+    "refTargetCPIndex" : 11,
+    "infoSource" : "$.PhmSupervisionCheckpoint[17]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[11]"
+  }, {
+    "ruleContextKey" : "Transition_11_10",
+    "refSourceCPIndex" : 16,
+    "refTargetCPIndex" : 15,
+    "infoSource" : "$.PhmSupervisionCheckpoint[16]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[15]"
+  }, {
+    "ruleContextKey" : "Transition_1_no_target",
+    "refSourceCPIndex" : 6,
+    "infoSource" : "$.PhmSupervisionCheckpoint[6]"
+  }, {
+    "ruleContextKey" : "Transition_no_source_3",
+    "refTargetCPIndex" : 8,
+    "infoTarget" : "$.PhmSupervisionCheckpoint[8]"
+  }, {
+    "ruleContextKey" : "Transition_12_12",
+    "refSourceCPIndex" : 17,
+    "refTargetCPIndex" : 17,
+    "infoSource" : "$.PhmSupervisionCheckpoint[17]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[17]"
+  }, {
+    "ruleContextKey" : "Transition_16_6",
+    "refSourceCPIndex" : 21,
+    "refTargetCPIndex" : 11,
+    "infoSource" : "$.PhmSupervisionCheckpoint[21]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[11]"
+  }, {
+    "ruleContextKey" : "Transition_9_17",
+    "refSourceCPIndex" : 14,
+    "refTargetCPIndex" : 23,
+    "infoSource" : "$.PhmSupervisionCheckpoint[14]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[23]"
+  }, {
+    "ruleContextKey" : "Transition_17_18",
+    "refSourceCPIndex" : 23,
+    "refTargetCPIndex" : 22,
+    "infoSource" : "$.PhmSupervisionCheckpoint[23]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[22]"
+  }, {
+    "ruleContextKey" : "Transition_18_5",
+    "refSourceCPIndex" : 22,
+    "refTargetCPIndex" : 10,
+    "infoSource" : "$.PhmSupervisionCheckpoint[22]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[10]"
+  }, {
+    "ruleContextKey" : "Transition_19_20",
+    "refSourceCPIndex" : 24,
+    "refTargetCPIndex" : 25,
+    "infoSource" : "$.PhmSupervisionCheckpoint[24]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[25]"
+  }, {
+    "ruleContextKey" : "Transition_20_21",
+    "refSourceCPIndex" : 25,
+    "refTargetCPIndex" : 26,
+    "infoSource" : "$.PhmSupervisionCheckpoint[25]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[26]"
+  }, {
+    "ruleContextKey" : "Transition_21_19",
+    "refSourceCPIndex" : 26,
+    "refTargetCPIndex" : 24,
+    "infoSource" : "$.PhmSupervisionCheckpoint[26]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[24]"
+  }, {
+    "ruleContextKey" : "Transition_19_22",
+    "refSourceCPIndex" : 24,
+    "refTargetCPIndex" : 27,
+    "infoSource" : "$.PhmSupervisionCheckpoint[24]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[27]"
+  }, {
+    "ruleContextKey" : "Transition_7_23",
+    "refSourceCPIndex" : 12,
+    "refTargetCPIndex" : 28,
+    "infoSource" : "$.PhmSupervisionCheckpoint[12]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[28]"
+  }, {
+    "ruleContextKey" : "Transition_sm_port0_CP_0_to_1",
+    "refSourceCPIndex" : 3,
+    "refTargetCPIndex" : 4,
+    "infoSource" : "$.PhmSupervisionCheckpoint[3]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[4]"
+  }, {
+    "ruleContextKey" : "Transition_sm_port0_CP_1_to_2",
+    "refSourceCPIndex" : 3,
+    "refTargetCPIndex" : 4,
+    "infoSource" : "$.PhmSupervisionCheckpoint[3]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[4]"
+  }, {
+    "ruleContextKey" : "Transition_se1a_port0_CP_0_to_1",
+    "refSourceCPIndex" : 1,
+    "refTargetCPIndex" : 2,
+    "infoSource" : "$.PhmSupervisionCheckpoint[1]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[2]"
+  }, {
+    "ruleContextKey" : "Transition_se1a_port0_CP_0_to_1",
+    "refSourceCPIndex" : 1,
+    "refTargetCPIndex" : 2,
+    "infoSource" : "$.PhmSupervisionCheckpoint[1]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[2]"
+  }, {
+    "ruleContextKey" : "Transition_se1a_port0_CP_1_to_2",
+    "refSourceCPIndex" : 2,
+    "refTargetCPIndex" : 0,
+    "infoSource" : "$.PhmSupervisionCheckpoint[2]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[0]"
+  }, {
+    "ruleContextKey" : "Transition_se1a_port0_CP_0_to_1",
+    "refSourceCPIndex" : 1,
+    "refTargetCPIndex" : 2,
+    "infoSource" : "$.PhmSupervisionCheckpoint[1]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[2]"
+  }, {
+    "ruleContextKey" : "Transition_se1a_port0_CP_1_to_2",
+    "refSourceCPIndex" : 2,
+    "refTargetCPIndex" : 0,
+    "infoSource" : "$.PhmSupervisionCheckpoint[2]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[0]"
+  }, {
+    "ruleContextKey" : "Transition_se1a_port0_CP_0_to_1",
+    "refSourceCPIndex" : 1,
+    "refTargetCPIndex" : 2,
+    "infoSource" : "$.PhmSupervisionCheckpoint[1]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[2]"
+  }, {
+    "ruleContextKey" : "Transition_se1a_port0_CP_1_to_2",
+    "refSourceCPIndex" : 2,
+    "refTargetCPIndex" : 0,
+    "infoSource" : "$.PhmSupervisionCheckpoint[2]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[0]"
+  }, {
+    "ruleContextKey" : "Transition_se0a_port0_CP_0_to_1",
+    "refSourceCPIndex" : 36,
+    "refTargetCPIndex" : 38,
+    "infoSource" : "$.PhmSupervisionCheckpoint[36]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[38]"
+  }, {
+    "ruleContextKey" : "Transition_se0b_port0_CP_0_to_1",
+    "refSourceCPIndex" : 35,
+    "refTargetCPIndex" : 34,
+    "infoSource" : "$.PhmSupervisionCheckpoint[35]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[34]"
+  }, {
+    "ruleContextKey" : "Transition_se0a_port1_CP_1_to_2",
+    "refSourceCPIndex" : 39,
+    "refTargetCPIndex" : 40,
+    "infoSource" : "$.PhmSupervisionCheckpoint[39]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[40]"
+  } ],
+  "PhmAliveSupervision" : [ {
+    "ruleContextKey" : "AliveSupervision_se1a_port0_CP_2",
+    "refCheckPointIndex" : 0,
+    "aliveReferenceCycle" : 10.001002,
+    "minAliveIndications" : 9,
+    "maxAliveIndications" : 13,
+    "isMinCheckDisabled" : false,
+    "isMaxCheckDisabled" : false,
+    "failedSupervisionCyclesTolerance" : 5,
+    "refProcessIndex" : 3,
+    "infoCheckpoint" : "$.PhmSupervisionCheckpoint[0]",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    } ]
+  }, {
+    "ruleContextKey" : "AliveSupervision_se1a_port0_CP_1_min_disabled",
+    "refCheckPointIndex" : 2,
+    "aliveReferenceCycle" : 100.0,
+    "minAliveIndications" : 0,
+    "maxAliveIndications" : 15,
+    "isMinCheckDisabled" : true,
+    "isMaxCheckDisabled" : false,
+    "failedSupervisionCyclesTolerance" : 2,
+    "refProcessIndex" : 3,
+    "infoCheckpoint" : "$.PhmSupervisionCheckpoint[2]",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    } ]
+  }, {
+    "ruleContextKey" : "AliveSupervision_se1a_port0_CP_0_maxDisabledminIndicationMin",
+    "refCheckPointIndex" : 1,
+    "aliveReferenceCycle" : 200.0,
+    "minAliveIndications" : 1,
+    "maxAliveIndications" : 4294967295,
+    "isMinCheckDisabled" : false,
+    "isMaxCheckDisabled" : true,
+    "failedSupervisionCyclesTolerance" : 2,
+    "refProcessIndex" : 3,
+    "infoCheckpoint" : "$.PhmSupervisionCheckpoint[1]",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    } ]
+  }, {
+    "ruleContextKey" : "AliveSupervision_se1a_port0_CP_3_maxCycleMinIndicationMax",
+    "refCheckPointIndex" : 29,
+    "aliveReferenceCycle" : 600000.0,
+    "minAliveIndications" : 4294967294,
+    "maxAliveIndications" : 4294967295,
+    "isMinCheckDisabled" : false,
+    "isMaxCheckDisabled" : false,
+    "failedSupervisionCyclesTolerance" : 5,
+    "refProcessIndex" : 3,
+    "infoCheckpoint" : "$.PhmSupervisionCheckpoint[29]",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    } ]
+  }, {
+    "ruleContextKey" : "AliveSupervision_se1a_port0_CP_5_maxIndicationMax",
+    "refCheckPointIndex" : 31,
+    "aliveReferenceCycle" : 100.0,
+    "minAliveIndications" : 0,
+    "maxAliveIndications" : 4294967295,
+    "isMinCheckDisabled" : true,
+    "isMaxCheckDisabled" : false,
+    "failedSupervisionCyclesTolerance" : 5,
+    "refProcessIndex" : 3,
+    "infoCheckpoint" : "$.PhmSupervisionCheckpoint[31]",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    } ]
+  }, {
+    "ruleContextKey" : "AliveSupervision_se1a_port0_CP_6_maxIndicationMin",
+    "refCheckPointIndex" : 32,
+    "aliveReferenceCycle" : 100.0,
+    "minAliveIndications" : 0,
+    "maxAliveIndications" : 1,
+    "isMinCheckDisabled" : true,
+    "isMaxCheckDisabled" : false,
+    "failedSupervisionCyclesTolerance" : 5,
+    "refProcessIndex" : 3,
+    "infoCheckpoint" : "$.PhmSupervisionCheckpoint[32]",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    } ]
+  }, {
+    "ruleContextKey" : "AliveSupervision_se1a_port0_CP_4_minCycle",
+    "refCheckPointIndex" : 30,
+    "aliveReferenceCycle" : 1.0E-6,
+    "minAliveIndications" : 4,
+    "maxAliveIndications" : 6,
+    "isMinCheckDisabled" : false,
+    "isMaxCheckDisabled" : false,
+    "failedSupervisionCyclesTolerance" : 0,
+    "refProcessIndex" : 3,
+    "infoCheckpoint" : "$.PhmSupervisionCheckpoint[30]",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    } ]
+  }, {
+    "ruleContextKey" : "AliveSupervision_sm_port0_CP_0",
+    "refCheckPointIndex" : 3,
+    "aliveReferenceCycle" : 10000.0,
+    "minAliveIndications" : 4,
+    "maxAliveIndications" : 6,
+    "isMinCheckDisabled" : false,
+    "isMaxCheckDisabled" : false,
+    "failedSupervisionCyclesTolerance" : 2,
+    "refProcessIndex" : 0,
+    "infoCheckpoint" : "$.PhmSupervisionCheckpoint[3]",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    } ]
+  }, {
+    "ruleContextKey" : "AliveSupervision_se1a_port0_CP_0_cycle_too_small",
+    "refCheckPointIndex" : 1,
+    "aliveReferenceCycle" : 5.0,
+    "minAliveIndications" : 9,
+    "maxAliveIndications" : 13,
+    "isMinCheckDisabled" : false,
+    "isMaxCheckDisabled" : false,
+    "failedSupervisionCyclesTolerance" : 5,
+    "refProcessIndex" : 3,
+    "infoCheckpoint" : "$.PhmSupervisionCheckpoint[1]",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State5"
+    } ]
+  }, {
+    "ruleContextKey" : "AliveSupervision_0",
+    "refCheckPointIndex" : 41,
+    "aliveReferenceCycle" : 100.0,
+    "minAliveIndications" : 3,
+    "maxAliveIndications" : 5,
+    "isMinCheckDisabled" : false,
+    "isMaxCheckDisabled" : false,
+    "failedSupervisionCyclesTolerance" : 2,
+    "refProcessIndex" : 5,
+    "infoCheckpoint" : "$.PhmSupervisionCheckpoint[41]",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    }, {
+      "ruleContextKey" : "2",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State2"
+    } ]
+  }, {
+    "ruleContextKey" : "AliveSupervision_1",
+    "refCheckPointIndex" : 42,
+    "aliveReferenceCycle" : 200.0,
+    "minAliveIndications" : 6,
+    "maxAliveIndications" : 10,
+    "isMinCheckDisabled" : false,
+    "isMaxCheckDisabled" : false,
+    "failedSupervisionCyclesTolerance" : 2,
+    "refProcessIndex" : 6,
+    "infoCheckpoint" : "$.PhmSupervisionCheckpoint[42]",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    }, {
+      "ruleContextKey" : "2",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State2"
+    } ]
+  } ],
+  "PhmDeadlineSupervision" : [ {
+    "ruleContextKey" : "DeadlineSupervision_se1a_port0_CP_0_1",
+    "maxDeadline" : 20.0,
+    "minDeadline" : 0.8,
+    "checkpointTransition" : "$.PhmCheckpointTransition[0]",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 3
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    } ]
+  }, {
+    "ruleContextKey" : "DeadlineSupervision_se1a_port0_CP_0_1",
+    "maxDeadline" : 20.0,
+    "minDeadline" : 0.8,
+    "checkpointTransition" : "$.PhmCheckpointTransition[0]",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 3
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State2"
+    } ]
+  }, {
+    "ruleContextKey" : "DeadlineSupervision_se1a_port0_CP_0_1",
+    "maxDeadline" : 20.0,
+    "minDeadline" : 0.8,
+    "checkpointTransition" : "$.PhmCheckpointTransition[0]",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 3
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State3"
+    } ]
+  }, {
+    "ruleContextKey" : "DeadlineSupervision_sm_port0_CP_1_1_tobedeleted",
+    "maxDeadline" : 20.0,
+    "minDeadline" : 0.8,
+    "checkpointTransition" : "$.PhmCheckpointTransition[30]",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 0
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    } ]
+  }, {
+    "ruleContextKey" : "DeadlineSupervision_se1a_port0_CP_0_1_cycle_too_small",
+    "maxDeadline" : 2.0,
+    "minDeadline" : 0.8,
+    "checkpointTransition" : "$.PhmCheckpointTransition[32]",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 3
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State5"
+    } ]
+  }, {
+    "ruleContextKey" : "Deadline_zeroMinValue",
+    "maxDeadline" : 8000.0,
+    "minDeadline" : 0.0,
+    "checkpointTransition" : "$.PhmCheckpointTransition[37]",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 3
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State8"
+    } ]
+  }, {
+    "ruleContextKey" : "DeadlineSupervision_se0a_port0_CP_0_1",
+    "maxDeadline" : 100.0,
+    "minDeadline" : 10.0,
+    "checkpointTransition" : "$.PhmCheckpointTransition[39]",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 1
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    }, {
+      "ruleContextKey" : "2",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State2"
+    } ]
+  }, {
+    "ruleContextKey" : "DeadlineSupervision_se0a_port1_CP_1_2_maxDeadlineMax",
+    "maxDeadline" : 600000.0,
+    "minDeadline" : 10.0,
+    "checkpointTransition" : "$.PhmCheckpointTransition[41]",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 1
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    } ]
+  }, {
+    "ruleContextKey" : "DeadlineSupervision_se0b_port0_CP_0_1_maxDisabled",
+    "maxDeadline" : "Infinity",
+    "minDeadline" : 600000.0,
+    "checkpointTransition" : "$.PhmCheckpointTransition[40]",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 2
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    }, {
+      "ruleContextKey" : "2",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State2"
+    } ]
+  }, {
+    "ruleContextKey" : "DeadlineSupervision_se0a_port1_CP_1_2_maxDeadlineMin_minDisabled",
+    "maxDeadline" : 1.0E-6,
+    "minDeadline" : 0.0,
+    "checkpointTransition" : "$.PhmCheckpointTransition[41]",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 1
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    } ]
+  }, {
+    "ruleContextKey" : "DeadlineSupervision_se0a_port1_CP_1_2_minDeadlineMin",
+    "maxDeadline" : 10.0,
+    "minDeadline" : 1.0E-6,
+    "checkpointTransition" : "$.PhmCheckpointTransition[41]",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 1
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    } ]
+  } ],
+  "PhmLogicalSupervision" : [ {
+    "ruleContextKey" : "LogicalSupervision_se1a_port0_CP_0_1_2",
+    "checkpoints" : [ {
+      "ruleContextKey" : "0",
+      "refCheckPointIndex" : 1,
+      "isInitial" : true,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "1",
+      "refCheckPointIndex" : 2,
+      "isInitial" : false,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "2",
+      "refCheckPointIndex" : 0,
+      "isInitial" : false,
+      "isFinal" : true
+    } ],
+    "transitions" : [ {
+      "ruleContextKey" : "0",
+      "checkpointSourceIdx" : 0,
+      "checkpointTargetIdx" : 1
+    }, {
+      "ruleContextKey" : "1",
+      "checkpointSourceIdx" : 1,
+      "checkpointTargetIdx" : 2
+    } ],
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 3
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State3"
+    } ]
+  }, {
+    "ruleContextKey" : "LogicalSupervision_0",
+    "checkpoints" : [ {
+      "ruleContextKey" : "0",
+      "refCheckPointIndex" : 17,
+      "isInitial" : false,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "1",
+      "refCheckPointIndex" : 5,
+      "isInitial" : false,
+      "isFinal" : true
+    }, {
+      "ruleContextKey" : "2",
+      "refCheckPointIndex" : 10,
+      "isInitial" : true,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "3",
+      "refCheckPointIndex" : 14,
+      "isInitial" : false,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "4",
+      "refCheckPointIndex" : 11,
+      "isInitial" : false,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "5",
+      "refCheckPointIndex" : 13,
+      "isInitial" : false,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "6",
+      "refCheckPointIndex" : 12,
+      "isInitial" : false,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "7",
+      "refCheckPointIndex" : 9,
+      "isInitial" : true,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "8",
+      "refCheckPointIndex" : 7,
+      "isInitial" : false,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "9",
+      "refCheckPointIndex" : 8,
+      "isInitial" : false,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "10",
+      "refCheckPointIndex" : 6,
+      "isInitial" : false,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "11",
+      "refCheckPointIndex" : 15,
+      "isInitial" : true,
+      "isFinal" : true
+    }, {
+      "ruleContextKey" : "12",
+      "refCheckPointIndex" : 16,
+      "isInitial" : false,
+      "isFinal" : true
+    }, {
+      "ruleContextKey" : "13",
+      "refCheckPointIndex" : 21,
+      "isInitial" : true,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "14",
+      "refCheckPointIndex" : 23,
+      "isInitial" : false,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "15",
+      "refCheckPointIndex" : 22,
+      "isInitial" : false,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "16",
+      "refCheckPointIndex" : 25,
+      "isInitial" : false,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "17",
+      "refCheckPointIndex" : 26,
+      "isInitial" : false,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "18",
+      "refCheckPointIndex" : 24,
+      "isInitial" : true,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "19",
+      "refCheckPointIndex" : 27,
+      "isInitial" : false,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "20",
+      "refCheckPointIndex" : 28,
+      "isInitial" : false,
+      "isFinal" : false
+    } ],
+    "transitions" : [ {
+      "ruleContextKey" : "0",
+      "checkpointSourceIdx" : 0,
+      "checkpointTargetIdx" : 1
+    }, {
+      "ruleContextKey" : "1",
+      "checkpointSourceIdx" : 2,
+      "checkpointTargetIdx" : 3
+    }, {
+      "ruleContextKey" : "2",
+      "checkpointSourceIdx" : 4,
+      "checkpointTargetIdx" : 5
+    }, {
+      "ruleContextKey" : "3",
+      "checkpointSourceIdx" : 5,
+      "checkpointTargetIdx" : 4
+    }, {
+      "ruleContextKey" : "4",
+      "checkpointSourceIdx" : 4,
+      "checkpointTargetIdx" : 6
+    }, {
+      "ruleContextKey" : "5",
+      "checkpointSourceIdx" : 7,
+      "checkpointTargetIdx" : 4
+    }, {
+      "ruleContextKey" : "6",
+      "checkpointSourceIdx" : 8,
+      "checkpointTargetIdx" : 9
+    }, {
+      "ruleContextKey" : "7",
+      "checkpointSourceIdx" : 10,
+      "checkpointTargetIdx" : 8
+    }, {
+      "ruleContextKey" : "8",
+      "checkpointSourceIdx" : 9,
+      "checkpointTargetIdx" : 8
+    }, {
+      "ruleContextKey" : "9",
+      "checkpointSourceIdx" : 5,
+      "checkpointTargetIdx" : 11
+    }, {
+      "ruleContextKey" : "10",
+      "checkpointSourceIdx" : 3,
+      "checkpointTargetIdx" : 12
+    }, {
+      "ruleContextKey" : "11",
+      "checkpointSourceIdx" : 5,
+      "checkpointTargetIdx" : 0
+    }, {
+      "ruleContextKey" : "12",
+      "checkpointSourceIdx" : 0,
+      "checkpointTargetIdx" : 4
+    }, {
+      "ruleContextKey" : "13",
+      "checkpointSourceIdx" : 12,
+      "checkpointTargetIdx" : 11
+    }, {
+      "ruleContextKey" : "14",
+      "checkpointSourceIdx" : 0,
+      "checkpointTargetIdx" : 0
+    }, {
+      "ruleContextKey" : "15",
+      "checkpointSourceIdx" : 13,
+      "checkpointTargetIdx" : 4
+    }, {
+      "ruleContextKey" : "16",
+      "checkpointSourceIdx" : 3,
+      "checkpointTargetIdx" : 14
+    }, {
+      "ruleContextKey" : "17",
+      "checkpointSourceIdx" : 14,
+      "checkpointTargetIdx" : 15
+    }, {
+      "ruleContextKey" : "18",
+      "checkpointSourceIdx" : 15,
+      "checkpointTargetIdx" : 2
+    }, {
+      "ruleContextKey" : "19",
+      "checkpointSourceIdx" : 16,
+      "checkpointTargetIdx" : 17
+    }, {
+      "ruleContextKey" : "20",
+      "checkpointSourceIdx" : 18,
+      "checkpointTargetIdx" : 16
+    }, {
+      "ruleContextKey" : "21",
+      "checkpointSourceIdx" : 17,
+      "checkpointTargetIdx" : 18
+    }, {
+      "ruleContextKey" : "22",
+      "checkpointSourceIdx" : 18,
+      "checkpointTargetIdx" : 19
+    }, {
+      "ruleContextKey" : "23",
+      "checkpointSourceIdx" : 6,
+      "checkpointTargetIdx" : 20
+    } ],
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 3
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State4"
+    } ]
+  }, {
+    "ruleContextKey" : "logical_supervision_CP_1_2",
+    "checkpoints" : [ {
+      "ruleContextKey" : "0",
+      "refCheckPointIndex" : 3,
+      "isInitial" : true,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "1",
+      "refCheckPointIndex" : 4,
+      "isInitial" : false,
+      "isFinal" : true
+    } ],
+    "transitions" : [ {
+      "ruleContextKey" : "0",
+      "checkpointSourceIdx" : 0,
+      "checkpointTargetIdx" : 1
+    } ],
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 0
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State2"
+    } ]
+  }, {
+    "ruleContextKey" : "LogicalSupervision_se1a_port0_CP_0_1_2",
+    "checkpoints" : [ {
+      "ruleContextKey" : "0",
+      "refCheckPointIndex" : 1,
+      "isInitial" : true,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "1",
+      "refCheckPointIndex" : 2,
+      "isInitial" : false,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "2",
+      "refCheckPointIndex" : 0,
+      "isInitial" : false,
+      "isFinal" : true
+    } ],
+    "transitions" : [ {
+      "ruleContextKey" : "0",
+      "checkpointSourceIdx" : 0,
+      "checkpointTargetIdx" : 1
+    }, {
+      "ruleContextKey" : "1",
+      "checkpointSourceIdx" : 1,
+      "checkpointTargetIdx" : 2
+    } ],
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 3
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State6"
+    } ]
+  }, {
+    "ruleContextKey" : "LogicalSupervision_se1a_port0_CP_0_1_2",
+    "checkpoints" : [ {
+      "ruleContextKey" : "0",
+      "refCheckPointIndex" : 1,
+      "isInitial" : true,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "1",
+      "refCheckPointIndex" : 2,
+      "isInitial" : false,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "2",
+      "refCheckPointIndex" : 0,
+      "isInitial" : false,
+      "isFinal" : true
+    } ],
+    "transitions" : [ {
+      "ruleContextKey" : "0",
+      "checkpointSourceIdx" : 0,
+      "checkpointTargetIdx" : 1
+    }, {
+      "ruleContextKey" : "1",
+      "checkpointSourceIdx" : 1,
+      "checkpointTargetIdx" : 2
+    } ],
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 3
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State7"
+    } ]
+  }, {
+    "ruleContextKey" : "LogicalSupervision_se1a_port0_CP_0_1_2",
+    "checkpoints" : [ {
+      "ruleContextKey" : "0",
+      "refCheckPointIndex" : 1,
+      "isInitial" : true,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "1",
+      "refCheckPointIndex" : 2,
+      "isInitial" : false,
+      "isFinal" : false
+    }, {
+      "ruleContextKey" : "2",
+      "refCheckPointIndex" : 0,
+      "isInitial" : false,
+      "isFinal" : true
+    } ],
+    "transitions" : [ {
+      "ruleContextKey" : "0",
+      "checkpointSourceIdx" : 0,
+      "checkpointTargetIdx" : 1
+    }, {
+      "ruleContextKey" : "1",
+      "checkpointSourceIdx" : 1,
+      "checkpointTargetIdx" : 2
+    } ],
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 3
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State8"
+    } ]
+  } ],
+  "PhmLocalSupervision" : [ {
+    "ruleContextKey" : "LocalSupervision_of_phm_proc_se1a_6136726f9a25d1f6",
+    "infoRefInterfacePath" : "phm_proc_se1a_6136726f9a25d1f6",
+    "PhmRefAliveSupervision" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_1/AliveSupervision_se1a_port0_CP_2",
+      "refAliveSupervisionIdx" : 0,
+      "refPhmAliveSupervision" : "$.PhmAliveSupervision[0]"
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_1/AliveSupervision_se1a_port0_CP_0_maxDisabledminIndicationMin",
+      "refAliveSupervisionIdx" : 2,
+      "refPhmAliveSupervision" : "$.PhmAliveSupervision[2]"
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_9/AliveSupervision_se1a_port0_CP_0_cycle_too_small",
+      "refAliveSupervisionIdx" : 8,
+      "refPhmAliveSupervision" : "$.PhmAliveSupervision[8]"
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_1/AliveSupervision_se1a_port0_CP_1_min_disabled",
+      "refAliveSupervisionIdx" : 1,
+      "refPhmAliveSupervision" : "$.PhmAliveSupervision[1]"
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_1/AliveSupervision_se1a_port0_CP_3_maxCycleMinIndicationMax",
+      "refAliveSupervisionIdx" : 3,
+      "refPhmAliveSupervision" : "$.PhmAliveSupervision[3]"
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_1/AliveSupervision_se1a_port0_CP_4_minCycle",
+      "refAliveSupervisionIdx" : 6,
+      "refPhmAliveSupervision" : "$.PhmAliveSupervision[6]"
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_1/AliveSupervision_se1a_port0_CP_5_maxIndicationMax",
+      "refAliveSupervisionIdx" : 4,
+      "refPhmAliveSupervision" : "$.PhmAliveSupervision[4]"
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_1/AliveSupervision_se1a_port0_CP_6_maxIndicationMin",
+      "refAliveSupervisionIdx" : 5,
+      "refPhmAliveSupervision" : "$.PhmAliveSupervision[5]"
+    } ],
+    "PhmRefLogicalSupervision" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_3/LogicalSupervision_se1a_port0_CP_0_1_2",
+      "refLogicalSupervisionIdx" : 0,
+      "refPhmLogicalSupervision" : "$.PhmLogicalSupervision[0]"
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_11/LogicalSupervision_se1a_port0_CP_0_1_2",
+      "refLogicalSupervisionIdx" : 3,
+      "refPhmLogicalSupervision" : "$.PhmLogicalSupervision[3]"
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_12/LogicalSupervision_se1a_port0_CP_0_1_2",
+      "refLogicalSupervisionIdx" : 4,
+      "refPhmLogicalSupervision" : "$.PhmLogicalSupervision[4]"
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_13/LogicalSupervision_se1a_port0_CP_0_1_2",
+      "refLogicalSupervisionIdx" : 5,
+      "refPhmLogicalSupervision" : "$.PhmLogicalSupervision[5]"
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4/LogicalSupervision_0",
+      "refLogicalSupervisionIdx" : 1,
+      "refPhmLogicalSupervision" : "$.PhmLogicalSupervision[1]"
+    } ],
+    "PhmRefDeadlineSupervision" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_1/DeadlineSupervision_se1a_port0_CP_0_1",
+      "refDeadlineSupervisionIdx" : 0,
+      "refPhmDeadlineSupervision" : "$.PhmDeadlineSupervision[0]"
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_2/DeadlineSupervision_se1a_port0_CP_0_1",
+      "refDeadlineSupervisionIdx" : 1,
+      "refPhmDeadlineSupervision" : "$.PhmDeadlineSupervision[1]"
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_3/DeadlineSupervision_se1a_port0_CP_0_1",
+      "refDeadlineSupervisionIdx" : 2,
+      "refPhmDeadlineSupervision" : "$.PhmDeadlineSupervision[2]"
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_9/DeadlineSupervision_se1a_port0_CP_0_1_cycle_too_small",
+      "refDeadlineSupervisionIdx" : 4,
+      "refPhmDeadlineSupervision" : "$.PhmDeadlineSupervision[4]"
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_13/Deadline_zeroMinValue",
+      "refDeadlineSupervisionIdx" : 5,
+      "refPhmDeadlineSupervision" : "$.PhmDeadlineSupervision[5]"
+    } ]
+  }, {
+    "ruleContextKey" : "LocalSupervision_of_phm_proc_SM_817853fb4d53ee51",
+    "infoRefInterfacePath" : "phm_proc_SM_817853fb4d53ee51",
+    "PhmRefAliveSupervision" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_7_sm/AliveSupervision_sm_port0_CP_0",
+      "refAliveSupervisionIdx" : 7,
+      "refPhmAliveSupervision" : "$.PhmAliveSupervision[7]"
+    } ],
+    "PhmRefDeadlineSupervision" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_7_sm/DeadlineSupervision_sm_port0_CP_1_1_tobedeleted",
+      "refDeadlineSupervisionIdx" : 3,
+      "refPhmDeadlineSupervision" : "$.PhmDeadlineSupervision[3]"
+    } ],
+    "PhmRefLogicalSupervision" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_8_sm/logical_supervision_CP_1_2",
+      "refLogicalSupervisionIdx" : 2,
+      "refPhmLogicalSupervision" : "$.PhmLogicalSupervision[2]"
+    } ]
+  }, {
+    "ruleContextKey" : "LocalSupervision_of_phm_Process_Hitchhikers_Guide_says_there_is_an_art_to_flying_The_knack_lies_in_learning_how_to_throw_yourself_at_the_ground_and_miss_7d264f212407844e",
+    "infoRefInterfacePath" : "phm_Process_Hitchhikers_Guide_says_there_is_an_art_to_flying_The_knack_lies_in_learning_how_to_throw_yourself_at_the_ground_and_miss_7d264f212407844e"
+  }, {
+    "ruleContextKey" : "LocalSupervision_of_phm_proc_se0b_1f73bb36b40bdb8e",
+    "infoRefInterfacePath" : "phm_proc_se0b_1f73bb36b40bdb8e",
+    "PhmRefDeadlineSupervision" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/GlobalSupervision_0_phmContrib2/DeadlineSupervision_se0b_port0_CP_0_1_maxDisabled",
+      "refDeadlineSupervisionIdx" : 8,
+      "refPhmDeadlineSupervision" : "$.PhmDeadlineSupervision[8]"
+    } ]
+  }, {
+    "ruleContextKey" : "LocalSupervision_of_phm_proc_se0a_1f73bb36b40bdb8e",
+    "infoRefInterfacePath" : "phm_proc_se0a_1f73bb36b40bdb8e",
+    "PhmRefDeadlineSupervision" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/GlobalSupervision_0_phmContrib2/DeadlineSupervision_se0a_port0_CP_0_1",
+      "refDeadlineSupervisionIdx" : 6,
+      "refPhmDeadlineSupervision" : "$.PhmDeadlineSupervision[6]"
+    } ]
+  }, {
+    "ruleContextKey" : "LocalSupervision_of_phm_proc_se0a_6fba71d773b48847",
+    "infoRefInterfacePath" : "phm_proc_se0a_6fba71d773b48847"
+  }, {
+    "ruleContextKey" : "LocalSupervision_of_phm_proc_se0a_2264d69f790263b1",
+    "infoRefInterfacePath" : "phm_proc_se0a_2264d69f790263b1",
+    "PhmRefDeadlineSupervision" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/GlobalSupervision_0_phmContrib2/DeadlineSupervision_se0a_port1_CP_1_2_maxDeadlineMax",
+      "refDeadlineSupervisionIdx" : 7,
+      "refPhmDeadlineSupervision" : "$.PhmDeadlineSupervision[7]"
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/GlobalSupervision_0_phmContrib2/DeadlineSupervision_se0a_port1_CP_1_2_maxDeadlineMin_minDisabled",
+      "refDeadlineSupervisionIdx" : 9,
+      "refPhmDeadlineSupervision" : "$.PhmDeadlineSupervision[9]"
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/GlobalSupervision_0_phmContrib2/DeadlineSupervision_se0a_port1_CP_1_2_minDeadlineMin",
+      "refDeadlineSupervisionIdx" : 10,
+      "refPhmDeadlineSupervision" : "$.PhmDeadlineSupervision[10]"
+    } ]
+  }, {
+    "ruleContextKey" : "LocalSupervision_of_phm_process0_cd820822dae3595",
+    "infoRefInterfacePath" : "phm_process0_cd820822dae3595",
+    "PhmRefAliveSupervision" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PhmContributionExecutionError_SwCluster/PhmContributionExecutionError_SwCluster/GlobalSupervision_0/AliveSupervision_0",
+      "refAliveSupervisionIdx" : 9,
+      "refPhmAliveSupervision" : "$.PhmAliveSupervision[9]"
+    } ]
+  }, {
+    "ruleContextKey" : "LocalSupervision_of_phm_process1_cd820822dae3595",
+    "infoRefInterfacePath" : "phm_process1_cd820822dae3595",
+    "PhmRefAliveSupervision" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PhmContributionExecutionError_SwCluster/PhmContributionExecutionError_SwCluster/GlobalSupervision_0/AliveSupervision_1",
+      "refAliveSupervisionIdx" : 10,
+      "refPhmAliveSupervision" : "$.PhmAliveSupervision[10]"
+    } ]
+  } ],
+  "PhmGlobalSupervision" : [ {
+    "ruleContextKey" : "GlobalSupervision_1",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 3
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0",
+      "expiredSupervisionTolerance" : 100.0
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1",
+      "expiredSupervisionTolerance" : 100.0
+    } ],
+    "localSupervision" : [ {
+      "ruleContextKey" : "0",
+      "refLocalSupervisionIndex" : 0
+    } ]
+  }, {
+    "ruleContextKey" : "GlobalSupervision_2",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 3
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State2",
+      "expiredSupervisionTolerance" : 1.0E-6
+    } ],
+    "localSupervision" : [ {
+      "ruleContextKey" : "0",
+      "refLocalSupervisionIndex" : 0
+    } ]
+  }, {
+    "ruleContextKey" : "GlobalSupervision_3",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 3
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State3",
+      "expiredSupervisionTolerance" : 600000.0
+    } ],
+    "localSupervision" : [ {
+      "ruleContextKey" : "0",
+      "refLocalSupervisionIndex" : 0
+    } ]
+  }, {
+    "ruleContextKey" : "GlobalSupervision_4",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 3
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State4",
+      "expiredSupervisionTolerance" : 300.0
+    } ],
+    "localSupervision" : [ {
+      "ruleContextKey" : "0",
+      "refLocalSupervisionIndex" : 0
+    } ]
+  }, {
+    "ruleContextKey" : "GlobalSupervision_7_sm",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 0
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0",
+      "expiredSupervisionTolerance" : 300.0
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1",
+      "expiredSupervisionTolerance" : 300.0
+    } ],
+    "localSupervision" : [ {
+      "ruleContextKey" : "1",
+      "refLocalSupervisionIndex" : 1
+    } ]
+  }, {
+    "ruleContextKey" : "GlobalSupervision_8_sm",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 0
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State2",
+      "expiredSupervisionTolerance" : 300.0
+    } ],
+    "localSupervision" : [ {
+      "ruleContextKey" : "1",
+      "refLocalSupervisionIndex" : 1
+    } ]
+  }, {
+    "ruleContextKey" : "GlobalSupervision_9",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 3
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State5",
+      "expiredSupervisionTolerance" : 1.0
+    } ],
+    "localSupervision" : [ {
+      "ruleContextKey" : "0",
+      "refLocalSupervisionIndex" : 0
+    } ]
+  }, {
+    "ruleContextKey" : "GlobalSupervision_11",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 3
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State6",
+      "expiredSupervisionTolerance" : 0.0
+    } ],
+    "localSupervision" : [ {
+      "ruleContextKey" : "0",
+      "refLocalSupervisionIndex" : 0
+    } ]
+  }, {
+    "ruleContextKey" : "GlobalSupervision_12",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 3
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State7",
+      "expiredSupervisionTolerance" : 0.0
+    } ],
+    "localSupervision" : [ {
+      "ruleContextKey" : "0",
+      "refLocalSupervisionIndex" : 0
+    } ]
+  }, {
+    "ruleContextKey" : "GlobalSupervision_13",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 3
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State8",
+      "expiredSupervisionTolerance" : 0.0
+    } ],
+    "localSupervision" : [ {
+      "ruleContextKey" : "0",
+      "refLocalSupervisionIndex" : 0
+    } ]
+  }, {
+    "ruleContextKey" : "GlobalSupervision_0_phmContrib2",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 1
+    }, {
+      "ruleContextKey" : "1",
+      "index" : 2
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0",
+      "expiredSupervisionTolerance" : 100.0
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1",
+      "expiredSupervisionTolerance" : 100.0
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State2",
+      "expiredSupervisionTolerance" : 0.0
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State3",
+      "expiredSupervisionTolerance" : 0.0
+    } ],
+    "localSupervision" : [ {
+      "ruleContextKey" : "4",
+      "refLocalSupervisionIndex" : 4
+    }, {
+      "ruleContextKey" : "6",
+      "refLocalSupervisionIndex" : 6
+    }, {
+      "ruleContextKey" : "3",
+      "refLocalSupervisionIndex" : 3
+    } ]
+  }, {
+    "ruleContextKey" : "GlobalSupervision_0",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 5
+    }, {
+      "ruleContextKey" : "1",
+      "index" : 6
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0",
+      "expiredSupervisionTolerance" : 200.0
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1",
+      "expiredSupervisionTolerance" : 200.0
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State2",
+      "expiredSupervisionTolerance" : 200.0
+    } ],
+    "localSupervision" : [ {
+      "ruleContextKey" : "7",
+      "refLocalSupervisionIndex" : 7
+    }, {
+      "ruleContextKey" : "8",
+      "refLocalSupervisionIndex" : 8
+    } ]
+  } ],
+  "PhmRecoveryNotification" : [ {
+    "ruleContextKey" : "",
+    "shortName" : "DummyNotification",
+    "recoveryNotificationTimeout" : 1.0,
+    "functionGroupMetaModelIdentifier" : "",
+    "refGlobalSupervisionIndex" : 4,
+    "instanceSpecifier" : "",
+    "shouldFireWatchdog" : true
+  }, {
+    "ruleContextKey" : "",
+    "shortName" : "DummyNotification",
+    "recoveryNotificationTimeout" : 1.0,
+    "functionGroupMetaModelIdentifier" : "",
+    "refGlobalSupervisionIndex" : 5,
+    "instanceSpecifier" : "",
+    "shouldFireWatchdog" : true
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/HealthChannelSupervision0_GlobalSupervision_1/RecoveryNotification_0",
+    "shortName" : "RecoveryNotification_0",
+    "recoveryNotificationTimeout" : 1000.0,
+    "functionGroupMetaModelIdentifier" : "/ModeDeclaration0/MachineFG_functionGroup0",
+    "refGlobalSupervisionIndex" : 0,
+    "instanceSpecifier" : "rb_phmd/Phm_RootSWC/recovery0_port0_COM_1078191680",
+    "shouldFireWatchdog" : false
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/HealthChannelSupervision1_GlobalSupervision_1/RecoveryNotification_minTimeout",
+    "shortName" : "RecoveryNotification_minTimeout",
+    "recoveryNotificationTimeout" : 1.0E-6,
+    "functionGroupMetaModelIdentifier" : "/ModeDeclaration0/MachineFG_functionGroup0",
+    "refGlobalSupervisionIndex" : 0,
+    "instanceSpecifier" : "rb_phmd/Phm_RootSWC/recovery0_port0_COM_2803886885",
+    "shouldFireWatchdog" : false
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/HealthChannelSupervision2_GlobalSupervision_2/RecoveryNotification_midTimeout",
+    "shortName" : "RecoveryNotification_midTimeout",
+    "recoveryNotificationTimeout" : 44000.0,
+    "functionGroupMetaModelIdentifier" : "/ModeDeclaration0/MachineFG_functionGroup0",
+    "refGlobalSupervisionIndex" : 1,
+    "instanceSpecifier" : "rb_phmd/Phm_RootSWC/recovery0_port0_COM_2803886885",
+    "shouldFireWatchdog" : false
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/HealthChannelSupervision3_GlobalSupervision_3/RecoveryNotification_maxTimeout",
+    "shortName" : "RecoveryNotification_maxTimeout",
+    "recoveryNotificationTimeout" : 60000.0,
+    "functionGroupMetaModelIdentifier" : "/ModeDeclaration0/MachineFG_functionGroup0",
+    "refGlobalSupervisionIndex" : 2,
+    "instanceSpecifier" : "rb_phmd/Phm_RootSWC/recovery0_port0_COM_279763596",
+    "shouldFireWatchdog" : false
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/HealthChannelSupervision0_GlobalSupervision_11/RecoveryNotification_timeout_too_small",
+    "shortName" : "RecoveryNotification_timeout_too_small",
+    "recoveryNotificationTimeout" : 1.0,
+    "functionGroupMetaModelIdentifier" : "/ModeDeclaration0/MachineFG_functionGroup0",
+    "refGlobalSupervisionIndex" : 7,
+    "instanceSpecifier" : "rb_phmd/Phm_RootSWC/recovery0_port0_COM_1078191680",
+    "shouldFireWatchdog" : false
+  }, {
+    "ruleContextKey" : "/PlatformHealthManagementContribution1/Contribution1/HealthChannelSupervision0_GlobalSupervision_11_2nd/RecoveryNotificationWithoutProcessMapping",
+    "shortName" : "RecoveryNotificationWithoutProcessMapping",
+    "recoveryNotificationTimeout" : 1000.0,
+    "functionGroupMetaModelIdentifier" : "/ModeDeclaration0/MachineFG_functionGroup0",
+    "refGlobalSupervisionIndex" : 7,
+    "shouldFireWatchdog" : false
+  } ]
+}

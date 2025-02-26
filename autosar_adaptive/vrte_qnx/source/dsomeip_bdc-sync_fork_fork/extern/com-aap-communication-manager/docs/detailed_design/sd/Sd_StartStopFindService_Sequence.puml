@@ -1,0 +1,100 @@
+@startuml Daemon_AraOfferService_Sequence
+!pragma teoz true
+
+title SD: Start-/StopFindService\n
+
+box Process
+participant FindServiceHandler
+participant "User Code" as User
+participant "Runtime" as Proxy
+participant FindServiceDispatcher
+participant ServiceHandleFilter
+participant "Runtime (ARA SD Client)" as SdClient
+end box
+
+box Daemon / Gateway
+participant "ARA SD Server" as SdServer
+end box
+
+box Sec Lib
+participant "IAM Interface" as IamInterface
+end box
+
+group StartFindService
+    User -> Proxy : Proxy::StartFindService\n (FindServiceHandler, InstanceSpec)
+    activate Proxy
+    Proxy -> Proxy : translate\nInstanceSpec -> RequiredVersionedInstanceIds
+    Proxy -> ServiceHandleFilter : construct ServiceHandleFilter{FindServiceHandler&&, \n    RequiredVersionedInstanceIds}
+    activate ServiceHandleFilter
+    return
+    Proxy -> SdClient : startFindService\n (ServiceHandleFilter,VersionedServiceId, \n    RequiredVersionedInstanceIds)
+    activate SdClient
+    SdClient --> SdServer : StartFindServiceRequest
+    activate SdServer
+    loop Requested InstanceIds
+        SdClient --> SdServer : VersionedInstanceIdList
+    end
+    SdClient -> SdClient : block on socket rx
+    SdServer -> SdServer : create Service-\nRequesterSubset\n and assign \nFindServiceHandle
+    alt StartFindService granted
+        SdServer -> IamInterface : isFindGranted
+        activate IamInterface
+        IamInterface -> SdServer : Grant exists
+        deactivate IamInterface
+        SdServer --> SdClient : StartFindServiceReply
+        SdClient --> Proxy : FindServiceHandle
+        Proxy -> FindServiceDispatcher : addFindServiceHandler(FindServiceHandle, ServiceHandleFilter)
+        activate FindServiceDispatcher
+        FindServiceDispatcher --> Proxy
+        deactivate FindServiceDispatcher
+        SdClient --> Proxy : FindServiceHandle
+    else StartFindService not granted
+        SdServer -> IamInterface : isFindGranted
+        activate IamInterface
+        IamInterface -> SdServer : Grant not exists
+        deactivate IamInterface
+        SdServer --> SdClient : StartFindServiceReply
+        deactivate SdServer
+        SdClient --> Proxy : FindServiceHandle
+        Proxy --> User : FindServiceHandle
+    end
+end
+
+group Availability update if Grant exist
+    activate SdServer
+    SdServer --> SdClient : FindServiceNotification
+    activate SdClient
+    loop Available InstanceIds
+        SdServer --> SdClient : VersionedInstanceIdList
+    end
+    deactivate SdServer
+    SdClient -> FindServiceDispatcher : addFindServiceInvocation(ServiceHandleContainer, \n\tFindServiceHandle)
+    activate FindServiceDispatcher
+    return
+    deactivate SdClient
+    FindServiceDispatcher --> FindServiceDispatcher
+    activate FindServiceDispatcher
+    FindServiceDispatcher -> ServiceHandleFilter : call(ServiceHandleContainer, \n\tFindServiceHandle)
+    activate ServiceHandleFilter
+    ServiceHandleFilter -> ServiceHandleFilter : filter blacklist & minor versions
+    ServiceHandleFilter -> FindServiceHandler : call(ServiceHandleContainer, \n\tFindServiceHandle)
+    activate FindServiceHandler
+    return
+    return
+    deactivate FindServiceDispatcher
+end
+
+group StopFindService
+    User -> Proxy : Proxy::StopFindService\n (FindServiceHandle)
+    activate Proxy
+    Proxy -> SdClient : stopFindService\n (FindServiceHandle)
+    activate SdClient
+    SdClient --> SdServer : StopFindServiceNotification
+    activate SdServer
+    SdServer -> SdServer : remove associated\nServiceRequester-\nSubset
+    deactivate SdServer
+    return
+    return
+end
+
+@enduml

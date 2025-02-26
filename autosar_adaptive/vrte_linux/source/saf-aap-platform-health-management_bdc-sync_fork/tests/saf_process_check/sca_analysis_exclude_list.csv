@@ -1,0 +1,14 @@
+phm_flatcfg_generated.h
+phmcore_flatcfg_generated.h
+recoveryaction_common.h
+recoveryaction_serializer.h
+recoveryaction_mapping.h
+impl_type_supervisionerrorinfo.h
+recoveryaction_proxy.cpp
+recoveryaction_proxy.h
+recoveryaction_skeleton.h
+recoveryaction_factory.cpp
+recoveryaction_factory.h
+recoveryaction_s2smapping.h
+recoveryaction_s2sserializer.h
+impl_type_string.h

@@ -1,0 +1,88 @@
+@startjson
+{
+    "File or KVS with \"k\" blocks" :
+        {
+            "crc" : 
+            {
+                "crc 0" : 
+                {
+                    "crc 1" :
+                    {
+                        "crc 2" : 
+                        {
+                            "..." :
+                            {
+                                "crc k-1" : ""
+                            }
+                        }
+                    }
+                }
+            },
+            "copy 0" : 
+            {
+                "block 0" : 
+                {
+                    "block 1" :
+                    {
+                        "block 2" : 
+                        {
+                            "..." :
+                            {
+                                "block k-1" : ""
+                            }
+                        }
+                    }
+                }                
+            },
+            "copy 1" : 
+            {
+                "block 0" : 
+                {
+                    "block 1" :
+                    {
+                        "block 2" : 
+                        {
+                            "..." :
+                            {
+                                "block k-1" : ""
+                            }
+                        }
+                    }
+                }                
+            },
+            "copy 2" : 
+            {
+                "block 0" : 
+                {
+                    "block 1" :
+                    {
+                        "block 2" : 
+                        {
+                            "..." :
+                            {
+                                "block k-1" : ""
+                            }
+                        }
+                    }
+                }                
+            },
+            "..." : "",
+            "copy n-1" : 
+            {
+                "block 0" : 
+                {
+                    "block 1" :
+                    {
+                        "block 2" : 
+                        {
+                            "..." :
+                            {
+                                "block k-1" : ""
+                            }
+                        }
+                    }
+                }                
+            }
+        }
+}
+@endjson

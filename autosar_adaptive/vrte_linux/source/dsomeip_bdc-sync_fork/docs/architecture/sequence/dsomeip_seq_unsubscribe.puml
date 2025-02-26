@@ -1,0 +1,65 @@
+@startuml
+
+hide footbox
+autoactivate on
+
+title Send Unsubscribe sequence
+
+participant "main(COM)" as main
+participant "Gateway(COM)" as Gateway
+participant "Runtime(COM)" as Runtime
+participant "runtime_manager" as runtime_manager
+participant "runtime_application" as runtime_application
+participant "application_gateway" as application_gateway
+participant "someip_map_handler" as someip_map_handler
+participant "someip_handler" as someip_handler
+participant "sd_runtime" as sd_runtime
+participant "sd_runtime_impl" as sd_runtime_impl
+participant "local_gateway" as local_gateway
+participant "service_discovery_manager" as service_discovery_manager
+participant "tx_offer_service" as tx_offer_service
+participant "tx_find_service" as tx_find_service
+participant "tx_subscribe" as tx_subscribe
+participant "udp_handler" as udp_handler
+participant "udp_communicator" as udp_communicator
+participant "thread_impl" as thread_impl
+
+Runtime -> runtime_application:unsubscribe
+note over someip_map_handler #Pink
+Arguments required for mapping in unsubscribe():
+Service ID,Instance ID,Eventgroup ID,Event ID,Major Version
+end note
+runtime_application -> application_gateway:unsubscribe
+alt Static SD enabled
+  note right application_gateway #Yellow
+  Could not send Unsubscribe message when static_sd_enable is activated
+  end note
+  application_gateway -> someip_map_handler:del_event_in_tx_subscribe
+  return
+else Send unsubscribe message
+  application_gateway -> sd_runtime:unsubscribe
+  sd_runtime -> sd_runtime_impl:unsubscribe
+  sd_runtime_impl -> local_gateway:unsubscribe
+  local_gateway -> service_discovery_manager:local_unsubscribe
+  service_discovery_manager -> service_discovery_manager:process_tx_unsubscribe_message
+  service_discovery_manager -> service_discovery_manager:create_unsubscribe_message
+  note right service_discovery_manager:Create Entry and Options
+  service_discovery_manager -> service_discovery_manager:send_subscribe_message
+  service_discovery_manager -> service_discovery_manager:send_sd_message
+  note right service_discovery_manager
+  same as send_sd_message in Send OfferService sequence
+  end note
+
+  return
+  return
+  return
+  return
+  return
+  return
+  return
+  return
+end
+return
+return
+
+@enduml

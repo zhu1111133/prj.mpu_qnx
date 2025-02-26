@@ -1,0 +1,63 @@
+# @copyright 2021 Robert Bosch GmbH. All rights reserved.
+
+data_vrte_generate_flatcfg(
+    OUTDIR
+        "${CMAKE_CURRENT_BINARY_DIR}/gen/manifest1"
+    TARGET
+        BtGetFileInfo_config1
+    HADL
+        "${CMAKE_CURRENT_SOURCE_DIR}/manifest/${ARA_VERSION_FOLDER}/manifest1/persistency_application_design.hadl"
+    ARXML
+        "${CMAKE_CURRENT_SOURCE_DIR}/manifest/${ARA_VERSION_FOLDER}/manifest1/persistency_deployment.arxml"
+    CONFIGURE_ARXML_WITH_NAME
+        "BtGetFileInfo"
+    PROCESS_NAME
+        btgetfileinfo
+    SWCL_NAME
+        SWCL_1
+)
+
+data_vrte_generate_flatcfg(
+    OUTDIR
+        "${CMAKE_CURRENT_BINARY_DIR}/gen/manifest2"
+    TARGET
+        BtGetFileInfo_config2
+    HADL
+        "${CMAKE_CURRENT_SOURCE_DIR}/manifest/${ARA_VERSION_FOLDER}/manifest2/persistency_application_design.hadl"
+    ARXML
+        "${CMAKE_CURRENT_SOURCE_DIR}/manifest/${ARA_VERSION_FOLDER}/manifest2/persistency_deployment.arxml"
+    CONFIGURE_ARXML_WITH_NAME
+        "BtGetFileInfo"
+    PROCESS_NAME
+        btgetfileinfo
+    SWCL_NAME
+        SWCL_1
+)
+
+data_vrte_generate_flatcfg(
+    OUTDIR
+        "${CMAKE_CURRENT_BINARY_DIR}/gen/manifest3"
+    TARGET
+        BtGetFileInfo_config3
+    HADL
+        "${CMAKE_CURRENT_SOURCE_DIR}/manifest/${ARA_VERSION_FOLDER}/manifest3/persistency_application_design.hadl"
+    ARXML
+        "${CMAKE_CURRENT_SOURCE_DIR}/manifest/${ARA_VERSION_FOLDER}/manifest3/persistency_deployment.arxml"
+    CONFIGURE_ARXML_WITH_NAME
+        "BtGetFileInfo"
+    PROCESS_NAME
+        btgetfileinfo
+    SWCL_NAME
+        SWCL_1
+)
+
+data_vrte_bt(
+    NAME
+        BtGetFileInfo
+    SRC
+        BtGetFileInfo.cpp
+    LINKS
+        BtGetFileInfo_config1
+        BtGetFileInfo_config2
+        BtGetFileInfo_config3
+)

@@ -1,0 +1,59 @@
+= Fundamental questions on ara::com, the universe, and all the rest
+:sectnums:
+:toc:
+:toclevels: 4
+:toc-title: Content
+                                                                    
+:description: com design document
+:keywords: AsciiDoc
+:imagesdir: ./
+
+
+== Questions
+
+This document collects some arbitrary issues identified with the ara::com and related specifications.
+It's the author's opinion and may be plain wrong.
+
+=== What are services good for?
+They group events methods fields together, yes, but in fact, that's just one level of indirection to directly offer events and methods.
+But what is the grouping good for?
+I have to subscribe to individual events anyway, and also there is no synchronization mechanism, that e.g. all data in a service is consistent.
+That's only within an event.
+Only advantage is reduced lookup for individual methods (as subscription for events is separate anyway), but that's not really a driver.
+Versioning? Could be handled on event level as well.
+
+In ROS2 this group concept simply does not exist, avoiding addressing issues etc.
+
+
+=== Issues with SOME/IP
+* The name and usage of ports suggests it's a transport layer protocol (SOME/IP vs. UDP/IP TCP/IP), but in fact it isn't.
+** It's a layer 7 Application Layer protocol
+** As a layer 7 protocol, it should not need and deal with layer 4 items such as TCP / UDP ports
+** (Really?)
+
+* Event groups are useless. I don't see a need for subgrouping under the grouping possibilities of a service
+** Moreover, they create the need for implicit knowledge of the service structure, disconnecting subscription from event notification
+** In practice, this hinders routing of event notifications, as some layer 3 knowledege is required to distinguish event instances and identify their group
+** They are totally overengineered, with support for n-to-m assignment, and field support.
+
+
+* Instance to request assignment is broken.
+** Why do we have instance identifiers in SD, but
+*** In events: Nothing at all, instances are identified by their port, but the Request ID is unused
+*** In methods: Some separate client and session ID.
+
+* SD messages need to be sent over a central entity, which may be fine on a uC, but on a uP it actually enforces a central SD deamon with large architectural overhead.
+** With the possibility to send SD messages from any port, one could implement a more distributed SD mechanism (except for accepting FindService requests).
+
+==== Proposal
+* Events: Publish the instance ID and the eventgroup ID in the request ID field
+* Methods: Use the instance ID as client ID + a 16bit session ID.
+
+=== Issues with Fields in iceoryx and dsomeip
+I __think__ iceoryx deliver-on-subscribe as well as the notion of fields in the SOME/IP spec is a misconception (even though it works).
+I would not bury knowledge of "the last chunk" and maintenance of it in the transport layer.
+I'd rather keep the last value of the field locally.
+
+This also makes sense in case you don't have a notifier configured.
+However, to implement the deliver-on-subscribe above the transport, you need a notification if there's a new subscriber at the Skeleton side.
+I.e. the local middleware needs to ask the user for the most recent filed value in case of a new subscription and then trigger the notification.

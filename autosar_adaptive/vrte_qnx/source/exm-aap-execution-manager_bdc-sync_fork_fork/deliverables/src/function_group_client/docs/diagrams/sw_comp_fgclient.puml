@@ -1,0 +1,17 @@
+@startuml
+
+component  [Function Group Client] as FGC
+component  [PipcMessage] as PipcMsgSTM #LightGreen
+interface  "ITimeoutNotificator" as Timeout
+interface "IStateClientNotificator" as IStateClientNotificator
+
+
+' -------------- Function Group Client ----------------
+
+FGC .> PipcMsgSTM : uses
+
+FGC ..> Timeout : uses
+
+IStateClientNotificator <. FGC : uses
+
+@enduml

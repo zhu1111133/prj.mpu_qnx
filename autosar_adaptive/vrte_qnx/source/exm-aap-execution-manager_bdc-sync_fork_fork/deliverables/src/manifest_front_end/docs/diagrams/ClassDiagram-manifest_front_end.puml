@@ -1,0 +1,568 @@
+@startuml
+skinparam groupInheritance 1
+'skinparam linetype polyline
+
+set namespaceSeparator ::
+
+exm::fga::IFuncGroupStaticDataAccessor <|--- exm::mfe::ManifestFrontEnd
+exm::fga::IFuncGroupUniqueIdTranslator <|--- exm::mfe::ManifestFrontEnd
+exm::fga::IShutdownAccessor <|-- exm::mfe::ManifestFrontEnd
+exm::apl::IAppInstPropertiesAccessor <|-- exm::mfe::ManifestFrontEnd
+exm::IFuncGroupData <|-- exm::mfe::ManifestFrontEnd
+exm::IResourceGroupData <|------ exm::mfe::ManifestFrontEnd
+exm::prd::IExecInstanceStaticDataAccessor <|---- exm::mfe::ManifestFrontEnd
+exm::prd::IResourceGroupStaticDataAccessor <|-- exm::mfe::ManifestFrontEnd
+exm::ldr::ILoaderRegistrar <|-------- exm::mfe::ManifestFrontEnd
+exm::em::IEarlyAppAccessor <|----- exm::mfe::ManifestFrontEnd
+exm::log::ILogStaticDataAccessor <|--- exm::mfe::ManifestFrontEnd
+exm::cfgldr::IFunctionDependencies <|-- exm::mfe::ManifestFrontEnd
+exm::mfe::ManifestFrontEnd *-- exm::mfe::Database
+exm::mfe::ManifestFrontEnd *-- exm::mfe::FuncGroupData
+exm::mfe::ManifestFrontEnd *--- exm::mfe::ResourceGroupData
+exm::mfe::ManifestFrontEnd *-- exm::utils::IMutex
+exm::mfe::ManifestFrontEnd *-- exm::pdbp::ProcessDataBaseProvider
+exm::mfe::ManifestFrontEnd *---- exm::cfgldr::FlatCfgUtils
+exm::mfe::ManifestFrontEnd *--- exm::cfgldr::ConfigGetter
+
+exm::IConfigGetter <|--- exm::cfgldr::ConfigGetter
+'exm::mfe::FuncGroupData o-- exm::mfe::FuncGroupDefinition
+'exm::mfe::FuncGroupDefinition *-- exm::mfe::FuncGroupStateDefinition
+
+
+class exm::mfe::ManifestFrontEnd #LightCyan {
+__ Variables __
+- Database db
+- FuncGroupData fgData
+- ResourceGroupData resGrpData
+- utils::IMutex& fdLock
+- pdbp::ProcessDataBaseProvider provider
+- cfgldr::FlatCfgUtils flatCfgUtils
+- cfgldr::ConfigGetter configGetter
+__ Methods __
++  ManifestFrontEnd(utils::IMutex& fdLock_)
+            : fga::IFuncGroupStaticDataAccessor(), fga::IFuncGroupUniqueIdTranslator(),
+              apl::IAppInstPropertiesAccessor(), IFuncGroupData(), IResourceGroupData(),
+              prd::IExecInstanceStaticDataAccessor(), prd::IResourceGroupStaticDataAccessor(),
+              ldr::ILoaderRegistrar(), em::IEarlyAppAccessor(), fga::IShutdownAccessor(),
+              log::ILogStaticDataAccessor(), cfgldr::IFunctionDependencies(),
+              db(), fgData(), resGrpData(), fdLock(fdLock_), provider(), flatCfgUtils(),
+              configGetter(flatCfgUtils)
++ ~ManifestFrontEnd()
++ StdReturnType install_instance(ldr::Instance& ins_ref)
++ StdReturnType uninstall_instance(ldr::Instance& ins_ref)
++ StdReturnType clear_instance(ldr::Instance& ins_ref)
++ Database& getDb()
++ InstanceGetter& inst_getter()
++ AppInstId GetAppIDByName(const char* name)
++ ldr::InstanceIf* GetAppInstanceByName(const char* name)
++ StdReturnType GetListOfAppInstanceIDs(
+            const FuncGroupId& funcGroupId, const FuncGroupStateId& funcGroupStateId,
+            AppInstId* const appInstIdList, uint32_t* appInstIdListSize, 
+            uint32_t appInstIdListMaxSize)
+ StdReturnType GetListOfAllAppInstanceIDs(
+            const FuncGroupId& funcGroupId, AppInstId* const appInstIdList,
+            uint32_t* appInstIdListSize, uint32_t appInstIdListMaxSize)
++ StdReturnType GetListOfFuncGroupIdsByAppId(const AppInstId& id, FuncGroupIds& funcGroupIds)
++ StdReturnType GetListOfFuncGroupIds(
+            FuncGroupId* const f_pFuncGroupIdList, uint32_t* f_pFuncGroupIdListSize,
+            const uint32_t f_funcGroupIdListMaxSize)
++ StdReturnType GetFuncGroup(FuncGroupId funcGroupId, fga::FuncGroupName& funcGroupName)
++ FuncGroupId GetFuncGroupId(const char* const functionGroup)
++ StdReturnType GetFuncGroupState(FuncGroupId funcGroupId, FuncGroupStateId funcGroupStateId,
+            fga::FuncGroupStateName& funcGroupState)
++ FuncGroupStateId GetFuncGroupStateId(FuncGroupId funcGroupId,
+            const char funcGroupState[utils::MAXSIZE_FUNC_GROUP_OR_STATE_NAME])
++ StdReturnType GetAppDependencies(const AppInstId appId, DependenciesWithAppId& dependencies)
++ StdReturnType GetAppResolvers(const AppInstId appId, ResolversWithAppId& resolvers)
++ StdReturnType GetAppInfo(const AppInstId appId, utils::ApplicationInfo& appInfo)
++ StdReturnType GetProcessName(AppInstId appId, char** processName)
++ StdReturnType GetProcessState(AppInstId appId, FuncGroupStateId& funcGroupStateId)
++ StdReturnType GetProcessRegisteredFuncGroup(AppInstId appId, FuncGroupId& funcGroupId)
++ StdReturnType GetExecutableName(AppInstId appId, utils::exeString& executableName)
++ StdReturnType InitMachineFG()
++ StdReturnType GetProcessStaticAttributes(AppInstId appId, size_t appCwdsize, 
+            uint8_t max_arguments, uint8_t max_envvars, utils::ProcessStaticAttributes& attr)
++ StdReturnType GetListOfAppByRole(utils::AppRole role, AppInstIds& appInstIds)
++ StdReturnType GetFullListOfApps(AppInstIds& appInstIds)
++ uint16_t GetWindowSize()
++ uint32_t GetNumberOfResourceGroups()
++ StdReturnType GetResourceGroup(uint32_t index_value, utils::ResourceGroup& rgroup)
++ FuncGroupId FuncGroup_GetOrCreate(const char* FG_name)
++ StdReturnType FuncGroup_Remove(const char* FG_name)
++ ResourceGroupId ResourceGroup_GetOrCreate(const char* ResGrp_name)
++ StdReturnType ResourceGroup_SetBudget(ResourceGroupId rgid,
+            uint8_t min_guarantee_, uint8_t max_budget_)
++ StdReturnType ResourceGroup_SetWindowSize(uint16_t windowSize)
++ FuncGroupStateId FuncGroupState_GetOrCreate(const char* FGState_name, FuncGroupId foundId)
++ StdReturnType FuncGroupState_Remove(const char* FGState_name, FuncGroupId foundId)
++ StdReturnType UnlinkApplicationsFromState(FuncGroupId funcGroupId, 
+            FuncGroupStateId funcGroupStateId)
++ StdReturnType GetListOfFuncGroupStateIds(
+            FuncGroupId f_funcGroupId, FuncGroupStateId* f_pFuncGroupStateIdList,
+            uint32_t* f_pFuncGroupStateIdListSize, uint32_t f_funcGroupStateIdListMaxSize)
++ ldr::InstanceIf* getNewInstance()
++ ldr::InstanceIf* getNewInstance(const char* name_, const char* path_)
++ int32_t registerInstance(ldr::InstanceIf* instance)
++ int32_t unregisterInstance(ldr::InstanceIf* instance)
++ int32_t reloadregisterInstance(ldr::InstanceIf* instance, 
+            const char* name_, const char* path_)
++ utils::IMutex& getFdGuard()
++ ldr::InstanceIf* GetAppInstanceById(const ldr::id_t id)
++ StdReturnType SetAppCurrentState(const AppInstId appId, FuncGroupStateId fgstate)
++ StdReturnType SetAppCurrentStartupConfigurationName(const AppInstId appId,
+            cfgldr::IConfigLoaderDriver::ShortName configurationName)
++ StdReturnType SetAppCurrentStartupConfigurationNameFromStateId(const AppInstId appId,
+            const FuncGroupStateId stateId)
++ StdReturnType GetAppCurrentStartupConfigurationName(const AppInstId appId, 
+            cfgldr::IConfigLoaderDriver::ShortName& configurationName)
++ StdReturnType GetStartupConfigurationNameFromState(
+            const AppInstId appId, const FuncGroupStateId stateId,
+            cfgldr::IConfigLoaderDriver::ShortName& configurationName)
++ StdReturnType GetNumberOfRestartAttempts(const AppInstId appId, 
+            uint32_t& numberOfRestartAttempts)
++ cfgldr::FlatCfgUtils& GetFlatcfgUtils()
++ pdbp::ProcessDataBaseProvider& GetProcessDataBaseProvider()
++ StdReturnType CheckDependencyError(FuncGroupId funcGroupId, 
+            FuncGroupStateId state, AppInstId application)
++ int32_t AddFuncGroupState(ldr::InstanceIf* f_pInstIf, FuncGroupId f_funcGroupId, 
+            FuncGroupStateId f_funcGroupStateId)
++ bool IsAssignedMoreThanOneFg(AppInstId f_appId)
++ StdReturnType GetEmProcessConfig(cfgldr::EmProcessConfig& emProcessConfig)
+}
+
+interface exm::IConfigGetter {
+__ Variables __
+__ Methods __
++  IConfigGetter()
++ ~IConfigGetter()
++ StdReturnType GetAppDependencies(
+            const cfgldr::IConfigLoaderDriver::ShortName& process_name,
+            cfgldr::DependenciesWithShortName& dependencies,
+            const cfgldr::IConfigLoaderDriver::ShortName& startupConfigName) = 0
++ StdReturnType GetAppResolvers(
+            const cfgldr::IConfigLoaderDriver::ShortName& process_name,
+            cfgldr::ResolversWithShortName& resolvers,
+            const cfgldr::IConfigLoaderDriver::ShortName& fggroup,
+            const cfgldr::IConfigLoaderDriver::ShortName& fgstate) = 0
++ StdReturnType GetAppInfo(
+            const cfgldr::IConfigLoaderDriver::ShortName& process_name,
+            utils::ApplicationInfo& appInfo,
+            const cfgldr::IConfigLoaderDriver::ShortName& startupConfigName) = 0
++ StdReturnType GetStaticAttr(
+            const cfgldr::IConfigLoaderDriver::ShortName& process_name,
+            utils::ProcessStaticAttributes& attributes,
+            const cfgldr::IConfigLoaderDriver::ShortName& startupConfigName) = 0
++ StdReturnType GetEmProcessConfig(cfgldr::EmProcessConfig& emProcessConfig) = 0
+__ Operators __
+}
+
+interface exm::IFuncGroupData {
+__ Variables __
+__ Methods __
++  IFuncGroupData()
++ ~IFuncGroupData()
++ FuncGroupId FuncGroup_GetOrCreate(const char* FG_name) = 0
++ StdReturnType FuncGroup_Remove(const char* FG_name) = 0
++ FuncGroupStateId FuncGroupState_GetOrCreate
+            (const char* FGState_name, FuncGroupId foundId) = 0
++ StdReturnType FuncGroupState_Remove
+            (const char* FGState_name, FuncGroupId foundId) = 0
+__ Operators __
+}
+
+interface exm::IResourceGroupData {
+__ Variables __
+__ Methods __
++  IResourceGroupData()
++ ~IResourceGroupData()
++ ResourceGroupId ResourceGroup_GetOrCreate
+        (const char* ResGrp_name) = 0
++ StdReturnType ResourceGroup_SetBudget(ResourceGroupId rgid, 
+        uint8_t min_guarantee_, uint8_t max_budget_) = 0
+__ Operators __
+}
+
+interface exm::fga::IFuncGroupStaticDataAccessor {
+__ Variables __
+__ Methods __
++ IFuncGroupStaticDataAccessor()
++ ~IFuncGroupStaticDataAccessor()
++ StdReturnType GetListOfAppInstanceIDs(
+            const FuncGroupId& funcGroupId,
+            const FuncGroupStateId& funcGroupStateId,
+            AppInstId* const appInstIdList,
+            uint32_t* appInstIdListSize,
+            uint32_t appInstIdListMaxSize) = 0
++ StdReturnType GetListOfFuncGroupIdsByAppId
+        (const AppInstId& id, FuncGroupIds& funcGroupIds) = 0
++ StdReturnType GetFuncGroupState(FuncGroupId funcGroupId, 
+            FuncGroupStateId funcGroupStateId, 
+            fga::FuncGroupStateName& funcGroupState) = 0
++ StdReturnType SetAppCurrentState(const AppInstId appId, 
+            FuncGroupStateId fgstate) = 0
++ StdReturnType GetAppCurrentStartupConfigurationName
+            (const AppInstId appId, 
+            cfgldr::IConfigLoaderDriver::ShortName& configurationName) = 0
++ StdReturnType GetStartupConfigurationNameFromState(
+            const AppInstId appId,
+            const FuncGroupStateId stateId,
+            cfgldr::IConfigLoaderDriver::ShortName& configurationName) = 0
++ StdReturnType SetAppCurrentStartupConfigurationNameFromStateId
+            (const AppInstId appId, 
+            const FuncGroupStateId stateId) = 0
++ StdReturnType GetNumberOfRestartAttempts(const AppInstId appId, 
+            uint32_t& numberOfRestartAttempts) = 0
+}
+
+interface exm::fga::IFuncGroupUniqueIdTranslator {
+__ Variables __
+__ Methods __
++ IFuncGroupUniqueIdTranslator()
++ ~IFuncGroupUniqueIdTranslator()
++ StdReturnType GetFuncGroup(FuncGroupId funcGroupId, 
+            FuncGroupName& funcGroupName) = 0
++ FuncGroupId GetFuncGroupId(const char* const functionGroup) = 0
++ StdReturnType GetFuncGroupState(FuncGroupId funcGroupId, 
+            FuncGroupStateId funcGroupStateId, 
+            fga::FuncGroupStateName& funcGroupState) = 0
++ FuncGroupStateId GetFuncGroupStateId(FuncGroupId funcGroupId, 
+            const char funcGroupState[utils::MAXSIZE_FUNC_GROUP_OR_STATE_NAME]) = 0
+}
+
+interface exm::apl::IAppInstPropertiesAccessor {
+__ Variables __
+__ Methods __
++ IAppInstPropertiesAccessor()
++ ~IAppInstPropertiesAccessor()
++ StdReturnType GetAppDependencies(const AppInstId appId, 
+            DependenciesWithAppId& dependencies) = 0
++ StdReturnType GetAppResolvers(const AppInstId appId, 
+            ResolversWithAppId& resolvers) = 0
++ StdReturnType GetAppInfo(const AppInstId appId, 
+            utils::ApplicationInfo& appInfo) = 0
++ StdReturnType CheckDependencyError(FuncGroupId funcGroupId, 
+            FuncGroupStateId state, AppInstId application) = 0
++ StdReturnType GetProcessState(AppInstId appId, 
+            FuncGroupStateId& funcGroupStateId) = 0
++ StdReturnType GetProcessRegisteredFuncGroup(AppInstId appId, 
+            FuncGroupId& funcGroupId) = 0
++ StdReturnType GetNumberOfRestartAttempts(const AppInstId appId, 
+            uint32_t& numberOfRestartAttempts) = 0
++ bool IsAssignedMoreThanOneFg(AppInstId f_appId) = 0
+}
+
+interface exm::prd::IExecInstanceStaticDataAccessor {
+__ Variables __
+__ Methods __
++ IExecInstanceStaticDataAccessor()
++ ~IExecInstanceStaticDataAccessor()
++ StdReturnType GetAppInfo(AppInstId appId, 
+            utils::ApplicationInfo& appInfo) = 0
++ StdReturnType GetExecutableName(AppInstId appId, 
+            utils::exeString& executableName) = 0
++ StdReturnType GetProcessStaticAttributes(
+            AppInstId appId, size_t appCwdsize, 
+            uint8_t max_arguments, uint8_t max_envvars, 
+            utils::ProcessStaticAttributes& attr) = 0
+}
+
+interface exm::prd::IResourceGroupStaticDataAccessor {
+__ Variables __
+__ Methods __
++ IResourceGroupStaticDataAccessor()
++ ~IResourceGroupStaticDataAccessor()
++ uint16_t GetWindowSize() = 0
++ uint32_t GetNumberOfResourceGroups() = 0
++ StdReturnType GetResourceGroup(uint32_t index_value, 
+            utils::ResourceGroup& rgroup) = 0
+}
+
+interface exm::ldr::ILoaderRegistrar {
+__ Variables __
+__ Methods __
++ ~ILoaderRegistrar()
++ FuncGroupId FuncGroup_GetOrCreate(const char* FG_name) = 0
++ StdReturnType FuncGroup_Remove(const char* FG_name) = 0
++ FuncGroupStateId FuncGroupState_GetOrCreate
+            const char* FGState_name, FuncGroupId foundId) = 0
++ FuncGroupId GetFuncGroupId(const char* const functionGroup) = 0
++ FuncGroupStateId GetFuncGroupStateId(FuncGroupId funcGroupId, 
+            const char funcGroupState[utils::MAXSIZE_FUNC_GROUP_OR_STATE_NAME]) = 0
++ ResourceGroupId ResourceGroup_GetOrCreate(const char* ResGrp_name) = 0
++ StdReturnType ResourceGroup_SetBudget(ResourceGroupId rgid, 
+            uint8_t min_guarantee_, uint8_t max_budget_) = 0
++ StdReturnType ResourceGroup_SetWindowSize(uint16_t windowSize) = 0
++ InstanceIf* getNewInstance() = 0
++ InstanceIf* getNewInstance(const char* name_, const char* path_) = 0
++ int32_t registerInstance(ldr::InstanceIf* instance) = 0
++ int32_t unregisterInstance(ldr::InstanceIf* instance) = 0
++ int32_t reloadregisterInstance(ldr::InstanceIf* instance, 
+            const char* name_, const char* path_) = 0
++ utils::IMutex& getFdGuard() = 0
++ ldr::InstanceIf* GetAppInstanceByName(const char* name) = 0
++ ldr::InstanceIf* GetAppInstanceById(const ldr::id_t id) = 0
++ int32_t AddFuncGroupState(ldr::InstanceIf* f_pInstIf, 
+            FuncGroupId f_funcGroupId, 
+            FuncGroupStateId f_funcGroupStateId) = 0
+}
+
+interface exm::em::IEarlyAppAccessor {
+__ Variables __
+__ Methods __
++ IEarlyAppAccessor()
++ ~IEarlyAppAccessor()
++ StdReturnType GetListOfAppByRole
+        (utils::AppRole role, AppInstIds& appInstIds) = 0
++ StdReturnType GetFullListOfApps(AppInstIds& appInstIds) = 0
++ StdReturnType GetEmProcessConfig
+        (cfgldr::EmProcessConfig& emProcessConfig) = 0
+}
+
+interface exm::fga::IShutdownAccessor {
+__ Variables __
+__ Methods __
++ IShutdownAccessor()
++ ~IShutdownAccessor()
++  StdReturnType GetListOfFuncGroupIds(
+            FuncGroupId* const f_pFuncGroupIdList, 
+            uint32_t* f_pFuncGroupIdListSize, 
+            const uint32_t f_funcGroupIdListMaxSize) = 0
+__ Operators __
+}
+
+interface exm::log::ILogStaticDataAccessor {
+__ Variables __
+__ Methods __
++  StdReturnType GetProcessName
+        (AppInstId appId, char** processName) = 0
++  ~ILogStaticDataAccessor()
+}
+
+interface exm::cfgldr::IFunctionDependencies {
+__ Variables __
+__ Methods __
++ IFunctionDependencies()
++ ~IFunctionDependencies()
++ StdReturnType GetListOfFuncGroupIds(
+            FuncGroupId* const f_pFuncGroupIdList, 
+            uint32_t* f_pFuncGroupIdListSize, 
+            const uint32_t f_funcGroupIdListMaxSize) = 0
++ FuncGroupId GetFuncGroupId(const char* const functionGroup) = 0
++ StdReturnType GetFuncGroup(FuncGroupId funcGroupId, 
+            fga::FuncGroupName& funcGroupName) = 0
++ FuncGroupStateId
+    GetFuncGroupStateId(FuncGroupId funcGroupId, 
+            const char funcGroupState[utils::MAXSIZE_FUNC_GROUP_OR_STATE_NAME])
++ StdReturnType
+    GetFuncGroupState(FuncGroupId funcGroupId, 
+            FuncGroupStateId funcGroupStateId, 
+            fga::FuncGroupStateName& funcGroupState) = 0
++ StdReturnType GetListOfFuncGroupStateIds(
+            FuncGroupId f_funcGroupId,
+            FuncGroupStateId* f_pFuncGroupStateIdList,
+            uint32_t* f_pFuncGroupStateIdListSize,
+            uint32_t f_funcGroupStateIdListMaxSize) = 0
++ StdReturnType UnlinkApplicationsFromState(FuncGroupId funcGroupId, 
+            FuncGroupStateId funcGroupStateId) = 0
++ StdReturnType FuncGroup_Remove(const char* FG_name) = 0
++ FuncGroupId FuncGroup_GetOrCreate(const char* FG_name) = 0
++ FuncGroupStateId FuncGroupState_GetOrCreate(const char* FGState_name, 
+            FuncGroupId foundId) = 0
++ StdReturnType FuncGroupState_Remove(const char* FGState_name, 
+            FuncGroupId foundId) = 0
++ StdReturnType GetFullListOfApps(AppInstIds& appInstIds) = 0
++ int32_t registerInstance(ldr::InstanceIf* instance) = 0
++ int32_t unregisterInstance(ldr::InstanceIf* instance) = 0
++ int32_t reloadregisterInstance(ldr::InstanceIf* instance, const char* name_, 
+            const char* path_) = 0
++ ldr::InstanceIf* GetAppInstanceByName(const char* name) = 0
++ AppInstId GetAppIDByName(const char* name) = 0
++ ldr::InstanceIf* GetAppInstanceById(const ldr::id_t id) = 0
++ ldr::InstanceIf* getNewInstance(const char* name_, const char* path_) = 0
++ int32_t AddFuncGroupState(ldr::InstanceIf* f_pInstIf, 
+            FuncGroupId f_funcGroupId, 
+            FuncGroupStateId f_funcGroupStateId) = 0
++ bool IsAssignedMoreThanOneFg(AppInstId f_appId) = 0
++ FlatCfgUtils& GetFlatcfgUtils() = 0
++ pdbp::ProcessDataBaseProvider& GetProcessDataBaseProvider() = 0
+}
+
+/'
+class exm::mfe::FuncGroupDefinition {
+__ Variables __
+- fga::FuncGroupArPath name
+- fga::FuncGroupStateArPath fgStateOff
+- FuncGroupStateDefinition states
+- uint32_t usedStates
+__ Methods __
++  FuncGroupDefinition( )
++  ~FuncGroupDefinition( )
++  FuncGroupDefinition(const FuncGroupDefinition&)
++ FuncGroupStateId AddStateToGroup(char* funcGroupStateName)
++ StdReturnType RemoveStateFromGroup(char* funcGroupStateName)
++ StdReturnType AddApplicationToState(FuncGroupStateId state,
+            AppInstId application)
++ StdReturnType RemoveApplicationFromState
+            (FuncGroupStateId state, AppInstId application)
++ StdReturnType GetListOfAppInstanceIDs
+            (FuncGroupStateId funcGroupStateId,
+            AppInstId appInstIdList,
+            uint32_t *appInstIdListSize,
+            uint32_t appInstIdListMaxSize)
++ StdReturnType GetListOfAllAppInstanceIDs(AppInstId* const appInstIdList,
+            uint32_t* appInstIdListSize,
+            uint32_t appInstIdListMaxSize)
++ StdReturnType GetFuncGroupState(FuncGroupStateId funcGroupStateId, 
+            fga::FuncGroupStateArPath& funcGroupState)
++ FuncGroupStateId GetFuncGroupStateId(char funcGroupStateName)
++ StdReturnType GetListOfStateIDs(FuncGroupStateId* stateIdList, 
+            uint32_t *stateIdListSize, uint32_t stateIdListMaxSize)
++ StdReturnType SetFuncGroupName(char funcGroupName)
++ StdReturnType GetFuncGroupName(fga::FuncGroupArPath& funcGroupName)
++ bool HasName(char* groupName)
++ void ResetAllFields( )
++ StdReturnType CheckDependencyError(FuncGroupStateId state, 
+            AppInstId application)
+- uint32_t GetIndexFromStateId(FuncGroupStateId id)
+- FuncGroupStateId GetStateIdFromIndex(uint32_t index)
+__ Operators __
+}
+
+class exm::IConfigGetter {
+__ Variables __
+__ Methods __
++  GetAppDependencies(cfgldr::IConfigLoaderDriver::ShortName& process_name, cfgldr::DependenciesWithShortName& dependencies, cfgldr::IConfigLoaderDriver::ShortName& startupConfigState)
++  GetAppResolvers(cfgldr::IConfigLoaderDriver::ShortName& process_name, cfgldr::ResolversWithShortName& resolvers, cfgldr::IConfigLoaderDriver::AutosarArPath& fggroup, cfgldr::IConfigLoaderDriver::AutosarArPath& fgstate)
++  GetAppInfo(cfgldr::IConfigLoaderDriver::ShortName& process_name, utils::ApplicationInfo& appInfo, cfgldr::IConfigLoaderDriver::ShortName& startupConfigState)
++  GetStaticAttr(cfgldr::IConfigLoaderDriver::ShortName& process_name, utils::ProcessStaticAttributes& attributes, cfgldr::IConfigLoaderDriver::ShortName& startupConfigState)
++  GetEmProcessConfig(cfgldr::EmProcessConfig& emProcessConfig)
+__ Operators __
+}
+'/
+
+class exm::mfe::Database {
+__ Variables __
++ InstanceGetter instance_getter
+- InstancePriv instanceObj[MAX_INSTANCES]
+- uint32_t n_of_inst
+__ Methods __
++  ~Database( )
++  Database()
++ ldr::id_t instance_alloc()
++ StdReturnType instance_init(const ldr::id_t ins_id, 
+            ldr::IAppInstanceFuncGroupRegistration* appRegistration)
++ StdReturnType instance_remove(ldr::id_t ins_id, 
+            ldr::IAppInstanceFuncGroupRegistration* appRegistration)
++ StdReturnType instance_clear(ldr::id_t ins_id, 
+            ldr::IAppInstanceFuncGroupRegistration* appRegistration)
+__ Operators __
+}
+
+class exm::mfe::ResourceGroupData {
+__ Variables __
+- utils::ResourceGroup resGrp
+- uint32_t usedResourceGroups
+- uint16_t window_size
+__ Methods __
++  ResourceGroupData( )
++  ~ResourceGroupData( )
++  ResourceGroupData(const ResourceGroupData&)
++ ResourceGroupId ResourceGroup_GetOrCreate(char* ResGrp_name)
++ StdReturnType ResourceGroup_SetBudget(ResourceGroupId rgid, 
+            uint8_t min_guarantee, uint8_t max_budget)
++ StdReturnType ResourceGroup_SetWindowSize(uint16_t windowSize)
++ uint16_t GetWindowSize( )
++ uint32_t GetNumberOfResourceGroups( )
++ StdReturnType GetResourceGroup(uint32_t index, 
+            utils::ResourceGroup& rgroup)
+- uint32_t GetResGrpIndexFromGroupId(ResourceGroupId rgid)
+- ResourceGroupId GetResGrpGroupIdFromIndex(uint32_t index)
+- ResourceGroupId GetResourceGroupId(char* ResGrp_name)
+__ Operators __
+}
+
+/'
+class exm::mfe::FuncGroupStateDefinition {
+__ Variables __
+- fga::FuncGroupStateArPath name
+- AppInstId referencedApplications
+- uint32_t usedAppInstances
+__ Methods __
++  FuncGroupStateDefinition( )
++  ~FuncGroupStateDefinition( )
++  FuncGroupStateDefinition(const FuncGroupStateDefinition&)
++ StdReturnType SetFuncGroupStateName(char funcGroupStateName)
++ StdReturnType GetFuncGroupStateName
+            (fga::FuncGroupStateArPath& funcGroupStateName)
++ StdReturnType GetAppIndexById(AppInstId id, int* index)
++ bool HasName(char* stateName)
++ StdReturnType AddApplication(AppInstId application)
++ StdReturnType RemoveApplication(AppInstId application)
++ StdReturnType GetListOfAppInstanceIDs
+            (AppInstId appInstIdList, uint32_t *appInstIdListSize, 
+            uint32_t appInstIdListMaxSize)
++ StdReturnType GetUniqueListOfAppInstanceIDs
+            (AppInstId appInstIdList[], uint32_t* appInstIdListSize,
+            uint32_t appInstIdListMaxSize);
++ bool ApplicationInFunctionGroupState(AppInstId application)
++ void ResetAllFields( )
++ StdReturnType CheckDependencyError(AppInstId application)
+__ Operators __
+}
+'/
+
+class exm::mfe::FuncGroupData {
+__ Variables __
+- FuncGroupDefinition data
+- uint32_t m_usedFunctionGroups
+__ Methods __
++  FuncGroupData( )
++  ~FuncGroupData( )
++  FuncGroupData(const FuncGroupData&)
++ StdReturnType GetListOfAppInstanceIDs(FuncGroupId &id,
+            FuncGroupStateId& funcGroupStateId,
+            AppInstId appInstIdList,
+            uint32_t *appInstIdListSize,
+            uint32_t appInstIdListMaxSize)
++ StdReturnType GetListOfAllAppInstanceIDs(const FuncGroupId& funcGroupId,
+            AppInstId* const appInstIdList,
+            uint32_t* appInstIdListSize,
+            uint32_t appInstIdListMaxSize)
++ StdReturnType GetFuncGroup(FuncGroupId funcGroupId, 
+            fga::FuncGroupArPath& funcGroupName)
++ FuncGroupId GetFuncGroupId(char* functionGroup)
++ StdReturnType GetFuncGroupState(FuncGroupId funcGroupId,
+            FuncGroupStateId funcGroupStateId,
+            fga::FuncGroupStateArPath& funcGroupState)
++ FuncGroupStateId GetFuncGroupStateId
+            (FuncGroupId funcGroupId, char funcGroupState)
++ FuncGroupId FuncGroup_GetOrCreate(char* FG_name)
++ StdReturnType FuncGroup_Remove(char* FG_name)
++ FuncGroupStateId FuncGroupState_GetOrCreate
+            (char* FGState_name, FuncGroupId foundId)
++ StdReturnType FuncGroupState_Remove
+            (char* FGState_name, FuncGroupId foundId)
++ StdReturnType AddApplicationToState
+            (FuncGroupId fgId, FuncGroupStateId state, 
+            AppInstId application)
++ StdReturnType RemoveApplicationFromState
+            (FuncGroupId fgId, FuncGroupStateId state, 
+            AppInstId application)
++ StdReturnType GetListOfFuncGroupIds
+            (FuncGroupId f_pFuncGroupIdList[], 
+            uint32_t *f_pFuncGroupIdListSize, 
+            uint32_t f_funcGroupIdListMaxSize)
++ StdReturnType GetListOfStateIds
+            (FuncGroupId f_funcGroupId, 
+            FuncGroupStateId* f_pFuncGroupStateIdList, 
+            uint32_t* f_pFuncGroupStateIdListSize, 
+            uint32_t f_funcGroupStateIdListMaxSize)
++ StdReturnType CheckDependencyError
+            (FuncGroupId funcGroupId, FuncGroupStateId state, 
+            AppInstId application)
+- uint32_t GetIndexFromGroupId(FuncGroupId id)
+- FuncGroupId GetGroupIdFromIndex(uint32_t index)
+__ Operators __
+}
+
+@enduml

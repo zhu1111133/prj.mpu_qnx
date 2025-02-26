@@ -1,0 +1,10 @@
+---
+meta:
+  schema:
+    version: 1
+
+packages:
+  - name: saf-tester-daemon
+    software-binaries:
+      conanfile:
+        filename: conanfile.py

@@ -1,0 +1,105 @@
+@startuml
+
+Title "SOME/IP Gateway - Method Request on client side"
+
+hide footbox
+
+box UserProcess
+actor UserCode
+participant MethodClientSerialized
+participant "pipc::rpc::LoanClientUntyped" as rpc_client
+end box
+
+box "SOME/IP Gateway"
+participant "pipc::rpc::LoanServerBase" as rpc_server
+participant MethodServerDelegate
+participant Runtime
+participant dsomeip
+end box
+
+actor OtherMachine
+
+== Method Request ==
+
+rpc_server <- MethodServerDelegate : registerRequestReceivedCbk(\nProcessRequestCbk)
+return
+MethodServerDelegate -> dsomeip : register_message_handler(serviceId, majorVersion,\ninstanceId,\nmethodId,\ndsomeip_message_handler)
+return
+UserCode -> MethodClientSerialized: operator()
+activate UserCode
+activate MethodClientSerialized
+MethodClientSerialized -> rpc_client : Allocate()
+activate rpc_client
+rpc_client --> MethodClientSerialized : samplePtr
+deactivate rpc_client
+MethodClientSerialized -> rpc_client : sendRequest(samplePtr, requestId)
+activate rpc_client
+rpc_client -> rpc_server : sendRequest(MethodRequest)
+rpc_client --> MethodClientSerialized : requestId
+deactivate rpc_client
+MethodClientSerialized -> MethodClientSerialized : map requestId to a Promise
+MethodClientSerialized --> UserCode : future=Promise.getFuture()
+deactivate MethodClientSerialized
+deactivate UserCode
+activate rpc_server
+rpc_server -> MethodServerDelegate : ProcessRequestCbk()
+activate MethodServerDelegate
+MethodServerDelegate -> rpc_server : getNextPendingRequest()
+rpc_server --> MethodServerDelegate: RpcRequest && dataPtrs
+note over MethodServerDelegate: dataPtrs.first contains the request memory space,\ndataPtrs.second contains the response memory space
+MethodServerDelegate -> Runtime : sendMethodRequest(serviceId, majorVersion,\ninstanceId,\nmethodId,\nfalse,\ndataPtrs.first)
+activate Runtime
+Runtime -> dsomeip : create_message()
+activate dsomeip
+dsomeip --> Runtime: dsomeip_message
+deactivate dsomeip
+Runtime -> Runtime : fill dsomeip_message information
+note over Runtime : Set the Message type to REQUEST
+Runtime -> dsomeip : send_message(dsomeip_message)
+activate dsomeip
+dsomeip -> OtherMachine : SOMEIP(MethodRequest)
+dsomeip --> Runtime : sessionId
+deactivate dsomeip
+Runtime --> MethodServerDelegate : sessionId
+deactivate Runtime
+MethodServerDelegate -> MethodServerDelegate : map sessionId to \nthe RpcRequest && dataPtrs
+MethodServerDelegate --> rpc_server
+deactivate MethodServerDelegate
+deactivate rpc_server
+
+
+== Method Reply ==
+dsomeip <- OtherMachine : SOMEIP(MethodResponse)
+activate dsomeip
+MethodServerDelegate <-- dsomeip : dsomeip_message_handler(dsomeip_message)
+activate MethodServerDelegate
+MethodServerDelegate -> MethodServerDelegate : get sessionId from dsomeip_message
+MethodServerDelegate -> MethodServerDelegate : search for RpcRequest && dataPtrs\nbased on sessionId
+note over MethodServerDelegate : dsomeip_message payload doesn't fit in dataPtrs.second\nif the payload size is greater than methodDefinition.serializationSize
+alt dsomeip_message payload doesn't fit in dataPtrs.second || dsomeip_message return code != E_OK
+    MethodServerDelegate -> rpc_server: reply(RpcRequest, valid=false)
+else someip_message payload fits in dataPtrs.second && dsomeip_message return code == E_OK
+    MethodServerDelegate -> MethodServerDelegate : copy dsomeip_message payload\ninto dataPtrs.second
+    MethodServerDelegate -> rpc_server: reply(RpcRequest, valid=true)
+end
+activate rpc_server
+rpc_server -> rpc_client : sendReply(MethodReply)
+activate rpc_client
+deactivate rpc_server
+MethodServerDelegate -> MethodServerDelegate : remove sessionId mapping
+MethodServerDelegate --> dsomeip
+deactivate MethodServerDelegate
+deactivate dsomeip
+rpc_client -> MethodClientSerialized : onPipcReplyReceived(samplePtr, requestId, valid)
+activate MethodClientSerialized
+MethodClientSerialized -> MethodClientSerialized : search for Promise based on requestId
+alt valid == true
+    MethodClientSerialized -> MethodClientSerialized : Promise.setValue(samplePtr)
+else valid == false
+    MethodClientSerialized -> MethodClientSerialized : Promise.SetError(ComErrc::kCommunicationStackError)
+end
+MethodClientSerialized -> MethodClientSerialized : remove requestId mapping
+MethodClientSerialized --> rpc_client
+deactivate MethodClientSerialized
+deactivate rpc_client
+@enduml

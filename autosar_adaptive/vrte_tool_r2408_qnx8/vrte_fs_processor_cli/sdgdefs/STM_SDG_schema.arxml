@@ -1,0 +1,1442 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>xAAP</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>STM</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>SdgDefs</SHORT-NAME>
+              <ELEMENTS>
+                <SDG-DEF>
+                  <SHORT-NAME>xAAP_STM_SDG</SHORT-NAME>
+                  <SDG-CLASSES>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4GenericModuleInstantiation</SHORT-NAME>
+                      <GID>xAAP</GID>
+                      <EXTENDS-META-CLASS>GenericModuleInstantiation</EXTENDS-META-CLASS>
+                      <ATTRIBUTES>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>STM</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate child SDGs</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>STM</GID>
+                          <VARIATION>false</VARIATION>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/STM/SdgDefs/xAAP_STM_SDG/SDGExtension4StateManagementInfo</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4StateManagementInfo</SHORT-NAME>
+                      <GID>STM</GID>
+                      <CAPTION>true</CAPTION>
+                      <ATTRIBUTES>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>General</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate child SDGs</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>General</GID>
+                          <VARIATION>false</VARIATION>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/STM/SdgDefs/xAAP_STM_SDG/SDGExtension4StmGeneral</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>StateMachineDefinitions</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate child SDGs</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>StateMachineDefinitions</GID>
+                          <VARIATION>false</VARIATION>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/STM/SdgDefs/xAAP_STM_SDG/SDGExtension4StmStateMachineDefinitions</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>ActionItemLists</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate child SDGs</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>ActionItemLists</GID>
+                          <VARIATION>false</VARIATION>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/STM/SdgDefs/xAAP_STM_SDG/SDGExtension4StmActionItemLists</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>StateManagementStateNotifications</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate child SDGs</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>StateManagementStateNotifications</GID>
+                          <VARIATION>false</VARIATION>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/STM/SdgDefs/xAAP_STM_SDG/SDGExtension4StmNotifications</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4StmGeneral</SHORT-NAME>
+                      <GID>General</GID>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>shutdownPreventionTimeout</SHORT-NAME>
+                          <CATEGORY>DOUBLE</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">shutdownPreventionTimeout</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Maximum time in second for a shutdown will prevented after Update has started. Default value is 21600 seconds (360 minutes)</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>shutdownPreventionTimeout</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>afterRunTimer</SHORT-NAME>
+                          <CATEGORY>DOUBLE</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">afterRunTimer</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Timeout in second for the translation state from RUN to PREPARE_SHUTDOWN. Default value is 10 seconds</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>afterRunTimer</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>fgmResponseTimeoutDuration</SHORT-NAME>
+                          <CATEGORY>DOUBLE</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">fgmResponseTimeoutDuration</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">FGM: Timeout in second  for Function Group state change requests. Default value is 60 seconds</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>fgmResponseTimeoutDuration</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>cmResponseTimeoutDuration</SHORT-NAME>
+                          <CATEGORY>DOUBLE</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">cmResponseTimeoutDuration</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">CM: Timeout in second for component state change requests. Default value is 130 seconds</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>cmResponseTimeoutDuration</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>prepareshutdownToShutdownTimeoutDuration</SHORT-NAME>
+                          <CATEGORY>DOUBLE</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">prepareshutdownToShutdownTimeoutDuration</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Timeout in second for the translation state from PREPARE_SHUTDOWN to SHUTDOWN. Default value is 60 seconds</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>prepareshutdownToShutdownTimeoutDuration</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>ecuresetResponseTimeoutDuration</SHORT-NAME>
+                          <CATEGORY>DOUBLE</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">ecuresetResponseTimeoutDuration</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">ECUReset: Timeout in second for EcuReset request sent by the DIAG. Default value is 10 seconds</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>ecuresetResponseTimeoutDuration</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>actionListTimeout</SHORT-NAME>
+                          <CATEGORY>DOUBLE</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">actionListTimeout</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">ActionList timeout in second processed during a StateMachineState transition. Default value is 5 minutes (300seconds)</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>actionListTimeout</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>eventLoopTimeout</SHORT-NAME>
+                          <CATEGORY>DOUBLE</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">eventLoopTimeout</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Maximum amount of time in second to wait for an event queue of the eventloop. Default value is 10 seconds</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>eventLoopTimeout</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>rejectUpdateFGList</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">rejectUpdateFGList</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Function groups will be rejected from Updating. Format should be FG1;FG2</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>rejectUpdateFGList</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>startupTimeout</SHORT-NAME>
+                          <CATEGORY>DOUBLE</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">startupTimeout</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Timeout in second to wait for responses SM_STARTUP_FINISHED in case a persisted update state was read at startup</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>startupTimeout</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>safeMemoryInMB</SHORT-NAME>
+                          <CATEGORY>DOUBLE</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">safeMemoryInMB</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Memory size in Mega Byte to be initialized for Safe Memory Allocator</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>safeMemoryInMB</GID>
+                          <MIN>5</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4StmStateMachineDefinitions</SHORT-NAME>
+                      <GID>StateMachineDefinitions</GID>
+                      <CAPTION>true</CAPTION>
+                      <ATTRIBUTES>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>StateMachineDefinition</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate State Machine Definition</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY-INFINITE>true</UPPER-MULTIPLICITY-INFINITE>
+                          <GID>StateMachineDefinition</GID>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/STM/SdgDefs/xAAP_STM_SDG/SDGExtension4StmStateMachineDefinition</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4StmStateMachineDefinition</SHORT-NAME>
+                      <GID>StateMachineDefinition</GID>
+                      <CAPTION>true</CAPTION>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>Functionality_Type</SHORT-NAME>
+                          <CATEGORY>ENUMERATOR</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">Functionality_Type</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Functionality Type of State Machine</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>Functionality_Type</GID>
+                          <PATTERN>Controller|Agent</PATTERN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>InitialMode</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">InitialMode</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Startup state of State Machine</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>InitialMode</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>FinalMode</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">FinalMode</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">StateMachineState to be entered when the StateMachine is requested to be stopped</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>FinalMode</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>PrepareUpdate</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">PrepareUpdate</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">StateMachineState to be entered when the UdpateRequest::PrepareUpdate() is called by UCMS</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>PrepareUpdate</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>PrepareRollback</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">PrepareRollback</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">StateMachineState to be entered when the UdpateRequest::PrepareRollback() is called by UCMS</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>PrepareRollback</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>VerifyUpdate</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">VerifyUpdate</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">StateMachineState to be entered when the UdpateRequest::VerifyUpdate() is called by UCMS</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>VerifyUpdate</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>AfterUpdate</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">AfterUpdate</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">StateMachineState to be entered when the UdpateRequest::StopUpdateSession() is called by UCMS. This state shall only be configured for the Controller</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>AfterUpdate</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>RestartState</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">RestartState</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">StateMachineState to be entered when the UpdateRequest::ResetMachine() is called by the UCMS</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>RestartState</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>ContinueUpdate</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">ContinueUpdate</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">StateMachineState to be entered at startup of the StateManagement daemon as soon as it is detected that an update session is ongoing.</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>ContinueUpdate</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>LookupTable</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate LookupTable</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>LookupTable</GID>
+                          <VARIATION>false</VARIATION>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/STM/SdgDefs/xAAP_STM_SDG/SDGExtension4StmLookupTable</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>States</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">State definitions</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>States</GID>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/STM/SdgDefs/xAAP_STM_SDG/SDGExtension4StmStates</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                        <SDG-FOREIGN-REFERENCE>
+                          <SHORT-NAME>ServiceInstanceToPortPrototypeMappingRef</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">ServiceInstanceToPortPrototypeMappingRef</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Reference to Service Instance to Port Prototype Mapping</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>ServiceInstanceToPortPrototypeMappingRef</GID>
+                          <DEST-META-CLASS>ServiceInstanceToPortPrototypeMapping</DEST-META-CLASS>
+                        </SDG-FOREIGN-REFERENCE>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4StmLookupTable</SHORT-NAME>
+                      <GID>LookupTable</GID>
+                      <CAPTION>true</CAPTION>
+                      <ATTRIBUTES>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>transition</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate transition</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY-INFINITE>true</UPPER-MULTIPLICITY-INFINITE>
+                          <GID>transition</GID>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/STM/SdgDefs/xAAP_STM_SDG/SDGExtension4StmNormalTransition</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>errorHandler</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate errorHandler</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY-INFINITE>true</UPPER-MULTIPLICITY-INFINITE>
+                          <GID>errorHandler</GID>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/STM/SdgDefs/xAAP_STM_SDG/SDGExtension4StmErrorTransition</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4StmNormalTransition</SHORT-NAME>
+                      <GID>transition</GID>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>trigger</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">Trigger</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Event trigger for state transition</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>trigger</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>StateManagementTriggerCompareRule_assumedCurrentState</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">AssumedCurrentState</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Current state</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>StateManagementTriggerCompareRule_assumedCurrentState</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>StateManagementRequestRule_nextState</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">NextState</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Next state when receiving trigger event</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>StateManagementRequestRule_nextState</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4StmErrorTransition</SHORT-NAME>
+                      <GID>errorHandler</GID>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>trigger</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">Trigger</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Error trigger for state transition</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>trigger</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>StateManagementRequestError_nextState</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">ErrorState</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Next state when receiving error event</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>StateManagementRequestError_nextState</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4StmStates</SHORT-NAME>
+                      <GID>States</GID>
+                      <CAPTION>true</CAPTION>
+                      <ATTRIBUTES>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>state</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate state</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY-INFINITE>true</UPPER-MULTIPLICITY-INFINITE>
+                          <GID>state</GID>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/STM/SdgDefs/xAAP_STM_SDG/SDGExtension4StmState</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4StmState</SHORT-NAME>
+                      <GID>state</GID>
+                      <CAPTION>true</CAPTION>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4StmActionItemLists</SHORT-NAME>
+                      <GID>ActionItemLists</GID>
+                      <ATTRIBUTES>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>ActionItemList</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate ActionItemList</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY-INFINITE>true</UPPER-MULTIPLICITY-INFINITE>
+                          <GID>ActionItemList</GID>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/STM/SdgDefs/xAAP_STM_SDG/SDGExtension4StmActionItemList</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4StmActionItemList</SHORT-NAME>
+                      <GID>ActionItemList</GID>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>affectedState</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">AffectedState</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">State will be affected by action items</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>affectedState</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>actionListTimeout</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">actionListTimeout</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">ActionList timeout in second processed during a StateMachineState transition. Default value is set in General</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>actionListTimeout</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>actionItem</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate actionItem</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY-INFINITE>true</UPPER-MULTIPLICITY-INFINITE>
+                          <GID>actionItem</GID>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/STM/SdgDefs/xAAP_STM_SDG/SDGExtension4ActionItem</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4StmNotifications</SHORT-NAME>
+                      <GID>StateManagementStateNotifications</GID>
+                      <ATTRIBUTES>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>StateManagementStateNotification</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate State Management State Notification definition</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY-INFINITE>true</UPPER-MULTIPLICITY-INFINITE>
+                          <GID>StateManagementStateNotification</GID>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/STM/SdgDefs/xAAP_STM_SDG/SDGExtension4StmNotification</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4StmNotification</SHORT-NAME>
+                      <GID>StateManagementStateNotification</GID>
+                      <ATTRIBUTES>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>StateMachineReference</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate StateMachineReference</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>StateMachineReference</GID>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/STM/SdgDefs/xAAP_STM_SDG/SDGExtension4StateMachineRef</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                        <SDG-FOREIGN-REFERENCE>
+                          <SHORT-NAME>NotificationServiceReference</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">NotificationServiceReference</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Reference to the ServiceInstanceToPortPrototypeMapping for the TriggerOut_StateMachine or TriggerOut_FunctionGroup service interface</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>NotificationServiceReference</GID>
+                          <DEST-META-CLASS>ServiceInstanceToPortPrototypeMapping</DEST-META-CLASS>
+                        </SDG-FOREIGN-REFERENCE>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4ActionItem</SHORT-NAME>
+                      <GID>actionItem</GID>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>value</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">actionItem</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Action item</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>value</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4StateMachineRef</SHORT-NAME>
+                      <GID>StateMachineReference</GID>
+                      <ATTRIBUTES>
+                        <SDG-REFERENCE>
+                          <SHORT-NAME>StateMachineReference</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">StateMachineReference</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Reference to state machine</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <DEST-SDG-REF DEST="SDG-CLASS">/xAAP/STM/SdgDefs/xAAP_STM_SDG/SDGExtension4StmStateMachineDefinition</DEST-SDG-REF>
+                        </SDG-REFERENCE>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4ModeDeclarationGroup</SHORT-NAME>
+                      <GID>xAAP</GID>
+                      <EXTENDS-META-CLASS>ModeDeclarationGroup</EXTENDS-META-CLASS>
+                      <ATTRIBUTES>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>STM</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate child definition</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>STM</GID>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/STM/SdgDefs/xAAP_STM_SDG/SDGExtensionMDG4STM</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtensionMDG4STM</SHORT-NAME>
+                      <GID>STM</GID>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE S="">
+                          <SHORT-NAME>FGStateInterfaceAvailable</SHORT-NAME>
+                          <CATEGORY>BOOLEAN</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">STM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">FGStateInterfaceAvailable</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">STM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Enable/disable support external interface of Function Group</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>FGStateInterfaceAvailable</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                  </SDG-CLASSES>
+                </SDG-DEF>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

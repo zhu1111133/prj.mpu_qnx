@@ -1,0 +1,16 @@
+@startuml
+title "log-cfg-adaptor: Unload Sequence for Daemon use-case"
+
+actor "DLT Daemon" as LogDaemon
+actor "log-cfg-adaptor" as LogCfgLib
+actor "core::LogCfgAdaptorFlatcfg" as ConfigAdaptor
+
+LogDaemon -> LogCfgLib :  log_cfg_unload_daemon(LogCfgLogAndTraceInstantiation*)
+
+== Unload configuration ==
+LogCfgLib -> ConfigAdaptor : LogCfgAdaptorFlatcfg::UnloadDaemonConfig(LogCfgLogAndTraceInstantiation*)
+ConfigAdaptor -> ConfigAdaptor : free memory of LogCfgLogAndTraceInstantiation instance
+LogCfgLib <- ConfigAdaptor : returns Result<void>
+LogDaemon <- LogCfgLib : return
+
+@enduml

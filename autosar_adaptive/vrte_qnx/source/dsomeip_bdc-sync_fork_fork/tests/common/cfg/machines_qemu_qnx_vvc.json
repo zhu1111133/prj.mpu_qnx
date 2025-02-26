@@ -1,0 +1,30 @@
+{
+    "machines":
+    [
+        {
+            "name": "M0",
+            "ip": "192.168.111.10",
+            "port": "2210",
+            "username":"root",
+            "password":"root"
+        },
+        {
+            "name": "M1",
+            "ip": "192.168.111.11",
+            "port":"2211",
+            "username":"root",
+            "password":"root"
+        },
+        {
+            "name": "M2",
+            "ip": "192.168.111.12",
+            "port":"2212",
+            "username":"root",
+            "password":"root"
+        }
+    ],
+    "machineServer":
+    {
+        "type": "qemu_qnx_vvc"
+    }
+}

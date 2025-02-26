@@ -1,0 +1,361 @@
+' \copyright (c) 2022 Robert Bosch GmbH. All rights reserved.
+'
+
+@startuml
+
+title: ResponseOnEvent plugin class diagram
+
+package "dia_ResponseOnEventSchedulerFSM"
+{
+
+    class "Fsm" as FSM
+    {
+    }
+
+    interface "FsmBehavior" as FSMBehavior
+    {
+
+    }
+}
+
+package "dia::roe" #Azure
+{ 
+    note as UsingNote 
+        <size:16><color:CornflowerBlue>using TesterSA = uint16_t</color></size>
+        <size:16><color:CornflowerBlue>using ClientID = TesterSA</color></size>
+        <size:16><color:CornflowerBlue>using DIDCollectStrategyFunction = void ( std::vector<ROECollectionStrategyDIDItem>& )</color></size>
+    end note
+
+    note "Root class of the whole ROE plugin " as note1
+    note "The ServiceID and the Paramters \n used to trigger the\n SeriveToRespondTo UDS request" as note2
+    note "Event object used to track one DID \n and trigger an UDS request when it changes" as note3
+    note "<b>Manager</b>\nManages schedulers and\nrequest routing to schedulers" as note5
+    note "<b>DID Scheduler</b>\nIt handles tracking of one or multiple DIDs\ndetecting when they change and triggering\nthe required UDS requests." as note6
+    note "Configuration data" as note7
+    note "Strategy used by the scheduler to collect DIDs data.\nEg. It can use MultipleReadDataByIDHandler" as note8
+    note "Special timer for ROE" as note9
+  
+    class ROECollectionStrategyDIDItem
+    {
+        - uint16_t m_did
+        - std::vector<uint8_t> m_didData
+
+        + uint16_t getDID() const
+        + void setDID( uint16_t f_did )
+        + void setDIDData( std::vector<uint8_t>&& f_data )
+        + std::vector<uint8_t> && releaseData()
+        + void reserveData( size_t f_reserveSize )
+        + void addDataByte( uint8_t f_byte )
+    }
+    enum ResponseOnEventSchedulerType
+    {
+        DIDScheduler
+        DTCScheduler
+        Max
+    }   
+    class CorePluginROE  
+    {
+        - bool m_isROEConfigured
+        - std::shared_ptr<ResponseOnEventManager> m_manager_sp
+
+        + tDiaResult setup() override;
+        + tDiaResult shutdown() override;
+
+        # tDiaResult factoryMethodInstall( UID f_uid ) override;
+        # tDiaResult factoryMethodActivate( UID f_uid ) override;
+        # tDiaResult factoryMethodDeinstall( UID f_uid ) override;
+        # tDiaResult factoryMethodDeactivate( UID f_uid ) override;
+
+        - {static} bool isROEServiceConfigured()
+        - tDiaResult loadROEConfiguration() const
+        - tDiaResult updateROEConfiguration( ukernel::ConfigurationItem const & f_configItem ) const
+    }
+    class ResponseOnEventTimer <<ukernel::Timer>>
+    {
+        - uint32_t m_msTickRate
+        - std::atomic<bool> m_bStarted
+        - bool m_bAutoStartAndStop
+
+        + tDiaResult setup( uint32_t f_tickRate, bool f_bAutoStartAndStop )
+        + tDiaResult tearDown()
+
+        + tDiaResult addTimerListener( ukernel::ITimerListener* f_pListener )
+        + tDiaResult removeTimerListener( const ukernel::ITimerListener* f_pListener )
+
+        + tDiaResult startTimer()
+        + tDiaResult stopTimer()
+
+        + bool isStarted()
+        + bool isAutoStartAndStop()
+    }
+    class ResponseOnEventManager <<Singleton>>
+    {
+        # std::atomic<bool> m_isSetup                              
+        # std::atomic<bool> m_isStoreRequired                
+        # std::atomic<int16_t> m_startedInSessionID 
+        # std::atomic<TesterPriority> m_startedByTesterPriority
+        # std::atomic<TesterSA> m_startedByTesterSA 
+        # std::atomic<EventWindowType> m_windowTime 
+        # ResponseOnEventConfiguration m_configuration 
+        # std::shared_mutex m_schedulersRepositoryLock 
+        # std::shared_ptr<ResponseOnEventDIDScheduler> m_schedulerDID_sp
+        # std::shared_ptr<ROECollectionStrategyDID> m_roeCollectionStrategyDID_sp 
+        # ResponseOnEventTimer m_schedulersTimer
+        # std::function<std::shared_ptr<ROECollectionStrategyDID>( void )> m_createDIDReadStrategy_fn 
+        # std::map<uint16_t, std::pair<uint32_t, uint32_t>> m_didLength  
+
+        --
+        + ResponseOnEventManager( const ResponseOnEventManager& ) = delete;
+        + ResponseOnEventManager& operator=( const ResponseOnEventManager& ) = delete;
+        + ResponseOnEventManager( ResponseOnEventManager&& ) = delete;
+        + ResponseOnEventManager& operator=( ResponseOnEventManager&& ) = delete;
+
+        + template<typename TFunctor> void setCreateDIDCollectionStrategyFunction( TFunctor&& f_Functor )
+        + tDiaResult processRequest( ResponseOnEventRequest&& request )
+        + ResponseOnEventDIDScheduler* getDIDScheduler() const
+        + bool setResponseOnEventConfiguration( const ResponseOnEventConfiguration&& f_Configuration )
+
+        + void setLastStartedByTesterSA( const TesterSA f_testerAddress )
+        + TesterSA getLastStartedByTesterSA() const
+        + void setLastStartedByTesterPriority( const TesterPriority f_testerPriority )
+        + TesterSA getLastStartedByTesterPriority() const
+        + int16_t getLastStartedInSessionID() const
+        + bool getStorageState() const
+        + EventWindowType getWindowTime() const
+        + const ResponseOnEventConfiguration& getConfiguration() const
+        + uint32_t getDIDMaximumLength( uint16_t f_did ) const
+        
+        + tDiaResult activate()
+        + tDiaResult deactivate()
+        
+        + tDiaResult process_onChangeOfDataIdentifier( ResponseOnEventEventRequest&& f_Request )
+        + tDiaResult process_startResponseOnEvent( ResponseOnEventEventRequest&& f_Request )
+        + tDiaResult process_stopResponseOnEvent( ResponseOnEventEventRequest&& f_Request )
+        + tDiaResult process_clearResponseOnEvent( ResponseOnEventEventRequest&& f_Request )
+        
+        + void vOnSessionChanged( const uint8_t f_newSessionId, const uint8_t f_oldSessionId )
+        + tDiaResult startAllSchedulers()
+        + tDiaResult stopAllSchedulers()
+        + tDiaResult startListeningToSessionChanges()
+        + tDiaResult stopListeningToSessionChanges()
+        + bool saveCurrentSessionID()
+        + tDiaResult loadDIDLengths();
+
+        ..
+
+        - tDiaResult loadPersistedEvents();
+        - tDiaResult resumeProcessingAtStartup();
+    }
+    
+    class ResponseOnEventServiceToRespondToRecord
+    {
+        uint8_t m_SID_u8
+        std::vector<uint8_t> m_parameters
+    }
+    class ChangeOfDataIdentifierEvent
+    {
+        - bool m_isEmpty
+        - uint16_t m_did
+        - std::vector<uint8_t> m_didData
+        - ResponseOnEventServiceToRespondToRecord m_serviceToRespondToRecord
+
+        + void reset()
+        + bool isEmpty() const
+        + void setIsEmpty( bool f_isEmpty )
+        + uint16_t getDID() const
+        + const std::vector<uint8_t>& getData() const
+        + void setData( std::vector<uint8_t>&& f_data )
+        + const ResponseOnEventServiceToRespondToRecord& getSTRT() const
+
+        .. overriding IPersistentObject methods ..
+        + std::vector<uint8_t>::iterator load( std::vector<uint8_t>& f_source, std::vector<uint8_t>::iterator f_it ) 
+        + void save( std::vector<uint8_t>& f_db )
+    }
+    abstract ResponseOnEventScheduler
+    {
+        - std::atomic<bool> m_isRunning
+        - std::atomic<bool> m_isPendingStart
+        - std::unique_ptr<dia_ResponseOnEventSchedulerFSM::Fsm> m_fsm_up
+        - ResponseOnEventTimer& m_timer
+        - ResponseOnEventConfiguration const& m_configuration
+        - ResponseOnEventSchedulerType const m_schedulerType
+        --
+        + ResponseOnEventScheduler( ResponseOnEventTimer& f_timer, ResponseOnEventConfiguration f_config, ResponseOnEventSchedulerType f_type )
+
+        + tDiaResult setup()
+        + {abstract} tDiaResult tearDown()
+
+        + ResponseOnEventSchedulerType getSchedulerType() const
+        + {abstract} uint32_t getNumberOfConfiguredEvents()
+
+        + {static} tDiaResult postEvent( std::shared_ptr<ukernel::Event>&& f_event_sp );
+        + {static} template<typename TFunctor> tDiaResult postFunctorEvent( TFunctor&& f_functor )
+        + tDiaResult postEvent( dia_ResponseOnEventSchedulerFSM::FsmEvent f_event, void* f_arg_p ) const
+        + tDiaResult postStartEvent( tStartEventParams&& f_Params )
+        + tDiaResult postStopEvent()
+        + tDiaResult postClearEvent()
+
+        + bool isRunning() const
+        ..
+        # {static} template<typename TFunctor> tDiaResult postFunctorEventOnConversationManagerThread( TFunctor&& f_functor )
+        # {static} tDiaResult postEventOnConversationManagerThread( std::shared_ptr<ukernel::Event>& f_event_sp ) const
+
+        # void vFsmStartScheduler( void* pArg ) override;
+        # void vFsmStopScheduler( void* pArg ) override;
+        # void vFsmMarkAsPendingStart( void* pArg ) override;
+        # void vFsmUnmarkAsPendingStart( void* pArg ) override;
+
+        # bool bHasAnyEvents( void* pArg ) override;
+        # bool bIsMarkedAsPendingStart( void* pArg ) override;
+
+        # tDiaResult processServiceToRespondTo( ResponseOnEventServiceToRespondToRecord const& f_serviceToRespondTo )
+        # ResponseOnEventConfiguration const& getConfiguration() const
+        # {static} dia::engine::EngineUds* queryEngineUds()
+
+        - std::shared_ptr<ukernel::Message> buildSTRTMessage( ResponseOnEventServiceToRespondToRecord const& f_serviceToRespondTo );
+        - tDiaResult triggerServiceToRespondTo( ResponseOnEventServiceToRespondToRecord const& f_serviceToRespondTo )
+        - tDiaResult checkDoIpChannelExists( TesterSA f_testerAddress )
+        - tDiaResult checkConversationIsPossible()
+    }
+    class ResponseOnEventDIDScheduler
+    {
+        - ROECollectionStrategyDID* m_readDIDStrategy_p
+        - std::atomic<uint32_t> m_changeOfDataIdentifierEventsCount
+        - std::shared_mutex m_changeOfDataIdentifierEventsMutex
+        - ChangeOfDataIdentifierEventRepository m_changeOfDataIdentifierEventsRepo
+        - ChangeOfDataIdentifierEventLookup m_changeOfDataIdentifierEventLookup
+        - PostponedEventsRepository m_postponedEventsRepository
+        ---
+        + ResponseOnEventDIDScheduler( ResponseOnEventTimer& timer, const ResponseOnEventConfiguration& config, ROECollectionStrategyDID* strategy )
+
+        + tDiaResult setup()
+        + tDiaResult tearDown()
+
+        + uint32_t getNumberOfConfiguredEvents() override
+        + bool hasEventConfiguredForDID( uint16_t f_did )
+        + tDiaResult postOnChangeOfDataIdentifierEvent( OnChangeOfDataIdentifierEventParams&& f_params )
+        + void onDIDsRead( std::vector<ROECollectionStrategyDID::ROECollectionStrategyDIDItem>& f_items )
+        - tDiaResult triggerPostOnChangeOfDataIdentifierEvent( OnChangeOfDataIdentifierEventParams&& f_params ) const
+        ..
+        # tDiaResult addNewEventFromPersistency( ChangeOfDataIdentifierEvent&& f_newEvent )
+        # tDiaResult addNewEvent( ChangeOfDataIdentifierEvent&& newEvent )
+        # void vOnTimerElapsed( ukernel::TimerID f_Id )
+        # void handleNotPostponedEvents()
+        # void onDIDChanged( uint16_t f_did, ResponseOnEventServiceToRespondToRecord f_strt )
+        # tDiaResult startReadingDIDs()
+        # std::vector<uint16_t> collectAllActiveDIDsForQuery()
+        # void clear()
+        # void clearCachedDataForAllDIDs()
+        # bool isEventPostponed( uint16_t f_did ) const
+        # void postponeEvent( uint16_t f_did, ResponseOnEventServiceToRespondToRecord f_strt )
+        # {static} bool event_compareDIDDataAndUpdate( ChangeOfDataIdentifierEvent& f_event, std::vector<uint8_t>&& f_data )
+        # {static} void event_update( ChangeOfDataIdentifierEvent& f_event, std::vector<uint8_t>&& f_data )
+        # ChangeOfDataIdentifierEvent* findConfiguredEvent( uint16_t f_did )
+
+        .. overriding IPersistentObject methods ..
+        + std::vector<uint8_t>::iterator load( std::vector<uint8_t>& f_source, std::vector<uint8_t>::iterator f_it ) 
+        + void save( std::vector<uint8_t>& f_db )
+    }
+    class ResponseOnEventConfiguration
+    {
+        uint32_t m_msResponseOnEventSchedulerRate
+        uint32_t m_maxNumChangeOfDataIdentifierEvents
+        uint32_t m_maxSupportedDIDLength
+        bool m_isEventWindowTimeConfigured
+        EventWindowType m_eventWindowTime
+    }
+
+together {
+        abstract ROECollectionStrategyDID
+        {
+            + {abstract} tDiaResult setup()
+            + {abstract} tDiaResult tearDown()
+            + {abstract} tDiaResult collectDIDsAsync( std::vector<uint16_t>&& )
+            # {static} void onResponseReady( std::vector<ROECollectionStrategyDIDItem>&& )
+        }
+        class ConcreteROECollectionStrategyDID <<place_holder>> #LightGray
+        {
+
+        }
+    }
+    
+    class ServiceHandlerResponseOnEvent 
+    {
+        + explicit ServiceHandlerResponseOnEvent( uint8_t f_subFun )
+        + ServiceHandlerResponseOnEvent( ServiceHandlerResponseOnEvent const& ) = delete
+        + ServiceHandlerResponseOnEvent& operator=( ServiceHandlerResponseOnEvent const& ) = delete
+        + ServiceHandlerResponseOnEvent& operator=( ServiceHandlerResponseOnEvent&& ) = delete
+        
+        ..
+        # tDiaResult validateRequest() const
+        # {static} tDiaResult validateEventTimeWindow( ResponseOnEventType f_requestType, EventWindowType f_eventWindowTime )
+        # {static} tDiaResult validateStorageState( ResponseOnEventTypeWrapper f_requestType )
+        # {static} tDiaResult checkForDefaultSession()
+        # {static} tDiaResult validateDID( uint16_t f_did )
+        # tDiaResult buildRequestObject( ResponseOnEventEventRequest& f_outRequest ) const
+        # {static} tDiaResult validateSTRT( uint8_t f_sid, uint8_t const* f_strtBuffer_p, uint32_t f_strtBufferLength )
+        # void sendROEPositiveResponse() const
+        
+        .. overriding engine::ServiceHandlerUDSWithSPR methods ..
+        + ~ServiceHandlerResponseOnEvent()
+        + void vProcessRequest( std::vector<tArgsType> const& f_vecArgs )
+    }
+}
+
+interface "dia::engine::ISessionListener" as ISessionListener
+{
+}
+interface "dia::ukernel::ITimerListener" as ITimerListener
+{
+}
+
+class "dia::engine::ServiceHandlerUDSWithSPR" as ServiceHandlerUDSWithSPR
+class "dia::ukernel::Plugin" as plugin
+class "dia::ukernel::Timer" as timer
+class "persistence::IPersistentObject" as persistency
+
+CorePluginROE -u-|> plugin
+CorePluginROE ..> ResponseOnEventManager: <<creates>>
+ResponseOnEventDIDScheduler --|> ResponseOnEventScheduler
+ChangeOfDataIdentifierEvent --* "0 .. MaxNumChangeOfDataIdentifierEvents" ResponseOnEventDIDScheduler : <<events>>
+ResponseOnEventServiceToRespondToRecord --* "1" ChangeOfDataIdentifierEvent
+ConcreteROECollectionStrategyDID --|> ROECollectionStrategyDID : <<concrete strategy>>
+ResponseOnEventManager "0..*" *-- ResponseOnEventScheduler
+ResponseOnEventManager .r.> ResponseOnEventDIDScheduler: <<creates>>
+ResponseOnEventManager .d.> ResponseOnEventSchedulerType: <<uses>>
+ResponseOnEventManager "1" *-r- ResponseOnEventTimer
+ResponseOnEventManager .u.|> ISessionListener
+ResponseOnEventManager .r.> ConcreteROECollectionStrategyDID: <<creates>>
+ResponseOnEventScheduler .r.> ResponseOnEventSchedulerType: <<uses>>
+ResponseOnEventScheduler .d.|> ITimerListener
+ResponseOnEventScheduler "1" o-- ResponseOnEventTimer
+ROECollectionStrategyDID .d.> ROECollectionStrategyDIDItem : <<uses>>
+ServiceHandlerResponseOnEvent ..> ResponseOnEventManager : <<forwards request to>>
+ServiceHandlerResponseOnEvent -u-|> ServiceHandlerUDSWithSPR
+ResponseOnEventTimer -d-|> timer
+
+ResponseOnEventScheduler "1" *-- "1" FSM
+ResponseOnEventScheduler ..|> FSMBehavior
+
+ResponseOnEventManager "1" *-r- ROECollectionStrategyDID
+ResponseOnEventScheduler "1" o-l- ROECollectionStrategyDID
+
+ResponseOnEventManager "1" *-u- ResponseOnEventConfiguration
+ResponseOnEventScheduler "1" o-u- ResponseOnEventConfiguration
+
+CorePluginROE .u. note1
+ResponseOnEventServiceToRespondToRecord .u. note2
+ChangeOfDataIdentifierEvent .u. note3
+ResponseOnEventManager .u. note5
+ResponseOnEventDIDScheduler .u. note6
+ResponseOnEventConfiguration .u. note7
+ConcreteROECollectionStrategyDID .u. note8
+ResponseOnEventTimer .u. note9
+
+'Persistency
+ResponseOnEventManager .l.> persistence::PersistenceManager : <<save & load>>
+persistence::PersistenceManager .l.> DemEventMemoryPersistenceModuleAraPer : <<persistent & restore>>
+ResponseOnEventDIDScheduler -u-|> persistency
+ChangeOfDataIdentifierEvent -u-|> persistency
+
+@enduml

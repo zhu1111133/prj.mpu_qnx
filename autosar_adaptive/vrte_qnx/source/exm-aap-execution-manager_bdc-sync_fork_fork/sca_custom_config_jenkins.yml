@@ -1,0 +1,9 @@
+exclude_path : [
+"/deliverables/src/log_printf",
+"/deliverables/src/log_slog",
+"/deliverables/src/prd_linux",
+"/deliverables/src/exm_config_manual"]
+
+custom_include_path : ["/deliverables",
+"/_dep_QNX_x86_64/include/ucm/ucm-ipc/ucm/lib/ipc",
+"/tests/UT/log_UT"]

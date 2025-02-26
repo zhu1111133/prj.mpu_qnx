@@ -1,0 +1,153 @@
+@startuml
+
+package CryptoLibrary <<Rectangle>> {
+        interface CryptoProvider
+        class CryptoProviderImpl
+        class CryptoProviderHandler
+        class ErrorHandlerCryptoProvider
+}
+
+class ara::crypto::cryp::CryptoProviderHandler{
+        + core::Result<void> GeneratePrivateKey()
+        + core::Result<CryptoObject::COIdentifier> GenerateSeed()
+        +  core::Result<CryptoObject::COIdentifier> GenerateSymmetricKey()
+        + core::Result<CryptoObjectHandle> CreateSignature()
+        + core::Result<void> CreateHashDigest()
+        + core::Result<void> ImportObject()
+        + core::Result<VolatileTrustedContainer::Uptr> AllocVolatileContainer()
+        + core::Result<CryptoObject*> LoadObject()
+        + core::Result<core::Vector<core::Byte>> ExportObject()
+        + core::Result<core::Vector<core::Byte>> ExportSecuredCryptoObject()
+        + core::Result<core::Vector<core::Byte>> ExportSecuredIOInterface()
+        + core::Result<core::Optional<core::Vector<core::Byte>>> ImportSecuredObject()
+        + core::Result<core::Optional<core::Vector<core::Byte>>> SHELoadKey()
+        + core::Result<bool> IsDefaultRngSupported()
+        + core::Result<SymmetricKey*> LoadSymmetricKey()
+        + core::Result<PrivateKey*> LoadPrivateKey()
+        + core::Result<PublicKey*> LoadPublicKey()
+        + core::Result<void> GetProviderID()
+
+        - core::Result<CryptoObject::COIdentifier> loadObject()
+        - core::Result<SymmetricKey*> createSymmetricKey()
+        - core::Result<PrivateKey*> createPrivateKey()
+        - core::Result<PublicKey*> createPublicKey()
+        - core::Result<SecretSeed*> createSecretSeed()
+}
+
+interface ara::crypto::cryp::CryptoProvider {
+        +{abstract} AlgId ConvertToAlgId()
+        +{abstract} ara::core::Result<ara::core::String> ConvertToAlgName()
+        +{abstract} ara::core::Result<SymmetricKey::Uptrc> GenerateSymmetricKey()
+        +{abstract} ara::core::Result<PrivateKey::Uptrc> GeneratePrivateKey()
+        +{abstract} ara::core::Result<SecretSeed::Uptrc> GenerateSeed()
+        +{abstract} ara::core::Result<std::size_t> GetSerializedSize()
+        +{abstract} ara::core::Result<std::size_t> GetPayloadStorageSize()
+        +{abstract} ara::core::Result<VolatileTrustedContainer::Uptr> AllocVolatileContainer() (2 overloads)
+        +{abstract} ara::core::Result<ara::core::Vector<ara::core::Byte>> ExportSecuredObject() (2 overloads)
+        +{abstract} ara::core::Result<ara::core::Optional<ara::core::Vector<ara::core::Byte>>> ImportSecuredObject()
+        +{abstract} ara::core::Result<ara::core::Vector<ara::core::Byte>> ExportPublicObject()
+        +{abstract} ara::core::Result<void> ImportPublicObject()
+        +{abstract} ara::core::Result<CryptoObject::Uptrc> LoadObject()
+        +{abstract} ara::core::Result<SymmetricKey::Uptrc> LoadSymmetricKey()
+        +{abstract} ara::core::Result<PublicKey::Uptrc> LoadPublicKey()
+        +{abstract} ara::core::Result<PrivateKey::Uptrc> LoadPrivateKey()
+        +{abstract} ara::core::Result<SecretSeed::Uptrc> LoadSecretSeed()
+        +{abstract} ara::core::Result<RandomGeneratorCtx::Uptr> CreateRandomGeneratorCtx()
+        +{abstract} ara::core::Result<SymmetricBlockCipherCtx::Uptr> CreateSymmetricBlockCipherCtx()
+        +{abstract} ara::core::Result<SymmetricKeyWrapperCtx::Uptr> CreateSymmetricKeyWrapperCtx()
+        +{abstract} ara::core::Result<StreamCipherCtx::Uptr> CreateStreamCipherCtx()
+        +{abstract} ara::core::Result<AuthCipherCtx::Uptr> CreateAuthCipherCtx()
+        +{abstract} ara::core::Result<MessageAuthnCodeCtx::Uptr> CreateMessageAuthCodeCtx()
+        +{abstract} ara::core::Result<HashFunctionCtx::Uptr> CreateHashFunctionCtx()
+        +{abstract} ara::core::Result<KeyDerivationFunctionCtx::Uptr> CreateKeyDerivationFunctionCtx()
+        +{abstract} ara::core::Result<EncryptorPublicCtx::Uptr> CreateEncryptorPublicCtx()
+        +{abstract} ara::core::Result<DecryptorPrivateCtx::Uptr> CreateDecryptorPrivateCtx()
+        +{abstract} ara::core::Result<KeyEncapsulatorPublicCtx::Uptr> CreateKeyEncapsulatorPublicCtx()
+        +{abstract} ara::core::Result<KeyDecapsulatorPrivateCtx::Uptr> CreateKeyDecapsulatorPrivateCtx()
+        +{abstract} ara::core::Result<SigEncodePrivateCtx::Uptr> CreateSigEncodePrivateCtx()
+        +{abstract} ara::core::Result<MsgRecoveryPublicCtx::Uptr> CreateMsgRecoveryPublicCtx()
+        +{abstract} ara::core::Result<SignerPrivateCtx::Uptr> CreateSignerPrivateCtx()
+        +{abstract} ara::core::Result<VerifierPublicCtx::Uptr> CreateVerifierPublicCtx()
+        +{abstract} ara::core::Result<KeyAgreementPrivateCtx::Uptr> CreateKeyAgreementPrivateCtx()
+        +{abstract} ara::core::Result<Signature::Uptrc> CreateSignature()
+        +{abstract} ara::core::Result<Signature::Uptrc> CreateHashDigest()
+        +{abstract} ara::core::Result<void> GetProviderID()
+}
+
+class ara::crypto::cryp::CryptoProviderImpl {
+        + AlgId ConvertToAlgId()
+        + core::Result<core::String> ConvertToAlgName()
+        + core::Result<SymmetricKey::Uptrc> GenerateSymmetricKey()
+        + core::Result<PrivateKey::Uptrc> GeneratePrivateKey()
+        + core::Result<SecretSeed::Uptrc> GenerateSeed()
+        + core::Result<std::size_t> GetSerializedSize()
+        + core::Result<std::size_t> GetPayloadStorageSize()
+        + core::Result<VolatileTrustedContainer::Uptr> AllocVolatileContainer() (2 overloads)
+        + core::Result<core::Vector<core::Byte>> ExportSecuredObject() (2 overloads)
+        + core::Result<core::Optional<core::Vector<core::Byte>>> ImportSecuredObject()
+        + core::Result<core::Vector<core::Byte>> ExportPublicObject()
+        + core::Result<void> ImportPublicObject()
+        + core::Result<CryptoObject::Uptrc> LoadObject()
+        + core::Result<SymmetricKey::Uptrc> LoadSymmetricKey()
+        + core::Result<PublicKey::Uptrc> LoadPublicKey()
+        + core::Result<PrivateKey::Uptrc> LoadPrivateKey()
+        + core::Result<SecretSeed::Uptrc> LoadSecretSeed()
+        + core::Result<RandomGeneratorCtx::Uptr> CreateRandomGeneratorCtx()
+        + core::Result<SymmetricBlockCipherCtx::Uptr> CreateSymmetricBlockCipherCtx()
+        + core::Result<SymmetricKeyWrapperCtx::Uptr> CreateSymmetricKeyWrapperCtx()
+        + core::Result<StreamCipherCtx::Uptr> CreateStreamCipherCtx()
+        + core::Result<AuthCipherCtx::Uptr> CreateAuthCipherCtx()
+        + core::Result<MessageAuthnCodeCtx::Uptr> CreateMessageAuthCodeCtx()
+        + core::Result<HashFunctionCtx::Uptr> CreateHashFunctionCtx()
+        + core::Result<KeyDerivationFunctionCtx::Uptr> CreateKeyDerivationFunctionCtx()
+        + core::Result<EncryptorPublicCtx::Uptr> CreateEncryptorPublicCtx()
+        + core::Result<DecryptorPrivateCtx::Uptr> CreateDecryptorPrivateCtx()
+        + core::Result<KeyEncapsulatorPublicCtx::Uptr> CreateKeyEncapsulatorPublicCtx()
+        + core::Result<KeyDecapsulatorPrivateCtx::Uptr> CreateKeyDecapsulatorPrivateCtx()
+        + core::Result<SigEncodePrivateCtx::Uptr> CreateSigEncodePrivateCtx()
+        + core::Result<MsgRecoveryPublicCtx::Uptr> CreateMsgRecoveryPublicCtx()
+        + core::Result<SignerPrivateCtx::Uptr> CreateSignerPrivateCtx()
+        + core::Result<VerifierPublicCtx::Uptr> CreateVerifierPublicCtx()
+        + core::Result<KeyAgreementPrivateCtx::Uptr> CreateKeyAgreementPrivateCtx()
+        + core::Result<Signature::Uptrc> CreateSignature()
+        + core::Result<Signature::Uptrc> CreateHashDigest()
+        + core::Result<void> GetProviderID()
+
+
+
+        - ipc::crypto_providers::CryptoProviderId m_ServiceProvider
+        - std::unique_ptr<CryptoProviderHandler> m_handler
+        - std::unique_ptr<ErrorHandlerCryptoProvider> m_ErrorHandler
+}
+
+class ara::crypto::cryp::ErrorHandlerCryptoProvider{
+        + ara::core::Result<ara::core::String> ValidateConvertToAlgName()
+        + ara::core::Result<SymmetricKey::Uptrc> static ValidateGenerateSymmetricKey()
+        + ara::core::Result<PrivateKey::Uptrc> static ValidateGeneratePrivateKey()
+        + ara::core::Result<SecretSeed::Uptrc> ValidateGenerateSeed()
+        + ara::core::Result<std::size_t> static ValidateGetSerializedSize()
+        + core::Result<std::size_t> ValidateGetPayloadStorageSize()
+        + core::Result<core::Vector<core::Byte>> static ValidateExportSecuredObject()
+        + core::Result<core::Vector<core::Byte>> static ValidateExportSecuredObject()
+        + core::Result<core::Optional<core::Vector<core::Byte>>> static ValidateImportSecuredObject()
+        + core::Result<core::Vector<core::Byte>> static ValidateExportPublicObject()
+        + core::Result<CryptoObject::Uptrc> static ValidateLoadObject()
+        + core::Result<SymmetricKey::Uptrc> static ValidateLoadSymmetricKey()
+        + core::Result<PublicKey::Uptrc> static ValidateLoadPublicKey()
+        + core::Result<PrivateKey::Uptrc> static ValidateLoadPrivateKey()
+        + core::Result<SecretSeed::Uptrc> static ValidateLoadSecretSeed()
+        + static core::Result<T> ValidateCreateCtx()
+        + static core::Result<Signature::Uptrc> ValidateCreateHashDigest()
+        + static core::Result<Signature::Uptrc> ValidateCreateSignature()
+        + core::Result<T> ErrorHandlerCryptoProvider::ValidateCreateCtx()
+
+}
+
+ara::crypto::cryp::ErrorHandlerCommon <|-- ara::crypto::cryp::ErrorHandlerCryptoProvider
+ara::crypto::cryp::CryptoProvider <|-- ara::crypto::cryp::CryptoProviderImpl
+ara::crypto::cryp::CryptoProviderImpl *-- ara::crypto::cryp::CryptoProviderHandler
+ara::crypto::cryp::CryptoProviderImpl *-- ara::crypto::cryp::ErrorHandlerCryptoProvider
+
+ara::crypto::cryp::CryptoHandlerCommon <|-- ara::crypto::cryp::CryptoProviderHandler
+
+@enduml

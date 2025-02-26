@@ -1,0 +1,13 @@
+import AUTOSAR.StdTypes.uint8_t
+
+package com.testing.bt.api {
+
+	// The Maximum data length for a UDP package is 1400 Bytes
+	struct DataMessage {
+		Data of uint8_t[20]
+	}
+
+	struct TestFieldData {
+		m_value of uint8_t[20]
+	}
+}

@@ -1,0 +1,5 @@
+[generators]
+virtualenv
+
+[build_requires]
+vrte_fs_processor_cli/6.0.0-SNAPSHOT@vrte-ci/tools

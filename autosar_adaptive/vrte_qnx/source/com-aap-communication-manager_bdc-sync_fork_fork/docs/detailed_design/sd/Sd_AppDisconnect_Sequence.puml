@@ -1,0 +1,33 @@
+@startuml
+!pragma teoz true
+
+title SD: App Crashes\n
+
+participant "PIPC DaemonBase" as DaemonBase
+participant "ARA Daemon" as Daemon
+participant "ARA SD Server" as SdServer
+
+-> DaemonBase : App crashes
+activate DaemonBase
+DaemonBase -> Daemon : processProcDisconnect()
+activate Daemon
+Daemon -> SdServer : onSocketOffline(socket)
+activate SdServer
+
+loop all services
+    SdServer -> SdServer : removeServiceRequesterBySocket()
+    loop all instances
+        alt instance socket is offline
+            alt instance is offered
+                SdServer -> SdServer : handleStopOffer()
+            end
+
+            SdServer -> SdServer : Delete instance
+        end
+    end
+end
+
+return
+return
+
+@enduml

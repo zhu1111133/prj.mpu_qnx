@@ -1,0 +1,32 @@
+@startuml CUdpServer initialize / terminate sequence
+title "CUdpServer initialize / terminate sequence"
+
+skinparam backgroundcolor transparent
+skinparam Shadowing false
+participant CNmMain
+participant CUdpServer
+
+note across : initialize sequence
+create CUdpServer
+CNmMain -> CUdpServer
+
+CNmMain -> CUdpServer : initialize
+note right CUdpServer : bind socket and set socket option.
+alt initialize successful
+    CNmMain -> CUdpServer : startReceivingThread
+    CUdpServer -> CUdpServer : receivingThread
+    note right : this function is executed using a thread dedicated to CUdpServer.
+end
+
+...
+...
+
+note across : terminate sequence
+
+alt initialize successful
+    CNmMain -> CNmMain : killSwitch is detected
+end
+CNmMain -> CUdpServer : stopReceivingThread
+CUdpServer -> CUdpServer : stop receivingThread
+
+@enduml

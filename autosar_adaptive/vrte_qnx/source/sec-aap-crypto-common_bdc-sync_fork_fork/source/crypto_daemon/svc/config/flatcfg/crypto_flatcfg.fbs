@@ -1,0 +1,223 @@
+namespace CRYPTOFlatBuffer;
+
+// CRYPTO version 2.0
+
+file_identifier "BCRY";
+file_extension "bin";
+
+enum CryptoObjectTypeEnum : byte {
+  Undefined = 0, // UNDEFINED
+  SymmetricKey = 1, // SYMMETRIC-KEY
+  PrivateKey = 2, // PRIVATE-KEY
+  PublicKey = 3, // PUBLIC-KEY
+  Signature = 4, // SIGNATURE
+  SecretSeed = 5  // SECRET-SEED
+}
+
+enum CryptoKeySlotTypeEnum : byte {
+  Machine = 0, // MACHINE
+  Application = 1  // APPLICATION
+}
+
+table CRYPTOEcuCfg {
+  functionCluster: string (id:0);
+  versionMajor: int (id:1);
+  versionMinor: int (id:2);
+  Process: [Process] (id:3);
+  CryptoKeySlotInterface: [CryptoKeySlotInterface] (id:4);
+  CryptoCertificateInterface: [CryptoCertificateInterface] (id:5);
+  CryptoProviderInterface: [CryptoProviderInterface] (id:6);
+  CryptoPortPrototype: [CryptoPortPrototype] (id:7);
+  CryptoModuleInstantiation: [CryptoModuleInstantiation] (id:8);
+  CryptoCertificate: [CryptoCertificate] (id:9);
+  CryptoProvider: [CryptoProvider] (id:10);
+  CryptoKeySlot: [CryptoKeySlot] (id:11);
+  CryptoKeySlotToPortPrototypeMapping: [CryptoKeySlotToPortPrototypeMapping] (id:12);
+  CryptoProviderToPortPrototypeMapping: [CryptoProviderToPortPrototypeMapping] (id:13);
+  CryptoCertificateToPortPrototypeMapping: [CryptoCertificateToPortPrototypeMapping] (id:14);
+  irefCryptoKeySlotToPortPrototype: [CryptoKeySlotToPortPrototypeIref] (id:15);
+  irefCryptoProviderToPortPrototype: [CryptoProviderToPortPrototypeIref] (id:16);
+  irefCryptoCertificateToPortPrototype: [CryptoCertificateToPortPrototypeIref] (id:17);
+}
+
+table Process {
+  ruleContextKey: string (id:0);
+  shortName: string (id:1);
+  swcl_ARPath: string (id:2);
+}
+
+table CryptoKeySlotInterface {
+  ruleContextKey: string (id:0);
+  shortName: string (id:1);
+  allocateShadowCopy: bool (id:2);
+  cryptoAlgId: string (id:3);
+  cryptoObjectType: CryptoObjectTypeEnum (id:4);
+  slotCapacity: uint (id:5);
+  slotType: CryptoKeySlotTypeEnum (id:6);
+  allowedModification_allowContentTypeChange: bool (id:7);
+  allowedModification_exportability: bool (id:8);
+  allowedModification_maxNumberOfAllowedUpdates: uint (id:9);
+  allowedModification_restrictUpdate: bool (id:10);
+  keySlotInterfaceAllowedUsage: [CryptoKeySlotInterfaceAllowedUsage] (id:11);
+}
+
+table CryptoKeySlotInterfaceAllowedUsage {
+  ruleContextKey: int (id:0);
+  allowedKeyslotUsage: string (id:1);
+}
+
+table CryptoCertificateInterface {
+  ruleContextKey: string (id:0);
+  isPrivate: bool (id:1);
+  writeAccess: bool (id:2);
+}
+
+table CryptoProviderInterface {
+  ruleContextKey: string (id:0);
+}
+
+table CryptoPortPrototype {
+  ruleContextKey: string (id:0);
+  shortName: string (id:1);
+  cryptoCertificateInterface: CryptoCertificateInterface (id:2);
+  cryptoKeySlotInterface: CryptoKeySlotInterface (id:3);
+  cryptoProviderInterfac: CryptoProviderInterface (id:4);
+}
+
+table CryptoModuleInstantiation {
+  ruleContextKey: string (id:0);
+  vrte_maxKeySlotNum: uint (id:1);
+  vrte_maxNumberOfThreads: uint (id:2);
+  vrte_ipcBufferSize: uint (id:3);
+  cryptoCertificateRefs: [CryptoCertificateRefs] (id:4);
+  cryptoProviderRefs: [CryptoProviderRefs] (id:5);
+  certificateToKeySlotMapping: [CryptoCertificateToCryptoKeySlotMapping] (id:6);
+}
+
+table CryptoCertificateRefs {
+  ruleContextKey: string (id:0);
+  cryptoCertificate: CryptoCertificate (id:1);
+}
+
+table CryptoCertificate {
+  ruleContextKey: string (id:0);
+  cryptoCertificateIsPrivate: bool (id:1);
+}
+
+table CryptoProviderRefs {
+  ruleContextKey: string (id:0);
+  cryptoProvider: CryptoProvider (id:1);
+  keySlotRefs: [CryptoKeySlotRefs] (id:2);
+}
+
+table CryptoProvider {
+  ruleContextKey: string (id:0);
+}
+
+table CryptoKeySlotRefs {
+  ruleContextKey: string (id:0);
+  cryptoKeySlot: CryptoKeySlot (id:1);
+  keySlotContentAllowedUsage: [CryptoKeySlotContentAllowedUsage] (id:2);
+}
+
+table CryptoKeySlot {
+  ruleContextKey: string (id:0);
+  shortName: string (id:1);
+  allocateShadowCopy: bool (id:2);
+  cryptoAlgId: string (id:3);
+  cryptoObjectType: CryptoObjectTypeEnum (id:4);
+  slotCapacity: uint (id:5);
+  slotType: CryptoKeySlotTypeEnum (id:6);
+  allowedModification_allowContentTypeChange: bool (id:7);
+  allowedModification_exportability: bool (id:8);
+  allowedModification_maxNumberOfAllowedUpdates: uint (id:9);
+  allowedModification_restrictUpdate: bool (id:10);
+  vrte_deploymentType: string (id:11);
+  vrte_deploymentDetails: string (id:12);
+  vrte_keySlotNum: uint (id:13);
+  mappedInstanceSpecifier: string (id:14);
+  associatedProvider: string (id:15);
+  keySlotContentAllowedUsage: [CryptoKeySlotContentAllowedUsage] (id:16);
+}
+
+table CryptoKeySlotContentAllowedUsage {
+  ruleContextKey: int (id:0);
+  cryptoAllowedKeyslotUsage: string (id:1);
+}
+
+table CryptoCertificateToCryptoKeySlotMapping {
+  ruleContextKey: int (id:0);
+  cryptoCertificate: CryptoCertificate (id:1);
+  cryptoKeySlot: CryptoKeySlot (id:2);
+}
+
+table CryptoKeySlotToPortPrototypeMapping {
+  ruleContextKey: string (id:0);
+  shortName: string (id:1);
+  process: Process (id:2);
+  iref: CryptoKeySlotToPortPrototypeIref (id:3);
+  cryptoKeySlot: CryptoKeySlot (id:4);
+}
+
+table CryptoKeySlotToPortPrototypeIref {
+  ruleContextKey: string (id:0);
+  executable_shortName: string (id:1);
+  rootCPT_shortName: string (id:2);
+  process_shortName: string (id:3);
+  targetPortPrototype: CryptoPortPrototype (id:4);
+  process: Process (id:5);
+  OWNERS: [CryptoKeySlotToPortPrototypeIrefOWNERS] (id:6);
+}
+
+table CryptoKeySlotToPortPrototypeIrefOWNERS {
+  ruleContextKey: string (id:0);
+  irefOwner: CryptoKeySlotToPortPrototypeMapping (id:1);
+}
+
+table CryptoProviderToPortPrototypeMapping {
+  ruleContextKey: string (id:0);
+  shortName: string (id:1);
+  process: Process (id:2);
+  iref: CryptoProviderToPortPrototypeIref (id:3);
+  cryptoProvider: CryptoProvider (id:4);
+}
+
+table CryptoProviderToPortPrototypeIref {
+  ruleContextKey: string (id:0);
+  executable_shortName: string (id:1);
+  rootCPT_shortName: string (id:2);
+  process_shortName: string (id:3);
+  targetPortPrototype: CryptoPortPrototype (id:4);
+  process: Process (id:5);
+  OWNERS: [CryptoProviderToPortPrototypeIrefOWNERS] (id:6);
+}
+
+table CryptoProviderToPortPrototypeIrefOWNERS {
+  ruleContextKey: string (id:0);
+  irefOwner: CryptoProviderToPortPrototypeMapping (id:1);
+}
+
+table CryptoCertificateToPortPrototypeMapping {
+  ruleContextKey: string (id:0);
+  shortName: string (id:1);
+  process: Process (id:2);
+  iref: CryptoCertificateToPortPrototypeIref (id:3);
+  cryptoCertificate: CryptoCertificate (id:4);
+}
+
+table CryptoCertificateToPortPrototypeIref {
+  ruleContextKey: string (id:0);
+  executable_shortName: string (id:1);
+  rootCPT_shortName: string (id:2);
+  process_shortName: string (id:3);
+  targetPortPrototype: CryptoPortPrototype (id:4);
+  process: Process (id:5);
+  OWNERS: [CryptoCertificateToPortPrototypeIrefOWNERS] (id:6);
+}
+
+table CryptoCertificateToPortPrototypeIrefOWNERS {
+  ruleContextKey: string (id:0);
+  irefOwner: CryptoCertificateToPortPrototypeMapping (id:1);
+}
+
+root_type CRYPTOEcuCfg;

@@ -1,0 +1,13 @@
+{
+    "metadataVersionNumber": 0,
+    "mObjectUidQwordMs": 4349343275537744000,
+    "mObjectUidQwordLs": 2447950689948753000,
+    "mObjectUidVersionStamp": 0,
+    "mObjectSize": 32,
+    "mObjectType": "kPublicKey",
+    "mAlgId": "ED25519",
+    "mContentAllowedUsage": 256,
+    "mObjectEncoding": "raw",
+    "mSessionFlag": false,
+    "mObject": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c"
+  }

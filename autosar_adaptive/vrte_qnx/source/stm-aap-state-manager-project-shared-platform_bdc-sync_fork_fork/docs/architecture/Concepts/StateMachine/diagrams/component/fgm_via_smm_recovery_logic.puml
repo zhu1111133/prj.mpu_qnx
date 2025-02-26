@@ -1,0 +1,36 @@
+@startuml
+
+Title Recovery action logic moved from FGM to SMM
+
+component "EXM" as exm
+component "PHM" as phm
+
+rectangle "STM" as stm {
+
+    component "RecoveryAction" as recact
+
+    component "SMM" as smm
+
+    rectangle "FGM" as fgm {
+        component "StateClient" as stateclient
+    }
+
+    file "ARXML Config" as arxml <<Flatbuffers>>
+
+    phm <-> recact : Error information
+    recact <--> smm : Error information
+    smm <-> fgm : FunctionGroupState\n transition req/resp
+
+    note bottom of fgm
+        FGM no longer posses any information
+        about if the transition request is due
+        to a recovery action or not.
+    end note 
+
+    stateclient <-> exm
+    smm <--> arxml : Error information
+
+    
+}
+
+@enduml

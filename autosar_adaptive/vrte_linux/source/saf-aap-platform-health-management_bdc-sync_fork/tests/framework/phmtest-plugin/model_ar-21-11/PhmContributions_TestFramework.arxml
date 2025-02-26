@@ -1,0 +1,1111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>PlatformHealthManagementContributions</SHORT-NAME>
+      <ELEMENTS>
+        <PLATFORM-HEALTH-MANAGEMENT-CONTRIBUTION>
+          <SHORT-NAME>TestFramework</SHORT-NAME>
+          <CHECKPOINTS>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_0</SHORT-NAME>
+              <CHECKPOINT-ID>0</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_0</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_1</SHORT-NAME>
+              <CHECKPOINT-ID>1</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_1</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_2</SHORT-NAME>
+              <CHECKPOINT-ID>2</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_2</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_3</SHORT-NAME>
+              <CHECKPOINT-ID>3</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_3</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_4</SHORT-NAME>
+              <CHECKPOINT-ID>4</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_4</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_5</SHORT-NAME>
+              <CHECKPOINT-ID>5</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_5</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_6</SHORT-NAME>
+              <CHECKPOINT-ID>6</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_6</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_7</SHORT-NAME>
+              <CHECKPOINT-ID>7</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_7</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_p1_0</SHORT-NAME>
+              <CHECKPOINT-ID>0</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_0</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_1</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_p1_4</SHORT-NAME>
+              <CHECKPOINT-ID>4</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_4</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_1</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_10</SHORT-NAME>
+              <CHECKPOINT-ID>10</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_10</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_11</SHORT-NAME>
+              <CHECKPOINT-ID>11</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_11</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_12</SHORT-NAME>
+              <CHECKPOINT-ID>12</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_12</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT UUID="">
+              <SHORT-NAME>svcp_13</SHORT-NAME>
+              <CHECKPOINT-ID>13</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_13</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/stm_fake/stm_fake_process</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT UUID="">
+              <SHORT-NAME>svcp_14</SHORT-NAME>
+              <CHECKPOINT-ID>14</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_14</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/stm_fake/stm_fake_process</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT UUID="">
+              <SHORT-NAME>svcp_15</SHORT-NAME>
+              <CHECKPOINT-ID>15</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_15</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/exm_fake/exm_fake_process</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT UUID="">
+              <SHORT-NAME>svcp_16</SHORT-NAME>
+              <CHECKPOINT-ID>16</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_16</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/exm_fake/exm_fake_process</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT UUID="">
+              <SHORT-NAME>svcp_20</SHORT-NAME>
+              <CHECKPOINT-ID>20</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_20</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT UUID="">
+              <SHORT-NAME>svcp_21</SHORT-NAME>
+              <CHECKPOINT-ID>21</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_21</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_17</SHORT-NAME>
+              <CHECKPOINT-ID>17</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_17</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_18</SHORT-NAME>
+              <CHECKPOINT-ID>18</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_18</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_19</SHORT-NAME>
+              <CHECKPOINT-ID>19</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_19</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_22</SHORT-NAME>
+              <CHECKPOINT-ID>22</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_22</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_23</SHORT-NAME>
+              <CHECKPOINT-ID>23</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_23</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_24</SHORT-NAME>
+              <CHECKPOINT-ID>24</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_24</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_25</SHORT-NAME>
+              <CHECKPOINT-ID>25</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_25</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_26</SHORT-NAME>
+              <CHECKPOINT-ID>26</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_26</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_27</SHORT-NAME>
+              <CHECKPOINT-ID>27</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_27</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_28</SHORT-NAME>
+              <CHECKPOINT-ID>28</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_28</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_100</SHORT-NAME>
+              <CHECKPOINT-ID>100</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_100</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_101</SHORT-NAME>
+              <CHECKPOINT-ID>101</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_101</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_102</SHORT-NAME>
+              <CHECKPOINT-ID>102</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_102</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_121</SHORT-NAME>
+              <CHECKPOINT-ID>121</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_1</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_121</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_122</SHORT-NAME>
+              <CHECKPOINT-ID>122</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_1</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_122</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_0_se1</SHORT-NAME>
+              <CHECKPOINT-ID>0</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_2</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_1/cp_0</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>svcp_1_se1</SHORT-NAME>
+              <CHECKPOINT-ID>1</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_2</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_1/cp_1</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+          </CHECKPOINTS>
+          <SUPERVISION-MODE-CONDITIONS>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>svmodecondition_0_FG0_all_states</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_init</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_modeA</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_modeB</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_shutdown</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>svmodecondition_0_FG0_degraded</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_degradedsupervision</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>svmodecondition_0_FG0_no_supervision</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_nosupervision</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+          </SUPERVISION-MODE-CONDITIONS>
+          <GLOBAL-SUPERVISIONS>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>gsv_32_0</SHORT-NAME>
+              <ALIVE-SUPERVISIONS>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>asv_32_0_10</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>0.1</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_10</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>5</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>2</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>2</MAX-MARGIN>
+                  <MIN-MARGIN>1</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>asv_32_0_11</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>0.1</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_11</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>5</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>1</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>2</MAX-MARGIN>
+                  <MIN-MARGIN>0</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>asv_32_0_12</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>0.1</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_12</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>5</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>1</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>4294967295</MAX-MARGIN>
+                  <MIN-MARGIN>1</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>asv_32_0_10_degraded</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>0.1</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_10</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>5</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>10</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>2</MAX-MARGIN>
+                  <MIN-MARGIN>1</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>asv_32_0_101_slow</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>2.0</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_20</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>5</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>2</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>2</MAX-MARGIN>
+                  <MIN-MARGIN>1</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+              </ALIVE-SUPERVISIONS>
+              <DEADLINE-SUPERVISIONS>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_32_0_0to4</SHORT-NAME>
+                  <MAX-DEADLINE>0.1</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.01</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_dsv_32_0_0to4</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_32_0_1to4</SHORT-NAME>
+                  <MAX-DEADLINE>1.2</MAX-DEADLINE>
+                  <MIN-DEADLINE>9.0E-4</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_dsv_32_0_1to4</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_32_0_1to6</SHORT-NAME>
+                  <MAX-DEADLINE>1.5</MAX-DEADLINE>
+                  <MIN-DEADLINE>9.0E-4</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_dsv_32_0_1to6</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_32_0_2to5</SHORT-NAME>
+                  <MAX-DEADLINE>1.0</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.0</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_dsv_32_0_2to5</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_32_0_3to6</SHORT-NAME>
+                  <MAX-DEADLINE>2.0</MAX-DEADLINE>
+                  <MIN-DEADLINE>1.0</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_dsv_32_0_3to6</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_32_0_6to7</SHORT-NAME>
+                  <MAX-DEADLINE>INF</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.01</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_dsv_32_0_6to7</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_32_0_0to4_degraded</SHORT-NAME>
+                  <MAX-DEADLINE>0.5</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.01</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_dsv_32_0_0to4</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+              </DEADLINE-SUPERVISIONS>
+              <LOGICAL-SUPERVISIONS>
+                <LOGICAL-SUPERVISION>
+                  <SHORT-NAME>lsv_0</SHORT-NAME>
+                  <INITIAL-CHECKPOINT-REFS>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_20</INITIAL-CHECKPOINT-REF>
+                  </INITIAL-CHECKPOINT-REFS>
+                  <FINAL-CHECKPOINT-REFS>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_21</FINAL-CHECKPOINT-REF>
+                  </FINAL-CHECKPOINT-REFS>
+                  <TRANSITION-REFS>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_lsv_0_20to21</TRANSITION-REF>
+                  </TRANSITION-REFS>
+                </LOGICAL-SUPERVISION>
+                <LOGICAL-SUPERVISION>
+                  <SHORT-NAME>lsv_1</SHORT-NAME>
+                  <INITIAL-CHECKPOINT-REFS>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_22</INITIAL-CHECKPOINT-REF>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_23</INITIAL-CHECKPOINT-REF>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_27</INITIAL-CHECKPOINT-REF>
+                  </INITIAL-CHECKPOINT-REFS>
+                  <FINAL-CHECKPOINT-REFS>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_24</FINAL-CHECKPOINT-REF>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_26</FINAL-CHECKPOINT-REF>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_28</FINAL-CHECKPOINT-REF>
+                  </FINAL-CHECKPOINT-REFS>
+                  <TRANSITION-REFS>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_lsv_1_23to22</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_lsv_1_23to24</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_lsv_1_22to25</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_lsv_1_22to23</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_lsv_1_22to24</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_lsv_1_27to28</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_lsv_1_25to24</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_lsv_1_25to26</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_lsv_1_25to25</TRANSITION-REF>
+                  </TRANSITION-REFS>
+                </LOGICAL-SUPERVISION>
+                <LOGICAL-SUPERVISION>
+                  <SHORT-NAME>lsv_2</SHORT-NAME>
+                  <INITIAL-CHECKPOINT-REFS>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_100</INITIAL-CHECKPOINT-REF>
+                  </INITIAL-CHECKPOINT-REFS>
+                  <FINAL-CHECKPOINT-REFS>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_122</FINAL-CHECKPOINT-REF>
+                  </FINAL-CHECKPOINT-REFS>
+                  <TRANSITION-REFS>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_lsv_2_100to101</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_lsv_2_101to102</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_lsv_2_102to121</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_lsv_2_121to122</TRANSITION-REF>
+                  </TRANSITION-REFS>
+                </LOGICAL-SUPERVISION>
+                <LOGICAL-SUPERVISION>
+                  <SHORT-NAME>lsv_32_0_17_18_19</SHORT-NAME>
+                  <INITIAL-CHECKPOINT-REFS>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_17</INITIAL-CHECKPOINT-REF>
+                  </INITIAL-CHECKPOINT-REFS>
+                  <FINAL-CHECKPOINT-REFS>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_19</FINAL-CHECKPOINT-REF>
+                  </FINAL-CHECKPOINT-REFS>
+                  <TRANSITION-REFS>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_lsv_32_0_17to18</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_lsv_32_0_18to19</TRANSITION-REF>
+                  </TRANSITION-REFS>
+                </LOGICAL-SUPERVISION>
+                <LOGICAL-SUPERVISION>
+                  <SHORT-NAME>lsv_0_degraded</SHORT-NAME>
+                  <INITIAL-CHECKPOINT-REFS>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_20</INITIAL-CHECKPOINT-REF>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_22</INITIAL-CHECKPOINT-REF>
+                  </INITIAL-CHECKPOINT-REFS>
+                  <FINAL-CHECKPOINT-REFS>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_21</FINAL-CHECKPOINT-REF>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_23</FINAL-CHECKPOINT-REF>
+                  </FINAL-CHECKPOINT-REFS>
+                  <TRANSITION-REFS>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_lsv_0_20to21</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/cptransition_lsv_1_22to23</TRANSITION-REF>
+                  </TRANSITION-REFS>
+                </LOGICAL-SUPERVISION>
+              </LOGICAL-SUPERVISIONS>
+              <NO-SUPERVISIONS>
+                <NO-SUPERVISION>
+                  <SHORT-NAME>no_supervision_p0</SHORT-NAME>
+                  <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+                  <TARGET-PHM-SUPERVISED-ENTITY-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</TARGET-R-PORT-PROTOTYPE-REF>
+                  </TARGET-PHM-SUPERVISED-ENTITY-IREF>
+                </NO-SUPERVISION>
+              </NO-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_all_states</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/dsv_32_0_0to4</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/dsv_32_0_1to4</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/dsv_32_0_1to6</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/dsv_32_0_2to5</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/dsv_32_0_3to6</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/dsv_32_0_6to7</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/asv_32_0_10</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/asv_32_0_11</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/asv_32_0_12</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="LOGICAL-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/lsv_0</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="LOGICAL-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/lsv_1</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="LOGICAL-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/lsv_2</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="LOGICAL-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/lsv_32_0_17_18_19</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/asv_32_0_101_slow</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.1</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PlatformHealthManagementContributions/TestFramework/svmodecondition_0_FG0_all_states</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_degraded</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/asv_32_0_10_degraded</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/dsv_32_0_0to4_degraded</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="LOGICAL-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/lsv_0_degraded</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.5</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PlatformHealthManagementContributions/TestFramework/svmodecondition_0_FG0_degraded</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_no_supervision</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="NO-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0/no_supervision_p0</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PlatformHealthManagementContributions/TestFramework/svmodecondition_0_FG0_no_supervision</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_lsv_2_100to101</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_100</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_101</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_lsv_2_121to122</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_121</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_122</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_lsv_2_101to102</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_101</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_102</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_lsv_2_102to121</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_102</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_121</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_dsv_32_0_0to4</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_0</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_4</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_dsv_32_0_1to4</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_1</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_4</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_dsv_32_0_1to6</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_1</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_6</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_dsv_32_0_2to5</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_2</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_5</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_dsv_32_0_3to6</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_3</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_6</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_dsv_32_0_6to7</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_6</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_7</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_lsv_0_20to21</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_20</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_21</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_lsv_1_27to28</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_27</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_28</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_lsv_1_23to22</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_23</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_22</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_lsv_1_22to23</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_22</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_23</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_lsv_1_22to24</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_22</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_24</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_lsv_1_25to24</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_25</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_24</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_lsv_1_25to26</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_25</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_26</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_lsv_1_22to25</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_22</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_25</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_lsv_1_23to24</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_23</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_24</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_lsv_32_0_17to18</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_17</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_18</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_lsv_32_0_18to19</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_18</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_19</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_lsv_1_25to25</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_25</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_25</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>gsv_32_p0_p1</SHORT-NAME>
+              <ALIVE-SUPERVISIONS>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>asv_32_0</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>0.1</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_11</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>5</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>10</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>2</MAX-MARGIN>
+                  <MIN-MARGIN>2</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+              </ALIVE-SUPERVISIONS>
+              <DEADLINE-SUPERVISIONS>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_32_1_0to4</SHORT-NAME>
+                  <MAX-DEADLINE>1.0</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.0</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_p0_p1/cptransition_dsv_32_1_0to4</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+              </DEADLINE-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_all_states</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_p0_p1/dsv_32_1_0to4</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_p0_p1/asv_32_0</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.1</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PlatformHealthManagementContributions/TestFramework/svmodecondition_0_FG0_all_states</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_dsv_32_1_0to4</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_p1_0</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_p1_4</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>gsv_33_0</SHORT-NAME>
+              <DEADLINE-SUPERVISIONS>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_33_0</SHORT-NAME>
+                  <MAX-DEADLINE>10.0</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.0</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_33_0/cptransition_33_0_0to4</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+              </DEADLINE-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_all_states</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_33_0/dsv_33_0</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PlatformHealthManagementContributions/TestFramework/svmodecondition_0_FG0_all_states</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_33_0_0to4</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_0</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_4</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>gsv_stm_fake</SHORT-NAME>
+              <DEADLINE-SUPERVISIONS>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_stm_fake</SHORT-NAME>
+                  <MAX-DEADLINE>1.0</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.0</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_stm_fake/cptransition_stm_fake</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+              </DEADLINE-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_all_states</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_stm_fake/dsv_stm_fake</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PlatformHealthManagementContributions/TestFramework/svmodecondition_0_FG0_all_states</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION S="" UUID="">
+                  <SHORT-NAME>cptransition_stm_fake</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_14</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_13</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>gsv_exm_fake</SHORT-NAME>
+              <DEADLINE-SUPERVISIONS>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_exm_fake</SHORT-NAME>
+                  <MAX-DEADLINE>1.0</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.0</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_exm_fake/cptransition_exm_fake</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+              </DEADLINE-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_all_states</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_exm_fake/dsv_exm_fake</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PlatformHealthManagementContributions/TestFramework/svmodecondition_0_FG0_all_states</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION S="" UUID="">
+                  <SHORT-NAME>cptransition_exm_fake</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_15</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_16</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>gsv_34_0_1</SHORT-NAME>
+              <ALIVE-SUPERVISIONS>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>asv_34_0_10</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>0.1</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_10</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>5</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>2</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>2</MAX-MARGIN>
+                  <MIN-MARGIN>1</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+              </ALIVE-SUPERVISIONS>
+              <DEADLINE-SUPERVISIONS>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_se1_34_0to1</SHORT-NAME>
+                  <MAX-DEADLINE>10.0</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.0</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_34_0_1/cptransition_33_se1_0to1</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+              </DEADLINE-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_all_states</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_34_0_1/dsv_se1_34_0to1</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_34_0_1/asv_34_0_10</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PlatformHealthManagementContributions/TestFramework/svmodecondition_0_FG0_all_states</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_33_se1_0to1</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_0_se1</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_1_se1</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>gsv_34_0_1_withtolerance</SHORT-NAME>
+              <ALIVE-SUPERVISIONS>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>asv_34_0_10</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>0.1</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_10</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>5</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>2</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>2</MAX-MARGIN>
+                  <MIN-MARGIN>1</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+              </ALIVE-SUPERVISIONS>
+              <DEADLINE-SUPERVISIONS>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_se1_34_0to1</SHORT-NAME>
+                  <MAX-DEADLINE>10.0</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.0</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_34_0_1_withtolerance/cptransition_33_se1_0to1</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+              </DEADLINE-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_all_states</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_34_0_1_withtolerance/dsv_se1_34_0to1</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_34_0_1_withtolerance/asv_34_0_10</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>1.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PlatformHealthManagementContributions/TestFramework/svmodecondition_0_FG0_all_states</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_33_se1_0to1</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_0_se1</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_1_se1</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>gsv_35_se1</SHORT-NAME>
+              <ALIVE-SUPERVISIONS>
+                <ALIVE-SUPERVISION S="">
+                  <SHORT-NAME>asv_35_1_10</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>0.1</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_0_se1</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>5</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>2</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>2</MAX-MARGIN>
+                  <MIN-MARGIN>1</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+              </ALIVE-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_all_states</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_35_se1/asv_35_1_10</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.1</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PlatformHealthManagementContributions/TestFramework/svmodecondition_0_FG0_all_states</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>gsv_32_p0_p1_0tolerance</SHORT-NAME>
+              <ALIVE-SUPERVISIONS>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>asv_32_0</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>0.1</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_11</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>5</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>10</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>2</MAX-MARGIN>
+                  <MIN-MARGIN>2</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+              </ALIVE-SUPERVISIONS>
+              <DEADLINE-SUPERVISIONS>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_32_1_0to4_gsv_tolerance</SHORT-NAME>
+                  <MAX-DEADLINE>1.0</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.0</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_32_p0_p1_0tolerance/cptransition_dsv_32_1_0to4</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+              </DEADLINE-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_all_states</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_p0_p1_0tolerance/dsv_32_1_0to4_gsv_tolerance</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_p0_p1_0tolerance/asv_32_0</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PlatformHealthManagementContributions/TestFramework/svmodecondition_0_FG0_all_states</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_dsv_32_1_0to4</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_p1_0</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_p1_4</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>gsv_only_logical</SHORT-NAME>
+              <LOGICAL-SUPERVISIONS>
+                <LOGICAL-SUPERVISION>
+                  <SHORT-NAME>lsv_no_deadline_no_alive</SHORT-NAME>
+                  <INITIAL-CHECKPOINT-REFS>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_20</INITIAL-CHECKPOINT-REF>
+                  </INITIAL-CHECKPOINT-REFS>
+                  <FINAL-CHECKPOINT-REFS>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_21</FINAL-CHECKPOINT-REF>
+                  </FINAL-CHECKPOINT-REFS>
+                  <TRANSITION-REFS>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContributions/TestFramework/gsv_only_logical/cptransition_lsv_0_20to21</TRANSITION-REF>
+                  </TRANSITION-REFS>
+                </LOGICAL-SUPERVISION>
+              </LOGICAL-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_all_states</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="LOGICAL-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_only_logical/lsv_no_deadline_no_alive</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.1</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PlatformHealthManagementContributions/TestFramework/svmodecondition_0_FG0_all_states</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>cptransition_lsv_0_20to21</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_20</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContributions/TestFramework/svcp_21</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+          </GLOBAL-SUPERVISIONS>
+          <HEALTH-CHANNELS>
+            <HEALTH-CHANNEL-EXTERNAL-STATUS>
+              <SHORT-NAME>hces_p0_0</SHORT-NAME>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </HEALTH-CHANNEL-EXTERNAL-STATUS>
+            <HEALTH-CHANNEL-EXTERNAL-STATUS>
+              <SHORT-NAME>hces_p0_1</SHORT-NAME>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </HEALTH-CHANNEL-EXTERNAL-STATUS>
+            <HEALTH-CHANNEL-EXTERNAL-STATUS>
+              <SHORT-NAME>hces_p1_0</SHORT-NAME>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_1</PROCESS-REF>
+            </HEALTH-CHANNEL-EXTERNAL-STATUS>
+            <HEALTH-CHANNEL-EXTERNAL-STATUS>
+              <SHORT-NAME>hces_p1_1</SHORT-NAME>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_1</PROCESS-REF>
+            </HEALTH-CHANNEL-EXTERNAL-STATUS>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>hcsv_32_0</SHORT-NAME>
+              <RECOVERY-NOTIFICATION>
+                <SHORT-NAME>recovery_notification_32_0</SHORT-NAME>
+                <RECOVERY-NOTIFICATION-TIMEOUT>0.8</RECOVERY-NOTIFICATION-TIMEOUT>
+              </RECOVERY-NOTIFICATION>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_0</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>hcsv_32_1</SHORT-NAME>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_32_p0_p1</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>hcsv_33_0</SHORT-NAME>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_33_0</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>hcsv_stm_fake</SHORT-NAME>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_stm_fake</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>hcsv_exm_fake</SHORT-NAME>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PlatformHealthManagementContributions/TestFramework/gsv_exm_fake</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+          </HEALTH-CHANNELS>
+        </PLATFORM-HEALTH-MANAGEMENT-CONTRIBUTION>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

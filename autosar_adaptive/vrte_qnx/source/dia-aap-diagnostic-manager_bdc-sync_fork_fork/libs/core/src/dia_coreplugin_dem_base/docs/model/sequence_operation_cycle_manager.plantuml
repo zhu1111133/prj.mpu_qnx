@@ -1,0 +1,46 @@
+' \copyright  (c) 2019 Robert Bosch GmbH. All rights reserved.
+'
+@startuml
+
+   boundary IDemOperationCycleManager
+   participant "DemOperationCycleManager" << (S,#FF7700) Singleton >> 
+
+   == Initialization ==
+
+   IDemOperationCycleManager -> DemOperationCycleManager : addOperationCycle ( DemOperationCycle )
+   DemOperationCycleManager  -> DemOperationCycleManager : addPlugin ( DemOperationCycle )
+   DemOperationCycleManager  -> DemOperationCycle : setup()
+   alt DemOperationCycle->isAutoStarted ( )
+      DemOperationCycleManager  -> DemOperationCycle : operationCycleStart ( )
+      hnote over DemOperationCycleManager : inform Listener
+   end
+
+   == Activation/Deactivation ==
+
+   IDemOperationCycleManager -> DemOperationCycleManager : operationCycleStart ( UID, Notify )
+   alt DemOperationCycle->operationCycleIsActive ( )
+      DemOperationCycleManager -> DemOperationCycle : operationCycleEnd ( UID )
+      hnote over DemOperationCycleManager : inform Listener  if "Notify == End or Notify == StartEnd" is set
+      DemOperationCycleManager -> DemOperationCycle : operationCycleStart ( UID )
+      hnote over DemOperationCycleManager : inform Listener if "Notify == Start or Notify == StartEnd" is set
+   else !DemOperationCycle->operationCycleIsActive ( )
+      DemOperationCycleManager -> DemOperationCycle : operationCycleStart ( UID )
+      hnote over DemOperationCycleManager : inform Listener if "Notify == Start or Notify == StartEnd" is set
+   end
+   IDemOperationCycleManager -> DemOperationCycleManager : operationCycleEnd ( UID, Notify )
+   alt DemOperationCycle->operationCycleIsActive ( )
+      DemOperationCycleManager -> DemOperationCycle : operationCycleEnd ( UID )
+      hnote over DemOperationCycleManager : inform Listener  if "Notify == End or Notify == StartEnd" is set
+   end
+
+   == Closing ==
+
+   IDemOperationCycleManager -> DemOperationCycleManager : removeOperationCycle ( UID )
+   alt DemOperationCycle->isAutoEnded ( )
+      DemOperationCycleManager  -> DemOperationCycle : operationCycleEnd ( )
+      hnote over DemOperationCycleManager : inform Listener
+   end
+   DemOperationCycleManager  -> DemOperationCycleManager : removePlugin ( DemOperationCycle )
+   DemOperationCycleManager  -> DemOperationCycle : tearDown ( )
+
+@enduml 

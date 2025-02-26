@@ -1,0 +1,32 @@
+@startuml PubSub_Startup_Sequence
+!pragma teoz true
+
+title Connection example with IAM\n
+
+box Process A
+  participant IAM
+  participant Provider as "ProviderEndpoint"
+end box
+
+box Process B
+    participant User as "UserEndpoint"
+end box
+
+group Connect
+  activate User
+  User -> User : state = kConnectionPending
+  User --> Provider : ConnectRequest(ProviderId)
+  deactivate User
+  activate Provider
+  Provider -> IAM : check uid_B\n(via proc socket)
+  activate IAM
+  return acknowledged
+  Provider -> Provider : initialize &\nassign sessionId
+  Provider --> User : ConnectionAcknowledge\n(sessionId)
+  deactivate Provider
+  activate User
+  User -> User : state = kConnected &\nstore sessionId
+  deactivate User
+end
+
+@enduml

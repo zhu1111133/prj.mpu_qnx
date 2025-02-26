@@ -1,0 +1,21 @@
+@startuml
+
+title SoftwareCluster SWCL_ExM_QT
+
+' MachineFG
+state "FunctionGroup: MachineFG" as MachineFG {
+    state "Off" as off_machinefg
+
+    [*] --> off_machinefg
+    off_machinefg --r> Startup
+    Startup : process_A
+
+    Startup -d-> Shutdown
+    Startup -d-> Restart
+
+    Shutdown --> [*]
+    Restart --> [*]
+}
+
+
+@enduml

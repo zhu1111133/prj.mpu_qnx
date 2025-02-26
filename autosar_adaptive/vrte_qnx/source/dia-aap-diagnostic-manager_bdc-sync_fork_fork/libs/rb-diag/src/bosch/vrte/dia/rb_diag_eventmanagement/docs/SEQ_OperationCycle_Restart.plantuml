@@ -1,0 +1,31 @@
+@startuml
+title ara::diag::OperationCycle RestartOperationCycle
+
+boundary    "bosch::vrte::dia::rb_diag_eventmanagement::ara_com::\noperationcycle::proxy::CRbDiagOperationCycleProxy" as opcyc_proxy
+participant "ara::diag::internal::\nOperationCycleImpl" as handler
+participant "ara::diag::\nOperationCycle" as api
+participant "Swc1::\nOperationCycleUser" as asw
+
+    asw->api++: result = operation_cycle.RestartOperationCycle()
+        api->handler++: impl->SetOperationCycle(ara::diag::internal::kOperationCycleStart)
+            handler->opcyc_proxy++: future = m_proxy->m_state.Set(operation_cycle)
+                opcyc_proxy->>[: ara::com method call
+                return future
+            par
+                handler->handler: status = future.wait_for(std::chrono::milliseconds(kFutureWaitTimeMS))
+                note left: kFutureWaitTimeMS is statically defined (currently 500ms).
+            else
+                [->>opcyc_proxy: ara::com method return
+                    opcyc_proxy->>handler: future ready
+            end
+
+            break future_status != kReady
+                handler->handler: log error and return with kBusy
+            end
+            handler->handler: result = future.GetResult()
+            break !result.HasValue()
+                handler->handler: log error and return with kGenericError
+            end
+            return ara::core::Result<void>::FromValue()
+        return result
+@enduml

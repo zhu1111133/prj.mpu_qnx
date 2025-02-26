@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0" name="com.bosch.vrte.adaptive.headless.app.impl.SerializerCommand">
+   <property name="AppFunctionName" value="serializer"/>
+   <property name="AppFunctionType" value="base"/>
+   <property name="AppFunctionDescription" value="serializer app function"/>
+   <property name="AppFunctionParam_incremental" value="incremental,inc,,?,write only new or modified files"/>
+   <service>
+      <provide interface="com.bosch.vrte.adaptive.headless.app.impl.SerializerCommand"/>
+   </service>
+   <reference bind="setHelper" interface="com.bosch.vrte.adaptive.core.cli.api.ICommandRunnableHelper" name="Helper"/>
+   <implementation class="com.bosch.vrte.adaptive.headless.app.impl.SerializerCommand"/>
+</scr:component>

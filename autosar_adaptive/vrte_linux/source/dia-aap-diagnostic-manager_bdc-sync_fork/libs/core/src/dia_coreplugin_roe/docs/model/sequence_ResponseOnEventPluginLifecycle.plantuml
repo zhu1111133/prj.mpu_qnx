@@ -1,0 +1,221 @@
+' \copyright (c) 2022 Robert Bosch GmbH. All rights reserved.
+' 
+
+@startuml
+
+title: ResponseOnEvent plugin lifecycle sequence diagram
+
+participant "ukernel::PluginManager" as pluginManager
+
+box "dia::roe" #AliceBlue
+    participant "CorePluginROE" as plugin <<ukernel::Plugin>>
+    participant "ResponseOnEventManager" as manager <<Singleton>>
+    participant "ResponseOnEventTimer" as timer <<ukernel::Timer>>
+    participant "[Concrete]ROECollectionStrategyDID" as strategy <<ROECollectionStrategyDID>>
+    participant "ResponseOnEventDIDScheduler" as DIDScheduler <<ResonseOnEventScheduler, dem::IPersistentObject>>
+end box
+
+pluginManager -> plugin++ : setup()
+pluginManager <-- plugin-- : DIA_SUCCESS
+
+...
+
+pluginManager -> plugin++ : factoryMethodInstall( UID f_uid )
+
+plugin -> plugin: m_isROEConfigured = isROEServiceConfigured()
+
+alt true == m_isROEConfigured
+    hnote over plugin : Creating and Installing ResponseOnEventManager
+
+    plugin -> manager ** : m_manager_sp = getInstanceOfResponseOnEventManager()
+        manager++
+        manager -> timer**
+            timer++
+        return
+    return
+    
+    alt nullptr == m_manager_sp
+        pluginManager <-- plugin : DIA_E_INVALID_POINTER    
+    else
+        pluginManager <-- plugin : DIA_SUCCESS    
+    end
+else
+    hnote over plugin : ROE service is not configured: nothing to do, just return success.
+    pluginManager <-- plugin-- : DIA_SUCCESS
+end
+
+...
+
+pluginManager -> plugin++ : factoryMethodActivate( UID f_uid )
+
+alt true == m_isROEConfigured
+    plugin -> plugin++: result = loadROEConfiguration()
+        ref over plugin
+            See Response On Event Load Configuration
+        end ref
+    return
+
+    alt result != DIA_SUCCESS
+        plugin --> pluginManager: result
+    else
+        hnote over manager : If the client wants the ROEManager to use a custom DID collection strategy, it can\ncall the setCreateDIDCollectionStrategyFunction( functor ) method.
+
+        plugin -> manager++: result = activate()
+            alt DIA_SUCCESS != loadDIDLengths()
+                manager --> plugin: DIA_FAILED
+            else
+                alt false == startListeningToSessionChanges()
+                    manager --> plugin: DIA_FAILED
+                else
+                    hnote over manager : setup the timer
+                    manager -> timer++: result = setup( m_configuration.m_msResponseOnEventSchedulerRate, true )
+                    return
+
+                    alt DIA_SUCCESS != result
+                        manager --> plugin: DIA_FAILED
+                    else
+                        hnote over manager : create and setup the DID collection strategy
+                        manager -> manager++: result = setupCollectionStrategy()
+
+                            manager -> manager++: m_roeCollectionStrategyDID = m_createDIDReadStrategy_fn()
+                                manager -> strategy**
+                                    strategy++
+                                return
+                            return std::shared_ptr<DefaultCollectionStrategyDID>
+
+                            manager -> strategy++: result = setup()
+                            return 
+
+                            alt DIA_SUCCESS != result
+                                manager --> manager: DIA_FAILED
+                            else
+                                manager --> manager: DIA_SUCCESS
+                            end 
+                        return
+
+                        alt DIA_SUCCESS != result
+                            manager --> plugin: DIA_FAILED
+                        else
+                            hnote over manager : create and setup the DID scheduler
+                            manager -> manager++: result = setupSchedulers()
+                                
+                                manager -> DIDScheduler** : std::make_shared<ResponseOnEventDIDScheduler>( m_schedulersTimer, m_configuration, m_roeCollectionStrategyDID.get() )
+                                    DIDScheduler++
+                                return
+
+                                manager -> DIDScheduler++: result = setup()
+                                    ref over DIDScheduler: See ResponseOnEventDIDScheduler setup and tearDown diagram
+                                return
+
+                                alt DIA_SUCCESS != result
+                                    manager --> manager: DIA_FAILED
+                                else
+                                    manager --> manager: DIA_SUCCESS
+                                end 
+                            return
+
+                            alt DIA_SUCCESS != result
+                                manager --> plugin: DIA_FAILED
+                            else
+                                manager -> manager++: result = loadPersistedEvents()
+                                    ref over manager
+                                        See Response On Event Load Persisted Events
+                                    end ref
+                                return
+
+                                alt DIA_SUCCESS != result
+                                    manager --> plugin: DIA_FAILED
+                                end
+                            end
+
+                        end
+
+                    end
+                end
+            end
+
+        return DIA_SUCCESS    
+    end
+    pluginManager <-- plugin : result
+else
+    hnote over plugin : ROE service is not configured: nothing to do, just return success.
+    pluginManager <-- plugin-- : DIA_SUCCESS
+end
+
+...
+
+pluginManager -> plugin++ : factoryMethodDeactivate( UID f_uid )
+
+alt true == m_isROEConfigured
+    plugin -> manager++: result = deactivate()
+        manager -> manager: result = DIA_SUCCESS
+
+        alt false == stopListeningToSessionChanges()
+            manager -> manager: result = DIA_FAILED
+        end
+
+        hnote over manager : tear down the schedulers
+        manager -> manager++: tearDownResult = tearDownSchedulers()
+            
+            manager -> manager++: savePersistedEvent()
+                ref over manager
+                    See Response On Event Save Persisted Events
+                end ref
+            return
+
+            manager -> DIDScheduler++: tearDown()
+                ref over DIDScheduler: See ResponseOnEventDIDScheduler setup and tearDown diagram
+            return
+        return
+
+        alt DIA_SUCCESS != tearDownResult
+            manager -> manager: result = DIA_FAILED
+        end
+
+        hnote over manager : tear down the collection strategy
+        manager -> manager++: tearDownResult = tearDownCollectionStrategy()
+            manager -> strategy++: tearDown()
+            return
+        return
+
+        alt DIA_SUCCESS != tearDownResult
+            manager -> manager: result = DIA_FAILED
+        end
+        
+        hnote over manager : tear down/stop the timer
+        manager -> timer++: tearDownResult = tearDown()
+        return
+
+        alt DIA_SUCCESS != tearDownResult
+            manager -> manager: result = DIA_FAILED
+        end
+        
+    return
+    pluginManager <-- plugin : result
+else
+    hnote over plugin : ROE service is not configured: nothing to do, just return success.
+    pluginManager <-- plugin-- : DIA_SUCCESS    
+end
+
+...
+
+pluginManager -> plugin++ : factoryMethodDeinstall( UID f_uid )
+
+alt true == m_isROEConfigured
+    plugin -> manager++: g_releaseInstanceOfResponseOnEventManager_fp()
+        manager -> manager++: tearDown()
+        return
+    return
+    destroy DIDScheduler
+    destroy strategy
+    destroy timer
+    destroy manager
+end
+pluginManager <-- plugin-- : DIA_SUCCESS
+
+...
+
+pluginManager -> plugin++ : shutdown()
+pluginManager <-- plugin-- : DIA_SUCCESS
+
+@enduml

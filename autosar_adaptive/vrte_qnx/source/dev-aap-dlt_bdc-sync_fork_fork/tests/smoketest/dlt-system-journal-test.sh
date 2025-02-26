@@ -1,0 +1,1 @@
+../../smoketest/dlt-system-journal-test.sh

@@ -1,0 +1,44 @@
+@startuml
+card "Bus-Active\n(Physical Networking)" as Anode {
+    frame ECU2 as ecu2 #LightYellow {
+        component NM as nm2 #LightYellow
+    }
+    frame ECU1 as ecu1 #LightYellow {
+        component NM as nm1 #LightYellow
+    }
+    frame ECU3 as ecu3 #LightYellow {
+        component NM as nm3 #LightYellow
+    }
+    interface "eth" as eth #LightYellow
+
+    ecu1 - eth
+    ecu2 - eth
+    ecu3 - eth
+
+    nm1 -[hidden]r- nm2
+    nm1 -[hidden]r- nm3
+    nm2 -[hidden]d- nm3
+}
+
+card "Bus-Active\n(Partial Networking)" as Pnode {
+    frame ECU2 as Pecu2 #LightGray {
+        component NM as Pnm2 #LightGray
+    }
+    frame ECU1 as Pecu1 #LightYellow {
+        component NM as Pnm1 #LightYellow
+    }
+    frame ECU3 as Pecu3 #LightYellow {
+        component NM as Pnm3 #LightYellow
+    }
+    interface "eth" as Peth #LightYellow
+
+    Pecu1 - Peth
+    Pecu2 - Peth
+    Pecu3 - Peth
+
+    Pnm1 -[hidden]r- Pnm2
+    Pnm1 -[hidden]r- Pnm3
+    Pnm2 -[hidden]d- Pnm3
+}
+@enduml
+

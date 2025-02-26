@@ -1,0 +1,97 @@
+file = {
+  name = null
+  refId = null
+  contextKey = null
+  fileName = softwarecluster4/PHMCORE__SoftwareCluster4
+  structureNode = PHMCORE null: 1.0
+  containers = {
+    container = {
+      name = config
+      contextKey = []
+      many = true
+      structureContainer = config [2] : PhmConfig [4] : NONE
+      datanodes = {
+        node = {
+          name = PhmConfig
+          refId = /Machine3/Machine3/GenericModuleInstantiation/@adminData/@sdgs.-1/@sdgContentsType/@sdgs.0
+          contextKey = null
+          structureNode = PhmConfig [4] : NONE
+          attributes = {
+            attribute = {
+              name = periodicity
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = periodicity [2] : uint
+              values = [100]
+            }
+            attribute = {
+              name = bufferSizeSupervisedEntity
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = bufferSizeSupervisedEntity [3] : uint
+              values = [101]
+            }
+            attribute = {
+              name = bufferSizeAliveSupervision
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = bufferSizeAliveSupervision [4] : uint
+              values = [102]
+            }
+            attribute = {
+              name = bufferSizeDeadlineSupervision
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = bufferSizeDeadlineSupervision [5] : uint
+              values = [103]
+            }
+            attribute = {
+              name = bufferSizeLogicalSupervision
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = bufferSizeLogicalSupervision [6] : uint
+              values = [104]
+            }
+            attribute = {
+              name = bufferSizeLocalSupervision
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = bufferSizeLocalSupervision [7] : uint
+              values = [105]
+            }
+            attribute = {
+              name = bufferSizeGlobalSupervision
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = bufferSizeGlobalSupervision [8] : uint
+              values = [106]
+            }
+            attribute = {
+              name = enableTerminationRequest
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = enableTerminationRequest [0] : bool
+              values = [false]
+            }
+            attribute = {
+              name = hasValueEnableTerminationRequest
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = hasValueEnableTerminationRequest [1] : bool
+              values = [1]
+            }
+          }
+        }
+      }
+    }
+  }
+}

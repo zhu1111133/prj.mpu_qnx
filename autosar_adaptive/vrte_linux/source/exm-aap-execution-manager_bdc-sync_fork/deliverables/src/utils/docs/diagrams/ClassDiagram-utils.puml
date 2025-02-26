@@ -1,0 +1,664 @@
+@startuml
+skinparam groupInheritance 1
+skinparam linetype polyline
+
+set namespaceSeparator ::
+class exm::FuncGroupId {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+int16_t <|-- exm::FuncGroupId
+class exm::utils::vector {
+__ Variables __
++ VALUE_T value_type
++ VALUE_T* pointer
++ VALUE_T* const_pointer
++ VALUE_T* iterator
++ VALUE_T* const_iterator
++ VALUE_T& reference
++ VALUE_T& const_reference
++ uint32_t size_type
+- uint32_t usedElements
+__ Methods __
+__ Operators __
+}
+class exm::utils::SchedulingParameters {
+__ Variables __
+- Integer sch_policy
+- sched_param sch_param
+- bool sch_configured
+- Integer SCHED_FIFO_MIN
+- Integer SCHED_RR_MIN
+- Integer SCHED_OTHER_MIN
+- Integer SCHED_FIFO_MAX
+- Integer SCHED_RR_MAX
+- Integer SCHED_OTHER_MAX
+__ Methods __
++  ~SchedulingParameters( )
++  SchedulingParameters(const SchedulingParameters&)
++ Integer Get_SchedulingPolicy( )
++  Get_SchedulingPriority( )
++ bool IsSchedulingConfigured( )
+__ Operators __
+}
+class exm::utils::IMutex {
+__ Variables __
+__ Methods __
++  Lock( )
++  TryLock( )
++  Unlock( )
+__ Operators __
+}
+class exm::utils::ExecInstanceAttr {
+__ Variables __
+- uint32_t cpumask
+- SchedulingParameters schedulingParam
+- Credentials credentials
+- String qnx_secpol_type_name
+- ResourceGroupId registeredResourceGroup
+- ProcessLimits plimits
+__ Methods __
++  ~ExecInstanceAttr( )
++  ExecInstanceAttr(void void)
++ uint32_t get_cpumask( )
++ uid_t get_uid( )
++ gid_t get_gid( )
++ uint32_t get_ngroups( )
++ void set_credentials(uid_t uid_, gid_t gid_)
++ StdReturnType set_qnx_secpol_type(char* secpol_type_name_)
++ ResourceGroupId GetResourceGroupId( )
++ StdReturnType SetProcessLimit(ProcessLimit& plimit)
++ utils::ProcessLimits& GetProcessLimits( )
+__ Operators __
+}
+exm::utils::ExecInstanceAttr o-- exm::utils::SchedulingParameters
+exm::utils::ExecInstanceAttr o-- exm::utils::Credentials
+exm::utils::ExecInstanceAttr o-- exm::utils::String
+exm::utils::ExecInstanceAttr o-- exm::ResourceGroupId
+exm::utils::ExecInstanceAttr o-- exm::utils::ProcessLimits
+class exm::utils::IsDerivedFrom {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+class exm::utils::No {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+No o-- IsDerivedFrom
+class exm::utils::Yes {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+Yes o-- IsDerivedFrom
+class exm::utils::IThread {
+__ Variables __
+__ Methods __
++  routine( )
++  ~IThread( )
+__ Operators __
+}
+class exm::utils::Thread {
+__ Variables __
+- pthread_t pthread
+- bool threadRunning
+__ Methods __
++  Thread( )
++  ~Thread( )
++  Thread(const Thread&)
++ StdReturnType create(IThread& start_routine, char* name)
++ StdReturnType join( )
++ StdReturnType cancel( )
+__ Operators __
++ Thread& = const Thread&
+}
+class exm::utils::AllocObjPtr {
+__ Variables __
+- StdReturnType objectState
+- T* obj
+- bool* resourceValid
+__ Methods __
+__ Operators __
+}
+exm::utils::AllocObjPtr o-- exm::StdReturnType
+class exm::utils::LinearObjAllocator {
+__ Variables __
++ using type
+- placed_ptr_t objects
+- utils::Mutex allocMutex
+- size_t lastAllocPos
+__ Methods __
+__ Operators __
+}
+exm::utils::LinearObjAllocator o-- exm::utils::Mutex
+class exm::utils::TimeoutServer {
+__ Variables __
+- Timeout timeoutArray
+- Thread thread
+- Expectations expectations
+- uint32_t next_free_timeout_object
+- uint32_t PollingTime
+- bool isStarted
+- bool cancelFlag
+__ Methods __
+__ Operators __
+}
+exm::utils::ITimeoutServer <|-- exm::utils::TimeoutServer
+exm::utils::ITimeoutServices <|-- exm::utils::TimeoutServer
+exm::utils::ICondition <|-- exm::utils::TimeoutServer
+exm::utils::IThread <|-- exm::utils::TimeoutServer
+exm::utils::TimeoutServer o-- exm::apl::Timeout
+exm::utils::TimeoutServer o-- exm::utils::Thread
+exm::utils::TimeoutServer o-- exm::utils::Expectations
+class exm::IChannel {
+__ Variables __
+__ Methods __
++  Init(FileDesc fd_read, FileDesc fd_write)
++  Init(FileDesc fd_read, FileDesc fd_write, bool isBlocking)
++  SendMessage(IChannelMessage* message)
++  ReadNextMessage(IChannelMessage* message)
++  WaitForNewData(uint32_t timeInMs)
+__ Operators __
+}
+class exm::utils::IpcClient {
+__ Variables __
+- FileDesc fd_write
+- bool isSet
+__ Methods __
++  IpcClient( )
++  IpcClient(FileDesc fd)
++  ~IpcClient( )
++  IpcClient(const IpcClient&)
++ StdReturnType Write(uint8_t buffer[], uint32_t noOfBytesToWrite)
++ void setFdWrite(FileDesc fdWrite)
+__ Operators __
++ IpcClient& = IpcClient& other
+}
+class exm::utils::ResourceGroup {
+__ Variables __
+- utils::String resGrpName
+- ResourceGroupId resGrpId
+- uint8_t min_guarantee
+- uint8_t max_budget
+__ Methods __
++  ResourceGroup( )
++  ~ResourceGroup( )
++  ResourceGroup(ResourceGroup& other)
++ StdReturnType SetResourceGroupName(char* GroupName)
++ void SetResourceBudget(uint8_t min_guarantee_param, uint8_t max_budget_param)
++ bool HasName(char* groupName)
++ void SetResourceGroupId(ResourceGroupId rgroupid)
+__ Operators __
++ ResourceGroup& = ResourceGroup& other
+}
+exm::utils::ResourceGroup o-- exm::utils::String
+exm::utils::ResourceGroup o-- exm::ResourceGroupId
+class exm::IChannelMessage {
+__ Variables __
+__ Methods __
++  GetHeaderBuffer( )
++  GetHeaderSize( )
++  ParseHeader( )
++  GetPayloadBuffer( )
++  GetPayloadSize( )
++  ParsePayload( )
++  GetMessage( )
++  GetMessageSize( )
++  PrepareMessage( )
+__ Operators __
+}
+class exm::utils::DependencyType {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+uint8_t <|-- exm::utils::DependencyType
+class exm::utils::Dependency {
+__ Variables __
++ AttrType app
++ DependencyType type
+__ Methods __
+__ Operators __
+}
+exm::utils::Dependency o-- exm::utils::DependencyType
+class exm::utils::Time {
+__ Variables __
++ uint64_t MSEC_MAX
++ uint64_t USEC_MAX
+- uint64_t usec
+__ Methods __
++  Time( )
++  ~Time( )
++  Time(const Time&)
++  Time(uint32_t ms_time)
++ StdReturnType Now( )
++ StdReturnType RelativeSleep( )
++ StdReturnType Accumulate(uint64_t other_ms_time)
++ StdReturnType Set(uint64_t new_ms_time)
++ StdReturnType Accumulate(Time& other)
++ bool GreaterOrEqualThan(Time& other)
++ void getTimespec(struct spec)
++ uint64_t getMs( )
++ uint64_t getUs( )
++  Min(Time& that, Time& other)
+- StdReturnType AccumulateUs(uint64_t other_us_time)
+__ Operators __
++ Time& = Time& other
+}
+class exm::utils::NumCores {
+__ Variables __
++ uint32_t MAX
+- uint32_t nCores
+__ Methods __
++  NumCores(uint32_t value)
++  GetValue( )
++  ToMask( )
+__ Operators __
+}
+class exm::AppInstId {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+int16_t <|-- exm::AppInstId
+class exm::utils::ProcessLimit {
+__ Variables __
++ uint64_t LimitValue
+__ Methods __
+__ Operators __
+}
+class exm::utils::LimitType {
+__ Variables __
+- LimitType type
+- LimitValue value
+__ Methods __
++  ProcessLimit( )
++  ProcessLimit(LimitType type_, LimitValue value_)
++  ~ProcessLimit( )
++  ProcessLimit(ProcessLimit& other)
++ bool IsOfType(LimitType type_)
++ LimitValue GetLimitValue( )
++ LimitType GetLimitType( )
+__ Operators __
+}
+uint8_t <|-- exm::utils::LimitType
+LimitType o-- ProcessLimit
+exm::utils::LimitType o-- exm::utils::LimitType
+class exm::utils::ProcessLimits {
+__ Variables __
+- vector limits
+__ Methods __
++  ProcessLimits( )
++  ~ProcessLimits( )
++  ProcessLimits(const ProcessLimits&)
++ StdReturnType PushLimit(utils::ProcessLimit& plimit)
++ StdReturnType GetLimitByType(ProcessLimit::LimitType type_, ProcessLimit::LimitValue& value_)
+- bool IsLimitAlreadySet(ProcessLimit::LimitType type_)
+__ Operators __
+}
+exm::utils::ProcessLimits o-- exm::utils::vector
+class exm::utils::IpcServer {
+__ Variables __
++ ssize_t pollError
++ ssize_t pollTimeout
++ ssize_t ReadError
+- FileDesc fd_read
+- bool isSet
+__ Methods __
++  IpcServer( )
++  IpcServer(FileDesc fd)
++  ~IpcServer( )
++  IpcServer(const IpcServer&)
++ StdReturnType Read(uint8_t buffer[], uint32_t* bytesRead, uint32_t maxNoOfBytesToRead)
++ StdReturnType WaitForNewData(uint32_t timeInMs)
++ void SetFdRead(FileDesc fdRead)
+__ Operators __
++ IpcServer& = IpcServer& other
+}
+class exm::utils::ITimeoutServices {
+__ Variables __
+__ Methods __
++  Lock( )
++  Unlock( )
++  InterruptServer( )
+__ Operators __
+}
+class exm::utils::ITimeoutController {
+__ Variables __
+__ Methods __
++  ITimeoutController( )
++  init(ITimeoutServices& services_)
++  Check(Time& now, Time& min_abs_time)
+__ Operators __
+}
+class exm::utils::Timeout {
+__ Variables __
+- ITimeoutServices* services
+- ITimeoutNotificator* notification
+- void* userData
+- Time target_time
+- bool inUse
+__ Methods __
++  Timeout( )
++  ~Timeout( )
++  Timeout(const Timeout&)
++  Start(uint32_t timeoutMs, ITimeoutNotificator& notification_, void* userData_)
++  Cancel( )
+-  init(ITimeoutServices& services_)
+-  Check(Time& now, Time& min_abs_time)
+__ Operators __
++ Timeout& = const Timeout&
+}
+utils::ITimeout <|-- exm::utils::Timeout
+utils::ITimeoutController <|-- exm::utils::Timeout
+exm::utils::Timeout o-- exm::utils::ITimeoutServices
+exm::utils::Timeout o-- exm::utils::ITimeoutNotificator
+exm::utils::Timeout o-- exm::utils::Time
+class exm::utils::IpcChannel {
+__ Variables __
+- IpcClient client
+- IpcServer server
+__ Methods __
++  IpcChannel( )
++  ~IpcChannel( )
++  IpcChannel(const IpcChannel&)
++ StdReturnType Init(FileDesc fd_read, FileDesc fd_write, bool setNonBlockingRead)
++ StdReturnType Write(uint8_t* buffer, uint32_t noOfBytesToWrite)
++ StdReturnType Read(uint8_t* buffer, uint32_t* bytesRead, uint32_t maxNoOfBytesToRead)
++ StdReturnType WaitForNewData(uint32_t timeInMs)
+__ Operators __
++ IpcChannel& = IpcChannel& other
+}
+exm::utils::IpcChannel o-- exm::utils::IpcClient
+exm::utils::IpcChannel o-- exm::utils::IpcServer
+class exm::AppInstStatus {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+int8_t <|-- exm::AppInstStatus
+class exm::FuncGroupStateId {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+int16_t <|-- exm::FuncGroupStateId
+class exm::utils::AppContainerElement {
+__ Variables __
+__ Methods __
++  AppContainerElement( )
++  isMatching(AppInstId app_id_)
++  setAppId(AppInstId app_id_)
+__ Operators __
+}
+class exm::utils::AppContainer {
+__ Variables __
+- T array
+- utils::Mutex m
+- uint32_t next_free_instance
+__ Methods __
+__ Operators __
+}
+exm::utils::IAppContainer <|-- exm::utils::AppContainer
+exm::utils::AppContainer o-- exm::utils::Mutex
+class exm::utils::ProcessStaticAttributes {
+__ Variables __
++ AppInstId appId
++ exeString execName
++ exeString execPath
++ wdString execCwd
++ char** execArgv
++ uint32_t argvCount
++ char** execEnvVars
++ uint32_t envCount
++ ExecInstanceAttr execInstAttrinfo
+__ Methods __
+__ Operators __
+}
+exm::utils::ProcessStaticAttributes o-- exm::AppInstId
+exm::utils::ProcessStaticAttributes o-- exm::utils::ExecInstanceAttr
+class exm::utils::IAppContainer {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+class exm::utils::SerializableExternalString {
+__ Variables __
+- count_t length
+- char* content
+__ Methods __
+__ Operators __
+}
+exm::utils::ISerialize <|-- exm::utils::SerializableExternalString
+class exm::utils::MutexGuard {
+__ Variables __
+- IMutex& mutex
+- StdReturnType m_returntype
+__ Methods __
++  MutexGuard( )
++ explicit MutexGuard(IMutex& mutex_)
++  MutexGuard(MutexGuard &other)
+__ Operators __
++ MutexGuard& = MutexGuard& other
+}
+exm::utils::MutexGuard o-- exm::utils::IMutex
+exm::utils::MutexGuard o-- exm::StdReturnType
+class exm::utils::ITimeout {
+__ Variables __
+__ Methods __
++  ITimeout( )
++  Start(uint32_t timeoutMs, ITimeoutNotificator& notification, void* userData)
++  Cancel( )
+__ Operators __
+}
+class exm::utils::String {
+__ Variables __
++ const CAPACITY
+__ Methods __
+__ Operators __
+}
+class exm::utils::placed_ptr {
+__ Variables __
+- bool init
+- utils::AlignedStorage_t storage
+__ Methods __
+__ Operators __
+}
+class exm::utils::RingBuffer {
+__ Variables __
++ uint32_t RING_MS_RETRY_DEFAULT
+- Expectations& expect
+- T buffer
+- uint32_t startValidData
+- uint32_t amountOfData
+__ Methods __
+__ Operators __
+}
+exm::utils::RingBuffer o-- exm::utils::Expectations
+class exm::Channel {
+__ Variables __
+- utils::IpcChannel ipcChannel
+__ Methods __
++  Channel( )
++  ~Channel( )
++  Channel(const Channel&)
++  Init(FileDesc fd_read, FileDesc fd_write)
++  Init(FileDesc fd_read, FileDesc fd_write, bool isBlocking)
++  SendMessage(IChannelMessage* message)
++  ReadNextMessage(IChannelMessage* message)
++  WaitForNewData(uint32_t timeInMs)
+__ Operators __
++ Channel& = const Channel&
+}
+exm::IChannel <|-- exm::Channel
+exm::Channel o-- exm::utils::IpcChannel
+class exm::utils::ISecurityPolicy {
+__ Variables __
+__ Methods __
++  getQNXSecpol(utils::IMutex& fd_guard, char* secpolname, uint32_t& type_id)
+__ Operators __
+}
+class exm::utils::SerializeAdapter {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+class exm::utils::SerializeAdapter_ {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+SerializeAdapter_ o-- SerializeAdapter
+class exm::utils::SerializeAdapter_ {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+SerializeAdapter_ o-- SerializeAdapter
+class exm::utils::SerializeAdapter_ {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+SerializeAdapter_ <|-- exm::utils::SerializeAdapter_
+SerializeAdapter_ o-- SerializeAdapter
+class exm::utils::SerializeAdapter_ {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+SerializeAdapter_ o-- SerializeAdapter
+class exm::utils::SerializeAdapter {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+SerializeAdapter_ <|-- exm::utils::SerializeAdapter
+class exm::utils::Credentials {
+__ Variables __
++ utils::vector Groups
+- uid_t uid
+- gid_t gid
+- Groups groups
+__ Methods __
++  Credentials( )
++  ~Credentials( )
++  Credentials(const Credentials&)
++ gid_t getGid( )
++ uid_t getUid( )
++ uint32_t getNgroups( )
+__ Operators __
+}
+exm::utils::Credentials o-- exm::utils::vector
+class exm::utils::ISerialize {
+__ Variables __
+__ Methods __
++  Serialize(uint8_t* buffer, uint32_t* offset, uint32_t maxSize)
++  DeSerialize(uint8_t* buffer, uint32_t* offset, uint32_t maxSize)
++  GetSerializedSize( )
+__ Operators __
+}
+class exm::utils::Mutex {
+__ Variables __
+# pthread_mutex_t pmutex
+- bool working_object
+__ Methods __
++  Mutex( )
++  ~Mutex( )
++  Mutex(const Mutex&)
++  Lock( )
++  TryLock( )
++  Unlock( )
+__ Operators __
++ Mutex& = const Mutex&
+}
+exm::utils::IMutex <|-- exm::utils::Mutex
+class exm::utils::ITimeoutNotificator {
+__ Variables __
+__ Methods __
++  ~ITimeoutNotificator( )
++  ITimeoutNotificator( )
++  TimeoutNotification(void* userData)
+__ Operators __
+}
+class exm::utils::ITimeoutServer {
+__ Variables __
+__ Methods __
++  ~ITimeoutServer( )
++  GetNew(ITimeout** timeOut)
++  Start( )
++  Join( )
++  cancel( )
+__ Operators __
+}
+class exm::utils::ICondition {
+__ Variables __
+__ Methods __
++  ~ICondition( )
++  ICondition( )
++  Fullfilled(int32_t count)
+__ Operators __
+}
+class exm::utils::Expectations {
+__ Variables __
+- pthread_cond_t cond
+- int32_t nrOfExpectations
+- bool wasCreated
+__ Methods __
++  Expectations( )
++  ~Expectations( )
++  Expectations(const Expectations&)
++  IncrementExpectationsBy(int16_t amount)
++  SignalOneCall( )
++  BroadcastOneCall( )
++  StartWaiting(uint32_t ms_relative_timeout, ICondition* condition)
++  StartWaiting(Time& AbsTimeout, ICondition* condition)
+-  Fullfilled(int32_t count)
+- StdReturnType StartWaitingInternal(Time& AbsTimeout, ICondition* condition)
+- int32_t set_condattr(pthread_condattr_t& condattr)
+__ Operators __
++ Expectations& = const Expectations&
+}
+exm::utils::Mutex <|-- exm::utils::Expectations
+exm::utils::ICondition <|-- exm::utils::Expectations
+class exm::StdReturnType {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+uint8_t <|-- exm::StdReturnType
+class exm::ResourceGroupId {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+int16_t <|-- exm::ResourceGroupId
+class exm::utils::AppRole {
+__ Variables __
+- uint8_t flags
+__ Methods __
++  AppRole(Flag flags_)
++  AppRole( )
++  Contains(AppRole other)
++  Intersects(AppRole other)
++ void Insert(AppRole role)
+__ Operators __
++  == AppRole& rhs
++  != AppRole& rhs
+}
+class exm::utils::ApplicationInfo {
+__ Variables __
++ uint32_t start_timeout
++ uint32_t stop_timeout
++ bool isOneShot
++ bool isReporting
++ uint32_t executionError
++ uint32_t numberOfRestartAttempts
+__ Methods __
++  ApplicationInfo( )
+__ Operators __
+}
+@enduml

@@ -1,0 +1,52 @@
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.iFileStorage1
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.iFileStorage2
+
+package RB.VRTE.PER.APP_DESIGN.APP_SWC_TYPE{
+	component ASWC1 {
+		bidirectional FileStorage1 for iFileStorage1
+		require FileStorage2 for iFileStorage2
+	}
+}
+
+package RB.VRTE.PER.APP_DESIGN.INTERFACES {
+	interface<PerFileStorage> iFileStorage1 {
+		fileType = TEXT_FILE
+		redundancy = REDUNDANT
+		fileElement File1 = {
+			contentURI = "/opt/vrte/apps/BtOpenFileWriteOnly/per/initFiles/init1",
+			fileName = "File1"
+		}
+		fileElement File2 = {
+			contentURI = "/opt/vrte/apps/BtOpenFileWriteOnly/per/initFiles/init4",
+			fileName = "File2"
+		}
+		fileElement File3 = {
+			contentURI = "/opt/vrte/apps/BtOpenFileWriteOnly/per/initFiles/init1",
+			fileName = "File3"
+		}
+		fileElement File4 = {
+			contentURI = "/opt/vrte/apps/BtOpenFileWriteOnly/per/initFiles/init4",
+			fileName = "File4"
+		}
+		fileElement File5 = {
+			contentURI = "/opt/vrte/apps/BtOpenFileWriteOnly/per/initFiles/init5",
+			fileName = "File5"
+		}
+		fileElement File6 = {
+			contentURI = "/opt/vrte/apps/BtOpenFileWriteOnly/per/initFiles/init6",
+			fileName = "File6"
+		}
+		fileElement File7 = {
+            updateStrategy = DELETE,
+			fileName = "File7"
+		}
+	}
+	interface<PerFileStorage> iFileStorage2 {
+		fileType = TEXT_FILE
+		updateStrategy = KEEP_EXISTING
+		fileElement File7 = {
+			contentURI = "/opt/vrte/apps/BtOpenFileWriteOnly/per/initFiles/init7",
+			fileName = "File7"
+		}
+	}
+}

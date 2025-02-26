@@ -1,0 +1,80 @@
+@startuml
+
+hide footbox
+autoactivate on
+
+title Send StopOfferService sequence
+
+participant "main(COM)" as main
+participant "Gateway(COM)" as Gateway
+participant "Runtime(COM)" as Runtime
+participant "runtime_manager" as runtime_manager
+participant "runtime_application" as runtime_application
+participant "application_gateway" as application_gateway
+participant "someip_map_handler" as someip_map_handler
+participant "someip_handler" as someip_handler
+participant "sd_runtime" as sd_runtime
+participant "sd_runtime_impl" as sd_runtime_impl
+participant "local_gateway" as local_gateway
+participant "service_discovery_manager" as service_discovery_manager
+participant "tx_offer_service" as tx_offer_service
+participant "tx_find_service" as tx_find_service
+participant "tx_subscribe" as tx_subscribe
+participant "udp_handler" as udp_handler
+participant "udp_communicator" as udp_communicator
+participant "thread_impl" as thread_impl
+
+Runtime -> runtime_application:stop_offer_service
+note over someip_map_handler #Pink
+Arguments required for mapping in stop_offer_service():
+Service ID,Instance ID,Major Version,Minor Version
+end note
+alt StaticSD enabled
+  runtime_application -> application_gateway:stop_offer_service
+  note right application_gateway #Yellow
+  Could not send stop_offer_service message when static_sd_enable is activated
+  end note
+  return
+else Send offer_service message
+  runtime_application -> application_gateway:stop_offer_service
+  application_gateway -> sd_runtime:stop_offer_service
+  sd_runtime -> sd_runtime_impl:stop_offer_service
+  sd_runtime_impl -> local_gateway:stop_offer_service
+  local_gateway -> service_discovery_manager:local_stop_offer_service
+  service_discovery_manager -> tx_offer_service:stop_offer_service
+  tx_offer_service -> tx_offer_service:stop_state_machine
+  note right tx_offer_service
+  call m_phase_condition.notify_all
+  and Set offer service phase to INIT
+  end note
+  return
+  return
+
+  service_discovery_manager -> service_discovery_manager:create_stop_offer_message
+  note right service_discovery_manager:Create Entry and Options
+  service_discovery_manager -> service_discovery_manager:send_sd_message
+  note right service_discovery_manager
+  same as send_sd_message in Send OfferService sequence
+  end note
+  return
+  return
+
+  service_discovery_manager -> service_discovery_manager:rx_unsubscribe_all
+  service_discovery_manager -> local_gateway:lambda of set_server_subscribe_cbk(=m_lg_server_subscribe_cbk)
+  local_gateway -> local_gateway:on_change_server_subscriber_status
+  local_gateway -> application_gateway:lambda(=m_sd_subscriber_cbk)
+  application_gateway -> application_gateway:on_rx_unsubscribe
+  return
+  return
+  return
+  return
+  return
+  return
+  return
+  return
+  return
+  return
+end
+return
+
+@enduml

@@ -1,0 +1,10 @@
+import aubist.com_app.types.RadarObjects
+import aubist.com_app.types.Position
+import AUTOSAR.StdTypes.bool
+
+package aubist.com_app {
+	interface radarSwcInterface namespace aubist.com_app {
+		event brakeEvent of RadarObjects
+		method Adjust (in target_position of Position, out success of bool, out effective_position of Position)
+	}
+}

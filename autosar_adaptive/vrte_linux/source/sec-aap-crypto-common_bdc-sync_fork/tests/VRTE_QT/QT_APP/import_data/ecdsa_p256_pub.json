@@ -1,0 +1,13 @@
+{
+  "metadataVersionNumber": 0,
+  "mObjectUidQwordMs": 121409,
+  "mObjectUidQwordLs": 204286,
+  "mObjectUidVersionStamp": 0,
+  "mObjectSize": 64,
+  "mObjectType": "kPublicKey",
+  "mAlgId": "SECP256R1",
+  "mContentAllowedUsage": 8,
+  "mObjectEncoding": "raw",
+  "mSessionFlag": false,
+  "mObject": "e9cd2e8f15bd90cb0707e05ed3b601aace7ef57142a64661ea1dd7199ebba9acc96b0115bed1c134b68f89584b040a194bfad94a404fdb37adad107d5a0b4c5e"
+}

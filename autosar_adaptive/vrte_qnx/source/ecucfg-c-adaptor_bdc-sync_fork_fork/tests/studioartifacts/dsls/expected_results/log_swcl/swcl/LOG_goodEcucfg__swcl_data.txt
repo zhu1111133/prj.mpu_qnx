@@ -1,0 +1,741 @@
+file = {
+  name = null
+  refId = null
+  contextKey = null
+  fileName = swcl/LOG_goodEcucfg__swcl
+  structureNode = LOG draft: 3.0
+  containers = {
+    container = {
+      name = dltSinksUser
+      contextKey = []
+      many = true
+      structureContainer = dltSinksUser [3] : DltSinkUser [21] : ARPATH
+      datanodes = {
+        node = {
+          name = DltSinkUser
+          refId = /TestConfig/LTI_lc1_Console
+          contextKey = /TestConfig/LTI_lc1_Console
+          structureNode = DltSinkUser [21] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [1]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [6]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = DltSinkUser
+          refId = /TestConfig/LTI_lc1_Network
+          contextKey = /TestConfig/LTI_lc1_Network
+          structureNode = DltSinkUser [21] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [4]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [6]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = DltSinkUser
+          refId = /TestConfig/LTI_lc2
+          contextKey = /TestConfig/LTI_lc2
+          structureNode = DltSinkUser [21] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [2]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [2]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = DltSinkUser
+          refId = /TestConfig/LTI_lc4_remote
+          contextKey = /TestConfig/LTI_lc4_remote
+          structureNode = DltSinkUser [21] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [8]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [6]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = DltSinkUser
+          refId = /TestConfig/LTI_lc4_file
+          contextKey = /TestConfig/LTI_lc4_file
+          structureNode = DltSinkUser [21] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [2]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [6]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = DltSinkUser
+          refId = /TestConfig/LTI_lc4_unkown
+          contextKey = /TestConfig/LTI_lc4_unkown
+          structureNode = DltSinkUser [21] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [1]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [6]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = DltSinkUser
+          refId = /TestConfig/LTI_lc5_file_on_msg
+          contextKey = /TestConfig/LTI_lc5_file_on_msg
+          structureNode = DltSinkUser [21] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [2]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [1]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = DltSinkUser
+          refId = /TestConfig/LTI_lc5_file_on_dae_exit
+          contextKey = /TestConfig/LTI_lc5_file_on_dae_exit
+          structureNode = DltSinkUser [21] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [2]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [2]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = DltSinkUser
+          refId = /TestConfig/LTI_lc5_file_on_demand
+          contextKey = /TestConfig/LTI_lc5_file_on_demand
+          structureNode = DltSinkUser [21] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [2]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [3]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = DltSinkUser
+          refId = /TestConfig/LTI_lc5_file_on_disconnect
+          contextKey = /TestConfig/LTI_lc5_file_on_disconnect
+          structureNode = DltSinkUser [21] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [2]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [4]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = DltSinkUser
+          refId = /TestConfig/LTI_lc5_file_on_file_size
+          contextKey = /TestConfig/LTI_lc5_file_on_file_size
+          structureNode = DltSinkUser [21] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [2]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [0]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = DltSinkUser
+          refId = /TestConfig/LTI_lc5_file_on_spec_sz
+          contextKey = /TestConfig/LTI_lc5_file_on_spec_sz
+          structureNode = DltSinkUser [21] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [2]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [5]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+          ]
+        }
+      }
+    }
+    container = {
+      name = dltContext
+      contextKey = []
+      many = true
+      structureContainer = dltContext [5] : DltContext [31] : ARPATH
+      datanodes = {
+        node = {
+          name = DltContext
+          refId = /TestConfig/DltContext_OTHR
+          contextKey = /TestConfig/DltContext_OTHR
+          structureNode = DltContext [31] : ARPATH
+          attributes = {
+            attribute = {
+              name = id
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = id [0] : string
+              values = [OTHR]
+            }
+            attribute = {
+              name = description
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = description [1] : string
+              values = [Bla]
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = userConfig
+      contextKey = []
+      many = true
+      structureContainer = userConfig [2] : UserConfig [20] : ARPATH
+      datanodes = {
+        node = {
+          name = UserConfig
+          refId = /TestConfig/DltApplication_DIAGTogoodEcucfgMapping
+          contextKey = /TestConfig/DltApplication_DIAGTogoodEcucfgMapping
+          structureNode = UserConfig [20] : ARPATH
+          attributes = {
+            attribute = {
+              name = queueSize
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = queueSize [1] : int
+              values = [768]
+            }
+            attribute = {
+              name = sessionIdSupport
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = sessionIdSupport [2] : bool
+              values = [0]
+            }
+            attribute = {
+              name = disableLogging
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = disableLogging [3] : bool
+              values = [true]
+            }
+            attribute = {
+              name = defaultChannelContextId
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = defaultChannelContextId [10] : string
+              values = [XXXC]
+            }
+            attribute = {
+              name = defaultChannelContextDescription
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = defaultChannelContextDescription [11] : string
+              values = [ERROR: Unconfigured log channel]
+            }
+            attribute = {
+              name = defaultLibQueueSize
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLibQueueSize [12] : int
+              values = [50000]
+            }
+            attribute = {
+              name = defaultApplicationId
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = defaultApplicationId [13] : string
+              values = [XXXA]
+            }
+            attribute = {
+              name = defaultApplicationDescription
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = defaultApplicationDescription [14] : string
+              values = [ERROR: Unconfigured application]
+            }
+            attribute = {
+              name = receiverThreadName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = receiverThreadName [20] : string
+              values = [RbLogControl]
+            }
+            attribute = {
+              name = ipcPath
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = ipcPath [21] : string
+              values = [/opt/vrte/dev-aap-dlt/data/dlt-sockets]
+            }
+            attribute = {
+              name = ipcUserDirPath
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = ipcUserDirPath [22] : string
+              values = [/dltpipes]
+            }
+            attribute = {
+              name = fifoWaitMillisec
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = fifoWaitMillisec [23] : int
+              values = [100]
+            }
+            attribute = {
+              name = fifoAgainWait
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = fifoAgainWait [24] : int
+              values = [100]
+            }
+          }
+          associations = [
+            association = {
+              name = application
+              refIds = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              contextKey = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              many = false
+              structureAssociation = application [4] : DltApplication [30] : ARPATH
+              datanodes = {
+                ref = DltApplication [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG] : DltApplication [30] : ARPATH
+              }
+            }
+          ]
+        }
+      }
+    }
+    container = {
+      name = dltApplication
+      contextKey = []
+      many = true
+      structureContainer = dltApplication [4] : DltApplication [30] : ARPATH
+      datanodes = {
+        node = {
+          name = DltApplication
+          refId = /TestConfig/FS_LTI_DltEcu/DltApplication_DIAG
+          contextKey = /TestConfig/FS_LTI_DltEcu/DltApplication_DIAG
+          structureNode = DltApplication [30] : ARPATH
+          attributes = {
+            attribute = {
+              name = id
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = id [0] : string
+              values = [DIAG]
+            }
+            attribute = {
+              name = description
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = description [1] : string
+              values = [dia-aap-diagnostic-manager]
+            }
+          }
+        }
+      }
+    }
+  }
+}

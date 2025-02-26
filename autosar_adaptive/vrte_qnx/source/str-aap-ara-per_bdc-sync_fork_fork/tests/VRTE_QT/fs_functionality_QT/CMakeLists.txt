@@ -1,0 +1,28 @@
+# @copyright 2021 Robert Bosch GmbH. All rights reserved.
+
+data_vrte_generate_flatcfg(
+    OUTDIR
+        "${CMAKE_CURRENT_BINARY_DIR}/gen"
+    TARGET
+        fs_functionality_ecucfg_qt
+    HADL
+        "manifest/${ARA_VERSION_FOLDER}/persistency_application_design.hadl"
+    ARXML
+        "manifest/${ARA_VERSION_FOLDER}/software_cluster.arxml"
+        "manifest/${ARA_VERSION_FOLDER}/machine_manifest.arxml"
+        "manifest/${ARA_VERSION_FOLDER}/execution_manifest.arxml"
+        "manifest/${ARA_VERSION_FOLDER}/persistency_deployment.arxml"
+    PROCESS_NAME
+        persistency_demo
+    SWCL_NAME
+        SWCL_1
+)
+
+data_vrte_bt(
+    NAME 
+        fs_functionality_QT
+    SRC
+        fs_functionality.cpp
+    LINKS
+        fs_functionality_ecucfg_qt
+)

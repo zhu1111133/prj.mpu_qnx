@@ -1,0 +1,1170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>FunctionGroups</SHORT-NAME>
+      <ELEMENTS>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>MachineFG</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/MachineFG/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Startup</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>EXMDefaultState</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG1</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG1/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG2</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG2/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG3</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG3/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG4</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG4/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG5</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG5/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG6</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG6/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG7</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG7/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG8</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG8/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG9</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG9/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG10</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG10/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG11</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG11/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG12</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG12/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG13</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG13/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG14</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG14/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG15</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG15/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG16</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG16/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG17</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG17/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG18</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG18/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG19</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG19/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG20</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG20/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG21</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG21/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG22</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG22/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG23</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG23/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG24</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG24/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG25</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG25/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG26</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG26/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG27</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG27/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG28</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG28/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG29</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG29/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG30</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG30/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG31</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG31/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG32</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG32/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG33</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG33/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG34</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG34/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG35</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG35/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG36</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG36/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG37</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG37/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG38</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG38/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG39</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/FunctionGroups/DefaultFG39/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Shutdown</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Restart</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <FUNCTION-GROUP-SET>
+          <SHORT-NAME>QT_AM_FunctionGroupSet</SHORT-NAME>
+          <FUNCTION-GROUPS>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>MachineFG</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/MachineFG</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG1</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG1</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG2</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG2</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG3</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG3</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG4</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG4</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG5</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG5</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG6</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG6</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG7</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG7</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG8</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG8</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG9</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG9</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG10</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG10</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG11</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG11</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG12</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG12</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG13</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG13</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG14</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG14</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG15</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG15</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG16</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG16</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG17</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG17</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG18</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG18</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG19</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG19</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG20</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG20</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG21</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG21</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG22</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG22</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG23</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG23</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG24</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG24</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG25</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG25</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG26</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG26</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG27</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG27</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG28</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG28</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG29</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG29</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+           <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG30</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG30</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG31</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG31</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG32</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG32</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG33</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG33</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG34</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG34</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG35</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG35</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG36</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG36</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG37</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG37</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG38</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG38</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG39</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/FunctionGroups/DefaultFG39</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+          </FUNCTION-GROUPS>
+        </FUNCTION-GROUP-SET>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>SoftwareClusters</SHORT-NAME>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>SWCL_ExM_QT</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG1</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG2</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG3</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG4</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG5</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG6</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG7</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG8</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG9</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG10</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG11</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG12</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG13</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG14</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG15</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG16</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG17</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG18</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG19</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG20</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG21</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG22</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG23</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG24</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG25</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG26</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG27</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG28</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG29</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG30</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG31</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG32</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG33</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG34</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG35</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG36</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG37</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG38</CLAIMED-FUNCTION-GROUP-REF>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/DefaultFG39</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <CONTAINED-PROCESS-REFS>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/stm_daemon_mock</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_1</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/rb_exmd</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_2</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_3</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_4</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_5</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_6</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_7</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_8</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_9</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_10</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_11</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_12</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_13</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_14</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_15</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_16</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_17</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_18</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_19</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_20</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_21</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_22</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_23</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_24</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_25</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_26</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_27</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_28</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_29</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_30</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_31</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_32</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_33</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_34</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_35</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_36</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_37</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_38</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_39</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_40</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_A</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_B</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/xaap/Processes/process_C</CONTAINED-PROCESS-REF>
+          </CONTAINED-PROCESS-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="LOG-AND-TRACE-INSTANTIATION">/xaap/qt_am/qt_am_machine/Machine_qt_am_LogAndTraceInstantiation</MODULE-INSTANTIATION-REF>
+            <MODULE-INSTANTIATION-REF DEST="UCM-MODULE-INSTANTIATION">/xaap/qt_am/qt_am_machine/UcmModuleInstantiation</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <TYPE-APPROVAL />
+          <VERSION>1.0.0-alpha+001</VERSION>
+          <VENDOR-ID>1</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/SoftwareClusters/CryptoServiceCertificate</VENDOR-SIGNATURE-REF>
+        </SOFTWARE-CLUSTER>
+		    <CRYPTO-SERVICE-CERTIFICATE>
+          <SHORT-NAME>CryptoServiceCertificate</SHORT-NAME>
+        </CRYPTO-SERVICE-CERTIFICATE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

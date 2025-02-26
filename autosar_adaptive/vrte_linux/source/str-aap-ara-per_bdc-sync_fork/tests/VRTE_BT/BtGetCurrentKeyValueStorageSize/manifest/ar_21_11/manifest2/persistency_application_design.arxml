@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>PER</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>APP_DESIGN</SHORT-NAME>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>APP_SWC_TYPE</SHORT-NAME>
+                      <ELEMENTS>
+                        <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                          <SHORT-NAME>ASWC1</SHORT-NAME>
+                          <PORTS>
+                            <R-PORT-PROTOTYPE>
+                              <SHORT-NAME>KeyValueStorage2</SHORT-NAME>
+                              <REQUIRED-COM-SPECS>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/iKeyValueStorage2/Key1_i8</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>-127</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/iKeyValueStorage2/Key2_i16</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>-32767</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/iKeyValueStorage2/Key3_i32</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>-100000</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/iKeyValueStorage2/Key7_float</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>100.23456</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/iKeyValueStorage2/Key8_double</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>400.345647368568</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/iKeyValueStorage2/Key9_bool</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>1</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/iKeyValueStorage2/Key10_string</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <TEXT-VALUE-SPECIFICATION>
+                                      <VALUE>Prenom Nom</VALUE>
+                                    </TEXT-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                              </REQUIRED-COM-SPECS>
+                              <REQUIRED-INTERFACE-TREF DEST="PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE">/RB/VRTE/PER/APP_DESIGN/INTERFACES/iKeyValueStorage2</REQUIRED-INTERFACE-TREF>
+                            </R-PORT-PROTOTYPE>
+                          </PORTS>
+                        </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>INTERFACES</SHORT-NAME>
+                      <ELEMENTS>
+                        <PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                          <SHORT-NAME>iKeyValueStorage2</SHORT-NAME>
+                          <MINIMUM-SUSTAINED-SIZE>0</MINIMUM-SUSTAINED-SIZE>
+                          <REDUNDANCY>NONE</REDUNDANCY>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <DATA-ELEMENTS>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key1_i8</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int8_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key2_i16</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int16_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key3_i32</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key7_float</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/float</TYPE-TREF>
+                              <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key8_double</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/double</TYPE-TREF>
+                              <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key9_bool</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/bool</TYPE-TREF>
+                              <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key10_string</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/string</TYPE-TREF>
+                              <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                        </PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

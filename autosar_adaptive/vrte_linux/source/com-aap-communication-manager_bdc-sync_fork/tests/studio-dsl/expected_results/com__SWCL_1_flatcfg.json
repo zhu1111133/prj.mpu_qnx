@@ -1,0 +1,617 @@
+{
+  "functionCluster" : "COM",
+  "versionMajor" : 4,
+  "versionMinor" : 2,
+  "SomeipServiceInstances" : [ {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstances/PSSI_CustomSerializationSize",
+    "isProvider" : true,
+    "serviceInstanceId" : 101,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[0]"
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstances/PSSI_DefaultSerializationSize",
+    "isProvider" : true,
+    "serviceInstanceId" : 102,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[1]"
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstances/PSSI_Field",
+    "isProvider" : true,
+    "serviceInstanceId" : 103,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[2]"
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstances/PSSI_Method",
+    "isProvider" : true,
+    "serviceInstanceId" : 104,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[3]"
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstances/PSSI_S2SSecOC",
+    "isProvider" : true,
+    "serviceInstanceId" : 105,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[4]",
+    "elementSecOcConfigs" : [ {
+      "ruleContextKey" : "/ara/com/testing/ServiceInstances/PSSI_S2SSecOC/providedS2SPrimitive",
+      "freshnessValueId" : 2,
+      "dataId" : 2,
+      "event" : "$.SomeipServiceInterfaceDeployments[4].eventDeployments[0]"
+    }, {
+      "ruleContextKey" : "/ara/com/testing/ServiceInstances/PSSI_S2SSecOC/providedS2SStruct",
+      "freshnessValueId" : 3,
+      "dataId" : 3,
+      "event" : "$.SomeipServiceInterfaceDeployments[4].eventDeployments[1]"
+    } ]
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstances/PSSI_SomeipSecOC",
+    "isProvider" : true,
+    "serviceInstanceId" : 106,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[5]",
+    "elementSecOcConfigs" : [ {
+      "ruleContextKey" : "/ara/com/testing/ServiceInstances/PSSI_SomeipSecOC/providedSomeipSecOCTCP",
+      "freshnessValueId" : 1,
+      "dataId" : 1,
+      "event" : "$.SomeipServiceInterfaceDeployments[5].eventDeployments[1]"
+    }, {
+      "ruleContextKey" : "/ara/com/testing/ServiceInstances/PSSI_SomeipSecOC/providedSomeipSecOCUDP",
+      "freshnessValueId" : 2,
+      "dataId" : 2,
+      "event" : "$.SomeipServiceInterfaceDeployments[5].eventDeployments[0]"
+    } ]
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstances/RSSI_CustomSerializationSize",
+    "isProvider" : false,
+    "serviceInstanceId" : 101,
+    "requiredMinorVersion" : 4294967294,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[0]"
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstances/RSSI_DefaultSerializationSize",
+    "isProvider" : false,
+    "serviceInstanceId" : 102,
+    "requiredMinorVersion" : 0,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[1]"
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstances/RSSI_Field",
+    "isProvider" : false,
+    "serviceInstanceId" : 103,
+    "requiredMinorVersion" : 1,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[2]"
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstances/RSSI_Method",
+    "isProvider" : false,
+    "serviceInstanceId" : 104,
+    "requiredMinorVersion" : 2,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[3]"
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstances/RSSI_S2SSecOC",
+    "isProvider" : false,
+    "serviceInstanceId" : 105,
+    "requiredMinorVersion" : 3,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[4]",
+    "elementSecOcConfigs" : [ {
+      "ruleContextKey" : "/ara/com/testing/ServiceInstances/RSSI_S2SSecOC/requiredS2SPrimitive",
+      "freshnessValueId" : 2,
+      "dataId" : 2,
+      "event" : "$.SomeipServiceInterfaceDeployments[4].eventDeployments[0]"
+    }, {
+      "ruleContextKey" : "/ara/com/testing/ServiceInstances/RSSI_S2SSecOC/requiredS2SStruct",
+      "freshnessValueId" : 3,
+      "dataId" : 3,
+      "event" : "$.SomeipServiceInterfaceDeployments[4].eventDeployments[1]"
+    } ]
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstances/RSSI_SomeipSecOC",
+    "isProvider" : false,
+    "serviceInstanceId" : 106,
+    "requiredMinorVersion" : 4,
+    "serviceInterfaceDeployment" : "$.SomeipServiceInterfaceDeployments[5]",
+    "elementSecOcConfigs" : [ {
+      "ruleContextKey" : "/ara/com/testing/ServiceInstances/RSSI_SomeipSecOC/requiredSomeipSecOCTCP",
+      "freshnessValueId" : 1,
+      "dataId" : 1,
+      "event" : "$.SomeipServiceInterfaceDeployments[5].eventDeployments[1]"
+    }, {
+      "ruleContextKey" : "/ara/com/testing/ServiceInstances/RSSI_SomeipSecOC/requiredSomeipSecOCUDP",
+      "freshnessValueId" : 2,
+      "dataId" : 2,
+      "event" : "$.SomeipServiceInterfaceDeployments[5].eventDeployments[0]"
+    } ]
+  } ],
+  "SomeipServiceInterfaceDeployments" : [ {
+    "ruleContextKey" : "/ara/com/testing/ServiceInterfaceDeployments/Test_CustomSerializationSize",
+    "shortName" : "Test_CustomSerializationSize",
+    "serviceInterfaceId" : 11,
+    "majorVersion" : 254,
+    "minorVersion" : 4294967294,
+    "serviceInterface" : "$.ServiceInterfaces[0]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "CustomEvent",
+      "shortName" : "CustomEvent",
+      "eventId" : 11,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 112233,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[0].events[0]"
+    } ],
+    "methodDeployments" : [ {
+      "ruleContextKey" : "CustomMethod",
+      "shortName" : "CustomMethod",
+      "methodId" : 12,
+      "isFireAndForget" : false,
+      "serializationSize" : 1000000
+    } ],
+    "fieldDeployments" : [ {
+      "ruleContextKey" : "CustomField",
+      "shortName" : "CustomField",
+      "get_methodId" : 14,
+      "set_methodId" : 15,
+      "notifier_eventId" : 13,
+      "serializationSize" : 1122,
+      "field" : "$.ServiceInterfaces[0].fields[0]"
+    } ]
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInterfaceDeployments/Test_DefaultSerializationSize",
+    "shortName" : "Test_DefaultSerializationSize",
+    "serviceInterfaceId" : 10,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "serviceInterface" : "$.ServiceInterfaces[1]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "DefaultEvent",
+      "shortName" : "DefaultEvent",
+      "eventId" : 1,
+      "maximumSegmentLength" : 1122,
+      "serializationSize" : 10240,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[1].events[0]"
+    } ],
+    "methodDeployments" : [ {
+      "ruleContextKey" : "DefaultMethod",
+      "shortName" : "DefaultMethod",
+      "methodId" : 2,
+      "isFireAndForget" : false,
+      "serializationSize" : 10240
+    } ],
+    "fieldDeployments" : [ {
+      "ruleContextKey" : "DefaultField",
+      "shortName" : "DefaultField",
+      "get_methodId" : 4,
+      "set_methodId" : 5,
+      "notifier_eventId" : 3,
+      "serializationSize" : 10240,
+      "field" : "$.ServiceInterfaces[1].fields[0]"
+    } ]
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInterfaceDeployments/Test_Field",
+    "shortName" : "Test_Field",
+    "serviceInterfaceId" : 12,
+    "majorVersion" : 1,
+    "minorVersion" : 1,
+    "serviceInterface" : "$.ServiceInterfaces[2]",
+    "fieldDeployments" : [ {
+      "ruleContextKey" : "FieldOnlyNotify",
+      "shortName" : "FieldOnlyNotify",
+      "notifier_eventId" : 21,
+      "serializationSize" : 10240,
+      "field" : "$.ServiceInterfaces[2].fields[0]"
+    }, {
+      "ruleContextKey" : "FieldOnlySet",
+      "shortName" : "FieldOnlySet",
+      "set_methodId" : 22,
+      "serializationSize" : 10240,
+      "field" : "$.ServiceInterfaces[2].fields[1]"
+    }, {
+      "ruleContextKey" : "FieldOnlyGet",
+      "shortName" : "FieldOnlyGet",
+      "get_methodId" : 23,
+      "serializationSize" : 10240,
+      "field" : "$.ServiceInterfaces[2].fields[2]"
+    }, {
+      "ruleContextKey" : "FieldGetSet",
+      "shortName" : "FieldGetSet",
+      "get_methodId" : 24,
+      "set_methodId" : 25,
+      "serializationSize" : 10240,
+      "field" : "$.ServiceInterfaces[2].fields[3]"
+    }, {
+      "ruleContextKey" : "FieldGetSetNotify",
+      "shortName" : "FieldGetSetNotify",
+      "get_methodId" : 27,
+      "set_methodId" : 28,
+      "notifier_eventId" : 26,
+      "serializationSize" : 10240,
+      "field" : "$.ServiceInterfaces[2].fields[4]"
+    } ]
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInterfaceDeployments/Test_Method",
+    "shortName" : "Test_Method",
+    "serviceInterfaceId" : 13,
+    "majorVersion" : 2,
+    "minorVersion" : 2,
+    "serviceInterface" : "$.ServiceInterfaces[3]",
+    "methodDeployments" : [ {
+      "ruleContextKey" : "FireAndForget1",
+      "shortName" : "FireAndForget1",
+      "methodId" : 31,
+      "isFireAndForget" : true,
+      "serializationSize" : 0
+    }, {
+      "ruleContextKey" : "FireAndForget2",
+      "shortName" : "FireAndForget2",
+      "methodId" : 32,
+      "isFireAndForget" : true,
+      "serializationSize" : 10240
+    }, {
+      "ruleContextKey" : "NotFireAndForget1",
+      "shortName" : "NotFireAndForget1",
+      "methodId" : 33,
+      "isFireAndForget" : false,
+      "serializationSize" : 10240
+    }, {
+      "ruleContextKey" : "NotFireAndForget2",
+      "shortName" : "NotFireAndForget2",
+      "methodId" : 34,
+      "isFireAndForget" : false,
+      "serializationSize" : 10240
+    } ]
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInterfaceDeployments/Test_S2SSecOC",
+    "shortName" : "Test_S2SSecOC",
+    "serviceInterfaceId" : 15,
+    "majorVersion" : 4,
+    "minorVersion" : 4,
+    "serviceInterface" : "$.ServiceInterfaces[4]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "S2SPrimitiveEvent",
+      "shortName" : "S2SPrimitiveEvent",
+      "eventId" : 51,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "signalBased" : true,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[4].events[0]"
+    }, {
+      "ruleContextKey" : "S2SStructEvent",
+      "shortName" : "S2SStructEvent",
+      "eventId" : 52,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "signalBased" : true,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[4].events[1]"
+    } ]
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInterfaceDeployments/Test_SomeipSecOC",
+    "shortName" : "Test_SomeipSecOC",
+    "serviceInterfaceId" : 14,
+    "majorVersion" : 3,
+    "minorVersion" : 3,
+    "serviceInterface" : "$.ServiceInterfaces[5]",
+    "eventDeployments" : [ {
+      "ruleContextKey" : "SecOCEventUDP",
+      "shortName" : "SecOCEventUDP",
+      "eventId" : 42,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "signalBased" : false,
+      "transportProtocol" : "Udp",
+      "event" : "$.ServiceInterfaces[5].events[1]"
+    }, {
+      "ruleContextKey" : "SecOCEventTCP",
+      "shortName" : "SecOCEventTCP",
+      "eventId" : 41,
+      "maximumSegmentLength" : 1404,
+      "serializationSize" : 10240,
+      "signalBased" : false,
+      "transportProtocol" : "Tcp",
+      "event" : "$.ServiceInterfaces[5].events[0]"
+    } ]
+  } ],
+  "ServiceInterfaces" : [ {
+    "ruleContextKey" : "/ara/com/testing/Test_CustomSerializationSize",
+    "fields" : [ {
+      "ruleContextKey" : "CustomField",
+      "hasGetter" : true,
+      "hasSetter" : true,
+      "hasNotifier" : true
+    } ],
+    "events" : [ {
+      "ruleContextKey" : "/ara/com/testing/Test_CustomSerializationSize/CustomEvent",
+      "shortName" : "CustomEvent"
+    } ]
+  }, {
+    "ruleContextKey" : "/ara/com/testing/Test_DefaultSerializationSize",
+    "fields" : [ {
+      "ruleContextKey" : "DefaultField",
+      "hasGetter" : true,
+      "hasSetter" : true,
+      "hasNotifier" : true
+    } ],
+    "events" : [ {
+      "ruleContextKey" : "/ara/com/testing/Test_DefaultSerializationSize/DefaultEvent",
+      "shortName" : "DefaultEvent"
+    } ]
+  }, {
+    "ruleContextKey" : "/ara/com/testing/Test_Field",
+    "fields" : [ {
+      "ruleContextKey" : "FieldOnlyNotify",
+      "hasGetter" : false,
+      "hasSetter" : false,
+      "hasNotifier" : true
+    }, {
+      "ruleContextKey" : "FieldOnlySet",
+      "hasGetter" : false,
+      "hasSetter" : true,
+      "hasNotifier" : false
+    }, {
+      "ruleContextKey" : "FieldOnlyGet",
+      "hasGetter" : true,
+      "hasSetter" : false,
+      "hasNotifier" : false
+    }, {
+      "ruleContextKey" : "FieldGetSet",
+      "hasGetter" : true,
+      "hasSetter" : true,
+      "hasNotifier" : false
+    }, {
+      "ruleContextKey" : "FieldGetSetNotify",
+      "hasGetter" : true,
+      "hasSetter" : true,
+      "hasNotifier" : true
+    } ]
+  }, {
+    "ruleContextKey" : "/ara/com/testing/Test_Method"
+  }, {
+    "ruleContextKey" : "/ara/com/testing/Test_S2SSecOC",
+    "events" : [ {
+      "ruleContextKey" : "/ara/com/testing/Test_S2SSecOC/S2SPrimitiveEvent",
+      "shortName" : "S2SPrimitiveEvent"
+    }, {
+      "ruleContextKey" : "/ara/com/testing/Test_S2SSecOC/S2SStructEvent",
+      "shortName" : "S2SStructEvent"
+    } ]
+  }, {
+    "ruleContextKey" : "/ara/com/testing/Test_SomeipSecOC",
+    "events" : [ {
+      "ruleContextKey" : "/ara/com/testing/Test_SomeipSecOC/SecOCEventTCP",
+      "shortName" : "SecOCEventTCP"
+    }, {
+      "ruleContextKey" : "/ara/com/testing/Test_SomeipSecOC/SecOCEventUDP",
+      "shortName" : "SecOCEventUDP"
+    } ]
+  } ],
+  "ComSecOcToCryptoKeySlotMappings" : [ {
+    "ruleContextKey" : "/FCInteractions/providedSomeipSecOCTCPMapping",
+    "key_slot" : "com_secoc_symkey",
+    "crypto_provider" : "wolfssl",
+    "serviceElementSecureComConfig" : "$.SomeipServiceInstances[5].elementSecOcConfigs[0]"
+  }, {
+    "ruleContextKey" : "/FCInteractions/requiredSomeipSecOCTCPMapping",
+    "key_slot" : "com_secoc_symkey",
+    "crypto_provider" : "wolfssl",
+    "serviceElementSecureComConfig" : "$.SomeipServiceInstances[11].elementSecOcConfigs[0]"
+  }, {
+    "ruleContextKey" : "/FCInteractions/providedS2SPrimitiveMapping",
+    "key_slot" : "com_secoc_symkey",
+    "crypto_provider" : "wolfssl",
+    "serviceElementSecureComConfig" : "$.SomeipServiceInstances[4].elementSecOcConfigs[0]"
+  }, {
+    "ruleContextKey" : "/FCInteractions/requiredS2SPrimitiveMapping",
+    "key_slot" : "com_secoc_symkey",
+    "crypto_provider" : "wolfssl",
+    "serviceElementSecureComConfig" : "$.SomeipServiceInstances[10].elementSecOcConfigs[0]"
+  }, {
+    "ruleContextKey" : "/FCInteractions/providedS2SStructMapping",
+    "key_slot" : "com_secoc_symkey",
+    "crypto_provider" : "wolfssl",
+    "serviceElementSecureComConfig" : "$.SomeipServiceInstances[4].elementSecOcConfigs[1]"
+  }, {
+    "ruleContextKey" : "/FCInteractions/requiredS2SStructMapping",
+    "key_slot" : "com_secoc_symkey",
+    "crypto_provider" : "wolfssl",
+    "serviceElementSecureComConfig" : "$.SomeipServiceInstances[10].elementSecOcConfigs[1]"
+  }, {
+    "ruleContextKey" : "/FCInteractions/requiredSomeipSecOCUDPMapping",
+    "key_slot" : "com_secoc_symkey",
+    "crypto_provider" : "wolfssl",
+    "serviceElementSecureComConfig" : "$.SomeipServiceInstances[11].elementSecOcConfigs[1]"
+  }, {
+    "ruleContextKey" : "/FCInteractions/providedSomeipSecOCUDPMapping",
+    "key_slot" : "com_secoc_symkey",
+    "crypto_provider" : "wolfssl",
+    "serviceElementSecureComConfig" : "$.SomeipServiceInstances[5].elementSecOcConfigs[1]"
+  } ],
+  "SecOcSecureComProps" : [ {
+    "ruleContextKey" : "/SecureComProps/UDPSecOcSecureComProps",
+    "authAlgorithm" : "CMAC/AES-128",
+    "authInfoTxLength" : 16,
+    "freshnessValueLength" : 8,
+    "freshnessValueTxLength" : 8,
+    "authenticationBuildAttempts" : 1,
+    "authenticationRetries" : 1
+  }, {
+    "ruleContextKey" : "/SecureComProps/TCPSecOcSecureComProps",
+    "authAlgorithm" : "CMAC/AES-128",
+    "authInfoTxLength" : 32,
+    "freshnessValueLength" : 16,
+    "freshnessValueTxLength" : 16,
+    "authenticationBuildAttempts" : 5,
+    "authenticationRetries" : 7
+  } ],
+  "SomeipServiceInstanceToMachineMappings" : [ {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_0_SSITMM",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "PSSI_CustomSerializationSize",
+      "serviceInstance" : "$.SomeipServiceInstances[0]"
+    } ]
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_0_SSITMM_1",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "PSSI_DefaultSerializationSize",
+      "serviceInstance" : "$.SomeipServiceInstances[1]"
+    } ]
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_0_SSITMM_2",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "PSSI_Field",
+      "serviceInstance" : "$.SomeipServiceInstances[2]"
+    } ]
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_0_SSITMM_3",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "PSSI_Method",
+      "serviceInstance" : "$.SomeipServiceInstances[3]"
+    } ]
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_0_SSITMM_4",
+    "secureUdp" : "$.SecOcSecureComProps[0]",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "PSSI_S2SSecOC",
+      "serviceInstance" : "$.SomeipServiceInstances[4]"
+    } ]
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_0_SSITMM_5",
+    "secureTcp" : "$.SecOcSecureComProps[1]",
+    "secureUdp" : "$.SecOcSecureComProps[0]",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "PSSI_SomeipSecOC",
+      "serviceInstance" : "$.SomeipServiceInstances[5]"
+    } ]
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_1_SSITMM",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "RSSI_CustomSerializationSize",
+      "serviceInstance" : "$.SomeipServiceInstances[6]"
+    } ]
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_1_SSITMM_1",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "RSSI_DefaultSerializationSize",
+      "serviceInstance" : "$.SomeipServiceInstances[7]"
+    } ]
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_1_SSITMM_2",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "RSSI_Field",
+      "serviceInstance" : "$.SomeipServiceInstances[8]"
+    } ]
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_1_SSITMM_3",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "RSSI_Method",
+      "serviceInstance" : "$.SomeipServiceInstances[9]"
+    } ]
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_1_SSITMM_4",
+    "secureUdp" : "$.SecOcSecureComProps[0]",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "RSSI_S2SSecOC",
+      "serviceInstance" : "$.SomeipServiceInstances[10]"
+    } ]
+  }, {
+    "ruleContextKey" : "/ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_1_SSITMM_5",
+    "secureTcp" : "$.SecOcSecureComProps[1]",
+    "secureUdp" : "$.SecOcSecureComProps[0]",
+    "serviceInstances" : [ {
+      "ruleContextKey" : "RSSI_SomeipSecOC",
+      "serviceInstance" : "$.SomeipServiceInstances[11]"
+    } ]
+  } ],
+  "ISignalTriggerings" : [ {
+    "ruleContextKey" : "/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_1",
+    "shortName" : "ISignalTriggering_1"
+  }, {
+    "ruleContextKey" : "/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_2",
+    "shortName" : "ISignalTriggering_2"
+  }, {
+    "ruleContextKey" : "/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_3",
+    "shortName" : "ISignalTriggering_3"
+  }, {
+    "ruleContextKey" : "/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_4",
+    "shortName" : "ISignalTriggering_4"
+  }, {
+    "ruleContextKey" : "/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_5",
+    "shortName" : "ISignalTriggering_5"
+  } ],
+  "PduTriggerings" : [ {
+    "ruleContextKey" : "/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/PduTriggering1",
+    "iSignalTriggeringsRefs" : [ {
+      "ruleContextKey" : "@iSignalTriggerings.-1",
+      "iSignalTriggering" : "$.ISignalTriggerings[0]"
+    } ]
+  }, {
+    "ruleContextKey" : "/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/PduTriggering2",
+    "iSignalTriggeringsRefs" : [ {
+      "ruleContextKey" : "@iSignalTriggerings.-1",
+      "iSignalTriggering" : "$.ISignalTriggerings[1]"
+    } ]
+  } ],
+  "SecuredIPdus" : [ {
+    "ruleContextKey" : "/S2S/SecuredIPdu1",
+    "authInfoTxLength" : 32,
+    "freshnessValueLength" : 32,
+    "freshnessValueTxLength" : 48,
+    "dataId" : 99,
+    "freshnessValueId" : 101,
+    "authenticationBuildAttempts" : 10,
+    "authenticationRetries" : 10,
+    "payload" : "$.PduTriggerings[0]"
+  }, {
+    "ruleContextKey" : "/S2S/SecuredIPdu2",
+    "authInfoTxLength" : 32,
+    "freshnessValueLength" : 32,
+    "freshnessValueTxLength" : 48,
+    "dataId" : 110,
+    "freshnessValueId" : 111,
+    "authenticationBuildAttempts" : 9,
+    "authenticationRetries" : 9,
+    "payload" : "$.PduTriggerings[1]"
+  } ],
+  "ServiceInstanceToSignalMappings" : [ {
+    "ruleContextKey" : "/S2S/ProvidedS2SMapping",
+    "serviceInstance" : "$.SomeipServiceInstances[4]",
+    "signalBasedMappings" : [ {
+      "ruleContextKey" : "Sig1Event1",
+      "iSignalTriggering" : "$.ISignalTriggerings[0]",
+      "event" : "$.ServiceInterfaces[4].events[0]"
+    }, {
+      "ruleContextKey" : "Sig2Event2",
+      "iSignalTriggering" : "$.ISignalTriggerings[1]",
+      "event" : "$.ServiceInterfaces[4].events[1]"
+    }, {
+      "ruleContextKey" : "Sig3Event2",
+      "iSignalTriggering" : "$.ISignalTriggerings[2]",
+      "event" : "$.ServiceInterfaces[4].events[1]"
+    }, {
+      "ruleContextKey" : "Sig4Event2",
+      "iSignalTriggering" : "$.ISignalTriggerings[3]",
+      "event" : "$.ServiceInterfaces[4].events[1]"
+    }, {
+      "ruleContextKey" : "Sig5Event2",
+      "iSignalTriggering" : "$.ISignalTriggerings[4]",
+      "event" : "$.ServiceInterfaces[4].events[1]"
+    } ]
+  }, {
+    "ruleContextKey" : "/S2S/RequiredS2SMapping",
+    "serviceInstance" : "$.SomeipServiceInstances[10]",
+    "signalBasedMappings" : [ {
+      "ruleContextKey" : "Sig1Event1",
+      "iSignalTriggering" : "$.ISignalTriggerings[0]",
+      "event" : "$.ServiceInterfaces[4].events[0]"
+    }, {
+      "ruleContextKey" : "Sig2Event2",
+      "iSignalTriggering" : "$.ISignalTriggerings[1]",
+      "event" : "$.ServiceInterfaces[4].events[1]"
+    }, {
+      "ruleContextKey" : "Sig3Event2",
+      "iSignalTriggering" : "$.ISignalTriggerings[2]",
+      "event" : "$.ServiceInterfaces[4].events[1]"
+    }, {
+      "ruleContextKey" : "Sig4Event2",
+      "iSignalTriggering" : "$.ISignalTriggerings[3]",
+      "event" : "$.ServiceInterfaces[4].events[1]"
+    }, {
+      "ruleContextKey" : "Sig5Event2",
+      "iSignalTriggering" : "$.ISignalTriggerings[4]",
+      "event" : "$.ServiceInterfaces[4].events[1]"
+    } ]
+  } ]
+}

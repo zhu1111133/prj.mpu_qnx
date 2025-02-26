@@ -1,0 +1,129 @@
+@startuml
+'title FGM CT
+participant "ExtIf" order 1
+box StateManagement #LightBlue
+participant FGM_CT order 2
+participant SM order 3
+participant PersistencyMock order 4
+participant FGM order 5
+participant DefaulFG_Plugin order 6
+participant MachineFG_Plugin order 7
+participant EH order 9
+end box
+participant "MockIStateClient" order 10
+
+FGM_CT -[#Black]> EH : run()
+FGM_CT -[#Black]> ExtIf : registerAtEH()
+FGM_CT -[#Black]> PersistencyMock : Return(readFromFile)
+SM -[#Black]> SM : configureStartupFG()
+SM -[#Black]> PersistencyMock : readFromFile()
+PersistencyMock -[#Black]> SM : value of key "update_session"
+FGM_CT -[#Black]> EH : registerClient()
+FGM_CT -[#Black]> SM : run()
+SM -[#Black]> EH : EV_SM_GET_INITIAL_MACHINESTATE_TRANSITION_RESULT
+EH -[#Black]> FGM : EV_SM_GET_INITIAL_MACHINESTATE_TRANSITION_RESULT
+FGM -[#Black]> EH : EV_FGM_INITIAL_MACHINESTATE_TRANSITION_SUCCESS
+EH -[#Black]> SM : EV_FGM_INITIAL_MACHINESTATE_TRANSITION_SUCCESS
+SM -[#Black]> SM : machineStateStartupReached()
+SM -[#Black]> SM : activateFG()
+SM -[#Black]> EH : EV_EH_SET_FG_STATE()
+FGM_CT -[#Black]> ExtIf : waitForResponse
+note right
+Set expected event/data based on persisted information
+Expected event: EV_EH_SET_FG_STATE
+data:[<fg_name>:"on"]
+end note
+EH -[#Black]> ExtIf : acceptEventFromEh
+note right
+event/data received:
+event:EV_EH_SET_FG_STATE
+data:[<fg_name>:"on"]
+Compare received event/data with
+what expected to decide response
+end note
+ExtIf -[#Black]> FGM_CT : response
+FGM_CT -[#Black]> FGM_CT : EXPECT_TRUE(response)
+
+group Test case: Verify_DefaultFG_Successful_StateTransition
+FGM_CT -[#Black]> EH : EV_EH_SET_FG_STATE("DefaultFG;Off")
+EH -[#Black]> DefaulFG_Plugin : EV_EH_SET_FG_STATE("DefaultFG;Off")
+DefaulFG_Plugin -[#Black]> MockIStateClient : SetState("Off")
+MockIStateClient -[#Black]> DefaulFG_Plugin : ara::exec::ExecErrc::kSuccess
+DefaulFG_Plugin -[#Black]> EH : EV_FGM_SET_FG_STATE_SUCCESS("DefaultFG;Off")
+EH -[#Black]> ExtIf : EV_FGM_SET_FG_STATE_SUCCESS("DefaultFG;Off")
+ExtIf -[#Black]> FGM_CT : EV_FGM_SET_FG_STATE_SUCCESS("DefaultFG;Off")
+
+FGM_CT -[#Black]> EH : EV_EH_SET_FG_STATE("DefaultFG;On")
+EH -[#Black]> DefaulFG_Plugin : EV_EH_SET_FG_STATE("DefaultFG;On")
+DefaulFG_Plugin -[#Black]> MockIStateClient : SetState("On")
+MockIStateClient -[#Black]> DefaulFG_Plugin : ara::exec::ExecErrc::kSuccess
+DefaulFG_Plugin -[#Black]> EH : EV_FGM_SET_FG_STATE_SUCCESS("DefaultFG;On")
+EH -[#Black]> ExtIf : EV_FGM_SET_FG_STATE_SUCCESS("DefaultFG;On")
+ExtIf -[#Black]> FGM_CT : EV_FGM_SET_FG_STATE_SUCCESS("DefaultFG;On")
+
+FGM_CT -[#Black]> EH : EV_EH_SET_FG_STATE("DefaultFG;Standby")
+EH -[#Black]> DefaulFG_Plugin : EV_EH_SET_FG_STATE("DefaultFG;Standby")
+DefaulFG_Plugin -[#Black]> MockIStateClient : SetState("On")
+MockIStateClient -[#Black]> DefaulFG_Plugin : ara::exec::ExecErrc::kInvalid
+DefaulFG_Plugin -[#Black]> EH : EV_FGM_SET_FG_STATE_INVALID("DefaultFG;On")
+EH -[#Black]> ExtIf : EV_FGM_SET_FG_STATE_INVALID("DefaultFG;On")
+ExtIf -[#Black]> FGM_CT : EV_FGM_SET_FG_STATE_INVALID("DefaultFG;On")
+end group
+
+group Test case: Verify_DefaultFG_Failed_StateTransition
+FGM_CT -[#Black]> EH : EV_EH_SET_FG_STATE("DefaultFG;Off")
+EH -[#Black]> DefaulFG_Plugin : EV_EH_SET_FG_STATE("DefaultFG;Off")
+group SetState Default On -> Off 1st time
+DefaulFG_Plugin -[#Black]> MockIStateClient : SetState("On")
+MockIStateClient -[#Black]> DefaulFG_Plugin : ara::exec::ExecErrc::kFailed
+DefaulFG_Plugin -[#Black]> MockIStateClient : SetState("Off")
+MockIStateClient -[#Black]> DefaulFG_Plugin : ara::exec::ExecErrc::kSuccess
+end group
+group SetState Default On -> Off 2nd time
+DefaulFG_Plugin -[#Black]> MockIStateClient : SetState("On")
+MockIStateClient -[#Black]> DefaulFG_Plugin : ara::exec::ExecErrc::kFailed
+DefaulFG_Plugin -[#Black]> MockIStateClient : SetState("Off")
+MockIStateClient -[#Black]> DefaulFG_Plugin : ara::exec::ExecErrc::kSuccess
+end group
+group SetState Default On -> Off 3rd time
+DefaulFG_Plugin -[#Black]> MockIStateClient : SetState("On")
+MockIStateClient -[#Black]> DefaulFG_Plugin : ara::exec::ExecErrc::kFailed
+DefaulFG_Plugin -[#Black]> MockIStateClient : SetState("Off")
+MockIStateClient -[#Black]> DefaulFG_Plugin : ara::exec::ExecErrc::kSuccess
+end group
+DefaulFG_Plugin -[#Black]> EH : EV_FGM_SET_FG_STATE_FAIL("DefaultFG;Off")
+EH -[#Black]> ExtIf : EV_FGM_SET_FG_STATE_FAIL("DefaultFG;Off")
+ExtIf -[#Black]> FGM_CT : EV_FGM_SET_FG_STATE_FAIL("DefaultFG;Off")
+end group
+
+group Test case: Verify_MachineFG_StateTransition_Of_RestartState
+FGM_CT -[#Black]> EH : EV_EH_SET_FG_STATE("MachineState;Restart")
+EH -[#Black]> MachineFG_Plugin : EV_EH_SET_FG_STATE("MachineState;Restart")
+MachineFG_Plugin -[#Black]> MockIStateClient : SetState("Restart")
+MockIStateClient -[#Black]> MachineFG_Plugin : ara::exec::ExecErrc::kSuccess
+MachineFG_Plugin -[#Black]> EH : EV_FGM_SET_FG_STATE_SUCCESS("MachineState;Restart")
+EH -[#Black]> ExtIf : EV_FGM_SET_FG_STATE_SUCCESS("MachineState;Restart")
+ExtIf -[#Black]> FGM_CT : EV_FGM_SET_FG_STATE_SUCCESS("MachineState;Restart")
+EH -[#Black]> MachineFG_Plugin : EV_EH_SET_FG_STATE("MachineState;RestartOS")
+MachineFG_Plugin -[#Black]> MockIStateClient : SetState("RestartOS")
+MockIStateClient -[#Black]> MachineFG_Plugin : ara::exec::ExecErrc::kSuccess
+EH -[#Black]> ExtIf : EV_FGM_SET_FG_STATE_SUCCESS("MachineState;RestartOS")
+ExtIf -[#Black]> FGM_CT : EV_FGM_SET_FG_STATE_SUCCESS("MachineState;RestartOS")
+end group
+
+group Verify_MachineFG_StateTransition_Of_ShutdownState
+FGM_CT -[#Black]> EH : EV_EH_SET_FG_STATE("MachineState;Shutdown")
+EH -[#Black]> MachineFG_Plugin : EV_EH_SET_FG_STATE("MachineState;Shutdown")
+MachineFG_Plugin -[#Black]> MockIStateClient : SetState("Shutdown")
+MockIStateClient -[#Black]> MachineFG_Plugin : ara::exec::ExecErrc::kSuccess
+MachineFG_Plugin -[#Black]> EH : EV_FGM_SET_FG_STATE_SUCCESS("MachineState;Shutdown")
+EH -[#Black]> ExtIf : EV_FGM_SET_FG_STATE_SUCCESS("MachineState;Shutdown")
+ExtIf -[#Black]> FGM_CT : EV_FGM_SET_FG_STATE_SUCCESS("MachineState;Shutdown")
+EH -[#Black]> MachineFG_Plugin : EV_EH_SET_FG_STATE("MachineState;ShutdownOS")
+MachineFG_Plugin -[#Black]> MockIStateClient : SetState("ShutdownOS")
+MockIStateClient -[#Black]> MachineFG_Plugin : ara::exec::ExecErrc::kSuccess
+EH -[#Black]> ExtIf : EV_FGM_SET_FG_STATE_SUCCESS("MachineState;ShutdownOS")
+ExtIf -[#Black]> FGM_CT : EV_FGM_SET_FG_STATE_SUCCESS("MachineState;ShutdownOS")
+end group
+
+@enduml

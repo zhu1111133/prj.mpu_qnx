@@ -1,0 +1,47 @@
+@startuml ClassCommon
+
+!include CustomSkin.iuml
+
+struct KeySlotHandleType $spotType
+{
+    KeySlotId Id
+    RuntimeVersionType RuntimeVersion
+}
+
+struct IOInterfaceHandleType $spotType
+{
+    IOInterfaceId Id
+    RuntimeVersionType RuntimeVersion
+    bool WriteAccess
+    mutable CryptoObjectHandleType InstanceHandle
+}
+
+enum KeyDeploymentType
+{
+    DEFAULT
+    FILESYSTEM
+    MEMORY
+    HARDWARE
+    RT_HARDWARE
+    CUSTOM1
+    CUSTOM2
+    RT_CUSTOM1
+    RT_CUSTOM2
+}
+
+enum CryptoMaterialEncodingFormat
+{
+    UNDEFINED
+    RAW
+    DER
+    PEM
+    CUSTOM
+}
+
+struct KeyDeploymentProperties $spotType
+{
+    KeyDeploymentType DeploymentType
+    std::string DeploymentDetails
+}
+
+@enduml

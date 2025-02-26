@@ -1,0 +1,37 @@
+@startuml
+
+file "<<arxml>> \nState Machine model \nfor Controller\n\n e.g. with MachineFG, \nAgent X and Agent Y" as arxml_controller
+file "<<arxml>> \nState Machine model \nfor Agent X\n\n e.g. with DefaultFG and PlatformFG" as arxml_agentx
+file "<<arxml>> \nState Machine model \nfor Agent Y\n\n e.g. with UpdateFG" as arxml_agenty
+
+collections "flatbuffer binaries" as flatcfg
+
+rectangle "State Manager daemon" as stmd {
+    component "Config Manager" as cfg_mgn
+
+    component "SMM" as smm
+    note bottom
+        Business logic from the State Management daemon
+        based on parsed configuration
+    end note
+
+    rectangle "FGM" as fgm {
+        component "StateClient" as stateclient
+    }
+}
+
+component "EXM" as exm
+
+arxml_controller -down-> flatcfg
+arxml_agentx -down-> flatcfg
+arxml_agenty -down-> flatcfg
+
+flatcfg -down-> cfg_mgn
+
+cfg_mgn -> smm
+
+smm <-> fgm
+
+stateclient <-right-> exm
+
+@enduml

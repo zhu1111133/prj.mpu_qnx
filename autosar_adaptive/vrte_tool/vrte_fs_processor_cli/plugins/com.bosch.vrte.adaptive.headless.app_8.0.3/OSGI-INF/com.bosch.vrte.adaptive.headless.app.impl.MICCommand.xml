@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0" name="com.bosch.vrte.adaptive.headless.app.impl.MICCommand">
+   <property name="AppFunctionName" value="mic"/>
+   <property name="AppFunctionType" value="base"/>
+   <property name="AppFunctionDescription" value="mic metadata filter"/>
+   <property name="AppFunctionParam_useMIC" value="useMIC,mic,,?,use MIC metadata filter for model file loading"/>
+   <property name="AppFunctionParam_metaDataClass" value="metaDataClass,mdc,STRING,*,mic file loading meta data classes and extension for autosar files &lt;class:ext&gt; e.g. AUTOSAR:arxml"/>
+   <property name="AppFunctionParam_metaDataVariant" value="metaDataVariant,mdv,STRING,?,mic file loading meta data variant e.g. VARIANT1"/>
+   <service>
+      <provide interface="com.bosch.vrte.adaptive.headless.app.impl.MICCommand"/>
+   </service>
+   <reference bind="setHelper" interface="com.bosch.vrte.adaptive.core.cli.api.ICommandRunnableHelper" name="Helper"/>
+   <implementation class="com.bosch.vrte.adaptive.headless.app.impl.MICCommand"/>
+</scr:component>

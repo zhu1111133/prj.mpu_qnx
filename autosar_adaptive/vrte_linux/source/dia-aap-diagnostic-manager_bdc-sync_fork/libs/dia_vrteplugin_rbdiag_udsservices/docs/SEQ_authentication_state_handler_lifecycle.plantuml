@@ -1,0 +1,48 @@
+@startuml authenticationStateHandlerLifecycle
+'Copyright (c) 2023 ETAS GmbH. All rights reserved.
+
+participant "dia::vrteplugin::rbdiag::udsservices::\nVrtePluginRbDiagUdsServices" as plugin
+participant "dia::vrteplugin::rbdiag::udsservices::\nAuthenticationStateHandler" as stateHandler
+participant "dia::vrteplugin::rbdiag::udsservices::\nAuthenticationManager" as authenticationManager
+participant "dia::ukernel::\nInterfaceManager" as ifManager
+
+participant "bosch::vrte::dia::rb_diag_udsservices\n::ara::com::authentication::skeleton::\nAuthenticationSkeleton" as skeleton
+
+
+plugin ->plugin++: install()
+
+   create stateHandler
+
+   plugin -> stateHandler++: m_authenticationStateHandler = AuthenticationStateHandler()
+      stateHandler -> stateHandler: instanceIdentifier = getExternalAuthenticationInstanceIdentifier()
+      note right
+         Read the ExternalAuthentication node values rbdiagProcessIdentifier and rbdiagInstanceSpecifier from flatbuffer config.
+         Create an ara::core::InstanceSpecifier using them and return it.
+      end note
+      create skeleton
+      stateHandler -> skeleton++: AuthenticationSkeleton(ara::com::InstanceIdentifier(instanceIdentifier))
+      return
+
+
+   return
+return
+
+...
+
+plugin ->plugin++: activate()
+   plugin -> stateHandler++: activate()
+         stateHandler -> skeleton++: OfferService()
+            skeleton ->>]: offer service <<ara::com>>
+         return
+
+         stateHandler-> ifManager++: queryInterface<IAuthenticationManager>(&m_authenticationManager)
+         return m_authenticationManager
+         stateHandler -> authenticationManager++: registerAuthenticationStateListener(this)
+         note right
+            Register listener with Authentication manager
+         end note
+         return
+   return
+return
+
+@enduml

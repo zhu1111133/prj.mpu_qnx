@@ -1,0 +1,51 @@
+{
+  "functionCluster" : "PHMCORE",
+  "versionMajor" : 2,
+  "versionMinor" : 0,
+  "watchdogs" : [ {
+    "shortName" : "Watchdog_0",
+    "deviceFilePath" : "/dev/watchdog",
+    "maxTimeout" : 30000,
+    "hasValueDeactivateOnShutdown" : false,
+    "hasValueRequireMagicClose" : false
+  }, {
+    "shortName" : "Watchdog_1",
+    "deviceFilePath" : "/dev/watchdog",
+    "maxTimeout" : 30000,
+    "requireMagicClose" : true,
+    "hasValueRequireMagicClose" : true,
+    "hasValueDeactivateOnShutdown" : false
+  }, {
+    "shortName" : "Watchdog_2",
+    "deactivateOnShutdown" : true,
+    "hasValueDeactivateOnShutdown" : true,
+    "deviceFilePath" : "/dev/watchdog",
+    "maxTimeout" : 30000,
+    "hasValueRequireMagicClose" : false
+  }, {
+    "shortName" : "Watchdog_3",
+    "deviceFilePath" : "/123",
+    "maxTimeout" : 30000,
+    "requireMagicClose" : true,
+    "hasValueRequireMagicClose" : true,
+    "hasValueDeactivateOnShutdown" : false
+  }, {
+    "shortName" : "Watchdog_4",
+    "deactivateOnShutdown" : false,
+    "hasValueDeactivateOnShutdown" : true,
+    "requireMagicClose" : true,
+    "hasValueRequireMagicClose" : true,
+    "deviceFilePath" : "/dev/watchdog",
+    "maxTimeout" : 30000
+  } ],
+  "config" : [ {
+    "bufferSizeAliveSupervision" : 10,
+    "bufferSizeDeadlineSupervision" : 20,
+    "bufferSizeGlobalSupervision" : 16,
+    "bufferSizeLocalSupervision" : 15,
+    "bufferSizeLogicalSupervision" : 50,
+    "bufferSizeSupervisedEntity" : 100,
+    "periodicity" : 30000,
+    "hasValueEnableTerminationRequest" : false
+  } ]
+}

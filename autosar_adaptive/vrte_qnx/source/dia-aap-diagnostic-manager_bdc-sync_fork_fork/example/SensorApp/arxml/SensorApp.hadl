@@ -1,0 +1,23 @@
+import AUTOSAR.StdTypes.uint8_t
+
+package xAAP.dia.example.sensorapp namespace bosch.vrte.dia.example.sensorapp {
+
+	interface<DiagnosticDataIdentifierGenericInterface> DataIdentifier_CpuLoadThreshold
+
+	interface<DiagnosticDataIdentifierInterface> DataIdentifier_CpuLoad {
+		read(value of uint8_t)
+	}
+
+	interface<DiagnosticMonitorInterface> Monitor_CpuLoad
+
+	component CpuLoad {
+		//! Port for CpuLoad DID
+		provide pCpuLoad for DataIdentifier_CpuLoad
+
+		//! Port for CpuThreshold DID
+		provide pCpuLoadThreshold for DataIdentifier_CpuLoadThreshold
+
+		//! Port for Monitor_CpuLoad
+		require pCpuLoadMonitor for Monitor_CpuLoad
+	}
+}

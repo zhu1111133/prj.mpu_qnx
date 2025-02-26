@@ -1,0 +1,8 @@
+Successful state transition initial to /FunctionGroups/DefaultFG/Off
+SWS_EM_01110
+Successful state transition request to /FunctionGroups/DefaultFG/On
+SWS_EM_01013,SWS_EM_01033,SWS_EM_01107
+Successful state transition request to /FunctionGroups/DefaultFG/Verify
+SWS_EM_01013,SWS_EM_01033,SWS_EM_01107
+Successful state transition request to /FunctionGroups/DefaultFG/Off
+SWS_EM_01013,SWS_EM_01107

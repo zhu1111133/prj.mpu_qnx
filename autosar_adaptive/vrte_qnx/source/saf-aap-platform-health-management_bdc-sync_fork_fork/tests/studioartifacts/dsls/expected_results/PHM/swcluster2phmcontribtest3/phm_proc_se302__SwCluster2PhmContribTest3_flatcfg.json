@@ -1,0 +1,14 @@
+{
+  "functionCluster" : "PHM",
+  "versionMajor" : 6,
+  "versionMinor" : 0,
+  "PhmSupervisedEntityInterface" : [ {
+    "ruleContextKey" : "0",
+    "instanceSpecifier" : "exe302/RootSwComponentPrototype_se302/se302_port_0",
+    "processShortName" : "proc_se302",
+    "portPrototype" : "se302_port_0",
+    "interfacePath" : "phm_proc_se302_61f54214b6c789e",
+    "refProcessIndex" : 0,
+    "permittedUid" : 10
+  } ]
+}

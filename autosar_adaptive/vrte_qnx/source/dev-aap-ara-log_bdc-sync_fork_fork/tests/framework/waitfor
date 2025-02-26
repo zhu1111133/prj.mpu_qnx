@@ -1,0 +1,33 @@
+#!/bin/sh
+# ============================================================================================
+# C O P Y R I G H T
+# --------------------------------------------------------------------------------------------
+# (c) [2023-2024] Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION. All rights reserved.
+#
+# The reproduction, distribution and utilization of this file as
+# well as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant
+# of a patent, utility model or design.
+# ============================================================================================
+
+set -eu
+
+wait_max=$2
+delta=$3
+
+# wait_max=$(awk 'BEGIN{print '$wait_max' * '0.001' }')
+delta=$(awk 'BEGIN{print '$delta' * '0.001' }')
+
+wait_time=$wait_max
+
+while [ ! -p "$1" ] && [ $(awk 'BEGIN{print '$wait_time' != '0' }') -gt 0 ]
+do
+    sleep $delta
+    wait_time=$(awk 'BEGIN{print '$wait_time' - '$delta' }')
+done
+
+if [ ! -p "$1" ]
+then
+    echo "Unable to find $1"
+fi

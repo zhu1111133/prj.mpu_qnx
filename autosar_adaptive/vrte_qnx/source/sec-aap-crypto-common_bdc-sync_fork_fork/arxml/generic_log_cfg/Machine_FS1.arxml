@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>MachineDesigns</SHORT-NAME>
+              <ELEMENTS>
+                <MACHINE-DESIGN>
+                  <SHORT-NAME>Machine_FS1</SHORT-NAME>
+                </MACHINE-DESIGN>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>Machines</SHORT-NAME>
+              <ELEMENTS>
+                <MACHINE>
+                  <SHORT-NAME>Machine_FS1</SHORT-NAME>
+                  <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/RB/VRTE/MachineDesigns/Machine_FS1</MACHINE-DESIGN-REF>
+                  <MODULE-INSTANTIATIONS>
+                    <LOG-AND-TRACE-INSTANTIATION>
+                      <SHORT-NAME>LTI</SHORT-NAME>
+                      <DLT-ECU-REF DEST="DLT-ECU">/RB/VRTE/Logging/DltEcu</DLT-ECU-REF>
+                      <LOG-SINK-REFS>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Logging/DltSink</LOG-SINK-REF>
+                      </LOG-SINK-REFS>
+                    </LOG-AND-TRACE-INSTANTIATION>
+                    <OS-MODULE-INSTANTIATION>
+                      <SHORT-NAME>OsModuleInstantiation_Machine_Fs1</SHORT-NAME>
+                      <RESOURCE-GROUPS>
+                        <RESOURCE-GROUP>
+                          <SHORT-NAME>ResourceGroup_Machine_FS1</SHORT-NAME>
+                        </RESOURCE-GROUP>
+                      </RESOURCE-GROUPS>
+                    </OS-MODULE-INSTANTIATION>
+                  </MODULE-INSTANTIATIONS>
+                  <PROCESSORS>
+                    <PROCESSOR>
+                      <SHORT-NAME>Processor_Machine_FS1</SHORT-NAME>
+                      <CORES>
+                        <PROCESSOR-CORE>
+                          <SHORT-NAME>ProcessorCore_Machine_fs1</SHORT-NAME>
+                          <CORE-ID>1</CORE-ID>
+                        </PROCESSOR-CORE>
+                      </CORES>
+                    </PROCESSOR>
+                  </PROCESSORS>
+                  <TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>MONITOR-MODE</TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>
+                </MACHINE>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>Logging</SHORT-NAME>
+              <ELEMENTS>
+                <DLT-APPLICATION-TO-PROCESS-MAPPING>
+                  <SHORT-NAME>DltMapping</SHORT-NAME>
+                  <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/RB/VRTE/Logging/DltEcu/DltApplication</DLT-APPLICATION-REF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/generic_process</PROCESS-REF>
+                </DLT-APPLICATION-TO-PROCESS-MAPPING>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContextCRYP</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>FC CRYPTO logging context</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>CRYP</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-ECU>
+                  <SHORT-NAME>DltEcu</SHORT-NAME>
+                  <APPLICATIONS>
+                    <DLT-APPLICATION>
+                      <SHORT-NAME>DltApplication</SHORT-NAME>
+                      <APPLICATION-DESCRIPTION>CRY</APPLICATION-DESCRIPTION>
+                      <APPLICATION-ID>CRY</APPLICATION-ID>
+                    </DLT-APPLICATION>
+                  </APPLICATIONS>
+                  <ECU-ID>ECU1</ECU-ID>
+                </DLT-ECU>
+                <DLT-LOG-SINK S="">
+                  <SHORT-NAME>DltSink</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                  <LOG-CHANNEL-ID></LOG-CHANNEL-ID>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                  <PATH></PATH>
+                  <QUEUE-SIZE>60000</QUEUE-SIZE>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>DltLogSinkMappingCRYP</SHORT-NAME>
+                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/Logging/DltContextCRYP</DLT-CONTEXT-REF>
+                  <DLT-LOG-SINK-REFS>
+                    <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Logging/DltSink</DLT-LOG-SINK-REF>
+                  </DLT-LOG-SINK-REFS>
+                  <DLT-SESSION-ID>1</DLT-SESSION-ID>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/generic_process</PROCESS-REF>
+                </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

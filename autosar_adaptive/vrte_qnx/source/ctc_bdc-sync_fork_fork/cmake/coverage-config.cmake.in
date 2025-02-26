@@ -1,0 +1,61 @@
+include(${CMAKE_CURRENT_LIST_DIR}/ctc-targets.cmake)
+include(CMakePrintHelpers)
+
+# Check the environment variable ARA_COVERAGE_ENABLED
+if("$ENV{ARA_COVERAGE_ENABLED}" STREQUAL "ON")
+
+  #
+  # ctc binaries are coming from a different conan package, so this needs to be
+  # done on the FC-side of things.
+  #
+  find_program(CTC_CMD "ctc" REQUIRED)
+
+  set(CTC_SYM_FILE "${CMAKE_BINARY_DIR}/ALL.sym")
+
+  # NOTE: quoting must remain this way does not work otherwise
+  set(CTC_ARGS -i m -n "${CTC_SYM_FILE}")
+  set(CTC_CMD_CLI ${CTC_CMD} ${CTC_ARGS})
+
+  function(coverage_instrument_targets)
+    cmake_parse_arguments(_COVERAGE "VERBOSE" "" "TARGETS" ${ARGN})
+
+    if(NOT DEFINED _COVERAGE_TARGETS)
+      message(FATAL_ERROR "_COVERAGE_TARGETS not defined")
+    elseif("_COVERAGE_TARGETS" STREQUAL "")
+      message(FATAL_ERROR "_COVERAGE_TARGETS is empty")
+    endif()
+
+    if(_COVERAGE_VERBOSE)
+      message(
+        STATUS
+          "COVERAGE VERBOSE: targets (${_COVERAGE_TARGETS}), cmd (${CTC_CMD_CLI})"
+      )
+    endif()
+
+    foreach(_target ${_COVERAGE_TARGETS})
+
+      if(NOT TARGET ${_target})
+        message(FATAL_ERROR "${_target} is not a target")
+      endif()
+
+      message(STATUS "Instrumenting target: ${_target}")
+      set_target_properties(
+        ${_target} PROPERTIES CXX_COMPILER_LAUNCHER "${CTC_CMD_CLI}"
+                              C_COMPILER_LAUNCHER "${CTC_CMD_CLI}")
+
+      target_link_libraries(${_target} PRIVATE ctc::ctchota)
+    endforeach()
+
+  endfunction()
+
+  # don't set anything if env variable is != 'ON'
+else()
+  function(coverage_instrument_targets)
+
+  endfunction()
+endif()
+
+@PACKAGE_INIT@
+
+# Check whether all components required by find_package() have been found
+check_required_components(${CMAKE_PROJECT_NAME})

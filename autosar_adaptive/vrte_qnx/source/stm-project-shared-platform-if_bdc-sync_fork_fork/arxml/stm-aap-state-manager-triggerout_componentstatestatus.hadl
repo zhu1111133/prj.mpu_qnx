@@ -1,0 +1,10 @@
+import RB.VRTE.StateManagerTypes.ComponentStateStatusType
+
+package RB.VRTE.StateMangement namespace ara.sm
+{
+
+    interface TriggerOut_ComponentStateStatus namespace ara.sm 
+    {
+        field ComponentStateStatus of ComponentStateStatusType (get notify)
+    }
+}

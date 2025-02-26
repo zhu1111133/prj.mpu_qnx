@@ -1,0 +1,43 @@
+' \copyright  (c) 2023 Robert Bosch GmbH. All rights reserved.
+'
+@startuml
+
+abstract class IDem {
+   + {method} virtual tDiaResult getSnapShotDataByDTCNumber( uint16_t const f_cxtId, uint16_t const f_memID, uint32_t const f_dtcMaskRecord, uint8_t const f_dtcSnapshotRecordNumber ) = 0;
+}
+
+class EngineManager <<(S,#FF7700) Singleton>> {
+   + {method} virtual tDiaResult getSnapShotDataByDTCNumber( uint16_t const f_cxtId, uint16_t const f_memID, uint32_t const f_dtcMaskRecord, uint8_t const f_dtcSnapshotRecordNumber ) override;
+   
+}
+
+class EventMemoryManager {
+   + {method} virtual tDiaResult getSnapShotDataByDTCNumber( uint16_t const f_memID, uint32_t const f_dtcMaskRecord, uint8_t const f_dtcSnapshotRecordNumber ) override;
+}
+
+class Engine {
+   - {field} EventMemoryManager m_eventMemoryManager;
+}
+
+Engine --|> ukernel::ObjectWithUID
+EngineManager ..|> IDem
+
+note left of IDem
+   The complete interface shall be 
+   extended to support ctxtId 
+   -> if not ctxtId is provided we will use 0
+end note
+
+EngineManager --|> ukernel::ActiveObject
+
+EngineManager "1" *-- "0..#ctxt" Engine
+
+note left of EventMemoryManager
+   We shall remove singleton for EventMemoryManager,
+   otherwise the management of Memory will get really complex.
+end note
+Engine --> EventMemoryManager
+
+EventMemoryManager "1" *-- "*" EventMemory
+
+@enduml

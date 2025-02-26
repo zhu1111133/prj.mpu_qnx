@@ -1,0 +1,29 @@
+' \copyright  (c) 2020 Robert Bosch GmbH. All rights reserved.
+'
+@startuml
+
+actor "main()"
+participant Factory
+participant uCore <<active_object>>
+participant AdapterManager
+participant Adapter <<place_holder>> #LightGrey
+
+hnote over uCore #Application : process event EV_ACTIVATE_ADAPTERS
+
+uCore -> AdapterManager : activateAdapters()
+loop over all adapters
+AdapterManager -> Adapter : activate()
+Adapter -> Adapter : doActivate()
+note left
+During activation objects publish their interfaces and offer their services to other components
+end note
+Adapter --> AdapterManager
+AdapterManager -> AdapterManager : push adapter to map m_AdapterRepo
+end
+AdapterManager ->> uCore : postEvent(EV_ADAPTERS_LOADED)
+AdapterManager --> uCore
+
+hnote over uCore #Application : event EV_ACTIVATE_ADAPTERS processed
+hnote over uCore #Application : To be continued: process event EV_ACTIVATE_PLUGINS
+
+@enduml

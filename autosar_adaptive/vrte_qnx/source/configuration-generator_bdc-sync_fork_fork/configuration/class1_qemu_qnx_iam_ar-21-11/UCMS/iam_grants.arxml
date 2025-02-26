@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ComGrants</SHORT-NAME>
+              <ELEMENTS>
+                <COM-OFFER-SERVICE-GRANT>
+                  <SHORT-NAME>UCMS_offer_grant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/UCMS</SERVICE-INSTANCE-REF>
+                </COM-OFFER-SERVICE-GRANT>
+                <COM-METHOD-GRANT>
+                  <SHORT-NAME>UserDefinedMethodDeploymentActivate_UCMS_method_grant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/UCMS</SERVICE-INSTANCE-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/RB/VRTE/UCMS/Deployment/UserDefinedServiceInterfaceDeployment/UserDefinedMethodDeploymentActivate</SERVICE-DEPLOYMENT-REF>
+                </COM-METHOD-GRANT>
+                <COM-METHOD-GRANT>
+                  <SHORT-NAME>UserDefinedMethodDeploymentCancel_UCMS_method_grant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/UCMS</SERVICE-INSTANCE-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/RB/VRTE/UCMS/Deployment/UserDefinedServiceInterfaceDeployment/UserDefinedMethodDeploymentCancel</SERVICE-DEPLOYMENT-REF>
+                </COM-METHOD-GRANT>
+                <COM-METHOD-GRANT>
+                  <SHORT-NAME>UserDefinedMethodDeploymentDeleteTransfer_UCMS_method_grant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/UCMS</SERVICE-INSTANCE-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/RB/VRTE/UCMS/Deployment/UserDefinedServiceInterfaceDeployment/UserDefinedMethodDeploymentDeleteTransfer</SERVICE-DEPLOYMENT-REF>
+                </COM-METHOD-GRANT>
+                <COM-METHOD-GRANT>
+                  <SHORT-NAME>UserDefinedMethodDeploymentFinish_UCMS_method_grant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/UCMS</SERVICE-INSTANCE-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/RB/VRTE/UCMS/Deployment/UserDefinedServiceInterfaceDeployment/UserDefinedMethodDeploymentFinish</SERVICE-DEPLOYMENT-REF>
+                </COM-METHOD-GRANT>
+                <COM-METHOD-GRANT>
+                  <SHORT-NAME>UserDefinedMethodDeploymentGetHistory_UCMS_method_grant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/UCMS</SERVICE-INSTANCE-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/RB/VRTE/UCMS/Deployment/UserDefinedServiceInterfaceDeployment/UserDefinedMethodDeploymentGetHistory</SERVICE-DEPLOYMENT-REF>
+                </COM-METHOD-GRANT>
+                <COM-METHOD-GRANT>
+                  <SHORT-NAME>UserDefinedMethodDeploymentGetId_UCMS_method_grant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/UCMS</SERVICE-INSTANCE-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/RB/VRTE/UCMS/Deployment/UserDefinedServiceInterfaceDeployment/UserDefinedMethodDeploymentGetId</SERVICE-DEPLOYMENT-REF>
+                </COM-METHOD-GRANT>
+                <COM-METHOD-GRANT>
+                  <SHORT-NAME>UserDefinedMethodDeploymentGetSwClusterChangeInfo_UCMS_method_grant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/UCMS</SERVICE-INSTANCE-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/RB/VRTE/UCMS/Deployment/UserDefinedServiceInterfaceDeployment/UserDefinedMethodDeploymentGetSwClusterChangeInfo</SERVICE-DEPLOYMENT-REF>
+                </COM-METHOD-GRANT>
+                <COM-METHOD-GRANT>
+                  <SHORT-NAME>UserDefinedMethodDeploymentGetSwClusterDescription_UCMS_method_grant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/UCMS</SERVICE-INSTANCE-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/RB/VRTE/UCMS/Deployment/UserDefinedServiceInterfaceDeployment/UserDefinedMethodDeploymentGetSwClusterDescription</SERVICE-DEPLOYMENT-REF>
+                </COM-METHOD-GRANT>
+                <COM-METHOD-GRANT>
+                  <SHORT-NAME>UserDefinedMethodDeploymentGetSwClusterInfo_UCMS_method_grant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/UCMS</SERVICE-INSTANCE-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/RB/VRTE/UCMS/Deployment/UserDefinedServiceInterfaceDeployment/UserDefinedMethodDeploymentGetSwClusterInfo</SERVICE-DEPLOYMENT-REF>
+                </COM-METHOD-GRANT>
+                <COM-METHOD-GRANT>
+                  <SHORT-NAME>UserDefinedMethodDeploymentGetSwPackages_UCMS_method_grant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/UCMS</SERVICE-INSTANCE-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/RB/VRTE/UCMS/Deployment/UserDefinedServiceInterfaceDeployment/UserDefinedMethodDeploymentGetSwPackages</SERVICE-DEPLOYMENT-REF>
+                </COM-METHOD-GRANT>
+                <COM-METHOD-GRANT>
+                  <SHORT-NAME>UserDefinedMethodDeploymentetSwProcessProgress_UCMS_method_grant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/UCMS</SERVICE-INSTANCE-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/RB/VRTE/UCMS/Deployment/UserDefinedServiceInterfaceDeployment/UserDefinedMethodDeploymentetSwProcessProgress</SERVICE-DEPLOYMENT-REF>
+                </COM-METHOD-GRANT>
+                <COM-METHOD-GRANT>
+                  <SHORT-NAME>UserDefinedMethodDeploymentProcessSwPackage_UCMS_method_grant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/UCMS</SERVICE-INSTANCE-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/RB/VRTE/UCMS/Deployment/UserDefinedServiceInterfaceDeployment/UserDefinedMethodDeploymentProcessSwPackage</SERVICE-DEPLOYMENT-REF>
+                </COM-METHOD-GRANT>
+                <COM-METHOD-GRANT>
+                  <SHORT-NAME>UserDefinedMethodDeploymentRevertProcessedSwPackages_UCMS_method_grant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/UCMS</SERVICE-INSTANCE-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/RB/VRTE/UCMS/Deployment/UserDefinedServiceInterfaceDeployment/UserDefinedMethodDeploymentRevertProcessedSwPackages</SERVICE-DEPLOYMENT-REF>
+                </COM-METHOD-GRANT>
+                <COM-METHOD-GRANT>
+                  <SHORT-NAME>UserDefinedMethodDeploymentRollback_UCMS_method_grant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/UCMS</SERVICE-INSTANCE-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/RB/VRTE/UCMS/Deployment/UserDefinedServiceInterfaceDeployment/UserDefinedMethodDeploymentRollback</SERVICE-DEPLOYMENT-REF>
+                </COM-METHOD-GRANT>
+                <COM-METHOD-GRANT>
+                  <SHORT-NAME>UserDefinedMethodDeploymentTransferData_UCMS_method_grant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/UCMS</SERVICE-INSTANCE-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/RB/VRTE/UCMS/Deployment/UserDefinedServiceInterfaceDeployment/UserDefinedMethodDeploymentTransferData</SERVICE-DEPLOYMENT-REF>
+                </COM-METHOD-GRANT>
+                <COM-METHOD-GRANT>
+                  <SHORT-NAME>UserDefinedMethodDeploymentTransferExit_UCMS_method_grant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/UCMS</SERVICE-INSTANCE-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/RB/VRTE/UCMS/Deployment/UserDefinedServiceInterfaceDeployment/UserDefinedMethodDeploymentTransferExit</SERVICE-DEPLOYMENT-REF>
+                </COM-METHOD-GRANT>
+                <COM-METHOD-GRANT>
+                  <SHORT-NAME>UserDefinedMethodDeploymentTransferStart_UCMS_method_grant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/UCMS</SERVICE-INSTANCE-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/RB/VRTE/UCMS/Deployment/UserDefinedServiceInterfaceDeployment/UserDefinedMethodDeploymentTransferStart</SERVICE-DEPLOYMENT-REF>
+                </COM-METHOD-GRANT>
+                <COM-FIELD-GRANT>
+                  <SHORT-NAME>UserDefinedFieldDeployment_UCMS_field_grant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/UCMS</SERVICE-INSTANCE-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-FIELD-DEPLOYMENT">/RB/VRTE/UCMS/Deployment/UserDefinedServiceInterfaceDeployment/UserDefinedFieldDeployment</SERVICE-DEPLOYMENT-REF>
+                </COM-FIELD-GRANT>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

@@ -1,0 +1,78 @@
+@startuml
+
+Title SMM alive supervision reaction after duplicated recovery action
+
+participant PHM as phm
+
+box "StateManagement" #LightBlue
+    participant SMM as smm
+    participant Agent2 as agent2
+end box
+
+participant EXM as exm
+
+note across : This diagram shows only the SMM implementation about recovery actions and alive supervision
+
+activate phm
+activate exm 
+activate smm
+activate agent2
+
+== Alive supervision ==
+
+loop CheckPoints
+    smm -> phm 
+    note over smm 
+        The supervision path is
+        simplified here, since 
+        the SMM sends the CheckPoint
+        only internally, and another
+        thread sends the alive CheckPoint
+        to PHM.
+    end note 
+end 
+
+== First recovery action ==
+
+alt coming from PHM 
+    phm ->> smm : ExecutionError X
+else coming from EXM 
+    exm -> smm : ExecutionError X
+end 
+
+smm -> smm : get StateMachineState\n from ARXML\n(ErrorRecoveryTable)
+note right of smm : example: Agent2, S_On
+
+loop CheckPoints
+    smm -> phm
+end 
+
+smm -> agent2 : transit to S_On
+agent2 -> agent2 : process ActionList
+
+loop CheckPoints
+    smm -> phm
+end 
+
+== Second (identical) recovery action ==
+
+note across #FF0000 : Agent2, S_On failed
+
+alt SAME error coming from PHM 
+    phm ->> smm : ExecutionError X
+else SAME error coming from EXM 
+    exm -> smm : ExecutionError X
+end 
+
+smm -> smm : get StateMachineState\n from ARXML\n(ErrorRecoveryTable)
+note right of smm #FF0000 : example: AGAIN Agent2, S_On
+
+smm -> smm : stop alive supervision
+smm -X phm
+
+== PHM reaction ==
+
+phm -> phm : detect STM failure
+
+
+@enduml

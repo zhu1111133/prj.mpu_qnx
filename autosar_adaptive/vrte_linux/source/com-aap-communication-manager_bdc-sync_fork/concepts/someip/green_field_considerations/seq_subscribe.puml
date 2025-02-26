@@ -1,0 +1,22 @@
+@startuml SubscribeEgSend
+title Sending Subscribe EventGroup
+hide footbox
+box
+actor proxy_user
+participant "MyEventA :\nEventSubscriberSomeIp" as p_eventA
+participant "MyEventGroupA :\n EventGroupSubscriber" as p_eventgroup
+proxy_user -> p_eventA : Subscribe()
+p_eventA -> p_eventgroup : subscribe(eventId)
+p_eventgroup -> udp_handler : sourceAddress = getAddress()
+end box
+box
+participant service_discovery_manager
+end box
+p_eventgroup -> p_eventgroup : createSubscribeEgMessage(sourceAddress, destAddress, ipAddress)
+p_eventgroup ->> service_discovery_manager : [SubscribeEventgroup(serviceId, instanceId, ipEndpoint)]
+
+service_discovery_manager -> service_discovery_manager : startSdOfferStateMachine
+boundary network
+service_discovery_manager ->> network : SDMessage
+
+@enduml

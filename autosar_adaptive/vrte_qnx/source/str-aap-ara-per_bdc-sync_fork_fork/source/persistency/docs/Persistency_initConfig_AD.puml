@@ -1,0 +1,29 @@
+@startuml
+
+title Persistency::initConfig()
+
+start
+if(create ConfigGateway) then (successful)
+   if (get ConfigHandle) then (successful)
+      repeat
+         :get a config from ConfigGateway;
+         if (config is invalid) then (true)
+            :return Error;
+            end
+         elseif (config is empty) then (true)
+            :loopCondition = false;
+         else (config valid)
+            :Add config to ConfigHandle and Initialise;
+         endif
+      repeat while (loopCondition)
+   else (failed)
+      :return kExtInternal;
+      end
+   endif
+else (failed)
+   :return kExtInternal;
+   end
+endif
+stop
+
+@enduml

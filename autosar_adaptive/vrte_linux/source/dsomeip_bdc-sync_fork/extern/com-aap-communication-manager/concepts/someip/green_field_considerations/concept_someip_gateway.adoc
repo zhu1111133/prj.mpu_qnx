@@ -1,0 +1,310 @@
+= Concept for the SOME/IP Gateway overhaul
+:sectnums:
+:toc:
+:toclevels: 4
+:toc-title: Content
+                                                                    
+:description: com design document
+:keywords: AsciiDoc
+:imagesdir: ./
+
+
+== Introduction
+The SOME/IP domain gateway is responsible for bridging internal IPC communication with the "external world", making use of the SOME/IP and SOME/IP Service Discovery (SD) protocols.
+Here, we desribe the architectural design of this gateway.
+
+== Requirements
+* Compatible to SOME/IP and SOME/IP SD protocols (version ar20-11)
+* (Work with iceroxy on IPC side (abstraction possible?))
+* Clear definition of states for SD
+* Clear dynamic architecture (no concurrent threads accessing the state machine, flexible threading for event forwarding)
+** Wait for icx waitsets?
+** Who's in the lead? dsomeip lib or gw code?
+* Forwards fully assembled SOME/IP packets between IPC and network
+** Option to add packet creation from IPC into the gateway (Bosch extension?)
+* Minimum amount of configuration necessary
+** The file/input format of configuration shall be flexible
+* Single source of communication
+* ASIL-D ready
+* High performance on the packet forwarding path
+
+There was a request from UAT/AOS/OneCompute for the gateway
+The requirements are found https://inside-docupedia.bosch.com/confluence/pages/viewpage.action?pageId=1558754896[here]. 
+
+
+
+== Data Flow
+
+
+== Component View
+See COMP_someip_gw
+
+Which element below the rough view do we need to implement the new gateway?
+
+.Table Common SOME/IP Components
+
+|===
+|Component | description | dsomeip | plan
+
+| SOME/IP default protocol handling
+| Default message protocol handling
+| ``libsomeip/message``
+| Not really efficient -> Potentially rewrite. Make sure it's portable.
+
+| SOME/IP TP extension
+| protocol-wise a small extension, handling more difficult. In routing in GW.
+| ``libsomeip/message`` and ``communicator/tp_handler.h``
+| Complex back-and-forth between tp-handler and someip-handler. Grep ideas from tp-handler
+
+| SOME/IP SD message handling
+| Default SD message protocol handling
+| ``service_discovery_manager/message``
+| Not really efficient -> Potentially rewrite. Make sure it's portable. Not easy due to dynamic sizes.
+
+|===
+
+
+.Table User library Components
+
+|===
+|Component | description | dsomeip | plan
+
+| SOME/IP service proxy and skeleton
+| A dedicated proxy and skeleton to handle state machines, IPC
+| Not available yet
+| Check if this fits to current proxy / skeleton factories
+
+| SOME/IP proxy and skeleton state machine
+| State machine to handle service discovery message flow
+| Individual handles in ''service_discovery_manager/service_discovery''
+| Look at implementation, but rather use state pattern or similar for impl. Requires timers.
+
+| EventGroupPublisher and EventGroupSubscriber
+| Handle eventgroup subscription messages, events are referenced by the group (and back, for eventX.Subscribe call)
+| Not available in that sense, eventgroup routing is done in routing/someip_handler
+| Phew, reimplement
+
+| EventPublisherSomeIp and EventSubscriberSomeIp
+| Event binding classes, handle mapping to AUTOSAR API
+| Not available as such in dsomeip
+| Resemble SOMEIPIcx classes, but need to use SIP protocol and dedicated IPC
+
+| MethodClientSomeIp and MethodServerSomeIp
+| Method binding classes, handle mapping to AUTOSAR API, handles session handling
+| Not available as such in dsomeip
+| Resemble SOMEIPICX classes, but need to use SIP protocol and dedicated IPC
+
+|===
+
+.Table Gateway Components
+
+|===
+|Component | description | dsomeip | plan
+
+| ServiceDiscoveryRouting
+| Reception of SD messages from network and ipc, creation of dedicated routing elements and forwarding the messages
+| Handled in ``ServiceDiscoveryManager`` together with the state machines?
+| Would need stripping down of existing implementations.
+
+| SOME/IP-TP
+| Protocol to forward messages too large for UDP via UDP. Not sure if this is a good idea.
+| ``libsomeip/communicator/tp_handler``
+| Small chance that takeover is possible.
+
+| Provider- and SubscriberEventGroupRouting
+| Subscriber: Handles network events and routes to subscribers of EG; Provider: Sends out internal events on subscribed ports.
+| Somewhere in ``routing/someip_handler``
+| The concept, at least on Provider side is still valid.
+
+| Socket Handling
+| Open / Close sockets on demand, handle TCP connections, receive/send messages
+| Quite something in ``libsomeip/communicator``
+| May be fully/partly reusable
+
+| method session routing
+| Accept and forward requests and responses, route to correct recipients on IPC and GW.
+| tbd
+| tbd
+
+|===
+
+
+
+
+
+== The addressing perspective
+
+When looking at protocols and addressing, we can define two extremes for our gateway implementation.
+TODO: Relation to addressing?
+
+== The self-learning full AUTOSAR binding and GW
+
+There's a high chance that this or a similar concept is the basis for dsomeip and vsomeip.
+Current status: Not really, they just implemented "something".
+However, not fully understood yet.
+
+=== TLDR: Pros and Cons
+* + Self-learning. No configuration in the GW
+* + Application config and update easily doable, deploy config with app
+* + In line with AUTOSAR expectations
+* + Applications pay for what they want/need (state machine, serialization time)
+** Except for routing
+* + Rather simple dynamics in the gateway
+* - Requires "new" IPC to fully work with challenging requirements
+* - No "multi-binding by accident" with SOME/icx, we need "real" multi-binding concept
+* - Non-default (but standard-compliant) forwarding of eventgroup-event relation to gateway.
+
+=== Addressing
+* Service ID and instance ID is the identification of a service
+** Due to the f**ed up protocol, we have to figure out the instance ID from the network port for events.
+* Its IPC id is the transport layer address (not relevant for users)
+
+=== Service Discovery
+* GW is a pure packet routing machine, does not touch content
+* All information (i.e. all config) is stored in the application
+** Information includes, e.g. the port on which to offer the service
+*** TODO: Check if wildcard port and default port in gw is possible -> Spec supports 
+** Information is passed to the gateway on offer_service() or find_service()
+** For these calls, the gateway offers a fixed address (the SD address) on the IPC side
+* GW still has to store the "routing" information, i.e. which service is offered on which IPC address
+** But in fact, we don't care about the address, it's just a (random) address of the sending service
+** I.e. we have a connection-oriented one request - multiple responses scheme
+* An incoming find() call (from the network) causes either
+** Broadcasting the find call to all known service providers (they've subscribed to a notification event) (rather not)
+** Knowing the service information in the routing table and forwarding to an individual receiver (likely this one)
+*** This implies server/client state machines are gateway
+
+* The gateway does *not* run the state machine. This is executed in the user library binding.
+** Certain elements, such as SD message grouping will run in the GW
+** TODO: Reconsider this.
+
+==== Eventgroup-event assignment issue
+Consider an application AppA offering a service X (ID and instance ID) having two eventgroups (EG) EG1 and EG2 using the same port configuration.
+Also assume another machine with App1 trying to subscribe to EG1 and App2 trying to subscribe to EG2.
+From the SD spec App1 and App2 may share the same client endpoint.
+
+Let's assume the server side gateway has no idea of event-eventgroup assignment, but stores the subscription information for App1 and App2 in different places.
+Also, AppA has two IPC ports to identify the EG of incoming events.
+
+Then, any event coming from AppA will be forwarded to the same port of the receiving machine, where the client gateway **is unable to determine the eventgroup origin of incoming events** and thus can't forward to the subscribers App1 and App2 individually.
+
+Thus, at least the client side gateway needs configured knowledge of the eventgroup-event assignment of a service.
+If also the server side gateway has this knowledge, it is possible to drop the "individual IPC per EG" requirement on the server side.
+
+
+=== Events
+* [.line-through]#If anyone wants to subscribe to events, this information is forwarded to the right provider by the gateway#
+** This is wrong. Subscription handling needs to be maintained in GW, as this is the point for multicasting
+* Notifications from within the machine are sent to the GW only.
+* The gateway maintains the routing tables to whom to broadcast the event to on the network.
+* Vice versa (machine subscribes to external events), subscriptions are routed through to the network.
+** A request response IPC is sufficient for that.
+** TODO: The GW needs to have an efficient distribution mechanism for multiple subscribers of the same event on the local machine
+*** Pub/Sub mechanism? Multicast?
+*** TODO: Does DDS use multicast on the NW?
+
+=== Method Calls
+* Incoming method calls are also routed to the providing service. 
+** GW needs to remember source address and therefore maintain a state for the method sessions
+*** Including timeout? Don't think that's necessary. Can be done in the sender for overall session.
+*** Cleanup can happen on new request?!
+** Responses are routed back to the original caller using the session information
+
+
+=== Configuration:
+* Configuration of the gateway is only for SD
+** SD Port
+** IPC address
+** Service discovery
+** Configuration parameters in SD spec (chapter 5)
+How about SOMEIP-TP? -> No problem, for a single event only
+
+How about grouping SD messages? Somehow a problem:
+
+* Full SD packets arrive, but need to be repacked for grouping
+* Delays need to be handled in someip implementation
+* Well, SD needs to be bridged / fully read anyway.
+
+
+== Dynamic design
+
+Status of this chapter:
+* Thoughts were based on improvement with icx
+* Most of it still valid, need mapping to new concepts
+
+=== Inputs
+Basically, we have two competing elements producing input to the system, which are the two protocols we connect.
+These are SOME/IP on the network side and the IPC mechanisms, i.e. iceoryx and method deamon on the internal side.
+Further broken down, we have:
+* On the SOME/IP part:
+** SD messages coming in over a fixed UDP port (Find, Offer, Subscribe eventgroup)
+** Normal messages coming in over one or several UDP and TCP ports
+** SD timers: TTL, resend timer
+** Request/response timers: session timeouts
+* The IPC part, i.e. iceorxy and the method deamon
+** Incoming method calls
+** Incoming event notifications
+** Incoming SD messages (Find, Offer, Subscribe event)
+
+Each of these messages can be identified and assigned to a specific required or provided service instance, or a sub-element.
+These elements and their status have a single source of truth.
+
+Thus, it is possible to dispatch messages to different service instances in different threads.
+However, it must be ensured that inputs to the same service are queued for this service.
+
+Ideally, we use the proactor pattern for this.
+
+This would mean, channel each incoming message through a dispatcher, which checks the destination and queues all requests for this destination.
+In the main, we execute the proactor handler, which has to:
+* Check for incoming network messages
+** POSIX select or poll on all sockets
+* Check for incoming iceorxy stuff
+** Threads in the MW executing callbacks (how many threads, how many callbacks?)
+* Check for timers 
+** Internal threads, OS mechanisms to handle timeouts, typically also via callbacks.
+
+Options to ensure all this works in a single proactor dispatcher:
+* ICX callbacks run asynchronously (see subscriber.hpp), but information is forwarded to some file descriptor and read via poll / select
+** Would require socket per event, otherwise we have to add addresses again.
+* Write own synchronization mechanisms with condition variables?
+** Does this help? Only for wakeup.
+
+
+
+
+== Alternative concept: The full-abstracting protocol gateway
+Basically, the gateway will fully convert between the IPC distribution and the SOME/IP distribution.
+Thus, no traces of SOME/IP are found beyond the gateway.
+
+=== Addressing
+* Every service and instance has a local service and instance identifier, which is used for local identification.
+* The gateway knows the configured services and provided instances and has a lookup to convert to SOME/IP.
+** Effect: Each provided service instance and each required service needs to be configured in the bridge.
+
+=== Service Discovery
+* Internal SD needs bridging
+* Thus, gateway reads all internal service discovery information, and forwards those that are relevant on the network.
+* Internal FindService is forwarded if the service type is known to the GW.
+** What instance names do externally found services get internally? Is some generated name possible?
+* Gateway will handle the entire SD lookup handling, resending messages etc.
+** Input to state machine are external and internal offer service / find service messages
+
+=== Serialization
+Serialization in the network (i.e. SOME/IP) format must happen in the gateway.
+This means, that a lookup of serializer code is required there.
+However, this also means that a **new type** can only be added by adding a new library to the gateway which requires
+** A dlopen call at runtime, to get the new symbols
+** Reboot of the gateway
+
+This looks like quite an issue, as it may hinder adding application to the gateway.
+
+=== Events
+* Gateway subscribes to all events of an offered SOME/IP service, reformats and forwards them on the network.
+* Gateway offers events of all subscribed SOME/IP services.
+* IPC Subscription to an event is translated into an eventgroup subscription
+** Can be ignored if already subscribed to that event group.
+* External subscription to an eventgroup is translated into a subscription of all related internal event.
+
+=== Method Calls
+* Incoming method calls are routed to the providing service. 
+** GW takes care of entires SOME/IP session handling. Needs to translate session handling.

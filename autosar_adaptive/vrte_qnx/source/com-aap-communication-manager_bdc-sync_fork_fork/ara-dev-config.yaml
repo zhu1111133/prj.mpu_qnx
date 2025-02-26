@@ -1,0 +1,105 @@
+meta:
+  schema:
+    version: 1
+
+packages:
+  - name: com-communication-manager
+    software-binaries:
+      conanfile: 
+        filename: conanfile-communication-manager.py
+    software-tests:
+      unit:
+        conanfile: 
+          filename: conanfile-communication-manager-ut.py
+        build-test-environment-command: ${PYTHON} tests/VRTE_UT/scripts/ut_setup.py -p ${VARIANT_PATH} -d ${DOMAIN} -v ${VARIANT}
+        run-tests-command:
+          command: ${PYTHON} tests/VRTE_UT/scripts/ut_run.py -s _ut/variant-store.tar.gz
+        result-path: _test_reports/_ut_reports/.
+        runtime-dependencies-descriptor: tests/VRTE_UT/scripts/ut_setup.py:CONAN_RUNTIME_DEPENDENCIES
+      component:
+        conanfile: 
+          filename: conanfile-communication-manager-ct.py
+        build-test-environment-command: ${PYTHON} tests/VRTE_CT/scripts/ct_setup.py -p ${VARIANT_PATH} -d ${DOMAIN} -v ${VARIANT}
+        run-tests-command:
+          command: ${PYTHON} tests/VRTE_CT/scripts/ct_run.py -s _ct/variant-store.tar.gz
+        result-path: _test_reports/_ct_reports/.
+        runtime-dependencies-descriptor: tests/VRTE_CT/scripts/ct_setup.py:CONAN_RUNTIME_DEPENDENCIES
+      binary:
+        conanfile: 
+          filename: conanfile-communication-manager-bt.py
+        build-test-environment-command: ${PYTHON} tests/VRTE_BT/scripts/bt_setup.py -p ${VARIANT_PATH} -d ${DOMAIN} -v ${VARIANT}
+        run-tests-command:
+          command: ${PYTHON} tests/VRTE_BT/scripts/bt_run.py -s _bt/variant-store.tar.gz
+        result-path: _test_reports/_bt_reports/.
+        runtime-dependencies-descriptor: tests/VRTE_BT/scripts/bt_setup.py:CONAN_RUNTIME_DEPENDENCIES
+    sca:
+      exclude-directories:
+        - "_build/tests/VRTE_BT"
+        - "_build/tests/VRTE_CT"
+        - "_build/tests/VRTE_UT"
+        - "tests"
+        - "extern/p-ipc/tests"
+        # Exclude the someip_domain_gateway sources, as they will be scanned by the separate pipeline
+        - "source/someip"
+    code-coverage:
+      exclude-file-patterns:
+        - "*/tests/*"
+        - "*/extern/*"
+        # Exclude the someip_domain_gateway sources, as they will be checked by the separate pipeline
+        - "*/source/someip/*"
+  - name: com-someip-gateway
+    software-binaries:
+      conanfile:
+        filename: conanfile-someip-gateway.py
+    software-tests:
+      unit:
+        conanfile:
+          filename: conanfile-someip-gateway-ut.py
+        build-test-environment-command: ${PYTHON} tests/VRTE_UT/scripts/ut_setup.py -p ${VARIANT_PATH} -d ${DOMAIN} -v ${VARIANT}
+        run-tests-command:
+          command: ${PYTHON} tests/VRTE_UT/scripts/ut_run.py -s _ut/variant-store.tar.gz
+        result-path: _test_reports/_ut_reports
+        runtime-dependencies-descriptor: tests/VRTE_UT/scripts/ut_setup.py:CONAN_RUNTIME_DEPENDENCIES
+    sca:
+      exclude-directories:
+        - "_build/tests/VRTE_BT"
+        - "_build/tests/VRTE_CT"
+        - "_build/tests/VRTE_UT"
+        - "tests"
+        - "extern/p-ipc/tests"
+        # We have to exclude all other components, except for the someip component
+        - "*/source/ara_com/*"
+        - "*/source/binding/*"
+        - "*/source/binding_pipc/*"
+        - "*/source/config/*"
+        - "*/source/daemon/*"
+        - "*/source/e2e/*"
+        - "*/source/iam/*"
+        - "*/source/include/*"
+        - "*/source/internal/*"
+        - "*/source/s2s/*"
+        - "*/source/sd/*"
+        - "*/source/secoc/*"
+        - "*/source/serializer/*"
+        - "*/source/service_deployment/*"
+        - "*/source/utils/*"
+    code-coverage:
+      exclude-file-patterns:
+        - "*/tests/*"
+        - "*/extern/*"
+        # We have to exclude all other components, except for the someip component
+        - "*/source/ara_com/*"
+        - "*/source/binding/*"
+        - "*/source/binding_pipc/*"
+        - "*/source/config/*"
+        - "*/source/daemon/*"
+        - "*/source/e2e/*"
+        - "*/source/iam/*"
+        - "*/source/include/*"
+        - "*/source/internal/*"
+        - "*/source/s2s/*"
+        - "*/source/sd/*"
+        - "*/source/secoc/*"
+        - "*/source/serializer/*"
+        - "*/source/service_deployment/*"
+        - "*/source/utils/*"

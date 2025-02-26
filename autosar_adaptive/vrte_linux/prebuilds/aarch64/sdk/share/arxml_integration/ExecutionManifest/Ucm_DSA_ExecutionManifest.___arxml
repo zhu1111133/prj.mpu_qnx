@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Executables</SHORT-NAME>
+              <ELEMENTS>
+                <EXECUTABLE>
+                  <SHORT-NAME>ucm_dsa</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="path">/opt/vrte/ucm-dsa/bin/ucm-dsa</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <REPORTING-BEHAVIOR>REPORTS-EXECUTION-STATE</REPORTING-BEHAVIOR>
+                  <ROOT-SW-COMPONENT-PROTOTYPE>
+                    <SHORT-NAME>ucm_dsa_RootSwComponent</SHORT-NAME>
+                    <APPLICATION-TYPE-TREF DEST="COMPOSITION-SW-COMPONENT-TYPE">/RB/VRTE/Executables/ucm_dsa_Composition</APPLICATION-TYPE-TREF>
+                  </ROOT-SW-COMPONENT-PROTOTYPE>
+                </EXECUTABLE>
+                <COMPOSITION-SW-COMPONENT-TYPE>
+                  <SHORT-NAME>ucm_dsa_Composition</SHORT-NAME>
+                  <COMPONENTS>
+                    <SW-COMPONENT-PROTOTYPE>
+                      <SHORT-NAME>SWCompositionProtoType</SHORT-NAME>
+                      <TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/RB/VRTE/Diagnostics/Ucm_DSA_TestApp/Ucm_DSA_TestApp</TYPE-TREF>
+                    </SW-COMPONENT-PROTOTYPE>
+                  </COMPONENTS>
+                </COMPOSITION-SW-COMPONENT-TYPE>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>Processes</SHORT-NAME>
+              <ELEMENTS>
+                <PROCESS>
+                  <SHORT-NAME>Proc_ucm_aap_dsa</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SDG GID="dependencies">
+                          <SD GID="RUNNING">ucmM_vpkgmanager</SD>
+                        </SDG>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <DESIGN-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesign/Proc_ucm_aap_dsa_PD</DESIGN-REF>
+                  <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/Executables/ucm_dsa</EXECUTABLE-REF>
+                  <STATE-DEPENDENT-STARTUP-CONFIGS>
+                    <STATE-DEPENDENT-STARTUP-CONFIG>
+                      <FUNCTION-GROUP-STATE-IREFS>
+                        <FUNCTION-GROUP-STATE-IREF>
+                          <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/DefaultFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                          <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/DefaultFG/On</TARGET-MODE-DECLARATION-REF>
+                        </FUNCTION-GROUP-STATE-IREF>
+                      </FUNCTION-GROUP-STATE-IREFS>
+                      <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/VRTE/StartupConfigs/Proc_ucm_aap_dsa_StartupConfig</STARTUP-CONFIG-REF>
+                    </STATE-DEPENDENT-STARTUP-CONFIG>
+                  </STATE-DEPENDENT-STARTUP-CONFIGS>
+                </PROCESS>
+                <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>DSA_LogChannelMapping</SHORT-NAME>
+                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/Machines/DltContext_DSA</DLT-CONTEXT-REF>
+                  <DLT-LOG-SINK-REFS>
+                    <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/FlexibleSafety_LogAndTraceInstantiation_ucm_dsa_DLTLogChannel</DLT-LOG-SINK-REF>
+                  </DLT-LOG-SINK-REFS>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_ucm_aap_dsa</PROCESS-REF>
+                </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ProcessToMachineMappings</SHORT-NAME>
+              <ELEMENTS>
+                <PROCESS-TO-MACHINE-MAPPING-SET>
+                  <SHORT-NAME>ucm_dsa_ExecutionManifest_ProcessToMachineMappingSet</SHORT-NAME>
+                  <PROCESS-TO-MACHINE-MAPPINGS>
+                    <PROCESS-TO-MACHINE-MAPPING>
+                      <SHORT-NAME>Proc_ucm_aap_dsa_FlexibleSafety_Mapping</SHORT-NAME>
+                      <MACHINE-REF DEST="MACHINE">/RB/VRTE/Machines/FlexibleSafety</MACHINE-REF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_ucm_aap_dsa</PROCESS-REF>
+                    </PROCESS-TO-MACHINE-MAPPING>
+                  </PROCESS-TO-MACHINE-MAPPINGS>
+                </PROCESS-TO-MACHINE-MAPPING-SET>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ProcessDesign</SHORT-NAME>
+              <ELEMENTS>
+                <PROCESS-DESIGN>
+                  <SHORT-NAME>Proc_ucm_aap_dsa_PD</SHORT-NAME>
+                  <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/Executables/ucm_dsa</EXECUTABLE-REF>
+                </PROCESS-DESIGN>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>StartupConfigs</SHORT-NAME>
+              <ELEMENTS>
+                <STARTUP-CONFIG>
+                  <SHORT-NAME>Proc_ucm_aap_dsa_StartupConfig</SHORT-NAME>
+                  <ENVIRONMENT-VARIABLES>
+                    <TAG-WITH-OPTIONAL-VALUE>
+                      <KEY>LD_LIBRARY_PATH</KEY>
+                      <VALUE>/opt/vrte/usr/lib:/opt/vrte/lib:/usr/lib:/lib:/proc/boot</VALUE>
+                    </TAG-WITH-OPTIONAL-VALUE>
+                    <TAG-WITH-OPTIONAL-VALUE>
+                      <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
+                      <VALUE>/opt/vrte/ucm-dsa/etc/ecu-cfg</VALUE>
+                    </TAG-WITH-OPTIONAL-VALUE>
+                  </ENVIRONMENT-VARIABLES>
+                </STARTUP-CONFIG>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

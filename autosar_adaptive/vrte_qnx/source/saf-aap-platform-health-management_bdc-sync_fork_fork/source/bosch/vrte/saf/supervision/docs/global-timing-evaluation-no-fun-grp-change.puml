@@ -1,0 +1,73 @@
+@startuml
+
+concise "Func_Group_State" as FuncGroupState
+concise "Alive_Supervision_Status" as AliveStatus
+concise "Deadline_Supervision_Status" as DeadlineStatus
+concise "Logical_Supervision_Status" as LogicalStatus
+concise "PHM_Daemon_Cycle" as PHMDaemon
+analog "Expiration_Timer" as ExpiredTimer 
+concise "Global_Supervision_Status" as GlobalStatus
+
+@0
+FuncGroupState is {-} : configured active modes: FG_ModeA (expiredTol: 12ms)
+PHMDaemon is {-} : periodicity: 5ms
+AliveStatus is Deactivated #LightGray : Alive1 in ProcessX
+DeadlineStatus is Deactivated #LightGray : Deadline1 in ProcessY
+LogicalStatus is Deactivated #LightGray : Logical1 in ProcessZ
+ExpiredTimer is 0
+GlobalStatus is Deactivated #LightGray : configured Alive1,Deadline1.Logical1
+
+@1
+FuncGroupState is FG_ModeA
+
+@5
+PHMDaemon is Analysing
+AliveStatus is Ok #LightGreen
+DeadlineStatus is Ok #LightGreen
+LogicalStatus is Ok #LightGreen
+GlobalStatus is Ok #LightGreen
+@6.75
+PHMDaemon is {-}
+
+@10
+PHMDaemon is Analysing
+AliveStatus is Failed #Yellow
+GlobalStatus is Failed #Yellow
+@11.75
+PHMDaemon is {-}
+
+@15
+PHMDaemon is Analysing
+AliveStatus is Expired #Orange
+ExpiredTimer is 0
+GlobalStatus is Expired #Orange
+@16.75
+PHMDaemon is {-}
+
+@20
+PHMDaemon is Analysing
+@GlobalStatus
+@15 <-> @+15 : 15 ms
+@21.75
+PHMDaemon is {-}
+
+@25
+PHMDaemon is Analysing
+@26.75
+PHMDaemon is {-}
+
+@30
+PHMDaemon is Analysing
+ExpiredTimer is 15
+GlobalStatus is Stopped #Salmon : debounced error
+@31.75
+PHMDaemon is {-}
+
+@35
+PHMDaemon is Analysing
+@36.75
+PHMDaemon is {-}
+
+footer File: %filename()
+
+@enduml

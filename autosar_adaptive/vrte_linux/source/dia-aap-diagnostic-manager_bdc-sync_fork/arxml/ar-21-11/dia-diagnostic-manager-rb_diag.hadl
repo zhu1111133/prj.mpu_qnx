@@ -1,0 +1,29 @@
+import RB.VRTE.Diagnostics.ServiceHandler.ServiceHandler
+import RB.VRTE.Diagnostics.DiagnosticConversation
+import RB.VRTE.Diagnostics.CRbDiagMonitor.CRbDiagMonitor
+import RB.VRTE.Diagnostics.CRbDiagEvent.CRbDiagEvent
+import RB.VRTE.Diagnostics.CRbDiagCondition.CRbDiagCondition
+import RB.VRTE.Diagnostics.CRbDiagDTCInformation.CRbDiagDTCInformation
+import RB.VRTE.Diagnostics.CRbDiagOperationCycle.CRbDiagOperationCycle
+
+package RB.VRTE.Diagnostics.rb_diag {
+    component rb_diag_common {
+        // No ports yet
+    }
+
+    component rb_diag_eventmanagement {
+        provide PCRbDiagMonitor multiple id for CRbDiagMonitor
+        provide PCRbDiagEvent multiple id for CRbDiagEvent
+        require RCRbDiagEvent multiple id for CRbDiagEvent
+        provide PCRbDiagCondition multiple id for CRbDiagCondition
+        require RCRbDiagCondition multiple id for CRbDiagCondition
+        require RCRbDiagDTCInformation multiple id for CRbDiagDTCInformation
+        require RCRbDiagOperationCycle multiple id for CRbDiagOperationCycle
+    }
+
+    component rb_diag_udsservices {
+        provide PServiceHandler single id for ServiceHandler
+
+        require RDiagnosticConversation multiple id for DiagnosticConversation
+    }
+}

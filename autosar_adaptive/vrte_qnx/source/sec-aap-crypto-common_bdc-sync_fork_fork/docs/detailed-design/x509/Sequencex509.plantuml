@@ -1,0 +1,34 @@
+@startuml
+actor User
+
+box "API" #LightBlue
+        participant "//ara::crypto::cryp:://\n**x509Provider**" as CP
+end box
+
+box "SVC" #LightGreen
+        participant "//CryptoService//\n**main::handleConnection**" as CS
+        participant "//svc::crypto::handlers//\n**x509**" as Handler
+        participant "//svc::crypto::certificates//\n**CertificateContainer**" as Provider
+end box
+
+== Stage1: Load the x509 Provider==
+User -> CP: Loadx509Provider()
+CP --> User
+
+== Stage2: use the x509Provider==
+
+User -> CP: ParseCertificate()
+
+activate CP
+        CP-> Handler: ReqID::X509ParseCertificate
+        activate Handler
+                Handler -> Provider: ParseCertificate()
+                activate Provider
+                        Provider -> Provider: ParseCertificate()
+                        Provider --> Handler
+                deactivate Provider
+                Handler --> CP
+        deactivate Handler
+        CP--> User
+deactivate CP
+@enduml

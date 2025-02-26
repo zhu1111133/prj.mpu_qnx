@@ -1,0 +1,23 @@
+@startuml
+
+    participant BuildContainer as "Build Container"
+    participant QNXEnvironment as "QNX Local Environment"
+    participant LocalEnv as "Default local environment (shell)"
+    participant QEMUImage as "QEMU Image"
+    participant RunContainer as "Run Container"
+
+    BuildContainer -->> BuildContainer: Start build container
+    BuildContainer -->> BuildContainer: Enter build container
+    BuildContainer -->> QNXEnvironment: Run build script from QNX local environment
+    QNXEnvironment -->> BuildContainer: Generate QNX executables
+    BuildContainer -->> BuildContainer: Exit container
+
+
+    RunContainer -->> RunContainer: Start run container
+
+    LocalEnv -->> QNXEnvironment: Start QEMU image using local script
+    LocalEnv -->> QNXEnvironment: Upload executables into QEMU image
+    LocalEnv -->> QEMUImage: Run QNX executables inside QEMU image (on QNX operating system)
+    QEMUImage -->> LocalEnv: Download (automatically) the logs of execution
+
+@enduml

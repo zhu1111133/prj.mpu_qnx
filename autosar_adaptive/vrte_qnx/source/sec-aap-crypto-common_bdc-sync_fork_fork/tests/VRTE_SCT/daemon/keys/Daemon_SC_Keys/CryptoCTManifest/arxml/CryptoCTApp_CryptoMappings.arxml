@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <ELEMENTS>
+            <CRYPTO-KEY-SLOT-TO-PORT-PROTOTYPE-MAPPING>
+              <SHORT-NAME>KSMap_aes128_1_symkeyToPortPrototype</SHORT-NAME>
+              <KEY-SLOT-REF DEST="CRYPTO-KEY-SLOT">/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/aes128_symKey</KEY-SLOT-REF>
+              <PORT-PROTOTYPE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/FlexibleSafety/Executables/CryptoCTExecutable/RSCP_CryptoCTUser</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/SWC_CryptoCTApp/RP_aes128_1_symkey</TARGET-PORT-PROTOTYPE-REF>
+              </PORT-PROTOTYPE-IREF>
+              <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processs/CryptoCTProcess</PROCESS-REF>
+            </CRYPTO-KEY-SLOT-TO-PORT-PROTOTYPE-MAPPING>
+            <CRYPTO-KEY-SLOT-TO-PORT-PROTOTYPE-MAPPING>
+              <SHORT-NAME>KSMAP_aes128_1_copyToPortPrototype</SHORT-NAME>
+              <KEY-SLOT-REF DEST="CRYPTO-KEY-SLOT">/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/aes128_1_copy</KEY-SLOT-REF>
+              <PORT-PROTOTYPE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/FlexibleSafety/Executables/CryptoCTExecutable/RSCP_CryptoCTUser</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/SWC_CryptoCTApp/RP_aes128_1_copy</TARGET-PORT-PROTOTYPE-REF>
+              </PORT-PROTOTYPE-IREF>
+              <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processs/CryptoCTProcess</PROCESS-REF>
+            </CRYPTO-KEY-SLOT-TO-PORT-PROTOTYPE-MAPPING>
+            <CRYPTO-KEY-SLOT-TO-PORT-PROTOTYPE-MAPPING>
+              <SHORT-NAME>KSMAP_EmptyFileToPortPrototype</SHORT-NAME>
+              <KEY-SLOT-REF DEST="CRYPTO-KEY-SLOT">/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/EmptyFile</KEY-SLOT-REF>
+              <PORT-PROTOTYPE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/FlexibleSafety/Executables/CryptoCTExecutable/RSCP_CryptoCTUser</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/SWC_CryptoCTApp/RP_EmptyFile</TARGET-PORT-PROTOTYPE-REF>
+              </PORT-PROTOTYPE-IREF>
+              <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processs/CryptoCTProcess</PROCESS-REF>
+            </CRYPTO-KEY-SLOT-TO-PORT-PROTOTYPE-MAPPING>
+            <CRYPTO-KEY-SLOT-TO-PORT-PROTOTYPE-MAPPING>
+              <SHORT-NAME>KSMAP_aes128_1_savecopy</SHORT-NAME>
+              <KEY-SLOT-REF DEST="CRYPTO-KEY-SLOT">/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/aes128_savecopy</KEY-SLOT-REF>
+              <PORT-PROTOTYPE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/FlexibleSafety/Executables/CryptoCTExecutable/RSCP_CryptoCTUser</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/SWC_CryptoCTApp/RP_Savecopy</TARGET-PORT-PROTOTYPE-REF>
+              </PORT-PROTOTYPE-IREF>
+              <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processs/CryptoCTProcess</PROCESS-REF>
+            </CRYPTO-KEY-SLOT-TO-PORT-PROTOTYPE-MAPPING>
+            <CRYPTO-KEY-SLOT-TO-PORT-PROTOTYPE-MAPPING>
+              <SHORT-NAME>KSMAP_HW_SymKeyToPortPrototype</SHORT-NAME>
+              <KEY-SLOT-REF DEST="CRYPTO-KEY-SLOT">/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/SAMPLE_PROVIDER_1/HW_symKey</KEY-SLOT-REF>
+              <PORT-PROTOTYPE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/FlexibleSafety/Executables/CryptoCTExecutable/RSCP_CryptoCTUser</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/SWC_CryptoCTApp/RP_HW_SymKeySlot</TARGET-PORT-PROTOTYPE-REF>
+              </PORT-PROTOTYPE-IREF>
+              <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processs/CryptoCTProcess</PROCESS-REF>
+            </CRYPTO-KEY-SLOT-TO-PORT-PROTOTYPE-MAPPING>
+            <CRYPTO-PROVIDER-TO-PORT-PROTOTYPE-MAPPING>
+              <SHORT-NAME>CPMap_CryptoProviderToPortPrototypeCT_SP1</SHORT-NAME>
+              <CRYPTO-PROVIDER-REF DEST="CRYPTO-PROVIDER">/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/SAMPLE_PROVIDER_1</CRYPTO-PROVIDER-REF>
+              <PORT-PROTOTYPE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/FlexibleSafety/Executables/CryptoCTExecutable/RSCP_CryptoCTUser</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/SWC_CryptoCTApp/RP_CryptoCTApp_CP_SP1</TARGET-PORT-PROTOTYPE-REF>
+              </PORT-PROTOTYPE-IREF>
+              <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processs/CryptoCTProcess</PROCESS-REF>
+            </CRYPTO-PROVIDER-TO-PORT-PROTOTYPE-MAPPING>
+            <CRYPTO-KEY-SLOT-TO-PORT-PROTOTYPE-MAPPING>
+              <SHORT-NAME>KSMAP_HW_SymKey_CopyToPortPrototype</SHORT-NAME>
+              <KEY-SLOT-REF DEST="CRYPTO-KEY-SLOT">/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/SAMPLE_PROVIDER_1/HW_symKey_copy</KEY-SLOT-REF>
+              <PORT-PROTOTYPE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/FlexibleSafety/Executables/CryptoCTExecutable/RSCP_CryptoCTUser</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/SWC_CryptoCTApp/RP_HW_SymKeySlot_Copy</TARGET-PORT-PROTOTYPE-REF>
+              </PORT-PROTOTYPE-IREF>
+              <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processs/CryptoCTProcess</PROCESS-REF>
+            </CRYPTO-KEY-SLOT-TO-PORT-PROTOTYPE-MAPPING>
+            <CRYPTO-KEY-SLOT-TO-PORT-PROTOTYPE-MAPPING>
+              <SHORT-NAME>CorrectAccessKeyMapping</SHORT-NAME>
+              <KEY-SLOT-REF DEST="CRYPTO-KEY-SLOT">/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/AccessCheckCorrectAccess</KEY-SLOT-REF>
+              <PORT-PROTOTYPE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/FlexibleSafety/Executables/CryptoCTExecutable/RSCP_CryptoCTUser</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/SWC_CryptoCTApp/RP_CorrectAccess</TARGET-PORT-PROTOTYPE-REF>
+              </PORT-PROTOTYPE-IREF>
+              <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/CryptoCTCorrectAccessProcess</PROCESS-REF>
+            </CRYPTO-KEY-SLOT-TO-PORT-PROTOTYPE-MAPPING>
+            <CRYPTO-KEY-SLOT-TO-PORT-PROTOTYPE-MAPPING>
+              <SHORT-NAME>WrongAccessKeyMapping</SHORT-NAME>
+              <KEY-SLOT-REF DEST="CRYPTO-KEY-SLOT">/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/AccessCheckWrongAccess</KEY-SLOT-REF>
+              <PORT-PROTOTYPE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/FlexibleSafety/Executables/CryptoCTExecutable/RSCP_CryptoCTUser</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/SWC_CryptoCTApp/RP_WrongAccess</TARGET-PORT-PROTOTYPE-REF>
+              </PORT-PROTOTYPE-IREF>
+              <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/CryptoCTWrongAccessProcess</PROCESS-REF>
+            </CRYPTO-KEY-SLOT-TO-PORT-PROTOTYPE-MAPPING>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

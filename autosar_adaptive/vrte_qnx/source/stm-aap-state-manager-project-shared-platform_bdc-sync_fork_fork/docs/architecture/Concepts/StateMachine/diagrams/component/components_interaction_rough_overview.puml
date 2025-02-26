@@ -1,0 +1,58 @@
+@startuml
+
+left to right direction
+skinparam nodesep 5
+
+component "Apps" as apps
+component "UCM" as ucm
+component "NM" as nm
+component "DIA" as dia
+component "PHM" as phm
+
+
+rectangle "State Manager (rough overview)" as stm {
+
+    rectangle "Interfaces" as stm-if {
+        component "Trigger(In)(Out):\nFuntionGroups / OSM" as trigg
+        component "UpdateRequest" as ucm_if
+        component "NetworkUpdate" as nm_if        
+        component "EcuResetRequest\nDiagnosticMonitor" as dia_if
+        component "Supervision\nRecovery actions" as phm_if
+    }
+
+    apps <--> trigg : interacts
+    ucm <--> ucm_if : interacts
+    nm <--> nm_if : interacts
+    dia <--> dia_if : interacts
+    phm <--> phm_if : interacts
+
+    component "Special event Handler" as seh
+
+    component "Event Handler" as eh
+
+
+    trigg <--> eh : interacts
+    ucm_if <--> eh : interacts
+    nm_if <--> eh : interacts
+    dia_if <--> seh : interacts
+    seh <--> eh : interacts
+    dia_if <--> eh : interacts
+    phm_if <--> eh : interacts
+
+
+    component "FGM" as fgm
+    component "OSM" as osm
+    component "nm" as nm_comp
+    component "phm" as phm_comp
+
+    eh <--> fgm : interacts
+    eh <--> osm : interacts
+    eh <--> nm_comp : interacts
+    eh <--> phm_comp : interacts
+}
+
+component "EXM" as exm
+
+fgm <--> exm : interacts
+
+@enduml

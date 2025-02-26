@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites disabled="0" errors="0" failures="0" name="AllTests" tests="1" time="0.0" timestamp="2023-07-19T11:30:00">
+  <testsuite name="BT_NmServiceInterface" tests="1" failures="0" disabled="0" skipped="0" errors="0" time="0.0">
+    <testcase name="Review" status="run" time="0.0" classname="BT_NmServiceInterface" />
+  </testsuite>
+</testsuites>

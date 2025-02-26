@@ -1,0 +1,28 @@
+@startuml
+title ara::per::UpdatePersistency()
+start
+:Initialize ara::per if not yet done;
+note 
+    This can be removed once 
+    ara::core::initialize() is integrated
+end note
+:Lock all KVS;
+:Lock all FS;
+if (not all locks successful) then (true)
+    :Unlock all locked KVS;
+    :Unlock all locked FS;
+    stop
+endif
+while(For each KVS)
+:KVS.update();
+endwhile
+while(For each FS)
+:FS.update();
+endwhile
+:Unlock all KVS;
+:Unlock all FS;
+if (no errors occurred before) then (true)
+    :Save Version numbers;
+endif
+stop
+@enduml

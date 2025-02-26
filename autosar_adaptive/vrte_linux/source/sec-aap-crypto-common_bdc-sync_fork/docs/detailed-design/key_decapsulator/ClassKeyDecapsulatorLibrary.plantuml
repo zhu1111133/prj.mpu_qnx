@@ -1,0 +1,97 @@
+@startuml
+
+!include ../common/ClassCommonLibrary.plantuml
+
+class ara::crypto::cryp::KeyDecapsulatorPrivateCtxHandler{
+
+        + bool decapsulateSeed()
+
+        + bool decapsulateKey()
+
+}
+
+
+
+interface ara::crypto::cryp::KeyDecapsulatorPrivateCtx{
+
+        +{abstract} ExtensionService::Uptr GetExtensionService()
+
+        +{abstract} ara::core::Result<void> SetKey()
+
+        +{abstract} ara::core::Result<void> Reset()
+
+        +{abstract} std::size_t GetEncapsulatedSize()
+
+        +{abstract} std::size_t GetKekEntropy()
+
+        +{abstract} ara::core::Result<SymmetricKey::Uptrc> DecapsulateKey()
+
+        +{abstract} ara::core::Result<SecretSeed::Uptrc> DecapsulateSeed()
+
+}
+
+
+
+class ara::crypto::cryp::KeyDecapsulatorPrivateCtxImpl {
+
+        + CryptoPrimitiveId::Uptr GetCryptoPrimitiveId()
+
+        + bool IsInitialized()
+
+        + ExtensionService::Uptr GetExtensionService()
+
+        + core::Result<void> SetKey()
+
+        + core::Result<void> Reset()
+
+        + std::size_t GetKekEntropy()
+
+        + std::size_t GetEncapsulatedSize()
+
+        +  core::Result<SymmetricKey::Uptrc> DecapsulateKey()
+
+        + core::Result<SecretSeed::Uptrc> DecapsulateSeed()
+
+        + CryptoProvider& MyProvider()
+
+
+
+        - std::unique_ptr<ExtensionServiceImpl> m_ExtensionService;
+
+        - std::unique_ptr<CryptoPrimitiveIdImpl> m_PrimitiveId;
+
+        - std::unique_ptr<KeyDecapsulatorPrivateCtxHandler> m_handler;
+
+        - CryptoProvider* m_Provider;
+
+        - ErrorHandlerKeyDecapsulatorPrivateCtx m_ErrorHandler;
+
+}
+
+
+
+class ara::crypto::cryp::ErrorHandlerKeyDecapsulatorPrivateCtx{
+
+        + core::Result<void> ValidateSetKey()
+
+        + core::Result<SecretSeed::Uptrc> ValidateDecapsulateSeed()
+       
+        + core::Result<SymmetricKey::Uptrc> ValidateDecapsulateKey()
+}
+
+
+
+ara::crypto::cryp::ErrorHandlerCommon <|-- ara::crypto::cryp::ErrorHandlerKeyDecapsulatorPrivateCtx
+
+ara::crypto::cryp::CryptoContext <|-- ara::crypto::cryp::KeyDecapsulatorPrivateCtx
+
+ara::crypto::cryp::KeyDecapsulatorPrivateCtx<|-- ara::crypto::cryp::KeyDecapsulatorPrivateCtxImpl
+
+ara::crypto::cryp::KeyDecapsulatorPrivateCtxImpl *-- ara::crypto::cryp::KeyDecapsulatorPrivateCtxHandler
+
+ara::crypto::cryp::KeyDecapsulatorPrivateCtxImpl *-- ara::crypto::cryp::ErrorHandlerKeyDecapsulatorPrivateCtx
+
+
+
+ara::crypto::cryp::CryptoHandlerCommon <|-- ara::crypto::cryp::KeyDecapsulatorPrivateCtxHandler
+@enduml

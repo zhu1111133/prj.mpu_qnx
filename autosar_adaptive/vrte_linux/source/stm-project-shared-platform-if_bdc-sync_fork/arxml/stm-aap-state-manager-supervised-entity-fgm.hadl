@@ -1,0 +1,14 @@
+import stm_fgm_se0Interface.fgm0
+package stm_fgm_se0Interface{
+    interface <PhmSupervisedEntity> fgm0 {
+        checkpoint fgm0_start      = 1
+        checkpoint fgm0_transition = 2
+        checkpoint fgm0_final      = 3
+    }
+}
+
+package RootSwComponentType_stm {
+    component SwComponentType_fgm {
+        require RPort0 for fgm0
+    }
+}

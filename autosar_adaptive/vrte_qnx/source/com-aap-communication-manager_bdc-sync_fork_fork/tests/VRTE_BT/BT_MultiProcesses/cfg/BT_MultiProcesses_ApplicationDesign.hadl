@@ -1,0 +1,19 @@
+import AUTOSAR.StdTypes.uint8_t
+
+package com.testing.bt.multi_processes {
+	
+	interface BT_MultiProcesses_ServiceInterface namespace com.testing.bt.multi_processes {
+		@size("64")
+		event eventUint8 of uint8_t
+		@size("64")
+		method sendEvent(in clientId of uint8_t) fireAndForget
+	}
+
+	component app1 {
+		require rp_app1_BT_MultiProcesses_ServiceInterface id single for BT_MultiProcesses_ServiceInterface
+	}
+	
+	component app2 {
+		provide pp_app2_BT_MultiProcesses_ServiceInterface id single for BT_MultiProcesses_ServiceInterface
+	}
+}

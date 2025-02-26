@@ -1,0 +1,6 @@
+@startuml PersistencyStorageInfo_getAllListKeys
+start
+   :iterate through storageInfoMap;
+   :return Vector of storageInfoMap keys;
+stop
+@enduml

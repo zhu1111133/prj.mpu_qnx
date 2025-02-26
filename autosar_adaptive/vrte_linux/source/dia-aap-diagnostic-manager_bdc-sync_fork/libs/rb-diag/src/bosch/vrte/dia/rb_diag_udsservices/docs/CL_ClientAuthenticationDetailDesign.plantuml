@@ -1,0 +1,60 @@
+@startuml ClientAuthentication- class diagram
+'Copyright (c) 2023 ETAS GmbH. All rights reserved.
+
+title ara::diag::ClientAuthentication Static View
+
+set namespaceSeparator ::
+'skinparam linetype ortho
+'skinparam wrapWidth 400
+
+namespace bosch::vrte::dia::rb_diag_udsservices {
+    namespace ara_com {
+        namespace authentication {
+            interface Authentication <<ara::com>> {
+            }
+
+            namespace proxy {
+                class AuthenticationProxy <<ara::com>>
+                bosch::vrte::dia::rb_diag_udsservices::ara_com::authentication::Authentication <|.. AuthenticationProxy
+            }
+        }
+    }
+}
+
+namespace ara::diag {
+    class ExternalAuthentication {
+        +ExternalAuthentication( ara::core::InstanceSpecifier, ReentrancyType )
+        +ara::core::Result<ClientAuthentication> Get( ara::diag::MetaInfo& metaInfo )
+        +ara::core::Result<ClientAuthentication> Get( Address sourceAddress )
+        +ara::core::Vector<ClientAuthentication> GetAll()
+
+        -ara::com::InstanceIdentifier m_instanceIdentifier
+    }
+
+    class ClientAuthentication {
+        +ClientAuthentication(ClientAuthentication__Impl&)
+        +ara::core::Result<ClientAuthenticationHandle> Authenticate(ara::core::Vector<DiagnosticAuthRole> userRoles)
+        +ara::core::Result<DiagnosticAuthState> GetState()
+        +ara::core::Result<void> SetNotifier( std::function<void (DiagnosticAuthState)> notifier )
+        +ara::core::Result<ClientAuthenticationHandle> OverrideDefaultRoles( ara::core::Vector<DiagnosticAuthRole> defaultRoles, std::chrono::milliseconds timeout )
+    }
+
+    namespace internal {
+        class ClientAuthentication__Impl {
+            +ClientAuthentication__Impl(sourceAddr, instanceIdentifier)
+            +ara::core::Result<ClientAuthenticationHandle> authenticate(ara::core::Vector<DiagnosticAuthRole> userRoles)
+            +ara::core::Result<DiagnosticAuthState> getState()
+            +ara::core::Result<void> setNotifier( std::function<void (DiagnosticAuthState)> notifier )
+            +ara::core::Result<ClientAuthenticationHandle> overrideDefaultRoles( ara::core::Vector<DiagnosticAuthRole> defaultRoles, std::chrono::milliseconds timeout )
+
+            -void authenticationStateCallbackHandler()
+            -std::function<void>(DiagnosticAuthState) m_authStateNotifier
+            -uint16_t m_clientSourceAddress
+            -AuthenticationProxy m_authenticationProxy
+        }
+        ara::diag::ClientAuthentication *--> ClientAuthentication__Impl : impl
+        ClientAuthentication__Impl *--> bosch::vrte::dia::rb_diag_udsservices::ara_com::authentication::proxy::AuthenticationProxy : m_authenticationProxy
+    }
+}
+
+@enduml

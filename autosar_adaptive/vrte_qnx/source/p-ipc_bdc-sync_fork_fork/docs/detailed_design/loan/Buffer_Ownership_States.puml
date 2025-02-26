@@ -1,0 +1,19 @@
+@startuml Buffer_Ownership_States
+
+title Loan/Restitute: Buffer States vs. Ownership\n
+
+[*] -up-> Free
+Free : SamplePtr can be
+Free : fetched from MemPool
+Free -left-> Writing : allocate()
+Writing : SamplePtr
+Writing : is given to user
+Writing -> Loaned : send(SamplePtr&&)
+
+Loaned : Sample is kept in MW's
+Loaned : loan management
+Loaned --> Loaned : restitute(...)
+Loaned --> Free : final restitute(...) --> reclaim(sampleId)
+
+
+@enduml

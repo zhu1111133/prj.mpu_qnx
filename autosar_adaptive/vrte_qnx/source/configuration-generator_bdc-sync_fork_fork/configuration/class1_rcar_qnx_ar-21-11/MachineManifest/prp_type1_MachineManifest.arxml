@@ -1,0 +1,2547 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="2971fa56-d427-4ca6-bdeb-23004d28d64b">
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <ELEMENTS>
+            <PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION>
+              <SHORT-NAME>PlatformModuleEthernetEndpointConfiguration</SHORT-NAME>
+              <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/RB/VRTE/MachineDesign/FlexibleSafety_MD/DiagTestEthernetCommunicationConnector</COMMUNICATION-CONNECTOR-REF>
+            </PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION>
+          </ELEMENTS>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Machines</SHORT-NAME>
+              <ELEMENTS>
+                <MACHINE>
+                  <SHORT-NAME>FlexibleSafety</SHORT-NAME>
+                  <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/RB/VRTE/MachineDesign/FlexibleSafety_MD</MACHINE-DESIGN-REF>
+                  <MODULE-INSTANTIATIONS>
+                    <LOG-AND-TRACE-INSTANTIATION>
+                      <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation</SHORT-NAME>
+                      <DLT-ECU-REF DEST="DLT-ECU">/RB/VRTE/Machines/FlexibleSafety_FlexibleSafety_LogAndTraceInstantiation_DltEcu</DLT-ECU-REF>
+                      <LOG-SINK-REFS>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_dm_DLTLogChannel</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_nm_DLTLogChannel_Network</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_nm_DLTLogChannel_Console</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_ucm_pkgmanager_DLTLogChannel_Network</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_ucm_pkgmanager_DLTLogChannel_Console</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_phmd_DLTLogChannel_Network</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_someip_domain_gateway_DLTLogChannel</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_service_discovery_manager_DLTLogChannel</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_exmd_DLTLogChannel_Network</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_dummy_fg_app_DLTLogChannel</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_ucm_vpkgmanager_DLTLogChannel_Console</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_ucm_vpkgmanager_DLTLogChannel_Network</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_phmd_DLTLogChannel_Console</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_exmd_DLTLogChannel_Console</LOG-SINK-REF>
+                      </LOG-SINK-REFS>
+                    </LOG-AND-TRACE-INSTANTIATION>
+                    <NM-INSTANTIATION>
+                      <SHORT-NAME>NM_Instantiation_PN1</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="NM-CONFIG">
+                            <SDG GID="SERVICE-INSTANCE-ID-TO-NM-NETWORK-HANDLE-MAPPING">
+                              <SD GID="InstanceId">60000</SD>
+                              <SDG GID="NmNetworkHandleRef">
+                                <SDX-REF DEST="NM-NETWORK-HANDLE">/RB/VRTE/Machines/FlexibleSafety/NM_Instantiation_PN1/NM_NetworkHandle_PN1</SDX-REF>
+                              </SDG>
+                            </SDG>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <NETWORK-HANDLES>
+                        <NM-NETWORK-HANDLE>
+                          <SHORT-NAME>NM_NetworkHandle_PN1</SHORT-NAME>
+                          <VLAN-REFS>
+                            <VLAN-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC</VLAN-REF>
+                          </VLAN-REFS>
+                        </NM-NETWORK-HANDLE>
+                      </NETWORK-HANDLES>
+                    </NM-INSTANTIATION>
+                    <CRYPTO-MODULE-INSTANTIATION>
+                      <SHORT-NAME>CryptoModuleInstantiation_PrpClass1</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="CRYPTO">
+                            <SD GID="maxKeySlotNum">100</SD>
+                            <SD GID="ipcBufferSize">1216</SD>
+                            <SD GID="maxNumberOfThreads">7</SD>
+                          </SDG>
+                          <SDG GID="RB:VRTE"/>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <CRYPTO-CERTIFICATES>
+                        <CRYPTO-CERTIFICATE>
+                          <SHORT-NAME>RootCertificate</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="RBDN:xAAP">
+                                <SD GID="associatedProvider">WOLFCRYPT_PROVIDER</SD>
+                                <SD GID="deploymentDetails">certstore/SecureAuth_root_cert.bin</SD>
+                                <SD GID="deploymentType">SWCertFile</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                        </CRYPTO-CERTIFICATE>
+                      </CRYPTO-CERTIFICATES>
+                      <CRYPTO-PROVIDERS>
+                        <CRYPTO-PROVIDER>
+                          <SHORT-NAME>WOLFCRYPT_PROVIDER</SHORT-NAME>
+                          <KEY-SLOTS>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>keyDataToWrap_symkey</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/keyDataToWrap.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">50</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>SYMMETRIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-VERIFICATION</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>NoKeyVal</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/noKeyVal.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">51</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>PRIVATE-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>false</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-SIGNATURE</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>ed25519_privateKey2</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/ed25519_3_priv.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">52</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>PRIVATE-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>false</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-VERIFICATION</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>ed25519_publicKey_mismatch</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/ed25519_1_pub_CouidMismatch.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">53</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>PUBLIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-VERIFICATION</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>ed25519_publicKey2</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/ed25519_3_pub.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">54</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>PUBLIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-VERIFICATION</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>missingKeyFile</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">nonExistingFile</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">55</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>PRIVATE-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>false</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-SIGNATURE</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>eccP256_publicKey</SHORT-NAME>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/eccP256_pub.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">56</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>PUBLIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-VERIFICATION</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>UCM_pkgmgr_Verifier_PublicKey</SHORT-NAME>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/ucm_verifier_Pub.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">57</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>PUBLIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-VERIFICATION</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>importTestKeySlot</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/importTest.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">58</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>PUBLIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-VERIFICATION</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>Commoncmactestkey</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/aes128_1.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">59</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>18</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>SYMMETRIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>false</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>10</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-SIGNATURE</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-VERIFICATION</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>256</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>keywrapKek_symkey</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/keywrapKek.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">60</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>SYMMETRIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-VERIFICATION</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>wrap_symmetric_key</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/wrapSymmetricKey.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">61</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>SYMMETRIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-KEY-EXPORTING</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>private_key</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/PrivateKey.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">62</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>PRIVATE-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-SIGNATURE</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-KDF-MATERIAL</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-KEY-EXPORTING</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>2048</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>EmptyFile</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/emptyFile.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">63</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>PRIVATE-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>false</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-SIGNATURE</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>keyslot_to_be_cleared</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/KeySlotToBeCleared.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">64</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>PUBLIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-VERIFICATION</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>aes128_symKey</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/aes128_1.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">65</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>SYMMETRIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-VERIFICATION</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>aes128_1_copy</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/aes128_1_copy.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">66</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>18</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>SYMMETRIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-SIGNATURE</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-VERIFICATION</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>256</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>test_symmetricKeySlotWithInsufficientSize</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/insufficientSize.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">67</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>SYMMETRIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-VERIFICATION</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>10</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>ecb_symmetric_key</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/ecb_symmetric.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">68</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>SYMMETRIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-VERIFICATION</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>pbkdf2_password</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/pbkdf2password.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">69</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>SYMMETRIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-KEY-IMPORTING</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-KDF-MATERIAL</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>SHE_Master</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/SheMaster.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">70</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>SYMMETRIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-KEY-IMPORTING</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>SHE_Key1</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/SheKey1.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">71</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>SYMMETRIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-KEY-IMPORTING</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>ed25519_publicKey</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/ed25519_1_pub.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">72</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>PUBLIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-VERIFICATION</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>ed25519_privateKey</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/ed25519_1_priv.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">73</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>PRIVATE-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>false</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-SIGNATURE</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>public_key</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/PublicKey.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">74</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>PUBLIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-VERIFICATION</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-KDF-MATERIAL</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-KEY-EXPORTING</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>300</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>master_symmetric_key</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/keywrapKek.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">75</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>SYMMETRIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-VERIFICATION</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>key_from_trusted</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/KeyFromTrusted.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">76</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>SYMMETRIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-KEY-IMPORTING</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-KEY-EXPORTING</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>aes128_secoc</SHORT-NAME>
+                              <CATEGORY></CATEGORY>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/aes128_1_secoc.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">77</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>18</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>SYMMETRIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-SIGNATURE</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-VERIFICATION</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>256</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>UCM_vpkgmgr_Verifier_PublicKey</SHORT-NAME>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/ucmm_pub.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">78</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>PUBLIC-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>true</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-VERIFICATION</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                            <CRYPTO-KEY-SLOT>
+                              <SHORT-NAME>UCM_vpkgmgr_Verifier_PrivateKey</SHORT-NAME>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="RB:VRTE">
+                                    <SDG GID="CRYPTO">
+                                      <SD GID="deploymentDetails">/opt/vrte/crypto_daemon/per/type2/ucmm_priv.bin</SD>
+                                      <SD GID="deploymentType">SWKeyFile</SD>
+                                      <SD GID="keySlotNum">79</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+                              <CRYPTO-OBJECT-TYPE>PRIVATE-KEY</CRYPTO-OBJECT-TYPE>
+                              <KEY-SLOT-ALLOWED-MODIFICATION>
+                                <ALLOW-CONTENT-TYPE-CHANGE>false</ALLOW-CONTENT-TYPE-CHANGE>
+                                <EXPORTABILITY>false</EXPORTABILITY>
+                                <MAX-NUMBER-OF-ALLOWED-UPDATES>100</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                                <RESTRICT-UPDATE>true</RESTRICT-UPDATE>
+                              </KEY-SLOT-ALLOWED-MODIFICATION>
+                              <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                                <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                                  <ALLOWED-KEYSLOT-USAGE>ALLOW-SIGNATURE</ALLOWED-KEYSLOT-USAGE>
+                                </CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE>
+                              </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+                              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+                            </CRYPTO-KEY-SLOT>
+                          </KEY-SLOTS>
+                        </CRYPTO-PROVIDER>
+                      </CRYPTO-PROVIDERS>
+                    </CRYPTO-MODULE-INSTANTIATION>
+                    <OS-MODULE-INSTANTIATION>
+                      <SHORT-NAME>OsModuleInstantiation_0</SHORT-NAME>
+                      <RESOURCE-GROUPS>
+                        <RESOURCE-GROUP>
+                          <SHORT-NAME>ResourceGroup_0</SHORT-NAME>
+                          <CPU-USAGE>100</CPU-USAGE>
+                          <MEM-USAGE>1000</MEM-USAGE>
+                        </RESOURCE-GROUP>
+                      </RESOURCE-GROUPS>
+                    </OS-MODULE-INSTANTIATION>
+                    <GENERIC-MODULE-INSTANTIATION>
+                      <SHORT-NAME>StmModuleInstantiation_PrpClass1</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="xAAP">
+                            <SDG-CAPTION>
+                              <SHORT-NAME>xAAP</SHORT-NAME>
+                            </SDG-CAPTION>
+                            <SDG GID="STM">
+                              <SDG-CAPTION>
+                                <SHORT-NAME>STM</SHORT-NAME>
+                              </SDG-CAPTION>
+                              <SDG GID="General">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>General_0</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="shutdownPreventionTimeout">21600</SD>
+                                <SD GID="afterRunTimer">600</SD>
+                                <SD GID="fgmResponseTimeoutDuration">60</SD>
+                                <SD GID="cmResponseTimeoutDuration">130</SD>
+                                <SD GID="ecuresetResponseTimeoutDuration">10</SD>
+                                <SD GID="prepareshutdownToShutdownTimeoutDuration">60</SD>
+                                <SD GID="eventLoopTimeout">10</SD>
+                                <SD GID="rejectUpdateFGList">MachineFG;PlatformFG</SD>
+                                <SD GID="startupTimeout">30</SD>
+                                <SD GID="actionListTimeout">30</SD>
+                                <SD GID="safeMemoryInMB">8</SD>
+                              </SDG>
+                              <SDG GID="StateMachineDefinitions">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>StateMachineDefinitions</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SDG GID="StateMachineDefinition">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>SM_CORE</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="Functionality_Type">Controller</SD>
+                                  <SD GID="InitialMode">S_Startup</SD>
+                                  <SD GID="FinalMode">S_Shutdown</SD>
+                                  <SD GID="PrepareUpdate">S_Off</SD>
+                                  <SD GID="PrepareRollback">S_Off</SD>
+                                  <SD GID="VerifyUpdate">S_Verify</SD>
+                                  <SD GID="AfterUpdate">S_Startup</SD>
+                                  <SD GID="ContinueUpdate">S_Startup</SD>
+                                  <SD GID="RestartState">S_Restart</SD>
+                                  <SDG GID="ServiceInstanceToPortPrototypeMappingRef">
+                                    <SDX-REF DEST="SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING">/RB/VRTE/ServiceInstanceToPortPrototypeMappings/Controller_Skel_PP_Controller</SDX-REF>
+                                  </SDG>
+                                  <SDG GID="LookupTable">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>LookupTable</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="transition">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>transition_0</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="trigger">1000</SD>
+                                      <SD GID="StateManagementTriggerCompareRule_assumedCurrentState">S_Startup</SD>
+                                      <SD GID="StateManagementRequestRule_nextState">S_Shutdown</SD>
+                                    </SDG>
+                                    <SDG GID="transition">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>transition_1</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="trigger">1001</SD>
+                                      <SD GID="StateManagementTriggerCompareRule_assumedCurrentState">S_Startup</SD>
+                                      <SD GID="StateManagementRequestRule_nextState">S_Restart</SD>
+                                    </SDG>
+                                    <SDG GID="errorHandler">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>errorHandler0</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="trigger">ANY</SD>
+                                      <SD GID="StateManagementRequestError_nextState">S_RecoveryMode</SD>
+                                    </SDG>
+                                  </SDG>
+                                  <SDG GID="States">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>States</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="state">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>S_Startup</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                    </SDG>
+                                    <SDG GID="state">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>S_Shutdown</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                    </SDG>
+                                    <SDG GID="state">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>S_Restart</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                    </SDG>
+                                    <SDG GID="state">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>S_RecoveryMode</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                    </SDG>
+                                    <SDG GID="state">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>S_Off</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                    </SDG>
+                                    <SDG GID="state">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>S_Verify</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                    </SDG>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="StateMachineDefinition">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Agent1</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="Functionality_Type">Agent</SD>
+                                  <SD GID="InitialMode">S_On</SD>
+                                  <SD GID="FinalMode">S_Off</SD>
+                                  <SD GID="PrepareUpdate">S_Off</SD>
+                                  <SD GID="PrepareRollback">S_Off</SD>
+                                  <SD GID="VerifyUpdate">S_Verify</SD>
+                                  <SD GID="AfterUpdate">None</SD>
+                                  <SD GID="ContinueUpdate">None</SD>
+                                  <SD GID="RestartState">None</SD>
+                                  <SDG GID="ServiceInstanceToPortPrototypeMappingRef">
+                                    <SDX-REF DEST="SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING">/RB/VRTE/ServiceInstanceToPortPrototypeMappings/Agent_01_Skel_PP_Agent_01</SDX-REF>
+                                  </SDG>
+                                  <SDG GID="LookupTable">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>LookupTable</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="transition">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>transition_0</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="trigger">2000</SD>
+                                      <SD GID="StateManagementTriggerCompareRule_assumedCurrentState">S_On</SD>
+                                      <SD GID="StateManagementRequestRule_nextState">S_Off</SD>
+                                    </SDG>
+                                    <SDG GID="transition">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>transition_1</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="trigger">2000</SD>
+                                      <SD GID="StateManagementTriggerCompareRule_assumedCurrentState">S_Off</SD>
+                                      <SD GID="StateManagementRequestRule_nextState">S_On</SD>
+                                    </SDG>
+                                    <SDG GID="errorHandler">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>errorHandler0</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="trigger">ANY</SD>
+                                      <SD GID="StateManagementRequestError_nextState">S_Off</SD>
+                                    </SDG>
+                                  </SDG>
+                                  <SDG GID="States">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>States</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="state">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>S_Off</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                    </SDG>
+                                    <SDG GID="state">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>S_On</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                    </SDG>
+                                    <SDG GID="state">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>S_Verify</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                    </SDG>
+                                  </SDG>
+                                </SDG>
+                              </SDG>
+                              <SDG GID="ActionItemLists">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>ActionItemLists</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SDG GID="ActionItemList">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ActionItemList_0</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="affectedState">SM_CORE/S_Startup</SD>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_0</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">MachineFG/Startup</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">SYNC</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_2</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">Agent1/start</SD>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="ActionItemList">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ActionItemList_1</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="affectedState">SM_CORE/S_Shutdown</SD>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_0</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">Agent1/stop</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">SYNC</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_2</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">MachineFG/Shutdown</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_3</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">SYNC</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_4</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">SLEEP/5</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_5</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">MachineFG/ShutdownOS</SD>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="ActionItemList">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ActionItemList_2</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="affectedState">SM_CORE/S_Restart</SD>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_0</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">Agent1/stop</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">SYNC</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_2</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">MachineFG/Restart</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_3</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">SYNC</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_4</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">SLEEP/5</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_5</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">MachineFG/RestartOS</SD>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="ActionItemList">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ActionItemList_3</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="affectedState">SM_CORE/S_RecoveryMode</SD>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_0</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">Agent1/stop</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">MachineFG/Startup</SD>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="ActionItemList">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ActionItemList_4</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="affectedState">SM_CORE/S_Off</SD>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_0</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">MachineFG/Off</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">Agent1/stop</SD>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="ActionItemList">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ActionItemList_5</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="affectedState">SM_CORE/S_Verify</SD>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_0</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">MachineFG/Verify</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">SYNC</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_2</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">Agent1/start/S_Verify</SD>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="ActionItemList">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ActionItemList_6</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="affectedState">Agent1/S_Off</SD>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_0</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">DefaultFG/Off</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">PlatformFG/Off</SD>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="ActionItemList">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ActionItemList_7</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="affectedState">Agent1/S_On</SD>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_0</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">DefaultFG/On</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">PlatformFG/On</SD>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="ActionItemList">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ActionItemList_8</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="affectedState">Agent1/S_Verify</SD>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_0</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">DefaultFG/Verify</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">PlatformFG/Verify</SD>
+                                  </SDG>
+                                </SDG>
+                              </SDG>
+                              <SDG GID="StateManagementStateNotifications">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>StateManagementStateNotifications_0</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SDG GID="StateManagementStateNotification">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ControllerNotification</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SDG GID="StateMachineReference">
+                                    <SDX-REF DEST="SDG-CAPTION">/RB/VRTE/Machines/FlexibleSafety/StmModuleInstantiation_PrpClass1/SM_CORE</SDX-REF>
+                                  </SDG>
+                                  <SDG GID="NotificationServiceReference">
+                                    <SDX-REF DEST="SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING">/RB/VRTE/ServiceInstanceToPortPrototypeMappings/TriggerOutController_Skel_PP_TriggerOut_Controller_StateMachine</SDX-REF>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="StateManagementStateNotification">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Agent1Notification</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SDG GID="StateMachineReference">
+                                    <SDX-REF DEST="SDG-CAPTION">/RB/VRTE/Machines/FlexibleSafety/StmModuleInstantiation_PrpClass1/Agent1</SDX-REF>
+                                  </SDG>
+                                  <SDG GID="NotificationServiceReference">
+                                    <SDX-REF DEST="SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING">/RB/VRTE/ServiceInstanceToPortPrototypeMappings/TriggerOutAgent_01_Skel_PP_TriggerOut_Agent_01_StateMachine</SDX-REF>
+                                  </SDG>
+                                </SDG>
+                              </SDG>
+                            </SDG>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                    </GENERIC-MODULE-INSTANTIATION>
+                    <IDSM-MODULE-INSTANTIATION UUID="">
+                      <SHORT-NAME>idsmModuleInstantiation</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG>
+                            <SD GID="MinBuffer">1</SD>
+                            <SD GID="MaxBuffer">10</SD>
+                            <SD GID="SendPort">50002</SD>
+                            <SD GID="TMin">1000</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <NETWORK-INTERFACE-REF DEST="PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION">/ARRoot/PlatformModuleEthernetEndpoint</NETWORK-INTERFACE-REF>
+                      <REPORTABLE-SECURITY-EVENT-REFS>
+                        <REPORTABLE-SECURITY-EVENT-REF DEST="SECURITY-EVENT-MAPPING">/ARRoot/SecurityEventMapping1</REPORTABLE-SECURITY-EVENT-REF>
+                        <REPORTABLE-SECURITY-EVENT-REF DEST="SECURITY-EVENT-MAPPING">/ARRoot/SecurityEventMapping2</REPORTABLE-SECURITY-EVENT-REF>
+                      </REPORTABLE-SECURITY-EVENT-REFS>
+                    </IDSM-MODULE-INSTANTIATION>
+                    <GENERIC-MODULE-INSTANTIATION>
+                      <SHORT-NAME>PhmModuleInstantiation</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="xAAP">
+                            <SDG-CAPTION>
+                              <SHORT-NAME>xAAP_0</SHORT-NAME>
+                            </SDG-CAPTION>
+                            <SDG GID="PhmConfig">
+                              <SDG-CAPTION>
+                                <SHORT-NAME>PhmConfig</SHORT-NAME>
+                              </SDG-CAPTION>
+                              <SD GID="enableTerminationRequest">true</SD>
+                            </SDG>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                    </GENERIC-MODULE-INSTANTIATION>
+                    <UCM-MODULE-INSTANTIATION>
+                      <SHORT-NAME>UcmModuleInstantiation</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="xAAP">
+                            <SDG-CAPTION>
+                              <SHORT-NAME>xAAP_0</SHORT-NAME>
+                            </SDG-CAPTION>
+                            <SDG GID="UCMS">
+                              <SDG-CAPTION>
+                                <SHORT-NAME>UCMS_0</SHORT-NAME>
+                              </SDG-CAPTION>
+                              <SDG GID="Devices">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>Devices</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SDG GID="Device">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Device_0</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">0</SD>
+                                  <SD GID="type">POSIX_blkdev</SD>
+                                  <SD GID="node">/dev/loop0</SD>
+                                  <SD GID="exclusive_io">false</SD>
+                                  <SD GID="sync_io">false</SD>
+                                  <SD GID="align_io">false</SD>
+                                  <SD GID="erase">false</SD>
+                                  <SD GID="size">471859200</SD>
+                                  <SD GID="block_size">512</SD>
+                                  <SD GID="erase_size">512</SD>
+                                  <SD GID="address">0x00000000</SD>
+                                  <SDG GID="MemSlots">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>MemSlots</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_0</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">0</SD>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="offset">0x00000000</SD>
+                                      <SD GID="swc_group">install_swc_img</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_1</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">1</SD>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="offset">0x00A00000</SD>
+                                      <SD GID="swc_group">install_revert_img</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_2</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">2</SD>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="offset">0x01400000</SD>
+                                      <SD GID="swc_group">install_rollback_img</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_3</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">3</SD>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="offset">0x01E00000</SD>
+                                      <SD GID="swc_group">fail_rollback_img</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_4</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">4</SD>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="offset">0x02800000</SD>
+                                      <SD GID="swc_group">remove_swc_img</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_5</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">5</SD>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="offset">0x03200000</SD>
+                                      <SD GID="swc_group">remove_revert_img</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_6</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">6</SD>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="offset">0x03C00000</SD>
+                                      <SD GID="swc_group">swc_1_img</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_7</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">7</SD>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="offset">0x04600000</SD>
+                                      <SD GID="swc_group">remove_rollback_img</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_8</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">8</SD>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="offset">0x05000000</SD>
+                                      <SD GID="swc_group">remove_fail_rollback_img</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_9</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">9</SD>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="offset">0x05A00000</SD>
+                                      <SD GID="swc_group">get_history_install_pkg_img</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_10</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">10</SD>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="offset">0x06400000</SD>
+                                      <SD GID="swc_group">get_history_install_pkg2_img</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_11</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">11</SD>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="offset">0x06E00000</SD>
+                                      <SD GID="swc_group">update_revert_img</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_12</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">12</SD>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="offset">0x07800000</SD>
+                                      <SD GID="swc_group">update_swc_img</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_13</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">13</SD>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="offset">0x08200000</SD>
+                                      <SD GID="swc_group">install_pkg_img</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_14</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">14</SD>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="offset">0x08C00000</SD>
+                                      <SD GID="swc_group">install_pkg2_img</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_15</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">15</SD>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="offset">0x09600000</SD>
+                                      <SD GID="swc_group">get_history_verify_swc_img</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_16</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">16</SD>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="offset">0x0A000000</SD>
+                                      <SD GID="swc_group">get_history_verify_swc2_img</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_17</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">17</SD>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="offset">0x0AA00000</SD>
+                                      <SD GID="swc_group">get_history_verify_swc3_img</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_18</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">18</SD>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="offset">0x0B400000</SD>
+                                      <SD GID="swc_group">get_history_verify_swc4_img</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_19</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">19</SD>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="swc_group">reboot_success_img</SD>
+                                      <SD GID="offset">0x0BE00000</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_20</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">20</SD>
+                                      <SD GID="swc_group">reboot_no_response_img</SD>
+                                      <SD GID="offset">0x0C800000</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_21</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">21</SD>
+                                      <SD GID="swc_group">reboot_reject_img</SD>
+                                      <SD GID="offset">0x0D200000</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_22</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">22</SD>
+                                      <SD GID="swc_group">ipc_install_swc_img</SD>
+                                      <SD GID="offset">0x0DC00000</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_23</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">23</SD>
+                                      <SD GID="swc_group">ipc_install_rollback_img</SD>
+                                      <SD GID="offset">0x0E600000</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_24</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">24</SD>
+                                      <SD GID="swc_group">activate_nochecksum_img</SD>
+                                      <SD GID="offset">0x0F000000</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_25</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">25</SD>
+                                      <SD GID="swc_group">activate_verification_img</SD>
+                                      <SD GID="offset">0x0FA00000</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_26</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">26</SD>
+                                      <SD GID="swc_group">rollback_verification_img</SD>
+                                      <SD GID="offset">0x10400000</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_27</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">27</SD>
+                                      <SD GID="swc_group">enable_verification_img</SD>
+                                      <SD GID="offset">0x10E00000</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_28</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">28</SD>
+                                      <SD GID="swc_group">nochecksum_img</SD>
+                                      <SD GID="offset">0x11800000</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_29</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">29</SD>
+                                      <SD GID="swc_group">corrupt_verification_img</SD>
+                                      <SD GID="offset">0x12200000</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_30</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">30</SD>
+                                      <SD GID="swc_group">disable_verification_img</SD>
+                                      <SD GID="offset">0x12C00000</SD>
+                                    </SDG>
+                                    <SDG GID="MemSlot">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>MemSlot_31</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="max_size">10485760</SD>
+                                      <SD GID="type">None</SD>
+                                      <SD GID="id">31</SD>
+                                      <SD GID="swc_group">error_check_img</SD>
+                                      <SD GID="offset">0x13600000</SD>
+                                    </SDG>
+                                  </SDG>
+                                </SDG>
+                              </SDG>
+                              <SDG GID="General">
+                                <SD GID="path_scratch_folder">/opt/vrte/ucm-pkgmanager/data</SD>
+                                <SD GID="path_swc_db_folder">/opt/vrte/ucm-pkgmanager/ucmdb</SD>
+                                <SD GID="fc_stm_enable">true</SD>
+                                <SD GID="fc_crypto_enable">false</SD>
+                                <SD GID="fc_exm_enable">true</SD>
+                                <SD GID="transfer_block_size">64512</SD>
+                                <SD GID="path_initial_update_manifest">/opt/vrte/ucm-pkgmanager/init_manifests</SD>
+                                <SD GID="write_verification">Never</SD>
+                                <SD GID="transfer_persist_frequency">10</SD>
+                                <SD GID="mem_maximum_number_of_transactions">10</SD>
+                                <SD GID="mem_maximum_number_of_artefacts">16</SD>
+                                <SD GID="mem_maximum_size_of_update_manifest">64</SD>
+                                <SD GID="mem_pool_size">8</SD>
+                                <SD GID="tmo_prepare_rollback_maximum_number_of_retries">3</SD>
+                                <SD GID="tmo_prepare_rollback_retry_interval_time">10</SD>
+                                <SD GID="tmo_prepare_update_maximum_number_of_retries">3</SD>
+                                <SD GID="tmo_prepare_update_retry_interval_time">10</SD>
+                                <SD GID="tmo_verify_update_maximum_number_of_retries">3</SD>
+                                <SD GID="tmo_verify_update_retry_interval_time">10</SD>
+                                <SD GID="dep_update_management">ucm_pkgmanager/RootSwComponentPrototypeUCMS/PPortPackageManagement</SD>
+                                <SD GID="dep_update_request">1</SD>
+                                <SDG GID="ref_ucms_process">
+                                  <SDX-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/ucm_pkgmanager</SDX-REF>
+                                </SDG>
+                                <SD GID="api_processing_mode">Event</SD>
+                              </SDG>
+                              <SDG GID="Pipeline">
+                                <SD GID="ppl_generic_timeout">10</SD>
+                                <SD GID="ppl_service_timeout">3600</SD>
+                              </SDG>
+                              <SDG GID="Images">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>Images</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_0</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">0</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">install_swc_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_1</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">1</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">install_revert_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_2</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">2</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">install_rollback_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_3</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">3</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">fail_rollback_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_4</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">4</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">remove_swc_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_5</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">5</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">remove_revert_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_6</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">6</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">swc_1_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_7</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">7</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">remove_rollback_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_8</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">8</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">remove_fail_rollback_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_9</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">9</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">get_history_install_pkg_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_10</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">10</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">get_history_install_pkg2_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_11</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">11</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">update_revert_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_12</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">12</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">update_swc_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_13</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">13</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">install_pkg_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_14</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">14</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">install_pkg2_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_15</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">15</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">get_history_verify_swc_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_16</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">16</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">get_history_verify_swc2_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_17</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">17</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">get_history_verify_swc3_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_18</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">18</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">get_history_verify_swc4_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_19</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">19</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">reboot_success_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_20</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">20</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">reboot_no_response_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_21</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">21</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">reboot_reject_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_22</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">22</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">ipc_install_swc_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_23</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">23</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">ipc_install_rollback_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_24</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">24</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">activate_nochecksum_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_25</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">25</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">activate_verification_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_26</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">26</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">rollback_verification_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_27</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">27</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">enable_verification_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_28</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">28</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">nochecksum_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_29</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">29</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">corrupt_verification_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_30</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">30</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">disable_verification_img</SD>
+                                </SDG>
+                                <SDG GID="Image">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Image_31</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="id">31</SD>
+                                  <SD GID="mount_ro">true</SD>
+                                  <SD GID="swc_group">error_check_img</SD>
+                                </SDG>
+                              </SDG>
+                            </SDG>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <IDENTIFIER>UCMS_FlexibleSafety</IDENTIFIER>
+                      <MAX-NUMBER-OF-PARALLEL-TRANSFERS>4</MAX-NUMBER-OF-PARALLEL-TRANSFERS>
+                      <UCM-SOFTWARE-VERSION>3.11.0-0</UCM-SOFTWARE-VERSION>
+                    </UCM-MODULE-INSTANTIATION>
+                    <DO-IP-INSTANTIATION>
+                      <SHORT-NAME>DoIpInstantiation</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="RB:VRTE">
+                            <SDG-CAPTION>
+                              <SHORT-NAME>RB_VRTE_0</SHORT-NAME>
+                            </SDG-CAPTION>
+                            <SDG GID="DIA">
+                              <SDG-CAPTION>
+                                <SHORT-NAME>DIA_0</SHORT-NAME>
+                              </SDG-CAPTION>
+                              <SD GID="doIpProtocolVersion">3</SD>
+                              <SD GID="ethernetName">ravb0</SD>
+                              <SD GID="oemSpecificRoutingActivationResponseBytesUsed">false</SD>
+                              <SD GID="vin">12345678912345678</SD>
+                              <SD GID="tcpBufferSize">131072</SD>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_0</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">6</SD>
+                                <SD GID="sourceAddress">1895</SD>
+                              </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_1</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="priority">1</SD>
+                                <SD GID="sourceAddress">1927</SD>
+                              </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_2</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="priority">0</SD>
+                                <SD GID="sourceAddress">1959</SD>
+                              </SDG>
+                              <SDG GID="DoIpServerThread">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>DoIpServerThread_3</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="priority">27</SD>
+                                <SD GID="scheduler">2</SD>
+                              </SDG>
+                            </SDG>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <EID>18451517470</EID>
+                      <GID>6614302064928</GID>
+                      <LOGICAL-ADDRESS>1863</LOGICAL-ADDRESS>
+                      <MAX-REQUEST-BYTES>1048588</MAX-REQUEST-BYTES>
+                      <NETWORK-INTERFACES>
+                        <DO-IP-NETWORK-CONFIGURATION>
+                          <MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>0.1</MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>
+                          <NETWORK-CONFIGURATION-REF DEST="PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION">/RB/VRTE/PlatformModuleEthernetEndpointConfiguration</NETWORK-CONFIGURATION-REF>
+                          <TCP-ALIVE-CHECK-RESPONSE-TIMEOUT>0.5</TCP-ALIVE-CHECK-RESPONSE-TIMEOUT>
+                          <TCP-GENERAL-INACTIVITY-TIME>300.0</TCP-GENERAL-INACTIVITY-TIME>
+                          <TCP-INITIAL-INACTIVITY-TIME>2.0</TCP-INITIAL-INACTIVITY-TIME>
+                          <VEHICLE-ANNOUNCEMENT-COUNT>3</VEHICLE-ANNOUNCEMENT-COUNT>
+                          <VEHICLE-ANNOUNCEMENT-INTERVAL>0.5</VEHICLE-ANNOUNCEMENT-INTERVAL>
+                          <VEHICLE-IDENTIFICATION-SYNC-STATUS>false</VEHICLE-IDENTIFICATION-SYNC-STATUS>
+                        </DO-IP-NETWORK-CONFIGURATION>
+                      </NETWORK-INTERFACES>
+                      <REQUEST-CONFIGURATIONS>
+                        <DO-IP-REQUEST-CONFIGURATION>
+                          <END-ADDRESS>57344</END-ADDRESS>
+                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
+                          <START-ADDRESS>57344</START-ADDRESS>
+                        </DO-IP-REQUEST-CONFIGURATION>
+                        <DO-IP-REQUEST-CONFIGURATION>
+                          <END-ADDRESS>1863</END-ADDRESS>
+                          <REQUEST-TYPE>PHYSICAL</REQUEST-TYPE>
+                          <START-ADDRESS>1863</START-ADDRESS>
+                        </DO-IP-REQUEST-CONFIGURATION>
+                        <DO-IP-REQUEST-CONFIGURATION>
+                          <END-ADDRESS>58368</END-ADDRESS>
+                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
+                          <START-ADDRESS>58368</START-ADDRESS>
+                        </DO-IP-REQUEST-CONFIGURATION>
+                        <DO-IP-REQUEST-CONFIGURATION>
+                          <END-ADDRESS>61197</END-ADDRESS>
+                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
+                          <START-ADDRESS>61197</START-ADDRESS>
+                        </DO-IP-REQUEST-CONFIGURATION>
+                      </REQUEST-CONFIGURATIONS>
+                    </DO-IP-INSTANTIATION>
+                  </MODULE-INSTANTIATIONS>
+                </MACHINE>
+                <FUNCTION-GROUP-SET>
+                  <SHORT-NAME>FlexibleSafetyFunctionGroupSet</SHORT-NAME>
+                  <FUNCTION-GROUPS>
+                    <MODE-DECLARATION-GROUP-PROTOTYPE>
+                      <SHORT-NAME>MachineFG</SHORT-NAME>
+                      <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/RB/VRTE/Mode_Declaration_Groups/MachineFG</TYPE-TREF>
+                    </MODE-DECLARATION-GROUP-PROTOTYPE>
+                    <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+                      <SHORT-NAME>DefaultFG</SHORT-NAME>
+                      <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/RB/VRTE/Mode_Declaration_Groups/DefaultFG</TYPE-TREF>
+                    </MODE-DECLARATION-GROUP-PROTOTYPE>
+                    <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+                      <SHORT-NAME>PlatformFG</SHORT-NAME>
+                      <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/RB/VRTE/Mode_Declaration_Groups/PlatformFG</TYPE-TREF>
+                    </MODE-DECLARATION-GROUP-PROTOTYPE>
+                  </FUNCTION-GROUPS>
+                </FUNCTION-GROUP-SET>
+                <DLT-ECU>
+                  <SHORT-NAME>FlexibleSafety_FlexibleSafety_LogAndTraceInstantiation_DltEcu</SHORT-NAME>
+                  <APPLICATIONS>
+                    <DLT-APPLICATION>
+                      <SHORT-NAME>DltApplication_DIAG</SHORT-NAME>
+                      <APPLICATION-DESCRIPTION>dia-aap-diagnostic-manager</APPLICATION-DESCRIPTION>
+                      <APPLICATION-ID>DIAG</APPLICATION-ID>
+                    </DLT-APPLICATION>
+                    <DLT-APPLICATION>
+                      <SHORT-NAME>DltApplication_STM</SHORT-NAME>
+                      <APPLICATION-DESCRIPTION>State Management</APPLICATION-DESCRIPTION>
+                      <APPLICATION-ID>STM</APPLICATION-ID>
+                    </DLT-APPLICATION>
+                    <DLT-APPLICATION>
+                      <SHORT-NAME>DltApplication_NMAp</SHORT-NAME>
+                      <APPLICATION-DESCRIPTION>UdpNm logger</APPLICATION-DESCRIPTION>
+                      <APPLICATION-ID>NMAp</APPLICATION-ID>
+                    </DLT-APPLICATION>
+                    <DLT-APPLICATION>
+                      <SHORT-NAME>DltApplication_PHM</SHORT-NAME>
+                      <APPLICATION-DESCRIPTION>ara:phm daemon info and error logging</APPLICATION-DESCRIPTION>
+                      <APPLICATION-ID>PHM</APPLICATION-ID>
+                    </DLT-APPLICATION>
+                    <DLT-APPLICATION>
+                      <SHORT-NAME>DltApplication_SIGW</SHORT-NAME>
+                      <APPLICATION-DESCRIPTION>DLT Logger for SomeIP Gateway</APPLICATION-DESCRIPTION>
+                      <APPLICATION-ID>SIGW</APPLICATION-ID>
+                    </DLT-APPLICATION>
+                    <DLT-APPLICATION>
+                      <SHORT-NAME>DltApplication_SDGW</SHORT-NAME>
+                      <APPLICATION-DESCRIPTION>DLT Logger for Service Discovery Manager</APPLICATION-DESCRIPTION>
+                      <APPLICATION-ID>SDGW</APPLICATION-ID>
+                    </DLT-APPLICATION>
+                    <DLT-APPLICATION>
+                      <SHORT-NAME>DltApplication_EXM</SHORT-NAME>
+                      <APPLICATION-DESCRIPTION>Execution Manager</APPLICATION-DESCRIPTION>
+                      <APPLICATION-ID>EXM</APPLICATION-ID>
+                      <CONTEXTS>
+                        <DLT-CONTEXT-REF-CONDITIONAL>
+                          <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/SoftwareClusters/DltContext_EXM</DLT-CONTEXT-REF>
+                        </DLT-CONTEXT-REF-CONDITIONAL>
+                      </CONTEXTS>
+                    </DLT-APPLICATION>
+                    <DLT-APPLICATION>
+                      <SHORT-NAME>DltApplication_STMD</SHORT-NAME>
+                      <APPLICATION-DESCRIPTION>rb-stm-dummy-fg-app</APPLICATION-DESCRIPTION>
+                      <APPLICATION-ID>STMD</APPLICATION-ID>
+                      <CONTEXTS>
+                        <DLT-CONTEXT-REF-CONDITIONAL>
+                          <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/SoftwareClusters/DltContext_TEST</DLT-CONTEXT-REF>
+                        </DLT-CONTEXT-REF-CONDITIONAL>
+                      </CONTEXTS>
+                    </DLT-APPLICATION>
+                    <DLT-APPLICATION>
+                      <SHORT-NAME>DltApplication_UCMS</SHORT-NAME>
+                      <APPLICATION-DESCRIPTION>UCM subordinate</APPLICATION-DESCRIPTION>
+                      <APPLICATION-ID>UCMS</APPLICATION-ID>
+                    </DLT-APPLICATION>
+                    <DLT-APPLICATION>
+                      <SHORT-NAME>DltApplication_UCMM</SHORT-NAME>
+                      <APPLICATION-DESCRIPTION>UCM Master</APPLICATION-DESCRIPTION>
+                      <APPLICATION-ID>UCMM</APPLICATION-ID>
+                    </DLT-APPLICATION>
+                  </APPLICATIONS>
+                </DLT-ECU>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>NM_Config_MA1_pkg</SHORT-NAME>
+              <ELEMENTS>
+                <NM-HANDLE-TO-FUNCTION-GROUP-STATE-MAPPING UUID="">
+                  <SHORT-NAME>NM_Handler_PN1_To_FG</SHORT-NAME>
+                  <FUNCTION-GROUP-IREFS>
+                    <FUNCTION-GROUP-IREF>
+                      <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/DefaultFG/On</TARGET-MODE-DECLARATION-REF>
+                    </FUNCTION-GROUP-IREF>
+                  </FUNCTION-GROUP-IREFS>
+                  <NM-HANDLE-REF DEST="NM-NETWORK-HANDLE">/RB/VRTE/Machines/FlexibleSafety/NM_Instantiation_PN1/NM_NetworkHandle_PN1</NM-HANDLE-REF>
+                </NM-HANDLE-TO-FUNCTION-GROUP-STATE-MAPPING>
+                <NM-CONFIG UUID="">
+                  <SHORT-NAME>NM_config_MA1</SHORT-NAME>
+                  <NM-CLUSTERS>
+                    <UDP-NM-CLUSTER>
+                      <SHORT-NAME>UDP_NmCluster_MA1</SHORT-NAME>
+                      <NM-NODES>
+                        <UDP-NM-NODE S="">
+                          <SHORT-NAME>UDP_MN_Node1</SHORT-NAME>
+                          <CATEGORY></CATEGORY>
+                          <MACHINE-REF DEST="MACHINE-DESIGN">/RB/VRTE/MachineDesign/FlexibleSafety_MD</MACHINE-REF>
+                          <NM-COORDINATOR-ROLE>ACTIVE</NM-COORDINATOR-ROLE>
+                          <NM-NODE-ID>1</NM-NODE-ID>
+                          <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC</COMMUNICATION-CONNECTOR-REF>
+                        </UDP-NM-NODE>
+                      </NM-NODES>
+                      <NETWORK-CONFIGURATION S="">
+                        <IPV-4-MULTICAST-IP-ADDRESS>224.244.224.245</IPV-4-MULTICAST-IP-ADDRESS>
+                        <IPV-6-MULTICAST-IP-ADDRESS></IPV-6-MULTICAST-IP-ADDRESS>
+                        <UDP-PORT>7700</UDP-PORT>
+                      </NETWORK-CONFIGURATION>
+                    </UDP-NM-CLUSTER>
+                  </NM-CLUSTERS>
+                </NM-CONFIG>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>MachineDesign</SHORT-NAME>
+              <ELEMENTS>
+                <MACHINE-DESIGN>
+                  <SHORT-NAME>FlexibleSafety_MD</SHORT-NAME>
+                  <COMMUNICATION-CONNECTORS>
+                    <ETHERNET-COMMUNICATION-CONNECTOR>
+                      <SHORT-NAME>FlexibleSafety_ECC</SHORT-NAME>
+                      <AP-APPLICATION-ENDPOINTS>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>IdsrApplicationEndpoint</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <TCP-TP>
+                              <TCP-TP-PORT>
+                                <PORT-NUMBER>32323</PORT-NUMBER>
+                              </TCP-TP-PORT>
+                            </TCP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>FlexibleSafety_MD_SSITMM_udpPort_20000</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <UDP-TP>
+                              <UDP-TP-PORT>
+                                <PORT-NUMBER>20000</PORT-NUMBER>
+                              </UDP-TP-PORT>
+                            </UDP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>FlexibleSafety_MD_SSITMM_1_udpPort_3000</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <UDP-TP>
+                              <UDP-TP-PORT>
+                                <PORT-NUMBER>3000</PORT-NUMBER>
+                              </UDP-TP-PORT>
+                            </UDP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>FlexibleSafety_MD_SSITMM_TG_Controller_udpPort_3001</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <UDP-TP>
+                              <UDP-TP-PORT>
+                                <PORT-NUMBER>3001</PORT-NUMBER>
+                              </UDP-TP-PORT>
+                            </UDP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>FlexibleSafety_MD_SSITMM_TG_Agent1_udpPort_3002</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <UDP-TP>
+                              <UDP-TP-PORT>
+                                <PORT-NUMBER>3002</PORT-NUMBER>
+                              </UDP-TP-PORT>
+                            </UDP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
+                      </AP-APPLICATION-ENDPOINTS>
+                      <NETWORK-ENDPOINT-REFS>
+                        <NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/RB/VRTE/CommuncationClusters/FlexibleSafety_MD_EthernetCluster/FlexibleSafety_MD_PhysicalChannel/FlexibleSafety_SD_NetworkEndpoint</NETWORK-ENDPOINT-REF>
+                      </NETWORK-ENDPOINT-REFS>
+                      <UNICAST-NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/RB/VRTE/CommuncationClusters/FlexibleSafety_MD_EthernetCluster/FlexibleSafety_MD_PhysicalChannel/FlexibleSafety_MD_NetworkEndpoint</UNICAST-NETWORK-ENDPOINT-REF>
+                    </ETHERNET-COMMUNICATION-CONNECTOR>
+                    <USER-DEFINED-COMMUNICATION-CONNECTOR>
+                      <SHORT-NAME>FlexibleSafety_MD_communicaiton_connector</SHORT-NAME>
+                    </USER-DEFINED-COMMUNICATION-CONNECTOR>
+                    <ETHERNET-COMMUNICATION-CONNECTOR>
+                      <SHORT-NAME>DiagTestEthernetCommunicationConnector</SHORT-NAME>
+                      <AP-APPLICATION-ENDPOINTS>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>doip_tcpPort</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <TCP-TP>
+                              <TCP-TP-PORT>
+                                <PORT-NUMBER>13400</PORT-NUMBER>
+                              </TCP-TP-PORT>
+                            </TCP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
+                      </AP-APPLICATION-ENDPOINTS>
+                    </ETHERNET-COMMUNICATION-CONNECTOR>
+                  </COMMUNICATION-CONNECTORS>
+                  <SERVICE-DISCOVERY-CONFIGS>
+                    <SOMEIP-SERVICE-DISCOVERY>
+                      <MULTICAST-SD-IP-ADDRESS-REF DEST="NETWORK-ENDPOINT">/RB/VRTE/CommuncationClusters/FlexibleSafety_MD_EthernetCluster/FlexibleSafety_MD_PhysicalChannel/FlexibleSafety_SD_NetworkEndpoint</MULTICAST-SD-IP-ADDRESS-REF>
+                      <SOMEIP-SERVICE-DISCOVERY-PORT>30490</SOMEIP-SERVICE-DISCOVERY-PORT>
+                    </SOMEIP-SERVICE-DISCOVERY>
+                  </SERVICE-DISCOVERY-CONFIGS>
+                </MACHINE-DESIGN>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>CommuncationClusters</SHORT-NAME>
+              <ELEMENTS>
+                <ETHERNET-CLUSTER>
+                  <SHORT-NAME>FlexibleSafety_MD_EthernetCluster</SHORT-NAME>
+                  <ETHERNET-CLUSTER-VARIANTS>
+                    <ETHERNET-CLUSTER-CONDITIONAL>
+                      <PHYSICAL-CHANNELS>
+                        <ETHERNET-PHYSICAL-CHANNEL>
+                          <SHORT-NAME>FlexibleSafety_MD_PhysicalChannel</SHORT-NAME>
+                          <NETWORK-ENDPOINTS>
+                            <NETWORK-ENDPOINT>
+                              <SHORT-NAME>FlexibleSafety_MD_NetworkEndpoint</SHORT-NAME>
+                              <NETWORK-ENDPOINT-ADDRESSES>
+                                <IPV-4-CONFIGURATION>
+                                  <IPV-4-ADDRESS>192.168.115.20</IPV-4-ADDRESS>
+                                  <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
+                                  <NETWORK-MASK>255.255.0.0</NETWORK-MASK>
+                                </IPV-4-CONFIGURATION>
+                              </NETWORK-ENDPOINT-ADDRESSES>
+                              <PRIORITY>1</PRIORITY>
+                            </NETWORK-ENDPOINT>
+                            <NETWORK-ENDPOINT>
+                              <SHORT-NAME>FlexibleSafety_SD_NetworkEndpoint</SHORT-NAME>
+                              <NETWORK-ENDPOINT-ADDRESSES>
+                                <IPV-4-CONFIGURATION>
+                                  <IPV-4-ADDRESS>224.244.224.245</IPV-4-ADDRESS>
+                                  <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
+                                  <NETWORK-MASK>255.255.0.0</NETWORK-MASK>
+                                </IPV-4-CONFIGURATION>
+                              </NETWORK-ENDPOINT-ADDRESSES>
+                              <PRIORITY>1</PRIORITY>
+                            </NETWORK-ENDPOINT>
+                          </NETWORK-ENDPOINTS>
+                        </ETHERNET-PHYSICAL-CHANNEL>
+                      </PHYSICAL-CHANNELS>
+                    </ETHERNET-CLUSTER-CONDITIONAL>
+                  </ETHERNET-CLUSTER-VARIANTS>
+                </ETHERNET-CLUSTER>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

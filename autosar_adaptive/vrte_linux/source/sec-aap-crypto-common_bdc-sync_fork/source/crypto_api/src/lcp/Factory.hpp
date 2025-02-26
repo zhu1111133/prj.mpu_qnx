@@ -1,0 +1,21 @@
+#ifndef CRYPTO_API_SRC_LCP_FACTORY_HPP
+#define CRYPTO_API_SRC_LCP_FACTORY_HPP
+
+#include "Base.hpp"
+
+namespace ara
+{
+namespace crypto
+{
+namespace cryp
+{
+namespace lcp
+{
+std::unique_ptr<Base>
+Create(ipc::CtxID ctxId, ipc::crypto_providers::CryptoProviderId provider, CryptoAlgId algId = kAlgIdUndefined);
+}
+} // namespace cryp
+} // namespace crypto
+} // namespace ara
+
+#endif

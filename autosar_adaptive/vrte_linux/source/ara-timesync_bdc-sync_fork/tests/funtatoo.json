@@ -1,0 +1,27 @@
+{
+  "bt_path": [
+    "_bin",
+    "share",
+    "tests",
+    "VRTE_BT"
+  ],
+  "component": "ara-timesync",
+  "conan_runtime_dependencies": [
+    "core-types/1.4.6@vrte-ci-prj4/stable",
+    "tsync-ptp-lib/1.1.10@vrte-ci-prj4/stable",
+    "safe-json-parser-lib/2.2.6@vrte-ci-prj4/stable",
+    "exm-executionclient-lib/5.0.11-rc.1@vrte-ci-prj4/prerelease",
+    "flatbuffers/4.0.3@vrte-ci-prj4/stable",
+    "flatcfg-lib/4.0.4@vrte-ci-prj4/stable"
+  ],
+  "ct_path": [
+    "None"
+  ],
+  "gtest_package_name": "googletest-vrte/1.12.3/vrte-ci-prj4/stable",
+  "ut_path": [
+    "_bin",
+    "share",
+    "tests",
+    "VRTE_UT"
+  ]
+}

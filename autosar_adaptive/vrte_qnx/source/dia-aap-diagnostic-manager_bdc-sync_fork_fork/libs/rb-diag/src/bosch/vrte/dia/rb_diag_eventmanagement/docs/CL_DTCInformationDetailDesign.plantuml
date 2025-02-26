@@ -1,0 +1,55 @@
+@startuml
+'Copyright (c) 2021-2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+
+title ara::diag::DTCInformation Static View
+
+set namespaceSeparator ::
+'skinparam linetype ortho
+skinparam wrapWidth 200
+
+
+namespace bosch::vrte::dia::rb_diag_eventmanagement {
+    namespace ara_com {
+
+        namespace dtcinformation {
+            namespace proxy {
+                class CRbDiagDTCInformationProxy
+            }
+        }
+
+        ara::diag::internal::DTCInformationImpl ..> bosch::vrte::dia::rb_diag_common::ara_com::CAraComProxyFactory : <<use>>
+    }
+}
+
+namespace ara::diag {
+    class DTCInformation {
+        + DTCInformation(const ara::core::InstanceSpecifier& specifier)
+        + ara::core::Result<UdsDtcStatusByteType> GetCurrentStatus(std::uint32_t dtc)
+        + ara::core::Result<void> SetDTCStatusChangedNotifier(std::function<void(std::uint32_t dtc, UdsDtcStatusByteType udsStatusByteOld, UdsDtcStatusByteType udsStatusByteNew)> notifier)
+        + ara::core::Result<void> Clear(std::uint32_t DTCGroup)
+    }
+
+    namespace internal {
+        class DTCInformationImpl{
+            + DTCInformationImpl( const ara::core::InstanceSpecifier& f_specifier )
+            + ara::core::Result<void> implClear( std::uint32_t f_dtcGroup )
+            + ara::core::Result<UdsDtcStatusByteType> implGetCurrentStatus( std::uint32_t f_dtc )
+            + ara::core::Result<void> implSetDTCStatusChangedNotifier( notifierFuncType f_notifier )
+
+            - static std::shared_ptr<const LIBARADIAGFlatBuffer::DtcInformation> getDTCInformationPtrFromFlatbuffer( const ara::core::InstanceSpecifier& f_instanceSpecifier )
+            - static DTCInformationProxy::HandleType getDTCInformationProxyHandle( const ara::core::InstanceSpecifier& f_aradiag_specifier )
+            - void subscribeAtProxyForDtcStatusChanges()
+            - void DtcStatusChangedNotifierCallback( void )
+
+            - std::atomic<bool>                                           m_isClearInProgress
+            - std::shared_ptr<const LIBARADIAGFlatBuffer::DtcInformation> m_dtcInformationCfg_sp
+            - DTCInformationProxy                                         m_proxy
+            - notifierFuncType                                            m_notifier
+        }
+
+        DTCInformationImpl *-- bosch::vrte::dia::rb_diag_eventmanagement::ara_com::dtcinformation::proxy::CRbDiagDTCInformationProxy : m_proxy
+    }
+    DTCInformation *-- ara::diag::internal::DTCInformationImpl : m_impl
+}
+
+@enduml

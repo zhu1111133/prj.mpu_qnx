@@ -1,0 +1,47 @@
+{
+    "folders":
+    [
+        {
+            "path": "."
+        }
+    ],
+    "settings":
+    {
+        "cSpell.language": "en-GB",
+        "cSpell.words": [
+            "arxml",
+            "autosar",
+            "executionmanagement",
+            "metaprogramming",
+            "misra",
+            "posix",
+            "sigterm",
+            "vrte"
+        ],
+        "editor.tabSize": 4,
+        "esbonio.sphinx.confDir": "",
+        "files.trimTrailingWhitespace": true
+    },
+    "extensions":
+    {
+        "recommendations":
+        [
+            "alefragnani.bookmarks",
+            "eamodio.gitlens",
+            "hediet.vscode-drawio",
+            "jebbs.plantuml",
+            // "llvm-vs-code-extensions.vscode-clangd", // Clashes with MS cpptools
+            "mhutchie.git-graph",
+            "mjohns.clang-format",
+            "ms-azuretools.vscode-docker",
+            "ms-python.python",
+            "ms-python.vscode-pylance",
+            "ms-vscode.azure-account",
+            "ms-vscode.cpptools", // Gives working intellisense
+            "ms-vscode.cmake-tools",
+            "spmeesseman.vscode-taskexplorer",
+            "streetsidesoftware.code-spell-checker",
+            "twxs.cmake",
+        ]
+    }
+}

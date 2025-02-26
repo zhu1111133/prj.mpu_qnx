@@ -1,0 +1,50 @@
+/*!
+ * \file
+ *
+ * \brief      Mock for Context Manager Class
+ *
+ * \details    Mock for Context Manager Class
+ *
+ * \component  Diagnostics
+ *
+ * \ingroup    mocks
+ *
+ * \copyright  (c) 2022 Robert Bosch GmbH. All rights reserved.
+ */
+
+#ifndef DIA_MOCKCONTEXTMANAGER_H_
+#define DIA_MOCKCONTEXTMANAGER_H_
+
+#include "gmock/gmock.h"  // Brings in Google Mock.
+#include <dia_ContextManager.h>
+
+namespace dia {
+
+namespace ukernel {
+
+class MockContextManager
+   : public ContextManager
+{
+   DECL_SINGLETON_CONSTRUCTOR_AND_DESTRUCTOR( MockContextManager );
+
+public:
+   static bool preventSingletonCreation;
+   static bool useMockSingleton;
+
+public:
+   MockContextManager( void )
+   {
+   }
+
+   virtual ~MockContextManager()
+   {
+   }
+};
+
+ContextManager* UTgetInstanceOfContextManager();
+void UTreleaseInstanceOfContextManager();
+
+} // namespace ukernel
+
+} // namespace dia
+#endif /* DIA_MOCKCONTEXTMANAGER_H_ */

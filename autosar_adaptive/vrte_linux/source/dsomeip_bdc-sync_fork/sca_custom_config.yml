@@ -1,0 +1,21 @@
+exclude_file_duplicate: [
+
+# following is needed for "duplicate file issue" in compile_commands.json
+['_build/libsomeip_sd','/libsomeip/common/src/config/JsonStore.cpp',''],
+['/_build/libsomeip_sd','/libsomeip/common/src/config_manager.cpp',''],
+['_build/libsomeip_sd','/libsomeip/common/src/config_reader.cpp',''],
+['_build/libsomeip_sd','/libsomeip/common/src/config_storer.cpp',''],
+['_build/libsomeip_sd','/libsomeip/common/src/config_validator.cpp',''],
+['_build/libsomeip_sd','/libsomeip/common/src/someip_utility.cpp',''],
+['_build/libsomeip_sd','/libsomeip/communicator/src/protocol_handler.cpp',''],
+['_build/libsomeip_sd','/libsomeip/communicator/src/udp_communicator.cpp',''],
+['_build/libsomeip_sd','/libsomeip/communicator/src/udp_handler.cpp',''],
+['_build/libsomeip_sd','/libsomeip/logging/src/log_manager.cpp',''],
+['_build/libsomeip_sd','/libsomeip/message/src/message_impl.cpp',''],
+['_build/libsomeip_sd','/libsomeip/message/src/vector_converter_impl.cpp',''],
+['_build/libsomeip_sd','/libsomeip/thread/src/thread_impl.cpp',''],
+['_build/libsomeip_sd','/libsomeip/thread/src/thread_pool.cpp',''],
+['_build/libsomeip_sd','/libsomeip/thread/src/timer_manager.cpp',''],
+['_build/libsomeip_sd','/libsomeip/thread/src/timer_thread_impl.cpp',''],
+['_build/libsomeip_sd','/libsomeip/thread/src/timer_thread_pool.cpp','']
+]

@@ -1,0 +1,172 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Metrics>
+  <!--Warning: Dependency checking was disabled when generating this report - the results may not be 100% complete.-->
+  <!--Note: This report was generated using Helix QAC and is the Intellectual Property of Programming Research Limited.-->
+  <File name="C:/Program">
+    <Entity name="C:/Program" type="file">
+      <Metric name="STFNC" value="1" />
+      <Metric name="STTPP" value="16" />
+      <Metric name="STVAR" value="9" />
+      <Metric name="STCCA" value="206" />
+      <Metric name="STCCB" value="206" />
+      <Metric name="STCCC" value="0" />
+      <Metric name="STOPT" value="21" />
+      <Metric name="STM21" value="42" />
+      <Metric name="STM20" value="16" />
+      <Metric name="STCDN" value="0.000" />
+      <Metric name="STTLN" value="7" />
+      <Metric name="STTOT" value="59" />
+      <Metric name="STM22" value="4" />
+      <Metric name="STM28" value="0" />
+      <Metric name="STOPN" value="10" />
+      <Metric name="STECT" value="0" />
+    </Entity>
+    <Entity name="main" type="function">
+      <Metric name="STXLN" value="4" />
+      <Metric name="STFN2" value="7" />
+      <Metric name="STFN1" value="15" />
+      <Metric name="STLOP" value="0" />
+      <Metric name="STBAK" value="0" />
+      <Metric name="STKDN" value="0.000" />
+      <Metric name="STCAL" value="0" />
+      <Metric name="STKNT" value="0" />
+      <Metric name="STM19" value="1" />
+      <Metric name="STAV1" value="5.500" />
+      <Metric name="STCYC" value="1" />
+      <Metric name="STAV3" value="7.333" />
+      <Metric name="STAV2" value="5.500" />
+      <Metric name="STPTH" value="1" />
+      <Metric name="STRET" value="1" />
+      <Metric name="STFDT" value="12" />
+      <Metric name="STMIF" value="0" />
+      <Metric name="STST1" value="4" />
+      <Metric name="STST3" value="3" />
+      <Metric name="STST2" value="4" />
+      <Metric name="STM07" value="1" />
+      <Metric name="STPAR" value="2" />
+      <Metric name="STELF" value="0" />
+      <Metric name="STFDN" value="5" />
+      <Metric name="STLIN" value="7" />
+      <Metric name="STGTO" value="0" />
+      <Metric name="STLCT" value="1" />
+      <Metric name="STM29" value="0" />
+      <Metric name="STSUB" value="0" />
+      <Metric name="STUNR" value="0" />
+    </Entity>
+  </File>
+  <File name="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp" />
+  <File name="D:/PRQA/sca_tools_package/sca_tools/integration_test/src/fileA.cpp">
+    <Entity name="D:/PRQA/sca_tools_package/sca_tools/integration_test/src/fileA.cpp" type="file">
+      <Metric name="STFNC" value="1" />
+      <Metric name="STTPP" value="7" />
+      <Metric name="STVAR" value="6" />
+      <Metric name="STCCA" value="109" />
+      <Metric name="STCCB" value="109" />
+      <Metric name="STCCC" value="0" />
+      <Metric name="STOPT" value="16" />
+      <Metric name="STM21" value="22" />
+      <Metric name="STM20" value="9" />
+      <Metric name="STCDN" value="0.000" />
+      <Metric name="STTLN" value="5" />
+      <Metric name="STTOT" value="33" />
+      <Metric name="STM22" value="2" />
+      <Metric name="STM28" value="0" />
+      <Metric name="STOPN" value="8" />
+      <Metric name="STECT" value="0" />
+    </Entity>
+    <Entity name="main" type="function">
+      <Metric name="STXLN" value="2" />
+      <Metric name="STFN2" value="6" />
+      <Metric name="STFN1" value="9" />
+      <Metric name="STLOP" value="0" />
+      <Metric name="STBAK" value="0" />
+      <Metric name="STKDN" value="0.000" />
+      <Metric name="STCAL" value="2" />
+      <Metric name="STKNT" value="0" />
+      <Metric name="STM19" value="1" />
+      <Metric name="STAV1" value="7.500" />
+      <Metric name="STCYC" value="1" />
+      <Metric name="STAV3" value="7.500" />
+      <Metric name="STAV2" value="7.500" />
+      <Metric name="STPTH" value="1" />
+      <Metric name="STRET" value="1" />
+      <Metric name="STFDT" value="6" />
+      <Metric name="STMIF" value="0" />
+      <Metric name="STST1" value="2" />
+      <Metric name="STST3" value="2" />
+      <Metric name="STST2" value="2" />
+      <Metric name="STM07" value="1" />
+      <Metric name="STPAR" value="2" />
+      <Metric name="STELF" value="0" />
+      <Metric name="STFDN" value="5" />
+      <Metric name="STLIN" value="2" />
+      <Metric name="STGTO" value="0" />
+      <Metric name="STLCT" value="0" />
+      <Metric name="STM29" value="0" />
+      <Metric name="STSUB" value="2" />
+      <Metric name="STUNR" value="0" />
+    </Entity>
+  </File>
+  <File name="D:/PRQA/sca_tools_package/sca_tools/integration_test/src/fileB.cpp">
+    <Entity name="D:/PRQA/sca_tools_package/sca_tools/integration_test/src/fileB.cpp" type="file">
+      <Metric name="STFNC" value="1" />
+      <Metric name="STTPP" value="4" />
+      <Metric name="STVAR" value="3" />
+      <Metric name="STCCA" value="91" />
+      <Metric name="STCCB" value="91" />
+      <Metric name="STCCC" value="0" />
+      <Metric name="STOPT" value="10" />
+      <Metric name="STM21" value="12" />
+      <Metric name="STM20" value="4" />
+      <Metric name="STCDN" value="0.000" />
+      <Metric name="STTLN" value="3" />
+      <Metric name="STTOT" value="18" />
+      <Metric name="STM22" value="1" />
+      <Metric name="STM28" value="0" />
+      <Metric name="STOPN" value="4" />
+      <Metric name="STECT" value="0" />
+    </Entity>
+    <Entity name="::MyFunc(.)" type="function">
+      <Metric name="STXLN" value="1" />
+      <Metric name="STFN2" value="3" />
+      <Metric name="STFN1" value="5" />
+      <Metric name="STLOP" value="0" />
+      <Metric name="STBAK" value="0" />
+      <Metric name="STKDN" value="0.000" />
+      <Metric name="STCAL" value="1" />
+      <Metric name="STKNT" value="0" />
+      <Metric name="STM19" value="0" />
+      <Metric name="STAV1" value="8.000" />
+      <Metric name="STCYC" value="1" />
+      <Metric name="STAV3" value="8.000" />
+      <Metric name="STAV2" value="8.000" />
+      <Metric name="STPTH" value="1" />
+      <Metric name="STRET" value="1" />
+      <Metric name="STFDT" value="5" />
+      <Metric name="STMIF" value="0" />
+      <Metric name="STST1" value="1" />
+      <Metric name="STST3" value="1" />
+      <Metric name="STST2" value="1" />
+      <Metric name="STM07" value="1" />
+      <Metric name="STPAR" value="0" />
+      <Metric name="STELF" value="0" />
+      <Metric name="STFDN" value="3" />
+      <Metric name="STLIN" value="1" />
+      <Metric name="STGTO" value="0" />
+      <Metric name="STLCT" value="0" />
+      <Metric name="STM29" value="0" />
+      <Metric name="STSUB" value="1" />
+      <Metric name="STUNR" value="0" />
+    </Entity>
+  </File>
+  <File name="D:/PRQA/sca_tools_package/sca_tools/integration_test/src/qac1.5_project/prqa/configs/Initial/output/_PROJECT_ROOT/cma">
+    <Entity name="D:/PRQA/sca_tools_package/sca_tools/integration_test/src/qac1.5_project/prqa/configs/Initial/output/_PROJECT_ROOT/cma" type="file">
+      <Metric name="STNRA" value="0" />
+      <Metric name="STCYA" value="2" />
+      <Metric name="STNFA" value="3" />
+      <Metric name="STNEA" value="2" />
+      <Metric name="STNGV" value="0" />
+    </Entity>
+  </File>
+  <File name="Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp" />
+</Metrics>

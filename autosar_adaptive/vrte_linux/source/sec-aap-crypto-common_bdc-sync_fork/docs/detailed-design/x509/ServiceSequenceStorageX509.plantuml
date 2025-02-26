@@ -1,0 +1,102 @@
+@startuml
+box RAM
+collections ARA_CERTS
+end box
+actor       app 
+participant X509Provider
+participant CertificateIOIHandleId
+participant CertificateContainer
+entity CertSlotManager
+entity IRamCertContainer
+box storage
+database    volatile
+database    persistent
+end box
+
+== Initialization ==
+
+app -> X509Provider: ara::crypto::LoadX509Provider();
+X509Provider --> app: x509Provider
+
+== Parse certificate ==
+
+app -> X509Provider: x509Provider->ParseCert(cert, certFormat);
+X509Provider -> CertificateContainer : certContainer->get().ParseCertificate()
+note over CertificateContainer: parse
+CertificateContainer -> IRamCertContainer : mRamCertContainer->Insert()
+IRamCertContainer -> volatile : allocate certificate
+volatile -> IRamCertContainer : OK
+IRamCertContainer -> CertificateContainer : RamCertId
+CertificateContainer --> X509Provider : CertificateIOIHandleId = RamCertId | MSB
+note over CertificateContainer
+on parse, service allocates ram cached copy to be use during import
+ram cached copy not to be used for Load, Find methods (not really in storage)
+this is to be indicated with CertMaterialPropertiesType flags:
+    mIsSession = false;
+    mIsCachedCopy = false;
+end note
+X509Provider --> app: parsedCert
+
+== Import volatile ==
+
+app -> X509Provider: x509Provider->Import(cert);
+note over X509Provider:  actually only the CertificateIOIHandleId is transferred
+X509Provider -> CertificateContainer : certContainer->get().ImportVolatile()
+note over CertificateContainer
+certificate is already in volatile storage. Only the session flag has to be updated:
+    mIsSession = true;
+    mIsCachedCopy = false;
+end note
+CertificateContainer --> X509Provider : CertificateIOIHandleId = RamCertId | MSB
+X509Provider --> app: OK
+
+
+== Import persistent ==
+
+app -> X509Provider: x509Provider->Import(cert, instanceSpecifier);
+note over X509Provider:  actually only the CertificateIOIHandleId is transferred
+X509Provider -> CertificateContainer : certContainer->get().ImportPersistent()
+note over CertificateContainer
+certificate is already in volatile storage. It has to be transferred to 
+persistent storage
+end note
+CertificateContainer -> CertSlotManager : mCertSlotManager->importToCertSlot()
+CertSlotManager -> persistent : mCertManagerConfig.update()
+persistent -> CertSlotManager : OK
+CertSlotManager -> CertificateContainer : CertSlotId
+CertificateContainer --> X509Provider : CertificateIOIHandleId = CertSlotId 
+note over CertificateContainer
+update the flags. This is needed so that during Find, we can distinguish betweeen
+certificates really in volatile storage, and certificates being a cached copy
+of a certificate which is actually in persistent storage. 
+    mIsSession = false;
+    mIsCachedCopy = true;
+end note
+X509Provider --> app: OK
+
+== FindCertBySN ==
+app -> X509Provider: x509Provider->FindCertBySN(issuer, sn);
+X509Provider -> CertificateContainer : certContainer->get().FindCertBySn()
+note over CertificateContainer
+first try in volatile, only if mIsSession == true
+end note
+
+CertificateContainer -> IRamCertContainer :  mRamCertContainer->FindCert()
+IRamCertContainer -> volatile : MatchCertificateAttributes()
+alt found in volatile
+volatile -> IRamCertContainer : OK
+IRamCertContainer -> CertificateContainer : RamCertId
+CertificateContainer --> X509Provider : CertificateIOIHandleId = RamCertId | MSB
+else found in persistent
+CertificateContainer -> CertSlotManager :  mRamCertContainer->FindCert()
+CertSlotManager -> persistent : MatchCertificateAttributes()
+volatile -> CertSlotManager : OK
+CertSlotManager -> CertificateContainer : CertSlotId
+CertificateContainer --> X509Provider : CertificateIOIHandleId = CertSlotId 
+end
+
+X509Provider --> app: foundCert
+
+
+@enduml
+

@@ -1,0 +1,9 @@
+import AUTOSAR.StdTypes.uint8_t
+import com.testing.bt.api.DataMessage
+
+package com.testing.bt.api {
+	
+	interface IApp3Notification namespace com.testing.bt.api {
+		event DataApp3 of DataMessage
+	}
+}

@@ -1,0 +1,64 @@
+@startuml
+'Copyright (c) 2022 Robert Bosch GmbH. All rights reserved.
+
+title Execution of ara::diag GenericUDSService based on ara::com
+skinparam wrapWidth 200
+
+participant "Swc1::\nWorkerThread" as worker
+participant "Swc1::\nAppplicationSoftware" as asw
+participant "ara::diag::internal::\nGenericUDSService::Impl" as handler
+boundary "bosch::vrte::dia::rb_diag_udsservices::ara_com::\nAraComUdsServiceSkeleton" as skeleton
+
+== Runtime ==
+
+]->>skeleton: ara::com method call
+...
+
+skeleton->skeleton++: process(ara_diag_instance_specifier, request_id, GenericService, request_data, meta_info)
+    ref over skeleton, handler
+        See UDS Service Processing: Process UDS Request
+    end ref
+    activate handler
+    handler->handler++: impl_future = implProcess(request_type, request_data, meta_info, cancellation_handler)
+        hnote over handler
+            The target generic service SID is read from the request_data:
+            DIA_C_U8_UDS_SID_REQUEST_DATA_DOWNLOAD
+            DIA_C_U8_UDS_SID_TRANSFER_DATA
+            DIA_C_U8_UDS_SID_TRANSFER_EXIT
+            DIA_C_U8_UDS_SID_COMMUNICATION_CONTROL
+        endnote
+        handler->asw++: asw_future = HandleMessage(generic_service_sid, data, meta_info, cancellation_handler)
+            asw->>worker
+            return future
+        return asw_future.then(onGenericServiceOutputFutureReady)
+    ref over skeleton, handler
+        See UDS Service Processing: Process UDS Request
+    end ref
+    deactivate handler
+    return
+
+worker->worker++
+    ...
+    worker->worker: asw_promise.set_value({err_code})
+    worker->>handler:asw_future ready
+    worker-->worker!!
+
+handler->>handler++: onGenericServiceOutputFutureReady(asw_future)
+    note left: Which thread context is active here is implementation-defined
+    handler->handler: asw_future.get()
+    return {err_code, response_data}
+handler->>skeleton: impl_future ready
+    ref over skeleton
+        See UDS Service Processing: Process UDS Request
+    end ref
+
+skeleton->>]: ara::com method return
+...
+
+== Cancellation ==
+skeleton->skeleton++: cancel(ara_diag_instance_specifier,request_id,meta_info)
+    ref over skeleton, handler
+        See UDS Service Processing: Cancel UDS Request
+    end ref
+
+@enduml

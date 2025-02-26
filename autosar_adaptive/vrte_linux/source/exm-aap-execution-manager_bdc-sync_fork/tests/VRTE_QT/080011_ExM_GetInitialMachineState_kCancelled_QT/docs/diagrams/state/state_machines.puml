@@ -1,0 +1,23 @@
+@startuml
+
+title SoftwareCluster SWCL_ExM_QT
+
+' MachineFG
+state "FunctionGroup: MachineFG" as MachineFG {
+    state "Off" as off_machinefg
+
+    [*] --> off_machinefg
+    off_machinefg --r> Startup
+    Startup : stm_daemon_mock\nprocess_A
+
+    Startup -d-> Run
+    Run -d-> Shutdown
+    Run : stm_daemon_mock\ndlt\nprocess_A
+
+    Startup -d-> Restart
+
+    Shutdown --> [*]
+    Restart --> [*]
+}
+
+@enduml

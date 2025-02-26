@@ -1,0 +1,30 @@
+{
+    "name": "@THIS_TEST_NAME@",
+    "type" : "IntegrationTest_SomeIp",
+    "outputDir": "@CMAKE_SOURCE_DIR@/_testing",
+    "commonFiles": "@BT_COMMON_FILE@",
+    "provisioning":
+    [
+        {
+            "files": [
+                {"srcPath": "_gen/Machine_IT_E2EMethod_FS1_someip.json", "tgtPath": "${remoteTestDir}"},
+                {"srcPath": "_gen/@FLAT_CFG_NAME@", "tgtPath": "@FLAT_CFG_PATH@"}
+            ],
+            "apps": [
+                {"name": "app1", "srcPath": "app1/@THIS_TEST_NAME@_app1"},
+                {"name": "app3_fs1_1", "srcPath": "app3/@THIS_TEST_NAME@_app3_FS1_1@MAIN_TEST_EXE@", "attributes": ["gtest"]},
+                {"name": "app3_fs1_2", "srcPath": "app3/@THIS_TEST_NAME@_app3_FS1_2@MAIN_TEST_EXE@", "attributes": ["gtest"]}
+            ]
+        },
+        {
+            "files": [
+                {"srcPath": "_gen/Machine_IT_E2EMethod_FS2_someip.json", "tgtPath": "${remoteTestDir}"},
+                {"srcPath": "_gen/@FLAT_CFG_NAME@", "tgtPath": "@FLAT_CFG_PATH@"}
+            ],
+            "apps": [
+                {"name": "app3_fs2_1", "srcPath": "app3/@THIS_TEST_NAME@_app3_FS2_1@MAIN_TEST_EXE@", "attributes": ["gtest"]},
+                {"name": "app3_fs2_2", "srcPath": "app3/@THIS_TEST_NAME@_app3_FS2_2@MAIN_TEST_EXE@", "attributes": ["gtest"]}
+            ]
+        }
+    ]
+}

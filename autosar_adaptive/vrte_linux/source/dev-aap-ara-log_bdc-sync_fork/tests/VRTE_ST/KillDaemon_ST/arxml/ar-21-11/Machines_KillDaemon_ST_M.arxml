@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>Machines</SHORT-NAME>
+      <ELEMENTS>
+        <MACHINE>
+          <SHORT-NAME>KillDaemon_ST_M</SHORT-NAME>
+          <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/MachineDesigns/KillDaemon_ST_MD</MACHINE-DESIGN-REF>
+          <MODULE-INSTANTIATIONS>
+            <LOG-AND-TRACE-INSTANTIATION>
+              <SHORT-NAME>KillDaemon_ST_LTI</SHORT-NAME>
+              <DLT-ECU-REF DEST="DLT-ECU">/Machines/KillDaemon_ST_EC</DLT-ECU-REF>
+              <LOG-SINK-REFS>
+                <LOG-SINK-REF DEST="DLT-LOG-SINK">/Machines/KillDaemon_ST_LS</LOG-SINK-REF>
+              </LOG-SINK-REFS>
+            </LOG-AND-TRACE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+        <DLT-APPLICATION-TO-PROCESS-MAPPING>
+          <SHORT-NAME>KillDaemon_ST_APM</SHORT-NAME>
+          <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/Machines/KillDaemon_ST_EC/KillDaemon_ST_DA</DLT-APPLICATION-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/KillDaemon_ST</PROCESS-REF>
+        </DLT-APPLICATION-TO-PROCESS-MAPPING>
+        <DLT-CONTEXT>
+          <SHORT-NAME>KillDaemon_ST_CTX</SHORT-NAME>
+          <CONTEXT-DESCRIPTION>Main remote context</CONTEXT-DESCRIPTION>
+          <CONTEXT-ID>MAIN</CONTEXT-ID>
+        </DLT-CONTEXT>
+        <DLT-ECU>
+          <SHORT-NAME>KillDaemon_ST_EC</SHORT-NAME>
+          <APPLICATIONS>
+            <DLT-APPLICATION>
+              <SHORT-NAME>KillDaemon_ST_DA</SHORT-NAME>
+              <APPLICATION-DESCRIPTION>Simple remote app</APPLICATION-DESCRIPTION>
+              <APPLICATION-ID>MSAP</APPLICATION-ID>
+            </DLT-APPLICATION>
+          </APPLICATIONS>
+          <ECU-ID>MECU</ECU-ID>
+        </DLT-ECU>
+        <DLT-LOG-SINK>
+          <SHORT-NAME>KillDaemon_ST_LS</SHORT-NAME>
+          <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+          <DEFAULT-LOG-THRESHOLD>DEBUG</DEFAULT-LOG-THRESHOLD>
+          <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+          <QUEUE-SIZE>60000</QUEUE-SIZE>
+        </DLT-LOG-SINK>
+        <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+          <SHORT-NAME>KillDaemon_ST_LSPM</SHORT-NAME>
+          <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/Machines/KillDaemon_ST_CTX</DLT-CONTEXT-REF>
+          <DLT-LOG-SINK-REFS>
+            <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/Machines/KillDaemon_ST_LS</DLT-LOG-SINK-REF>
+          </DLT-LOG-SINK-REFS>
+          <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/KillDaemon_ST</PROCESS-REF>
+        </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

@@ -1,0 +1,41 @@
+add_vrte_comapi_library(${THIS_TEST_NAME}_comapi
+    PROXIES
+        "com/testing/ct/proxy/iproxyct"
+        "com/testing/ct/proxy/ipcproxyct"
+        "com/testing/ct/proxy/ipc/testinferfaceipc"
+        "com/testing/ct/proxy/someip/testinferfacesomeip"
+        "com/testing/ct/proxy/iproxyctsingleerrordomain"
+        "com/testing/ct/proxy/iproxyctmultierrordomain"
+        "com/testing/ct/proxy/iproxycterrorset"
+    ARXMLS
+        "${ARA_HEADER}/Machine_FS1.arxml"
+        "${ARA_HEADER}/Proxy_CT_Deployment.arxml"
+        "${ARA_HEADER}/Proxy_CT_ExecutionManifest.arxml"
+        "${ARA_HEADER}/Proxy_CT_Service_Manifest.hadl"
+        "${TEST_COMMON_ARXMLS}"
+    GEN_SRC
+        ${GEN_FOLDER}
+)
+
+add_vrte_com_proc_flatcfg_config(
+    ${THIS_TEST_NAME}_client_flatcfg
+    SWCL
+        "SWCL_1"
+    ARXMLS
+        "${ARA_HEADER}/AP_SWCL.arxml"
+        "${ARA_HEADER}/Machine_FS1.arxml"
+        "${ARA_HEADER}/Proxy_CT_Deployment.arxml"
+        "${ARA_HEADER}/Proxy_CT_ExecutionManifest.arxml"
+        "${ARA_HEADER}/Proxy_CT_Service_Manifest.hadl"
+        "${TEST_COMMON_ARXMLS}"
+    PROCS
+        "proxy_ct_app1"
+        "proxy_ct_app2"
+        "proxy_ct_app3"
+        "proxy_ct_app4"
+        "proxy_ct_app5"
+    GEN_DIR
+        ${GEN_FOLDER}
+)
+
+install_flatbuffers(COM_TEST_CT ${GEN_FOLDER}/ ${INSTALL_FOLDER}/flatcfg)

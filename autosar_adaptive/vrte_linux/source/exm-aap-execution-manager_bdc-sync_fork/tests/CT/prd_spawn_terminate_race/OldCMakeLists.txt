@@ -1,0 +1,48 @@
+#==============================================================================
+# C O P Y R I G H T
+#------------------------------------------------------------------------------
+# Copyright (c) 2018 by Robert Bosch GmbH. All rights reserved.
+#
+# This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
+# distribution is an offensive act against international law and may be
+# prosecuted under federal law. Its content is company confidential.
+#==============================================================================
+
+
+link_directories (${CMAKE_BINARY_DIR})
+
+add_executable ( gtest_prd_spawn_terminate_race
+                 main.cpp
+                 T_spawn_terminate_race.cpp
+                )
+
+add_executable ( APPID_spawn_terminate_immediately app_terminate_immediately.cpp )
+
+# the following includes are necessary because the test application uses the config header of PRD and utils
+target_include_directories( gtest_prd_spawn_terminate_race
+    PUBLIC ${EM_APPL}/test/common )
+target_include_directories( APPID_spawn_terminate_immediately
+    PUBLIC ${EM_APPL}/deliverables/src/prd_base/inc ${EM_APPL}/deliverables/src/utils/inc )
+
+if (${TARGET} STREQUAL "QNX")
+    target_link_libraries(gtest_prd_spawn_terminate_race
+        EXM::PRD
+        ${GTEST_LIBS}
+        EXM::TEST_COMMON
+        EXM::TEST_SUPPORT
+        EXM::TEST_SECPOL_IMPL
+        )
+    target_link_libraries( APPID_spawn_terminate_immediately test_support ${GTEST_LIBS} )
+else ()
+    target_link_libraries(gtest_prd_spawn_terminate_race
+        EXM::PRD
+        ${GTEST_LIBS}
+        EXM::TEST_COMMON
+        EXM::TEST_SUPPORT
+        rt)
+    target_link_libraries( APPID_spawn_terminate_immediately test_support ${GTEST_LIBS} rt )
+endif ()
+
+install (TARGETS gtest_prd_spawn_terminate_race DESTINATION tests/CT/prd_spawn_terminate_race COMPONENT tests PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE)
+install (TARGETS APPID_spawn_terminate_immediately DESTINATION tests/CT/prd_spawn_terminate_race COMPONENT tests PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE)
+install (FILES   ${log-framework-if_LIBRARIES} DESTINATION tests/CT/prd_spawn_terminate_race COMPONENT tests PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE)

@@ -1,0 +1,36 @@
+@startuml
+title SizeObserver::SizeObserver(const config::Storage& cfg)
+
+box resource_management
+participant SizeObserver
+endbox
+box utils
+participant PerElementHelper
+endbox
+
+activate SizeObserver
+SizeObserver->SizeObserver++:parseConfig()
+note left : Set path name
+return
+
+SizeObserver->PerElementHelper++:computePerMetaFilePath()
+note over PerElementHelper : Set path name
+return
+
+SizeObserver->SizeObserver++:readFillerSize()
+note left : Get current fill file size
+return
+
+SizeObserver->SizeObserver++:getOccupiedSize()
+note left : Get current storage size
+return
+
+SizeObserver->SizeObserver++:reserveStorage()
+note left : Check limit as a fail-safe
+return
+
+SizeObserver->SizeObserver++:confirmStorage()
+note left : Update storage size and adjust fill file size
+return
+
+@enduml

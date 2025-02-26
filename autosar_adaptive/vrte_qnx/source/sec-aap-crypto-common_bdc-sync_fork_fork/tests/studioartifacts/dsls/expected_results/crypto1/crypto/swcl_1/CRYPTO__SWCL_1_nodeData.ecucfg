@@ -1,0 +1,541 @@
+{
+  "type" : "http://www.bosch.com/vrte/ecucfg#//DataNodeModel",
+  "structureName" : "CRYPTO",
+  "dataCategory" : "EXTRACTED",
+  "structureMajorVersion" : 1,
+  "structureMinorVersion" : 0,
+  "relatedDataNodeStructureModel" : "CRYPTO",
+  "rootDataNode" : {
+    "relatedDataNodeStructure" : 0,
+    "contextKey" : "ROOT",
+    "dataNodeContainers" : [ {
+      "relatedDataNodeContainerStructure" : 13,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 50,
+        "contextKey" : "/CRYPTO/CryptoCertPPM1",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "CryptoCertPPM1"
+        } ],
+        "dataNodeAssociations" : [ {
+          "relatedDataNodeAssociationStructure" : 2,
+          "targetContextKey" : "/bosch/M1/M1_EcuA/CryptoModuleInst1/CryptoCert1"
+        }, {
+          "relatedDataNodeAssociationStructure" : 1,
+          "targetContextKey" : "$P1$E1$E1ASW$cptChecker$rpCryptoCertInterf1$"
+        }, {
+          "relatedDataNodeAssociationStructure" : 0,
+          "targetContextKey" : "/bosch/P1/P1"
+        } ]
+      } ]
+    }, {
+      "relatedDataNodeContainerStructure" : 12,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 45,
+        "contextKey" : "/CRYPTO/CryptoProviderPPM1",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "CryptoProviderPPM1"
+        } ],
+        "dataNodeAssociations" : [ {
+          "relatedDataNodeAssociationStructure" : 2,
+          "targetContextKey" : "/bosch/M1/M1_EcuA/CryptoModuleInst1/CryptoProvider1"
+        }, {
+          "relatedDataNodeAssociationStructure" : 1,
+          "targetContextKey" : "$P1$E1$E1ASW$cptChecker$rpCryptoProviderInterf1$"
+        }, {
+          "relatedDataNodeAssociationStructure" : 0,
+          "targetContextKey" : "/bosch/P1/P1"
+        } ]
+      } ]
+    }, {
+      "relatedDataNodeContainerStructure" : 11,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 40,
+        "contextKey" : "/CRYPTO/CryptoKeySlotPPM1",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "CryptoKeySlotPPM1"
+        } ],
+        "dataNodeAssociations" : [ {
+          "relatedDataNodeAssociationStructure" : 2,
+          "targetContextKey" : "/bosch/M1/M1_EcuA/CryptoModuleInst1/CryptoProvider1/CryptoKeySlot1"
+        }, {
+          "relatedDataNodeAssociationStructure" : 1,
+          "targetContextKey" : "$P1$E1$E1ASW$cptChecker$rpCryptoKeySlotInterf1$"
+        }, {
+          "relatedDataNodeAssociationStructure" : 0,
+          "targetContextKey" : "/bosch/P1/P1"
+        } ]
+      } ]
+    }, {
+      "relatedDataNodeContainerStructure" : 10,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 37,
+        "contextKey" : "/bosch/M1/M1_EcuA/CryptoModuleInst1/CryptoProvider1/CryptoKeySlot1",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 12,
+          "value" : "keySlotNum1"
+        }, {
+          "relatedDataNodeAttributeStructure" : 11,
+          "value" : "deploymentDetails11"
+        }, {
+          "relatedDataNodeAttributeStructure" : 10,
+          "value" : "deploymentType1"
+        }, {
+          "relatedDataNodeAttributeStructure" : 9,
+          "value" : "true"
+        }, {
+          "relatedDataNodeAttributeStructure" : 8,
+          "value" : "11"
+        }, {
+          "relatedDataNodeAttributeStructure" : 7,
+          "value" : "true"
+        }, {
+          "relatedDataNodeAttributeStructure" : 6,
+          "value" : "true"
+        }, {
+          "relatedDataNodeAttributeStructure" : 5,
+          "value" : "machine"
+        }, {
+          "relatedDataNodeAttributeStructure" : 4,
+          "value" : "2"
+        }, {
+          "relatedDataNodeAttributeStructure" : 3,
+          "value" : "PrivateKey"
+        }, {
+          "relatedDataNodeAttributeStructure" : 2,
+          "value" : "ECDSA"
+        }, {
+          "relatedDataNodeAttributeStructure" : 1,
+          "value" : "false"
+        }, {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "CryptoKeySlot1"
+        } ]
+      }, {
+        "relatedDataNodeStructure" : 37,
+        "contextKey" : "/bosch/M1/M1_EcuA/CryptoModuleInst1/CryptoProvider1/CryptoKeySlot2",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 5,
+          "value" : "application"
+        }, {
+          "relatedDataNodeAttributeStructure" : 4,
+          "value" : "3"
+        }, {
+          "relatedDataNodeAttributeStructure" : 3,
+          "value" : "PublicKey"
+        }, {
+          "relatedDataNodeAttributeStructure" : 2,
+          "value" : "ECDSA"
+        }, {
+          "relatedDataNodeAttributeStructure" : 1,
+          "value" : "false"
+        }, {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "CryptoKeySlot2"
+        } ]
+      } ]
+    }, {
+      "relatedDataNodeContainerStructure" : 9,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 35,
+        "contextKey" : "/bosch/M1/M1_EcuA/CryptoModuleInst1/CryptoProvider1"
+      } ]
+    }, {
+      "relatedDataNodeContainerStructure" : 8,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 33,
+        "contextKey" : "/bosch/M1/M1_EcuA/CryptoModuleInst1/CryptoCert1",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "true"
+        } ]
+      } ]
+    }, {
+      "relatedDataNodeContainerStructure" : 7,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 30,
+        "contextKey" : "/bosch/M1/M1_EcuA/CryptoModuleInst1",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 2,
+          "value" : "512"
+        }, {
+          "relatedDataNodeAttributeStructure" : 1,
+          "value" : "7"
+        }, {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "15"
+        } ],
+        "dataNodeContainers" : [ {
+          "relatedDataNodeContainerStructure" : 2,
+          "dataNodes" : [ {
+            "relatedDataNodeStructure" : 39,
+            "contextKey" : "0",
+            "dataNodeAssociations" : [ {
+              "relatedDataNodeAssociationStructure" : 1,
+              "targetContextKey" : "/bosch/M1/M1_EcuA/CryptoModuleInst1/CryptoProvider1/CryptoKeySlot1"
+            }, {
+              "relatedDataNodeAssociationStructure" : 0,
+              "targetContextKey" : "/bosch/M1/M1_EcuA/CryptoModuleInst1/CryptoCert1"
+            } ]
+          } ]
+        }, {
+          "relatedDataNodeContainerStructure" : 1,
+          "dataNodes" : [ {
+            "relatedDataNodeStructure" : 34,
+            "contextKey" : "CryptoProvider1",
+            "dataNodeAssociations" : [ {
+              "relatedDataNodeAssociationStructure" : 0,
+              "targetContextKey" : "/bosch/M1/M1_EcuA/CryptoModuleInst1/CryptoProvider1"
+            } ],
+            "dataNodeContainers" : [ {
+              "relatedDataNodeContainerStructure" : 0,
+              "dataNodes" : [ {
+                "relatedDataNodeStructure" : 36,
+                "contextKey" : "CryptoKeySlot1",
+                "dataNodeAssociations" : [ {
+                  "relatedDataNodeAssociationStructure" : 0,
+                  "targetContextKey" : "/bosch/M1/M1_EcuA/CryptoModuleInst1/CryptoProvider1/CryptoKeySlot1"
+                } ],
+                "dataNodeContainers" : [ {
+                  "relatedDataNodeContainerStructure" : 0,
+                  "dataNodes" : [ {
+                    "relatedDataNodeStructure" : 38,
+                    "contextKey" : "0",
+                    "dataNodeAttributes" : [ {
+                      "relatedDataNodeAttributeStructure" : 0,
+                      "value" : "BLA KEYSLOT USAGE"
+                    } ]
+                  } ]
+                } ]
+              }, {
+                "relatedDataNodeStructure" : 36,
+                "contextKey" : "CryptoKeySlot2",
+                "dataNodeAssociations" : [ {
+                  "relatedDataNodeAssociationStructure" : 0,
+                  "targetContextKey" : "/bosch/M1/M1_EcuA/CryptoModuleInst1/CryptoProvider1/CryptoKeySlot2"
+                } ]
+              } ]
+            } ]
+          } ]
+        }, {
+          "relatedDataNodeContainerStructure" : 0,
+          "dataNodes" : [ {
+            "relatedDataNodeStructure" : 32,
+            "contextKey" : "CryptoCert1",
+            "dataNodeAssociations" : [ {
+              "relatedDataNodeAssociationStructure" : 0,
+              "targetContextKey" : "/bosch/M1/M1_EcuA/CryptoModuleInst1/CryptoCert1"
+            } ]
+          } ]
+        } ]
+      } ]
+    }, {
+      "relatedDataNodeContainerStructure" : 6,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 20,
+        "contextKey" : "/bosch/P1/Checker/rpCryptoCertInterf1",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "rpCryptoCertInterf1"
+        } ],
+        "dataNodeAssociations" : [ {
+          "relatedDataNodeAssociationStructure" : 0,
+          "targetContextKey" : "/CRYPTO/CryptoCertIntf1"
+        } ]
+      }, {
+        "relatedDataNodeStructure" : 20,
+        "contextKey" : "/bosch/P1/Checker/rpCryptoKeySlotInterf1",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "rpCryptoKeySlotInterf1"
+        } ],
+        "dataNodeAssociations" : [ {
+          "relatedDataNodeAssociationStructure" : 1,
+          "targetContextKey" : "/CRYPTO/CryptoKeySlotIntf1"
+        } ]
+      }, {
+        "relatedDataNodeStructure" : 20,
+        "contextKey" : "/bosch/P1/Checker/rpCryptoProviderInterf1",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "rpCryptoProviderInterf1"
+        } ],
+        "dataNodeAssociations" : [ {
+          "relatedDataNodeAssociationStructure" : 2,
+          "targetContextKey" : "/CRYPTO/CryptoProviderIntf1"
+        } ]
+      } ]
+    }, {
+      "relatedDataNodeContainerStructure" : 5,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 17,
+        "contextKey" : "/CRYPTO/CryptoProviderIntf1"
+      } ]
+    }, {
+      "relatedDataNodeContainerStructure" : 4,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 15,
+        "contextKey" : "/CRYPTO/CryptoCertIntf1",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 1,
+          "value" : "true"
+        }, {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "true"
+        } ]
+      } ]
+    }, {
+      "relatedDataNodeContainerStructure" : 3,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 13,
+        "contextKey" : "/CRYPTO/CryptoKeySlotIntf1",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 9,
+          "value" : "true"
+        }, {
+          "relatedDataNodeAttributeStructure" : 8,
+          "value" : "27"
+        }, {
+          "relatedDataNodeAttributeStructure" : 7,
+          "value" : "false"
+        }, {
+          "relatedDataNodeAttributeStructure" : 6,
+          "value" : "true"
+        }, {
+          "relatedDataNodeAttributeStructure" : 5,
+          "value" : "machine"
+        }, {
+          "relatedDataNodeAttributeStructure" : 4,
+          "value" : "12"
+        }, {
+          "relatedDataNodeAttributeStructure" : 3,
+          "value" : "PrivateKey"
+        }, {
+          "relatedDataNodeAttributeStructure" : 2,
+          "value" : "ECDSA"
+        }, {
+          "relatedDataNodeAttributeStructure" : 1,
+          "value" : "true"
+        }, {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "CryptoKeySlotIntf1"
+        } ],
+        "dataNodeContainers" : [ {
+          "relatedDataNodeContainerStructure" : 0,
+          "dataNodes" : [ {
+            "relatedDataNodeStructure" : 14,
+            "contextKey" : "0",
+            "dataNodeAttributes" : [ {
+              "relatedDataNodeAttributeStructure" : 0,
+              "value" : "XYZ"
+            } ]
+          } ]
+        } ]
+      } ]
+    }, {
+      "relatedDataNodeContainerStructure" : 2,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 10,
+        "contextKey" : "/bosch/P1/P1",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 1,
+          "value" : "/bosch/SWCL/SWCL_1"
+        }, {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "P1"
+        } ]
+      } ]
+    }, {
+      "relatedDataNodeContainerStructure" : 1,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 5,
+        "contextKey" : "IREFS",
+        "dataNodeContainers" : [ {
+          "relatedDataNodeContainerStructure" : 2,
+          "dataNodes" : [ {
+            "relatedDataNodeStructure" : 51,
+            "contextKey" : "$P1$E1$E1ASW$cptChecker$rpCryptoCertInterf1$",
+            "dataNodeAttributes" : [ {
+              "relatedDataNodeAttributeStructure" : 2,
+              "value" : "P1"
+            }, {
+              "relatedDataNodeAttributeStructure" : 1,
+              "value" : "E1ASW"
+            }, {
+              "relatedDataNodeAttributeStructure" : 0,
+              "value" : "E1"
+            } ],
+            "dataNodeAssociations" : [ {
+              "relatedDataNodeAssociationStructure" : 1,
+              "targetContextKey" : "/bosch/P1/P1"
+            }, {
+              "relatedDataNodeAssociationStructure" : 0,
+              "targetContextKey" : "/bosch/P1/Checker/rpCryptoCertInterf1"
+            } ],
+            "dataNodeContainers" : [ {
+              "relatedDataNodeContainerStructure" : 0,
+              "dataNodes" : [ {
+                "relatedDataNodeStructure" : 52,
+                "contextKey" : "/CRYPTO/CryptoCertPPM1",
+                "dataNodeAssociations" : [ {
+                  "relatedDataNodeAssociationStructure" : 0,
+                  "targetContextKey" : "/CRYPTO/CryptoCertPPM1"
+                } ]
+              } ]
+            } ]
+          } ]
+        }, {
+          "relatedDataNodeContainerStructure" : 1,
+          "dataNodes" : [ {
+            "relatedDataNodeStructure" : 46,
+            "contextKey" : "$P1$E1$E1ASW$cptChecker$rpCryptoProviderInterf1$",
+            "dataNodeAttributes" : [ {
+              "relatedDataNodeAttributeStructure" : 2,
+              "value" : "P1"
+            }, {
+              "relatedDataNodeAttributeStructure" : 1,
+              "value" : "E1ASW"
+            }, {
+              "relatedDataNodeAttributeStructure" : 0,
+              "value" : "E1"
+            } ],
+            "dataNodeAssociations" : [ {
+              "relatedDataNodeAssociationStructure" : 1,
+              "targetContextKey" : "/bosch/P1/P1"
+            }, {
+              "relatedDataNodeAssociationStructure" : 0,
+              "targetContextKey" : "/bosch/P1/Checker/rpCryptoProviderInterf1"
+            } ],
+            "dataNodeContainers" : [ {
+              "relatedDataNodeContainerStructure" : 0,
+              "dataNodes" : [ {
+                "relatedDataNodeStructure" : 47,
+                "contextKey" : "/CRYPTO/CryptoProviderPPM1",
+                "dataNodeAssociations" : [ {
+                  "relatedDataNodeAssociationStructure" : 0,
+                  "targetContextKey" : "/CRYPTO/CryptoProviderPPM1"
+                } ]
+              } ]
+            } ]
+          } ]
+        }, {
+          "relatedDataNodeContainerStructure" : 0,
+          "dataNodes" : [ {
+            "relatedDataNodeStructure" : 41,
+            "contextKey" : "$P1$E1$E1ASW$cptChecker$rpCryptoKeySlotInterf1$",
+            "dataNodeAttributes" : [ {
+              "relatedDataNodeAttributeStructure" : 2,
+              "value" : "P1"
+            }, {
+              "relatedDataNodeAttributeStructure" : 1,
+              "value" : "E1ASW"
+            }, {
+              "relatedDataNodeAttributeStructure" : 0,
+              "value" : "E1"
+            } ],
+            "dataNodeAssociations" : [ {
+              "relatedDataNodeAssociationStructure" : 1,
+              "targetContextKey" : "/bosch/P1/P1"
+            }, {
+              "relatedDataNodeAssociationStructure" : 0,
+              "targetContextKey" : "/bosch/P1/Checker/rpCryptoKeySlotInterf1"
+            } ],
+            "dataNodeContainers" : [ {
+              "relatedDataNodeContainerStructure" : 0,
+              "dataNodes" : [ {
+                "relatedDataNodeStructure" : 42,
+                "contextKey" : "/CRYPTO/CryptoKeySlotPPM1",
+                "dataNodeAssociations" : [ {
+                  "relatedDataNodeAssociationStructure" : 0,
+                  "targetContextKey" : "/CRYPTO/CryptoKeySlotPPM1"
+                } ]
+              } ]
+            } ]
+          } ]
+        } ]
+      } ]
+    }, {
+      "relatedDataNodeContainerStructure" : 0,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 2,
+        "contextKey" : "ENUMS",
+        "dataNodeContainers" : [ {
+          "relatedDataNodeContainerStructure" : 0,
+          "dataNodes" : [ {
+            "relatedDataNodeStructure" : 3,
+            "contextKey" : "CryptoKeySlotTypeEnum",
+            "dataNodeContainers" : [ {
+              "relatedDataNodeContainerStructure" : 0,
+              "dataNodes" : [ {
+                "relatedDataNodeStructure" : 4,
+                "contextKey" : "application",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "1"
+                } ]
+              }, {
+                "relatedDataNodeStructure" : 4,
+                "contextKey" : "machine",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "0"
+                } ]
+              } ]
+            } ]
+          }, {
+            "relatedDataNodeStructure" : 3,
+            "contextKey" : "CryptoObjectTypeEnum",
+            "dataNodeContainers" : [ {
+              "relatedDataNodeContainerStructure" : 0,
+              "dataNodes" : [ {
+                "relatedDataNodeStructure" : 4,
+                "contextKey" : "PrivateKey",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "2"
+                } ]
+              }, {
+                "relatedDataNodeStructure" : 4,
+                "contextKey" : "PublicKey",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "3"
+                } ]
+              }, {
+                "relatedDataNodeStructure" : 4,
+                "contextKey" : "SecretSeed",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "5"
+                } ]
+              }, {
+                "relatedDataNodeStructure" : 4,
+                "contextKey" : "Signature",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "4"
+                } ]
+              }, {
+                "relatedDataNodeStructure" : 4,
+                "contextKey" : "SymmetricKey",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "1"
+                } ]
+              }, {
+                "relatedDataNodeStructure" : 4,
+                "contextKey" : "Undefined",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "0"
+                } ]
+              } ]
+            } ]
+          } ]
+        } ]
+      } ]
+    } ]
+  }
+}

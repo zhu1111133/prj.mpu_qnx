@@ -1,0 +1,13 @@
+import aubist.com_app.radarSwcInterface
+ 
+package aubist.com_app.radar {
+	component radar_app {
+		provide radar_PPort id single for radarSwcInterface
+	}
+}
+
+package aubist.com_app.fusion {
+	component fusion_app {
+		require radar_RPort id single for radarSwcInterface
+	}
+}

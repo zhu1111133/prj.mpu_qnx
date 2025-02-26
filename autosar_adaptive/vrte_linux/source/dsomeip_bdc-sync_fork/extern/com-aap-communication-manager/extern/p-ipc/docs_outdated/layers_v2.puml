@@ -1,0 +1,75 @@
+@startuml old
+
+component Application
+component "My Middleware" as MyMiddleware
+
+node "Self Contained Sample Protocol" as self_contained_protocol {
+    [SelfContainedSharedSamplePort]
+}
+
+node "Shared Sample Protocol" as shm_protocol {
+    [SharedSamplePort]
+}
+
+database "Posix\nShared Memory" as posix_shmem
+SharedSamplePort --> posix_shmem
+
+cloud {
+    node Transport {
+        [Port] as Port
+    }
+
+    node Networking {
+        [Node]
+        component "QNX Channel" as qnx_channel
+        Node --> qnx_channel
+    }
+}
+
+Application --> MyMiddleware
+MyMiddleware --> SharedSamplePort
+MyMiddleware --> SelfContainedSharedSamplePort
+
+SharedSamplePort --> Port
+SelfContainedSharedSamplePort --> Port
+Port --> Node
+
+@enduml
+
+@startuml new
+
+component Application
+component "My Middleware" as MyMiddleware
+
+node shm_protocol {
+    [sample_port]
+    [shmem_manager]
+    sample_port --> shmem_manager 
+    note right of sample_port : Header and content: MSG_TYPE (SHMEM, RET, LOCAL)
+}
+note right of shm_protocol : Or is this app layer protocol already?
+
+[posix_shmem]
+shmem_manager --> posix_shmem
+
+node transport {
+    [port/socket] as port
+    note right of port : Header: source port | dest port | size
+}
+
+node networking {
+    [node]
+    [qnx_channel]
+    note right of qnx_channel: Header: _pulse
+    note right of node: Header: source channel ID (protocol?)
+    node --> qnx_channel
+}
+
+Application --> MyMiddleware
+MyMiddleware --> sample_port
+
+sample_port *--> port
+port --> node
+
+
+@enduml

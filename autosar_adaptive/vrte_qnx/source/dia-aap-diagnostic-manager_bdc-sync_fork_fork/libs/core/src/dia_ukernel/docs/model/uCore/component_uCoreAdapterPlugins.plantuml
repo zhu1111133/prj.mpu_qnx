@@ -1,0 +1,43 @@
+' \copyright  (c) 2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+@startuml
+
+component µCore as uCore
+
+component dia_coreadapter_app_state_management #lightgreen
+component dia_coreadapter_trace #lightgreen
+component dia_coreadapter_trace_aralog #lightgreen
+component dia_coreplugin_command #lightblue
+component dia_coreplugin_dem_base #lightblue
+component dia_coreplugin_dem_srvhdl #lightblue
+component dia_coreplugin_doip #lightblue
+component dia_coreplugin_dynamic_loader #lightblue
+component dia_coreplugin_ecureset #lightblue
+component dia_coreplugin_engine #lightblue
+component dia_coreplugin_props #lightblue
+component dia_coreplugin_routines #lightblue
+component dia_coreplugin_security #lightblue
+component dia_coreplugin_srvhdl_internal #lightblue
+component dia_coreplugin_udd #lightblue
+component dia_coreplugin_updownload #lightblue
+component dia_plugin_persistence #lightblue
+
+uCore --u--> dia_coreplugin_command
+uCore --u--> dia_coreplugin_dem_base
+uCore --u--> dia_coreplugin_dem_srvhdl
+uCore --u--> dia_coreplugin_doip
+uCore --u--> dia_coreplugin_dynamic_loader
+uCore --u--> dia_coreadapter_app_state_management
+uCore --u--> dia_coreadapter_trace
+uCore --u--> dia_coreadapter_trace_aralog
+uCore ----> dia_coreplugin_ecureset
+uCore ----> dia_coreplugin_engine
+uCore ----> dia_coreplugin_props
+uCore ----> dia_coreplugin_routines
+uCore ----> dia_coreplugin_security
+uCore ----> dia_coreplugin_srvhdl_internal
+uCore ----> dia_coreplugin_udd
+uCore ----> dia_coreplugin_updownload
+uCore ----> dia_plugin_persistence
+
+@enduml

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00048.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <ELEMENTS>
+        <STARTUP-CONFIG-SET>
+          <SHORT-NAME>OneShotNonReportingExec_StartupConfigSet</SHORT-NAME>
+          <STARTUP-CONFIGS>
+            <STARTUP-CONFIG>
+              <SHORT-NAME>OneShotNonReportingExec_StartupConfig</SHORT-NAME>
+              <STARTUP-OPTIONS>
+                <STARTUP-OPTION>
+                  <OPTION-ARGUMENT></OPTION-ARGUMENT>
+                  <OPTION-KIND>COMMAND-LINE-SIMPLE-FORM</OPTION-KIND>
+                </STARTUP-OPTION>
+              </STARTUP-OPTIONS>
+            </STARTUP-CONFIG>
+          </STARTUP-CONFIGS>
+        </STARTUP-CONFIG-SET>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

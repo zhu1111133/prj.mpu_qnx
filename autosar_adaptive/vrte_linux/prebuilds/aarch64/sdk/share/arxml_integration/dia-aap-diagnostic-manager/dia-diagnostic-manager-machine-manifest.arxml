@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ProcessToMachineMappings</SHORT-NAME>
+              <ELEMENTS>
+                <PROCESS-TO-MACHINE-MAPPING-SET>
+                  <SHORT-NAME>DiagnosticManagerTestApps_ProcessToMachineMappingSet</SHORT-NAME>
+                  <PROCESS-TO-MACHINE-MAPPINGS>
+                    <PROCESS-TO-MACHINE-MAPPING>
+                      <SHORT-NAME>RbdiagEventmanagementTestApp_Process_FlexibleSafety_Mapping</SHORT-NAME>
+                      <MACHINE-REF DEST="MACHINE">/RB/VRTE/Machines/FlexibleSafety</MACHINE-REF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/RbdiagEventmanagementTestApp_Process</PROCESS-REF>
+                    </PROCESS-TO-MACHINE-MAPPING>
+                    <PROCESS-TO-MACHINE-MAPPING>
+                      <SHORT-NAME>RbdiagEventmanagementTestApp_EventInfo_Process_FlexibleSafety_Mapping</SHORT-NAME>
+                      <MACHINE-REF DEST="MACHINE">/RB/VRTE/Machines/FlexibleSafety</MACHINE-REF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/RbdiagEventmanagementTestApp_EventInfo_Process</PROCESS-REF>
+                    </PROCESS-TO-MACHINE-MAPPING>
+                    <PROCESS-TO-MACHINE-MAPPING>
+                      <SHORT-NAME>RbdiagServiceValidationTestApp_Process_FlexibleSafety_Mapping</SHORT-NAME>
+                      <MACHINE-REF DEST="MACHINE">/RB/VRTE/Machines/FlexibleSafety</MACHINE-REF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/RbdiagServiceValidationTestApp_Process</PROCESS-REF>
+                    </PROCESS-TO-MACHINE-MAPPING>
+                    <PROCESS-TO-MACHINE-MAPPING>
+                      <SHORT-NAME>RbdiagUdsservicesTestApp_Process_FlexibleSafety_Mapping</SHORT-NAME>
+                      <MACHINE-REF DEST="MACHINE">/RB/VRTE/Machines/FlexibleSafety</MACHINE-REF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/RbdiagUdsservicesTestApp_Process</PROCESS-REF>
+                    </PROCESS-TO-MACHINE-MAPPING>
+                  </PROCESS-TO-MACHINE-MAPPINGS>
+                </PROCESS-TO-MACHINE-MAPPING-SET>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

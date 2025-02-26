@@ -1,0 +1,27 @@
+@startuml Sd_Runtime_ProviderOfflineNotif
+!pragma teoz true
+
+title PIPC SD Runtime: Receive Provider Offline Notification\n
+
+box Process A
+participant "App" as App
+participant "PIPC SD Runtime" as SdRuntime
+end box
+
+box Daemon
+participant "PIPC SD Server" as SdServer
+end box
+
+SdServer -> SdRuntime : send(ProviderOfflineNotification msg)
+activate SdRuntime 
+SdRuntime -> SdRuntime : lock app registry mutex
+loop For each app in app registry
+    alt app->state != kNotRegistered && !app->isProvider() && app->getProviderId() == msg.providerId
+        SdRuntime -> App : onProviderOffline()
+        activate App
+        return
+    end
+end
+deactivate SdRuntime
+
+@enduml

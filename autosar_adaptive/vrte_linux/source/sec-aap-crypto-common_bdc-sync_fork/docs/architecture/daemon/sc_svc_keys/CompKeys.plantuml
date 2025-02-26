@@ -1,0 +1,23 @@
+@startuml CompdaemonKeys
+
+!include comp-style-sheet.plantuml
+
+component sc_svc_keys{
+skinparam BackgroundColor transparent    
+skinparam componentStyle rectangle
+ component ksp
+ component handlers
+}
+
+
+'Provided Interfaces 
+sc_svc_keys -- IKeyStorageProvider : provides
+sc_svc_keys -- Handler : provides
+
+
+legend right
+    --( requires
+    -- provides
+end legend
+
+@enduml

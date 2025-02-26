@@ -1,0 +1,88 @@
+@startuml Detailed_Message_Sequence
+!pragma teoz true
+skinparam maxMessageSize 200
+
+title Subscriber API: Subscribe with a specific maxSampleCount
+
+box Process A
+  participant Publisher
+end box
+
+box Process B
+    participant "PtpEndpoint (protocol)" as PtpEndpoint 
+    participant "SubscriberPtpLayer (app layer)" as SubscriberPtpLayer
+    participant LoanSubscriber as Subscriber
+    participant UserCode
+end box
+
+group Register subscription state change callback
+    activate UserCode
+    UserCode -> Subscriber: registerSubscriptionStateChangeCbk(userFunction)
+    activate Subscriber
+    Subscriber -> SubscriberPtpLayer: registerSubscriptionStateChangeCbk(userFunction)
+    activate SubscriberPtpLayer
+    return
+    return
+    deactivate UserCode
+end
+
+group Subscribe
+    activate UserCode
+    UserCode -> Subscriber : subscribe(maxSampleCount)
+    activate Subscriber
+    Subscriber -> SubscriberPtpLayer: set(maxSampleCount, maxSubscriberSlots)
+    activate SubscriberPtpLayer
+    Subscriber -> Subscriber: SubscriberBase::subscribe()
+    Subscriber -> SubscriberPtpLayer: requestActivation(endpoint)
+    note right of SubscriberPtpLayer
+    state_: kNotSubscribed
+    end note
+    SubscriberPtpLayer -> PtpEndpoint: send(SubscriptionIndicationPdu)
+    activate PtpEndpoint
+    PtpEndpoint -> PtpEndpoint: prepare pdu in protocol layers
+    PtpEndpoint ---> Publisher: send pdu via network layer (shm ipc MW sockets, etc.)
+    return
+    note right
+    state_: kSubscriptionPending
+    end note
+    return
+    return
+    deactivate UserCode
+    activate Publisher
+    Publisher -> Publisher: process subscription request
+    note right
+    If the received maxSampleCount is greater than
+    the maxSampleCount of the publisher, the value is ceiled
+    to the latter and send back in the acknowlegdment message.
+    end note
+    Publisher ---> PtpEndpoint: send subscription ack msg indirectly via MW
+    deactivate Publisher
+    activate PtpEndpoint
+    PtpEndpoint -> SubscriberPtpLayer: process msg in lower layers /\nforward to app layer\nreceive(..., pdu)
+    activate SubscriberPtpLayer
+    note right of SubscriberPtpLayer
+    handle the received max
+    sample count encaplsulated
+    in the publisher msg
+    end note
+    SubscriberPtpLayer -> SubscriberPtpLayer: publisherMsg = pdu.payload()\nhandleReceivedMaxSampleCount(publisherMsg)
+    note left
+    If the received maxSampleCount
+    is not equal to the sampleCount
+    (previously set), the sampleCount
+    is updatedto the received one.
+    end note
+    SubscriberPtpLayer -> SubscriberPtpLayer: update subscription state state machine
+    note right of SubscriberPtpLayer
+    state_: kSubscribed
+    end note
+    SubscriberPtpLayer -> UserCode: userFunction(SubscriberPublicState)
+    activate UserCode
+    UserCode -> UserCode: process \nstate \nchange
+    return
+    return
+    deactivate PtpEndpoint
+end
+
+
+@enduml

@@ -1,0 +1,79 @@
+@startuml
+
+hide footbox
+autoactivate on
+
+title Send Subscribe sequence
+
+participant "main(COM)" as main
+participant "Gateway(COM)" as Gateway
+participant "Runtime(COM)" as Runtime
+participant "runtime_manager" as runtime_manager
+participant "runtime_application" as runtime_application
+participant "application_gateway" as application_gateway
+participant "someip_map_handler" as someip_map_handler
+participant "someip_handler" as someip_handler
+participant "sd_runtime" as sd_runtime
+participant "sd_runtime_impl" as sd_runtime_impl
+participant "local_gateway" as local_gateway
+participant "service_discovery_manager" as service_discovery_manager
+participant "tx_offer_service" as tx_offer_service
+participant "tx_find_service" as tx_find_service
+participant "tx_subscribe" as tx_subscribe
+participant "udp_handler" as udp_handler
+participant "udp_communicator" as udp_communicator
+participant "thread_impl" as thread_impl
+
+Runtime -> runtime_application:subscribe
+note over someip_map_handler #Pink
+Arguments required for mapping in subscribe():
+Service ID,Instance ID,Eventgroup ID,Event ID,Major Version
+end note
+runtime_application -> application_gateway:subscribe
+alt StaticSd enabled
+  note right application_gateway #Yellow
+  Static Service Discovery - Doesn't send subscribe mesage when StaticSD enabled 
+  end note
+  application_gateway -> application_gateway:notify_subscription_status
+  return
+else Send subscribe message
+  application_gateway -> sd_runtime:subscribe
+  sd_runtime -> sd_runtime_impl:subscribe
+  sd_runtime_impl -> local_gateway:subscribe
+  local_gateway -> service_discovery_manager:local_subscribe
+    note right service_discovery_manager
+    get config
+    register callback(=on_subscribe_client_ttl_expire)
+    end note
+  service_discovery_manager -> service_discovery_manager:process_tx_subscribe_message
+  service_discovery_manager -> service_discovery_manager:create_subscribe_message
+    note right service_discovery_manager:Create Entry and Options
+  service_discovery_manager -> service_discovery_manager:send_subscribe_message
+  service_discovery_manager -> service_discovery_manager:send_sd_message
+    note right service_discovery_manager
+    same as send_sd_message in Send OfferService sequence
+    end note
+  service_discovery_manager -> service_discovery_manager:handle_sent_sd_message
+  service_discovery_manager -> service_discovery_manager:notify_lg_sent_subscribe
+  service_discovery_manager -> local_gateway:lambda of set_client_subscribe_cbk(=m_lg_client_subscribe_cbk)
+  local_gateway-> local_gateway:on_change_client_subscription_status
+    note right local_gateway
+    Same as receive SubscribeNAck in Receive SD message sequence
+    end note
+  return
+  return
+  return
+  return
+  return
+  return
+  return
+  return
+  return
+  return
+  return
+  return
+end
+return
+return
+
+@enduml

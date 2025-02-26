@@ -1,0 +1,5 @@
+alignment:*include/pipc/*
+alignment:*/com/binding_pipc*
+alignment:MethodServerSerialized
+alignment:MethodClientSerialized
+null:*include/pipc/*

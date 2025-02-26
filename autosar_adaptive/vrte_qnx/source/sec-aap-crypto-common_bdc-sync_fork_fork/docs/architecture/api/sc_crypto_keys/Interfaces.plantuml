@@ -1,0 +1,27 @@
+@startuml Code Generation Sketch
+
+class KeyStorageProvider {
+                        +KeyStorageProvider(const KeyStorageProvider& other) = default
+                        +KeyStorageProvider(KeyStorageProvider&& other) = default
+                        +KeyStorageProvider() = default
+                        +~KeyStorageProvider() noexcept = default
+                        +ara::core::Result<KeySlot::Uptr> LoadKeySlot(ara::core::InstanceSpecifier& iSpecify) noexcept = 0
+                    }
+
+
+
+class KeySlot {
+            +KeySlot()
+            +KeySlot(const KeySlot& other) = default
+            +KeySlot(KeySlot&& other) = default
+            +KeySlot() = default
+            +~KeySlot() noexcept = default
+            +ara::core::Result<cryp::CryptoProvider::Uptr> MyProvider() const noexcept = 0
+            +ara::core::Result<IOInterface::Uptr> Open(bool subscribeForUpdates = false, bool writeable = false) const noexcept = 0
+            +ara::core::Result<KeySlotContentProps> GetContentProps() const noexcept = 0
+            +ara::core::Result<KeySlotPrototypeProps> GetPrototypedProps() const noexcept = 0
+            +ara::core::Result<void> SaveCopy(const IOInterface& container) noexcept = 0
+            +ara::core::Result<void> Clear() noexcept = 0
+            +bool IsEmpty() const noexcept = 0
+        }
+@enduml

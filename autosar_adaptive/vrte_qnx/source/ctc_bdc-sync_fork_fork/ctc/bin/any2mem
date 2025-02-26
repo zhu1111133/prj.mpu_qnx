@@ -1,0 +1,368 @@
+#!/usr/bin/perl
+##########################################################################
+#
+#                  CTC++ System, any2mem (v9.1.4.1)
+#                  Copyright (c) Verifysoft Technology GmbH
+#
+##########################################################################
+
+# subroutines used
+#
+sub usage;
+sub version;
+sub basename;
+sub myname;
+sub quoteit;
+
+$total = 0;
+$current = 0;
+$version = "v9.1.4.1";
+$warned = 0;
+
+if (0 && $#ARGV >= 0) {
+    if ($ARGV[0] eq "--version") {
+	version();
+	exit 0;
+    }
+    usage();
+    exit 0;
+}
+
+$define='';
+foreach(@ARGV) {
+    if (/^-D(\w+)=(.*)/) {
+	$define.="#ifndef $1\n".
+	    "# define $1 $2\n".
+	    "#endif\n";
+	$define{$1}=$2;
+	
+    } elsif (/^-D(.*)/) { 
+	$define.="#ifndef $1\n".
+	    "# define $1\n".
+	    "#endif\n";
+	$define{$1}=1;
+    }
+}
+
+# We move from %define (explicit given) to %define (implicit given)
+foreach $key (keys %define) {
+    $defines{$key}=$define{$key};
+    if ($key eq "CTC_BYTECOV") {
+	$defines{"CTC_NO_BITS"} = 1 unless defined $define{"CTC_NO_BITS"};
+	$defines{"CTC_COUNTER"} = "unsigned char" unless defined $define{"CTC_COUNTER"};;
+    }
+}
+
+@ARGV=();
+
+if (-t STDIN) {
+    select STDERR;
+    usage();
+    print "\nQuit with Ctrl-C\n";
+    select STDOUT;
+}
+
+while (<>) {
+#    Wed Mar  8 11:11:08 2006     ./can_db/can_0.c
+    if (/^ .*(\d\d\d\d)\s+(.*)/) { #ctcpost -L output
+	$_ = <>;
+	if (/counters: F: (\d+), J: (\d+), D: (\d+), C: (\d+), T: (\d+)/) {
+	    $current = $1 + $2 + $3 + $3 + $4 + $5 + $5;
+	    $current++; #GAP
+	} else {
+	    if (!$warned) {
+		print STDERR myname().": Expected string \"counters:\" at line $. of input...\n\tare you really using ctcpost -L output (uppercase L)?\n";
+		$warned++;
+	    }
+	}
+	$total+=$current;
+    }
+}
+if (-t STDOUT) {
+    my $short = ($total>>3)+1;
+    my $name  = myname();
+    my $namepar = $name;
+    my $type  = "unsigned char" unless defined $defines{"CTC_COUNTER"};
+    $type  = $defines{"CTC_COUNTER"} if defined $defines{"CTC_COUNTER"};
+    $short = $total if defined $defines{"CTC_COUNTER"};
+    foreach $key (keys %define) {
+	$namepar.=" -D$key";
+	$namepar.="=". quoteit($define{$key}) unless $define{$key}==1;
+    }
+    print <<EOM;
+$name $version
+
+Insert following line somewhere in the global scope of your application:
+  $type CTC_array[$short] = {0};
+
+If you want a compilable output file, redirect $name output to a file, e.g.
+$namepar > CTC_array.c
+
+EOM
+} else {
+    my $include = '';
+    $include = '#include "CTC_array.h"' if -f "CTC_array.h";
+print <<EOM;
+/* Created by $0 $version */
+$include
+$define
+
+#ifdef CTC_BYTECOV2
+# ifndef CTC_BYTECOV
+#  define CTC_BYTECOV
+# endif
+#endif
+
+#ifdef CTC_BYTECOV
+# ifndef CTC_NO_BITS
+#  define CTC_NO_BITS
+# endif
+# ifndef CTC_COUNTER
+#  define CTC_COUNTER unsigned char
+# endif
+#endif
+
+#ifdef CTC_ARRAY_SIZE
+# if (CTC_ARRAY_SIZE * 8) > $total
+#  define CTC_NUM_COUNTERS (CTC_ARRAY_SIZE * 8)
+# endif
+#endif
+
+#ifndef CTC_NUM_COUNTERS 
+# define CTC_NUM_COUNTERS $total
+#endif
+
+#ifndef CTC_COUNTER
+typedef unsigned long CTC_COUNTER;
+#endif
+
+#ifndef CTC_NO_BITS
+
+/* OVERALL: $total Bits needed */
+/* This one needed for using bit counters */
+
+ unsigned char CTC_array[(CTC_NUM_COUNTERS>>3) + 1] = {0};
+
+#else
+
+/* OVERALL: $total CTC_COUNTER elements needed */
+/* That one needed for real CTC_COUNTER */
+/* These are mostly unsigned long counters */
+
+  CTC_COUNTER CTC_array[CTC_NUM_COUNTERS] = {0};
+
+#endif
+
+#ifdef CTC_NO_BITCOV_CTC_INIT
+# ifndef CTC_NO_RUNTIME
+#  define  CTC_NO_RUNTIME
+# endif
+#endif
+
+#pragma CTC SKIP
+
+#ifndef CTC_NO_BITCOV_CTC_INIT 
+# include <stdio.h>
+# ifndef CTC_H
+void ctc_init(void);
+void ctc_send_data(void);
+void ctc_append_all(void);
+# endif
+extern void ctc_send_char(char);
+
+void ctc_init(void) 
+{
+    int i;
+    for (i=0;i<(sizeof(CTC_array) / sizeof(CTC_array[0]));++i) {
+	CTC_array[i]=0;
+    }
+}
+#endif
+
+#ifdef CTC_RUNTIME
+
+static void ctc_send_string(char *);
+static void ctc_send_number(unsigned long);
+#define START_SEQ   "<start:"
+#define END_SEQ     ">"
+#define END_NUMBER  ','
+
+#define NUMBER_MAP  "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+
+#define NUMBER_BASE 62
+#define MAX_CHARS   20
+static void number_to_string(unsigned long i, char* buffer)
+{
+    int end   = 0;
+    int start = 0;
+    char start_c;
+
+    do {
+        buffer[end++] = NUMBER_MAP[i % NUMBER_BASE];
+        i = i / NUMBER_BASE;
+    } while (i && end < (MAX_CHARS - 1));
+
+    buffer[end] = (char) END_NUMBER;
+    buffer[end + 1] = '\\0';
+
+    end--;
+    while (start < end) {
+        start_c = buffer[start];
+        buffer[start] = buffer[end];
+        buffer[end] = start_c;
+        start++;
+        end--;
+    }
+}
+
+
+static void ctc_send_string(char *p)
+{
+#if defined(CTC_USE_PUTCH)
+    while (*p) {
+	putch(*p++);
+    }
+#elif defined(CTC_USE_PRINTF)
+    printf("%s", p);
+#else
+    while (*p) {
+	ctc_send_char(*p++);
+    }
+#endif
+}
+static void ctc_send_number(unsigned long i)
+{
+    char buffer[MAX_CHARS];
+    number_to_string(i,buffer);
+    ctc_send_string(buffer);
+
+}
+
+
+void ctc_append_all(void) {
+    int i = 0;
+    int cnt = CTC_NUM_COUNTERS;
+#ifndef CTC_USE_PUTCH
+    ctc_send_string(START_SEQ);
+#else
+    putch('<');
+    putch('s');
+    putch('t');
+    putch('a');
+    putch('r');
+    putch('t');
+    putch(':');
+#endif
+#ifndef CTC_NO_BITS
+    ctc_send_number(1);
+    cnt=(cnt>>3)+1;
+#else 
+    ctc_send_number(sizeof(unsigned long)*8);
+#endif    
+    ctc_send_number(cnt);
+    for (i=0;i<cnt;i++) {
+	ctc_send_number(CTC_array[i]);
+    }
+#ifndef CTC_USE_PUTCH
+    ctc_send_string(END_SEQ);
+    ctc_send_string("\\n");
+#else
+    putch('>');    
+    putch(10);
+#endif
+#ifndef CTC_NO_RESET
+    ctc_init();
+#endif
+}
+
+void ctc_send_data(void)
+{
+    ctc_append_all();
+}
+#endif
+
+#pragma CTC ENDSKIP
+
+EOM
+}
+
+1;
+#
+# The program execution ends here. The definitions of the subroutines
+# follow.
+#
+
+##########################################################################
+# SUBROUTINES
+##########################################################################
+
+##########################################################################
+# SUBROUTINE: usage
+# PURPOSE   : Prints brief usage informations
+##########################################################################
+sub usage {
+    $name = myname();
+    print "$name: reads output of ctcpost -L from stdin, example:\n";
+    print "\tctcpost -L MON.sym | $name \n";
+    print "Just tool testing options are\n";
+    print "\t$name --version\n"; 
+    print "\t$name --help\n"; 
+}
+
+##########################################################################
+# SUBROUTINE: version
+# PURPOSE   : Prints brief version informations
+##########################################################################
+sub version {
+    print myname()." $version\n";
+}
+
+##########################################################################
+# SUBROUTINE: basename
+# PURPOSE   : Strip directory from a filename
+##########################################################################
+sub basename 
+{
+    my ($filename) = @_;
+    my $base = $filename;
+    my $end;
+
+    $end = rindex $filename, '\\';
+    if ((rindex $filename, '/') > $end) {
+       $end = rindex $filename, '/';
+    }
+    if ($end >= 0) {
+       $base = substr $filename, $end + 1;
+    }
+    return $base;
+}
+
+##########################################################################
+# SUBROUTINE: myname
+# PURPOSE   : Gets tool name out of $0
+# RETURNS   : Toolname
+##########################################################################
+sub myname
+{
+    my $name = basename($0);
+    $name=~s/.bat$//i;
+    $name=~s/.pl$//i;
+    return $name;
+}
+
+##########################################################################
+# SUBROUTINE: quoteit
+# PURPOSE   : "quotes" if whitespace inside
+# PARAMETER : $string 
+# RETURNS   : $string or "$string"
+##########################################################################
+sub quoteit
+{
+    my ($string) = @_;
+
+    if ($string=~/\s/) {
+	$string='"'.$string.'"';
+    }
+
+    return $string;
+}

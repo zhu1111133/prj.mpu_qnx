@@ -1,0 +1,68 @@
+@startuml
+
+Title "SOME/IP Gateway - Method Fire and Forget on client side"
+
+hide footbox
+
+box UserProcess
+actor UserCode
+participant MethodClientFireForgetSerialized
+participant "pipc::rpc::LoanClientFireAndForgetUntyped" as rpc_client
+end box
+
+box "SOME/IP Gateway"
+participant "pipc::rpc::LoanServerFireAndForgetUntyped" as rpc_server
+participant MethodServerFireAndForgetDelegate
+participant Runtime
+participant dsomeip
+end box
+
+actor OtherMachine
+
+== Method Fire and Forget ==
+
+rpc_server <- MethodServerFireAndForgetDelegate : registerRequestReceivedCbk(\nProcessRequestCbk)
+return
+rpc_server <- MethodServerFireAndForgetDelegate : registerExecutor(executor)
+return
+UserCode -> MethodClientFireForgetSerialized: operator()
+activate UserCode
+activate MethodClientFireForgetSerialized
+MethodClientFireForgetSerialized -> rpc_client : Allocate()
+activate rpc_client
+rpc_client --> MethodClientFireForgetSerialized : samplePtr
+deactivate rpc_client
+MethodClientFireForgetSerialized -> rpc_client : sendRequest(samplePtr)
+activate rpc_client
+rpc_client -> rpc_server : sendRequest(MethodFireAndForget)
+activate rpc_server
+rpc_client --> MethodClientFireForgetSerialized : void
+deactivate rpc_client
+MethodClientFireForgetSerialized --> UserCode : void
+deactivate MethodClientFireForgetSerialized
+deactivate UserCode
+rpc_server -> MethodServerFireAndForgetDelegate : ProcessRequestCbk()
+activate MethodServerFireAndForgetDelegate
+MethodServerFireAndForgetDelegate -> rpc_server : processNextRequest()
+rpc_server -> MethodServerFireAndForgetDelegate : executor(fireAndForget Data)
+MethodServerFireAndForgetDelegate -> Runtime : sendMethodRequest(serviceId,\nmajorVersion,\ninstanceId,\nmethodId,\ntrue,\ndata)
+activate Runtime
+Runtime -> dsomeip : create_message()
+activate dsomeip
+dsomeip --> Runtime: dsomeip_message
+deactivate dsomeip
+Runtime -> Runtime : fill dsomeip_message information
+note over Runtime : Set the Message type to REQUEST_NO_RETURN
+Runtime -> dsomeip : send_message(dsomeip_message)
+activate dsomeip
+dsomeip -> OtherMachine : SOMEIP(MethodRequestNoReturn)
+dsomeip --> Runtime
+note over Runtime : sessionId will be ignored
+deactivate dsomeip
+Runtime --> MethodServerFireAndForgetDelegate
+deactivate Runtime
+MethodServerFireAndForgetDelegate --> rpc_server
+deactivate MethodServerFireAndForgetDelegate
+deactivate rpc_server
+
+@enduml

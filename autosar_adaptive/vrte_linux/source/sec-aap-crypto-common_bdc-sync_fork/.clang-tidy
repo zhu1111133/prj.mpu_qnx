@@ -1,0 +1,135 @@
+Checks: "
+-*,
+bugprone-bool-pointer-implicit-conversion,
+bugprone-branch-clone,
+bugprone-copy-constructor-init,
+bugprone-dangling-handle,
+bugprone-macro-parentheses,
+bugprone-sizeof-container,
+bugprone-sizeof-expression,
+bugprone-suspicious-missing-comma,
+bugprone-suspicious-semicolon,
+bugprone-suspicious-string-compare,
+
+cppcoreguidelines-init-variables,
+cppcoreguidelines-narrowing-conversions,
+cppcoreguidelines-no-malloc,
+cppcoreguidelines-prefer-member-initializer,
+cppcoreguidelines-pro-bounds-array-to-pointer-decay,
+cppcoreguidelines-pro-bounds-constant-array-index,
+cppcoreguidelines-pro-type-const-cast,
+cppcoreguidelines-pro-type-cstyle-cast,
+cppcoreguidelines-pro-type-member-init,
+cppcoreguidelines-pro-type-reinterpret-cast,
+cppcoreguidelines-pro-type-static-cast-downcast,
+cppcoreguidelines-slicing,
+cppcoreguidelines-virtual-class-destructor,
+
+performance-no-automatic-move,
+performance-move-const-arg,
+performance-inefficient-vector-operation,
+performance-inefficient-string-concatenation,
+performance-inefficient-algorithm,
+performance-implicit-conversion-in-loop,
+performance-for-range-copy,
+performance-faster-string-find,
+
+misc-definitions-in-headers,
+misc-static-assert,
+misc-unconventional-assign-operator,
+misc-unused-using-decls,
+
+modernize-avoid-c-arrays,
+modernize-make-shared,
+modernize-make-unique,
+modernize-return-braced-init-list,
+modernize-use-bool-literals,
+modernize-use-default-member-init,
+modernize-use-emplace,
+modernize-use-equals-default,
+modernize-use-equals-delete,
+modernize-use-nullptr,
+modernize-use-override,
+modernize-use-using,
+
+readability-else-after-return,
+readability-braces-around-statements,
+readability-convert-member-functions-to-static,
+readability-static-accessed-through-instance,
+readability-duplicate-include,
+readability-implicit-bool-conversion,
+readability-inconsistent-declaration-parameter-name,
+readability-isolate-declaration,
+readability-make-member-function-const,
+readability-misleading-indentation,
+readability-named-parameter,
+readability-non-const-parameter,
+readability-qualified-auto,
+readability-static-definition-in-anonymous-namespace,
+readability-uppercase-literal-suffix,
+readability-identifier-naming,
+
+"
+CheckOptions:
+  - key:             readability-identifier-naming.MemberCase
+    value:           camelBack
+  - key:             readability-identifier-naming.MethodCase
+    value:           camelBack
+  - key:             readability-identifier-naming.PublicMemberCase
+    value:           camelBack
+  - key:             readability-identifier-naming.ProtectedMemberPrefix
+    value:           m
+  - key:             readability-identifier-naming.ProtectedMemberCase
+    value:           CamelCase
+  - key:             readability-identifier-naming.PrivateMemberPrefix
+    value:           m
+  - key:             readability-identifier-naming.PrivateMemberCase
+    value:           CamelCase
+  - key:             readability-identifier-naming.PublicMethodCase
+    value:           CamelCase
+
+  - key:             readability-identifier-naming.FunctionCase
+    value:           CamelCase
+
+  - key:             readability-identifier-naming.MacroDefinitionCase
+    value:           UPPER_CASE
+
+  - key:             readability-identifier-naming.NamespaceCase
+    value:           lower_case
+
+  - key:             readability-identifier-naming.ParameterCase
+    value:           camelBack
+
+  - key:             readability-identifier-naming.ClassCase
+    value:           CamelCase
+  - key:             readability-identifier-naming.ClassConstantPrefix
+    value:           k
+  - key:             readability-identifier-naming.ClassConstantCase
+    value:           CamelCase
+
+  - key:             readability-identifier-naming.EnumCase
+    value:           CamelCase
+
+  - key:             readability-identifier-naming.EnumConstantCase
+    value:           CamelCase
+  - key:             readability-identifier-naming.EnumConstantPrefix
+    value:           k
+
+  - key:             readability-identifier-naming.GlobalConstantCase
+    value:           CamelCase
+  - key:             readability-identifier-naming.GlobalConstantPrefix
+    value:           k
+
+  - key:             readability-identifier-naming.ParameterCase
+    value:           camelBack
+
+  - key:             readability-identifier-naming.UnionCase
+    value:           CamelCase
+
+  - key:             readability-identifier-naming.VariableCase
+    value:           camelBack
+
+  - key:             readability-identifier-naming.IgnoreMainLikeFunctions
+    value:           1
+  - key:             readability-redundant-member-init.IgnoreBaseInCopyConstructors
+    value:           1

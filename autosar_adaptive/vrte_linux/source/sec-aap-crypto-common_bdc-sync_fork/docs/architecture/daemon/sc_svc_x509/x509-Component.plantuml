@@ -1,0 +1,18 @@
+@startuml
+
+[SC_SVC_X509]
+
+() "svc::crypto::handlers::X509Provider" as x509_prov_handler
+() "svc::crypto::handlers::Certificate" as certificate_handler
+
+'Provided Interfaces
+
+SC_SVC_X509 -- x509_prov_handler : provides
+SC_SVC_X509 -- certificate_handler : provides
+
+legend right
+--( requires
+-- provides
+end legend
+
+@enduml

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>SoftwareClustersErrors</SHORT-NAME>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>SoftwareClustersErrors</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/SoftwareClustersErrors/FunctionGroup_Errors/FunctionGroup_Errors_0</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <CONTAINED-PROCESS-REFS>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/SoftwareClustersErrors/Process_error</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/SoftwareClustersErrors/Process_STM</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/SoftwareClustersErrors/Process_exm_error</CONTAINED-PROCESS-REF>
+          </CONTAINED-PROCESS-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/MachineErrors/Machine_Error0/PhmModuleInstantiation_valuesTooLow</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <VENDOR-ID>1000</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/Generic/CryptoServiceCertificate</VENDOR-SIGNATURE-REF>
+          <VERSION>1.0.0-alpha+001</VERSION>
+        </SOFTWARE-CLUSTER>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

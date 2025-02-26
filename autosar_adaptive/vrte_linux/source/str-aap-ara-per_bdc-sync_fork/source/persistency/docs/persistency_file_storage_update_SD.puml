@@ -1,0 +1,106 @@
+@startuml
+
+title PersistencyFileStorage::update()
+
+Actor User
+
+box Persistency
+participant PersistencyFileStorage #99FF99
+participant PersistencyCallback
+endbox
+box UpdateAndInstall
+participant IVersionPersistency
+participant UpdateStrategyInterface
+endbox
+box FileStorage
+participant FileStateInfo
+endbox
+
+User-->PersistencyFileStorage : update()
+activate PersistencyFileStorage
+
+PersistencyFileStorage-->UpdateStrategyInterface:makeUpdateStrategy(uri,fs)
+activate UpdateStrategyInterface
+return UpdateStrategyFileStorage handle
+
+PersistencyFileStorage-->IVersionPersistency:comparePersistencyVersion(uri)
+activate IVersionPersistency
+return update/restore/install/do_nothing
+
+alt updateStrategy == update
+    PersistencyFileStorage-->UpdateStrategyInterface:createBackup(uri)
+    activate UpdateStrategyInterface
+    return backup created
+
+    alt createBackup Success
+        PersistencyFileStorage-->UpdateStrategyInterface:updatePersistentData()
+        activate UpdateStrategyInterface
+        return persistent data updated
+        
+        alt updatePersistentData Success
+            PersistencyFileStorage-->IVersionPersistency:updatePersistencyStorageInfo(uri)
+            activate IVersionPersistency
+            return storage info updated
+            PersistencyFileStorage-->FileStateInfo : matchFileStateInfoAndStorage(filePath,file_storage::FileStateInfoEvent::kUpdate)
+            activate FileStateInfo
+            return
+
+            PersistencyFileStorage-->PersistencyCallback:CallApplicationDataUpdateCallback()
+            activate PersistencyCallback
+            return 
+        end
+    end
+else updateStrategy == install
+    PersistencyFileStorage-->UpdateStrategyInterface:updatePersistentData()
+    activate UpdateStrategyInterface
+    return persistent data updated
+
+    alt updatePersistentData Success
+        PersistencyFileStorage-->IVersionPersistency:updatePersistencyStorageInfo(uri)
+        activate IVersionPersistency
+        return storage info updated
+        PersistencyFileStorage-->FileStateInfo : matchFileStateInfoAndStorage(filePath,file_storage::FileStateInfoEvent::kInstall)
+        activate FileStateInfo
+        return
+    end
+else updateStrategy == restore
+    PersistencyFileStorage-->IVersionPersistency:compareBackupVersion(uri)
+    activate IVersionPersistency
+    return restore / install
+    alt backup updateStrategy == restore
+        PersistencyFileStorage-->IVersionPersistency:restoreBackup(uri)
+        activate IVersionPersistency
+        return backup restored
+
+        alt restoreBackup successful
+            PersistencyFileStorage-->IVersionPersistency:updatePersistencyStorageInfo(uri)
+            activate IVersionPersistency
+            return storage info updated
+            PersistencyFileStorage-->FileStateInfo : matchFileStateInfoAndStorage(filePath,file_storage::FileStateInfoEvent::kRecover)
+            activate FileStateInfo
+            return
+        end
+    else 
+        PersistencyFileStorage-->UpdateStrategyInterface:updatePersistentData()
+        activate UpdateStrategyInterface
+            return persistent data updated
+        alt updatePersistentData successful
+            PersistencyFileStorage-->IVersionPersistency:updatePersistencyStorageInfo(uri)
+            activate IVersionPersistency
+            return storage info updated
+            PersistencyFileStorage-->FileStateInfo : matchFileStateInfoAndStorage(filePath,file_storage::FileStateInfoEvent::kRecover)
+            activate FileStateInfo
+            return
+        end
+    end
+else updateStrategy == invalid
+    PersistencyFileStorage-->PersistencyFileStorage:set Error
+else updateStrategy == do_nothing
+    PersistencyFileStorage-->PersistencyFileStorage: do nothing
+else default 
+    PersistencyFileStorage-->PersistencyFileStorage:set Error
+end
+
+return success
+
+@enduml

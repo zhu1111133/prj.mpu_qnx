@@ -1,0 +1,28 @@
+@startuml Daemon_SendProviderOnlineNotification
+!pragma teoz true
+
+title PIPC Daemon: Send Single Provider Online Notification\n
+
+box Daemon
+participant "PIPC SD Server" as SdServer
+participant "ProcSocketRegistry" as ProcSocketRegistry
+end box
+
+box Process B
+participant "PIPC SD Runtime" as SdRuntimeB
+end box
+
+activate SdServer
+
+SdServer -> ProcSocketRegistry : find(pair{SdEntry.provider.proc, User->proc})
+activate ProcSocketRegistry
+return ProcSocket*
+alt ProcSocket && ProcSocket->procs.p0ConnectionState == ConnectionState::kConnected \n && ProcSocket->procs.p1ConnectionState == ConnectionState::kConnected
+    SdServer -> SdServer : Create ProviderOnlineNotification
+    SdServer -> SdServer : User->isPending = false
+    SdServer -> SdRuntimeB : send(ProviderOnlineNotification msg)
+end
+
+deactivate SdServer
+
+@enduml

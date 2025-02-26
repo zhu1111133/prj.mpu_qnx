@@ -1,0 +1,123 @@
+@startuml NToN_Communication
+
+title "N-to-N communication with PIPC\n"
+
+package "Process A, UID1" as proc_a {
+    component "RpcServer (A)" as blp_a #Aqua
+    interface " " as transport_a_api
+    component "Trans**port**" as transport_a
+    blp_a -right-( transport_a_api
+    transport_a_api -right- transport_a
+    component "Subscriber (C)" as blc_a #GreenYellow
+    blc_a -up-( transport_a_api
+    blp_a .[hidden]. blc_a
+}
+
+
+rectangle "ShMem" as sockets #Ivory {
+    queue socket_ab #Yellow [
+        PIMP Socket A-B
+        --
+
+        UID1\t: rw
+        UID2\t: rw
+        UID3\t: --
+    ]
+    interface " " as socket_ab_api_left
+    socket_ab_api_left -right- socket_ab
+    interface " " as socket_ab_api_right
+    socket_ab_api_right -left- socket_ab
+'}
+'rectangle "ShMem" as sockets_2 #FloralWhite {
+    queue socket_ac #Yellow [
+        PIMP Socket A-C
+        --
+
+        UID1\t: rw
+        UID2\t: --
+        UID3\t: rw
+    ]
+    interface " " as socket_ac_api_left
+    socket_ac_api_left -right- socket_ac
+    interface " " as socket_ac_api_right
+    socket_ac_api_right -up- socket_ac
+'}
+'rectangle "ShMem" as sockets_3 #FloralWhite {
+    queue socket_bc #Yellow [
+        PIMP Socket B-C
+        --
+
+        UID1\t: --
+        UID2\t: rw
+        UID3\t: rw
+    ]
+    interface " " as socket_bc_api_left
+    socket_bc_api_left -up- socket_bc
+    interface " " as socket_bc_api_right
+    socket_bc_api_right -left- socket_bc
+}
+
+socket_ab .[hidden]. socket_ac
+socket_ab .[hidden]. socket_bc
+socket_ac .[hidden]right. socket_bc
+
+package "Process B, UID2" as proc_b {
+    component "RpcClient (A)" as blp_b #Aqua
+    interface " " as transport_b_api
+    component "Trans**port**" as transport_b
+    blp_b -left-( transport_b_api
+    transport_b_api -left- transport_b
+    component "Subscriber (C)" as blc_b #GreenYellow
+    blc_b -left-( transport_b_api
+    blp_b .[hidden]. blc_b
+
+    rectangle "ShMem" as proc_b_shmem #Ivory {
+        database proc_b_shmem_rpc_a #Aqua [
+            RpcClient (A)
+            --
+
+            UID1\t: rw
+            UID2\t: rw
+            UID3\t: --
+        ]
+    }
+}
+
+package "Process C, UID3" as proc_c {
+    component "Publisher (C)" as blp_c #GreenYellow
+    interface " " as transport_c_api
+    component "Trans**port**" as transport_c
+    blp_c -right-( transport_c_api
+    transport_c_api -up- transport_c
+    component "RpcClient (A)" as blc_c #Aqua
+    blc_c -left-( transport_c_api
+
+    rectangle "ShMem" as proc_c_shmem #Ivory {
+        database proc_c_shmem_rpc_a #Aqua [
+            RpcClient (A)
+            --
+
+            UID1\t: rw
+            UID2\t: --
+            UID3\t: rw
+        ]
+        database proc_c_shmem_pub_a #GreenYellow [
+            Publisher (C)
+            --
+
+            UID1\t: r-
+            UID2\t: r-
+            UID3\t: rw
+        ]
+    }
+}
+
+transport_a -right-( socket_ab_api_left
+transport_a -right-( socket_ac_api_left
+transport_b -left-( socket_ab_api_right
+transport_b -left-( socket_bc_api_right
+transport_c -up-( socket_ac_api_right
+transport_c -up-( socket_bc_api_left
+
+
+@enduml

@@ -1,0 +1,32 @@
+@startuml Sd_Runtime_ProviderOnlineNotif
+!pragma teoz true
+
+title PIPC SD Runtime: Receive Provider Online Notification\n
+
+box Process A
+participant "Proc Connection Registry" as ProcConRegistry
+participant "App" as App
+participant "PIPC SD Runtime" as SdRuntime
+end box
+
+box Daemon
+participant "PIPC SD Server" as SdServer
+end box
+
+SdServer -> SdRuntime : send(ProviderOnlineNotification msg)
+activate SdRuntime 
+SdRuntime -> ProcConRegistry : find(msg.socketId)
+activate ProcConRegistry
+return socketEntry
+alt socketEntry != nullptr
+    SdRuntime -> SdRuntime : lock app container mutex
+    loop For each app in app container
+        alt app->state == kUsed && !app->isProvider() && app->getProviderId() == msg.providerId
+            SdRuntime -> App : onProviderOnline(socketEntry->socket, msg.providerPort)
+            activate App
+            return
+        end
+    end
+end
+deactivate SdRuntime
+@enduml

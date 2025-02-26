@@ -1,0 +1,20 @@
+@startuml PersistencyStorageInfo_loadListFromStorage
+
+title loadListfromStorage()
+
+start
+    :open storageListFile;
+        while(storageListFile stream is Valid)
+            :read line from the stream;
+            :separate Data Strings from line;
+            :calculate crc for Storage Info Strings combined;
+            if(storedCrc==calcCrc) then (true)
+              :store Values in persistencyElement struct;
+              :insert struct in  storageListMap;
+            else (false)
+              :return error;
+            endif
+        endwhile 
+stop
+
+@enduml

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="">
+      <SHORT-NAME>Deployment</SHORT-NAME>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>PlatformSwcl_machine1</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <CONTAINED-PROCESS-REFS>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/Deployment/phmd_process_machine1</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/Deployment/stm_process_machine1</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/Deployment/stm2_process_machine1</CONTAINED-PROCESS-REF>
+          </CONTAINED-PROCESS-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="IAM-MODULE-INSTANTIATION">/Deployment/Machine1/IamModuleInstantiation_machine1</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+        </SOFTWARE-CLUSTER>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>AppSwcl_machine1</SHORT-NAME>
+          <CATEGORY>APPLICATION_LAYER</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/AppFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <CONTAINED-PROCESS-REFS>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/Deployment/reporter_process_machine1</CONTAINED-PROCESS-REF>
+          </CONTAINED-PROCESS-REFS>
+        </SOFTWARE-CLUSTER>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>PlatformSwcl_machine2</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <CONTAINED-PROCESS-REFS>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/Deployment/phmd_process_machine2</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/Deployment/stm_process_machine2</CONTAINED-PROCESS-REF>
+          </CONTAINED-PROCESS-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="IAM-MODULE-INSTANTIATION">/Deployment/Machine2/IamModuleInstantiation_machine2</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+        </SOFTWARE-CLUSTER>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>AppSwcl_machine2</SHORT-NAME>
+          <CATEGORY>APPLICATION_LAYER</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/AppFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <CONTAINED-PROCESS-REFS>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/Deployment/reporter_process_machine2</CONTAINED-PROCESS-REF>
+          </CONTAINED-PROCESS-REFS>
+        </SOFTWARE-CLUSTER>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

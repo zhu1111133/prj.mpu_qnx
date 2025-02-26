@@ -1,0 +1,50 @@
+@startuml Detailed_Message_Sequence
+!pragma teoz true
+
+title Message Transmission: Detailed Send & Receive\n
+
+box Process A
+  participant "User (Sender)" as Sender
+  participant MW_Endpoint
+end box
+
+    participant MW_Socket
+
+box Process B
+    participant MW_Listener
+    participant MW_MsgDispatcher
+    participant "User (Receiver)" as Receiver
+end box
+
+group Prepare msg
+    Sender -> Sender : Write to buffer
+end
+
+group Send
+    Sender -> MW_Endpoint : send(&buffer)
+    activate MW_Endpoint
+
+    MW_Endpoint -> MW_Socket : send(port, buffer)
+    activate MW_Socket
+    MW_Socket ->> MW_Listener : send(msg)
+    return
+    return
+end
+
+group Receive
+    activate MW_Listener
+    MW_Listener -> MW_Socket : receive(msg)
+    activate MW_Socket
+    return msg
+    MW_Listener -> MW_MsgDispatcher : dispatch(&msg)
+    activate MW_MsgDispatcher
+    MW_MsgDispatcher -> MW_MsgDispatcher : extract port &\nget DispatchEntry
+    MW_MsgDispatcher -> Receiver : callback(&buffer)
+    activate Receiver
+    Receiver -> Receiver : consume\ndata
+    return
+    return
+    deactivate MW_Listener
+end
+
+@enduml

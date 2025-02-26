@@ -1,0 +1,65 @@
+@startuml
+
+allow_mixing
+'!include ../settings/color_scheme.plantuml
+
+skinparam <<new component>> {
+    CollectionsBackgroundColor LightSkyBlue
+    DatabaseBackgroundColor LightSkyBlue
+    ActorBackgroundColor LightSkyBlue
+    ParticipantBackgroundColor LightSkyBlue
+    ClassHeaderBackgroundColor LightSkyBlue
+    NoteBackgroundColor LightSkyBlue
+    'ArrowColor Blue
+    'ArrowFontColor Blue
+}
+
+
+frame App {
+
+    namespace UserCode {
+        class PollingFunc
+        class MethodExecute
+    }
+
+    class BindMethodToIPc {
+        +SendMethodReply
+        +IPC_SKL_RECV_DATA
+    }
+    note right of BindMethodToIPc : When MethodQueue getting full, wait until it is available with TMO(configurable).\n(Error handling when TMO reached. e.g. Notify to App / Logging.)\n\nWhen MethodQueue is not empty && no available thread in MethodThreadPool,\nmethod in the MethodQueue should be executed when thread getting available.
+
+    namespace ServiceSkeleton {
+        class MethodExecuter {
+            +Serializer
+            +Deserializer
+        }    
+        class TransportBinding
+        class MethodQueue<<new component>>
+        class MethodThreadPool<<new component>>
+
+        MethodQueue .> MethodThreadPool : 3-1. kEvent or kEventSingleThread
+        MethodThreadPool --> MethodExecuter : 4-1.Deserializer(kEvent or kEventSingleThread)
+        MethodExecuter --> UserCode.MethodExecute : 5.Callback
+        UserCode.MethodExecute --> MethodExecuter : 6.Serializer
+        MethodExecuter --> TransportBinding : 7
+
+        note bottom of MethodThreadPool : When kEventSingleThread, num of thread needs to be configured 1.
+        UserCode.PollingFunc -> ServiceSkeleton.MethodQueue : 3-2. kPoll (ProcessNextMethodCall)
+        MethodQueue -> MethodExecuter : 4-2.Deserializer(kPoll)
+    }
+    note top of ServiceSkeleton : Configurable parameters - size of MethodQueue / MethodThreadPool
+    
+    BindMethodToIPc <... GW.BindMethodIPcToSomeIp : 1.IPC_SKL_RECV_DATA
+    BindMethodToIPc ---> ServiceSkeleton.MethodQueue : 2.Queueing
+
+    ServiceSkeleton.TransportBinding --> BindMethodToIPc:8.SendMethodReply
+    BindMethodToIPc ...> GW.BindMethodIPcToSomeIp : 9.IPC_SKL_SEND_DATA
+}
+
+
+frame GW {
+    class BindMethodIPcToSomeIp
+}
+
+
+@enduml

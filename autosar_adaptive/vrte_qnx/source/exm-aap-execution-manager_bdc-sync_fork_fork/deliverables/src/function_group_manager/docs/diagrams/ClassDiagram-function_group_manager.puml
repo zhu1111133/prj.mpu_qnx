@@ -1,0 +1,208 @@
+@startuml
+skinparam groupInheritance 1
+
+set namespaceSeparator ::
+
+interface exm::IAppInstanceWorkerNotificator
+interface exm::rep::ICriticalError
+interface exm::IFuncGroup
+
+exm::IFuncGroup <|--- exm::FuncGroupManager
+exm::FuncGroupManager *---- exm::fgm::AppInstanceController
+exm::FuncGroupManager *-- exm::fgm::FuncGroupContainer
+exm::FuncGroupManager *-- exm::rep::ICriticalError
+exm::IAppInstanceWorkerNotificator <|-- exm::fgm::AppInstanceController
+exm::fgm::FuncGroupContainer *-- exm::fgm::FuncGroup
+
+
+interface exm::IFuncGroup {
+__ Variables __
+__ Methods __
++  SetState(FuncGroupId &group, 
+                FuncGroupStateId &state, 
+                IFuncGroupNotificator& callback)
++  GetState(FuncGroupId &group, 
+                FuncGroupStateId state)
++  GetExecutionError(FuncGroupId &group, 
+                AppInstId &processId)
+}
+
+interface exm::IAppInstanceWorkerNotificator {
+__ Variables __
+__ Methods __
++ IAppInstanceWorkerNotificator
++ ~IAppInstanceWorkerNotificator
++ void AppInstStatusChanged(const AppInstId& appInstId, 
+                const AppInstStatus& appInstStatus, 
+                const apl::IProcess::AppTermState termState) = 0
+}
+
+class exm::fgm::FuncGroup {
+__ Variables __
+- FuncGroupStateId oldState{FuncGroupStateId::INVALID}
+- FuncGroupStateId currentState{FuncGroupStateId::INVALID}
+- FuncGroupStateId targetState{FuncGroupStateId::INVALID}
+- FuncGroupId id{FuncGroupId::INVALID}
+- AppInstanceActionPair appInstanceExpectedActionPairList[config::noOfSupportedApplicationInstances]{}
+- uint32_t appInstanceExpectedActionPairIndex{0U}
+- uint32_t noOfFulfilledExpectedActionPairs{0U}
+- AppInstanceController* appInstanceController{nullptr}
+- fga::IFuncGroupStaticDataAccessor* staticDataAccessor{nullptr}
+- IFuncGroupNotificator* currentFuncGroupNotificator{nullptr}
+- IFuncGroupNotificator* lastFuncGroupNotificator{nullptr}
+- utils::Mutex fgGuard{}
+- TransitionSubState transitionSubState{TransitionSubState::NOT_IN_TRANSITION}
+- bool notifyAboutCancel{false}
+- bool notifyAboutTransitionToSameState{false}
+- bool notifyAboutAlreadyInState{}
+- bool notifyAboutStateChange{false}
+- rep::ICriticalError* errorReporter{nullptr}
+- AppInstId failedProcessId{AppInstId::INVALID}
+- ::bosch::vrte::exm::StateClientResult transitionErrorCause{bosch::vrte::exm::StateClientResult::OK}
+- bool machineFGStartupFinished{false}
+- ::bosch::vrte::exm::StateClientResult machineFGStartupErrorCause{bosch::vrte::exm::StateClientResult::OK}
+- apl::IAppInstPropertiesAccessor* appInstPropertiesInfo{nullptr}
+- fga::FuncGroupName funcGroupName{}
+- AppInstanceRestartDetails appInstRestartDetails[utils::MAX_PROCESS_PER_FUNC_GROUP_STATE]{}
+- FuncGroupSocket* m_socket_ptr{nullptr}
+- enum class TransitionSubState : uint8_t
+- enum class AppInstanceAction : uint8_t
+- struct AppInstanceActionPair
+- struct AppInstanceRestartDetails
+- struct Notification
+- struct Notifications
+__ Methods __
++  FuncGroup( )
++  ~FuncGroup( )
++ StdReturnType Init(const FuncGroupId& group, AppInstanceController* const appInstanceCtrler,
+            fga::IFuncGroupStaticDataAccessor* const staticDataAccssr,
+            rep::ICriticalError* const setErrorReporter,
+            FuncGroupSocket& socket)
++ StdReturnType SetState(const FuncGroupStateId& state, IFuncGroupNotificator& callback)
++ StdReturnType GetState(FuncGroupStateId* const state)
++ FuncGroupId GetFuncGroupId( )
++ void AppInsAppInstStatusChanged(const AppInstId& appInstId, const AppInstStatus& appInstStatus, 
+            const apl::IProcess::AppTermState termState)
++ AppInstId GetFailedAppInstId( )
++ ::bosch::vrte::exm::StateClientResult GetTransitionErrorCause()
++ StdReturnType GetMachineFGStartupErrorCause(::bosch::vrte::exm::StateClientResult& cause) const
++ StdReturnType SetAppPropertiesAccessor(apl::IAppInstPropertiesAccessor& processAccessor, 
+            fga::FuncGroupArPath funcGroupName_)
++ void SetMachineFGStartupResult(const ::bosch::vrte::exm::StateClientResult cause)
+- ara::core::Result<void> QueueExecErrorEvent(const ara::exec::fgStopped& error) noexcept
+- bool IsInitialised()
+- StdReturnType InitiateStateTransitionTo(const FuncGroupStateId& state, 
+            IFuncGroupNotificator& callback)
+- StdReturnType StartCheckingForUnexpectedTermination(FuncGroupStateId state) const
+- StdReturnType BuildAppInstIdActions(const FuncGroupStateId& state)
+- StdReturnType ExecuteAction(const uint32_t actionPairIndex)
+- StdReturnType ProcessStateTransition()
+- StdReturnType IsStartupConfigSameForState(AppInstId app, 
+            const FuncGroupStateId& state, bool& found)
+- StdReturnType BuildStopAppInstIdActions(
+            const AppInstId oldAppInstIds[], uint32_t noOfOldAppInstIds, 
+            const AppInstId newAppInstIds[], uint32_t noOfNewAppInstIds,
+            bool forcedRestart)
+- StdReturnType BuildStartAppInstIdActions(
+            const AppInstId oldAppInstIds[], uint32_t noOfOldAppInstIds, 
+            const AppInstId newAppInstIds[], uint32_t noOfNewAppInstIds,
+            bool forcedRestart)
+- void ResetAppInstanceExpectedActionPairList()
+- StdReturnType AddExpectedActionToList(const AppInstId& appInstId, 
+            const AppInstanceAction& action)
+- StdReturnType FulfillExpectedActionInList(const AppInstId& appInstId, 
+            const AppInstanceAction& action)
+- void RemoveAlreadyFulfilledExpectations()
+- void MoveExpectationToFront(uint32_t index)
+- void FinishTransitionIfPossible()
+- bool IsWaitingForSpecificActionType(AppInstanceAction actionType)
+- void NotifyExistingStateChanges(Notifications& notifiers)
+- StdReturnType HandleAppInstStatusChange(const AppInstId& appInstId, 
+            const AppInstStatus& appInstStatus, 
+            const apl::IProcess::AppTermState& termState)
+- void RetrieveNotifications(Notifications& notifiers)
+- StdReturnType GetAppInstRestartsLeft(const AppInstId appInstId, 
+            uint32_t& restartsLeft)
+- bool RestartIsAvailable(const AppInstId appInstId)
+- StdReturnType FillRestartDetailsForApps(const FuncGroupStateId& state)
+- StdReturnType DecreaseAvailableRestarts(const AppInstId appInstId)
+- bool IsFlaggedForRestart(const AppInstId appInstId)
+- StdReturnType FlagForRestart(const AppInstId appInstId)
+- StdReturnType ResetRestartFlags()
+- StdReturnType SetStateClientCallbackArguments(const AppInstId appInstId)
+- void LogAppInstList(const char* f_pText)
+}
+
+class exm::FuncGroupManager #LightCyan {
+    __ Variables __
+    - fgm::AppInstanceController appInstanceController
+    - fgm::FuncGroupContainer funcGroupContainer
+    - rep::ICriticalError& errorReporter
+    __ Methods __
+    + FuncGroupManager(
+            fga::IFuncGroupStaticDataAccessor& funcGroupStaticDataAccessor,
+            IAppInstanceWorker& appInstanceLauncher,
+            rep::ICriticalError& setErrorReporter)
+    + ~FuncGroupManager()
+    + StdReturnType SetState(const FuncGroupId& group, const FuncGroupStateId& state, 
+            IFuncGroupNotificator& callback)
+    + StdReturnType GetState(const FuncGroupId& group, FuncGroupStateId* const state)
+    + StdReturnType GetExecutionError(const FuncGroupId& group, AppInstId& processId)
+    + StdReturnType GetTransitionErrorCause(const FuncGroupId& group, 
+            ::bosch::vrte::exm::StateClientResult& cause)
+    + StdReturnType GetMachineFGStartupErrorCause(FuncGroupId group, 
+            ::bosch::vrte::exm::StateClientResult& cause)
+    + StdReturnType SetMachineFGStartupResult(FuncGroupId group, 
+            ::bosch::vrte::exm::StateClientResult cause)
+    + StdReturnType SetAppPropertiesAccessor(
+            apl::IAppInstPropertiesAccessor& processAccessor,
+            const FuncGroupId funcGroupId,
+            fga::IFuncGroupUniqueIdTranslator& translator)
+}
+
+class exm::fgm::FuncGroupContainer {
+__ Variables __
+- FuncGroup functionGroups[config::noOfSupportedFunctionGroups]
+- uint32_t nextFreeFunctionGroupIndex
+- AppInstanceController& appInstanceController
+- fga::IFuncGroupStaticDataAccessor& staticDataAccessor
+- utils::Mutex funcGroupFinderGuard
+- rep::ICriticalError& errorReporter
+- FuncGroupSocket m_socket
+__ Methods __
++ FuncGroupContainer(AppInstanceController& appInstanceCtrler,
+            fga::IFuncGroupStaticDataAccessor& staticDataAccssr,
+            rep::ICriticalError& setErrorReporter)
++ ~FuncGroupContainer()
++ StdReturnType GetFuncGroupInstance(const FuncGroupId& group, FuncGroup*& funcGroup)
+- StdReturnType GetIndexOfFunctionGroupInstance(const FuncGroupId& group, uint32_t& index)
+- StdReturnType CreateNewFunctionGroup(const FuncGroupId& group, uint32_t& index)
+}
+
+class exm::fgm::AppInstanceController {
+__ Variables __
+- struct AppInstanceCounter
+- IAppInstanceWorker& appInstanceLauncher
+- fga::IFuncGroupStaticDataAccessor& staticDataAccessor
+- FuncGroupContainer& funcGroupContainer
+- AppInstanceCounter appInstanceCounters[config::noOfSupportedApplicationInstances]
+- uint32_t nextFreeAppInstanceCounter
+- utils::Mutex counterGuard
+- rep::ICriticalError& errorReporter
+__ Methods __
++  AppInstanceController(IAppInstanceWorker& appInstanceLnchr,
+                fga::IFuncGroupStaticDataAccessor& staticDataAccssr,
+                FuncGroupContainer& funcGroupCntnr,
+                rep::ICriticalError& setErrorReporter)
++  ~AppInstanceController( )
++ StdReturnType StartAppInst(const AppInstId& appInstId, bool* const alreadyStarted)
++ StdReturnType StopAppInst(const AppInstId& appInstId, bool* const alreadyStopped)
++ StdReturnType StartCheckingForUnexpectedTermination(const AppInstId appInstId)
++ void AppInstStatusChanged(
+            const AppInstId& appInstId, const AppInstStatus& appInstStatus, const apl::IProcess::AppTermState termState))
+- StdReturnType CreateAppInstCounter(const AppInstId& appInstId, uint32_t& index)
+- StdReturnType GetOrCreateIndexOfAppInstCounter(const AppInstId& appInstId, uint32_t& index)
+}
+
+
+@enduml

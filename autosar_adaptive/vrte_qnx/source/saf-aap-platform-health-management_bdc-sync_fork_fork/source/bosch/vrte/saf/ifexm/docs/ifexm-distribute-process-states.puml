@@ -1,0 +1,103 @@
+@startuml
+'=================================================================================
+' C O P Y R I G H T
+'---------------------------------------------------------------------------------
+' copyright (c) 2022-2024 by Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=================================================================================
+
+!include ../../../../../../docs/architecture/sequence-diagrams/_seq-style-sheet.puml
+
+title Distribute Process State Information
+
+box "SC: Interface Execution Manager"
+    participant ProcessStateReader 
+    collections "ProcessState" as ProcessState
+end box
+box "SC: Interface Application"
+    collections SupervisedEntityIfDaemon
+end box
+box "SC: Supervision"
+    collections ICheckpointSupervision
+    collections Global
+end box
+box "Package: \nexm-processstate-client-lib" #LightSteelBlue
+    participant "Public Interface:\nProcessStateClient" as ExmProcessState #LightCyan
+end box
+
+!procedure activateSupervisedEntity()
+ProcessState -> SupervisedEntityIfDaemon ++ : updateData(*this)
+    group #Gold ref[Activate Supervised Entity Interface]
+        ProcessState -[hidden]-> SupervisedEntityIfDaemon
+    end group
+return
+!endprocedure
+
+!procedure pushProcessUpdate($Class)
+ProcessState -> $Class ++ : updateData(*this)
+    group #Gold ref[Update Process Data ($Class)]
+        ProcessState -[hidden]-> $Class
+    end group
+return
+!endprocedure
+
+-> ProcessStateReader : distributeChanges(syncTimestamp)
+activate ProcessStateReader
+    group#Gold #White Distribute Process State Information
+        alt #White isPushPending == true
+            ProcessStateReader -> ProcessState ++ : lastChangedProcess->pushData()
+                activateSupervisedEntity()
+                pushProcessUpdate(ICheckpointSupervision)
+                pushProcessUpdate(Global)
+            return
+            ProcessStateReader -> ProcessStateReader : isPushPending = false
+        end alt
+
+        loop #White for each changed Process
+            ProcessStateReader -> ExmProcessState ++ : GetNextChangedPosixProcess()
+            return resultChangedProcess
+
+            alt #White resultChangedProcess is valid (no error in ExmProcessStateClient)
+                ProcessStateReader -> ProcessStateReader : changedProcess = value of resultChangedProcess
+                alt #White changed process is found in registered processes
+                    ProcessStateReader -> ProcessState ++ : setState(changedProcess.processState)
+                    return
+                    ProcessStateReader -> ProcessState ++ : setFunctionGroupState(changedProcess.funcGroupStateId)
+                    return
+                    ProcessStateReader -> ProcessState ++ : setTimestamp(changedProcess.timestamp)
+                    return
+
+                    alt #White changedProcess.timestamp <= syncTimestamp
+                        ProcessStateReader -> ProcessState ++ : pushData()
+                            activateSupervisedEntity()
+                            pushProcessUpdate(ICheckpointSupervision)
+                            pushProcessUpdate(Global)
+                        return  
+
+                    else changedProcess.timestamp > syncTimestamp
+                        ProcessStateReader -> ProcessStateReader : store last ChangedProcess
+                        ProcessStateReader -> ProcessStateReader : isPushPending = true
+                        ProcessStateReader -> ProcessStateReader : break loop
+                    end alt
+                end alt
+                ProcessStateReader -> ProcessStateReader : success = true
+            else #Pink Error occurred in ExmProcessStateClient
+                ProcessStateReader -> ProcessStateReader : log error for failure of reading process states
+                ProcessStateReader -> ProcessStateReader : success = false
+                note right
+                    Error reaction for this data loss is handled in the caller of distributeChanges(_) 
+                    by reading result of distributeChanges(_).
+                end note
+            end alt
+        end loop
+    end group
+return success
+
+footer File: %filename()
+
+@enduml

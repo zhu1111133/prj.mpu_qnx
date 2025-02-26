@@ -1,0 +1,8 @@
+Steps to run the model update script:
+- Import the project/testdata into Adaptive Studio.
+- Copy the src folder into the imported project in adaptive studio.
+- Right click on project in "Project Explorer" and select "ARA Model Update"-> "Java Nature" -> "Prepare for M2M transformation".
+- Expand project node, 'src' folder and package 'dext.modelUpdate' to find file 'RoutineControlUpdater.java'.
+- Right click on java file, select "ARA Model Update"->"Update model".
+
+DEXT configuration in project will be migrated to update all RoutineControl instances. Details about the elements that are updated will be printed in console.

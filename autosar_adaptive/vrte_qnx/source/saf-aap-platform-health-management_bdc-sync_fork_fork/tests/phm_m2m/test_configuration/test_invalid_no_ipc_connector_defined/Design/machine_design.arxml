@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="c9d2a937-adae-4e90-b93e-82e467f40602">
+      <SHORT-NAME>Design</SHORT-NAME>
+      <ELEMENTS>
+        <MACHINE-DESIGN>
+          <SHORT-NAME>MachineDesign</SHORT-NAME>
+          <COMMUNICATION-CONNECTORS>
+            
+            <ETHERNET-COMMUNICATION-CONNECTOR>
+              <SHORT-NAME>Ethernet_com_connector</SHORT-NAME>
+            </ETHERNET-COMMUNICATION-CONNECTOR>
+          </COMMUNICATION-CONNECTORS>
+        </MACHINE-DESIGN>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

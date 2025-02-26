@@ -1,0 +1,24 @@
+@startuml ProviderStates
+
+title User States\n
+
+kValid   : Active connection
+kInvalid : Provider offline or connection denied
+kIdle    : Connection can be requested
+kBusy    : Waiting for reply to connection request
+
+
+[*] -up-> kInvalid : Constructor
+
+kInvalid -up-> kIdle : new provider address
+
+kIdle -right-> kBusy : connect()
+
+kBusy -up-> kValid : connection acknowledged
+
+kBusy -down-> kInvalid : provider offline or connection denied
+
+kValid -down-> kIdle : disconnect()
+
+
+@enduml

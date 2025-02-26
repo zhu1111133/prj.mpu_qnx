@@ -1,0 +1,43 @@
+import AUTOSAR.StdTypes.uint8_t
+import AUTOSAR.StdTypes.uint16_t
+import AUTOSAR.StdTypes.string
+
+
+package RB.VRTE.Diagnostics namespace ara.diag.internal {
+    // definition of datatypes
+
+    enum ActivityStatusEnumType of uint8_t
+    {
+    // ActivityStatus of uint8//
+        kActive = 0x00,
+        kInactive = 0x01
+    }
+    struct ActivityStatusType
+    {
+        ActivityStatus of ActivityStatusEnumType
+    }
+    struct DiagnosticSessionType
+    {
+        DiagnosticSession of uint8_t
+    }
+    struct DiagnosticSecurityLevelType
+    {
+        DiagnosticSecurityLevel of uint8_t
+    }
+    struct ConversationIdentifierType {
+        diagnosticProtocolKind of string
+        diagnosticServerAddress of uint16_t
+        testerAddress of uint16_t
+    }
+
+
+    // Generic service interfaces
+
+    interface DiagnosticConversation
+    {
+        field ConversationIdentifier of ConversationIdentifierType(get)
+        field ActivityStatus of ActivityStatusType(get notify)
+        field DiagnosticSession of DiagnosticSessionType(get notify)
+        field DiagnosticSecurityLevel of DiagnosticSecurityLevelType(get notify)
+    }
+}

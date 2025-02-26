@@ -1,0 +1,78 @@
+@startuml
+actor User
+participant "keyStr\n: //ara::crypto::keys:://\n**KeyStorageProvider**" as keyStr
+participant "wolfsslInstanceSpecifier\n: //ara::core:://\n**InstanceSpecifier**" as wolfssl
+participant "testInstance\n://ara::core:://\n**InstanceSpecifier**" as testInstance
+participant "KeySlotImpl\n: //ara::crypto::keys:://\n**KeySlot**" as keySlot
+participant "ioInterface\n: //ara::crypto:://\n**IOInterface**" as ioi
+participant "cryptoProvider\n: //ara::crypto::cryp:://\n**CryptoProviderImpl**" as cryptoProvider
+participant "messageAuthnCtx\n: //ara::crypto::cryp:://\n**MessageAuthnCodeCtxImpl**" as messageAuthnCtx
+participant "messageAuthnCtxHandler\n: //ara::crypto::cryp:://\n**MessageAuthnCodeCtxHandler**" as messageAuthnCtxHandler
+
+'bob -> george ** : create
+
+User -> keyStr: LoadKeyStorageProvider()
+User -> wolfssl ** : new('Wolfssl')
+wolfssl --> User 
+
+User -> cryptoProvider: LoadCryptoProvider()
+User -> testInstance ** : new('aes128/symKey')
+testInstance --> User 
+
+User -> keyStr: LoadKeySlot()
+keyStr -> keySlot: Value()
+keySlot --> User
+User -> keySlot: Open()
+keySlot -> ioi: Value()
+ioi --> User 
+
+User -> cryptoProvider: LoadSymmetricKey()
+User -> cryptoProvider: ConvertToAlgId("CMAC/AES-128")
+User -> cryptoProvider: CreateMessageAuthCodeCtx()
+cryptoProvider -> messageAuthnCtx: Value()
+messageAuthnCtx --> User 
+
+User -> messageAuthnCtx: SetKey()
+activate messageAuthnCtx
+messageAuthnCtx -> messageAuthnCtxHandler: setKey()
+messageAuthnCtxHandler -> WolfsslMacAuthenticationCodeCtx: CmacSetKey
+WolfsslMacAuthenticationCodeCtx -> Wolfssl: wc_InitCmac
+deactivate messageAuthnCtx
+
+User -> messageAuthnCtx: Start()
+'activate MessageAuthnCodeCtxImpl
+'MessageAuthnCodeCtxImpl -> messageAuthnCtxHandler: setKey()
+'deactivate MessageAuthnCodeCtxImpl
+
+User -> messageAuthnCtx: Update()
+activate messageAuthnCtx
+messageAuthnCtx -> messageAuthnCtxHandler: update()
+messageAuthnCtxHandler -> WolfsslMacAuthenticationCodeCtx: CmacUpdate
+WolfsslMacAuthenticationCodeCtx -> Wolfssl: wc_CmacUpdate
+deactivate messageAuthnCtx
+
+User -> messageAuthnCtx: Finish()
+activate messageAuthnCtx
+messageAuthnCtx -> messageAuthnCtxHandler: getSignature()
+messageAuthnCtxHandler -> WolfsslMacAuthenticationCodeCtx: CmacFinish
+WolfsslMacAuthenticationCodeCtx -> Wolfssl: wc_CmacFinal
+deactivate messageAuthnCtx
+
+User -> messageAuthnCtx: GetDigest()
+activate messageAuthnCtx
+messageAuthnCtx -> messageAuthnCtxHandler: digest()
+messageAuthnCtxHandler -> WolfsslMacAuthenticationCodeCtx: CmacDigest
+WolfsslMacAuthenticationCodeCtx --> messageAuthnCtxHandler: digest
+messageAuthnCtxHandler --> messageAuthnCtx: digest
+messageAuthnCtx --> User: digest
+'CmacDigest
+deactivate messageAuthnCtx
+
+box "Daemon" #F0F8FF
+'#CCE5FF
+participant WolfsslMacAuthenticationCodeCtx
+participant Wolfssl
+end box
+
+
+@enduml

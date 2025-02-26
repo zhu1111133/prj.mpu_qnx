@@ -1,0 +1,84 @@
+@startuml
+
+!pragma teoz true
+skinparam groupInheritance 1
+skinparam DefaultFontSize 26
+
+class exm::fds::FileDescriptorServer
+class exm::fds::IProcessFd
+class exm::fds::IFileDescriptor
+
+class exm::utils::ITimeoutNotificator
+class exm::IAppInstanceWorker
+class exm::utils::IThread
+
+/'together {
+   class exm::em::ExecutionManagerFull
+   class exm::em::ExecutionManagerBase
+   class exm::utils::TimeoutServer 
+   class exm::prd::ProcessDriver
+   class exm::prd::ProcessDriverBase
+   class exm::rep::Reporter
+   class exm::rep::IApplicationError
+   class exm::rep::ICriticalError
+   class exm::apl::ApplicationLauncher
+   class exm::IAppInstanceLauncher
+   class exm::apl::IProcess
+   class exm::apw::ApplicationWorker
+}'/
+
+together {
+   class exm::mfe::ManifestFrontEnd
+   class exm::fga::IFuncGroupStaticDataAccessor
+   class exm::fga::IFuncGroupUniqueIdTranslator
+   class exm::apl::IAppInstPropertiesAccessor
+   class exm::IFuncGroupData
+   class exm::IResourceGroupData
+   class exm::prd::IExecInstanceStaticDataAccessor
+   class exm::prd::IResourceGroupStaticDataAccessor
+   class exm::ldr::ILoaderRegistrar
+   class exm::em::IEarlyAppAccessor
+   class exm::fga::IShutdownAccessor
+   class exm::log::ILogStaticDataAccessor
+   class exm::cfgldr::IFunctionDependencies
+}
+ 
+exm::em::ExecutionManagerBase <|--- exm::em::ExecutionManagerFull 
+exm::em::ExecutionManagerFull ----> exm::utils::TimeoutServer : uses
+
+exm::fds::IProcessFd <|-- exm::fds::FileDescriptorServer  
+exm::fds::IFileDescriptor <|-- exm::fds::FileDescriptorServer  
+
+exm::fga::IFuncGroupStaticDataAccessor <|- exm::mfe::ManifestFrontEnd
+exm::fga::IFuncGroupUniqueIdTranslator <|----- exm::mfe::ManifestFrontEnd  
+exm::apl::IAppInstPropertiesAccessor <|--- exm::mfe::ManifestFrontEnd  
+exm::IFuncGroupData <|---- exm::mfe::ManifestFrontEnd  
+exm::IResourceGroupData <|----- exm::mfe::ManifestFrontEnd  
+exm::prd::IExecInstanceStaticDataAccessor <|--- exm::mfe::ManifestFrontEnd  
+exm::prd::IResourceGroupStaticDataAccessor <|---- exm::mfe::ManifestFrontEnd  
+exm::ldr::ILoaderRegistrar <|------- exm::mfe::ManifestFrontEnd  
+exm::em::IEarlyAppAccessor <|---- exm::mfe::ManifestFrontEnd  
+exm::fga::IShutdownAccessor <|--- exm::mfe::ManifestFrontEnd  
+exm::log::ILogStaticDataAccessor <|---- exm::mfe::ManifestFrontEnd  
+exm::cfgldr::IFunctionDependencies <|- exm::mfe::ManifestFrontEnd  
+
+exm::rep::IApplicationError <|-- exm::rep::Reporter  
+exm::rep::ICriticalError <|---- exm::rep::Reporter  
+
+exm::prd::ProcessDriverBase <|-- exm::prd::ProcessDriver  
+
+exm::IAppInstanceLauncher <|----- exm::apl::ApplicationLauncher  
+exm::apl::IProcess <|----- exm::apl::ApplicationLauncher  
+exm::utils::ITimeoutNotificator <|----- exm::apl::ApplicationLauncher  
+
+exm::IAppInstanceWorker <|--- exm::apw::ApplicationWorker  
+exm::utils::IThread <|-- exm::apw::ApplicationWorker  
+
+exm::em::ExecutionManagerBase *----- exm::fds::FileDescriptorServer
+exm::em::ExecutionManagerBase *-- exm::mfe::ManifestFrontEnd
+exm::em::ExecutionManagerBase *-------- exm::rep::Reporter
+exm::em::ExecutionManagerBase *--- exm::prd::ProcessDriver
+exm::em::ExecutionManagerBase *- exm::apl::ApplicationLauncher
+exm::em::ExecutionManagerBase *--- exm::apw::ApplicationWorker
+
+@enduml

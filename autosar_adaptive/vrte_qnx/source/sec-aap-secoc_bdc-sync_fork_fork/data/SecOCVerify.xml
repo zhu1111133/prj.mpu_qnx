@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="21" failures="0" disabled="0" errors="0" timestamp="2021-12-09T04:19:54" time="0.184" name="AllTests">
+  <testsuite name="SecOCVerify_Fixture" tests="21" failures="0" disabled="0" errors="0" time="0.175">
+    <testcase name="Constructor_Success" status="run" time="0.02" classname="SecOCVerify_Fixture" />
+    <testcase name="Constructor_Failure" status="run" time="0.002" classname="SecOCVerify_Fixture" />
+    <testcase name="SecOCGetAuthenticationLen_Succcess" status="run" time="0.006" classname="SecOCVerify_Fixture" />
+    <testcase name="SecOCUpdateOverrideStatus_WrongID" status="run" time="0.004" classname="SecOCVerify_Fixture" />
+    <testcase name="SecOCUpdateOverrideStatus_OverrideCancel" status="run" time="0.002" classname="SecOCVerify_Fixture" />
+    <testcase name="SecOCUpdateOverrideStatus_OverrideSkipUntilNotice" status="run" time="0.003" classname="SecOCVerify_Fixture" />
+    <testcase name="SecOCUpdateOverrideStatus_OverrideDropUntilNotice" status="run" time="0.004" classname="SecOCVerify_Fixture" />
+    <testcase name="SecOCUpdateOverrideStatus_OverrideDropUntilLimit" status="run" time="0.005" classname="SecOCVerify_Fixture" />
+    <testcase name="SecOCUpdateOverrideStatus_OverridePassUntilLimit" status="run" time="0.007" classname="SecOCVerify_Fixture" />
+    <testcase name="SecOCUpdateOverrideStatus_OverridePassUntilNotice" status="run" time="0.001" classname="SecOCVerify_Fixture" />
+    <testcase name="SecOCUpdateOverrideStatus_InvalidStatusResult" status="run" time="0.003" classname="SecOCVerify_Fixture" />
+    <testcase name="SecOCUpdateOverrideStatus_FreshnessValueID" status="run" time="0.001" classname="SecOCVerify_Fixture" />
+    <testcase name="SecOCVerifyStatusOverride_InvalidDataID" status="run" time="0.003" classname="SecOCVerify_Fixture" />
+    <testcase name="SecOCVerifyStatusOverride_FreshnessValueID" status="run" time="0.001" classname="SecOCVerify_Fixture" />
+    <testcase name="SecOCVerifyStatusOverride_Success" status="run" time="0.002" classname="SecOCVerify_Fixture" />
+    <testcase name="SecOCVerifyMessage_InvalidID" status="run" time="0" classname="SecOCVerify_Fixture" />
+    <testcase name="SecOCVerifyMessage_FVMError" status="run" time="0.033" classname="SecOCVerify_Fixture" />
+    <testcase name="SecOCVerifyMessage_MACError" status="run" time="0.018" classname="SecOCVerify_Fixture" />
+    <testcase name="SecOCVerifyMessage_VerifySuccess" status="run" time="0.008" classname="SecOCVerify_Fixture" />
+    <testcase name="SecOCVerifyMessage_FailureOverwritten" status="run" time="0.008" classname="SecOCVerify_Fixture" />
+    <testcase name="SecOCVerifyMessage_NoTruncation_Success" status="run" time="0.011" classname="SecOCVerify_Fixture" />
+  </testsuite>
+</testsuites>

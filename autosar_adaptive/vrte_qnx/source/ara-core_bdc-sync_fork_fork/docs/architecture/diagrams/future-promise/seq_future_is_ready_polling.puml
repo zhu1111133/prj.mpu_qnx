@@ -1,0 +1,35 @@
+@startuml
+
+title Result polling via Future::is_ready()
+
+== Start ==
+
+Main -> Processor : start processing task
+Processor -> Promise : create typed Promise instance
+Promise -> SharedState : create()
+Processor <-- Promise :
+Processor -> Promise : get_future()
+Promise -> Future : create( with SharedState )
+Promise <-- Future :
+Processor <-- Promise :
+Main <-- Processor : returns Future
+Processor -> Processor : processing ...
+activate Processor
+... long running task ...
+== Polling ==
+loop while future not ready
+Main -> Future : is_ready()
+Main <-- Future : returns processing state
+Main -> Main : do other processing
+alt Processing finished
+Processor -> Promise : SetResult()
+Promise -> SharedState : set result data
+Processor <-- Promise :
+end
+end
+deactivate Processor
+Main -> Future : GetResult()
+Main <-- Future : return processing result or error
+== End ==
+
+@enduml

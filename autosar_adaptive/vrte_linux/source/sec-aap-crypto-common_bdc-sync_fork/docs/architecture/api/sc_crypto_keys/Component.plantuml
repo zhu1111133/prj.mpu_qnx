@@ -1,0 +1,19 @@
+@startuml Code Generation Sketch
+
+    'Dependent Components
+    component SC_IPC as swcIpc
+    interface Connection as iConn
+    'Provided Interfaces
+    swcIpc -- iConn : provides
+
+    'COMPONENT SC_CRYPTO_KEYS:
+    component SC_CRYPTO_KEYS as swcKeys
+    interface KeyStorageProvider as iKsp
+    interface KeySlot as iKs
+    'Provided Interfaces
+    swcKeys -- iKsp : provides
+    swcKeys -- iKs : provides
+    'Required Interfaces
+    iConn ).. swcKeys: uses
+
+@enduml

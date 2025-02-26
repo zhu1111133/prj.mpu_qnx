@@ -1,0 +1,182 @@
+@startuml
+!pragma teoz true
+
+title Execution Management Alive Supervision
+
+box "Execution Management"
+    participant "main" as main
+    participant "TimeoutServer" as toutserver
+    participant "PRD" as prd
+    participant "SesReporter" as ses
+    participant "ExecutionClient" as execclt
+    participant "ProcessStateClient" as procstclt
+    participant "StateClient" as stateclt
+end box
+
+participant "PHM" as phm
+participant "STM" as stm
+
+note across
+    This diagram focuses only in the relevant interactions related to the Alive Supervision.
+    Any other detailed sequence between the components is not showned here.
+end note
+
+== Startup phase ==
+
+?-> main : started
+activate main
+
+main -> ses : start
+activate ses
+
+note right of ses
+    notificationFlg(false)
+end note
+
+main -> toutserver : start
+activate toutserver
+
+toutserver -> toutserver : start supervision
+activate toutserver #0000FF
+
+toutserver -> ses : notification
+ses x-[#Red]-x phm : Checkpoint
+
+main -> prd : start
+activate prd
+
+main -> execclt : start
+activate execclt
+
+main -> procstclt : start
+activate procstclt
+
+main -> stateclt : start
+activate stateclt
+
+note across
+    The /FunctionGroups/MachineFG/Startup is automatically initialized (SWS_EM_01023).
+    This transition will start amoung other processes the PHM and
+    STM processes.
+end note
+
+prd -> phm : spawn
+activate phm
+
+prd -> stm : spawn
+activate stm
+
+== Alive Supervision earliest start ==
+
+execclt <- phm : kRunning
+
+note right of ses
+    notificationFlg(true)
+end note
+
+procstclt x-[#Red]-x phm : no EXM ProcessState\n notification
+note right of procstclt #FFFF00 : SWS_EM_EXT_239963
+
+phm -> phm : start EXM supervision\n automatically
+phm -> phm : start\n Time based monitor
+activate phm #FF0000
+note over toutserver, phm
+    Since the PHM was spawned by EXM, PHM assumes that the EXM is "Running" and
+    therefore the FIRST Checkpoints are expected to be received ASAP.
+end note
+
+
+...
+note right of toutserver #FFFF00 : SWS_EM_EXT_239961
+toutserver -> ses : notification
+ses -> phm : Checkpoint
+
+phm -> phm : end\n Time\n based\n monitor
+deactivate phm #FF0000
+
+== Periodic notifications ==
+
+note right of toutserver
+    During the complete Execution Management lifecylce
+    latest each MAX_POLLING_TIME a new Checkpoint shall be sent.
+end note
+note right of toutserver #FFFF00 : SWS_EM_EXT_239965
+
+loop periodic Alive Supervision Checkpoints
+
+    group #LightGreen EXM working as expected
+
+        {start1} phm -> phm : start\n Time based monitor
+        activate phm #FF0000
+
+        toutserver -> ses : notification
+        ses -> phm : Checkpoint
+        ...
+        toutserver -> ses : notification
+        ses -> phm : Checkpoint
+
+        {end1}  phm -> phm : end\n Time\n based\n monitor
+        deactivate phm #FF0000
+
+        {start1} <-> {end1} : number of Checkpoints\n >= min margin
+
+    else #Pink EXM delays/failure
+
+        {start2} phm -> phm : start\n Time based monitor
+        activate phm #FF0000
+
+        toutserver -> ses : notification
+        ses -> phm : Checkpoint
+        ...
+        toutserver -> ses : notification
+        ses -> phm : Checkpoint
+
+        {end2}  phm -> phm : end\n Time\n based\n monitor
+        deactivate phm #FF0000
+
+        {start2} <-> {end2} : number of Checkpoints\n < min margin
+
+        phm -> phm : start error reaction!
+
+        note right of phm
+            PHM could even request a
+            hard restart of the
+            Adaptive Machine
+        end note
+    end
+end
+
+== Shutdown phase ==
+
+stateclt <- stm : SetState(MachineFG::ShutdownOS)
+
+note across
+    From now on the rest of the running processes in the Adaptive Machine
+    will be termianted, including STM and PHM
+end note
+
+toutserver -> ses : notification
+ses -> phm : Checkpoint
+...
+toutserver -> ses : notification
+ses -> phm : Checkpoint
+
+main -> stm : terminate
+deactivate stm
+
+toutserver -> ses : notification
+ses -> phm : Checkpoint
+...
+toutserver -> ses : notification
+ses -> phm : Checkpoint
+
+main -> phm : terminate
+note right of ses
+    notificationFlg(false)
+end note
+deactivate phm
+
+toutserver -> ses : notification
+ses x-[#Red]-x phm : Checkpoint
+
+@enduml

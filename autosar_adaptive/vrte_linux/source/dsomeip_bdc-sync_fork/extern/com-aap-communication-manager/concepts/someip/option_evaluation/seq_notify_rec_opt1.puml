@@ -1,0 +1,28 @@
+@startuml rec_notify_opt1
+title Receive notify on option 1
+hide footbox
+
+'Define participants
+boundary network
+box
+participant dsomeip
+participant IpcGateway
+end box
+box
+participant "MyEventA :\nEventSubscriberSomeIp" as eventA
+actor user_code
+end box
+
+'Sequence
+note over IpcGateway : during subscription,\ncallback registration at dsomeip
+dsomeip -> dsomeip : select()
+network ->> dsomeip : UDP/TCP[event]
+dsomeip -> dsomeip : invoke_msg_handler(message)
+dsomeip -> IpcGateway : handler(message)
+IpcGateway ->> eventA : IPC[message]
+eventA -> eventA : deserialize(); e2e()
+note over eventA : use IPC mechanisms for\n poll(), callback()
+user_code -> eventA : GetNewSamples()
+
+
+@enduml

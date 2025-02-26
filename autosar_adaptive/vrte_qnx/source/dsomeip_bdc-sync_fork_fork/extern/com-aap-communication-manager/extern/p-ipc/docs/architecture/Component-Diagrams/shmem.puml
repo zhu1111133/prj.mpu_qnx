@@ -1,0 +1,28 @@
+@startuml
+
+component utils #palegreen
+interface ErrorHandler
+interface ErrorType
+interface FixedString
+utils .. ErrorHandler
+utils .. ErrorType
+utils .. FixedString
+
+component shmem #palegreen
+interface File
+interface "Public interface:\nMappedPtr" as MappedPtr
+interface Mapping
+shmem .. File
+shmem .. MappedPtr
+shmem .. Mapping
+
+shmem .u.( ErrorHandler
+shmem .u.( ErrorType
+shmem .u.( FixedString
+
+legend right
+    --( requires
+    -- provides
+endlegend
+
+@enduml

@@ -1,0 +1,62 @@
+@startuml ClassMultiProviderKspOverview
+
+set namespaceSeparator ::
+!include ClassIRuntimeKeyContainer.iuml
+!include ClassIPersistantKeyManager.iuml
+!include ClassIRuntimeObject.iuml
+' !include ../config/ClassListConfig.iuml
+!include ../../common/CustomSkin.iuml
+
+hide @unlinked
+hide members
+
+Interface svc::crypto::ksp::IKeySlotManager
+Interface svc::crypto::ksp::IRuntimeKeyContainer
+Interface svc::crypto::ksp::IDeploymentManager
+
+package svc::crypto::config
+{
+    class ConfigFactory
+    interface IKeyManagerConfig
+}
+
+ConfigFactory -> IKeyManagerConfig
+ConfigFactory <-- svc::crypto::ksp::KeyStorageProvider
+
+note right of IKeyManagerConfig 
+    <b>added apis</b>
+    getDeployment()
+
+    <b>removed apis</b>
+    update()
+    clear()
+    getKeyMaterial()
+    getContentProps()
+    isKeySlotEmpty()        
+end note
+
+svc::crypto::ksp::KeyStorageProvider o-- svc::crypto::ksp::KeySlotManager
+svc::crypto::ksp::KeyStorageProvider o-- svc::crypto::ksp::RuntimeKeyContainer
+
+svc::crypto::ksp::IRuntimeKeyContainer <|.. svc::crypto::ksp::RuntimeKeyContainer
+svc::crypto::ksp::IKeySlotManager <|.. svc::crypto::ksp::KeySlotManager
+svc::crypto::ksp::DeploymentManager .|> svc::crypto::ksp::IDeploymentManager
+
+svc::crypto::ksp::RuntimeKeyContainer -o svc::crypto::ksp::KeySlotManager 
+
+svc::crypto::ksp::KeySlotManager o-- svc::crypto::ksp::DeploymentManager : getPersistentKeyManager()
+
+svc::crypto::ksp::DeploymentManager --> svc::crypto::providers::DeploymentConfig : get applicable persistent or \n runtime deployment implementation \n and determine compatibilty between them
+
+
+IKeyManagerConfig --o svc::crypto::ksp::KeyStorageProvider
+
+note top of svc::crypto::ksp::deployment::IRuntimeObject : allocateRuntimeHandle(), freeRuntimeHandle() etc
+note top of svc::crypto::ksp::deployment::IPersistantKeyManager : updateKeySlot(), Clear() etc
+svc::crypto::ksp::KeySlotManager *-- svc::crypto::ksp::deployment::IPersistantKeyManager
+svc::crypto::ksp::RuntimeKeyContainer *-- svc::crypto::ksp::deployment::IRuntimeObject
+
+svc::crypto::ksp::deployment::IPersistantKeyManager <-- svc::crypto::providers::DeploymentConfig
+svc::crypto::ksp::deployment::IRuntimeObject <-- svc::crypto::providers::DeploymentConfig
+
+@enduml

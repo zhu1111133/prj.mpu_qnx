@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd"> 
+ <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>phmdemoapp1_sc1_se1</SHORT-NAME>
+      <ELEMENTS>
+        <EXECUTABLE>
+          <SHORT-NAME>phm_sc1_se1_exe</SHORT-NAME>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="VRTE">
+                <SD GID="path">/opt/app/package1/phm_sc1_se1</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+          <ROOT-SW-COMPONENT-PROTOTYPE>
+            <SHORT-NAME>RootSwComponent1Prototype_sc1_se1</SHORT-NAME>
+            <APPLICATION-TYPE-TREF DEST="COMPOSITION-SW-COMPONENT-TYPE">/phm_sc1_se1_SEInterface/CompositionSwComponentType_sc1_se1</APPLICATION-TYPE-TREF>
+          </ROOT-SW-COMPONENT-PROTOTYPE>
+        </EXECUTABLE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

@@ -1,0 +1,22 @@
+SPDXID: SPDXRef-DOCUMENT
+creationInfo:
+  created: '2024-02-08T16:06:01Z'
+  creators:
+  - 'Organization: Robert Bosch GmbH'
+dataLicense: CC0-1.0
+documentNamespace: https://etas.com/spdx-oss-component-177b2f55-77f1-43ef-87e8-b3decb26b879
+name: SPDX Document for OSS component wolfssl
+packages:
+- SPDXID: SPDXRef-PACKAGE-wolfssl-0b300074-fcd4-4400-87f5-2fdecb719dc2
+  downloadLocation: NONE
+  filesAnalyzed: false
+  homepage: https://github.com/wolfSSL/wolfssl/
+  licenseConcluded: NONE
+  licenseDeclared: LicenseRef-scancode-proprietary-license
+  name: wolfssl
+  versionInfo: 5.7.2
+relationships:
+- relatedSpdxElement: SPDXRef-PACKAGE-wolfssl-0b300074-fcd4-4400-87f5-2fdecb719dc2
+  relationshipType: DESCRIBES
+  spdxElementId: SPDXRef-DOCUMENT
+spdxVersion: SPDX-2.3

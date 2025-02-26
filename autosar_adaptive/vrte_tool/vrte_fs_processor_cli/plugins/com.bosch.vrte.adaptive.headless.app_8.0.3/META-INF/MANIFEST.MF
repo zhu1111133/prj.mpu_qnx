@@ -1,0 +1,51 @@
+Manifest-Version: 1.0
+Created-By: Maven Archiver 3.5.0
+Build-Jdk-Spec: 11
+Bundle-ManifestVersion: 2
+Bundle-Name: VRTE Adaptive Headless App
+Bundle-SymbolicName: com.bosch.vrte.adaptive.headless.app;singleton:=tru
+ e
+Automatic-Module-Name: com.bosch.vrte.adaptive.headless.app
+Bundle-Version: 8.0.3
+Bundle-RequiredExecutionEnvironment: JavaSE-11
+Require-Bundle: org.eclipse.core.runtime,org.eclipse.core.resources;bund
+ le-version="3.11.1",org.eclipse.emf.common;bundle-version="2.12.0",org.
+ artop.aal.converters,org.artop.aal.autosar40,org.artop.aal.autosar40.se
+ rvices,org.artop.aal.autosar40.converters,org.artop.aal.autosar450,org.
+ artop.aal.autosar450.services,org.artop.aal.gautosar,org.artop.aal.gaut
+ osar.services,org.artop.aal.serialization,org.eclipse.sphinx.emf.worksp
+ ace,com.google.inject,com.bosch.vrte.adaptive.core.base.services,com.bo
+ sch.vrte.adaptive.core.cli.api,com.bosch.vrte.adaptive.usagelicense,org
+ .eclipse.emf.ecore,com.bosch.vrte.adaptive.autosar.util
+Export-Package: com.bosch.vrte.adaptive.headless.app,com.bosch.vrte.adap
+ tive.headless.app.impl,com.bosch.vrte.adaptive.headless.app.migrator,co
+ m.bosch.wbp.mic.core.interfaces;x-friends:="com.bosch.vrte.adaptive.hea
+ dless.core.tests",com.bosch.wbp.mic.core.interfaces.model.metadata;x-fr
+ iends:="com.bosch.vrte.adaptive.headless.core.tests",com.bosch.wbp.mic.
+ core.persistence;x-friends:="com.bosch.vrte.adaptive.headless.core.test
+ s",net.sourceforge.argparse4j,net.sourceforge.argparse4j.inf
+Bundle-ClassPath: .,miclib/com.bosch.wbp.logging.api-1.0.0.jar,miclib/co
+ m.bosch.wbp.mic.core-1.0.0-SNAPSHOT.jar,miclib/com.bosch.wbp.mic.core.e
+ pl-1.0.0-SNAPSHOT.jar,miclib/com.bosch.wbp.mic.core.persistence-1.0.0-S
+ NAPSHOT.jar,miclib/com.bosch.wbp.mic.core.tools-1.0.0-SNAPSHOT.jar,micl
+ ib/com.bosch.wbp.mic.dgs.importer-1.0.0-SNAPSHOT.jar,miclib/com.bosch.w
+ bp.utils-1.0.0.jar,miclib/log4j-api-2.0-beta4.jar,miclib/common-3.6.200
+ -v20130402-1505.jar,miclib/commons-collections-3.2.1.jar,miclib/commons
+ -io-2.4.jar,miclib/commons-lang-2.6.jar,miclib/org.apache.commons.colle
+ ctions-3.2.1.jar,miclib/org.apache.commons.io-2.4.jar,miclib/org.apache
+ .commons.lang-2.6.jar,lib/argparse4j_4.8.1.x.jar
+Service-Component: OSGI-INF/com.bosch.vrte.adaptive.headless.app.impl.Ma
+ inCommand.xml,OSGI-INF/com.bosch.vrte.adaptive.headless.app.migrator.Ve
+ rsionMigrator.xml,OSGI-INF/com.bosch.vrte.adaptive.headless.app.impl.MI
+ CCommand.xml,OSGI-INF/com.bosch.vrte.adaptive.headless.app.CommandRunna
+ bleHelperImpl.xml,OSGI-INF/com.bosch.vrte.adaptive.headless.app.impl.Sc
+ hemaValidation.xml,OSGI-INF/com.bosch.vrte.adaptive.headless.app.impl.S
+ erializerCommand.xml,OSGI-INF/com.bosch.vrte.adaptive.headless.app.impl
+ .LoaderCommand.xml
+Bundle-ActivationPolicy: lazy
+Eclipse-BundleShape: dir
+Import-Package: com.bosch.vrte.adaptive.validation.core.errors,com.bosch
+ .vrte.adaptive.validation.core.validator,org.apache.log4j;version="1.2.
+ 15",org.osgi.service.component.annotations;version="1.2.0"
+Bundle-Vendor: Robert Bosch GmbH
+

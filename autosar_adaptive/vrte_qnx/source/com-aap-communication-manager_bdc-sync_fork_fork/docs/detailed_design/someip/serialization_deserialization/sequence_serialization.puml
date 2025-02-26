@@ -1,0 +1,40 @@
+@startuml
+actor Client
+
+participant RootSerializer
+participant NestedSerializer
+participant PrimitiveSerializer
+
+Client -> RootSerializer: serialize(targetbuffer, maxsize, rootObject)
+RootSerializer -> NestedSerializer: computeSerializedSize(nestedObject)
+
+activate NestedSerializer
+NestedSerializer -> PrimitiveSerializer: computeSerializedSize(primitiveObject)
+
+activate PrimitiveSerializer
+PrimitiveSerializer -> PrimitiveSerializer: calculate size
+deactivate PrimitiveSerializer
+
+NestedSerializer -> NestedSerializer: compute size of nested member
+deactivate NestedSerializer
+
+RootSerializer -> RootSerializer: compute size of root member
+deactivate RootSerializer
+
+RootSerializer -> NestedSerializer: serialize(targetbuffer, maxsize, nestedObject)
+activate RootSerializer
+
+activate NestedSerializer
+NestedSerializer -> PrimitiveSerializer: serialize(targetbuffer, maxsize, primitiveObject)
+
+activate PrimitiveSerializer
+PrimitiveSerializer -> PrimitiveSerializer: write primitive value to buffer
+deactivate PrimitiveSerializer
+
+NestedSerializer -> NestedSerializer: serialize nested member
+deactivate NestedSerializer
+
+deactivate RootSerializer
+
+Client <- RootSerializer: serialization result (true/false)
+@enduml

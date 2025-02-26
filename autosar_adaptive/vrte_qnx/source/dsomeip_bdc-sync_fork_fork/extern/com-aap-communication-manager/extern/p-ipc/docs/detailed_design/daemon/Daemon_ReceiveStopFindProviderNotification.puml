@@ -1,0 +1,34 @@
+@startuml Daemon_ReceiveStopFindProviderNotification
+!pragma teoz true
+
+title PIPC Daemon: Receive Stop Find Provider Notification\n
+
+box Process A
+participant "PIPC SD Runtime" as SdRuntimeA
+end box
+
+box Daemon
+participant "PIPC SD Server" as SdServer
+participant "SdRegistry" as SdRegistry
+participant "SdEntryUsers" as SdUsers
+end box
+
+SdRuntimeA -> SdServer : send(SdSocket socket, StopFindProviderNotification msg)
+activate SdServer
+SdServer -> SdServer : lock registryMutex
+SdServer -> SdRegistry : find(msg.providerId)
+activate SdRegistry
+return SdEntry*
+alt SdEntry != nullptr
+    SdServer -> SdUsers : SdEntry->userProcs.find(socket.getProcEntry())
+    activate SdUsers
+    return User*
+    alt User != nullptr
+        SdServer -> SdServer : User->isRegistered = false
+        SdServer -> SdServer : User->isPending    = false
+    end
+end
+
+deactivate SdServer
+
+@enduml

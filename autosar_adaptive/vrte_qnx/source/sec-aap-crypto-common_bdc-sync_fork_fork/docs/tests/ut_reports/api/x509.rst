@@ -1,0 +1,100 @@
+----
+x509
+----
+
+*******************
+X509Provider_UT
+*******************
+
+.. test_spec:: TestX509ProviderImpl
+    :id: TS_X509Provider_UT
+    :status: accepted
+    :links: TS_BT_X509Certificate, TS_BT_X509DN, TS_BT_X509DnAPIs, TS_BT_X509ImportFindAPIs, TS_BT_X509LoadAPIs, TS_BT_X509Parse
+    :tests: SB_LIB_ARA_CRYPTO, SB_EXE_CRYPTO_DAEMON
+
+    .. test-file:: X509Provider_UT
+        :file: _test_reports/_ut_reports/X509Provider_UT_report.xml
+        :id: X509Provider_UT_report
+        :auto_suites:
+        :auto_cases:
+
+*******************
+X509ProviderPart2_UT
+*******************
+
+.. test_spec:: TestX509ProviderImpl
+    :id: TS_X509ProviderPart2_UT
+    :status: accepted
+    :links: TS_BT_X509Certificate, TS_BT_X509DN, TS_BT_X509DnAPIs, TS_BT_X509ImportFindAPIs, TS_BT_X509LoadAPIs, TS_BT_X509Parse
+    :tests: SB_LIB_ARA_CRYPTO, SB_EXE_CRYPTO_DAEMON
+
+    .. test-file:: X509Provider_UT
+        :file: _test_reports/_ut_reports/X509ProviderPart2_UT_report.xml
+        :id: X509ProviderPart2_UT_report
+        :auto_suites:
+        :auto_cases:
+
+************************
+X509PublicKeyInfoImpl_UT
+************************
+
+.. test_spec:: X509PublicKeyInfoImpl
+    :id: TS_X509PublicKeyInfoImpl_UT
+    :links: TS_BT_X509PublicKeyInfo
+    :tests: SB_LIB_ARA_CRYPTO, SB_EXE_CRYPTO_DAEMON
+
+    .. test-file:: X509PublicKeyInfoImpl_UT
+        :file: _test_reports/_ut_reports/X509PublicKeyInfoImpl_UT_report.xml
+        :id: X509PublicKeyInfoImpl_UT_report
+        :auto_suites:
+        :auto_cases:
+
+
+************************
+X509PublicKeyInfoImplPart2_UT
+************************
+
+.. test_spec:: X509PublicKeyInfoImpl
+    :id: TS_X509PublicKeyInfoImplPart2_UT
+    :links: TS_BT_X509PublicKeyInfo
+    :tests: SB_LIB_ARA_CRYPTO, SB_EXE_CRYPTO_DAEMON
+
+    .. test-file:: X509PublicKeyInfoImplPart2_UT
+        :file: _test_reports/_ut_reports/X509PublicKeyInfoImplPart2_UT_report.xml
+        :id: X509PublicKeyInfoImplPart2_UT_report
+        :auto_suites:
+        :auto_cases:
+
+*************
+X509DnImpl_UT
+*************
+
+.. test_spec:: testX509Dn
+    :id: TS_X509DnImpl_UT
+    :links:  TS_BT_X509DN
+    :tests: SB_LIB_ARA_CRYPTO, SB_EXE_CRYPTO_DAEMON
+
+    .. test-file:: X509DnImpl_UT
+        :file: _test_reports/_ut_reports/X509DnImpl_UT_report.xml
+        :id: X509DnImpl_UT_report
+        :auto_suites:
+        :auto_cases:
+
+*******************
+CertificateImpl_UT
+*******************
+
+.. test_spec:: TestCertificateImpl
+    :id: TS_CertificateImpl_UT
+    :tests: SWS_CRYPT_40203,SWS_CRYPT_40154,SWS_CRYPT_40159,SWS_CRYPT_40151,SWS_CRYPT_40158,SWS_CRYPT_40155,SWS_CRYPT_40156,SWS_CRYPT_40153,SWS_CRYPT_40152,SWS_CRYPT_40150
+
+    .. test-file:: CertificateImpl_UT
+        :file: _test_reports/_ut_reports/CertificateImpl_UT_report.xml
+        :id: CertificateImpl_UT_report
+        :auto_suites:
+        :auto_cases:
+
+
+
+
+        

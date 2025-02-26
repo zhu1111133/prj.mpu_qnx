@@ -1,0 +1,37 @@
+@startuml multi CP
+
+skinparam linetype ortho
+
+package "Source files" as srcF {
+    folder "crypto_ipc" {
+        file "CryptoProviderIds.hpp" as cpids
+    }
+    folder "crypto_svc" {
+        folder "CryptoProvider 1" as cp1
+        folder "CryptoProvider 2" as cp2
+        file "Entrypoint.hpp" as entry
+    }
+    
+}
+
+file "registry.json" as reg {
+    agent "value" as valueVal
+    agent "name" as nameStr
+    nameStr <-l-> valueVal
+}
+
+file "machine design" as arxml {
+    agent "CRYPTO-MODULE-INSTANTIATION\n  CRYPTO-PROVIDER\n<b>   SHORT-NAME" as cpmi
+}
+
+cpids .r.> entry
+
+reg -u-> cpids : generate
+reg -u-> entry : modify
+nameStr -u-> cpmi : generate
+
+entry .u.> cp1
+entry .u.> cp2
+
+
+@enduml

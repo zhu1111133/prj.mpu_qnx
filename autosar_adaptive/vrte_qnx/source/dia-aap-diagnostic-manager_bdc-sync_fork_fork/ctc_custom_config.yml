@@ -1,0 +1,1 @@
+blacklist_data: ['*/tests/*', '_vrte_fs_cache', '_ut_tools', '_build', '*/utests/*', '*/ut/*', '*/core/src/dia_coreplugin_updownload/*', 'example', '*/core/src/dia_coreplugin_srvhdl_internal/*', '*/core/src/dia_coreplugin_dynamic_loader/*', '*/core/src/dia_coreadapter_trace_aralog/*', '*/core/src/dia_coreadapter_trace/*', '*/core/src/dia_coreadapter_app_state_management/*']

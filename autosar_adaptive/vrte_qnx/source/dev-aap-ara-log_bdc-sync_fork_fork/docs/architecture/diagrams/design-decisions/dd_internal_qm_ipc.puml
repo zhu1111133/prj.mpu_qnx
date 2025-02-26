@@ -1,0 +1,38 @@
+@startuml
+
+title "QM LOG library implementation using DLT library & unix sockets"
+
+cloud "ASIL certified" {
+[Adaptive Application/Functional Cluster]
+package "lib-aralog-*" as libaralog {
+[LogManager]
+    rectangle "Consumer thread" {
+      [Console Sink]
+      [DLT Sink]
+    }
+}
+[Adaptive Application/Functional Cluster] -down-> libaralog : Link
+}
+
+cloud "OSS (QM level)" {
+[rb-dltd]
+[libdlt] #Red
+}
+
+[Console]
+[DLT Viewer]
+
+libaralog ->  [libdlt] : **Link**
+[LogManager] -[hidden]down-> [DLT Sink]
+[libdlt] -down- [rb-dltd] : **Unix Socket**
+[libdlt] -> [rb-dltd] : Log message
+[rb-dltd] -left-> [libdlt] : Injection message
+[libdlt] -left-> [LogManager] : Injection message
+[LogManager] -right-> [libdlt] : User message
+[rb-dltd] -up-> [File] : file
+[Console Sink] -down--> [Console] : stdout
+[DLT Sink] -right-> [libdlt] : Log message
+[rb-dltd] -down-> [DLT Viewer] : Log message
+[DLT Viewer] -up-> [rb-dltd] : Control/Injection message
+
+@enduml

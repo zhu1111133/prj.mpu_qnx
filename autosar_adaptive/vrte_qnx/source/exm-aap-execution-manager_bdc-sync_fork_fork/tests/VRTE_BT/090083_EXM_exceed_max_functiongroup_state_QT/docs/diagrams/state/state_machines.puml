@@ -1,0 +1,36 @@
+@startuml
+
+title SoftwareCluster SWCL_ExM_QT
+
+' MachineFG
+state "FunctionGroup: MachineFG" as MachineFG {
+    state "Off" as off_machinefg
+
+    [*] --> off_machinefg
+    off_machinefg --r> Startup
+
+    Startup -d-> Shutdown
+    Startup -d-> Restart
+
+    Shutdown --> [*]
+    Restart --> [*]
+}
+
+
+' DefaultFG
+state "FunctionGroup: DefaultFG" as DefaultFG {
+    state "Off" as off_defaultfg
+    state "/FunctionGroups/DefaultFG/Verify[1-20]" as verify_defaultfg_1_20
+
+    [*] --> off_defaultfg
+    off_defaultfg -[dotted]-> On
+
+    On : process_A
+    On -[dotted]-> off_defaultfg
+
+    verify_defaultfg_1_20 : process_A
+    On -[dotted]-> verify_defaultfg_1_19
+    verify_defaultfg_1_20 -[dotted]-> off_defaultfg
+}
+
+@enduml

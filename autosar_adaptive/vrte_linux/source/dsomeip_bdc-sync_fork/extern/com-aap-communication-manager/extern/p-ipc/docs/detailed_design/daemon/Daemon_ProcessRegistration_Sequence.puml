@@ -1,0 +1,56 @@
+@startuml Daemon_ProcessRegistration_Sequence
+!pragma teoz true
+
+title PIPC Daemon: Process Registration\n
+
+box Process
+participant "QNX Connection /\nUDS Socket" as ProcessSocket
+end box
+
+box Daemon
+participant "QNX Channel /\nUDS Socket" as SdSocket
+participant "PIPC SD Server" as SdServer
+participant "ProcRegistry" as ProcRegistry
+participant "ProcEntry" as ProcEntry
+end box
+
+
+activate ProcessSocket
+ProcessSocket -> SdSocket : connect & \nsendRequest(ProcessId, kRegisterReq)
+ProcessSocket -> ProcessSocket : block on socket rx
+activate SdSocket
+SdSocket -> SdSocket : get uid
+SdSocket -> SdServer : register(ProcessId, uid)
+activate SdServer
+SdServer -> ProcRegistry : get(ProcessId, created)
+activate ProcRegistry
+return ProcEntry*
+alt ProcEntry != nullptr && ProcEntry.state == kTerminated
+    SdServer -> ProcEntry : setAccessPermission(uid, created)
+    activate ProcEntry
+    ProcEntry -> ProcEntry : set or verify acl permissions
+    return true / false
+    alt setAccessPermission fails
+        SdServer --> SdSocket : kRegisterDeny
+        SdSocket --> ProcessSocket : reply(kRegisterDeny)
+    else setAccessPermission is successful
+        SdServer -> SdServer : set Process.state to kRunning
+        SdServer -> SdServer : ProcEntry.listener.start()
+        SdServer --> SdSocket : kRegisterAck, ProcEntry.socketId
+        SdSocket --> ProcessSocket : reply(kRegisterAck, socketId)
+        alt fail to send reply
+            SdServer -> SdServer : set Process.state to kTerminated
+            SdServer -> SdServer : ProcEntry.listener.stop()
+        end
+        deactivate SdServer
+    end
+else ProcEntry == nullptr || ProcEntry.state == kRunning
+    SdServer --> SdSocket : kRegisterDeny
+    SdSocket --> ProcessSocket : reply(kRegisterDeny)
+end
+deactivate SdSocket
+deactivate ProcessSocket
+
+
+
+@enduml

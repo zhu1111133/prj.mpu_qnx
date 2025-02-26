@@ -1,0 +1,37 @@
+@startuml
+package stm_generic_lib {
+  [Supervision Handler] #00C0FF
+  [Supervision Handler] -l(0-> [EH] : CIEventAcceptor
+  [EH] -r(0-> [Supervision Handler]: CIEventAcceptor
+  [STM Subsystems] -(0-> [EH]: CIEventAcceptor
+  [EH] -d(0-> [STM Subsystems]: CIEventAcceptor
+}
+
+package stm_project_daemon {
+  [Supervision Handler Project] #00C0FF
+  [EH] -d(0-> [STM Interface Plugins]: CIExternalInterface
+  [STM Interface Plugins] -d(0-> [EH]: CIEventAcceptor
+}
+
+package phm_lib {
+  [Platform Health Management]
+}
+
+[Supervision Handler Project] -d(0-> [Platform Health Management] : SupervisedEntity
+note right on link
+offers ReportCheckpoint() interface
+end note
+[Supervision Handler Project]  --|> [Supervision Handler]
+
+stm_project_daemon -[hidden]d-> stm_generic_lib
+stm_generic_lib -[hidden]r-> phm_lib
+
+note bottom of [STM Subsystems]
+  e.g. CM, FGM, SM, OSM
+end note
+
+note top of [STM Interface Plugins]
+  e.g. UpdateRequest, EcuResetRequest, DiagnosticMonitor
+end note
+
+@enduml

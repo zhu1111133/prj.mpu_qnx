@@ -1,0 +1,25 @@
+@startuml
+
+box "client" #LightGrey
+actor main
+end box
+
+box "tsync-lib" #LightGreen
+entity SynchronizedTimeBaseProvider
+entity SharedMemTimeBaseWriter
+end box
+
+box "tsync-ptp-lib" #LimeGreen
+entity "tsync-ptp-lib"
+end box
+
+main -> SynchronizedTimeBaseProvider : SetTime [Timestamp]
+SynchronizedTimeBaseProvider -> SynchronizedTimeBaseProvider : UpdateTime [Timestamp]
+SynchronizedTimeBaseProvider -> SharedMemTimeBaseWriter : writes Timestamp and associated VLT
+SynchronizedTimeBaseProvider -> "tsync-ptp-lib" : TSync_TransmitGlobalTime [TSync_SynchronizedTimeBaseType]
+"tsync-ptp-lib"  -> "tsync-ptp-lib"  : registered TransmitGlobalTimeCallback \n Note: implemented in ptpd
+"tsync-ptp-lib"  -> SynchronizedTimeBaseProvider : TSync_ReturnType
+SynchronizedTimeBaseProvider -> main : ara::core::Result<void>
+
+
+@enduml

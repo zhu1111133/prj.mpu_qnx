@@ -1,0 +1,67 @@
+@startuml
+
+title
+Size Computation Activity Diagram
+end title
+
+start
+
+:Client initiates size computation;
+
+:Call computeSerializedSize on RootSerializer;
+note right: Handling Root Object
+
+while (Nested Members?) is (yes)
+  :Call computeSerializedSize on NestedSerializer;
+  :Check if member is primitive;
+
+  if (Primitive Type) then (yes)
+    :Compute size of primitive value;
+  else (no)
+    :Call computeSerializedSize on NestedSerializer;
+  endif
+endwhile
+
+:Complete size computation of Root Object;
+
+stop
+@enduml
+
+@startuml
+
+title
+Serialization Activity Diagram
+end title
+
+start
+
+:Client initiates serialization;
+:Call serialize on RootSerializer;
+note right: Handling Root Object
+
+while (More Members?) is (yes)
+  :Call computeSerializedSize on Member;
+  :Check if size exceeds buffer size;
+  if (Size exceeds?) then (yes)
+    :Return error;
+    stop
+  endif
+
+  if (Member has TLV Data Id?) then (yes)
+    :Compute Wire Type;
+    :Write Tag;
+  endif
+
+  :Check if member is primitive;
+  if (Primitive Type?) then (yes)
+    :Serialize primitive value;
+  else (no)
+    :Call serialize on NestedSerializer;
+    note right: Handling Nested Object
+  endif
+endwhile
+
+:Complete serialization of Root Object;
+
+stop
+@enduml

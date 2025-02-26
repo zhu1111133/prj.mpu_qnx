@@ -1,0 +1,131 @@
+@startuml
+
+title NmNetworkHandle state change causes StateMachine state change
+
+note across : this diagram shows only the relevant elements for the NM-STM interaction
+
+box "StateManagement" #LightBlue
+    participant "<<StateMachine>>\nAgent_01" as agent1
+    participant StateMachineManager as smm
+    participant "<<ServiceInterface>>\nNetworkState" as nm_if
+end box
+participant NM as nm
+entity "PartialNetwork_1" as pn1 #00FFFF
+
+activate agent1
+activate nm
+activate smm
+
+== STM-NM ara::com phase ==
+
+nm_if ->> nm : subscribe to all offered \nService Instances from the \nNetworkState Service Interface
+activate nm_if
+nm_if <<-- nm
+deactivate nm_if
+
+note left nm 
+    Based on the current example:
+    - 1 Service Instance is offered: 1000
+
+    This is the only relevant information for the
+    NetworkState plugin.
+end note
+
+== Adaptive machine running ==
+
+note across
+    Assumption:
+    - The MachineFG::Startup was reached.
+    - The Controller and its interfaces are ready.
+    - Agent1 is already initialized and in S_Off.
+    - Adaptive applications are already connected to the service interfaces from Controller and Agent1.
+end note
+
+== PartialNetwork_1 get active ==
+
+loop nm messages periodically received
+    pn1 -> nm : nm_message
+    activate pn1
+end
+
+nm -> nm : recognizes PartialNetwork_1 is active
+nm ->> nm_if : NetworkCurrentState(kFullCom)
+activate nm_if
+
+== NM interacts with SMM ==
+
+nm_if ->> smm : EV_NM_NOTIFY_NMH_STATE, "1000;kFullCom"
+deactivate nm_if
+
+smm -> smm : get NmNetworkShortname\n by ServiceID
+note right of smm : 1000 --> PartialNetwork_1
+
+smm -> smm : get StateMachine(s)\n by NmNetworkShortname
+note right of smm : PartialNetwork_1 --> Agent_01
+
+note right of smm #FFFF00 
+    The AR-122197 shall clarify the concept
+    1 NmNetworkHandle change, causes multiple StateMachines to change
+end note
+
+smm -> smm : construct Trigger
+note right of smm
+    Pattern: 
+       - <NmNetworkHandle Shortname>/
+       - <enum value based on StateManagementNmActionItem.NmStateRequestEnum>
+    
+    For this example: PartialNetwork_1/fullCom
+end note 
+
+== StateMachineState transition triggered by NM ==
+
+smm -> agent1 : transition request\n(PartialNetwork_1/fullCom)
+
+agent1 -> agent1 : is trigger valid?
+
+group #Pink rejected request
+    note right of agent1 
+        If Trigger value not in TransitionRequestTable
+        or no Trigger-CurrentState match was found,
+        then no StateMachineState transition shall happen.
+
+        Agent_01 remains in S_Off
+    end note
+
+    note right of agent1
+        Note that the NetworkHandle change is just a Notification,
+        therefore no response is sent back to the 
+        NetworkState component, since there is also 
+        no way to give feedback to the NetworkManagement.
+    end note 
+
+    note right of agent1 #FFFF00 
+        AR-122198 covers the topic, if the StateMachine
+        should "actively" check the status of the NetworkHandle
+        whenever a new StateMachineState is reached.
+    end note
+else #LightGreen
+
+    note right of agent1 
+        From TransitionRequestTable
+
+        Trigger : PartialNetwork_1/fullCom
+        CurrentState : S_Off
+        NextState : S_On
+    end note 
+
+    == StateMachineState S_On ==
+
+    agent1 -> agent1 : start processing ActionList
+
+    note right of agent1
+        Skipping ActionList processing. 
+        In case errors occur at this step they will be handled 
+        inside Error Recovery feature concept
+    end note
+
+    agent1 -> agent1 : S_On ActionList complete
+
+end
+
+@enduml

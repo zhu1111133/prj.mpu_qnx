@@ -1,0 +1,121 @@
+@startuml
+title JsonParser class diagram
+
+JsonParserBaseItem <|-- JsonParserInvalidItem
+JsonParserBaseItem <|-- JsonParserFalseItem
+JsonParserBaseItem <|-- JsonParserTrueItem
+JsonParserBaseItem <|-- JsonParserBaseItemWithString
+JsonParserBaseItem <|-- JsonParserWhitespaceItem
+JsonParserBaseItem <|-- JsonParserNullItem
+JsonParserBaseItem <|-- JsonParserValueItem
+JsonParserBaseItem <|-- JsonParserArrayItem
+JsonParserBaseItem <|-- JsonParserObjectItem
+JsonParserBaseItem <-- JsonParserItemFactory:create
+JsonParserBaseItem <-- JsonParser:use
+JsonParserBaseItemWithString <|-- JsonParserNumberItem
+JsonParserBaseItemWithString <|-- JsonParserStringItem
+JsonStorerInterface <-- JsonParserArrayItem:use
+JsonStorerInterface <-- JsonParserValueItem:use
+JsonStorerInterface <-- JsonParserObjectItem:use
+JsonStorerInterface <-- JsonParser
+JsonStorerInterface <|-- EcuCfgStorer
+JsonParserItemFactory *--JsonParser
+JsonParserInterface <|-- JsonParser
+JsonInputInterface <-- JsonParser:use
+JsonMemory *-- JsonParserItemFactory
+JsonInputInterface <|-- JsonInputIStream
+class JsonParserBaseItem
+{
+    +JsonError parse(input)
+}
+class JsonParserInvalidItem
+{
+    +JsonError parse(input)
+}
+class JsonParserFalseItem
+{
+    +JsonError parse(input)
+}
+class JsonParserTrueItem
+{
+    +JsonError parse(input)
+}
+class JsonParserNumberItem
+{
+    +JsonError parse(input)
+}
+class JsonParserStringItem
+{
+    +JsonError parse(input)
+}
+class JsonParserBaseItemWithString
+{
+    +template <class T>allocate()
+}
+class JsonMemory
+{
+    +template <class T>allocate()
+}
+class JsonInputIStream
+{
+    +bool get(c)
+    -bool internal_getc(c)
+}
+class JsonParserItemFactory
+{
+    +JsonParserBaseItem *create(char)
+}
+class JsonParserWhitespaceItem
+{
+    +JsonError parse(input)
+}
+class JsonParserNullItem
+{
+    +JsonError parse(input)
+}
+class JsonParserValueItem
+{
+    +JsonError parse(input)
+}
+class JsonParser
+{
+JsonParser(size memsize, void *mem, JsonStorer)
+    +parse(input, uin32_t max_caller_deepness)
+}
+class JsonParserInterface
+{
+    +JsonInputInterface *create_parser(...)
+    +parse(input, uin32_t max_caller_deepness)
+}
+class JsonParserArrayItem
+{
+    +JsonError parse(input)
+}
+class JsonParserObjectItem
+{
+    +JsonError parse(input)
+}
+class JsonStorerInterface
+{
+    +bool CreateAndEnterArray(const char *)
+    +bool CreateAndEnterArrayAnonymous()
+    +bool CreateAndEnterObject(const char *)
+    +bool CreateAndEnterObjectAnonymous()
+    +bool AddXXXToObject(const char *, ...)
+    +bool AddXXXToArray(....)
+    +bool CloseAndLeaveArray()
+    +bool CloseAndLeaveObject()
+}
+class EcuCfgStorer
+{
+    +bool CreateAndEnterArray(const char *)
+    +bool CreateAndEnterArrayAnonymous()
+    +bool CreateAndEnterObject(const char *)
+    +bool CreateAndEnterObjectAnonymous()
+    +bool AddXXXToObject(const char *, ...)
+    +bool AddXXXToArray(....)
+    +bool CloseAndLeaveArray()
+    +bool CloseAndLeaveObject()
+}
+
+@enduml

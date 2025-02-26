@@ -1,0 +1,79 @@
+@startuml
+robust "PHM-Daemon" as PHM
+concise "Machine" as Machine
+concise "Function Group 1" as FG1
+robust "Process A" as A
+robust "Process B" as B
+robust "Process C" as C
+robust "Process D" as D
+robust "Process E" as E
+
+@0
+PHM is Idle
+Machine is Off
+FG1 is OFF
+A is Idle
+B is Idle
+C is Idle
+D is Idle
+E is Idle
+
+@1
+Machine is {-}
+
+@1.2
+PHM is Running
+
+@1.5
+A -> Machine@+2.5
+A is Running
+
+@2.5
+A is Terminated : self terminating
+
+@2.8
+B -> A : dependency
+
+@3
+Machine is Startup
+B is Running
+
+@5
+Machine is {-}
+B is Terminated
+
+@5.1
+B is Idle
+
+@5.2
+B is Running : Restarted for Machine state Runnning
+Machine is Runnning
+FG1 is {-}
+C is Running : Started for FG1 Running
+
+@6
+D is Running : Started for FG1 Running
+
+@7
+E --> FG1 : all required processes\nare running
+E is Running : Started for FG1 Running
+FG1 is Running
+
+@15
+FG1 is {-}
+
+@15.5
+C is Terminated
+
+@16
+D is Terminated
+
+@17
+E -> FG1 : all required processes\nare terminated
+E is Terminated
+FG1 is Off
+
+highlight 1.5 to 2.5 #LightYellow : Example PHM Monitoring for\nPocess "A":\n- Requested for M:Startup\n- Start: "A" kRunning\n- Stop: Exit or send SigTerm to "A"
+highlight 6 to 16 #LightCyan : Example PHM Monitoring for\nProcess "D":\n- Requested for FG1:Running\n- Start: "D" kRunning\n- Stop: Send SigTerm to "D"
+
+@enduml

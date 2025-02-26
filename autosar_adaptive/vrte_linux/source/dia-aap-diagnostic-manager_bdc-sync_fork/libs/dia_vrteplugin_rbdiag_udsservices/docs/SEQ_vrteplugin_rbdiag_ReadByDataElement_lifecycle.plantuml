@@ -1,0 +1,71 @@
+@startuml
+'@copyright 2021-2023 ETAS GmbH. All rights reserved.
+
+title dia_vrteplugin_rbdiag_udsservice : ReadByDataElement - Lifecycle
+skinparam wrapWidth 200
+
+participant Tester
+box DM
+participant dia_vrte_flatcfg
+participant "dia::vrteplugin::rbdiag::\nudsservices::Plugin" as plugin
+participant "dia::vrteplugin::rbdiag::\nudsservices::ServiceCreator" as service_creator
+participant "dia::vrteplugin::rbdiag::udsservices::\nAraComUdsServiceFactory" as service_factory
+participant "dia::vrteplugin::rbdiag::udsservices::\nReadByDataElement" as service_handler
+participant "dia::vrteplugin::rbdiag::udsservices::\nAraComUdsServiceHandlerWrapper" as proxy_wrapper
+participant "bosch::vrte::dia::rb_diag_udsservices::ara_com::servicehandler::\nproxy::ServiceHandlerProxy" as proxy
+end box
+
+== Initialization ==
+[->plugin**
+plugin->service_creator**
+[->dia_vrte_flatcfg++
+dia_vrte_flatcfg->dia_vrte_flatcfg: mapping = DiagnosticDataPortMapping\nthat references the particular DID is stored in ARADIAGD::DiaVrtepluginRbdiagUdsservices::ReadDataByElement structure from aradiagd__<SWCL>.bin
+
+ref over dia_vrte_flatcfg
+See UDS Service Processing: Initialization
+end ref
+return
+...
+[->plugin++: install()
+ref over plugin, service_creator, service_factory
+See UDS Service Processing: Initialization
+end ref
+loop services in configuration
+service_creator->service_factory++: rdbi_service = createReadDataByIdentifierElement(\nconst ARADIAGDFlatBuffer::ReadDataByElement&)
+ref over  service_factory, service_handler, proxy_wrapper
+See UDS Service Processing: Initialization
+end ref
+service_factory->service_handler**: rdbi_service = std::make_shared<ReadByDataElement>(\ndid, processProxyHandlerList, maxResponseLength)
+return rdbi_service
+service_creator->service_creator: activatables.push_back(rdbi_service)
+end
+ref over  plugin, service_factory
+See UDS Service Processing: Initialization
+end ref
+
+
+[->plugin++: activate()
+plugin->service_creator++: activateServices()
+loop for (activatable : activatables)
+service_creator->service_handler++: activatable->activate()
+service_handler->service_handler: pEngineCustomer = engine::getInstanceOfEngineManager()
+service_handler->service_handler: pEngineCustomer->bAddServiceHandler(this)
+return
+end
+return
+return
+
+== Destruction ==
+...
+[->plugin++: deactivate()
+ref over  plugin, service_factory
+See UDS Service Processing: Destruction
+end ref
+return
+...
+[->plugin++: deinstall()
+return
+...
+[->plugin!!
+plugin->service_creator!!
+@enduml

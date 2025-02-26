@@ -1,0 +1,76 @@
+@startuml Daemon_AraOfferService_Sequence
+!pragma teoz true
+
+title SD: Proxy Scenarios\n
+
+box Process
+participant "User Code" as User
+participant "Proxy" as Proxy
+participant "Runtime (ARA SD Client)" as SdClient
+end box
+
+box Daemon / Gateway
+participant "ARA SD Server" as SdServer
+end box
+
+box Sec Lib
+participant "IAM Interface" as IamInterface
+end box
+
+group FindService
+    User -> Proxy : Proxy::FindService(InstanceId)
+    activate Proxy
+    Proxy -> SdClient : findService(VersionedServiceId, \n\tRequiredVersionedInstanceIdentifiers)
+    activate SdClient
+    SdClient --> SdServer : FindServiceRequest
+    activate SdServer
+    SdClient -> SdClient : block on socket rx
+    SdServer -> SdServer : resolve request
+    alt FindService granted
+        SdServer -> IamInterface : isFindGranted
+        activate IamInterface
+        IamInterface -> SdServer : Grant exists
+        deactivate IamInterface
+        SdServer --> SdClient : FindServiceReply
+        SdClient --> Proxy : ServiceHandleContainer
+        Proxy --> Proxy : filter blacklist and minor versions
+        Proxy --> User : ServiceHandleContainer
+    else FindService not granted
+        SdServer -> IamInterface : isFindGranted
+        activate IamInterface
+        IamInterface -> SdServer : Grant not exists
+        deactivate IamInterface
+        SdServer --> SdClient : FindServiceReply
+        deactivate SdServer
+        SdClient --> Proxy : ServiceHandleContainer
+        Proxy --> User : ServiceHandleContainer
+    end
+end
+
+group Proxy Construction
+    User -> Proxy : construct with ServiceHandle
+    activate Proxy
+    alt Construct Proxy not granted
+        return kGrantEnforcementError
+        activate User
+        User -> User : throw ComException(kGrantEnforcementError)
+        deactivate User
+    else Construct Proxy granted
+        activate Proxy
+        Proxy -> SdClient : registerProxy(VersionedServiceId, VersionedInstanceIdentifier)
+        activate SdClient
+        SdClient -> SdClient : Placeholder for\nfuture implementations
+        return OK
+        Proxy -> Proxy : construct Methods, Events, Fields
+        Proxy -> User : kOk
+    deactivate Proxy
+end
+
+group Proxy Deconstruction
+    User -> Proxy : deconstruct
+    activate Proxy
+    return
+end
+
+
+@enduml

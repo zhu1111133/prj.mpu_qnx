@@ -1,0 +1,25 @@
+@startuml
+
+actor User_Application
+participant Socket
+
+note over Socket
+Queue is empty at this state.
+end note
+
+User_Application -> Socket ++ : Call tryReceive method
+Socket -> User_Application -- : Return ReturnCode::kQueueEmpty
+
+Socket <--]: A new Message was received
+
+User_Application -> Socket ++ : Call tryReceive method
+Socket -> Socket : Copy Message into OUT Parameter *value*
+Socket -> Socket : Remove the Message from the Socket's Message Queue
+Socket -> User_Application -- : Return with ReturnCode::kOk, OUT Parameter *value* includes the copied Message value
+
+User_Application -> Socket ++ : Call tryReceive method
+Socket -> User_Application -- : Return ReturnCode::kQueueEmpty
+
+
+
+@enduml

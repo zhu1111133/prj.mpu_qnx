@@ -1,0 +1,65 @@
+' \copyright (c) 2022 Robert Bosch GmbH. All rights reserved.
+'
+
+@startuml
+
+title Response On Event Service Handler :: validateEventTimeWindow
+
+box "dia::roe" #AliceBlue
+   participant ServiceHandlerResponseOnEvent as handler
+   participant ResponseOnEventManager as manager
+end box
+
+handler -> handler++: result = <b>validateEventTimeWindow( f_requestType, f_eventWindowTime )</b>
+   handler -> handler: result = DIA_SUCCESS
+
+   handler -> handler: needsValidation = [<i><b>CompundCondition</b></i>]
+   
+   rnote over handler
+      [<i><b>CompundCondition</b></i>]
+      needsValidation = ( ResponseOnEventType::onDTCStatusChange == f_requestType ) ||
+      ( ResponseOnEventType::onChangeOfDataIdentifier == f_requestType ) ||
+      ( ResponseOnEventType::onComparisonOfValues == f_requestType )
+   end rnote
+
+   alt #Ivory needsValidation
+      handler -> manager++: roeManager_sp = getInstanceOfResponseOnEventManager() 
+      return
+
+      alt #Cyan nullptr != roeManager_sp
+         alt #Yellow roeManager_sp->getConfiguration().m_isEventWindowTimeConfigured
+            alt #LightSalmon roeManager_sp->getConfiguration().m_eventWindowTime != f_eventWindowTime
+               hnote over handler: f_eventWindowTime does not match configuration!
+               handler -> handler: result = DIA_E_OUT_OF_RANGE
+            end
+         else ( EventWindowType::infiniteTimeToResponse != f_eventWindowTime ) && ( EventWindowType::powerWindowTime != f_eventWindowTime )
+            handler -> handler: result = DIA_E_OUT_OF_RANGE
+         end
+
+         alt #Ivory DIA_SUCCESS == result 
+            handler -> handler: currentWindowTime = roeManager_sp->getWindowTime()
+
+            hnote over handler
+               Reject the request in case there is a pending start with store event
+               and the last received windowTime is not infinite
+            end hnote
+
+            handler -> handler: bCondition = [<i><b>CompundCondition2</b></i>]
+            rnote over handler
+               [<i><b>CompundCondition2</b></i>]
+               bCondition = ( roeManager_sp->getStorageState() ) &&
+               ( EventWindowType::unknownWindowTime == currentWindowTime ) &&
+               ( EventWindowType::infiniteTimeToResponse != f_eventWindowTime )
+            end rnote
+            alt #GreenYellow bCondition
+               handler -> handler: result = DIA_E_OUT_OF_RANGE
+            end   
+         end
+      else
+         handler -> handler: result = DIA_E_GENERAL_REJECT
+      end
+   end
+
+return result
+
+@enduml

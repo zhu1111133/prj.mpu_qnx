@@ -1,0 +1,1495 @@
+AUTOSAR_SWS_Statemanagement
+***************************
+
+.. container::
+
+   ========================== =================================
+   Document Title             Specification of State Management
+   Document Owner             AUTOSAR
+   Document Responsibility    AUTOSAR
+   Document Identification No 908
+   Document Classification    
+   Document Status            published
+   Part of AUTOSAR Standard   Adaptive Platform
+   Part of Standard Release   R19-11
+   ========================== =================================
+
+.. container::
+
+   +-------------------------+-------------+----------------------------+------------------------------------------------------------------------------------------------------------------+
+   | Document Change History |             |                            |                                                                                                                  |
+   +-------------------------+-------------+----------------------------+------------------------------------------------------------------------------------------------------------------+
+   | Date                    | Release     | Changed by                 | Description                                                                                                      |
+   +-------------------------+-------------+----------------------------+------------------------------------------------------------------------------------------------------------------+
+   | 2019-11-28              | R19-11      | AUTOSAR Release Management | -  Interface with ExecutionManagement changed to StateClient                                                     |
+   |                         |             |                            | -  RequestState and ReleaseRequest kept deprecated                                                               |
+   |                         |             |                            | -  Changed Document Status from Final to published                                                               |
+   +-------------------------+-------------+----------------------------+------------------------------------------------------------------------------------------------------------------+
+   | 2019-03-29              | 19-03       | AUTOSAR Release Management | -  Removed components                                                                                            |
+   |                         |             |                            | -  RequestState and ReleaseRequest are now deprecated                                                            |
+   |                         |             |                            | -  State Managements internal states can now be influenced by "Trigger" and are distributed by "Notifier" fields |
+   +-------------------------+-------------+----------------------------+------------------------------------------------------------------------------------------------------------------+
+   | 2018-10-31              | 18-10       | AUTOSAR Release Management | -  Initial release                                                                                               |
+   +-------------------------+-------------+----------------------------+------------------------------------------------------------------------------------------------------------------+
+
+Disclaimer
+This work (specification and/or software implementation) and the material contained in it, as released by AUTOSAR, is for the purpose of information only. AUTOSAR and the companies that have contributed to it shall not be liable for any use of the work.
+The material contained in this work is protected by copyright and other types of intellectual property rights. The commercial exploitation of the material contained in this work requires a license to such intellectual property rights.
+This work may be utilized or reproduced without any modification, in any form or by any means, for informational purposes only. For any other purpose, no part of the work may be utilized or reproduced, in any form or by any means, without permission in writing from the publisher.
+The work has been developed for automotive applications only. It has neither been developed, nor tested for non-automotive applications.
+The word AUTOSAR and the AUTOSAR logo are registered trademarks.
+
+Introduction and functional overview
+====================================
+
+This document is the software specification of the State Management functional cluster within the Adaptive Platform Services.
+
+State Management is responsible for determination the state of any of its internal statemachines, based on information received from other AUTOSAR Adaptive Platform Application or Adaptive Application.
+
+State Management controls State of (partial networks using provided fields (NetworkHandle) of Network Management.
+
+State Management provides access to its internal state via ara::com services. A particular service implements one of standardized service interfaces. The service interfaces have fields for getting current state (field "Notifier" (see section  State Management TriggerOut) ) and requesting new state (field "Trigger" (see section  State Management TriggerIn)). AUTOSAR Adaptive Platform Application or Adaptive Application can use the fields for reacting on the system state changes or for influencing the system state(when they are configured to have write permissions).
+
+Chapter Functional specification describes how State Management concepts are realized within the AUTOSAR Adaptive Platform.
+
+State Management interacts with the Execution Management to request Function Group and the Machine State to enter specific states that are determined by project requirements. Function Group State might additionally depend on Network Management State.
+
+What is State Management?
+-------------------------
+
+Interaction with AUTOSAR Runtime for Adaptive
+---------------------------------------------
+
+The set of programming interfaces to the Adaptive Application is called AUTOSAR Runtime for Adaptive (ARA). APIs accessed by State Management using the interfunctional cluster API is described in Appendix  Interfunctional Cluster Interfaces which is not part of ARA.
+
+The Adaptive AUTOSAR Services are provided via mechanisms provided by the Communication Management functional cluster Specification of Communication Management of the Adaptive Platform Foundation
+
+Acronyms and Abbreviations
+==========================
+
+The glossary below includes acronyms and abbreviations relevant to the State Management module that are not included in the AUTOSAR glossaryGlossary.
+
+.. container::
+
+   +------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Terms:                                                                                                                 | Description:                                                                                                                                                                                                                                                                         |
+   +------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | State Management                                                                                                       | The element defining modes of operation for AUTOSAR Adaptive Platform. It allows flexible definition of functions which are active on the platform at any given time.                                                                                                                |
+   +------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Execution ManagementExecution Management Specification of Execution Management                                         | A Functional Cluster within the Adaptive Platform Foundation                                                                                                                                                                                                                         |
+   +------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Platform Health ManagementPlatform Health Management Specification of Platform Health Management for Adaptive Platform | A Functional Cluster within the Adaptive Platform Foundation                                                                                                                                                                                                                         |
+   +------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Communication ManagementCommunication Management Specification of Communication Management                             | A Functional Cluster within the Adaptive Platform Foundation                                                                                                                                                                                                                         |
+   +------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Network ManagementNetwork Management Specification for Network Management                                              | A Functional Cluster within the Adaptive Platform Services. Part of Communication Management.                                                                                                                                                                                        |
+   +------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Adaptive DiagnosticsAdaptive Diagnostics Specification of Diagnostics                                                  | A Functional Cluster within the Adaptive Platform Services                                                                                                                                                                                                                           |
+   +------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Update and Config ManagementUpdate And Config Management Specification of Update and Configuration Management          | A Functional Cluster within the Adaptive Platform Services                                                                                                                                                                                                                           |
+   +------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | NetworkHandleNetwork Handle                                                                                            | Network Handles are provided by Network Management. A handle represents a set of (partial) networks.                                                                                                                                                                                 |
+   +------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Process                                                                                                                | A process is a loaded instance of an Executable to be executed on a Machine.                                                                                                                                                                                                         |
+   +------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Function Group                                                                                                         | A Function Group is a set of coherent Process, which need to be controlled consistently. Depending on the state of the Function Group, Process are started or terminated.                                                                                                            |
+   +------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Function Group State                                                                                                   | The element of State Management that characterizes the current status of a set of (functionally coherent) user-level Application. The set of Function Group and their Function Group State is machine specific and are configured in the Machine Manifest Specification of Manifest. |
+   +------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Machine State                                                                                                          | The state of Function Group "MachineState" with some predefined states (Startup/Shutdown/Restart).                                                                                                                                                                                   |
+   +------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Execution Manifest                                                                                                     | Manifest file to configure execution of an Adaptive Application.                                                                                                                                                                                                                     |
+   +------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Machine Manifest                                                                                                       | Manifest file to configure a Machine.                                                                                                                                                                                                                                                |
+   +------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+The following technical terms used throughout this document are defined in the official Glossary AUTOSAR Glossary or Specification of Manifest TPS Manifest Specification -- they are repeated here for tracing purposes.
+
+.. container::
+
+   ============================ =============================
+   Term                         Description
+   Adaptive Application         see Glossary AUTOSAR Glossary
+   Application                  see Glossary AUTOSAR Glossary
+   AUTOSAR Adaptive Platform    see Glossary AUTOSAR Glossary
+   Adaptive Platform Foundation see Glossary AUTOSAR Glossary
+   Adaptive Platform Services   see Glossary AUTOSAR Glossary
+   Manifest                     see Glossary AUTOSAR Glossary
+   Executable                   see Glossary AUTOSAR Glossary
+   Functional Cluster           see Glossary AUTOSAR Glossary
+   Machine                      see Glossary AUTOSAR Glossary
+   Service                      see Glossary AUTOSAR Glossary
+   Service Interface            see Glossary AUTOSAR Glossary
+   Service Discovery            see Glossary AUTOSAR Glossary
+   ============================ =============================
+
+Related documentation
+=====================
+
+Input documents & related standards and norms
+---------------------------------------------
+
+The main documents that serve as input for the specification of the State Management are:
+
+bib_db
+Specification of Platform Health Management for Adaptive Platform
+Specification of Communication Management
+Glossary
+General Specification of Adaptive Platform
+Specification of Execution Management
+Specification of Diagnostics
+Specification of Update and Configuration Management
+Specification for Network Management
+Requirements of State Management
+Specification of Manifest
+
+Related specification
+---------------------
+
+AUTOSAR provides a General Specification General Specification of Adaptive Platform, which is also valid for State Management.
+
+The specification SWS General shall be considered as additional and required specification for implementation of State Management.
+
+Constraints and assumptions
+===========================
+
+Limitations
+-----------
+
+This section lists known limitations of State Management and their relation to this release of the AUTOSAR Adaptive Platform with the intent to provide an indication how State Management within the context of the AUTOSAR Adaptive Platform will evolve in future releases.
+
+The following functionality is mentioned within this document but is not (fully) specified in this release:
+
+-  Section State Management and Adaptive (Platform) Applications This document will show the basic principles of the intended functionality of State Management. To enable State Management to be portable, in future versions of this document standardized fields and values shall be introduced.
+-  Section Interaction with Adaptive Diagnostics Communication Control for Diagnostic reasons this is not yet discussed with Adaptive Diagnostics.
+-  Section Interaction with Adaptive Diagnostics RequestRestart for Diagnostic reasons this is discussed with Adaptive Diagnostics, but some interface details are not yet finalized.
+
+Applicability to car domains
+----------------------------
+
+If a superior State Management instance to the one from the ECU is available in a hierarchical car context, the State Management of the ECU shall also evaluate events generated by the superior instance of State Management. Section State Management in a virtualized/hierarchical environment will give further details.
+
+Dependencies to other modules
+=============================
+
+Platform dependencies
+---------------------
+
+Operating System Interface
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+State Management has no direct interface to the Operating System. All OS dependencies are abstracted by the Execution Management.
+
+Execution Manager Interface
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+State Management is dependent on Execution Management to start and stop processes - as part of defined Function Group or Machine State. State Management therefore uses the API referenced in Appendix  Interfunctional Cluster Interfaces and defined in Specification of Execution Management. State Management additionally uses the StateClient funtionality of Execution Management to inform Execution Management about State Management Process State.
+
+Persistency
+^^^^^^^^^^^
+
+Adaptive Diagnostics
+^^^^^^^^^^^^^^^^^^^^
+
+State Management is dependent on the Adaptive Diagnostics Specification of Diagnostics functional cluster. Adaptive Diagnostics provides information about an ongoing diagnostics session. This information is evaluated by State Management to prevent shutdown of the system during an active diagnostics session.
+
+Update And Config Management
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+State Management is dependent on the Update and Config Management Specification of Update and Configuration Management functional cluster. Update and Config Management provides information about an ongoing update session. This information is evaluated by State Management to prevent shutdown of the system during an active update session.
+
+Network Management
+^^^^^^^^^^^^^^^^^^
+
+State Management is dependent on the Network Management Specification for Network Management functional cluster. Network Management provides multiple NetworkHandle fields which represents a set of (partial) networks. State Management evaluates the NetworkCurrentState field to set Function Group to the corresponding Function Group State and set the NetworkRequestedState field in dependency of Function Group and their Function Group State . Additionally State Management shall prevent network from shutting down during an active update or diagnostic session.
+
+Other dependencies
+------------------
+
+Currently, there are no other library dependencies.
+
+Requirements Tracing
+====================
+
+The following tables reference the requirements specified in Requirements of State Management and links to the fulfillment of these. Please note that if column \``Satisfied by'' is empty for a specific requirement this means that this requirement is not fulfilled by this document.
+
+.. container::
+
+   +-------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------+
+   | Requirement | Description                                                                           | Satisfied by                                                                                                                   |
+   +-------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------+
+   | RS_SM_00001 | State Management shall coordinate and control multiple sets of Application .          | [SWS_SM_00001][SWS_SM_00002][SWS_SM_00003][SWS_SM_00004][SWS_SM_00005][SWS_SM_00006][SWS_SM_00400][SWS_SM_00401][SWS_SM_00402] |
+   +-------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------+
+   | RS_SM_00004 | State Management shall provide standardized interfaces.                               | [SWS_SM_00002][SWS_SM_00003][SWS_SM_00020][SWS_SM_00021]                                                                       |
+   +-------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------+
+   | RS_SM_00005 | State Management internal states.                                                     | [SWS_SM_00020][SWS_SM_00021]                                                                                                   |
+   +-------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------+
+   | RS_SM_00100 | State Management shall support ECU reset                                              | [SWS_SM_00100][SWS_SM_00101][SWS_SM_00103][SWS_SM_00104][SWS_SM_00105][SWS_SM_00200][SWS_SM_00201][SWS_SM_00202]               |
+   +-------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------+
+   | RS_SM_00101 | State Management shall support diagnostic reset cause                                 | [SWS_SM_00103][SWS_SM_00104][SWS_SM_00105]                                                                                     |
+   +-------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------+
+   | RS_SM_00200 | State Management shall provide an interface between State Management instances.       | [SWS_SM_00500][SWS_SM_00501]                                                                                                   |
+   +-------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------+
+   | RS_SM_00300 | State Management shall support variant handling based on calibration data.            | [SWS_SM_00005][SWS_SM_00006]                                                                                                   |
+   +-------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------+
+   | RS_SM_00400 | State Management shall establish communication paths dynamically.                     | [SWS_SM_00300][SWS_SM_00301][SWS_SM_00303][SWS_SM_00304]                                                                       |
+   +-------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------+
+   | RS_SM_00401 | State Management shall control Application depending on dynamic communication paths . | [SWS_SM_00302]                                                                                                                 |
+   +-------------+---------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------+
+
+Functional specification
+========================
+
+Please note that the semantics in the following chapter is not yet fully specified.
+
+State Management is a functional cluster contained in the Adaptive Platform Services. State Management is responsible for all aspects of Operational State Management including handling of incoming events, prioritization of these events/requests setting the corresponding internal States. Incoming events are issued when AUTOSAR Adaptive Platform or Adaptive Application which are configured to have write access permissions change the value of "Trigger" fields provided by State Management. State Management may consist of one or more state machines, which might be more or less loosely coupled depending on project needs.
+
+Additionally the State Management takes care of not shutting down the system as long as any diagnostic or update session is active as part of State Management internal State. State Management supervises the shutdown prevention with a project-specific timeout.
+
+In dependency of the current internal States, State Management might decide to request Function Group or Machine State to enter specific state by using interfaces of Execution Management.
+
+State Management is responsible for en- and disabling (partial) networks by means of Network Management. Network Management provides ara::com fields (NetworkHandle) where each of the fields represents a set of (partial) networks. State Management can influence these fields in dependency of Function Group states and - vice versa - can set Function Group to a defined state depending on the value of Network Managements NetworkHandle fields.
+
+Adaptive Application and AUTOSAR Adaptive Platform Applications can register to the events of the "Notifier" fields provided by State Management. They can change their internal behavior based on the value provided in the fields. Adaptive Application and AUTOSAR Adaptive Platform Applications can influence the internal States of State Management by writing to the "Trigger" fields provided by State Management.
+
+This chapter describes the functional behavior of State Management and the relation to other AUTOSAR Adaptive Platform Application State Management interacts with.
+
+-  Section State Management Responsibilities covers the core State Management run-time responsibilities including the start of Application.
+-  Section State Management and Adaptive (Platform) Applications describes how Adaptive Application and AUTOSAR Adaptive Platform Applications could be influenced in their behavior based on provided "Notifier" fields of State Management and how they can influence the internal states of State Management by using provided "Trigger" fields.
+-  Section Interaction with Adaptive Diagnostics covers several topics related to Adaptive Diagnostics including shutdown prevention and executing of different reset types
+-  Section Interaction with Update and Config Management describes how Update and Config Management interacts with State Management
+-  Section Interaction with Network Management documents support provided by Network Management to de-/activate (partial) networks in dependency of Function Group State and vice versa.
+-  Section Interaction with Execution Management describes how Execution Management is used to change Function Group State or Machine State.
+-  Section State Management in a virtualized/hierarchical environment provides an introduction to how State Management will work within a virtualized/hierarchical environment.
+
+Technical Overview
+------------------
+
+Terms
+^^^^^
+
+StateManagement lifecyle
+------------------------
+
+Startup
+^^^^^^^
+
+State management lifecycle fully depends on machine state. Details can be found in Startup
+
+Shutdown
+^^^^^^^^
+
+State management lifecycle fully depends on machine state. Details can be found in Shutdown
+
+Restart
+^^^^^^^
+
+State management lifecycle fully depends on machine state. Details can be found in Restart
+
+State Management Responsibilities
+---------------------------------
+
+State Management is the functional cluster which is responsible for determining the current internal States, and for initiating Function Group and Machine State transitions by requesting them from Execution Management.
+
+State Management is the central point where any operation event is received that might have an influence to the internal States of State Management. The State Management is responsible to evaluate these events and decide based on
+
+If an State Management internal State change is triggered then Execution Management may be requested to set Function Group or Machine State into new State.
+
+The state change request for Function Group can be issued by several AUTOSAR Adaptive Platform Applications:
+
+The final decision if any effect is performed is taken by State Management internal logic based on project-specific requirements.
+
+-  Event type (defined in project specific implementation based on project specific requirements).
+-  Event priority (defined in project specific implementation based on project specific requirements).
+-  Application identifier (Application identifier is not supported in this release. It is under discussion with FT-SEC if such an identifier could be provided by Identity and Access Management).
+
+-  Platform Health Management to trigger error recovery, e.g. to activate fallback Functionality.
+-  Adaptive Diagnostics, to switch the system into different diagnostic states and to issue resets of the system.
+-  Update and Config Management to switch the system into states where software or configuration can be updated and updates can be verified.
+-  Network Management to coordinate required functionality and network state. This is no active request by Network Management. Network Management provides several sets of NetworkHandle fields, where State Management registers to and reacts on changes of these fields issued by Network Management.
+
+Adaptive Application may provide their own property or event via an ara com interface, where the State Management is subscribing to, to trigger State Management internal events. Since State Management functionality is critical, access from other Adaptive Application must be secured, e.g. by Identity and Access Management.
+
+-  State Management shall be monitored and supervised by Platform Health Management.
+-  State Management provides ara::com fields as interface to provide information about its current internal States
+
+State Management is responsible for handling the following states:
+
+-  Machine State see Machine State
+-  Function Group State see Function Group State
+
+Machine State
+^^^^^^^^^^^^^
+
+A Machine State is a specific type of Function Group State (see Function Group State). Machine State and all other Function Group State are determined and requested by the State Management functional cluster, see State Management Architecture. The set of active States is significantly influenced by vehicle-wide events and modes which are evaluated into State Management internal States.
+
+The Function Group State, including the Machine State, define the current set of running Process. Each Application can declare in its Execution Manifest in which Function Group State its Process have to be running.
+
+The start-up sequence from initial state Startup to the point where State Management, SM, requests the initial running machine state Driving is illustrated in Figure Start-up Sequence -- from Startup to initial running state Driving as an example Driving State is no mandatory State.
+
+Start-up Sequence -- from Startup to initial running state Driving
+
+.. image:: img/b362d73e-524f-432f-bb28-8080283591c3_url_449f6096-63ab-4c0a-a373-2804cc4fc52b.tmp
+   :class: image_class31
+
+An arbitrary state change sequence to machine state StateXYZ is illustrated in Figure State Change Sequence -- Transition to machine state StateXYZ. Here, on receipt of the state change request, Execution Management terminates running Process and then starts Process active in the new state before confirming the state change to State Management.
+
+State Change Sequence -- Transition to machine state StateXYZ
+
+.. image:: img/8cd80a64-2388-443a-bf6e-0e6ed787804e_url_d30f681e-13d1-4d84-89d9-a321435250dd.tmp
+   :class: image_class31
+
+Startup
+"""""""
+
+Execution Management will be controlled by State Management and therefore it should not execute any Function Group State changes on its own. This creates some expectations towards system configuration. The configuration shall be done in this way that State Management will run in every Machine State (this includes Startup, Shutdown and Restart). Above expectation is needed in order to ensure that there is always a software entity that can introduce changes in the current state of the Machine. If (for example) system integrator doesn't configure State Management to be started in Startup Machine State, then Machine will never be able transit to any other state and will be stuck forever in it. This also applies to any other Machine State state that doesn't have State Management configured.
+
+Restart
+"""""""
+
+As mentioned in Startup AUTOSAR assumes that State Management will be configured to run in Restart. The reasons for doing so are the same as for Shutdown.
+
+Shutdown
+""""""""
+
+As mentioned in Startup AUTOSAR assumes that State Management will be configured to run in Shutdown. State transition is not a trivial system change and it can fail for a number of reasons. When ever this happens you may want State Management to be still alive, so you can report an error and wait for further instructions. Please note that the very purpose of this state is to shutdown Machine (this includes State Management) in a clean manner. Unfortunately this means that at some point State Management will no longer be available and it will not be able to report errors anymore. Those errors will be handled in a implementation specific way.
+
+Restart
+"""""""
+
+Function Group State
+^^^^^^^^^^^^^^^^^^^^
+
+If more than one group of functionally coherent Application is installed on the same machine, the Machine State mechanism is not flexible enough to control these functional clusters individually, in particular if they have to be started and terminated with interleaving lifecycles. Many different Machine State would be required in this case to cover all possible combinations of active functional clusters.
+
+To support this use case, additional Function Group and Function Group State can be configured. Other use cases where starting and terminating individual groups of Process might be necessary including diagnostic and error recovery.
+
+.. sw_req:: SWS_SM_00001
+   :id: SWS_SM_00001
+   :dng_id: 205016
+   :status: accepted
+   :safety_level: QM
+   
+   [SWS_SM_00001]Available Function Group (states)
+   State Management shall obtain available Function Group and their potential states from the Machine Manifest to set-up the Function Group specific state management.
+   
+   (RS_SM_00001)
+   
+   .. verify:: Verify that a newly added FunctionGroup and their states are considered during next start-up.
+      :id: VC_SWS_SM_00001
+      
+      Verify that a newly added FunctionGroup and their states are considered during next start-up.
+   
+
+In general, Machine State are used to control machine lifecycle (startup/shutdown/restart) and Process of platform level Application while other Function Group State individually control Process which belong to groups of functionally coherent user level Application.
+
+Please note that the following requirement is obsolete and will be removed in 19-11 release of this document!
+
+.. sw_req:: SWS_SM_00002
+   :id: SWS_SM_00002
+   :dng_id: 205014
+   :status: verified
+   
+   [SWS_SM_00002]Function Group State Change Request
+   State Management shall implement functionality to enable Adaptive Application and AUTOSAR Adaptive Platform Application to change the Function Group State of Function Group
+   
+   (RS_SM_00001,RS_SM_00004)
+   
+   .. verify:: Verify that the state of a FunctionGroup is changing on request of StM.
+      :id: VC_SWS_SM_00002
+      
+      Verify that the state of a FunctionGroup is changing on request of StM.
+   
+
+It might be that State Management declines the request to change a Function Group state, based on State Management internal State or another Adaptive Application or AUTOSAR Adaptive Platform Application with higher priority that has the ownership of a Function Group. As per current specification several Adaptive Application or AUTOSAR Adaptive Platform Application use the service interface of State Management e.g. Update and Config Management and a superior Function Group Manager. To ensure that the decision to set Function Group into a dedicated Function Group State of a ''more important'' application is not ''undermined'' by a ''less important'' application, the application with a higher priority (project specific) get the ownership of the requested Function Group as long as it does not release the request.
+
+From the point of view of Execution Management, Function Group are independent entities that doesn't influence each other. However from the point of view of State Management this may not always be the true. Let's consider a simple use case of Machine shutdown. From the point of view of Execution Management State Management (at some point in time) will request a Machine State transition to Shutdown state. One of the Process configured to run in that particular state, will initiate OS / HW shutdown and the Machine will power off. However from the point of view of State Management you will need to asses, if it's valid to request a Machine State transition to Shutdown state. Even if the assessment was positive and the Machine can be powered off, project specific requirements may mandate to switch all available Function Group to Off state before we start power off sequence. For this reason we are considering existence of dependencies between Function Group. This kind of information will tell State Management if a single request from Adaptive Application, shall be translated to several Function Group state transitions and if those transitions can be requested in parallel, or a specific order should be applied. Please note that currently those dependencies are implementation specific and configurable by integrator (i.e. all Function Group are independent unless integrator change this).
+
+.. sw_req:: SWS_SM_00003
+   :id: SWS_SM_00003
+   :dng_id: 205011
+   :status: verified
+   
+   [SWS_SM_00003]Function Group State Retrieval
+   State Management shall implement functionality to enable Adaptive Application and AUTOSAR Adaptive Platform Application to retrieve the Function Group State of Function Group and State of Machine State
+   
+   (RS_SM_00001,RS_SM_00004)
+   
+   .. verify:: Verify that the current state of an existing FunctionGroup is provided.
+      :id: VC_SWS_SM_00003
+      
+      Verify that the current state of an existing FunctionGroup is provided.
+   
+
+.. sw_req:: SWS_SM_00004
+   :id: SWS_SM_00004
+   :dng_id: 205010
+   :status: verified
+   
+   [SWS_SM_00004]Function Group State Change Request Result
+   State Management shall return an appropriate result to the Adaptive Application and AUTOSAR Adaptive Platform Application which has requested a Function Group State change.
+   
+   (RS_SM_00001)
+   
+   .. verify:: Verify that the result of a FunctionGroup state change is informed to the requester.
+      :id: VC_SWS_SM_00004
+      
+      Verify that the result of a FunctionGroup state change is informed to the requester.
+   
+
+The system might contain calibration data for variant handling. This might include that some of the Function Group configured in the Machine Manifest are not intended to be executed on this system. therefore State Management has to evaluate calibration data to gather information about Function Group not configured for the system variant
+
+.. sw_req:: SWS_SM_00005
+   :id: SWS_SM_00005
+   :dng_id: 205008
+   :status: verified
+   
+   [SWS_SM_00005]Function Group Calibration Support
+   State Management shall receive information about deactivated Function Group from calibration data.
+   
+   (RS_SM_00001,RS_SM_00300)
+   
+   .. verify:: Change the calibration data to disable a FunctionGroup and check if there is no state change on next start-up.
+      :id: VC_SWS_SM_00005
+      
+      Change the calibration data to disable a FunctionGroup and check if there is no state change on next start-up.
+   
+
+The storage and reception of calibration data is implementation specific.
+
+.. sw_req:: SWS_SM_00006
+   :id: SWS_SM_00006
+   :dng_id: 205006
+   :status: verified
+   :safety_level: QM
+   
+   [SWS_SM_00006]Function Group Calibration Support
+   State Management shall decline the request of Adaptive Application and AUTOSAR Adaptive Platform Application to change the Function Group State of a Function Group which is not configured to run in this variant.
+   
+   (RS_SM_00001,RS_SM_00300)
+   
+   .. verify:: Verify that a state change request for a previously disabled FunctionGroup is rejected.
+      :id: VC_SWS_SM_00006
+      
+      Verify that a state change request for a previously disabled FunctionGroup is rejected.
+   
+
+Process reference in their Execution Manifest the states in which they want to be executed. A state can be any Function Group State, including a Machine State. For details see Specification of Manifest, especially "Mode-dependent Startup Configuration" chapter and "Function Groups" chapter.
+
+The arbitrary state change sequence as shown in Figure State Change Sequence -- Transition to machine state StateXYZ applies to state changes of any Function Group - just replace "MachineState" by the name of the Function Group. On receipt of the state change request, Execution Management terminates not longer needed Process and then starts Process active in the new Function Group State before confirming the state change to State Management.
+
+State Management Architecture
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+State Management is the functional cluster which is responsible for determining the current set of active Function Group State, including the Machine State, and for initiating State transitions by requesting them from Execution Management. Execution Management performs the State transitions and controls the actual set of running Process, depending on the current States.
+
+State Management is the central point where new Function Group State can be requested and where the requests are arbitrated, including coordination of contradicting requests from different sources. Additional data and events might need to be considered for arbitration.
+
+State Management functionality is highly project specific, and AUTOSAR decided against specifying functionality like the Classic Platforms BswM for the Adaptive Platform. It is planned to only specify set of basic service interfaces, and to encapsulate the actual arbitration logic into project specific code (e.g. a library), which can be plugged into the State Management framework and has standardized interfaces between framework and arbitration logic, so the code can be reused on different platforms.
+
+The arbitration logic code might be individually developed or (partly) generated, based on standardized configuration parameters.
+
+An overview of the interaction of State Management, AUTOSAR Adaptive Platform Application and Adaptive Application is shown in Figure State Management Architecture.
+
+State Management Architecture
+
+State Management and Adaptive (Platform) Applications
+-----------------------------------------------------
+
+Interaction between the SM and Adaptive Applications
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+To fulfill the needs of a resource optimized system it is necessary to control Process in a more fine-grained way than it is possible by Execution Management. When the internal behavior of a Process should be changed by Execution Management it is needed to unload Process from memory (including high latency due to persisting) and reload the Executable from filesystem to memory. This behavior is resource consuming with respect to (flash-)memory bandwidth, CPU load and execution time.
+
+Therefor State Management provides a service interface with a "Notifier" (see section State Management TriggerOut) field, where each Adaptive Application can subscribe to, thus it is informed whenever a State Management internal State changes. When an Adaptive Application recognizes the change it can carry out the appropriate action.
+
+In the opposite way each Adaptive Application can influence the behavior of StateManagement by writing to the "Trigger" fields provided by State Management. Therefore the Adaptive Application has to by configured in a way that write access to State Management fields is granted.
+
+State Management provides a third service interface, where both fields are available: "Trigger" and "Notifier"'. This combined field is provided with the intention that whenever the "Trigger" field changes the "Notifier" field changes as well after State Management has carried out its operation issued by the "Trigger" change.
+
+An overview of the interaction of State Management and Adaptive Application for a non-synchonized behavior is shown in Figure Non-Synchronized Application State handling.
+
+Non-Synchronized Application State handling
+
+Synchronization across multiple Adaptive Applications
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Some scenarios in AUTOSAR Adaptive Platform might require a more sophisticated handling, where a change in State Management internal state could only be finally carried out, when related Process have entered a dedicated 'State', which is triggered by State Management.
+
+One important use-case is the 'late-wakeup', where a new wakeup reason is found during a running shutdown. With the current approach the shutdown can't be interrupted and all Process have to be unloaded and newly loaded. This is one Example for having 'overall' system states. To enable Adaptive Application to react on this system states they have to register to the corresponding "Notifier" fields of State Management.
+
+An Adaptive Application shall provide means to State Management to be able to check if an Adaptive Application has carried out its actions (in time).
+
+Therefore Adaptive Application which require a synchronized behavior shall offer a service following the TriggerOut("Notifier") Interface pattern of State Management when they are spawned and shall stop offering this service when they are unloaded, thus State Management can find its peers dynamically by calling 'FindService'.
+
+An overview of the interaction of State Management and Adaptive Application for a synchronized behavior is shown in Figure Synchronized Application State handling.
+
+Synchronized Application State handling
+
+Implementing the service into Adaptive Application is optional and only recommended when a synchronized behavior is required.
+
+.. sw_req:: SWS_SM_00020
+   :id: SWS_SM_00020
+   :dng_id: 204991
+   :status: verified
+   
+   [SWS_SM_00020]InternalState Propagation
+   State Management shall have multiple instances of a "Notifier" field which reflect State Management internal states thus Application can get State Management states.
+   
+   (RS_SM_00004,RS_SM_00005)
+   
+   .. verify:: Design inspection,
+      :id: VC_SWS_SM_00020
+      
+      Design inspection,
+      Register your application on this Notifier and verify that State change information is received.
+   
+
+.. sw_req:: SWS_SM_00021
+   :id: SWS_SM_00021
+   :dng_id: 204990
+   :status: verified
+   
+   [SWS_SM_00021]InternalState Influence
+   State Management shall have multiple instances of a "Trigger" field which affect State Management internal states thus Application can influence State Management states.
+   
+   (RS_SM_00004,RS_SM_00005)
+   
+   .. verify:: Design Inspection
+      :id: VC_SWS_SM_00021
+      
+      Design Inspection
+      
+   
+
+Interaction with Adaptive Diagnostics
+-------------------------------------
+
+Adaptive Diagnostics is responsible for diagnosing, configuring and resetting Function Group. During any diagnostic session is executed it is necessary to prevent system from shutting down.
+
+.. sw_req:: SWS_SM_00100
+   :id: SWS_SM_00100
+   :dng_id: 204987
+   :status: verified
+   
+   [SWS_SM_00100]Prevent Shutdown due to Diagnostic Session
+   State Management shall not shutdown the system during an active diagnostic session. Therefore State Management has to register to Adaptive Diagnostics to receive information about active diagnostic session
+   
+   (RS_SM_00100)
+   
+   .. verify:: Verify that the StM is not turning the system OFF, as long as "active diagnostic session" is set.
+      :id: VC_SWS_SM_00100
+      
+      Verify that the StM is not turning the system OFF, as long as "active diagnostic session" is set.
+   
+
+From Adaptive Diagnostics point of view several different reset types have to be carried out to fulfill functionality of Adaptive Diagnostics. Because the interpretation of the reset types (defined in ISO 14229-1)
+
+A 'keyOffOnReset' may be translated by State Management internal logic to stop and start the provided Function Group.
+
+Please note that this behavior is currently under discussion and therefore subject of change!
+
+.. sw_req:: SWS_SM_00101
+   :id: SWS_SM_00101
+   :dng_id: 204984
+   :status: accepted
+   
+   [SWS_SM_00101]Diagnostic Reset
+   State Management shall implement means to receive reset requests for Function Group from Adaptive Diagnostics. State Management shall carry out the project specific actions for the specific reset type
+   
+   (RS_SM_00100)
+   
+   .. verify:: Design inspection - interface must be available.
+      :id: VC_SWS_SM_00101
+      
+      Design inspection - interface must be available.
+   
+
+-  hardReset
+-  keyOffOnReset
+-  softReset
+
+But this functionality is project-specific. So therefore the correct mapping has to be done by the project specific code.
+
+State Management is the central point in the system, where a reset for the Machine could be requested. So State Management has to keep track of reset causes and has to reset the persistent reset cause when it is newly spawned.
+
+.. sw_req:: SWS_SM_00103
+   :id: SWS_SM_00103
+   :dng_id: 204981
+   :status: accepted
+   
+   [SWS_SM_00103]Diagnostic Reset Last Cause
+   State Management shall provide functionality to persist reset type before Machine reset is carried.
+   
+   (RS_SM_00100,RS_SM_00101)
+   
+   .. verify:: Design Inspection
+      :id: VC_SWS_SM_00103
+      
+      Design Inspection
+   
+
+.. sw_req:: SWS_SM_00104
+   :id: SWS_SM_00104
+   :dng_id: 204980
+   :status: accepted
+   
+   [SWS_SM_00104]Diagnostic Reset Last Cause Retrieval
+   State Management shall read out the last persisted reset cause when State Management is spawned. This reset cause has to be provided via its service interface
+   
+   (RS_SM_00100,RS_SM_00101)
+   
+   .. verify:: Verify that last EcuReset type is retrieved.
+      :id: VC_SWS_SM_00104
+      
+      Verify that last EcuReset type is retrieved.
+   
+
+.. sw_req:: SWS_SM_00105
+   :id: SWS_SM_00105
+   :dng_id: 204979
+   :status: accepted
+   
+   [SWS_SM_00105]Diagnostic Reset Last Cause Reset
+   State Management shall reset the last persisted reset cause immediately after State Management has read out the current value.
+   
+   (RS_SM_00100,RS_SM_00101)
+   
+   .. verify:: Design Inspection
+      :id: VC_SWS_SM_00105
+      
+      Design Inspection
+   
+
+is done differently by each OEM, parts of the reset functionality have to be delegated by State Management to Adaptive Application and AUTOSAR Adaptive Platform Application.
+
+The Function Group Machine State has to be handled in a different way when executing reset requests from Adaptive Diagnostics: A 'hardReset' could be interpreted e.g. that an Adaptive Application has to be launched (by requesting e.g. Function Group 'reset' from Execution Management) which carries out the OS or hardware specific reset. A 'softReset' could be interpreted by shutting down all Function Group and requesting a Machine State 'restart' from Execution Management.
+
+Interaction with Update and Config Management
+---------------------------------------------
+
+Update and Config Management is responsible for updating Function Group, Manifest (execution or machine manifest) or the whole AUTOSAR Adaptive Platform. During any update is executed it is necessary to prevent system from shutting down.
+
+.. sw_req:: SWS_SM_00200
+   :id: SWS_SM_00200
+   :dng_id: 204978
+   :status: verified
+   
+   [SWS_SM_00200]Prevent Shutdown during to Update Session
+   State Management shall not shutdown the system during an active update session. Therefore State Management has to register to Update and Config Management to receive information about active update session
+   
+   (RS_SM_00100)
+   
+   .. verify:: Verify that the StM is not turning the system OFF, as long as "active update session" is set.
+      :id: VC_SWS_SM_00200
+      
+      Verify that the StM is not turning the system OFF, as long as "active update session" is set.
+   
+
+.. sw_req:: SWS_SM_00201
+   :id: SWS_SM_00201
+   :dng_id: 204977
+   :status: verified
+   
+   [SWS_SM_00201]Supervision of Shutdown Prevention
+   When State Management shall not shutdown the system during an active update session State Management shall supervise the duration of the update session with a project-specific timeout, thus the system does not run forever.
+   
+   (RS_SM_00100)
+   
+   .. verify:: when UpdatePackageManagerStatus = active Flag will not be removed, verify that a Shutdown will be performed according to the configured timeout value.
+      :id: VC_SWS_SM_00201
+      
+      when UpdatePackageManagerStatus = active Flag will not be removed, verify that a Shutdown will be performed according to the configured timeout value.
+   
+
+.. sw_req:: SWS_SM_00202
+   :id: SWS_SM_00202
+   :dng_id: 204976
+   :status: verified
+   
+   [SWS_SM_00202]Reset Execution
+   State Management shall implement means to issue a Machine reset when Machine State changes from Function Group State 'update' to 'verify'.
+   
+   (RS_SM_00100)
+   
+   .. verify:: Verify that a reset is done when MachineState changes from "update" to "verify".
+      :id: VC_SWS_SM_00202
+      
+      Verify that a reset is done when MachineState changes from "update" to "verify".
+   
+
+In case of an update of an Adaptive Application which does not imply an ECU/machine reset (i.e. soft reset), Execution Management needs to be triggered to reparse the Manifest (execution or machine manifest) of this Adaptive Application prior to restarting it (in order to start it with the right (i.e updated) configuration). Otherwise Execution Management would only reparse the processed Manifest during the next ECU/machine reset (which is too late). For that purpose, an additional interface is needed between Update and Config Management Execution Management which has to be used before the update session is no longer active.
+
+To enable Update and Config Management to fulfill its functionality an update and a verify state should be available in the Manifest for each Function Group and for Machine State. Update and Config Management has to request the corresponding Function Group State from State Management.
+
+Interaction with Network Management
+-----------------------------------
+
+To be portable between different ECUs the Adaptive Application should not have the need to know which networks are needed to fulfill its functionality, because on different ECUs the networks could be configured differently. To control the availability of networks for several Adaptive Application State Management interacts with Network Management via a service interface.
+
+Network Management provides multiple instances of NetworkHandles, where each represents a set of (partial) networks.
+
+The NetworkHandles are defined in the Machine Manifest and are there assigned to a Function Group State.
+
+Switching Network State by "Trigger"
+
+.. sw_req:: SWS_SM_00300
+   :id: SWS_SM_00300
+   :dng_id: 204972
+   :status: accepted
+   
+   [SWS_SM_00300]NetworkHandle Configuration
+   State Management shall receive information about NetworkHandles and their associated Function Group State from Machine Manifest.
+   
+   (RS_SM_00400)
+   
+   .. verify:: Change the calibration data to modify a FunctionGroup to Networkhandle relationship and check if state change on next start-up happens.
+      :id: VC_SWS_SM_00300
+      
+      Change the calibration data to modify a FunctionGroup to Networkhandle relationship and check if state change on next start-up happens.
+   
+
+Whenever (partial) networks are activated or deactivated from outside request and this set of (partial) networks is represented by a NetworkHandle in Machine Manifest Network Management will change the value of the corresponding NetworkHandle. State Management is notified about the change, because it has registered to all availabe NetworkHandle fields. When State Management recognizes a change in a fields value it sets the corresponding Function Group in the Function Group State where the NetworkHandle is configured for in the Machine Manifest.
+
+.. sw_req:: SWS_SM_00301
+   :id: SWS_SM_00301
+   :dng_id: 204970
+   :status: accepted
+   
+   [SWS_SM_00301]NetworkHandle Registration
+   State Management shall register for all NetworkHandles provided by Network Management which are available from Machine Manifest.
+   
+   (RS_SM_00400)
+   
+   .. verify:: Verify that STM registers for all NetworkHandles in MachineManifest before and after modifications.
+      :id: VC_SWS_SM_00301
+      
+      Verify that STM registers for all NetworkHandles in MachineManifest before and after modifications.
+   
+
+.. sw_req:: SWS_SM_00302
+   :id: SWS_SM_00302
+   :dng_id: 204969
+   :status: accepted
+   
+   [SWS_SM_00302]NetworkHandle to FunctionGroupState
+   State Management shall set Function Group to the corresponding Function Group State which is configured in the Machine Manifest for the NetworkHandle when it recognizes a change in NetworkHandle value.
+   
+   (RS_SM_00401)
+   
+   .. verify:: Change the calibration data to modify a FunctionGroup to Networkhandle relationship and verify if state change on next start-up happens.
+      :id: VC_SWS_SM_00302
+      
+      Change the calibration data to modify a FunctionGroup to Networkhandle relationship and verify if state change on next start-up happens.
+   
+
+Vice versa State Management shall change the value of the NetworkHandle when a Function Group has to change its Function Group State and an association between this Function Group State and the Network handle is available in Machine Manifest. Network Management will recognize this change and will change the state of the (partial) networks accordingly to the NetworkHandle.
+
+.. sw_req:: SWS_SM_00303
+   :id: SWS_SM_00303
+   :dng_id: 204967
+   :status: accepted
+   
+   [SWS_SM_00303]FunctionGroupState to NetworkHandle
+   State Management shall change the value of NetworkHandle when Function Group changes its Function Group State and a NetworkHandle is associated to this Function Group State in the Machine Manifest.
+   
+   (RS_SM_00400)
+   
+   .. verify:: Change the FunctionGroupState and verify that NetworkhandleState changes according to the configuration
+      :id: VC_SWS_SM_00303
+      
+      Change the FunctionGroupState and verify that NetworkhandleState changes according to the configuration
+   
+
+It might be needed that a Function Group stays longer in its Function Group State when the causing (partial) network set has been switched off or a (partial) network is longer available than the causing Function Group has been switched to Function Group State 'Off'. This is called 'afterrun'. The corresponding timeoutvalue has to be configured in Machine Manifest
+
+.. sw_req:: SWS_SM_00304
+   :id: SWS_SM_00304
+   :dng_id: 204965
+   :status: accepted
+   
+   [SWS_SM_00304]Network Afterrun
+   State Management shall support means to support 'afterrun' to switch off related Function Group or (partial) networks. The timeout value for this 'afterrun' has to be read from e.g. Machine Manifest.
+   
+   (RS_SM_00400)
+   
+   .. verify:: Verify that FGStates and NetworkHandleStates show "afterrun" behavior. Modify timeout value in configuration and check if afterrun time is accordingly.
+      :id: VC_SWS_SM_00304
+      
+      Verify that FGStates and NetworkHandleStates show "afterrun" behavior. Modify timeout value in configuration and check if afterrun time is accordingly.
+   
+
+An overview of the interaction of State Management, Network Management and Adaptive Application is shown in Figure Switching FunctionGroup State by "Trigger".
+
+Interaction with Execution Management
+-------------------------------------
+
+Execution Management is used to execute the Function Group State changes. The decision to change the State of Machine State or the Function Group State of Function Group might come from inside of State Management based on State Management States (or other project specific requirements) or might be requested at State Management from an external Adaptive Application.
+
+An overview of the interaction of State Management, Execution Management and Adaptive Application is shown in Figure Switching FunctionGroup State by "Trigger".
+
+Switching FunctionGroup State by "Trigger"
+
+.. sw_req:: SWS_SM_00400
+   :id: SWS_SM_00400
+   :dng_id: 204962
+   :status: verified
+   
+   [SWS_SM_00400]Execution Management
+   State Management shall use API of Execution Management to change the State of Machine State or Function Group State of Function Group.
+   
+   (RS_SM_00001)
+   
+   .. verify:: Design Inspection
+      :id: VC_SWS_SM_00400
+      
+      Design Inspection
+   
+
+Execution Management might not be able to carry out the requested Function Group State change due to several reasons (e.g. corrupted binary). Execution Management returns the result of the request.
+
+.. sw_req:: SWS_SM_00401
+   :id: SWS_SM_00401
+   :dng_id: 204960
+   :status: verified
+   
+   [SWS_SM_00401]Execution Management Results
+   State Management shall evaluate the results of request to Execution Management. Based on the results State Management may do project-specific actions
+   
+   (RS_SM_00001)
+   
+   .. verify:: Verify that for each possible return value StM behaves as specified.
+      :id: VC_SWS_SM_00401
+      
+      Verify that for each possible return value StM behaves as specified.
+   
+
+.. sw_req:: SWS_SM_00402
+   :id: SWS_SM_00402
+   :dng_id: 204959
+   :status: verified
+   
+   [SWS_SM_00402]Function Group State Change Results
+   State Management shall provide Function Group State based on the results of Function Group State change requests to Execution Management via its service interface
+   
+   (RS_SM_00001)
+   
+   .. verify:: Verify that all request results are updated on the service interface of StM.
+      :id: VC_SWS_SM_00402
+      
+      Verify that all request results are updated on the service interface of StM.
+   
+
+State Management in a virtualized/hierarchical environment
+----------------------------------------------------------
+
+On an ECU several machines might run in a virtualized environment. Each of the virtual machines might contain an AUTOSAR Adaptive platform. So therefore each of the virtual machines contain State Management. To have coordinated control over the several virtual machines there has to be virtual machine which supervises the whole ECU state. This is not only valid for a virtualized environment, but for a hierarchical environment, too.
+
+.. sw_req:: SWS_SM_00500
+   :id: SWS_SM_00500
+   :dng_id: 204957
+   :status: verified
+   
+   [SWS_SM_00500]Virtualized/hierarchical State Management
+   State Management shall be able to register to the "Trigger" fields of a supervising State Management instance to receive information about the whole ECU state.
+   
+   (RS_SM_00200)
+   
+   .. verify:: Verify that STM is able to register to all Events belonging to uC (Modeforwarder) and respond to Keepalive from uC
+      :id: VC_SWS_SM_00500
+      
+      Verify that STM is able to register to all Events belonging to uC (Modeforwarder) and respond to Keepalive from uC
+   
+
+.. sw_req:: SWS_SM_00501
+   :id: SWS_SM_00501
+   :dng_id: 204956
+   :status: verified
+   
+   [SWS_SM_00501]Virtualized/hierarchical State Management internal State
+   State Management shall implement means to calculate its internal States based on information from a supervising State Management instance.
+   
+   (RS_SM_00200)
+   
+   .. verify:: Verify that STM is able to change its internal state according to Events from uC-modeforwarder.
+      :id: VC_SWS_SM_00501
+      
+      Verify that STM is able to change its internal state according to Events from uC-modeforwarder.
+   
+
+API specification
+=================
+
+State Management does not provide any API. All functional interfaces will be found in Chapter Service Interfaces Service Interfaces.
+
+Function definitions
+--------------------
+
+ComponentClient class
+^^^^^^^^^^^^^^^^^^^^^
+
+ComponentClient::ComponentClient
+""""""""""""""""""""""""""""""""
+
+ComponentClient::~ComponentClient
+"""""""""""""""""""""""""""""""""
+
+ComponentClient::SetStateUpdateHandler
+""""""""""""""""""""""""""""""""""""""
+
+ComponentClient::GetComponentState
+""""""""""""""""""""""""""""""""""
+
+ComponentClient::ConfirmComponentState
+""""""""""""""""""""""""""""""""""""""
+
+Service Interfaces
+==================
+
+Type definitions
+----------------
+
+.. container::
+
+   +----------------+----------------------------------------+------------------------------------+---+---+
+   | Name           | FunctionGroupStatesFunctionGroupStates |                                    |   |   |
+   +----------------+----------------------------------------+------------------------------------+---+---+
+   | Kind           | STRING                                 |                                    |   |   |
+   +----------------+----------------------------------------+------------------------------------+---+---+
+   | Derived from   | -                                      |                                    |   |   |
+   +----------------+----------------------------------------+------------------------------------+---+---+
+   | Description    | Default FunctionGroup states           |                                    |   |   |
+   +----------------+----------------------------------------+------------------------------------+---+---+
+   | Range / Symbol | Limit                                  | Description                        |   |   |
+   +----------------+----------------------------------------+------------------------------------+---+---+
+   | kOff           | 'kOff'                                 | FunctionGroup is in Off state.     |   |   |
+   +----------------+----------------------------------------+------------------------------------+---+---+
+   | kRunning       | 'kRunning'                             | FunctionGroup is in running state. |   |   |
+   +----------------+----------------------------------------+------------------------------------+---+---+
+   | kUpdate        | 'kUpdate'                              | FunctionGroup is in update state.  |   |   |
+   +----------------+----------------------------------------+------------------------------------+---+---+
+   | kVerify        | 'kVerify'                              | FunctionGroup is in verify state.  |   |   |
+   +----------------+----------------------------------------+------------------------------------+---+---+
+
+ComponentState
+^^^^^^^^^^^^^^
+
+ComponentClientReturnType
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+RequestMode
+^^^^^^^^^^^
+
+StateUpdateMode
+^^^^^^^^^^^^^^^
+
+State Management Provided Interfaces
+------------------------------------
+
+State Management TriggerIn
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Port
+
+.. container::
+
+   +-------------+---------------------------------------------------------------------------------------------------------+-----------+-----------+
+   | Name        | TriggerIn_{State}SM.TriggerIn                                                                           |           |           |
+   +-------------+---------------------------------------------------------------------------------------------------------+-----------+-----------+
+   | Kind        | ProvidedPort                                                                                            | Interface | TriggerIn |
+   +-------------+---------------------------------------------------------------------------------------------------------+-----------+-----------+
+   | Description | To be used by Adaptive (Platform) Applications to tigger State Management to change its internal state. |           |           |
+   +-------------+---------------------------------------------------------------------------------------------------------+-----------+-----------+
+   | Variation   |                                                                                                         |           |           |
+   +-------------+---------------------------------------------------------------------------------------------------------+-----------+-----------+
+
+Service Interface
+
+.. container::
+
+   ========= ===============================
+   Name      TriggerIn_{StateGroup}TriggerIn 
+   NameSpace ara::sm                         
+   ========= ===============================
+
+Fields
+
+.. container::
+
+   +-------------+---------------------------------------------------------------------+
+   | Name        | TriggerTriggerIn.Trigger                                            |
+   +-------------+---------------------------------------------------------------------+
+   | Description | Value to be evaluated by State Management in a projectspecific way. |
+   +-------------+---------------------------------------------------------------------+
+   | Type        | project_specific                                                    |
+   +-------------+---------------------------------------------------------------------+
+   | HasGetter   | false                                                               |
+   +-------------+---------------------------------------------------------------------+
+   | HasNotifier | false                                                               |
+   +-------------+---------------------------------------------------------------------+
+   | HasSetter   | true                                                                |
+   +-------------+---------------------------------------------------------------------+
+
+State Management TriggerOut
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Port
+
+.. container::
+
+   +-------------+---------------------------------------------------------------------------------------------------------------------+-----------+------------+
+   | Name        | TriggerOut_{State}SM.TriggerOut                                                                                     |           |            |
+   +-------------+---------------------------------------------------------------------------------------------------------------------+-----------+------------+
+   | Kind        | ProvidedPort                                                                                                        | Interface | TriggerOut |
+   +-------------+---------------------------------------------------------------------------------------------------------------------+-----------+------------+
+   | Description | To be used by Adaptive (Platform) Applications to be informed when State Management has changed its internal state. |           |            |
+   +-------------+---------------------------------------------------------------------------------------------------------------------+-----------+------------+
+   | Variation   |                                                                                                                     |           |            |
+   +-------------+---------------------------------------------------------------------------------------------------------------------+-----------+------------+
+
+Service Interface
+
+.. container::
+
+   ========= =================================
+   Name      TriggerOut_{StateGroup}TriggerOut 
+   NameSpace ara::sm                           
+   ========= =================================
+
+Fields
+
+.. container::
+
+   +-------------+----------------------------------------------------------------------------------------------------------------------------------------+
+   | Name        | NotifierTriggerOut.Notifier                                                                                                            |
+   +-------------+----------------------------------------------------------------------------------------------------------------------------------------+
+   | Description | To be set by State Management in a projectspecific way to inform Adaptive (Platform) Applications about changes within StateManagement |
+   +-------------+----------------------------------------------------------------------------------------------------------------------------------------+
+   | Type        | project_specific                                                                                                                       |
+   +-------------+----------------------------------------------------------------------------------------------------------------------------------------+
+   | HasGetter   | true                                                                                                                                   |
+   +-------------+----------------------------------------------------------------------------------------------------------------------------------------+
+   | HasNotifier | true                                                                                                                                   |
+   +-------------+----------------------------------------------------------------------------------------------------------------------------------------+
+   | HasSetter   | false                                                                                                                                  |
+   +-------------+----------------------------------------------------------------------------------------------------------------------------------------+
+
+State Management TriggerInOut
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Port
+
+.. container::
+
+   +-------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+-----------+--------------+
+   | Name        | TriggerInOut_{State}SM.TriggerInOut                                                                                                                   |           |              |
+   +-------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+-----------+--------------+
+   | Kind        | ProvidedPort                                                                                                                                          | Interface | TriggerInOut |
+   +-------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+-----------+--------------+
+   | Description | To be used by Adaptive (Platform) Applications to tigger State Management to change its internal state and to get information when it is carried out. |           |              |
+   +-------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+-----------+--------------+
+   | Variation   |                                                                                                                                                       |           |              |
+   +-------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+-----------+--------------+
+
+Service Interface
+
+.. container::
+
+   ========= =====================================
+   Name      TriggerInOut_{StateGroup}TriggerInOut 
+   NameSpace ara::sm                               
+   ========= =====================================
+
+Fields
+
+.. container::
+
+   +-------------+---------------------------------------------------------------------+
+   | Name        | TriggerTriggerInOut.Trigger                                         |
+   +-------------+---------------------------------------------------------------------+
+   | Description | Value to be evaluated by State Management in a projectspecific way. |
+   +-------------+---------------------------------------------------------------------+
+   | Type        | project_specific                                                    |
+   +-------------+---------------------------------------------------------------------+
+   | HasGetter   | false                                                               |
+   +-------------+---------------------------------------------------------------------+
+   | HasNotifier | false                                                               |
+   +-------------+---------------------------------------------------------------------+
+   | HasSetter   | true                                                                |
+   +-------------+---------------------------------------------------------------------+
+
+.. container::
+
+   +-------------+----------------------------------------------------------------------------------------------------------------------------------------+
+   | Name        | NotifierTriggerInOut.Notifier                                                                                                          |
+   +-------------+----------------------------------------------------------------------------------------------------------------------------------------+
+   | Description | To be set by State Management in a projectspecific way to inform Adaptive (Platform) Applications about changes within StateManagement |
+   +-------------+----------------------------------------------------------------------------------------------------------------------------------------+
+   | Type        | project_specific                                                                                                                       |
+   +-------------+----------------------------------------------------------------------------------------------------------------------------------------+
+   | HasGetter   | true                                                                                                                                   |
+   +-------------+----------------------------------------------------------------------------------------------------------------------------------------+
+   | HasNotifier | true                                                                                                                                   |
+   +-------------+----------------------------------------------------------------------------------------------------------------------------------------+
+   | HasSetter   | false                                                                                                                                  |
+   +-------------+----------------------------------------------------------------------------------------------------------------------------------------+
+
+Type definitions
+----------------
+
+State Management Required Interfaces
+------------------------------------
+
+Network Management
+^^^^^^^^^^^^^^^^^^
+
+NetworkManagement NetworkState
+""""""""""""""""""""""""""""""
+
+Port
+
+.. container::
+
+   +-------------+-----------------------------------------------------------------------------------------------------------+-----------+--------------+
+   | Name        | NetworkState_{NetworkHandle}SM.NetworkState                                                               |           |              |
+   +-------------+-----------------------------------------------------------------------------------------------------------+-----------+--------------+
+   | Kind        | RequiredPort                                                                                              | Interface | NetworkState |
+   +-------------+-----------------------------------------------------------------------------------------------------------+-----------+--------------+
+   | Description | Provides information about network status per NetworkHandle. Intended to be only used by StateManagement! |           |              |
+   +-------------+-----------------------------------------------------------------------------------------------------------+-----------+--------------+
+   | Variation   |                                                                                                           |           |              |
+   +-------------+-----------------------------------------------------------------------------------------------------------+-----------+--------------+
+
+.. code::
+   
+   FOR NetworkHandle : MODEL.filterType("NetworkHandle");
+
+Provided Interfaces
+-------------------
+
+FunctionGroupState
+^^^^^^^^^^^^^^^^^^
+
+The FunctionGroupState interface is obsolete. In current release of this document this interface is still available due to compatibility reasons for PHM, UCM and DIAG
+
+Port
+
+.. container::
+
+   +-------------+--------------------------------------------+-----------+--------------------+
+   | Name        | State_{FunctionGroup}SM.FunctionGroupState |           |                    |
+   +-------------+--------------------------------------------+-----------+--------------------+
+   | Kind        | ProvidedPort                               | Interface | FunctionGroupState |
+   +-------------+--------------------------------------------+-----------+--------------------+
+   | Description | Provides handling of FunctionGroupStates.  |           |                    |
+   +-------------+--------------------------------------------+-----------+--------------------+
+   | Variation   |                                            |           |                    |
+   +-------------+--------------------------------------------+-----------+--------------------+
+
+Service Interface
+
+.. container::
+
+   ========= ====================================
+   Name      FunctionGroupStateFunctionGroupState 
+   NameSpace ara::sm                              
+   ========= ====================================
+
+Fields
+
+.. container::
+
+   +-------------+---------------------------------------------------------------------+
+   | Name        | FunctionGroupStateFunctionGroupState.FunctionGroupState             |
+   +-------------+---------------------------------------------------------------------+
+   | Description | Contains the current status of the Function Group {Function Group}. |
+   +-------------+---------------------------------------------------------------------+
+   | Type        | FunctionGroupStates                                                 |
+   +-------------+---------------------------------------------------------------------+
+   | HasGetter   | true                                                                |
+   +-------------+---------------------------------------------------------------------+
+   | HasNotifier | true                                                                |
+   +-------------+---------------------------------------------------------------------+
+   | HasSetter   | false                                                               |
+   +-------------+---------------------------------------------------------------------+
+
+Methods
+
+.. container::
+
+   +-----------------------+---------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+   | Name                  | RequestStateFunctionGroupState.RequestState                                                             |                                                                                                            |
+   +-----------------------+---------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+   | Description           | Requests a new Function Group State or Machine State and gathers the ownership for this Function Group. |                                                                                                            |
+   +-----------------------+---------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+   | Parameter             | FunctionGroupState_or_MachineStateFunctionGroupState.RequestState.FunctionGroupState_or_MachineState    |                                                                                                            |
+   +-----------------------+---------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+   | Description           | Function Group State or Machine State to be set.                                                        |                                                                                                            |
+   +-----------------------+---------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+   | Type                  | FunctionGroupStates                                                                                     |                                                                                                            |
+   +-----------------------+---------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+   | Variation             |                                                                                                         |                                                                                                            |
+   +-----------------------+---------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+   | Direction             | IN                                                                                                      |                                                                                                            |
+   +-----------------------+---------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+   | Application Error Set | FunctionGroupStateErrorSet                                                                              | The potential errors values returned using State Managements Function Group State change service interface |
+   +-----------------------+---------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+
+.. container::
+
+   +-----------------------+----------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+   | Name                  | ReleaseRequestFunctionGroupState.ReleaseRequest                      |                                                                                                            |
+   +-----------------------+----------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+   | Description           | Releases the current ownership of a Function Group or Machine State. |                                                                                                            |
+   +-----------------------+----------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+   | Application Error Set | FunctionGroupStateErrorSet                                           | The potential errors values returned using State Managements Function Group State change service interface |
+   +-----------------------+----------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+
+Port
+""""
+
+Service Interface
+"""""""""""""""""
+
+Methods
+"""""""
+
+Fields
+""""""
+
+Events
+""""""
+
+DiagnosticReset
+^^^^^^^^^^^^^^^
+
+Port
+""""
+
+Service Interface
+"""""""""""""""""
+
+Methods
+"""""""
+
+DiagnosticCommunicationControl
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Port
+""""
+
+Service Interface
+"""""""""""""""""
+
+Methods
+"""""""
+
+Required Interfaces
+-------------------
+
+Adaptive Diagnostics
+^^^^^^^^^^^^^^^^^^^^
+
+Update and Config Management
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+PackageManagement CurrentStatus
+"""""""""""""""""""""""""""""""
+
+Port
+
+.. container::
+
+   +-------------+---------------------------------------+-----------+-------------------+
+   | Name        | PackageManagementSM.PackageManagement |           |                   |
+   +-------------+---------------------------------------+-----------+-------------------+
+   | Kind        | RequiredPort                          | Interface | PackageManagement |
+   +-------------+---------------------------------------+-----------+-------------------+
+   | Description |                                       |           |                   |
+   +-------------+---------------------------------------+-----------+-------------------+
+   | Variation   |                                       |           |                   |
+   +-------------+---------------------------------------+-----------+-------------------+
+
+Port
+""""
+
+Service Interface
+"""""""""""""""""
+
+Fields
+""""""
+
+Network Management
+^^^^^^^^^^^^^^^^^^
+
+Port
+""""
+
+Service Interface
+"""""""""""""""""
+
+Fields
+""""""
+
+Application Errors
+------------------
+
+This chapter lists all application errors of State Management Port
+
+Application Error Domain
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. container::
+
+   +----------+-----------+--------------------------------------------------------------------+
+   | Name     | Code      | Description                                                        |
+   +----------+-----------+--------------------------------------------------------------------+
+   | kSuccess | 0kSuccess | FunctionGroup State change request was executed successfully       |
+   +----------+-----------+--------------------------------------------------------------------+
+   | kInvalid | 1kInvalid | FunctionGroup State change request was invalid e,g, unknown state. |
+   +----------+-----------+--------------------------------------------------------------------+
+   | kFailed  | 2kFailed  | FunctionGroup State change request failed due to other reason.     |
+   +----------+-----------+--------------------------------------------------------------------+
+   | kDelay   | 3kDelay   | FunctionGroup State change request was delayed due to ownership.   |
+   +----------+-----------+--------------------------------------------------------------------+
+
+FunctionGroupStateErrors
+""""""""""""""""""""""""
+
+Application Error Set
+^^^^^^^^^^^^^^^^^^^^^
+
+.. container::
+
+   +----------------+------------------------------------------------------------------------------------------------------------+
+   | Error Set Name | FunctionGroupStateErrorSetFunctionGroupStateErrorSet                                                       |
+   +----------------+------------------------------------------------------------------------------------------------------------+
+   | Description    | The potential errors values returned using State Managements Function Group State change service interface |
+   +----------------+------------------------------------------------------------------------------------------------------------+
+   | Reference      | kInvalid, kFailed, kDelay                                                                                  |
+   +----------------+------------------------------------------------------------------------------------------------------------+
+
+FunctionGroupStateErrorSet
+""""""""""""""""""""""""""
+
+Used Interfunctional Cluster Interfaces
+
+Not applicable requirements
+
+Appendix
+========
+
+Interfunctional Cluster Interfaces
+----------------------------------
+
+No IFC-Interfaces are provided by State Management.
+
+History of Constraints and Specification Items
+----------------------------------------------
+
+Please note that the lists in this chapter also include constraints and specification items that have been removed from the specification in a later version. These constraints and specification items do not appear as hyperlinks in the document.
+
+Constraint and Specification Item History of this document according to AUTOSAR Release 19-11
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Added Traceables in 19-11
+"""""""""""""""""""""""""
+
+none
+
+Changed Traceables in 19-11
+"""""""""""""""""""""""""""
+
+.. container::
+
+   ============ ========================================================
+   Number       Heading
+   SWS_SM_00500 Virtualized/hierarchical State Management
+   SWS_SM_00501 Virtualized/hierarchical State Management internal State
+   ============ ========================================================
+
+Deleted Traceables in 19-11
+"""""""""""""""""""""""""""
+
+none
+
+Added Constraints in 19-11
+""""""""""""""""""""""""""
+
+none
+
+Changed Constraints in 19-11
+""""""""""""""""""""""""""""
+
+none
+
+Deleted Constraints in 19-11
+""""""""""""""""""""""""""""
+
+none
+
+Constraint and Specification Item History of this document according to AUTOSAR Release 19-03
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Added Traceables in 19-03
+"""""""""""""""""""""""""
+
+.. container::
+
+   ============ =========================
+   Number       Heading
+   SWS_SM_00020 InternalState Propagation
+   SWS_SM_00021 InternalState Influence
+   SWS_SM_00202 Reset Execution
+   ============ =========================
+
+Changed Traceables in 19-03
+"""""""""""""""""""""""""""
+
+.. container::
+
+   ============ ========================================================
+   Number       Heading
+   SWS_SM_00002 Function Group State Change Request
+   SWS_SM_00003 Function Group State Retrieval
+   SWS_SM_00004 Function Group State Change Request Result
+   SWS_SM_00006 Function Group Calibration Support
+   SWS_SM_00200 Prevent Shutdown during to Update Session
+   SWS_SM_00201 Supervision of Shutdown Prevention
+   SWS_SM_00302 NetworkHandle to FunctionGroupState
+   SWS_SM_00401 Execution Management Results
+   SWS_SM_00402 Function Group State Change Results
+   SWS_SM_00500 Virtualized/hierarchical State Management
+   SWS_SM_00501 Virtualized/hierarchical State Management internal State
+   ============ ========================================================
+
+Deleted Traceables in 19-03
+"""""""""""""""""""""""""""
+
+.. container::
+
+   ============ ================================
+   Number       Heading
+   SWS_SM_00010 Component (states)
+   SWS_SM_00011 Component (states) Handling
+   SWS_SM_00012 Component (states) Registration
+   SWS_SM_00013 Component (states) Configuration
+   SWS_SM_00014 Component (states) Enforcement
+   SWS_SM_00015 Component (states) Transitions
+   SWS_SM_00102 Component States for Reset
+   ============ ================================
+
+Added Constraints in 19-03
+""""""""""""""""""""""""""
+
+none
+
+Changed Constraints in 19-03
+""""""""""""""""""""""""""""
+
+none
+
+Deleted Constraints in 19-03
+""""""""""""""""""""""""""""
+
+none

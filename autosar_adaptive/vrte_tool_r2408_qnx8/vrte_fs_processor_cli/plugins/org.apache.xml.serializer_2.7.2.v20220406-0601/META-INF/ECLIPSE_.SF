@@ -1,0 +1,375 @@
+Signature-Version: 1.0
+Created-By: 11.0.11 (AdoptOpenJDK)
+SHA-256-Digest-Manifest: RqbDkxIxARa58PAHGNA7xej0CM3IN63rIdcitUv/Mrk=
+SHA-256-Digest-Manifest-Main-Attributes: RemFBO6Ia6HMTd20WxFfNo3xHdUMAFA
+ i2Gsnv60mWOc=
+
+Name: org/apache/xml/serializer/utils/SerializerMessages_hu.class
+SHA-256-Digest: ZgCxn7l6hKT9VHHXM1PXQG9yHRIh0nmZu7x8Qfoiqhk=
+
+Name: org/apache/xml/serializer/utils/StringToIntTable.class
+SHA-256-Digest: Cn/4M8wX/okEcyMrrGKuYJG5sxdxkvNiETchJB4ElDc=
+
+Name: org/apache/xml/serializer/output_text.properties
+SHA-256-Digest: Cp/xgAM37Jz0enUyLe+c+KEdQoZlA8ZwNIE+v7F6npk=
+
+Name: org/apache/xml/serializer/utils/XML11Char.class
+SHA-256-Digest: XaooBZTWBBvp6Ko1+j71o9aC17PzWqQt5GMkcWmiCtc=
+
+Name: org/apache/xml/serializer/dom3/DOM3SerializerImpl.class
+SHA-256-Digest: 6eV9RvyAS8Q4V+YafJZ4EHd2JdDlrdhQCX0gU9csJbw=
+
+Name: org/apache/xml/serializer/dom3/DOMStringListImpl.class
+SHA-256-Digest: dte0zSU+CW8C5XxWHYZ6bDJwQsm5EU+CG7qoNfscXsw=
+
+Name: org/apache/xml/serializer/ToXMLSAXHandler.class
+SHA-256-Digest: h+C4S+IzJd72Nh1f5Z8rb7IdcU72qZKh3sEwY09WD0s=
+
+Name: org/apache/xml/serializer/WriterChain.class
+SHA-256-Digest: W+pcS8oZ1yLyIkOwraUz0f1+OY9bSOTK2bdMk0CFOcw=
+
+Name: org/apache/xml/serializer/NamespaceMappings$Stack.class
+SHA-256-Digest: 80JW3Z0yF708YJ8jfGj61RAvG1LZmUSnPMEvSQfn0Mg=
+
+Name: org/apache/xml/serializer/SecuritySupport$3.class
+SHA-256-Digest: Zqk+LuGE44XbG48jiDCsy3dgffTQ6MciQBW3lV/fe+k=
+
+Name: org/apache/xml/serializer/utils/SystemIDResolver.class
+SHA-256-Digest: 4VRVmUNSPOraijtQEJvNPajeB/FQuem+DOAa/aSl0R4=
+
+Name: org/apache/xml/serializer/EncodingInfo$EncodingImpl.class
+SHA-256-Digest: d7oYaZxF+gEkBMXQObm2z2PYSfDFOsQgKMTrzYAJ0KI=
+
+Name: org/apache/xml/serializer/Method.class
+SHA-256-Digest: 4IvbJphUhe+rIZBYPSlL170aX/5e33kbIdq+AxVMJLQ=
+
+Name: org/apache/xml/serializer/Version.class
+SHA-256-Digest: zDy55tD/5Ctsmf6M+RRyZ+O7/IS+SeShfH6HYr8zAj4=
+
+Name: org/apache/xml/serializer/ExtendedLexicalHandler.class
+SHA-256-Digest: l+sDWhY/1nm+XlE1gmZ5MbStaoiqljqYm+hdvcJEVoU=
+
+Name: org/apache/xml/serializer/utils/SerializerMessages_ru.class
+SHA-256-Digest: lS3olJnVch/CV4H6pj+JcjvwzaetmjgyuHpJCrtJXdI=
+
+Name: org/apache/xml/serializer/EncodingInfo$1.class
+SHA-256-Digest: 6hGLNbUzPbfRZOyafPWPS8aK5kYZIsJuiLOo08lKBuA=
+
+Name: org/apache/xml/serializer/utils/SerializerMessages_fr.class
+SHA-256-Digest: wnSHBPNHo3T/o8sNORxZkRAZIoISe5oryFwKgTZhwyY=
+
+Name: org/apache/xml/serializer/ToTextSAXHandler.class
+SHA-256-Digest: 8svQ48KRJNDifxFR+YcQDkVpN3Egx+VYRcRJzecMS/M=
+
+Name: org/apache/xml/serializer/utils/BoolStack.class
+SHA-256-Digest: hRrG6SWIsvLJn0/+VOE3LWUijn6cBJhspJ4yYor1D30=
+
+Name: org/apache/xml/serializer/OutputPropertiesFactory$1.class
+SHA-256-Digest: uW9/gTVm6y2WgiTuqCbB2YUgdjuD1frP6/eB0xetx1Y=
+
+Name: org/apache/xml/serializer/utils/SerializerMessages_ja.class
+SHA-256-Digest: Ab/p9AOhWfZHQYby5Lnwn68f9V2WGpb+4BKmkUF3NFc=
+
+Name: about_files/THE_APACHE_SOFTWARE_LICENSE__VERSION_2.0.txt
+SHA-256-Digest: 70sq4AoiKPmbnFMVhYi1e9oPczCS6WKy+maEqwyunWY=
+
+Name: org/apache/xml/serializer/SerializerBase.class
+SHA-256-Digest: VEAEl46oXR08pOCownG4BG9mNOloerPPy1djYWB56ws=
+
+Name: org/apache/xml/serializer/utils/SerializerMessages.class
+SHA-256-Digest: U90THPoR+xgx4X/OjnjuP9YrBTTnwMAG2EhUYyU/va0=
+
+Name: org/apache/xml/serializer/dom3/DOMConstants.class
+SHA-256-Digest: xKSW/jwo+r29scjVM44TD8qRong9jpHtY5MDneo13AI=
+
+Name: org/apache/xml/serializer/HTMLEntities.properties
+SHA-256-Digest: BaYRXlhm53v1G++vuFwipuZjh5HoOXBq3QkKS9u5Pu0=
+
+Name: org/apache/xml/serializer/utils/SerializerMessages_ko.class
+SHA-256-Digest: 0B7sqqeR/EuFMYXwXufKBwSlyuaJhT7hqA5cgo7Yp7E=
+
+Name: org/apache/xml/serializer/utils/
+SHA-256-Digest: tiUuGHa/BBCzO3KIrfKLlv2ig7agD3opdI0Db6nXpkw=
+
+Name: org/apache/xml/serializer/dom3/LSSerializerImpl.class
+SHA-256-Digest: TzjmmbsC6d2LKH4xOsqwdTYYn74fuERwWL+bKlgEFpw=
+
+Name: org/apache/xml/serializer/
+SHA-256-Digest: 1eL/bR6gz9kjkWwivNF16er2tSezVdETwqRmeAhOovc=
+
+Name: OSGI-INF/l10n/bundle.properties
+SHA-256-Digest: KDoxagohAHJYXVyNU2UmSwv//RYtCFg+Jwd6pyGX1e4=
+
+Name: org/apache/xml/serializer/ObjectFactory$ConfigurationError.class
+SHA-256-Digest: rrH2x/UlIcaOqZLR57lhaXqfRA0/vmw0dTBSCCRoExE=
+
+Name: org/apache/xml/serializer/dom3/DOMOutputImpl.class
+SHA-256-Digest: LMYZjkRSrXJH5Bs1XtdAIA6eak9BBF2blfceAOHwkVk=
+
+Name: org/apache/xml/serializer/dom3/LSSerializerImpl$1.class
+SHA-256-Digest: jEr+Qmh6kkgcGYDIIuj9ZVBoPmnauH+Qv0sFrrpBvvQ=
+
+Name: org/apache/xml/serializer/Serializer.class
+SHA-256-Digest: fzyjOAf3g1f3m9APiRyB1mRSI3QIlm4E+KPDlFIX7Nk=
+
+Name: org/apache/xml/serializer/ObjectFactory.class
+SHA-256-Digest: MgF31ZW7TtQxn35syHkezqKGX0KMwawm6uhiya7+zaQ=
+
+Name: org/apache/xml/serializer/SecuritySupport$5.class
+SHA-256-Digest: NigTJjgpHAub2NImBeFXobm5tykJB9c7FK5NlcaQ1r0=
+
+Name: org/apache/xml/serializer/DOM3Serializer.class
+SHA-256-Digest: IfCdrrr0W3PSXwI0ngJ0g1HdD1lnB7QG9tqpc7ADuF0=
+
+Name: org/apache/xml/serializer/EncodingInfo$InEncoding.class
+SHA-256-Digest: x41jjOD1KwpCKN1+iPCXAaguE7RtzsMowCWrhYH+SSI=
+
+Name: org/apache/xml/serializer/TransformStateSetter.class
+SHA-256-Digest: /dWTuP6caaieyUUnjvN35/kkG4UFrlEDdXpRZZ58rxU=
+
+Name: org/apache/xml/serializer/ToSAXHandler.class
+SHA-256-Digest: QXaGZH5f/hvo+sfb49TQdyiejtSRjAJ+Og8PRmGFjPk=
+
+Name: org/apache/xml/serializer/ToTextStream.class
+SHA-256-Digest: xQ11TX1+rll/CZKnwe/KBo5j9nCW+fCSH4z4eiPRQCM=
+
+Name: org/apache/xml/serializer/ToXMLStream.class
+SHA-256-Digest: mAjvpULtwan9Gw7FIWbxLdhQK6N4yz0kNzqeQSAjw/E=
+
+Name: org/apache/xml/serializer/SerializerFactory.class
+SHA-256-Digest: QGL0wdN7dYFTCLH2GDIYq1IbchfF9HywIxH5Zx5tJR8=
+
+Name: org/apache/xml/serializer/ToHTMLStream.class
+SHA-256-Digest: nXpRkI9DVvVPe92BOK3X2YS+m5CU1qHmOGdBXBDLvhc=
+
+Name: org/apache/xml/serializer/Encodings.properties
+SHA-256-Digest: r/yKbaMClqKMqWLAgHvyjh/xmCVHR3MhzHxku9yxGJw=
+
+Name: org/apache/xml/serializer/TreeWalker.class
+SHA-256-Digest: qhYvR+swwGzF1t5YWxgXMefJSXT6CYNyW4h4sFYVFV0=
+
+Name: org/apache/xml/serializer/SecuritySupport$6.class
+SHA-256-Digest: xoKbduMB94elk25sZDtX7EWfXdyqNpIZnjRLv8xJers=
+
+Name: org/apache/xml/serializer/dom3/DOM3TreeWalker.class
+SHA-256-Digest: S9u/sr7/WqZ1hX0+aU/i4iyoxvms5qrgoPV5l+uDLyo=
+
+Name: org/apache/xml/serializer/utils/SerializerMessages_ca.class
+SHA-256-Digest: 2LD7YU79nyTIgacUsH1yubEfCq3+g4Nz1yFe/l6NSIc=
+
+Name: org/apache/xml/serializer/dom3/NamespaceSupport$Prefixes.class
+SHA-256-Digest: Qqhve6gSBEDy8tABWNOSyWEsoO7A7QwsxkBweE6k7SE=
+
+Name: org/apache/xml/serializer/ToHTMLSAXHandler.class
+SHA-256-Digest: ODWSnKHNw1VHul6vhyrL4CMTo/FfGSZvJHN6DFoMfWE=
+
+Name: org/apache/xml/serializer/ToStream$BoolStack.class
+SHA-256-Digest: FdL+aa3dAskLcPSQyaxFzZ8CC15f5C+snjVR2PH10Lo=
+
+Name: org/apache/xml/serializer/CharInfo$1.class
+SHA-256-Digest: YOBvU1HwUl7LFtZnL0UhvbuyeLQ0fPYHVMNc6jSB9WQ=
+
+Name: org/apache/xml/serializer/output_xml.properties
+SHA-256-Digest: hcji4FMxf+eOGcld3EIBaFXJbrCXXU95V1ycbklpvAI=
+
+Name: org/apache/xml/serializer/ToHTMLStream$Trie$Node.class
+SHA-256-Digest: oMXIb3GCR+MPvPHlaCyFaFPZR24SZMLVqauL4HyeOgg=
+
+Name: org/apache/xml/serializer/XSLOutputAttributes.class
+SHA-256-Digest: ufU8eCrJzXhGFrWXRnh8JOxD+H9C4hFWwO7/akk4yog=
+
+Name: org/apache/xml/serializer/utils/AttList.class
+SHA-256-Digest: Zz4th6uaK3eYrQSC7fQ9gCnHJ/c0SeFGRNoxgACdmm0=
+
+Name: org/apache/xml/serializer/dom3/DOMErrorHandlerImpl.class
+SHA-256-Digest: imejKKwPjpWVBFoCII0RNhnmgakQTJJPfp8kxrUAm7w=
+
+Name: org/apache/xml/serializer/utils/SerializerMessages_zh_CN.class
+SHA-256-Digest: wHCrxH9z7j86q1McwTLpjLwBIO7x1HXBaKfHNpdxb9s=
+
+Name: org/apache/xml/serializer/utils/Utils.class
+SHA-256-Digest: 59uv93GKjtezvWEd3WB9UOe3BPzYSTXAeHy9t9NyK20=
+
+Name: org/apache/xml/serializer/AttributesImplSerializer.class
+SHA-256-Digest: qFNPu5up2uIBLTLBvyA2c7dGhd+ezHQ0pqixvARaOgo=
+
+Name: org/apache/xml/serializer/NamespaceMappings.class
+SHA-256-Digest: 3GGgED92aTwf8gntWf7iR8U1Qnt0nJl1SjBbgComsI4=
+
+Name: org/apache/xml/serializer/utils/WrappedRuntimeException.class
+SHA-256-Digest: wuxl1fGMN2ghppgsBPSuwk9uXbW1PlKK7OcRRt8WNko=
+
+Name: org/apache/xml/serializer/SecuritySupport.class
+SHA-256-Digest: 5AOkztcGIb+ukoEbL/4ccPp2sJOndQHvPmux3yVYKvk=
+
+Name: org/apache/xml/serializer/ToUnknownStream.class
+SHA-256-Digest: /Jm1ezPg9sgqAG503qbWFCKosra5GlOyodd6k0o5OWs=
+
+Name: org/apache/xml/serializer/utils/SerializerMessages_pt_BR.class
+SHA-256-Digest: KAJ/znsi11jVNvEG+vvUgcWhA4ZRzS0IH301m0JmlMU=
+
+Name: org/apache/xml/serializer/output_unknown.properties
+SHA-256-Digest: eIR0kzH4NSYol4JVy/9ji4Bz9Q/zDCMFhE0ap6UWYwk=
+
+Name: org/apache/xml/serializer/dom3/NamespaceSupport.class
+SHA-256-Digest: 5kT9RstWyCx6grMI//rbxKqqnpEWmzRxK65ElADCeYI=
+
+Name: META-INF/maven/org.eclipse.orbit.bundles/org.apache.xml.serializer
+ /pom.xml
+SHA-256-Digest: nDaU0paK0KbZ/RfA0VdicF567roO5KRnsOlKIYoPTW8=
+
+Name: org/apache/xml/serializer/utils/MsgKey.class
+SHA-256-Digest: +5VBotYN4pb7Hgk2KosCvKHnJGQk6qI7PfQI50k9Z04=
+
+Name: org/apache/xml/serializer/utils/SerializerMessages_zh_TW.class
+SHA-256-Digest: 1cPtk6RUe1vDwfQvo08KJppR31pwK5n+85LJMw62l2c=
+
+Name: org/apache/xml/serializer/utils/Messages.class
+SHA-256-Digest: dJJ6CWOmKos178dHtpBt/aP57K59ObHlHGIyYDBkPfQ=
+
+Name: org/apache/xml/serializer/WriterToUTF8Buffered.class
+SHA-256-Digest: 0aCz4ET/jLetQhtYa6ojkwI9i7Wl9hRQFBIW1xEAU8g=
+
+Name: org/apache/xml/serializer/dom3/LSSerializerImpl$ThrowableMethods.c
+ lass
+SHA-256-Digest: S6agp1NfaiCne4u26D7END/mWddBo3x0Emx/dwLqgO0=
+
+Name: org/apache/xml/serializer/SecuritySupport$1.class
+SHA-256-Digest: EqSc+9JyvTcpfezqKF757+lO2tjj6hBJ9tqIohv4+AU=
+
+Name: org/apache/xml/serializer/SerializerTraceWriter.class
+SHA-256-Digest: pNJHp9mTIPpWlZkKRnoEtXQCBYvg1MLUukSPdvlz9nc=
+
+Name: org/apache/xml/serializer/SerializationHandler.class
+SHA-256-Digest: oNrhCakpWSxYxy373l+WGeC2xTHnr64w96oB1Qc8FUc=
+
+Name: org/apache/xml/serializer/EncodingInfo.class
+SHA-256-Digest: M951o3Mf6g8bZ4IsBLoDzpI3/xSnE1+6YaWMKERgp1E=
+
+Name: org/apache/xml/serializer/SerializerTrace.class
+SHA-256-Digest: 2Cp1b5cp/JI5XEZ0+mrSc0DVEFpucNAdtdOos+C/pBw=
+
+Name: org/apache/xml/serializer/SecuritySupport$4.class
+SHA-256-Digest: X+bZgv95hGw7tB4ZgrPG8Xep2tbIdEsNnmEKzXwyweY=
+
+Name: org/apache/xml/serializer/utils/SerializerMessages_cs.class
+SHA-256-Digest: tNI/w+Y48HDXhhKekncuF5wUn9PKegh7v9TOvn7DkoA=
+
+Name: org/apache/xml/serializer/ExtendedContentHandler.class
+SHA-256-Digest: vsaf1IjGjBCllFKiPD4JxbStdII/buStNUpXrnugga0=
+
+Name: org/apache/xml/serializer/ToHTMLStream$Trie.class
+SHA-256-Digest: 1usTdPutx2raQI8kSrmYIhtE0RGwohM0WSjXw8a03NQ=
+
+Name: org/apache/xml/serializer/utils/SerializerMessages_es.class
+SHA-256-Digest: cpbVcguVcxXnTXKIKXQLitndVKLcWsLVp5F+UsGFKTg=
+
+Name: org/apache/xml/serializer/ToStream.class
+SHA-256-Digest: 9GlTe2X4kuDQXZIOBSuRQWJx8+lWHXQovDZVmxqjOSs=
+
+Name: org/apache/xml/serializer/dom3/DOMErrorImpl.class
+SHA-256-Digest: swkWvmW96jmC6PhZxOkOigiheDb2zG1pzAemWuwZsHA=
+
+Name: org/apache/xml/serializer/SecuritySupport$7.class
+SHA-256-Digest: ZUDJ6N3fhyVorzddQc48zp8RVSZY0DCVv0r0Dt+lzIM=
+
+Name: META-INF/maven/org.eclipse.orbit.bundles/org.apache.xml.serializer
+ /pom.properties
+SHA-256-Digest: xIWw5/k0tnglGhkaiec99rfRFUOBWS6etjChkszd5pg=
+
+Name: org/apache/xml/serializer/utils/SerializerMessages_sv.class
+SHA-256-Digest: t7oJlC3o8fJY2EW5YhoBsfAv/9yuuFwJW/kC86c0BBU=
+
+Name: org/apache/xml/serializer/CharInfo.class
+SHA-256-Digest: a8mAFO+eSPNYj6zaBW5nm9C0ZtMOXSIPJOzZ9/0RvR4=
+
+Name: org/apache/xml/serializer/ElemDesc.class
+SHA-256-Digest: H5uBBaL1V24SDKweDZdMy2IGhmRMPMXEPIYnS5UmUiM=
+
+Name: org/apache/xml/serializer/utils/SerializerMessages_zh.class
+SHA-256-Digest: ikZrjXQccSG2zGRSA2kSghapbUskOEmEP0VWZdHe41I=
+
+Name: org/apache/xml/serializer/OutputPropertiesFactory.class
+SHA-256-Digest: yHreoIJPyW0NvPIfXJacwIFHZrWnc6qVlXYz6Cc7YfI=
+
+Name: org/apache/xml/serializer/utils/SerializerMessages_pl.class
+SHA-256-Digest: A3v9I0twBX0kNq0jHDNQ+tLCfIndlZAxLOWjz5W/Cdc=
+
+Name: org/apache/xml/serializer/utils/SerializerMessages_sl.class
+SHA-256-Digest: 42bjiU28FyGPZUxeLtgzagZ7lxs2eIhDyRNRR6aJEK8=
+
+Name: org/apache/xml/serializer/Encodings.class
+SHA-256-Digest: zn8Cf6zUPo4oGiTm0nK7/e3V3kWpeJ56ZMlcw6VoZUU=
+
+Name: org/apache/xml/serializer/DOMSerializer.class
+SHA-256-Digest: 5UiZPtG+QvoLKeiL5y+EDM1DBsZID/vAuAMFmOos45E=
+
+Name: org/apache/xml/serializer/output_html.properties
+SHA-256-Digest: FHyL8cyIoFe0ffc/G/TsZ57TLd9yZW2TbZZgws8967s=
+
+Name: org/apache/xml/serializer/XMLEntities.properties
+SHA-256-Digest: KgfNVTxOwMEtFsDVGjhk/c2HgbL6z7sxySitJtVwsdM=
+
+Name: org/apache/xml/serializer/utils/XMLChar.class
+SHA-256-Digest: bftlsVNL1nq64Ks9UZL2njc/7VdrR5JBL59BkuslWcg=
+
+Name: org/apache/xml/serializer/EmptySerializer.class
+SHA-256-Digest: OrKthqHVDpnKUUxSi0JuLWCmra6U+Uscyxeru+ss3Ek=
+
+Name: org/apache/xml/serializer/utils/URI.class
+SHA-256-Digest: uZaBPnu5PXXb15rgrZvbkVWUmo/GZK+mbBmk9i9/oA0=
+
+Name: org/apache/xml/serializer/SecuritySupport$8.class
+SHA-256-Digest: tBr91f2yi0rpWMWwsO19Hv7nhFqVSvC6pLMt8hAML9Q=
+
+Name: org/apache/xml/serializer/utils/SerializerMessages_tr.class
+SHA-256-Digest: qDeppmXIk4sNAB3S5/ciPb+LoKa/UhfwyYvmmdFc9zM=
+
+Name: org/apache/xml/serializer/utils/SerializerMessages_de.class
+SHA-256-Digest: wiQ5hfH5tTRzN419PXa76KlCAYyoHH1/gHLKQUXaOxM=
+
+Name: about.html
+SHA-256-Digest: VbW7Ru5NjAUTNH9LsaF8SoLAEB/x8i0Qy3xUAlG0bb8=
+
+Name: org/apache/xml/serializer/dom3/DOMLocatorImpl.class
+SHA-256-Digest: ghJ2/0UpQNaSjhImHPo6J0ImXJl9rH7m9eQm+6b5fZE=
+
+Name: org/apache/xml/serializer/CharInfo$CharKey.class
+SHA-256-Digest: IaaojpcHQKiKKbNcvc87mI/Q6uUQ6TMhsYJ/w5nNeg8=
+
+Name: org/apache/xml/serializer/utils/SerializerMessages_it.class
+SHA-256-Digest: wyFvYa+cqtJeUHPYSrnl3lijPR09VTPgUieOwoSFsGs=
+
+Name: org/apache/xml/serializer/utils/SerializerMessages_sk.class
+SHA-256-Digest: eqyyYXsXEW9y0Z6b9F0dnbMuc1TMa1ifOdrjD6ZeWuA=
+
+Name: org/apache/xml/serializer/utils/DOM2Helper.class
+SHA-256-Digest: rKcCGB3jG+d1RpKqx+stCpy3JxqLgNQFoQGNfgoGJLk=
+
+Name: org/apache/xml/serializer/ElemContext.class
+SHA-256-Digest: /EpI0Ra+CInt2Aq48H2F5NjGc8KXC3ShdOEulCcTA0c=
+
+Name: org/apache/xml/serializer/NamespaceMappings$MappingRecord.class
+SHA-256-Digest: 3j9MhtzMAvKJL1lULQAFMui/nXc95sxNlN8yrtfmHvc=
+
+Name: org/apache/xml/serializer/ToStream$WritertoStringBuffer.class
+SHA-256-Digest: IzCPvhjnQinnz7AdYwo36AWaJ59oRlbkTkfrH3np5lA=
+
+Name: org/apache/xml/serializer/OutputPropertyUtils.class
+SHA-256-Digest: 8gdYIP+jShWT+IZc9Jdx6TIg4AdOMrbbunCFY2ADcNA=
+
+Name: org/apache/xml/serializer/SecuritySupport$2.class
+SHA-256-Digest: 7BmV2mBtb5hjKx2vZNR4zaZivNLxaptus2XVRRAIwO0=
+
+Name: org/apache/xml/serializer/SerializerConstants.class
+SHA-256-Digest: 2eWwVltgShAB3RC9/732p0KnmEz1z6vETXVEo6q9Kw0=
+
+Name: org/apache/xml/serializer/utils/SerializerMessages_en.class
+SHA-256-Digest: +NzzhOuVSxAFMklLrV/kHbb+R/yYmbeAEdSX0906L5Y=
+
+Name: org/apache/xml/serializer/utils/URI$MalformedURIException.class
+SHA-256-Digest: nPo2wJQhxSTKhb6x1Tdlq1ENZx8VPRIhABtNW0FODo0=
+
+Name: org/apache/xml/serializer/WriterToASCI.class
+SHA-256-Digest: aRNbA+tvbYnM9m7A+CeovpCde69h0GCuYqG5UeqJAnY=
+

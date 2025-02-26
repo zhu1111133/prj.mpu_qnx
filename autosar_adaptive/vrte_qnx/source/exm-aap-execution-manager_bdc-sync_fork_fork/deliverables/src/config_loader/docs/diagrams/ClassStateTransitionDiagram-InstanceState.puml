@@ -1,0 +1,11 @@
+@startuml
+hide empty description
+
+    [*] -down-> EMPTY
+    EMPTY --> INSTALLING : A1:Process generation, \n A2:Process generation (reloading)
+
+    INSTALLING ---> INSTALLED : B1:Manifest read, \n B2:Manifest read (reloading)
+    INSTALLED --> PREVIOUSLY_REMOVED : C1:Process delete (reloading)
+    INSTALLED --> INSTALLING : C3:Process update (reloading)
+
+@enduml

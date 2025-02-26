@@ -1,0 +1,100 @@
+namespace ara.crypto.daemon.config.seccfg;
+
+enum KeyType : uint8 {
+      HSM,
+      LOCAL,
+}
+
+table KeySlotIndexEntry {
+       id:string;
+}
+
+table Header1 {
+      crypto_provider:uint16;
+      key:uint32;
+}
+
+table Key {
+      type:KeyType;
+
+      // mutually exclusive
+      hsm:uint32 = 0;
+      local:[ubyte];
+}
+
+table Header2 {
+      crypto_provider:uint16;
+      key:Key;
+      nonce:[ubyte];
+      keyslot_index:[KeySlotIndexEntry];
+}
+
+table KeySlotHeader {
+      ar_version:uint32;
+      encoding:uint32 = 0;
+      update_counter:uint32;
+      crypto_provider:uint16;
+}
+
+enum KeySlotType : uint32 {
+     kUnknown = 0,
+     kMachine = 1,
+     kApplication = 2,
+}
+
+enum CryptoObjectType : uint32 {
+     kUndefined = 0,
+     kSymmetricKey = 1,
+     kPrivateKey = 2,
+     kPublicKey = 3,
+     kSignature = 4,
+     kSecretSeed = 5,
+}
+
+table Uuid {
+      qword_ms:uint64 = 0;
+      qword_ls:uint64 = 0;
+}
+
+table CryptoObjectUid {
+      generator_uid:Uuid;
+      version_stamp:uint64 = 0;
+}
+
+table KeySlotPrototypeProps {
+      slot_type:KeySlotType;
+      alg_id:uint64;
+      slot_capacity:uint32;
+      object_type:CryptoObjectType;
+      allocate_spare_slot:bool;
+      allow_content_type_change:bool;
+      max_update_allowed:int32;
+      export_allowed:bool;
+      content_allowed_usage:uint32;
+}
+
+table KeySlotContentProps {
+      object_uid:CryptoObjectUid;
+      alg_id:uint64;
+      object_size:uint32;
+      content_allowed_usage:uint32;
+      object_type:CryptoObjectType;
+}
+
+table KeySlot {
+      uid:uint32;
+      instance_specifier:string;
+      ks_header:KeySlotHeader;
+      prototype_props:KeySlotPrototypeProps;
+      content_props:KeySlotContentProps;
+      payload:Key;
+}
+
+table CryptoProviderMappingEntry {
+       instance_specifier:string;
+       crypto_provider_name:string;
+}
+
+table CryptoProviderMappings {
+      crypto_provider_mappings:[CryptoProviderMappingEntry];
+}

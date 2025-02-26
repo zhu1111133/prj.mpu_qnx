@@ -1,0 +1,37 @@
+@startuml
+skinparam groupInheritance 1
+skinparam linetype polyline
+
+set namespaceSeparator ::
+class ara::exec::StateClientImpl {
+__ Variables __
++ exm::utils::LinearObjAllocator NotificatorAllocator
++ bool scImplError
+- NotificatorAllocator& allocator
+- bosch::vrte::exm::IStateClient& vrteStateClient
+__ Methods __
++  StateClientImpl(NotificatorAllocator& allocator_, bosch::vrte::exm::IStateClient& vrteStateClient_)
++ ara::core::Future SetState(FunctionGroupState state)
++ ara::core::Future GetInitialMachineStateTransitionResult( )
+__ Operators __
+}
+ara::exec::StateClientImpl o-- exm::utils::LinearObjAllocator
+ara::exec::StateClientImpl o-- ara::exec::IStateClient
+class ara::exec::StateClientNotificator {
+__ Variables __
++ ara::core::Promise promise
++ exm::utils::AllocObjPtr self
++ char buffer
++ bosch::vrte::exm::StateClientResult errorPartFinished
+__ Methods __
++ void SetStatePartFinished(bosch::vrte::exm::StateClientResult result, char* funcGroup, char* funcGroupState)
++ void SetStateFinished(bosch::vrte::exm::StateClientResult result, uint32_t nrOfFailedTransitions)
++ void GetStateFinished(bosch::vrte::exm::StateClientResult result, char* funcGroupState, uint32_t funcGroupStateSize)
++ void GetExecutionErrorFinished(bosch::vrte::exm::StateClientResult result, char* process, uint32_t processNameSize)
++ void retrieveOwnership(exm::utils::AllocObjPtr &&)
++ void deallocate( )
+__ Operators __
+}
+bosch::vrte::exm::IStateClientNotificator <|-- ara::exec::StateClientNotificator
+ara::exec::StateClientNotificator o-- exm::utils::AllocObjPtr
+@enduml

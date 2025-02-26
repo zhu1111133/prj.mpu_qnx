@@ -1,0 +1,8 @@
+import RB.VRTE.Diagnostics.TesterPresentEventInterface
+
+package RB.VRTE.Diagnostics.rb_dm {
+    component dia_vrteplugin_extended_udsservices {
+        // Ports for testerPresentListener
+        provide pTesterPresentEvent single id for TesterPresentEventInterface
+    }
+}

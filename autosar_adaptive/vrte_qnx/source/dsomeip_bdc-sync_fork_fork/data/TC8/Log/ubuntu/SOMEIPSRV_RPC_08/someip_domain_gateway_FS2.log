@@ -1,0 +1,3 @@
+2023/08/31 07:45:53.767396  279796298 000 ECU1 COM SOIP log warn V 1 [Couldn't report state kRunning to EXM!]
+2023/08/31 07:46:05.852721  279917152 000 ECU1 COM pSOM log error V 8 [[ SOMEIP ][ threadID:140196817381120 ][ ERROR ][ worker_th12 ] invalid SOMEIP message : unrecognized Return Code { service: 0xff01 method: 0x0026 return_code: 0x01 }]
+2023/08/31 07:46:10.856409  279967188 001 ECU1 COM pSOM log error V 8 [[ SOMEIP ][ threadID:140196817381120 ][ ERROR ][ worker_th12 ] invalid SOMEIP message : unrecognized Return Code { service: 0xff01 method: 0x0026 return_code: 0x1f }]

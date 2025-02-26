@@ -1,0 +1,48 @@
+#********************************************************************************************************************
+#*                                                                                                                  *
+#* COPYRIGHT RESERVED, Robert Bosch GmbH, 2021. All rights reserved.                                                *
+#* The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+#* others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+#* All rights reserved in the event of the grant of a patent, utility model or design.                              *
+#*                                                                                                                  *
+#********************************************************************************************************************
+# Template for retrieving certain target settings from a given Conan profile file
+# 
+# Other dependencies:
+#    None
+#
+# Parameters: See below
+# 
+# Sets following pipeline variables:
+#      - target_os: value of os setting in Conan profile, is also set as Azure pipeline output variable
+#      - target_arch: value of arch setting in Conan profile, is also set as Azure pipeline output variable
+#
+# Sets following Azure pipeline output variables:
+#    None
+# ========================================================================
+parameters:
+
+# Relative path from repo root or absolute folder to the folder where the Conan profiles are located
+- name: ConanProfilesFolder
+  type: string
+
+# Name of Conan profile file within given Conan profiles folder
+- name: ConanProfile
+  type: string
+
+steps:
+  - script: |
+      set -eou pipefail
+
+      os=$(grep -oP '^os=\K(.*)$' "${{ parameters.ConanProfilesFolder }}/${{ parameters.ConanProfile }}")
+      echo "##vso[task.setvariable variable=target_os]$os"
+      echo "##vso[task.setvariable variable=target_os;isOutput=true]$os"
+      echo Identified target os: $os
+
+      # get arch
+      arch=$(grep -oP '^arch=\K(.*)$' "${{ parameters.ConanProfilesFolder }}/${{ parameters.ConanProfile }}")
+      echo "##vso[task.setvariable variable=target_arch]$arch"
+      echo "##vso[task.setvariable variable=target_arch;isOutput=true]$arch"
+      echo Identified target arch: $arch
+    displayName: Get target details from Conan profile
+    name: getTargetDetails

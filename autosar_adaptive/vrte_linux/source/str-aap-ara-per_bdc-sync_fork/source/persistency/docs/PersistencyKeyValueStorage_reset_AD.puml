@@ -1,0 +1,15 @@
+@startuml
+title PersistencyKvsStorage::reset()
+
+note: This is only a draft version and needs to be updated with more details once this is implemented
+start
+if (acquireLock()) then (true)
+    :Remove the KVS;
+    :Do a fresh install of the KVS;
+    :releaseLock();
+else (false)
+    :return kResourceBusy;
+    end
+endif
+stop
+@enduml

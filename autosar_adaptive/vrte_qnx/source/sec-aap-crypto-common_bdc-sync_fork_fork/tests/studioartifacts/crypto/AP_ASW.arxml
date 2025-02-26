@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <ADMIN-DATA>
+    <LANGUAGE>EN</LANGUAGE>
+    <USED-LANGUAGES>
+      <L-10 L="EN" xml:space="preserve">English</L-10>
+    </USED-LANGUAGES>
+    <DOC-REVISIONS>
+      <DOC-REVISION>
+        <REVISION-LABEL>2.0.0_CAP_AP_Example;AR20-11</REVISION-LABEL>
+        <ISSUED-BY>RB</ISSUED-BY>
+        <DATE>2020-12-16</DATE>
+      </DOC-REVISION>
+    </DOC-REVISIONS>
+  </ADMIN-DATA>
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>bosch</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>MISC</SHORT-NAME>
+          <ELEMENTS>
+            <COMPOSITION-SW-COMPONENT-TYPE>
+              <SHORT-NAME>OverallComposition</SHORT-NAME>
+              <COMPONENTS>
+                <SW-COMPONENT-PROTOTYPE>
+                  <SHORT-NAME>E1ASW</SHORT-NAME>
+                  <TYPE-TREF DEST="COMPOSITION-SW-COMPONENT-TYPE">/bosch/P1/CompositionA</TYPE-TREF>
+                </SW-COMPONENT-PROTOTYPE>
+                <SW-COMPONENT-PROTOTYPE>
+                  <SHORT-NAME>E2ASW</SHORT-NAME>
+                  <TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/bosch/P2/Receiver</TYPE-TREF>
+                </SW-COMPONENT-PROTOTYPE>
+              </COMPONENTS>
+            </COMPOSITION-SW-COMPONENT-TYPE>
+          </ELEMENTS>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>P1</SHORT-NAME>
+          <ELEMENTS>
+            <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+              <SHORT-NAME>Checker</SHORT-NAME>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">ARPath /bosch/P1/Checker</L-1>
+                </P>
+              </INTRODUCTION>
+              <PORTS>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>rpNotifyInter</SHORT-NAME>
+                  <INTRODUCTION>
+                    <P SI="any">
+                      <L-1 L="EN">ARPath /bosch/P1/Checker/rpNotifyInter</L-1>
+                    </P>
+                  </INTRODUCTION>
+                  <PORT-PROTOTYPE-PROPS>
+                    <R-PORT-PROTOTYPE-PROPS>
+                      <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                    </R-PORT-PROTOTYPE-PROPS>
+                  </PORT-PROTOTYPE-PROPS>
+                  <REQUIRED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/bosch/C1/IXNotify</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>rpNotifyIntra</SHORT-NAME>
+                  <INTRODUCTION>
+                    <P SI="any">
+                      <L-1 L="EN">ARPath /bosch/P1/Checker/rpNotifyIntra</L-1>
+                    </P>
+                  </INTRODUCTION>
+                  <PORT-PROTOTYPE-PROPS>
+                    <R-PORT-PROTOTYPE-PROPS>
+                      <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                    </R-PORT-PROTOTYPE-PROPS>
+                  </PORT-PROTOTYPE-PROPS>
+                  <REQUIRED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/bosch/C1/IXNotify</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>rpCryptoCertInterf1</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-CERTIFICATE-INTERFACE">/CRYPTO/CryptoCertIntf1</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>rpCryptoKeySlotInterf1</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/CRYPTO/CryptoKeySlotIntf1</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE S="">
+                  <SHORT-NAME>rpCryptoProviderInterf1</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-PROVIDER-INTERFACE">/CRYPTO/CryptoProviderIntf1</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+              </PORTS>
+              <INTERNAL-BEHAVIORS>
+                <ADAPTIVE-SWC-INTERNAL-BEHAVIOR S="">
+                  <SHORT-NAME>CheckerIB</SHORT-NAME>
+                </ADAPTIVE-SWC-INTERNAL-BEHAVIOR>
+              </INTERNAL-BEHAVIORS>
+            </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+            <COMPOSITION-SW-COMPONENT-TYPE>
+              <SHORT-NAME>CompositionA</SHORT-NAME>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">ARPath /bosch/P1/CompositionA</L-1>
+                </P>
+              </INTRODUCTION>
+              <COMPONENTS>
+                <SW-COMPONENT-PROTOTYPE>
+                  <SHORT-NAME>cptChecker</SHORT-NAME>
+                  <INTRODUCTION>
+                    <P SI="any">
+                      <L-1 L="EN">ARPath /bosch/P1/CompositionA/cptChecker</L-1>
+                    </P>
+                  </INTRODUCTION>
+                  <TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/bosch/P1/Checker</TYPE-TREF>
+                </SW-COMPONENT-PROTOTYPE>
+                <SW-COMPONENT-PROTOTYPE>
+                  <SHORT-NAME>cptSender</SHORT-NAME>
+                  <INTRODUCTION>
+                    <P SI="any">
+                      <L-1 L="EN">ARPath /bosch/P1/CompositionA/cptSender</L-1>
+                    </P>
+                  </INTRODUCTION>
+                  <TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/bosch/P1/Sender</TYPE-TREF>
+                </SW-COMPONENT-PROTOTYPE>
+              </COMPONENTS>
+            </COMPOSITION-SW-COMPONENT-TYPE>
+            <DETERMINISTIC-CLIENT>
+              <SHORT-NAME>DTC1</SHORT-NAME>
+              <CYCLE-TIME-VALUE>0.111</CYCLE-TIME-VALUE>
+              <NUMBER-OF-WORKERS>11</NUMBER-OF-WORKERS>
+            </DETERMINISTIC-CLIENT>
+            <EXECUTABLE>
+              <SHORT-NAME>E1</SHORT-NAME>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">ARPath /bosch/P1/E1</L-1>
+                </P>
+              </INTRODUCTION>
+              <BUILD-TYPE>BUILD-TYPE-DEBUG</BUILD-TYPE>
+              <LOGGING-BEHAVIOR>USES-LOGGING</LOGGING-BEHAVIOR>
+              <MINIMUM-TIMER-GRANULARITY>0.123</MINIMUM-TIMER-GRANULARITY>
+              <REPORTING-BEHAVIOR>REPORTS-EXECUTION-STATE</REPORTING-BEHAVIOR>
+              <ROOT-SW-COMPONENT-PROTOTYPE>
+                <SHORT-NAME>E1ASW</SHORT-NAME>
+                <APPLICATION-TYPE-TREF DEST="COMPOSITION-SW-COMPONENT-TYPE">/bosch/P1/CompositionA</APPLICATION-TYPE-TREF>
+              </ROOT-SW-COMPONENT-PROTOTYPE>
+              <VERSION>1.2.3-4711</VERSION>
+            </EXECUTABLE>
+            <PROCESS-DESIGN>
+              <SHORT-NAME>P1Design</SHORT-NAME>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">ARPath /bosch/P1/P1Design</L-1>
+                </P>
+              </INTRODUCTION>
+              <DETERMINISTIC-CLIENT-RESOURCE-NEEDSS>
+                <DETERMINISTIC-CLIENT-RESOURCE-NEEDS>
+                  <SHORT-NAME>DTC_Needs</SHORT-NAME>
+                  <HARDWARE-PLATFORM>HardwareX</HARDWARE-PLATFORM>
+                  <INIT-RESOURCE>
+                    <NUMBER-OF-INSTRUCTIONS>32</NUMBER-OF-INSTRUCTIONS>
+                    <SEQUENTIAL-INSTRUCTIONS-BEGIN>33</SEQUENTIAL-INSTRUCTIONS-BEGIN>
+                    <SEQUENTIAL-INSTRUCTIONS-END>34</SEQUENTIAL-INSTRUCTIONS-END>
+                    <SPEEDUP>0.33</SPEEDUP>
+                  </INIT-RESOURCE>
+                  <RUN-RESOURCE>
+                    <NUMBER-OF-INSTRUCTIONS>22</NUMBER-OF-INSTRUCTIONS>
+                    <SEQUENTIAL-INSTRUCTIONS-BEGIN>23</SEQUENTIAL-INSTRUCTIONS-BEGIN>
+                    <SEQUENTIAL-INSTRUCTIONS-END>24</SEQUENTIAL-INSTRUCTIONS-END>
+                    <SPEEDUP>0.22</SPEEDUP>
+                  </RUN-RESOURCE>
+                </DETERMINISTIC-CLIENT-RESOURCE-NEEDS>
+              </DETERMINISTIC-CLIENT-RESOURCE-NEEDSS>
+              <EXECUTABLE-REF DEST="EXECUTABLE">/bosch/P1/E1</EXECUTABLE-REF>
+            </PROCESS-DESIGN>
+            <PROCESS-DESIGN>
+              <SHORT-NAME>P1xDesign</SHORT-NAME>
+            </PROCESS-DESIGN>
+            <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+              <SHORT-NAME>Sender</SHORT-NAME>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">ARPath /bosch/P1/Sender</L-1>
+                </P>
+              </INTRODUCTION>
+              <PORTS>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>ppNotify</SHORT-NAME>
+                  <INTRODUCTION>
+                    <P SI="any">
+                      <L-1 L="EN">ARPath /bosch/P1/Sender/ppNotify</L-1>
+                    </P>
+                  </INTRODUCTION>
+                  <PROVIDED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/bosch/C1/IXNotify</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+              </PORTS>
+            </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+          </ELEMENTS>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>XF</SHORT-NAME>
+              <ELEMENTS>
+                <SOMEIP-DATA-PROTOTYPE-TRANSFORMATION-PROPS>
+                  <SHORT-NAME>Xf_CheckerAntonStructure</SHORT-NAME>
+                  <DATA-PROTOTYPES>
+                    <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                      <DATA-PROTOTYPE-IREF>
+                        <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/bosch/C1/IXNotify/AntonStructure</TARGET-DATA-PROTOTYPE-REF>
+                      </DATA-PROTOTYPE-IREF>
+                    </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                    <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                      <DATA-PROTOTYPE-IREF>
+                        <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/bosch/C1/IXNotify/AntonStructure</TARGET-DATA-PROTOTYPE-REF>
+                      </DATA-PROTOTYPE-IREF>
+                    </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                  </DATA-PROTOTYPES>
+                  <SOMEIP-TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/RB/RBA/Common/CentralElements/TransformationPropsSets/TPS_TransformationPropsSet1/STP_UseCase3</SOMEIP-TRANSFORMATION-PROPS-REF>
+                </SOMEIP-DATA-PROTOTYPE-TRANSFORMATION-PROPS>
+                <SOMEIP-DATA-PROTOTYPE-TRANSFORMATION-PROPS>
+                  <SHORT-NAME>Xf_CheckerHugoArray</SHORT-NAME>
+                  <DATA-PROTOTYPES>
+                    <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                      <DATA-PROTOTYPE-IREF>
+                        <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/bosch/C1/IXNotify/HugoArray</TARGET-DATA-PROTOTYPE-REF>
+                      </DATA-PROTOTYPE-IREF>
+                    </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                    <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                      <DATA-PROTOTYPE-IREF>
+                        <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/bosch/C1/IXNotify/HugoArray</TARGET-DATA-PROTOTYPE-REF>
+                      </DATA-PROTOTYPE-IREF>
+                    </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                  </DATA-PROTOTYPES>
+                  <SOMEIP-TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/RB/RBA/Common/CentralElements/TransformationPropsSets/TPS_TransformationPropsSet1/STP_UseCase3</SOMEIP-TRANSFORMATION-PROPS-REF>
+                </SOMEIP-DATA-PROTOTYPE-TRANSFORMATION-PROPS>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>P2</SHORT-NAME>
+          <ELEMENTS>
+            <EXECUTABLE>
+              <SHORT-NAME>E2</SHORT-NAME>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">ARPath /bosch/P2/E2</L-1>
+                </P>
+              </INTRODUCTION>
+              <BUILD-TYPE>BUILD-TYPE-RELEASE</BUILD-TYPE>
+              <LOGGING-BEHAVIOR>DOES-NOT-USE-LOGGING</LOGGING-BEHAVIOR>
+              <MINIMUM-TIMER-GRANULARITY>0.123</MINIMUM-TIMER-GRANULARITY>
+              <REPORTING-BEHAVIOR>DOES-NOT-REPORT-EXECUTION-STATE</REPORTING-BEHAVIOR>
+              <ROOT-SW-COMPONENT-PROTOTYPE>
+                <SHORT-NAME>E2ASW</SHORT-NAME>
+                <INTRODUCTION>
+                  <P SI="any">
+                    <L-1 L="EN">ARPath /bosch/P2/E2/E2ASW</L-1>
+                  </P>
+                </INTRODUCTION>
+                <APPLICATION-TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/bosch/P2/Receiver</APPLICATION-TYPE-TREF>
+              </ROOT-SW-COMPONENT-PROTOTYPE>
+              <VERSION>1.2.3-4711</VERSION>
+            </EXECUTABLE>
+            <PROCESS-DESIGN>
+              <SHORT-NAME>P2Design</SHORT-NAME>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">ARPath /bosch/P2/P2Design</L-1>
+                </P>
+              </INTRODUCTION>
+            </PROCESS-DESIGN>
+            <PROCESS-DESIGN>
+              <SHORT-NAME>P2xDesign</SHORT-NAME>
+            </PROCESS-DESIGN>
+            <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+              <SHORT-NAME>Receiver</SHORT-NAME>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">ARPath /bosch/P2/Receiver</L-1>
+                </P>
+              </INTRODUCTION>
+              <PORTS>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>ppNotify</SHORT-NAME>
+                  <INTRODUCTION>
+                    <P SI="any">
+                      <L-1 L="EN">ARPath /bosch/P2/Receiver/ppNotify</L-1>
+                    </P>
+                  </INTRODUCTION>
+                  <PROVIDED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/bosch/C1/IXNotify</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>rpNotify</SHORT-NAME>
+                  <INTRODUCTION>
+                    <P SI="any">
+                      <L-1 L="EN">ARPath /bosch/P2/Receiver/rpNotify</L-1>
+                    </P>
+                  </INTRODUCTION>
+                  <PORT-PROTOTYPE-PROPS>
+                    <R-PORT-PROTOTYPE-PROPS>
+                      <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                    </R-PORT-PROTOTYPE-PROPS>
+                  </PORT-PROTOTYPE-PROPS>
+                  <REQUIRED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/bosch/C1/IXNotify</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+              </PORTS>
+            </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+          </ELEMENTS>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>XF</SHORT-NAME>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">Configuration of transformers - ARPath /bosch/P2/XF</L-1>
+                </P>
+              </INTRODUCTION>
+              <ELEMENTS>
+                <SOMEIP-DATA-PROTOTYPE-TRANSFORMATION-PROPS>
+                  <SHORT-NAME>XfASW2Notify12EventA</SHORT-NAME>
+                  <INTRODUCTION>
+                    <P SI="any">
+                      <L-1 L="EN">Configuration of transformer for ASW2.NotifyEventA, individually for the APPLICATION-RECORD-ELEMENTs - ARPath /bosch/P2/XF/XfASW2Notify12EventA</L-1>
+                    </P>
+                  </INTRODUCTION>
+                  <DATA-PROTOTYPES>
+                    <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                      <DATA-PROTOTYPE-IREF>
+                        <ROOT-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/bosch/C1/IXNotify/AntonStructure</ROOT-DATA-PROTOTYPE-REF>
+                        <TARGET-DATA-PROTOTYPE-REF DEST="APPLICATION-RECORD-ELEMENT">/RB/RBA/Common/CentralElements/ApplicationDataTypes/Type_AntonStructure4Cpp/Prim16</TARGET-DATA-PROTOTYPE-REF>
+                      </DATA-PROTOTYPE-IREF>
+                    </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                    <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                      <DATA-PROTOTYPE-IREF>
+                        <ROOT-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/bosch/C1/IXNotify/AntonStructure</ROOT-DATA-PROTOTYPE-REF>
+                        <TARGET-DATA-PROTOTYPE-REF DEST="APPLICATION-RECORD-ELEMENT">/RB/RBA/Common/CentralElements/ApplicationDataTypes/Type_AntonStructure4Cpp/Prim8</TARGET-DATA-PROTOTYPE-REF>
+                      </DATA-PROTOTYPE-IREF>
+                    </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                  </DATA-PROTOTYPES>
+                  <SOMEIP-TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/RB/RBA/Common/CentralElements/TransformationPropsSets/TPS_TransformationPropsSet1/STP_UseCase3</SOMEIP-TRANSFORMATION-PROPS-REF>
+                </SOMEIP-DATA-PROTOTYPE-TRANSFORMATION-PROPS>
+                <SOMEIP-DATA-PROTOTYPE-TRANSFORMATION-PROPS>
+                  <SHORT-NAME>XfASW2Notify12EventB</SHORT-NAME>
+                  <INTRODUCTION>
+                    <P SI="any">
+                      <L-1 L="EN">Configuration of transformer for ASW2.NotifyEventB - ARPath /bosch/P2/XF/XfASW2Notify12EventB</L-1>
+                    </P>
+                  </INTRODUCTION>
+                  <DATA-PROTOTYPES>
+                    <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                      <DATA-PROTOTYPE-IREF>
+                        <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/bosch/C1/IXNotify/HugoArray</TARGET-DATA-PROTOTYPE-REF>
+                      </DATA-PROTOTYPE-IREF>
+                    </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                  </DATA-PROTOTYPES>
+                  <SOMEIP-TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/RB/RBA/Common/CentralElements/TransformationPropsSets/TPS_TransformationPropsSet1/STP_UseCase3</SOMEIP-TRANSFORMATION-PROPS-REF>
+                </SOMEIP-DATA-PROTOTYPE-TRANSFORMATION-PROPS>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

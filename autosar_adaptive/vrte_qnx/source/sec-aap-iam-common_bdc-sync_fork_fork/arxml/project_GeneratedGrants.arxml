@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="b6bc065b-62a7-4ec3-ad0f-04d7e81601ff">
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Grants</SHORT-NAME>
+              <ELEMENTS>
+                <COM-EVENT-GRANT>
+                  <SHORT-NAME>TextTransferEventConsumerGrant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FS_MD_RSSI</SERVICE-INSTANCE-REF>
+                  <DESIGN-REF DEST="COM-EVENT-GRANT-DESIGN">/RB/VRTE/Examples/GrantDesigns/TextRecieverComEventGrantDesign</DESIGN-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/TextTransferIfDep1/Text</SERVICE-DEPLOYMENT-REF>
+                </COM-EVENT-GRANT>
+                <COM-EVENT-GRANT>
+                  <SHORT-NAME>TextTransferEventProviderGrant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FS_MD_PSSI</SERVICE-INSTANCE-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/TextTransferIfDep1/Text</SERVICE-DEPLOYMENT-REF>
+                </COM-EVENT-GRANT>
+                <COM-FIELD-GRANT>
+                  <SHORT-NAME>TextTransferFeildGrant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FS_MD_RSSI</SERVICE-INSTANCE-REF>
+                  <DESIGN-REF DEST="COM-FIELD-GRANT-DESIGN">/RB/VRTE/Examples/GrantDesigns/TextRecieverComFieldGrantDesign</DESIGN-REF>
+                  <ROLE>GETTER-SETTER</ROLE>
+                  <SERVICE-DEPLOYMENT-REF DEST="SOMEIP-FIELD-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/TextTransferIfDep1/DemoFieldValue</SERVICE-DEPLOYMENT-REF>
+                </COM-FIELD-GRANT>
+                <COM-FIELD-GRANT>
+                  <SHORT-NAME>TextTransferFeildProviderGrant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FS_MD_PSSI</SERVICE-INSTANCE-REF>
+                  <ROLE>GETTER-SETTER</ROLE>
+                  <SERVICE-DEPLOYMENT-REF DEST="SOMEIP-FIELD-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/TextTransferIfDep1/DemoFieldValue</SERVICE-DEPLOYMENT-REF>
+                </COM-FIELD-GRANT>
+                <COM-FIND-SERVICE-GRANT>
+                  <SHORT-NAME>TextTransferFindServiceGrant</SHORT-NAME>
+                  <DESIGN-REF DEST="COM-FIND-SERVICE-GRANT-DESIGN">/RB/VRTE/Examples/GrantDesigns/TextRecieverFindServiceGrant1</DESIGN-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FS_MD_RSSI</SERVICE-INSTANCE-REF>
+                </COM-FIND-SERVICE-GRANT>
+                <COM-METHOD-GRANT>
+                  <SHORT-NAME>TextTransferMethodProviderGrant</SHORT-NAME>
+                  <REMOTE-SUBJECT-REFS>
+                    <REMOTE-SUBJECT-REF DEST="IP-IAM-REMOTE-SUBJECT">/RB/VRTE/Examples/IAMCofigExampleRemoteSubject</REMOTE-SUBJECT-REF>
+                    <REMOTE-SUBJECT-REF DEST="IP-IAM-REMOTE-SUBJECT">/RB/VRTE/Examples/IAMCofigExampleRemoteSubject2</REMOTE-SUBJECT-REF>
+                  </REMOTE-SUBJECT-REFS>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FS_MD_PSSI</SERVICE-INSTANCE-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="SOMEIP-METHOD-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/TextTransferIfDep1/Method_withIOArguments</SERVICE-DEPLOYMENT-REF>
+                </COM-METHOD-GRANT>
+                <COM-OFFER-SERVICE-GRANT>
+                  <SHORT-NAME>TextTransferOfferServiceGrant</SHORT-NAME>
+                  <DESIGN-REF DEST="COM-OFFER-SERVICE-GRANT-DESIGN">/RB/VRTE/Examples/GrantDesigns/TextSenderOfferServiceDesign</DESIGN-REF>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FS_MD_PSSI</SERVICE-INSTANCE-REF>
+                </COM-OFFER-SERVICE-GRANT>
+                <COM-METHOD-GRANT>
+                  <SHORT-NAME>TextTransferRecieverGrant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FS_MD_RSSI</SERVICE-INSTANCE-REF>
+                  <DESIGN-REF DEST="COM-METHOD-GRANT-DESIGN">/RB/VRTE/Examples/GrantDesigns/TextRecieverComMethodGrantDesign</DESIGN-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="SOMEIP-METHOD-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/TextTransferIfDep1/Method_withIOArguments</SERVICE-DEPLOYMENT-REF>
+                </COM-METHOD-GRANT>
+                <COM-OFFER-SERVICE-GRANT>
+                  <SHORT-NAME>TextTransferOfferServiceUDGrant</SHORT-NAME>
+                  <DESIGN-REF DEST="COM-OFFER-SERVICE-GRANT-DESIGN">/RB/VRTE/Examples/GrantDesigns/TextSenderOfferServiceDesign</DESIGN-REF>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FS_MD_PUDSI</SERVICE-INSTANCE-REF>
+                </COM-OFFER-SERVICE-GRANT>
+                <COM-FIND-SERVICE-GRANT>
+                  <SHORT-NAME>TextTransferFindServiceUDGrant</SHORT-NAME>
+                  <DESIGN-REF DEST="COM-FIND-SERVICE-GRANT-DESIGN">/RB/VRTE/Examples/GrantDesigns/TextRecieverFindServiceGrant1</DESIGN-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FS_MD_RUDSI</SERVICE-INSTANCE-REF>
+                </COM-FIND-SERVICE-GRANT>
+                <COM-METHOD-GRANT>
+                  <SHORT-NAME>TextTransferMethodProviderUDGrant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FS_MD_PUDSI</SERVICE-INSTANCE-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ExampleUDSI/ExampleUDSI_Method</SERVICE-DEPLOYMENT-REF>
+                </COM-METHOD-GRANT>
+                <COM-METHOD-GRANT>
+                  <SHORT-NAME>TextTransferMethodRecieverUDGrant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FS_MD_RUDSI</SERVICE-INSTANCE-REF>
+                  <DESIGN-REF DEST="COM-METHOD-GRANT-DESIGN">/RB/VRTE/Examples/GrantDesigns/TextRecieverComMethodGrantDesign</DESIGN-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ExampleUDSI/ExampleUDSI_Method</SERVICE-DEPLOYMENT-REF>
+                </COM-METHOD-GRANT>
+                <COM-EVENT-GRANT>
+                  <SHORT-NAME>TextTransferEventProviderUDGrant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FS_MD_PUDSI</SERVICE-INSTANCE-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ExampleUDSI/ExampleUDSI_Event</SERVICE-DEPLOYMENT-REF>
+                </COM-EVENT-GRANT>
+                <COM-EVENT-GRANT>
+                  <SHORT-NAME>TextTransferEventConsumerUDGrant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FS_MD_RUDSI</SERVICE-INSTANCE-REF>
+                  <DESIGN-REF DEST="COM-EVENT-GRANT-DESIGN">/RB/VRTE/Examples/GrantDesigns/TextRecieverComEventGrantDesign</DESIGN-REF>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ExampleUDSI/ExampleUDSI_Event</SERVICE-DEPLOYMENT-REF>
+                </COM-EVENT-GRANT>
+                <COM-FIELD-GRANT>
+                  <SHORT-NAME>TextTransferFieldProviderUDGrant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FS_MD_PUDSI</SERVICE-INSTANCE-REF>
+                  <ROLE>GETTER-SETTER</ROLE>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-FIELD-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ExampleUDSI/ExampleUDSI_Field</SERVICE-DEPLOYMENT-REF>
+                </COM-FIELD-GRANT>
+                <COM-FIELD-GRANT>
+                  <SHORT-NAME>TextTransferFieldRecieverUDGrant</SHORT-NAME>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FS_MD_RUDSI</SERVICE-INSTANCE-REF>
+                  <DESIGN-REF DEST="COM-FIELD-GRANT-DESIGN">/RB/VRTE/Examples/GrantDesigns/TextRecieverComFieldGrantDesign</DESIGN-REF>
+                  <ROLE>GETTER-SETTER</ROLE>
+                  <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-FIELD-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ExampleUDSI/ExampleUDSI_Field</SERVICE-DEPLOYMENT-REF>
+                </COM-FIELD-GRANT>
+                <COM-FIND-SERVICE-GRANT>
+                  <SHORT-NAME>TextTransferFindServiceUDGrant_1</SHORT-NAME>
+                  <DESIGN-REF DEST="COM-FIND-SERVICE-GRANT-DESIGN">/RB/VRTE/Examples/GrantDesigns/TextRecieverFindServiceGrant1</DESIGN-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FS_MD_RUDSI_1</SERVICE-INSTANCE-REF>
+                </COM-FIND-SERVICE-GRANT>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

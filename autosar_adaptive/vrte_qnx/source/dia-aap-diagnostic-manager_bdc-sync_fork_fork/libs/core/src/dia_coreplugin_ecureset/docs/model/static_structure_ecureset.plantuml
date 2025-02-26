@@ -1,0 +1,75 @@
+' \copyright  (c) 2019-2022 Robert Bosch GmbH. All rights reserved.
+' \copyright  (c) 2023-2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+@startuml
+
+class GenericEcuResetServiceHandler {
+	+ void processRequest()
+}
+
+class EcuResetManager <<Singleton>> {
+	# std::map<EcuResetStrategy mResetStrategyRep
+	+ void queryEcuResetStrategy()
+}
+
+abstract class EcuResetStrategy <<abstract>> {
+	{abstract} void processReset()
+	{abstract} void vOnEcuResetCancel()
+	void setMessage(const std::shared_ptr<ukernel::Message>& f_message_sp)
+	# std::shared_ptr<ukernel::Message> m_message_sp
+}
+note left :  Base class for all kind of EcuReset strategies
+
+abstract class EcuResetStrategyImmediate <<abstract>> {
+}
+note left :  Base class for strategies where the response \nis sent before the reset is performed
+
+class EcuResetStrategyImmediateFSM {
+}
+note top :  State machine for handling an immediate ECUReset
+
+abstract class EcuResetStrategyDelayed <<abstract>> {
+}
+note right :  Base class for strategies where the response \nis sent after the reset was performed
+/'
+class ConcreteEcuResetStrategyImmediate <<placeholder>> #LightBlue {
+}
+'/
+class ConcreteEcuResetStrategyImmediateVRTE <<PlatformVRTE>> #Pink {
+}
+
+class ConcreteEcuResetStrategyImmediateCM <<PlatformCM>> #Orchid {
+}
+
+class ConcreteEcuResetStrategyDelayed <<placeholder>> #LightBlue {
+}
+note bottom: For example a concrete VRTE strategy will know how to store persistent \ndata in the VRTE environment etc.
+
+class EcuResetStrategyDelayedFSM {
+}
+note top :  State machine for handling a delayed ECUReset
+
+GenericEcuResetServiceHandler - EcuResetManager
+EcuResetManager "1" o-- "0..N" EcuResetStrategy
+EcuResetStrategy <|-- EcuResetStrategyImmediate
+EcuResetStrategy <|-- EcuResetStrategyDelayed
+EcuResetStrategyImmediate "1" *-- "1" EcuResetStrategyImmediateFSM
+EcuResetStrategyImmediate <|.. ConcreteEcuResetStrategyImmediateVRTE
+EcuResetStrategyImmediate <|.. ConcreteEcuResetStrategyImmediateCM
+
+EcuResetStrategyDelayed <|.. ConcreteEcuResetStrategyDelayed
+EcuResetStrategyDelayed "1" *-- "1" EcuResetStrategyDelayedFSM
+
+/'
+Class01 <|-- Class02
+Class03 *-- Class04
+Class05 o-- Class06
+Class07 .. Class08
+Class09 -- Class10
+Class11 <|.. Class12
+Class13 --> Class14
+Class15 ..> Class16
+Class17 ..|> Class18
+Class19 <--* Class20
+'/
+@enduml

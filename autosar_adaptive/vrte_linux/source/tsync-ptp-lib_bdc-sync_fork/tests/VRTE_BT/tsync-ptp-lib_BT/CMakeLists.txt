@@ -1,0 +1,38 @@
+# =============================================================================
+#  C O P Y R I G H T
+# -----------------------------------------------------------------------------
+#  Copyright (c) 2021-2022 by Robert Bosch GmbH. All rights reserved.
+#
+#  This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
+#  distribution is an offensive act against international law and may be
+#  prosecuted under federal law. Its content is company confidential.
+# =============================================================================
+
+set(BT_NAME tsync-ptp-lib_BT)
+
+add_executable(${BT_NAME}
+		${BT_NAME}.cpp
+)
+
+target_include_directories(${BT_NAME}
+   PRIVATE
+      $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
+      $<BUILD_INTERFACE:${GTEST_INCLUDE_DIR}>
+   )
+
+target_link_libraries(${BT_NAME}
+		Threads::Threads
+		${GTEST_BOTH_LIBRARIES}
+		${LIB_NAME}
+      $<$<PLATFORM_ID:Linux>:rt>
+    )
+
+set_target_properties(${BT_NAME} PROPERTIES CXX_STANDARD 14)
+target_compile_options(${BT_NAME} PRIVATE ${COMPILER_FLAGS})
+
+install(TARGETS ${BT_NAME}
+        RUNTIME DESTINATION share/tests/VRTE_BT/${PROJECT_NAME}
+        COMPONENT BT
+    )
+
+add_test(${BT_NAME} ${BT_NAME} COMMAND)

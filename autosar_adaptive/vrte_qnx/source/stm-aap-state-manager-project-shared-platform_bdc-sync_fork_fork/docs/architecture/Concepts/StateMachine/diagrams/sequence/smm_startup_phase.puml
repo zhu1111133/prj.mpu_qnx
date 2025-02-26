@@ -1,0 +1,139 @@
+@startuml
+
+title Start-up phase from an Adaptive Machine
+
+actor "App_1" as req1
+box "StateManagement" #LightBlue
+    participant "<<StateMachineService>>\nController" as sms0
+    participant "<<TriggerOut>>\nController" as trg0
+    participant StateMachineManager as smm
+    participant "main" as main
+    participant "UpdateRequest" as update_req
+    participant FGM as fgm
+end box
+participant EXM as exm
+
+== Initializing xAAP platform ==
+
+note across #FFFF00 
+   AT THIS MOMENT:
+   - the exm daemon is running and automatically transiting to MachineFG::Startup
+   - the exm daemon started among other daemons the stm daemon
+   - the stm daemon is initializing: no interfaces except for PHM (ErrorRecovery) and EXM (StateClient) are enabled
+end note
+
+note across
+    The EventHandler and other components are not shown, in order to keep the focus of this diagram.
+end note 
+
+activate exm
+exm -> exm : starts transition to \nMachineFG::Startup
+main <- exm  : spawns stm daemon
+activate main
+
+note over main : stm daemon is spawned, and the plugins and components like the SMM are initialized.
+
+main -> smm : initializing SMM
+activate smm
+main -> update_req : initializing
+activate update_req
+main -> fgm : initializing
+activate fgm
+
+note across #00FF00
+    In case of a restart during an update session please refer to the update session documentation
+    and do not continue this diagram.
+end note
+
+smm -> smm : initializing Controller
+
+' ------------ CONTROLLER ---------
+== CONTROLLER AND MachineFG::Startup ==
+
+smm -[#blue]> smm : retrieve Controller's ActionList\n for InitialMode
+note right of smm #FFFF00
+    For this example, the ActionList parsed from 
+    configuration for the StateMachineState S_On
+    (InitialMode) is as follows:
+
+    - MachineFG::Startup
+    - SYNC
+    - Agent_01::start
+    - Agent_02::start
+end note 
+
+smm -[#blue]> smm : start SYNC until\n MachineFG::Startup is reached
+activate smm #blue
+
+note right of smm
+    THIS IS AN AUTOSAR 21-11 IMPLEMENTATION!!
+
+    For AUTOSAR 23-11, the exm daemon will be able to handle the MachineFG::Startup request 
+    via the StateClient::SetState(MachineFG::Startup). AUTOSAR ticket: AR-118461
+
+    The very first MachineFG::Startup has to be treated specially.
+
+    The Controller has to use the StateClient::GetInitialMachineStateTransitionResult to know
+    if the MachineFG::Startup was reached.
+end note
+
+note right of smm #FFFF00 
+    An intermediate solution could be implemented such that the FGM makes the special
+    handling, and the SMM calls the first MachineFG::Startup as any other FunctionGroupState ActionItem.
+
+    Implementation not done yet!
+end note
+
+smm -[#blue]>>  fgm : EV_SM_GET_INITIAL_MACHINESTATE_TRANSITION_RESULT
+fgm -[#blue]>> exm : StateClient::\nGetInitialMachineStateTransitionResult()
+exm -> exm : start all processes\n mapped to \nMachineFG::Startup
+exm -> req1 : spawns
+activate req1
+exm --[#blue]>> fgm : return \nGetInitialMachineStateTransitionResult\nNoError
+fgm --[#blue]>> smm : EV_FGM_SET_FG_STATE_SUCCESS;MachineFG;;Startup
+
+smm -[#blue]> smm : SYNC for MachineFG::Startup reached
+deactivate smm
+
+== CONTROLLER AND REST OF INIT-MODE ACTION ITEM LIST ==
+
+smm -[#blue]> smm : Agent_01.start()
+smm -[#blue]> smm : Agent_02.start()
+
+note across
+    From here on, the normal StateMachineState transition will follow.
+
+    Please refer to the other diagrams in the other sections for detailed information about:
+    - start/stop Agents 
+    - error handling
+    - service interfaces 
+    - etc.
+end note
+
+smm -[#blue]> smm : Controller::S_On (Init-mode) transition reached
+
+== NOTIFYING INITIAL MODE REACHED ==
+
+smm --[#blue]>> update_req : EV_SMM_SM_STARTUP_FINISHED
+note over update_req 
+    Update sessions are not blocked anymore from the SMM
+    perspective.
+
+    But to start/allow an update session a more complex interaction
+    between the StateMachineManager and other SW-Components 
+    is needed in order to cover the SWS_SM_91025, SWS_SM_00631 and SWS_SM_00630.
+
+    See the update concept documentation for more details.
+end note 
+
+smm -[#blue]> sms0 : StateMachineService enabled
+activate sms0
+req1 ->> sms0 : subscribe
+smm -[#blue]> trg0 : TriggerOut_Controller enabled
+activate trg0
+req1 ->> trg0 : subscribe
+
+smm --[#blue]>> trg0 : EV_EH_SET_SM_STATE_SUCCESS;\nController;S_On
+trg0 --[#blue]>> req1 : Notifier(Controller::S_On) OK
+
+@enduml

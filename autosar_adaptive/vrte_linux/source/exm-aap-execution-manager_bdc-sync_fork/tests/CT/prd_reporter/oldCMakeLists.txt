@@ -1,0 +1,61 @@
+#==============================================================================
+# C O P Y R I G H T
+#------------------------------------------------------------------------------
+# Copyright (c) 2018 by Robert Bosch GmbH. All rights reserved.
+#
+# This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
+# distribution is an offensive act against international law and may be
+# prosecuted under federal law. Its content is company confidential.
+#==============================================================================
+
+
+#TODO: can this include be removed with a lib include?
+include_directories(${EM_APPL}/deliverables/inc)
+
+add_executable (gtest_prd_reporter
+                main.cpp
+                T_PRD_FDS.cpp
+                T_PRD_StateReporter.cpp
+                T_PRD_StateReporter_FDS.cpp
+                )
+
+target_link_libraries(gtest_prd_reporter
+    EXM::PRD
+    EXM::ARA_EXEC
+    ${GTEST_LIBS}
+    EXM::TEST_COMMON
+    test_support)
+
+add_executable (dummy_app_prd_reporter
+                dummy_app.cpp
+                )
+
+target_link_libraries(dummy_app_prd_reporter
+    EXM::ARA_EXEC
+    EXM::TEST_COMMON
+    test_support)
+
+add_executable (dummy_app_not_reporting
+                dummy_app_not_reporting.cpp
+                )
+
+target_link_libraries(dummy_app_not_reporting
+    EXM::ARA_EXEC
+    EXM::TEST_COMMON
+    test_support)
+
+if (${TARGET} STREQUAL "QNX")
+  target_link_libraries (gtest_prd_reporter)
+  target_link_libraries (gtest_prd_reporter)
+else ()
+  target_link_libraries (dummy_app_prd_reporter rt pthread)
+  target_link_libraries (dummy_app_prd_reporter rt pthread)
+  target_link_libraries (dummy_app_not_reporting rt pthread)
+endif ()
+
+install (TARGETS gtest_prd_reporter DESTINATION tests/CT/prd_reporter COMPONENT tests
+     PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE)
+install (TARGETS dummy_app_prd_reporter DESTINATION tests/CT/prd_reporter COMPONENT tests
+     PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE)
+install (TARGETS dummy_app_not_reporting DESTINATION tests/CT/prd_reporter COMPONENT tests
+     PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE)

@@ -1,0 +1,89 @@
+@startuml
+'@copyright 2021-2023 ETAS GmbH. All rights reserved.
+
+title Execution of UDSService based on ara::com
+skinparam wrapWidth 200
+
+participant Tester
+box DM
+participant "dia::vrteplugin::rbdiag::udsservices::\nUDSServiceHandler" as service_handler
+participant "dia::vrteplugin::rbdiag::udsservices::\nAraComUdsServiceHandlerWrapper" as proxy_wrapper
+participant "bosch::vrte::dia::rb_diag_udsservices::ara_com::servicehandler::\nproxy::ServiceHandlerProxy" as proxy
+end box
+
+== Runtime ==
+Tester->>service_handler: UDSRequest
+ref over service_handler, proxy_wrapper
+UDS service specific: Runtime
+end ref
+proxy_wrapper->proxy_wrapper++: subscribeService()
+proxy_wrapper->proxy++: FindService(ara::com::InstanceIdentifier(StringHasher::hash(processIdentifier)))
+return handles
+proxy_wrapper->proxy: serviceHandlerProxy = std::make_unique<ServiceHandlerProxy>(handles.front())
+return
+break serviceHandlerProxy not valid
+alt listener is not nullptr
+proxy_wrapper->service_handler++: listener->onServiceResponse({.response_code = kGeneralReject})
+ref over service_handler
+UDS service specific: Runtime
+end ref
+return
+else
+proxy_wrapper->proxy_wrapper: Log error and return
+end
+end
+proxy_wrapper -> proxy_wrapper++ : metaInfo = createMetaInfoFromMessage(f_udsServiceRequest.getMessage())
+alt (nullptr == f_message)
+    proxy_wrapper -> proxy_wrapper : Log info 
+    proxy_wrapper -> proxy_wrapper : return bosch::vrte::dia::rb_diag_udsservices::ara_com::servicehandler::MetaInfoType{ '0', '0', '0', '0' }
+else
+    proxy_wrapper -> proxy_wrapper : result = f_message->getPropertyUInt64("TesterAddress", testerAddress)
+    alt (DIA_SUCCESS != result)
+    proxy_wrapper -> proxy_wrapper : Log error 
+    proxy_wrapper -> proxy_wrapper : return bosch::vrte::dia::rb_diag_udsservices::ara_com::servicehandler::MetaInfoType{ '0', '0', '0', '0' }
+    else
+    proxy_wrapper -> proxy_wrapper : byteStream << std::hex << testerAddress
+    loop byteStream.get(byteChar)
+        proxy_wrapper -> proxy_wrapper : metaInfo.m_SA[index] = byteChar
+    end
+    end
+end
+return
+ref over proxy_wrapper, proxy
+UDS service specific: Runtime
+end ref
+proxy->>skeleton: ara::com method call
+proxy_wrapper<--proxy: proxy_future
+proxy_wrapper->proxy_wrapper: cancel_future = m_promise_cancelContinuation.get_future() 
+proxy_wrapper->proxy_wrapper: proxy_future.then(onProxyFutureReady, listener, cancel_future)
+service_handler<--proxy_wrapper
+service_handler-->service_handler
+service_handler-->>Tester: NRC_ResponsePending
+...
+
+skeleton->>proxy: ara::com method return
+...
+proxy->proxy++
+proxy->proxy:proxy_promise.set_value({err_code, response_data})
+proxy->>proxy_wrapper: proxy_future ready
+proxy-->proxy--
+proxy_wrapper->proxy_wrapper++: onProxyFutureReady(listener, cancel_future, proxy_future)
+alt cancel is not called (!cancel_future.is_ready())
+alt listener is not nullptr
+proxy_wrapper->>service_handler: listener->onServiceResponse(proxy_future.get())
+service_handler->service_handler++: onServiceResponse(output_process)
+ref over service_handler
+UDS service specific: Runtime
+end ref
+return
+else
+opt response_code is not kPositiveResponse
+proxy_wrapper->proxy_wrapper: Log and return
+end
+end
+return
+service_handler-->>Tester: Positive Response
+else cancel is called (cancel_future.is_ready())
+proxy_wrapper -> proxy_wrapper: ignore response (nothing to do)
+end
+@enduml

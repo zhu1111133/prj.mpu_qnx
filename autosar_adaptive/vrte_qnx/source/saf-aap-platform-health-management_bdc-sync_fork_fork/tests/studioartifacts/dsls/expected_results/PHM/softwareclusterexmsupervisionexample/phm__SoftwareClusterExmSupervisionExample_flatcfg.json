@@ -1,0 +1,170 @@
+{
+  "functionCluster" : "PHM",
+  "versionMajor" : 6,
+  "versionMinor" : 0,
+  "Process" : [ {
+    "ruleContextKey" : "/SoftwareClusterExmSupervisionExample/Process_exm",
+    "index" : 0,
+    "shortName" : "Process_exm",
+    "executableName" : "exe_Exm",
+    "autosarPath" : "/SoftwareClusterExmSupervisionExample/Process_exm",
+    "processType" : "EXM_PROCESS",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/SoftwareClusterExmSupervisionExample/MachineFG/Startup"
+    } ],
+    "processExecutionErrors" : [ {
+      "ruleContextKey" : "0",
+      "processExecutionError" : 0
+    } ]
+  } ],
+  "PhmSupervisedEntityInterface" : [ {
+    "ruleContextKey" : "0",
+    "instanceSpecifier" : "exe_Exm/RootSwComponentPrototype_exm/se_exm_RPort0",
+    "processShortName" : "Process_exm",
+    "portPrototype" : "se_exm_RPort0",
+    "interfacePath" : "phm_Process_exm_cbbcc39568e59743",
+    "refProcessIndex" : 0,
+    "permittedUid" : -1
+  } ],
+  "PhmSupervisionCheckpoint" : [ {
+    "ruleContextKey" : "/SoftwareClusterExmSupervisionExample/PhmContribution0/SupervisionCheckpoint_exm_0",
+    "shortName" : "SupervisionCheckpoint_exm_0",
+    "checkpointId" : 0,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/SoftwareClusterExmSupervisionExample/PhmContribution0/SupervisionCheckpoint_exm_1",
+    "shortName" : "SupervisionCheckpoint_exm_1",
+    "checkpointId" : 0,
+    "refInterfaceIndex" : 0
+  } ],
+  "PhmCheckpointTransition" : [ {
+    "ruleContextKey" : "CheckpointTransition_exm_GlobalSupervision2_core",
+    "refSourceCPIndex" : 0,
+    "refTargetCPIndex" : 1,
+    "infoSource" : "$.PhmSupervisionCheckpoint[0]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[1]"
+  } ],
+  "PhmAliveSupervision" : [ {
+    "ruleContextKey" : "AliveSupervision_exm",
+    "refCheckPointIndex" : 0,
+    "aliveReferenceCycle" : 1000.0,
+    "minAliveIndications" : 1,
+    "maxAliveIndications" : 4294967295,
+    "isMinCheckDisabled" : false,
+    "isMaxCheckDisabled" : true,
+    "failedSupervisionCyclesTolerance" : 0,
+    "refProcessIndex" : 0,
+    "infoCheckpoint" : "$.PhmSupervisionCheckpoint[0]",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/SoftwareClusterExmSupervisionExample/MachineFG/Startup"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/SoftwareClusterExmSupervisionExample/MachineFG/Restart"
+    }, {
+      "ruleContextKey" : "2",
+      "autosarPath" : "/SoftwareClusterExmSupervisionExample/MachineFG/Shutdown"
+    } ]
+  } ],
+  "PhmDeadlineSupervision" : [ {
+    "ruleContextKey" : "DeadlineSupervision_exm",
+    "maxDeadline" : 11.0,
+    "minDeadline" : 10.0,
+    "checkpointTransition" : "$.PhmCheckpointTransition[0]",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 0
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/SoftwareClusterExmSupervisionExample/MachineFG/Startup"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/SoftwareClusterExmSupervisionExample/MachineFG/Restart"
+    }, {
+      "ruleContextKey" : "2",
+      "autosarPath" : "/SoftwareClusterExmSupervisionExample/MachineFG/Shutdown"
+    } ]
+  } ],
+  "PhmLocalSupervision" : [ {
+    "ruleContextKey" : "LocalSupervision_of_phm_Process_exm_cbbcc39568e59743",
+    "infoRefInterfacePath" : "phm_Process_exm_cbbcc39568e59743",
+    "PhmRefAliveSupervision" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/SoftwareClusterExmSupervisionExample/PhmContribution0/GlobalSupervision_core/AliveSupervision_exm",
+      "refAliveSupervisionIdx" : 0,
+      "refPhmAliveSupervision" : "$.PhmAliveSupervision[0]"
+    } ],
+    "PhmRefDeadlineSupervision" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/SoftwareClusterExmSupervisionExample/PhmContribution0/GlobalSupervision2_core/DeadlineSupervision_exm",
+      "refDeadlineSupervisionIdx" : 0,
+      "refPhmDeadlineSupervision" : "$.PhmDeadlineSupervision[0]"
+    } ]
+  } ],
+  "PhmGlobalSupervision" : [ {
+    "ruleContextKey" : "GlobalSupervision_core",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 0
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/SoftwareClusterExmSupervisionExample/MachineFG/Startup",
+      "expiredSupervisionTolerance" : 0.0
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/SoftwareClusterExmSupervisionExample/MachineFG/Restart",
+      "expiredSupervisionTolerance" : 0.0
+    }, {
+      "ruleContextKey" : "2",
+      "autosarPath" : "/SoftwareClusterExmSupervisionExample/MachineFG/Shutdown",
+      "expiredSupervisionTolerance" : 0.0
+    } ],
+    "localSupervision" : [ {
+      "ruleContextKey" : "0",
+      "refLocalSupervisionIndex" : 0
+    } ]
+  }, {
+    "ruleContextKey" : "GlobalSupervision2_core",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 0
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/SoftwareClusterExmSupervisionExample/MachineFG/Startup",
+      "expiredSupervisionTolerance" : 0.0
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/SoftwareClusterExmSupervisionExample/MachineFG/Restart",
+      "expiredSupervisionTolerance" : 0.0
+    }, {
+      "ruleContextKey" : "2",
+      "autosarPath" : "/SoftwareClusterExmSupervisionExample/MachineFG/Shutdown",
+      "expiredSupervisionTolerance" : 0.0
+    } ],
+    "localSupervision" : [ {
+      "ruleContextKey" : "0",
+      "refLocalSupervisionIndex" : 0
+    } ]
+  } ],
+  "PhmRecoveryNotification" : [ {
+    "ruleContextKey" : "",
+    "shortName" : "DummyNotification",
+    "recoveryNotificationTimeout" : 1.0,
+    "functionGroupMetaModelIdentifier" : "",
+    "refGlobalSupervisionIndex" : 0,
+    "instanceSpecifier" : "",
+    "shouldFireWatchdog" : true
+  }, {
+    "ruleContextKey" : "",
+    "shortName" : "DummyNotification",
+    "recoveryNotificationTimeout" : 1.0,
+    "functionGroupMetaModelIdentifier" : "",
+    "refGlobalSupervisionIndex" : 1,
+    "instanceSpecifier" : "",
+    "shouldFireWatchdog" : true
+  } ]
+}

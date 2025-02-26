@@ -1,0 +1,73 @@
+@startuml
+' 21_01_Influence_Internal_States_CM
+'title influencing component states via external trigger interface
+
+participant "ExampleApp" order 1
+participant "ExampleComponent" order 8
+box "StateManagement" #lightblue
+participant "ComponentRequestSkeletonImpl" order 7
+participant "TriggerInternalStates" order 2
+participant "EH" order 3
+participant "ComponentStatusProxyImpl" order 6
+participant "CM" order 4
+participant "FsmExampleComponent" order 5
+end box
+
+== influence Component State ==
+"CM" -[hidden]> "ExampleComponent"
+note left
+Component State is
+influenced
+end note
+"ExampleApp" -[hidden]> "ExampleComponent"
+note right
+In this scenario, example_componnet registers itself with Component Manager via 
+TriggerOut_ComponentStateStatusProxy interface.
+ 
+The ExampleApp triggers a change to state "Update" for the example_component. 
+This trigger is forwarded to CM and then to the example_component plugin 
+which in turn requests CM to change the component state. 
+
+CM requests the example_component to change its state via 
+TriggerOut_ComponentStateRequestSkeleton service interface. The 
+example_component on servicing the request, notifies the state change 
+via TriggerOut_ComponentStateStatusProxy interface.
+end note 
+
+"ExampleApp" -[#Black]> "TriggerInternalStates" : Subscribe()
+"ExampleComponent" -[#Black]> "ComponentStatusProxyImpl" : Subscribe()
+note left
+The example component registers with 
+Component Manager via 
+TriggerOut_ComponentStateStatusProxy 
+Interface
+end note 
+"ComponentStatusProxyImpl" -[#Black]> "CM" : onStateChanged("example_component",  "Off",  "On",  x)
+note left
+The connection id (denoted with x)  
+is determined at run-time.
+end note
+
+"ExampleApp" -[#Black]> "TriggerInternalStates" : Trigger("example_component",  "Update")
+note right
+Trigger example_component to 
+change state to state UPDATE
+end note
+note left #Red
+Test points to be verified 
+at test via trace log.
+end note 
+"TriggerInternalStates" -[#Black]> "EH" : acceptEvent(EV_EH_EXAMPLE_COMPONENT_REQUEST_UPDATE)
+"EH" -[#Black]> "CM" : acceptEvent(EV_EH_EXAMPLE_COMPONENT_REQUEST_UPDATE)
+"CM" -[#Black]> "FsmExampleComponent" : acceptEvent(EV_EH_EXAMPLE_COMPONENT_REQUEST_UPDATE)
+"FsmExampleComponent" -[#Black]> "FsmExampleComponent" : changeState()
+"FsmExampleComponent" -[#Black]> "CM" : requestState("Update")
+"CM" -[#Black]> "ComponentRequestSkeletonImpl" : requestState("Update)
+"ComponentRequestSkeletonImpl" -[#Black]> "ExampleComponent" : ComponentStateRequest("Update")
+"ExampleComponent" -[#Black]> "ComponentStatusProxyImpl" : ComponentStateStatus("Update")
+note left #Red
+Test points to be verified 
+at test via trace log.
+end note 
+"ComponentStatusProxyImpl" -[#Black]> "CM" : onStateChanged("example_component",  "On'",  "Update",  x)
+@enduml

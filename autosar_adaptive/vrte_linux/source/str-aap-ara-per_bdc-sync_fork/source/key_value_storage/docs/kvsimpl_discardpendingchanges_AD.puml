@@ -1,0 +1,12 @@
+@startuml
+title KvsImpl::DiscardPendingChanges()
+start
+    :this->RemoveAllKeys();
+    if (reset cstreambuffer via ioctl(RESET)) then (true)
+    :this->InitializeRamDbFromIOStream();
+    :return ara::core Result Object;
+    else (false)
+    :return error;
+    endif
+    stop
+@enduml

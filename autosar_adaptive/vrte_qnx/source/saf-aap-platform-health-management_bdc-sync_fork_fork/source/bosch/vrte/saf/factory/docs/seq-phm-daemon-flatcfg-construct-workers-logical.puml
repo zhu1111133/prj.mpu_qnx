@@ -1,0 +1,138 @@
+@startuml
+'=================================================================================
+' C O P Y R I G H T
+'---------------------------------------------------------------------------------
+' copyright (c) 2023-2024 by Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=================================================================================
+
+!include ../../../../../../docs/architecture/sequence-diagrams/_seq-style-sheet.puml
+
+title Construct Worker - Logical Supervisions
+
+box "SC: Factory"
+    participant "FlatCfgFactory" as IPhmFactory
+end box
+box "SC: Interface Exeuction Manager"
+    collections ProcessState
+end box
+box "SC: Interface Application"
+    collections CheckpointObserver
+end box
+box "SC: Supervision"
+    collections Logical
+end box
+box "Package:\nflatbuffers" #LightSteelBlue
+    participant "PublicInterface:\nPHMEcuCfg\n(generated code)" as PHMEcuCfg #LightCyan
+end box
+box "Package:\nexm-processstate-client-lib" #LightSteelBlue
+    participant "PublicInterface:\nProcessDataBaseClient" as ProcessDataBase #LightCyan
+end box
+
+[-> IPhmFactory ++ : createLogicalSupervisions(\n   vector<Logical>,\n   vector<CheckpointObserver>,\n   vector<ProcessState>)
+    group#Gold Construct Logical Supervisions
+
+        IPhmFactory -> IPhmFactory : success = True
+
+        IPhmFactory -> PHMEcuCfg ++ :  flatBuffer->PhmLogicalSupervision()->size()
+        return num
+
+        loop for each configured Logical Supervision
+            IPhmFactory -> PHMEcuCfg ++ : refFunctionGroupStates()
+            return vector of referenced Function Group States
+
+            loop for each configured Function Group State reference
+                IPhmFactory -> PHMEcuCfg ++ : autosarPath()
+                return Autosar path of Function Group State
+                IPhmFactory --> IPhmFactory : Add Autosar path to vector 'refFunctionGroupStates'
+            end loop
+
+            IPhmFactory -> ProcessDataBase ++ : GetFunctionGroupStateIdsByNames(refFunctionGroupStates)
+            return result of vector of referenced Function Group\nState IDs 'refFunctionGroupStateIds'
+            
+            alt result is valid
+                IPhmFactory -> IPhmFactory : refFunctionGroupStateIds = result value
+            end alt
+            alt #Pink (result is invalid) or (refFunctionGroupStateIds is invalid(-1))
+                IPhmFactory -> IPhmFactory : success = False
+                IPhmFactory -> IPhmFactory : break loop
+            end alt
+            
+            IPhmFactory -> PHMEcuCfg ++ : refProcesses()
+            return vector of referenced processes
+
+            loop for each referenced process
+                IPhmFactory -> PHMEcuCfg ++ : index()
+                return index
+
+                IPhmFactory -> IPhmFactory : Get ProcessState object for attaching observer:\
+                \nvector<ProcessState>.at(index)
+            end loop
+
+            IPhmFactory -> PHMEcuCfg ++ : ruleContextKey()
+            return name
+
+            IPhmFactory -> IPhmFactory : Create logical config from\n - name\n - refFunctionGroupStateIds\
+            \n - referenced processes\n - checkpointBufferSize
+
+            IPhmFactory -> Logical ** : vector<Logical>.emplace_back(logical config)
+            activate Logical
+            return
+
+            IPhmFactory -> IPhmFactory : Create empty graph
+
+            loop for each configured checkpoint inside the Logical Supervision
+                IPhmFactory -> PHMEcuCfg ++ : refCheckPointIndex()
+                return refCheckPointIndex
+
+                IPhmFactory -> PHMEcuCfg ++ : isFinal()
+                return isFinal
+
+                IPhmFactory -> PHMEcuCfg ++ : isInitial()
+                return isInitial
+
+                IPhmFactory -> IPhmFactory : Add checkpoint to the graph by using\n - refCheckPointIndex\
+                \n - isFinal\n - isInitial\n - vector<CheckpointObserver>
+            end loop
+
+            loop for each configured transition inside the Logical Supervision
+                IPhmFactory -> PHMEcuCfg ++ : checkpointSourceIdx()
+                return checkpointSourceIdx
+
+                IPhmFactory -> PHMEcuCfg ++ : checkpointTargetIdx()
+                return checkpointTargetIdx
+
+                IPhmFactory -> IPhmFactory : Add checkpoint transition to the graph by using\n - checkpointSourceIdx\
+                \n - checkpointTargetIdx
+            end loop
+
+            IPhmFactory -> Logical ++ : Pass graph to created Logical Supervision:\
+            \nvector<Logical>.back().addGraph(graph data)
+                loop for each checkpoint in the graph
+                    Logical -> CheckpointObserver ++ : checkpoint.attachObserver(logical)
+                    return
+                end loop
+            return
+
+            loop for each referenced process
+                IPhmFactory -> ProcessState ++ : Attach created Logical Supervision as observer:\
+                \nattachObserver(vector<Logical>.back())
+                return
+            end loop
+
+        end loop
+
+        alt #Pink Exception or (success == False)
+            IPhmFactory -> IPhmFactory : success = False
+            IPhmFactory -> Logical !! : vector<Logical>.clear()
+        end alt    end group
+return success
+
+footer File: %filename()
+
+@enduml

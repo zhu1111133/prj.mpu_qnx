@@ -1,0 +1,19 @@
+@startuml
+
+actor User_Application
+participant MappedPtr
+participant "/sharedMem"
+
+User_Application -> MappedPtr ++ : Construct and call open method
+MappedPtr -> "/sharedMem" : POSIX open call 
+MappedPtr -> User_Application  : Return ReturnCode::kOk
+
+group Illustration of following action after open
+User_Application -> MappedPtr : Use member access to get and manipulate data (e.g. instance->a)
+MappedPtr <-> "/sharedMem"  : POSIX file operation
+MappedPtr -> User_Application : Return data (e.g. a)
+end
+
+User_Application -> MappedPtr : Destruct MappedPtr
+MappedPtr -> "/sharedMem" -- : POSIX close call
+@enduml

@@ -1,0 +1,41 @@
+@startuml
+' 21_01_Influence_Internal_States_OSM
+
+participant "EXM" order 1
+box "StateManagement" #LightBlue
+participant "StateClient" order 2
+participant "TriggerInternalStates" order 6
+end box
+participant "ExampleApp" order 7
+
+"TriggerInternalStates" -[hidden]> "ExampleApp"
+note right
+NOTE: The OSM state is reflected by another interface
+      (TriggerOutOsmState) and not part of this sequence
+end note 
+"EXM" -[hidden]> "StateClient"
+note left
+Operational State is influenced
+end note 
+"ExampleApp" -[#Black]> "TriggerInternalStates" : Subscribe()
+"ExampleApp" -[#Black]> "TriggerInternalStates" : Trigger(bosch::vrte::sm::RequestedOsmStateType::kDiagnostic)
+?<-[#Black]- "TriggerInternalStates"  : change\n OSM state \nrequest event
+
+group #lightgrey FGs might be influenced on Operational state
+"TriggerInternalStates" -[hidden]> "ExampleApp"
+note right
+In this scenario, OSM state change request
+will lead to change of FunctionGroup state.
+Depends on OSM state machine configuration.
+end note 
+"EXM" -[hidden]> "StateClient"
+note left
+Operational State and inherently 
+FunctionGroup State are influenced
+end note 
+"StateClient" <-[#Black]-? : setState\n("DefaultFG",\n "Calibrate")
+"StateClient" -[#Black]> "EXM" : setState("DefaultFG", "Calibrate")
+"EXM" -[#Black]> "StateClient" : setStateDefaultFG(Calibrate,  success)
+"StateClient" -[#Black]>? : FG_change_\nsuccess\n("DefaultFG")
+end
+@enduml

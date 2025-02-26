@@ -1,0 +1,53 @@
+' =============================================================================
+'  C O P Y R I G H T
+' -----------------------------------------------------------------------------
+'  Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
+'
+'  This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
+'  distribution is an offensive act against international law and may be
+'  prosecuted under federal law. Its content is company confidential.
+' =============================================================================
+
+@startuml librb-tsync.so
+
+package lib {
+class SynchronizedTimeBaseConsumer {
+    Timestamp GetCurrentTime() const noexcept;
+}
+
+class TsyncErrorDomain {
+}
+}
+
+package utility-lib<static> {
+  class TimeBaseReaderFactory {
+    +std::unique_ptr<ITimeBaseReader> Create(ara::core::StringView name)
+  }
+
+  interface ITimeBaseReader {
+    +bool Read()
+    +bool Skip()
+    +void lock()
+    +void unlock()
+  }
+
+  class SharedMemTimeBaseReader {
+
+  }
+
+  class TsyncReadWriteLock {
+    +void Open()
+    +void Close()
+    +bool try_lock()
+    +void lock()
+    +void unlock()
+  }
+}
+
+ITimeBaseReader <|.. SharedMemTimeBaseReader : implements
+SharedMemTimeBaseReader *--TsyncReadWriteLock : owns read lock
+SynchronizedTimeBaseConsumer *-- ITimeBaseReader : owns
+SynchronizedTimeBaseConsumer ..> TimeBaseReaderFactory : uses
+TimeBaseReaderFactory ..> SharedMemTimeBaseReader : creates
+
+@enduml

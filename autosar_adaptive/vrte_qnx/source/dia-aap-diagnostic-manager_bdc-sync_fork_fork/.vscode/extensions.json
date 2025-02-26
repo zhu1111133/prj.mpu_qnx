@@ -1,0 +1,8 @@
+{
+   "recommendations": [
+      "zachflower.uncrustify",
+      "ms-vscode.cmake-tools",
+      "spmeesseman.vscode-taskexplorer",
+      "akiramiyakoda.cppincludeguard"
+   ]
+}

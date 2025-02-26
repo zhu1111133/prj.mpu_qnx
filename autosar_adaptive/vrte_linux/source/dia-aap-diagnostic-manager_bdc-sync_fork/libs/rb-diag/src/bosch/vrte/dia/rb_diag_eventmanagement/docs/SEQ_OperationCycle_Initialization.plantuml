@@ -1,0 +1,126 @@
+@startuml
+title ara::diag::OperationCycle Initialization and notification
+skinparam wrapWidth 200
+
+participant "bosch::vrte::dia::rb_diag_eventmanagement::\nara_com::CAraComProxyFactory" as opcyc_proxy_factory
+boundary "bosch::vrte::dia::rb_diag_eventmanagement::ara_com::\noperationcycle::proxy::CRbDiagOperationCycleProxy" as opcyc_proxy
+participant "ara::diag::internal::\nOperationCycleImpl" as handler
+participant "ara::diag::\nOperationCycle" as api
+participant "Swc1::\nOperationCycleUser" as asw
+
+== Initialization ==
+]->asw**: OperationCycleUser(context=\n"MyExecutable/RootSwComposition/Swc1")
+activate asw
+    note left: The application SWC gets the context passed in from the outside in case the Swc1 is instantiated multiple times. The context is the list of shortnames of the path from the executable through the SwComponentType hierarchy to the SwComponentType being instantiated, separated by "/". It then appends the shortname of the port as specified in the AdaptiveApplicationSwComponentType for Swc1.
+    asw->api**: OperationCycle operation_cycle(\n  ara::core::InstanceSpecifier(\n    context + "/RPort_DiagnosticOperationCycle"))
+    activate api
+        api->handler**: impl = std::make_unique<OperationCycleImpl>(\n  specifier, getFlatCfg())
+        activate handler
+
+            handler -> handler : : m_operationCyclePtr( getOperationCyclePtrFromFlatbuffer( f_flatBufferPtr, f_specifier ) )
+            handler -> handler++ : initOperationCycleProxy()
+
+                break nullptr == m_operationCyclePtr or\n nullptr == m_operationCyclePtr->operationCycleName()
+                    handler -> handler : Log configuration mismatch error and return
+                end
+
+                handler -> handler : instanceIdentifierString = m_operationCyclePtr->operationCycleName()->str()
+                handler -> handler : operationCycleInstanceIdentifier = StringHasher::hash(instanceIdentifierString)
+                    note right: operationCycleInstanceIdentifier is hashed using StringHasher.
+
+                handler -> opcyc_proxy_factory++ : opCycleHandleFuture = getProxyHandleAsync(operationCycleInstanceIdentifier)
+                    ref over opcyc_proxy_factory
+                    see bosch::vrte::dia::rb_diag_eventmanagement::ara_com::CAraComProxyFactory Detailed Design
+                    end ref
+                return
+
+                handler -> handler : opCycleHandleFuture.then(onOperationCycleHandleFutureReady)
+                return
+        return
+    return
+return
+
+...
+
+[->> opcyc_proxy_factory : Operation Cycle service is available
+    ref over opcyc_proxy_factory
+    see bosch::vrte::dia::rb_diag_eventmanagement::ara_com::CAraComProxyFactory Detailed Design
+    end ref
+    opcyc_proxy_factory ->> handler : opCycleHandleFuture ready
+        handler -> handler++ : onOperationCycleHandleFutureReady(f_opCycleHandleFuture)
+        handler -> handler : handle = f_opCycleHandleFuture.get()
+        handler -> handler : m_proxy = std::make_unique<bosch::vrte::dia::rb_diag_eventmanagement::ara_com::operationcycle::proxy::CRbDiagOperationCycleProxy>( handle );
+        handler -> handler++ : setOperationCycleStatusNotifierCallback()
+            alt m_notifier
+                handler->opcyc_proxy++: m_proxy->m_state.SetReceiveHandler(OperationCycleImpl::operationCycleStatusNotifierCallback)
+                    return
+                handler->opcyc_proxy++: m_proxy->m_state.Subscribe(kMaxSampleCount)
+                    note right: kMaxSampleCount is statically defined (currently 3).
+                    return
+            end
+            return
+        return
+
+...
+
+== Runtime ==
+]->asw++
+    asw->api++: SetNotifier(notifier=onOperationCycleStateChanged)
+        api->handler++: SetNotifier(notifier)
+            handler->handler: m_notifier = notifier
+            break !m_proxy
+                handler->handler : log information that the proxy is not valid and return no error
+            end
+            break !m_notifier
+                handler->opcyc_proxy++: m_proxy->m_state.Unsubscribe()
+                    return
+                handler->handler: return (leave method call)
+            end
+            handler->handler++: setOperationCycleStatusNotifierCallback
+                alt m_notifier not null()
+                    handler->opcyc_proxy++: m_proxy->m_state.SetReceiveHandler(OperationCycleImpl::operationCycleStatusNotifierCallback)
+                        return
+                    handler->opcyc_proxy++: m_proxy->m_state.Subscribe(kMaxSampleCount)
+                        note right: kMaxSampleCount is statically defined (currently 3).
+                        return
+                end
+                return
+            return
+        return
+...
+    [->>opcyc_proxy: ara::com field update notification
+    opcyc_proxy->handler++: operationCycleStatusNotifierCallback()
+        break !m_proxy
+            handler->handler: log error and return
+        end
+        break !m_notifier
+            handler->handler: log error and return
+        end
+        handler->opcyc_proxy++: m_proxy->m_state.GetNewSamples(callback)
+            loop Samples available
+                opcyc_proxy->handler++: callback(sample_ptr)
+                break !sample_ptr
+                    handler->handler: log error and return
+                end
+                break !m_notifier
+                    handler->handler: log error and return
+                end
+                opt sample_ptr == OperationCycleStateKeyType::kStart
+                    handler->asw++: onOperationCycleStateChanged()
+                end
+                asw->asw: do something with the new value
+                    return
+                return
+            end
+            return
+        return
+...
+
+== Destruction ==
+]->asw!!
+    asw->api!!
+        api->handler!!
+            handler->opcyc_proxy!!
+    return
+
+@enduml

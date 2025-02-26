@@ -1,0 +1,42 @@
+blacklist_data: [
+  'tests',
+  '_ut_tools',
+  '_build',
+  'tools',
+  '_swe',
+
+  # ignore these files and directories since they are not compiled
+  '*/source/crypto_ipc/src/ara_com/*',
+  '/source/crypto_daemon/svc/certificates/certlib/openssl/OpenSSLCertLib.cpp',
+  '/source/crypto_api/src/MsgRecoveryPublicCtxImpl.cpp',
+  '/source/crypto_api/src/SigEncodePrivateCtxImpl.cpp',
+  '/source/crypto_api/src/ErrorHandlerMsgRecoveryPublicCtx.cpp',
+  '/source/crypto_api/src/ErrorHandlerSigEncodePrivateCtx.cpp',
+  '/source/crypto_api/src/MsgRecoveryPublicCtxHandler.cpp',
+  '/source/crypto_api/src/SigEncodePrivateCtxHandler.cpp',
+
+  # main.cpp is ignored since it just calls another class which is tested
+  '/source/crypto_daemon/exe/main.cpp',
+
+  # ignored since it's just a thin proxy for syscalls and
+  # its whole point is to avoid using syscalls directly in UTs
+  '/source/crypto_ipc/src/uds_shm/linux/SyscallerImpl.cpp',
+  '/source/crypto_ipc/src/uds_shm/qnx/SyscallerImpl.cpp',
+
+  # these provider implementations are ignored since they
+  # are just for demo purposes, they will be removed in released code
+  '*/source/crypto_daemon/svc/providers/dummy_cp/*',
+  '*/source/crypto_daemon/svc/providers/dummy_lcp/*',
+
+  # Linux specific IPC files cannot be checked
+  # since coverage report is only generated for QNX
+  '*/source/crypto_ipc/src/uds_shm/linux/*',
+
+  # Exception USE_UCM not defined 
+  '/source/crypto_daemon/exe/UcmTriggerReceiver.cpp',
+ 
+  # ignored since it's just a thin proxy for acl system calls and
+  # its whole point is to avoid using syscalls directly in UTs
+  '/source/crypto_ipc/src/uds_shm/AclImpl.cpp',
+]
+

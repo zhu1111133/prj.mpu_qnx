@@ -1,0 +1,145 @@
+' Verify Update Session
+' ---------------------
+'
+' The goal of this session is to
+' restart all previously stopped FGs and
+' set them into verify state.
+'
+
+@startuml
+
+title Verify Update
+
+participant UCM as UCM
+participant PersistencyHandler as PH
+participant UpdateRequestIF as UR
+participant ECUcfg as ECUcfg
+participant EH as EH
+participant EH_PluginThread as PT
+participant IF_Plugin as IP
+participant FGM as FGM
+participant FG as FG
+participant "FG-FSM" as FGFSM
+participant PluginManager as PM
+
+activate UR
+
+== Verify if method call can be performed ==
+
+UCM ->> UR: VerifyUpdate(fgs)
+UR -> UR: m_startupFinished && m_updateRunning?
+group #Pink false
+    UR ->> UCM: kRejected (errorCode=5)
+end
+
+activate ECUcfg
+
+== Reload ECU cfg ==
+'note across: Assuming that an update changes the file system only once between last Prepare and first Verify session.
+
+UR -> UR: m_reloadEcuCfgRequired?
+
+group #LightGreen true
+    UR ->> ECUcfg: reloadEcuCfg()
+    group #Pink false
+        UR <<- ECUcfg: false
+        UCM <<- UR: kVerifyFailed (errorCode=6)
+        note right of UR: kVerifyFailed use case will end here
+    end
+end
+
+deactivate ECUcfg
+
+UR -> UR: m_reloadEcuCfgRequired = false
+note right of UR: m_reloadEcuCfgRequired is set to true again right after a successful PrepareUpdate or PrepareRollback
+
+== Restart External Interfaces ==
+
+UR ->> EH: EV_EH_VERIFY_UPDATE, [fgs]
+EH ->> PT: EV_EH_VERIFY_UPDATE, [fgs]
+activate PT
+
+note right of PT: Calling load() is only required once per verify session.
+PT -> PM: load()
+activate PM
+return
+
+PT -> PM: getAll(eh, externalInterface)
+activate PM
+return [plugins]
+loop foreach IF_Plugin in [plugins]
+    group check [IF_Plugin runExternalInterfaces() has been called before]
+        PT -> IP: reconfigure()
+        activate IP
+        return
+    else [else]
+        PT -> IP: runExternalInterfaces()
+        activate IP
+        return
+    end
+end
+
+
+group #Pink Failure
+    EH <<- PT : EV_EH_VERIFY_UPDATE_FAILURE
+    UR <<- EH : EV_EH_VERIFY_UPDATE_FAILURE
+    UR ->> UCM: kVerifyFailed (errorCode=7)
+    note right of UR: kVerifyFailed use case will end here
+else #LightGreen Success
+    EH <<- PT: EV_EH_VERIFY_UPDATE_RELOAD_FGS, [fgs]
+    deactivate PT
+
+    == Reload Function Groups ==
+
+    EH ->> FGM: EV_EH_VERIFY_UPDATE_RELOAD_FGS, [fgs]
+    activate FGM
+    loop foreach FunctionGroup in [fgs] as fg
+        FGM -> FG: create(fg)
+        activate FG
+        FG -> PM: get(fgm, stateMachine, fg)
+        activate PM
+        return FG-FSM
+        return
+    end
+end
+group #Pink Failure
+    EH <<- FGM : EV_EH_VERIFY_UPDATE_FAILURE
+    UR <<- EH : EV_EH_VERIFY_UPDATE_FAILURE
+    UR ->> UCM: kVerifyFailed (errorCode=7)
+    note right of UR: kVerifyFailed use case will end here
+else #LightGreen Success
+    EH <<- FGM: EV_EH_VERIFY_UPDATE_SET_FG_STATE, "VERIFY", [fgs]
+    deactivate FGM
+
+    == Send Function Groups to VERIFY ==
+
+    EH ->> FGM: EV_EH_VERIFY_UPDATE_SET_FG_STATE, "VERIFY", [fgs]
+    activate FGM
+    loop foreach FunctionGroup in [fgs] as fg
+        FGM ->> FG: EV_EH_SET_FG_STATE, "VERIFY"
+        FG ->> FGFSM: EV_EH_SET_FG_STATE, "VERIFY"
+        activate FGFSM
+        FGFSM -> FGFSM: Interact with EXM
+        FG <<- FGFSM: EV_EH_SET_FG_STATE_SUCCESS
+        deactivate FGFSM
+        FGM <<- FG: EV_EH_SET_FG_STATE_SUCCESS
+    end
+end
+
+group #Pink Failure
+    EH <<- FGM : EV_EH_VERIFY_UPDATE_FAILURE
+    UR <<- EH : EV_EH_VERIFY_UPDATE_FAILURE
+    UR ->> UCM: kVerifyFailed (errorCode=7)
+else #LightGreen Success
+    EH <<- FGM: EV_EH_VERIFY_UPDATE_SUCCESS
+    deactivate FGM
+    UR <<- EH: EV_EH_VERIFY_UPDATE_SUCCESS
+
+    == Store List of Function Group Names ==
+
+    UR ->> PH: addVerifyUpdateFGs(verify-fgs)
+    activate PH
+    deactivate PH
+    UR ->> UCM: errorCode=0
+end
+@enduml

@@ -1,0 +1,1 @@
+WARN  ** VRTE_FS_0002 MachineDesign /Design/MachineDesign is missing a UserDefinedCommunicationConnector. Generated ServiceInstances will not be linked to any UserDefinedCommunicationConnector.

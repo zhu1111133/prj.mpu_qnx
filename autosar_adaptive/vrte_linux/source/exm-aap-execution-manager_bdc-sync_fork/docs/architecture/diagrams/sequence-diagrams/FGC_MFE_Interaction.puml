@@ -1,0 +1,25 @@
+@startuml
+
+hide footbox
+
+box "FGC_MFE_Interaction" #White
+
+participant ":FGCTRL" as fgctrl
+participant "MFE" as mfe
+
+== Use Case: Function Group is unknown ==
+fgctrl -> mfe : INVALID_FUNCTION_GROUP_ID=GetFuncGroupId(unkownFunctionGroup)
+
+== Use Case: Function Group is known, Function Group State is unknown ==
+
+fgctrl -> mfe : 3=GetFuncGroupId(functionGroup)
+fgctrl -> mfe : INVALID_FUNCTION_GROUP_STATE_ID=GetFuncGroupStateId(3, unkownFuncGroupState)
+
+== Use Case: Function Group is known, Function Group State is known ==
+
+fgctrl -> mfe : 3=GetFuncGroupId(functionGroup)
+fgctrl -> mfe : 67=GetFuncGroupStateId(3, funcGroupState)
+
+end box
+
+@enduml

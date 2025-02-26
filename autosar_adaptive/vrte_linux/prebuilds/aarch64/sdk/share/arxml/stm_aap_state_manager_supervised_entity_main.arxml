@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>stm_main_se0Interface</SHORT-NAME>
+      <ELEMENTS>
+        <PHM-SUPERVISED-ENTITY-INTERFACE>
+          <SHORT-NAME>se0_stm_main</SHORT-NAME>
+          <CHECKPOINTS>
+            <PHM-CHECKPOINT>
+              <SHORT-NAME>se0_stm_main_start</SHORT-NAME>
+              <CHECKPOINT-ID>1</CHECKPOINT-ID>
+            </PHM-CHECKPOINT>
+            <PHM-CHECKPOINT>
+              <SHORT-NAME>se0_stm_main_final</SHORT-NAME>
+              <CHECKPOINT-ID>2</CHECKPOINT-ID>
+            </PHM-CHECKPOINT>
+          </CHECKPOINTS>
+        </PHM-SUPERVISED-ENTITY-INTERFACE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>RecoveryNotificationInterfaces</SHORT-NAME>
+      <ELEMENTS>
+        <PHM-HEALTH-CHANNEL-RECOVERY-NOTIFICATION-INTERFACE>
+          <SHORT-NAME>SP_RecoveryNotification</SHORT-NAME>
+        </PHM-HEALTH-CHANNEL-RECOVERY-NOTIFICATION-INTERFACE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>RootSwComponentType_stm</SHORT-NAME>
+      <ELEMENTS>
+        <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>SwComponentType_stm_phm</SHORT-NAME>
+          <PORTS>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>pSP_Port</SHORT-NAME>
+              <PROVIDED-INTERFACE-TREF DEST="PHM-HEALTH-CHANNEL-RECOVERY-NOTIFICATION-INTERFACE">/RecoveryNotificationInterfaces/SP_RecoveryNotification</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>Prototype0</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="PHM-SUPERVISED-ENTITY-INTERFACE">/stm_main_se0Interface/se0_stm_main</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+          </PORTS>
+        </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

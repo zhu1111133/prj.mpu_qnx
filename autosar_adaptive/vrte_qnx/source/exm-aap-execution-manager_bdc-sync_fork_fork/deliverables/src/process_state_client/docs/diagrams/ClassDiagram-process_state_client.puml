@@ -1,0 +1,74 @@
+@startuml
+skinparam groupInheritance 1
+'skinparam linetype polyline
+
+set namespaceSeparator ::
+
+exm::psc::IProcessDataBaseClient <|-- exm::psc::ProcessDataBaseClient
+exm::psc::IProcessStateClient <|-- exm::psc::ProcessStateClient
+
+interface exm::psc::IProcessDataBaseClient {
+__ Variables __
+- utils::PmrMap<utils::PmrString, int16_t>
+            m_ProcessToIdMappings = {}
+- utils::PmrMap<utils::PmrString, int16_t>
+            m_FunctionGroupStateToIdMappings = {}
+__ Methods __
++  IProcessDataBaseClient( )
++  ~IProcessDataBaseClient( )
++ ara::core::Result<void> Init() noexcept = 0
++ ara::core::Result<ara::core::Vector<int16_t>> GetFunctionGroupStateIdsByNames
+    (ara::core::Vector<ara::core::String>& f_listFgStateNames) noexcept = 0
++ ara::core::Result<ara::core::Vector<int16_t>> GetProcessIdsByNames
+    (ara::core::Vector<ara::core::String>& f_listProcessNames) noexcept = 0
++ ara::core::Result<int16_t> GetIdByProcess
+    (const ara::core::String& f_processPath) noexcept = 0
+}
+
+class exm::psc::ProcessDataBaseClient {
+__ Variables __
+- utils::PmrMap<utils::PmrString, int16_t>
+            m_ProcessToIdMappings
+- utils::PmrMap<utils::PmrString, int16_t>
+            m_FunctionGroupStateToIdMappings;
+- pipc_sa::shmem::MappedPtr<const exm::psc::UnrecoverableState>
+            m_unrecoverableStateHolder
+__ Methods __
++  ProcessDataBaseClient( )
++  ~ProcessDataBaseClient( )
++  ara::core::Result<void> Init()
++  ara::core::Result<ara::core::Vector<int16_t>>
+        GetFunctionGroupStateIdsByNames
+        (ara::core::Vector<ara::core::String>& f_listFgStateNames)
++  ara::core::Result<ara::core::Vector<int16_t>>
+        GetProcessIdsByNames
+        (ara::core::Vector<ara::core::String>& f_listProcessNames)
++  ara::core::Result<int16_t> GetIdByProcess
+        (const ara::core::String& f_processPath)
+}
+
+interface exm::psc::IProcessStateClient {
+__ Variables __
+__ Methods __
++  IProcessStateClient( )
++  ~IProcessStateClient( )
++  ara::core::Result<void> Init() noexcept = 0
++  bool AnyProcessStateChanged( )
++  ara::core::Result<ara::core::Optional <exm::psc::PosixProcess>>
+        GetNextChangedPosixProcess() noexcept = 0
+}
+
+class exm::psc::ProcessStateClient #LightCyan {
+__ Variables __
+- ara::core::String m_socket_name{"ProcessState"}
+- pipc_sa::shmem::MappedPtr<const exm::psc::UnrecoverableState>
+            m_unrecoverableStateHolder
+__ Methods __
++  ProcessStateClient( )
++  ~ProcessStateClient( )
++ ara::core::Result Init( )
++ ara::core::Result<ara::core::Optional<exm::psc::PosixProcess>>
+            GetNextChangedPosixProcess()
+}
+
+@enduml

@@ -1,0 +1,36 @@
+@startuml
+'01_CM_PluginHandling
+'title ComponentManager plugin handling
+
+box "StateManagement" #lightblue
+    participant "CM" as cm order 2
+    participant "librb-sm-plugin-cm-<nameN>.so" as cmx_lib order 4
+    participant "PM" as pm order 3
+end box
+participant "ExampleApp" as app order 1
+
+pm -[hidden]> cmx_lib
+note right
+    0..n instances, all inside folder
+    LOAD_STM_PLUGINS_PATH
+    (environment variable)
+end note
+pm -[#Black]> cmx_lib : find()
+pm -[#Black]> cmx_lib : load into process()
+cm -[#Black]> cmx_lib : getPlugins(CM, ...)
+cmx_lib -[#Black]-> cm : list of plugin pointers()
+app -[#Black]> cm : registr(CompName, ..)
+cm -[#Black]> cmx_lib : registerStateSink(this, ...)
+cm -[#Black]> cmx_lib : acceptEvent(some event)
+
+
+cmx_lib -[#Black]> cm : requestCompState(...)
+
+
+
+cm -[#Black]>> cm : setState with timeout handling()
+cmx_lib -[#Black]> cm : sendEvent(some event)
+cmx_lib -[#Black]> cm : logMessage(some msg)
+app -[#Black]> cm : unregister()
+cm -[#Black]> cmx_lib : unregisterStateSink(this)
+@enduml

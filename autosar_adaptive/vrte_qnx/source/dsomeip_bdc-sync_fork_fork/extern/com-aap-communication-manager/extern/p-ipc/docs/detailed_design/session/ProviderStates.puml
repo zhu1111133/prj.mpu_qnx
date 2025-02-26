@@ -1,0 +1,23 @@
+@startuml ProviderStates
+
+title Provider States\n
+
+
+kInvalid : Registration denied
+kValid : Offering
+kIdle : Not offering
+kBusy : Registration request initiated
+
+
+[*] -up-> kBusy : Constructor
+
+kBusy -left-> kInvalid : registration denied
+
+kBusy -up-> kIdle : registration accepted
+
+kIdle -left-> kValid : startOffer()
+
+kValid -right-> kIdle : stopOffer()
+
+
+@enduml

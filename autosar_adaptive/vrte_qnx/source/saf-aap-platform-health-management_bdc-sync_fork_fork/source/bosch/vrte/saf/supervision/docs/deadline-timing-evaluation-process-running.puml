@@ -1,0 +1,90 @@
+@startuml
+
+concise "Func_Group_State" as FuncGroupState
+concise "Process_A_State" as ProcAState
+robust "Deadline_Checkpoints" as DeadlineCP
+concise "PHM_Daemon_Cycle" as PHMDaemon
+concise "Deadline_Supervision_Status" as DeadlineStatus
+
+@0
+FuncGroupState is {-} : configured active modes: FG_ModeA
+ProcAState is off #LightGray : configured process: Process_A \nconfigured checkpoint: source, target
+DeadlineCP is none
+PHMDaemon is {-} : periodicity: 10ms
+DeadlineStatus is Deactivated #LightGray : min:2ms,max:4ms
+
+@1
+ProcAState is init
+
+@2
+FuncGroupState is FG_ModeA
+ProcAState is running
+
+@3
+DeadlineCP is source
+@3.25
+DeadlineCP is none
+
+@5
+DeadlineCP is target
+@5.25
+DeadlineCP is none
+@DeadlineCP
+@3 <-> @+2 : 2 ms
+
+@9
+DeadlineCP is source
+@9.25
+DeadlineCP is none
+
+@10
+PHMDaemon is Analysing
+DeadlineStatus is Ok #LightGreen
+@11.75
+PHMDaemon is {-}
+
+
+@13
+DeadlineCP is target
+@13.25
+DeadlineCP is none
+@DeadlineCP
+@9 <-> @+4 : 4 ms
+
+@15
+DeadlineCP is target
+@15.25
+DeadlineCP is none
+
+@16
+DeadlineCP is target
+@16.25
+DeadlineCP is none
+
+@20
+PHMDaemon is Analysing 
+@21.75
+PHMDaemon is {-}
+
+@22
+DeadlineCP is source
+@22.25
+DeadlineCP is none
+@27
+DeadlineCP is target
+@27.25
+DeadlineCP is none
+DeadlineCP -> DeadlineStatus@+2.75
+@DeadlineCP
+@22 <-> @+5 : 5 ms
+
+@30
+PHMDaemon is Analysing 
+DeadlineStatus is Expired #Orange : max error
+
+@31.75
+PHMDaemon is {-}
+
+footer File: %filename()
+
+@enduml

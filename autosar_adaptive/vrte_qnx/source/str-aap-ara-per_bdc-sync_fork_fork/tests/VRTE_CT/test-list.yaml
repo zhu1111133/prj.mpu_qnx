@@ -1,0 +1,64 @@
+configuration:
+  ld-library-path: /opt/vrte/lib:/lib
+  prefix-path: /opt/vrte/VRTE_CT
+tests:
+  - executable: AraPer/AraPer
+    google-test: true
+    name: AraPer
+  - executable: FileStorage/FileStorage
+    google-test: true
+    name: FileStorage
+  - executable: FileTrunc/FileTrunc
+    google-test: true
+    name: FileTrunc
+    environment-variables:
+      {
+        "PROCESSIDENTIFIER": "file_truncation",
+        "ECUCFG_ENV_VAR_ROOTFOLDER": "/opt/vrte/VRTE_CT/FileTrunc/gen",
+        "EXECUTABLE_VERSION": "1.0.0-0",
+      }
+  - executable: SctConfig/SctConfig
+    google-test: true
+    name: SctConfig
+  - executable: SctPersistency/SctPersistency
+    google-test: true
+    name: SctPersistency
+  - executable: SctPipeline/SctPipeline
+    google-test: true
+    name: SctPipeline
+  - executable: SctUpdateAndInstall/SctUpdateAndInstall
+    google-test: true
+    name: SctUpdateAndInstall
+  - executable: Utils_FileSystem_Helper/Utils_FileSystem_Helper
+    google-test: true
+    name: Utils_FileSystem_Helper
+  - executable: fs_randomaccess/fs_randomaccess
+    google-test: true
+    name: fs_randomaccess
+    environment-variables:
+      {
+        "PROCESSIDENTIFIER": "fs_random_access",
+        "ECUCFG_ENV_VAR_ROOTFOLDER": "/opt/vrte/VRTE_CT/fs_randomaccess/gen",
+        "EXECUTABLE_VERSION": "1.0.0-0",
+      }
+  - executable: persistency_multiple_open/persistency_multiple_open
+    google-test: true
+    name: persistency_multiple_open
+    environment-variables:
+      {
+        "PROCESSIDENTIFIER": "persistency_multiple_open",
+        "ECUCFG_ENV_VAR_ROOTFOLDER": "/opt/vrte/VRTE_CT/persistency_multiple_open/gen",
+        "EXECUTABLE_VERSION": "1.0.0-0",
+      }
+  - executable: speed_measurement/speed_measurement
+    google-test: true
+    name: speed_measurement
+    environment-variables:
+      {
+        "PROCESSIDENTIFIER": "speed_measurement",
+        "ECUCFG_ENV_VAR_ROOTFOLDER": "/opt/vrte/VRTE_CT/speed_measurement/gen",
+        "EXECUTABLE_VERSION": "1.0.0-0",
+      }
+  - executable: WorkTransaction/WorkTransaction
+    google-test: true
+    name: work_transaction

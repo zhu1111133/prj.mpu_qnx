@@ -1,0 +1,91 @@
+@startuml
+skinparam groupInheritance 1
+
+set namespaceSeparator ::
+
+exm::utils::ResourceGroup <|-- exm::prd::ResourceGroupDyn
+exm::prd::ProcessDriverBase <|-- exm::prd::ProcessDriver
+exm::prd::ProcessDriver o-- exm::prd::ResourceGroupDyn
+exm::prd::ProcessDriver o-- exm::prd::ResourceGroupMgmt
+exm::prd::IResourceGroupMgmt <|-- exm::prd::ResourceGroupMgmt
+
+class exm::prd::ResourceGroupDyn {
+__ Variables __
+- ResourceGroupDynId runtime_id
+__ Methods __
++ ResourceGroupDyn() : utils::ResourceGroup(), runtime_id(ResourceGroupDynId::INVALID)
++ ~ResourceGroupDyn()
++ ResourceGroupDyn(const ResourceGroupDyn& other) : utils::ResourceGroup(other), runtime_id(other.runtime_id)
++ void SetRuntimeId(const ResourceGroupDynId id)
++ ResourceGroupDynId GetRuntimeId() const
+}
+
+class exm::prd::ProcessDriver #LightCyan {
+__ Variables __
+- char exm_dir[DIR_SIZE]
+- ResourceGroupDyn resGrpDyn[utils::MAX_RESOURCE_GROUP]
+- ResourceGroupMgmt rgroup_mgmt
+__ Methods __
++  ProcessDriver(
+            rep::ICriticalError& rep,
+            fds::IProcessFd& procFd,
+            fds::IFileDescriptor& fdGetter,
+            IExecInstanceStaticDataAccessor& stat,
+            IResourceGroupStaticDataAccessor& resGrpstat)
++ ~ProcessDriver()
++ StdReturnType spawn(const AppInstId app_id, const bool isReporting)
++ StdReturnType terminate(const AppInstId appId, const bool isReporting)
++ StdReturnType terminateForced(const AppInstId appId, const bool isReporting)
++ StdReturnType initResourceGroupOsService()
++ StdReturnType initAllResourceGroups()
+- StdReturnType set_spawn_attributes(posix_spawnattr_t& spawn_attributes, 
+            utils::ExecInstanceAttr& inst_attributes)
+- StdReturnType set_spawn_attributes_security
+            (posix_spawnattr_t& spawn_attributes, 
+            utils::ExecInstanceAttr& inst_attributes)
+- StdReturnType initResourceGroup(ResourceGroupDyn& rgroup)
+- StdReturnType AtomicallySpawnProcess(spawn_param& spawn_parameters, 
+            posix_spawnattr_t& attr)
+- StdReturnType HandleFileAndSpawn(spawn_param& spawn_parameters, 
+            posix_spawnattr_t& attr, const bool isReporting)
+- template <typename F> StdReturnType ScopedSetGroups
+            (spawn_param& spawnparameters, F func)
+- template <typename F> {static} StdReturnType RobustCall
+            (const uint32_t max_trials, F func)
+- template <typename F> {static} StdReturnType ScopedSetProcessLimits
+            (const utils::ProcessLimits& plimits, F func)
+- StdReturnType PostSpawnConfigAndContinue(const AppInstId app_id, 
+            const ResourceGroupId rgroup_id, const bool app_reporting)
+- int32_t GetResourceGroupDynIndex(const ResourceGroupId rgroup_id)
+}
+
+interface exm::prd::IResourceGroupMgmt {
+__ Variables __
+__ Methods __
++ ~IResourceGroupMgmt()
++ IResourceGroupMgmt()
++ StdReturnType initApsService(const int16_t window_size) = 0
++ StdReturnType createResourceGroup(ResourceGroupDyn& rgroup) = 0
++ StdReturnType modifyResourceGroup(const ResourceGroupDyn& rgroup) = 0
++ bool ResourceGroupExists(const ResourceGroupDyn& rgroup) = 0
++ StdReturnType assignProcessToResourceGroup
+            (pid_t pid, const ResourceGroupDyn& rgroup) = 0
+__ Operators __
+}
+
+
+class exm::prd::ResourceGroupMgmt {
+__ Variables __
+- bool aps_operational
+__ Methods __
++ ~IResourceGroupMgmt()
++ IResourceGroupMgmt()
++ StdReturnType initApsService(const int16_t window_size)
++ StdReturnType createResourceGroup(ResourceGroupDyn& rgroup)
++ StdReturnType modifyResourceGroup(const ResourceGroupDyn& rgroup)
++ bool ResourceGroupExists(const ResourceGroupDyn& rgroup)
++ StdReturnType assignProcessToResourceGroup
+            (pid_t pid, const ResourceGroupDyn& rgroup)
+}
+
+@enduml

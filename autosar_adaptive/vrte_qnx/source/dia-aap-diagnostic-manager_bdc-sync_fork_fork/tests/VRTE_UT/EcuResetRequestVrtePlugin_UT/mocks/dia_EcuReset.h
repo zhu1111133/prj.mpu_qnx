@@ -1,0 +1,30 @@
+//! @copyright 2024 ETAS GmbH. All rights reserved.
+
+#ifndef TESTS_VRTE_UT_ECURESETREQUESTVRTEPLUGIN_UT_MOCKS_DIA_ECURESET_H_INCLUDED
+#define TESTS_VRTE_UT_ECURESETREQUESTVRTEPLUGIN_UT_MOCKS_DIA_ECURESET_H_INCLUDED
+
+#include <stdint.h>
+namespace dia {
+
+namespace ecureset {
+
+////////////////////////////////////////////////////////////////////////////////
+//
+// Types
+//
+////////////////////////////////////////////////////////////////////////////////
+
+typedef uint8_t ResetType;
+
+////////////////////////////////////////////////////////////////////////////////
+//
+// Forward Declarations
+//
+////////////////////////////////////////////////////////////////////////////////
+
+} // namespace ecureset
+
+} // namespace dia
+
+
+#endif // TESTS_VRTE_UT_ECURESETREQUESTVRTEPLUGIN_UT_MOCKS_DIA_ECURESET_H_INCLUDED

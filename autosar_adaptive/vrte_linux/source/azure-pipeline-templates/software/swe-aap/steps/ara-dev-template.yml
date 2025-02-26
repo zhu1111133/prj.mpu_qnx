@@ -1,0 +1,84 @@
+# ********************************************************************************************************************
+# * COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+# * The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+# * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+# * All rights reserved in the event of the grant of a patent, utility model or design.                              *
+# ********************************************************************************************************************
+# Template for ara-dev usage
+# DISCLAIMER: THIS TEMPLATE IS NOT READY TO USE YET
+#
+# Prerequisites:
+# - /common/steps/setup-conan-template.yml
+# ========================================================================
+
+parameters:
+  # tbd.: clarify if the version shouldn't be consumed rather in variants-config-sets/any infra package?
+  - name: ara_dev_version
+    displayName: "Version for ara-dev"
+    type: string
+    default: "0.1.0a8"
+
+  - name: pytatoo_version
+    displayName: "Version for pytatoo"
+    type: string
+    default: "0.6.2"  # tbd
+
+  - name: ara_dev_build_config
+    displayName: "Build config for 'ara-dev setup', default: './build-config'"
+    type: string
+    default: "build-config.yaml"
+
+  - name: ara_dev_ut
+    displayName: "Using ara-dev to build UT"
+    type: boolean
+    default: false
+
+  - name: test_type
+    type: object
+    default: "default"
+    values:
+      - build
+      - unit
+      - binary
+      - component
+
+
+steps:
+  - template: /common/steps/pip-authenticate-template.yml
+
+  - script: |
+      pip3 install pytatoo==${{ parameters.pytatoo_version }}
+      pip3 install ara-dev==${{ parameters.ara_dev_version }}
+      echo "##vso[task.setvariable variable=ara-dev]~/.local/bin/ara-dev"
+    displayName: "Setup toolings"
+
+  - script: |
+      echo "##[command]$(ara-dev) setup -b ${{ parameters.ara_dev_build_config }}"
+      $(ara-dev) setup -b ${{ parameters.ara_dev_build_config }} -d $(domain) -v $(variant_id)
+      # TODO: add further commands like debug etc.
+    displayName: "ara-dev: setup"
+
+  - script: |
+      $(ara-dev) build-test-binaries -t ${{ parameters.test_type }}
+    displayName: "ara-dev: Build test binaries"
+
+  - script: |
+      $(ara-dev) build-test-environment -t ${{ parameters.test_type }}
+    displayName: "ara-dev: Build test environment"
+
+  # Type will be automatically added from call 'ara-dev build-test-binaries -t <type>'
+  - script: |
+      $(ara-dev) run-tests
+    displayName: "ara-dev: Run tests"
+
+  - script: |
+      $(ara-dev) post-process
+    displayName: "ara-dev: Post-process"
+
+  - task: PublishPipelineArtifact@1
+    inputs:
+      targetPath: "$(System.DefaultWorkingDirectory)/_logs"
+      artifactName: "_ara-dev_logs"
+      parallel: true
+    displayName: "Publish ara-dev logs"
+    condition: always()

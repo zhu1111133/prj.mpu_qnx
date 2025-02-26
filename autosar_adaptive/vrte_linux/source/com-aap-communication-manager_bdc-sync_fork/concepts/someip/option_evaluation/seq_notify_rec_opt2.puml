@@ -1,0 +1,29 @@
+@startuml send_notify_opt2
+title Send notify on option 2
+hide footbox
+
+'Define participants
+boundary network
+box
+participant udp_handler
+end box
+
+box
+participant dsomeip
+participant "MyEventA :\nEventProviderSomeIp" as eventA
+actor user_code
+end box
+
+note over udp_handler : Service has registered \n at that handler.
+note over udp_handler : TODO: I think that's the time to \n open TCP connection.
+network ->> udp_handler : UDP/TCP[event message]
+udp_handler -> udp_handler : lookupIpcReceiver(serviceId)
+udp_handler ->> dsomeip : IPC[message]
+dsomeip -> dsomeip : invoke_msg_handler(message)
+note over dsomeip : is there polling style \n handling of events?
+dsomeip -> eventA : handler(message)
+
+eventA -> eventA : deserialize(); e2e()
+user_code -> eventA : GetNewSamples()
+
+@enduml

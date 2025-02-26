@@ -1,0 +1,33 @@
+Manifest-Version: 1.0
+Created-By: Maven Archiver 3.5.0
+Build-Jdk-Spec: 11
+Bundle-ManifestVersion: 2
+Bundle-Name: VRTE Adaptive EcuCfg DSL Generator
+Bundle-SymbolicName: com.bosch.vrte.adaptive.ecucfg.dsl.generator
+Bundle-Version: 8.0.3
+Bundle-Vendor: Robert Bosch GmbH
+Automatic-Module-Name: com.bosch.vrte.adaptive.ecucfg.dsl.generator
+Bundle-RequiredExecutionEnvironment: JavaSE-1.8
+Eclipse-BundleShape: dir
+Require-Bundle: com.bosch.vrte.adaptive.core.cli.api,com.bosch.vrte.adap
+ tive.core.base.services,com.bosch.vrte.adaptive.ecucfg.json,com.bosch.v
+ rte.adaptive.ecucfg.model,com.bosch.vrte.adaptive.ecucfg.dsl,org.eclips
+ e.sphinx.emf,com.google.inject,org.artop.aal.gautosar.services,org.arto
+ p.aal.autosar40,org.artop.aal.autosar40.services,com.bosch.vrte.adaptiv
+ e.ecucfg.generator,com.bosch.vrte.adaptive.validation.core,org.apache.c
+ ommons.io,org.eclipse.xtext,org.junit;bundle-version="4.12.0",com.faste
+ rxml.jackson.core.jackson-core;bundle-version="2.9.2",com.fasterxml.jac
+ kson.core.jackson-databind;bundle-version="2.9.2",org.eclipse.osgi.serv
+ ices,org.eclipse.sphinx.emf.validation,org.apache.commons.lang,com.bosc
+ h.vrte.adaptive.autosar.util
+Export-Package: com.bosch.vrte.adaptive.ecucfg.dsl.cli,com.bosch.vrte.ad
+ aptive.ecucfg.dsl.commands,com.bosch.vrte.adaptive.ecucfg.dsl.converter
+ s,com.bosch.vrte.adaptive.ecucfg.dsl.functions,com.bosch.vrte.adaptive.
+ ecucfg.dsl.interpreter,com.bosch.vrte.adaptive.ecucfg.dsl.providers,com
+ .bosch.vrte.adaptive.ecucfg.dsl.providers.ecucfg,com.bosch.vrte.adaptiv
+ e.ecucfg.dsl.providers.flatbuffers,com.bosch.vrte.adaptive.ecucfg.dsl.p
+ roviders.reports,com.bosch.vrte.adaptive.ecucfg.dsl.resolver
+Bundle-ActivationPolicy: lazy
+Service-Component: OSGI-INF/com.bosch.vrte.adaptive.ecucfg.dsl.cli.EcuCf
+ gDslFlatbuffersCommandLine.xml
+

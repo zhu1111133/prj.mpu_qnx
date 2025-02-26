@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>PER</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>APP_DESIGN</SHORT-NAME>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>APP_SWC_TYPE</SHORT-NAME>
+                      <ELEMENTS>
+                        <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                          <SHORT-NAME>ASWC1</SHORT-NAME>
+                          <PORTS>
+                            <R-PORT-PROTOTYPE>
+                              <SHORT-NAME>KeyValueStorage1</SHORT-NAME>
+                              <REQUIRED-COM-SPECS>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>1</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/iKeyValueStorage1/Key_bool</DATA-ELEMENT-REF>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                              </REQUIRED-COM-SPECS>
+                              <REQUIRED-INTERFACE-TREF DEST="PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE">/RB/VRTE/PER/APP_DESIGN/INTERFACES/iKeyValueStorage1</REQUIRED-INTERFACE-TREF>
+                            </R-PORT-PROTOTYPE>
+                          </PORTS>
+                        </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>INTERFACES</SHORT-NAME>
+                      <ELEMENTS>
+                        <PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                          <SHORT-NAME>iKeyValueStorage1</SHORT-NAME>
+                          <REDUNDANCY>NONE</REDUNDANCY>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <DATA-ELEMENTS>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key_bool</SHORT-NAME>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                        </PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

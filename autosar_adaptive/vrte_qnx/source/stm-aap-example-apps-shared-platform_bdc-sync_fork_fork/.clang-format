@@ -1,0 +1,54 @@
+﻿#=============================================================================
+# C O P Y R I G H T
+#-----------------------------------------------------------------------------
+# Copyright (c) 2018-2020 by Robert Bosch GmbH. All rights reserved.
+#
+# This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
+# distribution is an offensive act against international law and may be
+# prosecuted under federal law. Its content is company confidential.
+#=============================================================================
+#
+# @file      .clang-format
+# @brief     This configuration file is used by clang-format to correct the
+#            coding style automatically
+# @copyright Robert Bosch GmbH 2020
+# @author    VRTE StM Team
+#
+#=============================================================================
+---
+AccessModifierOffset: '-4'
+#AlignConsecutiveMacros: 'true'
+AlignConsecutiveAssignments: 'true'
+AlignConsecutiveDeclarations: 'true'
+AlignTrailingComments: 'true'
+#AllowAllConstructorInitializersOnNextLine: 'true'
+AllowShortBlocksOnASingleLine: 'false'
+AllowShortCaseLabelsOnASingleLine: 'false'
+AllowShortFunctionsOnASingleLine: Empty
+BinPackParameters: 'false'
+BreakBeforeBraces: Allman
+BreakConstructorInitializers: BeforeComma
+ColumnLimit: '120'
+CompactNamespaces: 'false'
+FixNamespaceComments: 'true'
+IndentWidth: '4'
+Language: Cpp
+MaxEmptyLinesToKeep: '1'
+PointerAlignment: Left
+ReflowComments: 'true'
+#ReflowComments: 'false'
+SpaceAfterTemplateKeyword: 'true'
+SpaceBeforeAssignmentOperators: 'true'
+SpaceBeforeCtorInitializerColon: 'true'
+SpaceBeforeInheritanceColon: 'true'
+SpaceBeforeParens: ControlStatements
+SpaceBeforeRangeBasedForLoopColon: 'true'
+SpaceInEmptyParentheses: 'false'
+SpacesBeforeTrailingComments: '2'
+SpacesInAngles: 'false'
+SpacesInContainerLiterals: 'false'
+SpacesInParentheses: 'false'
+SpacesInSquareBrackets: 'false'
+Standard: Cpp11
+
+...

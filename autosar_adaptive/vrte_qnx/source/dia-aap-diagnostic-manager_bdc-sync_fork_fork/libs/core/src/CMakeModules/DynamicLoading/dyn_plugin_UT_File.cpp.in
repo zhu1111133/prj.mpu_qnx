@@ -1,0 +1,183 @@
+// _____                                                     _           _ _  //
+//|_   _|                                                   | |         | | | //
+//  | |     __ _ _ __ ___     __ _  ___ _ __   ___ _ __ __ _| |_ ___  __| | | //
+//  | |    / _` | '_ ` _ \   / _` |/ _ \ '_ \ / _ \ '__/ _` | __/ _ \/ _` | | //
+// _| |_  | (_| | | | | | | | (_| |  __/ | | |  __/ | | (_| | ||  __/ (_| |_| //
+// \___/   \__,_|_| |_| |_|  \__, |\___|_| |_|\___|_|  \__,_|\__\___|\__,_(_) //
+//                            __/ |                                           //
+//                           |___/                                            //
+//                                                                            //
+////////////////////////////////////////////////////////////////////////////////
+/*!
+ * \file
+ *
+ * \brief      Unittest for dynamic loading of @PROJECT_NAME@_UT
+ *
+ * \details
+ *
+ * \component  Diagnostics
+ *
+ * \ingroup    @PROJECT_NAME@_UT
+ *
+ * \copyright  (c) @DYN_WRAPPER_TIME_YEAR@ Robert Bosch GmbH. All rights reserved
+ *
+ */
+#include <dia_core.h>
+#include <gtest/gtest.h>
+
+#include <memory> // for shared pointer
+
+#include <@DYN_WRAPPER_FILENAME@.h>
+
+// PluginManager to get access to global variables
+#include <dia_PluginManager.h>
+#include <dia_PluginManifest.h>
+
+namespace @DYN_WRAPPER_MAIN_NAMESPACE@ {
+
+namespace @DYN_WRAPPER_NAMESPACE@ {
+
+class Dyn@DYN_WRAPPER_PLUGIN_ENTRY_OBJECT_CLASS_NAME@_UT
+   : public ::testing::Test
+{
+public:
+   static std::shared_ptr<ukernel::PluginManifest>
+   fakeCreatePluginManifestReturnNullPtr( std::string const& /*f_Name*/, std::vector<std::string> const& /*f_LibNames*/, std::string const& /*f_Version*/,
+                   std::vector<std::string> const& /*f_Dependencies*/ )
+   {
+      DIA_TR_SCOPE();
+      return nullptr;
+   }
+
+   static std::shared_ptr<ukernel::PluginEntryObject> fakeCreatePluginEntryObjectReturnNullPtr( std::string const& /*f_Name*/ )
+   {
+      DIA_TR_SCOPE();
+      return nullptr;
+   }
+
+protected:
+   void SetUp() override;
+   void TearDown() override;
+
+   ukernel::PluginManager* m_PluginMgr{ nullptr };
+};
+
+// ----------------------------------------------------------------------------------------------------------------- //
+
+void Dyn@DYN_WRAPPER_PLUGIN_ENTRY_OBJECT_CLASS_NAME@_UT::SetUp()
+{
+   // ensure we have deleted PluginManager
+   ukernel::releaseInstanceOfPluginManager();
+   // create a new instance
+   m_PluginMgr = ukernel::getInstanceOfPluginManager();
+}
+
+// ----------------------------------------------------------------------------------------------------------------- //
+
+void Dyn@DYN_WRAPPER_PLUGIN_ENTRY_OBJECT_CLASS_NAME@_UT::TearDown()
+{
+   ukernel::releaseInstanceOfPluginManager();
+   @PROJECT_NAME@_deleteEntryObject();
+   @PROJECT_NAME@_deleteEntryObject();
+   @PROJECT_NAME@_deleteManifest();
+   m_PluginMgr = nullptr;
+}
+
+// ----------------------------------------------------------------------------------------------------------------- //
+
+TEST_F( Dyn@DYN_WRAPPER_PLUGIN_ENTRY_OBJECT_CLASS_NAME@_UT, createGlobalObj )
+{
+   Dyn_Plugin dynPlugin{ };
+
+   // check if the created object registers itself via PluginManager
+   ASSERT_EQ( 1U, m_PluginMgr->getNumberOfDynamicRegisteredPlugins() );
+   ASSERT_EQ( 0U, m_PluginMgr->getNumberOfPluginRepoPendingForDepResolve() );
+   ASSERT_EQ( 0U, m_PluginMgr->getNumberOfPluginRepoPendingForSetup() );
+   ASSERT_EQ( 0U, m_PluginMgr->getNumberOfPluginRepoPendingForInstallation() );
+   ASSERT_EQ( 0U, m_PluginMgr->getNumberOfPluginRepoPendingForActivation() );
+   ASSERT_EQ( 0U, m_PluginMgr->getNumberOfActivatedPlugins() );
+}
+
+// ----------------------------------------------------------------------------------------------------------------- //
+
+TEST_F( Dyn@DYN_WRAPPER_PLUGIN_ENTRY_OBJECT_CLASS_NAME@_UT, accessManifest )
+{
+   std::shared_ptr<ukernel::PluginManifest> l_manifest = @PROJECT_NAME@_makeManifest();
+
+   ASSERT_NE( nullptr, l_manifest );
+   ASSERT_EQ( "@PROJECT_NAME@", l_manifest->getName() );
+}
+
+// ----------------------------------------------------------------------------------------------------------------- //
+
+TEST_F( Dyn@DYN_WRAPPER_PLUGIN_ENTRY_OBJECT_CLASS_NAME@_UT, accessManifestTwice )
+{
+   std::shared_ptr<ukernel::PluginManifest> l_manifest = @PROJECT_NAME@_makeManifest();
+
+   ASSERT_NE( nullptr, l_manifest );
+   ASSERT_EQ( "@PROJECT_NAME@", l_manifest->getName() );
+
+   std::shared_ptr<ukernel::PluginManifest> l_manifest2 = @PROJECT_NAME@_makeManifest();
+
+   ASSERT_EQ( l_manifest, l_manifest2 );
+}
+
+// ----------------------------------------------------------------------------------------------------------------- //
+
+TEST_F( Dyn@DYN_WRAPPER_PLUGIN_ENTRY_OBJECT_CLASS_NAME@_UT, allocationManifestFailed )
+{
+   @PROJECT_NAME@_deleteManifest();
+
+   ukernel::PluginManifest::setCreatorHook(fakeCreatePluginManifestReturnNullPtr);
+
+   std::shared_ptr<ukernel::PluginManifest> l_manifest = @PROJECT_NAME@_makeManifest();
+
+   ASSERT_EQ( nullptr, l_manifest );
+
+   ukernel::PluginManifest::removeCreatorHook();
+}
+
+// ----------------------------------------------------------------------------------------------------------------- //
+
+TEST_F( Dyn@DYN_WRAPPER_PLUGIN_ENTRY_OBJECT_CLASS_NAME@_UT, accessEntryObject )
+{
+   std::shared_ptr<ukernel::PluginEntryObject> l_entryObj = @PROJECT_NAME@_makeEntryObject();
+
+   ASSERT_NE( nullptr, l_entryObj );
+   ASSERT_EQ( "lib@PROJECT_NAME@.so", l_entryObj->getFileName() );
+}
+
+// ----------------------------------------------------------------------------------------------------------------- //
+
+TEST_F( Dyn@DYN_WRAPPER_PLUGIN_ENTRY_OBJECT_CLASS_NAME@_UT, accessEntryObjectTwice )
+{
+   std::shared_ptr<ukernel::PluginEntryObject> l_entryObj = @PROJECT_NAME@_makeEntryObject();
+
+   ASSERT_NE( nullptr, l_entryObj );
+   ASSERT_EQ( "lib@PROJECT_NAME@.so", l_entryObj->getFileName() );
+
+   // we should get the pointer to the object created before.
+   std::shared_ptr<ukernel::PluginEntryObject> l_entryObj2 = @PROJECT_NAME@_makeEntryObject();
+
+   ASSERT_EQ( l_entryObj, l_entryObj2 );
+}
+
+// ----------------------------------------------------------------------------------------------------------------- //
+
+TEST_F( Dyn@DYN_WRAPPER_PLUGIN_ENTRY_OBJECT_CLASS_NAME@_UT, allocationEntryObjectFailed )
+{
+   @PROJECT_NAME@_deleteEntryObject();
+   ukernel::PluginEntryObject::setCreatorHook(fakeCreatePluginEntryObjectReturnNullPtr);
+
+   std::shared_ptr<ukernel::PluginEntryObject> l_entryObj = @PROJECT_NAME@_makeEntryObject();
+
+   EXPECT_EQ( nullptr, l_entryObj );
+
+   ukernel::PluginEntryObject::removeCreatorHook();
+}
+
+// ----------------------------------------------------------------------------------------------------------------- //
+
+} // namespace @DYN_WRAPPER_NAMESPACE@
+
+} // namespace @DYN_WRAPPER_MAIN_NAMESPACE@

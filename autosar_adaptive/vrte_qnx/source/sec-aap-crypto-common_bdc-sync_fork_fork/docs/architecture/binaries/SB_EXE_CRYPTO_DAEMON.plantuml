@@ -1,0 +1,32 @@
+@startuml exe crypto daemon
+
+node "Software Binary \n<b>crypto_daemon</b>\nSB_EXE_CRYPTO_DAEMON" as exe
+
+
+
+component "Software Component\n<b>SC_SVC_KEYS" as keys
+component "Software Component\n<b>SC_SVC_X509" as x509
+component "Software Component\n<b>SC_IPC" as ipc
+component "Software Component\n<b>SC_SVC_CONFIG" as svc
+component "Software Component\n<b>SC_SVC_SERVICE" as service
+component "Software Component\n<b>SC_SVC_CRYP_WOLF" as wolf
+
+exe --> cryp : includes
+exe --> keys : includes
+exe --> x509 : includes
+exe --> ipc : includes
+exe --> svc : includes
+exe --> service : includes
+exe --> wolf : includes
+
+
+skinparam node {
+    BackgroundColor LightSkyBLue
+}
+
+skinparam component {
+    ComponentBorderColor DarkRed
+    BackgroundColor SpringGreen
+}
+
+@enduml

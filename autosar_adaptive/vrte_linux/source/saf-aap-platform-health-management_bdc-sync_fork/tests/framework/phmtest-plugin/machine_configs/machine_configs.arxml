@@ -1,0 +1,1041 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>cycle_time_500</SHORT-NAME>
+      <CATEGORY></CATEGORY>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>swcl_500ms</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/cycle_time_500/machine_500ms/phmconfig_500ms</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <VENDOR-ID>1</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/global/CryptoCertificate</VENDOR-SIGNATURE-REF>
+          <VERSION>1.0.0</VERSION>
+        </SOFTWARE-CLUSTER>
+        <MACHINE>
+          <SHORT-NAME>machine_500ms</SHORT-NAME>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION>
+              <SHORT-NAME>phmconfig_500ms</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>xAAP_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig_0</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="enableTerminationRequest">true</SD>
+                      <SD GID="periodicity">500</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>cycle_time_3000</SHORT-NAME>
+      <CATEGORY></CATEGORY>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>swcl_3000ms</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/cycle_time_3000/machine_3000ms/phmconfig_3000ms</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <VENDOR-ID>1</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/global/CryptoCertificate</VENDOR-SIGNATURE-REF>
+          <VERSION>1.0.0</VERSION>
+        </SOFTWARE-CLUSTER>
+        <MACHINE>
+          <SHORT-NAME>machine_3000ms</SHORT-NAME>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION>
+              <SHORT-NAME>phmconfig_3000ms</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>xAAP_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig_0</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="enableTerminationRequest">true</SD>
+                      <SD GID="periodicity">3000</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>cycle_time_50000</SHORT-NAME>
+      <CATEGORY></CATEGORY>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>swcl_50000ms</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/cycle_time_50000/machine_50000ms/phmconfig_50000ms</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <VENDOR-ID>1</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/global/CryptoCertificate</VENDOR-SIGNATURE-REF>
+          <VERSION>1.0.0</VERSION>
+        </SOFTWARE-CLUSTER>
+        <MACHINE>
+          <SHORT-NAME>machine_50000ms</SHORT-NAME>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION>
+              <SHORT-NAME>phmconfig_50000ms</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>xAAP_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig_0</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="enableTerminationRequest">true</SD>
+                      <SD GID="periodicity">50000</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>cycle_time_60000</SHORT-NAME>
+      <CATEGORY></CATEGORY>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>swcl_60000ms</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/cycle_time_60000/machine_60000ms/phmconfig_60000ms</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <VENDOR-ID>1</VENDOR-ID>
+          <VERSION>1.0.0</VERSION>
+        </SOFTWARE-CLUSTER>
+        <MACHINE>
+          <SHORT-NAME>machine_60000ms</SHORT-NAME>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION>
+              <SHORT-NAME>phmconfig_60000ms</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>xAAP_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig_0</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="enableTerminationRequest">true</SD>
+                      <SD GID="periodicity">60000</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>cycle_time_59999</SHORT-NAME>
+      <CATEGORY></CATEGORY>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>swcl_59999ms</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/cycle_time_59999/machine_59999ms/phmconfig_59999ms</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <VENDOR-ID>1</VENDOR-ID>
+          <VERSION>1.0.0</VERSION>
+        </SOFTWARE-CLUSTER>
+        <MACHINE>
+          <SHORT-NAME>machine_59999ms</SHORT-NAME>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION>
+              <SHORT-NAME>phmconfig_59999ms</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>xAAP_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig_0</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="enableTerminationRequest">true</SD>
+                      <SD GID="periodicity">59999</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>cycle_time_10</SHORT-NAME>
+      <CATEGORY></CATEGORY>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>swcl_10ms</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/cycle_time_10/machine_10ms/phmconfig_10ms</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <VENDOR-ID>1</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/global/CryptoCertificate</VENDOR-SIGNATURE-REF>
+          <VERSION>1.0.0</VERSION>
+        </SOFTWARE-CLUSTER>
+        <MACHINE>
+          <SHORT-NAME>machine_10ms</SHORT-NAME>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION>
+              <SHORT-NAME>phmconfig_10ms</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>xAAP_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig_0</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="enableTerminationRequest">true</SD>
+                      <SD GID="periodicity">10</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>cycle_time_25</SHORT-NAME>
+      <CATEGORY></CATEGORY>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>swcl_25ms</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/cycle_time_25/machine_25ms/phmconfig_25ms</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <VENDOR-ID>1</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/global/CryptoCertificate</VENDOR-SIGNATURE-REF>
+          <VERSION>1.0.0</VERSION>
+        </SOFTWARE-CLUSTER>
+        <MACHINE>
+          <SHORT-NAME>machine_25ms</SHORT-NAME>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION>
+              <SHORT-NAME>phmconfig_25ms</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>xAAP_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig_0</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="enableTerminationRequest">true</SD>
+                      <SD GID="periodicity">25</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>cycle_time_50</SHORT-NAME>
+      <CATEGORY></CATEGORY>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>swcl_50ms</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/cycle_time_50/machine_50ms/phmconfig_50ms</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <VENDOR-ID>1</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/global/CryptoCertificate</VENDOR-SIGNATURE-REF>
+          <VERSION>1.0.0</VERSION>
+        </SOFTWARE-CLUSTER>
+        <MACHINE>
+          <SHORT-NAME>machine_50ms</SHORT-NAME>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION>
+              <SHORT-NAME>phmconfig_50ms</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>xAAP_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig_0</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="enableTerminationRequest">true</SD>
+                      <SD GID="periodicity">50</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>cycle_time_100</SHORT-NAME>
+      <CATEGORY></CATEGORY>
+      <SHORT-NAME-PATTERN></SHORT-NAME-PATTERN>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>swcl_100ms</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/cycle_time_100/machine_100ms/phmconfig_100ms</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <VENDOR-ID>1</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/global/CryptoCertificate</VENDOR-SIGNATURE-REF>
+          <VERSION>1.0.0</VERSION>
+        </SOFTWARE-CLUSTER>
+        <MACHINE>
+          <SHORT-NAME>machine_100ms</SHORT-NAME>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION>
+              <SHORT-NAME>phmconfig_100ms</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>xAAP_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig_0</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="enableTerminationRequest">true</SD>
+                      <SD GID="periodicity">100</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>cycle_time_500_wdg_1000ms</SHORT-NAME>
+      <CATEGORY></CATEGORY>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>swcl_500ms_wdg_1000ms</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/cycle_time_500_wdg_1000ms/machine_500ms_wdg_1000ms/phmconfig_500ms</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <VENDOR-ID>1</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/global/CryptoCertificate</VENDOR-SIGNATURE-REF>
+          <VERSION>1.0.0</VERSION>
+        </SOFTWARE-CLUSTER>
+        <MACHINE>
+          <SHORT-NAME>machine_500ms_wdg_1000ms</SHORT-NAME>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="xAAP">
+                <SDG-CAPTION>
+                  <SHORT-NAME>xAAP_0</SHORT-NAME>
+                </SDG-CAPTION>
+                <SDG GID="Watchdogs">
+                  <SDG-CAPTION>
+                    <SHORT-NAME>Watchdogs_0</SHORT-NAME>
+                  </SDG-CAPTION>
+                  <SDG GID="Watchdog">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>Watchdog_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SD GID="deviceFilePath">/dev/watchdog</SD>
+                    <SD GID="maxTimeout">1000</SD>
+                  </SDG>
+                </SDG>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION>
+              <SHORT-NAME>phmconfig_500ms</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>xAAP_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig_0</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="enableTerminationRequest">true</SD>
+                      <SD GID="periodicity">500</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>cycle_time_500_wdg_1000ms_magicclose</SHORT-NAME>
+      <CATEGORY></CATEGORY>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>swcl_500ms_wdg_1000ms_magicclose</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/cycle_time_500_wdg_1000ms_magicclose/machine_500ms_wdg_1000ms_magicclose/phmconfig_500ms</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <VENDOR-ID>1</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/global/CryptoCertificate</VENDOR-SIGNATURE-REF>
+          <VERSION>1.0.0</VERSION>
+        </SOFTWARE-CLUSTER>
+        <MACHINE>
+          <SHORT-NAME>machine_500ms_wdg_1000ms_magicclose</SHORT-NAME>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="xAAP">
+                <SDG-CAPTION>
+                  <SHORT-NAME>xAAP_0</SHORT-NAME>
+                </SDG-CAPTION>
+                <SDG GID="Watchdogs">
+                  <SDG-CAPTION>
+                    <SHORT-NAME>Watchdogs_0</SHORT-NAME>
+                  </SDG-CAPTION>
+                  <SDG GID="Watchdog">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>Watchdog_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SD GID="deviceFilePath">/dev/watchdog</SD>
+                    <SD GID="maxTimeout">1000</SD>
+                    <SD GID="requireMagicClose">true</SD>
+                    <SD GID="deactivateOnShutdown">true</SD>
+                  </SDG>
+                </SDG>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION>
+              <SHORT-NAME>phmconfig_500ms</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>xAAP_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig_0</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="enableTerminationRequest">true</SD>
+                      <SD GID="periodicity">500</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>cycle_time_1000_wdg_2000ms_wdg_2000ms</SHORT-NAME>
+      <CATEGORY></CATEGORY>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>swcl_1000ms_wdg_2000ms_wdg_2000ms</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/cycle_time_1000_wdg_2000ms_wdg_2000ms/machine_1000ms_wdg_2000ms_wdg_2000ms/phmconfig_1000ms</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <VENDOR-ID>1</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/global/CryptoCertificate</VENDOR-SIGNATURE-REF>
+          <VERSION>1.0.0</VERSION>
+        </SOFTWARE-CLUSTER>
+        <MACHINE>
+          <SHORT-NAME>machine_1000ms_wdg_2000ms_wdg_2000ms</SHORT-NAME>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="xAAP">
+                <SDG-CAPTION>
+                  <SHORT-NAME>xAAP_0</SHORT-NAME>
+                </SDG-CAPTION>
+                <SDG GID="Watchdogs">
+                  <SDG-CAPTION>
+                    <SHORT-NAME>Watchdogs_0</SHORT-NAME>
+                  </SDG-CAPTION>
+                  <SDG GID="Watchdog">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>Watchdog_1</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SD GID="deviceFilePath">/dev/watchdog1</SD>
+                    <SD GID="maxTimeout">2000</SD>
+                  </SDG>
+                  <SDG GID="Watchdog">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>Watchdog_2</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SD GID="deviceFilePath">/dev/watchdog2</SD>
+                    <SD GID="maxTimeout">2000</SD>
+                  </SDG>
+                </SDG>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION>
+              <SHORT-NAME>phmconfig_1000ms</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>xAAP_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig_0</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="enableTerminationRequest">true</SD>
+                      <SD GID="periodicity">1000</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>cycle_time_11</SHORT-NAME>
+      <CATEGORY></CATEGORY>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>swcl_11ms</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/cycle_time_11/machine_11ms/phmconfig_11ms</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <VENDOR-ID>1</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/global/CryptoCertificate</VENDOR-SIGNATURE-REF>
+          <VERSION>1.0.0</VERSION>
+        </SOFTWARE-CLUSTER>
+        <MACHINE>
+          <SHORT-NAME>machine_11ms</SHORT-NAME>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION>
+              <SHORT-NAME>phmconfig_11ms</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>xAAP_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig_0</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="enableTerminationRequest">true</SD>
+                      <SD GID="periodicity">11</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>config_loader_test</SHORT-NAME>
+      <CATEGORY></CATEGORY>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>swcl_config_loader_test</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/config_loader_test/machine_config_loader_test/phmconfig_config_loader_test</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <VENDOR-ID>1</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/global/CryptoCertificate</VENDOR-SIGNATURE-REF>
+          <VERSION>1.0.0</VERSION>
+        </SOFTWARE-CLUSTER>
+        <MACHINE>
+          <SHORT-NAME>machine_config_loader_test</SHORT-NAME>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION>
+              <SHORT-NAME>phmconfig_config_loader_test</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>xAAP_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig_0</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="enableTerminationRequest">true</SD>
+                      <SD GID="periodicity">11</SD>
+                      <SD GID="bufferSizeAliveSupervision">102</SD>
+                      <SD GID="bufferSizeDeadlineSupervision">103</SD>
+                      <SD GID="bufferSizeLogicalSupervision">104</SD>
+                      <SD GID="bufferSizeLocalSupervision">105</SD>
+                      <SD GID="bufferSizeGlobalSupervision">106</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>shutdown_enabled</SHORT-NAME>
+      <CATEGORY></CATEGORY>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER UUID="">
+          <SHORT-NAME>swcl_shutdown_enabled</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/shutdown_enabled/machine_shutdown_enabled/phmconfig_shutdown_enabled</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <VENDOR-ID>1</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/global/CryptoCertificate</VENDOR-SIGNATURE-REF>
+          <VERSION>1.0.0</VERSION>
+        </SOFTWARE-CLUSTER>
+        <MACHINE>
+          <SHORT-NAME>machine_shutdown_enabled</SHORT-NAME>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION>
+              <SHORT-NAME>phmconfig_shutdown_enabled</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>xAAP_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig_0</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="enableTerminationRequest">true</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>shutdown_disabled</SHORT-NAME>
+      <CATEGORY></CATEGORY>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>swcl_shutdown_disabled</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/shutdown_disabled/machine_shutdown_disabled/phmconfig_shutdown_disabled</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <VENDOR-ID>1</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/global/CryptoCertificate</VENDOR-SIGNATURE-REF>
+          <VERSION>1.0.0</VERSION>
+        </SOFTWARE-CLUSTER>
+        <MACHINE>
+          <SHORT-NAME>machine_shutdown_disabled</SHORT-NAME>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION S="">
+              <SHORT-NAME>phmconfig_shutdown_disabled</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>xAAP_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig_0</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="enableTerminationRequest">false</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>1000ms_small_alive_buffer</SHORT-NAME>
+      <CATEGORY></CATEGORY>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>swcl_1000ms_small_alive_buffer</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/1000ms_small_alive_buffer/machine_1000ms_small_alive_buffer/phmconfig_small_alive_buffer</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <VENDOR-ID>1</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/global/CryptoCertificate</VENDOR-SIGNATURE-REF>
+          <VERSION>1.0.0</VERSION>
+        </SOFTWARE-CLUSTER>
+        <MACHINE>
+          <SHORT-NAME>machine_1000ms_small_alive_buffer</SHORT-NAME>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION>
+              <SHORT-NAME>phmconfig_small_alive_buffer</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>xAAP_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig_0</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="enableTerminationRequest">true</SD>
+                      <SD GID="periodicity">1000</SD>
+                      <SD GID="bufferSizeAliveSupervision">20</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>1000ms_small_deadline_buffer</SHORT-NAME>
+      <CATEGORY></CATEGORY>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>swcl_1000ms_small_deadline_buffer</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/1000ms_small_deadline_buffer/machine_1000ms_small_deadline_buffer/phmconfig_small_deadline_buffer</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <VENDOR-ID>1</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/global/CryptoCertificate</VENDOR-SIGNATURE-REF>
+          <VERSION>1.0.0</VERSION>
+        </SOFTWARE-CLUSTER>
+        <MACHINE>
+          <SHORT-NAME>machine_1000ms_small_deadline_buffer</SHORT-NAME>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION>
+              <SHORT-NAME>phmconfig_small_deadline_buffer</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>xAAP_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig_0</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="enableTerminationRequest">true</SD>
+                      <SD GID="periodicity">1000</SD>
+                      <SD GID="bufferSizeDeadlineSupervision">20</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE S="">
+      <SHORT-NAME>1000ms_small_logical_buffer</SHORT-NAME>
+      <CATEGORY></CATEGORY>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>swcl_1000ms_small_logical_buffer</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/1000ms_small_logical_buffer/machine_1000ms_small_logical_buffer/phmconfig_small_logical_buffer</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <VENDOR-ID>1</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/global/CryptoCertificate</VENDOR-SIGNATURE-REF>
+          <VERSION>1.0.0</VERSION>
+        </SOFTWARE-CLUSTER>
+        <MACHINE>
+          <SHORT-NAME>machine_1000ms_small_logical_buffer</SHORT-NAME>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION>
+              <SHORT-NAME>phmconfig_small_logical_buffer</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>xAAP_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig_0</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="enableTerminationRequest">true</SD>
+                      <SD GID="periodicity">1000</SD>
+                      <SD GID="bufferSizeLogicalSupervision">20</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE S="">
+      <SHORT-NAME>1000ms_small_local_buffer</SHORT-NAME>
+      <CATEGORY></CATEGORY>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>swcl_1000ms_small_local_buffer</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/1000ms_small_local_buffer/machine_1000ms_small_local_buffer/phmconfig_small_local_buffer</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <VENDOR-ID>1</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/global/CryptoCertificate</VENDOR-SIGNATURE-REF>
+          <VERSION>1.0.0</VERSION>
+        </SOFTWARE-CLUSTER>
+        <MACHINE>
+          <SHORT-NAME>machine_1000ms_small_local_buffer</SHORT-NAME>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION>
+              <SHORT-NAME>phmconfig_small_local_buffer</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>xAAP_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig_0</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="enableTerminationRequest">true</SD>
+                      <SD GID="periodicity">1000</SD>
+                      <SD GID="bufferSizeLocalSupervision">20</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE S="">
+      <SHORT-NAME>2000ms_small_global_buffer</SHORT-NAME>
+      <CATEGORY></CATEGORY>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>swcl_2000ms_small_global_buffer</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/2000ms_small_global_buffer/machine_2000ms_small_global_buffer/phmconfig_small_global_buffer</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <VENDOR-ID>1</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/global/CryptoCertificate</VENDOR-SIGNATURE-REF>
+          <VERSION>1.0.0</VERSION>
+        </SOFTWARE-CLUSTER>
+        <MACHINE>
+          <SHORT-NAME>machine_2000ms_small_global_buffer</SHORT-NAME>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION UUID="">
+              <SHORT-NAME>phmconfig_small_global_buffer</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>xAAP_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig_0</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="enableTerminationRequest">true</SD>
+                      <SD GID="periodicity">2000</SD>
+                      <SD GID="bufferSizeGlobalSupervision">20</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE S="">
+      <SHORT-NAME>2000ms_small_supervisedentity_buffer</SHORT-NAME>
+      <CATEGORY></CATEGORY>
+      <SHORT-NAME-PATTERN></SHORT-NAME-PATTERN>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>swcl_2000ms_small_supervisedentity_buffer</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <MODULE-INSTANTIATION-REFS>
+            <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/2000ms_small_supervisedentity_buffer/machine_2000ms_small_supervisedentity_buffer/phmconfig_small_supervisedentity_buffer</MODULE-INSTANTIATION-REF>
+          </MODULE-INSTANTIATION-REFS>
+          <VENDOR-ID>1</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/global/CryptoCertificate</VENDOR-SIGNATURE-REF>
+          <VERSION>1.0.0</VERSION>
+        </SOFTWARE-CLUSTER>
+        <MACHINE>
+          <SHORT-NAME>machine_2000ms_small_supervisedentity_buffer</SHORT-NAME>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION UUID="">
+              <SHORT-NAME>phmconfig_small_supervisedentity_buffer</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>xAAP_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig_0</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="enableTerminationRequest">true</SD>
+                      <SD GID="periodicity">2000</SD>
+                      <SD GID="bufferSizeSupervisedEntity">20</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+          <TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>STRICT-MODE</TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>global</SHORT-NAME>
+      <ELEMENTS>
+        <CRYPTO-SERVICE-CERTIFICATE>
+          <SHORT-NAME>CryptoCertificate</SHORT-NAME>
+        </CRYPTO-SERVICE-CERTIFICATE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

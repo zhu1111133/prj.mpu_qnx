@@ -1,0 +1,4 @@
+CTEST: FGCTRL_FGM_EM_CT.FuncGroupController_Interface_Methods
+FuncGroupController::StartWaitingForRequests successfully executed
+FuncGroupController::Cancel successfully executed
+FuncGroupController::Join successfully executed

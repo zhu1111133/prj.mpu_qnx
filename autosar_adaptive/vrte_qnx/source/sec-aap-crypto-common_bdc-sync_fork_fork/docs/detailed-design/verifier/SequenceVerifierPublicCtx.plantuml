@@ -1,0 +1,68 @@
+@startuml
+
+actor User
+
+box "API" #LightBlue
+participant "//ara::crypto::cryp:://\n**CryptoProvider**" as CP
+participant "//ara::crypto::cryp:://\n**VerifierPublicCtx**" as Ctx
+end box
+
+box "SVC" #LightGreen
+participant "//CryptoService//\n**main::handleConnection**" as CS
+participant "//svc::crypto::providers//\n**Factory**" as Fct
+participant "//svc::crypto::handlers//\n**Verifier**" as Handler
+participant "//svc::crypto::providers::wolfssl//\n**VerifierImpl**" as Provider
+participant "//svc::crypto::ksp//\n**nRuntimeKeyContainer**" as KS
+end box
+
+
+'CreateVerifierCtx
+User -> CP: LoadCryptoProvider(api::utils::kWolfsslInstanceSpecifier)
+CP --> User
+User -> CP: ConvertToAlgId("RSASSA/PSS,SHA-256,RSA-3072")
+CP --> User
+User -> CP: CreateVerifierPublicCtx(algId)
+CP -> Ctx
+activate Ctx
+Ctx -> CS: ReqID::CreateVerifierCtx
+activate CS
+CS -> Fct: CreateVerifier(WOLFCRYPT_PROVIDER)
+Fct -> Provider
+Provider --> Fct
+Fct --> CS
+CS -> Handler: VerifierCtx(wolfssl::VerifierImpl)
+Handler --> CS
+CS --> Ctx
+deactivate CS
+Ctx --> User
+deactivate Ctx
+
+'SetKey
+User -> Ctx: SetKey(PublicKey)
+activate Ctx
+Ctx -> Handler: ReqId::RsaPssSetPublicKey
+Handler -> Provider: SetKey(id)
+Provider -> KS: GetData(id)
+KS --> Provider
+Provider --> Handler
+Handler --> Ctx
+Ctx --> User
+deactivate Ctx
+
+'Verify
+User -> Ctx: Verify(Value, Signature, Context)
+activate Ctx
+Ctx -> CS: ReqId::ECDSA_SECP256R1_Verify
+activate CS
+CS -> Handler: Verify
+Handler -> Provider: Verify
+Provider -> Provider: wc_SignatureVerify
+Provider --> Handler
+Handler --> CS
+CS --> Ctx
+deactivate CS
+
+Ctx --> User
+deactivate Ctx
+
+@enduml

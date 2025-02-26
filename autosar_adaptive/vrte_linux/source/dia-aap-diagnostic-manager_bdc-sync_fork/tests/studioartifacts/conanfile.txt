@@ -1,0 +1,5 @@
+[generators]
+virtualenv
+
+[build_requires]
+vrte_fs_processor_cli/8.0.0-develop@vrte-ci/develop

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>Machines</SHORT-NAME>
+      <ELEMENTS>
+        <MACHINE>
+          <SHORT-NAME>FlexibleSafety</SHORT-NAME>
+          <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/MachineDesigns/MachineDesigns</MACHINE-DESIGN-REF>
+          <MODULE-INSTANTIATIONS>
+            <LOG-AND-TRACE-INSTANTIATION>
+              <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation</SHORT-NAME>
+              <DLT-ECU-REF DEST="DLT-ECU">/Machines/dltEcu</DLT-ECU-REF>
+              <LOG-SINK-REFS>
+                <LOG-SINK-REF DEST="DLT-LOG-SINK">/Machines/rb_dm_DltLogSink</LOG-SINK-REF>
+                <LOG-SINK-REF DEST="DLT-LOG-SINK">/Machines/rb_nm_DltLogSink_console</LOG-SINK-REF>
+              </LOG-SINK-REFS>
+            </LOG-AND-TRACE-INSTANTIATION>
+            <OS-MODULE-INSTANTIATION>
+              <SHORT-NAME>OsMName</SHORT-NAME>
+              <RESOURCE-GROUPS>
+                <RESOURCE-GROUP>
+                  <SHORT-NAME>rg_1</SHORT-NAME>
+                </RESOURCE-GROUP>
+              </RESOURCE-GROUPS>
+            </OS-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+          <PROCESSORS>
+            <PROCESSOR UUID="">
+              <SHORT-NAME>intela</SHORT-NAME>
+              <CORES>
+                <PROCESSOR-CORE>
+                  <SHORT-NAME>i10_plus</SHORT-NAME>
+                  <CORE-ID>1234</CORE-ID>
+                </PROCESSOR-CORE>
+              </CORES>
+            </PROCESSOR>
+          </PROCESSORS>
+          <TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>NO-TRUSTED-PLATFORM-SUPPORT</TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>
+        </MACHINE>
+        <DLT-LOG-SINK>
+          <SHORT-NAME>rb_dm_DltLogSink</SHORT-NAME>
+          <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="xAAP">
+                <SD GID="logTraceMaxFileSize">8192</SD>
+                <SD GID="maxNoFiles">4</SD>
+                <SD GID="specificSize">512</SD>
+                <SD GID="syncBehavior">ON_DEMAND</SD>
+                <SD GID="offlineLogstorageOverwriteStrategy">DISCARD_OLD</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+          <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+          <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+          <PATH>./</PATH>
+        </DLT-LOG-SINK>
+        <DLT-ECU>
+          <SHORT-NAME>dltEcu</SHORT-NAME>
+          <APPLICATIONS>
+            <DLT-APPLICATION>
+              <SHORT-NAME>rb_dm</SHORT-NAME>
+              <APPLICATION-DESCRIPTION>dia-aap-diagnostic-manager</APPLICATION-DESCRIPTION>
+              <APPLICATION-ID>DIAG</APPLICATION-ID>
+            </DLT-APPLICATION>
+            <DLT-APPLICATION>
+              <SHORT-NAME>rb_nm</SHORT-NAME>
+              <APPLICATION-DESCRIPTION>UdpNm logger</APPLICATION-DESCRIPTION>
+              <APPLICATION-ID>NMAp</APPLICATION-ID>
+              <CONTEXTS>
+                <DLT-CONTEXT-REF-CONDITIONAL>
+                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/Machines/DltContext_TSNM</DLT-CONTEXT-REF>
+                </DLT-CONTEXT-REF-CONDITIONAL>
+              </CONTEXTS>
+            </DLT-APPLICATION>
+          </APPLICATIONS>
+        </DLT-ECU>
+        <DLT-APPLICATION-TO-PROCESS-MAPPING S="">
+          <SHORT-NAME>rb_dm_app_proc_map</SHORT-NAME>
+          <CATEGORY>LOGCFG_LOG_MODE_REMOTE</CATEGORY>
+          <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/Machines/dltEcu/rb_dm</DLT-APPLICATION-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/rb_dm_process</PROCESS-REF>
+        </DLT-APPLICATION-TO-PROCESS-MAPPING>
+        <DLT-LOG-SINK>
+          <SHORT-NAME>rb_nm_DltLogSink_console</SHORT-NAME>
+          <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+          <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+          <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+          <PATH>./</PATH>
+        </DLT-LOG-SINK>
+        <DLT-APPLICATION-TO-PROCESS-MAPPING>
+          <SHORT-NAME>rb_nm_app_proc_map</SHORT-NAME>
+          <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/Machines/dltEcu/rb_nm</DLT-APPLICATION-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/rb_nm_process</PROCESS-REF>
+        </DLT-APPLICATION-TO-PROCESS-MAPPING>
+        <DLT-LOG-SINK S="">
+          <SHORT-NAME>rb_nm_DltLogSink_remote</SHORT-NAME>
+          <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+          <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+          <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+          <PATH>./</PATH>
+        </DLT-LOG-SINK>
+        <DLT-CONTEXT>
+          <SHORT-NAME>DltContext_TSNM</SHORT-NAME>
+          <CONTEXT-DESCRIPTION>Test</CONTEXT-DESCRIPTION>
+          <CONTEXT-ID>TSNM</CONTEXT-ID>
+        </DLT-CONTEXT>
+        <FUNCTION-GROUP-SET>
+          <SHORT-NAME>FlexibleSafetyFunctionGroupSet</SHORT-NAME>
+          <FUNCTION-GROUPS>
+            <MODE-DECLARATION-GROUP-PROTOTYPE>
+              <SHORT-NAME>MachineFG</SHORT-NAME>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+          </FUNCTION-GROUPS>
+        </FUNCTION-GROUP-SET>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

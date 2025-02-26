@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <ELEMENTS>
+            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+              <SHORT-NAME>UInt16TypeVector</SHORT-NAME>
+              <CATEGORY>VECTOR</CATEGORY>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>bosch_1</SHORT-NAME>
+                  <SYMBOL>bosch</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>vrte_2</SHORT-NAME>
+                  <SYMBOL>vrte</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>dia_3</SHORT-NAME>
+                  <SYMBOL>dia</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>dataidentifier_typed_interface_types_4</SHORT-NAME>
+                  <SYMBOL>dataidentifier_typed_interface_types</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+              <TEMPLATE-ARGUMENTS>
+                <CPP-TEMPLATE-ARGUMENT>
+                  <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TEMPLATE-TYPE-REF>
+                </CPP-TEMPLATE-ARGUMENT>
+              </TEMPLATE-ARGUMENTS>
+              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+              <SHORT-NAME>Int16TypeArray</SHORT-NAME>
+              <CATEGORY>ARRAY</CATEGORY>
+              <ARRAY-SIZE>2</ARRAY-SIZE>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>bosch_1</SHORT-NAME>
+                  <SYMBOL>bosch</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>vrte_2</SHORT-NAME>
+                  <SYMBOL>vrte</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>dia_3</SHORT-NAME>
+                  <SYMBOL>dia</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>dataidentifier_typed_interface_types_4</SHORT-NAME>
+                  <SYMBOL>dataidentifier_typed_interface_types</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+              <TEMPLATE-ARGUMENTS>
+                <CPP-TEMPLATE-ARGUMENT>
+                  <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int16_t</TEMPLATE-TYPE-REF>
+                </CPP-TEMPLATE-ARGUMENT>
+              </TEMPLATE-ARGUMENTS>
+              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+              <SHORT-NAME>Int32</SHORT-NAME>
+              <CATEGORY>TYPE_REFERENCE</CATEGORY>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>bosch_1</SHORT-NAME>
+                  <SYMBOL>bosch</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>vrte_2</SHORT-NAME>
+                  <SYMBOL>vrte</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>dia_3</SHORT-NAME>
+                  <SYMBOL>dia</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>dataidentifier_typed_interface_types_4</SHORT-NAME>
+                  <SYMBOL>dataidentifier_typed_interface_types</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+              <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-REFERENCE-REF>
+            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+            <DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
+              <SHORT-NAME>DataIdentifier_Typed_Interface_UT</SHORT-NAME>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>bosch_1</SHORT-NAME>
+                  <SYMBOL>bosch</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>vrte_2</SHORT-NAME>
+                  <SYMBOL>vrte</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>dia_3</SHORT-NAME>
+                  <SYMBOL>dia</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>dataidentifier_typed_interface_ut_4</SHORT-NAME>
+                  <SYMBOL>dataidentifier_typed_interface_ut</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+              <READ>
+                <SHORT-NAME>read</SHORT-NAME>
+                <ARGUMENTS>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>data1</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>data2</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int8_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>data3</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>data4</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int16_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>data5</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint32_t</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>data6</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/Int32</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>data7</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/float</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>data8</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/bool</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>data9</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/Int16TypeArray</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>data10</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/UInt16TypeVector</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                </ARGUMENTS>
+              </READ>
+              <WRITE>
+                <SHORT-NAME>write</SHORT-NAME>
+                <ARGUMENTS>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>data1</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                    <DIRECTION>IN</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>data2</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int8_t</TYPE-TREF>
+                    <DIRECTION>IN</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>data3</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                    <DIRECTION>IN</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>data4</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int16_t</TYPE-TREF>
+                    <DIRECTION>IN</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>data5</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint32_t</TYPE-TREF>
+                    <DIRECTION>IN</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>data6</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/Int32</TYPE-TREF>
+                    <DIRECTION>IN</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>data7</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/float</TYPE-TREF>
+                    <DIRECTION>IN</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>data8</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/bool</TYPE-TREF>
+                    <DIRECTION>IN</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>data9</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/Int16TypeArray</TYPE-TREF>
+                    <DIRECTION>IN</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>data10</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/UInt16TypeVector</TYPE-TREF>
+                    <DIRECTION>IN</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                </ARGUMENTS>
+              </WRITE>
+            </DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

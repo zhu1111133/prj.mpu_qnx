@@ -1,0 +1,31 @@
+x509 detailed design
+===============================
+
+.. toctree::
+       :maxdepth: 1
+
+       ../../source/crypto_daemon_common/svc/certificates/docs/detailed-design.rst
+
+
+**Class Diagrams:**
+----------------------
+
+Library
+^^^^^^^
+
+.. uml:: x509DNImplLibrary.plantuml
+..   :scale: 100 %
+
+.. uml:: x509ProviderLibraby.plantuml
+..   :scale: 100%
+
+.. uml:: x509PublicKeyInfoLibrary.plantuml
+..   :scale: 100%
+
+**Sequence Diagrams:**
+----------------------
+
+.. uml:: Sequencex509.plantuml
+..   :scale: 100 %
+
+

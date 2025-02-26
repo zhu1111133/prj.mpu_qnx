@@ -1,0 +1,94 @@
+@startuml
+'Copyright (c) 2023 ETAS GmbH. All rights reserved.
+title dia_vrteplugin_rbdiag_udsservice : Authentication Service - Lifecycle
+skinparam wrapWidth 200
+
+participant Tester
+box DM
+participant dia_vrte_flatcfg
+participant "dia::vrteplugin::rbdiag::\nudsservices::Plugin"                                                as plugin
+participant "dia::vrteplugin::rbdiag::\nudsservices::ServiceCreator"                                        as service_creator
+participant "dia::vrteplugin::rbdiag::udsservices::\nAraComUdsServiceFactory"                               as service_factory
+participant "dia::vrteplugin::rbdiag::udsservices::\nAuthenticationService"                                 as service_handler
+participant "dia::vrteplugin::rbdiag::udsservices::\nAraComUdsServiceHandlerWrapper"                        as proxy_wrapper
+participant "bosch::vrte::dia::rb_diag_udsservices::ara_com::servicehandler::\nproxy::ServiceHandlerProxy"  as proxy
+end box
+
+== Initialization ==
+    [->plugin**
+        plugin->service_creator**
+        [->dia_vrte_flatcfg++
+            dia_vrte_flatcfg->dia_vrte_flatcfg: mapping = DiagnosticAuthenticationPortMapping and DiagnosticAuthTransmitCertificateMapping\nthat references the subfunctions of authentication service stored in \nDIA_DAEMON::DiaVrtepluginRbdiagUdsservices::Authentication structure of dia_daemon__<SWCL>.bin
+            ref over dia_vrte_flatcfg
+                See UDS Service Processing: Initialization
+            end ref
+        return
+    ...
+    [->plugin++: install()
+        ref over plugin, service_creator, service_factory
+            See UDS Service Processing: Initialization
+        end ref
+
+        service_creator->service_creator++ : authentications = udsServicesConfig->authentication()
+        loop services in authentications
+            hnote over service_creator
+            For each of these subfunctions a service handler will be instantiated:
+            deAuthenticate (0x00)
+            verifyCertificateUnidirectional (0x01)
+            verifyCertificateBidirectional (0x02)
+            proofOfOwnership (0x03)
+            transmitCertificate (0x04)
+            authenticationConfiguration (0x08)
+            end note
+            service_creator->service_factory++: authentication = createAuthentication(\nconst ARADIAGDFlatBuffer::Authentication&)
+                ref over  service_factory, service_handler, proxy_wrapper
+                    See UDS Service Processing: Initialization
+                end ref
+                service_factory->service_handler**: authenticationHandler = std::make_shared<Authentication>(\nsubFuncId, ara_diag_instance_specifier, process_proxy)
+                return authentication
+            service_creator->service_creator: activatables.push_back(authentication)
+        end
+        return
+        ref over  plugin, service_factory
+            See UDS Service Processing: Initialization
+        end ref
+    return
+
+    [->plugin++: activate()
+        plugin->service_creator++: activateServices()
+            loop for (activatable : activatables)
+                service_creator->service_handler++: activatable->activate()
+                    service_handler->service_handler: pEngineCustomer = nullptr
+                    service_handler->service_handler: engine::getInstanceOfEngineManager()->queryEngineServer( engine::DIA_UID_ENGINE_CUSTOMER_UDS, &pEngineCustomer )
+                    service_handler->service_handler: pEngineCustomer->bAddServiceHandler( this )
+                return
+            end
+        return
+    return
+
+== Destruction ==
+    ...
+    [->plugin++: deactivate()
+        ref over  plugin, service_factory
+            See UDS Service Processing: Destruction
+        end ref
+        plugin->service_creator++: deactivateServices()
+            loop for (activatable : activatables)
+                service_creator->service_handler++: activatable->deactivate()
+                    hnote over service_handler
+                        @TODO
+                        There is no engine_server->bRemoveServiceHandler(this).
+                        Will leak or maybe accessed after deletion.
+                        Needs to be clarified how this can be avoided.
+                    end note
+                return
+            end
+        return
+    return
+    ...
+    [->plugin++: deinstall()
+    return
+    ...
+    [->plugin!!
+    plugin->service_creator!!
+@enduml

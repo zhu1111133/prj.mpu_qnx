@@ -1,0 +1,17 @@
+@startuml ReadVinByDid static diagram
+' @copyright 2024 ETAS GmbH. All rights reserved.
+
+namespace dia {
+  namespace vrteplugin {
+    namespace rbdiag {
+      namespace udsservices {
+        class ReadVinByDid {
+          + {static} readDynamicVIN() : std::string
+          - {static} didForVinConfigPtr() : const ARADIAGDFlatBuffer::ReadDataByIdentifier*
+        }
+      }
+    }
+  }
+}
+
+@enduml

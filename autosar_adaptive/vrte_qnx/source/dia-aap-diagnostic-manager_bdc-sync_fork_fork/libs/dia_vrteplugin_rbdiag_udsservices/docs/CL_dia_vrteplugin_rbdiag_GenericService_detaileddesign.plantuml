@@ -1,0 +1,43 @@
+@startuml
+' @copyright 2022-2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+
+title Structure dia_vrteplugin_rbdiag_udsservices::GenericService Static View
+
+skinparam wrapWidth 200
+set namespaceSeparator ::
+namespace dia {
+
+    namespace engine {
+    }
+
+    namespace ukernel {
+    }
+
+    namespace vrte::rbdiag::diagnosticservices {
+
+        interface IUdsServiceHandlerWrapper
+
+        class UdsServiceRequest {
+            +UdsServiceRequest( bosch::vrte::dia::rb_diag_udsservices::UdsServiceRequestType requestType, ara::core::Span<const std::uint8_t> requestData )
+            +UdsServiceRequest( bosch::vrte::dia::rb_diag_udsservices::UdsServiceRequestType requestType, ara::core::Span<const std::uint8_t> requestData, const std::shared_ptr<ukernel::Message>& message )
+            +ara::core::Span<const std::uint8_t> getData()
+            +bosch::vrte::dia::rb_diag_udsservices::UdsServiceRequestType getType()
+            +std::shared_ptr<ukernel::Message> getMessage()
+        }
+
+        IUdsServiceHandlerWrapper --> UdsServiceRequest
+    }
+
+    namespace vrteplugin::rbdiag::udsservices {
+
+        class GenericService extends dia::engine::ServiceHandlerUDS implements dia::ukernel::IActivatable, vrte::rbdiag::diagnosticservices::IUdsServiceListener {
+            // See Doxygen documentation
+        }
+
+        GenericService --> "processProxy" vrte::rbdiag::diagnosticservices::IUdsServiceHandlerWrapper
+        GenericService --> "araDiagInstanceSpecifier" ara::core::String
+        AraComUdsServiceFactory ..> GenericService: creates
+        GenericService --> vrte::rbdiag::diagnosticservices::UdsServiceRequest
+    }
+}
+@enduml

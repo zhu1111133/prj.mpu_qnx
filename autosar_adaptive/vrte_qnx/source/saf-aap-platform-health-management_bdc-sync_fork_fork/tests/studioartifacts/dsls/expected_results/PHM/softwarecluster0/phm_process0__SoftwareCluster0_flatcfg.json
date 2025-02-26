@@ -1,0 +1,14 @@
+{
+  "functionCluster" : "PHM",
+  "versionMajor" : 6,
+  "versionMinor" : 0,
+  "PhmSupervisedEntityInterface" : [ {
+    "ruleContextKey" : "0",
+    "instanceSpecifier" : "exe_pee/RootSwComponentPrototype_exe_pee/se_procExexError_port_0",
+    "processShortName" : "process0",
+    "portPrototype" : "se_procExexError_port_0",
+    "interfacePath" : "phm_process0_cd820822dae3595",
+    "refProcessIndex" : 5,
+    "permittedUid" : 65533
+  } ]
+}

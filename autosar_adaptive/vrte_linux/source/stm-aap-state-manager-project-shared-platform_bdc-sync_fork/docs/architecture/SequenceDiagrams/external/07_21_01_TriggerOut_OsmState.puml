@@ -1,0 +1,22 @@
+@startuml
+' 21_01_TriggerOut_OsmState
+
+participant "ExampleApp" order 1
+box "StateManagement" #lightblue
+participant "TriggerOutOsmState      " order 2
+
+end box
+
+"ExampleApp" -[#Black]> "TriggerOutOsmState      " : Subscribe()
+note left
+Subscribe the Notifier field of 
+TriggerOutOsmState       Service Interface.
+end note 
+
+"TriggerOutOsmState      " <-[#Black]-?  : OSMState\n_changed\n_event
+"TriggerOutOsmState      " -[#Black]> "ExampleApp" : Update(ara::sm::OsmStateType::kOsmRunEntered)
+note left
+Update the Notifier field of 
+TriggerOutOsmState       service interface
+end note 
+@enduml

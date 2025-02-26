@@ -1,0 +1,17 @@
+{
+  "port_number": 13042,
+  "conditions": [
+    {
+      "test_app_id": 22,
+      "instance_id": "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_ECU_LEVEL_1"
+    },
+    {
+      "test_app_id": 23,
+      "instance_id": "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_ECU_LEVEL_2"
+    },
+    {
+      "test_app_id": 24,
+      "instance_id": "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_NETWORK_COMM_NO_CLAMP15"
+    }
+  ]
+}

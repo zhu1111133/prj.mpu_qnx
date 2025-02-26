@@ -1,0 +1,2 @@
+2023/08/31 07:40:58.578932  276844414 000 ECU1 COM SOIP log warn V 1 [Couldn't report state kRunning to EXM!]
+2023/08/31 07:42:18.125420  277639879 000 ECU1 COM pSOM log error V 12 [[ SOMEIP ][ threadID:139979401447168 ][ ERROR ][ worker_th12 ] invalid SOMEIP message : unrecognized Method ID { service: 0xff01 method: 0x0000 addr: 192.168.111.11 port: 30501 }]

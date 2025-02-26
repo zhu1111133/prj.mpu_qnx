@@ -1,0 +1,19 @@
+"""
+Start qemu target
+In order to allow for fast iterations on single tests.
+"""
+
+from pathlib import Path
+import pytatoo
+import shutil
+
+def main():
+    shutil.copy(Path.cwd().joinpath("qemu-disk.qcow2"), Path.cwd().joinpath("qemu-disk-qt.qcow2"))
+
+    qemu = pytatoo.QemuCtrl("qemu-config.json")
+    qemu.start()
+
+    input("Press 'Enter' to stop Qemu image...")
+
+if __name__ == '__main__':
+    main()

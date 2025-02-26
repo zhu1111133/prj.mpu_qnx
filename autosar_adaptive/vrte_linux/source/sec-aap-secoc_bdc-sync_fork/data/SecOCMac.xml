@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="11" failures="0" disabled="0" errors="0" timestamp="2021-12-10T06:08:40" time="0.125" name="AllTests">
+  <testsuite name="SecOCMacFixture" tests="11" failures="0" disabled="0" errors="0" time="0.117">
+    <testcase name="SecOCMac_Constructor_Success" status="run" time="0.034" classname="SecOCMacFixture" />
+    <testcase name="SecOCMacConstructor_Failed_providerInstSpecifier" status="run" time="0.004" classname="SecOCMacFixture" />
+    <testcase name="SecOCMac_Constructor_Failed_LoadCryptoProvider" status="run" time="0.002" classname="SecOCMacFixture" />
+    <testcase name="SecOCMac_Constructor_Failed_SlotInstSpecifier" status="run" time="0.002" classname="SecOCMacFixture" />
+    <testcase name="SecOCMac_GenerateCMAC_Success" status="run" time="0.028" classname="SecOCMacFixture" />
+    <testcase name="SecOCMac_Verify_CMAC_Success" status="run" time="0.008" classname="SecOCMacFixture" />
+    <testcase name="SecOCVerify_CMAC_failed" status="run" time="0.006" classname="SecOCMacFixture" />
+    <testcase name="GenerateMAC_failed" status="run" time="0.006" classname="SecOCMacFixture" />
+    <testcase name="GenerateMAC_failed_byteSize" status="run" time="0.005" classname="SecOCMacFixture" />
+    <testcase name="SecOCMAC_Constructor_MACCtxFailed" status="run" time="0.001" classname="SecOCMacFixture" />
+    <testcase name="SecOCMac_boolOperator" status="run" time="0.003" classname="SecOCMacFixture" />
+  </testsuite>
+</testsuites>

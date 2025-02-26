@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>com</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>testing</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ct</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>ser_der</SHORT-NAME>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>IAppCTS2SProps</SHORT-NAME>
+                      <AR-PACKAGES>
+                        <AR-PACKAGE>
+                          <SHORT-NAME>TransformationPropsSets</SHORT-NAME>
+                          <ELEMENTS>
+                            <TRANSFORMATION-PROPS-SET>
+                              <SHORT-NAME>transformationPropsSet</SHORT-NAME>
+                              <TRANSFORMATION-PROPSS>
+                                <AP-SOMEIP-TRANSFORMATION-PROPS>
+                                  <SHORT-NAME>ApSomeipTransformationProps</SHORT-NAME>
+                                  <SESSION-HANDLING>SESSION-HANDLING-INACTIVE</SESSION-HANDLING>
+                                </AP-SOMEIP-TRANSFORMATION-PROPS>
+                              </TRANSFORMATION-PROPSS>
+                            </TRANSFORMATION-PROPS-SET>
+                          </ELEMENTS>
+                        </AR-PACKAGE>
+                        <AR-PACKAGE>
+                          <SHORT-NAME>TransformationPropsToServiceInterfaceElementMappingSets</SHORT-NAME>
+                          <ELEMENTS>
+                            <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                              <SHORT-NAME>transformationPropsToServiceInterfaceElementMappingSet_SerialiserMapping</SHORT-NAME>
+                              <EVENT-REFS>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCTS2S/S2SE2EEventA</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCTS2S/S2SEvent1</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCTS2S/S2SEvent2</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCTS2S/S2SEvent3</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCTS2S/S2SEvent4</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCTS2S/S2SEvent5</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCTS2S/S2SEvent6</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCTS2S/S2SEvent7</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCTS2S/S2SEvent8</EVENT-REF>
+                              </EVENT-REFS>
+                              <FIELD-REFS>
+                                <FIELD-REF DEST="FIELD">/com/testing/ct/ser_der/IAppCTS2S/S2SField1</FIELD-REF>
+                              </FIELD-REFS>
+                              <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/com/testing/ct/ser_der/IAppCTS2SProps/TransformationPropsSets/transformationPropsSet/ApSomeipTransformationProps</TRANSFORMATION-PROPS-REF>
+                            </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                          </ELEMENTS>
+                        </AR-PACKAGE>
+                      </AR-PACKAGES>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

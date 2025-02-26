@@ -1,0 +1,4 @@
+SOURCES = ldpreload.c backtrace_linux.c backtrace.c
+
+all: $(SOURCES)
+	gcc -O3 -Wall -shared -fPIC -o heap_trace.so $(SOURCES) -ldl -lpthread

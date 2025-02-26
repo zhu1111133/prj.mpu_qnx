@@ -1,0 +1,16 @@
+{
+    "name": "@THIS_TEST_NAME@",
+    "outputDir": "@CMAKE_SOURCE_DIR@/_testing",
+    "provisioning":
+    [
+        {
+            "files":
+            [
+@ut_link_libs@
+            ],
+            "apps": [
+                {"name": "@THIS_TEST_NAME@", "srcPath": "@THIS_TEST_NAME@", "env": {"LD_LIBRARY_PATH": "/opt/vrte/lib"}, "attributes": ["gtest"]}
+            ]
+        }
+    ]
+}

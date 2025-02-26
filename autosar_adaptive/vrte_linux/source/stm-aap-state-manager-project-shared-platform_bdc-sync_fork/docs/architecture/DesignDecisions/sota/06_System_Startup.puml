@@ -1,0 +1,97 @@
+@startuml
+title System startup - considering update session
+
+participant "OSM" as OSM
+participant "PersistencyHandler" as PH
+participant "UpdateRequestIF" as UR
+participant "SM" as SM
+participant "FGM" as FGM
+participant "EXM_AAP" as EXM
+
+activate SM
+SM ->> FGM : EV_EH_SET_FG_STATE, "DefaultFG;On"
+activate FGM
+note left
+StartupManager "activates" DefaultFG
+which contains debug helpers
+end note
+FGM -> EXM : setState(DefaultFG,  on)
+activate EXM
+note right
+DefaultFG is set to any other
+state than off
+end note
+return
+FGM ->> SM : EV_FGM_SET_FG_STATE_SUCCESS, "DefaultFG,On"
+deactivate FGM
+PH <- SM: read update_session
+activate PH
+return
+
+note right of SM: Only when update_session is true, we do a normal startup\n in order to not conflict with UCM.
+
+group check [update_session == false]
+    loop foreach fg, state in [StartupFunctionGroups]
+        SM ->> FGM : EV_EH_SET_FG_STATE, "<fg>;<state>"
+        activate FGM
+        note left : StartupManager "activates" FunctionGroup
+        FGM -> EXM : setState(<fg>,  <state>)
+        activate EXM
+        return
+        FGM ->> SM : EV_FGM_SET_FG_STATE_SUCCESS, "<fg>;<state>"
+        deactivate FGM
+    end
+end
+
+SM ->> FGM :EV_EH_SET_FG_STATE, "PlatformFG;On"
+activate FGM
+note left 
+StartupManager "activates" PlatformFG
+which contains at least UCM 
+and futher needed FunctionalClusters
+which are not contained in MachineFG
+end note 
+FGM -> EXM : setState(PlatformFG,  On)
+activate EXM
+note right
+PlatformFG is set to any other
+state than off
+end note
+return
+FGM ->> SM : EV_FGM_SET_FG_STATE_SUCCESS, "PlatformFG;On"
+deactivate FGM
+
+
+SM ->> UR : SM_STARTUP_FINISHED
+activate UR
+deactivate SM
+
+PH <<- UR: read update_session
+activate PH
+return
+
+group check [update_session == true]
+    note right of UR : Set OSM back to UPDATE state\nsince update session ongoing.
+    OSM <<- UR: EV_EH_START_UPDATE
+    activate OSM
+    group #LightGreen OSM response
+        OSM ->> UR: EV_OSM_START_UPDATE_OK
+        UR ->> UR: declare update session as true
+        note right of UR: the UCM can continue with the UpdateRequest calls\nthe RequestUpdateSession will be rejected.
+    else #Pink Failure
+        OSM ->> UR: EV_OSM_START_UPDATE_REQ_NOK
+        deactivate OSM
+        note right of UR : nothing to do, since no call from UCM was done yet.
+        UR ->> UR: declare update session as false
+        PH <- UR: clear FG_list_VerifyUpdate
+        activate PH
+        return
+        PH <- UR: update_session=false
+        activate PH
+        return
+        note right of UR: UCM cannot continue with its update session from here.\nA new session has to be started with RequestUpdateSession().
+    end
+end
+
+@enduml
+

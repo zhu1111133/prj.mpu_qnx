@@ -1,0 +1,60 @@
+FSMName dia_EcuResetImmediateFSM
+Context dia_EcuResetImmediateFSMContext
+NAMESPACES dia ecureset
+Initial TopLevel { }
+Version Diagnostics Immediate EcuReset FSM 1.0 05/2019
+Copyright (c) 2019-2022 Robert Bosch GmbH. All rights reserved.
+{
+//-- trigger ---------------- next state ------------------------ guards ----------------------- events ---------------- actions ---------------------------------------------------
+
+   (TopLevel)
+   [
+      default                 Idle                                                                                       {}
+   ]
+   {
+      evIdle                  Idle                                {}                             {}                      {}
+   }
+
+   Idle : TopLevel
+   [
+      entry                                                                                                              vFsmInitialize
+   ]
+   {
+      evIdle                  *                                   {}                             {}                      {}
+      evResetRequested        CheckConditions                     bFsmIsConditionCheckRequired   {}                      {}
+      evResetRequested        PreProcessReset                     {}                             {}                      {}
+   }
+
+   CheckConditions : TopLevel
+   [
+      entry                                                                                                              vFsmCheckConditions
+   ]
+   {
+      evConditionsChecked      PreProcessReset                    bFsmAreConditionsMatched       {}                      {}
+      evConditionsChecked      Idle                               {}                             {}                      {vFsmSetErrorConditionsNotMatched vFsmSendResponse}
+      evCancel                 Idle                               {}                             {}                      vFsmSendCancellationConfirmed
+   }
+
+   PreProcessReset : TopLevel
+   [
+      entry                                                                                                              {vFsmInitializePreProcessing vFsmPreProcessReset}
+      exit                                                                                                               vFsmFinalizePreProcessing
+   ]
+   {
+      evPreProcessingDone      *                                  {}                             {}                      vFsmSendResponse
+      evPreProcessingFailed    Idle                               {}                             {}                      {vFsmSetErrorConditionsNotMatched vFsmSendResponse}
+      evTxConfirmation         ProcessReset                       {}                             {}                      {}
+      evCancel                 *                                  {}                             {}                      vFsmCancelProcessing
+      evProcessingCanceled     Idle                               {}                             {}                      vFsmSendCancellationConfirmed
+   }
+
+   ProcessReset : TopLevel
+   [
+      entry                                                                                                              {vFsmInitializeProcessing vFsmProcessReset}
+      exit                                                                                                               vFsmFinalizeProcessing
+   ]
+   {
+      evProcessingDone         Idle                               {}                             {}                      {}
+      evProcessingFailed       Idle                               {}                             {}                      {}
+   }
+}

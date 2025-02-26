@@ -1,0 +1,28 @@
+@startuml
+
+component  [Process Driver Linux] as PDL
+component  [Linux lib kernel] as Linuxlk
+
+interface "IProcess" as IP
+interface "IExecutor" as IE
+
+interface "IFileDescriptor" as IFD
+interface "IProcessFd" as IPFD
+interface "IExecInfo" as IEI
+interface "IExecInstanceStaticDataAccessor" as IEISDA
+interface "IResourceGroupStaticDataAccessor" as IRGSDA
+
+' -------------- Process Driver Linux ----------------
+
+IP <-- PDL : uses
+IE -- PDL : provides
+
+PDL -> Linuxlk : uses
+
+PDL --> IFD : uses
+PDL --> IPFD : uses
+PDL --> IEI : uses
+PDL --> IEISDA : uses
+PDL --> IRGSDA : uses
+
+@enduml

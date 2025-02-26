@@ -1,0 +1,80 @@
+/* © 2024 ETAS GmbH. All rights reserved. */
+
+structure (UCMSIPC, 1.1, "accepted", FBS) {
+    container<IPCSettings> ipcSettings(3)
+
+    node IPCSettings {
+        int uid(0)
+    }
+}
+
+transform (UCMSIPC, 1.1) {
+
+    Process ucms_process = null
+    int process_counter = 0
+    bool UCMSModuleInstantiationAvailable = false
+
+    rootentrypoint SoftwareCluster {
+        file filename(it) {
+
+            //1. Reset the the variables for each SW Cluster
+            UCMSModuleInstantiationAvailable = false
+            process_counter = 0
+
+            foreach containedProcess {
+                do entrypoint
+                referredby ProcessToMachineMapping with process on machine do ondemand
+            }
+
+            //Check whether exactly one process is referenced
+            if (process_counter == 1) {
+                //Check whether UID is set
+                if(exists(ucms_process.sdg("uid"))) {
+                    new ipcSettings {
+                        set uid = ucms_process.sdg("uid")
+                    }
+                }
+                else {
+                    //Do not throw an error as this will not work for projects where no UcmModuleInstantiation is available
+                    //error "Please set a valid UID for the process: '" + ucms_process.shortName + "'"
+                }
+            }
+            else if (UCMSModuleInstantiationAvailable)
+            {
+                error "Please establish exactly one reference to UCMS process (Machine -> UcmModuleInstantiation -> ref_ucms_process)."
+            }
+        }
+    }
+
+    ondemand Machine {
+        foreach moduleInstantiations {
+            is UcmModuleInstantiation  do ondemand
+        }
+    }
+
+    ondemand UcmModuleInstantiation{
+        UCMSModuleInstantiationAvailable = true
+        on adminData do ondemand
+    }
+
+    ondemand AdminData {
+        foreach sdgs if(it.gid == "xAAP") {
+            on sdgContentsType foreach sdgs if(it.gid == "UCMS") {
+                on sdgContentsType foreach sdgs  if(it.gid == "General") {
+                    on sdgContentsType foreach sdgs if (it.gid == "ref_ucms_process") {
+                        on sdgContentsType {
+                            foreach ref in sdxs {
+                                process_counter = process_counter + 1
+                                ucms_process = ref
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    validate Referrable with "com.bosch.vrte.adaptive.constraints.ucms" {
+        do check(it)
+    }
+}

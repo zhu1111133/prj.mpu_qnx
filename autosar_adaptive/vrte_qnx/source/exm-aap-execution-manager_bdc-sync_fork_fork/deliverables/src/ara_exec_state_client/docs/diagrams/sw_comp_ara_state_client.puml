@@ -1,0 +1,18 @@
+@startuml
+
+component  [ARA State Client] as aSTCLT
+component  [PipcMessage] as PipcMsg #LightGreen
+component  [STM] as STM #LightCoral
+
+interface  "IStateClient" as IStateClient
+interface "IStateClientNotificator" as IStateClientNotificator
+
+' -------------- ARA State Client ----------------
+
+aSTCLT <.> PipcMsg : uses
+PipcMsg <.> STM : uses
+
+aSTCLT --> IStateClient : provides
+aSTCLT --> IStateClientNotificator : provides
+
+@enduml

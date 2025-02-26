@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<componentdeclarations xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="Y:/_config/xml/xsd/componentdeclarations.xsd">
+	<component name="diag_doip_unittest" variantfilter="VARIANT_P_DIAGNOSIS_COMMON_DIAG_DOIP_UNITTEST">
+		<file name="mock/mock_DoIP_Channel.cpp"/>
+		<file name="mock/mock_DoIP_Connection.cpp"/>
+		<file name="mock/mock_DoIP_Factory.cpp"/>
+		<file name="mock/mock_DoIP_Protocol.cpp"/>
+		<file name="mock/mock_DoIP_Server.cpp"/>
+		<file name="mock/mock_DoIP_Socket.cpp"/>
+		<file name="mock/mock_ethernetbus.cpp"/>
+		<file name="mock/mock_types.cpp"/>
+		<file name="ut_basicSetup.cpp"/>
+		<file name="ut_basicSetup.h"/>
+		<file name="ut_doip.cpp"/>
+		<file name="ut_DoIP_Connection.cpp"/>
+		<file name="ut_DoIP_Protocol.cpp"/>
+		<file name="ut_ethernetbus.cpp"/>
+		<file name="ut_utils.cpp"/>
+	</component>
+</componentdeclarations>

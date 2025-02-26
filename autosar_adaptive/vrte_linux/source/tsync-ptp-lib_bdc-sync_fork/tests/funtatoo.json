@@ -1,0 +1,20 @@
+{
+    "component": "tsync-ptp-lib",
+    "ut_path": [
+        "_bin",
+        "share",
+        "tests",
+        "VRTE_UT"
+    ],
+    "ct_path": [
+        "None"
+    ],
+    "bt_path": [
+        "_bin",
+        "share",
+        "tests",
+        "VRTE_BT"
+    ],
+    "conan_runtime_dependencies": [],
+    "gtest_package_name": "googletest-vrte/1.12.3/vrte-ci-prj4/stable"
+}

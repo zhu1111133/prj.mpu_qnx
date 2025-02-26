@@ -1,0 +1,23 @@
+@startuml
+
+package CryptoLibrary <<Rectangle>> {
+  interface CryptoPrimitiveId
+  class CryptoPrimitiveIdImpl
+}
+
+interface ara::crypto::cryp::CryptoPrimitiveId {
+        +{abstract}ara::core::StringView GetPrimitiveName()
+        +{abstract}AlgId GetPrimitiveId()
+}
+
+class ara::crypto::cryp::CryptoPrimitiveIdImpl{
+        +ara::core::StringView GetPrimitiveName()
+        +AlgId GetPrimitiveId()
+
+        -AlgId mId;
+        -core::StringView mName{};
+}
+
+ara::crypto::cryp::CryptoPrimitiveId <|-- ara::crypto::cryp::CryptoPrimitiveIdImpl
+
+@enduml

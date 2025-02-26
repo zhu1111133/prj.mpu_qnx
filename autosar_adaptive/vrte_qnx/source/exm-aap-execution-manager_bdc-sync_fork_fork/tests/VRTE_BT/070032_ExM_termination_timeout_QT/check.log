@@ -1,0 +1,8 @@
+timeout (10000, 10000) EnterTimeout is set true , ExitTimeout is set false
+SWS_EM_02258
+Successful state transition request to /FunctionGroups/DefaultFG/On
+SWS_EM_02258
+ApplicationInstance::TimeoutNotification() - Stop timeout just fired! Process process_B
+SWS_EM_02258
+Successful state transition request to /FunctionGroups/DefaultFG/Off
+SWS_EM_02258

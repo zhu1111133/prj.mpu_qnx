@@ -1,0 +1,304 @@
+/* © 2024 ETAS GmbH. All rights reserved. */
+
+structure (UPD, 2.1, "accepted", FBS) {
+    container<SWPackage> SWPackage(3)
+    container<SWCluster> SWCluster(4)
+    container<Process> Process(5)
+    container<FunctionGroup> FunctionGroup(6)
+    container<Artefact> Artefact(7)
+    container<Dependency> Dependency(8)
+    container<PersistencyPortPrototypeToKeyValueStorageMapping> PersistencyPortPrototypeToKeyValueStorageMapping(9)
+    container<PersistencyKeyValueStorage> PersistencyKeyValueStorage(10)
+    container<PersistencyPortPrototypeToFileStorageMapping> PersistencyPortPrototypeToFileStorageMapping(11)
+    container<PersistencyFileStorage> PersistencyFileStorage(12)
+    container<SWClusterDependencyFormula> SWClusterDependencyFormula(13)
+    container<SWClusterCompareCondition> SWClusterCompareCondition(14)
+
+
+    node SWPackage {
+        enum<SoftwarePackageActionTypeEnum> actionType(0)
+        enum<SoftwarePackageActivationActionEnum> activationAction(1)
+        long compressedSoftwarePackageSize(2)
+        long uncompressedSoftwareClusterSize(3)
+        long estimatedDurationOfOperation(4)
+        string minimumSupportedVersion(5)
+    }
+
+    node SWCluster {
+        string name(0)
+        string category(1)
+        string version(2)
+        string typeApproval(3)
+        string license(4)
+        string releaseNotes(5)
+        container<SWClusterDependencyFormula> entryDependencyFormula(6)
+        enum<updateTypeEnum> updateType(7)
+    }
+
+    enum updateTypeEnum {
+        Image(0)
+        Application(1)
+        Device(2)
+    }
+
+    enum compressionTypeEnum {
+        None(0)
+        Zip(1)
+    }
+
+    enum archiveTypeEnum {
+        None(0)
+        Tar(1)
+    }
+
+    node Dependency {
+        string name(0)
+        string version(1)
+    }
+
+    enum artefactTypeEnum {
+        Data(0)
+        Info(1)
+    }
+
+    node Artefact {
+        string name(0)
+        string rootPath(1)
+        enum<compressionTypeEnum> compressionType(2)
+        enum<archiveTypeEnum> archiveType(3)
+        long compressedSize(4)
+        long uncompressedSize(5)
+        enum<artefactTypeEnum> type(6)
+    }
+
+    node SWClusterDependencyFormula {
+        enum<SoftwareClusterDependencyLogicalOperatorEnum> operator(0)
+        container<SWClusterDependencyFormula> dependencyFormula(1)
+        container<SWClusterCompareCondition> compareCondition(2)
+    }
+
+    node SWClusterCompareCondition{
+        enum<SoftwareClusterDependencyOperatorEnum> compareType(0)
+        bool considerBuildNumber(1)
+        string name(2)
+        string version(3)
+    }
+
+    node Process{
+        string shortName(0)
+        int targetUid(1)
+        int targetGid(2)
+        string targetPath(3)
+        string executableName(4)
+        container<PersistencyPortPrototypeToKeyValueStorageMapping> keyValueStorageMapping(5)
+        container<PersistencyPortPrototypeToFileStorageMapping> fileStorageMapping(6)
+    }
+
+    node FunctionGroup {
+        string shortName(0)
+    }
+
+    node PersistencyPortPrototypeToKeyValueStorageMapping(ARPATH, 45) {
+        reference<PersistencyKeyValueStorage> keyValueStorage(1)
+    }
+
+    node PersistencyKeyValueStorage {
+        string processShortName(0)
+        string persistencyShortName(1)
+        string persistencyUri(2)
+    }
+
+    node PersistencyPortPrototypeToFileStorageMapping {
+        reference<PersistencyFileStorage> fileStorage(0)
+    }
+
+    node PersistencyFileStorage{
+        string processShortName(0)
+        string persistencyShortName(1)
+        string persistencyUri(2)
+    }
+}
+
+transform (UPD, 2.1) {
+    Process currentProcess = null
+    rootentrypoint SoftwarePackage {
+        file filename(it) new SWPackage {
+            set actionType
+            set activationAction
+            set minimumSupportedVersion = minimumSupportedUcmVersion
+            set compressedSoftwarePackageSize = getPropertyValue ("upd_package_" + it.shortName +  "_compressed_software_package_size" )
+            set uncompressedSoftwareClusterSize = getPropertyValue ("upd_package_" + it.shortName +  "_uncompressed_software_cluster_size" )
+            set estimatedDurationOfOperation = getPropertyValue ("upd_package_" + it.shortName +  "_estimated_duration_of_operation" )
+
+            on softwareCluster do ondemand
+        }
+    }
+
+    ondemand SoftwareCluster new SWCluster {
+        set name = shortName
+        set category
+        set version
+        set typeApproval
+        set license = licenses
+        set releaseNotes
+        set updateType = getUpdateType(it)
+
+        on dependsOn new entryDependencyFormula do subentrypoint
+        on adminData do ondemand
+
+        foreach containedProcess {
+            do entrypoint
+
+            referredby ProcessToMachineMapping with process on machine do entrypoint
+
+            foreach stateDependentStartupConfigs foreach functionGroupStates {
+                on contextModeDeclarationGroupPrototype do ondemand
+            }
+        }
+    }
+
+    // Get the value of `update_type`
+    // [in] swCluster   Autosar SoftwareCluster
+    // return           value of `update_type` or an empty string
+    function getUpdateType(SoftwareCluster swCluster): string {
+        on swCluster{
+              on adminData foreach sdgs if(it.gid == "xAAP") {
+                on sdgContentsType foreach sdgs if(it.gid == "UCMS") {
+                    on sdgContentsType {
+                        foreach sd in sds on sd {
+                            if (sd.gid == "update_type") return sd.value
+                        }
+                    }
+                }
+            }
+        }
+        return ""
+    }
+
+    subentrypoint SoftwareClusterDependencyFormula for SWClusterDependencyFormula {
+        set operator
+        foreach parts is SoftwareClusterDependencyCompareCondition new compareCondition do subentrypoint
+        foreach parts is SoftwareClusterDependencyFormula new dependencyFormula do subentrypoint
+    }
+
+    subentrypoint SoftwareClusterDependencyCompareCondition for SWClusterCompareCondition {
+        set name = softwareCluster.shortName
+        set version
+        set compareType
+        set considerBuildNumber
+    }
+
+    subentrypoint PersistencyPortPrototypeToFileStorageMapping for PersistencyPortPrototypeToFileStorageMapping {
+        set fileStorage
+    }
+
+    ondemand PersistencyFileStorage new PersistencyFileStorage {
+        set persistencyShortName = shortName
+        set persistencyUri = uri
+        set processShortName = currentProcess.shortName
+    }
+
+    subentrypoint PersistencyPortPrototypeToKeyValueStorageMapping for PersistencyPortPrototypeToKeyValueStorageMapping {
+        set keyValueStorage
+    }
+
+    ondemand PersistencyKeyValueStorage new PersistencyKeyValueStorage {
+        set persistencyShortName = shortName
+        set persistencyUri = uri
+        set processShortName = currentProcess.shortName
+    }
+
+    entrypoint Process new Process {
+        set shortName
+        set targetUid = it.sdg("uid")
+        set targetGid = it.sdg("gid")
+
+        on executable {
+            set executableName = shortName
+            set targetPath = it.sdg("path")
+        }
+
+        referredby PersistencyPortPrototypeToFileStorageMapping with process new fileStorageMapping do subentrypoint
+        referredby PersistencyPortPrototypeToKeyValueStorageMapping with process new keyValueStorageMapping do subentrypoint
+    }
+
+    ondemand ModeDeclarationGroupPrototype as mdgp new FunctionGroup {
+        set shortName
+    }
+
+    ondemand AdminData {
+        foreach sdgs if(it.gid == "xAAP") {
+            on sdgContentsType foreach sdgs if(it.gid == "UCMS") {
+                on sdgContentsType foreach sdgs {
+                    //----------------------
+                    //print "GID: " + it.gid
+
+                    if(it.gid == "Artefacts") {
+                        on sdgContentsType foreach sdgs if(it.gid == "Artefact") {
+                            on sdgContentsType {
+                                new Artefact {
+                                    var<string> artefactName = null
+                                    foreach sd in sds on sd if noempty(sd.value) {
+                                        var sn = sd.gid
+                                        if (sd.gid == "name") {
+                                            set name = sd.value
+                                            artefactName = sd.value
+                                        }
+                                        if (sd.gid == "root_path") set rootPath = sd.value
+                                        if (sd.gid == "compression_type") set compressionType = enum(sd.value, "compressionTypeEnum")
+                                        if (sd.gid == "archive_type") set archiveType = enum(sd.value, "archiveTypeEnum")
+                                    }
+
+                                    if ( artefactName ) {
+                                        set compressedSize = getPropertyValue ("upd_artefact_" + artefactName +  "_compressed_size")
+                                        set uncompressedSize = getPropertyValue ("upd_artefact_" + artefactName +  "_uncompressed_size")
+                                    }
+                                    else
+                                    {
+                                        error "'Artefact.name' is missing."
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    if(it.gid == "Dependencies") {
+                        on sdgContentsType foreach sdgs if(it.gid == "Dependency") {
+                            on sdgContentsType {
+                                new Dependency {
+                                    foreach sd in sds on sd if noempty(sd.value) {
+                                        var sn = sd.gid
+                                        if (sd.gid == "swc_name") set name = sd.value
+                                        if (sd.gid == "swc_version") set version = sd.value
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // getPropertyValue
+    // [in] string      Name of the property (Key)
+    // return           Value of the requested property
+
+    function getPropertyValue(string key) : long {
+        var<string> keyNormalized = replaceall(key, "\\.", "_")
+        if property(keyNormalized) {
+            if (noempty(property(keyNormalized))) {
+                return long(property(keyNormalized))
+            }
+            else
+            {
+                error "Property: " + keyNormalized + " is empty."
+            }
+        }
+        return null
+    }
+
+    validate Referrable with "com.bosch.vrte.adaptive.constraints.ucms" {
+        do check(it)
+    }
+}

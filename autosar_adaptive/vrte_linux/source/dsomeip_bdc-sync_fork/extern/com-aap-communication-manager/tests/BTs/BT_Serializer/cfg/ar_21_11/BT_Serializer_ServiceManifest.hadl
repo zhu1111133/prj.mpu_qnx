@@ -1,0 +1,119 @@
+import AUTOSAR.StdTypes.bool
+import AUTOSAR.StdTypes.int8_t
+import AUTOSAR.StdTypes.int16_t
+import AUTOSAR.StdTypes.int32_t
+import AUTOSAR.StdTypes.int64_t
+import AUTOSAR.StdTypes.uint8_t
+import AUTOSAR.StdTypes.uint16_t
+import AUTOSAR.StdTypes.uint32_t
+import AUTOSAR.StdTypes.uint64_t
+import AUTOSAR.StdTypes.float
+import AUTOSAR.StdTypes.double
+import AUTOSAR.StdTypes.string
+
+package com.testing.bt.serializer {
+
+    /*Variable declaration*/
+    typedef U8Array of array<uint8_t,10>
+    typedef MultiDimensionalU8Array of array<U8Array,4>
+    typedef U16Array of array<uint16_t,10>
+    typedef U32Array of array<uint32_t,10>
+    typedef U16Vector of vector<uint16_t>
+    typedef StringVector of vector<string>
+    typedef TestVariant of variant<uint16_t, StringVector>
+    
+    enum Directions of uint16_t {
+        FRONT
+        BACK
+        LEFT
+        RIGHT
+    }
+
+    struct TestSubStruct {
+        DataInt8 of int8_t
+        DataInt16 of int16_t
+        DataInt32 of int32_t
+    }
+
+    struct TestStruct {
+        DataStruct of TestSubStruct
+        DataBool of bool
+        DataInt8 of int8_t
+        DataInt16 of int16_t
+        DataInt32 of int32_t
+        DataInt64 of int64_t
+        DataUint8 of uint8_t
+        DataUint16 of uint16_t
+        DataUint32 of uint32_t
+        DataUint64 of uint64_t
+        DataFloat of float
+        DataDouble of double
+        DataString of string
+        DataEnum of Directions
+        DataArray of int32_t[10]
+        DataVector of vector<int16_t>
+        DataMap of map<uint16_t, uint16_t>
+        DataVariant of variant<uint8_t, uint16_t, uint32_t>
+    }
+
+    interface TestPrimitiveData namespace com.testing.bt.serializer {
+        event testBool of bool
+        event testInt8 of int8_t
+        event testInt16 of int16_t
+        event testInt32 of int32_t
+        event testInt64 of int64_t
+        event testUint8 of uint8_t
+        event testUint16 of uint16_t
+        event testUint32 of uint32_t
+        event testUint64 of uint64_t
+        event testFloat of float
+        event testDouble of double
+    }
+
+    interface TestStringData namespace com.testing.bt.serializer {
+        event testString of string
+    }
+
+    interface TestArrayData namespace com.testing.bt.serializer {
+        event testU8Array of U8Array
+        event testU16Array of U16Array
+        event testU32Array of U32Array
+        event testMultiDimensionalU8Array of MultiDimensionalU8Array
+    }
+
+    interface TestVectorData namespace com.testing.bt.serializer {
+        event testU16Vector of U16Vector
+    }
+
+    interface TestStructData namespace com.testing.bt.serializer {
+        event testStruct of TestStruct
+    }
+    
+    interface TestEnumData namespace com.testing.bt.serializer {
+        event testEnum of Directions
+    }
+    
+    interface TestVariantData namespace com.testing.bt.serializer {
+        event testVariant of TestVariant
+    }
+
+    component app1 {
+        require rp_app1_TestPrimitiveData id single for TestPrimitiveData
+        require rp_app1_TestStringData id single for TestStringData
+        require rp_app1_TestArrayData id single for TestArrayData
+        require rp_app1_TestVectorData id single for TestVectorData
+        require rp_app1_TestStructData id single for TestStructData
+        require rp_app1_TestEnumData id single for TestEnumData
+        require rp_app1_TestVariantData id single for TestVariantData
+    }
+
+    component app2 {
+        provide pp_app2_TestPrimitiveData id single for TestPrimitiveData
+        provide pp_app2_TestStringData id single for TestStringData
+        provide pp_app2_TestArrayData id single for TestArrayData
+        provide pp_app2_TestVectorData id single for TestVectorData
+        provide pp_app2_TestStructData id single for TestStructData
+        provide pp_app2_TestEnumData id single for TestEnumData
+        provide pp_app2_TestVariantData id single for TestVariantData
+    }
+}

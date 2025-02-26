@@ -1,0 +1,7 @@
+[
+    {
+        "name": "conan",
+        "environmentSetupScript": "${workspaceFolder}/activate.sh",
+        "toolchainFile": "${workspaceFolder}/conan_toolchain.cmake"
+    }
+]

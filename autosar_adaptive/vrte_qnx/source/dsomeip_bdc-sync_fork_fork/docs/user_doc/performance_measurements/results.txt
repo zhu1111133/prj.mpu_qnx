@@ -1,0 +1,216 @@
+{
+    "single_core": {
+        "single_message": {
+            "dsomeip": {
+                "SENDER": {
+                    "usr": "1.40%",
+                    "sys": "1.07%",
+                    "idle": "97.34%",
+                    "total": "2.47%",
+                    "used": "245.94MB",
+                    "free": "3337.63MB",
+                    "time": "56.6 sec"
+                },
+                "RECEIVER": {
+                    "usr": "0.95%",
+                    "sys": "0.75%",
+                    "idle": "98.09%",
+                    "total": "1.69%",
+                    "used": "134.13MB",
+                    "free": "3449.44MB",
+                    "time": "56.7 sec"
+                }
+            },
+            "vsomeip": {
+                "SENDER": {
+                    "usr": "1.78%",
+                    "sys": "1.76%",
+                    "idle": "96.05%",
+                    "total": "3.54%",
+                    "used": "756.01MB",
+                    "free": "2827.55MB",
+                    "time": "66.45 sec"
+                },
+                "RECEIVER": {
+                    "usr": "2.25%",
+                    "sys": "1.22%",
+                    "idle": "96.10%",
+                    "total": "3.47%",
+                    "used": "554.89MB",
+                    "free": "3028.68MB",
+                    "time": "66.45 sec"
+                }
+            }
+        },
+        "multiple_messages": {
+            "dsomeip": {
+                "SENDER": {
+                    "usr": "0.53%",
+                    "sys": "1.03%",
+                    "idle": "98.23%",
+                    "total": "1.56%",
+                    "used": "111.65MB",
+                    "free": "3471.91MB",
+                    "time": "54.35 sec"
+                },
+                "RECEIVER": {
+                    "usr": "0.99%",
+                    "sys": "0.89%",
+                    "idle": "97.88%",
+                    "total": "1.88%",
+                    "used": "111.71MB",
+                    "free": "3471.85MB",
+                    "time": "54.5 sec"
+                }
+            },
+            "vsomeip": {
+                "SENDER": {
+                    "usr": "2.35%",
+                    "sys": "2.01%",
+                    "idle": "95.27%",
+                    "total": "4.36%",
+                    "used": "530.96MB",
+                    "free": "3052.60MB",
+                    "time": "15.8 sec"
+                },
+                "RECEIVER": {
+                    "usr": "2.58%",
+                    "sys": "1.13%",
+                    "idle": "95.36%",
+                    "total": "3.71%",
+                    "used": "531.36MB",
+                    "free": "3052.20MB",
+                    "time": "15.85 sec"
+                }
+            }
+        },
+        "iperf": {
+            "SENDER": {
+                "usr": "0.33%",
+                "sys": "0.65%",
+                "idle": "98.90%",
+                "total": "0.97%",
+                "used": "109.59MB",
+                "free": "3473.97MB",
+                "time": "355.75 sec",
+                "loss": "0/640000, 0.0% packets lost"
+            },
+            "RECEIVER": {
+                "usr": "0.39%",
+                "sys": "0.70%",
+                "idle": "98.76%",
+                "total": "1.08%",
+                "used": "109.29MB",
+                "free": "3474.27MB",
+                "time": "356.3 sec"
+            }
+        }
+    },
+    "two_cores": {
+        "single_message": {
+            "dsomeip": {
+                "SENDER": {
+                    "usr": "1.36%",
+                    "sys": "1.44%",
+                    "idle": "96.75%",
+                    "total": "2.81%",
+                    "used": "252.86MB",
+                    "free": "3330.49MB",
+                    "time": "68.55 sec"
+                },
+                "RECEIVER": {
+                    "usr": "1.37%",
+                    "sys": "1.61%",
+                    "idle": "96.47%",
+                    "total": "2.98%",
+                    "used": "141.63MB",
+                    "free": "3441.72MB",
+                    "time": "68.6 sec"
+                }
+            },
+            "vsomeip": {
+                "SENDER": {
+                    "usr": "1.36%",
+                    "sys": "1.73%",
+                    "idle": "96.34%",
+                    "total": "3.08%",
+                    "used": "761.86MB",
+                    "free": "2821.49MB",
+                    "time": "63.3 sec"
+                },
+                "RECEIVER": {
+                    "usr": "1.95%",
+                    "sys": "1.38%",
+                    "idle": "95.95%",
+                    "total": "3.33%",
+                    "used": "560.59MB",
+                    "free": "3022.76MB",
+                    "time": "63.2 sec"
+                }
+            }
+        },
+        "multiple_messages": {
+            "dsomeip": {
+                "SENDER": {
+                    "usr": "1.01%",
+                    "sys": "1.58%",
+                    "idle": "97.03%",
+                    "total": "2.59%",
+                    "used": "119.95MB",
+                    "free": "3463.40MB",
+                    "time": "67.3 sec"
+                },
+                "RECEIVER": {
+                    "usr": "1.32%",
+                    "sys": "1.61%",
+                    "idle": "96.57%",
+                    "total": "2.93%",
+                    "used": "119.79MB",
+                    "free": "3463.56MB",
+                    "time": "67.1 sec"
+                }
+            },
+            "vsomeip": {
+                "SENDER": {
+                    "usr": "1.88%",
+                    "sys": "1.68%",
+                    "idle": "95.74%",
+                    "total": "3.57%",
+                    "used": "536.62MB",
+                    "free": "3046.73MB",
+                    "time": "15.45 sec"
+                },
+                "RECEIVER": {
+                    "usr": "1.96%",
+                    "sys": "1.31%",
+                    "idle": "95.94%",
+                    "total": "3.26%",
+                    "used": "536.96MB",
+                    "free": "3046.39MB",
+                    "time": "15.35 sec"
+                }
+            }
+        },
+        "iperf": {
+            "SENDER": {
+                "usr": "0.76%",
+                "sys": "0.94%",
+                "idle": "97.97%",
+                "total": "1.70%",
+                "used": "115.57MB",
+                "free": "3467.78MB",
+                "time": "355.85 sec",
+                "loss": "30976/640000, 4.84% packets lost"
+            },
+            "RECEIVER": {
+                "usr": "0.98%",
+                "sys": "1.03%",
+                "idle": "97.47%",
+                "total": "2.00%",
+                "used": "115.39MB",
+                "free": "3467.96MB",
+                "time": "356.35 sec"
+            }
+        }
+    }
+}

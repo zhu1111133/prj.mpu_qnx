@@ -1,0 +1,86 @@
+@startuml
+'Copyright (c) 2024 ETAS GmbH. All rights reserved.
+
+title MonitorCounterBasedDebouncing ReportMonitorAction
+
+skinparam wrapWidth 200
+
+actor "myEventMonitor\n:ASW" as myEventMonitor
+participant "m_monitor\n:ara::diag::Monitor" as m_monitor
+participant "m_monitor->impl\n:CMonitorCounterBasedDebouncing" as monitorCounterBasedDebouncing
+participant "m_monitorInternalDebouncing\n:CMonitorInternalDebouncing" as monitorInternalDebouncing
+
+activate myEventMonitor
+myEventMonitor -> m_monitor++ : ReportMonitorAction(action)
+  alt action == kPassed
+    m_monitor -> monitorCounterBasedDebouncing++ : retval=reportPassed()
+      monitorCounterBasedDebouncing -> monitorCounterBasedDebouncing: m_counter = m_counterBasedParams.passedThreshold
+      monitorCounterBasedDebouncing -> monitorCounterBasedDebouncing: m_lastCounterDirection = ECounterDirection::DOWN
+      monitorCounterBasedDebouncing -> monitorInternalDebouncing++: retval = m_monitorInternalDebouncing->reportPassed()
+        ref over monitorInternalDebouncing: See MonitorInternalDebouncing for more details
+      return
+    return retval
+  else action == kFailed
+    m_monitor -> monitorCounterBasedDebouncing++ : retval=reportFailed()
+      monitorCounterBasedDebouncing -> monitorCounterBasedDebouncing: m_counter = m_counterBasedParams.failedThreshold
+      monitorCounterBasedDebouncing -> monitorCounterBasedDebouncing: m_lastCounterDirection = ECounterDirection::UP
+      monitorCounterBasedDebouncing -> monitorInternalDebouncing++: retval = m_monitorInternalDebouncing_up->reportFailed()
+        ref over monitorInternalDebouncing: See MonitorInternalDebouncing for more details
+      return
+    return retval
+  else action == kPrepassed
+    m_monitor -> monitorCounterBasedDebouncing++ : retval=reportPrepassed()
+      alt m_counterBasedParams.passedThreshold == m_counter 
+        monitorCounterBasedDebouncing -> monitorCounterBasedDebouncing: retVal = kNoError
+      else
+        alt ( m_counterBasedParams.useJumpToPassed ) && ( ECounterDirection::UP == m_lastCounterDirection )
+          monitorCounterBasedDebouncing -> monitorCounterBasedDebouncing: m_counter = std::min( m_counterBasedParams.passedJumpValue, m_counter )
+        end
+        monitorCounterBasedDebouncing -> monitorCounterBasedDebouncing:  m_lastCounterDirection = ECounterDirection::DOWN
+        monitorCounterBasedDebouncing -> monitorCounterBasedDebouncing: m_counter = m_counter - m_counterBasedParams.passedStepsize
+        alt m_counterBasedParams.passedThreshold >= m_counter
+          monitorCounterBasedDebouncing -> monitorCounterBasedDebouncing: m_counter = m_counterBasedParams.passedThreshold
+          monitorCounterBasedDebouncing -> monitorInternalDebouncing++: retval = m_monitorInternalDebouncing->reportPassed()
+            ref over monitorInternalDebouncing: See MonitorInternalDebouncing for more details
+          return
+        end
+      end
+    return retval
+  else action == kPrefailed
+    m_monitor -> monitorCounterBasedDebouncing++ : retval=reportPrefailed()
+      alt m_counterBasedParams.failedThreshold == m_counter
+          monitorCounterBasedDebouncing -> monitorCounterBasedDebouncing: retVal = kNoError
+      else
+        alt ( m_counterBasedParams.useJumpToFailed ) && ( ECounterDirection::DOWN == m_lastCounterDirection )
+          monitorCounterBasedDebouncing -> monitorCounterBasedDebouncing: m_counter = std::max( m_counterBasedParams.failedJumpValue, m_counter )
+        end
+        monitorCounterBasedDebouncing -> monitorCounterBasedDebouncing: m_lastCounterDirection = ECounterDirection::UP
+        monitorCounterBasedDebouncing -> monitorCounterBasedDebouncing: m_counter = m_counter + m_counterBasedParams.failedStepsize
+        alt m_counterBasedParams.failedThreshold <= m_counter
+          monitorCounterBasedDebouncing -> monitorCounterBasedDebouncing: m_counter = m_counterBasedParams.failedThreshold
+          monitorCounterBasedDebouncing -> monitorInternalDebouncing++: retval = m_monitorInternalDebouncing->reportFailed()
+            ref over monitorInternalDebouncing: See MonitorInternalDebouncing for more details
+          return
+        end
+      end
+    return retval
+  else action == kResetTestFailed
+    m_monitor -> monitorCounterBasedDebouncing++ : retval=resetTestFailed()
+      monitorCounterBasedDebouncing -> monitorCounterBasedDebouncing: m_counter = 0
+      monitorCounterBasedDebouncing -> monitorCounterBasedDebouncing: m_lastCounterDirection = ECounterDirection::RESET
+      monitorCounterBasedDebouncing -> monitorInternalDebouncing++: retval = m_monitorInternalDebouncing->resetTestFailed()
+        ref over monitorInternalDebouncing: See MonitorInternalDebouncing for more details
+      return
+    return retval
+  else action == kResetDebouncing
+    m_monitor -> monitorCounterBasedDebouncing++ : retval=resetDebouncing()
+      monitorCounterBasedDebouncing -> monitorCounterBasedDebouncing: m_counter = 0
+      monitorCounterBasedDebouncing -> monitorCounterBasedDebouncing: m_lastCounterDirection = ECounterDirection::RESET
+    return retval
+  else else
+    m_monitor -> m_monitor : retval=kInvalidArgument
+  end
+  m_monitor -> m_monitor : make result from retval
+return result
+
+@enduml

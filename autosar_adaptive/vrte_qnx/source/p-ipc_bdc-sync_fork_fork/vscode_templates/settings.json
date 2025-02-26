@@ -1,0 +1,42 @@
+{
+    // Apply clang-format on every safe
+    "editor.formatOnSave": true,
+    // cmake auto-configure, adjust to your needs
+    "cmake.configureOnOpen": false,
+    "cmake.configureOnEdit": false,
+    "cmake.configureArgs": [
+        // Enable build within concepts_playground folder
+        // "-DPIPC_ENABLE_CONCEPTS_PLAYGROUND=ON",
+        // Set the max. log level, useful for debugging
+        "-DPIPC_MAX_LOG_LEVEL=PIPC_LOG_LEVEL_VERBOSE",
+        // Build with or without CTC
+        "-DPIPC_ENABLE_COVERAGE_CTC=ON",
+        // Build with or without sanitizer
+        "-DPIPC_ENABLE_SANITIZER=OFF"
+    ],
+    "[Log]": {
+        // Word wrap for the vs code terminal output
+        "editor.wordWrap": "on"
+    },
+    // Settings required to enable clangd eclusively
+    "C_Cpp.intelliSenseEngine": "Disabled",
+    "C_Cpp.autocomplete": "Disabled", // So you don't get autocomplete from both extensions.
+    "C_Cpp.errorSquiggles": "Disabled", // So you don't get error squiggles from both extensions (clangd's seem to be more reliable anyway).
+    // Path should be auto-set by the extension
+    "clangd.path": "/home/crg2fe/.config/Code/User/globalStorage/llvm-vs-code-extensions.vscode-clangd/install/13.0.0/clangd_13.0.0/bin/clangd",
+    "clangd.arguments": [
+        "-log=verbose",
+        "-pretty",
+        "--background-index",
+        "--compile-commands-dir=_build/",
+        "-header-insertion=never"
+    ],
+    // Restrict ctest to one test at a time (parallel testing not supported)
+    "cmake.ctest.parallelJobs": 1,
+    "cmake.ctestDefaultArgs": [
+        "-T",
+        "test",
+        "--output-on-failure"
+    ],
+    "debug.terminal.clearBeforeReusing": true
+}

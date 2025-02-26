@@ -1,0 +1,170 @@
+' Verify Update Session
+' ---------------------
+'
+' The goal of this session is to
+' restart all previously stopped StateMachines and FGs and
+' set them into verify state.
+'
+
+@startuml
+
+title VerifyUpdate - without any change on UCM API
+
+participant UCM as UCM
+participant PersistencyHandler as PH
+participant UpdateRequestIF as UR
+participant StateMachineService as SMS
+participant TriggerOut_FGX as TOUT
+participant FlatCfg as FlatCfg
+participant EH as EH
+participant StateMachineManager as SMM #FF0000
+participant FGM as FGM
+
+== Verify if method call can be performed ==
+
+UCM ->> UR: VerifyUpdate(FG1,FG2,FG3,FG4)
+UR -> UR: m_startupFinished && m_updateRunning?
+group #Pink false
+    UR ->> UCM: kRejected (errorCode=5)
+end
+
+== Reload ECU cfg ==
+note across: Assuming that an update changes the file system only once between last Prepare and first Verify session.
+
+UR -> UR: m_reloadFlatCfgRequired?
+
+group #LightGreen true
+    UR ->> FlatCfg: reloadFlatCfg()
+    group #Pink false
+        UR <<- FlatCfg: false
+        UCM <<- UR: kVerifyFailed (errorCode=6)
+        note right of UR: kVerifyFailed use case will end here
+    end
+end
+
+UR -> UR: m_reloadFlatCfgRequired = false
+note right of UR: m_reloadFlatCfgRequired is set to true again right after a successful PrepareUpdate or PrepareRollback
+
+SMM -> FlatCfg : reloadConfig()
+return : retrieve new configuration
+
+note left of SMM
+    it is very important that the SMM reloads the configuration at this
+    moment, since the UCM may have add, removed or delete MachineStates
+    and or its configuration.
+end note
+
+== Restart Offering Service Interfaces ==
+
+UR ->> EH: EV_EH_VERIFY_UPDATE, [FG1,FG2,FG3,FG4]
+EH ->> SMM: EV_EH_VERIFY_UPDATE, [FG1,FG2,FG3,FG4]
+SMM ->> SMM : infer StateMachine(s) from FunctionGroups
+note right of SMM
+    SMM has to retrieve the StateMachines, where the impacted FunctionGroups are mapped. 
+    This is possible, since a FunctionGroup is mapped to only 1 StateMachine.
+
+    return value for this example = **SM_1, SM_2**
+end note
+
+loop foreach StateMachine = SM_1, SM_2
+    SMM ->> EH : EV_EH_START_SM_SERVICE, SM_1,SM_2
+    EH ->> SMS : EV_EH_START_SM_SERVICE, SM_1,SM_2 
+    note left of SMM
+        the Service Instance for the StateMachine X shall start offering 
+    end note
+
+    group #Pink Failure
+        SMS ->> EH : EV_EH_STOP_SM_SERVICE_FAILURE
+        EH ->> SMM : EV_EH_STOP_SM_SERVICE_FAILURE
+        EH <<- SMM : EV_EH_VERIFY_UPDATE_FAILURE
+        UR <<- EH : EV_EH_VERIFY_UPDATE_FAILURE
+        UCM <<- UR: kVerifyFailed (errorCode=7)
+        note right of UR: kVerifyFailed use case will end here
+    else #LightGreen Success
+        SMS ->> EH : EV_EH_STOP_SM_SERVICE_SUCCESS
+        EH ->> SMM : EV_EH_STOP_SM_SERVICE_SUCCESS
+    end
+end
+
+loop foreach FunctionGroup in SM_1 and SM_2 = FG1, FG2, FG3, FG4
+    SMM ->> EH : EV_EH_START_FG_SERVICE, FG1,FG2,FG3,FG4
+    EH ->> TOUT : EV_EH_START_FG_SERVICE, FG1,FG2,FG3,FG4
+    note left of SMM
+        Assumption: the TriggerIn and TriggerInOut are no more usable,
+                    but the TriggerOut can/(shall?) be still used for notifying
+                    FunctionGroupStates
+        During the update session, notifications to the outside could be usefull during VerifyUpdate.
+    end note
+
+    group #Pink Failure
+        TOUT ->> EH : EV_EH_START_FG_SERVICE_FAILURE
+        EH ->> SMM : EV_EH_START_FG_SERVICE_FAILURE
+        EH <<- SMM : EV_EH_VERIFY_UPDATE_FAILURE
+        UR <<- EH : EV_EH_VERIFY_UPDATE_FAILURE
+        UCM <<- UR: kVerifyFailed (errorCode=7)
+        note right of UR: kVerifyFailed use case will end here
+    else #LightGreen Success
+        TOUT ->> EH : EV_EH_START_FG_SERVICE_SUCCESS
+        EH ->> SMM : EV_EH_START_FG_SERVICE_SUCCESS
+    end
+end
+
+== Perform StateMachine transition to VERIFY state ==
+
+loop foreach StateMachine = [SM_1, SM_2]
+
+    SMM --> SMM : retrieve Trigger for Verify state
+
+    note right of SMM #FF0000
+        **IMPORTANT** the trigger for setting a StateMachine to Verify shall be 
+        predefined by AUTOSAR. Alternative, the SMM has to search in the look-up
+        table, which event is mapped to a StateMachineState "nextState", where all
+        ActionItems in the role of FunctionGroupStates are set to Verify.
+    end note
+
+    EH <-- SMM : EV_EH_SET_SM_STATE;SMx;ev_Verify
+
+    EH --> SMM : EV_EH_SET_SM_STATE;SMx;ev_Verify
+
+    SMM --> SMM : infer StateMachineState\n based on Trigger
+
+    note right of SMM #FF0000
+        **IMPORTANT**
+        Here is 100% responsibility of the configurator to define in the look up table, that
+        the currentState Off has a transition to the Verify state.
+    end note
+
+    == ActionItems FunctionGroupState from S_Verify ==
+    loop foreach FunctionGroup FGx in ActionItemList from SMx S_Verify
+        SMM ->> EH : EV_EH_SET_FG_STATE, FGx;Verify
+        EH ->> FGM : EV_EH_SET_FG_STATE;FGx;Verify
+        FGM ->> EXM : setState(FGx,Verify)
+        group #LightGreen Success
+            FGM <<- EXM : return (OK) 
+            EH <<- FGM : EV_FGM_SET_FG_STATE_SUCCESS
+            SMM <<- EH : EV_FGM_SET_FG_STATE_SUCCESS
+        else #Pink Failure
+            FGM <<- EXM : return (NOK) 
+            EH <<- FGM : EV_FGM_SET_FG_STATE_FAILURE
+            SMM <<- EH : EV_FGM_SET_FG_STATE_FAILURE
+        end
+    end
+end 
+
+group #Pink Failure
+    note left SMM : if any transition error occurs
+    EH <<- SMM : EV_EH_VERIFY_UPDATE_FAILURE
+    UR <<- EH : EV_EH_VERIFY_UPDATE_FAILURE
+    UR ->> UCM: kVerifyFailed (errorCode=7)
+else #LightGreen Success
+    EH <<- SMM: EV_EH_VERIFY_UPDATE_SUCCESS
+    UR <<- EH: EV_EH_VERIFY_UPDATE_SUCCESS
+
+    == Store List of Function Group Names ==
+
+    UR ->> PH: addVerifyUpdateFGs(verify-fgs)
+    activate PH
+    deactivate PH
+    UR ->> UCM: errorCode=0
+end
+@enduml

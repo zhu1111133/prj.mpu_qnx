@@ -1,0 +1,114 @@
+@startuml Socket_RelatedClasses
+!pragma teoz true
+
+title Socket: Related Classes\n
+
+class Slot {
+    +std::atomic<IntegralWrapper> seq
+    +uint16_t payloadCnt
+    +SlotStorage storage
+    +void construct<T, Args>(Args&&... args)
+    +bool copy<T>(T& obj)
+    +bool copy(Storage& obj)
+}
+
+note as NSlot
+Storage for single elements with key features:
+    
+    - E2E protection of slot contents
+    - Copy operation for unknown data,
+      when type can only be resolved by the
+      receiver
+end note
+
+NSlot .right. Slot
+
+class Queue {
+    -Slot<NMaxPayload, QueueStateProtection> slots_[NSlots]
+    -std::atomic<SeqAndCnt<QueueStateProtection>> head_and_free_cnt_
+    -std::atomic<SeqAndCnt<QueueStateProtection>> tail_
+    -std::atomic<bool> overflowFlag_
+    +bool getOverflowFlag(bool reset)
+    +ReturnCode try_emplace<T, Args>(Args&&... args)
+    +ReturnCode try_push<T>(const T& val) noexcept
+    +ReturnCode try_pop<T>(T& v) noexcept
+    +ReturnCode try_peek<T>(T*& v) noexcept
+    +ReturnCode try_pop()
+    -static constexpr size_t idx(size_t i) noexcept
+}
+
+note as NQueue
+Multi-Producer Single-Consumer queue 
+with key features:
+
+    - E2E protection of queue state
+    - Typed push and pop operations
+end note
+
+NQueue .right. Queue
+Queue *-- Slot
+
+class "Channel<TQueue, true>" as Channel_true
+{
+    +TQueue queue
+    +utils::FastSemaphore signal
+}
+
+class "Channel<TQueue, false>" as Channel_false
+{
+    +TQueue queue
+}
+
+class SocketBase<MaxPayload, N, HasNotifier>
+{
+    #Channel* tx_
+    #Channel* rx_
+    #shmem::Mapping mapping_
+    #ConnectionMode connectionMode_
+    +static constexpr size_t capacity()
+    +int getFd()
+    +utils::StringView getName()
+    +ConnectionMode getConnectionMode() const
+    +bool getOverflowFlag(bool reset)
+    +ReturnCode create(char* name, mode_t mode) noexcept
+    +ReturnCode connect(char* name, ConnectionMode connectionMode) noexcept
+    +ReturnCode close()
+    +ReturnCode tryReceive<T>(T& val)
+    +ReturnCode tryPeek<T>(T*& val)
+    +ReturnCode tryPop()
+}
+
+class "Socket<MaxPayload, N, false>" as Socket_false
+{
+    +ReturnCode trySend<T>(const T& val)
+    +ReturnCode trySendEmplace<T,Args>(Args&&... args)
+}
+
+class "Socket<MaxPayload, N, true>" as Socket_true
+{
+    -std::mutex sendNotificationMutex_;
+    +ReturnCode trySend<T>(const T& val)
+    +ReturnCode trySendEmplace<T,Args>(Args&&... args)
+    +void wait()
+    +void notify_self()
+}
+
+SocketBase <|-- Socket_false
+SocketBase <|-- Socket_true
+
+Socket_false ..> Channel_false
+Socket_true ..> Channel_true
+
+Channel_false ..>Queue
+Channel_true ..> Queue
+
+note as NMapping
+shmem::Mapping:
+
+Interface to Shared Memory
+(shm_open, mmap, fd...).
+end note
+
+NMapping .right. SocketBase::mapping
+
+@enduml

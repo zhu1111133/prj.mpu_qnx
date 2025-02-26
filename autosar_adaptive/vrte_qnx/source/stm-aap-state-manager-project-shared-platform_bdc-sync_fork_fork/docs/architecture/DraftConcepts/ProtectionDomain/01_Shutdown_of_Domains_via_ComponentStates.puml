@@ -1,0 +1,94 @@
+@startuml
+!pragma teoz true
+'title Shutdown of Domains via ComponentStates
+
+box "StateManagement" #lightblue
+    participant "STM" order 1
+end box
+participant "PdmControllerClient" order 2
+participant "PdmClient" order 4
+participant "PdmController" order 3
+
+"STM" -[#Black]> "PdmControllerClient" : SetComponentMode(OFF)
+
+note right
+    If the shutdown has already happened 
+    and informed to DomainControlClient 
+    nothing is triggered and ACK is send 
+    immediately.
+end note
+
+"STM" -[#Black]> "STM" : wait for all Components to ACK OFF state()
+
+note left
+    Master domain waits here till all Apps 
+    (including all DomainControlClients) 
+    have ACK the OFF/TERMINATE state
+end note
+
+"PdmControllerClient" -[#Black]> "PdmClient" : Trigger Domain Shutdown()
+"PdmClient" -[#Black]> "PdmClient" : Shutdown till PonR is barely reached()
+
+note right
+    This includes sending all local Components 
+    to OFF - and sync of FileSystem(s)
+end note
+
+"PdmClient" -[#Black]> "PdmControllerClient" : Shutdown done()
+"PdmControllerClient" -[#Black]> "STM" : OFF_Ack()
+
+note right
+    If the shutdown has already happened 
+    and informed to DomainControlClient 
+    nothing is triggered and ACK is send 
+    immediately.
+end note
+
+"STM" -[#Black]> "STM" : <font color=red>Cross PonR() 
+"STM" -[#Black]>> "PdmControllerClient" : SetComponentMode(TERMINATE)
+activate "STM" 
+{start} "STM" -[hidden]> "STM"
+
+"PdmControllerClient" -[#Black]> "PdmClient" : TriggerPonR()
+"PdmClient" -[#Black]> "PdmClient" : <font color=red>Cross PonR()
+"PdmClient" -[#Black]> "PdmClient" : WriteProtectFileSystems()
+
+note right
+    setting write protect mode might force killing of clients.
+    Shutdown of FlashDevice for fast start-up.
+end note
+
+"PdmClient" -[#Black]> "PdmClient" : Shutdown FlashDevice()
+
+note right
+    setting write protect mode might force killing of clients.
+    Shutdown of FlashDevice for fast start-up.
+end note
+{end} "STM" -[hidden]> "STM"  
+deactivate "STM" 
+
+{start} <-> {end} : wait for all Components to ACK TERMINATE()
+note left
+    Master domain waits here till all Apps 
+    (including all DomainControlClients) 
+    have ACK the OFF/TERMINATE state
+end note
+
+"PdmClient" -[#Black]> "PdmControllerClient" : PonR done()
+"PdmControllerClient" -[#Black]> "PdmController" : Stop Domain()
+"PdmControllerClient" -[#Black]->> "STM" : TERMINATE_ACK()
+"STM" -[#Black]> "STM" : WriteProtectFileSystem()
+
+note left
+    setting write protect mode might force killing of clients.
+    Shutdown of FlashDevice for fast start-up.
+end note
+
+"STM" -[#Black]> "STM" : Shutdown FlashDevice()
+
+note left
+    setting write protect mode might force killing of clients.
+    Shutdown of FlashDevice for fast start-up.
+end note
+
+@enduml

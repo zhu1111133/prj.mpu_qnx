@@ -1,0 +1,45 @@
+@startuml
+' @copyright 2024 ETAS GmbH. All rights reserved.
+
+title dia_vrteplugin_rbdiag_udsservices : ConversationAdapter  - Lifecycle
+skinparam wrapWidth 200
+
+participant dia_dyn_vrteplugin_rbdiag_udsservices
+participant "dia_vrteplugin_rbdiag_udsservices" as plugin
+participant "ConversationAdapter" as adapter
+
+== Initialization ==
+[->dia_dyn_vrteplugin_rbdiag_udsservices++
+dia_dyn_vrteplugin_rbdiag_udsservices->plugin**
+...
+[->plugin++: install()
+    loop 0..maxConversations
+        create adapter
+        plugin -> adapter++ : ConversationAdapter("i+1")
+            adapter -> adapter : ara::diag::internal::skeleton::DiagnosticConversationSkeleton(ara::core::InstanceSpecifier( "rb_dm/rb_dm_RootSwComponent/dia_vrteplugin_dcm/pDiagnosticConversation__" + ara::core::String( f_instanceId ) ))
+            adapter -> adapter++ : initializeAndRegisterHandlers(  )
+                adapter -> adapter : ActivityStatus.RegisterGetHandler()
+                adapter -> adapter : DiagnosticSecurityLevel.RegisterGetHandler()
+                adapter -> adapter : DiagnosticSession.RegisterGetHandler()
+                adapter -> adapter : OfferService()
+            return
+            adapter -> adapter : ukernel::setInterfaceListener<engine::IConversationListener>(this)
+        return
+        plugin -> plugin: m_conversationAdapters.push_back(adapter)
+    end
+return
+
+== Destruction ==
+...
+[->plugin++: deinstall()
+    plugin -> plugin++ : m_conversationAdapters.clear()
+        plugin -> adapter++
+            adapter -> adapter : ukernel::unsetInterfaceListener<engine::IConversationListener>(this)
+            adapter -> adapter : StopOffer()
+        return
+    return
+return
+
+[->plugin!!
+
+@enduml

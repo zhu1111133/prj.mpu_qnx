@@ -1,0 +1,70 @@
+@startuml
+
+title SecOC Service Interface for Event Verification Status and Method Verification Status Configuration By FreshnessID Detail Design
+
+participant "Application" as Application
+
+box Gateway
+participant "IOX: Connection Storage\nPIPC: Gateway" as ConnectionStorage
+participant "Skeleton" as Skeleton
+participant "PIPC:Event S2P\nPIPC:Event Publisher Delegate" as EventPublisherDelegate
+end box
+
+box SecOc
+participant "SecOCVerify" as SecOCVerify
+end box
+
+== Create skeleton in gateway ==
+note over Skeleton 
+    Current design creates a skeleton and the event,
+    but can just the event be created without
+    the whole skeleton?
+end note
+ConnectionStorage -> Skeleton : Creates skeleton skeleton
+Skeleton -> Skeleton : Configure skeleton
+Skeleton -> Skeleton : Configure serviceInterface called VerificationStatus
+Skeleton -> Skeleton : Configure event VerificationStatus
+Skeleton -> Skeleton : Configure serviceInterface called VerificationStatusConfigurationByFreshnessId
+Skeleton -> Skeleton : Configure method VerifyStatusOverride
+Skeleton -> Skeleton : Configure ServiceInterfaceID
+Skeleton -> ConnectionStorage : Add skeleton member
+ConnectionStorage -> EventPublisherDelegate : Pass skeleton reference
+
+== Subscribe to VerificationStatus event ==
+Application -> Application : Configure proxy
+Application -> Application : Find Service
+note over Application 
+    ServiceInterfaceID should match the one
+    from the skeleton in the Gateway
+end note
+Application -> Skeleton : m_proxy->VerificationStatus.Subscribe(1)
+Skeleton --> Application : Subscribed
+
+
+== Obtain VerificationStatus from SecOC when new Data is Available ==
+EventPublisherDelegate -> SecOCVerify : SecOCVerifyMessage(dataId, destination, payloadSize)
+SecOCVerify --> EventPublisherDelegate : return VerificationStatusResult
+note over EventPublisherDelegate 
+    Check whether unsynchronized calls to send are supported,
+    otherwise serialize these calls thrugh a mutex stored
+    in the connection-storage unit
+end note
+EventPublisherDelegate -> Skeleton : Send VerificationStatusResult
+
+== Application gets verification result ==
+alt GetSubscriptionState == kSubscribed
+    Application -> Skeleton : m_proxy->VerificationStatus.GetNewSamples()
+    Skeleton -> Application : Return VerificationStatusContainer
+end
+
+== Call VerifyStatusOverride method ==
+Application -> Skeleton : m_proxy->VerifyStatusOverride(freshnessID, overrideStatus, numberOfMessagesToOverride)
+Skeleton -> ConnectionStorage : Send VerifyStatusOverride(freshnessID, overrideStatus, numberOfMessagesToOverride)
+loop EventPublisherDelegate List with SecOC
+    alt EventPublisherDelegate Matches FreshnessId
+        ConnectionStorage -> SecOCVerify : Send VerifyStatusOverride(freshnessID, overrideStatus, numberOfMessagesToOverride)
+    end
+end
+
+    
+@enduml

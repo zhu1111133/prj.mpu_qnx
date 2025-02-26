@@ -1,0 +1,16 @@
+@startuml
+
+title logicalSupMinBuffer
+
+state Graph3_Initial_300 
+state Graph3_Final_301
+
+[*] --> Graph3_Initial_300
+
+Graph3_Initial_300 --> Graph3_Final_301
+
+Graph3_Final_301 --> [*]
+
+footer File: %filename()
+
+@enduml

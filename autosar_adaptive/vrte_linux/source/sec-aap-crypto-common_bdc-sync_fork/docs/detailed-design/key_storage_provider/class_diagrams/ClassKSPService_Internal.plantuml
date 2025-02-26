@@ -1,0 +1,19 @@
+@startuml
+
+set namespaceSeparator ::
+
+!include ClassIKeyStorageProvider.plantuml
+!include ClassIKeySlotManager.plantuml
+!include ClassIRamKeyContainer.plantuml
+!include ClassIMemoryManager.plantuml
+
+svc::crypto::keystore::IKeyStorageProvider <|-- svc::crypto::keystore::KeyStorageProvider
+svc::crypto::keystore::IKeySlotManager <|-- svc::crypto::keystore::KeySlotManager
+svc::crypto::keystore::IRamKeyContainer <|-- svc::crypto::keystore::RamKeyContainer
+svc::crypto::keystore::IMemoryManager <|-- svc::crypto::keystore::MemoryManagerHeap
+
+svc::crypto::keystore::KeyStorageProvider o-- svc::crypto::keystore::KeySlotManager
+svc::crypto::keystore::KeyStorageProvider o-- svc::crypto::keystore::RamKeyContainer
+svc::crypto::keystore::KeyStorageProvider o-- svc::crypto::keystore::MemoryManagerHeap
+
+@enduml

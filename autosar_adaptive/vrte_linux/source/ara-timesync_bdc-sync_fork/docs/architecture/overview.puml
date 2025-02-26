@@ -1,0 +1,12 @@
+@startuml
+
+component "TSync client library" as TCL
+component "TSync daemon" as TD
+component "TSync client" as CL
+interface "Tsync Interface" as TIF
+
+TCL -up- TIF
+TD .right.> TIF : Synchronized\nTimeBaseProvider
+CL .left.> TIF : Synchronized\nTimeBaseConsumer
+
+@enduml

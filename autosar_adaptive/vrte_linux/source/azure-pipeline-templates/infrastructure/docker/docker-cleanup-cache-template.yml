@@ -1,0 +1,53 @@
+# ********************************************************************************************************************
+# *                                                                                                                  *
+# * COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+# * The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+# * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+# * All rights reserved in the event of the grant of a patent, utility model or design.                              *
+# *                                                                                                                  *
+# ********************************************************************************************************************
+#
+# A step template that cleans up the local docker cache and shows some debug information
+
+parameters:
+  - name: imageFolder
+    type: string
+    displayName: Folder of image where it should be stored in docker registry
+
+  - name: imageName
+    type: string
+    displayName: Name of image to be created
+
+steps:
+  - bash: |
+      echo "Pruning Docker containers older than 12h"
+      docker container prune --filter "until=12h" -f
+
+      echo "Show dangling Docker images before pruning"
+      docker images -f dangling=true
+
+      echo "Pruning dangling Docker images older than 12h"
+      docker image prune  --filter "until=12h" -f
+    displayName: Prune containers and images
+
+  - bash: |
+      echo "##[debug] Check for docker image parents"
+      filterstring=${{ parameters.imageFolder }}/${{ parameters.imageName }}
+      echo "##[command]imageId=$(docker images -a | grep ${filterstring} | awk '{print $3}')"
+      imageId=$(docker images -a | grep ${filterstring} | awk '{print $3}')
+
+      if [[ $imageId != "" ]]; then
+        echo "##[debug] imageId is $imageId"
+        echo "##[command]docker inspect ${imageId} --format='{{.Id}}','{{.Parent}}'"
+        docker inspect ${imageId} --format='{{.Id}}','{{.Parent}}'
+        echo "##[command]docker inspect ${imageId}"
+        docker inspect ${imageId}
+      else
+        echo "##[debug] imageId is empty. No inspect."
+      fi
+    displayName: Show docker cache contents
+
+  - bash: |
+      echo "##[command] Show disk size"
+      df -h
+    displayName: Show disk size

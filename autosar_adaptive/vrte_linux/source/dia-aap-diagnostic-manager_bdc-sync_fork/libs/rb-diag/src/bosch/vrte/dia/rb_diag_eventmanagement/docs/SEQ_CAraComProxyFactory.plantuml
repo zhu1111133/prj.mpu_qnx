@@ -1,0 +1,38 @@
+@startuml CAraComProxyFactory
+'Copyright (c) 2021 Robert Bosch GmbH. All rights reserved.
+
+title CAraComProxyFactory
+
+skinparam wrapWidth 200
+
+actor "myAraComUser" as myAraComUser
+
+participant CAraComProxyFactory
+
+boundary "::com" as com
+
+...
+
+myAraComUser -> CAraComProxyFactory++ : getProxyHandle(f_instanceIdentifier)
+  CAraComProxyFactory -> CAraComProxyFactory : instanceIdentifier = f_instanceIdentifier
+  CAraComProxyFactory -> com++ : SetDeploymentType( instanceIdentifier, DeploymentType::IPC )
+    return
+  CAraComProxyFactory -> com++ : handle = ServiceHandle(instanceIdentifier.getDeploymentType(), instanceIdentifier, SERVICE_MINOR_VERSION_DUMMY)
+    return
+  return handle
+
+...
+
+...
+
+myAraComUser -> CAraComProxyFactory++ : getProxyHandleAsync(f_instanceIdentifier)
+  CAraComProxyFactory -> CAraComProxyFactory++ : handle = getProxyHandle(f_instanceIdentifier)
+    note over CAraComProxyFactory: See above
+    return
+
+  CAraComProxyFactory -> CAraComProxyFactory : wrap handle in ara::core::Future
+  return future
+
+...
+
+@enduml

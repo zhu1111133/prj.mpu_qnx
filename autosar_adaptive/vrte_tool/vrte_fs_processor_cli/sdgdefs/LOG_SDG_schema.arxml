@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>xAAP</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>LOG</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>SdgDefs</SHORT-NAME>
+              <ELEMENTS>
+                <SDG-DEF>
+                  <SHORT-NAME>xAAP_LOG_SDG</SHORT-NAME>
+                  <SDG-CLASSES>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4DltLogSink</SHORT-NAME>
+                      <GID>VRTE</GID>
+                      <EXTENDS-META-CLASS>DltLogSink</EXTENDS-META-CLASS>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>logTraceMaxFileSize</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">LOG</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">logStorageMaxFileSizeKB</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">Execution Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">LOG ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Maximum file size in bytes</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>logTraceMaxFileSize</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>maxNoFiles</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">LOG</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">logStorageMaxNoFiles</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">Execution Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">LOG ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Maximum number of created files</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>maxNoFiles</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>syncBehaviour</SHORT-NAME>
+                          <CATEGORY>ENUMERATOR</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">LOG</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">logStorageSyncBehaviour</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">Execution Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">LOG ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sync Strategy</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>syncBehavior</GID>
+                          <PATTERN>ON_MSG|ON_DAEMON_EXIT|ON_DEMAND|ON_DEVICE_DISCONNECT|ON_SPECIFIC_SIZE|ON_FILE_SIZE</PATTERN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4Process</SHORT-NAME>
+                      <GID>VRTE</GID>
+                      <EXTENDS-META-CLASS>Process</EXTENDS-META-CLASS>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>libQueueSize</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">LOG</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">queueSize</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">Execution Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">LOG ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Log ring buffer size of application process in bytes</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>libQueueSize</GID>
+                          <MAX>4294967296</MAX>
+                          <MIN>0</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>disableLogging</SHORT-NAME>
+                          <CATEGORY>BOOLEAN</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">LOG</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">disableLogging</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">Execution Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">LOG ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Disable logging functionality in application process</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>disableLogging</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4LogAndTraceInstantiation</SHORT-NAME>
+                      <GID>VRTE</GID>
+                      <EXTENDS-META-CLASS>LogAndTraceInstantiation</EXTENDS-META-CLASS>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>offlineLogstorageDelimiter</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">LOG</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">logStorageDelimiter</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">LOG ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Used to separate elements in the in log file name</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>offlineLogstorageDelimiter</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>offlineLogStorageTimestamp</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">LOG</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">logStorageTimestamp</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">LOG ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Enables or disables the timestamp as part of the log file name</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>offlineLogStorageTimestamp</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>offlineLogstorageCacheSize</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">LOG</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">logStorageCacheSizeKB</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">Execution Editor</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Maximum cache size of ring buffer in kilobytes</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>offlineLogstorageCacheSize</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                  </SDG-CLASSES>
+                </SDG-DEF>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

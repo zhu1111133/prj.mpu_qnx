@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00049.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <ELEMENTS>
+        <PROCESS>
+          <SHORT-NAME>InstanceSM</SHORT-NAME>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="VRTE">
+                <SD GID="uid">0</SD>
+                <SD GID="gid">0</SD>
+                <SD GID="sgid">4,11,14,23,76,500,20648,5006467</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+          <EXECUTABLE-REF DEST="EXECUTABLE">/RB/sm_ecucfg_int_test_wo_codegen</EXECUTABLE-REF>
+          <FUNCTION-CLUSTER-AFFILIATION>STATE_MANAGEMENT</FUNCTION-CLUSTER-AFFILIATION>
+          <STATE-DEPENDENT-STARTUP-CONFIGS>
+            <STATE-DEPENDENT-STARTUP-CONFIG>
+              <FUNCTION-GROUP-STATE-IREFS>
+                <FUNCTION-GROUP-STATE-IREF>
+                  <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ARPackage_0/Machine_0FunctionGroupSet/MachineFGPrototype</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                  <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/MachineFG/MachineFG/Startup</TARGET-MODE-DECLARATION-REF>
+                </FUNCTION-GROUP-STATE-IREF>
+              </FUNCTION-GROUP-STATE-IREFS>
+              <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/InstanceSM_StartupConfigSet/InstanceSM_StartupConfig</STARTUP-CONFIG-REF>
+            </STATE-DEPENDENT-STARTUP-CONFIG>
+          </STATE-DEPENDENT-STARTUP-CONFIGS>
+        </PROCESS>
+        <STARTUP-CONFIG-SET>
+          <SHORT-NAME>InstanceSM_StartupConfigSet</SHORT-NAME>
+          <STARTUP-CONFIGS>
+            <STARTUP-CONFIG>
+              <SHORT-NAME>InstanceSM_StartupConfig</SHORT-NAME>
+              <TIMEOUT>
+                <ENTER-TIMEOUT-VALUE>1.0</ENTER-TIMEOUT-VALUE>
+                <EXIT-TIMEOUT-VALUE>0.5</EXIT-TIMEOUT-VALUE>
+              </TIMEOUT>
+            </STARTUP-CONFIG>
+          </STARTUP-CONFIGS>
+        </STARTUP-CONFIG-SET>
+        <EXECUTABLE>
+          <SHORT-NAME>sm_ecucfg_int_test_wo_codegen</SHORT-NAME>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="VRTE">
+                <SD GID="path">./sm_ecucfg_int_test_wo_codegen</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+        </EXECUTABLE>
+        <PROCESS-TO-MACHINE-MAPPING-SET>
+          <SHORT-NAME>sm_ecucfg_int_test_exec</SHORT-NAME>
+          <PROCESS-TO-MACHINE-MAPPINGS>
+            <PROCESS-TO-MACHINE-MAPPING>
+              <SHORT-NAME>InstanceSM_Machine_0_Mapping</SHORT-NAME>
+              <MACHINE-REF DEST="MACHINE">/ARPackage_0/Machine_0</MACHINE-REF>
+              <PROCESS-REF DEST="PROCESS">/RB/InstanceSM</PROCESS-REF>
+            </PROCESS-TO-MACHINE-MAPPING>
+          </PROCESS-TO-MACHINE-MAPPINGS>
+        </PROCESS-TO-MACHINE-MAPPING-SET>
+        <DLT-LOG-CHANNEL-TO-PROCESS-MAPPING>
+          <SHORT-NAME>InstanceSM_LogChannelMapping</SHORT-NAME>
+          <DLT-LOG-CHANNEL-REF DEST="DLT-LOG-CHANNEL">/ARPackage_0/Machine_0/Machine_0_LogAndTraceInstantiation/InstanceSM_DLTLogChannel</DLT-LOG-CHANNEL-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/InstanceSM</PROCESS-REF>
+        </DLT-LOG-CHANNEL-TO-PROCESS-MAPPING>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

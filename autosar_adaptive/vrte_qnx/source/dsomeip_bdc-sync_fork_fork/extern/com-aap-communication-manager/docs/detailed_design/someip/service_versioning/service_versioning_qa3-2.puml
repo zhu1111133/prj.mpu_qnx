@@ -1,0 +1,42 @@
+@startuml Service_Versioning_QA_Figure1
+!pragma teoz true
+
+title FindService from AAProcess2
+
+object AAProcess2{
+    requiredServiceInstanceId:1
+    requiredMinorVersion:1
+}
+
+object "GWProcess" as GW
+object "config1" as v1{
+    requiredServiceInstanceId:1
+    requiredMinorVersion:0
+    versionDrivenFindBehavior:minimumMinorVersion
+    blacklistedVersion:
+}
+object "config2" as v2{
+    requiredServiceInstanceId:1
+    requiredMinorVersion:1
+    versionDrivenFindBehavior:exactOrAnyMinorVersion
+    blacklistedVersion:
+}
+object "Other Machine" as someip
+
+GW *-d-v1
+GW *-d-v2
+v1 -[hidden]r- v2
+
+GW <.r. someip: offer service(minorVersion=1)
+
+AAProcess2 -r-> GW: find service(minorVersion=0)
+GW -r->someip: find service(minorVersion=1)
+AAProcess2 <.r. GW: instanceId(no minorVersion)
+
+note "Create Proxy by using instanceId" as note2
+note2 .u. AAProcess2
+
+note "When finding service, GW can use config2 by using requiredMinorVersion" as note1
+note1 .u. v2
+
+@enduml

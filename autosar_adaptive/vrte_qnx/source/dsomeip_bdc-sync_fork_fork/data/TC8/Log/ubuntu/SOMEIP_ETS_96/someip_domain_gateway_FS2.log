@@ -1,0 +1,3 @@
+2023/09/04 00:52:38.636554   14749129 000 ECU1 COM SOIP log warn V 1 [Couldn't report state kRunning to EXM!]
+2023/09/04 00:52:56.392850   14926692 000 ECU1 COM pSOM log error V 11 [[ SOMEIP ][ threadID:139779643537152 ][ ERROR ][ worker_th7 ] invalid Subscribe : TCP connection not established { service: 0xff00 instance: 0x0001 major: 0x01 eventgroup: 0x0002 }]
+2023/09/04 00:52:58.945582   14952220 001 ECU1 COM pSOM log error V 6 [[ SOMEIP ][ threadID:139779618359040 ][ ERROR ][ worker_th11 ] could not accept new clients : Invalid argument { fd: 75 }]

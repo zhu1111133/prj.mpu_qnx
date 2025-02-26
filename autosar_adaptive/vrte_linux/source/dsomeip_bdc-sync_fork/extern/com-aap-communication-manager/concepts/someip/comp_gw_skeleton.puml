@@ -1,0 +1,68 @@
+@startuml
+
+@startuml
+Title "SOME/IP Component Diagram - Skeleton Side"
+
+
+
+
+node "server application" {
+    frame "ServiceSkeleton" as s_someip {
+        frame EventPublisherSomeIp {
+            [pipc::publisher] as event_pub1
+        }
+        frame MethodExecuterSomeIp {
+            [pipc::rpcserver] as rpc_serv1
+        }
+        frame RuntimeSomeIp {
+            [pipc::rpcclient] as sip_sd_client
+        }
+
+  }
+}
+
+node "server side gateway" as s_gw {
+    frame "SDServer" as sd_gw {
+        [pipc::rpcserver] as sip_sd_server
+    }
+    frame "EventSubscriberDelegate" as event_gw {
+        [pipc::subscriber] as event_gwsub1
+    }
+    frame "MethodClientDelegate" as method_gw {
+        [pipc::rpcclient] as event_gwrpcclient1
+    }
+    [dsomeip - service discovery] as sd
+    [dsomeip library] as dsomeip_lib
+    dsomeip_lib <-> sd : exchange
+    interface "application.h" as dsomeip_app
+    interface sd_config
+    interface lib_config
+
+    sd - sd_config
+    lib_config - dsomeip_lib
+    dsomeip_app -- dsomeip_lib
+    sd_gw --> dsomeip_app: calls
+    event_gw --> dsomeip_app : notify
+    method_gw --> dsomeip_app : reply
+    sd_gw <-- dsomeip_lib: cb(?)
+    event_gw <-- dsomeip_lib: cb(subscribe)
+    method_gw <-- dsomeip_lib: cb(request)
+}
+
+event_pub1 --> event_gwsub1 : notify
+rpc_serv1 <-- event_gwrpcclient1 : request
+sip_sd_client --> sip_sd_server : offer
+
+
+cloud network
+dsomeip_lib --> network : UDP / TCP
+sd --> network : UDP
+
+
+@enduml
+
+
+
+
+
+@enduml

@@ -1,0 +1,37 @@
+@startuml
+
+title "Relevant ARXML information for STM-NM"
+
+hide circle
+' hide members
+
+' TPS AUTOSAR 21-11 configuration
+
+NmInstantiation *-- NmNetworkHandle : 0..* +networkHandle
+FunctionGroupSet *-- ModeDeclarationGroupPrototype  : 0..* +functionGroup
+ModeDeclarationGroup *-- ModeDeclaration : 0..* +modeDeclaration
+NmHandleToFunctionGroupStateMapping --> NmNetworkHandle : 0..1 +nmHandle
+NmHandleToFunctionGroupStateMapping ..> ModeDeclaration : 0..* +functionGroup
+ModeDeclarationGroup --> ModeDeclaration : 0..1 +initialMode
+ModeDeclarationGroupPrototype --> ModeDeclarationGroup : 0..1 {redefines atpType}
+
+' DENSO extension
+class AdminData #FF5522
+class "SDG" as sdg1 #FF5522{
+   GID : "NM-CONFIG"
+}
+class "SDG" as sdg2 #FF5522{
+   GID : "SERVICE-INSTANCE-IDS"
+}
+class SD #FF5522 {
+   GID : "NetworkHandle_PN1"
+   ..
+   value : instanceID 
+}
+
+NmInstantiation *-- AdminData #FF5522 : 1..* +adminData
+AdminData *-- sdg1 : 1..1 +sdg
+sdg1 *-ri- sdg2 : 1..1 +sdg
+sdg2 *-ri- SD : 1..1 +sd
+
+@enduml

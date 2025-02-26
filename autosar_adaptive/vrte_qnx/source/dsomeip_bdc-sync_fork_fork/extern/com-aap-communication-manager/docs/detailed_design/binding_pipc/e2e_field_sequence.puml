@@ -1,0 +1,154 @@
+@startuml
+
+hide footbox
+autoactivate on
+skinparam maxMessageSize 200
+
+legend top left
+* Since the sequence on the proxy side is almost the same as the sequence on the skeleton side,
+replace the following on the proxy side
+** Publisher -> Subscriber
+** Skeleton -> Proxy
+** Server -> Client
+** Protector -> Checker
+** Checker -> Protector
+*MethodQueue, methodMode and E2EErrorHandler are only used on the skeleton side
+end legend
+
+title E2E creation(Skeleton side)
+
+participant "Publisher Application" as sender
+participant "<MyService>Skeleton" as skeleton
+participant "SkeletonWithMethods" as Skeleton
+participant "MethodQueue" as MethodQueue
+participant "SkeletonFactory" as SkeletonFactory
+participant "<MyService>E2EConfig" as E2EConfig
+participant "FieldPublisherSerialized" as impl
+participant "MethodServerSerialized\n(getter)" as getterImpl
+participant "MethodServerSerialized\n(setter)" as setterImpl
+participant "EventPublisherSerialized\n(notifier)" as notifierImpl
+
+
+create skeleton
+sender -> skeleton:Ctor(instanceId, methodMode)
+create Skeleton
+skeleton -> Skeleton:Ctor(instanceId, methodMode)
+create MethodQueue
+Skeleton -> MethodQueue:Ctor(methodMode)
+return
+return
+
+skeleton -> skeleton:init()
+
+note over skeleton
+    <b>If methodMode is kEvent and Skeleton uses E2E protected methods and field getters/setters,</b>
+    <b>throws ComException(kWrongMethodCallProcessingMode)</b>
+end note
+skeleton -> E2EConfig:hasE2EMethods(instanceId,processName)
+return
+|||
+
+skeleton -> MethodQueue:setE2EErrorHandler(<MyService>Skeleton::E2EErrorHandler)
+return
+
+skeleton -> Skeleton:createSkeleton(serviceConfig, field, fieldName, ..  <b><MyService>E2EConfig::getProtector</b>, ..  <b><MyService>E2EConfig::getMethodChecker</b>, <b><MyService>E2EConfig::getMethodProtector</b>, methodQueue, ..)
+
+note over Skeleton
+    providedInstance = config.getSomeIpProvidedServiceInstance(instanceIdentifier)
+    context = config.getSomeIpDeploymentContext(*providedInstance)
+end note
+create SkeletonFactory
+Skeleton -> SkeletonFactory:Ctor(providedInstance, context)
+return
+
+Skeleton -> SkeletonFactory:createObject(field, fieldName, .. <b><MyService>E2EConfig::getProtector</b>, .. <b><MyService>E2EConfig::getMethodChecker</b>, <b><MyService>E2EConfig::getMethodProtector</b>, methodQueue, ..)
+
+note over SkeletonFactory
+    Get the processName form pipc::sd::Runtime
+    If the processName starts with "/", remove it
+    <b>The processName is the same as the shortName of Process defined in ARXML</b>
+end note
+note over SkeletonFactory
+    fieldConfig = providedInstance.serviceInterface->getField(fieldName)
+    instanceId = context.instanceId
+end note
+opt hasGetter
+    note over SkeletonFactory
+        getterName = fieldConfig.getter.methodName
+    end note
+    SkeletonFactory -> E2EConfig:<b>getterChecker</b> = getMethodChecker(instanceId,getterName,processName)
+    note over E2EConfig
+        When the argument processName and
+        the name of process which mapped to the ServiceInstance are the same,
+        End2EndMethodProtectionProps of that ServiceInstance is used
+    end note
+    return IE2EChecker*
+    SkeletonFactory -> E2EConfig:<b>getterProtector</b> = getMethodProtector(instanceId,getterName,processName)
+    note over E2EConfig
+        use End2EndMethodProtectionProps
+        in the same way as getMethodChecker()
+    end note
+    return IE2EProtector*
+    |||
+end
+opt hasSetter
+    note over SkeletonFactory
+        setterName = fieldConfig.setter.methodName
+    end note
+    SkeletonFactory -> E2EConfig:<b>setterChecker</b> = getMethodChecker(instanceId,setterName,processName)
+    return IE2EChecker*
+    SkeletonFactory -> E2EConfig:<b>setterProtector</b> = getMethodProtector(instanceId,setterName,processName)
+    return IE2EProtector*
+    |||
+end
+note over SkeletonFactory
+    <b>fieldName is the same as fieldConfig.notifier.eventName,</b>
+    <b>therefore E2EConfig use the shortName of the Field instead of the shortName of the Field Notifier.</b>
+end note
+SkeletonFactory -> E2EConfig:<b>notifierProtector</b> = getProtector(instanceId,fieldName)
+return IE2EProtector*
+|||
+create impl
+SkeletonFactory -> impl:Ctor(.. <b>notifierProtector</b>, ..  <b>getterChecker</b>, <b>getterProtector</b>, <b>setterChecker</b>, <b>setterProtector</b>, methodQueue)
+
+opt hasGetter
+    create getterImpl
+    impl -> getterImpl:Ctor(.. methodQueue, <b>getterChecker</b>, .. <b>getterProtector</b>)
+    return
+    |||
+end
+
+opt hasSetter
+    create setterImpl
+    impl -> setterImpl:Ctor(.. methodQueue, <b>setterChecker</b>, .. <b>setterProtector</b>)
+    return
+    |||
+end
+
+opt hasNotifier
+    create notifierImpl
+    impl -> notifierImpl:Ctor(.. <b>notifierProtector</b>)
+    return
+    |||
+end
+
+return
+
+note over SkeletonFactory
+    call createObjects for events, methods and fields recursively
+end note
+SkeletonFactory -> SkeletonFactory:createObject(..)
+return
+return
+return
+
+skeleton -> Skeleton:init(field ..)
+note over Skeleton
+    initializing the Skeleton's components
+end note
+return
+return
+
+return
+
+@enduml

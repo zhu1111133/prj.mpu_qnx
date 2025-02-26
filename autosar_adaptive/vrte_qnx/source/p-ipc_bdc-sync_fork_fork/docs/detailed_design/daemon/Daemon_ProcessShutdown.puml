@@ -1,0 +1,27 @@
+@startuml Daemon_ProcessShutdown
+!pragma teoz true
+
+title PIPC Daemon: Process Shutdown\n
+
+box proc_reg::Server
+participant "QNX Connection /\nUDS Socket" as ProcServer
+end box
+
+box Daemon
+participant "PIPC SD Server" as SdServer
+end box
+
+ProcServer -> SdServer : onDisconnectNotification(int pid)
+activate SdServer
+SdServer -> SdServer : lock registryMutex
+
+loop Foreach ProcEntry in ProcRegistry
+    alt ProcEntry.pid == pid
+        SdServer -> SdServer : processProcDisconnect(ProcEntry)
+        note over SdServer: See Daemon_ProcessProcDisconnect.puml
+    end
+end
+
+deactivate SdServer
+
+@enduml

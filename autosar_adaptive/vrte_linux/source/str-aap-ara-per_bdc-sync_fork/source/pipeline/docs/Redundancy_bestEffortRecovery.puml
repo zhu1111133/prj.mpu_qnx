@@ -1,0 +1,25 @@
+@startuml
+title Redundancy::bestEffortRecovery(block, blockId)
+
+start
+if(Moon and Crc) then (not configured)
+  :Return Error;
+  end
+else (configured)
+  if(element crc) then (exists)
+    while (redundant file) is (available)
+      :Read file block;
+      :Calc element crc on block;
+      if(calc crc == stored crc) then (true)
+        break;
+      else (false)
+      endif
+    endwhile (not available)
+  else (not exists)
+    :Return Error;
+    end
+  endif
+endif
+stop
+
+@enduml

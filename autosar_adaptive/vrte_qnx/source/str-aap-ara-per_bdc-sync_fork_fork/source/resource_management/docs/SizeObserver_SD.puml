@@ -1,0 +1,36 @@
+@startuml
+title SizeObserver
+actor User
+
+User->ReadWriteAccessorImpl:WriteText()
+ReadWriteAccessorImpl->ReadWriteAccessorImpl:calculateMasterFileSize()
+ReadWriteAccessorImpl->ReadWriteAccessorImpl:reserveStorage()
+group reserveStorage
+ ReadWriteAccessorImpl->FileSystemHelper:getTotalFileGroupSize()
+ note right:Calculate file group size after update
+ ReadWriteAccessorImpl->SizeObserver:reserveStorage()
+ note right:Calculate the difference size and reserve that size\nSizeObserver_reserveStorage_SD.puml
+ return result
+end
+ReadWriteAccessorImpl->pipeline:WriteText()
+return
+ReadWriteAccessorImpl->ReadWriteAccessorImpl:confirmReservedStorage()
+ group confirmReservedStorage
+ alt WriteText success
+ ReadWriteAccessorImpl->SizeObserver:confirmStorage()
+ SizeObserver->SizeObserver:existsReservation()
+ note left:Check if ID exists
+ SizeObserver->SizeObserver:deregisterReservation()
+ SizeObserver->SizeObserver:updateStorageSize()
+ note left:Deregister reservation and update storage size
+ ReadWriteAccessorImpl<---SizeObserver
+ else WriteText failed
+ ReadWriteAccessorImpl->SizeObserver:cancelStorage()
+ SizeObserver->SizeObserver:existsReservation()
+ note left:Check if ID exists
+ SizeObserver->SizeObserver:deregisterReservation()
+ ReadWriteAccessorImpl<---SizeObserver
+ end
+end
+User<--ReadWriteAccessorImpl
+@enduml

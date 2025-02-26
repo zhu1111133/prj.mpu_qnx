@@ -1,0 +1,507 @@
+/*
+ *==============================================================================
+ * C O P Y R I G H T
+ *------------------------------------------------------------------------------
+ * Copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+ *
+ * This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
+ * distribution is an offensive act against international law and may be
+ * prosecuted under federal law. Its content is company confidential.
+ *==============================================================================
+ */
+structure(STM, 4.4,"draft") {
+
+	container<Machine> Machine(5)
+
+	container<NmHandleToFunctionGroupStateMapping> NmHandlerToFG(27)
+	container<NmConfig> NmConfig(8)
+
+	container<FunctionGroup> FunctionGroup(2)
+	container<SubSoftwareCluster> SubSoftwareCluster(3)
+	/* use attribute diagnosticAddress as contextKey */
+	container<DiagnosticAddress> DiagnosticAddress(4)
+
+	container<AliveSupervision> AliveSupervision(47)
+
+	/* contextKey is the fully qualified AUTOSAR name (aka ARPath) of the FuntionGroup */
+	node FunctionGroup(ARPATH, 15) {
+		string shortName(0)
+		/* fully qualified AUTOSAR name (aka ARPath) of the SoftwareCluster */
+		string swcl_ARPath(1)
+		/* values: APPLICATION_LAYER or PLATFORM or PLATFORM_CORE or {not-standardized} */
+		string swcl_category(2)
+		/* shortName of the SoftwareCluster */
+		string swcl_shortName(3)
+		/* value pattern: {majorVersion}.{minorVersion}.{patchVersion}{separator and additional labels} */
+		string swcl_version(4)
+		/* flag, number representing bool with 0/1 value */
+		uint vrte_FGStateInterfaceAvailable(5)
+		/* limit, number representing uint */
+		uint vrte_maxRetries(6)
+		/* time value in sec. as double */
+		double vrte_timeout(7)
+		/* state value as uint */
+		uint onTransitionValue(8)
+		/* fully qualified AUTOSAR name (aka ARPath) of the state machine implementing the FuntionGroup */
+		string stateMachine_ARPath(9)
+		/* shortName of the state machine implementing the FuntionGroup */
+		string stateMachine_shortName(10)
+		/* recovery handling */
+		string recoveryActions(11)
+		container<FunctionGroupState> state(0)
+		container<FunctionGroupStateTransition> stateTransition(1)
+
+	}
+	/* contextKey is the shortName of the state inside the FunctionGroup */
+	node FunctionGroupState(SHORTNAME, 17) {
+	/* state value as uint */
+		uint value(0)
+	}
+	/* contextKey is the shortName of the state-transition inside the FunctionGroup */
+	node FunctionGroupStateTransition(SHORTNAME, 18) {
+	/* shortName of the entered state */
+		string enteredState(0)
+		/* shortName of the exited state */
+		string exitedState(1)
+	}
+	/* contextKey is the fully qualified AUTOSAR name (aka ARPath) of the sub-SoftwareCluster */
+	node SubSoftwareCluster(ARPATH, 20) {
+		string shortName(0)
+		/* values: APPLICATION_LAYER or PLATFORM or PLATFORM_CORE or {not-standardized} */
+		string category(1)
+		/* value pattern: {majorVersion}.{minorVersion}.{patchVersion}{separator and additional labels} */
+		string version(2)
+		/* fully qualified AUTOSAR name (aka ARPath) of the root-SoftwareCluster */
+		string rootSwcl_ARPath(3)
+		/* values: APPLICATION_LAYER or PLATFORM or PLATFORM_CORE or {not-standardized} */
+		string rootSwcl_category(4)
+		/* shortName of the root-SoftwareCluster */
+		string rootSwcl_shortName(5)
+		/* value pattern: {majorVersion}.{minorVersion}.{patchVersion}{separator and additional labels} */
+		string rootSwcl_version(6)
+	}
+	node Machine(ARPATH, 8) {
+		/*machine name */
+		string shortName(0)
+		/* create a container to NmInstantiation*/
+		container<NmInstantiation> networkManagement(26)
+		/* create a container to GenericModuleInstantiation*/
+		container<GenericModuleInstantiation> stmConfigManagement(36)
+	}
+
+node GenericModuleInstantiation(SHORTNAME, 37){
+		/*machine name */
+		string shortName(0)
+		string shutdownPreventionTimeout(38)
+		string afterRunTimer(39)
+		string fgmResponseTimeoutDuration(42)
+		string cmResponseTimeoutDuration(43)
+		string ecuresetResponseTimeoutDuration(44)
+		string prepareshutdownToShutdownTimeoutDuration(45)
+		string eventLoopTimeout(46)
+		string updateRequestBaseResponseTimeout(47)
+		string rejectUpdateFGList(48)
+		container<StateMachineDefinitions> stmStateMachines(40)
+		container<ActionItemLists> actionItemLists(41)
+	}
+
+	node StateMachineDefinitions(SHORTNAME, 38)
+	{
+		string stateMachineName(0)
+		container<StateMachine> stmStateMachine(1)
+	}
+
+	node StateMachine(SHORTNAME, 39)
+	{
+		/*SM_CORE */
+		container<LookupTable> lookUpTable(0)
+		container<StateMachineStateDefinitions> stmStateMachineStateDefinitions(1)
+		container<InitialMode> initialMode(2)
+		container<StateMachineType> stmStateMachineType(3)
+	}
+
+	node LookupTable(SHORTNAME, 40)
+	{
+		string stmTriggerEventName(0)
+		string assumedCurrentState(1)
+		string nextState(2)
+	}
+
+	node StateMachineStateDefinitions(SHORTNAME, 41)
+	{
+		container<StateDefinition> stateDefinition(0)
+	}
+
+	node StateDefinition(SHORTNAME, 42)
+	{
+		string stateMachineStateName(0)
+	}
+
+	node InitialMode(SHORTNAME, 43)
+	{
+		string stateMachineInitialMode(0)
+	}
+
+	node StateMachineType(SHORTNAME, 44)
+	{
+		string stateMachineType(0)
+	}
+
+	node ActionItemLists(SHORTNAME, 45)
+	{
+		string actionListName(0)
+		container<ModeDeclarationReferences> modeDeclarationGroupReferences(1)
+		string affectedState(2)
+	}
+
+	node ModeDeclarationReferences(SHORTNAME, 46)
+	{
+		string modeDeclarationGroupReference(1)
+	}
+
+	node NmInstantiation(SHORTNAME, 19){
+		/*name */
+		string shortName(11)
+		container<NmHandle> networkHandle(24)
+		container<AdminDataStorage> aData(34)
+	}
+	node NmHandle(SHORTNAME, 16){
+		/*name */
+		string shortName(11)
+		string Vlans(12)
+	}
+	node AdminDataStorage(INDEX, 35)
+	{
+		string moduleNameGid(0)
+		string mappingTypeGid(1)
+		string mappingElementGid(2)
+		uint instanceId(3)
+	}
+
+	/* contextKey is the diagnostic address (as uint) */
+	node DiagnosticAddress(INDEX, 22) {
+	/* values: functionalAddress or physicalAddress */
+		string addressSemantics(0)
+		/* diagnosticAddress may show up in multiple SWCL */
+		container<DiagnosticAddressSWCL> SWCL(0)
+	}
+	/* contextKey is the fully qualified AUTOSAR name (aka ARPath) of the SoftwareCluster having this diagnostic address */
+	node DiagnosticAddressSWCL(ARPATH, 23) {
+	/* values: APPLICATION_LAYER or PLATFORM or PLATFORM_CORE or {not-standardized} */
+		string category(0)
+		string shortName(1)
+		/* value pattern: {majorVersion}.{minorVersion}.{patchVersion}{separator and additional labels} */
+		string version(2)
+	}
+	node NmHandleToFunctionGroupStateMapping(ARPATH, 33){
+		string shortName(0)
+		string nmHandle(1)
+		container<FunctionGroupSTateIn> fgSet(7)
+	}
+	node FunctionGroupSTateIn(SHORTNAME, 27){
+		string targetModeDeclaration(2)
+	}
+	node NmConfig(ARPATH, 32){
+		string shortName(0)
+		container<UdpNmCluster> udpNmCluster(12)
+	}
+	node UdpNmCluster(SHORTNAME, 28){
+		string shortName(0)
+		uint udpPort(1)
+		container<UdpNmNode> udpNmNode(13)
+	}
+	node UdpNmNode(SHORTNAME, 29){
+		string shortName(0)
+	}
+
+	node AliveSupervision(SHORTNAME, 48) {
+		uint aliveReferenceCycle(0)
+		uint expectedAliveIndications(1)
+	}
+}
+
+transform(STM, 4.4) {
+	SoftwareCluster rootSWCL = null
+	rootentrypoint SoftwareCluster as swcl {
+		var isRoot = true
+		referredby SoftwareClusterDependencyCompareCondition with softwareCluster { isRoot = false }
+		if isRoot {
+			rootSWCL = swcl
+			file filename(it) {
+				foreach containedProcess {
+					do entrypoint
+					referredby ProcessToMachineMapping with process on machine do ondemand
+					referredby SupervisionCheckpoint with process {
+						referredby PlatformHealthManagementContribution with checkpoints do entrypoint
+					}
+				}
+				on dependsOn {
+					if (category == "STRUCTURAL_DEPENDENCY") {
+						foreach parts {
+							is SoftwareClusterDependencyCompareCondition {
+								do softwareCluster.entrypoint()
+							}
+						}
+					}
+				}
+				foreach designs foreach diagnosticAddress is SoftwareClusterDoipDiagnosticAddress do ondemand
+				do claimedFunctionGroups.ondemand()
+				foreach containedProcess foreach stateDependentStartupConfigs foreach functionGroupStates {
+					do contextModeDeclarationGroupPrototype.ondemand()
+				}
+			}
+		}
+	}
+
+	entrypoint SoftwareCluster new SubSoftwareCluster {
+		set category
+		set shortName
+		set rootSwcl_ARPath = rootSWCL.arpath()
+		set rootSwcl_category = rootSWCL.category
+		set rootSwcl_shortName = rootSWCL.shortName
+		set rootSwcl_version = rootSWCL.version
+		set version
+		foreach designs foreach diagnosticAddress is SoftwareClusterDoipDiagnosticAddress do ondemand
+		do claimedFunctionGroups.ondemand()
+		foreach containedProcess foreach stateDependentStartupConfigs foreach functionGroupStates {
+			on contextModeDeclarationGroupPrototype do ondemand()
+		}
+	}
+
+	ondemand SoftwareClusterDoipDiagnosticAddress new DiagnosticAddress {
+		do overrideContextKey(diagnosticAddress)
+		set addressSemantics = noempty(addressSemantics)
+		referredby SoftwareClusterDesign with diagnosticAddress referredby SoftwareCluster with designs new SWCL {
+			set category
+			set shortName
+			set version
+		}
+	}
+
+
+	function findFirstSwCluster(ModeDeclarationGroupPrototype mdgp) : SoftwareCluster {
+		on mdgp {
+			referredby SoftwareCluster with claimedFunctionGroups return it
+			referredby FunctionGroupStateInFunctionGroupSetInstanceRef with contextModeDeclarationGroupPrototype
+			referredby StateDependentStartupConfig with functionGroupStates
+			referredby Process with stateDependentStartupConfigs
+			referredby SoftwareCluster with containedProcess
+			return it
+		}
+		return null
+	}
+
+	ondemand ModeDeclarationGroupPrototype as mdgp new FunctionGroup {
+		var<SoftwareCluster> sc = findFirstSwCluster(mdgp)
+		set shortName
+		set swcl_ARPath = sc.arpath()
+		set swcl_category = sc.category
+		set swcl_shortName = sc.shortName
+		set swcl_version = sc.version
+		on type as mdg {
+			var erroCodeMappingList = mdg.sdgs("errCodeToState")
+			set onTransitionValue
+			set stateMachine_ARPath = mdg.arpath()
+			set stateMachine_shortName = mdg.shortName
+			set vrte_FGStateInterfaceAvailable = mdg.sdg("FGStateInterfaceAvailable")
+			set vrte_maxRetries = mdg.sdg("maxRetries")
+			set vrte_timeout = mdg.sdg("timeout")
+			set recoveryActions = join(erroCodeMappingList, ";")
+			foreach modeDeclarations new state {
+				set value
+			}
+			foreach modeTransitions new stateTransition {
+				set enteredState = enteredMode.shortName
+				set exitedState = exitedMode.shortName
+			}
+
+		}
+	}
+
+	// Check if Machine contains STM Module configuration
+	// [in] adminData  AdminData which included in STM module instantiation
+	// return        True: Contains STM Module configuration
+	//               False: No STM Module configuration
+	function isStmModuleInstanceExist (AdminData adminData) : bool {
+		on adminData foreach sdgs if(it.gid == "STM" || it.gid == "StateMachineDefinitions" || it.gid == "ActionItemLists") 
+		{
+			return true
+		}
+		return false
+	}
+
+	ondemand Machine new Machine {
+  		set shortName
+		foreach moduleInstantiations is GenericModuleInstantiation {
+			if isStmModuleInstanceExist(adminData) {
+				new stmConfigManagement {
+					set shortName
+					set shutdownPreventionTimeout = it.sdg("shutdownPreventionTimeout")
+					set afterRunTimer = it.sdg("afterRunTimer")
+					set fgmResponseTimeoutDuration = it.sdg("fgmResponseTimeoutDuration")
+					set cmResponseTimeoutDuration = it.sdg("cmResponseTimeoutDuration")
+					set ecuresetResponseTimeoutDuration = it.sdg("ecuresetResponseTimeoutDuration")
+					set prepareshutdownToShutdownTimeoutDuration = it.sdg("prepareshutdownToShutdownTimeoutDuration")
+					set eventLoopTimeout = it.sdg("eventLoopTimeout")
+					set updateRequestBaseResponseTimeout = it.sdg("updateRequestBaseResponseTimeout")
+					set rejectUpdateFGList = it.sdg("rejectUpdateFGList")
+					on adminData foreach sdgs {
+						if (it.gid == "StateMachineDefinitions")
+						{
+							on sdgContentsType foreach sdgs new stmStateMachines{
+								set stateMachineName = it.gid
+								on sdgContentsType foreach sdgs new stmStateMachine{
+
+									if (it.gid == "LookupTable")
+									{
+										on sdgContentsType foreach sdgs new lookUpTable{
+											set stmTriggerEventName = it.gid
+											on sdgContentsType foreach sds{
+												if (it.gid == "StateManagementTriggerCompareRule.assumedCurrentState")
+													set assumedCurrentState = it.value
+												if (it.gid == "StateManagementRequestRule.nextState")
+													set nextState = it.value
+											}
+										}
+									}
+
+									if (it.gid == "StateMachineStateDefinitions")
+									{
+										list<string> states = []
+										on sdgContentsType foreach sds{
+											states += [it.value]
+										}
+										new stmStateMachineStateDefinitions{
+											for state in states{
+												new stateDefinition{
+													set stateMachineStateName = state
+												}
+											}
+										}
+									}
+
+									if (it.gid == "InitialMode")
+									{
+										new initialMode{
+											on sdgContentsType foreach sds{
+												set stateMachineInitialMode = it.value
+											}
+										}
+									}
+
+									if (it.gid == "Type")
+									{
+										new stmStateMachineType{
+											on sdgContentsType foreach sds{
+												set stateMachineType = it.value
+											}
+										}
+									}
+								}
+							}
+						}
+						if (it.gid == "ActionItemLists")
+						{
+							on sdgContentsType foreach sdgs new actionItemLists{
+								set actionListName = it.gid
+								list<string> modeDeclarationRefs = []
+								on sdgContentsType foreach sds{
+									if (it.gid == "modeDeclarationGroupReference")
+									{
+										modeDeclarationRefs += [it.value]
+									}
+									if (it.gid == "affectedState")
+									{
+										set affectedState = it.value
+									}
+								}
+
+								for ref in modeDeclarationRefs{
+									new modeDeclarationGroupReferences
+									{
+										set modeDeclarationGroupReference = ref
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+ 		foreach moduleInstantiations is NmInstantiation new networkManagement {
+ 	 		set shortName
+			on adminData foreach sdgs new aData{
+				set moduleNameGid = it.gid
+				on sdgContentsType foreach sdgs{
+					set mappingTypeGid = it.gid
+					on sdgContentsType foreach sdxs{
+						set mappingElementGid = it
+					}
+					on sdgContentsType foreach sds{
+						set instanceId = it.value
+					}
+				}
+			}
+   		 	foreach networkHandles new networkHandle{
+   		 		set shortName
+   		 		set Vlans = vlans[0].shortName
+   		 		referredby NmHandleToFunctionGroupStateMapping with nmHandle do ondemand
+   		 		foreach vlans referredby UdpNmNode with communicationConnector referredby NmCluster with nmNodes referredby NmConfig with nmClusters do ondemand
+   		 	}
+	  	}
+	}
+
+	ondemand NmHandleToFunctionGroupStateMapping new NmHandlerToFG{
+		set shortName = it.shortName
+		set nmHandle
+		foreach functionGroups is FunctionGroupStateInFunctionGroupSetInstanceRef new fgSet{
+		set targetModeDeclaration
+		}
+
+	}
+	ondemand NmConfig new NmConfig{
+		set shortName
+		foreach nmClusters is UdpNmCluster new udpNmCluster{
+		  foreach nmNodes new udpNmNode{
+				set shortName
+			}
+		   on networkConfiguration{
+				set udpPort
+			}
+
+			set shortName
+
+			}
+	}
+  	validate Referrable with
+		"com.bosch.vrte.adaptive.constraints.stm" {
+		do check(it)
+	}
+
+	entrypoint PlatformHealthManagementContribution {
+		for alive in it.globalSupervisions.aliveSupervisions {
+			do addAliveSupervision(alive)
+		}
+	}
+
+	function addAliveSupervision(AliveSupervision alive) : any {
+		do alive. {
+			new AliveSupervision {
+				if aliveReferenceCycle == 0 {
+					error("Alive Reference Cycle must have a value > 0 (" + it.arpath() + ")")
+				}
+				else {
+					set aliveReferenceCycle = aliveReferenceCycle.scale(1000, 1, 3)
+				}
+				if expectedAliveIndications == 0 {
+					error("Expected alive indications must have a value > 0 (" + it.arpath() + ")")
+				}
+				else {
+					set expectedAliveIndications = expectedAliveIndications
+				}
+
+			}
+		}
+	}
+}

@@ -1,0 +1,191 @@
+@startuml
+skinparam groupInheritance 1
+'skinparam linetype polyline
+skinparam DefaultFontSize 24
+
+'set namespaceSeparator ::
+class exm::IFuncGroup {
+__ Variables __
+__ Methods __
++  SetState(FuncGroupId &group, FuncGroupStateId &state, IFuncGroupNotificator& callback)
++  GetState(FuncGroupId &group, FuncGroupStateId state)
++  GetExecutionError(FuncGroupId &group, AppInstId &processId)
+__ Operators __
+}
+class exm::fgm::FuncGroup {
+__ Variables __
+- FuncGroupStateId oldState
+- FuncGroupStateId currentState
+- FuncGroupStateId targetState
+- FuncGroupId id
+- AppInstanceActionPair appInstanceExpectedActionPairList
+- uint32_t appInstanceExpectedActionPairIndex
+- uint32_t noOfFulfilledExpectedActionPairs
+- * appInstanceController
+- fga::IFuncGroupStaticDataAccessor *
+- * currentFuncGroupNotificator
+- * lastFuncGroupNotificator
+- utils::Mutex fgGuard
+- TransitionSubState transitionSubState
+- bool notifyAboutCancel
+- bool notifyAboutTransitionToSameState
+- bool notifyAboutAlreadyInState
+- bool notifyAboutStateChange
+- rep::ICriticalError* errorReporter
+- AppInstId failedProcessId
+- StateClientResult transitionErrorCause
+__ Methods __
++  FuncGroup( )
++  ~FuncGroup( )
++  FuncGroup(FuncGroup &other)
++ StdReturnType Init(FuncGroupId group, AppInstanceController appInstanceController, 
+fga::IFuncGroupStaticDataAccessor *, rep::ICriticalError *)
++ StdReturnType SetState(FuncGroupStateId &state, IFuncGroupNotificator& callback)
++ StdReturnType GetState(FuncGroupStateId state)
++ FuncGroupId GetFuncGroupId( )
++ void AppInstStatusChanged(AppInstId &appInstId, AppInstStatus &appInstStatus)
++ AppInstId GetFailedAppInstId( )
++ StateClientResult GetTransitionErrorCause( )
+- bool IsInitialised( )
+- StdReturnType InitiateStateTransitionTo(FuncGroupStateId &state, 
+IFuncGroupNotificator& callback)
+- StdReturnType BuildAppInstIdActions(FuncGroupStateId &state)
+- StdReturnType ExecuteAction(uint32_t actionPairIndex)
+- StdReturnType ProcessStateTransition( )
+- StdReturnType IsStartupConfigSameForState(AppInstId app, FuncGroupStateId &state, bool& found)
+- StdReturnType BuildStopAppInstIdActions(AppInstId oldAppInstIds[], 
+uint32_t noOfOldAppInstIds, AppInstId newAppInstIds[], uint32_t noOfNewAppInstIds, bool forcedRestart)
+- StdReturnType BuildStartAppInstIdActions(AppInstId oldAppInstIds[], 
+uint32_t noOfOldAppInstIds, AppInstId newAppInstIds[], uint32_t noOfNewAppInstIds, bool forcedRestart)
+- void ResetAppInstanceExpectedActionPairList( )
+- StdReturnType AddExpectedActionToList(AppInstId &appInstId, AppInstanceAction &action)
+- StdReturnType FulfillExpectedActionInList(AppInstId &appInstId, AppInstanceAction &action)
+- void RemoveAlreadyFulfilledExpectations( )
+- void MoveExpectationToFront(uint32_t index)
+- void FinishTransitionIfPossible( )
+- bool IsWaitingForSpecificActionType(AppInstanceAction actionType)
+- void NotifyExistingStateChanges(Notifications notifiers)
+- StdReturnType HandleAppInstStatusChange(AppInstId &appInstId, AppInstStatus &appInstStatus)
+- void RetrieveNotifications(Notifications notifiers)
+- StdReturnType GetAppInstRestartsLeft(AppInstId appInstId, uint32_t& restartsLeft)
+- bool RestartIsAvailable(AppInstId appInstId)
+- StdReturnType FillRestartDetailsForApps(FuncGroupStateId &state)
+- StdReturnType DecreaseAvailableRestarts(AppInstId appInstId)
+- bool IsFlaggedForRestart(AppInstId appInstId)
+- StdReturnType FlagForRestart(AppInstId appInstId)
+- StdReturnType UnFlagForRestart(AppInstId appInstId)
+- StdReturnType ResetRestartFlags( )
+__ Operators __
++ FuncGroup& = FuncGroup& other
+}
+
+'AppInstanceAction o-- FuncGroup
+exm::fgm::FuncGroup o--- exm::FuncGroupStateId
+exm::fgm::FuncGroup o-- exm::FuncGroupId
+exm::fgm::FuncGroup o--- exm::fga::IFuncGroupStaticDataAccessor
+exm::fgm::FuncGroup o-- exm::utils::Mutex
+exm::fgm::FuncGroup o-- exm::fgm::TransitionSubState
+exm::fgm::FuncGroup o-- exm::rep::ICriticalError
+exm::fgm::FuncGroup o-- exm::AppInstId
+class exm::FuncGroupManager {
+__ Variables __
+- fgm::AppInstanceController appInstanceController
+- fgm::FuncGroupContainer funcGroupContainer
+- rep::ICriticalError &errorReporter
+__ Methods __
++  FuncGroupManager( )
++  FuncGroupManager(fga::IFuncGroupStaticDataAccessor &staticDataAccessor, 
+IAppInstanceWorker &appInstanceLauncher, rep::ICriticalError &setErrorReporter)
++  ~FuncGroupManager( )
++  FuncGroupManager(const FuncGroupManager&)
++ StdReturnType SetState(FuncGroupId &group, FuncGroupStateId &state, 
+IFuncGroupNotificator& callback)
++ StdReturnType GetState(FuncGroupId &group, FuncGroupStateId state)
++ StdReturnType GetExecutionError(FuncGroupId &group, AppInstId &processId)
++ StdReturnType GetTransitionErrorCause(FuncGroupId &group, StateClientResult& cause)
+__ Operators __
++ FuncGroupManager& = const FuncGroupManager&
+}
+
+'exm::FuncGroupManager-[hidden]->exm::IFuncGroupNotificator
+exm::FuncGroupManager -> exm::IFuncGroupNotificator
+
+exm::IFuncGroup <|-- exm::FuncGroupManager
+exm::FuncGroupManager o-- exm::fgm::AppInstanceController
+exm::FuncGroupManager o- exm::fgm::FuncGroupContainer
+exm::FuncGroupManager o---- exm::rep::ICriticalError
+class exm::fgm::FuncGroupContainer {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+class exm::fgm::AppInstanceController {
+__ Variables __
+- IAppInstanceWorker &appInstanceLauncher
+- fga::IFuncGroupStaticDataAccessor &staticDataAccessor
+- FuncGroupContainer &funcGroupContainer
+- AppInstanceCounter appInstanceCounters
+- uint32_t nextFreeAppInstanceCounter
+- utils::Mutex counterGuard
+- rep::ICriticalError &errorReporter
+__ Methods __
++  AppInstanceController( )
++  AppInstanceController(IAppInstanceWorker &appInstanceLnchr, fga::IFuncGroupStaticDataAccessor &staticDataAccssr, 
+FuncGroupContainer &funcGroupCntnr, rep::ICriticalError &setErrorReporter)
++  ~AppInstanceController( )
++  AppInstanceController(const AppInstanceController&)
++ StdReturnType StartAppInst(AppInstId &appInstId, bool alreadyStarted)
++ StdReturnType StopAppInst(AppInstId &appInstId, bool alreadyStopped)
++ void AppInstStatusChanged(AppInstId &appInstId, AppInstStatus &appInstStatus)
+- StdReturnType CreateAppInstCounter(AppInstId &appInstId, uint32_t index)
+- StdReturnType GetOrCreateIndexOfAppInstCounter(AppInstId &appInstId, uint32_t index)
+__ Operators __
++ AppInstanceController& = const AppInstanceController&
+}
+exm::IAppInstanceWorkerNotificator <|-- exm::fgm::AppInstanceController
+AppInstanceController o-- FuncGroupContainer
+exm::fgm::AppInstanceController o-- exm::IAppInstanceWorker
+exm::fgm::AppInstanceController o--- exm::fga::IFuncGroupStaticDataAccessor
+exm::fgm::AppInstanceController o-- exm::fgm::FuncGroupContainer
+'exm::fgm::AppInstanceController o-- exm::utils::Mutex
+exm::fgm::AppInstanceController o-- exm::rep::ICriticalError
+class exm::IFuncGroupNotificator {
+__ Variables __
+__ Methods __
++  FuncGroupStateChanged(FuncGroupId &group, FuncGroupStateId &state)
++  FuncGroupStateChanged(FuncGroupId &group, FuncGroupStateId &state, StateClientResult& cause)
+__ Operators __
+}
+
+class exm::fgm::AppInstanceController {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+class exm::fgm::FuncGroupContainer {
+__ Variables __
+- FuncGroup functionGroups
+- uint32_t nextFreeFunctionGroupIndex
+- AppInstanceController &appInstanceController
+- fga::IFuncGroupStaticDataAccessor &staticDataAccessor
+- utils::Mutex funcGroupFinderGuard
+- rep::ICriticalError& errorReporter
+__ Methods __
++  FuncGroupContainer( )
++  FuncGroupContainer(AppInstanceController &appInstanceCtrler, 
+fga::IFuncGroupStaticDataAccessor &staticDataAccssr, rep::ICriticalError &setErrorReporter)
++  ~FuncGroupContainer( )
++  FuncGroupContainer(const FuncGroupContainer&)
++ StdReturnType GetFuncGroupInstance(FuncGroupId &group, FuncGroup** funcGroup)
+- StdReturnType GetIndexOfFunctionGroupInstance(FuncGroupId &group, uint32_t index)
+- StdReturnType CreateNewFunctionGroup(FuncGroupId &group, uint32_t index)
+__ Operators __
++ FuncGroupContainer& = const FuncGroupContainer&
+}
+FuncGroupContainer o- AppInstanceController
+exm::fgm::FuncGroupContainer o-- exm::fgm::FuncGroup
+exm::fgm::FuncGroupContainer o-- exm::fgm::AppInstanceController
+exm::fgm::FuncGroupContainer o-- exm::fga::IFuncGroupStaticDataAccessor
+'exm::fgm::FuncGroupContainer o-- exm::utils::Mutex
+exm::fgm::FuncGroupContainer o- exm::rep::ICriticalError
+@enduml

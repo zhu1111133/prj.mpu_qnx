@@ -1,0 +1,37 @@
+@startuml ClassFlatCfg
+
+!include ../common/CustomSkin.iuml
+!include ../common/ClassListConfig.iuml
+hide @unlinked
+
+svc::crypto::config::ConfigFactory --> svc::crypto::config::IKeyManagerConfig
+
+class svc::crypto::config::EcuCfgKeyManagerConfig implements svc::crypto::config::IKeyManagerConfig
+
+class FlatCfgParser
+{
+    +ara::core::Result<void> Parse(string path, \n\
+    ara::core::Map<ksp::KeySlotId, KeySlotConfigurationType>& keySlotConfiguration, \n\
+    ara::core::Map<std::string,FlatCfgParser::CryptoProviderConfiguration>& cryptoProviderConfiguration)
+}
+
+svc::crypto::config::EcuCfgKeyManagerConfig --> FlatCfgParser
+
+svc::crypto::config::EcuCfgKeyManagerConfig *- KeySlotMapType
+CryptoProviderConfigurationMap -* svc::crypto::config::EcuCfgKeyManagerConfig
+
+CryptoProviderConfigurationMap o-- CryptoProviderConfiguration
+KeySlotMapType o-- KeySlotConfigurationType
+
+CryptoProviderConfiguration <. FlatCfgParser
+FlatCfgParser .> KeySlotConfigurationType
+
+KeySlotConfigurationType o-- KeyDeploymentProperties
+
+class FlatCfgLib_CRYPTOFlatBuffer
+class FlatCfgLib_FlatCfg
+
+FlatCfgParser --> CRYPTOFlatBuffer : uses
+FlatCfgParser --> FlatCfgLib : depends
+
+@enduml

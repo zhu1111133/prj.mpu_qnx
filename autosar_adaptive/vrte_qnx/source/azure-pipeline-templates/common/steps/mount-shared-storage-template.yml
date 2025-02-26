@@ -1,0 +1,127 @@
+#********************************************************************************************************************
+#*                                                                                                                  *
+#* COPYRIGHT RESERVED, Robert Bosch GmbH, 2021. All rights reserved.                                                *
+#* The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+#* others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+#* All rights reserved in the event of the grant of a patent, utility model or design.                              *
+#*                                                                                                                  *
+#********************************************************************************************************************
+# Template for mounting shared storage defined by a service connection. The mount path on the host is given as parameter.
+# In addition it is assumed that the given host folder is part of a Docker volume mounted folder that the currently running
+# Docker container is accessing for reading and writing the shared storage.
+#
+# Uses template:
+#   NA
+#
+# Variable dependencies:
+#     shared_storage_mounting_is_disabled: If 'true' all steps within this template are disabled, if anything else the steps will run
+#
+# Other dependencies:
+#     Service connection with name "fileshare-azure-storage-account-service-connection" must exist and is pointing to the actual storage that is mounted
+#
+#
+# Sets following Azure pipeline variables:
+#   NA
+#
+# Sets following Azure pipeline output variables:
+#   NA
+#
+# ========================================================================
+
+parameters:
+
+  - name: mount_point
+    type: string
+    displayName: Absolute path on the host where the shared storage shall be mounted to
+
+  - name: stepNameSuffix
+    type: string
+    default: ""
+
+steps:
+  - template: get-cloudia-environment-name-template.yml
+    parameters:
+      stepNameSuffix: ${{ parameters.stepNameSuffix }}
+
+  # this task runs on the host to be able to mount the share to an mount point given by parameter
+  # important: when this step is called in a pipeline running in a docker container and the mount shall be used in
+  # a volume mount in the same docker container run you need to add the ":rshared" option to the -v option.
+  # refer also to: https://docs.docker.com/storage/bind-mounts/#configure-bind-propagation
+  - task: AzureCLI@2
+    displayName: "(HOST) Mounting shared file storage"
+    target: host
+    condition: and(succeeded(), eq(variables.shared_storage_mounting_is_disabled, 'false'))
+    inputs:
+      azureSubscription: "fileshare-azure-storage-account-service-connection"
+      scriptType: bash
+      scriptLocation: inlineScript
+      inlineScript: |
+        set -eou pipefail
+
+        echo "##[debug]ATTENTION: THIS STEP RUNS ON THE HOST, NOT INSIDE A CONTAINER!"
+        echo
+        echo "##[debug]Show basic information"
+        echo "current user: $(whoami)"
+        echo "current host: $(hostname)"
+        echo "current user id: $(id -u)"
+        echo "current group id: $(id -g)"
+
+        # Save parameter values into bash variables
+        _RESOURCE_GROUP_NAME="${CLOUDIA_ENVIRONMENT_NAME}-rg"
+        _STORAGE_ACCOUNT_NAME="${CLOUDIA_ENVIRONMENT_NAME}fileshare"
+        _FILE_SHARE_NAME="${CLOUDIA_ENVIRONMENT_NAME}"
+        _MNT_PATH="${{ parameters.mount_point }}"
+
+        echo "##[debug]Retrieving share information ..."
+        # This command assumes you have logged in with az login
+        HTTP_END_POINT=$(az storage account show \
+            --resource-group $_RESOURCE_GROUP_NAME \
+            --name $_STORAGE_ACCOUNT_NAME \
+            --query "primaryEndpoints.file" | tr -d '"')
+        SMB_PATH=$(echo $HTTP_END_POINT | cut -c7-$(expr length $HTTP_END_POINT))$_FILE_SHARE_NAME
+        STORAGE_ACCOUNT_KEY=$(az storage account keys list \
+            --resource-group $_RESOURCE_GROUP_NAME \
+            --account-name $_STORAGE_ACCOUNT_NAME \
+            --query "[0].value" | tr -d '"')
+
+        # MANDATORY, DO NOT DELETE! Disable the -e to not make the pipeline fail if grep does not find it
+        set +e
+        # check if already mounted to somewhere
+        echo "Show the existing mount point for share $SMB_PATH: $(mount | grep "$SMB_PATH")"
+
+        echo "Check if shared storage $SMB_PATH is already mounted to the expected mount point $_MNT_PATH:"
+        mount | grep "$SMB_PATH on $_MNT_PATH"
+        if [ $? -ne 0 ]; then
+          # Note: Owner group is usually 1001 (= id of the user) in Docker container while it is 1003 on host
+          # Therefor owner user id and owner group id in container shall be the same since it is 1001
+          CONTAINER_USER=$(id -u)
+          CONTAINER_GROUP=$CONTAINER_USER
+
+          echo "##[debug]Mounting the share using the retrieved information ..."
+          # creating mount point folder
+          mkdir -p $_MNT_PATH
+          echo "Mounting $SMB_PATH to $_MNT_PATH for (user id: group id): $CONTAINER_USER:$CONTAINER_GROUP"
+          sudo mount -t cifs $SMB_PATH $_MNT_PATH -o username=$_STORAGE_ACCOUNT_NAME,password=$STORAGE_ACCOUNT_KEY,serverino,uid=$CONTAINER_USER,gid=$CONTAINER_GROUP,forceuid,forcegid
+
+          echo "Show existing mount point for share $SMB_PATH: $(mount | grep "$SMB_PATH")"
+
+          # write to log which host mounted the share at which time
+          mkdir -p $_MNT_PATH/tmp
+          log=$_MNT_PATH/tmp/mount-shared-storage.log
+          if [ -f "$log" ]; then
+            echo "$(date) - $(hostname): storage mounted $_STORAGE_ACCOUNT_NAME/$_FILE_SHARE_NAME " >> $log
+            #3MB max size
+            max_size=3000000
+            log_size=$(stat -c%s "$log")
+            if (( log_size > max_size)); then
+              # Add an entry to the end of the file but remove the first line in case the max log file size is reached
+              tail -n +2 "$log" > $log.bak
+              rm $log
+              mv $log.bak $log
+            fi
+          fi
+        else
+          echo "Directory $_MNT_PATH is already mounted to $SMB_PATH"
+        fi
+        echo "##[debug]Showing folder content of $_MNT_PATH:"
+        find $_MNT_PATH -maxdepth 3 -type d -exec ls -ld {} \;

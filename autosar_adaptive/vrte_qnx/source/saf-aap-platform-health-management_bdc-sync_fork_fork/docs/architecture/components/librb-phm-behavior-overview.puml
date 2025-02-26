@@ -1,0 +1,29 @@
+@startuml Dynamic Behavior of librb-phm binary
+
+!include _behavior-style-sheet.puml
+
+|Op|
+start
+
+partition Construction {
+    $AltErrorLib("S10 Read phm process configuration", "E10")
+    if (S20 Establish connection to rb-phmd) then (error)
+        |Err|
+        :E20;
+        |Op|
+    else (success)
+    endif
+}
+
+partition Runtime {
+    #palegreen:S30 Report Checkpoint to rb-phmd when\nSupervisedEntity::ReportCheckpoint is invoked;
+}
+
+partition Deconstruction {
+    :S40 Close connection to rb-phmd;
+    stop
+}
+
+!include _behavior-default-legend.puml
+
+@enduml

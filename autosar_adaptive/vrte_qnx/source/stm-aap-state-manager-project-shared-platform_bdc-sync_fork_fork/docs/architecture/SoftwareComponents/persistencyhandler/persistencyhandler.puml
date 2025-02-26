@@ -1,0 +1,47 @@
+' Persistency Handler sequences
+' -----------------------------
+
+@startuml
+
+participant ara_per
+box STM 
+    participant CPersistencyHandler
+    participant main
+    participant "UpdateRequest, ..." as plugin <<plugin>>
+end box
+
+activate ara_per
+activate main
+activate plugin
+
+main -> CPersistencyHandler: initialize()
+activate CPersistencyHandler
+note right: Initialize \nmodule
+
+CPersistencyHandler -> ara_per: OpenKeyValueStorage(ara::core::InstanceSpecifier)
+note left: Establish connection with ara-per \nand get the handle
+CPersistencyHandler <-- ara_per:
+main <-- CPersistencyHandler:
+
+main -> plugin : pass persistency object
+
+plugin -> CPersistencyHandler: writeToFile(const String& f_key, const String& f_value)
+
+alt KeyExists()
+    CPersistencyHandler -> ara_per: SetValue(f_key, f_value)
+    plugin <-- CPersistencyHandler: OK
+else else
+    plugin <-- CPersistencyHandler: NOK
+end
+
+plugin -> CPersistencyHandler: getData(const String& f_key)
+alt KeyExists()
+    CPersistencyHandler -> ara_per: getValue(f_key)
+    plugin <-- CPersistencyHandler: value
+else else
+    plugin <-- CPersistencyHandler: NOK
+end
+
+plugin -> CPersistencyHandler: flush()
+note right: Trigger sync of data to physical storage
+@enduml

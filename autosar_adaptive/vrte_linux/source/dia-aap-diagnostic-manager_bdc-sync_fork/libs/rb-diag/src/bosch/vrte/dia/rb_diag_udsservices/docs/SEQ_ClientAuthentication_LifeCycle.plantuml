@@ -1,0 +1,53 @@
+@startuml ClientAuthenticationLifecycle
+'Copyright (c) 2023 ETAS GmbH. All rights reserved.
+
+title ClientAuthentication interface Lifecycle
+skinparam wrapWidth 200
+
+participant "Swc1::\nAuthenticationApplication" as asw
+
+participant "ara::diag::ExternalAuthentication" as extAuthentication
+participant "ara::diag::ClientAuthentication" as clientAuthentication
+participant "ara::diag::internal::ClientAuthenticationImpl" as impl
+participant "CAraComProxyFactory" as CAraComProxyFactory
+
+boundary "AuthenticationProxy \n<<ara::com>>" as proxy
+
+asw -> asw++
+    note right: This is used by the application to get a clientAuthenticationHandle to set authentication roles of a tester.
+
+    create extAuthentication
+    asw -> extAuthentication++: ExternalAuthentication(instanceSpecifier)
+    extAuthentication -> extAuthentication: : m_instanceIdentifier(processIdentifier + "$" + instanceSpecifier)
+        return
+    ...
+==ExternalAuthentication Get()==
+    ...
+    asw -> extAuthentication++: Get(sourceAddress)
+        note right: Check if the source address is available in the flatbuffer config
+        break  not isAddressConfigured(sourceAddress)
+            extAuthentication-> extAuthentication: retval = ara::core::Result<ClientAuthentication> {err_code}
+        end
+
+        create impl
+        extAuthentication -> impl++: impl = std::make_shared<ara::diag::internal::ClientAuthenticationImpl>(sourceAddress, instanceIdentifier)
+            impl -> impl: : m_clientSourceAddress(sourceAddress)
+            impl -> impl++: : m_authenticationProxy(getProxyHandle(instanceIdentifier))
+                impl -> CAraComProxyFactory++ : proxyHandle = CAraComProxyFactory::getProxyHandle( instanceIdentifier );
+                    ref over CAraComProxyFactory
+                        see CAraComProxyFactory detailed design
+                    end ref
+                return
+                create proxy
+                impl -> proxy++ : m_authenticationProxy( proxyHandle )
+                    return
+                return
+            return
+            create clientAuthentication
+            extAuthentication-> clientAuthentication++: clientAuthentication = ClientAuthentication(impl)
+                return
+        extAuthentication -> extAuthentication: retval = ara::core::Result<ClientAuthentication>{clientAuthentication}
+        return retval
+    return
+
+@enduml

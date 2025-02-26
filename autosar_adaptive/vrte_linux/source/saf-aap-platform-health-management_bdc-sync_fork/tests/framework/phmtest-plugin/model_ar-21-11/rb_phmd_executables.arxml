@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>rb_phmd</SHORT-NAME>
+      <ELEMENTS>
+        <EXECUTABLE>
+          <SHORT-NAME>rb_phmd</SHORT-NAME>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="VRTE">
+                <SD GID="path">/opt/vrte/saf-aap-platform-health-management/bin/rb-phmd</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+          <LOGGING-BEHAVIOR>USES-LOGGING</LOGGING-BEHAVIOR>
+          <REPORTING-BEHAVIOR>REPORTS-EXECUTION-STATE</REPORTING-BEHAVIOR>
+        </EXECUTABLE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

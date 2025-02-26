@@ -1,0 +1,16 @@
+/// @copyright : 2024 ETAS GmbH & DENSO Corporation. All rights reserved.
+
+#ifndef VRTE_COM_EXAMPLES_E2E_COMMON_HPP
+#define VRTE_COM_EXAMPLES_E2E_COMMON_HPP
+
+#include "ara/com/types.h"
+#include "ara/core/initialization.h"
+
+/**
+ * @brief The InstanceIdentifier used for the E2EExample service.
+ *
+ * The values for instance id and service id should be the same as configured.
+ */
+static ara::com::InstanceIdentifier e2eExampleInstance("SOMEIP:1337:228");
+
+#endif // VRTE_COM_EXAMPLES_E2E_COMMON_HPP

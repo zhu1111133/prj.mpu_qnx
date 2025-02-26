@@ -1,0 +1,37 @@
+@startuml
+title ara::per::ReadAccessorImpl::ReadText()
+ 
+ actor User
+ ReadAccessor->CBlk2IO:ReadText()
+ CBlk2IO->cstreambuffer:read 
+ cstreambuffer->CBlk2IO:PipeReadFwd()
+ CBlk2IO->Redundancy:read()
+ Redundancy->CBlockDriver:read master
+ CBlockDriver->Redundancy:master data
+ group ImplicitRecovery
+   Redundancy->Redundancy: call implicitRecovery()
+   group checkBlockCrc
+   Redundancy->Redundancy:calc element crc on master
+   Redundancy->Redundancy:compare element_crc to \nstored crc in m_crcBlockVector
+   end
+   group checkBlockMOutOfN
+   Redundancy->Redundancy:calc Block crc on master\nstore it in blockMap as index
+   loop N times
+     Redundancy->CBlockDriver:read redundant file
+     CBlockDriver->Redundancy:redundant file data
+     Redundancy->Redundancy:calc Block crc on redundant file data\nstore it in blockMap as index
+     Redundancy->Redundancy:check if blockMap val for stored crc\nis greater than M
+   end
+   end
+ end
+ Redundancy->CBlk2IO:read Result
+ CBlk2IO->ReadAccessor:read Result
+ alt Registered callback && master file corrupted
+ alt Result == true
+     ReadAccessor->User:callback(ara::per::RecoveryReportKind::kFileRecovered)
+ else Result == false
+     ReadAccessor->User:callback(ara::per::RecoveryReportKind::kFileRecoveryFailed)
+ end
+ end
+@enduml
+

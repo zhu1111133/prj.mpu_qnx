@@ -1,0 +1,1012 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <ADMIN-DATA>
+    <USED-LANGUAGES>
+      <L-10 L="EN" xml:space="preserve">EN</L-10>
+    </USED-LANGUAGES>
+    <DOC-REVISIONS>
+      <DOC-REVISION>
+        <REVISION-LABEL>2.0.0_CAP_AP_Example;AR20-11</REVISION-LABEL>
+        <ISSUED-BY>RB</ISSUED-BY>
+        <DATE>2020-12-16</DATE>
+      </DOC-REVISION>
+    </DOC-REVISIONS>
+  </ADMIN-DATA>
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>bosch</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>C1</SHORT-NAME>
+          <ELEMENTS>
+            <PERSISTENCY-FILE-STORAGE-INTERFACE>
+              <SHORT-NAME>IXFilePersisted</SHORT-NAME>
+              <CATEGORY>TEXT_FILE</CATEGORY>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">Example interface for files</L-1>
+                  <L-1 L="EN">ARPath /bosch/C1/IXFilePersisted</L-1>
+                </P>
+              </INTRODUCTION>
+              <IS-SERVICE>false</IS-SERVICE>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>com</SHORT-NAME>
+                  <SYMBOL>com</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>bosch</SHORT-NAME>
+                  <SYMBOL>bosch</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>examples</SHORT-NAME>
+                  <SYMBOL>examples</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>example2</SHORT-NAME>
+                  <SYMBOL>example2</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+              <SERVICE-KIND>BASIC-SOFTWARE-MODE-MANAGER</SERVICE-KIND>
+              <MINIMUM-SUSTAINED-SIZE>13</MINIMUM-SUSTAINED-SIZE>
+              <REDUNDANCY>NONE</REDUNDANCY>
+              <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+              <FILE-ELEMENTS>
+                <PERSISTENCY-FILE-ELEMENT>
+                  <SHORT-NAME>File1Proxy</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <CONTENT-URI>LocationOfFileWithInitialContent</CONTENT-URI>
+                  <FILE-NAME>File1Proxy</FILE-NAME>
+                </PERSISTENCY-FILE-ELEMENT>
+                <PERSISTENCY-FILE-ELEMENT>
+                  <SHORT-NAME>File2Proxy</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <CONTENT-URI>LocationOfFileWithInitialContent</CONTENT-URI>
+                  <FILE-NAME>File2Proxy</FILE-NAME>
+                </PERSISTENCY-FILE-ELEMENT>
+              </FILE-ELEMENTS>
+              <MAX-NUMBER-OF-FILES>3</MAX-NUMBER-OF-FILES>
+            </PERSISTENCY-FILE-STORAGE-INTERFACE>
+            <PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE UUID="">
+              <SHORT-NAME>IXNotifyPersisted</SHORT-NAME>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">Example interface for a key vaue database</L-1>
+                  <L-1 L="EN">ARPath /bosch/C1/IXNotifyPersisted</L-1>
+                </P>
+              </INTRODUCTION>
+              <IS-SERVICE>false</IS-SERVICE>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>com</SHORT-NAME>
+                  <SYMBOL>com</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>bosch</SHORT-NAME>
+                  <SYMBOL>bosch</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>examples</SHORT-NAME>
+                  <SYMBOL>examples</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>example2</SHORT-NAME>
+                  <SYMBOL>example2</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+              <MINIMUM-SUSTAINED-SIZE>12</MINIMUM-SUSTAINED-SIZE>
+              <REDUNDANCY>NONE</REDUNDANCY>
+              <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+              <DATA-ELEMENTS>
+                <PERSISTENCY-DATA-ELEMENT>
+                  <SHORT-NAME>AntonStructure</SHORT-NAME>
+                  <TYPE-TREF DEST="APPLICATION-RECORD-DATA-TYPE">/RB/RBA/Common/CentralElements/ApplicationDataTypes/Type_AntonStructure4Cpp</TYPE-TREF>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                </PERSISTENCY-DATA-ELEMENT>
+                <PERSISTENCY-DATA-ELEMENT>
+                  <SHORT-NAME>CelinePrim</SHORT-NAME>
+                  <TYPE-TREF DEST="APPLICATION-PRIMITIVE-DATA-TYPE">/RB/RBA/Common/CentralElements/ApplicationDataTypes/Type_Prim8Cpp</TYPE-TREF>
+                  <UPDATE-STRATEGY>DELETE</UPDATE-STRATEGY>
+                </PERSISTENCY-DATA-ELEMENT>
+                <PERSISTENCY-DATA-ELEMENT>
+                  <SHORT-NAME>CelinePrim2</SHORT-NAME>
+                  <TYPE-TREF DEST="APPLICATION-PRIMITIVE-DATA-TYPE">/RB/RBA/Common/CentralElements/ApplicationDataTypes/Type_Prim8Cpp</TYPE-TREF>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                </PERSISTENCY-DATA-ELEMENT>
+                <PERSISTENCY-DATA-ELEMENT>
+                  <SHORT-NAME>HugoArray</SHORT-NAME>
+                  <TYPE-TREF DEST="APPLICATION-ARRAY-DATA-TYPE">/RB/RBA/Common/CentralElements/ApplicationDataTypes/Type_HugoArray4Cpp</TYPE-TREF>
+                  <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                </PERSISTENCY-DATA-ELEMENT>
+                <PERSISTENCY-DATA-ELEMENT>
+                  <SHORT-NAME>Text</SHORT-NAME>
+                  <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/string</TYPE-TREF>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                </PERSISTENCY-DATA-ELEMENT>
+              </DATA-ELEMENTS>
+              <DATA-TYPE-FOR-SERIALIZATION-REFS>
+                <DATA-TYPE-FOR-SERIALIZATION-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_AntonStructure4Cpp</DATA-TYPE-FOR-SERIALIZATION-REF>
+                <DATA-TYPE-FOR-SERIALIZATION-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_HugoArray4Cpp</DATA-TYPE-FOR-SERIALIZATION-REF>
+                <DATA-TYPE-FOR-SERIALIZATION-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_Prim16Cpp</DATA-TYPE-FOR-SERIALIZATION-REF>
+                <DATA-TYPE-FOR-SERIALIZATION-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_Prim8Cpp</DATA-TYPE-FOR-SERIALIZATION-REF>
+              </DATA-TYPE-FOR-SERIALIZATION-REFS>
+            </PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+            <PORT-INTERFACE-TO-DATA-TYPE-MAPPING>
+              <SHORT-NAME>IXNotifyPersistedDatatypeMappingSet</SHORT-NAME>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">Interface IXNotifyPersisted has associated DatatypeMappingSet</L-1>
+                  <L-1 L="EN">ARPath /bosch/C1/IXNotifyPersistedDatatypeMappingSet</L-1>
+                </P>
+              </INTRODUCTION>
+              <DATA-TYPE-MAPPING-SET-REFS>
+                <DATA-TYPE-MAPPING-SET-REF DEST="DATA-TYPE-MAPPING-SET">/RB/RBA/Common/CentralElements/DataTypeMappingSets/DTMS_rba_Cel4Cpp</DATA-TYPE-MAPPING-SET-REF>
+              </DATA-TYPE-MAPPING-SET-REFS>
+              <PORT-INTERFACE-REF DEST="PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE">/bosch/C1/IXNotifyPersisted</PORT-INTERFACE-REF>
+            </PORT-INTERFACE-TO-DATA-TYPE-MAPPING>
+          </ELEMENTS>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>P1</SHORT-NAME>
+          <ELEMENTS>
+            <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+              <SHORT-NAME>Checker</SHORT-NAME>
+              <PORTS>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>rpFilePER1</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="PERSISTENCY-FILE-STORAGE-INTERFACE">/bosch/C1/IXFilePersisted</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>rpNotifyPER1</SHORT-NAME>
+                  <REQUIRED-COM-SPECS>
+                    <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                      <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/bosch/C1/IXNotifyPersisted/CelinePrim</DATA-ELEMENT-REF>
+                    </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                    <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                      <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/bosch/C1/IXNotifyPersisted/CelinePrim2</DATA-ELEMENT-REF>
+                      <INIT-VALUE>
+                        <NUMERICAL-VALUE-SPECIFICATION>
+                          <SHORT-LABEL>Value_1N</SHORT-LABEL>
+                          <VALUE>77</VALUE>
+                        </NUMERICAL-VALUE-SPECIFICATION>
+                      </INIT-VALUE>
+                    </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                    <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                      <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/bosch/C1/IXNotifyPersisted/HugoArray</DATA-ELEMENT-REF>
+                      <INIT-VALUE>
+                        <ARRAY-VALUE-SPECIFICATION>
+                          <SHORT-LABEL>Value_1A</SHORT-LABEL>
+                          <ELEMENTS>
+                            <NUMERICAL-VALUE-SPECIFICATION>
+                              <SHORT-LABEL>Value_1</SHORT-LABEL>
+                              <VALUE>77</VALUE>
+                            </NUMERICAL-VALUE-SPECIFICATION>
+                            <NUMERICAL-VALUE-SPECIFICATION>
+                              <SHORT-LABEL>Value_2</SHORT-LABEL>
+                              <VALUE>77</VALUE>
+                            </NUMERICAL-VALUE-SPECIFICATION>
+                          </ELEMENTS>
+                        </ARRAY-VALUE-SPECIFICATION>
+                      </INIT-VALUE>
+                    </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                    <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                      <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/bosch/C1/IXNotifyPersisted/Text</DATA-ELEMENT-REF>
+                      <INIT-VALUE>
+                        <TEXT-VALUE-SPECIFICATION>
+                          <SHORT-LABEL>Value_1T</SHORT-LABEL>
+                          <VALUE>SomeText_1T</VALUE>
+                        </TEXT-VALUE-SPECIFICATION>
+                      </INIT-VALUE>
+                    </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                  </REQUIRED-COM-SPECS>
+                  <REQUIRED-INTERFACE-TREF DEST="PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE">/bosch/C1/IXNotifyPersisted</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>rpNotifyPER2</SHORT-NAME>
+                  <REQUIRED-COM-SPECS>
+                    <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                      <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/bosch/C1/IXNotifyPersisted/CelinePrim</DATA-ELEMENT-REF>
+                    </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                    <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                      <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/bosch/C1/IXNotifyPersisted/CelinePrim2</DATA-ELEMENT-REF>
+                      <INIT-VALUE>
+                        <NUMERICAL-VALUE-SPECIFICATION>
+                          <SHORT-LABEL>Value_2N</SHORT-LABEL>
+                          <VALUE>77</VALUE>
+                        </NUMERICAL-VALUE-SPECIFICATION>
+                      </INIT-VALUE>
+                    </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                    <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                      <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/bosch/C1/IXNotifyPersisted/HugoArray</DATA-ELEMENT-REF>
+                      <INIT-VALUE>
+                        <ARRAY-VALUE-SPECIFICATION>
+                          <SHORT-LABEL>Value_2A</SHORT-LABEL>
+                          <ELEMENTS>
+                            <TEXT-VALUE-SPECIFICATION>
+                              <SHORT-LABEL>Value_1</SHORT-LABEL>
+                              <VALUE>Text Value 1</VALUE>
+                            </TEXT-VALUE-SPECIFICATION>
+                            <TEXT-VALUE-SPECIFICATION>
+                              <SHORT-LABEL>Value_2</SHORT-LABEL>
+                              <VALUE>Text Value 2</VALUE>
+                            </TEXT-VALUE-SPECIFICATION>
+                          </ELEMENTS>
+                        </ARRAY-VALUE-SPECIFICATION>
+                      </INIT-VALUE>
+                    </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                    <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                      <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/bosch/C1/IXNotifyPersisted/Text</DATA-ELEMENT-REF>
+                      <INIT-VALUE>
+                        <TEXT-VALUE-SPECIFICATION>
+                          <SHORT-LABEL>Value_2T</SHORT-LABEL>
+                          <VALUE>SomeText_2T</VALUE>
+                        </TEXT-VALUE-SPECIFICATION>
+                      </INIT-VALUE>
+                    </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                  </REQUIRED-COM-SPECS>
+                  <REQUIRED-INTERFACE-TREF DEST="PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE">/bosch/C1/IXNotifyPersisted</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+              </PORTS>
+            </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+            <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+              <SHORT-NAME>Sender</SHORT-NAME>
+              <PORTS>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>ppFilePER1</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="PERSISTENCY-FILE-STORAGE-INTERFACE">/bosch/C1/IXFilePersisted</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>ppNotifyPER1</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE">/bosch/C1/IXNotifyPersisted</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>ppNotifyPER2</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE">/bosch/C1/IXNotifyPersisted</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <PR-PORT-PROTOTYPE>
+                  <SHORT-NAME>prpNotifyPER3</SHORT-NAME>
+                  <REQUIRED-COM-SPECS>
+                    <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                      <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/bosch/C1/IXNotifyPersisted/HugoArray</DATA-ELEMENT-REF>
+                      <INIT-VALUE>
+                        <ARRAY-VALUE-SPECIFICATION>
+                          <SHORT-LABEL>Value_3A</SHORT-LABEL>
+                          <ELEMENTS>
+                            <NUMERICAL-VALUE-SPECIFICATION>
+                              <SHORT-LABEL>Value_1</SHORT-LABEL>
+                              <VALUE>77</VALUE>
+                            </NUMERICAL-VALUE-SPECIFICATION>
+                            <NUMERICAL-VALUE-SPECIFICATION>
+                              <SHORT-LABEL>Value_2</SHORT-LABEL>
+                              <VALUE>77</VALUE>
+                            </NUMERICAL-VALUE-SPECIFICATION>
+                          </ELEMENTS>
+                        </ARRAY-VALUE-SPECIFICATION>
+                      </INIT-VALUE>
+                    </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                    <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                      <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/bosch/C1/IXNotifyPersisted/Text</DATA-ELEMENT-REF>
+                      <INIT-VALUE>
+                        <TEXT-VALUE-SPECIFICATION>
+                          <SHORT-LABEL>Value_3T</SHORT-LABEL>
+                          <VALUE>SomeText_3T</VALUE>
+                        </TEXT-VALUE-SPECIFICATION>
+                      </INIT-VALUE>
+                    </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                  </REQUIRED-COM-SPECS>
+                  <PROVIDED-REQUIRED-INTERFACE-TREF DEST="PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE">/bosch/C1/IXNotifyPersisted</PROVIDED-REQUIRED-INTERFACE-TREF>
+                </PR-PORT-PROTOTYPE>
+                <PR-PORT-PROTOTYPE>
+                  <SHORT-NAME>prpNotifyPER4</SHORT-NAME>
+                  <REQUIRED-COM-SPECS>
+                    <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                      <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/bosch/C1/IXNotifyPersisted/HugoArray</DATA-ELEMENT-REF>
+                      <INIT-VALUE>
+                        <ARRAY-VALUE-SPECIFICATION>
+                          <SHORT-LABEL>Value_3A</SHORT-LABEL>
+                          <ELEMENTS>
+                            <NUMERICAL-VALUE-SPECIFICATION>
+                              <SHORT-LABEL>Value_1</SHORT-LABEL>
+                              <VALUE>77</VALUE>
+                            </NUMERICAL-VALUE-SPECIFICATION>
+                            <NUMERICAL-VALUE-SPECIFICATION>
+                              <SHORT-LABEL>Value_2</SHORT-LABEL>
+                              <VALUE>77</VALUE>
+                            </NUMERICAL-VALUE-SPECIFICATION>
+                          </ELEMENTS>
+                        </ARRAY-VALUE-SPECIFICATION>
+                      </INIT-VALUE>
+                    </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                    <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                      <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/bosch/C1/IXNotifyPersisted/Text</DATA-ELEMENT-REF>
+                      <INIT-VALUE>
+                        <TEXT-VALUE-SPECIFICATION>
+                          <SHORT-LABEL>Value_3T</SHORT-LABEL>
+                          <VALUE>SomeText_3T</VALUE>
+                        </TEXT-VALUE-SPECIFICATION>
+                      </INIT-VALUE>
+                    </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                  </REQUIRED-COM-SPECS>
+                  <PROVIDED-REQUIRED-INTERFACE-TREF DEST="PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE">/bosch/C1/IXNotifyPersisted</PROVIDED-REQUIRED-INTERFACE-TREF>
+                </PR-PORT-PROTOTYPE>
+              </PORTS>
+            </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+          </ELEMENTS>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>PER</SHORT-NAME>
+          <ELEMENTS>
+            <PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+              <SHORT-NAME>Checker_rpFilePER1</SHORT-NAME>
+              <ADMIN-DATA>
+                <LANGUAGE>FOR-ALL</LANGUAGE>
+                <SDGS>
+                  <SDG GID="RB:VRTE">
+                    <SDG GID="STR">
+                      <SD GID="portIdentifier">xxx_Checker_rpFilePER1</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">Map persistency file array to Checker.rpFilePER1</L-1>
+                  <L-1 L="EN">ARPath /bosch/PER/Checker_rpFilePER1</L-1>
+                </P>
+              </INTRODUCTION>
+              <PORT-PROTOTYPE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/bosch/P1/E1/E1ASW</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/bosch/P1/CompositionA/cptChecker</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/bosch/P1/Checker/rpFilePER1</TARGET-PORT-PROTOTYPE-REF>
+              </PORT-PROTOTYPE-IREF>
+              <PROCESS-REF DEST="PROCESS">/bosch/P1/P1</PROCESS-REF>
+              <FILE-STORAGE-REF DEST="PERSISTENCY-FILE-STORAGE">/bosch/PER/FileArray10</FILE-STORAGE-REF>
+            </PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+            <PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+              <SHORT-NAME>Checker_rpNotifyPER1</SHORT-NAME>
+              <ADMIN-DATA>
+                <LANGUAGE>FOR-ALL</LANGUAGE>
+                <SDGS>
+                  <SDG GID="RB:VRTE">
+                    <SDG GID="STR">
+                      <SD GID="portIdentifier">xxx_Checker_rpNotifyPER1</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">Map persistency DB10 to Checker.rpNotifyPER1</L-1>
+                  <L-1 L="EN">ARPath /bosch/PER/Checker_rpNotifyPER1</L-1>
+                </P>
+              </INTRODUCTION>
+              <PORT-PROTOTYPE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/bosch/P1/E1/E1ASW</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/bosch/P1/CompositionA/cptChecker</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/bosch/P1/Checker/rpNotifyPER1</TARGET-PORT-PROTOTYPE-REF>
+              </PORT-PROTOTYPE-IREF>
+              <PROCESS-REF DEST="PROCESS">/bosch/P1/P1</PROCESS-REF>
+              <KEY-VALUE-STORAGE-REF DEST="PERSISTENCY-KEY-VALUE-STORAGE">/bosch/PER/KeyValueDB10</KEY-VALUE-STORAGE-REF>
+            </PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+            <PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+              <SHORT-NAME>Checker_rpNotifyPER2</SHORT-NAME>
+              <ADMIN-DATA>
+                <LANGUAGE>FOR-ALL</LANGUAGE>
+                <SDGS>
+                  <SDG GID="RB:VRTE">
+                    <SDG GID="STR">
+                      <SD GID="portIdentifier">xxx_Checker_rpNotifyPER2</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">Map persistency DB20 to Checker.rpNotifyPER2</L-1>
+                  <L-1 L="EN">ARPath /bosch/PER/Checker_rpNotifyPER2</L-1>
+                </P>
+              </INTRODUCTION>
+              <PORT-PROTOTYPE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/bosch/P1/E1/E1ASW</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/bosch/P1/CompositionA/cptChecker</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/bosch/P1/Checker/rpNotifyPER2</TARGET-PORT-PROTOTYPE-REF>
+              </PORT-PROTOTYPE-IREF>
+              <PROCESS-REF DEST="PROCESS">/bosch/P1/P1</PROCESS-REF>
+              <KEY-VALUE-STORAGE-REF DEST="PERSISTENCY-KEY-VALUE-STORAGE">/bosch/PER/KeyValueDB20</KEY-VALUE-STORAGE-REF>
+            </PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+            <PERSISTENCY-FILE-STORAGE>
+              <SHORT-NAME>FileArray10</SHORT-NAME>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">A 1st file array</L-1>
+                  <L-1 L="EN">ARPath /bosch/PER/FileArray10</L-1>
+                </P>
+              </INTRODUCTION>
+              <MAXIMUM-ALLOWED-SIZE>999</MAXIMUM-ALLOWED-SIZE>
+              <MINIMUM-SUSTAINED-SIZE>2</MINIMUM-SUSTAINED-SIZE>
+              <REDUNDANCY-HANDLINGS>
+                <PERSISTENCY-REDUNDANCY-CRC>
+                  <SCOPE>PERSISTENCY-REDUNDANCY-HANDLING-SCOPE-STORAGE</SCOPE>
+                  <ALGORITHM-FAMILY>AAA</ALGORITHM-FAMILY>
+                  <LENGTH>333</LENGTH>
+                </PERSISTENCY-REDUNDANCY-CRC>
+                <PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                  <SCOPE>PERSISTENCY-REDUNDANCY-HANDLING-SCOPE-STORAGE</SCOPE>
+                  <M>2</M>
+                  <N>3</N>
+                </PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+              </REDUNDANCY-HANDLINGS>
+              <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+              <FILES>
+                <PERSISTENCY-FILE>
+                  <SHORT-NAME>File1</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <CONTENT-URI>LocationOfFileWithInitialContent</CONTENT-URI>
+                  <FILE-NAME>File1</FILE-NAME>
+                </PERSISTENCY-FILE>
+                <PERSISTENCY-FILE>
+                  <SHORT-NAME>File2</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <CONTENT-URI>LocationOfFileWithInitialContent</CONTENT-URI>
+                  <FILE-NAME>File2</FILE-NAME>
+                </PERSISTENCY-FILE>
+              </FILES>
+              <URI>somenode://some.location/somepath10</URI>
+              <VERSION>1.2.3</VERSION>
+            </PERSISTENCY-FILE-STORAGE>
+            <PERSISTENCY-FILE-STORAGE>
+              <SHORT-NAME>FileArray11</SHORT-NAME>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">A 1st file array</L-1>
+                  <L-1 L="EN">ARPath /bosch/PER/FileArray11</L-1>
+                </P>
+              </INTRODUCTION>
+              <MAXIMUM-ALLOWED-SIZE>999</MAXIMUM-ALLOWED-SIZE>
+              <MINIMUM-SUSTAINED-SIZE>2</MINIMUM-SUSTAINED-SIZE>
+              <REDUNDANCY-HANDLINGS>
+                <PERSISTENCY-REDUNDANCY-CRC>
+                  <SCOPE>PERSISTENCY-REDUNDANCY-HANDLING-SCOPE-STORAGE</SCOPE>
+                  <ALGORITHM-FAMILY>AAA</ALGORITHM-FAMILY>
+                  <LENGTH>333</LENGTH>
+                </PERSISTENCY-REDUNDANCY-CRC>
+              </REDUNDANCY-HANDLINGS>
+              <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+              <FILES>
+                <PERSISTENCY-FILE>
+                  <SHORT-NAME>File1</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <CONTENT-URI>LocationOfFileWithInitialContent</CONTENT-URI>
+                  <FILE-NAME>File1</FILE-NAME>
+                </PERSISTENCY-FILE>
+                <PERSISTENCY-FILE>
+                  <SHORT-NAME>File2</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <CONTENT-URI>LocationOfFileWithInitialContent</CONTENT-URI>
+                  <FILE-NAME>File2</FILE-NAME>
+                </PERSISTENCY-FILE>
+              </FILES>
+              <URI>somenode://some.location/somepath11</URI>
+              <VERSION>1.2.3</VERSION>
+            </PERSISTENCY-FILE-STORAGE>
+            <PERSISTENCY-FILE-STORAGE>
+              <SHORT-NAME>FileArray12</SHORT-NAME>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">A 1st file array</L-1>
+                  <L-1 L="EN">ARPath /bosch/PER/FileArray11</L-1>
+                </P>
+              </INTRODUCTION>
+              <MAXIMUM-ALLOWED-SIZE>999</MAXIMUM-ALLOWED-SIZE>
+              <MINIMUM-SUSTAINED-SIZE>2</MINIMUM-SUSTAINED-SIZE>
+              <REDUNDANCY-HANDLINGS>
+                <PERSISTENCY-REDUNDANCY-CRC>
+                  <SCOPE>PERSISTENCY-REDUNDANCY-HANDLING-SCOPE-STORAGE</SCOPE>
+                  <ALGORITHM-FAMILY>AAA</ALGORITHM-FAMILY>
+                  <LENGTH>333</LENGTH>
+                </PERSISTENCY-REDUNDANCY-CRC>
+              </REDUNDANCY-HANDLINGS>
+              <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+              <FILES>
+                <PERSISTENCY-FILE>
+                  <SHORT-NAME>File1</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <CONTENT-URI>LocationOfFileWithInitialContent</CONTENT-URI>
+                  <FILE-NAME>File1</FILE-NAME>
+                </PERSISTENCY-FILE>
+                <PERSISTENCY-FILE>
+                  <SHORT-NAME>File2</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <CONTENT-URI>LocationOfFileWithInitialContent</CONTENT-URI>
+                  <FILE-NAME>File2</FILE-NAME>
+                </PERSISTENCY-FILE>
+              </FILES>
+              <URI>somenode://some.location/somepath12</URI>
+              <VERSION>1.2.3</VERSION>
+            </PERSISTENCY-FILE-STORAGE>
+            <PERSISTENCY-KEY-VALUE-STORAGE UUID="">
+              <SHORT-NAME>KeyValueDB10</SHORT-NAME>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">A 1st key value database (init with value=1)</L-1>
+                  <L-1 L="EN">ARPath /bosch/PER/KeyValueDB10</L-1>
+                </P>
+              </INTRODUCTION>
+              <MAXIMUM-ALLOWED-SIZE>2</MAXIMUM-ALLOWED-SIZE>
+              <MINIMUM-SUSTAINED-SIZE>999</MINIMUM-SUSTAINED-SIZE>
+              <REDUNDANCY-HANDLINGS>
+                <PERSISTENCY-REDUNDANCY-CRC>
+                  <SCOPE>PERSISTENCY-REDUNDANCY-HANDLING-SCOPE-STORAGE</SCOPE>
+                  <ALGORITHM-FAMILY>BBB</ALGORITHM-FAMILY>
+                  <LENGTH>222</LENGTH>
+                </PERSISTENCY-REDUNDANCY-CRC>
+              </REDUNDANCY-HANDLINGS>
+              <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+              <KEY-VALUE-PAIRS>
+                <PERSISTENCY-KEY-VALUE-PAIR>
+                  <SHORT-NAME>IXNotifyPersisted_CelinePrim</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <SHORT-LABEL>Value_1N</SHORT-LABEL>
+                      <VALUE>1</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_Prim8Cpp</VALUE-DATA-TYPE-REF>
+                </PERSISTENCY-KEY-VALUE-PAIR>
+                <PERSISTENCY-KEY-VALUE-PAIR>
+                  <SHORT-NAME>IXNotifyPersisted_HugoArray</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <INIT-VALUE>
+                    <ARRAY-VALUE-SPECIFICATION>
+                      <SHORT-LABEL>Value_1A</SHORT-LABEL>
+                      <ELEMENTS>
+                        <NUMERICAL-VALUE-SPECIFICATION>
+                          <SHORT-LABEL>Value_1</SHORT-LABEL>
+                          <VALUE>1</VALUE>
+                        </NUMERICAL-VALUE-SPECIFICATION>
+                        <NUMERICAL-VALUE-SPECIFICATION>
+                          <SHORT-LABEL>Value_2</SHORT-LABEL>
+                          <VALUE>1</VALUE>
+                        </NUMERICAL-VALUE-SPECIFICATION>
+                      </ELEMENTS>
+                    </ARRAY-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_HugoArray4Cpp</VALUE-DATA-TYPE-REF>
+                </PERSISTENCY-KEY-VALUE-PAIR>
+                <PERSISTENCY-KEY-VALUE-PAIR>
+                  <SHORT-NAME>IXNotifyPersisted_Text</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <INIT-VALUE>
+                    <TEXT-VALUE-SPECIFICATION>
+                      <SHORT-LABEL>Value_1T</SHORT-LABEL>
+                      <VALUE>SomeText_1T</VALUE>
+                    </TEXT-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_Text</VALUE-DATA-TYPE-REF>
+                </PERSISTENCY-KEY-VALUE-PAIR>
+              </KEY-VALUE-PAIRS>
+              <URI>service:db:csv://some/location/somepath/somefile10.db</URI>
+              <VERSION>1.2.3</VERSION>
+            </PERSISTENCY-KEY-VALUE-STORAGE>
+            <PERSISTENCY-KEY-VALUE-STORAGE>
+              <SHORT-NAME>KeyValueDB11</SHORT-NAME>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">A 1st key value database (init with value=1)</L-1>
+                  <L-1 L="EN">ARPath /bosch/PER/KeyValueDB11</L-1>
+                </P>
+              </INTRODUCTION>
+              <MAXIMUM-ALLOWED-SIZE>2</MAXIMUM-ALLOWED-SIZE>
+              <MINIMUM-SUSTAINED-SIZE>999</MINIMUM-SUSTAINED-SIZE>
+              <REDUNDANCY-HANDLINGS>
+                <PERSISTENCY-REDUNDANCY-CRC>
+                  <SCOPE>PERSISTENCY-REDUNDANCY-HANDLING-SCOPE-STORAGE</SCOPE>
+                  <ALGORITHM-FAMILY>BBB</ALGORITHM-FAMILY>
+                  <LENGTH>222</LENGTH>
+                </PERSISTENCY-REDUNDANCY-CRC>
+              </REDUNDANCY-HANDLINGS>
+              <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+              <KEY-VALUE-PAIRS>
+                <PERSISTENCY-KEY-VALUE-PAIR>
+                  <SHORT-NAME>IXNotifyPersisted_CelinePrim</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <SHORT-LABEL>Value_1</SHORT-LABEL>
+                      <VALUE>1</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_Prim8Cpp</VALUE-DATA-TYPE-REF>
+                </PERSISTENCY-KEY-VALUE-PAIR>
+                <PERSISTENCY-KEY-VALUE-PAIR>
+                  <SHORT-NAME>IXNotifyPersisted_HugoArray</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <INIT-VALUE>
+                    <ARRAY-VALUE-SPECIFICATION>
+                      <SHORT-LABEL>Value_1A</SHORT-LABEL>
+                      <ELEMENTS>
+                        <NUMERICAL-VALUE-SPECIFICATION>
+                          <SHORT-LABEL>Value_1</SHORT-LABEL>
+                          <VALUE>1</VALUE>
+                        </NUMERICAL-VALUE-SPECIFICATION>
+                        <NUMERICAL-VALUE-SPECIFICATION>
+                          <SHORT-LABEL>Value_2</SHORT-LABEL>
+                          <VALUE>1</VALUE>
+                        </NUMERICAL-VALUE-SPECIFICATION>
+                      </ELEMENTS>
+                    </ARRAY-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_HugoArray4Cpp</VALUE-DATA-TYPE-REF>
+                </PERSISTENCY-KEY-VALUE-PAIR>
+                <PERSISTENCY-KEY-VALUE-PAIR>
+                  <SHORT-NAME>IXNotifyPersisted_Text</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <INIT-VALUE>
+                    <TEXT-VALUE-SPECIFICATION>
+                      <SHORT-LABEL>Value_1T</SHORT-LABEL>
+                      <VALUE>SomeText_1T</VALUE>
+                    </TEXT-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_Text</VALUE-DATA-TYPE-REF>
+                </PERSISTENCY-KEY-VALUE-PAIR>
+              </KEY-VALUE-PAIRS>
+              <URI>service:db:csv://some/location/somepath/somefile11.db</URI>
+              <VERSION>1.2.3</VERSION>
+            </PERSISTENCY-KEY-VALUE-STORAGE>
+            <PERSISTENCY-KEY-VALUE-STORAGE>
+              <SHORT-NAME>KeyValueDB20</SHORT-NAME>
+              <ADMIN-DATA>
+                <LANGUAGE>FOR-ALL</LANGUAGE>
+                <SDGS>
+                  <SDG GID="RB:VRTE">
+                    <SDG GID="STR">
+                      <SDF GID="kvsMemSize">
+                        <VALUE>333</VALUE>
+                      </SDF>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">A 2nd key value database (init with value=2)</L-1>
+                  <L-1 L="EN">ARPath /bosch/PER/KeyValueDB20</L-1>
+                </P>
+              </INTRODUCTION>
+              <MAXIMUM-ALLOWED-SIZE>999</MAXIMUM-ALLOWED-SIZE>
+              <MINIMUM-SUSTAINED-SIZE>2</MINIMUM-SUSTAINED-SIZE>
+              <REDUNDANCY-HANDLINGS>
+                <PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                  <SCOPE>PERSISTENCY-REDUNDANCY-HANDLING-SCOPE-STORAGE</SCOPE>
+                  <M>2</M>
+                  <N>5</N>
+                </PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+              </REDUNDANCY-HANDLINGS>
+              <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+              <KEY-VALUE-PAIRS>
+                <PERSISTENCY-KEY-VALUE-PAIR>
+                  <SHORT-NAME>IXNotifyPersisted_CelinePrim</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <SHORT-LABEL>Value_2N</SHORT-LABEL>
+                      <VALUE>2</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_Prim8Cpp</VALUE-DATA-TYPE-REF>
+                </PERSISTENCY-KEY-VALUE-PAIR>
+                <PERSISTENCY-KEY-VALUE-PAIR>
+                  <SHORT-NAME>IXNotifyPersisted_HugoArray</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <INIT-VALUE>
+                    <ARRAY-VALUE-SPECIFICATION>
+                      <SHORT-LABEL>Value_2A</SHORT-LABEL>
+                      <ELEMENTS>
+                        <NUMERICAL-VALUE-SPECIFICATION>
+                          <SHORT-LABEL>Value_1</SHORT-LABEL>
+                          <VALUE>2</VALUE>
+                        </NUMERICAL-VALUE-SPECIFICATION>
+                        <NUMERICAL-VALUE-SPECIFICATION>
+                          <SHORT-LABEL>Value_2</SHORT-LABEL>
+                          <VALUE>2</VALUE>
+                        </NUMERICAL-VALUE-SPECIFICATION>
+                      </ELEMENTS>
+                    </ARRAY-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_HugoArray4Cpp</VALUE-DATA-TYPE-REF>
+                </PERSISTENCY-KEY-VALUE-PAIR>
+                <PERSISTENCY-KEY-VALUE-PAIR>
+                  <SHORT-NAME>IXNotifyPersisted_HugoArrayText</SHORT-NAME>
+                  <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                  <INIT-VALUE>
+                    <ARRAY-VALUE-SPECIFICATION>
+                      <ELEMENTS>
+                        <TEXT-VALUE-SPECIFICATION>
+                          <SHORT-LABEL>Value_1</SHORT-LABEL>
+                          <VALUE>Text Value 1</VALUE>
+                        </TEXT-VALUE-SPECIFICATION>
+                      </ELEMENTS>
+                    </ARRAY-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_HugoArray4Cpp</VALUE-DATA-TYPE-REF>
+                </PERSISTENCY-KEY-VALUE-PAIR>
+                <PERSISTENCY-KEY-VALUE-PAIR>
+                  <SHORT-NAME>IXNotifyPersisted_Text</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <INIT-VALUE>
+                    <TEXT-VALUE-SPECIFICATION>
+                      <SHORT-LABEL>Value_2T</SHORT-LABEL>
+                      <VALUE>SomeText_2T</VALUE>
+                    </TEXT-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_Text</VALUE-DATA-TYPE-REF>
+                </PERSISTENCY-KEY-VALUE-PAIR>
+              </KEY-VALUE-PAIRS>
+              <URI>service:db:csv://some/location/somepath/somefile20.db</URI>
+              <VERSION>1.2.3</VERSION>
+            </PERSISTENCY-KEY-VALUE-STORAGE>
+            <PERSISTENCY-KEY-VALUE-STORAGE>
+              <SHORT-NAME>KeyValueDB21</SHORT-NAME>
+              <ADMIN-DATA>
+                <LANGUAGE>FOR-ALL</LANGUAGE>
+                <SDGS>
+                  <SDG GID="RB:VRTE">
+                    <SDG GID="STR">
+                      <SDF GID="kvsMemSize">
+                        <VALUE>333</VALUE>
+                      </SDF>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">A 2nd key value database (init with value=2)</L-1>
+                  <L-1 L="EN">ARPath /bosch/PER/KeyValueDB21</L-1>
+                </P>
+              </INTRODUCTION>
+              <MAXIMUM-ALLOWED-SIZE>999</MAXIMUM-ALLOWED-SIZE>
+              <MINIMUM-SUSTAINED-SIZE>2</MINIMUM-SUSTAINED-SIZE>
+              <REDUNDANCY-HANDLINGS>
+                <PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                  <SCOPE>PERSISTENCY-REDUNDANCY-HANDLING-SCOPE-STORAGE</SCOPE>
+                  <M>2</M>
+                  <N>5</N>
+                </PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+              </REDUNDANCY-HANDLINGS>
+              <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+              <KEY-VALUE-PAIRS>
+                <PERSISTENCY-KEY-VALUE-PAIR>
+                  <SHORT-NAME>IXNotifyPersisted_CelinePrim</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <SHORT-LABEL>Value_2N</SHORT-LABEL>
+                      <VALUE>2</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_Prim8Cpp</VALUE-DATA-TYPE-REF>
+                </PERSISTENCY-KEY-VALUE-PAIR>
+                <PERSISTENCY-KEY-VALUE-PAIR>
+                  <SHORT-NAME>IXNotifyPersisted_HugoArray</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <INIT-VALUE>
+                    <ARRAY-VALUE-SPECIFICATION>
+                      <SHORT-LABEL>Value_2A</SHORT-LABEL>
+                      <ELEMENTS>
+                        <NUMERICAL-VALUE-SPECIFICATION>
+                          <SHORT-LABEL>Value_1</SHORT-LABEL>
+                          <VALUE>2</VALUE>
+                        </NUMERICAL-VALUE-SPECIFICATION>
+                        <NUMERICAL-VALUE-SPECIFICATION>
+                          <SHORT-LABEL>Value_2</SHORT-LABEL>
+                          <VALUE>2</VALUE>
+                        </NUMERICAL-VALUE-SPECIFICATION>
+                      </ELEMENTS>
+                    </ARRAY-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_HugoArray4Cpp</VALUE-DATA-TYPE-REF>
+                </PERSISTENCY-KEY-VALUE-PAIR>
+                <PERSISTENCY-KEY-VALUE-PAIR>
+                  <SHORT-NAME>IXNotifyPersisted_Text</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <INIT-VALUE>
+                    <TEXT-VALUE-SPECIFICATION>
+                      <SHORT-LABEL>Value_2T</SHORT-LABEL>
+                      <VALUE>SomeText_2T</VALUE>
+                    </TEXT-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_Text</VALUE-DATA-TYPE-REF>
+                </PERSISTENCY-KEY-VALUE-PAIR>
+              </KEY-VALUE-PAIRS>
+              <URI>service:db:csv://some/location/somepath/somefile21.db</URI>
+              <VERSION>1.2.3</VERSION>
+            </PERSISTENCY-KEY-VALUE-STORAGE>
+            <PERSISTENCY-KEY-VALUE-STORAGE>
+              <SHORT-NAME>KeyValueDB30</SHORT-NAME>
+              <ADMIN-DATA>
+                <LANGUAGE>FOR-ALL</LANGUAGE>
+                <SDGS>
+                  <SDG GID="RB:VRTE">
+                    <SDG GID="STR">
+                      <SDF GID="kvsMemSize">
+                        <VALUE>333</VALUE>
+                      </SDF>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">A 2nd key value database (init with value=2)</L-1>
+                  <L-1 L="EN">ARPath /bosch/PER/KeyValueDB21</L-1>
+                </P>
+              </INTRODUCTION>
+              <MAXIMUM-ALLOWED-SIZE>999</MAXIMUM-ALLOWED-SIZE>
+              <MINIMUM-SUSTAINED-SIZE>2</MINIMUM-SUSTAINED-SIZE>
+              <REDUNDANCY-HANDLINGS>
+                <PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                  <SCOPE>PERSISTENCY-REDUNDANCY-HANDLING-SCOPE-STORAGE</SCOPE>
+                  <M>2</M>
+                  <N>5</N>
+                </PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+              </REDUNDANCY-HANDLINGS>
+              <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+              <KEY-VALUE-PAIRS>
+                <PERSISTENCY-KEY-VALUE-PAIR>
+                  <SHORT-NAME>IXNotifyPersisted_CelinePrim</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <SHORT-LABEL>Value_3N</SHORT-LABEL>
+                      <VALUE>2</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_Prim8Cpp</VALUE-DATA-TYPE-REF>
+                </PERSISTENCY-KEY-VALUE-PAIR>
+                <PERSISTENCY-KEY-VALUE-PAIR>
+                  <SHORT-NAME>IXNotifyPersisted_HugoArray</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <INIT-VALUE>
+                    <ARRAY-VALUE-SPECIFICATION>
+                      <SHORT-LABEL>Value_3A</SHORT-LABEL>
+                      <ELEMENTS>
+                        <NUMERICAL-VALUE-SPECIFICATION>
+                          <SHORT-LABEL>Value_1</SHORT-LABEL>
+                          <VALUE>2</VALUE>
+                        </NUMERICAL-VALUE-SPECIFICATION>
+                        <NUMERICAL-VALUE-SPECIFICATION>
+                          <SHORT-LABEL>Value_2</SHORT-LABEL>
+                          <VALUE>2</VALUE>
+                        </NUMERICAL-VALUE-SPECIFICATION>
+                      </ELEMENTS>
+                    </ARRAY-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_HugoArray4Cpp</VALUE-DATA-TYPE-REF>
+                </PERSISTENCY-KEY-VALUE-PAIR>
+                <PERSISTENCY-KEY-VALUE-PAIR>
+                  <SHORT-NAME>IXNotifyPersisted_Text</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <INIT-VALUE>
+                    <TEXT-VALUE-SPECIFICATION>
+                      <SHORT-LABEL>Value_3T</SHORT-LABEL>
+                      <VALUE>SomeText_3T</VALUE>
+                    </TEXT-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_Text</VALUE-DATA-TYPE-REF>
+                </PERSISTENCY-KEY-VALUE-PAIR>
+              </KEY-VALUE-PAIRS>
+              <URI>service:db:csv://some/location/somepath/somefile30.db</URI>
+              <VERSION>1.2.3</VERSION>
+            </PERSISTENCY-KEY-VALUE-STORAGE>
+            <PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+              <SHORT-NAME>Sender_ppFilePER1</SHORT-NAME>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">Map persistency file array to Sender.ppFilePER1</L-1>
+                  <L-1 L="EN">ARPath /bosch/PER/Sender_ppFilePER1</L-1>
+                </P>
+              </INTRODUCTION>
+              <PORT-PROTOTYPE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/bosch/P1/E1/E1ASW</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/bosch/P1/CompositionA/cptSender</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/bosch/P1/Sender/ppFilePER1</TARGET-PORT-PROTOTYPE-REF>
+              </PORT-PROTOTYPE-IREF>
+              <PROCESS-REF DEST="PROCESS">/bosch/P1/P1</PROCESS-REF>
+              <FILE-STORAGE-REF DEST="PERSISTENCY-FILE-STORAGE">/bosch/PER/FileArray11</FILE-STORAGE-REF>
+            </PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+            <PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+              <SHORT-NAME>Sender_ppNotifyPER1</SHORT-NAME>
+              <ADMIN-DATA>
+                <LANGUAGE>FOR-ALL</LANGUAGE>
+                <SDGS>
+                  <SDG GID="RB:VRTE">
+                    <SDG GID="STR">
+                      <SD GID="portIdentifier">xxx_Sender_ppNotifyPER1</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">Map persistency DB11 to Sender.ppNotifyPER1</L-1>
+                  <L-1 L="EN">ARPath /bosch/PER/Sender_ppNotifyPER1</L-1>
+                </P>
+              </INTRODUCTION>
+              <PORT-PROTOTYPE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/bosch/P1/E1/E1ASW</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/bosch/P1/CompositionA/cptSender</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/bosch/P1/Sender/ppNotifyPER1</TARGET-PORT-PROTOTYPE-REF>
+              </PORT-PROTOTYPE-IREF>
+              <PROCESS-REF DEST="PROCESS">/bosch/P1/P1</PROCESS-REF>
+              <KEY-VALUE-STORAGE-REF DEST="PERSISTENCY-KEY-VALUE-STORAGE">/bosch/PER/KeyValueDB11</KEY-VALUE-STORAGE-REF>
+            </PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+            <PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+              <SHORT-NAME>Sender_ppNotifyPER2</SHORT-NAME>
+              <ADMIN-DATA>
+                <LANGUAGE>FOR-ALL</LANGUAGE>
+                <SDGS>
+                  <SDG GID="RB:VRTE">
+                    <SDG GID="STR">
+                      <SD GID="portIdentifier">xxx_Sender_ppNotifyPER2</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">Map persistency DB21 to Sender.ppNotifyPER2</L-1>
+                  <L-1 L="EN">ARPath /bosch/PER/Sender_ppNotifyPER2</L-1>
+                </P>
+              </INTRODUCTION>
+              <PORT-PROTOTYPE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/bosch/P1/E1/E1ASW</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/bosch/P1/CompositionA/cptSender</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/bosch/P1/Sender/ppNotifyPER2</TARGET-PORT-PROTOTYPE-REF>
+              </PORT-PROTOTYPE-IREF>
+              <PROCESS-REF DEST="PROCESS">/bosch/P1/P1</PROCESS-REF>
+              <KEY-VALUE-STORAGE-REF DEST="PERSISTENCY-KEY-VALUE-STORAGE">/bosch/PER/KeyValueDB21</KEY-VALUE-STORAGE-REF>
+            </PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+            <PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+              <SHORT-NAME>Sender_prpNotifyPER3</SHORT-NAME>
+              <ADMIN-DATA>
+                <LANGUAGE>FOR-ALL</LANGUAGE>
+                <SDGS>
+                  <SDG GID="RB:VRTE">
+                    <SDG GID="STR">
+                      <SD GID="portIdentifier">xxx_Sender_prpNotifyPER3</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">Map persistency DB30 to Sender.prpNotifyPER3</L-1>
+                  <L-1 L="EN">ARPath /bosch/PER/Sender_prpNotifyPER3</L-1>
+                </P>
+              </INTRODUCTION>
+              <PORT-PROTOTYPE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/bosch/P1/E1/E1ASW</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/bosch/P1/CompositionA/cptSender</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                <TARGET-PORT-PROTOTYPE-REF DEST="PR-PORT-PROTOTYPE">/bosch/P1/Sender/prpNotifyPER3</TARGET-PORT-PROTOTYPE-REF>
+              </PORT-PROTOTYPE-IREF>
+              <PROCESS-REF DEST="PROCESS">/bosch/P1/P1</PROCESS-REF>
+              <KEY-VALUE-STORAGE-REF DEST="PERSISTENCY-KEY-VALUE-STORAGE">/bosch/PER/KeyValueDB30</KEY-VALUE-STORAGE-REF>
+            </PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+            <PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+              <SHORT-NAME>Sender_prpNotifyPER4</SHORT-NAME>
+              <PORT-PROTOTYPE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/bosch/P1/E1/E1ASW</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/bosch/P1/CompositionA/cptSender</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                <TARGET-PORT-PROTOTYPE-REF DEST="PR-PORT-PROTOTYPE">/bosch/P1/Sender/prpNotifyPER4</TARGET-PORT-PROTOTYPE-REF>
+              </PORT-PROTOTYPE-IREF>
+              <PROCESS-REF DEST="PROCESS">/bosch/P1/P1</PROCESS-REF>
+              <FILE-STORAGE-REF DEST="PERSISTENCY-FILE-STORAGE">/bosch/PER/FileArray12</FILE-STORAGE-REF>
+            </PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

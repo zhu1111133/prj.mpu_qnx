@@ -1,0 +1,29 @@
+
+@startuml Illustration of a Notifier sequence
+!pragma teoz true
+
+skinparam ParticipantPadding 200
+
+actor User_Application_1
+participant Socket_1
+
+User_Application_1 -> Socket_1: Create a Socket with Notifier
+activate Socket_1
+{start_wait} User_Application_1 -> Socket_1 ++ : Wait for a Message
+Socket_1 <--]: A new Message was received
+{stop_wait} User_Application_1 <-- Socket_1 -- : notify
+{start_wait} <-> {stop_wait} : Some blocking time
+
+group Illustration of following action after notify
+User_Application_1 -->> User_Application_1: Call tryReceive or tryPeek/tryPop
+note over User_Application_1
+Just for illustration, referencing Requirement
+SWS_PIPC_SA_00017 (tryReceive behavior) or 
+and SWS_PIPC_SA_00018 (tryPeek/tryPop behavior).
+end note
+end
+
+User_Application_1 -> Socket_1: Close the Socket
+deactivate Socket_1
+
+@enduml

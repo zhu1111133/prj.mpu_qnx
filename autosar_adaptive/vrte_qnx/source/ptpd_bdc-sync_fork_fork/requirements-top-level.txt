@@ -1,0 +1,4 @@
+pytatoo == 3.*
+python-dotenv == 0.*
+pydlt == 0.*
+ara-dev == 2.*

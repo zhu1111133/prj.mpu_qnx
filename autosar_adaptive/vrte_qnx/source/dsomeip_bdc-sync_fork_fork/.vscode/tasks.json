@@ -1,0 +1,53 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "shell",
+			"label": "prepare test",
+			"command": "echo Test image ready.",
+			"dependsOn": [
+				"Install Yocto dev tools",
+				"Create test image"
+			],
+			"problemMatcher": [],
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			}
+		},
+		{
+			"type": "shell",
+			"label": "Install Yocto dev tools",
+			"command": "./dev/debug/download_yocto_tools.sh"
+		},
+		{
+			"type": "shell",
+			"label": "Create test image",
+			"command": "docker",
+			"args": [
+				"exec",
+				"-w",
+				"${DOCKER_WS_PATH}",
+				"-it",
+				"--user",
+				"${user}",
+				"${container_name}",
+				"./dev/bt/build/bt_test_image.sh"
+			],
+
+			"dependsOn": [
+				"CMake: install"
+			]
+		},
+		{
+			"type": "cmake",
+			"label": "CMake: install",
+			"group": "build",
+			"command": "install",
+			"problemMatcher": [
+				"$gcc"
+			],
+			"detail": "CMake template install task"
+		}
+	]
+}

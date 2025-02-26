@@ -1,0 +1,10 @@
+@startuml
+
+participant Daemon
+database "UDS Socket" as UdsSocket
+
+Daemon -> UdsSocket: UdsListener.createSocket(..., 0666)
+activate UdsSocket
+Daemon <-- UdsSocket: true
+
+@enduml

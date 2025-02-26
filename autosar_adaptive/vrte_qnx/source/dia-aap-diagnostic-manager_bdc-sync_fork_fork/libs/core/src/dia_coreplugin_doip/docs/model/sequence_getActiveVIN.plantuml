@@ -1,0 +1,60 @@
+' \copyright  (c) 2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+' The generation of this file has been supported by GitHub Copilot
+'
+@startuml vGetActiveVIN
+participant "DoIP_Protocol" as P
+participant "DoIP_ConfigType" as A
+participant "ukernel::MicroCore" as M
+participant "ukernel::ConfigurationManagerHelper" as ConfMgrHelper
+participant "ukernel::Factory" as F
+
+title vGetActiveVIN
+
+note over A, M
+Before this sequence starts, the static VIN is read from the configuration file and stored in DoIP_ConfigType::m_acStaticVIN via function vSetStaticVIN.
+If the static VIN is not configured, the default value is used.
+
+The DoIP configuration contains a field with name "DynamicVinFactoryMethodName" as key.
+The corresponding value is the real name (variable dynamicVinFactoryMethodName) of the function which is used to derive the dynamic VIN.
+This function is out of scope of the diagnostics core and can therefore not be described in detail here.
+The real function name is registered by the DoIP and added to the ukernel factory method repository.
+ 
+This sequence shows, that the dynamic VIN is derived via the function dynamicVinFactoryMethodName.
+If the function exists and returns DIA_SUCCESS, we expect to also receive a valid string which is interpreted as dynamic VIN.
+This dynamic VIN is then stored in DoIP_ConfigType::m_acActiveVIN via function vGetActiveVIN.
+If the dynamic VIN is not configured, the static VIN is used.
+end note
+
+alt
+note right A: vHandleMessages with payload type DOIP_PAYLOAD_TYPE_VEHICLE_ID_VIN_REQ
+P -> P : vVehicleIdentification_HandleVINRequest
+activate P
+else
+note right A: sendVehicleAnnouncementMsg
+P -> P : vVehicleIdentification_PrepareMessage
+activate P
+end
+P -> A : vGetActiveVIN()
+A -> ConfMgrHelper : readConfigValue({ "DoIP" }, "DynamicVinFactoryMethodName", dynamicVinFactoryMethodName)
+note over A, ConfMgrHelper: determine the function name to derive the dynamic VIN
+ConfMgrHelper -> A : readConfigValue
+alt DIA_SUCCESS == readConfigValue()
+    A -> M : getInstanceOfMicroCore()
+    M -> A : getInstanceOfMicroCore()
+    alt microCore_p is not nullptr and dynamicVinFactoryMethodName is not empty
+        A -> F : getInstanceOfMicroCore()::getFactoryRef()::callFactoryMethodGeneric<std::string>(dynamicVinFactoryMethodName)
+        note over A, F: dynamicVinFactoryMethodName is a function outside the diagnostics core which will return a dynamic VIN value
+        F -> A : getInstanceOfMicroCore()::getFactoryRef()::callFactoryMethodGeneric<std::string>(dynamicVinFactoryMethodName)
+        alt DIA_SUCCESS == callFactoryMethodGeneric()
+            A -> A : memcpy(m_acActiveVIN, VINfromDID.c_str(), VINfromDID.length())
+        else
+            A -> A : memcpy(m_acActiveVIN, m_acStaticVIN, sizeof(m_acActiveVIN))
+        end
+    else
+        A -> A : memcpy(m_acActiveVIN, m_acStaticVIN, sizeof(m_acActiveVIN))
+    end
+else
+    A -> A : memcpy(m_acActiveVIN, m_acStaticVIN, sizeof(m_acActiveVIN))
+end
+P <- A : return m_acActiveVIN
+@enduml

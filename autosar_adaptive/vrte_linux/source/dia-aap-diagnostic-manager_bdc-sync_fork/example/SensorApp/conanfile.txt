@@ -1,0 +1,7 @@
+[requires]
+dia-diagnostic-manager/[^6.0.0]@vrte-ci-prj4/stable
+
+[generators]
+cmake_find_package
+cmake_paths
+virtualenv

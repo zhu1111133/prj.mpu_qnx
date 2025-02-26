@@ -1,0 +1,92 @@
+@startuml
+'Copyright (c) 2022 Robert Bosch GmbH. All rights reserved.
+
+title dia_vrteplugin_rbdiag_eventmanagement: OperationCycle Initialization / Deinitialization
+
+skinparam wrapWidth 200
+
+participant "CVrtePluginRbDiagEventManagement" as plugin
+participant "m_operationCycleManager\n:CRbDiagOperationCycleManager" as m_operationCycleManager
+participant "CRbDiagOperationCycleSkeleton\n( extends bosch::vrte::dia::rb_diag_eventmanagement::ara_com::\noperationcycle::skeleton::CRbDiagOperationCycleSkeleton )" as opCycSkeleton
+boundary "CRbDiagOperationCycleSkeleton\n( bosch::vrte::dia::rb_diag_eventmanagement::ara_com::\noperationcycle::skeleton::CRbDiagOperationCycleSkeleton )" as opCycSkeletonBase
+boundary "dia::dem::DemOperationCycleManager" as operationCycleManager
+boundary "dia::dem::DemOperationCycle" as operationCycle
+
+[->plugin++: install()
+  plugin->plugin: Get configuration manager from ukernel
+  create m_operationCycleManager
+  plugin->m_operationCycleManager++: std::make_unique...(configuration_manager&)
+    m_operationCycleManager->operationCycleManager++: addListener(this)
+      return
+    loop until all configured operationcycles are instanciated
+      m_operationCycleManager->m_operationCycleManager: operationCycleName = configuration_manager
+      m_operationCycleManager->operationCycle++: operationCycle =\n  std::make_shared<dia::dem::DemOperationCycle>\n    (operationCycleName)
+        return
+      m_operationCycleManager->operationCycle++: UID = getUID()
+        return
+      create opCycSkeleton
+        m_operationCycleManager->opCycSkeleton++: operationCycleSkeleton =\n  std::make_unique<CRbDiagOperationCycleSkeleton>\n    (UID, operationCycleName)
+        opCycSkeleton->opCycSkeleton: instance_identifier = StringHasher::hash(operationCycleName)
+        opCycSkeleton->opCycSkeletonBase++: CRbDiagOperationCycleSkeleton(instance_identifier)
+          return
+        opCycSkeleton->opCycSkeletonBase++: CRbDiagOperationCycleSkeleton::m_state.\n  RegisterSetHandler(std::bind(&setHandler, this, std::placeholders::_1))
+          return
+        opCycSkeleton->opCycSkeleton: state = OperationCycleStateKeyType::kStart
+        opCycSkeleton->opCycSkeletonBase++: CRbDiagOperationCycleSkeleton::m_state.Update(state)
+          return
+        opCycSkeleton->opCycSkeleton: m_statePromise = nullptr
+        return
+      m_operationCycleManager->m_operationCycleManager: m_operationCycles.insert(UID, operationCycleSkeleton)
+      m_operationCycleManager->operationCycleManager++: addOperationCycle(operationCycle)
+        return
+    end
+    return
+
+  return
+
+...
+
+[->plugin++: activate()
+  plugin->m_operationCycleManager++: activate()
+    loop until all elements of m_operationCycles are exhausted
+      m_operationCycleManager->opCycSkeleton++: OfferService()
+        opCycSkeleton->opCycSkeletonBase++
+          return
+        return
+    end
+    return
+  return
+
+...
+
+[->plugin++: deactivate()
+  plugin->m_operationCycleManager++: deactivate()
+    loop until all elements of m_operationCycles are exhausted
+      m_operationCycleManager->opCycSkeleton++: StopOfferService()
+        opCycSkeleton->opCycSkeletonBase++
+          return
+        return
+    end
+    return
+  return
+
+...
+
+[->plugin++: deinstall()
+  plugin->m_operationCycleManager++: m_operationCycleManager.reset()
+    m_operationCycleManager->operationCycleManager++: removeListener(this)
+      return
+    loop until all elements of m_operationCycles are exhausted
+      m_operationCycleManager->m_operationCycleManager: uid = m_operationCycles[i++].first
+      m_operationCycleManager->operationCycleManager++: removeOperationCycle(uid)
+      return
+    end
+    m_operationCycleManager->m_operationCycleManager++: m_operationCycles.clear()
+      loop until all elements of m_operationCycles are exhausted
+        m_operationCycleManager->opCycSkeleton!!: ~CRbDiagOperationCycleSkeleton()
+        opCycSkeleton->opCycSkeletonBase!!
+      end
+      return
+    destroy m_operationCycleManager
+
+@enduml

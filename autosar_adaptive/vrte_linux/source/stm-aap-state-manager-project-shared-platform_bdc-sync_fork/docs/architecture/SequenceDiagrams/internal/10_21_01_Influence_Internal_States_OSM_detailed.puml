@@ -1,0 +1,88 @@
+@startuml
+' 21_01_Influence_Internal_States_OSM
+'title influencing operational states via external trigger interface
+
+participant "ExM" order 1
+box "StateManagement" #LightBlue
+participant "FGM" order 2
+participant "OSM" order 3
+participant "TriggerOutOsmStateImpl" order 5
+participant "TriggerInternalStates" order 6
+participant "EH" order 4
+end box
+participant "ExampleApp" order 7
+
+== Influence OperationalState - 1 ==
+"TriggerInternalStates" -[hidden]> "ExampleApp"
+note right
+In this scenario, OSM is initially in RUN state. 
+The Test app sends a request to change OSM state 
+to DIAGNOSTIC. After successful transition 
+to state DIAGNOSTIC, the state change is notified 
+via TriggerOut_OsmState interface.
+
+NOTE: The OSM state should be reset to state 
+      RUN by sending a separate trigger.
+end note 
+"ExM" -[hidden]> "FGM"
+note left
+Operational State is influenced
+end note 
+"ExampleApp" -[#Black]> "TriggerOutOsmStateImpl" : Subscribe()
+"ExampleApp" -[#Black]> "TriggerInternalStates" : Subscribe()
+"ExampleApp" -[#Black]> "TriggerInternalStates" : Trigger(bosch::vrte::sm::RequestedOsmStateType::kDiagnostic)
+note right #Red
+Test points to be verified 
+at test via trace log.
+end note
+"TriggerInternalStates" -[#Black]> "EH" : acceptEvent(osm::EV_EH_OSM_REQUEST_STATE_DIAGNOSTIC)
+"EH" -[#Black]> "OSM" : acceptEventFromEh(osm::EV_EH_OSM_REQUEST_STATE_DIAGNOSTIC)
+"OSM" -[#Black]> "OSM" : changeOperationalState()
+"OSM" -[#Black]> "EH" : acceptEvent(osm::EV_OSM_STATE_DIAGNOSTIC_REACHED)
+"EH" -[#Black]> "TriggerOutOsmStateImpl" : acceptEventFromEh(osm::EV_OSM_STATE_DIAGNOSTIC_REACHED)
+"TriggerOutOsmStateImpl" -[#Black]> "ExampleApp" : Update(ara::sm::OsmStateType::kOsmDiagnosticReached)
+note right #Red
+Test points to be verified 
+at test via trace log.
+end note
+== Influence OperationalState - 2 ==
+"TriggerInternalStates" -[hidden]> "ExampleApp"
+note right
+In this scenario, OSM is initially in RUN state. The 
+Test app sends a request to change OSM state 
+to CALIBRATE. After successful transition to state 
+CALIBRATE, the state change is notifies via 
+TriggerOut_OsmState interface. OSM is configured 
+to set the Default FG  in state Calibrate via FGM 
+on entering this state. On exiting the state, 
+the Default FG is set to state ON.
+
+NOTE: The OSM state should be reset to state RUN 
+      by sending a separate trigger.
+end note 
+"ExM" -[hidden]> "FGM"
+note left
+Operational State and inherently 
+FunctionGroup State are influenced
+end note 
+"ExampleApp" -[#Black]> "TriggerInternalStates" : Trigger(bosch::vrte::sm::RequestedOsmStateType::kCalibrate)
+note right #Red
+Test points to be verified 
+at test via trace log.
+end note
+"TriggerInternalStates" -[#Black]> "EH" : acceptEvent(osm::EV_EH_OSM_REQUEST_STATE_CALIBRATE)
+"EH" -[#Black]> "OSM" : acceptEventFromEh(osm::EV_EH_OSM_REQUEST_STATE_CALIBRATE)
+"OSM" -[#Black]> "OSM" : changeOperationalState()
+"OSM" -[#Black]> "EH" : acceptEvent(osm::EV_OSM_STATE_CALIBRATE_REACHED)
+"OSM" -[#Black]> "EH" : acceptEvent(osm::EV_OSM_FG_REQUEST_STATE_CALIBRATE)
+"EH" -[#Black]> "TriggerOutOsmStateImpl" : acceptEventFromEh(osm::EV_OSM_STATE_CALIBRATE_REACHED)
+"EH" -[#Black]> "FGM" : acceptEventFromEh(osm::EV_OSM_FG_REQUEST_STATE_CALIBRATE)
+"FGM" -[#Black]> "ExM" : setStateDefaultFG(Calibrate)
+"ExM" -[#Black]> "FGM" : setStateDefaultFG(Calibrate,  success)
+"FGM" -[#Black]> "EH" : DefaultFG_Off(success)
+"TriggerOutOsmStateImpl" -[#Black]> "ExampleApp" : Update(ara::sm::OsmStateType::kOsmCalibrateReached)
+note right #Red
+Test points to be verified 
+at test via trace log.
+end note
+@enduml

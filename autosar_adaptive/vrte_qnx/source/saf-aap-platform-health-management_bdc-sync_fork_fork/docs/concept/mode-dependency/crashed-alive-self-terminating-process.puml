@@ -1,0 +1,143 @@
+@startuml
+
+concise "Case1: self-terminating process - no crash" as Case1 
+concise "Process_A_State_Case1" as ProcAStateCase1
+robust "Alive_Indication_Case1" as AliveIndicationCase1
+concise "Global_Supervision_Status_Case1" as GlobalSupervisionStatusCase1
+
+concise "Case2: self-terminating process - crash" as Case2
+concise "Process_A_State_Case2" as ProcAStateCase2
+robust "Alive_Indication_Case2" as AliveIndicationCase2
+concise "Global_Supervision_Status_Case2" as GlobalSupervisionStatusCase2
+
+concise "Case3: self-terminating process - crash" as Case3
+concise "Process_A_State_Case3" as ProcAStateCase3
+robust "Alive_Indication_Case3" as AliveIndicationCase3
+concise "Global_Supervision_Status_Case3" as GlobalSupervisionStatusCase3
+
+@0
+ProcAStateCase1 is terminated #LightGray
+AliveIndicationCase1 is none : indications: 3-4, failedCycTol: 0,\ntermination timeout = 2ms
+GlobalSupervisionStatusCase1 is Deactivated #LightGray : Global includes Alive.
+ProcAStateCase2 is terminated #LightGray
+AliveIndicationCase2 is none : indications: 3-4, failedCycTol: 0,\ntermination timeout = 2ms
+GlobalSupervisionStatusCase2 is Deactivated #LightGray : Global includes Alive.
+ProcAStateCase3 is terminated #LightGray
+AliveIndicationCase3 is none : indications: 3-4, failedCycTol: 0,\ntermination timeout = 2ms
+GlobalSupervisionStatusCase3 is Deactivated #LightGray : Global includes Alive.
+
+@3
+ProcAStateCase1 is starting
+ProcAStateCase2 is starting
+ProcAStateCase3 is starting
+
+@5
+ProcAStateCase1 is init
+ProcAStateCase2 is init
+ProcAStateCase3 is init
+
+@6
+ProcAStateCase1 is running
+GlobalSupervisionStatusCase1 is Ok #LightGreen
+ProcAStateCase2 is running
+GlobalSupervisionStatusCase2 is Ok #LightGreen
+ProcAStateCase3 is running
+GlobalSupervisionStatusCase3 is Ok #LightGreen
+
+@7
+AliveIndicationCase1 is aliveCheckpoint
+AliveIndicationCase2 is aliveCheckpoint
+AliveIndicationCase3 is aliveCheckpoint
+@7.25
+AliveIndicationCase1 is none
+AliveIndicationCase2 is none
+AliveIndicationCase3 is none
+
+@8
+AliveIndicationCase1 is aliveCheckpoint
+AliveIndicationCase2 is aliveCheckpoint
+AliveIndicationCase3 is aliveCheckpoint
+@8.25
+AliveIndicationCase1 is none
+AliveIndicationCase2 is none
+AliveIndicationCase3 is none
+
+@12
+GlobalSupervisionStatusCase1 is Expired #Orange
+GlobalSupervisionStatusCase2 is Expired #Orange
+GlobalSupervisionStatusCase3 is Expired #Orange
+
+@12.2
+AliveIndicationCase1 -> GlobalSupervisionStatusCase1 : evaluated to min error
+AliveIndicationCase2 -> GlobalSupervisionStatusCase2 : evaluated to min error
+AliveIndicationCase3 -> GlobalSupervisionStatusCase3 : evaluated to min error
+
+@13
+AliveIndicationCase1 is none
+AliveIndicationCase2 is none
+AliveIndicationCase3 is none
+
+@15
+AliveIndicationCase2 is terminationCheckpoint 
+@15.25
+AliveIndicationCase2 is none
+@AliveIndicationCase2
+@15 <-> @+3 : 3ms > termination timeout
+
+@17
+AliveIndicationCase1 is terminationCheckpoint 
+AliveIndicationCase3 is none : no termination\n checkpoint
+@17.25
+AliveIndicationCase1 is none
+@AliveIndicationCase1
+@17 <-> @+1 : 1ms < termination timeout
+
+@18
+ProcAStateCase1 is terminated #LightGray : normal termination
+AliveIndicationCase1 is none : normal termination: \nreceived terminated state \nwithin configured timeout \nsince termination checkpoint
+GlobalSupervisionStatusCase1 is Deactivated #LightGray
+ProcAStateCase2 is terminated #LightGray : crashed termination
+AliveIndicationCase2 is none : crashed termination: \nreceived terminated state \nbeyond configured timeout \nsince termination checkpoint
+ProcAStateCase2 -> GlobalSupervisionStatusCase2 : continue to supervise
+ProcAStateCase3 is terminated #LightGray : crashed termination
+ProcAStateCase3 -> GlobalSupervisionStatusCase3 : continue to supervise
+
+@20
+GlobalSupervisionStatusCase2 is Stopped #Salmon
+GlobalSupervisionStatusCase3 is Stopped #Salmon
+
+@24
+ProcAStateCase1 is starting
+ProcAStateCase2 is starting
+ProcAStateCase3 is starting
+
+@26
+ProcAStateCase1 is init
+ProcAStateCase2 is init
+ProcAStateCase3 is init 
+
+@27
+ProcAStateCase1 is running
+GlobalSupervisionStatusCase1 is Ok #LightGreen
+ProcAStateCase2 is running
+GlobalSupervisionStatusCase2 is "Deactivated, Ok" #LightGray|LightGreen : reset supervision
+ProcAStateCase3 is running
+GlobalSupervisionStatusCase3 is "Deactivated, Ok" #LightGray|LightGreen : reset supervision
+
+@28
+AliveIndicationCase1 is aliveCheckpoint
+AliveIndicationCase2 is aliveCheckpoint
+@28.25
+AliveIndicationCase1 is none
+AliveIndicationCase2 is none
+
+@29
+AliveIndicationCase1 is aliveCheckpoint
+AliveIndicationCase2 is aliveCheckpoint
+@29.25
+AliveIndicationCase1 is none
+AliveIndicationCase2 is none
+
+footer File: %filename()
+
+@enduml

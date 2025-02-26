@@ -1,0 +1,81 @@
+@startuml
+title FileStorage::RecoverFile(ara::core::StringView fileName)
+ 
+RecoverFile->RecoverFile:Start transaction for file
+
+RecoverFile->ReadAccessorImpl:get ReadAccessorImpl handle
+
+ReadAccessorImpl->RecoverFile:ReadAccessor \nhandle
+
+RecoverFile->ReadAccessorImpl:handle->init()
+group RecoverFile::WriteDataToTempFile
+   RecoverFile->ReadAccessorImpl:OpenFileReadOnlyLocal
+   ReadAccessorImpl->RecoverFile:ReadAccessorImpl handle
+   RecoverFile->RecoverFile:Open temp file
+loop ReadAccessorImpl::RecoverFile till eof not reached
+
+   RecoverFile->ReadAccessorImpl:handle->RecoverData()
+
+   ReadAccessorImpl->CBlk2IO:RecoverData() 
+   group CBlk2IO::recover 
+      CBlk2IO->CBlk2IO: set recovery = true
+         CBlk2IO->CBlk2IO:ReadText(n)
+         CBlk2IO->cstreambuffer:read from buffer
+         cstreambuffer->CBlk2IO:PipeReadFwd
+         group PipeReadFwd
+            alt recovery is false
+               CBlk2IO->CBlk2IO:call read
+            else recovery is true
+               CBlk2IO->CBlk2IO:call recover
+            end
+            CBlk2IO->Redundancy: recover(block,id)
+            group Redundancy::recover
+               Redundancy->Redundancy: check Crc and MOON
+               alt Crc and MOON configured
+                  Redundancy->Redundancy:readBlockCrc
+                  Redundancy->Redundancy:bestEffortRecovery
+               else Not configured
+                  Redundancy->Redundancy: set Error
+               end
+            end
+            Redundancy->CBlk2IO: recover result
+         end
+      CBlk2IO->CBlk2IO: set recovery = false
+   end
+   CBlk2IO->ReadAccessorImpl:recover result
+   ReadAccessorImpl->RecoverFile:recover result
+   alt recover failed
+      RecoverFile->RecoverFile:break from the loop
+   else recover success
+      RecoverFile->RecoverFile:write recovered data in temppFile
+   end
+end
+   RecoverFile->RecoverFile:close tempFile  
+end
+
+alt Recovered Data successfully written in TempFile
+   group RecoverFile::ReadDataFromTempFile
+   RecoverFile->RecoverFile:openTempfile 
+   RecoverFile->ReadWriteAccessorImpl:OpenWriteOnlyLocal
+   ReadWriteAccessorImpl->RecoverFile:ReadWriteAccessorImpl handle
+   loop tempfile is valid or eof not reached
+     RecoverFile->RecoverFile:read from temp File
+     RecoverFile->ReadWriteAccessorImpl:write data from temp to original file
+   end 
+   alt tempFile is bad
+      RecoverFile->RecoverFile:set Error
+   else tempFile is okay
+      RecoverFile->ReadWriteAccessorImpl:SyncToFile
+   end
+   end
+end
+RecoverFile->RecoverFile:Delete tempFile
+alt recovery is false or above function calls returned Errror
+      RecoverFile->RecoverFile:call ResetFile
+      alt ResetFile failed
+          alt Error is No initial content file exists
+          RecoverFile->RecoverFile:set retVal to true
+          end
+      end
+end
+@enduml

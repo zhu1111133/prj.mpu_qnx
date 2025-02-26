@@ -1,0 +1,113 @@
+@startuml
+
+'
+
+title "\nStatic Config Container Structure\n"
+
+package utils
+{
+    class "const_array_ref<T>" as const_array_ref
+    {
+        T* values
+        size_t size
+        constexpr array_ref<<N>>(T (&vals)[N])
+    }
+
+    class "Container<T>" as Container
+    {
+        using Container<T> = const_array_ref<T>;
+    }
+
+    const_array_ref .. Container
+}
+
+
+class ServiceCfg
+{
+    string serviceName
+    Container<ServiceInstMapping> instanceMappings
+}
+
+class ServiceInstMapping
+{
+    InstanceIdentifier instanceId
+    TransportBindingEnum binding
+    const void* config
+}
+
+ServiceCfg .."1..*" ServiceInstMapping
+
+
+class ServiceIntfCfgSomeIp
+{
+    uint16_t serviceInterfaceId
+    Container<EventCfgSomeIp> eventConfigs
+    Container<MethodCfgSomeIp> methodConfigs
+    Container<FieldCfgSomeIp> fieldConfigs
+}
+
+class ServiceIntfCfgIpc
+{
+    Container<EventCfgIpc> eventConfigs
+    Container<MethodCfgIpc> methodConfigs
+    Container<FieldCfgIpc> fieldConfigs
+}
+
+
+ServiceInstMapping .."0..*" ServiceIntfCfgSomeIp
+ServiceInstMapping .."0..*" ServiceIntfCfgIpc
+
+
+class EventCfgSomeIp
+{
+    string name
+    uint16_t id
+}
+
+class MethodCfgSomeIp
+{
+    string name
+    uint16_t id
+}
+
+class FieldCfgSomeIp
+{
+    string name
+    EventCfgSomeIp notifier
+    MethodCfgSomeIp getter
+    MethodCfgSomeIp setter
+}
+
+ServiceIntfCfgSomeIp .."0..*" EventCfgSomeIp
+ServiceIntfCfgSomeIp .."0..*" MethodCfgSomeIp
+ServiceIntfCfgSomeIp .."0..*" FieldCfgSomeIp
+
+
+
+
+class EventCfgIpc
+{
+    string name
+}
+
+class MethodCfgIpc
+{
+    string name
+}
+
+class FieldCfgIpc
+{
+    name
+    EventCfgIpc notifier
+    MethodCfgIpc getter
+    MethodCfgIpc setter
+}
+
+'Container .. ServiceIntfCfgSomeIp
+ServiceIntfCfgIpc .."0..*" EventCfgIpc
+ServiceIntfCfgIpc .."0..*" MethodCfgIpc
+ServiceIntfCfgIpc .."0..*" FieldCfgIpc
+
+
+
+@enduml

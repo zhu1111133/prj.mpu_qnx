@@ -1,0 +1,24 @@
+@startuml
+
+actor "Adaptive Application" as AA
+entity "core-types\nIinitialize Framework" as CORE
+entity "log-framework-core\ninternal initialization" as LOG
+
+
+group library load
+    LOG --> CORE : impilzit registration \n via symbol decleration\n ara_core_fcinit
+end
+
+group process initialization
+   AA -> CORE : ara::core::Initialize
+
+   CORE -> LOG : ara_core_fcinit
+
+   LOG -> LOG : get config data
+   LOG -> LOG : initialization
+
+   LOG --> CORE : ara::core::InitializationStatus::DONE
+   CORE --> AA : ara::core::InitializationStatus::DONE
+end
+
+@enduml

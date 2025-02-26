@@ -1,0 +1,39 @@
+@startuml RuntimeDeployment
+set namespaceseparator ::
+!include ../../common/CustomSkin.iuml
+
+!include ClassIRuntimeObject.iuml
+
+class svc::crypto::ksp::deployment::HeapRuntimeObject
+{
+    # ara::core::Result<IRuntimeObject::RuntimeData> GetFormattedDataFromRuntimeHandle(\n\
+        ksp::IKeyStorageProvider::CryptoObjectContainerProps targetFormat) const 
+
+    - std::size_t mContainerCapacity
+    - ksp::IKeyStorageProvider::CryptoObjectContainerProps mContainerInfo
+    - std::size_t mContentSize
+    - ksp::IKeyStorageProvider::CryptoObjectContainerProps mContentInfo
+    - bool mIsContentImportData
+    - IRuntimeObject::RuntimeHandle mContent
+    
+}
+
+
+svc::crypto::ksp::deployment::IRuntimeObject <|-- svc::crypto::ksp::deployment::HeapRuntimeObject
+
+
+package svc::crypto::ksp::deployment
+{
+    note left of HeapRuntimeObject
+    RuntimeKeyStore handler which is used
+    in case of FILESYSTEM deployment of keys.
+    The key data is stored during runtime in 
+    the heap memory. This deployment also
+    holds ephemeral plaintext key data in the
+    heap memory
+    end note
+}
+
+
+
+@enduml

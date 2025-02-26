@@ -1,0 +1,24 @@
+@startuml
+skinparam groupInheritance 1
+
+set namespaceSeparator ::
+
+exm::msm::ISpecialStateTransitionCheck <|-- exm::msm::MachineStateManager
+
+class exm::msm::MachineStateManager {
+__ Variables __
+__ Methods __
++  ~MachineStateManager( )
++  MachineStateManager( )
++ SpecialAction CheckTransition(const FuncGroupId&, const FuncGroupStateId&)
+}
+
+
+interface exm::msm::ISpecialStateTransitionCheck {
+__ Variables __
+__ Methods __
++  ~ISpecialStateTransitionCheck( )
++  CheckTransition(FuncGroupId& fgid, FuncGroupStateId& fgsid)
+}
+
+@enduml

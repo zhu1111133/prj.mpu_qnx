@@ -1,0 +1,66 @@
+namespace LIBARADIAGFlatBuffer;
+
+// LIBARADIAG version 4.0
+
+file_identifier "BLIB";
+file_extension "bin";
+
+table LIBARADIAGEcuCfg {
+  functionCluster: string (id:0);
+  versionMajor: int (id:1);
+  versionMinor: int (id:2);
+  sessions: [Session] (id:3);
+  securityLevels: [SecurityLevel] (id:4);
+  operationCycles: [DiagnosticOperationCycle] (id:5);
+  monitors: [DiagnosticMonitor] (id:6);
+  events: [DiagnosticEvent] (id:7);
+  dtcInformations: [DtcInformation] (id:8);
+  conditions: [DiagnosticEnableCondition] (id:9);
+}
+
+table Session {
+  sessionName: string (id:0);
+  sessionId: uint8 (id:1);
+}
+
+table SecurityLevel {
+  securityLevelName: string (id:0);
+  securityLevelValue: uint8 (id:1);
+}
+
+table DiagnosticOperationCycle {
+  operationCycleInstanceSpecifier: string (id:0);
+  operationCycleName: string (id:1);
+}
+
+table DiagnosticMonitor {
+  monitorInstanceSpecifier: string (id:0);
+  eventName: string (id:1);
+  operationCycleName: string (id:2);
+  conditionsMonitor: [EnableCondition] (id:3);
+}
+
+table EnableCondition {
+  conditionInstanceSpecifier: string (id:0);
+  conditionProcessIdentifier: string (id:1);
+}
+
+table DiagnosticEvent {
+  eventInstanceSpecifier: string (id:0);
+  eventName: string (id:1);
+  udsDtcValue: uint32 (id:2);
+  monitorProcessIdentifier: string (id:3);
+  monitorInstanceSpecifier: string (id:4);
+}
+
+table DtcInformation {
+  memoryId: string (id:0);
+  dtcInformationInstanceSpecifier: string (id:1);
+}
+
+table DiagnosticEnableCondition {
+  conditionInstanceSpecifier: string (id:0);
+  conditionState: bool (id:1);
+}
+
+root_type LIBARADIAGEcuCfg;

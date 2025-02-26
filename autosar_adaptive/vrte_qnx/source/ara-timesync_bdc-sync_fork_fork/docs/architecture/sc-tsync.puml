@@ -1,0 +1,13 @@
+@startuml
+    component "TSync Interface" as LA
+    interface SynchronizedTimeBaseConsumer
+    interface SynchronizedTimeBaseProvider
+    interface TimeBase
+    interface Timestamp
+    interface SynchronizedTimeBaseStatus
+    LA -up- SynchronizedTimeBaseConsumer
+    LA -up- SynchronizedTimeBaseProvider
+    LA -left- TimeBase
+    LA -right- Timestamp
+    LA -- SynchronizedTimeBaseStatus
+@enduml

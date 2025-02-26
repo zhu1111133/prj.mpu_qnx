@@ -1,0 +1,97 @@
+@startuml PubSub_Classes
+!pragma teoz true
+
+title Publisher Classes\n
+
+
+' Common basic stuff
+class Provider {}
+
+' Self-contained classes
+class PublisherBase<size_t NSubscribers, typename TPublisherPtmpLayer = PublisherPtmpLayer<>, typename TPublisherPtpLayer = protocol::DefaultLayer> {
+    + bool hasSubscribers()
+    + void registerHasSubscribersCbk(const Function<void(bool)>&)
+    + void unregisterHasSubscribersCbk()
+    + void startOfferSubscription()
+    + void stopOfferSubscription()
+}
+
+class PublisherPtmpLayer<class TPublisherImplementation = void> {
+    mutex lock
+    uint64_t activeSubscribers
+    + ReturnCode receive(PtmpEndpoint&, Msg&, PtpEndpoint&)
+    + void sendData<T>(const T&)
+    + bool activateSubscriber(PtmpEndpoint&, idx)
+    + bool deactivateSubscriber(idx)
+    # bool activateSubscriberImpl(PtmpEndpoint&, idx)
+    # bool deactivateSubscriberImpl(idx)
+    # void sendSubscriptionAcknowledgement(PtpEndpoint&)
+    # size_t getMaxSampleCountForSubscriptionAcknowledgementImpl(PtpEndpoint&)
+    # void handleReceivedMaxSampleCountOfSubscriber(PtpEndpoint&, SubscriberMsg&)
+}
+
+note as NPublisherPtmpLayer
+Subscription state subscribed/unsubscribed 
+is represented in the bit array "activeSubscribers".
+end note
+
+NPublisherPtmpLayer .up. PublisherPtmpLayer
+
+class Publisher<T> {
+    + Publisher(...)
+    + void send(const T&)
+}
+
+PublisherBase --|> Provider
+PublisherBase *-right- PublisherPtmpLayer
+Publisher -right-|> PublisherBase
+
+
+' Loan-restitute classes
+class LoanPublisherBase<size_t NSubscribers, typename PtmpLayer = void, typename PtpLayer = void> {
+    - {static} void ReceiveRestitution(...)
+    - void receiveRestitution(...)
+}
+
+class LoanPublisherPtmpLayer<size_t MaxLoans, class TPublisherImplementation = void> {
+    Creditor creditor
+    + Creditor& getCreditor()
+    + ReturnCode restitute(LoanId)
+    + void sendData(PtmpEndpoint&, SamplePtr<T>&, bool)
+    # void sendLoans(PtmpEndpoint&, LoanId, uint64_t)
+}
+
+class LoanPublisher<T, size_t NSubscribers, size_t MaxLoans, typename PtmpLayer> {
+    SamplePool samplePool
+    + LoanPublisher(ProviderId, IRuntime&, size_t sampleSize)
+    + LoanPublisher(ProviderId, IRuntime&, size_t sampleSize, const loan::ServerConfiguration&)
+    + void init(bool standalone) <<override>>
+    + SamplePtr<T> allocate()
+    + void send(const T&)
+    + void send(SamplePtr<T>&&)
+}
+
+class LoanPublisherPtpLayer {
+    size_t currentSampleCount_
+    + void decrementCurrentSampleCount()
+    + void incrementCurrentSampleCount()
+    + bool isSampleCountLimitNotReached()
+
+}
+
+class MaxSampleCount
+{
+    size_t maxSampleCount_
+    void set(size_t maxSampleCount, size_t maxSlots)
+    size_t get()
+}
+
+LoanPublisherBase --|> PublisherBase
+LoanPublisherBase *-up- LoanPublisherPtpLayer
+LoanPublisherPtpLayer *-right- MaxSampleCount
+LoanPublisherBase *-right- LoanPublisherPtmpLayer
+LoanPublisherPtmpLayer --|> PublisherPtmpLayer
+LoanPublisher -right-|> LoanPublisherBase
+
+
+@enduml

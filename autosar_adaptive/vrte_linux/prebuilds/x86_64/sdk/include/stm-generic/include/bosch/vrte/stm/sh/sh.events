@@ -1,0 +1,13 @@
+@STATEMACHINE | SH_GENERIC_INTERFACE_ID | 0
+
+################################################################################################################
+# Supervision Handler events
+################################################################################################################
+
+#      ----------------------------------------------------------------------------------------------------------------------
+#      | Event name                    | Version    | Sender context | Logging        | Interface ID            | Event ID  |
+#      ----------------------------------------------------------------------------------------------------------------------
+@EVENT | EV_SH_ALIVE_TOKEN             | EV_VERSION | EV_SH          | EV_LOGGING_OFF | SH_GENERIC_INTERFACE_ID | 0x000000001
+@EVENT | EV_SH_ALIVE_TOKEN_RESPONSE    | EV_VERSION | EV_ALL         | EV_LOGGING_OFF | SH_GENERIC_INTERFACE_ID | 0x000000002
+@EVENT | EV_SH_HEARTBEAT_TIMER_EXPIRED | EV_VERSION | EV_SH          | EV_LOGGING_OFF | SH_GENERIC_INTERFACE_ID | 0x000000003
+#      ---------------------------------------------------------------------------------------------------------------------

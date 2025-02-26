@@ -1,0 +1,119 @@
+@startuml
+' 95_detailed_LCM_Errorhandling
+title Reporting to DiagnosticMonitorIF in case of FunctionGroupState transition error 
+
+
+participant "ExM" order 1
+' participant "PDMCC" order 2
+' participant "ExampleApp" order 3
+box "StateManagement" #lightblue
+    participant "PluginManager" order 4
+    participant "FGM" order 6
+    participant "EH" order 8
+    ' participant "CM" order 7
+    participant "DiagnosticMonitorIF" order 9
+end box
+participant "ara::diag" order 10
+
+activate "ExM"
+activate "PluginManager"
+activate "EH"
+activate "ara::diag"
+
+"PluginManager" -[#Black]> "DiagnosticMonitorIF" : StartPlugin
+activate "DiagnosticMonitorIF"
+"PluginManager" -[#Black]> "FGM" : StartPlugin
+activate "FGM"
+note right
+    internally it has to be ensured that
+    DiagnosticMonitorIFPlugin is started 
+    before any FG instance is started by FGM, 
+    thus DiagnosticMonitorIF can consume events 
+    sent from FGM
+end note
+
+== Creation of DiagMonitor instance for a FunctionGroup ==
+
+"FGM" -[#Black]>> "DiagnosticMonitorIF" : event("DefaultFG",EV_EH_DIAGMONITOR_CREATE_INSTANCE)
+"FGM" -[#Black]>> "DiagnosticMonitorIF" : event("DefaultFG",EV_EH_DIAGMONITOR_REGISTER_EVENT)
+note right
+    FunctionGroup registers special conditions 
+    to DiagnosticMonitorIF to be interpreted 
+    as passed or failed events
+end note
+
+"ExM" -[#Black]->> "FGM" : FGx::On successful
+"FGM" -[#Black]>> "EH" : EV_FGM_SET_FG_STATE_SUCCESS, FGx::On
+"EH" -[#Black]>> "DiagnosticMonitorIF" : EV_FGM_SET_FG_STATE_SUCCESS, FGx::On
+"DiagnosticMonitorIF" -[#Black]> "ara::diag" : ReportMonitorAction(ara::diag::MonitorAction::kPassed) \nfor FGx monitor instance
+
+
+== FunctionGroup state transition failed ==
+
+"FGM" -[#Black]>> "ExM" : SetState(specifcFG, specificState)
+"ExM" -[#Black]->> "FGM" : kFailed
+
+"FGM" -[#Black]>> "EH" : event(specifcFG, EV_FGM_SET_FG_STATE_FAIL)
+"EH" -[#Black]>> "DiagnosticMonitorIF" : event(specifcFG, EV_FGM_SET_FG_STATE_FAIL)
+"DiagnosticMonitorIF" -[#Black]> "ara::diag" : ReportMonitorAction(ara::diag::MonitorAction::kFailed)\n for specifcFG
+
+
+== Removal of a FunctionGroup scenario ==
+"FGM" -[#Black]>> "DiagnosticMonitorIF" : event(EV_EH_DIAGMONITOR_DESTROY_INSTANCE,"DefaultFG")
+note right
+    Removing a FunctionGroup may occur during an update session.
+    As the FG (its linked monitorInstanceId) is registered to 
+    DiagnostigMonitor when it is started, if removed, then the
+    ungeristration at DiagnosticMonitorIF is mandatory.
+end note
+
+' == ComponentStateChange failed ==
+' "ExampleApp" -[#Black]> "CM" : registerComponentStateRequest()
+' "CM" -[#Black]> "ExampleApp" : registerComponentStateStatus()
+' "CM" -[#Black]> "EH" : event_DiagMonitorActive(ComponentState, Init)
+' "EH" -[#Black]> "DiagnosticMonitorIF" : DiagMonitorActive(ComponentState, kPassed)
+' "DiagnosticMonitorIF" -[#Black]-> "ara::diag" : ReportMonitorAction(ara::diag::MonitorAction::kPassed)
+
+' note right
+' this is only required as 
+' initialisation
+' end note
+
+' loop while number of retries &lt; M
+' "CM" -[#Black]> "ExampleApp" : TriggerOut_ComponentStateRequest(On)
+' "ExampleApp" -[#Black]> "CM" : TriggerOut_ComponentStateStatus(kFailed)
+' "CM" -[#Black]> "CM" : ComponentState_Timeout(10s)
+' end
+' note left
+' M - Number of retrials of ComponentStateChange Requests
+' end note 
+' "CM" -[#Black]> "EH" : event(Specific_COMPONENT_FAILED)
+' "EH" -[#Black]> "DiagnosticMonitorIF" : DiagMonitorAction(ComponentState, kFailed)
+' "DiagnosticMonitorIF" -[#Black]-> "ara::diag" : ReportMonitorAction(ara::diag::MonitorAction::kFailed)
+
+' == DomainStateChange failed ==
+' "FGM" -[#Black]>> "ExM" : SetState(DominFG, kOn)
+' "ExM" -[#Black]> "PDMCC" : start(pdmcc)
+' "ExM" -[#Black]->> "FGM" : SetState(DomainFG, kSuccess)
+' "FGM" -[#Black]> "CM" : event(DomainFG_SUCCESS)
+' "CM" -[#Black]> "EH" : DiagMonitorActive(DomainState, Init)
+' "EH" -[#Black]> "DiagnosticMonitorIF" : DiagMonitorActive(DomainState, KPassed)
+' "DiagnosticMonitorIF" -[#Black]-> "ara::diag" : ReportMonitorAction(ara::diag::MonitorAction::kPassed)
+
+' note right
+' this is only required as 
+' initialisation
+' end note
+' loop value="while number of retries &lt; P
+' "CM" -[#Black]> "PDMCC" : TriggerOut_ComponentStateRequest(kOn)
+' "PDMCC" -[#Black]> "CM" : TriggerOut_ComponentStateStatus(kFailed)
+' "CM" -[#Black]> "CM" : ComponentStateTimeOut(10s)
+' end
+' note left
+' P - Number of retrials of Domain StateChange Requests
+' end note 
+' "CM" -[#Black]> "FGM" : event(DomainFG RestartRequest)
+' "CM" -[#Black]> "EH" : event(DomainState_FAILED)
+' "EH" -[#Black]> "DiagnosticMonitorIF" : DiagMonitorAction(DomainState, kFailed)
+' "DiagnosticMonitorIF" -[#Black]-> "ara::diag" : ReportMonitorAction(ara::diag::MonitorAction::kFailed)
+@enduml

@@ -1,0 +1,45 @@
+@startuml
+
+component "\n\nProcess\n\n" as process
+component "\n\n<<process>>\n   STM\n\n" as stm
+component "\n\n<<process>>\n   PHM\n\n" as phm
+component "\n\n<<process>>\n   UCM\n\n" as ucm
+component "\n\n<<process>>\n   App\n\n" as app
+component "\n\nOperating System\n\n" as os
+component "\n\n   <<lib>>\nExMConfig\n\n" as exmConfig
+component "\n\n<<process>>\n   EXM\n\n" as exm #AAAA00
+
+' Type of processes
+process <|-down- stm
+process <|-down- app
+process <|-down- phm
+process <|-down- ucm
+exm .up.> process : starts
+
+' ExecutionClient interface
+exm -up- ExecutionClient : provides
+process -down-> ExecutionClient: uses
+
+' ProcessStateClient interface
+exm -right- ProcessStateClient : provides
+phm "1" -down-> ProcessStateClient: uses
+
+' StateCloent interface
+exm -- StateClient : provides
+stm "1" -down-> StateClient: uses
+
+' UcmsIpc interface
+exm "1" -> UcmTriggerReceiver : uses
+ucm -down-- UcmTriggerReceiver : provides
+
+' Other libraries and OS
+exm --> exmConfig : uses
+exm -left-> ara_log : uses
+exm --> flatcfg : uses
+exm -down-> os : uses
+
+' SupervisecEntity interface
+ phm -right- SupervisedEntity : provides
+ exm "1" -down-> SupervisedEntity: uses
+
+@enduml

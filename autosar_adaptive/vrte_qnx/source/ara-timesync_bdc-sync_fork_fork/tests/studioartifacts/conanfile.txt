@@ -1,0 +1,5 @@
+[generators]
+virtualenv
+
+[build_requires]
+vrte_fs_processor_cli/10.17.2@vrte-ci/stable

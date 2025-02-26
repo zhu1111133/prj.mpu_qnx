@@ -1,0 +1,68 @@
+' \copyright  (c) 2022 Robert Bosch GmbH. All rights reserved.
+'
+@startuml
+title Conversation FSM
+
+[*] --> TopLevelStatus
+
+state TopLevelStatus {
+
+    TopLevelStatus : default / vFsmInitialize
+
+    [*] -> IdleState
+
+    IdleState --> ActiveState
+    note on link
+        evReceivedRequest / {} ^ evReceivedRequest
+        evReceivedTP / {} ^ evReceivedTP
+        evReceptionStart / {}
+    end note
+
+    state ActiveState {
+
+        ActiveState : entry / { vFsmActivated }
+        ActiveState : exit / { vFsmDeactivated }
+
+        [*] -> TesterPresentState
+        TesterPresentState : evCancelRequest [bFsmIsS3TimerStarted] / {}
+        TesterPresentState : evStartTimerS3 [bFsmIsS3TimerStarted] / {}
+        TesterPresentState : evStartTimerS3 [bFsmIsS3TimerRequired] / { vFsmStartTimerS3 }
+        TesterPresentState : evReceivedTP / { vFsmStopTimerS3 } ^ evStartTimerS3
+        TesterPresentState : evReceptionStart / { vFsmStopTimerS3 }
+        TesterPresentState : evReceptionCanceled / { vFsmStartTimerS3 }
+
+        TesterPresentState ----> RequestPendingState
+        note on link
+            evReceivedRequest [bFsmIsS3TimerAffected] / { vFsmStopTimerS3 vFsmStartProcessing }
+            evReceivedRequest / { vFsmStartProcessing }
+        end note
+
+        TesterPresentState --> IdleState
+        note on link
+            evIdle / { vFsmStopTimerS3 }
+            evCancelRequest [bFsmIsS3TimerAffected] / { vFsmStopTimerS3 }
+            evCancelRequest  / {}
+            evStartTimerS3 / { vFsmStopTimerS3 }
+            evTimeoutS3 / { vFsmStopTimerS3 }
+        end note
+
+        RequestPendingState : entry / { vFsmResetP2Counter vFsmStartTimerP2 }
+        RequestPendingState : exit / { vFsmStopTimerP2 vFsmResetP2Counter }
+        RequestPendingState : evTimeoutP2 / { vFsmIncrP2Counter vFsmSendResponsePending }
+        RequestPendingState : evTimeoutS3 [bFsmIsS3TimerAffected] / {}
+        RequestPendingState : evTimeoutS3 / {} ^ evCancelRequest
+        RequestPendingState : evRequestProcessed  / { vFsmRequestProcessed }
+        RequestPendingState : evReceivedTP [bFsmIsS3TimerAffected] / {}
+        RequestPendingState : evReceivedTP [bFsmIsS3TimerRequired] / { vFsmStopTimerS3 vFsmStartTimerS3 }
+
+        RequestPendingState --> TesterPresentState
+        note on link
+            evRequestProcessed / { vFsmRequestProcessed } ^ evStartTimerS3
+            evCancelRequest / { vFsmSetSuppressResponse vFsmSendBusyRepeatWithCondition vFsmStopProcessing } ^ evCancelRequest
+            evTimeoutP2 [bFsmIsP2CounterMaxExceeded] / { vFsmSetSuppressResponse vFsmSendGeneralReject vFsmStopProcessing } ^ evStartTimerS3
+        end note
+    }
+}
+@enduml
+
+

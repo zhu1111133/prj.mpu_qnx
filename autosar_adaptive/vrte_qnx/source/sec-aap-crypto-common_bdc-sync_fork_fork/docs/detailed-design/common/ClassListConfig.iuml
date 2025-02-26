@@ -1,0 +1,66 @@
+@startuml ClassListConfig
+
+!include CustomSkin.iuml
+
+interface svc::crypto::config::IKeyManagerConfig
+{
+    using KeySlotIdVecType = ara::core::Vector<ksp::KeySlotId>
+
+    ara::core::Result<void> Parse()
+
+    + {abstract} ara::core::Result<const KeySlotIdVecType> getAllKeySlotIds(ara::crypto::ipc::E_ServiceProvider handletype)
+    + {abstract} ara::core::Result<ksp::KeySlotId> getKeySlotId(const ara::core::InstanceSpecifier& iSpec, uid_t peerUid) const
+    + {abstract} ara::core::Result<ara::crypto::ipc::E_ServiceProvider> getAssociatedProviderHandle(ksp::KeySlotId keyslotId) const
+    + {abstract} ara::core::Result<ara::crypto::keys::KeySlotPrototypeProps> getPrototypeProps(ksp::KeySlotId keyslotId) const
+    + {abstract} ara::core::Result<const ksp::KeyDeploymentProperties> getKeyDeployment(const ksp::KeySlotId keyslotId) const
+    + {abstract} ara::core::Result<ksp::CryptoProviderConfigMapping> GetCryptoProviderConfigMapping() const
+    + {abstract} ara::core::Result<ksp::CryptoProviderIdMapping> GetCryptoProviderIdMapping() const
+    + {abstract} ara::core::Result<ara::crypto::ipc::crypto_providers::CryptoProviderId> GetCryptoProviderId(const ara::core::InstanceSpecifier& instanceSpec, uid_t uid) const
+}
+
+class svc::crypto::config::ConfigFactory
+{
+    +bool Init(const std::string& keyParserType, const std::string& rootPath)
+    +IKeyManagerConfig& GetInstance()
+    +bool IsEcuCfgConfigSelected()
+}
+
+class KeySlotConfigurationType $spotType
+{
+    ara::core::InstanceSpecifier keySlotInstanceSpecifier
+    ara::crypto::keys::KeySlotPrototypeProps prototypeProps
+    ksp::KeyDeploymentProperties DeploymentProps
+    CryptoProviderHandleType associatedCryptoProvider
+}
+
+struct CryptoProviderConfiguration $spotType
+{
+    ara::crypto::ipc::crypto_providers::CryptoProviderId providerId
+    ara::core::Map<ara::core::InstanceSpecifier, std::string> mappedInstanceSpecifiers
+}
+
+class KeySlotMapType $spotMap 
+{ 
+    ksp::KeySlotId 
+    KeySlotConfigurationType
+}
+
+class CryptoProviderConfigurationMap $spotMap 
+{ 
+    ProviderShortNameString 
+    CryptoProviderConfiguration
+}
+
+class svc::crypto::config::EcuCfgKeyManagerConfig
+{
+    -KeySlotMapType keySlotConfiguration 
+    -CryptoProviderConfigurationMap mCryptoProviderConfiguration
+}
+
+struct KeyDeploymentProperties $spotType
+{
+    KeyDeploymentType DeploymentType
+    std::string DeploymentDetails
+}
+
+@enduml

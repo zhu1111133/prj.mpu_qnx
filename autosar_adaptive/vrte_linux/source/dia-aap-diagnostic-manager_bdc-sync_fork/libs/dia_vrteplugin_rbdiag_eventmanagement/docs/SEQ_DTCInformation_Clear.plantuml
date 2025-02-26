@@ -1,0 +1,57 @@
+@startuml
+'@copyright 2023 ETAS GmbH. All rights reserved.
+
+title dia_vrteplugin_rbdiag_eventmanagement: DTCInformation Clear
+
+skinparam wrapWidth 200
+
+participant "dia::dem::Engine" as DemEngine
+participant "CRbDiagDTCInformationSkeleton" as dtcInfoSkeleton
+boundary "CRbDiagDTCInformationSkeleton" as dtcInfoSkeletonBase
+
+dtcInfoSkeletonBase<<-] : ara::com method call
+  dtcInfoSkeletonBase->dtcInfoSkeleton++ : ara::core::Future<OutputClear> Clear( DTCGroupType f_DTCGroup )
+
+    dtcInfoSkeleton->dtcInfoSkeleton : std::vector<uint16_t> memID (m_memID)
+    dtcInfoSkeleton->dtcInfoSkeleton : m_promiseClear = std::make_unique<ara::core::Promise<OutputClear>>()
+    dtcInfoSkeleton->dtcInfoSkeleton : result = ukernel::queryInterface<IDem>( &IDem_p )
+
+    alt ( DIA_SUCCESS != result ) || ( nullptr == IDem_p )
+      dtcInfoSkeleton->dtcInfoSkeleton : m_promiseClear->set_value( kFailed )
+      dtcInfoSkeleton-->dtcInfoSkeletonBase: m_promiseClear->get_future()
+    end
+
+    dtcInfoSkeleton->dtcInfoSkeleton : result = ukernel::setInterfaceListener<IDemListener>( this )
+    alt ( DIA_SUCCESS != result )
+      dtcInfoSkeleton->dtcInfoSkeleton : m_promiseClear->set_value( kFailed )
+      dtcInfoSkeleton-->dtcInfoSkeletonBase: m_promiseClear->get_future()
+    end
+
+    dtcInfoSkeleton->DemEngine++ : IDem_p->clearDTC( memID, f_DTCGroup )
+    return result
+    alt DIA_SUCCESS != result
+      dtcInfoSkeleton->dtcInfoSkeleton : m_promiseClear.set_value( kFailed )
+      dtcInfoSkeleton->dtcInfoSkeleton : ukernel::unsetInterfaceListener<IDemListener>( this )
+    end
+    dtcInfoSkeleton-->dtcInfoSkeletonBase: m_promiseClear->get_future()
+
+dtcInfoSkeletonBase->>] : ara::com return value
+
+...
+    alt
+      DemEngine->dtcInfoSkeleton++ : pListener->vOnClearResult()
+        dtcInfoSkeleton->dtcInfoSkeleton : m_promiseClear.set_value( kNoError )
+        dtcInfoSkeleton->dtcInfoSkeleton : ukernel::unsetInterfaceListener<IDemListener>( this )
+      return
+
+    else
+      DemEngine->dtcInfoSkeleton++ : pListener->vOnClearError( error )
+      alt DIA_E_OUT_OF_RANGE == error
+        dtcInfoSkeleton->dtcInfoSkeleton : m_promiseClear.set_value( kWrongDtc )
+      else
+        dtcInfoSkeleton->dtcInfoSkeleton : m_promiseClear.set_value( kMemoryError )
+      end
+      dtcInfoSkeleton->dtcInfoSkeleton : ukernel::unsetInterfaceListener<IDemListener>( this )
+      return
+    end
+@enduml

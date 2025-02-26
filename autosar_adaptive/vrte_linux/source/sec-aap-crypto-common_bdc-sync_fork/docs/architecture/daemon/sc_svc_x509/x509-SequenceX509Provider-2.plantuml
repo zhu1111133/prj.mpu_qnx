@@ -1,0 +1,202 @@
+@startuml SequenceX509Provider
+
+box "sc_svc_x509"
+
+participant "//svc::crypto::handlers//\n**X509Provider**" as Handler
+participant "//svc::crypto::certstore//\n**CertificateContainer**" as CertContainer
+participant "//svc::crypto::certstore//\n**ICertLib**" as CertLib
+participant "//svc::crypto::certstore//\n**CertSlotManager**" as CertManager
+participant "//svc::crypto::certstore//\n**RamCertContainer**" as RamCertContainer
+participant "//svc::crypto::certstore//\n**CertificateIOIHandleIdUtils**" as CertUtils
+participant "//svc::crypto::certstore//\n**ICertManagerConfig**" as CertManagerConfig
+
+end box
+
+== X509ParseCertificate Start ==
+
+-> Handler : handleClientRequest(ReqID::X509ParseCertificate)
+activate Handler
+    Handler -> Handler : handleX509ParseCertificate()
+        activate Handler #LightSalmon
+            Handler -> CertContainer : ParseCertificate(ReadOnlyMemRegion,certificateAttributes&,CertificateIOIHandleId&)
+                activate CertContainer
+                    CertContainer -> CertContainer : Check arguments (serializedCert.data() and serializedCert.size())
+                    alt#Gold #LightPink Arguments are invalid
+                        CertContainer --> Handler : CryptoErrc::kInvalidArgument: Invalid certificate size or nullptr
+                        <-- Handler : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kInvalidArgument
+                    else #lightblue Arguments are valid
+                        alt#Yellow certAttr.certFormat == Serializable::kFormatPemEncoded
+                            CertContainer -> CertLib : CertificatePemToDer(serializedCert)
+                            activate CertLib 
+                                alt#SkyBlue #LightPink Conversion failed
+                                    CertLib --> CertContainer : Error 
+                                    CertContainer --> Handler : CryptoErrc::kInsufficientResource: failed to convert certificate to DER
+                                    <-- Handler : CryptoErrc::kInsufficientResource
+                                else #PaleGreen Conversion succeeded
+                                    CertLib --> CertContainer : derCert = ara::crypto::ReadOnlyMemRegion{convPemCert}
+                                end
+                            deactivate CertLib
+                        else certAttr.certFormat == Serializable::kFormatDerEncoded
+                            CertContainer -> CertContainer :  derCert = serializedCert
+                        else #LightPink unsupported format
+                            CertContainer --> Handler : CryptoErrc::kUnsupportedFormat: unsupported format!
+                            <-- Handler : CryptoErrc::kUnsupportedFormat
+                        end
+                            CertContainer -> CertLib : DecodeCertificate(derCert, certAttr)
+                        activate CertLib
+                            alt#Orange #LightPink Decode failed
+                                CertLib --> CertContainer : CryptoErrc::kInvalidArgument : ParseCert failed
+                                CertContainer --> Handler : CryptoErrc::kInvalidArgument 
+                                <-- Handler : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kInvalidArgument
+                            else #LightPink Unsupported signature algorithm
+                                CertLib --> CertContainer : CryptoErrc::kUnsupported : Unsupported signature algorithm
+                                CertContainer --> Handler : CryptoErrc::kUnsupported
+                                <-- Handler : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kUnsupported
+                            else #LightPink Invalid key length algorithm
+                                CertLib --> CertContainer : CryptoErrc::kInsufficientResource : Invalid key length algorithm
+                                CertContainer --> Handler : CryptoErrc::kInsufficientResource
+                                <-- Handler : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kInsufficientResource
+                            else #PaleGreen Decode succeeded
+                                CertLib --> CertContainer : decodedCert (Success result)
+                            end
+                        deactivate CertLib
+                            CertContainer -> CertContainer : instantiateCert(outKeyContentProps, derCert)
+                        activate CertContainer #LightGray
+                            CertContainer -> RamCertContainer : Insert(serializedCert, certificateRow)
+                            activate RamCertContainer
+                                RamCertContainer -> RamCertContainer : AllocateElement(serializedCert.size())
+                                alt#SkyBlue #LightPink Insert failed
+                                    RamCertContainer --> CertContainer : CryptoErrc::kInsufficientResource: Error in Allocating memory for Crypto Object of size
+                                    CertContainer --> Handler : CryptoErrc::kInsufficientResource: Allocate failed
+                                    <-- Handler : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kInsufficientResource
+                                else #PaleGreen Insert succeeded
+                                     RamCertContainer --> CertContainer : Result<RamCertId>
+                                end
+                            deactivate RamCertContainer
+                            CertContainer -> CertUtils : CertificateHandleSetMSB(certId.Value())
+                            activate CertUtils
+                                CertUtils --> CertContainer : Retrun Result with CertificateIOIHandleId
+                            deactivate CertUtils
+                            CertContainer --> CertContainer : 
+                        deactivate CertContainer
+                            CertContainer --> Handler : Result<void>
+                    end
+                deactivate CertContainer
+        deactivate Handler
+    <-- Handler : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kNoError
+deactivate Handler 
+
+==  X509ProviderLoadCertificate Start ==
+
+-> Handler : handleClientRequest(ReqID::X509ProviderLoadCertificate)
+activate Handler
+    Handler -> Handler : handleX509ProviderLoadCertificate()
+    activate Handler #LightSalmon
+        Handler -> Handler : ConvertToInstanceSpecifier(mShmObj->buffType.inOut_1, mShmObj->buffType.inOutSz_1)
+        activate Handler #LightGray
+            Handler --> Handler: Result<ara::core::InstanceSpecifier>
+        deactivate Handler
+        alt#Gold #LightPink instSpecRes.HasValue() invalid
+            Handler --> Handler:  CryptoErrc::kAccessViolation : wrong buffer, no instance specifier data
+            <-- Handler : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kAccessViolation
+        else #lightblue instSpecRes.HasValue() valid
+            Handler -> CertContainer : LoadCertificate(instSpecRes.Value(), mShmObj->certAttr,mShmObj->KeyHandleId)
+            activate CertContainer
+                CertContainer -> CertContainer : loadOpenCertSlot(instanceSpecifier, readOnly)
+                activate CertContainer #LightGray
+                    CertContainer -> CertManager : loadCertSlot(instanceSpecifier) 
+                    activate CertManager
+                        CertManager -> CertManagerConfig : GetCertSlotId(instanceSpec)
+                        activate CertManagerConfig
+                            note left of CertManagerConfig
+                                It will look for CertSlotId in mCertSlotConfig map by using instancespecifier passed.
+                            endnote
+                            alt#SkyBlue #LightPink Failure case : CertSlotId Not Found by instanceSpec
+                                CertManagerConfig --> CertManager : CryptoErrc::kUnreservedResource      
+                                CertManager --> CertContainer : CryptoErrc::kUnreservedResource : Instance specifier not found in config 
+                                CertContainer --> Handler : CryptoErrc::kUnreservedResource : CertSlot not found   
+                                <-- Handler : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kUnreservedResource
+                            else #PaleGreen Success case : CertSlotId Found by instanceSpec
+                                CertManagerConfig --> CertManager: Result<CertSlotId>
+                            end
+                        deactivate CertManagerConfig
+                        CertManager -> CertManager : loadCertSlot(certSlotId.Value())
+                        note right of CertManager
+                            You can observe that the calls from loadCertSlot are similar to the X509ProviderImport calls mentioned above.
+                        endnote
+                        activate CertManager #LightSeaGreen
+                        CertManager --> CertManager : CertSlotId
+                        deactivate CertManager
+                        CertManager --> CertContainer : Result<CertSlotId>
+                    deactivate CertManager
+                    CertContainer -> CertManager : getRuntimeVersionOfCertSlot(certSlotResult.Value())
+                    activate CertManager
+                        CertManager -->  CertContainer : Result<CertSlotVersion>
+                    deactivate CertManager
+                    CertContainer -> CertManager : openCertSlot(slotHandle.Id, rw)
+                    activate CertManager
+                        CertManager -->  CertContainer : Result<void>
+                    deactivate CertManager
+                    CertContainer --> CertContainer : CertSlotHandleType
+                deactivate CertContainer
+                CertContainer -> CertManagerConfig : GetContentProps(slotHandle.Value().Id)
+                activate CertManagerConfig
+                    CertManagerConfig -> CertManagerConfig : readCertFileData(certSlotId)
+                    CertManagerConfig --> CertContainer : Result<CertSlotContentProps>
+                deactivate CertManagerConfig
+                CertContainer -> CertManagerConfig : GetCertMaterial(slotHandle.Value().Id)
+                activate CertManagerConfig
+                    CertManagerConfig -> CertManagerConfig : readCertFileData(certSlotId)
+                    CertManagerConfig --> CertContainer : Result<std::vector<std::uint8_t>>
+                deactivate CertManagerConfig
+                CertContainer -> CertLib : DecodeCertificate(ara::crypto::ReadOnlyMemRegion{certMaterialRes.Value()},certAttr)
+                activate CertLib
+                    CertLib -> CertLib : ParseCert(&wolfsslCert, CERT_TYPE, NO_VERIFY, nullptr)
+                    alt#Orange #LightPink DecodeCertificate failed
+                        CertLib --> CertContainer : CryptoErrc::kInsufficientResource : ParseCert failed
+                        CertContainer --> Handler : CryptoErrc::kInsufficientResource 
+                        <-- Handler : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kInsufficientResource
+                    else #PaleGreen DecodeCertificate succeeded
+                        CertLib --> CertContainer : Result<void>
+                    end
+                    CertLib -> CertLib : CheckCopyStringFields(stringFields)
+                    alt#Orange #LightPink CopyStringFields failed
+                        CertLib --> CertContainer : CryptoErrc::kInsufficientResource : Message %s length is invalid
+                        CertContainer --> Handler : CryptoErrc::kInsufficientResource 
+                        <-- Handler : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kInsufficientResource
+                    else #PaleGreen CopyStringFields succeeded
+                        CertLib --> CertContainer : Result<void>
+                    end
+                    CertLib -> CertLib : CheckCopyDateFields(dateFields)
+                    alt#Orange #LightPink CopyDateFields failed
+                        CertLib --> CertContainer : CryptoErrc::kInsufficientResource : Error in getting %s Info
+                        CertContainer --> Handler : CryptoErrc::kInsufficientResource 
+                        <-- Handler : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kInsufficientResource
+                    else #PaleGreen CopyDateFields succeeded
+                        CertLib --> CertContainer : Result<void>
+                    end
+                    CertLib -> CertLib : decodePublicKeyAlgId(wolfsslCert)
+                    alt#Orange #LightPink decodePublicKeyAlgId failed
+                        CertLib --> CertContainer : CryptoErrc::kInsufficientResource : Invalid key length algorithm
+                        CertContainer --> Handler : CryptoErrc::kInsufficientResource 
+                        <-- Handler : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kInsufficientResource
+                    else #PaleGreen decodePublicKeyAlgId succeeded
+                        CertLib --> CertContainer : Result<ara::crypto::CryptoAlgId>
+                    end
+                    CertLib -> CertLib : decodePublicKeySigType(wolfsslCert,decodedCert)
+                    alt#Orange #LightPink decodePublicKeySigType failed
+                        CertLib --> CertContainer : CryptoErrc::kUnsupported : Unsupported signature algorithm
+                        CertContainer --> Handler : CryptoErrc::kUnsupported 
+                        <-- Handler : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kUnsupported
+                    else #PaleGreen decodePublicKeySigType succeeded
+                        CertLib --> CertContainer : Result<void>
+                    end
+                deactivate CertLib
+                CertContainer --> Handler : Result<void>
+            deactivate CertContainer 
+        end
+    deactivate Handler
+    <-- Handler : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kNoError      
+deactivate Handler
+
+@enduml

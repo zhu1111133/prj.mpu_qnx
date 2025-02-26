@@ -1,0 +1,27 @@
+@startuml
+'@copyright 2021-2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+
+title Interfaces of rb_diag_udsservices
+
+'API interfaces
+() "ara::diag::Authentication" -- [rb_diag_udsservices]
+() "ara::diag::CancellationHandler" -- [rb_diag_udsservices]
+() "ara::diag::ClientAuthentication" -- [rb_diag_udsservices]
+() "ara::diag::ClientAuthenticationHandle" -- [rb_diag_udsservices]
+() "ara::diag::Conversation" -- [rb_diag_udsservices]
+() "ara::diag::EcuResetRequest" -- [rb_diag_udsservices]
+() "ara::diag::ExternalAuthentication" -- [rb_diag_udsservices]
+() "bosch::vrte::dia::GenericDataElement" -- [rb_diag_udsservices]
+() "ara::diag::GenericDataIdentifier" -- [rb_diag_udsservices]
+() "ara::diag::GenericRoutine" -- [rb_diag_udsservices]
+() "ara::diag::GenericUDSService" -- [rb_diag_udsservices]
+() "ara::diag::MetaInfo" -- [rb_diag_udsservices]
+() "ara::diag::SecurityAccess" -- [rb_diag_udsservices]
+() "ara::diag::ServiceValidation" -- [rb_diag_udsservices]
+() "ara::diag::DiagUdsNrcErrorDomain" -- [rb_diag_udsservices]
+
+interface ServiceHandler<<ara::com>> 
+[rb_diag_udsservices] -- ServiceHandler 
+ServiceHandler )-- [dia_vrteplugin_rbdiag_udsservices]
+
+@enduml

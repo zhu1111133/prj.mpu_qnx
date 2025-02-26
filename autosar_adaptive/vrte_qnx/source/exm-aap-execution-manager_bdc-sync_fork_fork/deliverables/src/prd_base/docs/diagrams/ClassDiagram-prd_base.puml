@@ -1,0 +1,229 @@
+@startuml
+skinparam groupInheritance 1
+
+set namespaceSeparator ::
+
+interface exm::prd::IExecInfo
+interface exm::prd::IExecInstanceStaticDataAccessor
+interface exm::prd::IResourceGroupStaticDataAccessor
+interface exm::fds::IProcessFd
+interface exm::utils::ISecurityPolicy
+interface exm::apl::IExecutor
+interface exm::apl::IProcess
+
+exm::prd::IExecInfo <|-- exm::prd::ExecInfo
+exm::apl::IExecutor <|--- exm::prd::ProcessDriverBase
+exm::utils::IThread <|-- exm::prd::ProcessDriverBase
+
+exm::prd::ProcessDriverBase *--- exm::utils::Thread
+exm::prd::ProcessDriverBase *---- exm::prd::ExecInfo
+exm::prd::ProcessDriverBase *-- exm::prd::StateReporter
+exm::prd::ProcessDriverBase *-- exm::fds::IProcessFd
+exm::prd::ProcessDriverBase *--- exm::prd::IExecInstanceStaticDataAccessor
+exm::prd::ProcessDriverBase *-- exm::prd::IResourceGroupStaticDataAccessor
+exm::prd::ProcessDriverBase *-- exm::prd::IExecInfo
+exm::prd::ProcessDriverBase *--- exm::utils::Mutex
+exm::prd::ProcessDriverBase *--- exm::utils::ISecurityPolicy
+exm::prd::ProcessDriverBase *--- exm::utils::SchedulingParameters
+exm::prd::ProcessDriverBase *-- exm::rep::ICriticalError
+exm::prd::ProcessDriverBase *-- exm::apl::IProcess
+exm::prd::ProcessDriverBase *-- exm::StdReturnType
+
+exm::prd::StateReporter *-- exm::prd::StateNotification
+
+interface exm::prd::IExecInstanceStaticDataAccessor {
+__ Variables __
+__ Methods __
++ IExecInstanceStaticDataAccessor()
++ ~IExecInstanceStaticDataAccessor()
++ StdReturnType GetAppInfo(AppInstId appId,
+            utils::ApplicationInfo& appInfo) = 0
++ StdReturnType GetExecutableName(AppInstId appId,
+            utils::exeString& executableName) = 0
++ StdReturnType GetProcessStaticAttributes(
+            AppInstId appId, size_t appCwdsize,
+            uint8_t max_arguments, uint8_t max_envvars,
+            utils::ProcessStaticAttributes& attr) = 0
+}
+
+interface exm::prd::IResourceGroupStaticDataAccessor {
+__ Variables __
+__ Methods __
++ IResourceGroupStaticDataAccessor()
++ ~IResourceGroupStaticDataAccessor()
++ uint16_t GetWindowSize() = 0
++ uint32_t GetNumberOfResourceGroups() = 0
++ StdReturnType GetResourceGroup
+        (uint32_t index_value,
+        utils::ResourceGroup& rgroup) = 0
+}
+
+class exm::prd::ExecInfo {
+__ Variables __
+__ Methods __
++  ExecInfo( )
++  ~ExecInfo( )
++  ExecInfo(const ExecInfo&)
++ utils::Mutex& getMutex( )
++  getAppId(pid_t pid)
++  getPid(AppInstId appId, pid_t& pid)
++  setPidUnsafe(AppInstId appId, pid_t pid)
++  resetPid(AppInstId appId)
+__ Operators __
++ ExecInfo& = const ExecInfo&
+}
+
+interface exm::prd::IExecInstanceStaticDataAccessor {
+__ Variables __
+__ Methods __
++  GetAppInfo(AppInstId appId,
+            utils::ApplicationInfo& appinfo)
++  GetExecutableName(AppInstId appId,
+            utils::exeString& executableName)
++  GetProcessStaticAttributes(AppInstId appId,
+            size_t appCwdsize, uint8_t max_arguments,
+            uint8_t max_envvars,
+            utils::ProcessStaticAttributes& attributes)
+__ Operators __
+}
+
+class exm::prd::StateReporter {
+__ Variables __
+- utils::PmrMap<AppInstId, pipc_sa::pimp::Socket<utils::PIPC_MAXPAYLOAD,
+            utils::PIPC_QUEUE_SIZE>*> m_processes
+- pipc_sa::pimp::Socket<utils::PIPC_MAXPAYLOAD,
+            utils::PIPC_QUEUE_SIZE> sockets[MAX_PROCESSES]
+- utils::Mutex guard
+- StateNotification stateNotif
+- apl::IProcess* iprocess
+- rep::ICriticalError& criticalError
+- fds::IFileDescriptor& fdGetter
+- utils::Thread thread
+- bool isStarted
+- std::atomic<bool> cancelStateReporter
+- uint32_t nOfProcesses
+__ Methods __
++  StateReporter(rep::ICriticalError& repRef,
+            fds::IFileDescriptor& fdGetter_)
++ ~StateReporter()
++ StdReturnType Start(apl::IProcess* iproc)
++ StdReturnType Join()
++ StdReturnType Cancel()
++ StdReturnType PrepareProcess(const AppInstId appId)
++ StdReturnType ReportClientFeedback(const AppInstId appId,
+            StdReturnType response)
++ StdReturnType ReportStateChangesIfPossible(const AppInstId appId)
++ StdReturnType DirectReportState(const AppInstId appId,
+            StateNotification::Type type)
++ StdReturnType DirectReportState(const AppInstId appId,
+            StateNotification::Type type,
+            apl::IProcess::AppTermState termState, siginfo_t& info)
+- StdReturnType ReadNextMessage(PipcMessage& message,
+            const AppInstId appId)
+- bool HasProcess(const AppInstId appId)
+- StdReturnType InsertProcess(const AppInstId appId)
+- StdReturnType ReportStateChange(const AppInstId appId)
+- StdReturnType HandleReportingPipes()
+- void HandleRepPipes()
+- void routine()
+}
+
+class exm::prd::StateNotification {
+__ Variables __
++ enum class Type
+- class Message
+- rep::ICriticalError& criticalError
+- apl::IProcess* iprocess
+- utils::Thread thread
+- utils::Expectations expectation
+- utils::RingBuffer<Message, NOTIFICATION_RING_DEPTH> ring
+- bool isStarted
+- std::atomic<bool> cancelFlag
+__ Methods __
++ StateNotification(rep::ICriticalError& repRef)
++ ~StateNotification(rep::ICriticalError& repRef)
++ StdReturnType Start(apl::IProcess& iproc)
++ StdReturnType Join()
++ StdReturnType Cancel()
++ StdReturnType Send(AppInstId appid_, Type type_)
++ StdReturnType Send(AppInstId appid_,
+        Type type_, apl::IProcess::AppTermState termState_,
+        const siginfo_t& info_)
+- bool Fullfilled(int32_t count)
+- void routine()
+- StdReturnType ReceiveAndNotify()
+}
+
+interface exm::prd::IResourceGroupStaticDataAccessor {
+__ Variables __
+__ Methods __
++  GetWindowSize( )
++  GetNumberOfResourceGroups( )
++  GetResourceGroup(uint32_t index, utils::ResourceGroup& rgroup)
+__ Operators __
+}
+
+
+class exm::prd::ProcessDriverBase #LightCyan {
+__ Variables __
+# utils::Thread thterm
+# ExecInfo execinfo
+# StateReporter stateReporter
+# fds::IProcessFd& iprocfd
+# IExecInstanceStaticDataAccessor& istatDataAccessor
+# IResourceGroupStaticDataAccessor& iresGrpstatDataAccessor
+# std::atomic<bool> cancelTerminationTracking
+# IExecInfo* iexecinfo
+# utils::Mutex chdir_guard
+# utils::ISecurityPolicy* secpol
+# utils::SchedulingParameters exm_sched_param
+# utils::Credentials exm_credentials
++ rep::ICriticalError& icriterror
++ apl::IProcess* iprocess
++ StdReturnType retThread
+__ Methods __
+# StdReturnType sendSignal(AppInstId appId,
+            Integer signo, bool isReporting)
+# StdReturnType directSendSignal(const pid_t pid,
+            Integer signo)
+# StdReturnType get_parameters(spawn_param& spawn_parameters,
+            spawn_param_attr& spawn_parameter_attributes)
+# StdReturnType fill_spawn_param(spawn_param& spawn_parameters,
+            spawn_param_attr& spawn_attr,
+            utils::ProcessStaticAttributes& attr)
+#  initResourceGroupOsService( )
+#  initAllResourceGroups( )
+# StdReturnType initResourceGroups( )
+# void handleTermination(siginfo_t& info, AppInstId& appid)
+# StdReturnType getSchedulingParams( )
++  ProcessDriverBase( )
++  ProcessDriverBase(rep::ICriticalError& rep,
+            fds::IProcessFd& procFd,
+            fds::IFileDescriptor& fdGetter,
+            IExecInstanceStaticDataAccessor& stat,
+            IResourceGroupStaticDataAccessor& resGrpstat)
++  ~ProcessDriverBase( )
++  ProcessDriverBase(const ProcessDriverBase&)
++  routine( )
++ StdReturnType start(exm::apl::IProcess* proc,
+            utils::ISecurityPolicy* secpol_)
++ StdReturnType join( )
++ StdReturnType cancel( )
+__ Operators __
++ ProcessDriverBase& = const ProcessDriverBase&
+}
+
+interface exm::prd::IExecInfo {
+__ Variables __
+__ Methods __
++ IExecInfo()
++ ~IExecInfo( )
++ utils::Mutex& getMutex() = 0
++ AppInstId getAppId(pid_t pid) = 0
++ StdReturnType getPid
+        (AppInstId appId, pid_t& pid) = 0
++ StdReturnType setPidUnsafe
+        (AppInstId appId, pid_t pid) = 0
++ StdReturnType resetPid(AppInstId appId) = 0
+}
+@enduml

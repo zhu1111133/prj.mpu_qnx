@@ -1,0 +1,101 @@
+# @copyright 2021 Robert Bosch GmbH. All rights reserved.
+name: "[$(Date:yyyyMMdd).$(Rev:r)][$(Build.SourceBranchName)]"
+
+parameters:
+  - name: useNewestDeps
+    type: boolean
+    default: false
+  - name: run_sca
+    displayName: Run SCA Astree & Coverity
+    type: boolean
+    default: false
+
+  - name: bt_test_environment_folders
+    type: object
+    default:
+      - _logs
+      - _bt
+
+  - name: ut_test_environment_folders
+    type: object
+    default:
+      - _logs
+      - _ut
+
+# ========================================================================
+#                          Pipeline Triggers
+# ========================================================================
+trigger:
+  batch: true # Batch changes and don't build for each push
+  branches:
+    include:
+      - develop-vrte
+      - release/*
+      - hotfix/*
+      - feature/F_*
+      - main
+  paths:
+    exclude:
+      - "*.md"
+pr:
+  # cancel old builds when new changes are pushed
+  autoCancel: true
+
+# ========================================================================
+#                          Template resource
+# ========================================================================
+resources:
+  repositories:
+    - repository: templates # id for reuse in below script code
+      type: git
+      name: VRTE-Infrastructure/azure-pipeline-templates
+      ref: refs/tags/software/swe-aap/11.1.1
+
+# ========================================================================
+#                          Template reference
+# ========================================================================
+extends:
+  template: software/swe-aap/swe-aap-exttemplate.yml@templates
+  parameters:
+    PackageName: "vrte_crc_lib"
+    VariantDataPackageVersion: "2.19.37"
+    VariantDataPackageChannel: "stable"
+    deployment_config_ruleset: "./integration/deployment-ruleset-vrte_crc_lib.yaml"
+
+    #run_sw_build_for_tests: true
+    test_env_is_self_sufficient: false
+    bt_test_environment_folders: ${{ parameters.bt_test_environment_folders }}
+    ut_test_environment_folders: ${{ parameters.ut_test_environment_folders }}
+
+    skip_binary_tests: true
+    skip_unit_tests: true
+    skip_component_tests: true
+    shall_use_pytatoo_result_paths_for_doc_job: true
+
+    #Enable Conan lock
+    ara_dev_config: "./ara-dev-config.yaml"
+    #reuse deps that are proven to work
+    use_newest_deps: ${{ parameters.useNewestDeps }}
+    run_sca: ${{ parameters.run_sca }}
+
+    docsBuildForPR: true
+    #Disabled as WIs import is broken if enabled
+    #parallelDocsBuild: true
+    conan_remotes_to_login_regex: ".*(vrte-sol-conan-snapshots-local|vrte-sol-conan-releases-local)"
+    conan_package_user: vrte-ci-prj10
+    shall_download_work_items: false
+    override_conan_dependency_requirements: True
+    #Abort docu generation on warning
+    fail_on_docu_build_warnings: false
+
+    customPostBuildSteps:
+      - script: |
+          set -e
+          echo "target_arch = $TARGET_ARCH"
+          echo "target_os = $TARGET_OS"
+          if [ "$(TARGET_ARCH)" == "x86_64" ]; then
+            if [ "$(TARGET_OS)" == "Linux" ] || [ "$(TARGET_OS)" == "Neutrino" ]; then
+              echo "##vso[task.setvariable variable=enable_test]true"
+            fi
+          fi
+        displayName: "Check Variant for Test Execution"

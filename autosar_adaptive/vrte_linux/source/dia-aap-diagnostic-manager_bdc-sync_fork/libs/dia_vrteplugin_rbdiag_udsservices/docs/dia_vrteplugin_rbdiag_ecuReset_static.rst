@@ -1,0 +1,13 @@
+..
+    Copyright (c) 2021 Robert Bosch GmbH. All rights reserved.
+    ============== -- H1
+    -------------- -- H2
+    ~~~~~~~~~~~~~~ -- H3
+    ^^^^^^^^^^^^^^ -- H4
+
+dia_vrteplugin_rbdiag_udsservices: EcuReset Static View
+=======================================================
+
+.. uml:: CL_dia_vrteplugin_rbdiag_ecuResetDetailDesign.plantuml
+
+Have a look at the :linkdoxygen:`Doxygen documentation <classdia_1_1vrteplugin_1_1rbdiag_1_1udsservices_1_1EcuResetRequest.html>`.

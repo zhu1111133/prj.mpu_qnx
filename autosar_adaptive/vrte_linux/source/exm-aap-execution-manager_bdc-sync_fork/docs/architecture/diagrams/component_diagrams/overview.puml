@@ -1,0 +1,32 @@
+@startuml
+
+component "\n\nProcess\n\n" as process
+component "\n\nSTM\n\n" as stm
+component "\n\nPHM\n\n" as phm
+component "\n\nUCM\n\n" as ucm
+component "\n\nApp\n\n" as app
+
+process --|> stm
+process --|> app
+process -|> phm
+process --|> ucm
+
+component "\n\nOperating System\n\n" as os
+component "\n\nEXM\n\n" as exm #AAAA00
+
+stm "1" --> StateClient: uses
+stm --> ExecutionClient: uses
+app "*" --> ExecutionClient: uses
+phm "1" -> ProcessStateClient: uses
+exm "1" -> UcmTriggerReceiver : uses
+
+exm -up- ExecutionClient : provides
+exm -- ProcessStateClient : provides
+exm -left- StateClient : provides
+ucm -- UcmTriggerReceiver : provides
+exm -right-> ara_log : uses
+exm -left-> flatcfg : uses
+exm --> os : uses
+exm .> process : starts
+
+@enduml

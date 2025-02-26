@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <ADMIN-DATA>
+    <USED-LANGUAGES>
+      <L-10 L="EN" xml:space="preserve">EN</L-10>
+    </USED-LANGUAGES>
+    <DOC-REVISIONS>
+      <DOC-REVISION>
+        <REVISION-LABEL>2.0.0_XCECO_AP_Example;AR20-11</REVISION-LABEL>
+        <ISSUED-BY>RB</ISSUED-BY>
+        <DATE>2021-01-13</DATE>
+      </DOC-REVISION>
+    </DOC-REVISIONS>
+  </ADMIN-DATA>
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>BT</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>ECUCFG</SHORT-NAME>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>CheckExtractTool</SHORT-NAME>
+                      <AR-PACKAGES>
+                        <AR-PACKAGE>
+                          <SHORT-NAME>DISTRIBUTION</SHORT-NAME>
+                          <AR-PACKAGES>
+                            <AR-PACKAGE>
+                              <SHORT-NAME>SoftwareClusters</SHORT-NAME>
+                              <ELEMENTS>
+                                <CRYPTO-SERVICE-CERTIFICATE>
+                                  <SHORT-NAME>Cert1</SHORT-NAME>
+                                  <ALGORITHM-FAMILY>RSA</ALGORITHM-FAMILY>
+                                  <FORMAT>X-509</FORMAT>
+                                  <SERVER-NAME-IDENTIFICATION />
+                                </CRYPTO-SERVICE-CERTIFICATE>
+                                <SOFTWARE-CLUSTER UUID="">
+                                  <SHORT-NAME>SoftwareCluster1</SHORT-NAME>
+                                  <CATEGORY>APPLICATION_LAYER</CATEGORY>
+                                  <INTRODUCTION>
+                                    <P SI="any">
+                                      <L-1 L="EN">ARPath /RB/VRTE/BT/ECUCFG/CheckExtractTool/DISTRIBUTION/SoftwareClusters/SoftwareCluster1</L-1>
+                                    </P>
+                                  </INTRODUCTION>
+                                  <CLAIMED-FUNCTION-GROUP-REFS>
+                                    <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/BT/ECUCFG/CheckExtractTool/ExecutionManifest/FunctionGroupSets/FunctionGroupSet1/FG1</CLAIMED-FUNCTION-GROUP-REF>
+                                  </CLAIMED-FUNCTION-GROUP-REFS>
+                                  <CONTAINED-AR-ELEMENT-REFS>
+                                    <CONTAINED-AR-ELEMENT-REF DEST="MACHINE">/RB/VRTE/BT/ECUCFG/CheckExtractTool/MachineManifest/Machines/Machine1_EcuA</CONTAINED-AR-ELEMENT-REF>
+                                  </CONTAINED-AR-ELEMENT-REFS>
+                                  <CONTAINED-PROCESS-REFS>
+                                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/BT/ECUCFG/CheckExtractTool/ExecutionManifest/Processes/Process1</CONTAINED-PROCESS-REF>
+                                  </CONTAINED-PROCESS-REFS>
+                                  <MODULE-INSTANTIATION-REFS>
+                                    <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/RB/VRTE/BT/ECUCFG/CheckExtractTool/MachineManifest/Machines/Machine1_EcuA/StmModuleInstantiation_SwCl_SoftwareCluster1</MODULE-INSTANTIATION-REF>
+                                  </MODULE-INSTANTIATION-REFS>
+                                  <DEPENDS-ON>
+                                    <CATEGORY>STRUCTURAL_DEPENDENCY</CATEGORY>
+                                    <PARTS>
+                                      <SOFTWARE-CLUSTER-DEPENDENCY-COMPARE-CONDITION>
+                                        <COMPARE-TYPE>IS-GREATER-THAN</COMPARE-TYPE>
+                                        <CONSIDER-BUILD-NUMBER>false</CONSIDER-BUILD-NUMBER>
+                                        <SOFTWARE-CLUSTER-REF DEST="SOFTWARE-CLUSTER">/RB/VRTE/BT/ECUCFG/CheckExtractTool/DISTRIBUTION/SoftwareClusters/SoftwareCluster1a</SOFTWARE-CLUSTER-REF>
+                                        <VERSION>1.0.0-0</VERSION>
+                                      </SOFTWARE-CLUSTER-DEPENDENCY-COMPARE-CONDITION>
+                                      <SOFTWARE-CLUSTER-DEPENDENCY-COMPARE-CONDITION>
+                                        <COMPARE-TYPE>IS-EQUAL</COMPARE-TYPE>
+                                        <CONSIDER-BUILD-NUMBER>false</CONSIDER-BUILD-NUMBER>
+                                        <SOFTWARE-CLUSTER-REF DEST="SOFTWARE-CLUSTER">/RB/VRTE/BT/ECUCFG/CheckExtractTool/DISTRIBUTION/SoftwareClusters/SoftwareCluster1b</SOFTWARE-CLUSTER-REF>
+                                        <VERSION>1.0.0-0</VERSION>
+                                      </SOFTWARE-CLUSTER-DEPENDENCY-COMPARE-CONDITION>
+                                    </PARTS>
+                                  </DEPENDS-ON>
+                                  <DESIGN-REFS>
+                                    <DESIGN-REF DEST="SOFTWARE-CLUSTER-DESIGN">/RB/VRTE/BT/ECUCFG/CheckExtractTool/DESIGN/SoftwareClusterDesigns/SoftwareClusterDesign1</DESIGN-REF>
+                                  </DESIGN-REFS>
+                                  <TYPE-APPROVAL />
+                                  <VENDOR-ID>666</VENDOR-ID>
+                                  <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/RB/VRTE/BT/ECUCFG/CheckExtractTool/DISTRIBUTION/SoftwareClusters/Cert1</VENDOR-SIGNATURE-REF>
+                                  <VERSION>1.2.3-0</VERSION>
+                                </SOFTWARE-CLUSTER>
+                                <SOFTWARE-CLUSTER>
+                                  <SHORT-NAME>SoftwareCluster1a</SHORT-NAME>
+                                  <CATEGORY>APPLICATION_LAYER</CATEGORY>
+                                  <INTRODUCTION>
+                                    <P SI="any">
+                                      <L-1 L="EN">ARPath /RB/VRTE/BT/ECUCFG/CheckExtractTool/DISTRIBUTION/SoftwareClusters/SoftwareCluster1a</L-1>
+                                    </P>
+                                  </INTRODUCTION>
+                                  <CLAIMED-FUNCTION-GROUP-REFS>
+                                    <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/BT/ECUCFG/CheckExtractTool/ExecutionManifest/FunctionGroupSets/FunctionGroupSet2/FG2</CLAIMED-FUNCTION-GROUP-REF>
+                                  </CLAIMED-FUNCTION-GROUP-REFS>
+                                  <CONTAINED-FIBEX-ELEMENT-REFS>
+                                    <CONTAINED-FIBEX-ELEMENT-REF DEST="MACHINE-DESIGN">/RB/VRTE/BT/ECUCFG/CheckExtractTool/SystemDesign/MachineDesigns/MachineDesign1</CONTAINED-FIBEX-ELEMENT-REF>
+                                  </CONTAINED-FIBEX-ELEMENT-REFS>
+                                  <CONTAINED-AR-ELEMENT-REFS>
+                                    <CONTAINED-AR-ELEMENT-REF DEST="MACHINE">/RB/VRTE/BT/ECUCFG/CheckExtractTool/MachineManifest/Machines/Machine1_EcuA</CONTAINED-AR-ELEMENT-REF>
+                                  </CONTAINED-AR-ELEMENT-REFS>
+                                  <MODULE-INSTANTIATION-REFS>
+                                    <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/RB/VRTE/BT/ECUCFG/CheckExtractTool/MachineManifest/Machines/Machine1_EcuA/StmModuleInstantiation_SwCl_SoftwareCluster1a</MODULE-INSTANTIATION-REF>
+                                  </MODULE-INSTANTIATION-REFS>
+                                  <DESIGN-REFS>
+                                    <DESIGN-REF DEST="SOFTWARE-CLUSTER-DESIGN">/RB/VRTE/BT/ECUCFG/CheckExtractTool/DISTRIBUTION/SoftwareClusters/SoftwareCluster1aDesign</DESIGN-REF>
+                                  </DESIGN-REFS>
+                                  <VENDOR-ID>111</VENDOR-ID>
+                                  <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/RB/VRTE/BT/ECUCFG/CheckExtractTool/DISTRIBUTION/SoftwareClusters/Cert1</VENDOR-SIGNATURE-REF>
+                                  <VERSION>2.3.4-0</VERSION>
+                                </SOFTWARE-CLUSTER>
+                                <SOFTWARE-CLUSTER>
+                                  <SHORT-NAME>SoftwareCluster1b</SHORT-NAME>
+                                  <CATEGORY>APPLICATION_LAYER</CATEGORY>
+                                  <INTRODUCTION>
+                                    <P SI="any">
+                                      <L-1 L="EN">ARPath /RB/VRTE/BT/ECUCFG/CheckExtractTool/DISTRIBUTION/SoftwareClusters/SoftwareCluster1b</L-1>
+                                    </P>
+                                  </INTRODUCTION>
+                                  <CLAIMED-FUNCTION-GROUP-REFS>
+                                    <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/BT/ECUCFG/CheckExtractTool/ExecutionManifest/FunctionGroupSets/FunctionGroupSet2/FG3</CLAIMED-FUNCTION-GROUP-REF>
+                                    <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/BT/ECUCFG/CheckExtractTool/ExecutionManifest/FunctionGroupSets/FunctionGroupSet2/DefaultFG</CLAIMED-FUNCTION-GROUP-REF>
+                                    <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/BT/ECUCFG/CheckExtractTool/ExecutionManifest/FunctionGroupSets/FunctionGroupSet2/UpdateFG</CLAIMED-FUNCTION-GROUP-REF>
+                                  </CLAIMED-FUNCTION-GROUP-REFS>
+                                  <CONTAINED-AR-ELEMENT-REFS>
+                                    <CONTAINED-AR-ELEMENT-REF DEST="MACHINE">/RB/VRTE/BT/ECUCFG/CheckExtractTool/MachineManifest/Machines/Machine1_EcuA</CONTAINED-AR-ELEMENT-REF>
+                                  </CONTAINED-AR-ELEMENT-REFS>
+                                  <MODULE-INSTANTIATION-REFS>
+                                    <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/RB/VRTE/BT/ECUCFG/CheckExtractTool/MachineManifest/Machines/Machine1_EcuA/StmModuleInstantiation_SwCl_SoftwareCluster1b</MODULE-INSTANTIATION-REF>
+                                  </MODULE-INSTANTIATION-REFS>
+                                  <VENDOR-ID>222</VENDOR-ID>
+                                  <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/RB/VRTE/BT/ECUCFG/CheckExtractTool/DISTRIBUTION/SoftwareClusters/Cert1</VENDOR-SIGNATURE-REF>
+                                  <VERSION>3.4.5-0</VERSION>
+                                </SOFTWARE-CLUSTER>
+                                <SOFTWARE-CLUSTER-DESIGN>
+                                  <SHORT-NAME>SoftwareCluster1aDesign</SHORT-NAME>
+                                  <DIAGNOSTIC-ADDRESSS>
+                                    <SOFTWARE-CLUSTER-DOIP-DIAGNOSTIC-ADDRESS>
+                                      <ADDRESS-SEMANTICS>FUNCTIONAL-ADDRESS</ADDRESS-SEMANTICS>
+                                      <DIAGNOSTIC-ADDRESS>667</DIAGNOSTIC-ADDRESS>
+                                    </SOFTWARE-CLUSTER-DOIP-DIAGNOSTIC-ADDRESS>
+                                  </DIAGNOSTIC-ADDRESSS>
+                                </SOFTWARE-CLUSTER-DESIGN>
+                              </ELEMENTS>
+                            </AR-PACKAGE>
+                            <AR-PACKAGE>
+                              <SHORT-NAME>SoftwarePackages</SHORT-NAME>
+                              <ELEMENTS>
+                                <SOFTWARE-PACKAGE>
+                                  <SHORT-NAME>SoftwarePackage1</SHORT-NAME>
+                                  <INTRODUCTION>
+                                    <P SI="any">
+                                      <L-1 L="EN">ARPath /RB/VRTE/BT/ECUCFG/CheckExtractTool/DISTRIBUTION/SoftwarePackages/SoftwarePackage1</L-1>
+                                    </P>
+                                  </INTRODUCTION>
+                                  <ACTION-TYPE>INSTALL</ACTION-TYPE>
+                                  <COMPRESSED-SOFTWARE-PACKAGE-SIZE>1</COMPRESSED-SOFTWARE-PACKAGE-SIZE>
+                                  <MINIMUM-SUPPORTED-UCM-VERSION>10.0.0.0</MINIMUM-SUPPORTED-UCM-VERSION>
+                                  <PACKAGER-ID>111</PACKAGER-ID>
+                                  <PACKAGER-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/RB/VRTE/BT/ECUCFG/CheckExtractTool/DISTRIBUTION/SoftwareClusters/Cert1</PACKAGER-SIGNATURE-REF>
+                                  <SOFTWARE-CLUSTER-REF DEST="SOFTWARE-CLUSTER">/RB/VRTE/BT/ECUCFG/CheckExtractTool/DISTRIBUTION/SoftwareClusters/SoftwareCluster1</SOFTWARE-CLUSTER-REF>
+                                  <UNCOMPRESSED-SOFTWARE-CLUSTER-SIZE>1</UNCOMPRESSED-SOFTWARE-CLUSTER-SIZE>
+                                </SOFTWARE-PACKAGE>
+                              </ELEMENTS>
+                            </AR-PACKAGE>
+                          </AR-PACKAGES>
+                        </AR-PACKAGE>
+                      </AR-PACKAGES>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

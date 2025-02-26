@@ -1,0 +1,21 @@
+@startuml
+
+component  [Process State Notifier] as PSN
+component  [PipcMessage] as PipcMsg #LightGreen
+component  [PHM] as PHM #LightCoral
+
+interface  "IProcessDataBaseProvider" as IProcessDataBaseProvider
+interface "IProcessStateNotifier" as IProcessStateNotifier
+interface "UnrecoverableStateAccessor" as UnrecoverableStateAccessor
+
+
+' -------------- Process State Notifier ----------------
+
+PSN .> PipcMsg : uses
+PipcMsg .> PHM : uses
+
+PSN --> IProcessStateNotifier : provides
+PSN --> IProcessDataBaseProvider : provides
+UnrecoverableStateAccessor <-- PSN : provides
+
+@enduml

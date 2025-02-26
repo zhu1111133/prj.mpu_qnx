@@ -1,0 +1,54 @@
+@startuml SecOCS2SImplementation
+!pragma teoz true
+
+title SecOCS2SImplementation\n
+
+box M1_Application
+participant "EventSender" as eventSender_1
+end box
+
+box M1_Gateway
+participant "EventReceiver" as eventReceiver_1
+end box
+
+participant ConfigReader
+participant dsomeip
+
+box M2_Gateway
+participant "EventSender" as eventSender_2
+end box
+
+box M2_Application
+participant "EventReceiver" as eventReceiver_2
+end box
+
+eventSender_1 -> eventSender_1 : PDU Info
+eventSender_1 -> eventReceiver_1 : Data byte array
+
+note over ConfigReader
+    ConfigReader contains
+    SecOC Configuration + PDU Triggering Information +
+    If EventReceiver must be protected
+end note
+
+note over eventReceiver_1
+    On gateway it is applied:
+    - SOME/IP Mgs Header Part 1 (MsgID and Length)
+    - SecOC (truncated) freshness
+    - SecOC (truncated) authenticator
+end note
+
+ConfigReader -> eventReceiver_1
+eventReceiver_1 -> dsomeip
+dsomeip -> eventSender_2
+
+note over ConfigReader
+    ConfigReader contains
+    SecOC Configuration + PDU Triggering Information +
+    If EventReceiver must be protected
+end note
+
+ConfigReader -> eventSender_2
+eventSender_2 -> eventReceiver_2 : Data byte array
+
+@enduml

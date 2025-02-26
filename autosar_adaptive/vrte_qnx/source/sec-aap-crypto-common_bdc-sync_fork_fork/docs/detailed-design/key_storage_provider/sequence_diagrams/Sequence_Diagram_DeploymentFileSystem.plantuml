@@ -1,0 +1,91 @@
+@startuml SequenceDeploymentFileSystem
+
+actor User
+
+box "SVC" 
+participant "//svc::crypto::ksp::deployment//\n**FileSystemKeyStoreManager**" as FSM
+participant "//svc::crypto::ksp//\n**RuntimeKeyContainer**" as RtKC
+'participant "//svc::crypto::ksp::deployment//\n**HeapRuntimeObject**" as HRO
+participant "//svc::crypto::ksp::deployment//\n**DeploymentConfigFileManager**" as DCFM
+participant "//svc::crypto::config//\n**EcuCfgKeyManagerConfig**" as EcfgKMC
+end box
+
+==  ImportKey  ==
+
+User -> FSM: ImportKey(keySlotId)
+
+activate FSM
+FSM -> RtKC: GetCryptoObject(importHandle)
+
+activate RtKC
+RtKC -> RtKC: find element Id in Resource table
+        note right of RtKC
+        Do not return the data for a READONLY element
+        because it is in transition and may be changed
+        end note
+'RtKC -> HRO: GetDataFromRuntimeHandle(Id)
+'activate HRO
+'HRO -> RtKC: KeyData object
+
+'RtKC -> HRO: GetDataInfo(Id)
+'HRO -> RtKC: CryptoObjectContainerProps object
+
+'deactivate HRO
+
+RtKC -> FSM: IRuntimeKeyContainer::CryptoObject(\nKeyData, CryptoObjectContainerProps)
+
+deactivate RtKC
+
+alt check deployment compatibility
+        note right of FSM
+        Only allow key formats RAW, PEM, DER CUSTOM
+        and deployment type FILESYSTEM
+        end note
+        FSM -> DCFM: UpdateDeploymentFileConfig( keySlotId, KeyData, Props, ...)
+        activate DCFM
+
+        DCFM -> EcfgKMC: getAssociatedProviderHandle(keySlotId)
+        activate EcfgKMC
+
+        EcfgKMC -> EcfgKMC: AssociatedCryptoProvider from Config
+
+        EcfgKMC -> DCFM
+        deactivate EcfgKMC
+
+        DCFM -> DCFM: saveToFile(filePath, data, props ...)
+
+
+        DCFM -> FSM
+        deactivate DCFM
+        FSM -> User: Sucess
+else #LightPink
+        FSM -> User: Error
+end alt
+
+deactivate FSM
+
+==  ExportKey  ==
+
+User -> FSM: ExportKey(keySlotId)
+
+activate FSM
+note right of FSM
+     Unresolved TODO: Call should idealy go to Depolyment Config File Manager
+     Temporary call here until fix to Object encoding comes from platform
+end note
+
+FSM -> FSM: GetContentProps(keyslotId);
+
+FSM -> DCFM: GetPayloadData(keyslotId, reference to data storage ...)
+
+activate DCFM
+DCFM -> DCFM: read data from file
+
+DCFM -> FSM: return data in reference parameter
+deactivate DCFM
+
+FSM -> FSM: create exportObject from Props and Data
+FSM -> User: exportObject
+deactivate FSM
+
+@endumls

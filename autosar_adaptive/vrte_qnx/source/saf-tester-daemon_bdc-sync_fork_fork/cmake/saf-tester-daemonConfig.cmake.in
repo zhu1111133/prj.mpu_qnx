@@ -1,0 +1,15 @@
+# Exported variables are:
+# SAF_TESTER_DAEMON_FOUND         Required dependencies for saf-tester-daemon found
+# SAF_TESTER_DAEMON_INCLUDE_DIRS  Include directories of saf-tester-daemon and its dependencies
+# SAF_TESTER_DAEMON_LIBRARY_DIRS  Library directories of saf-tester-daemon and its dependencies
+# SAF_TESTER_DAEMON_LIBRARIES     Library of saf-tester-daemon and its dependencies
+
+get_filename_component(SAF_TESTER_DAEMON_CONFIG_DIR "${CMAKE_CURRENT_LIST_FILE}" PATH)
+get_filename_component(SAF_TESTER_DAEMON_INCLUDE_DIRS "${SAF_TESTER_DAEMON_CONFIG_DIR}/../../../include" ABSOLUTE)
+get_filename_component(SAF_TESTER_DAEMON_LIBRARY_DIRS "${SAF_TESTER_DAEMON_CONFIG_DIR}/../../" ABSOLUTE)
+
+set(SAF_TESTER_DAEMON_LIBRARIES "")
+
+include(FindPackageHandleStandardArgs)
+find_package_handle_standard_args(SAF_TESTER_DAEMON DEFAULT_MSG SAF_TESTER_DAEMON_INCLUDE_DIRS)
+mark_as_advanced(SAF_TESTER_DAEMON_INCLUDE_DIRS)

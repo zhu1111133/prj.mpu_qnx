@@ -1,0 +1,106 @@
+@startuml
+
+hide footbox
+
+box "ECUFG_Interaction" #White
+
+participant EcuCfg as EcuCfg
+participant "EM Plugin" as EMPlugin
+participant "Process Boundary" as ProcBoundary
+participant ":EM-full" as EmFull
+participant "EcuCfgLoader" as ECfgLoader
+participant "EarlyLoader" as EarlyLoader
+participant "mfe:MFE" as mfe
+
+
+EmFull -> EarlyLoader : start(mfe)
+
+activate EmFull
+activate EarlyLoader
+
+EarlyLoader -> mfe : MachineStateId=FunctionGroup_GetOrCreate("MachineState")
+EarlyLoader -> mfe : StartupStateId=FunctionGroupState_GetOrCreate("Startup", MachneStateId)
+EarlyLoader -> mfe : RegisterInstance(EcuCfgProcess)
+EarlyLoader -> mfe : RegisterInstance(StmProcess)
+EarlyLoader -> mfe : RegisterInstance(PhmProcess)
+EarlyLoader --> EmFull : start(mfe)
+
+deactivate EarlyLoader
+
+EmFull -> EmFull : get config pipe()
+EmFull -> ECfgLoader : start(mfe, pipe_fds)
+
+activate ECfgLoader
+
+EmFull -> EmFull : set the machinestate startup state()
+
+activate EmFull
+
+EmFull --> EcuCfg : spawn(EcuCfgProcess)
+
+activate EcuCfg
+
+EcuCfg -> EMPlugin : start plugin(dataNode)
+
+activate EMPlugin
+
+EMPlugin -> EMPlugin : configure pipe()
+
+deactivate EMPlugin
+
+ECfgLoader -> ECfgLoader : configure pipe()
+
+deactivate EcuCfg
+
+EcuCfg -> EmFull : reportExecutionState(RUNNING)
+
+deactivate EmFull
+
+ECfgLoader -> EMPlugin : globalData=getGlobalData()
+ECfgLoader -> mfe : ConfigureGlobalData()
+ECfgLoader -> EMPlugin : listOfFuncGroups=getFunctionGroups()
+
+loop for each functionGroup
+    ECfgLoader -> EMPlugin : listOfStates=getListOfFunctionGroupStates(functionGroup)
+    ECfgLoader -> mfe : FuncGroupId=FunctionGroup_GetOrCreate(functionGroup)
+
+    loop for each funcGroupState
+        ECfgLoader -> mfe : FunctionGroupState_GetOrCreate(FuncGroupId, funcGroupState)
+    end loop
+end loop
+
+ECfgLoader -> EMPlugin : listOfProcesses=getListOfProcesses()
+
+loop for each Process i in listOfProcesses
+    ECfgLoader -> mfe : processRefs[i] =GetNewInstance()
+end loop
+
+loop for each Process i in listOfProcesses
+
+    note over ECfgLoader : Configure (entire!) process and startup config
+
+    deactivate ECfgLoader
+
+    ECfgLoader -> EMPlugin : processConfig=GetProcessConfig(Process)
+    ECfgLoader -> EMPlugin : listOfStartupConfigs=GetListOfStartupConfigs(Process)
+
+    note right : Shall currently contain one config only.
+
+    ECfgLoader -> EMPlugin : startupConfig=getStartupConfig(Process, config#1)
+end loop
+
+loop for each reference in processRefs
+
+    ECfgLoader -> mfe : RegisterInstance()
+
+end loop
+
+deactivate EmFull
+
+ECfgLoader --> EmFull : start(mfe)
+
+
+end box
+
+
+@enduml

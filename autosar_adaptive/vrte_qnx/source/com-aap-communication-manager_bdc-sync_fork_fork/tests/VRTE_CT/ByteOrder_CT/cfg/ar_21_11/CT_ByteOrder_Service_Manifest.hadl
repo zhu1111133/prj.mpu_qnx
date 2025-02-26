@@ -1,0 +1,71 @@
+import AUTOSAR.StdTypes.bool
+import AUTOSAR.StdTypes.double
+import AUTOSAR.StdTypes.float
+import AUTOSAR.StdTypes.int64_t
+import AUTOSAR.StdTypes.int8_t
+import AUTOSAR.StdTypes.uint16_t
+import AUTOSAR.StdTypes.uint32_t
+import AUTOSAR.StdTypes.uint64_t
+import AUTOSAR.StdTypes.uint8_t
+
+package com.testing.ct.byteorder {
+	
+	enum enumData of uint16_t {
+		yesterday = 0,
+		today = 514,
+		tomorrow = 20048,
+		never = 4152
+	}
+	
+	struct byteOrderStructEnum {
+		DataEnum of enumData
+	}
+	
+	struct byteOrderStruct {
+		DataBool of bool
+		DataUint16 of uint16_t
+		DataUint32 of uint32_t 
+		DataUint64 of uint64_t
+		DataInt8 of int8_t
+		DataInt64 of int64_t 
+		DataFloat of float 
+		DataDouble of double
+		DataEnum of byteOrderStructEnum
+	}
+	
+	typedef DataVariant of variant<uint8_t, uint32_t>
+	typedef TestSimpleMap of map<uint8_t, uint32_t>
+	
+	interface IAppCTByteOrderbyteLittleEndian namespace com.testing.ct.byteorder {
+		event ByteorderStruct of byteOrderStruct
+		event ByteorderVariant of DataVariant
+	}
+	
+	interface IAppCTByteOrderbyteBigEndian namespace com.testing.ct.byteorder {
+		event ByteorderStruct of byteOrderStruct
+		event ByteorderVariant of DataVariant
+	}
+	
+	interface IAppCTByteOrderbyteOpaque namespace com.testing.ct.byteorder {
+		event ByteorderStruct of byteOrderStruct
+		event ByteorderVariant of DataVariant
+	}
+
+    interface IAppCTNoByteOrder namespace com.testing.ct.byteorder {
+		event ByteorderMap of TestSimpleMap
+	}
+	
+	component app1 {
+		provide pp_app1_IAppCTByteOrderbyteLittleEndian id single for IAppCTByteOrderbyteLittleEndian
+		provide pp_app1_IAppCTByteOrderbyteBigEndian id single for IAppCTByteOrderbyteBigEndian
+		provide pp_app1_IAppCTByteOrderbyteOpaque id single for IAppCTByteOrderbyteOpaque
+		provide pp_app1_IAppCTByteorderMap id single for IAppCTNoByteOrder
+	}
+	
+	component app2 {
+		require rp_app2_IAppCTByteOrderbyteLittleEndian id single for IAppCTByteOrderbyteLittleEndian
+		require rp_app2_IAppCTByteOrderbyteBigEndian id single for IAppCTByteOrderbyteBigEndian
+		require rp_app2_IAppCTByteOrderbyteOpaque id single for IAppCTByteOrderbyteOpaque
+		require rp_app2_IAppCTByteorderMap id single for IAppCTNoByteOrder
+	}
+}

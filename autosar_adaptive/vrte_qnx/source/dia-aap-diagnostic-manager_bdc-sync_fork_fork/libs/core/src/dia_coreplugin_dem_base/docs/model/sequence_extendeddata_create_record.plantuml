@@ -1,0 +1,66 @@
+' \copyright  (c) 2022 Robert Bosch GmbH. All rights reserved.
+'
+@startuml
+
+title
+    Create New Extended Data Record On Test Failed
+ 
+    dia::dem
+end title
+
+actor Client
+participant EventMemory
+participant EventRecord
+participant EventRecordConfiguration
+participant ExtendedDataConfiguration
+participant ExtendedDataRecord
+participant ExtendedData
+participant ExtendedDataCollectionStrategy
+
+Client -> EventMemory : reportTestResult(event,FAILED)
+EventMemory -> EventRecord : fail()
+
+EventRecord -> EventRecord : processDTCStatusChange()
+note right
+collect the list of triggers by analyzing the changed status bits
+end note
+
+EventRecord -> EventRecord : collectExtendedData([ON_FAILED,ON_FAILED_THIS_OPERATION_CYCLE,ON_PENDING,ON_CONFIRMED])
+
+
+EventRecord ->  EventRecord : makeExtendedDataRecords([ON_FAILED,ON_FAILED_THIS_OPERATION_CYCLE,ON_PENDING,ON_CONFIRMED])
+
+EventRecord ->  EventRecordConfiguration : getExtendedDataConfig()
+EventRecord <-- EventRecordConfiguration : extendedDataCfg
+
+loop over extendedDataCfg
+    hnote over EventRecord : check m_TriggerDataCapture matches
+    hnote over EventRecord : check m_RecordNumber matches m_ExtendedDataRecordsMap[recordIndex]->m_ExtendedRecordNumber
+end
+
+alt recordNotFound
+    hnote over ExtendedDataRecord : create a new ExtendedDataRecord, add Record and add ExtendedData element to Record repo
+else
+    alt Record can be updated
+        hnote over ExtendedDataRecord : overwrite Record and reset data
+    end
+end
+
+
+
+rnote over EventMemory, EventRecord
+  std::list<std::shared_ptr<ExtendedDataRecord>> pRecords is created
+endrnote
+
+
+EventRecord ->  EventRecordConfiguration : getExtendedDataCollectionStrategy()
+EventRecord <-- EventRecordConfiguration : pStrategy
+
+EventRecord ->  ExtendedDataCollectionStrategy : collectExtendedData( pRecord )
+ExtendedDataCollectionStrategy -> ExtendedDataCollectionStrategy : collect data or start data collection
+EventRecord <-- ExtendedDataCollectionStrategy
+
+EventMemory <-- EventRecord
+Client <-- EventMemory
+
+@enduml

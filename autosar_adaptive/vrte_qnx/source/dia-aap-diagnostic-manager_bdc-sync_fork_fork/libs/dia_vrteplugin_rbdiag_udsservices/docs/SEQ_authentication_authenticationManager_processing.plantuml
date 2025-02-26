@@ -1,0 +1,238 @@
+@startuml Authentication manager processing
+' @copyright 2023-2024 ETAS GmbH. All rights reserved.
+
+participant "dia::vrteplugin::rbdiag::udsservices::authentication::\nAuthenticationValidator" as authenticationValidator
+participant "dia::vrteplugin::rbdiag::udsservices::authentication::\nAuthenticationStateHandler" as stateHandler
+participant "dia::vrteplugin::rbdiag::udsservices::authentication::\nAuthenticationManager" as authenticationManager
+participant "dia::vrteplugin::rbdiag::udsservices::authentication::\nClientAuthenticationState" as client
+participant "dia::vrteplugin::rbdiag::udsservices::\nAuthenticationService" as service_handler
+== Assign roles to client ==
+
+[-> stateHandler++: ara::com authenticate(clientAddress, roles)
+    ref over stateHandler
+        See SEQ_authentication_state_handler
+    end ref
+    stateHandler-> authenticationManager++: assignRolesToClient( clientAddress, roles )
+        authenticationManager-> authenticationManager: createAuthRolesInBitFormat( roles, encodedRoles )
+        authenticationManager-> authenticationManager: clientIter = m_clients.find( clientAddress )
+
+        opt clientIter== m_clients.end()
+            note right
+                Client is not yet added to the map. Create object of ClientAuthenticationState class.
+            end note
+            create client
+            authenticationManager -> client: ClientAuthenticationState::create( clientAddress )
+        end
+        authenticationManager-> client++: setRolesAndAuthenticate( encodedRoles )
+        client->client: m_dynamicAccessList.clear();
+        note right
+            in case if an already authenticated client is authenticated again by the application
+        end note
+        return
+    return
+    ref over stateHandler
+        See SEQ_authentication_state_handler
+    end ref
+return
+
+...
+
+== Validate UDS requset ==
+
+[-> authenticationValidator++: validateAuthenticationServiceAndSubfunction( clientAddress, serviceId, subFunc )
+    ref over authenticationValidator
+        See SEQ_authentication_authenticationValidator_processing
+    end ref
+    authenticationValidator -> authenticationManager++: validateRequest( clientAddress, request, authenticationLevel )
+
+    authenticationManager -> authenticationManager: authenticationResult = DIA_FAILED
+    alt authenticationLevel == AuthenticationLevel::enServiceId
+        authenticationManager -> authenticationManager: iter = m_mapServiceToRequiredRoles.find( request )
+        note right
+            Authentication check is to be on service level.
+        end note
+        break iter == m_mapServiceToRequiredRoles.end()
+            authenticationManager -> authenticationManager: return authenticationResult = DIA_SUCCESS
+        end
+        authenticationManager -> authenticationManager: requiredRoles = iter -> second
+    else authenticationLevel == AuthenticationLevel::enServiceInstance
+        authenticationManager -> authenticationManager: iter = m_mapServiceInstanceToRequiredRoles.find( request )
+        note right
+            Authentication check is to be done on service instance level.
+        end note
+        break iter == m_mapServiceInstanceToRequiredRoles.end()
+            authenticationManager -> authenticationManager: return authenticationResult = DIA_SUCCESS
+        end
+        authenticationManager -> authenticationManager: requiredRoles = iter-> second
+    end
+
+    authenticationManager -> authenticationManager:  authenticationResult = (( requiredRoles & m_defaultRoles ) !=0 ) ? DIA_SUCESS:DIA_FAILED
+    break authenticationResult == DIA_SUCCESS
+        authenticationManager -> authenticationManager: return authenticationResult = DIA_SUCCESS
+    end
+
+    authenticationManager -> authenticationManager: clientIter = m_clients.find( clientAddress )
+    alt clientIter != m_clients.end()
+        authenticationManager -> client++: authenticationResult = clientIter ->second->hasRole( requiredRoles )
+        return
+        opt DIA_FAILED == authenticationResult
+            authenticationManager -> client++: authenticationResult = clientIter->second->isRequestSupportedInDynamicList( f_request )
+            return
+        end
+    else
+        note right
+            Client is not yet authenticated. Authentication check failed.
+        end note
+        authenticationManager -> authenticationManager: return authenticationResult = DIA_FAILED
+    end
+    return authenticationResult
+return
+
+...
+
+
+== Get authentication state of client ==
+
+[-> stateHandler++: ara::com GetState(clientAddress)
+    ref over stateHandler
+        See SEQ_authentication_state_handler
+    end ref
+    stateHandler-> authenticationManager++:getState(clientAddress, authState)
+        authenticationManager->authenticationManager: clientIter = m_clients.find( clientAddress )
+
+        alt m_clients.end() != clientIter
+            authenticationManager-> client++: authState = getState()
+            return
+        else
+            authenticationManager -> authenticationManager: authState = DiagnosticAuthState::kDeAuthenticated
+        end
+    return
+    ref over stateHandler
+        See SEQ_authentication_state_handler
+    end ref
+return
+
+...
+
+== Revoke roles of client ==
+[-> stateHandler++: ara::com revoke( clientAddress )
+    ref over stateHandler
+        See SEQ_authentication_state_handler
+    end ref
+    stateHandler-> authenticationManager++:revoke( clientAddress )
+        authenticationManager->authenticationManager: clientIter = m_clients.find( clientAddress )
+
+        alt check if client is already registered with Authentication Manager.
+            authenticationManager-> client++: executeDeauthentication()
+            return
+            authenticationManager-> client++: revokeOverriddenDefaultRoles()
+            return
+            note right
+                This will deauthenticate client if it is already authenticated, 
+                roles will be set to default and timers will be reset.
+            end note
+        end
+
+        note right
+            If client is not yet registered (with call of authenticate() or overriDedefaultRoles()) 
+            then this call is discarded.
+        end note
+    return
+return
+
+...
+
+== Refresh authentication timers ==
+[-> stateHandler++: ara::com refresh( clientAddress )
+    ref over stateHandler
+        See SEQ_authentication_state_handler
+    end ref
+    stateHandler-> authenticationManager++:refresh( clientAddress )
+        authenticationManager->authenticationManager: clientIter = m_clients.find( clientAddress )
+
+        alt check if client is already registered with Authentication Manager
+            authenticationManager-> client++: refreshTimer()
+            note right
+                This will refresh the timers which are running 
+                (i.e. Client inactivity timer and / or Override default roles timer)
+            end note
+            return
+        end
+
+        note right
+            If client is not yet registered (with call of authenticate() or overriDedefaultRoles()) 
+            then this call is discarded.
+        end note
+    return
+return
+
+...
+
+== Deauthenticate client ==
+
+]-> service_handler++: vProcessRequest()
+note right
+    Process UDS Request 0x29 0x00
+end note
+    ref over service_handler
+        See SEQ_authentication_service_processing
+    end ref
+
+    service_handler-> authenticationManager++: deauthenticate( f_clientAddress )
+        authenticationManager->authenticationManager: clientIter = m_clients.find( f_clientAddress )
+        opt clientIter != m_clients.end()
+            authenticationManager-> client++: executeDeauthentication()
+            note right
+                ClientAuthenticationState Fsm transitions to state Deauthenticated and the action on state exit is executed (Reset roles and clear whitelist).
+            end note
+            return
+        end
+    return
+return
+
+== Override default roles of client ==
+[-> stateHandler++: ara::com OverrideDafultRoles(clientAddress, roles, timeout)
+    ref over stateHandler
+        See SEQ_authentication_state_handler
+    end ref
+    stateHandler-> authenticationManager++:assignOverrideDefaultRolesToClient( clientAddress, roles, timeout )
+        alt DIA_FAILED == createAuthRolesInBitFormat(roles, encodedroles)
+            authenticationManager->stateHandler: return DIA_FAILED
+        end
+        authenticationManager-> authenticationManager: clientIter = m_clients.find( clientAddress )
+        opt clientIter== m_clients.end()
+            note right
+                Client is not yet added to the map. Create object of ClientAuthenticationState class.
+            end note
+            create client
+            authenticationManager -> client: ClientAuthenticationState::create( clientAddress )
+        end        
+        authenticationManager-> client++: overrideDefaultRoles(encodedroles, timeout)
+            client->client: m_overriddenDefaultRoles = encodedroles;
+            client->client: m_overrideDefaultRoleTimeoutInMs = timeout;
+            client->client: startOverrideDefaultRoleTimer( timeout );
+        return
+    return
+return
+
+== Assign dynamic access list to clint ==
+[-> stateHandler++: ara::com SetDynamicAccessList( f_clientAddress, f_dynamicAccessList )
+    ref over stateHandler
+        See SEQ_authentication_state_handler
+    end ref
+    stateHandler-> authenticationManager++:assignDynamicAccessListToClient( f_clientAddress, f_dynamicAccessList )
+        authenticationManager-> authenticationManager: clientIter = m_clients.find( f_clientAddress )
+        opt ( clientIter != m_clients.end() && (clientIter->second->getState() == kAuthenticated) )
+            authenticationManager-> client++: assignDynamicAccessList( f_dynamicAccessList )
+            client->client: m_dynamicAccessList.clear();
+            note right
+                dynamic access list is always overwritten
+            end note
+            client->client: m_dynamicAccessList = f_dynamicAccessList;
+            return
+        else clientIter == m_clients.end()
+            authenticationManager -> authenticationManager: Error:: Client is not authenticated yet.
+        end
+        return
+    return
+@enduml

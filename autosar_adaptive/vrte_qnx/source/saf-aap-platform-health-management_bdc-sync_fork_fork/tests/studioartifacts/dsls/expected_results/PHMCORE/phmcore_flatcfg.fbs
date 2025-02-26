@@ -1,0 +1,38 @@
+namespace PHMCOREFlatBuffer;
+
+// PHMCORE version 2.0
+
+file_identifier "BPHM";
+file_extension "bin";
+
+table PHMCOREEcuCfg {
+  functionCluster: string (id:0);
+  versionMajor: int (id:1);
+  versionMinor: int (id:2);
+  watchdogs: [Watchdog] (id:3);
+  config: [PhmConfig] (id:4);
+}
+
+table Watchdog {
+  shortName: string (id:0);
+  deviceFilePath: string (id:1);
+  maxTimeout: uint32 (id:2);
+  deactivateOnShutdown: bool (id:3);
+  hasValueDeactivateOnShutdown: bool (id:4);
+  requireMagicClose: bool (id:5);
+  hasValueRequireMagicClose: bool (id:6);
+}
+
+table PhmConfig {
+  enableTerminationRequest: bool (id:0);
+  hasValueEnableTerminationRequest: bool (id:1);
+  periodicity: uint32 (id:2);
+  bufferSizeSupervisedEntity: uint16 (id:3);
+  bufferSizeAliveSupervision: uint16 (id:4);
+  bufferSizeDeadlineSupervision: uint16 (id:5);
+  bufferSizeLogicalSupervision: uint16 (id:6);
+  bufferSizeLocalSupervision: uint16 (id:7);
+  bufferSizeGlobalSupervision: uint16 (id:8);
+}
+
+root_type PHMCOREEcuCfg;

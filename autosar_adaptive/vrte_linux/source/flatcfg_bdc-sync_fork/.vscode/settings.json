@@ -1,0 +1,63 @@
+{
+  "DockerRun.DisableAutoGenerateConfig": true,
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": true,
+  "files.associations": {
+    "Jenkinsfile*": "jenkins",
+    "*.rst.inc": "restructuredtext",
+  },
+  "taskExplorer.exclude": [
+    "_build*/**",
+    "_bin*/**"
+  ],
+  "taskExplorer.enableAnsiconForAnt": false,
+  "taskExplorer.enableAnt": false,
+  "taskExplorer.enableAppPublisher": false,
+  "taskExplorer.enableBash": false,
+  "taskExplorer.enableBatch": false,
+  "taskExplorer.enableGradle": false,
+  "taskExplorer.enableGrunt": false,
+  "taskExplorer.enableGulp": false,
+  "taskExplorer.enableMake": false,
+  "taskExplorer.enableNpm": false,
+  "taskExplorer.enableNsis": false,
+  "taskExplorer.enablePerl": false,
+  "taskExplorer.enablePowershell": false,
+  "taskExplorer.enablePython": false,
+  "taskExplorer.enableRuby": false,
+  "taskExplorer.enableTsc": false,
+  "taskExplorer.enableMaven": false,
+  "taskExplorer.groupSeparator": "/",
+  "taskExplorer.groupMaxLevel": 2,
+  "[cpp]": {
+    "editor.defaultFormatter": "xaver.clang-format"
+  },
+  "[c]": {
+    "editor.defaultFormatter": "xaver.clang-format"
+  },
+  "[h]": {
+    "editor.defaultFormatter": "xaver.clang-format"
+  },
+  "[rst]": {
+    "editor.tabSize": 3,
+  },
+  "cmake.buildDirectory": "${workspaceFolder}/_build",
+  "cmake.configureArgs": [
+    "-DCMAKE_TOOLCHAIN_FILE=${env:CONAN_CMAKE_TOOLCHAIN_FILE}"
+  ],
+  "cmake.configureOnOpen": true,
+  "sshextension.allowMultipleConnections": true,
+  "sshextension.serverList": [
+    {
+      "name": "QNX-Container",
+      "host": "localhost",
+      "port": 2210,
+      "username": "root",
+      "password": "root",
+      "path": "/",
+    }
+  ],
+  "azdoPullRequests.projectName": "VRTE-EcuConfiguration",
+  "esbonio.sphinx.confDir": "${workspaceFolder}",
+  "needls.pythonPath": "/usr/bin/python3"
+}

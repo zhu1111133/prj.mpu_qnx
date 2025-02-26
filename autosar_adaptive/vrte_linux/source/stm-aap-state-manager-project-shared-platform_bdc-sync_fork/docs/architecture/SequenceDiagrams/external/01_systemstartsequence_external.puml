@@ -1,0 +1,81 @@
+!pragma teoz true
+
+title Startup of Machine - external view
+
+participant "OS/Init" order 3
+participant ExM order 4
+box MachineFG #LightGrey
+participant arapipc order 5 
+participant PHM order 6
+participant STM order 7
+end box
+box PlatformFG #LightGrey
+participant UCM order 8
+participant DIA order 9
+end box
+box DefaultFG #LightGrey
+participant ExampleApp order 10
+end box 
+
+{start} bootloader -[#red]> watchdog : activateWatchdog
+bootloader -[#black]> "OS/Init" : exec()
+"OS/Init" -[#black]> ExM : exec()
+ExM-[#black]> ExM : MachineFG => Startup
+ExM-[#black]> arapipc : exec()
+activate arapipc
+arapipc-[#blue]> ExM : ExecutionClient::reportExecutionState(kRunning)
+ExM-[#black]> PHM : exec()
+activate PHM
+{stop} PHM-[#red]> watchdog : triggerWatchdog
+note left
+when timeout window for watchdog 
+is expired a reset will happen
+end note
+
+{start} <-> {stop} : watchdog(window)
+
+PHM-[#blue]> ExM : ExecutionClient::reportExecutionState(kRunning)
+{SV_START} ExM-[#red]> PHM : SupervisedEntity::reportCheckpoint(source)
+ExM-[#black]> STM : exec()
+activate STM
+STM-[#blue]> ExM : ExecutionClient::reportExecutionState(kRunning)
+{SV_STOP} ExM-[#red]> PHM : SupervisedEntity::reportCheckpoint(target)
+{SV_START} <-> {SV_STOP} : logicalSupervision/deadline
+note left
+when timeout for deadline 
+(STM startup took to long)
+is expired PHM will no longer
+trigger wachdog, leading to a reset
+end note
+PHM-[#red]> watchdog : triggerWatchdog
+STM -[#blue]> ExM : StateClient::GetInitialMachineTransitionResult
+
+STM-[#black]> STM : superviseInternalComponents
+STM-[#red]> PHM : SupervisedEntity::reportCheckpoint(alive)
+note left
+when timeout for alive supervision 
+(STM stucks)
+is expired PHM will no longer
+trigger wachdog, leading to a reset
+end note
+ExM -[#blue]->> STM : StateClient::GetInitialMachineTransitionResult::result
+STM-[#black]> STM : ContinueStartup on Success
+STM -[#blue]> ExM : StateClient::setState(PlatformFg,On)
+ExM-[#black]> UCM : exec()
+activate UCM
+UCM-[#blue]> ExM : ExecutionClient::reportExecutionState(kRunning)
+ExM-[#black]> DIA : exec()
+activate DIA
+DIA-[#blue]> ExM : ExecutionClient::reportExecutionState(kRunning)
+ExM-[#blue]->> STM:setState() : result
+STM -[#blue]> ExM : StateClient::setState(DefaultFg,On)
+ExM-[#black]> ExampleApp : exec()
+activate ExampleApp
+ExampleApp-[#blue]> ExM : ExecutionClient::reportExecutionState(kRunning)
+ExM-[#blue]->> STM:setState() : result
+
+
+
+
+
+@enduml

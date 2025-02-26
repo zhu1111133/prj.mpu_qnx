@@ -1,0 +1,74 @@
+@startuml
+'Copyright (c) 2024 ETAS GmbH. All rights reserved.
+
+title ara::diag::DiagnosticServiceDynamicAccessList Static View
+
+set namespaceSeparator ::
+'skinparam linetype ortho
+'skinparam wrapWidth 400
+
+namespace bosch::vrte::dia::rb_diag_udsservices {
+    namespace ara_com {
+        namespace authentication {
+            interface Authentication <<ara::com>> {
+            }
+
+            namespace proxy {
+                class AuthenticationProxy <<ara::com>>
+                bosch::vrte::dia::rb_diag_udsservices::ara_com::authentication::Authentication <|.. AuthenticationProxy
+            }
+        }
+    }
+}
+
+namespace ara::diag {
+
+    class DiagnosticServiceDynamicAccessList {
+        +DiagnosticServiceDynamicAccessList( )
+        +void Reserve( std::size_t numberOfServiceHeads, std::size_t maxServiceHeadSize )
+        +DynamicAccessListDiagServiceBuilder MakeServiceBuilder( DynamicAccessListDiagServiceBuilder::Byte sid )
+        +DynamicAccessListDiagServiceBuilder MakeServiceBuilder( DynamicAccessListDiagServiceBuilder::ByteString serviceHead )
+        +std::shared_ptr<DiagnosticServiceDynamicAccessList::Impl> getImpl( ara::diag::internal::PrivateApi )
+        -std::shared_ptr<Impl> m_impl_sp
+    }
+
+    class DynamicAccessListDiagServiceBuilder {
+        +DynamicAccessListDiagServiceBuilder( DynamicAccessListDiagServiceBuilder::Byte value, ara::core::Vector<bosch::vrte::dia::rb_diag_udsservices::ara_com::authentication::DynamicAccessListType>& content )
+        +DynamicAccessListDiagServiceBuilder( DynamicAccessListDiagServiceBuilder::ByteString values, ara::core::Vector<bosch::vrte::dia::rb_diag_udsservices::ara_com::authentication::DynamicAccessListType>& content )
+        +DynamicAccessListDiagServiceBuilder& Add( Byte value )
+        +DynamicAccessListDiagServiceBuilder& Add( ByteString values )
+        +DynamicAccessListDiagServiceBuilder& Any( std::size_t numberOfBytesToIgnore )
+        +void EndsWith( Byte value ) noexcept
+        +void Build()
+        -std::shared_ptr<DynamicAccessListDiagServiceBuilder::Impl> m_impl
+    }
+
+    class DiagnosticServiceDynamicAccessList__Impl {
+        +Impl()
+        +ara::core::Vector<bosch::vrte::dia::rb_diag_udsservices::ara_com::authentication::DynamicAccessListType>& getDynamicAccessListRef()
+        +ara::core::Vector<bosch::vrte::dia::rb_diag_udsservices::ara_com::authentication::DynamicAccessListType> getDynamicAccessList()
+        -ara::core::Vector<bosch::vrte::dia::rb_diag_udsservices::ara_com::authentication::DynamicAccessListType> m_dynamicAccessList
+    }
+
+    struct DynamicAccessListType
+    {
+        ara::core::Vector<uint8_t>                bytePattern;
+        ara::core::Vector<ByteMatchOperationType> byteMatchOperationPattern;
+    }
+
+    class DynamicAccessListDiagServiceBuilder__Impl {
+        +Impl()
+        +DynamicAccessListDiagServiceBuilder& Add( Byte value )
+        +DynamicAccessListDiagServiceBuilder& Add( ByteString values )
+        +DynamicAccessListDiagServiceBuilder& Any( std::size_t numberOfBytesToIgnore )
+        +void EndsWith( Byte value ) noexcept
+        +void Build()
+        -ara::core::Vector<bosch::vrte::dia::rb_diag_udsservices::ara_com::authentication::DynamicAccessListType>& m_dynamicAccessListRef
+        -ara::core::Vector<ara::diag::DynamicAccessListType> m_dynamicAccessList
+    }
+    ara::diag::DiagnosticServiceDynamicAccessList *--> DiagnosticServiceDynamicAccessList__Impl
+    ara::diag::DynamicAccessListDiagServiceBuilder *--> DynamicAccessListDiagServiceBuilder__Impl
+    DiagnosticServiceDynamicAccessList *--> DynamicAccessListDiagServiceBuilder
+}
+
+@enduml

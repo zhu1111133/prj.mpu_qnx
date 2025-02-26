@@ -1,0 +1,82 @@
+# @copyright 2023 Robert Bosch GmbH. All rights reserved.
+
+@PACKAGE_INIT@
+
+# set studio artifact directories before calling find_package so that @@PACKAGE_@PACKAGE_@ variables aren't overridden
+set_and_check(@package_name@_DSLS "@PACKAGE_ARA_PER_INSTALL_STUDIODIR@/dsls/STR.ecucfgdsl")
+# No FTL files currently provided
+# set_and_check(@package_name@_FTLS "@PACKAGE_ARA_PER_INSTALL_STUDIODIR@/ftls/<file.ftl>")
+
+# helpful switch for scripts that just want the DSL/FTL variables
+if(@package_name@_SKIP_DEPENDENCIES)
+    return()
+endif()
+
+
+include(CMakeFindDependencyMacro)
+
+# find all dependencies whose header files we included in our public interface
+find_dependency(core-types)
+
+# find all dependencies whose libraries we linked against
+# find_dependency(core-types)  # already found above
+# none of the following packages set _VERSION (except for log which sets it to ar-21-11??????)
+find_dependency(flatcfg-lib)
+find_dependency(log-framework-if)
+find_dependency(vrte_crc_lib)
+
+
+# we cannot modify an existing IMPORT target
+if(NOT TARGET ara::per)
+
+    # import targets
+    include("${CMAKE_CURRENT_LIST_DIR}/@package_name@-targets.cmake")
+
+    # include dependency interfaces for target
+    target_include_directories(ara::per SYSTEM INTERFACE
+        "${CORE_TYPES_INCLUDE_DIRS}"
+    )
+
+    # link dependency libraries to target
+    # replace with IMPORTED_LINK_DEPENDENT_LIBRARIES_<CONFIG> when dependencies provide targets
+    target_link_libraries(ara::per INTERFACE
+        "$<LINK_ONLY:${CORE_TYPES_LIBRARIES}>"
+        "$<LINK_ONLY:${flatcfg-lib_LIBRARIES}>"
+        "$<LINK_ONLY:${LOG_FRAMEWORK_IF_LIBRARIES}>"
+        "$<LINK_ONLY:${VRTE_CRC_LIB_LIBRARIES}>"
+    )
+
+endif()
+
+
+# compatibility variables; will be removed in a future major release
+set(PER_LIB_VERSION @PROJECT_VERSION@)
+set(PER_LIB_CONFIG_DIR "${CMAKE_CURRENT_LIST_DIR}")
+get_target_property(PER_LIB_INCLUDE_DIR ara::per INTERFACE_INCLUDE_DIRECTORIES)
+list(GET PER_LIB_INCLUDE_DIR 0 PER_LIB_INCLUDE_DIR)
+get_target_property(PER_LIB_LIBRARY ara::per LOCATION)
+get_filename_component(PER_LIB_LIBRARY_DIRS "${PER_LIB_LIBRARY}" DIRECTORY)
+set(PER_LIB_DSL_DIRS "${@package_name@_DSLS_DIR}")
+set(PER_LIB_LIBRARIES
+    "${CORE_TYPES_LIBRARIES}"
+    "${flatcfg-lib_LIBRARIES}"
+    "${VRTE_CRC_LIB_LIBRARIES}"
+    "${LOG_FRAMEWORK_IF_LIBRARIES}"
+    "${PER_LIB_LIBRARY}"
+)
+set(PER_LIB_INCLUDE_DIRS
+    "${CORE_TYPES_INCLUDE_DIRS}"
+    "${flatcfg-lib_INCLUDE_DIRS}"
+    "${LOG_FRAMEWORK_IF_INCLUDE_DIRS}"
+    "${VRTE_CRC_LIB_INCLUDE_DIRS}"
+    "${PER_LIB_INCLUDE_DIR}"
+)
+set(PER_LIB_FOUND True)
+set(per-lib_FOUND True)
+set(per-lib_DIR "${@package_name@_DIR}")
+set(per-lib_VERSION "${@package_name@_VERSION}")
+set(per-lib_VERSION_MAJOR "${@package_name@_VERSION_MAJOR}")
+set(per-lib_VERSION_MINOR "${@package_name@_VERSION_MINOR}")
+set(per-lib_VERSION_PATCH "${@package_name@_VERSION_PATCH}")
+set(per-lib_VERSION_TWEAK "${@package_name@_VERSION_TWEAK}")
+set(per-lib_VERSION_COUNT "${@package_name@_VERSION_COUNT}")

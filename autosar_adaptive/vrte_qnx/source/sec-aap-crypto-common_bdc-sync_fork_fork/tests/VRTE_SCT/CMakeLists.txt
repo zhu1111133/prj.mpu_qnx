@@ -1,0 +1,6 @@
+add_subdirectory(ipc)
+add_subdirectory(daemon)
+find_package(core-types CONFIG REQUIRED)
+find_package(wolfssl CONFIG REQUIRED)
+find_package(flatcfg-lib CONFIG REQUIRED)
+find_package(log-framework-if CONFIG REQUIRED)

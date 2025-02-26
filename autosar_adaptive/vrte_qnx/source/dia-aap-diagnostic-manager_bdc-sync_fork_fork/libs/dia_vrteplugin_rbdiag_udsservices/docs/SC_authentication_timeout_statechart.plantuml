@@ -1,0 +1,33 @@
+@startuml State Chart Diagram of Client Authentication State handling
+'Copyright (c) 2023 ETAS GmbH. All rights reserved.
+
+title State Chart Diagram of Client Authentication State Handling
+skinparam wrapWidth 500
+
+state Authenticated
+state Deauthenticated
+
+[*] --> Deauthenticated
+
+Deauthenticated --> Authenticated: evAuthenticate
+
+Authenticated --> Authenticated: evActivityStatusChanged
+note on link
+    1. Authentication timer is stopped, if client is in default session and activity status is kActive.
+    2. Authentication timer is started, if the activity status is kInactive and client is in default session.
+    3. Authentication timer is stopped, if the client is in non-default session.
+
+end note
+
+Authenticated --> Deauthenticated: evS3TimerElapsed
+Authenticated --> Deauthenticated: evAuthenticationTimerElapsed
+Authenticated --> Deauthenticated: evDeauthenticate
+
+Authenticated: exit / stopAuthenticationTimer notifyAuthenticationStateChange
+Deauthenticated: entry / deauthenticateClient
+
+note top of Authenticated
+    The timers are (re-)started with timeouts based on the current session.
+end note
+
+@enduml

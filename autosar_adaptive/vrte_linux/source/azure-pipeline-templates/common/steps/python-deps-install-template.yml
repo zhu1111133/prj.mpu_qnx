@@ -1,0 +1,127 @@
+---
+# ********************************************************************************************************************
+# *                                                                                                                  *
+# * COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+# * The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+# * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+# * All rights reserved in the event of the grant of a patent, utility model or design.                              *
+# *                                                                                                                  *
+# ********************************************************************************************************************
+
+# Template for installing python dependencies using either pip or pipenv (poetry to be added in future?).
+# Handles authentication with the azure pypi indexes and also workarounds required for pipenv.
+
+# ========================================================================
+#                              Parameters
+# ========================================================================
+parameters:
+  - name: usePip
+    displayName: use pip to install requirements
+    type: boolean
+    default: true
+
+  - name: usePipWithVenv
+    displayName: use virtual environment (venv) named 'virtual_environment' for pip installations
+    type: boolean
+    default: true
+
+  - name: pipRequirementsFile
+    displayName: provide path to the requirements.txt file to use, requires usePip to be true
+    type: string
+    default: requirements.txt
+
+  - name: usePipenv
+    displayName: use pipenv to install requirements
+    type: boolean
+    default: false
+
+  - name: pipenvInstallDevDeps
+    displayName: install pipenv development requirements, requires usePipenv to be true
+    type: boolean
+    default: false
+
+  - name: pipenvVersion
+    displayName: pipenv version to install and use, requires usePipenv to be true
+    type: string
+    default: '2022.3.28'
+  
+  - name: artifactFeeds
+    displayName: authenticate with these artifact feeds for downloads (pip, pipenv install), multiple allowed, separated by comma WITHOUT space between
+    type: string
+    default: VRTE-Infrastructure/python,python-common
+
+# ========================================================================
+#                              Steps
+# ========================================================================
+steps:
+  # test if pip and pipenv have been both requested. fail if so.
+  - ${{ if and(eq(parameters.usePip, true), eq(parameters.usePipenv, true)) }}:
+    - script: |
+        echo "##vso[task.logissue type=error]You cannot request usage of pip and pipenv in parallel."
+        echo "##vso[task.complete result=Failed;]Make step fail"
+        exit 0
+      displayName: Test usePip and usePipenv arguments valid
+
+  # authenticate with provided pypi indexes
+  - task: PipAuthenticate@1
+    inputs:
+      artifactFeeds: ${{ parameters.artifactFeeds }}
+    displayName: 'Connect to Python module feeds'
+
+  # run a simple pip install if requested with parameters.usePip
+  - ${{ if eq(parameters.usePip, true) }}:
+    - ${{ if eq(parameters.usePipWithVenv, true) }}:
+      - script: |
+          set -ex
+          python3 -m venv virtual_environment
+          source virtual_environment/bin/activate
+        displayName: Create virtual environment
+
+    - ${{ if eq(parameters.usePipWithVenv, true) }}:
+      - script: |
+          set -ex
+          python3 -m pip install -r ${{ parameters.pipRequirementsFile }}
+        displayName: Install pip deps in venv
+
+    - ${{ if eq(parameters.usePipWithVenv, false) }}:
+      - script: |
+          set -ex
+          python3 -m pip install -r ${{ parameters.pipRequirementsFile }} --user
+        displayName: Install pip deps for user
+
+  # run a pipenv install if requested with parameters.usePipEnv
+  - ${{ if eq(parameters.usePipenv, true) }}:
+    - script: |
+        set -e
+        echo "installing pipenv"
+        python3 -m pip install pipenv==${{ parameters.pipenvVersion }} --user
+        
+        # workaround required for pipenv to be able to use authenticated pip index
+        # azure's PipAuthenticate is for whatever reason not working for pipenv out of the box
+        # that's why the PIP_INDEX_URL env var is used and username and token are stored in
+        # a .netrc file. the token is different for each run, therefore safe to store.
+        PKG_USER_PASSWORD=`echo ${PIP_INDEX_URL} | grep @ | cut -d@ -f1 | cut -d/ -f3`
+        PKG_PASSWORD=`echo $PKG_USER_PASSWORD | grep : | cut -d: -f2`
+        if [ -n "$PKG_PASSWORD" ]; then
+            PKG_USER=`echo $PKG_USER_PASSWORD | grep : | cut -d: -f1`
+        else
+            PKG_USER=$PKG_USER_PASSWORD
+        fi
+
+        echo "write .netrc data"
+        echo "" >> ~/.netrc
+        echo "machine pkgs.dev.azure.com" >> ~/.netrc
+        echo "login ${PKG_USER}" >> ~/.netrc
+        echo "password ${PKG_PASSWORD}" >> ~/.netrc
+      displayName: Install pipenv
+
+    - script: |
+        set -ex
+        python3 -m pipenv install
+      displayName: Install pipenv deps
+
+    - ${{ if eq(parameters.pipenvInstallDevDeps, true) }}:
+      - script: |
+          set -ex
+          python3 -m pipenv install --dev
+        displayName: Install pipenv dev deps

@@ -1,0 +1,51 @@
+@startuml
+' CM_ComponentStateTimeoutHandling
+' title Component sates - timeout handling
+
+participant "ExternalComponents" order 1
+box "StateManagement" #lightblue
+    participant "EH" order 2
+    participant "OSM" order 3
+    participant "CM" order 4
+end box
+participant "Component 1" order 5
+participant "Component 2" order 6
+participant "Log" order 7
+
+"Component 1" -[#Black]> "CM" : ComponentClient(Comp1, kEvent)
+"Component 1" -[#Black]>> "CM" : SetStateUpdateHandler(callback)
+"Component 2" -[#Black]> "CM" : ComponentClient(Comp2, kEvent)
+"Component 2" -[#Black]>> "CM" : SetStateUpdateHandler(callback)
+"ExternalComponents" -[#Black]>> "EH" : event 1()
+"EH" -[#Black]>> "CM" : event 1()
+"EH" -[#Black]>> "OSM" : event 1()
+opt if registered to property
+    "OSM" -[#Black]>> "CM" : OperationalState(A)
+end
+"OSM" -[#Black]->> "EH" : OperationalState(A)
+"EH" -[#Black]->> "ExternalComponents" : OperationalState(A)
+"CM" -[#Black]> "CM" : internal logic()
+"CM" -[#Black]> "CM" : timer for Comp1(43)
+"CM" -[#Black]>> "Component 1" : callback(StateL, kVoluntary)
+"CM" -[#Black]> "CM" : timer for Comp2(41)
+"CM" -[#Black]>> "Component 2" : callback(StateM, kVoluntary)
+"Component 1" -[#Black]->> "CM" : ConfirmComponentState(StateL)
+"Component 2" -[#Black]->> "CM" : ConfirmComponentState(State M)
+"CM" -[#Black]->> "OSM" : CMStateReached(A)
+"ExternalComponents" -[#Black]>> "EH" : event 2()
+"EH" -[#Black]>> "CM" : event 2()
+"EH" -[#Black]>> "OSM" : event 2()
+"OSM" -[#Black]>> "CM" : OperationalState(B)
+opt if registered to property
+    "OSM" -[#Black]>> "EH" : OperationalState(B)
+end
+"CM" -[#Black]> "CM" : internal logic()
+"EH" -[#Black]->> "ExternalComponents" : OperationalState(B)
+"CM" -[#Black]> "CM" : timer for Comp1(43)
+"CM" -[#Black]>> "Component 1" : callback(StateN, kVoluntary)
+"CM" -[#Black]> "CM" : timer for Comp2(54)
+"CM" -[#Black]>> "Component 2" : callback(StateO, kVoluntary)
+note right : time out for Comp2
+"Component 1" -[#Black]->> "CM" : ConfirmComponentState(StateN)
+"CM" -[#Black]> "Log" : log("setState error for Comp2")
+@enduml

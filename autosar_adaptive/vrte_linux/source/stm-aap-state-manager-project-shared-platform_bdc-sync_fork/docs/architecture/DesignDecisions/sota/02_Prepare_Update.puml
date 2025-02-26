@@ -1,0 +1,90 @@
+' Prepare Update Session
+' ----------------------
+'
+' The goal of this session is to
+' send all FunctionGroups that will
+' be updated to OFF and to unload
+' their respective plugins.
+
+@startuml
+
+title Prepare Update
+
+participant UCM as UCM
+participant UpdateRequestIF as UR
+participant EH as EH
+participant EH_PluginThread as PT
+participant IF_Plugin as IP
+participant FGM as FGM
+participant FG as FG
+participant "FG-FSM" as FGFSM
+participant PluginManager as PM
+
+activate UCM
+activate UR
+
+== Verify if method call can be performed ==
+
+UCM ->> UR: PrepareUpdate(fgs)
+UR -> UR: m_startupFinished && m_updateRunning?
+group #Pink false
+    UR ->> UCM: kRejected (errorCode=5)
+end
+
+== Stop Aracom Communications ==
+
+UR ->> EH: EV_EH_PREPARE_UPDATE, [fgs]
+EH ->> PT: EV_EH_PREPARE_UPDATE, [fgs]
+activate PT
+loop foreach FunctionGroup in [fgs]
+    PT -> IP: stop()
+    activate IP
+    return
+    PT -> IP: delete
+    activate IP
+    return
+    PT -> PM: unload(IF_Plugin)
+    activate PM
+    return
+end
+group #Pink Failure
+    EH <<- PT : EV_EH_PREPARE_UPDATE_FAILURE
+    UR <<- EH : EV_EH_PREPARE_UPDATE_FAILURE
+    UR ->> UCM: kPrepareFailed (errorCode=7)
+note right of UR: PrepareUpdate use case will end here
+else #LightGreen Success
+    EH <<- PT: EV_EH_PREPARE_UPDATE_SET_FG_STATE, "[fgs],OFF"
+    deactivate PT
+
+    == Send FGM FSMs to OFF ==
+    EH ->> FGM: EV_EH_PREPARE_UPDATE_SET_FG_STATE, "[fgs],OFF"
+    activate FGM
+    loop foreach FunctionGroup in [fgs]
+        FGM ->> FG: EV_EH_SET_FG_STATE, "OFF"
+        FG ->> FGFSM: EV_EH_SET_FG_STATE, "OFF"
+        activate FGFSM
+        FGFSM -> FGFSM: Interact with EXM
+        FG <<- FGFSM: EV_FGM_SET_FG_STATE_SUCCESS
+        deactivate FGFSM
+        FGM <<- FG: EV_FGM_SET_FG_STATE_SUCCESS
+        FGM -> FG: delete()
+        activate FG
+        return
+        FGM -> PM: unload(FG-FSM)
+        activate PM
+        return
+    end
+
+group #Pink Failure
+    EH <<- FGM: EV_EH_PREPARE_UPDATE_FAILURE
+    deactivate FGM
+    UR <<- EH: EV_EH_PREPARE_UPDATE_FAILURE
+    UR ->> UCM: kPrepareFailed (errorCode=7)
+else #LightGreen Success
+    EH <<- FGM: EV_EH_PREPARE_UPDATE_SUCCESS
+    UR <<- EH: EV_EH_PREPARE_UPDATE_SUCCESS
+    note right of UR: m_reloadEcuCfgRequired is checked for true at VerifyUpdate
+    UR -> UR: m_reloadEcuCfgRequired = true
+    UR ->> UCM: errorCode=0
+end
+@enduml

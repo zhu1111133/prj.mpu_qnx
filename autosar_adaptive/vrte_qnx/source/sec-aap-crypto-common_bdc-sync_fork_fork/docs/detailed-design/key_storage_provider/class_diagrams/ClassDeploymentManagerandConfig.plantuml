@@ -1,0 +1,16 @@
+@startuml ClassDeploymentManager
+
+!include ClassIDeploymentManager.iuml
+!include ClassDeploymentConfigCL.iuml
+
+hide @unlinked
+
+
+class svc::crypto::ksp::DeploymentManager implements svc::crypto::ksp::IDeploymentManager
+
+
+svc::crypto::ksp::DeploymentManager *-- svc::crypto::providers::DeploymentConfig
+
+
+
+@enduml

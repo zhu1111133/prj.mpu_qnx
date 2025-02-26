@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <ELEMENTS>
+            <CRYPTO-PROVIDER-TO-PORT-PROTOTYPE-MAPPING>
+              <SHORT-NAME>ProviderToPPMappingPerTest</SHORT-NAME>
+              <CRYPTO-PROVIDER-REF DEST="CRYPTO-PROVIDER">/RB/VRTE/Machines/MachineTestPer/CryptoModuleInstantiationPerTest/WOLFCRYPT_PROVIDER</CRYPTO-PROVIDER-REF>
+              <PORT-PROTOTYPE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/FlexibleSafety/Executables/PerKeyTestExecutable/PerMachineKeySWC</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/SWC_PersistencyMachineKeyslotTest/RP_PersistencyMachineKeyslotTestProvider</TARGET-PORT-PROTOTYPE-REF>
+              </PORT-PROTOTYPE-IREF>
+              <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/KeyManagerProcess</PROCESS-REF>
+            </CRYPTO-PROVIDER-TO-PORT-PROTOTYPE-MAPPING>
+            <CRYPTO-KEY-SLOT-TO-PORT-PROTOTYPE-MAPPING>
+              <SHORT-NAME>MyCryptoKeyslotToPortPrototypeMappingPerTest</SHORT-NAME>
+              <KEY-SLOT-REF DEST="CRYPTO-KEY-SLOT">/RB/VRTE/Machines/MachineTestPer/CryptoModuleInstantiationPerTest/WOLFCRYPT_PROVIDER/PerTestKeySlot</KEY-SLOT-REF>
+              <PORT-PROTOTYPE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/FlexibleSafety/Executables/PerKeyTestExecutable/PerMachineKeySWC</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/SWC_PersistencyMachineKeyslotTest/RP_PersistencyMachineKeyslotTest</TARGET-PORT-PROTOTYPE-REF>
+              </PORT-PROTOTYPE-IREF>
+              <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/KeyManagerApplicationPer</PROCESS-REF>
+            </CRYPTO-KEY-SLOT-TO-PORT-PROTOTYPE-MAPPING>
+            <CRYPTO-KEY-SLOT-TO-PORT-PROTOTYPE-MAPPING>
+              <SHORT-NAME>MyCryptoKeyslotToPortPrototypeMappingPerTest2</SHORT-NAME>
+              <KEY-SLOT-REF DEST="CRYPTO-KEY-SLOT">/RB/VRTE/Machines/MachineTestPer/CryptoModuleInstantiationPerTest/WOLFCRYPT_PROVIDER/PerTestKeySlot</KEY-SLOT-REF>
+              <PORT-PROTOTYPE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/FlexibleSafety/Executables/PerKeyTestExecutable/PerMachineKeySWC</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/SWC_PersistencyMachineKeyslotTest/RP_PersistencyMachineKeyslotTest</TARGET-PORT-PROTOTYPE-REF>
+              </PORT-PROTOTYPE-IREF>
+              <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processs/KeyManagerApplicationPer2</PROCESS-REF>
+            </CRYPTO-KEY-SLOT-TO-PORT-PROTOTYPE-MAPPING>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

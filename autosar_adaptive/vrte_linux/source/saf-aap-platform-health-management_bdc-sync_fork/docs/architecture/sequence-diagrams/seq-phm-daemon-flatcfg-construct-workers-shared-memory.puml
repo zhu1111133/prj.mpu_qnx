@@ -1,0 +1,63 @@
+@startuml
+'=============================================================================
+' C O P Y R I G H T
+'-----------------------------------------------------------------------------
+' copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=============================================================================
+
+!include _seq-style-sheet.puml
+
+title Construct Worker - Shared Memory
+
+box "SC: Daemon"
+    participant SwClusterHandler
+end box
+box "SC: Factory"
+    participant FlatCfgFactory as IPhmFactory
+end box
+box "SC: Ipc"
+    collections SharedMemory
+end box
+box "Package:\nflatbuffers" #LightSteelBlue
+    participant "PublicInterface:\nPHMEcuCfg\n(generated code)" as PHMEcuCfg #LightCyan
+end box
+
+SwClusterHandler -> IPhmFactory ++ : createSupervisedEntityIfIpcs(\n   vector<SharedMemory>)
+    group#Gold #White Construct SharedMemory
+
+        IPhmFactory -> IPhmFactory : calculate common\nShared memory 'size'
+
+        loop for each configured PhmSupervisedEntityInterface
+            IPhmFactory -> PHMEcuCfg ++ : interfacePath()
+            return interfacePath
+            IPhmFactory -> SharedMemory ** : vector<SharedMemory>.emplace_back(interfacePath, size)
+            activate SharedMemory
+            return
+            IPhmFactory -> SharedMemory ++ : create()
+            return success
+            alt #Pink success == false
+                IPhmFactory -> IPhmFactory : break loop
+            end alt
+        end loop
+        alt #Pink Exception
+            IPhmFactory -> IPhmFactory : success = false
+        end alt
+        alt #Pink success == false
+            loop for each constructed SharedMemory
+                IPhmFactory -> SharedMemory ++ : destroy()
+                return
+            end loop
+            IPhmFactory -> SharedMemory !! : vector<SharedMemory>.clear()
+        end alt
+    end group
+return success
+
+footer File: %filename()
+
+@enduml

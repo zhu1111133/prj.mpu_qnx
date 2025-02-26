@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="e228ddc8-4d32-4eda-86ce-6723b3dc86b3">
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>PER</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>Deployment</SHORT-NAME>
+                  <ELEMENTS>
+                    <EXECUTABLE>
+                      <SHORT-NAME>exe_StrBenchmark</SHORT-NAME>
+                      <ROOT-SW-COMPONENT-PROTOTYPE>
+                        <SHORT-NAME>SWC_EXE_StrBenchmark</SHORT-NAME>
+                        <APPLICATION-TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/RB/VRTE/PER/Design/AA_SWC_STR_TEST</APPLICATION-TYPE-TREF>
+                      </ROOT-SW-COMPONENT-PROTOTYPE>
+                    </EXECUTABLE>
+                    <PERSISTENCY-FILE-STORAGE UUID="">
+                      <SHORT-NAME>file_StrBenchmark</SHORT-NAME>
+                      <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                      <URI>/opt/vrte/dynamic/str-bnchmrk/dbfiles/testbenchmark</URI>
+                    </PERSISTENCY-FILE-STORAGE>
+                    <PERSISTENCY-KEY-VALUE-STORAGE UUID="">
+                      <SHORT-NAME>kvs_StrBenchmark</SHORT-NAME>
+                      <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                      <URI>/opt/vrte/dynamic/str-bnchmrk/dbfiles/testbenchmark.ksv</URI>
+                    </PERSISTENCY-KEY-VALUE-STORAGE>
+                    <PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                      <SHORT-NAME>pmFile_StrBenchmark</SHORT-NAME>
+                      <PORT-PROTOTYPE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/PER/Deployment/exe_StrBenchmark/SWC_EXE_StrBenchmark</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-PORT-PROTOTYPE-REF DEST="PR-PORT-PROTOTYPE">/RB/VRTE/PER/Design/AA_SWC_STR_TEST/portPR_STR_Test_file</TARGET-PORT-PROTOTYPE-REF>
+                      </PORT-PROTOTYPE-IREF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/PER/Deployment/proc_StrBenchmark</PROCESS-REF>
+                      <FILE-STORAGE-REF DEST="PERSISTENCY-FILE-STORAGE">/RB/VRTE/PER/Deployment/file_StrBenchmark</FILE-STORAGE-REF>
+                    </PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                    <PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                      <SHORT-NAME>pmKvs_StrBenchmark</SHORT-NAME>
+                      <PORT-PROTOTYPE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/PER/Deployment/exe_StrBenchmark/SWC_EXE_StrBenchmark</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-PORT-PROTOTYPE-REF DEST="PR-PORT-PROTOTYPE">/RB/VRTE/PER/Design/AA_SWC_STR_TEST/portPR_STR_Test_Kvs</TARGET-PORT-PROTOTYPE-REF>
+                      </PORT-PROTOTYPE-IREF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/PER/Deployment/proc_StrBenchmark</PROCESS-REF>
+                      <KEY-VALUE-STORAGE-REF DEST="PERSISTENCY-KEY-VALUE-STORAGE">/RB/VRTE/PER/Deployment/kvs_StrBenchmark</KEY-VALUE-STORAGE-REF>
+                    </PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                    <PROCESS>
+                      <SHORT-NAME>proc_StrBenchmark</SHORT-NAME>
+                      <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/PER/Deployment/exe_StrBenchmark</EXECUTABLE-REF>
+                    </PROCESS>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>proc_StrBenchmark_LogChannelMapping</SHORT-NAME>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/FlexibleSafety/FlexibleSafety_LogAndTraceInstantiation/FlexibleSafety_LogAndTraceInstantiation_proc_StrBenchmark_LogChannel</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/PER/PROCESS/Processes/proc_StrBenchmark</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>Design</SHORT-NAME>
+                  <ELEMENTS>
+                    <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                      <SHORT-NAME>AA_SWC_STR_TEST</SHORT-NAME>
+                      <SHORT-NAME-PATTERN></SHORT-NAME-PATTERN>
+                      <PORTS>
+                        <PR-PORT-PROTOTYPE>
+                          <SHORT-NAME>portPR_STR_Test_Kvs</SHORT-NAME>
+                          <PROVIDED-REQUIRED-INTERFACE-TREF DEST="PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE">/RB/VRTE/PER/Design/ifKvs_STR_Test</PROVIDED-REQUIRED-INTERFACE-TREF>
+                        </PR-PORT-PROTOTYPE>
+                        <PR-PORT-PROTOTYPE>
+                          <SHORT-NAME>portPR_STR_Test_file</SHORT-NAME>
+                          <PROVIDED-REQUIRED-INTERFACE-TREF DEST="PERSISTENCY-FILE-STORAGE-INTERFACE">/RB/VRTE/PER/Design/ifFile_STR_Test</PROVIDED-REQUIRED-INTERFACE-TREF>
+                        </PR-PORT-PROTOTYPE>
+                      </PORTS>
+                    </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                    <PERSISTENCY-FILE-STORAGE-INTERFACE>
+                      <SHORT-NAME>ifFile_STR_Test</SHORT-NAME>
+                      <REDUNDANCY>NONE</REDUNDANCY>
+                      <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                    </PERSISTENCY-FILE-STORAGE-INTERFACE>
+                    <PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                      <SHORT-NAME>ifKvs_STR_Test</SHORT-NAME>
+                      <REDUNDANCY>NONE</REDUNDANCY>
+                      <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                    </PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

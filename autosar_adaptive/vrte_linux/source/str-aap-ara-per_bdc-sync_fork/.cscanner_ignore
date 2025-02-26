@@ -1,0 +1,15 @@
+/.git/**
+/_build_qnx_aarch64/**
+/_build_qnx_x86_64/**
+/_dep_QNX_aarch64/**
+/_dep_QNX_x86_64/**
+/_emulated_test_ws/**
+/_misc/**
+/_qnx/**
+/_releases/**
+/_test_qemu_builtin/**
+/_test_qnx_x86_64/**
+/_tmp/**
+/_tmp_qnx_work_dir/**
+/_tools/**
+/_ut_project/**

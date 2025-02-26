@@ -1,0 +1,38 @@
+@startuml
+' generated file
+' command:
+'     ./scripts/fsm_parser/fsm_parser.py -p -i extras/plugins/cm/fsmexamplecomponent/fsmexamplecomponent.fsm
+' version:
+'     2.4
+' datetime:
+'     2022-06-24 15:02:33.802837
+state TOPLEVEL {
+   state INIT {
+      INIT --> ON : evOsmRun
+   }
+
+   state MEMORY_TEST {
+      MEMORY_TEST --> OFF : evOsmPrepareShutdown
+   }
+
+   state OFF {
+      OFF --> ON : evOsmRun
+   }
+
+   state ON {
+      ON --> OFF : evOsmInit
+      ON --> OFF : evOsmPrepareShutdown
+   }
+
+   state UPDATE {
+      UPDATE --> OFF : evOsmPrepareShutdown
+   }
+
+   [*] --> INIT
+   TOPLEVEL --> OFF : evEhRequestOff
+   TOPLEVEL --> ON : evEhRequestOn
+   TOPLEVEL --> UPDATE : evEhRequestUpdate
+   TOPLEVEL --> MEMORY_TEST : evEhRequestMemory_Test
+}
+
+@enduml

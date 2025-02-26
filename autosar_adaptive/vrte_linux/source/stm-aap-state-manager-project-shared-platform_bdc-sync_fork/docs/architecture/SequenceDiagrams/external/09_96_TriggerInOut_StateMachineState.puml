@@ -1,0 +1,63 @@
+@startuml
+' 96_TriggerInOut_StateMachineState
+
+participant "ExampleApp" order 1
+box "StateManagement" #lightblue
+participant "TriggerInOut_StateMachineState" order 2
+end box
+
+"ExampleApp" -[#Black]> "TriggerInOut_StateMachineState" : Trigger.Set("Restart")
+group #LightGreen Check [requested state is configured]
+    alt #LightCyan requested state is different than current state
+        "TriggerInOut_StateMachineState" -[#Black]->? : event\nstate change\nrequest
+        note right
+        Trigger other STM sub-components
+        end note
+        |||
+        ...
+        "TriggerInOut_StateMachineState" -[hidden]> "TriggerInOut_StateMachineState"
+        note right
+        Wait for the state change request to be processed
+        end note
+
+        group #green successfully processed
+        "TriggerInOut_StateMachineState" <-[#Black]-?  : event\nsuccess
+        note right
+        Map the status received to the
+        correct status (success, failed, invalid)
+        and notify the ara::com clients
+        end note
+        "TriggerInOut_StateMachineState" -[#Black]> "ExampleApp" : Notifier.Update("Restart", ara::sm::kSucess)
+        note right
+        This notification contains error code as returned by ExM.
+        end note
+        else #red processing failed
+        "TriggerInOut_StateMachineState" <-[#Black]-?  : event\nfailed
+        note right
+        Map the status received to the
+        correct status (success, failed, invalid)
+        and notify the ara::com clients
+        end note
+        "TriggerInOut_StateMachineState" -[#Black]> "ExampleApp" : Notifier.Update("Restart", ara::sm::kFailed)
+        note right
+        This notification contains error code as returned by ExM.
+        end note
+        end
+    |||
+    else #LightGreen state change not required
+        "TriggerInOut_StateMachineState" -[#Black]> "ExampleApp" : Notifier.Update("Restart", ara::sm::kSucess)
+        note right
+        already in requested state.
+        No action taken. Send success notification
+        end note
+    end
+|||
+else #Pink unconfigured state
+    "TriggerInOut_StateMachineState" -[#Black]> "ExampleApp" : Notifier.Update("Restart", ara::sm::kRejected)
+    note right
+        Requested state is not configured. Send kRejected
+    end note
+end
+|||
+
+@enduml

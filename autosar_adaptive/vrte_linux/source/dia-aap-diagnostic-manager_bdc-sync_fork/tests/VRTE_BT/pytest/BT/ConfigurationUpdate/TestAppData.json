@@ -1,0 +1,12 @@
+{
+  "app_result_sequence": [ "0x00" ],
+  "time_out": 5000,
+  "repetition": 256,
+  "element_data_map": [
+    {
+      "sid": "61827", "messages": [
+        { "msg": [ "0x01", "0x01", "0x01", "0x01", "0x01", "0x01", "0x01", "0x01" ] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+@startuml
+'=============================================================================
+' C O P Y R I G H T
+'-----------------------------------------------------------------------------
+' copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=============================================================================
+
+!include ../../../../../../docs/architecture/components/_comp-style-sheet.puml
+!include ../../../../../../docs/architecture/components/_comp-default-legend.puml
+
+component Factory
+component Ipc
+component IfAppl
+component IfExm
+
+component Logging
+component Timers
+
+component "Supervision" as compSupervision {
+    interface Logical
+    interface Global
+    interface Local
+    interface Deadline
+    interface Alive
+}
+
+component Watchdog
+
+package "Package:\nflatcfg-lib" #LightSteelBlue {
+    interface "Public Interface:\nFlatCfg" as ExtFlatCfg #LightCyan
+}
+package "Package:\nflatbuffers" #LightSteelBlue {
+    interface "PublicInterface:\nPHMEcuCfg\n(generated code)" as PHMFlatBuffer #LightCyan
+}
+package "Package:\nexm-processstate-client-lib" as EXM #LightSteelBlue  {
+    interface "PublicInterface:\nIProcessDataBaseClient" as IProcessDataBaseClient #LightCyan
+}
+
+'Exported Interfaces
+Factory .. FlatCfgFactory : provides
+
+'Required Interfaces
+ExtFlatCfg ).. Factory
+PHMFlatBuffer ).. Factory
+IProcessDataBaseClient ).. Factory
+Watchdog ).. IDeviceConfigFactory
+    IDeviceConfigFactory ).. Factory
+Ipc .. SharedMemory
+    SharedMemory ).. Factory
+IfAppl .. CheckpointObserver
+IfAppl .. SupervisedEntiyIfDaemon
+IfAppl .. DataStructures
+    CheckpointObserver ).. Factory
+    SupervisedEntiyIfDaemon ).. Factory
+    DataStructures ).. Factory
+IfExm .. ProcessState
+IfExm .. ProcessStateReader
+IfExm .. ProcessCfg
+    ProcessState ).. Factory
+    ProcessStateReader ).. Factory
+    ProcessCfg ).. Factory
+compSupervision ).. Factory
+Logging .. PhmLogger
+    PhmLogger ).. Factory
+Timers .. OsClock
+Timers .. TimeConversion
+    OsClock ).. Factory
+    TimeConversion ).. Factory
+
+footer File: %filename()
+
+@enduml

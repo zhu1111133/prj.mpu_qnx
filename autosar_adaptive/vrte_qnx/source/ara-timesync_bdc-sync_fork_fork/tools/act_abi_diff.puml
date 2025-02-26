@@ -1,0 +1,23 @@
+@startuml abidiff workflow
+start
+if (XML representation of shared object ABI available?) then (yes)
+    :abidiff: compare SO ABI to XML ABI representation;
+    :display report;
+    if(differences found?) then (yes)
+        if(update XML representation?) then (yes)
+            :abidw: update XML ABI representation of SO;
+            :commit XML ABI representation to repository;
+        else (no)
+            stop
+        endif
+    else (no)
+        stop
+    endif
+else (no)
+    :abidw: create XML ABI representation of SO;
+    :commit XML ABI representation to repository;
+endif
+
+stop
+
+@enduml

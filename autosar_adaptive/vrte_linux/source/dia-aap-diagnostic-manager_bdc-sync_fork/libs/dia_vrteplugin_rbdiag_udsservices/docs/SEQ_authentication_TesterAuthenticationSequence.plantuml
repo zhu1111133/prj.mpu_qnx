@@ -1,0 +1,73 @@
+@startuml
+'Copyright (c) 2023 ETAS GmbH. All rights reserved.
+
+title Tester Authentication Sequence
+skinparam wrapWidth 200
+
+
+participant Tester
+box DM
+participant "dia::vrteplugin::rbdiag::udsservices::\nAuthenticationService" as service_handler
+participant "dia::vrteplugin::rbdiag::udsservices::\nAuthenticationManager" as authentication_manager
+participant "dia::vrteplugin::rbdiag::udsservices::\nAuthenticationHandler" as authentication_handler
+end box
+
+participant "ara::diag::Authentication" as authentication_if
+participant "Swc" as swc
+
+
+note right of Tester
+    Legend:
+    COCO    - Communication Configuration
+    LOCECL  - Length of certificate client
+    CECL    - Certificate client
+    LOCHCL  - Length of challenge client
+    CHCL    - Challenge client
+    LOCHSE  - Length of Challenge server
+    CHSE    - Challenge server
+    LOEPKSE - Length of ephemeral key server
+    EPKSE   - Ephemeral key server
+    LPOWNCL - Length proof of ownership client
+    POWNCL  - Proof of ownership client
+    LOEPKCL - Length of ephemeral public key client
+    EPKCL   - Ephemeral public key client
+    SKI     - Session Key Info
+end note
+
+== Authenticate Tester using unidirectional certifcate verification ==
+
+    Tester ->> service_handler: Authentication request with subfunction verifyCertificateUnidirectional (29 01 COCO LOCECL CECL LOCHCL CHCL)
+    service_handler -> service_handler++ : vProcessRequest
+        service_handler -> swc++ : ara::diag::Authentication::VerifyCertificateUnidirectional(CommunicationConfiguration, ClientCertificate, ClientChallenge)
+            swc -> swc++ : verify certificate
+            return
+        return  (challenge, ephemeral public key server)
+    service_handler -> service_handler: prepareDiagnosticResponse()
+    service_handler -->> Tester: 69 01 11 LOCHSE CHSE LOEPKSE EPKSE
+    return
+
+    Tester ->> service_handler: Authentication request with subfunction proofOfOwnership (29 03 LPOWNCL POWNCL LOEPKCL EPKCL)
+    service_handler -> service_handler++ : vProcessRequest
+        service_handler -> swc++ : ara::diag::Authentication::VerifyOwnership(clientPOWN, ClientEphemeralPublicKey)
+            swc -> swc : verify proof of ownership
+            swc -> authentication_handler++ : Authenticate(testerAddr, role)
+                authentication_handler -> authentication_manager++ : SetTesterAuthenticationStatus (testerAddr, role)
+                return
+            return
+        return (session key info)
+    service_handler -> service_handler: prepareDiagnosticResponse()
+    service_handler -->> Tester: 69 03 12 SKI
+    return
+
+== Deauthenticate tester ==
+
+    Tester ->> service_handler: Authentication request with subfunction deauthenticate (29 00)
+    service_handler -> service_handler++ : vProcessRequest
+    service_handler -> service_handler : getTesterAddress
+        service_handler -> authentication_manager++ : deauthenticateTester(testerAddress)
+            authentication_manager -> swc: notifyTesterStatusChange
+            return
+
+    service_handler -> service_handler: prepareDiagnosticResponse()
+    service_handler -->> Tester: 69 00 10
+    return

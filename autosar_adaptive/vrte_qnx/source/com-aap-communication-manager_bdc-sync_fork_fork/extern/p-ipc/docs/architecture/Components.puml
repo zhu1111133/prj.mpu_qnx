@@ -1,0 +1,71 @@
+@startuml Pipc_Components
+
+title Components
+
+component daemon
+component e2e
+component field
+component linux
+component loan
+component network
+component pimp
+component proc_reg
+component protocol
+component pub_sub
+component qnx
+component queue
+component rpc
+component rte
+component sd
+component session
+component shmem
+component transport
+
+package foundation {
+    component utils
+    component psx
+}
+foundation -[hidden]up- protocol
+
+note as N_foundation
+Components in 'foundation' are dependencies of most packages.
+These dependencies are left out for a better overview.
+end note
+
+N_foundation .up. foundation
+
+daemon -down-> sd
+daemon -down-> proc_reg
+
+field -down-> pub_sub
+pub_sub -down-> rte
+rpc -down-> rte
+
+pub_sub -left-> loan
+rpc -down-> loan
+loan -down-> queue
+loan -down-> shmem
+
+rte -down-> network
+rte -down-> transport
+rte -down-> session
+
+pimp -down-> e2e
+pimp -down-> shmem
+
+proc_reg -down-> linux
+proc_reg -down-> qnx
+proc_reg -[hidden]left- sd
+
+sd -left-> rte
+
+session -down-> protocol
+transport -down-> protocol
+network -down-> protocol
+
+network -[hidden]right- transport
+transport -[hidden]right- session
+
+network -down-> pimp
+
+@enduml

@@ -1,0 +1,22 @@
+SPDXID: SPDXRef-DOCUMENT
+creationInfo:
+  created: '2023-12-15T09:09:40Z'
+  creators:
+  - 'Organization: Robert Bosch GmbH'
+dataLicense: CC0-1.0
+documentNamespace: https://etas.com/spdx-oss-component-575fca9f-e636-49fa-9c66-0866e3c341e1
+name: SPDX Document for OSS component MPMCQueue
+packages:
+- SPDXID: SPDXRef-PACKAGE-MPMCQueue-b14bf0de-5c37-4337-9f70-4fbb278f391b
+  downloadLocation: NONE
+  filesAnalyzed: false
+  homepage: https://github.com/rigtorp/MPMCQueue
+  licenseConcluded: NONE
+  licenseDeclared: MIT
+  name: MPMCQueue
+  versionInfo: '1.0'
+relationships:
+- relatedSpdxElement: SPDXRef-PACKAGE-MPMCQueue-b14bf0de-5c37-4337-9f70-4fbb278f391b
+  relationshipType: DESCRIBES
+  spdxElementId: SPDXRef-DOCUMENT
+spdxVersion: SPDX-2.3

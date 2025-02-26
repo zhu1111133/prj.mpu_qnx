@@ -1,0 +1,12 @@
+{
+  "functionCluster" : "DLTD",
+  "versionMajor" : 1,
+  "versionMinor" : 0,
+  "daemonConfig" : [ {
+    "ruleContextKey" : "/TestConfig/FS/LTI",
+    "ecuId" : "ECU1",
+    "logStorageDelimiter" : "_",
+    "logStorageTimestamp" : false,
+    "logStorageCacheSizeKB" : 30000
+  } ]
+}

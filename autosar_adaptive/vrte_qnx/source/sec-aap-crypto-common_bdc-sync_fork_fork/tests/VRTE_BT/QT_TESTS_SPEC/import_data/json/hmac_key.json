@@ -1,0 +1,13 @@
+{
+  "metadataVersionNumber": 0,
+  "mObjectUidQwordMs": 473624536350710007,
+  "mObjectUidQwordLs": 139360590778589369,
+  "mObjectUidVersionStamp": 0,
+  "mObjectSize": 20,
+  "mObjectType": "kSymmetricKey",
+  "mAlgId": "AES-128",
+  "mContentAllowedUsage": 12,
+  "mObjectEncoding": "raw",
+  "mSessionFlag": false,
+  "mObject": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+}

@@ -1,0 +1,25 @@
+Manifest-Version: 1.0
+Created-By: Maven Archiver 3.6.1
+Build-Jdk-Spec: 17
+Bundle-ManifestVersion: 2
+Bundle-Name: Proxy Skeleton Generator
+Bundle-SymbolicName: com.bosch.vrte.adaptive.proxyskeleton.generator
+Automatic-Module-Name: com.bosch.vrte.adaptive.proxyskeleton.generator
+Bundle-Version: 1.0.0.202408210318
+Bundle-Vendor: Robert Bosch GmbH
+Require-Bundle: org.eclipse.core.runtime,com.google.inject,com.google.gu
+ ava,com.bosch.vrte.adaptive.core.base.services,com.bosch.vrte.adaptive.
+ datatypes.generator,com.bosch.vrte.adaptive.validation.core,org.apache.
+ commons.lang,com.bosch.vrte.adaptive.branda,org.artop.aal.autosar450,or
+ g.artop.aal.autosar450.services,com.bosch.vrte.adaptive.autosar.util,co
+ m.bosch.vrte.adaptive.ftls
+Bundle-ActivationPolicy: lazy
+Eclipse-BundleShape: dir
+Export-Package: com.bosch.vrte.adaptive.proxyskeleton.generator.provider
+ s,com.bosch.vrte.adaptive.proxyskeleton.generator.util
+Import-Package: com.bosch.vrte.adaptive.constraints.category,freemarker.
+ core,freemarker.ext.beans,freemarker.template
+Bundle-License: Eclipse Public License 2.0;link="https://www.eclipse.org
+ /legal/epl-2.0/"
+Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=17))"
+

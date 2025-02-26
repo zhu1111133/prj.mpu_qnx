@@ -1,0 +1,182 @@
+' \copyright  (c) 2020 Robert Bosch GmbH. All rights reserved.
+'
+@startuml
+
+class SnapshotData {
+   + {field} uint16_t const m_DID
+   + {field} std::vector<uint8_t> m_Data
+}
+hide SnapshotData methods
+note bottom 
+stores the freeze frame data 
+associated with the given DID
+end note
+
+/'--------------------------------------------------------------------------------------'/
+
+class SnapshotDataRecord {
+   + {field} uint8_t m_SnapshotRecordNumber
+   + {field} std::vector<SnapshotData> m_SnapshotDataRepo;
+
+   + {method} void clear( );
+   + {method} uint8_t getSnapshotRecordNumber( ) const;
+}
+/' hide SnapshotDataRecord methods '/
+note top 
+Snapshot of the associated DIDs 
+for a given point of time
+end note
+
+/'--------------------------------------------------------------------------------------'/
+
+class EventRecord {
+   # {field} std::vector<SnapshotDataRecord> m_SnapshotDataRecords;
+   # {field} uint8_t m_SnapshotDataRecordNumberIndex;
+
+   + {method} std::shared_ptr<SnapshotDataRecord> getSnapshotDataRecord( uint8_t const );
+   + {method} std::vector<std::shared_ptr<SnapshotDataRecord>> const& getSnapshotDataRecords( ) const;
+   
+   + {method} tDiaResult setSnapshotDataCollectionStrategy( std::shared_ptr<SnapshotDataCollectionStrategy> );
+   + {method} std::shared_ptr<SnapshotDataCollectionStrategy> getSnapshotDataCollectionStrategy( ) const;
+
+   + {method} uint8_t getSnapshotDataMaxNumberOfRecords( ) const;
+   + {method} void setSnapshotDataMaxNumberOfRecords( uint8_t const f_MaxNumber );
+
+   # {method} virtual void collectSnapshotData ( eTriggerDataCapture const );
+   # {method} virtual std::shared_ptr<SnapshotDataRecord> makeSnapshotDataRecordConfigured ( eTriggerDataCapture const );
+   # {method} virtual std::shared_ptr<SnapshotDataRecord> makeSnapshotDataRecordCalculated ( eTriggerDataCapture const );
+
+}
+/' hide EventRecord methods '/
+note left 
+A preconfigured number of snapshot 
+records can be stored for an event
+end note
+
+/'--------------------------------------------------------------------------------------'/
+
+class EventRecordConfiguration {
+   # {field} std::shared_ptr<SnapshotDataCollectionStrategy>> m_SnapshotDataCollector;
+
+   # {field} std::vector<std::shared_ptr<SnapshotDataConfiguration>> m_SnapshotDataConfig;
+   # {field} uint8_t m_MaxNumberOfSnapshotDataRecords;
+   # {field} std::vector<uint16_t> m_FreezeFrameIDs;
+}
+hide EventRecordConfiguration methods
+
+
+/'--------------------------------------------------------------------------------------'/
+
+class EventMemoryConfiguration {
+   + {field} eSnapshotDataRecordNumerationType m_TypeOfSnapshotDataRecordNumeration;
+   + {field} uint8_t m_MaxNumberOfSnapshotDataRecords;
+}
+/'hide EventMemoryConfiguration fields '/
+hide EventMemoryConfiguration methods
+
+/'--------------------------------------------------------------------------------------'/
+
+abstract class SnapshotDataCollectionStrategy <<abstract>> {
+   + {abstract} {method} tDiaResult collectSnapshotData( std::shared_ptr<SnapshotDataRecord> const & )
+}
+hide SnapshotDataCollectionStrategy fields
+
+/'--------------------------------------------------------------------------------------'/
+
+class SnapshotDataCollectionStrategyVRTE #lightgreen {
+   + {method} tDiaResult collectSnapshotData( std::shared_ptr<SnapshotDataRecord> const & )
+}
+hide SnapshotDataCollectionStrategyVRTE fields
+
+/'--------------------------------------------------------------------------------------'/
+
+class SnapshotDataCollectionStrategyCustomer1 #pink {
+   + {method} tDiaResult collectSnapshotData( std::shared_ptr<SnapshotDataRecord> const & )
+}
+hide SnapshotDataCollectionStrategyCustomer1 fields
+
+/'--------------------------------------------------------------------------------------'/
+
+class EventMemory {
+   - {field} std::unique_ptr<EventMemoryConfiguration> m_pConfig
+   - {field} std::vector<std::shared_ptr<EventRecord>> m_EventRecords
+   - {field} std::shared_ptr<SnapshotDataCollectionStrategy>> m_SnapshotDataCollector;
+
+   + {method} tDiaResult getSnapshotData( DTC const, uint8_t const, std::shared_ptr<SnapshotDataRecord> & ) const;
+   + {method} tDiaResult getSnapshotData( DTC const, std::vector<std::shared_ptr<SnapshotDataRecord>> & ) const;
+}
+
+/'--------------------------------------------------------------------------------------'/
+
+class SnapshotDataRecordTrigger {
+   + {method} onTestFailed(EventRecord&)
+   + {method} onTestFailedThisOperationCycle(EventRecord&)
+   + {method} onConfirmed(EventRecord&)
+   - {method} triggerDataCollection(SnapshotDataRecord&)
+}
+note left
+Status bit changes are notified to
+the trigger instance. The trigger
+instance can be configured to select 
+the status bit change which triggers
+storing of the freeze frames
+
+Some customer for example wants to trigger 
+based on confirmed event also if 
+TypeOfFreezeFrameRecordNumeration
+is set to CALCULATED
+end note
+
+/'--------------------------------------------------------------------------------------'/
+
+enum eSnapshotDataRecordNumerationType {
+   CALCULATED = 0,
+   CONFIGURED
+}
+hide eSnapshotDataRecordNumerationType methods
+
+enum eTriggerDataCapture {
+   ON_CONFIRMED = 0,
+   ON_FDC_THRESHOLD,
+   ON_PENDING,
+   ON_FAILED,
+   CUSTOM
+}
+
+/'--------------------------------------------------------------------------------------'/
+
+class SnapshotDataConfiguration {
+   + {field} uint8_t m_RecordNumber
+   + {field} eTriggerDataCapture m_TriggerDataCapture;
+   + {field} bool m_IsUpdateEnabled;
+}
+hide SnapshotDataConfiguration methods
+note right
+This configuration provides the
+configuration of the freeze frame
+records in case that the type of
+freeze frame record numeration is
+set to CONFIGURED
+end note
+
+/'--------------------------------------------------------------------------------------'/
+
+EventMemory                      *-down->"1"   EventMemoryConfiguration
+EventMemory                      *-left->"1..*" EventRecord
+EventRecord                      *-->"1"        SnapshotDataCollectionStrategy
+
+EventRecordConfiguration         ..>            SnapshotDataCollectionStrategy : <<creates>>
+
+EventRecord                      *-->"1..*"     SnapshotDataRecord
+EventRecord                      ..>            SnapshotDataRecordTrigger : <<use>>
+EventRecord                      *-->"1"        EventRecordConfiguration
+
+EventRecordConfiguration         *-->"0..*"     SnapshotDataConfiguration
+
+SnapshotDataRecord               *-->"1..*"     SnapshotData
+
+SnapshotDataCollectionStrategy   <|--           SnapshotDataCollectionStrategyVRTE
+SnapshotDataCollectionStrategy   <|--           SnapshotDataCollectionStrategyCustomer1
+
+SnapshotDataRecordTrigger        ..>            SnapshotDataCollectionStrategy : <<use>>
+@enduml

@@ -1,0 +1,24 @@
+' \copyright  (c) 2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+@startuml
+
+actor Client
+participant Logger
+participant LogContext
+
+Client ->  Logger : createLoggerContext("ctxtName")
+Logger -> Logger : find("ctxtName")
+
+alt context found
+   Client <-- Logger : ctxtID
+else context not found
+   Logger -> Logger : mContextSerial++
+   Logger -> LogContext : LogContext( ctxtName )
+   Logger <-- LogContext : pCtxt
+   Logger -> Logger : push_back(pCtxt)
+   Logger -> LogContext : setID( mContextSerial )
+   Logger <-- LogContext
+   Client <-- Logger : mContextSerial
+end
+
+@enduml

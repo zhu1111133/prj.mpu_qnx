@@ -1,0 +1,102 @@
+@startuml
+
+box Application
+    participant "App" as app
+end box
+box stm
+    participant "StateMachineState" as sms
+    participant "EH" as eh
+    participant "SMM" as smm #FF0000
+    participant "FGM" as fgm
+end box
+box exm
+    participant exm
+end box
+
+== Requesting StateMachineState ==
+app -> sms: RequestState(SM_1::ev_S_On)
+sms -> eh : EV_EH_SET_SM_STATE;SM_1;ev_S_On
+
+eh -> smm : EV_EH_SET_SM_STATE;SM_1;ev_S_On
+
+smm -> smm : infer StateMachineState\n based on Trigger and \ncurrentState
+
+group #CCCCCC ActionItems in SM_1::S_On ActionItemList
+    smm -> eh : EV_EH_SET_FG_STATE;DefaultFG;On
+    eh -> fgm : EV_EH_SET_FG_STATE;DefaultFG;On
+
+    fgm -> exm : setState(DefaultFG,On)
+    exm --->  fgm : return OK
+    fgm -> eh : EV_EH_SET_FG_STATE_SUCCESS;DefaultFG;On
+    eh -> smm : EV_EH_SET_FG_STATE_SUCCESS;DefaultFG;On
+
+
+    smm -> eh : EV_EH_SET_FG_STATE;UpdateFG;On
+    eh -> fgm : EV_EH_SET_FG_STATE;UpdateFG;On
+
+    fgm -> exm : setState(UpdateFG,On)
+    exm ---> fgm : return (NOK)    
+    fgm -> eh : EV_EH_SET_FG_STATE_FAILED;UpdateFG;On
+    eh -> smm : EV_EH_SET_FG_STATE_FAILED;UpdateFG;On
+
+    fgm -> exm : GetExecutionError(UpdateFG)
+    exm ---> fgm : error (45)
+    note left of exm : this is the ExecutionError from the process that made the transition to fail
+
+    fgm -> eh : EV_EH_EXEC_ERROR;UpdateFG,45
+    note left of exm #FF0000
+        the error alone could not be sufficient for the SMM to know, 
+        which ErrorTable from whch StateMachine is affected
+    end note
+    eh -> smm : EV_EH_EXEC_ERROR;UpdateFG,45
+end
+
+group #Pink Build failed
+    smm -> eh : EV_EH_SET_SM_STATE_FAILED;SM_1;ev_On
+    note left smm : the EV_EH_SET_SM_STATE_FAILED;SM_1;ev_On \nis relevant to the StateMachineService
+
+    eh -> sms : EV_EH_SET_SM_STATE_FAILED;SM_1;ev_On
+
+    sms ---> app : RequestState(SM_1;ev_On) ErrorCode
+    note left of sms : See SWS_SM_91022 for ErrorCodes
+end
+
+smm -> smm : infer affected StateMachine based on FunctionGroup
+note right of smm 
+    the name of the FunctionGroup is needed in order to identify
+    the affected StateMachine
+
+    For this example: **SM_1**
+end note
+
+smm -> smm : infer event\n based on ExecutionError and StateMachine
+
+group #CCCCCC ActionItems in SM_1::S_Off ActionItemList
+    smm -> eh : EV_EH_SET_FG_STATE;DefaultFG;Off
+    eh -> fgm : EV_EH_SET_FG_STATE;DefaultFG;Off
+
+    fgm -> exm : setState(DefaultFG,Off)
+    exm --->  fgm : return OK
+    fgm -> eh : EV_EH_SET_FG_STATE_SUCCESS;DefaultFG;Off
+    eh -> smm : EV_EH_SET_FG_STATE_SUCCESS;DefaultFG;Off
+
+
+    smm -> eh : EV_EH_SET_FG_STATE;UpdateFG;Off
+    eh -> fgm : EV_EH_SET_FG_STATE;UpdateFG;Off
+
+    fgm -> exm : setState(UpdateFG,Off)
+    exm ---> fgm : return (OK)    
+    fgm -> eh : EV_EH_SET_FG_STATE_SUCCESS;UpdateFG;On
+    eh -> smm : EV_EH_SET_FG_STATE_SUCCESS;UpdateFG;On
+end
+
+group #LightGreen alt [StateMachineState successful]
+    smm -> eh : EV_EH_SET_SM_STATE_SUCCESS;SM_1;ev_S_Off
+
+    eh -> sms : EV_EH_SET_SM_STATE_SUCCESS;SM_1;ev_S_Off
+
+    note left of sms : notify about current state of SM_1 to subscribers
+    sms -> app : Notification(SM_1::ev_S_Off)
+end
+
+@enduml

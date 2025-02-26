@@ -1,0 +1,37 @@
+@startuml Daemon_StopFindProviderId_Sequence
+!pragma teoz true
+
+title PIPC Daemon: Stop Find ProviderId\n
+
+box Process
+participant "Subscriber" as Subscriber
+participant "PIPC SD Client" as SdClient
+end box
+
+box Daemon
+participant "PIPC SD Server" as SdServer
+participant "SdRegistry" as SdRegistry
+end box
+
+group Find
+    Subscriber -> SdClient : stopFindProviderId(Subscriber*)
+    activate SdClient
+    alt If set of subscribers contain Subscriber*
+        SdClient -> SdClient : remove Subscriber* from the \nset of subscibers
+        SdClient -> SdClient : decrement counter for Subscribers\nwith the same ProviderId
+        alt counter for Subscribers with the same ProviderId == 0
+            SdClient -> SdServer : stopFindProviderId(Subscriber.getProviderId())
+            deactivate SdClient
+            activate SdServer
+            SdServer -> SdRegistry : get(ProviderId, created)
+            activate SdRegistry
+            return SdEntry*
+            alt SdEntry* != nullptr
+                SdServer -> SdServer : SdEntry.pendingRequesters.remove(ProcEntry*)
+                SdServer -> SdServer : SdEntry.activeRequesters.remove(ProcEntry*)
+            end
+        end
+    end
+end
+
+@enduml

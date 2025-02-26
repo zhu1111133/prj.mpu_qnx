@@ -1,0 +1,41 @@
+' \copyright  (c) 2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+@startuml
+
+actor Client as client 
+participant EngineUDS as engine
+participant ServiceHandlerInternalLogAndTrace as handler
+participant uCore
+participant Logger
+participant LoggingBackend <<place_holder>> #lightgrey
+
+hnote over LoggingBackend
+   The LoggingBackend represents a concrete implementation 
+   of a logging adapter derived from abstract class AdapterLogger
+end note
+
+client ->> engine : UDS: BA 06 4D 79 43 75 73 74 6F 6D 54 61 67
+note right
+BA = Service ID
+06 = Subfunction TraceTag
+4D 79 43 75 73 74 6F 6D 54 61 67 = "MyCustomTag"
+end note
+engine -> engine : validate and service handler lookup
+engine -> handler : processRequest
+handler -> handler : extractTraceTag()
+note right
+Trace tag is extracted from request data and is sent on severity
+level FATAL (always logged) to the logging backend
+end note
+
+handler -> uCore : DIA_TR_FAT("TAG: %s",traceTag)
+uCore -> Logger : logFatal("TAG: MyCustomTag")
+Logger -> LoggingBackend : logFatal("TAG: MyCustomTag")
+LoggingBackend -> LoggingBackend : logMessage("##### TAG: MyCustomTag")
+Logger <-- LoggingBackend
+uCore <-- Logger
+handler <-- uCore
+engine <-- handler : processed
+client <<-- engine : UDS: FA 06 (pos. response)
+
+@enduml

@@ -1,0 +1,115 @@
+@startuml
+
+hide footbox
+autoactivate on
+
+title Send OfferService sequence
+
+participant "main(COM)" as main
+participant "Gateway(COM)" as Gateway
+participant "Runtime(COM)" as Runtime
+participant "runtime_manager" as runtime_manager
+participant "runtime_application" as runtime_application
+participant "application_gateway" as application_gateway
+participant "someip_map_handler" as someip_map_handler
+participant "someip_handler" as someip_handler
+participant "sd_runtime" as sd_runtime
+participant "sd_runtime_impl" as sd_runtime_impl
+participant "local_gateway" as local_gateway
+participant "service_discovery_manager" as service_discovery_manager
+participant "tx_offer_service" as tx_offer_service
+participant "tx_find_service" as tx_find_service
+participant "tx_subscribe" as tx_subscribe
+participant "udp_handler" as udp_handler
+participant "udp_communicator" as udp_communicator
+participant "thread_impl" as thread_impl
+
+Runtime -> runtime_application:offer_service
+note over someip_map_handler #Pink
+Arguments required for mapping in offer_service():
+Service ID,Instance ID,Major Version,Minor Version
+end note
+alt StaticSD enabled
+  runtime_application -> application_gateway:offer_service
+  note right application_gateway #Yellow
+  Could not send offer_service message when static_sd_enable is activated
+  end note
+  return
+else Send offer_service message
+  runtime_application -> application_gateway:offer_service
+  application_gateway -> sd_runtime:offer_service
+  sd_runtime -> sd_runtime_impl:offer_service
+  sd_runtime_impl -> local_gateway:offer_service
+  local_gateway -> service_discovery_manager:local_offer_service
+    note right service_discovery_manager
+    get config
+    register callback(=on_send_multicast_offer)
+    end note
+  service_discovery_manager -> tx_offer_service:start_offer_service
+    note right tx_offer_service
+    get thread from thread_pool
+    end note
+  tx_offer_service -> thread_impl:run
+    note right thread_impl
+    register callback (m_cbk)
+    end note
+  return
+  return
+  return
+  return
+  return
+  return
+  return
+  
+  note over thread_impl #SkyBlue
+  other thread execution
+  thread_pool is constructed globally in runtime_manager.cpp
+  thread_pool::get_thread() run thread_impl::init() and return thread_impl object
+  thread_impl::init() create the thread of lambda function
+  lambda function call callback(=m_cbk) that was registered by thread_impl::run().
+  end note
+  thread_impl -> tx_offer_service:lambda of thread_impl::run(=m_cbk)
+  tx_offer_service -> tx_offer_service:state_machine
+  tx_offer_service -> tx_offer_service:<font color=red>initial_wait_phase
+  note right tx_offer_service: Start and wait OfferService initial wait timer
+  tx_offer_service -> service_discovery_manager:lambda of set_send_offer_service_cbk(=m_send_offer_service_cbk)
+  service_discovery_manager -> service_discovery_manager:on_send_multicast_offer
+  service_discovery_manager -> service_discovery_manager:create_multicast_offer
+  note right service_discovery_manager:Create Entry and Options
+  service_discovery_manager -> service_discovery_manager:send_sd_message
+  service_discovery_manager -> udp_handler:send_message
+  udp_handler -> udp_handler:process_send_message
+  udp_handler -> udp_communicator:send_message
+  note right udp_communicator
+  call sendto (POSIX SOCKET)
+  end note
+  return
+  return
+  return
+  return
+  return
+  return
+  return
+  return
+  tx_offer_service -> tx_offer_service:<font color=red>repetition_phase
+  loop offer send count < rep_max.value
+    note right tx_offer_service: Start and wait OfferService repetition timer
+    tx_offer_service -> service_discovery_manager:lambda of set_send_offer_service_cbk(=m_send_offer_service_cbk)
+    note right service_discovery_manager: same as above initial_wait_phase sequence
+    return
+  end
+  return
+  tx_offer_service -> tx_offer_service:<font color=red>main_phase
+  loop m_stop_state_machine_flag == false
+    note right tx_offer_service: Start and wait OfferService cyclic timer
+    tx_offer_service -> service_discovery_manager:lambda of set_send_offer_service_cbk(=m_send_offer_service_cbk)
+    note right service_discovery_manager: same as above initial_wait_phase sequence
+    return
+  end
+  return
+  return
+  return
+end
+return
+
+@enduml

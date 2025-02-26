@@ -1,0 +1,48 @@
+@startuml ClassRuntimeKeyContainer
+set namespaceseparator ::
+!include ClassIRuntimeKeyContainer.iuml
+!include ClassIRuntimeObject.iuml
+!include ClassIDeploymentManager.iuml
+!include ClassConfigCL.iuml
+!include ../../common/CustomSkin.iuml
+
+
+class svc::crypto::ksp::ResourceTableRowType $spotType
+{
+    ResourceReferenceCounterType refCount
+    ksp::IKeyStorageProvider::CryptoMaterialContentPropertiesType contentProps
+    deployment::IRuntimeObject::Sptr dataHandler
+    bool readOnly
+}
+
+class svc::crypto::ksp::RuntimeKeyContainer
+{
+ - {static constexpr} ResourceId MAX_ALLOWED_HANDLEID
+ - ResourceId m_runningResourceIdCounter = 0
+ - std::queue<ResourceId> m_freedResourceIds;
+ - Map<ResourceId, ResourceTableRowType> m_ResourceTable
+ ..
+ - ResourceId getNextFreeHandle()
+}
+
+svc::crypto::ksp::IRuntimeKeyContainer <|.. svc::crypto::ksp::RuntimeKeyContainer
+
+svc::crypto::ksp::RuntimeKeyContainer "1" *-- "*" svc::crypto::ksp::deployment::IRuntimeObject : uses >
+
+svc::crypto::ksp::DeploymentManager -o svc::crypto::ksp::RuntimeKeyContainer
+
+svc::crypto::ksp::IDeploymentManager <|-- svc::crypto::ksp::DeploymentManager
+
+svc::crypto::config::IKeyManagerConfig <- svc::crypto::config::ConfigFactory
+
+svc::crypto::ksp::RuntimeKeyContainer o-- svc::crypto::config::IKeyManagerConfig
+
+svc::crypto::ksp::RuntimeKeyContainer --> svc::crypto::config::ConfigFactory
+
+svc::crypto::ksp::DeploymentManager --> svc::crypto::ksp::deployment::RuntimeStorageHandlerObject
+
+svc::crypto::ksp::deployment::IRuntimeObject <|- svc::crypto::ksp::deployment::RuntimeStorageHandlerObject
+
+svc::crypto::ksp::RuntimeKeyContainer o- svc::crypto::ksp::ResourceTableRowType
+
+@enduml

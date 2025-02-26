@@ -1,0 +1,21 @@
+<ToolCollection>
+  <ToolCollectionName>opencv_demo_tools</ToolCollectionName>
+  <Responsible>external.valiantsin.malyshka@de.bosch.com</Responsible>
+  <Version>999</Version>
+  <Date>2020-05-13</Date>
+  <ZipDirectory>TCC\ZippedTools</ZipDirectory>
+  <IndicatorDirectory>TCC</IndicatorDirectory>
+  <Tools>
+    <Tool>
+      <ToolName>helix_qac</ToolName>
+      <SourcePath>TCC\Tools\helix_qac\2020.1_WIN64</SourcePath>
+      <Mirror>No</Mirror>
+      <NoExternalDistribution/>
+    </Tool>
+    <Tool>
+      <ToolName>python3</ToolName>
+      <SourcePath>TCC\Tools\python3\3.6.5-3_WIN64</SourcePath>
+      <Mirror>No</Mirror>
+    </Tool>
+  </Tools>
+</ToolCollection>

@@ -1,0 +1,72 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "GDB: Build & Debug Test in QEMU",
+            "preLaunchTask": "qemu prepare active test",
+            "type": "cppdbg",
+            "miDebuggerPath": "/home/${env:USER}/qnx700_7.0-platform-20201123/host/linux/x86_64/usr/bin/ntox86_64-gdb",
+            "request": "launch",
+            "program": "${input:srcExeFilePath}",
+            "args": [],
+            "stopAtEntry": true,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {"text": "target qnx 192.168.56.51:1234"},
+                {"text": "set nto-inherit-env 1"},
+                {"text": "set env LD_LIBRARY_PATH=${input:cwd}"},
+                {"text": "set solib-search-path ${input:cwd}"},
+                //{"text": "path /tmp/test/component/log"},
+                {"text": "${input:uploadCmd}"} // Workaround: Even though the exe might already be present, it isn't recognized by gdb for some reason
+            ]
+        }
+    ],
+    "inputs": [
+        {
+          "id": "srcExeFilePath",
+          "type": "command",
+          "command": "shellCommand.execute",
+          "args": {
+              "command": "python3 test_framework/debug_interface/DebugInterface.py --get test_exe ${file}",
+              "cwd": "${workspaceFolder}",
+              "useSingleResult": true
+          }
+        },
+        {
+            "id": "uploadCmd",
+            "type": "command",
+            "command": "shellCommand.execute",
+            "args": {
+                "command": "python3 test_framework/debug_interface/DebugInterface.py --get upload_cmd ${file}",
+                "cwd": "${workspaceFolder}",
+                "useSingleResult": true
+            }
+        },
+        {
+            "id": "prepareQemu",
+            "type": "command",
+            "command": "shellCommand.execute",
+            "args": {
+                "command": "python3 test_framework/debug_interface/DebugInterface.py --prepare ${file}",
+                "cwd": "${workspaceFolder}",
+                "useSingleResult": true
+            }
+        },
+        {
+            "id": "cwd",
+            "type": "command",
+            "command": "shellCommand.execute",
+            "args": {
+                "command": "python3 test_framework/debug_interface/DebugInterface.py --get cwd ${file}",
+                "cwd": "${workspaceFolder}",
+                "useSingleResult": true
+            }
+        }
+      ]
+}

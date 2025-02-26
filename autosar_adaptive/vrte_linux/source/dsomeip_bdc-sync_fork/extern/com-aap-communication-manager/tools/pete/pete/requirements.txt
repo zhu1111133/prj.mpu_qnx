@@ -1,0 +1,6 @@
+
+jsoncomment
+paramiko==2.7.2
+pytest
+pytest-html
+pexpect

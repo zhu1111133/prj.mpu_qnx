@@ -1,0 +1,26 @@
+@startuml
+'Copyright (c) 2022 Robert Bosch GmbH. All rights reserved.
+
+title FlatCfg Usage wrt Conversation (GetDiagnosticSessionShortName): Dynamic View
+skinparam wrapWidth 200
+
+actor Application
+participant "conversation\n:ara::diag::Conversation" as conversation
+participant "impl\n:ara::diag::Conversation::Impl" as impl
+
+Application -> conversation++: GetDiagnosticSessionShortName(session_id)
+   conversation -> impl++: implGetDiagnosticSessionShortName(session_id)
+      break buffer == nullptr
+         impl -> impl: log error
+         impl --> conversation: error kGenericError
+      end
+      loop session: buffer->Session()
+         opt session_id == session->id()
+            impl -> impl: shortName = flatbufferPtr->session->shortName()
+            impl --> conversation: value shortName
+         end
+      end
+      return error kInvalidArgument
+   return
+
+@enduml

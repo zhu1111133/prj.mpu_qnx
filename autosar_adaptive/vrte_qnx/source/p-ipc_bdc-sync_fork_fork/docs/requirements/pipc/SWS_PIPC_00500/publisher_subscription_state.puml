@@ -1,0 +1,12 @@
+@startuml Pub/Sub_Subscription_States
+
+title Pub/Sub Publisher Subscription States\n
+
+Subscribed : Receiving data
+Unsubscribed : Not receiving data
+
+[*] -up-> Unsubscribed
+Unsubscribed -up-> Subscribed : subscribe req
+Subscribed -down-> Unsubscribed : unsubscribe
+
+@enduml

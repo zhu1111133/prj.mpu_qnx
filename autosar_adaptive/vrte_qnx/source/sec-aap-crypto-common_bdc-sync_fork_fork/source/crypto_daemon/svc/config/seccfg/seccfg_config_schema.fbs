@@ -1,0 +1,136 @@
+namespace ara.crypto.daemon.config.seccfg;
+
+table CryptoProviderMapping {
+      // List of InstanceSpecifiers
+      instance_specifiers: [string];
+
+      // CryptoProvider SHORT-NAME
+      name: string;
+}
+
+table CryptoProviderMappings {
+      // Mappings between CryptoProviders and InstanceSpecifiers
+      mappings: [CryptoProviderMapping];
+}
+
+enum KeyType : uint8 {
+      HSM,
+      LOCAL,
+}
+
+table Header1 {
+      // CryptoProvider SHORT-NAME
+      crypto_provider: string;
+
+      // Key
+      key: uint32;
+}
+
+table Key {
+      type: KeyType;
+
+      // mutually exclusive
+      hsm: uint32 = 0;
+      local: [ubyte];
+}
+
+table Header2 {
+      // CryptoProvider SHORT-NAME
+      crypto_provider: string;
+
+      // Key
+      key: Key;
+
+      // Nonce to use for encryption/decryption
+      nonce: [ubyte];
+
+      // List of KeySlot IDs
+      keyslots: [string];
+}
+
+// based on KeySlotType from ara/crypto/common/base_id_types.h
+enum KeySlotType : uint32 {
+     kUnknown = 0,
+     kMachine = 1,
+     kApplication = 2,
+}
+
+// based on CryptoObjectType from ara/crypto/common/base_id_types.h
+enum CryptoObjectType : uint32 {
+     kUndefined = 0,
+     kSymmetricKey = 1,
+     kPrivateKey = 2,
+     kPublicKey = 3,
+     kSignature = 4,
+     kSecretSeed = 5,
+}
+
+// based on Uuid from ara/crypto/common/uuid.h
+table Uuid {
+      qword_ms: uint64 = 0;
+      qword_ls: uint64 = 0;
+}
+
+// based on CryptoObjectUid from ara/crypto/common/crypto_object_uid.h
+table CryptoObjectUid {
+      generator_uid: Uuid;
+      version_stamp: uint64 = 0;
+}
+
+// based on KeySlotPrototypeProps from ara/crypto/keys/keyslot_prototype_props.h
+table KeySlotPrototypeProps {
+      slot_type: KeySlotType;
+      alg_id: uint64;
+      slot_capacity: uint32;
+      object_type: CryptoObjectType;
+      allocate_spare_slot: bool;
+      allow_content_type_change: bool;
+      max_update_allowed: int32;
+      export_allowed: bool;
+      content_allowed_usage: uint32;
+}
+
+// based on KeySlotContentProps from ara/crypto/keys/keyslot_content_props.h
+table KeySlotContentProps {
+      object_uid: CryptoObjectUid;
+      alg_id: uint64;
+      object_size: uint32;
+      content_allowed_usage: uint32;
+      object_type: CryptoObjectType;
+}
+
+table KeySlotMapping {
+      // Process UID
+      uid: uint32;
+
+      // InstanceSpecifier
+      instance_specifier: string;
+}
+
+table KeySlotReadOnlyData {
+      // ARXML path of the CryptoKeySlot element
+      path: string;
+
+      // Adaptive Release version
+      ar_version: uint32;
+
+      // SHORT-NAME of the associated CryptoProvider
+      crypto_provider: string;
+
+      // CryptoKeySlot prototype props
+      prototype_props: KeySlotPrototypeProps;
+
+      // List of (UID, InstanceSpecifier) pairs mapped to this KeySlot
+      mappings: [KeySlotMapping];
+}
+
+table KeySlotReadWriteData {
+      // Number of updates performed to the KeySlot
+      update_counter: uint32;
+
+      // CryptoKeySlot content props
+      content_props: KeySlotContentProps;
+
+      // CryptoKeySlot payload
+      payload: Key;
+}

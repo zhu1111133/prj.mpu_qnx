@@ -1,0 +1,235 @@
+@startuml
+
+title PrepareUpdate or PrepareRollback Part 2/2
+
+actor UCMS as ucm
+box "StateManagement" #LightBlue
+    participant "<<ServiceInterface>>\nUpdateRequest" as ucm_if
+    participant StateMachineManager as smm
+    participant "<<StateMachineService>>\nController" as controller_if
+    participant "<<StateMachine>>\nagent_01" as agent1
+    participant "<<StateMachine>>\nagent_02" as agent2
+    participant "<<plugin>>\nStateMachine\nService" as smsplugin
+    participant "<<StateMachine\nService>>\nagent_01" as agent1_if
+    participant "<<StateMachine\nService>>\nagent_02" as agent2_if
+end box
+actor App as app
+
+activate controller_if
+activate ucm
+activate ucm_if
+activate smm
+activate agent1
+activate agent2
+activate app
+activate smsplugin
+activate agent1_if
+activate agent2_if
+
+note across #FF0000 : follow up from diagram ucm_prepareupdate_preparerollback_part1.puml
+
+== Blocking Agent's StateMachineService interfaces ==
+
+note over smm, agent2_if
+    Before starting the transition to the PrepareUpdate or PrepareRollback
+    StateMachineStates, the StateMachineService interfaces shall be blocked,
+    since from this moment on, no interference in the affected Agents shall happen.
+end note 
+
+smm ->> agent1_if : EV_EH_UPDATE_SESSION_ACTIVE_OK,agent_01
+smm ->> agent2_if : EV_EH_UPDATE_SESSION_ACTIVE_OK,agent_02
+agent1_if -> agent1_if : start rejecting\n any incoming requests
+activate agent1_if
+note right of agent1_if #FFFF00 : AR-122541
+agent2_if -> agent2_if : start rejecting\n any incoming requests
+activate agent2_if
+note right of agent2_if #FFFF00 : AR-122541
+smm <<-- agent1_if : EV_EH_UPDATE_SESSION_ACTIVE_OK,agent_01
+smm <<-- agent2_if : EV_EH_UPDATE_SESSION_ACTIVE_OK,agent_02
+note right of smm 
+    Waiting for the EV_EH_UPDATE_SESSION_ACTIVE_OK from the
+    Agents is important, since this means, that the 
+    Agents are ready to block incoming requests. Otherwise 
+    the update session cannot be guaranteed.
+
+    If the return value is never received, the timeout will
+    elapse and the PrepareUpdate or PrepareRollback
+    will return kFailed. See more details in the Timeout 
+    section and diagrams.
+end note 
+
+group #Pink Example request blocked
+    app ->> agent1_if : RequestState(XYZ)
+    agent1_if -->> app : kUpdateInProgress
+    note right of agent1_if #FFFF00: PrepareUpdate::SWS_SM_XXXXX \nPrepareRollback::SWS_SM_YYYYY
+end 
+
+== SMM requesting StateMachines to PrepareUpdate or PrepareRollback StateMachineStates ==
+
+smm -> smm : retrieve \nPrepareUpdate or PrepareRollback \nStateMachineStates
+
+note right of smm
+    StateMachineStates for **PrepareUpdate**:
+    - agent_01 : S_Off
+    - agent_02 : S_PersistAndShutdown
+
+    StateMachineStates for **PrepareRollback**:
+    - agent_01 : S_Off
+    - agent_02 : S_SafeOff
+end note
+
+
+group PrepareUpdate
+
+    note over agent1, agent2
+        This diagram focuses only in the update session.
+
+        Processing S_Off's ActionList for agent1 is not shown:
+        - FG50::Off
+        - FG60::Off
+
+        Processing S_PersistAndShutdown's ActionList for agent2 is not shown:
+        - FG1000::PersistData
+        - FG2000::PersistData
+        - SYNC 
+        - FG1000::Off
+        - FG2000::Off
+
+        Please refer to the other diagrams for detailed 
+        information about processing ActionItemLists.
+    end note
+
+    smm -> agent1 : transit to S_Off
+    note left of agent1 #FFFF00 : SWS_SM_00633
+    smm -> agent2 : transit to S_PersistAndShutdown
+    note left of agent2 #FFFF00 : SWS_SM_00633
+
+else PrepareRollback
+    note over agent1, agent2
+        This diagram focuses only in the update session.
+
+        Processing S_Off's ActionList for agent1 is not shown:
+        - FG50::Off
+        - FG60::Off
+
+        Procession S_SafeOff's ActionList for agent2 is not shown:
+        - FG1000::SafeMode
+        - FG2000::SafeMode
+        - SYNC 
+        - FG1000::Off
+        - FG2000::Off
+
+        Please refer to the other diagrams for detailed 
+        information about processing ActionItemLists.
+    end note
+
+    smm -> agent1 : transit to S_Off
+    note left of agent1 #FFFF00 : SWS_SM_00642
+    smm -> agent2 : transit to S_SafeOff
+    note left of agent2 #FFFF00 : SWS_SM_00642
+end
+
+group #Pink ActionItem failed
+
+    note across 
+        If any ActionItem fails from any StateMachine while processing the PrepreUpdate or PrepareRollback 
+        ActionLists, the error is reported to UCM.
+
+        UCM will decide what to do next,
+    end note 
+
+    smm <-- agent1 : failed
+    smm <-- agent2 : failed
+
+    smm <-? : PHM/EXM recovery action
+    smm -> smm : ignore \n recovery action
+    note right of smm #FFFF00 : AR-122513
+
+    note over smm, agent2 #FF0000
+        Note that any recovery action driven by EXM via FGM or PHM via the RecoveryHandler API shall 
+        be ignored for the Agents started in VerifyUpdate. 
+    end note 
+
+    ucm_if <<-- smm: EV_EH_PREPARE_UPDATE_FAILURE\n   OR\n EV_EH_PREPARE_ROLLBACK_FAILURE
+    ucm  <<-- ucm_if: kPrepareFailed (errorCode=7)\n   OR\n kRollbackFailed (errorCode=8)
+    note left of ucm_if #FFFF00 : PrepareUpdate::SWS_SM_00635 \nPrepareRollback::SWS_SM_00644
+end 
+
+== Stopping StateMachines and services ==
+
+smm -> agent1 : stopping StateMachine
+smm -> agent2 : stopping StateMachine
+note right of smm #FFFF00 : PrepareUpdate::SWS_SM_00634 \nPrepareRollback::SWS_SM_00643
+
+note right of smm 
+    Please note that this is not related to the MachineFG::Shutdown.
+    This is about stopping an Agent (StateMachine).
+end note 
+
+note over agent1, agent2
+    This diagram focuses only in the update session.
+
+    Processing S_Off's ActionList for agent1 as FinalState is not shown:
+    - FG50::Off
+    - FG60::Off
+
+    Processing S_Off's ActionList for agent2 as FinalState is not shown:
+    - FG1000::Off
+    - FG2000::Off
+
+    Please refer to the other diagrams for detailed 
+    information about processing ActionItemLists.
+end note
+
+smm ->> smsplugin : EV_EH_SET_SM_SERVICE_INSTANCE;agent_01;STOP
+smsplugin -> agent1_if : stop
+deactivate agent1_if
+deactivate agent1_if
+smm ->> smsplugin : EV_EH_SET_SM_SERVICE_INSTANCE;agent_02;STOP
+smsplugin -> agent2_if : stop
+deactivate agent2_if
+deactivate agent2_if
+
+group #Pink Stopping StateMachine failed
+
+    note right of smm 
+        Stopping an Agent should always work, since requesting
+        a FunctionGroup to OFF should always work.
+
+        For the rare case, where something went wrong, 
+        the error should be reported to UCM.
+
+        Here an example where Agent1 failed.
+    end note 
+
+    smm <<--? : agentX failed
+    smm <<--? : interfaceX failed
+
+    ucm_if <<-- smm: EV_EH_PREPARE_UPDATE_FAILURE\n   OR\n EV_EH_PREPARE_ROLLBACK_FAILURE
+    ucm  <<-- ucm_if: kPrepareFailed (errorCode=7)\n   OR\n kRollbackFailed (errorCode=8)
+    note left of ucm_if #FFFF00 : PrepareUpdate::SWS_SM_00635 \nPrepareRollback::SWS_SM_00644
+end 
+
+
+
+smm <<-- smsplugin : EV_EH_SET_SM_SERVICE_INSTANCE_SUCCESS;agent_01;STOP
+agent1 -> agent1 : stops
+deactivate agent1
+
+smm <<-- smsplugin : EV_EH_SET_SM_SERVICE_INSTANCE_SUCCESS;agent_02;STOP
+agent2 -> agent2 : stops
+deactivate agent2 
+
+note over agent1, agent2
+    The service interfaces from the StateMachines
+    are also terminated. For more details please refer
+    to the chapter "Handling of StateMachineService 
+    instances lifecycle".
+end note 
+
+
+ucm_if <<-- smm: EV_EH_PREPARE_UPDATE_SUCCESS\n OR\n EV_EH_PREPARE_ROLLBACK_SUCCESS
+ucm_if -->> ucm: errorCode=0
+note left of ucm_if #FFFF00 : PrepareUpdate::SWS_SM_00636 \nPrepareRollback::SWS_SM_00645
+
+@enduml

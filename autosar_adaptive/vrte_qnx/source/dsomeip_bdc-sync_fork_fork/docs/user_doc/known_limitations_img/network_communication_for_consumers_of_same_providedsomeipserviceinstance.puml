@@ -1,0 +1,62 @@
+@startuml Network communication of colocated consumers of same ProvidedSomeipServiceInstance
+
+left to right direction
+
+object ProvidedSomeipServiceInstance {
+    serviceInstanceId = 42
+}
+
+object RequiredSomeipServiceInstance1 {
+    requiredServiceInstanceId = 42
+}
+
+object RequiredSomeipServiceInstance2 {
+    requiredServiceInstanceId = 42
+}
+
+object SomeipServiceInstanceToMachineMapping1 {
+}
+
+object TcpApApplicationEndpoint_6001 {
+    tpConfiguration: TcpTp (portNumber: 6001)
+}
+
+object UdpApApplicationEndpoint_5001 {
+    tpConfiguration: UdpTp (portNumber: 5001)
+}
+
+
+object SomeipServiceInstanceToMachineMapping2 {
+}
+
+object TcpApApplicationEndpoint_6002 {
+    tpConfiguration: TcpTp (portNumber: 6002)
+}
+
+object UdpApApplicationEndpoint_5002 {
+    tpConfiguration: UdpTp (portNumber: 5002)
+}
+
+
+object EthernetCommunicationConnector {
+}
+
+RequiredSomeipServiceInstance1 <-- SomeipServiceInstanceToMachineMapping1 : serviceInstance
+TcpApApplicationEndpoint_6001 <-- SomeipServiceInstanceToMachineMapping1 : tcpPort
+UdpApApplicationEndpoint_5001 <-- SomeipServiceInstanceToMachineMapping1 : udpPort
+EthernetCommunicationConnector <-- SomeipServiceInstanceToMachineMapping1 : communicationConnector
+
+RequiredSomeipServiceInstance2 <-- SomeipServiceInstanceToMachineMapping2 : serviceInstance
+TcpApApplicationEndpoint_6002 <-- SomeipServiceInstanceToMachineMapping2 : tcpPort
+UdpApApplicationEndpoint_5002 <-- SomeipServiceInstanceToMachineMapping2 : udpPort
+EthernetCommunicationConnector <-- SomeipServiceInstanceToMachineMapping2 : communicationConnector
+
+ProvidedSomeipServiceInstance <.. RequiredSomeipServiceInstance1 : consumes
+ProvidedSomeipServiceInstance <.. RequiredSomeipServiceInstance2 : consumes
+
+EthernetCommunicationConnector o-- TcpApApplicationEndpoint_6001 : apApplicationEndpoint
+EthernetCommunicationConnector o-- TcpApApplicationEndpoint_6002 : apApplicationEndpoint
+EthernetCommunicationConnector o-- UdpApApplicationEndpoint_5001 : apApplicationEndpoint
+EthernetCommunicationConnector o-- UdpApApplicationEndpoint_5002 : apApplicationEndpoint
+
+@enduml

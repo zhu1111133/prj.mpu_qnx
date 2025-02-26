@@ -1,0 +1,38 @@
+{
+  "functionCluster" : "LOG",
+  "versionMajor" : 3,
+  "versionMinor" : 0,
+  "dltSinksDaemon" : [ {
+    "ruleContextKey" : "/TestConfig/LTI_lc1_Console",
+    "category" : 1,
+    "nonVerboseMode" : false,
+    "defaultLogLevel" : 6,
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "context" : "$.dltContext[0]",
+    "application" : "$.dltApplication[0]"
+  }, {
+    "ruleContextKey" : "/TestConfig/LTI_lc2",
+    "category" : 1,
+    "nonVerboseMode" : false,
+    "defaultLogLevel" : 3,
+    "logStoragePath" : "/logfolder",
+    "logStorageMaxFileSizeB" : 8192,
+    "logStorageMaxNoFiles" : 4,
+    "logStorageSyncBehavior" : 1,
+    "logStorageSpecificSizeB" : 512,
+    "logStorageOverwriteStrategy" : "DISCARD_OLD",
+    "context" : "$.dltContext[0]",
+    "application" : "$.dltApplication[0]"
+  } ],
+  "dltContext" : [ {
+    "ruleContextKey" : "/TestConfig/DltContext_OTHR",
+    "id" : "OTHR",
+    "description" : "Bla"
+  } ],
+  "dltApplication" : [ {
+    "ruleContextKey" : "/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG",
+    "id" : "DIAG",
+    "description" : "dia-aap-diagnostic-manager"
+  } ]
+}

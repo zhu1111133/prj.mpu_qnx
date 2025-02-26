@@ -1,0 +1,35 @@
+@startuml rb_diag_eventmanagement_interfaces
+'Copyright (c) 2021 Robert Bosch GmbH. All rights reserved.
+
+title Interfaces of rb_diag_eventmanagement
+
+'API interfaces
+() "ara::diag::DTCInformation" -- [rb_diag_eventmanagement]
+() "ara::diag::Event" -- [rb_diag_eventmanagement]
+() "ara::diag::Monitor" -- [rb_diag_eventmanagement]
+() "ara::diag::OperationCycle" -- [rb_diag_eventmanagement]
+() "ara::diag::Condition" -- [rb_diag_eventmanagement]
+
+'Interfaces to rb_diag_eventmanagement
+interface CRbDiagEvent <<ara::com>>
+[rb_diag_eventmanagement] -- CRbDiagEvent
+CRbDiagEvent )-- [rb_diag_eventmanagement]
+
+interface CRbDiagCondition <<ara::com>>
+[rb_diag_eventmanagement] -d-- CRbDiagCondition
+CRbDiagCondition )-- [rb_diag_eventmanagement]
+
+'Interfaces to rb-dm
+interface CRbDiagMonitor <<ara::com>>
+[rb_diag_eventmanagement] -- CRbDiagMonitor
+CRbDiagMonitor )-- [dia_vrteplugin_rbdiag_eventmanagement]
+
+interface CRbDiagOperationCycle <<ara::com>>
+[rb_diag_eventmanagement] --( CRbDiagOperationCycle
+CRbDiagOperationCycle -- [dia_vrteplugin_rbdiag_eventmanagement]
+
+interface CRbDiagDTCInformation <<ara::com>>
+[rb_diag_eventmanagement] --( CRbDiagDTCInformation
+CRbDiagDTCInformation -- [dia_vrteplugin_rbdiag_eventmanagement]
+
+@enduml

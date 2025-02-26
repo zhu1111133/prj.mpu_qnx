@@ -1,0 +1,21 @@
+{
+  "name": "sphinx-needs-basics",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "settings": {
+    "terminal.integrated.shell.linux": "/bin/bash",
+    "http.proxyStrictSSL": false
+  },
+  "extensions": [
+    "arturock.gitstash",
+    "eamodio.gitlens",
+    "jebbs.plantuml",
+    "lextudio.restructuredtext",
+    "open-needs.open-needs-ide",
+    "ritwickdey.liveserver",
+    "streetsidesoftware.code-spell-checker",
+    "tht13.html-preview-vscode",
+    "yzhang.markdown-all-in-one"
+  ]
+}

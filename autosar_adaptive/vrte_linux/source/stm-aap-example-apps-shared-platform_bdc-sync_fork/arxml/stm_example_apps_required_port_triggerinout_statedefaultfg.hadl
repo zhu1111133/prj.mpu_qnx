@@ -1,0 +1,18 @@
+//=============================================================================
+// C O P Y R I G H T
+//-----------------------------------------------------------------------------
+// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
+//
+// This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
+// distribution is an offensive act against international law and may be
+// prosecuted under federal law. Its content is company confidential.
+//=============================================================================
+
+import RB.VRTE.StateManagement.TriggerInOut_StateDefaultFG
+
+package RB.VRTE.StateMangementExampleApps {
+    component stmexampleapps_triggerinout_statedefaultfg
+    {
+        require RP_TriggerInOut_StateDefaultFG for TriggerInOut_StateDefaultFG
+    }
+}

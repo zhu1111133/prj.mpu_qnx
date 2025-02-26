@@ -1,0 +1,113 @@
+---
+name: stm-project-daemon
+rules:
+  # copy includes to sdk
+  - name: includes
+    include:
+      - src/stm-project/include/**/*
+      - src/stm-project/extras/plugins/**/*.h
+      - src/stm-project/extras/plugins/**/*.hpp
+      - src/stm-project/extras/plugins/**/*.events
+      - src/stm-project/src/*.hpp
+    flags:
+      - sdk
+
+  # rule for collecting static libraries
+  - name: static libs
+    include:
+      - lib/**/*.a
+      - "**/lib/**/*.a"
+    flags:
+      - sdk
+
+  # rule for collecting shared libraries
+  - name: shared libs
+    include:
+      - lib/**/*.so*
+      - "**/lib/**/*.so*"
+    flags:
+      - sdk
+      - target
+
+  # copy cmake configurations to sdk
+  - name: cmake configurations
+    include:
+      - lib/cmake/**/*
+    flags:
+      - sdk
+
+  # rule for collecting binary files and apply uid/gid/mode
+  - name: binaries
+    include:
+      - "**/bin/*"
+    uid: 0
+    gid: 0
+    mode: 755
+    flags:
+      - sdk
+      - target
+
+  # copy studioartifacts to sdk
+  - name: studioartifacts
+    include:
+      - "src/stm-project/studioartifacts/dsls/**/*"
+      - "src/stm-project/studioartifacts/ftls/**/*"
+    flags:
+      - sdk
+
+  # rule for collecting the documentation source
+  - name: documentation-src
+    include:
+      # root
+      - "*.rst"
+      - "*.md"
+      - "*.json"
+      - conf.py
+      # sub-folders with docu sources
+      - docs/**/*.rst
+      - docs/**/*.rst.inc
+      - docs/**/*.md
+      - docs/**/*.txt
+      - docs/**/*.csv
+      - docs/**/*.puml
+      - docs/**/*.png
+      - docs/**/*.jpg
+      - docs/**/*.jpeg
+      - docs/**/*.gif
+      - docs/**/*.svg
+      - docs/**/*.pdf
+      - docs/**/*.zip
+      - docs/**/*.json
+      - source/**/*.rst
+      - source/**/*.rst.inc
+      - source/**/*.md
+      - source/**/*.txt
+      - source/**/*.csv
+      - source/**/*.puml
+      - source/**/*.png
+      - source/**/*.jpg
+      - source/**/*.jpeg
+      - source/**/*.gif
+      - source/**/*.svg
+      - source/**/*.pdf
+      - source/**/*.zip
+      - source/**/*.json
+      - tests/**/*.rst
+      - tests/**/*.rst.inc
+      - tests/**/*.md
+      - tests/**/*.txt
+      - tests/**/*.csv
+      - tests/**/*.puml
+      - tests/**/*.png
+      - tests/**/*.jpg
+      - tests/**/*.jpeg
+      - tests/**/*.gif
+      - tests/**/*.svg
+      - tests/**/*.pdf
+      - tests/**/*.zip
+      - tests/**/*.json
+      # doxygen output needed as source for sphinx breathe
+      - _doc/doxygen/html/**/*
+      - _doc/doxygen/xml/**/*
+    flags:
+      - documentation-src

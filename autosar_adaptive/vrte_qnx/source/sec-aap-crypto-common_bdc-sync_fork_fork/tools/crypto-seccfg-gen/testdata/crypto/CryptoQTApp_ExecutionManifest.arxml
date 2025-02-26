@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00049.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>FlexibleSafety</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>Executables</SHORT-NAME>
+                  <ELEMENTS>
+                    <EXECUTABLE>
+                      <SHORT-NAME>CryptoQTExecutable</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="path">/opt/vrte/dynamic/apps/CryptoQTApp/crypto_qtapp</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <BUILD-TYPE>BUILD-TYPE-DEBUG</BUILD-TYPE>
+                      <LOGGING-BEHAVIOR>USES-LOGGING</LOGGING-BEHAVIOR>
+                      <MINIMUM-TIMER-GRANULARITY>0.123</MINIMUM-TIMER-GRANULARITY>
+                      <REPORTING-BEHAVIOR>DOES-NOT-REPORT-EXECUTION-STATE</REPORTING-BEHAVIOR>
+                      <ROOT-SW-COMPONENT-PROTOTYPE>
+                        <SHORT-NAME>RSCP_CryptoQTUser</SHORT-NAME>
+                        <APPLICATION-TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/RB/VRTE/SWC_CryptoQTApp</APPLICATION-TYPE-TREF>
+                      </ROOT-SW-COMPONENT-PROTOTYPE>
+                    </EXECUTABLE>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>Processs</SHORT-NAME>
+                  <ELEMENTS>
+                    <PROCESS-TO-MACHINE-MAPPING-SET>
+                      <SHORT-NAME>ProcMachineMapSet_CryptoQTApp</SHORT-NAME>
+                      <PROCESS-TO-MACHINE-MAPPINGS>
+                        <PROCESS-TO-MACHINE-MAPPING>
+                          <SHORT-NAME>ProcMachineMap_CryptoQTApp</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/RB/VRTE/Machines/FlexibleSafety</MACHINE-REF>
+                          <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processs/CryptoQTProcess</PROCESS-REF>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                      </PROCESS-TO-MACHINE-MAPPINGS>
+                    </PROCESS-TO-MACHINE-MAPPING-SET>
+                    <PROCESS>
+                      <SHORT-NAME>CryptoQTProcess</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="uid">5001</SD>
+                            <SD GID="gid">5001</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DESIGN-REF DEST="PROCESS-DESIGN">/RB/VRTE/PD_CryptoQTApp</DESIGN-REF>
+                      <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/FlexibleSafety/Executables/CryptoQTExecutable</EXECUTABLE-REF>
+                      <NUMBER-OF-RESTART-ATTEMPTS>3</NUMBER-OF-RESTART-ATTEMPTS>
+                      <PRE-MAPPING>false</PRE-MAPPING>
+                      <STATE-DEPENDENT-STARTUP-CONFIGS>
+                        <STATE-DEPENDENT-STARTUP-CONFIG>
+                          <FUNCTION-GROUP-STATE-IREFS>
+                            <FUNCTION-GROUP-STATE-IREF>
+                              <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                              <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Dummy_Startup</TARGET-MODE-DECLARATION-REF>
+                            </FUNCTION-GROUP-STATE-IREF>
+                          </FUNCTION-GROUP-STATE-IREFS>
+                          <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/VRTE/FlexibleSafety/StartupConfigSets/Dummy_rb_cryptod_StartupConfigSet_rb_cryptod_StartupConfig</STARTUP-CONFIG-REF>
+                        </STATE-DEPENDENT-STARTUP-CONFIG>
+                      </STATE-DEPENDENT-STARTUP-CONFIGS>
+                    </PROCESS>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>StartupConfigSets</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="_conversion">
+                        <SDG GID="STARTUP-CONFIG">
+                          <SDG GID="SHORT-NAME">
+                            <SD GID="_mixed">Dummy_rb_cryptod_StartupConfigSet_rb_cryptod_StartupConfig</SD>
+                          </SDG>
+                          <SDG GID="ENVIRONMENT-VARIABLES">
+                            <SDG GID="TAG-WITH-OPTIONAL-VALUE">
+                              <SDG GID="KEY">
+                                <SD GID="_mixed">LD_LIBRARY_PATH</SD>
+                              </SDG>
+                              <SDG GID="VALUE">
+                                <SD GID="_mixed">/opt/vrte/_bin/lib:/opt/vrte/lib</SD>
+                              </SDG>
+                              <SD GID="_mixed" />
+                            </SDG>
+                            <SDG GID="TAG-WITH-OPTIONAL-VALUE">
+                              <SDG GID="KEY">
+                                <SD GID="_mixed">ECUCFG_ENV_VAR_ROOTFOLDER</SD>
+                              </SDG>
+                              <SDG GID="VALUE">
+                                <SD GID="_mixed">/opt/vrte/_bin/share/test/bin/flatcfgdata/</SD>
+                              </SDG>
+                              <SD GID="_mixed" />
+                            </SDG>
+                            <SD GID="_mixed" />
+                          </SDG>
+                          <SDG GID="PROCESS-ARGUMENTS">
+                            <SDG GID="PROCESS-ARGUMENT">
+                              <SDG GID="ARGUMENT">
+                                <SD GID="_mixed">-k</SD>
+                              </SDG>
+                              <SD GID="_mixed" />
+                            </SDG>
+                            <SDG GID="PROCESS-ARGUMENT">
+                              <SDG GID="ARGUMENT">
+                                <SD GID="_mixed">ecucfg</SD>
+                              </SDG>
+                              <SD GID="_mixed" />
+                            </SDG>
+                            <SDG GID="PROCESS-ARGUMENT">
+                              <SDG GID="ARGUMENT">
+                                <SD GID="_mixed">-c</SD>
+                              </SDG>
+                              <SD GID="_mixed" />
+                            </SDG>
+                            <SDG GID="PROCESS-ARGUMENT">
+                              <SDG GID="ARGUMENT">
+                                <SD GID="_mixed">/opt/vrte/_bin/share/test/bin</SD>
+                              </SDG>
+                              <SD GID="_mixed" />
+                            </SDG>
+                            <SD GID="_mixed" />
+                          </SDG>
+                          <SD GID="_mixed" />
+                        </SDG>
+                        <SD GID="_path">STARTUP-CONFIG@0/ELEMENTS@2</SD>
+                        <SD GID="_target">org.artop.aal.autosar4500</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <ELEMENTS />
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>Processes</SHORT-NAME>
+              <ELEMENTS>
+                <PROCESS>
+                  <SHORT-NAME>CryptoQTWrongAccessProcess</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="uid">5009</SD>
+                        <SD GID="gid">5009</SD>
+                        <SD GID="sgid">500</SD>
+                        <SD GID="sgid">2002</SD>
+                        <SD GID="sgid">2001</SD>
+                        <SD GID="securityPolicyDetails">cryptod_t</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/FlexibleSafety/Executables/CryptoQTExecutable</EXECUTABLE-REF>
+                  <STATE-DEPENDENT-STARTUP-CONFIGS>
+                    <STATE-DEPENDENT-STARTUP-CONFIG>
+                      <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/VRTE/StartupConfigs/CryptoQTWrongAccessProcess_StartupConfig</STARTUP-CONFIG-REF>
+                    </STATE-DEPENDENT-STARTUP-CONFIG>
+                  </STATE-DEPENDENT-STARTUP-CONFIGS>
+                </PROCESS>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>StartupConfigs</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="_conversion">
+                    <SDG GID="STARTUP-CONFIG">
+                      <SDG GID="SHORT-NAME">
+                        <SD GID="_mixed">CryptoQTWrongAccessProcess_StartupConfig</SD>
+                      </SDG>
+                      <SDG GID="ENVIRONMENT-VARIABLES">
+                        <SDG GID="TAG-WITH-OPTIONAL-VALUE">
+                          <SDG GID="KEY">
+                            <SD GID="_mixed">LD_LIBRARY_PATH</SD>
+                          </SDG>
+                          <SDG GID="VALUE">
+                            <SD GID="_mixed">/lib:/usr/lib:/opt/vrte/lib</SD>
+                          </SDG>
+                          <SD GID="_mixed" />
+                        </SDG>
+                        <SD GID="_mixed" />
+                      </SDG>
+                      <SDG GID="TIMEOUT">
+                        <SDG GID="ENTER-TIMEOUT-VALUE">
+                          <SD GID="_mixed">1.1</SD>
+                        </SDG>
+                        <SDG GID="EXIT-TIMEOUT-VALUE">
+                          <SD GID="_mixed">2.2</SD>
+                        </SDG>
+                        <SD GID="_mixed" />
+                      </SDG>
+                      <SD GID="_mixed" />
+                    </SDG>
+                    <SD GID="_path">STARTUP-CONFIG@0/ELEMENTS@2</SD>
+                    <SD GID="_target">org.artop.aal.autosar4500</SD>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+              <ELEMENTS />
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ProcessToMachineMappings</SHORT-NAME>
+              <ELEMENTS>
+                <PROCESS-TO-MACHINE-MAPPING-SET>
+                  <SHORT-NAME>CryptoQTApp_ExecutionManifest_ProcessToMachineMappingSet</SHORT-NAME>
+                  <PROCESS-TO-MACHINE-MAPPINGS>
+                    <PROCESS-TO-MACHINE-MAPPING>
+                      <SHORT-NAME>CryptoQTWrongAccessProcess_FlexibleSafety_Mapping</SHORT-NAME>
+                      <MACHINE-REF DEST="MACHINE">/RB/VRTE/Machines/FlexibleSafety</MACHINE-REF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/CryptoQTWrongAccessProcess</PROCESS-REF>
+                    </PROCESS-TO-MACHINE-MAPPING>
+                  </PROCESS-TO-MACHINE-MAPPINGS>
+                </PROCESS-TO-MACHINE-MAPPING-SET>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

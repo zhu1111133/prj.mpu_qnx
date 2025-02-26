@@ -1,0 +1,61 @@
+@startuml Dynamic Behavior of rb-phmd binary
+
+!include _behavior-style-sheet.puml
+
+|Op|
+start
+
+partition Initialization {
+    $AltError("S20 ara::core::Initialize", "E20")
+    :S30 Initialize Logging;
+
+    if (S40 CLI arguments provided) then (yes)
+        if(S41 CLI arguments valid) then (yes)
+            :S50 Print Help or Version;
+            stop
+        else (no)
+            |Err|
+            :E30 Exit with error;
+            end
+            |Op|
+        endif
+    else (no)
+    endif
+
+    $AltError("S60 Read Machine configuration file", "E40")
+    $AltError("S61 Register Termination Signal Handler", "E41")
+    $AltError("S70 Read SWCL configuration files", "E50")
+    $AltError("S80 Construct SWCL objects", "E60")
+    $AltError("S90 Initialize configured watchdogs", "E70")
+    $AltError("S100 Enable configured watchdogs", "E80")
+
+    :S110 Report ExecutionState kRunning to ExM;
+    :S120 Activate ExM Supervisions;
+}
+
+partition Runtime {
+    while (S130 SIGTERM received?)
+    :S140 Take synchronization timestamp;
+    :S150 Read processStates;
+    :S160 Read supervision interfaces;
+    :S170 Evaluate supervisions;
+    :S180 Evaluate recovery notifications;
+    if (S19 Crictial error occurred?) then (yes)
+        |Err|
+        :E90 Fire all configured watchdogs;
+        :E100 Wait for reset;
+        end
+        |Op|
+    else (no)
+        :S200 Service watchdog;
+    endif
+    endwhile (SIGTERM recieved)
+}
+
+partition Shutdown {
+    :S210 Disable Watchdog if configured;
+    $AltError("S220 ara::core::Deinitialize", "E110")
+    stop
+}
+
+@enduml

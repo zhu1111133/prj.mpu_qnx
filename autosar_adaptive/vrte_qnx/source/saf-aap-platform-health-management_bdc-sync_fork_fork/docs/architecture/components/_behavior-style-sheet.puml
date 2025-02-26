@@ -1,0 +1,27 @@
+@startuml
+
+!procedure $AltErrorGeneral($state, $error, $color="#WhiteSmoke")
+    |Op|
+    $color:if ($state) then (success)
+    else (error)
+        |Err|
+        :$error;
+        end
+    endif
+    |Op|
+!endprocedure
+
+!procedure $AltError($state, $errPrefix)
+    !$errText = $errPrefix + " Exit with error"
+    $AltErrorGeneral($state, $errText)
+!endprocedure
+
+!procedure $AltErrorLib($state, $errPrefix, $color="#WhiteSmoke")
+    !$errText = $errPrefix + " Return error"
+    $AltErrorGeneral($state, $errText, $color)
+!endprocedure
+
+|Op| Operational
+|#pink|Err| Error
+
+@enduml

@@ -1,0 +1,148 @@
+@startuml
+'=============================================================================
+' C O P Y R I G H T
+'-----------------------------------------------------------------------------
+' copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=============================================================================
+
+caption Figure. Interaction between OS, EM, PHM, Watchdog Interface library\n \
+    and watchdog during the xAAP main operation phases startup, running and \
+    shutdown.\nExemplary only one watchdog is shown.
+
+participant "OS"
+participant "EM"
+participant "PHM daemon" As daemon
+participant "watchdog-init" As wdginit
+participant "Watchdog\nInterface\nlibrary" As libwdg
+participant "Device driver /\nresource manager" As driver
+participant "Watchdog" As wdg
+
+== xAAP startup ==
+activate OS
+OS -> driver** : QNX: start process | Linux: load driver
+activate driver
+OS -> wdginit** : start process
+activate wdginit
+wdginit -> wdginit : CFG = get wdg\nconfiguration
+note right
+    Configuration is read from
+    config file and/or environment
+    variables
+end note
+wdginit -> libwdg++ : initialize_library(CFG)
+return
+wdginit -> libwdg++ : establish connection\nand configure wdg
+libwdg -> driver++ : perform wdg\noperations
+driver -> wdg++ : read/write\nmemory
+return
+return
+return
+alt Watchdog is not already enabled before OS has started
+    wdginit -> libwdg++ : enable()
+    libwdg -> driver++ : perform wdg\noperations
+    driver -> wdg++ : read/write\nmemory
+    return
+    return
+    return
+end
+destroy wdginit
+OS -> EM** : start process
+activate EM
+EM -> OS++ : request start\nof PHM daemon
+OS -> daemon** : start process
+return
+activate daemon
+daemon -> daemon : CFG = get wdg\nconfiguration
+note right
+    Configuration is read from
+    config file and/or environment
+    variables
+end note
+daemon -> libwdg++ : initialize_library(CFG)
+return
+daemon -> libwdg++ : establish connection
+libwdg -> driver++ : perform wdg\noperations
+note left
+    Depending on current wdg status and
+    passed configuration the wdg has to
+    be re-configured
+end note
+driver -> wdg++ : read/write\nmemory
+return
+return
+return
+
+== xAAP running ==
+loop termination condition not fulfilled
+    daemon -> daemon : perform cyclic\nhealth management work
+    alt wdg setup has been done
+        alt neither failure in any health monitoring nor PHM internal failure
+            daemon -> libwdg++ : serviceWatchdog()
+            return
+        else
+            daemon -> daemon : log reason for watchdog reaction
+            daemon -> libwdg++ : fireWatchdogReaction()
+            note right
+                Communication to wdg will be done
+                immediately by "process requests" call
+            end note
+            return
+        end
+        daemon -> libwdg++ : process requests
+        note right
+            If communication to driver is done by a
+            separate thread the "process requests" call
+            is not necessary because requests are
+            processed by thread body
+        end note
+        alt communication to driver/manager necessary
+            libwdg -> driver++ : perform wdg\noperations
+            driver -> wdg++ : read/write\nmemory
+            return
+            return
+        end
+        return
+    end
+end
+
+== xAAP shutdown ==
+EM -> OS : request termination\nof PHM daemon
+OS --> EM
+OS ->> daemon: signalize terminate
+daemon -> daemon : shutdown supervision
+daemon -> daemon : clean-up
+alt wdg setup has been done
+    daemon -> libwdg++ : disable()
+    note right
+        Depending on how shutdown is done in detail
+        disabling of wdg can be completely skipped
+        or replaced by just changing the wdg timeout
+        (e.g. increase to max. value to gracefully
+        shutdown)
+    end note
+    libwdg -> driver++ : perform wdg\noperations
+    driver -> wdg++ : read/write\nmemory
+    return
+    return
+    return
+end
+
+destroy daemon
+OS ->> EM : signalize terminate
+destroy EM
+OS ->> driver : QNX: signalize terminate | Linux: unload driver
+destroy driver
+
+legend right
+    wdg := watchdog
+endlegend
+
+footer File: %filename()
+
+@enduml

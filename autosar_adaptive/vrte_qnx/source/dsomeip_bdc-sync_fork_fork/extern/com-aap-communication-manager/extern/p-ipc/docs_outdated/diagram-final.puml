@@ -1,0 +1,52 @@
+@startuml
+
+package Middleware {
+    component PubSub
+    component RequestResponse
+}
+
+package TypedMessage {
+    interface " " as ISelfContainedProtocol
+    component SelfContainedProtocol
+    ISelfContainedProtocol -- SelfContainedProtocol
+
+    interface " " as ISharedProtocol
+    component SharedProtocol
+    ISharedProtocol -- SharedProtocol
+
+    'SharedProtocol .> SelfContainedProtocol : uses
+}
+
+PubSub .> ISelfContainedProtocol : uses
+RequestResponse .> ISelfContainedProtocol : uses
+RequestResponse .> ISharedProtocol : uses
+PubSub .> ISharedProtocol : uses
+
+package TransportLayer {
+    interface ITransceiver
+    component Transceiver
+    component Mailbox
+    Transceiver "1" *-- "1" Mailbox
+    component "Router<MP>" as router
+    interface " " as INetwork
+    component ShmMP
+    component QNX_MP
+
+    ITransceiver -- Transceiver
+    Transceiver "*" -right- router
+    router ..> INetwork : uses
+    INetwork -- ShmMP
+    INetwork -- QNX_MP
+
+    note "either or" as N1
+    N1 .. ShmMP
+    N1 .. QNX_MP
+}
+
+SharedProtocol ..> ITransceiver : uses
+SelfContainedProtocol ..> ITransceiver : uses
+
+Middleware -[hidden]- TypedMessage
+TypedMessage -[hidden]- TransportLayer
+
+@enduml

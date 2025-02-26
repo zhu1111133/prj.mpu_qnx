@@ -1,0 +1,30 @@
+@startuml
+
+!include ../../../../../../docs/architecture/components/_comp-style-sheet.puml
+!include ../../../../../../docs/architecture/components/_comp-default-legend.puml
+
+component IfAppl
+component IfExm
+component Common
+component Logging
+component Timers
+
+interface ProcessState
+
+'Exported Interfaces
+IfAppl .. DataStructures : provides
+IfAppl .. SupervisedEntityIfAppl : provides
+IfAppl .. SupervisedEntiyIfDaemon : provides
+IfAppl .. CheckpointObserver : provides
+
+'Required Interfaces
+Common .. Observable
+    Observable ).. IfAppl
+IfExm .. ProcessState
+    ProcessState ).. IfAppl
+Logging .. PhmLogger
+    PhmLogger ).. IfAppl
+Timers .. OsClock
+    OsClock ).. IfAppl
+
+@enduml

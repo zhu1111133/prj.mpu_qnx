@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+
+<AR-PACKAGES>
+    <AR-PACKAGE UUID="2971fa56-d427-4ca6-bdeb-23004d28d64b">
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Machines</SHORT-NAME>
+              <ELEMENTS>
+                <MACHINE>
+                  <SHORT-NAME>DiagTestMachine</SHORT-NAME>
+                  <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/RB/VRTE/Machines/DiagTestMachineDesign</MACHINE-DESIGN-REF>
+                  <MODULE-INSTANTIATIONS>
+                    <OS-MODULE-INSTANTIATION>
+                      <SHORT-NAME>OsModuleInstantiation_0</SHORT-NAME>
+                      <RESOURCE-GROUPS>
+                        <RESOURCE-GROUP>
+                          <SHORT-NAME>ResourceGroup_0</SHORT-NAME>
+                          <CPU-USAGE>100</CPU-USAGE>
+                          <MEM-USAGE>1000</MEM-USAGE>
+                        </RESOURCE-GROUP>
+                      </RESOURCE-GROUPS>
+                    </OS-MODULE-INSTANTIATION>
+                    <DO-IP-INSTANTIATION S="" UUID="">
+                      <SHORT-NAME>DoIpInstantiation_0</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="RB:VRTE">
+                            <SDG GID="DIA">
+                              <SD GID="doIpProtocolVersion">3</SD>
+                              <SD GID="ethernetName">vt0</SD>
+                              <SD GID="oemSpecificRoutingActivationResponseBytesUsed">false</SD>
+                              <SD GID="vin">12345678912345678</SD>
+                              <SD GID="tcpBufferSize">131072</SD>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_0</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">6</SD>
+                                <SD GID="sourceAddress">1895</SD>
+                              </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_1</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="priority">1</SD>
+                                <SD GID="sourceAddress">1927</SD>
+                              </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_2</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="priority">0</SD>
+                                <SD GID="sourceAddress">1959</SD>
+                              </SDG>
+                              <SDG GID="DoIpServerThread">
+                                <SD GID="priority">27</SD>
+                                <SD GID="scheduler">2</SD>
+                              </SDG>
+                            </SDG>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <EID>18451517470</EID>
+                      <GID>6614302064928</GID>
+                      <LOGICAL-ADDRESS>1863</LOGICAL-ADDRESS>
+                      <MAX-REQUEST-BYTES>1048588</MAX-REQUEST-BYTES>
+                      <NETWORK-INTERFACES>
+                        <DO-IP-NETWORK-CONFIGURATION>
+                          <MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>0.1</MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>
+                          <NETWORK-CONFIGURATION-REF DEST="PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION">/RB/VRTE/Machines/PlatformModuleEthernetEndpointConfiguration</NETWORK-CONFIGURATION-REF>
+                          <TCP-ALIVE-CHECK-RESPONSE-TIMEOUT>0.5</TCP-ALIVE-CHECK-RESPONSE-TIMEOUT>
+                          <TCP-GENERAL-INACTIVITY-TIME>300.0</TCP-GENERAL-INACTIVITY-TIME>
+                          <TCP-INITIAL-INACTIVITY-TIME>2.0</TCP-INITIAL-INACTIVITY-TIME>
+                          <VEHICLE-ANNOUNCEMENT-COUNT>3</VEHICLE-ANNOUNCEMENT-COUNT>
+                          <VEHICLE-ANNOUNCEMENT-INTERVAL>0.5</VEHICLE-ANNOUNCEMENT-INTERVAL>
+                          <VEHICLE-IDENTIFICATION-SYNC-STATUS>false</VEHICLE-IDENTIFICATION-SYNC-STATUS>
+                        </DO-IP-NETWORK-CONFIGURATION>
+                      </NETWORK-INTERFACES>
+                      <REQUEST-CONFIGURATIONS>
+                        <DO-IP-REQUEST-CONFIGURATION>
+                          <START-ADDRESS>57344</START-ADDRESS>
+                          <END-ADDRESS>57344</END-ADDRESS>
+                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
+                        </DO-IP-REQUEST-CONFIGURATION>
+                        <DO-IP-REQUEST-CONFIGURATION>
+                          <START-ADDRESS>1863</START-ADDRESS>
+                          <END-ADDRESS>1863</END-ADDRESS>
+                          <REQUEST-TYPE>PHYSICAL</REQUEST-TYPE>
+                        </DO-IP-REQUEST-CONFIGURATION>
+                        <DO-IP-REQUEST-CONFIGURATION>
+                          <START-ADDRESS>58368</START-ADDRESS>
+                          <END-ADDRESS>58368</END-ADDRESS>
+                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
+                        </DO-IP-REQUEST-CONFIGURATION>
+                        <DO-IP-REQUEST-CONFIGURATION>
+                          <START-ADDRESS>61197</START-ADDRESS>
+                          <END-ADDRESS>61197</END-ADDRESS>
+                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
+                        </DO-IP-REQUEST-CONFIGURATION>
+                      </REQUEST-CONFIGURATIONS>
+                    </DO-IP-INSTANTIATION>
+                  </MODULE-INSTANTIATIONS>
+                </MACHINE>
+                <FUNCTION-GROUP-SET>
+                  <SHORT-NAME>FlexibleSafetyFunctionGroupSet</SHORT-NAME>
+                  <FUNCTION-GROUPS>
+                    <MODE-DECLARATION-GROUP-PROTOTYPE>
+                      <SHORT-NAME>PlatformFG</SHORT-NAME>
+                      <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/RB/VRTE/Mode_Declaration_Groups/PlatformFG</TYPE-TREF>
+                    </MODE-DECLARATION-GROUP-PROTOTYPE>
+                  </FUNCTION-GROUPS>
+                </FUNCTION-GROUP-SET>
+                <MACHINE-DESIGN>
+                  <SHORT-NAME>DiagTestMachineDesign</SHORT-NAME>
+                  <COMMUNICATION-CONNECTORS>
+                    <ETHERNET-COMMUNICATION-CONNECTOR>
+                      <SHORT-NAME>EthernetCommunicationConnector</SHORT-NAME>
+                      <AP-APPLICATION-ENDPOINTS>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>ApApplicationEndpoint</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <TCP-TP>
+                              <TCP-TP-PORT>
+                                <PORT-NUMBER>13400</PORT-NUMBER>
+                              </TCP-TP-PORT>
+                            </TCP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
+                      </AP-APPLICATION-ENDPOINTS>
+                    </ETHERNET-COMMUNICATION-CONNECTOR>
+                  </COMMUNICATION-CONNECTORS>
+                </MACHINE-DESIGN>
+                <PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION>
+                  <SHORT-NAME>PlatformModuleEthernetEndpointConfiguration</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/RB/VRTE/Machines/DiagTestMachineDesign/EthernetCommunicationConnector</COMMUNICATION-CONNECTOR-REF>
+                </PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>SWCL</SHORT-NAME>
+              <ELEMENTS>
+                <SOFTWARE-CLUSTER>
+                  <SHORT-NAME>prp_class1_SWCL</SHORT-NAME>
+                  <CATEGORY>PLATFORM_CORE</CATEGORY>
+                  <CLAIMED-FUNCTION-GROUP-REFS>
+                    <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/PlatformFG</CLAIMED-FUNCTION-GROUP-REF>
+                  </CLAIMED-FUNCTION-GROUP-REFS>
+                  <CONTAINED-PROCESS-REFS>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/RbdiagUdsservicesTestApp_Process</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/RbdiagEventmanagementTestApp_Process</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/RbdiagEventmanagementTestApp_EventInfo_Process</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_dm</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/ucm_aap_pkgmanager/ucm_aap_pkgmanager</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/RbdiagServiceValidationTestApp_Process</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/RbdiagEventmanagementTestApp_Conditions_Process</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/RbdiagSafeExecutionTestApp_Process</CONTAINED-PROCESS-REF>
+                  </CONTAINED-PROCESS-REFS>
+                  <DIAGNOSTIC-EXTRACT-REF DEST="DIAGNOSTIC-CONTRIBUTION-SET">/Diagnostics/Common/DiaContributionSet</DIAGNOSTIC-EXTRACT-REF>
+                  <DIAGNOSTIC-PROPS>
+                    <EXTERNAL-AUTHENTICATIONS>
+                      <DIAGNOSTIC-EXTERNAL-AUTHENTICATION-IDENTIFICATION>
+                        <SOURCE-ADDRESS-CODE>1895</SOURCE-ADDRESS-CODE>
+                        <SOURCE-ADDRESS-MASK>65535</SOURCE-ADDRESS-MASK>
+                      </DIAGNOSTIC-EXTERNAL-AUTHENTICATION-IDENTIFICATION>
+                      <DIAGNOSTIC-EXTERNAL-AUTHENTICATION-IDENTIFICATION>
+                        <SOURCE-ADDRESS-CODE>1927</SOURCE-ADDRESS-CODE>
+                        <SOURCE-ADDRESS-MASK>65535</SOURCE-ADDRESS-MASK>
+                      </DIAGNOSTIC-EXTERNAL-AUTHENTICATION-IDENTIFICATION>
+                    </EXTERNAL-AUTHENTICATIONS>
+                  </DIAGNOSTIC-PROPS>
+                  <MODULE-INSTANTIATION-REFS>
+                    <MODULE-INSTANTIATION-REF DEST="DO-IP-INSTANTIATION">/RB/VRTE/Machines/DiagTestMachine/DoIpInstantiation_0</MODULE-INSTANTIATION-REF>
+                  </MODULE-INSTANTIATION-REFS>
+                  <VENDOR-ID>42</VENDOR-ID>
+                  <VERSION>1.0.0-0</VERSION>
+                </SOFTWARE-CLUSTER>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES></AUTOSAR>

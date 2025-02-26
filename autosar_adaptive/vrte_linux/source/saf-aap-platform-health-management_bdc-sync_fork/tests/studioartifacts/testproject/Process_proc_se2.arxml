@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd"> 
+ <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>Process_ContributionSTM</SHORT-NAME>
+      <ELEMENTS>
+        <PROCESS>
+          <SHORT-NAME>proc_STM0</SHORT-NAME>
+          <EXECUTABLE-REF DEST="EXECUTABLE">/Executable_STM/exe_STM</EXECUTABLE-REF>
+          <FUNCTION-CLUSTER-AFFILIATION></FUNCTION-CLUSTER-AFFILIATION>
+          <PRE-MAPPING>true</PRE-MAPPING>
+        </PROCESS>
+        <PROCESS>
+          <SHORT-NAME>proc_STM1</SHORT-NAME>
+          <EXECUTABLE-REF DEST="EXECUTABLE">/Executable_STM/exe_STM</EXECUTABLE-REF>
+          <FUNCTION-CLUSTER-AFFILIATION></FUNCTION-CLUSTER-AFFILIATION>
+          <PRE-MAPPING>true</PRE-MAPPING>
+        </PROCESS>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

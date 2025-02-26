@@ -1,0 +1,83 @@
+#!/usr/bin/env python
+from __future__ import print_function
+
+# Reworked by Christian Ditscher (CC-DA/ESI2) -- add-issue-id-hook version 1.1.1
+#   - prohibit commit messages without ticket ID
+
+# based on:
+# add-issue-id-hook version 1.1.0
+#
+# Created by Piotr Betkier
+# https://github.com/pbetkier/add-issue-id-hook
+
+# customize the final commit message using placeholders:
+#  - {issue_id} replaced with discovered issue id
+#  - {user_message} replaced with message provided by the user
+commit_message_format = '{issue_id} {user_message}'
+
+# you may set this to your custom JIRA project key format
+# or explicitly specify a single project name, e.g. 'EXAMPLE'
+project_format = '[A-Z][A-Z]+'  
+
+# if not using JIRA, set this to your ticket system's issue pattern
+issue_pattern = '\d{6}'
+
+import subprocess
+import sys
+import re
+import os
+
+
+def read_current_message():
+    with open(sys.argv[1], 'r') as f:
+        return f.read()
+
+def write_message(message):
+    with open(sys.argv[1], 'w') as f:
+        f.write(message)
+
+def contains_message(message):
+    return message and not message.isspace()
+
+def remove_editor_help_message(message):
+    return message[:message.find("# Please enter the commit message for your changes.")].rstrip()
+
+def read_branch_or_exit():
+    try:
+        current_ref = subprocess.check_output('git symbolic-ref HEAD', shell=True).decode()
+        return current_ref[len('refs/heads/'):]
+    except subprocess.CalledProcessError:
+        print("add-issue-id-hook: Adding issue id failed. Are you in detached HEAD state?")
+        sys.exit(1)
+
+def get_rebase_paths():
+    try:
+        return subprocess.check_output("git rev-parse --git-path rebase-merge", shell=True).decode().strip(), subprocess.check_output("git rev-parse --git-path rebase-apply", shell=True).decode().strip()
+    except subprocess.CalledProcessError:
+        print("failed to get rebase path")
+        sys.exit(1)
+
+
+# This part did not work work well. If this causes problems it has to be checked again
+# when doing a rebase we do not want to touch the commit message
+#rebase_merge, rebase_apply = get_rebase_paths()
+#if os.path.isdir(rebase_merge) or os.path.isdir(rebase_apply):
+#    sys.exit()
+
+
+issue_id_match = re.search(issue_pattern, read_branch_or_exit())
+user_message = remove_editor_help_message(read_current_message())
+message_contains_issue_id = re.search(issue_pattern, user_message)
+
+# ticket number available
+if issue_id_match: 
+    found_issue_id = 'wi ' + issue_id_match.group()
+    # commit message available which not yet contains ticket number --> add ticket number to comit message
+    if contains_message(user_message) and not message_contains_issue_id:
+        write_message(commit_message_format.format(issue_id=found_issue_id, user_message=user_message))
+
+# No ticket number available 
+elif not message_contains_issue_id:
+    print("ERROR: Issue ID not available in commit message!")
+    print("       -> Please work on a branch (created from T&R) containing your ticket number or provide the ticket number in the commit message!")
+    sys.exit(1)

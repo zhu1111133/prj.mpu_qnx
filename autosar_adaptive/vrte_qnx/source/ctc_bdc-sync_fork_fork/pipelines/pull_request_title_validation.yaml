@@ -1,0 +1,26 @@
+---
+# ********************************************************************************************************************
+# *                                                                                                                  *
+# * COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+# * The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+# * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+# * All rights reserved in the event of the grant of a patent, utility model or design.                              *
+# *                                                                                                                  *
+# ********************************************************************************************************************
+
+# This pipeline validates the pull request title that it contains source branch name
+# in case the target branch is Main or Develop-vrte.
+# It is triggered on pull requests  as a build validation pipeline.
+
+# No trigger. Has to be run manually or through pull request.
+trigger: none
+
+resources:
+  repositories:
+    - repository: jspltemplates
+      type: git
+      name: VRTE-SysPL-Convergence/jspl-azure-pipeline-templates
+      ref: refs/tags/2.7.0
+
+extends:
+  template: /templates/pull-request-title-validation-template.yml@jspltemplates

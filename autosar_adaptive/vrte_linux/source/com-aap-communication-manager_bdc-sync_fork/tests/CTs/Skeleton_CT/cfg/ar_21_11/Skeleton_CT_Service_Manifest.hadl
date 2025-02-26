@@ -1,0 +1,61 @@
+
+import AUTOSAR.StdTypes.int16_t
+import AUTOSAR.StdTypes.uint32_t
+
+package com.testing.ct.skeleton {
+	
+	interface IField namespace com.testing.ct.skeleton {
+		field FieldFull of uint32_t (set get notify)
+	}
+		
+	interface IFieldNoNotifier namespace com.testing.ct.skeleton {
+		field FieldNoNotifier of uint32_t (set get)
+	}
+	
+	interface IFieldJustGetter namespace com.testing.ct.skeleton {
+		field FieldJustGetter of uint32_t (get)
+	}
+	
+	interface IFieldJustSetter namespace com.testing.ct.skeleton {
+		field FieldJustSetter of uint32_t (set)
+	}
+	
+	interface IFieldJustNotifier namespace com.testing.ct.skeleton {
+		field FieldJustNotifier of uint32_t (notify)
+	}
+	
+	interface IFieldMixed namespace com.testing.ct.skeleton {
+		field FieldFull of uint32_t (set get notify)
+		field FieldJustNotifier of uint32_t (notify)
+	}
+	
+	interface IMethods namespace com.testing.ct.skeleton {
+		method Method1() fireAndForget
+		method Method2(in Arg1 of uint32_t, in Arg2 of int16_t) fireAndForget
+	}
+	
+	interface ISimpleService namespace com.testing.ct.skeleton {
+		event Uint32 of uint32_t
+		method TestMethod()
+	}
+
+	component app1 {
+		provide pp_app1_IMethods id single for IMethods
+		provide pp_app1_ISimpleService id single for ISimpleService
+		provide pp_app1_IField id single for IField
+		provide pp_app1_IFieldNoNotifier id single for IFieldNoNotifier
+		provide pp_app1_IFieldJustGetter id single for IFieldJustGetter
+		provide pp_app1_IFieldJustSetter id single for IFieldJustSetter
+		provide pp_app1_IFieldJustNotifier id single for IFieldJustNotifier
+		provide pp_app1_IFieldMixed id single for IFieldMixed
+	}
+
+	component app3 {
+		provide pp_app3_IMethods id single for IMethods
+		provide pp_app3_ISimpleService id single for ISimpleService
+	}
+
+	component app4 {
+		provide pp_app4_IMethods id single for IMethods
+	}
+}

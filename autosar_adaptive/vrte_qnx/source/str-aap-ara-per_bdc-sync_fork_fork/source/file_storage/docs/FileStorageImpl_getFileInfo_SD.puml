@@ -1,0 +1,37 @@
+@startuml
+
+title title fileStorageImpl::getFileInfo()
+
+Actor User
+
+box file_storage
+participant FileStorageImpl #99FF99
+participant FileStateInfo
+endbox
+
+
+User-->FileStorageImpl : getFileInfo()
+activate FileStorageImpl
+
+FileStorageImpl-->FileStorageImpl:FileExists(fileName)
+activate FileStorageImpl
+return ara::core::Result<bool>
+alt Result<bool>.Value == true
+    FileStorageImpl-->FileStorageImpl:resolveKey(fileName.data())
+    activate FileStorageImpl
+    return filePath
+    FileStorageImpl-->FileStorageImpl:stat(filePath, &st)
+    activate FileStorageImpl
+    return result
+    alt FileStorageImpl:stat() Success
+        FileStorageImpl-->FileStorageImpl:set creationTime, modificationTime, accessTime
+        FileStorageImpl-->FileStateInfo:getFileStateInfo(filePath)
+        activate FileStateInfo
+        return ara::core::Result<FileStateInfo::FileStatesInfo>
+        FileStorageImpl-->FileStorageImpl:set fileCreationState, fileModificationState
+    end    
+end
+return ara::core::Result<FileInfo>::FromValue(fileInfo)
+
+
+@enduml

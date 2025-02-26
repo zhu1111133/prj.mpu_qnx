@@ -1,0 +1,24 @@
+ERROR ** VRTE_FS_0127 Invalid target CP in transition /PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_1_no_target
+ERROR ** VRTE_FS_0127 Invalid source CP in transition /PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_no_source_3
+ERROR ** VRTE_FS_0127 CP /PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_10 can only be initial or final one
+ERROR ** VRTE_FS_0127 Initial CP /PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_13 not used by any transition
+ERROR ** VRTE_FS_0127 Final CP /PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_14 not used by any transition
+ERROR ** VRTE_FS_0127 Final CP /PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_15 not used by any transition
+ERROR ** VRTE_FS_0127 Final CP /PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_11 has child node (/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_10)
+ERROR ** VRTE_FS_0127 CP /PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_7 is not on a path from initial to final CP
+ERROR ** VRTE_FS_0127 CP /PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_2 is not on a path from initial to final CP
+ERROR ** VRTE_FS_0127 CP /PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_3 is not on a path from initial to final CP
+ERROR ** VRTE_FS_0127 CP /PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_1 is not on a path from initial to final CP
+ERROR ** VRTE_FS_0127 CP /PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_20 is not on a path from initial to final CP
+ERROR ** VRTE_FS_0127 CP /PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_21 is not on a path from initial to final CP
+ERROR ** VRTE_FS_0127 CP /PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_19 is not on a path from initial to final CP
+ERROR ** VRTE_FS_0127 CP /PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_22 is not on a path from initial to final CP
+ERROR ** VRTE_FS_0127 CP /PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_23 is not on a path from initial to final CP
+WARN  ** VRTE_AS_161 : The Attribute resourceGroup is missing in Process proc_se0b but declared mandatory in the Adaptive AUTOSAR meta-model. Please check the VRTE documentation of this domain in case you face problems in this area. [Infos] /Process_Contribution0/proc_se0b/@stateDependentStartupConfigs.-1.  : Process_proc_se0.arxml
+WARN  ** VRTE_AS_161 : The Attribute resourceGroup is missing in Process proc_se0c but declared mandatory in the Adaptive AUTOSAR meta-model. Please check the VRTE documentation of this domain in case you face problems in this area. [Infos] /Process_Contribution0/proc_se0c/@stateDependentStartupConfigs.-1.  : Process_proc_se0.arxml
+WARN  ** VRTE_AS_161 : The Attribute resourceGroup is missing in Process proc_se0a but declared mandatory in the Adaptive AUTOSAR meta-model. Please check the VRTE documentation of this domain in case you face problems in this area. [Infos] /Process_Contribution0/proc_se0a/@stateDependentStartupConfigs.-1.  : Process_proc_se0.arxml
+WARN  ** VRTE_AS_161 : The Attribute resourceGroup is missing in Process proc_SM but declared mandatory in the Adaptive AUTOSAR meta-model. Please check the VRTE documentation of this domain in case you face problems in this area. [Infos] /Process_ContributionSM/proc_SM/@stateDependentStartupConfigs.-1.  : Process_proc_sm.arxml
+WARN  ** VRTE_AS_161 : The Attribute resourceGroup is missing in Process proc_se1a but declared mandatory in the Adaptive AUTOSAR meta-model. Please check the VRTE documentation of this domain in case you face problems in this area. [Infos] /Process_Contribution1/proc_se1a/@stateDependentStartupConfigs.-1.  : Process_proc_se1.arxml
+WARN  ** VRTE_AS_161 : The Attribute resourceGroup is missing in Process proc_Exm but declared mandatory in the Adaptive AUTOSAR meta-model. Please check the VRTE documentation of this domain in case you face problems in this area. [Infos] /Process_ContributionExm/proc_Exm/@stateDependentStartupConfigs.-1.  : Process_proc_exm.arxml
+ERROR ** VRTE_FS_0127 mandatory attribute 'PHM.PhmCheckpointTransition.refTargetCPIndex' on node contextKey 'Transition_1_no_target' value type 'uint' is not set
+ERROR ** VRTE_FS_0127 mandatory attribute 'PHM.PhmCheckpointTransition.refSourceCPIndex' on node contextKey 'Transition_no_source_3' value type 'uint' is not set

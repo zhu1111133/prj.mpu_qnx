@@ -1,0 +1,104 @@
+@startuml ClientAuthentication- class diagram
+'Copyright (c) 2023-2024 ETAS GmbH. All rights reserved.
+
+title ara::diag::ClientAuthentication Static View
+
+set namespaceSeparator ::
+'skinparam linetype ortho
+'skinparam wrapWidth 400
+
+namespace bosch::vrte::dia::rb_diag_udsservices {
+    namespace ara_com {
+        namespace authentication {
+            interface Authentication <<ara::com>> {
+            }
+
+            namespace proxy {
+                class AuthenticationProxy <<ara::com>>
+                bosch::vrte::dia::rb_diag_udsservices::ara_com::authentication::Authentication <|.. AuthenticationProxy
+            }
+        }
+    }
+}
+
+namespace ara::diag {
+    class ExternalAuthentication {
+        +ExternalAuthentication( ara::core::InstanceSpecifier, ReentrancyType )
+        +ara::core::Result<ClientAuthentication> Get( ara::diag::MetaInfo& metaInfo )
+        +ara::core::Result<ClientAuthentication> Get( Address sourceAddress )
+        +ara::core::Vector<ClientAuthentication> GetAll()
+    }
+
+    class ClientAuthentication {
+        +ClientAuthentication(ClientAuthentication__Impl&)
+        +ara::core::Result<ClientAuthenticationHandle> Authenticate(ara::core::Vector<DiagnosticAuthRole> userRoles)
+        +ara::core::Result<DiagnosticAuthState> GetState()
+        +ara::core::Result<void> SetNotifier( std::function<void (DiagnosticAuthState)> notifier )
+        +ara::core::Result<ClientAuthenticationHandle> OverrideDefaultRoles( ara::core::Vector<DiagnosticAuthRole> defaultRoles, std::chrono::milliseconds timeout )
+    }
+
+    class ClientAuthenticationHandle {
+        +ClientAuthenticationHandle(ClientAuthenticationHandle__Impl&)
+        +ara::core::Result<void> Append( DiagnosticServiceDynamicAccessList DynamicAccessList )
+        +ara::core::Result<void> Set( DiagnosticServiceDynamicAccessList DynamicAccessList )
+        +ara::core::Result<void> Revoke()
+        +ara::core::Result<void> Refresh()
+    }
+
+    namespace internal {
+        class ExternalAuthentication__Impl {
+            +ExternalAuthentication__Impl( ara::core::InstanceSpecifier )
+            +ara::core::Result<ClientAuthentication> Get( ara::diag::MetaInfo& metaInfo )
+            +ara::core::Result<ClientAuthentication> Get( Address sourceAddress )
+            +ara::core::Vector<ClientAuthentication> GetAll()
+        }
+        class ClientAuthentication__Impl {
+            +ClientAuthentication__Impl(sourceAddr, instanceSpecifier)
+            +ara::core::Result<ClientAuthenticationHandle> authenticate(ara::core::Vector<DiagnosticAuthRole> roles)
+            +ara::core::Result<DiagnosticAuthState> getState()
+            +ara::core::Result<void> setNotifier( std::function<void (DiagnosticAuthState)> notifier )
+            +ara::core::Result<ClientAuthenticationHandle> overrideDefaultRoles( ara::core::Vector<DiagnosticAuthRole> defaultRoles, std::chrono::milliseconds timeout )
+
+            -void authenticationStateCallbackHandler()
+            -std::function<void>(DiagnosticAuthState) m_authStateNotifier
+            -uint16_t m_clientSourceAddress
+            -AuthenticationProxy m_authenticationProxy
+        }
+        ara::diag::ExternalAuthentication *--> ExternalAuthentication__Impl
+        ExternalAuthentication__Impl *--> ClientAuthentication__Impl : impl
+        ClientAuthentication__Impl o--> bosch::vrte::dia::rb_diag_udsservices::ara_com::authentication::proxy::AuthenticationProxy : m_authenticationProxy
+        ExternalAuthentication__Impl *--> ara::diag::ClientAuthentication
+        ara::diag::ClientAuthentication --> ClientAuthentication__Impl: uses
+        ara::diag::ClientAuthentication *--> ara::diag::ClientAuthenticationHandle
+
+        class ClientAuthenticationHandle__Impl {
+            +ClientAuthenticationHandle__Impl(sourceAddr)
+            +virtual ara::core::Result<void> Append( DiagnosticServiceDynamicAccessList DynamicAccessList )
+            +virtual ara::core::Result<void> Set( DiagnosticServiceDynamicAccessList DynamicAccessList )
+            +virtual ara::core::Result<void> Revoke()
+            +virtual ara::core::Result<void> Refresh()
+
+            +uint16_t m_clientSourceAddress
+            +AuthenticationProxy m_authenticationProxy
+        }
+
+        class ClientAuthenticationHandleImplAuthenticate {
+            +ClientAuthenticationHandle__Impl(sourceAddr)
+            +ara::core::Result<void> Append( DiagnosticServiceDynamicAccessList DynamicAccessList ) override
+            +ara::core::Result<void> Set( DiagnosticServiceDynamicAccessList DynamicAccessList ) override
+        }
+
+        class ClientAuthenticationHandleImplOverrideDefaultRoles {
+            +ClientAuthenticationHandle__Impl(sourceAddr)
+        }
+
+        ClientAuthenticationHandleImplAuthenticate -|> ClientAuthenticationHandle__Impl
+        ClientAuthenticationHandleImplOverrideDefaultRoles -|> ClientAuthenticationHandle__Impl
+        ClientAuthenticationHandle__Impl o--> bosch::vrte::dia::rb_diag_udsservices::ara_com::authentication::proxy::AuthenticationProxy : m_authenticationProxy
+
+        ara::diag::ClientAuthenticationHandle *--> ClientAuthenticationHandle__Impl
+    }
+
+}
+
+@enduml

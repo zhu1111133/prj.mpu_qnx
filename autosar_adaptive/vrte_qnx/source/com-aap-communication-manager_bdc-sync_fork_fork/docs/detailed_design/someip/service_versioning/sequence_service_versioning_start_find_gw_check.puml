@@ -1,0 +1,134 @@
+@startuml Service_Versioning_Start_Find_Sequence
+!pragma teoz true
+skinparam backgroundColor transparent
+
+title Service Versioning Scenarios(StartFindService)\n
+
+'box Machine 1\n #White
+box Gateway process\n
+participant "GW SOMEIP" as GWSOMEIP2 #SkyBlue
+participant "GW COM" as GWCOM2 #SkyBlue
+end box
+box IPC daemon process\n
+participant "IPC daemon" as IpcDaemon2 #LightYellow
+end box
+box Client process\n
+participant "COM" as COM2 #YellowGreen
+participant "Client 2" as Client2 #YellowGreen
+end box
+'end box
+
+group Someip Service Interface Deployment definition case
+    activate GWCOM2
+    activate Client2
+    Client2 -> COM2 : StartFindService(Handler, InstanceId)
+    activate COM2
+    COM2 -> COM2 : Get RequiredMinorVersion \n\tcorresponding to InstanceId
+    COM2 -> GWCOM2 : StartFindServiceRequest[ServiceId, \n\tInstanceId, MajorVersion, RequiredMinorVersion]
+    GWCOM2 -> GWCOM2 : Get the versionDrivenFindBehavior \n\tand blacklistedVersion from config
+
+    note left GWCOM2
+    <font color=red>In case versionDrivenFindBehavior is set to minimumMinorVersion,
+    <font color=red>minimumMinorVersionFlag=True is passed to SOMEIP lib.
+    <font color=red>Please refer to [SWS_CM_ARA_EXT_00202].
+    end note
+    GWCOM2 -> GWSOMEIP2 : register_availability_handler(ServiceId, InstanceId, callback, \n\tMajorVersion, RequiredMinorVersion, <font color=red>minimumMinorVersionFlag)
+    activate GWSOMEIP2
+    note right GWSOMEIP2
+    If OfferService that matches with FindService is already received,
+    SOMEIP lib calls callback.
+    end note
+    GWSOMEIP2 -> GWCOM2 : callback(ServiceId, InstanceId, \n\tMajorVersion, MinorVersion, available)
+    GWCOM2 -> GWCOM2: Update the available service map
+    GWCOM2 -> GWCOM2: Get the service definition from config\nCreate SkeletonDelegate
+    GWCOM2 --> GWSOMEIP2
+    GWSOMEIP2 --> GWCOM2
+    deactivate GWSOMEIP2
+
+    GWCOM2 -> COM2 : StartFindServiceReply[findServiceId]
+    COM2 --> Client2 : FindServiceHandle
+    deactivate COM2
+    deactivate Client2
+
+    GWCOM2 -> GWCOM2 : Get available services
+    note right GWCOM2
+    <b>In case versionDrivenFindBehavior = minimumMinorVersion:
+    If MinorVersion of available service is not less than RequiredMinorVersion
+    and MinorVersion of available service is not matched with MinorVersion of blacklistedVersion,
+    Client can find Service.
+
+    <b>In case versionDrivenFindBehavior = exactOrAnyMinorVersion:
+    If MinorVersion of available service is matched with RequiredMinorVersion
+    and MinorVersion of available service is not matched with MinorVersion of blacklistedVersion,
+    Client can find Service.
+
+    Please refer to [SWS_CM_ARA_EXT_00202][SWS_CM_EXT_10202_1][constr_3558].
+    end note
+    GWCOM2 -> GWCOM2 : Check MinorVersion of available service
+
+    GWCOM2 -> COM2 : FindServiceNotification[InstanceIds, findServiceId]
+    activate COM2
+    COM2 -> Client2 : Handler(ServiceHandleContainer, \n\tFindServiceHandle)
+    deactivate GWCOM2
+    deactivate COM2
+    |||
+
+    group Availablity update
+        activate GWSOMEIP2
+        GWSOMEIP2 -> GWCOM2 : callback(ServiceId, InstanceId, \n\tMajorVersion, MinorVersion, available)
+        activate GWCOM2
+        GWCOM2 -> GWCOM2: Update the available service map
+        GWCOM2 -> GWCOM2: Get the service definition from config\nCreate SkeletonDelegate if not
+        GWCOM2 --> GWSOMEIP2
+        deactivate GWSOMEIP2
+        GWCOM2 -> GWCOM2 : Get the versionDrivenFindBehavior \n\tand blacklistedVersion from config
+        GWCOM2 -> GWCOM2 : Get available services
+        GWCOM2 -> GWCOM2 : Check MinorVersion of available service
+        GWCOM2 -> COM2 : FindServiceNotification[InstanceIds, findServiceId]
+        activate COM2
+        deactivate GWCOM2
+        COM2 -> Client2 : Handler(ServiceHandleContainer, \n\tFindServiceHandle)
+        deactivate COM2
+        |||
+    end
+    |||
+end
+
+group No Someip Service Interface Deployment definition case
+    note right IpcDaemon2
+    MajorVersion, blacklistedVersion and versionDrivenFindBehavior can not configure statically.
+    So, MajorVersion and MinorVersion are fixed value.
+    And, COM does not check the blacklistedVersion and versionDrivenFindBehavior.
+    
+    <b>NOTE:This will change when supporting IPC-Deployment.
+    end note
+
+    activate Client2
+    Client2 -> COM2 : StartFindService(Handler, InstanceId)
+    activate COM2
+    COM2 -> IpcDaemon2 : StartFindServiceRequest[ServiceId(=hash value),\n\t InstanceId, MajorVersion(=1), MinorVersion(=0)]
+    activate IpcDaemon2
+    IpcDaemon2 -> COM2 : StartFindServiceReply[findServiceId]
+    COM2 --> Client2 : FindServiceHandle
+    deactivate COM2
+    deactivate Client2
+    IpcDaemon2 -> IpcDaemon2 : Get available services
+    IpcDaemon2 -> COM2 : FindServiceNotification[InstanceIds, findServiceId]
+    activate COM2
+    deactivate IpcDaemon2
+    COM2 -> Client2 : Handler(ServiceHandleContainer, \n\tFindServiceHandle)
+    deactivate COM2
+    |||
+    group Availablity update
+        activate IpcDaemon2
+        IpcDaemon2 -> IpcDaemon2 : Get available services
+        IpcDaemon2 -> COM2 : FindServiceNotification[InstanceIds, findServiceId]
+        activate COM2
+        deactivate IpcDaemon2
+        COM2 -> Client2 : Handler(ServiceHandleContainer, \n\tFindServiceHandle)
+        deactivate COM2
+        |||
+    end
+    |||
+end
+@enduml

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>Machines</SHORT-NAME>
+      <ELEMENTS>
+        <MACHINE>
+          <SHORT-NAME>DisableLogging_SCT_M</SHORT-NAME>
+          <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/MachineDesigns/DisableLogging_SCT_MD</MACHINE-DESIGN-REF>
+          <MODULE-INSTANTIATIONS>
+            <LOG-AND-TRACE-INSTANTIATION>
+              <SHORT-NAME>DisableLogging_SCT_LTI</SHORT-NAME>
+              <DLT-ECU-REF DEST="DLT-ECU">/Machines/DisableLogging_SCT_M_DisableLogging_SCT_LTI_DltEcu</DLT-ECU-REF>
+              <LOG-SINK-REFS>
+                <LOG-SINK-REF DEST="DLT-LOG-SINK">/Machines/DisableLogging_SCT_LTI_DisableLogging_SCT_LC_Network</LOG-SINK-REF>
+                <LOG-SINK-REF DEST="DLT-LOG-SINK">/Machines/DisableLogging_SCT_LTI_DisableLogging_SCT_LC_Console</LOG-SINK-REF>
+              </LOG-SINK-REFS>
+            </LOG-AND-TRACE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+        <DLT-ECU>
+          <SHORT-NAME>DisableLogging_SCT_M_DisableLogging_SCT_LTI_DltEcu</SHORT-NAME>
+          <APPLICATIONS>
+            <DLT-APPLICATION>
+              <SHORT-NAME>DltApplication_DLCT</SHORT-NAME>
+              <APPLICATION-DESCRIPTION>DisableLogging_SCT</APPLICATION-DESCRIPTION>
+              <APPLICATION-ID>DLCT</APPLICATION-ID>
+              <CONTEXTS>
+                <DLT-CONTEXT-REF-CONDITIONAL>
+                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/Machines/DltContext_CHNG</DLT-CONTEXT-REF>
+                </DLT-CONTEXT-REF-CONDITIONAL>
+              </CONTEXTS>
+            </DLT-APPLICATION>
+          </APPLICATIONS>
+        </DLT-ECU>
+        <DLT-LOG-SINK>
+          <SHORT-NAME>DisableLogging_SCT_LTI_DisableLogging_SCT_LC_Network</SHORT-NAME>
+          <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+          <DEFAULT-LOG-THRESHOLD>DEBUG</DEFAULT-LOG-THRESHOLD>
+          <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+        </DLT-LOG-SINK>
+        <DLT-LOG-SINK>
+          <SHORT-NAME>DisableLogging_SCT_LTI_DisableLogging_SCT_LC_Console</SHORT-NAME>
+          <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+          <DEFAULT-LOG-THRESHOLD>DEBUG</DEFAULT-LOG-THRESHOLD>
+          <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+        </DLT-LOG-SINK>
+        <DLT-CONTEXT>
+          <SHORT-NAME>DltContext_CHNG</SHORT-NAME>
+          <CONTEXT-DESCRIPTION>DisableLogging_SCT</CONTEXT-DESCRIPTION>
+          <CONTEXT-ID>CHNG</CONTEXT-ID>
+        </DLT-CONTEXT>
+        <DLT-APPLICATION-TO-PROCESS-MAPPING>
+          <SHORT-NAME>DltApplication_DLCTToDisableLogging_SCTMapping</SHORT-NAME>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG>
+                <SD GID="disableLogging">1</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+          <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/Machines/DisableLogging_SCT_M_DisableLogging_SCT_LTI_DltEcu/DltApplication_DLCT</DLT-APPLICATION-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/DisableLogging_SCT</PROCESS-REF>
+        </DLT-APPLICATION-TO-PROCESS-MAPPING>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

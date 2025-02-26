@@ -1,0 +1,7 @@
+@startuml
+Context_Handler -> Service_Handler: request via ipc
+Service_Handler --> Crypto_Provider: transformation
+
+Crypto_Provider -> Service_Handler: transformation status
+Service_Handler -> Context_Handler: error_code via Shared memory
+@enduml

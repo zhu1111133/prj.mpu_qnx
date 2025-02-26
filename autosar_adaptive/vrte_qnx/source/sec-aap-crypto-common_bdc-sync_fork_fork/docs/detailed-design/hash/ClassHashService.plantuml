@@ -1,0 +1,43 @@
+@startuml
+
+!include ../common/ClassCommonService.plantuml
+
+interface svc::crypto::providers::HashFunc{    
+    +bool Start()(2 overload)
+    +bool Update()(2 overload)
+    +bool Finish()
+    +bool GetDigest()
+    +bool Compare()
+
+}
+
+class svc::crypto::providers::wolfssl::HashFuncImpl{
+    +bool Start()(2 overload)
+    +bool Update()(2 overload)
+    +bool Finish()
+    +bool GetDigest()
+    +bool Compare()
+    
+    -datastore::hashfunc::DataWrapper::Sptr mDataWrapper
+    -wc_HashAlg m_HashAlg
+    -wc_HashType m_ShaType
+
+}
+
+class svc::crypto::providers::Factory{
+    HashFunc::Uptr CreateHashFunc(ara::crypto::ipc::crypto_providers::CryptoProviderId provider, datastore::hashfunc::DataWrapper::Sptr dataWrapper)
+}
+
+class svc::crypto::handlers::HashFunc{
+    +HashFunc(ara::crypto::ipc::CryptoDataType* shmObj, providers::HashFunc::Uptr svc)
+    +ara::crypto::ipc::IPCReturnCode handleClientRequest()
+    -ara::crypto::ipc::CryptoDataType* mShmObj;
+    -providers::HashFunc::Uptr mSvc;
+}
+
+svc::crypto::providers::HashFunc <|-- svc::crypto::providers::wolfssl::HashFuncImpl
+svc::crypto::providers::Factory ..> svc::crypto::providers::wolfssl::HashFuncImpl
+svc::crypto::handlers::Handler <|-- svc::crypto::handlers::HashFunc
+svc::crypto::handlers::HashFunc *-- svc::crypto::providers::HashFunc
+
+@enduml

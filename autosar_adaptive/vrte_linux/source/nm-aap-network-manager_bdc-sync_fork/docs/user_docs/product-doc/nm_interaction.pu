@@ -1,0 +1,19 @@
+@startuml
+title network-management interaction
+frame ECU as ecu {
+    component App1 as app1 #LightGray
+    component App2 as app2 #LightGray
+    component App3 as app3 #LightGray
+    component "state-management" as stm #LightGray
+    component "network-management" as nm #LightYellow
+    interface ethernet as eth #LightGray
+
+    app1 -[hidden]r- app2
+    app2 -[hidden]r- app3
+    app1 <-d-> stm
+    app2 <-d-> stm:TriggerIn()/TriggerOut()
+    app3 <-d-> stm
+    stm <-d-> nm:NetworkState()
+    nm <-r-> eth:UdpNm Message
+}
+@enduml

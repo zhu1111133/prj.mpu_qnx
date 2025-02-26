@@ -1,0 +1,35 @@
+=========================================================
+SMC- State Machine Compiler
+=========================================================
+
+Usage:
+
+   smc -c <file.fsm> [options]
+
+Options:
+
+   -c <file.fsm>                Selects the FSM file to be compiled
+   --lang=<language>            Selects language to be used for code generation (default: C++) 
+   --queue-size=<number>        Set maximum size of the event queue
+   --defer-queue-size=<number>  Set maximum size of the defer queue
+
+Options C++ Code Generation:
+
+   --lang=c++                   C++ code generation 
+   --protected_interface        Use 'protected' access for methods defined in the implementation interface
+   --use_factory_method         Generated code instantiates and initializes the state machine by using a factory method
+
+Options C Code Generation:
+
+   --lang=c                     C code generation
+   --ansi                       Generate more restricted C code (to be used with compiler option '-ansi'
+   --stdbool                    Use type 'bool' from 'stdbool.h'. Otherwise type 'bool' will be defined with enum
+   --omit-state-name            Do not generate state name and access methods 
+   --optimize-event-size        Replace event enumeration (represented as int) with smallest integer type (char, short, int depending on number of events)
+   --optimize-queue-types-size  Use smallest integer type (char, short, int) depending on number of events for the queue elements
+   --optimize-bool              Will replace bool enum (represented as 4 byte int) with 1 byte type
+   --optimize-history           Do not generate history related code in case that the state machine does not use history
+
+Example:
+   smc.exe -c FsmTestConditionalTransitionIfAndElse.fsm --lang=c++ --protected_interface --use_factory_method
+   smc.exe -c FsmTestConditionalTransitionIfAndElse.fsm --lang=c --ansi

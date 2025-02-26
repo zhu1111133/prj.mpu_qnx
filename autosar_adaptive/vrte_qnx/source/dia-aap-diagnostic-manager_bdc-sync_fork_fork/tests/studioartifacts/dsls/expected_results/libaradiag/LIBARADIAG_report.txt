@@ -1,0 +1,50 @@
+** Structure Coverage **
+---------------------------------------------------------------------------------
+ Node name                                      | members | missing | coverage 
+---------------------------------------------------------------------------------
+ Root                                                  10         0    100.00% 
+ Session                                                2         0    100.00% 
+ SecurityLevel                                          2         0    100.00% 
+ CounterBasedDebouncing                                 8         0    100.00% 
+ DiagnosticOperationCycle                               2         0    100.00% 
+ DiagnosticMonitor                                      5         0    100.00% 
+ EnableCondition                                        3         0    100.00% 
+ DiagnosticEvent                                        5         0    100.00% 
+ DtcInformation                                         2         0    100.00% 
+ DiagnosticEnableCondition                              2         0    100.00% 
+ DiagnosticExternalAuthenticationIdentification         2         0    100.00% 
+ Conversation                                           1         0    100.00% 
+ ServiceHandler                                         1         0    100.00% 
+---------------------------------------------------------------------------------
+ Total                                                 35         0    100.00% 
+---------------------------------------------------------------------------------
+
+** Transform Coverage **
+-------------------------------------------------------------------------------------------------------
+ Type           | Node name                              | statements | missing | partial | coverage 
+-------------------------------------------------------------------------------------------------------
+ subentrypoint    DoIpInstantiation                                 2         2         0      0.00% 
+ rootentrypoint   DiagnosticCommonElement                           0         0         0      0.00% 
+ function         validateCounterBasedDebounceParams               45        28         0     37.78% 
+ function         createTargetPortContextKey                       24        11         0     54.17% 
+ function         getInstanceSpecifier                             22         9         0     59.09% 
+ rootentrypoint   SoftwareCluster                                  52         4         0     92.31% 
+ entrypoint       DiagnosticMonitorPortMapping                     37         2         0     94.59% 
+ entrypoint       DiagnosticEnableConditionPortMapping              4         0         0    100.00% 
+ entrypoint       DiagnosticOperationCyclePortMapping               4         0         0    100.00% 
+ entrypoint       DiagnosticSession                                 3         0         0    100.00% 
+ entrypoint       DiagnosticSecurityLevel                           3         0         0    100.00% 
+ entrypoint       DiagnosticEventPortMapping                       12         0         0    100.00% 
+ entrypoint       DiagnosticMemoryDestinationPortMapping            4         0         0    100.00% 
+ entrypoint       DiagnosticDataPortMapping                         1         0         0    100.00% 
+ entrypoint       DiagnosticServiceGenericMapping                   1         0         0    100.00% 
+ entrypoint       DiagnosticServiceValidationMapping                1         0         0    100.00% 
+ entrypoint       DiagnosticAuthenticationPortMapping               1         0         0    100.00% 
+ entrypoint       DiagnosticSecurityLevelPortMapping                1         0         0    100.00% 
+ validation       DiagnosticCommonElement                           1         0         0    100.00% 
+ validation       Referrable                                        2         0         0    100.00% 
+ function         getSecaValue                                      3         0         0    100.00% 
+-------------------------------------------------------------------------------------------------------
+ Total                                                            223        56         0     74.89% 
+-------------------------------------------------------------------------------------------------------
+

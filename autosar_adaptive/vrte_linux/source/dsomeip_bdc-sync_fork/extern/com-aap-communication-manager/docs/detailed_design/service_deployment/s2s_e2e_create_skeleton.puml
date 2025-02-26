@@ -1,0 +1,155 @@
+@startuml
+autoactivate on
+skinparam {
+SequenceBoxBackgroundColor create skeleton
+}
+
+box generator_code
+participant Sender
+participant s2sMapping
+participant s2sE2EConfig
+endbox
+
+box COM
+participant "com::s2s"
+participant Skeleton
+participant SkeletonFactory
+participant ServiceIntfCfgSomeIpStatic
+participant S2SEventPublisherIoxSerialized
+endbox
+
+==Create Skeleton ==
+Sender -> Skeleton : createSkeleton(m_instanceContainer, ITS2STestInterface_IntfCfg,\n\t\t\tthis->Event1, "Event1", getS2SEventEvent1Serializer, getS2SEventConfig, S2SE2EProtectorConfigs ...)
+Skeleton -> SkeletonFactory : SkeletonFactory(config)
+
+note over SkeletonFactory
+    Store argument to config of SkeletonFactory 
+end note
+
+return
+
+Skeleton -> SkeletonFactory : createObject(forward<TArgs>(args)...)
+
+== Create eventConfig == 
+SkeletonFactory -> ServiceIntfCfgSomeIpStatic: eventConfig = config.getEventConfig(name)
+loop element : config.eventConfigs
+   alt strcmp(element.methodName, name) == 0
+      ServiceIntfCfgSomeIpStatic -> ServiceIntfCfgSomeIpStatic : element 
+      return
+   end
+end
+return element
+
+== Create S2SEventConfig == 
+SkeletonFactory ->  s2sMapping : getS2SEventConfig(instanceId , eventId)
+s2sMapping -> "com::s2s" : getAndValidateEventConfig(serviceId, instanceId, eventId, eventSignals, iSignals, iSignalGroups, ISignalIPdu)
+"com::s2s" -> s2sMapping : serviceInstanceToSignalMapping.find(serviceId, instanceId, eventId)
+return eventSignals
+"com::s2s" -> "com::s2s" : getPdu(eventSignals, iSignalIPdus)
+return eventPdu
+"com::s2s" -> "com::s2s" : checkSignalGroupPosition(eventPdu, iSignals, iSignalGroups)
+loop uint32_t i = 0; i < eventPdu->e2eConfigs.size(); i++
+   "com::s2s" -> "com::s2s" : targetE2EStartPosition = eventPdu.e2eConfigs[i].startPosition;
+   return
+   "com::s2s" -> "com::s2s" : targetE2EEndPosition = eventPdu.e2eConfigs[i].startPosition + length - 1;
+   return
+   loop uint32_t j = i + 1; j < eventPdu->e2eConfigs.size(); j++
+      "com::s2s" -> "com::s2s" : anotherE2EStartPosition = eventPdu.e2eConfigs[j].startPosition;
+      return
+      "com::s2s" -> "com::s2s" : anotherE2EEndPosition = eventPdu.e2eConfigs[j].startPosition + length - 1;
+      return
+      alt (targetE2EStartPosition <= anotherE2EStartPosition) && (targetE2EEndPosition >= anotherE2EStartPosition)
+         note over "com::s2s"
+            if another E2E startPosition belong to area of target E2E then it is NG
+         end note
+      end
+      alt (targetE2EStartPosition <= anotherE2EEndPosition) && (targetE2EEndPosition >= anotherE2EEndPosition)
+         note over "com::s2s"
+            if another E2E endPosition belong to area of target E2E then it is NG
+         end note
+      end
+      alt (targetE2EStartPosition >= anotherE2EStartPosition) && (targetE2EEndPosition <= anotherE2EEndPosition)
+         note over "com::s2s"
+            if area of target E2E covered by another E2E area then it is NG
+         end note
+      end
+   end
+   "com::s2s" -> "com::s2s" : signalsInGroup = iSignalGroups.find(eventPdu.e2eConfigs[i].signalName)->second.signals
+   return
+   loop signalMap = eventPdu->iSignalToIPduMappings.begin(); signalMap != eventPdu.iSignalToIPduMappings.end(); signalMap++
+      alt std::find(signalsInGroup.begin(), signalsInGroup.end(), signalMap->first) == signalsInGroup.end()
+         "com::s2s" -> "com::s2s" : signal = iSignals.find(signalMap->first)
+         return
+         "com::s2s" -> "com::s2s" : signalStartPosition = getPosition(signalMap->second.startPosition).PduByte
+         return
+         "com::s2s" -> "com::s2s" : signalEndPosition = getNewPosition(signalMap->second.startPosition, signal->second.length, signalMap->second.packingByteOrder).PduByte;
+         return
+         alt (targetE2EStartPosition <= signalStartPosition) && (targetE2EEndPosition >= signalStartPosition)
+            note over "com::s2s"
+               if another E2E startPosition belong to area of target E2E then it is NG
+            end note
+         end
+         alt (targetE2EStartPosition <= signalEndPosition) && (targetE2EEndPosition >= signalEndPosition)
+            note over "com::s2s"
+               if another E2E endPosition belong to area of target E2E then it is NG
+            end note
+         end
+         alt (targetE2EStartPosition >= signalStartPosition) && (targetE2EEndPosition <= signalEndPosition)
+            note over "com::s2s"
+               if area of target E2E covered by another E2E area then it is NG
+            end note
+         end
+      end
+   end
+end
+return flag
+alt flag == false
+   note over "com::s2s"
+      if flag is false then return eventConfig to s2sMappings
+   end note
+end
+
+"com::s2s" -> "com::s2s" : eventConfig.pduLength = eventPdu->length
+return
+"com::s2s" -> "com::s2s" : eventConfig.unusedBitPattern = eventPdu->unusedBitPattern
+return
+loop eventSignalsIt = eventSignals.begin(); eventSignalsIt != eventSignals.end(); eventSignalsIt++
+
+   "com::s2s" -> "com::s2s" : eventConfig.iSignalConfigs.push_back({*eventSignalsIt,\n iPduIt->second.startPosition, \n iSignalIt->second.length, \n iPduIt->second.packingByteOrder, \n iSignalIt->second.iSignalType});
+   return
+end
+return eventConfig
+return eventConfig
+
+== Create S2SE2EProtectorConfigs ==
+SkeletonFactory ->  s2sMapping : getS2SE2EProtectorConfigs(instanceId, eventId)
+s2sMapping -> s2sMapping : serviceInstanceToSignalMapping.find(serviceId, instanceId, eventId)
+return eventSignals
+s2sMapping -> "com::s2s" : getPdu(eventSignals, iSignalIPdus)
+return eventPdu
+loop i = 0; i > eventPdu->e2eConfigs.size(); i++
+   s2sMapping -> "com::s2s" : getProtector(eventPdu->e2eConfigs[i])
+   return protector
+   alt protector != nullptr
+      s2sMapping -> s2sMapping : s2sE2EProtectorConfig.startPosition = eventPdu->e2eConfigs[i].startPosition
+      return
+      s2sMapping -> s2sMapping : s2sE2EProtectorConfig.length = eventPdu->e2eConfigs[i].length
+      return
+      s2sMapping -> s2sMapping : s2sE2EProtectorConfig.protector.reset(std::move(protector))
+      return 
+      s2sMapping -> s2sMapping : s2sE2EProtectorConfigs.push_back(std::move(s2sE2EProtectorConfig))
+      return
+   end
+end
+
+return s2sE2EProtectorConfigs
+
+== Create Event == 
+SkeletonFactory -> S2SEventPublisherIoxSerialized : new S2SEventImpl<Type>{eventConfig, getS2SEventSerializer, \n\t\t\t\t S2SEventConfig , std::move(s2sE2EProtectorConfigs)}
+S2SEventPublisherIoxSerialized -> S2SEventPublisherIoxSerialized : m_protectors(std::move(s2sE2EProtectorConfigs))
+return
+return
+return
+return
+
+@enduml

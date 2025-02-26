@@ -1,0 +1,25 @@
+' \copyright  (c) 2019 Robert Bosch GmbH. All rights reserved.
+'
+@startuml
+
+   actor EXT_DEM
+   boundary IDemOperationCycleManager
+   participant DemOperationCycleManager << (S,#FF7700) Singleton >> 
+    
+   group Adding Operation Cycle
+      EXT_DEM -> IDemOperationCycleManager : addOperationCycle ( DemOperationCycle )
+      IDemOperationCycleManager -> DemOperationCycleManager : addOperationCycle ( DemOperationCycle )
+      activate DemOperationCycleManager
+      DemOperationCycleManager ->] : << handle >>
+      DemOperationCycleManager -> IDemOperationCycleManager : tDiaResult
+      deactivate DemOperationCycleManager
+   end
+   group Removing Operation Cycle
+      EXT_DEM -> IDemOperationCycleManager : removeOperationCycle ( UID )
+      IDemOperationCycleManager -> DemOperationCycleManager : removeOperationCycle ( UID )
+      activate DemOperationCycleManager
+      DemOperationCycleManager ->] : << handle >>
+      DemOperationCycleManager -> IDemOperationCycleManager : tDiaResult
+      deactivate DemOperationCycleManager
+   end
+@enduml 

@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="30533179-20de-447b-888d-2bbebd00f63a">
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>TransformationProps</SHORT-NAME>
+              <ELEMENTS>
+                <TRANSFORMATION-PROPS-SET>
+                  <SHORT-NAME>SerializerPropsSet</SHORT-NAME>
+                  <TRANSFORMATION-PROPSS>
+                    <AP-SOMEIP-TRANSFORMATION-PROPS>
+                      <SHORT-NAME>BigSerializerProps</SHORT-NAME>
+                      <ALIGNMENT>8</ALIGNMENT>
+                      <BYTE-ORDER>MOST-SIGNIFICANT-BYTE-FIRST</BYTE-ORDER>
+                      <SESSION-HANDLING>SESSION-HANDLING-ACTIVE</SESSION-HANDLING>
+                      <SIZE-OF-ARRAY-LENGTH-FIELD>2</SIZE-OF-ARRAY-LENGTH-FIELD>
+                      <SIZE-OF-STRING-LENGTH-FIELD>2</SIZE-OF-STRING-LENGTH-FIELD>
+                      <SIZE-OF-STRUCT-LENGTH-FIELD>0</SIZE-OF-STRUCT-LENGTH-FIELD>
+                      <SIZE-OF-UNION-LENGTH-FIELD>2</SIZE-OF-UNION-LENGTH-FIELD>
+                      <SIZE-OF-UNION-TYPE-SELECTOR-FIELD>2</SIZE-OF-UNION-TYPE-SELECTOR-FIELD>
+                    </AP-SOMEIP-TRANSFORMATION-PROPS>
+                    <AP-SOMEIP-TRANSFORMATION-PROPS>
+                      <SHORT-NAME>LittleSerializerProps</SHORT-NAME>
+                      <CATEGORY></CATEGORY>
+                      <ALIGNMENT>8</ALIGNMENT>
+                      <BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</BYTE-ORDER>
+                      <SESSION-HANDLING>SESSION-HANDLING-ACTIVE</SESSION-HANDLING>
+                      <SIZE-OF-ARRAY-LENGTH-FIELD>2</SIZE-OF-ARRAY-LENGTH-FIELD>
+                      <SIZE-OF-STRING-LENGTH-FIELD>2</SIZE-OF-STRING-LENGTH-FIELD>
+                      <SIZE-OF-STRUCT-LENGTH-FIELD>0</SIZE-OF-STRUCT-LENGTH-FIELD>
+                      <SIZE-OF-UNION-LENGTH-FIELD>2</SIZE-OF-UNION-LENGTH-FIELD>
+                      <SIZE-OF-UNION-TYPE-SELECTOR-FIELD>2</SIZE-OF-UNION-TYPE-SELECTOR-FIELD>
+                    </AP-SOMEIP-TRANSFORMATION-PROPS>
+                  </TRANSFORMATION-PROPSS>
+                </TRANSFORMATION-PROPS-SET>
+                <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                  <SHORT-NAME>TransformationPropsToServiceInterfaceElementMappingSet_TransformSerializationFF00</SHORT-NAME>
+                  <EVENT-REFS>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/bosch/vrte/com/it/tc8/dutserverFF00/TestEventUINT8Array</EVENT-REF>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/bosch/vrte/com/it/tc8/dutserverFF00/TestEventUINT8E2E</EVENT-REF>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/bosch/vrte/com/it/tc8/dutserverFF00/TestEventUINT8</EVENT-REF>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/bosch/vrte/com/it/tc8/dutserverFF00/TestEventUINT8Multicast</EVENT-REF>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/bosch/vrte/com/it/tc8/dutserverFF00/TestEventUINT8Reliable</EVENT-REF>
+                  </EVENT-REFS>
+                  <FIELD-REFS>
+                    <FIELD-REF DEST="FIELD">/com/bosch/vrte/com/it/tc8/dutserverFF00/TestFieldUINT8Array</FIELD-REF>
+                    <FIELD-REF DEST="FIELD">/com/bosch/vrte/com/it/tc8/dutserverFF00/TestFieldUINT8</FIELD-REF>
+                    <FIELD-REF DEST="FIELD">/com/bosch/vrte/com/it/tc8/dutserverFF00/InterfaceVersion</FIELD-REF>
+                    <FIELD-REF DEST="FIELD">/com/bosch/vrte/com/it/tc8/dutserverFF00/TestFieldUINT8Reliable</FIELD-REF>
+                  </FIELD-REFS>
+                  <METHOD-REFS>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/echoUINT8Array8BitLength</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/echoExtendedDatatypes8BitLengthAndTypeField</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/echoENUM</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/clientServiceActivate</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/triggerEventUINT8E2E</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/echoUINT8</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/echoStaticUINT8Array</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/clientServiceDeactivate</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/triggerEventUINT8</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/echoUINT8Array2Dim</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/clientServiceSubscribeEventgroup</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/echoUINT8Array</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/echoCommonDatatypes</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/echoUINT8RELIABLE</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/echoINT8</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/echoUTF8FIXED</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/triggerEventUINT8Array</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/echoExtendedDatatypes16BitLengthAndTypeField</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/echoUTF8DYNAMIC</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/checkByteOrder</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/echoBitfields</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/echoUINT8ArrayMinSize</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/echoUINT8E2E</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/clientServiceGetLastValueOfEventUDPUnicast</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/echoUINT8Array16BitLength</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/echoUINT8ArrayReliable</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/clientServiceGetLastValueOfEventTCP</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/triggerEventUINT8Multicast</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/echoFLOAT64</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/echoUNION</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/suspendInterface</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/echoTYPEDEF</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFFF0/ServerServiceActive</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFFF0/ServerServiceDeactive</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/triggerEventUINT8Reliable</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/resetInterface</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/clientServiceGetLastValueOfEventUDPMulticast</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF00/echoUINT32</METHOD-REF>
+                  </METHOD-REFS>
+                  <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/RB/VRTE/TransformationProps/SerializerPropsSet/BigSerializerProps</TRANSFORMATION-PROPS-REF>
+                </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                  <SHORT-NAME>TransformationPropsToServiceInterfaceElementMappingSet_TransformSerializationFF01</SHORT-NAME>
+                  <EVENT-REFS>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/bosch/vrte/com/it/tc8/dutserverFF01/TestEventUINT8</EVENT-REF>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/bosch/vrte/com/it/tc8/dutserverFF01/TestEventUINT8Multicast</EVENT-REF>
+                  </EVENT-REFS>
+                  <FIELD-REFS>
+                    <FIELD-REF DEST="FIELD">/com/bosch/vrte/com/it/tc8/dutserverFF01/TestFieldUINT8</FIELD-REF>
+                  </FIELD-REFS>
+                  <METHOD-REFS>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF01/triggerEventUINT8Multicast</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF01/triggerEventUINT8</METHOD-REF>
+                  </METHOD-REFS>
+                  <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/RB/VRTE/TransformationProps/SerializerPropsSet/BigSerializerProps</TRANSFORMATION-PROPS-REF>
+                </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                  <SHORT-NAME>TransformationPropsToServiceInterfaceElementMappingSet_TransformSerializationFF02</SHORT-NAME>
+                  <EVENT-REFS>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/bosch/vrte/com/it/tc8/dutserverFF02/TestEventUINT8Reliable</EVENT-REF>
+                  </EVENT-REFS>
+                  <FIELD-REFS>
+                    <FIELD-REF DEST="FIELD">/com/bosch/vrte/com/it/tc8/dutserverFF02/TestFieldUINT8Reliable</FIELD-REF>
+                  </FIELD-REFS>
+                  <METHOD-REFS>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF02/triggerEventUINT8Reliable</METHOD-REF>
+                  </METHOD-REFS>
+                  <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/RB/VRTE/TransformationProps/SerializerPropsSet/BigSerializerProps</TRANSFORMATION-PROPS-REF>
+                </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                  <SHORT-NAME>TransformationPropsToServiceInterfaceElementMappingSet_TransformSerializationFF10</SHORT-NAME>
+                  <METHOD-REFS>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFF10/checkByteOrder_2</METHOD-REF>
+                  </METHOD-REFS>
+                  <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/RB/VRTE/TransformationProps/SerializerPropsSet/LittleSerializerProps</TRANSFORMATION-PROPS-REF>
+                </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                  <SHORT-NAME>TransformationPropsToServiceInterfaceElementMappingSet_TransformSerializationclient</SHORT-NAME>
+                  <EVENT-REFS>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/bosch/vrte/com/it/tc8/dutclient/TestEventUINT8</EVENT-REF>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/bosch/vrte/com/it/tc8/dutclient/TestEventUINT8Reliable</EVENT-REF>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/bosch/vrte/com/it/tc8/dutclient/TestEventUINT8Multicast</EVENT-REF>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/bosch/vrte/com/it/tc8/dutclient/TestEventUINT8_EG1001</EVENT-REF>
+                  </EVENT-REFS>
+                  <FIELD-REFS>
+                    <FIELD-REF DEST="FIELD">/com/bosch/vrte/com/it/tc8/dutclient/TestFieldUINT8</FIELD-REF>
+                  </FIELD-REFS>
+                  <METHOD-REFS>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutclient/echoUINT8_2</METHOD-REF>
+                  </METHOD-REFS>
+                  <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/RB/VRTE/TransformationProps/SerializerPropsSet/BigSerializerProps</TRANSFORMATION-PROPS-REF>
+                </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                  <SHORT-NAME>TransformationPropsToServiceInterfaceElementMappingSet_TransformSerializationFFF0</SHORT-NAME>
+                  <EVENT-REFS>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/bosch/vrte/com/it/tc8/dutserverFFF0/StartSubscribeDetectedFromServer</EVENT-REF>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/bosch/vrte/com/it/tc8/dutserverFFF0/StopSubscribeDetectedFromServer</EVENT-REF>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/bosch/vrte/com/it/tc8/dutserverFFF0/StartSubscribeDetectedFromClient</EVENT-REF>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/bosch/vrte/com/it/tc8/dutserverFFF0/StopSubscribeDetectedFromClient</EVENT-REF>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/bosch/vrte/com/it/tc8/dutserverFFF0/StartUseServiceDetectedFromClient</EVENT-REF>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/bosch/vrte/com/it/tc8/dutserverFFF0/StopUseServiceDetectedFromClient</EVENT-REF>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/bosch/vrte/com/it/tc8/dutserverFFF0/RPCTimeoutDetectedFromClient</EVENT-REF>
+                  </EVENT-REFS>
+                  <METHOD-REFS>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFFF0/ServerServiceActive</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFFF0/ServerServiceDeactive</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFFF0/ReleaseIPAddress</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFFF0/RequestRPC_echoUINT8</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFFF0/RequestRPC_TestFieldUINT8_Getter</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFFF0/RequestRPC_TestFieldUINT8_Setter</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFFF0/StopReceiveRequest</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFFF0/ResumeReceiveRequest</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/tc8/dutserverFFF0/ClearEventQueue</METHOD-REF>
+                  </METHOD-REFS>
+                  <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/RB/VRTE/TransformationProps/SerializerPropsSet/BigSerializerProps</TRANSFORMATION-PROPS-REF>
+                </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

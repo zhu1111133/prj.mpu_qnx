@@ -1,0 +1,46 @@
+@startuml
+
+note right of smsif : All internal events are forwarded by the EventHandler
+
+participant "Requester" as req
+
+box "StateManagement" #LightBlue
+    participant "<<instance>>\nServiceInterface\nfor SM_1" as smsif
+    participant "SMM" as smm
+    participant "FGM" as fgm 
+end box
+
+participant "EXM" as exm
+
+activate req
+activate smsif
+activate smm
+activate fgm
+activate exm
+
+req ->> smsif : RequestState(1000)
+smsif ->> smm : EV_EH_SET_SM_STATE;SM_1;1000
+
+note right of smm
+    Transition table parsed from ARXML configuration.
+    If the Trigger 1000 exist in combination with the 
+    current StateMachineState, then a new StateMachineState
+    transition will start.
+end note
+
+alt #LightGreen transition allowed 
+
+    smm ->> fgm : EV_EH_SET_FG_STATE;DefaultFG;On
+    fgm ->> exm : SetState(DefaultFG::On)
+    fgm <<-- exm : OK
+    smm <<-- fgm : EV_FGM_SET_FG_STATE_SUCCESS;DefaultFG;On
+    smsif <<-- smm : EV_EH_SET_SM_STATE_SUCCESS;SM_1;1000
+    req <<-- smsif : OK
+
+else #Pink transition not allowed 
+
+    smsif <<-- smm : EV_EH_SET_SM_STATE_TRANSITION_NOT_ALLOWED;SM_1;1000
+    req <<-- smsif : kTransitionNotAllowed \nSWS_SM_00603
+end
+
+@enduml

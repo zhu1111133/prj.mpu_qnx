@@ -1,0 +1,23 @@
+
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.FileStorage1
+
+package RB.VRTE.PER.APP_DESIGN.APP_SWC_TYPE{
+	component ASWC1 {
+		require FS_R_Port1 for FileStorage1
+	}
+}
+package RB.VRTE.PER.APP_DESIGN.INTERFACES {
+
+	interface<PerFileStorage> FileStorage1 {
+		fileType = TEXT_FILE
+		maxNumberOfFiles = 3
+		minimumSustainedSize = 1024
+		redundancy = REDUNDANT
+		updateStrategy = KEEP_EXISTING
+		fileElement File1 = {
+			contentURI = "/opt/vrte/share/demo/str-aap-ara-per/initFiles/file1",
+			fileName = "File1",
+			updateStrategy = KEEP_EXISTING
+		}
+	}
+}

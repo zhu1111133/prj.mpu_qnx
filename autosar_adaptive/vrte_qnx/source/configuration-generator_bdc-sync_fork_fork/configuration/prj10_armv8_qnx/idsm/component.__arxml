@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>ARRoot</SHORT-NAME>
+      <ELEMENTS>
+        <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>AppComponent1</SHORT-NAME>
+          <PORTS>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>sampleEventRport1</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SECURITY-EVENT-REPORT-INTERFACE">/ARRoot/SecReportInterface1</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+          </PORTS>
+        </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+        <COMPOSITION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>Composition1</SHORT-NAME>
+          <COMPONENTS>
+            <SW-COMPONENT-PROTOTYPE>
+              <SHORT-NAME>SwComponentPrototype1</SHORT-NAME>
+              <TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/ARRoot/AppComponent1</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+          </COMPONENTS>
+        </COMPOSITION-SW-COMPONENT-TYPE>
+        <SECURITY-EVENT-REPORT-INTERFACE>
+          <SHORT-NAME>SecReportInterface1</SHORT-NAME>
+          <NAMESPACES>
+            <SYMBOL-PROPS>
+              <SHORT-NAME>com_xaap</SHORT-NAME>
+              <SYMBOL>com_xaap</SYMBOL>
+            </SYMBOL-PROPS>
+          </NAMESPACES>
+        </SECURITY-EVENT-REPORT-INTERFACE>
+        <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>AppComponent2</SHORT-NAME>
+          <PORTS>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>sampleEventRport2</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SECURITY-EVENT-REPORT-INTERFACE">/ARRoot/SecReportInterface2</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+          </PORTS>
+        </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+        <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>AppComponent3</SHORT-NAME>
+          <PORTS>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>sampleEventRport3</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SECURITY-EVENT-REPORT-INTERFACE">/ARRoot/SecReportInterface1</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+          </PORTS>
+        </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+        <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>AppComponent4</SHORT-NAME>
+          <PORTS>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>sampleEventRport4</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SECURITY-EVENT-REPORT-INTERFACE">/ARRoot/SecReportInterface1</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+          </PORTS>
+        </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+        <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>AppComponent5</SHORT-NAME>
+          <PORTS>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>sampleEventRport5</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SECURITY-EVENT-REPORT-INTERFACE">/ARRoot/SecReportInterface1</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+          </PORTS>
+        </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+        <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>AppComponent6</SHORT-NAME>
+          <PORTS>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>sampleEventRport6</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SECURITY-EVENT-REPORT-INTERFACE">/ARRoot/SecReportInterface1</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+          </PORTS>
+        </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+        <COMPOSITION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>Composition2</SHORT-NAME>
+          <SHORT-NAME-PATTERN></SHORT-NAME-PATTERN>
+          <COMPONENTS>
+            <SW-COMPONENT-PROTOTYPE>
+              <SHORT-NAME>SwComponentPrototype2</SHORT-NAME>
+              <TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/ARRoot/AppComponent2</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+          </COMPONENTS>
+        </COMPOSITION-SW-COMPONENT-TYPE>
+        <SECURITY-EVENT-REPORT-INTERFACE>
+          <SHORT-NAME>SecReportInterface2</SHORT-NAME>
+          <NAMESPACES>
+            <SYMBOL-PROPS>
+              <SHORT-NAME>com_xaap</SHORT-NAME>
+              <SYMBOL>com_xaap</SYMBOL>
+            </SYMBOL-PROPS>
+          </NAMESPACES>
+        </SECURITY-EVENT-REPORT-INTERFACE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

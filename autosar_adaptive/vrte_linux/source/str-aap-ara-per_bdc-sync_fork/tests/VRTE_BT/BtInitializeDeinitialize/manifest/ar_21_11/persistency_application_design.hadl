@@ -1,0 +1,20 @@
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.FileStorage1
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.KeyValueStorage1
+
+package RB.VRTE.APP_DESIGN.APP_SWC_TYPE {
+    component ASWC1 {
+        require FS1 for FileStorage1
+        require KVS1 for KeyValueStorage1
+    }
+}
+
+package RB.VRTE.PER.APP_DESIGN.INTERFACES {
+    interface<PerFileStorage> FileStorage1 {
+        updateStrategy = KEEP_EXISTING
+        redundancy = NONE
+    }
+    interface<PerKeyValueStorage> KeyValueStorage1 {
+        updateStrategy = KEEP_EXISTING
+        redundancy = NONE
+    }
+}

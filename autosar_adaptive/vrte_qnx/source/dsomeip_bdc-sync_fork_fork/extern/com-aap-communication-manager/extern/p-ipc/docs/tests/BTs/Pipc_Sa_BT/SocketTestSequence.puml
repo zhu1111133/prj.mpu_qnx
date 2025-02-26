@@ -1,0 +1,29 @@
+@startuml
+
+participant Server
+database "Shared memory" as SharedMemory
+participant Client
+
+Server -> SharedMemory: Create socket
+Server <-- SharedMemory: kOk
+
+== Barrier ==
+
+Client -> SharedMemory: Connect to socket
+Client <-- SharedMemory: kOk
+
+== Barrier ==
+
+Server -> SharedMemory: Send 42
+Server <-- SharedMemory: kOk
+
+Client <- SharedMemory: Notify data available
+
+Client -> SharedMemory: Receive
+Client <-- SharedMemory: 42
+
+Client -> Client: Validate data
+
+== Barrier ==
+
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+skinparam groupInheritance 1
+skinparam linetype polyline
+
+set namespaceSeparator ::
+class exm::prd::ProcessDriver {
+__ Variables __
+__ Methods __
++  ProcessDriver( )
++  ProcessDriver(rep::ICriticalError& rep, fds::IProcessFd& procFd, fds::IFileDescriptor& fdGetter, IExecInstanceStaticDataAccessor& stat, IResourceGroupStaticDataAccessor& resGrpstat)
++  ~ProcessDriver( )
++ StdReturnType spawn(AppInstId app_id, bool isReporting)
++ StdReturnType terminate(AppInstId app_id, bool isReporting)
++ StdReturnType terminateForced(AppInstId app_id, bool isReporting)
++ StdReturnType initResourceGroupOsService( )
++ StdReturnType initAllResourceGroups( )
+- void init_child_and_exec(spawn_param& spawn_parameters, fds::CloseFileAction close_file_action)
+- StdReturnType closeFileDesc(fds::CloseFileAction close_fa)
+- StdReturnType configureLimits(utils::ProcessLimits& plimits)
+__ Operators __
+}
+exm::prd::ProcessDriverBase <|-- exm::prd::ProcessDriver
+@enduml

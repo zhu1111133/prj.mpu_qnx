@@ -1,0 +1,12 @@
+{
+  "functionCluster" : "PHMCORE",
+  "versionMajor" : 2,
+  "versionMinor" : 0,
+  "watchdogs" : [ {
+    "shortName" : "Watchdog_0",
+    "deviceFilePath" : "/my/device",
+    "maxTimeout" : 100,
+    "hasValueDeactivateOnShutdown" : false,
+    "hasValueRequireMagicClose" : false
+  } ]
+}

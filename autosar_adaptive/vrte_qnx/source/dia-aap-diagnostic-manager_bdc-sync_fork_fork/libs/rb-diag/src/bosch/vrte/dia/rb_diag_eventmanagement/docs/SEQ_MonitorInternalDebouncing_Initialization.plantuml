@@ -1,0 +1,131 @@
+' @copyright 2021-2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+
+@startuml
+
+title MonitorInternalDebouncing Initialization
+
+skinparam wrapWidth 200
+
+actor "myEventMonitor\n:ASW" as myEventMonitor
+participant ExecutionClientExt
+participant "m_monitor\n:ara::diag::Monitor" as m_monitor
+participant "m_monitor->impl\n:CMonitorInternalDebouncing" as CMonitorInternalDebouncing
+boundary "monitorSkeleton\n:CAraComRbDiagMonitorSkeleton" as monitorSkeleton
+boundary "m_operationCycleProxy\nbosch::vrte::dia::rb_diag_eventmanagement::ara_com::operationcycle::proxy::CRbDiagOperationCycleProxy" as m_operationCycleProxy
+participant "CAraComProxyFactory" as CAraComProxyFactory
+
+myEventMonitor -> myEventMonitor++ : myEventMonitor(context)
+  create m_monitor
+  myEventMonitor -> m_monitor++ : Monitor(ara::core::InstanceSpecifier(context + "/RPort_MyEventMonitor"),\n myInitMonitoringForEvent, myGetFdc)
+    m_monitor -> m_monitor++ : m_monitorCfg = getMonitorPtrFromFlatbuffer( specifier )
+    return
+
+    alt nullptr != m_monitorCfg->counterBasedDebouncing()
+      m_monitor ->x m_monitor : Abort( "Abort! Mismatching Debounce Algorithm in DEXT CounterBasedDebouncing and runtime InternalDebouncing" )
+    end
+
+    m_monitor -> m_monitor++ : skeleton_up = getMonitorSkeleton( specifier, m_monitorCfg.get() )
+      m_monitor -> ExecutionClientExt++ : processIdentifier=GetProcessIdentifier()
+      return
+      create monitorSkeleton
+      m_monitor -> monitorSkeleton++ : skeleton=std::make_unique<CAraComRbDiagMonitorSkeleton>(\n specifier, processIdentifier, m_monitorCfg)
+        note right: The instancespecifier and process identifier are shortened using hash function here to adapt to instance id length limitation in COM.
+
+        monitorSkeleton -> monitorSkeleton++ : : IRbDiagMonitorSkeleton(),\n  event::skeleton::CRbDiagEventSkeleton( ara::core::InstanceSpecifier(ara::core::String(f_instanceSpecifier.ToString())+ "__pCRbDiagEvent") ),\n  monitor::skeleton::CRbDiagMonitorSkeleton( ara::core::InstanceSpecifier(ara::core::String(f_specifier.ToString())+ "__pCRbDiagMonitor") ),\n  m_monitorSkeletonCallback_p( nullptr ),\n  m_operationCycleProxy( getOperationCycleProxyHandle( f_monitorCfg ) ) )
+
+          monitorSkeleton -> monitorSkeleton++ : getOperationCycleProxyHandle( f_instanceSpecifier )
+
+            monitorSkeleton -> CAraComProxyFactory++ : handle = getSingleProxyHandle( ara::core::InstanceSpecifier( ara::core::String( f_instanceSpecifier.ToString() ) + "__rCRbDiagOperationCycle" )
+              ref over CAraComProxyFactory
+                see bosch::vrte::dia::rb_diag_common::ara_com::CAraComProxyFactory Detailed Design
+              end ref
+            return
+          return handle
+          create m_operationCycleProxy
+          monitorSkeleton -> m_operationCycleProxy : m_operationCycleProxy( handle )
+          return
+        return
+      return
+    return skeleton
+
+    create CMonitorInternalDebouncing
+    m_monitor -> CMonitorInternalDebouncing++ : impl=std::make_unique<CMonitorInternalDebouncing>(\n std::move(skeleton), initMonitor,\n getFaultDetectionCounter)
+      CMonitorInternalDebouncing -> CMonitorInternalDebouncing++ : : CMonitor( std::move( f_init_monitor ) ), \n IRbDiagMonitorSkeletonCallback(), \n m_skeleton( std::move( f_skeleton ) ), \n m_get_fault_detection_counter( std::move( f_get_fault_detection_counter ) ), \n m_isDisabled( false ), \n m_eventStatus( ERbDiagEventStatus::kTestNotCompletedThisOperationCycle )
+        CMonitorInternalDebouncing -> monitorSkeleton++ : updateEventStatus(m_eventStatus)
+          monitorSkeleton -> monitorSkeleton: EventStatus.Update(f_newStatus)
+          return
+        CMonitorInternalDebouncing -> monitorSkeleton++ : offer(this)
+          monitorSkeleton -> monitorSkeleton : m_monitorSkeletonCallback_p=f_callback
+          monitorSkeleton -> monitorSkeleton++ : FaultDetectionCounter.RegisterGetHandler(std::bind(getEventFaultDetectionCounter, this))
+          monitorSkeleton -> monitorSkeleton : FaultDetectionCounter.Update(getFaultDetectionCounterValue())
+          monitorSkeleton -> monitorSkeleton++ : CRbDiagEventSkeleton::OfferService()
+            monitorSkeleton ->>] : Offer ara::com service CRbDiagEventSkeleton
+            return
+          monitorSkeleton -> monitorSkeleton++ : CRbDiagMonitorSkeleton::OfferService()
+            monitorSkeleton ->>] : Offer ara::com service CRbDiagMonitorSkeleton
+            return
+          return
+          monitorSkeleton -> monitorSkeleton++ : registerForOperationCycleStateChanges()
+            monitorSkeleton -> m_operationCycleProxy++ : result = m_state.SetReceiveHandler(onOperationCycleUpdate)
+            return
+            break !result.HasValue()
+              monitorSkeleton ->x monitorSkeleton : Log ara::com SetReceiveHandler error and Abort()
+            end
+
+            monitorSkeleton -> m_operationCycleProxy++ : result = m_state.Subscribe( OPERATION_CYCLE_SUBSCRIBE_BUFFER_SIZE );
+            return
+            break !result.HasValue()
+              monitorSkeleton ->x monitorSkeleton : Log ara::com Subscribe error and Abort()
+            end
+
+          return
+
+        return
+      return
+    return
+  return
+
+...
+
+]->> monitorSkeleton++ : ara::com registered getFaultDetectionCounter called
+  break m_monitorSkeletonCallback_p == nullptr
+    monitorSkeleton ->x monitorSkeleton : Log the error, Abort()
+  end
+    monitorSkeleton -> monitorSkeleton : promise.set_value(m_monitorSkeletonCallback_p->getFaultDetectionCounter())
+    return promise.get_future()
+
+...
+
+]->> m_operationCycleProxy : ara::com field CRbDiagOperationCycle.m_state.updated
+note left: Is also triggered immediately after subscription.
+m_operationCycleProxy -> monitorSkeleton++ : onOperationCycleUpdate()
+  monitorSkeleton -> m_operationCycleProxy++ : m_state.GetNewSamples()
+    loop samples available
+      m_operationCycleProxy -> monitorSkeleton++ : handleOperationCycleUpdate(sample_ptr)
+        monitorSkeleton -> CMonitorInternalDebouncing++ : initMonitor(kRestart)
+          CMonitorInternalDebouncing -> CMonitorInternalDebouncing: newStatus = m_eventStatus
+          CMonitorInternalDebouncing -> CMonitorInternalDebouncing: newStatus clear kTestFailedThisOperationCycle
+          CMonitorInternalDebouncing -> CMonitorInternalDebouncing: newStatus set kTestNotCompletedThisOperationCycle
+          opt newStatus != m_eventStatus
+            CMonitorInternalDebouncing -> CMonitorInternalDebouncing: m_eventStatus = newStatus
+            CMonitorInternalDebouncing -> monitorSkeleton++ : updateEventStatus(m_eventStatus)
+              monitorSkeleton -> monitorSkeleton++: EventStatus.Update(f_newStatus)
+                monitorSkeleton ->>]: Publish new EventStatus value
+              return
+            return
+          end
+
+          CMonitorInternalDebouncing -> CMonitorInternalDebouncing++ : initMonitor(kRestart)
+            CMonitorInternalDebouncing -> m_monitor++ : m_initMonitor: lambda function(kRestart)
+              m_monitor -> myEventMonitor++ : initMonitor(f_reason)
+                myEventMonitor -> myEventMonitor : trigger_measurement()
+              return
+            return
+          return
+        return
+      return
+    end
+  return
+return
+
+@enduml

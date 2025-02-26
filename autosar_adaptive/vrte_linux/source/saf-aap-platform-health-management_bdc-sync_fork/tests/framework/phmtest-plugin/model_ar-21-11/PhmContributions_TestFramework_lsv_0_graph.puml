@@ -1,0 +1,16 @@
+@startuml
+
+title Graph of Logical Supervision "lsv_0"
+
+state svcp_20 : 20
+state svcp_21 : 21
+
+[*] -> svcp_20
+
+svcp_20 --> svcp_21
+
+svcp_21 --> [*]
+
+footer File: %filename()
+
+@enduml

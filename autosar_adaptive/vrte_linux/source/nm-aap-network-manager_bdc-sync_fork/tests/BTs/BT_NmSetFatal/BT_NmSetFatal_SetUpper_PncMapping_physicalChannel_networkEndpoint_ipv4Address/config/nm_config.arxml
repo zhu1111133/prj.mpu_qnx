@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="993e288f-4bfb-40fd-8521-5bc303e65ce8">
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ma1_pkg</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>MachineDesigns</SHORT-NAME>
+                  <ELEMENTS>
+                    <MACHINE-DESIGN>
+                      <SHORT-NAME>Machine_MD1</SHORT-NAME>
+                      <COMMUNICATION-CONNECTORS>
+                        <ETHERNET-COMMUNICATION-CONNECTOR S="">
+                          <SHORT-NAME>Machine_MD1_ECC1</SHORT-NAME>
+                          <PNC-GATEWAY-TYPE>NONE</PNC-GATEWAY-TYPE>
+                          <NETWORK-ENDPOINT-REFS>
+                            <NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/RB/VRTE/ma1_pkg/CommunicationClusters/Machine_MD_EthernetCluster1/Machine_MD1_PhysicalChannel1/Machine_MD1_NetworkEndpoint1</NETWORK-ENDPOINT-REF>
+                          </NETWORK-ENDPOINT-REFS>
+                          <UNICAST-NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/RB/VRTE/ma1_pkg/CommunicationClusters/Machine_MD_EthernetCluster1/Machine_MD1_PhysicalChannel1/Machine_MD1_NetworkEndpoint1</UNICAST-NETWORK-ENDPOINT-REF>
+                        </ETHERNET-COMMUNICATION-CONNECTOR>
+                      </COMMUNICATION-CONNECTORS>
+                      <PN-RESET-TIMER>3.0</PN-RESET-TIMER>
+                      <PNC-PREPARE-SLEEP-TIMER>3.0</PNC-PREPARE-SLEEP-TIMER>
+                    </MACHINE-DESIGN>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>Machines</SHORT-NAME>
+                  <ELEMENTS>
+                    <MACHINE>
+                      <SHORT-NAME>ma1</SHORT-NAME>
+                      <CATEGORY></CATEGORY>
+                      <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/RB/VRTE/ma1_pkg/MachineDesigns/Machine_MD1</MACHINE-DESIGN-REF>
+                      <MODULE-INSTANTIATIONS>
+                        <NM-INSTANTIATION>
+                          <SHORT-NAME>NmInstantiation_Vlan</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="NM-CONFIG">
+                                <SDG GID="SERVICE-INSTANCE-IDS">
+                                  <SD GID="NetworkHandle_Vlan">1</SD>
+                                </SDG>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <NETWORK-HANDLES>
+                            <NM-NETWORK-HANDLE>
+                              <SHORT-NAME>NetworkHandle_Vlan</SHORT-NAME>
+                              <VLAN-REFS>
+                                <VLAN-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/RB/VRTE/ma1_pkg/MachineDesigns/Machine_MD1/Machine_MD1_ECC1</VLAN-REF>
+                              </VLAN-REFS>
+                            </NM-NETWORK-HANDLE>
+                          </NETWORK-HANDLES>
+                        </NM-INSTANTIATION>
+                        <NM-INSTANTIATION>
+                          <SHORT-NAME>NmInstantiation_PN1</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="NM-CONFIG">
+                                <SDG GID="SERVICE-INSTANCE-IDS">
+                                  <SD GID="NetworkHandle_PN1">2</SD>
+                                </SDG>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <NETWORK-HANDLES>
+                            <NM-NETWORK-HANDLE>
+                              <SHORT-NAME>NetworkHandle_PN1</SHORT-NAME>
+                              <PARTIAL-NETWORK-REFS>
+                                <PARTIAL-NETWORK-REF DEST="PNC-MAPPING-IDENT">/RB/VRTE/ma1_pkg/Systems/System/SystemMapping/PN1</PARTIAL-NETWORK-REF>
+                              </PARTIAL-NETWORK-REFS>
+                            </NM-NETWORK-HANDLE>
+                          </NETWORK-HANDLES>
+                        </NM-INSTANTIATION>
+                        <NM-INSTANTIATION>
+                          <SHORT-NAME>NmInstantiation_PN2</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="NM-CONFIG">
+                                <SDG GID="SERVICE-INSTANCE-IDS">
+                                  <SD GID="NetworkHandle_PN2">3</SD>
+                                </SDG>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <NETWORK-HANDLES>
+                            <NM-NETWORK-HANDLE>
+                              <SHORT-NAME>NetworkHandle_PN2</SHORT-NAME>
+                              <PARTIAL-NETWORK-REFS>
+                                <PARTIAL-NETWORK-REF DEST="PNC-MAPPING-IDENT">/RB/VRTE/ma1_pkg/Systems/System/SystemMapping/PN2</PARTIAL-NETWORK-REF>
+                              </PARTIAL-NETWORK-REFS>
+                            </NM-NETWORK-HANDLE>
+                          </NETWORK-HANDLES>
+                        </NM-INSTANTIATION>
+                      </MODULE-INSTANTIATIONS>
+                    </MACHINE>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>NmConfigs</SHORT-NAME>
+                  <ELEMENTS>
+                    <NM-CONFIG>
+                      <SHORT-NAME>NmConfig</SHORT-NAME>
+                      <NM-CLUSTERS>
+                        <UDP-NM-CLUSTER>
+                          <SHORT-NAME>UdpNmCluster</SHORT-NAME>
+                          <COMMUNICATION-CLUSTER-REF DEST="ETHERNET-CLUSTER">/RB/VRTE/ma1_pkg/CommunicationClusters/Machine_MD_EthernetCluster1</COMMUNICATION-CLUSTER-REF>
+                          <NM-NODES>
+                            <UDP-NM-NODE>
+                              <SHORT-NAME>UdpNmNode</SHORT-NAME>
+                              <MACHINE-REF DEST="MACHINE-DESIGN">/RB/VRTE/ma1_pkg/MachineDesigns/Machine_MD1</MACHINE-REF>
+                              <NM-NODE-ID>170</NM-NODE-ID>
+                              <ALL-NM-MESSAGES-KEEP-AWAKE>false</ALL-NM-MESSAGES-KEEP-AWAKE>
+                              <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/RB/VRTE/ma1_pkg/MachineDesigns/Machine_MD1/Machine_MD1_ECC1</COMMUNICATION-CONNECTOR-REF>
+                              <NM-MSG-CYCLE-OFFSET>0.0</NM-MSG-CYCLE-OFFSET>
+                              <NM-PN-HANDLE-MULTIPLE-NETWORK-REQUESTS>true</NM-PN-HANDLE-MULTIPLE-NETWORK-REQUESTS>
+                            </UDP-NM-NODE>
+                          </NM-NODES>
+                          <NM-PNC-PARTICIPATION>true</NM-PNC-PARTICIPATION>
+                          <NETWORK-CONFIGURATION>
+                            <IPV-4-MULTICAST-IP-ADDRESS>224.244.224.245</IPV-4-MULTICAST-IP-ADDRESS>
+                            <UDP-PORT>7700</UDP-PORT>
+                          </NETWORK-CONFIGURATION>
+                          <NM-CBV-POSITION>1</NM-CBV-POSITION>
+                          <NM-IMMEDIATE-NM-CYCLE-TIME>0.01</NM-IMMEDIATE-NM-CYCLE-TIME>
+                          <NM-IMMEDIATE-NM-TRANSMISSIONS>3</NM-IMMEDIATE-NM-TRANSMISSIONS>
+                          <NM-MSG-CYCLE-TIME>1.0</NM-MSG-CYCLE-TIME>
+                          <NM-NETWORK-TIMEOUT>7.0</NM-NETWORK-TIMEOUT>
+                          <NM-NID-POSITION>0</NM-NID-POSITION>
+                          <NM-REPEAT-MESSAGE-TIME>10.0</NM-REPEAT-MESSAGE-TIME>
+                          <NM-USER-DATA-LENGTH>0</NM-USER-DATA-LENGTH>
+                          <NM-USER-DATA-OFFSET>0</NM-USER-DATA-OFFSET>
+                          <NM-WAIT-BUS-SLEEP-TIME>3.5</NM-WAIT-BUS-SLEEP-TIME>
+                        </UDP-NM-CLUSTER>
+                      </NM-CLUSTERS>
+                    </NM-CONFIG>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>CommunicationClusters</SHORT-NAME>
+                  <ELEMENTS>
+                    <ETHERNET-CLUSTER>
+                      <SHORT-NAME>Machine_MD_EthernetCluster1</SHORT-NAME>
+                      <ETHERNET-CLUSTER-VARIANTS>
+                        <ETHERNET-CLUSTER-CONDITIONAL>
+                          <PHYSICAL-CHANNELS>
+                            <ETHERNET-PHYSICAL-CHANNEL>
+                              <SHORT-NAME>Machine_MD1_PhysicalChannel1</SHORT-NAME>
+                              <NETWORK-ENDPOINTS>
+                                <NETWORK-ENDPOINT>
+                                  <SHORT-NAME>Machine_MD1_NetworkEndpoint1</SHORT-NAME>
+                                  <NETWORK-ENDPOINT-ADDRESSES>
+                                    <IPV-4-CONFIGURATION>
+                                      <IPV-4-ADDRESS>192.168.111.10</IPV-4-ADDRESS>
+                                      <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
+                                      <NETWORK-MASK>255.255.255.0</NETWORK-MASK>
+                                    </IPV-4-CONFIGURATION>
+                                  </NETWORK-ENDPOINT-ADDRESSES>
+                                </NETWORK-ENDPOINT>
+                              </NETWORK-ENDPOINTS>
+                            </ETHERNET-PHYSICAL-CHANNEL>
+                            <ETHERNET-PHYSICAL-CHANNEL>
+                              <SHORT-NAME>Machine_MD1_PhysicalChannel2</SHORT-NAME>
+                              <NETWORK-ENDPOINTS>
+                                <NETWORK-ENDPOINT>
+                                  <SHORT-NAME>Machine_MD1_NetworkEndpoint2</SHORT-NAME>
+                                  <NETWORK-ENDPOINT-ADDRESSES>
+                                    <IPV-4-CONFIGURATION>
+                                      <IPV-4-ADDRESS>223.255.255.256</IPV-4-ADDRESS>
+                                      <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
+                                    </IPV-4-CONFIGURATION>
+                                  </NETWORK-ENDPOINT-ADDRESSES>
+                                </NETWORK-ENDPOINT>
+                              </NETWORK-ENDPOINTS>
+                            </ETHERNET-PHYSICAL-CHANNEL>
+                          </PHYSICAL-CHANNELS>
+                        </ETHERNET-CLUSTER-CONDITIONAL>
+                      </ETHERNET-CLUSTER-VARIANTS>
+                    </ETHERNET-CLUSTER>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>Systems</SHORT-NAME>
+                  <ELEMENTS>
+                    <SYSTEM>
+                      <SHORT-NAME>System</SHORT-NAME>
+                      <MAPPINGS>
+                        <SYSTEM-MAPPING>
+                          <SHORT-NAME>SystemMapping</SHORT-NAME>
+                          <PNC-MAPPINGS>
+                            <PNC-MAPPING>
+                              <CATEGORY>PncMapping1</CATEGORY>
+                              <IDENT>
+                                <SHORT-NAME>PN1</SHORT-NAME>
+                              </IDENT>
+                              <PHYSICAL-CHANNEL-REFS>
+                                <PHYSICAL-CHANNEL-REF DEST="ETHERNET-PHYSICAL-CHANNEL">/RB/VRTE/ma1_pkg/CommunicationClusters/Machine_MD_EthernetCluster1/Machine_MD1_PhysicalChannel2</PHYSICAL-CHANNEL-REF>
+                              </PHYSICAL-CHANNEL-REFS>
+                              <PNC-IDENTIFIER>16</PNC-IDENTIFIER>
+                            </PNC-MAPPING>
+                            <PNC-MAPPING>
+                              <CATEGORY>PncMapping2</CATEGORY>
+                              <IDENT>
+                                <SHORT-NAME>PN2</SHORT-NAME>
+                              </IDENT>
+                              <PHYSICAL-CHANNEL-REFS>
+                                <PHYSICAL-CHANNEL-REF DEST="ETHERNET-PHYSICAL-CHANNEL">/RB/VRTE/ma1_pkg/CommunicationClusters/Machine_MD_EthernetCluster1/Machine_MD1_PhysicalChannel1</PHYSICAL-CHANNEL-REF>
+                              </PHYSICAL-CHANNEL-REFS>
+                              <PNC-IDENTIFIER>17</PNC-IDENTIFIER>
+                            </PNC-MAPPING>
+                          </PNC-MAPPINGS>
+                        </SYSTEM-MAPPING>
+                      </MAPPINGS>
+                      <PNC-VECTOR-LENGTH>6</PNC-VECTOR-LENGTH>
+                      <PNC-VECTOR-OFFSET>2</PNC-VECTOR-OFFSET>
+                    </SYSTEM>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

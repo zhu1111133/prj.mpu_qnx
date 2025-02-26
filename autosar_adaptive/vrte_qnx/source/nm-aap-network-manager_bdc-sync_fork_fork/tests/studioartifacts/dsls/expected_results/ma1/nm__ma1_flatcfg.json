@@ -1,0 +1,102 @@
+{
+  "functionCluster" : "NM",
+  "versionMajor" : 1,
+  "versionMinor" : 0,
+  "MachineDesign" : [ {
+    "shortName" : "Machine_MD1",
+    "pncPrepareSleepTimer_default" : 0.0,
+    "pncPrepareSleepTimer" : 0.0,
+    "pnResetTimer_default" : 0.0,
+    "pnResetTimer" : 0.0
+  } ],
+  "UdpNmCluster" : [ {
+    "ipv4MulticastIpAddress" : "224.244.224.245",
+    "udpPort" : 7700,
+    "shortName" : "UdpNmCluster",
+    "nmPncParticipation_default" : false,
+    "nmPncParticipation" : false,
+    "nmCbvPosition_default" : 0,
+    "nmCbvPosition" : 0,
+    "nmImmediateNmCycleTime_default" : 0.0,
+    "nmImmediateNmCycleTime" : 0.0,
+    "nmImmediateNmTransmissions_default" : 0,
+    "nmImmediateNmTransmissions" : 0,
+    "nmMsgCycleTime_default" : 1.0,
+    "nmMsgCycleTime" : 1.0,
+    "nmNetworkTimeout_default" : 2.0,
+    "nmNetworkTimeout" : 2.0,
+    "nmNidPosition_default" : 1,
+    "nmNidPosition" : 1,
+    "nmRepeatMessageTime_default" : 1.0,
+    "nmRepeatMessageTime" : 1.0,
+    "nmUserDataLength_default" : 0,
+    "nmUserDataLength" : 0,
+    "nmUserDataOffset_default" : 0,
+    "nmUserDataOffset" : 0,
+    "nmWaitBusSleepTime_default" : 1.0,
+    "nmWaitBusSleepTime" : 1.0,
+    "udpNmNode" : [ {
+      "shortName" : "UdpNmNode",
+      "nmNodeId" : 1,
+      "allNmMessagesKeepAwake_default" : false,
+      "allNmMessagesKeepAwake" : false,
+      "nmMsgCycleOffset_default" : 0.0,
+      "nmMsgCycleOffset" : 0.0,
+      "nmPnHandleMultipleNetworkRequests_default" : false,
+      "nmPnHandleMultipleNetworkRequests" : false,
+      "ipv4Address" : "192.168.111.10"
+    } ]
+  } ],
+  "NmInstantiation" : [ {
+    "shortName" : "NmInstantiation_Vlan",
+    "networkHandle" : [ {
+      "shortName" : "NetworkHandle_Vlan",
+      "instanceId" : 1,
+      "vlan" : [ {
+        "ipv4Address" : "192.168.111.10"
+      } ]
+    } ]
+  }, {
+    "shortName" : "NmInstantiation_PN1",
+    "networkHandle" : [ {
+      "shortName" : "NetworkHandle_PN1",
+      "instanceId" : 2,
+      "partialNetwork" : [ {
+        "ident" : "/RB/VRTE/ma1_pkg/Systems/System/SystemMapping/PN1"
+      } ]
+    } ]
+  }, {
+    "shortName" : "NmInstantiation_PN2",
+    "networkHandle" : [ {
+      "shortName" : "NetworkHandle_PN2",
+      "instanceId" : 3,
+      "partialNetwork" : [ {
+        "ident" : "/RB/VRTE/ma1_pkg/Systems/System/SystemMapping/PN2"
+      } ]
+    } ]
+  } ],
+  "System" : [ {
+    "shortName" : "System",
+    "pncVectorLength_default" : 0,
+    "pncVectorLength" : 0,
+    "pncVectorOffset_default" : 0,
+    "pncVectorOffset" : 0,
+    "pncMapping" : [ {
+      "ident" : "/RB/VRTE/ma1_pkg/Systems/System/SystemMapping/PN1",
+      "pncIdentifier" : 16,
+      "physicalChannel" : [ {
+        "networkEndpoint" : [ {
+          "ipv4Address" : "192.168.111.10"
+        } ]
+      } ]
+    }, {
+      "ident" : "/RB/VRTE/ma1_pkg/Systems/System/SystemMapping/PN2",
+      "pncIdentifier" : 17,
+      "physicalChannel" : [ {
+        "networkEndpoint" : [ {
+          "ipv4Address" : "192.168.111.10"
+        } ]
+      } ]
+    } ]
+  } ]
+}

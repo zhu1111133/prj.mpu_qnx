@@ -1,0 +1,57 @@
+file = {
+  name = null
+  refId = null
+  contextKey = null
+  fileName = fs/DLTD__FS
+  structureNode = DLTD draft: 1.0
+  containers = {
+    container = {
+      name = daemonConfig
+      contextKey = []
+      many = true
+      structureContainer = daemonConfig [1] : DaemonConfig [6] : ARPATH
+      datanodes = {
+        node = {
+          name = DaemonConfig
+          refId = /TestConfig/FS/LTI
+          contextKey = /TestConfig/FS/LTI
+          structureNode = DaemonConfig [6] : ARPATH
+          attributes = {
+            attribute = {
+              name = ecuId
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = ecuId [0] : string
+              values = [123]
+            }
+            attribute = {
+              name = logStorageDelimiter
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = logStorageDelimiter [10] : string
+              values = [$$$]
+            }
+            attribute = {
+              name = logStorageTimestamp
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = logStorageTimestamp [11] : bool
+              values = [1]
+            }
+            attribute = {
+              name = logStorageCacheSizeKB
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageCacheSizeKB [12] : int
+              values = [1024]
+            }
+          }
+        }
+      }
+    }
+  }
+}

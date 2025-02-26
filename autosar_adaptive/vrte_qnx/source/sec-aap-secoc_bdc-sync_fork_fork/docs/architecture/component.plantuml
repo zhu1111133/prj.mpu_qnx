@@ -1,0 +1,38 @@
+@startuml 
+
+
+ [SW_component_secoc]
+
+ [SW_component_FVM] #LightSteelBlue
+
+package "Package:\ncrypto-udsshm" #Tomato {
+    interface "Public Interface:\nara::crypto::keys::KeyStorageProvider" as LoadKSP  #LightCyan
+    interface "Public Interface:\nara::crypto::Keys::Keyslot" as LoadKSlot  #LightCyan
+    interface "Public Interface:\nara::crypto::cryp::MessageAuthnCodeCtx" as Mac  #LightCyan
+}
+
+'Provided Interfaces 
+SW_component_secoc -- SecOCAuthenticate: provides
+SW_component_secoc -- SecOCVerify      : provides
+
+
+SW_component_FVM -- FVMImpl  : provides
+
+
+'Required Interfaces
+
+
+LoadKSP ).. SW_component_secoc
+LoadKSlot ).. SW_component_secoc
+Mac ).. SW_component_secoc
+
+FVMImpl ).. SW_component_secoc
+
+
+
+legend right
+    --( requires
+    -- provides
+end legend
+
+@enduml

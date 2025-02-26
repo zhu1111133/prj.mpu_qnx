@@ -1,0 +1,103 @@
+x509 detailed design
+===============================
+
+.. toctree::
+       :maxdepth: 1
+
+       ../../source/crypto_daemon_common/svc/certificates/docs/detailed-design.rst
+
+
+**Library**
+----------------------
+
+**Class diagrams**
+^^^^^^^^^^^^^^^^^^^^^^
+this is a general view showing how all classes in x509 namespace are interconnected. 
+For a more detailed view of every class, browse its detailed design: 
+
+.. uml:: LibraryClassX509CertificateManagementProvider.plantuml
+..   :scale: 100 %
+
+**Sequence diagrams**
+^^^^^^^^^^^^^^^^^^^^^^
+these sequence diagrams show how a crypto app can use the X.509 Provider
+for certificate management. 
+
+- Parsing certificates and obtaining certificate fields
+.. uml:: LibrarySequenceX509Parse.plantuml
+..   :scale: 100 %
+
+- Importing certificates into the (volatile or persistent) storage, 
+- Removal of certificates from storage
+- Loading certificates from persistent storage
+.. uml:: LibrarySequenceImportLoadRemoveClean.plantuml
+..   :scale: 100 %
+
+- Exporting certificates from persistent storage
+.. uml:: LibrarySequenceX509Export.plantuml
+..   :scale: 100 %
+
+- Verification of certificates and certification chains
+.. uml:: LibrarySequenceX509CheckVerify.plantuml
+..   :scale: 100 %
+
+- Encoding of all public components of certificate signing requests
+.. uml:: LibrarySequenceX509CertificateSigningRequest.plantuml
+..   :scale: 100 %
+
+- other operations
+.. uml:: LibrarySequenceX509Utils.plantuml
+..   :scale: 100 %
+
+- Parse the custom X.509 extensions This method parses the extension of the provided certificate 
+  and calls the corresponding callbacks of the provided custom ExtensionsParser.
+  If any call to one of the callbacks returns an error, the parsing stops and returns kRuntimeFault.
+  Only the sequence of the extension identified by the oid is parsed.
+.. uml:: LibrarySequenceX509ParseExtension.plantuml
+..   :scale: 100 %
+
+
+**Service**
+----------------------
+**Class diagrams**
+^^^^^^^^^^^^^^^^^^^^^^
+
+General class view of the classes and interfaces in namespace svc::crypto::certificates
+
+.. uml:: ServiceClassStorageX509.plantuml
+..   :scale: 100 %
+
+
+**Sequence diagrams**
+^^^^^^^^^^^^^^^^^^^^^^
+
+This sequence diagram describes how volatile and persistent storage is handled
+in namespace svc::crypto::certificates
+
+.. uml:: ServiceSequenceStorageX509.plantuml
+..   :scale: 100 %
+
+This sequence diagram describes the concept in order to verify certificates and 
+certificate chains using wolfssl
+
+.. uml:: ServiceSequenceVerifyX509.plantuml
+..   :scale: 100 %
+
+
+**FlatCfg**
+----------------------
+Flatcfg offers the mechanism to read the configuration specific to the function cluster. The flatbuffers concept from google is being used as the fundamentals for flatcfg.
+
+**Class diagrams**
+^^^^^^^^^^^^^^^^^^^^^^
+.. uml:: CertflatcfgParse.plantuml
+..   :scale: 100 %
+
+
+CryptoCertificate Configuration
+``````````````````````````````````
+
+.. toctree::
+    :maxdepth: 1
+
+    ../../user_doc/CryptoCertificate_Configuration.rst

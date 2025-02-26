@@ -1,0 +1,22 @@
+SPDXID: SPDXRef-DOCUMENT
+creationInfo:
+  created: '2024-04-18T09:57:23Z'
+  creators:
+  - 'Organization: Robert Bosch GmbH'
+dataLicense: CC0-1.0
+documentNamespace: https://etas.com/spdx-oss-component-c90f588b-2852-4b18-8f6a-3b334574ec85
+name: SPDX Document for OSS component googletest
+packages:
+- SPDXID: SPDXRef-PACKAGE-googletest-fde6e412-1a2d-4619-8f40-9439999e533a
+  downloadLocation: NONE
+  filesAnalyzed: false
+  homepage: https://github.com/google/googletest
+  licenseConcluded: NONE
+  licenseDeclared: BSD-3-Clause
+  name: googletest
+  versionInfo: 1.11.0
+relationships:
+- relatedSpdxElement: SPDXRef-PACKAGE-googletest-fde6e412-1a2d-4619-8f40-9439999e533a
+  relationshipType: DESCRIBES
+  spdxElementId: SPDXRef-DOCUMENT
+spdxVersion: SPDX-2.3

@@ -1,0 +1,24 @@
+repos:
+- repo: https://bosch-denso-common@dev.azure.com/bosch-denso-common/VRTE-Infrastructure/_git/cscanner/
+  rev: 2.4.0
+  hooks:
+  - id: cscanner
+    exclude: \.png$
+
+- repo: local
+  hooks:
+  - id: clang-format
+    name: clang-format
+    language: system
+    entry: clang-format-8 -i -style=file
+    files: \.(cpp|h|hpp)$
+    
+  - id: stmcheck
+    name: stmcheck
+    language: script
+    entry: ./scripts/check/stmcheck.py
+    
+  - id: unittestcheck
+    name: unittestcheck
+    language: script
+    entry: ./scripts/check/utestcheck.py

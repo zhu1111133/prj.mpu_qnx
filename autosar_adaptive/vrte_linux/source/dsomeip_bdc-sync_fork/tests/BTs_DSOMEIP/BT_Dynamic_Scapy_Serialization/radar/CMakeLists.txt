@@ -1,0 +1,36 @@
+#=============================================================================
+# C O P Y R I G H T
+#-----------------------------------------------------------------------------
+# Copyright (c) 2023 by DENSO CORPORATION and Robert Bosch GmbH.
+# All rights reserved.
+#
+# This file is property of DENSO CORPORATION and Robert Bosch GmbH. Any
+# unauthorized copy, use or distribution is an offensive act against
+# international law and may be prosecuted under federal law. Its content is
+# company confidential.
+#=============================================================================
+
+set(TARGET_NAME "${THIS_TEST_NAME}_Radar")
+
+add_executable(${TARGET_NAME}
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../common_cpp/main_radar.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/radar_activity.cpp
+    )
+
+target_include_directories(${TARGET_NAME}
+    PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    )
+
+target_link_libraries(${TARGET_NAME}
+    ${THIS_TEST_NAME}_comapi
+    it::utils)
+
+add_dependencies(${THIS_TEST_NAME}
+    ${TARGET_NAME})
+
+install(
+    TARGETS ${TARGET_NAME}
+    DESTINATION ${INSTALL_FOLDER}/bin/FS1
+    COMPONENT ${THIS_TEST_NAME}
+    PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE)

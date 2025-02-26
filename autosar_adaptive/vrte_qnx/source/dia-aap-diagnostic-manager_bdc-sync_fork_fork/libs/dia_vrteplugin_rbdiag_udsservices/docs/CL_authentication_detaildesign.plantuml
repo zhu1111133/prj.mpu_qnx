@@ -1,0 +1,222 @@
+@startuml Authentication Static view
+' @copyright 2023-2024 ETAS GmbH. All rights reserved.
+
+title Authentication Static view
+
+skinparam wrapWidth 500
+set namespaceSeparator ::
+
+namespace dia {
+    namespace engine {
+        interface IValidatorAuthentication
+        interface IConversationListenerImpl
+    }
+
+    namespace ukernel {
+    }
+
+    namespace vrte::rbdiag::diagnosticservices {
+    }
+
+    namespace vrteplugin::rbdiag::udsservices {
+        namespace authentication {
+
+            interface IAuthenticationStateListener {
+                + onAuthenticationStateChange(uint16_t f_clientAddress, DiagnosticAuthState f_authState)
+            }
+
+            class AuthenticationStateHandler implements bosch::vrte::dia::rb_diag_udsservices::ara_com::authentication::skeleton::AuthenticationSkeleton, IAuthenticationStateListener {
+                + ara::core::Future<void> authenticate(uint16_t f_clientAddress, std::vector<std::string>> f_roles) @override
+                + ara::core::Future<void> overrideDefaultRoles(uint16_t f_clientAddress, std::vector<std::string>> f_roles, int64_t f_timeout) @override
+                + ara::core::Future<DiagnosticAuthState> getState(uint16_t f_clientAddress) @override
+                + ara::core::Future<bosch::vrte::dia::rb_diag_udsservices::ara_com::authentication::OutputsetDynamicAccessList> setDynamicAccessList(const uint16_t f_clientAddress, const bosch::vrte::dia::rb_diag_udsservices::ara_com::authentication::DynamicAccessList f_accessList) @override
+                '+ ara::core::Future<void> appendDynamicAccessList((uint16_t f_clientAddress, std::vector<uint32_t> f_accessList) @override
+                + void revoke(uint16_t f_clientAddress) @override
+                + void refresh(uint16_t f_clientAddress) @override
+                + onAuthenticationStateChange(uint16_t f_clientAddress, DiagnosticAuthState f_authState) @override
+            }
+            note right of AuthenticationStateHandler
+                This class receives the notifications from application regarding the updates on authentication roles and rights of a client (tester).
+            end note
+            note right of AuthenticationStateHandler::authenticate
+                This method receives the role to be assigned to the client (tester).
+            end note
+            note right of AuthenticationStateHandler::setDynamicAccessList
+                This method receives dynamic access list for a client (tester). It could be added, appended or revoked.
+            end note
+            note right of AuthenticationStateHandler::refresh
+                This is used to get trigger to refresh authentication related time out values.
+            end note
+
+            VrtePluginRbDiagUdsServices *-- "1" AuthenticationStateHandler: creates
+
+            class AuthenticationValidator implements dia::engine::IValidatorAuthentication {
+
+                + tDiaResult validateAuthenticationService( uint16_t testerclientAddress, uint8_t serviceId ) @override
+                + tDiaResult validateAuthenticationServiceAndSubfunction( uint16_t testerclientAddress, uint8_t serviceId, uint8_t subFunc ) @override
+                + tDiaResult validateAuthenticationDataIdentifiers( uint16_t testerclientAddress, uint8_t serviceId, std::vector<uint16_t> dataIDs ) @override
+                + tDiaResult validateAuthenticationDataIdentifiersDynamicallyDefined( uint16_t testerclientAddress, uint8_t serviceId, std::vector<uint16_t> dataIDs ) @override
+                + tDiaResult validateAuthenticationRoutineControl( uint16_t f_testerclientAddress, uint8_t f_serviceId, uint8_t f_subFunc, uint16_t f_routineId ) @override
+                + tDiaResult validateAuthenticationReadDTC( uint16_t testerclientAddress, uint8_t memSelection ) @override
+                + tDiaResult validateAuthenticationClearDTC( uint16_t testerclientAddress, uint8_t memSelection ) @override
+            }
+
+            note top of AuthenticationValidator
+                Provides implementation of the IValidatorAuthentication interface of core.
+            end note
+            ' note right of AuthenticationValidator::validateAuthenticationService
+            '     validate authentication for given ServiceId.
+            ' end note
+            ' note right of AuthenticationValidator::validateAuthenticationServiceAndSubfunction
+            '     validate authentication for given ServiceId and SubFunction (ISO14229-1 figure 6).
+            ' end note
+            ' note right of AuthenticationValidator::validateAuthenticationDataIdentifiers
+            '     validate authentication for given ServiceId and dataIDs (0x22) (0x2E) figure 20.
+            ' end note
+            ' note right of AuthenticationValidator::validateAuthenticationDataIdentifiersDynamicallyDefined
+            '     validate authentication for given ServiceId and dynamically defined dataIDs.
+            ' end note
+            ' note right of AuthenticationValidator::validateAuthenticationRoutineControl
+            '     validate authentication for given ServiceId and routineIDs.
+            ' end note
+            ' note right of AuthenticationValidator::validateAuthenticationReadDTC
+            '     validate authentication for ReadDTC given MemorySelection.
+            ' end note
+            ' note right of AuthenticationValidator::validateAuthenticationClearDTC
+            '     validate authentication for ClearDTC for given MemorySelection.
+            ' end note
+
+            VrtePluginRbDiagUdsServices *-- "1" AuthenticationValidator: creates
+
+            interface IClientAuthenticationState {
+                {abstract} + tDiaResult hasRole( DiagnosticAuthRoleType f_role )
+                {abstract} + tDiaResult isRequestSupportedInDynamicList( uint32_t f_request )
+                {abstract} + void setRolesAndAuthenticate( DiagnosticAuthRoleType f_roles )
+                {abstract} + void overrideDefaultRoles( DiagnosticAuthRoleType f_roles, uint32_t f_timeout )
+                {abstract} + void revokeOverriddenDefaultRoles()
+                {abstract} + DiagnosticAuthState getState()
+                {abstract} + void executeDeauthentication()
+                {abstract} + void refreshTimer()
+            }
+
+            ' namespace added FsmBehaviour
+            namespace ClientAuthenticationStateFsm {
+            }
+
+            enum DiagnosticAuthState {
+                kDeAuthenticated = 0x00, /// No Diagnostic Clients are currently authenticated
+                kAuthenticated   = 0x01  /// A Diagnostic Client is currently authenticated
+            }
+
+            struct DynamicAccessListType
+            {
+                ara::core::Array<uint8_t, 4>                bytePattern;
+                ara::core::Array<ByteMatchOperationType, 4> byteMatchOperationPattern;
+            }
+
+            enum ByteMatchOperationType:uint8_t
+            {
+                enMatch   = 0x00U,
+                enIgnore  = 0x01U,
+                enInvalid = 0x02U
+            }
+
+            class ClientAuthenticationState implements IClientAuthenticationState, dia::engine::IConversationListenerImpl, ClientAuthenticationStateFsm::FsmBehaviour{
+
+                + tDiaResult hasRole( DiagnosticAuthRoleType f_role )@override
+                + tDiaResult isRequestSupportedInDynamicList( uint32_t f_request )@override
+                + void setRolesAndAuthenticate( DiagnosticAuthRoleType f_roles )@override
+                + void overrideDefaultRoles( DiagnosticAuthRoleType f_roles, uint32_t f_timeout )@override
+                + void revokeOverriddenDefaultRoles()@override
+                + void executeDeauthentication()@override
+                + void refreshTimer()@override
+
+                + tDiaResult vOnConversationStatusUpdate(const engine::Conversation& conversation, bool newStatus, bool oldStatus) @override
+
+                + void deauthenticateClient( void* pArg )@override
+                + void notifyAuthenticationStateChange( void* pArg )@override
+                + void startAuthenticationTimer( void* pArg )@override
+                + void stopAuthenticationTimer( void* pArg )@override
+                + bool isActive( void* pArg )@override
+                + bool isDefaultSession( void* pArg )@override
+
+                - uint16_t m_clientAddress
+                - uint32_t m_roles
+                - uint32_t m_overriddenDefaultRoles;
+                - DynamicAccessList m_dynamicAccessList
+            }
+
+            note left of ClientAuthenticationState
+                This class handles the authenticated state of a client (tester). It installs the required timers and (re-)sets them. Changes in the state are notified to the Authentication Manager.
+                Refer to SC_authentication_timeout_statechart for AuthenticationStateFsm design.
+            end note
+
+                note right of ClientAuthenticationState::deauthenticateClient
+                    These are the guards and actions from FsmBehaviour of ClientAuthenticationStateFsm
+                end note
+
+            interface IAuthenticationManager {
+                + tDiaResult assignRolesToClient(uint16_t f_clientAddress, ara::core::Vector<ara::core::String> f_roles)
+                + void deauthenticate(uint16_t f_clientAddress)
+                + tDiaResult validateRequest(uint16_t f_clientAddress, uint32_t f_request, AuthenticationLevel f_level )
+                + void getState(uint16_t f_clientAddress, DiagnosticAuthState& f_authState)
+                + void notifyState( uint16_t f_clientAddress, const DiagnosticAuthState& f_authState )
+                + void registerAuthenticationStateListener( IAuthenticationStateListener* f_listener )
+                + void unregisterAuthenticationStateListener()
+                + void revoke()
+                + void refresh()
+            }
+
+            class AuthenticationManager implements IAuthenticationManager {
+                + tDiaResult assignRolesToClient(uint16_t f_clientAddress, ara::core::Vector<ara::core::String> roles)@override
+                + void deauthenticate(uint16_t f_clientAddress)@override
+                + tDiaResult validateRequest(uint16_t f_clientAddress, uint32_t f_request, AuthenticationLevel f_level)@override
+                + void getState(uint16_t f_clientAddress, DiagnosticAuthState& f_authState)@override
+                + void notifyState( uint16_t f_clientAddress, const DiagnosticAuthState& f_authState )@override
+                + void registerAuthenticationStateListener( IAuthenticationStateListener* f_listener )@override
+                + void unregisterAuthenticationStateListener()@override
+                + void revoke()@override
+                + void refresh()@override
+                + tDiaResult assignDynamicAccessListToClient( uint16_t f_clientAddress, ara::core::Vector<DynamicAccessListType> f_dynamicAccessList ) @override
+                + tDiaResult assignOverrideDefaultRolesToClient( uint16_t f_clientAddress, ara::core::Vector<ara::core::String> f_roles, const int64_t f_timeout ) @override
+
+
+                - tDiaResult createAuthRolesInBitFormat(const std::vector<std::string>& f_roles, DiagnosticAuthRoleType& f_encodedRoles )
+
+                - std::map<uint16_t, std::unique_ptr<IClientAuthenticationState>> m_clients
+            }
+
+            note right of AuthenticationManager
+                This class handles the roles and rights of clients. It contains the list of roles (configured through DEXT) and uses them to validate requests.
+                This class provides an interface to the AuthenticationValidator class to ascertain, if a service is allowed or not.
+                This class gets notified by the AuthenticationStateHandler class on update of client's (tester's) authentication state and its roles.
+                One instance of this class is created per context. The instance is accessed using the ukernel::InterfaceManager.
+            end note
+
+            AuthenticationManager *..> "1..*" ClientAuthenticationState
+            AuthenticationValidator --> AuthenticationManager: uses
+            AuthenticationStateHandler --> AuthenticationManager: notifies
+
+            VrtePluginRbDiagUdsServices *-- "1" AuthenticationManager: creates
+        }
+
+        class AuthenticationService extends dia::engine::ServiceHandlerUDS implements dia::ukernel::IActivatable, vrte::rbdiag::diagnosticservices::IUdsServiceListener {
+            + AuthenticationService(std::uint8_t subFunction, ara::core::StringView instanceSpecifier,  std::shared_ptr<dia::vrte::rbdiag::diagnosticservices::IUdsServiceHandlerWrapper> processProxy )
+            + vProcessRequest(std::vector<uint8_t> request) @override
+            + activate() @override
+            + deactivate() @override
+            + onServiceResponse( bosch::vrte::dia::rb_diag_udsservices::ServiceResponse ) @override
+        }
+
+        note top of AuthenticationService
+            An instance is created for a subFunction and its related port mapping.
+        end note
+
+        AraComUdsServiceFactory ..> AuthenticationService: creates
+            note right on link
+                Create one instance of Authentication per sub-function.
+            end note
+    }
+}
+
+@enduml

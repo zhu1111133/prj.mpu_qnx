@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>aubist</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>com_app</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInterfaceDeployments</SHORT-NAME>
+              <ELEMENTS>
+                <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>serviceControl</SHORT-NAME>
+                  <METHOD-DEPLOYMENTS>
+                    <SOMEIP-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>OfferServiceControl</SHORT-NAME>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/aubist/com_app/serviceControl/OfferServiceControl</METHOD-REF>
+                      <MAXIMUM-SEGMENT-LENGTH-REQUEST>1392</MAXIMUM-SEGMENT-LENGTH-REQUEST>
+                      <MAXIMUM-SEGMENT-LENGTH-RESPONSE>1392</MAXIMUM-SEGMENT-LENGTH-RESPONSE>
+                      <METHOD-ID>10</METHOD-ID>
+                      <SEPARATION-TIME-REQUEST>0.0</SEPARATION-TIME-REQUEST>
+                      <SEPARATION-TIME-RESPONSE>0.0</SEPARATION-TIME-RESPONSE>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-METHOD-DEPLOYMENT>
+                    <SOMEIP-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>SendEventControl</SHORT-NAME>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/aubist/com_app/serviceControl/SendEventControl</METHOD-REF>
+                      <MAXIMUM-SEGMENT-LENGTH-REQUEST>1392</MAXIMUM-SEGMENT-LENGTH-REQUEST>
+                      <MAXIMUM-SEGMENT-LENGTH-RESPONSE>1392</MAXIMUM-SEGMENT-LENGTH-RESPONSE>
+                      <METHOD-ID>11</METHOD-ID>
+                      <SEPARATION-TIME-REQUEST>0.0</SEPARATION-TIME-REQUEST>
+                      <SEPARATION-TIME-RESPONSE>0.0</SEPARATION-TIME-RESPONSE>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-METHOD-DEPLOYMENT>
+                  </METHOD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/aubist/com_app/serviceControl</SERVICE-INTERFACE-REF>
+                  <SERVICE-INTERFACE-ID>99</SERVICE-INTERFACE-ID>
+                  <SERVICE-INTERFACE-VERSION>
+                    <MAJOR-VERSION>1</MAJOR-VERSION>
+                    <MINOR-VERSION>0</MINOR-VERSION>
+                  </SERVICE-INTERFACE-VERSION>
+                </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>testMultiServiceInstance</SHORT-NAME>
+                  <EVENT-DEPLOYMENTS>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>Event1</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/aubist/com_app/testMultiServiceInstance/Event1</EVENT-REF>
+                      <EVENT-ID>1</EVENT-ID>
+                      <MAXIMUM-SEGMENT-LENGTH>1392</MAXIMUM-SEGMENT-LENGTH>
+                      <SEPARATION-TIME>0.0</SEPARATION-TIME>
+                      <SERIALIZER>SOMEIP</SERIALIZER>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                  </EVENT-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/aubist/com_app/testMultiServiceInstance</SERVICE-INTERFACE-REF>
+                  <EVENT-GROUPS>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>Eventgroup1</SHORT-NAME>
+                      <EVENT-GROUP-ID>1</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/aubist/com_app/ServiceInterfaceDeployments/testMultiServiceInstance/Event1</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                  </EVENT-GROUPS>
+                  <SERVICE-INTERFACE-ID>101</SERVICE-INTERFACE-ID>
+                  <SERVICE-INTERFACE-VERSION>
+                    <MAJOR-VERSION>1</MAJOR-VERSION>
+                    <MINOR-VERSION>0</MINOR-VERSION>
+                  </SERVICE-INTERFACE-VERSION>
+                </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>deployment</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>ServiceInterfaceDeployments</SHORT-NAME>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

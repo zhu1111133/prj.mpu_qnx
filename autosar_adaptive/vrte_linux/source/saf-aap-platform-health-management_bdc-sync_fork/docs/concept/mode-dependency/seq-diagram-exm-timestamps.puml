@@ -1,0 +1,184 @@
+@startuml
+'=============================================================================
+' C O P Y R I G H T
+'-----------------------------------------------------------------------------
+' copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=============================================================================
+
+skinparam ParticipantBackgroundColor White
+skinparam CollectionsBackgroundColor White
+skinparam ArrowColor Black
+skinparam ParticipantFontSize 17
+
+
+participant EM
+participant SM
+
+box "Example Function Group 1"
+    participant "App A" as A
+    participant "App B" as B
+    participant "App C" as C
+    participant "App D" as D
+end box
+
+participant PHM
+
+activate PHM
+activate EM
+activate SM
+
+activate A
+activate B
+
+EM <- SM : SetState(FunctionGroupState &xyz): Future<void>
+activate EM
+activate SM
+    loop Terminate required processes
+        EM -[hidden]-> C
+        EM -[hidden]-> EM
+        note right #White : See below for details
+        deactivate A
+        deactivate B
+    end loop
+
+    loop Spawn processes with required StartUp options
+        group Create Process
+            EM -> PHM : update()
+            activate PHM #LightCyan
+            note right #LightCyan
+                    Spawn Process 'B' for 'FG1' state 'xyz'
+                    Activate Deadline- and Logical Supervision
+                    (Timestamp optional)
+            end note
+            EM -> B : CreateProcess()
+            activate B
+        end group
+
+        group Report kRunning
+            EM <- B : ReportExecutionState(kRunning)
+            activate B
+            activate EM
+                EM --> EM : __**Capture Monotonic clock timestamp for**__\nkRunning of Process 'B' for request 'FG1' state 'xyz'
+                note left #LightCyan
+                    Timestamp should be captured
+                    within exm library (app context)
+                end note
+                note right
+                    Ideally this information can
+                    directly be send from APP context
+                    to PHM.
+                    As this would avoid further
+                    Sync/Buffer mechanisms.
+                end note
+                EM -> PHM : update()
+                note right #LightCyan
+                    kRunning Process 'B' for 'FG1' state 'xyz'
+                    Activate Alive Supervisions
+                    (Timestamp mandatory)
+                end note
+                EM <-- PHM
+            EM --> B
+            deactivate B
+            deactivate EM
+        end
+
+        B -> PHM : ReportCheckpoint()
+        B -> PHM : ReportCheckpoint()
+
+        group Reference : Create Process
+            EM -[hidden]-> PHM
+            activate PHM #LightCyan
+            note right #LightCyan
+                    Spawn Process 'C' for 'FG1' state 'xyz'
+                    Activate Deadline- and Logical Supervision
+                    (Timestamp optional)
+            end note
+            EM -[hidden]-> C
+            activate C
+        end group
+
+        group Reference: Report kRunning
+            EM -[hidden]-> EM
+            EM -[hidden]-> PHM
+            note right #LightCyan
+                kRunning Process 'C' for 'FG1' state 'xyz'
+                Activate Alive Supervisions
+                (Timestamp mandatory)
+            end note
+        end
+
+        group Reference : Create Process
+            EM -[hidden]-> PHM
+            activate PHM #LightYellow
+            note right #LightYellow
+                    Spawn Process 'C' for 'FG1' state 'xyz'
+                    Activate Deadline- and Logical Supervision
+                    (No timestamp required)
+            end note
+            EM -[hidden]-> D
+            activate D
+        end group
+
+        group Reference: Report kRunning
+            EM -[hidden]-> EM
+            EM -[hidden]-> PHM
+            note right #LightYellow
+                kRunning Process 'D' for 'FG1' state 'xyz'
+
+                Note: Not really required as Alive Supervision
+                are not allowed for self terminating processes.
+            end note
+        end
+    end loop
+    B -> PHM : ReportCheckpoint()
+    C -> PHM : ReportCheckpoint()
+    B -> PHM : ReportCheckpoint()
+    C -> PHM : ReportCheckpoint()
+
+EM -> SM : SetState(): Transition completed\n<future invocation>
+deactivate EM
+deactivate SM
+
+... **'FG1' remains in state 'xyz'** ...
+
+D --> D : done\nstart terminating\n(Former kTerminate)
+EM <-- D : EXIT_SUCCESS
+deactivate D
+deactivate PHM
+... **'FG1' remains in state 'xyz'** ...
+
+EM <- SM : SetState(FunctionGroupState &OFF): Future<void>
+activate EM
+activate SM
+    loop Terminate required processes
+        B -> PHM : ReportCheckpoint()
+        C -> PHM : ReportCheckpoint()
+
+        alt Non self-terminating OR self-terminating still running
+            EM --> EM : Start exit timeout check\nuse monotonic clock timestamp
+            note left #LightCyan
+                Timestamp is captured
+                within EXM daemon
+            end note
+            deactivate PHM
+            EM -> PHM : update()
+            EM <-- PHM
+            EM -> B : SIGTERM()
+            EM <-- B : EXIT_SUCCESS
+            deactivate B
+        end alt
+
+        C -> PHM : ReportCheckpoint()
+
+    end loop
+... ...
+
+footer File: %filename()
+
+@enduml

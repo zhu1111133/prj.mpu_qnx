@@ -1,0 +1,22 @@
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.iFileStorage1
+
+
+package RB.VRTE.PER.APP_DESIGN.APP_SWC_TYPE{
+	component ASWC1 {
+		bidirectional FileStorage1 for iFileStorage1
+	}
+}
+
+package RB.VRTE.PER.APP_DESIGN.INTERFACES {
+	interface<PerFileStorage> iFileStorage1 {
+		fileType = TEXT_FILE
+		encoding = "encodingText"
+		redundancy = REDUNDANT
+		updateStrategy = KEEP_EXISTING
+		fileElement File1 = {
+			contentURI = "/opt/vrte/apps/BtRegisterRecoveryReportCallback/per/initFiles/init1",
+			fileName = "File1",
+			updateStrategy = OVERWRITE
+		}
+	}
+}

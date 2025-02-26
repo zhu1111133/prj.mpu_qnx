@@ -1,0 +1,180 @@
+@startuml SequenceX509Provider
+
+box "sc_svc_x509"
+
+participant "//svc::crypto::handlers//\n**X509Provider**" as Handler
+participant "//svc::crypto::certstore//\n**CertificateContainer**" as CertContainer
+participant "//svc::crypto::certstore//\n**ICertLib**" as CertLib
+participant "//svc::crypto::certstore//\n**RamCertContainer**" as RamCertContainer
+participant "//svc::crypto::certstore//\n**CertificateIOIHandleIdUtils**" as CertUtils
+participant "//svc::crypto::certstore//\n**ICertManagerConfig**" as CertManagerConfig
+
+end box
+
+==  X509ProviderCleanupVolatileStorage Start ==
+
+-> Handler : handleClientRequest(ReqID::X509ProviderCleanupVolatileStorage)
+    note left of Handler
+        **description:**
+            it cleans up the volatile cert storage
+        **parameters(mShmObj):**
+            na.
+        **return values(mShmObj):**
+            na.
+        **notes:**            
+            After execution of this command the certificates previously imported to the 
+            volatile storage cannot be found by a search, but it doesn’t influence to 
+            already loaded Certificate instances. 
+            for each certificate in volatile memory we have: 
+                - one reference after Import() call
+                - one additional reference after each LoadCertificate() call
+            this function has to delete the reference created by Import(call), but leaving all 
+            other references available => the function has to decrease each reference once
+    endnote
+activate Handler
+    Handler -> Handler : handleX509ProviderCleanupVolatileStorage()
+    activate Handler #LightSalmon
+        Handler -> CertContainer : CleanupVolatileStorage()
+        activate CertContainer
+            CertContainer -> RamCertContainer : DecrementRefCountAll()
+                activate RamCertContainer
+                    alt#SkyBlue #LightPink Failure case : Entry Not Available in mCertificateTable 
+                        RamCertContainer -->  CertContainer : CryptoErrc::kUnreservedResource : Unable to find entry in mCertificateTable with id
+                        CertContainer --> Handler : CryptoErrc::kUnreservedResource
+                        <-- Handler : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kUnreservedResource
+                    else #LightPink Failure case : Invalid reference
+                        RamCertContainer -->  CertContainer : CryptoErrc::kLogicFault : Invalid reference to RamCertContainer
+                        CertContainer --> Handler : CryptoErrc::kLogicFault
+                        <-- Handler : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kLogicFault
+                    else #PaleGreen Successful case
+                        RamCertContainer -->  CertContainer : Result<void>
+                    end
+                deactivate RamCertContainer
+            CertContainer --> Handler : Result<void>
+        deactivate CertContainer
+    deactivate Handler
+    <-- Handler : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kNoError      
+deactivate Handler
+
+
+==  X509ProviderRemove Start ==
+
+-> Handler : handleClientRequest(ReqID::X509ProviderRemove)
+activate Handler
+    Handler -> Handler : handleX509ProviderRemove()
+    note left of Handler
+        **description:**
+            Remove certificate whose handle is passed from the storage 
+            (volatile or persistent) and destroy it.
+        **parameters(mShmObj):**
+            certInterfaceHandle(KeyHandleId): handle to the certificate to be removed
+        **return values(mShmObj):**
+            certificateFound(flag_1): true if the specified handle existed in any storage
+        **notes:** 
+            removing the certificate means, decreasing by one the number of references 
+            (the reference created after Import() call. Already loaded certificates, will
+            not be affected). 
+            In persistent storage, we also need to delete the content in the file system. 
+    endnote
+    activate Handler #LightSalmon
+        Handler -> CertContainer : Remove(mShmObj->KeyHandleId, mShmObj->flag_1)
+        activate CertContainer
+            CertContainer -> CertUtils : CertificateHandleIsVolatile(certInterfaceHandle)
+            note left of CertContainer
+                Check if certificate is in volatile or persistent memory
+            endnote
+            activate CertUtils
+                CertUtils -->  CertContainer : BooleanValue
+            deactivate CertUtils
+            alt#SkyBlue #lightblue BooleanValue True
+                CertContainer -> CertUtils : CertificateHandleResetMSB(certInterfaceHandle)
+                activate CertUtils
+                    CertUtils --> CertContainer : CertificateIOIHandleId
+                deactivate CertUtils
+                CertContainer -> RamCertContainer : GetContentProps(ramCertId)
+                activate RamCertContainer
+                    alt #LightPink Failure case 
+                        RamCertContainer -->  CertContainer : CryptoErrc::kUnreservedResource
+                        CertContainer --> Handler : CryptoErrc::kUnreservedResource
+                        <-- Handler : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kUnreservedResource
+                    
+                    else #PaleGreen Successful case
+                        RamCertContainer -->  CertContainer : Result<CertMaterialProperties>
+                    end
+                deactivate RamCertContainer
+                CertContainer -> RamCertContainer : SetContentProps(ramCertId, contentProps)
+                note left of CertContainer
+                    set properties to default values
+                endnote
+                activate RamCertContainer
+                    RamCertContainer --> CertContainer : Result<void>
+                deactivate RamCertContainer
+                CertContainer -> CertContainer : ReleaseCertVolatile(ramCertId)
+            else BooleanValue False
+                CertContainer -> CertContainer : removePersistent(certInterfaceHandle)
+                note left of CertContainer
+                    decrease reference count
+                endnote
+                activate CertContainer #LightGray
+                    CertContainer -> CertManagerConfig : GetInstanceSpecifier(certSlotId)
+                    activate CertManagerConfig
+                        alt #LightPink Failure case 
+                            CertManagerConfig -->  CertContainer : CryptoErrc::kUnreservedResource : instance spec not found for id
+                            CertContainer --> Handler : CryptoErrc::kUnreservedResource
+                            <-- Handler : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kUnreservedResource
+            
+                        else #PaleGreen Successful case
+                            CertManagerConfig -->  CertContainer : Result<ara::core::InstanceSpecifier>
+                        end
+                    deactivate CertManagerConfig
+                    CertContainer -> CertContainer : instantiateCert(outKeyContentProps, ara::crypto::ReadOnlyMemRegion{rawCert})
+                        note left of CertContainer
+                            create RAM certificate with default values
+                        endnote
+                        activate CertContainer
+                            CertContainer -> RamCertContainer : Insert(serializedCert, certificateRow)
+                            activate RamCertContainer
+                                RamCertContainer -> RamCertContainer : AllocateElement(serializedCert.size())
+                                alt#SkyBlue #LightPink Insert failed
+                                    RamCertContainer --> CertContainer : CryptoErrc::kInsufficientResource: Error in Allocating memory for Crypto Object of size
+                                    CertContainer --> Handler : CryptoErrc::kInsufficientResource: Allocate failed
+                                    <-- Handler : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kInsufficientResource
+                                else #PaleGreen Insert succeeded
+                                     RamCertContainer --> CertContainer : Result<RamCertId>
+                                end
+                            deactivate RamCertContainer
+                        deactivate CertContainer
+                    CertContainer -> CertContainer : importPersistent(instSpecifierResult.Value(), ramCertIdResult.Value())
+                    note left of CertContainer
+                        persist RAM certificate with default values
+                    endnote
+                    activate CertContainer
+                        CertContainer -> RamCertContainer : GetContentProps(certId)
+                        activate RamCertContainer
+                            alt#SkyBlue #LightPink Unable to find entry inCertTable with id
+                                RamCertContainer --> CertContainer : CryptoErrc::kUnreservedResource:Unable to find entry inCertTable with id
+                                CertContainer --> Handler : CryptoErrc::kUnreservedResource
+                                <-- Handler : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kUnreservedResource
+                            else #PaleGreen found entry inCertTable with id
+                                RamCertContainer --> CertContainer : Result<CertMaterialProperties>
+                            end
+                        deactivate RamCertContainer
+                    deactivate CertContainer
+                    CertContainer -> CertUtils : CertificateHandleResetMSB(ramCertIdResult.Value())
+                    activate CertUtils
+                        CertUtils --> CertContainer : CertificateIOIHandleId
+                    deactivate CertUtils
+                    note left of CertContainer
+                        decrease reference count
+                    endnote
+                    CertContainer -> CertContainer : ReleaseCertVolatile(ramCertId)
+                    CertContainer --> CertContainer : Boolean value
+                deactivate CertContainer
+            end
+            CertContainer -> Handler : Result<bool>
+        deactivate CertContainer
+    deactivate Handler
+    <-- Handler : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kNoError      
+deactivate Handler
+
+@enduml

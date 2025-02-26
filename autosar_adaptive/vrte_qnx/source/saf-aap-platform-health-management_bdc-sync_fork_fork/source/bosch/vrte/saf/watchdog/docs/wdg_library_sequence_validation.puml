@@ -1,0 +1,55 @@
+'=============================================================================
+' C O P Y R I G H T
+'-----------------------------------------------------------------------------
+' copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=============================================================================
+@startuml "Watchdog Library Sequence Diagram"
+
+!include ../../../../../../docs/architecture/sequence-diagrams/_seq-style-sheet.puml
+
+box "SC: Watchdog"
+    participant IWatchdogIf as wdg
+    participant IDeviceConfigFactory as dcf
+end box
+box "POSIX OS" #LightSteelBlue
+    participant "/dev/watchdog*" as dev #LightGray
+end box
+
+[-> wdg : init(cycleTime, deviceFactory)
+activate wdg
+wdg -> dcf : getConfigurations()
+activate dcf
+wdg <-- dcf : Optional<vector<DeviceConfig>>
+deactivate dcf
+
+alt #Pink No vector returned
+    [<-- wdg : failure
+end alt
+
+group Validate Device Configurations
+loop each DeviceConfig
+
+alt #Pink Device already configured
+    [<-- wdg : failure
+end alt
+
+alt #Pink DeviceConfig.timeout_max not in [min, max] || DeviceConfig.timeout_max % resolution != 0
+    [<-- wdg : failure
+end alt
+
+alt #Pink DeviceConfig.timeout_max < cycleTime
+    [<-- wdg : failure
+end alt
+
+end loop
+[<-- wdg : success
+
+end group
+
+@enduml

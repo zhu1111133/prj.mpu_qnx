@@ -1,0 +1,41 @@
+@startuml
+
+package ProducerA {
+    actor A
+
+    node "shared mem" as shm_payloads #Yellow {
+        database payloads
+    }
+}
+
+package ConsumerB {
+    actor B
+
+    node "shared mem" as shm_B_rx_queue #Yellow {
+        database B_rx_queue
+    }
+
+    node "shared mem" as shm_B_restitution #Yellow {
+        database restitution_B_to_A
+    }
+}
+
+package ConsumerC {
+    actor C
+
+    node "shared mem" as shm_C_rx_queue #Yellow {
+        database C_rx_queue
+    }
+
+    node "shared mem" as shm_C_restitution #Yellow {
+        database restitution_C_to_A
+    }
+}
+
+ConsumerB -[hidden]- ConsumerC
+A -> B_rx_queue
+A -> C_rx_queue
+A ..> restitution_B_to_A
+A .> restitution_C_to_A
+
+@enduml

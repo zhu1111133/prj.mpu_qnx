@@ -1,0 +1,32 @@
+@startuml
+
+hide footbox
+autoactivate on
+
+title "IAM method call"
+
+participant "Subscriber Application" as receiver
+participant "ProxyMethod<xxx>" as proxyMethod
+participant "MethodCallerBindingSerialized" as methodcaller
+participant "pipc::rte::IApp" as IApp
+
+== send request ==
+
+receiver -> proxyMethod:operator(args)
+proxyMethod -> methodcaller:operator(args)
+methodcaller -> IApp:methodClientImpl_.isGrantDenied()
+return grantDenied
+
+alt grantDenied == true
+    note over methodcaller
+        Promise::SetError(ComErrc::kGrantEnforcementError)
+    end note
+else
+    note over methodcaller
+        Proceed with other checks / method call
+    end note
+end
+return future
+return future
+
+@enduml

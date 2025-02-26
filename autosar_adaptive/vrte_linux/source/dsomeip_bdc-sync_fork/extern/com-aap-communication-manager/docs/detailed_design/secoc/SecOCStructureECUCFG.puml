@@ -1,0 +1,181 @@
+@startuml
+
+title ECUCFG
+
+    entity "<ServiceInterface>ServiceInterface" as ServiceInterface_ServiceInterface #LightBlue {
+        uint majorVersion
+        uint minorVersion
+    }
+
+    entity "<ServiceInterfaceField>field" as ServiceInterfaceField_field {
+        bool hasGetter
+        bool hasNotifier
+        bool hasSetter
+    }
+
+    entity "<SomeipServiceInterfaceDeployment>serviceInterfaceDeployment" as SomeipServiceInterfaceDeployment_serviceInterfaceDeployment #LightBlue {
+        string shortName
+        uint serviceInterfaceId
+    }
+
+    entity "<SomeipEventDeployment>eventDeployment" as SomeipEventDeployment_eventDeployment {
+        string shortName
+        uint eventId
+    }
+
+    entity "<SomeipEventDeployment>event" as SomeipEventDeployment_event {
+        string shortName
+        uint eventId
+    }
+
+    entity "<SomeipEventDeployment>fieldNotifier" as SomeipEventDeployment_fieldNotifier {
+        string shortName
+        uint eventId
+    }
+
+    entity "<SomeipMethodDeployment>methodDeployment" as SomeipMethodDeployment_methodDeployment {
+        string shortName
+        uint methodId
+    }
+
+    entity "<SomeipMethodDeployment>getterCall" as SomeipMethodDeployment_getterCall {
+        string shortName
+        uint methodId
+    }
+
+    entity "<SomeipMethodDeployment>getterReturn" as SomeipMethodDeployment_getterReturn {
+        string shortName
+        uint methodId
+    }
+
+    entity "<SomeipMethodDeployment>methodCall" as SomeipMethodDeployment_methodCall {
+        string shortName
+        uint methodId
+    }
+
+    entity "<SomeipMethodDeployment>methodReturn" as SomeipMethodDeployment_methodReturn {
+        string shortName
+        uint methodId
+    }
+
+    entity "<SomeipMethodDeployment>setterCall" as SomeipMethodDeployment_setterCall {
+        string shortName
+        uint methodId
+    }
+
+    entity "<SomeipMethodDeployment>setterReturn" as SomeipMethodDeployment_setterReturn {
+        string shortName
+        uint methodId
+    }
+
+    entity "<SomeipFieldDeployment>fieldDeployment" as SomeipFieldDeployment_fieldDeployment {
+        string shortName
+        uint get_methodId
+        uint set_methodId
+        uint notifier_eventId
+    }
+
+    entity "<ProvidedSomeipServiceInstance>providedServiceInstance" as ProvidedSomeipServiceInstance_providedServiceInstance #LightBlue {
+        uint serviceInstanceId
+    }
+
+    entity "<RequiredSomeipServiceInstance>requiredServiceInstance" as RequiredSomeipServiceInstance_requiredServiceInstance #LightBlue {
+        uint serviceInstanceId
+    }    
+
+    entity "<ServiceInterfaceElementSecureComConfig>elementSecOcConfig" as ServiceInterfaceElementSecureComConfig_elementSecOcConfig {
+        uint freshnessValueId
+		uint dataId
+    }
+
+    entity "<ServiceInterfaceElementSecureComConfig>serviceElementSecureComConfig" as ServiceInterfaceElementSecureComConfig_serviceElementSecureComConfig {
+        uint freshnessValueId
+		uint dataId
+    }
+
+    entity "<SecOcSecureComProps>secureMulticast" as SecOcSecureComProps_secureMulticast #LightBlue {
+        string authAlgorithm
+        uint authInfoTxLength
+        uint freshnessValueLength
+        uint freshnessValueTxLength
+    }
+
+    entity "<SecOcSecureComProps>secureTcp" as SecOcSecureComProps_secureTcp #LightBlue {
+        string authAlgorithm
+        uint authInfoTxLength
+        uint freshnessValueLength
+        uint freshnessValueTxLength
+    }
+
+    entity "<SecOcSecureComProps>secureUdp" as SecOcSecureComProps_secureUdp #LightBlue {
+        string authAlgorithm
+        uint authInfoTxLength
+        uint freshnessValueLength
+        uint freshnessValueTxLength
+    }
+
+    entity "<ComSecOcToCryptoKeySlotMapping>ComSecOcToCryptoKeySlotMapping" as ComSecOcToCryptoKeySlotMapping_ComSecOcToCryptoKeySlotMapping #LightBlue {
+        string crypto_provider
+        string key_slot
+    }
+
+    entity "<SomeipServiceInstanceToMachineMapping>SomeipServiceInstanceToMachineMapping" as SomeipServiceInstanceToMachineMapping #LightBlue {
+    }
+
+    entity "<ProvidedServiceRef>providedServices" as ProvidedServiceRef_providedServices {
+    }
+
+    entity "<RequiredServiceRef>requiredServices" as RequiredServiceRef_requiredServices {
+    }
+
+    ServiceInterface_ServiceInterface -right-> ServiceInterfaceField_field
+
+    SomeipServiceInterfaceDeployment_serviceInterfaceDeployment -up[dotted]-> ServiceInterface_ServiceInterface
+    SomeipServiceInterfaceDeployment_serviceInterfaceDeployment -down-> SomeipEventDeployment_eventDeployment
+    SomeipServiceInterfaceDeployment_serviceInterfaceDeployment -down-> SomeipMethodDeployment_methodDeployment
+    SomeipServiceInterfaceDeployment_serviceInterfaceDeployment -down-> SomeipFieldDeployment_fieldDeployment
+
+    SomeipFieldDeployment_fieldDeployment -up-> ServiceInterfaceField_field
+
+    ProvidedSomeipServiceInstance_providedServiceInstance -up-> ServiceInterfaceElementSecureComConfig_elementSecOcConfig
+    ProvidedSomeipServiceInstance_providedServiceInstance -up[dotted]-> SomeipServiceInterfaceDeployment_serviceInterfaceDeployment
+    RequiredSomeipServiceInstance_requiredServiceInstance -up-> ServiceInterfaceElementSecureComConfig_elementSecOcConfig
+    RequiredSomeipServiceInstance_requiredServiceInstance -up[dotted]-> SomeipServiceInterfaceDeployment_serviceInterfaceDeployment
+
+    ServiceInterfaceElementSecureComConfig_elementSecOcConfig -up-> SomeipEventDeployment_event
+    ServiceInterfaceElementSecureComConfig_elementSecOcConfig -up-> SomeipEventDeployment_fieldNotifier
+    ServiceInterfaceElementSecureComConfig_elementSecOcConfig -up-> SomeipMethodDeployment_getterCall
+    ServiceInterfaceElementSecureComConfig_elementSecOcConfig -up-> SomeipMethodDeployment_getterReturn
+    ServiceInterfaceElementSecureComConfig_elementSecOcConfig -down-> SomeipMethodDeployment_methodCall
+    ServiceInterfaceElementSecureComConfig_elementSecOcConfig -down-> SomeipMethodDeployment_methodReturn
+    ServiceInterfaceElementSecureComConfig_elementSecOcConfig -down-> SomeipMethodDeployment_setterCall
+    ServiceInterfaceElementSecureComConfig_elementSecOcConfig -down-> SomeipMethodDeployment_setterReturn
+
+    ServiceInterfaceElementSecureComConfig_serviceElementSecureComConfig -up[dotted]-> SomeipEventDeployment_event
+    ServiceInterfaceElementSecureComConfig_serviceElementSecureComConfig -up[dotted]-> SomeipEventDeployment_fieldNotifier
+    ServiceInterfaceElementSecureComConfig_serviceElementSecureComConfig -up[dotted]-> SomeipMethodDeployment_getterCall
+    ServiceInterfaceElementSecureComConfig_serviceElementSecureComConfig -up[dotted]-> SomeipMethodDeployment_getterReturn
+    ServiceInterfaceElementSecureComConfig_serviceElementSecureComConfig -down[dotted]-> SomeipMethodDeployment_methodCall
+    ServiceInterfaceElementSecureComConfig_serviceElementSecureComConfig -down[dotted]-> SomeipMethodDeployment_methodReturn
+    ServiceInterfaceElementSecureComConfig_serviceElementSecureComConfig -down[dotted]-> SomeipMethodDeployment_setterCall
+    ServiceInterfaceElementSecureComConfig_serviceElementSecureComConfig -down[dotted]-> SomeipMethodDeployment_setterReturn
+    
+    SomeipServiceInstanceToMachineMapping -up-> ProvidedServiceRef_providedServices
+    SomeipServiceInstanceToMachineMapping -up-> RequiredServiceRef_requiredServices
+    SomeipServiceInstanceToMachineMapping -down[dotted]-> SecOcSecureComProps_secureMulticast
+    SomeipServiceInstanceToMachineMapping -down[dotted]-> SecOcSecureComProps_secureTcp
+    SomeipServiceInstanceToMachineMapping -down[dotted]-> SecOcSecureComProps_secureUdp
+
+    ProvidedServiceRef_providedServices -up[dotted]-> ProvidedSomeipServiceInstance_providedServiceInstance
+    RequiredServiceRef_requiredServices -up[dotted]-> RequiredSomeipServiceInstance_requiredServiceInstance
+
+    ComSecOcToCryptoKeySlotMapping_ComSecOcToCryptoKeySlotMapping -down[dotted]-> ServiceInterfaceElementSecureComConfig_serviceElementSecureComConfig
+
+    legend left
+        |Notation| Type |
+        |<#LightBlue>                                           | Container on ECUCFG Top-level|
+        |<color:IndianRed><size:25><&arrow-right></size></color>| Membership of a Container|
+        |<color:IndianRed><size:25><U+2911></size></color>      | Reference |
+    endlegend
+
+@enduml

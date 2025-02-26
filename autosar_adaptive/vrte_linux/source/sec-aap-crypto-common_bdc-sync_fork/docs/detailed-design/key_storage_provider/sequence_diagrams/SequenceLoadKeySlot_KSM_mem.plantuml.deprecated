@@ -1,0 +1,62 @@
+@startuml Proposal_SequenceLoadKeySlot
+
+!include ../common/CustomSkin.iuml
+
+actor cryptolib
+participant KeyStorageProviderStrategy as strategy
+' participant KeyStorageProviderFactory as kspfactory
+participant IKeyStorageProvider as ksp
+participant KeySlotManager as ksm
+database IKeyManagerConfig as config
+' participant KeySlotManagerExt as ksme
+participant IRamKeyContainer as ram
+participant IMemoryManager as mem
+
+cryptolib -> strategy : LoadKeySlot(iSpec)
+strategy -> strategy : get uid from IPC
+' strategy -> kspfactory : GetAssociatedKeyStorageproviderInstance(iSpec, uid)
+strategy -> ksp : LoadKeySlot(iSpec, uid)
+
+ksp -> config : getKeySlotId(iSpec, uid)
+return keySlotId
+ksp -> ksm : LoadKeySlot(keySlotId)
+
+alt keySlotId exists in KeySlotTable
+    ksm -> ksm : increment ref count
+else
+    ksm -> ksm : new entry in KeySlotTable
+    note over ksm : KeySlotTableIndex == keySlotId == IndexInConfig
+end alt
+
+ksm -> config : IsKeySlotEmpty(keySlotId)
+return
+ksm -> ksm : update empty status \nin KeySlotTable
+
+alt KeySlot not empty
+    note over ksm #Red : should the case not be "KeySlot empty" ? 
+    ksm -> config : getPrototypeProps(keySlotId)
+    return *protoprops
+    ksm -> config : getContentProps(keySlotId)
+    return *contentprops
+    ksm -> config : getData(keySlotId)
+    return {*data, size}
+
+    ksm -> ram : AllocateResource(size)
+    note over ram #Red : how much size shall be allocated?
+    ram -> ram : Create new empty row in ResourceTable
+    return resourceId
+    ram --> ksm : resourceId
+
+    ksm -> ram : SetPrototypeProps(resourceId, proto)
+    ksm -> ram : SetContentProps(resourceId, buffer->contentprops)
+    ksm -> ram : SetData(resourceId, buffer->data)
+
+    note over ksm : update KeySlotTable with resource Id
+end alt
+
+ksm --> ksp : keySlotId
+
+
+
+
+@enduml

@@ -1,0 +1,15 @@
+@startuml
+
+component  [File Descriptor Server] as fds
+
+interface "IFileDescriptor" as iFD
+interface "IProcessFd" as ipFD
+
+' -------------- fds ----------------
+
+
+fds --> iFD : provides
+
+fds --> ipFD : provides
+
+@enduml

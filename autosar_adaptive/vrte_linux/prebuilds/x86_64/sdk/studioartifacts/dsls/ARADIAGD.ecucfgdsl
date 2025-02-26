@@ -1,0 +1,2716 @@
+/*
+ * ==============================================================================
+ * C O P Y R I G H T
+ * ------------------------------------------------------------------------------
+ * Copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+ *
+ * This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
+ * distribution is an offensive act against international law and may be
+ * prosecuted under federal law. Its content is company confidential.
+ * ==============================================================================
+ */
+structure(ARADIAGD, 4.0, "draft", FBS) {
+	///
+	/// plugin dia_vrte_rbdm_flatcfg
+	///
+	container<DiaVrteRbDmFlatCfg> dia_vrte_rbdm_flatcfg(3)
+
+	node DiaVrteRbDmFlatCfg {
+		container<Dcm> dcm(0)
+		container<Dem> dem(1)
+	}
+
+	node DID {
+		uint16 id(0)
+		uint32 dataMinimumLength(1)
+		uint32 dataMaximumLength(2)
+		string name(3)
+	}
+
+	node Dcm {
+		container<SessionParam> sessionParams(0)
+		container<DiagnosticCommonProps> diagnosticCommonProps(1)
+		container<CoreEngine> coreEngine(2)
+		container<ServiceTableItem> serviceTables(3)
+		container<ResponseOnEventInstance> responseOnEventInstances(4)
+		container<DID> allDIDs(5)
+	}
+
+	node SessionParam {
+		string sessionName(0)
+		uint8 sessionId(1)
+		uint16 p2ServerMax(2)
+		uint32 p2StarServerMax(3)
+		uint16 p2ServerMaxThreshold(4)
+		uint32 p2StarServerMaxThreshold(5)
+	}
+
+	node DiagnosticCommonProps {
+		uint8 clearDtcLimitation(0)
+		uint16 maxNumberOfResponsePending(1)
+		bool responseOnSecondDeclinedRequest(2)
+	}
+
+	node CoreEngine {
+		container<ManufacturerSupplierValidation> manufacturerSupplierValidation(0)
+	}
+
+	node ManufacturerSupplierValidation {
+		bool manufacturerValidation(0)
+		bool supplierValidation(1)
+	}
+
+	node ServiceTableItem {
+		container<ServiceInstance> instances(0)
+	}
+
+	node ServiceInstance {
+		uint8 serviceId(0)
+		uint16 maxDidToRead(1)
+		container<SubfunctionInstance> subFunctionIds(2)
+	}
+
+	node SubfunctionInstance {
+		uint16 subFuncId(0)
+		uint8 runLevel(1)
+		uint16 lengthOfDid(2)
+		container<RequestBytesLengthMap> bytesLengthMap(3)
+		container<AllowedSession> allowedSessions(4)
+		container<RequestSecurityLevel> reqSecLvls(5)
+	}
+
+	node RequestBytesLengthMap {
+		uint16 subFunctionId(0)
+		uint32 minMessagePayloadLength(1)
+		uint32 maxMessagePayloadLength(2)
+	}
+
+	node AllowedSession {
+		uint8 accessPermLevelSession(0)
+	}
+
+	node RequestSecurityLevel {
+		string securityAccessPermissionLevel(0)
+	}
+
+	enum ResponseOnEventWindowTime {
+		// Invalid value that will never be used
+		Invalid(0)
+		// Ordinal number according to ISO 14229-1 B.2, serialization name as per AUTOSAR
+		InfiniteTimeToResponse(2, "INFINITE-TIME-TO-RESPONSE")
+		PowerWindowTime(6, "POWER-WINDOW-TIME")
+	}
+
+	node ResponseOnEventWindow {
+		enum<ResponseOnEventWindowTime> eventWindowTime(0)
+	}
+
+	node ResponseOnEventInstance {
+		string roeInstanceName(0)
+		uint8 subFunction(1)
+		container<ResponseOnEventWindow> eventWindows(2)
+		uint16 maxNumberOfStoredDtcStatusChangedEvents(3)
+		uint16 maxNumChangeOfDataIdentifierEvents(4)
+		uint16 maxNumComparisonOfValueEvents(5)
+		uint16 maxSupportedDidLength(6)
+		float responseOnEventSchedulerRate(7)
+	}
+
+	node Dem {
+		container<EventMemoryConfigurationData> eventMemoryConfigurationData(0)
+	}
+
+	node EventMemoryConfigurationData {
+		string generalDemInformationFilename(0)
+		container<Memory> memories(1)
+	}
+
+	node Memory {
+		string memoryId(0)
+		string memoryKind(1)
+		uint8 udsMemoryId(2)
+		uint8 protocolId(3)
+		uint8 statusAvailabilityMask(4)         
+		string fileName(5)       
+		container<EventRecord> eventRecords(6)      
+	}
+
+	enum StatusBitHandlingTestFailedSinceLastClear {
+		StatusBitAgingAndDisplacement(0, "STATUS-BIT-AGING-AND-DISPLACEMENT")
+		StatusBitNormal(1, "STATUS-BIT-NORMAL")
+	}
+	
+	node EventRecord {
+		uint32 itc(0)
+		uint32 dtc(1)
+		string dtcName(2)
+		enum<TripCounterAlgorithm> tripCounterAlgorithm(3)
+		uint8 tripCounterThreshold(4)
+		bool agingAllowed(5)
+		uint8 agingThreshold(6)
+		string agingCycle(15)
+		bool agingRequiresTestedCycle(16)
+		enum<StatusBitHandlingTestFailedSinceLastClear>	statusBitHandlingTestFailedSinceLastClear(17)
+		uint8 severity(7)
+		uint8 significance(8)
+		string operationCycle(9)
+		uint8 snapshotDataTypeOfRecordNumeration(10)
+		uint16 snapshotDataMaxNumberOfRecords(11)
+		container<SnapshotDataFreezeFrameId> snapshotDataFreezeFrameIds(12)
+		container<SnapshotDataConfigured> snapshotDataConfigured(13)
+		container<ExtendedDataRecord> extendedDataRecords(14)
+	}
+
+	node SnapshotDataFreezeFrameId {
+		uint16 snapShotRecordDid(0)
+	}
+
+	node SnapshotDataConfigured {
+		string snapshotName(0)
+		uint8 recordNumber(1)
+		bool update(2)
+		uint8 trigger(3)
+	}
+
+	enum TripCounterAlgorithm {
+		DEM_TRIP_COUNTER_ON_EACH_FAILED(0, "DEM_TRIP_COUNTER_ON_EACH_FAILED") matches "/^DEM_TRIP_COUNTER_ON_EACH_FAILED$/" // !< counting on each change from PASSED->FAILED
+		DEM_TRIP_COUNTER_ON_EACH_FAILED_ONCE_A_OPERATION_CYCLE(1, "DEM_TRIP_COUNTER_ON_EACH_FAILED_ONCE_A_OPERATION_CYCLE") matches "/^DEM_TRIP_COUNTER_ON_EACH_FAILED_ONCE_A_OPERATION_CYCLE/" // !< counting on each change from PASSED->FAILED, but only once an Operation cycle // <<<UDS STANDARD>>>
+		DEM_TRIP_COUNTER_ON_EACH_CONFIRMED_FAILED(2, "DEM_TRIP_COUNTER_ON_EACH_CONFIRMED_FAILED") matches "/^DEM_TRIP_COUNTER_ON_EACH_CONFIRMED_FAILED/" // !< counting on each change from PASSED->FAILED (Qualified)
+		DEM_TRIP_COUNTER_ON_EACH_CONFIRMED_FAILED_ONCE_A_OPERATION_CYCLE(3, "DEM_TRIP_COUNTER_ON_EACH_CONFIRMED_FAILED_ONCE_A_OPERATION_CYCLE") matches "/^DEM_TRIP_COUNTER_ON_EACH_CONFIRMED_FAILED_ONCE_A_OPERATION_CYCLE/" // !< counting on each change from PASSED->FAILED (Qualified), but only once an Operation cycle
+	}
+
+	node ExtendedDataRecord {
+		string extendedDataName(0)
+		uint8 recordNumber(1)
+		bool update(2)
+		uint8 trigger(3)
+		container<RecordElement> recordElements(4)
+	}
+
+	node RecordElement {
+		string recordName(0)
+		uint bitOffset(1)
+		uint maxNumberOfElements(2)
+		uint baseTypeSize(3)
+		uint arraySizeSemantics(4)
+		string baseTypeName(5)
+	}
+
+	///
+	/// plugin dia_vrteplugin_rbdiag_eventmanagement
+	///
+	container<DiaVrtepluginRbdiagEventmanagement> dia_vrteplugin_rbdiag_eventmanagement(4)
+
+	node DiaVrtepluginRbdiagEventmanagement {
+		container<DiagnosticEvent> diagnosticEvents(0)
+		container<OperationCycle> operationCycles(1)
+		container<DtcInformation> dtcInformations(2)
+	}
+
+	node DiagnosticEvent {
+		string eventName(0)
+		string rbdiagProcessIdentifier(1)
+		string rbdiagInstanceSpecifier(2)
+		uint32 itc(3)
+	}
+
+	node OperationCycle {
+		string operationCycleName(0)
+	}
+
+	node DtcInformation {
+		string memoryId(0)
+		string memoryKind(1)
+		uint16 udsMemoryId(2)
+		container<DtcCode> dtcCodes(3)
+	}
+
+	node DtcCode {
+		uint32 dtc(0)
+	}
+
+	///
+	/// plugin dia_vrteplugin_rbdiag_udsservices
+	///
+	container<DiaVrtepluginRbdiagUdsservices> dia_vrteplugin_rbdiag_udsservices(5)
+
+	node DiaVrtepluginRbdiagUdsservices {
+		container<Authentication> authentications(0)
+		container<EcuReset> ecuResets(1)
+		container<GenericService> genericServices(2)
+		container<ReadDataByElement> readDataByElements(3)
+		container<ReadDataByIdentifier> readDataByIdentifiers(4)
+		container<ReadExtDataRecordByDataElement> readExtDataRecordByDataElements(5)
+		container<Routine> routines(6)
+		container<SecurityLevel> securityLevels(7)
+		container<ServiceValidation> serviceValidations(8)
+		container<WriteDataByIdentifier> writeDataByIdentifiers(9)
+		container<SnapshotDataDid> snapshotDataDids(10)
+	}
+
+	node Authentication {
+		uint8 subFunction(0)
+		string rbdiagProcessIdentifier(1)
+		string rbdiagInstanceSpecifier(2)
+	}
+
+	node EcuReset {
+		string ecuResetName(0)
+		uint8 type(1)
+		string rbdiagProcessIdentifier(2)
+		string rbdiagInstanceSpecifier(3)
+	}
+
+	node GenericService {
+		uint8 serviceId(0)
+		bool hasSubFuncId(1)
+		uint8 subFuncId(2)
+		string rbdiagProcessIdentifier(3)
+		string rbdiagInstanceSpecifier(4)
+	}
+
+	node ReadDataByElement {
+		uint16 dataIdentifier(0)
+		uint32 maxResponseLength(1)
+		container<DataParameter> dataParameters(2)
+	}
+
+	node ReadExtDataRecordByDataElement {
+		uint8 recordNumber(0)
+		uint32 maxResponseLength(1)
+		container<DataParameter> dataParameters(2)
+	}
+
+	node DataParameter {
+		uint32 minDataElementLength(0)
+		uint32 byteOffset(1)
+		string rbdiagProcessIdentifier(2)
+		string rbdiagInstanceSpecifier(3)
+	}
+
+	node ReadDataByIdentifier {
+		uint16 dataIdentifier(0)
+		uint32 minResponseLength(1)
+		uint32 maxResponseLength(2)
+		string rbdiagProcessIdentifier(3)
+		string rbdiagInstanceSpecifier(4)
+	}
+
+	node Routine {
+		string routineName(0)
+		uint16 rid(1)
+		string rbdiagProcessIdentifier(2)
+		string rbdiagInstanceSpecifier(3)
+		container<RoutineSubfunction> subfunction(4)
+	}
+
+	node RoutineSubfunction {
+		uint8 type(0)
+		uint32 minResponseLength(1)
+		uint32 maxResponseLength(2)
+	}
+
+	node SecurityLevel {
+		string name(0)
+		uint8 requestSeedId(1)
+		uint16 seedSize(2)
+		uint8 compareKeyId(3)
+		uint16 keySize(4)
+		uint8 numFailedSecurityAccess(5)
+		double securityDelayTime(6)
+		string rbdiagProcessIdentifier(7)
+		string rbdiagInstanceSpecifier(8)
+	}
+
+	node ServiceValidation {
+		string instanceSpecifier(0)
+		string processIdentifier(1)
+		enum<ValidationType> validationType(2)
+	}
+
+	enum ValidationType {
+		MANUFACTURER_VALIDATION(0, "MANUFACTURER_VALIDATION")
+		SUPPLIER_VALIDATION(1, "SUPPLIER_VALIDATION")
+	}
+
+	node WriteDataByIdentifier {
+		uint16 dataIdentifier(0)
+		string rbdiagProcessIdentifier(1)
+		string rbdiagInstanceSpecifier(2)
+	}
+
+	node SnapshotDataDid {
+		uint16 did(0)
+		uint32 length(1)
+	}
+}
+
+transform(ARADIAGD, 4.0) {
+	var<string> memoryDestinationVar = "null" // memory destination name
+	var<bool> dtcForMemoryDestination = false // flag shows if memory destination has DTC or not
+	var<DiagnosticContributionSet> diagnosticExtractVar = null // reference to DiagnosticContributionSet
+	list<uint8> listOfAllSessions = [] // list of all configured session IDs
+	list<uint16> listOfSnapshotDids = [] // list of all Dids referred by DidSet for snapshotdata
+
+	rootentrypoint SoftwareCluster {
+		file filename(it) {
+			diagnosticExtractVar = diagnosticExtract
+			var<bool> result = getListOfAllSessions()
+			new dia_vrte_rbdm_flatcfg do subentrypoint
+			new dia_vrteplugin_rbdiag_eventmanagement do subentrypoint
+			new dia_vrteplugin_rbdiag_udsservices do subentrypoint
+		}
+	}
+
+	///
+	/// plugin dia_vrte_rbdm_flatcfg
+	///
+	subentrypoint SoftwareCluster for DiaVrteRbDmFlatCfg {
+		new dcm {
+			do subentrypoint
+		}
+		var<bool> isDiagnosticMemoryAvailable = false
+		on diagnosticExtractVar foreach elements on diagnosticCommonElement
+		if(isDiagnosticMemoryAvailable == false) {
+			is DiagnosticMemoryDestination {
+				isDiagnosticMemoryAvailable = true
+			}
+		}
+		if(isDiagnosticMemoryAvailable) {
+			new dem {
+				do subentrypoint
+			}
+		}
+	}
+
+	subentrypoint SoftwareCluster for Dcm {
+		on diagnosticExtract {
+			do elements.diagnosticCommonElement.subentrypoint()
+		}
+		on diagnosticExtract {
+			new diagnosticCommonProps {
+				on commonProperties {
+					foreach diagnosticCommonPropsVariants {
+						set maxNumberOfResponsePending = maxNumberOfRequestCorrectlyReceivedResponsePending ?: 255
+						set responseOnSecondDeclinedRequest = responseOnSecondDeclinedRequest
+						on diagnosticExtractVar foreach elements on diagnosticCommonElement {
+							is DiagnosticMemoryDestination {
+								if shortName == "PrimaryMemory" {
+									set clearDtcLimitation = long(clearDtcLimitation)
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		var<bool> manufacturerValidationConfigured = false
+		var<bool> supplierValidationConfigured = false
+		new coreEngine {
+			new manufacturerSupplierValidation {
+				on diagnosticProps {
+					on validationConfiguration {
+						if(size(manufacturerValidationOrders)> 0) {
+							manufacturerValidationConfigured = true
+						}
+						if(size(supplierValidationOrders)> 0) {
+							supplierValidationConfigured = true
+						}
+					}
+				}
+				set manufacturerValidation = manufacturerValidationConfigured
+				set supplierValidation = supplierValidationConfigured
+			}
+		}
+		new serviceTables do subentrypoint
+	}
+
+	subentrypoint DiagnosticDataIdentifier as DIDItem for Dcm new allDIDs {
+		list<uint32> didMinAndMaxLengths = getMinAndMaxDataElementLengthForDid(DIDItem, 0)
+		set name = DIDItem.shortName
+		set id = DIDItem.id
+		set dataMinimumLength = didMinAndMaxLengths[0]
+		set dataMaximumLength = didMinAndMaxLengths[1]
+	}
+
+	subentrypoint DiagnosticSession for Dcm new sessionParams {
+		var<uint32> DIA_C_SECONDS_TO_MILLISECONDS = 1000
+		set sessionName = shortName
+		set sessionId = id
+		set p2ServerMax =(p2ServerMax ?: 0.05) * DIA_C_SECONDS_TO_MILLISECONDS
+		set p2StarServerMax =(p2StarServerMax ?: 5) * DIA_C_SECONDS_TO_MILLISECONDS
+		set p2ServerMaxThreshold =(it.sdg("p2ServerMaxThreshold") ?: 0.01) * DIA_C_SECONDS_TO_MILLISECONDS
+		set p2StarServerMaxThreshold =(it.sdg("p2StarServerMaxThreshold") ?: 0.5) * DIA_C_SECONDS_TO_MILLISECONDS
+	}
+
+	subentrypoint SoftwareCluster for ServiceTableItem {
+		on diagnosticExtract foreach elements on diagnosticCommonElement {
+			is DiagnosticServiceClass do subentrypoint
+		}
+		new instances do subentrypoint
+	}
+
+	subentrypoint SoftwareCluster for ServiceInstance {
+		set serviceId = 0x3E
+		new subFunctionIds {
+			set subFuncId = 0
+			set runLevel = 1
+			set lengthOfDid = 0
+
+			foreach element in listOfAllSessions new allowedSessions {
+				set accessPermLevelSession = element
+			}
+
+			new reqSecLvls {
+				set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+			}
+		}
+
+	}
+
+	subentrypoint DiagnosticSessionControlClass for ServiceTableItem {
+		on diagnosticExtractVar foreach serviceTables on diagnosticServiceTable {
+			var<bool> isExist = validateServiceInstance(serviceInstances, "DiagnosticSessionControl")
+			if(isExist) new instances {
+				set serviceId = 0x10
+				foreach serviceInstances {
+					list<uint8> listOfAssociatedSessions = []
+					list<string> listOfAssociatedSecLevel = []
+					var<bool> isValid = false
+					is DiagnosticSessionControl {
+						isValid = true
+					}
+					if(isValid) {
+						on accessPermission {
+							foreach diagnosticSessions {
+								listOfAssociatedSessions += id
+							}
+							foreach securityLevels {
+								listOfAssociatedSecLevel += shortName
+							}
+						}
+						is DiagnosticSessionControl {
+							on diagnosticSession new subFunctionIds {
+								set subFuncId = id
+								set runLevel = 1
+								set lengthOfDid = 0
+								if(size(listOfAssociatedSessions) == 0) {
+									foreach element in listOfAllSessions new allowedSessions {
+										set accessPermLevelSession = element
+									}
+								}
+								else {
+									foreach element in listOfAssociatedSessions new allowedSessions {
+										set accessPermLevelSession = element
+									}
+								}
+								if(size(listOfAssociatedSecLevel) != 0) {
+									foreach element in listOfAssociatedSecLevel new reqSecLvls {
+										set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_" + element
+									}
+								}
+								else {
+									new reqSecLvls {
+										set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	subentrypoint DiagnosticEcuResetClass for ServiceTableItem {
+		on diagnosticExtractVar foreach serviceTables on diagnosticServiceTable {
+			var<bool> isExist = validateServiceInstance(serviceInstances, "DiagnosticEcuReset")
+			if(isExist) new instances {
+				set serviceId = 0x11
+				foreach serviceInstances {
+					list<uint8> listOfAssociatedSessions = []
+					list<string> listOfAssociatedSecLevel = []
+					var<bool> isValid = false
+					is DiagnosticEcuReset {
+						isValid = true
+					}
+					if(isValid) {
+						on accessPermission {
+							foreach diagnosticSessions {
+								listOfAssociatedSessions += id
+							}
+							foreach securityLevels {
+								listOfAssociatedSecLevel += shortName
+							}
+						}
+						is DiagnosticEcuReset new subFunctionIds {
+							set subFuncId = getSubFuncIdForEcuReset(it)
+							set runLevel = 1
+							set lengthOfDid = 1
+
+							if(size(listOfAssociatedSessions) == 0) {
+								foreach element in listOfAllSessions new allowedSessions {
+									set accessPermLevelSession = element
+								}
+							}
+							else {
+								foreach element in listOfAssociatedSessions new allowedSessions {
+									set accessPermLevelSession = element
+								}
+							}
+							if(size(listOfAssociatedSecLevel) != 0) {
+								foreach element in listOfAssociatedSecLevel new reqSecLvls {
+									set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_" + element
+								}
+							}
+							else {
+								new reqSecLvls {
+									set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	subentrypoint DiagnosticClearDiagnosticInformationClass for ServiceTableItem {
+		on diagnosticExtractVar foreach serviceTables on diagnosticServiceTable {
+			var<bool> isExist = validateServiceInstance(serviceInstances, "DiagnosticClearDiagnosticInformation")
+			if(isExist) new instances {
+				set serviceId = 0x14
+				foreach serviceInstances {
+					list<uint8> listOfAssociatedSessions = []
+					list<string> listOfAssociatedSecLevel = []
+					var<bool> isValid = false
+					is DiagnosticClearDiagnosticInformation {
+						isValid = true
+					}
+					if(isValid) {
+						on accessPermission {
+							foreach diagnosticSessions {
+								listOfAssociatedSessions += id
+							}
+							foreach securityLevels {
+								listOfAssociatedSecLevel += shortName
+							}
+						}
+						is DiagnosticClearDiagnosticInformation new subFunctionIds {
+							set subFuncId = 0
+							set runLevel = 1
+							set lengthOfDid = 0
+
+							if(size(listOfAssociatedSessions) == 0) {
+								foreach element in listOfAllSessions new allowedSessions {
+									set accessPermLevelSession = element
+								}
+							}
+							else {
+								foreach element in listOfAssociatedSessions new allowedSessions {
+									set accessPermLevelSession = element
+								}
+							}
+							if(size(listOfAssociatedSecLevel) != 0) {
+								foreach element in listOfAssociatedSecLevel new reqSecLvls {
+									set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_" + element
+								}
+							}
+							else {
+								new reqSecLvls {
+									set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	subentrypoint DiagnosticReadDTCInformationClass for ServiceTableItem {
+		list<string> listReadDtcCategory = []
+		list<uint> listReadDtcCategoryVal = []
+		listReadDtcCategory += "Reserved"
+		listReadDtcCategoryVal += 0x00
+		listReadDtcCategory += "REPORT_NUMBER_OF_DTC_BY_STATUS_MASK"
+		listReadDtcCategoryVal += 0x01
+		listReadDtcCategory += "REPORT_DTC_BY_STATUS_MASK"
+		listReadDtcCategoryVal += 0x02
+		listReadDtcCategory += "REPORT_DTC_SNAPSHOT_IDENTIFICATION"
+		listReadDtcCategoryVal += 0x03
+		listReadDtcCategory += "REPORT_DTC_SNAPSHOT_RECORD_BY_DTC_NUMBER"
+		listReadDtcCategoryVal += 0x04
+		listReadDtcCategory += "REPORT_DTC_EXT_DATA_RECORD_BY_DTC_NUMBER"
+		listReadDtcCategoryVal += 0x06
+		listReadDtcCategory += "REPORT_SUPPORTED_DTC"
+		listReadDtcCategoryVal += 0x0A
+		listReadDtcCategory += "REPORT_USER_DEF_MEMORY_DTC_BY_STATUS_MASK"
+		listReadDtcCategoryVal += 0x17
+		listReadDtcCategory += "REPORT_USER_DEF_MEMORY_DTC_SNAPSHOT_RECORD_BY_DTC_NUMBER"
+		listReadDtcCategoryVal += 0x18
+
+		on diagnosticExtractVar foreach serviceTables on diagnosticServiceTable {
+			var<bool> isExist = validateServiceInstance(serviceInstances, "DiagnosticReadDTCInformation")
+			if(isExist) new instances {
+				set serviceId = 0x19
+				foreach serviceInstances {
+					list<uint8> listOfAssociatedSessions = []
+					list<string> listOfAssociatedSecLevel = []
+					var<bool> isValid = false
+					is DiagnosticReadDTCInformation {
+						isValid = true
+					}
+					if(isValid) {
+						on accessPermission {
+							foreach diagnosticSessions {
+								listOfAssociatedSessions += id
+							}
+							foreach securityLevels {
+								listOfAssociatedSecLevel += shortName
+							}
+						}
+
+						is DiagnosticReadDTCInformation {
+							var<string> categoryVar = category ?: null
+							var<uint> index = 0
+							var<uint> subFuncIdVar = 0
+
+							index = indexof(listReadDtcCategory, categoryVar)
+							subFuncIdVar = listReadDtcCategoryVal[index]
+							if(index != 0) {
+								new subFunctionIds {
+
+									set subFuncId = subFuncIdVar
+
+									set runLevel = 1
+									set lengthOfDid = 1
+
+									if(size(listOfAssociatedSessions) == 0) {
+										foreach element in listOfAllSessions new allowedSessions {
+											set accessPermLevelSession = element
+										}
+									}
+									else {
+										foreach element in listOfAssociatedSessions new allowedSessions {
+											set accessPermLevelSession = element
+										}
+									}
+									if(size(listOfAssociatedSecLevel) != 0) {
+										foreach element in listOfAssociatedSecLevel new reqSecLvls {
+											set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_" + element
+										}
+									}
+									else {
+										new reqSecLvls {
+											set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+										}
+									}
+								}
+							}
+						}
+					}
+
+				}
+			}
+		}
+	}
+
+	subentrypoint DiagnosticReadDataByIdentifierClass for ServiceTableItem {
+		var<uint16> maxDidToReadConf = maxDidToRead
+		on diagnosticExtractVar foreach serviceTables on diagnosticServiceTable {
+			var<bool> isExist = validateServiceInstance(serviceInstances, "DiagnosticReadDataByIdentifier")
+			if(isExist) new instances {
+				set serviceId = 0x22
+				set maxDidToRead = maxDidToReadConf
+				foreach serviceInstances {
+					list<uint8> listOfAssociatedSessions = []
+					list<string> listOfAssociatedSecLevel = []
+					var<bool> isValid = false
+					is DiagnosticReadDataByIdentifier {
+						isValid = true
+					}
+					if(isValid) {
+						on accessPermission {
+							foreach diagnosticSessions {
+								listOfAssociatedSessions += id
+							}
+							foreach securityLevels {
+								listOfAssociatedSecLevel += shortName
+							}
+						}
+						is DiagnosticDataByIdentifier {
+							on dataIdentifier {
+								is DiagnosticDataIdentifier new subFunctionIds {
+									set subFuncId = id
+									set runLevel = 1
+									set lengthOfDid = 2
+									if(size(listOfAssociatedSessions) == 0) {
+										foreach element in listOfAllSessions new allowedSessions {
+											set accessPermLevelSession = element
+										}
+									}
+									else {
+										foreach element in listOfAssociatedSessions new allowedSessions {
+											set accessPermLevelSession = element
+										}
+									}
+									if(size(listOfAssociatedSecLevel) != 0) {
+										foreach element in listOfAssociatedSecLevel new reqSecLvls {
+											set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_" + element
+										}
+									}
+									else {
+										new reqSecLvls {
+											set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+										}
+									}
+									new bytesLengthMap {
+										set subFunctionId = 0
+										set minMessagePayloadLength = 3
+										set maxMessagePayloadLength = 3
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	subentrypoint DiagnosticSecurityAccessClass for ServiceTableItem {
+		on diagnosticExtractVar foreach serviceTables on diagnosticServiceTable {
+			var<bool> isExist = validateServiceInstance(serviceInstances, "DiagnosticSecurityAccess")
+			if(isExist) new instances {
+				set serviceId = 0x27
+				foreach serviceInstances {
+					list<uint8> listOfAssociatedSessions = []
+					var<bool> isValid = false
+					list<string> listOfAssociatedSecLevel = []
+					is DiagnosticSecurityAccess {
+						isValid = true
+					}
+					if(isValid) {
+						on accessPermission {
+							foreach diagnosticSessions {
+								listOfAssociatedSessions += id
+							}
+
+							foreach securityLevels {
+								listOfAssociatedSecLevel += shortName
+							}
+						}
+						is DiagnosticSecurityAccess {
+							var<uint> subFunctionIdVar = requestSeedId ?: 0
+							var<string> securityLevelvar = null
+							new subFunctionIds {
+								set subFuncId = subFunctionIdVar
+								set runLevel = 1
+								set lengthOfDid = 1
+								if(size(listOfAssociatedSessions) == 0) {
+									foreach element in listOfAllSessions new allowedSessions {
+										set accessPermLevelSession = element
+									}
+								}
+								else {
+									foreach element in listOfAssociatedSessions new allowedSessions {
+										set accessPermLevelSession = element
+									}
+								}
+								if(size(listOfAssociatedSecLevel) != 0) {
+									foreach element in listOfAssociatedSecLevel new reqSecLvls {
+										set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_" + element
+									}
+								}
+								else {
+									new reqSecLvls {
+										set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+									}
+								}
+							}
+
+							new subFunctionIds {
+								set subFuncId =(subFunctionIdVar + 1)
+								set runLevel = 1
+								set lengthOfDid = 1
+								if(size(listOfAssociatedSessions) == 0) {
+									foreach element in listOfAllSessions new allowedSessions {
+										set accessPermLevelSession = element
+									}
+								}
+								else {
+									foreach element in listOfAssociatedSessions new allowedSessions {
+										set accessPermLevelSession = element
+									}
+								}
+								if(size(listOfAssociatedSecLevel) != 0) {
+									foreach element in listOfAssociatedSecLevel new reqSecLvls {
+										set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_" + element
+									}
+								}
+								else {
+									new reqSecLvls {
+										set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	subentrypoint DiagnosticComControlClass for ServiceTableItem {
+		on diagnosticExtractVar foreach serviceTables on diagnosticServiceTable {
+			var<bool> isExist = validateServiceInstance(serviceInstances, "DiagnosticComControl")
+			if(isExist) new instances {
+				set serviceId = 0x28
+				foreach serviceInstances {
+					list<uint8> listOfAssociatedSessions = []
+					list<string> listOfAssociatedSecLevel = []
+					var<bool> isValid = false
+					is DiagnosticComControl {
+						isValid = true
+					}
+					if(isValid) {
+						on accessPermission {
+							foreach diagnosticSessions {
+								listOfAssociatedSessions += id
+							}
+							foreach securityLevels {
+								listOfAssociatedSecLevel += shortName
+							}
+						}
+						is DiagnosticComControl new subFunctionIds {
+							set subFuncId = getSubFuncIdForCommunicationControl(it)
+							set runLevel = 1
+							set lengthOfDid = 1
+							if(size(listOfAssociatedSessions) == 0) {
+								foreach element in listOfAllSessions new allowedSessions {
+									set accessPermLevelSession = element
+								}
+							}
+							else {
+								foreach element in listOfAssociatedSessions new allowedSessions {
+									set accessPermLevelSession = element
+								}
+							}
+							if(size(listOfAssociatedSecLevel) != 0) {
+								foreach element in listOfAssociatedSecLevel new reqSecLvls {
+									set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_" + element
+								}
+							}
+							else {
+								new reqSecLvls {
+									set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	subentrypoint DiagnosticWriteDataByIdentifierClass for ServiceTableItem {
+		on diagnosticExtractVar foreach serviceTables on diagnosticServiceTable {
+			var<bool> isExist = validateServiceInstance(serviceInstances, "DiagnosticWriteDataByIdentifier")
+			if(isExist) new instances {
+				set serviceId = 0x2E
+				foreach serviceInstances {
+					list<uint8> listOfAssociatedSessions = []
+					list<string> listOfAssociatedSecLevel = []
+					var<bool> isValid = false
+					is DiagnosticWriteDataByIdentifier {
+						isValid = true
+					}
+					if(isValid) {
+						on accessPermission {
+							foreach diagnosticSessions {
+								listOfAssociatedSessions += id
+							}
+							foreach securityLevels {
+								listOfAssociatedSecLevel += shortName
+							}
+						}
+						is DiagnosticDataByIdentifier {
+							on dataIdentifier {
+								is DiagnosticDataIdentifier new subFunctionIds {
+									set subFuncId = id
+									set runLevel = 1
+									set lengthOfDid = 2
+									if(size(listOfAssociatedSessions) == 0) {
+										foreach element in listOfAllSessions new allowedSessions {
+											set accessPermLevelSession = element
+										}
+									}
+									else {
+										foreach element in listOfAssociatedSessions new allowedSessions {
+											set accessPermLevelSession = element
+										}
+									}
+									if(size(listOfAssociatedSecLevel) != 0) {
+										foreach element in listOfAssociatedSecLevel new reqSecLvls {
+											set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_" + element
+										}
+									}
+									else {
+										new reqSecLvls {
+											set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+										}
+									}
+
+									list<uint32> dataElementLengths = []
+									dataElementLengths = getMinAndMaxDataElementLengthForDid(it, 3)
+									new bytesLengthMap {
+										set subFunctionId = 0
+										set minMessagePayloadLength = dataElementLengths[0]
+										set maxMessagePayloadLength = dataElementLengths[1]
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	subentrypoint DiagnosticAuthenticationClass for ServiceTableItem {
+		on diagnosticExtractVar foreach serviceTables on diagnosticServiceTable {
+			var<bool> isExist = validateServiceInstance(serviceInstances, "DiagnosticWriteDataByIdentifier")
+			if(isExist) new instances {
+				set serviceId = 0x29
+				foreach serviceInstances {
+					list<uint8> listOfAssociatedSessions = []
+					list<string> listOfAssociatedSecLevel = []
+					var<bool> isValid = false
+					is DiagnosticAuthentication {
+						isValid = true
+					}
+					if(isValid) {
+						on accessPermission {
+							foreach diagnosticSessions {
+								listOfAssociatedSessions += id
+							}
+							foreach securityLevels {
+								listOfAssociatedSecLevel += shortName
+							}
+						}
+						is DiagnosticAuthentication new subFunctionIds {
+							set subFuncId = getSubFunctionIdForAuthentication(it)
+							set runLevel = 1
+							set lengthOfDid = 1
+							if(size(listOfAssociatedSessions) == 0) {
+								foreach element in listOfAllSessions new allowedSessions {
+									set accessPermLevelSession = element
+								}
+							}
+							else {
+								foreach element in listOfAssociatedSessions new allowedSessions {
+									set accessPermLevelSession = element
+								}
+							}
+							if(size(listOfAssociatedSecLevel) != 0) {
+								foreach element in listOfAssociatedSecLevel new reqSecLvls {
+									set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_" + element
+								}
+							}
+							else {
+								new reqSecLvls {
+									set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	subentrypoint DiagnosticRoutineControlClass for ServiceTableItem {
+		on diagnosticExtractVar foreach serviceTables on diagnosticServiceTable {
+			var<bool> isExist = validateServiceInstance(serviceInstances, "DiagnosticRoutineControl")
+			if(isExist) new instances {
+				set serviceId = 0x31
+				foreach serviceInstances {
+					list<uint8> listOfAssociatedSessions = []
+					list<string> listOfAssociatedSecLevel = []
+					var<bool> isValid = false
+					is DiagnosticRoutineControl {
+						isValid = true
+					}
+					if(isValid) {
+						on accessPermission {
+							foreach diagnosticSessions {
+								listOfAssociatedSessions += id
+							}
+							foreach securityLevels {
+								listOfAssociatedSecLevel += shortName
+							}
+						}
+						is DiagnosticRoutineControl {
+							on routine as diagnosticRoutineRef new subFunctionIds {
+								set subFuncId = id
+								set runLevel = 1
+								set lengthOfDid = 2
+								if(size(listOfAssociatedSessions) == 0) {
+									foreach element in listOfAllSessions new allowedSessions {
+										set accessPermLevelSession = element
+									}
+								}
+								else {
+									foreach element in listOfAssociatedSessions new allowedSessions {
+										set accessPermLevelSession = element
+									}
+								}
+								if(size(listOfAssociatedSecLevel) != 0) {
+									foreach element in listOfAssociatedSecLevel new reqSecLvls {
+										set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_" + element
+									}
+								}
+								else {
+									new reqSecLvls {
+										set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+									}
+								}
+
+								list<any> dataElementMap = []
+								dataElementMap = getMinAndMaxDataElementLengthForRoutine(diagnosticRoutineRef, true, 4)
+								var<uint32> index = 0
+								while(index<size(dataElementMap)) {
+									list<uint32> dataElementProperties = []
+									dataElementProperties = dataElementMap[index]
+									new bytesLengthMap {
+										set subFunctionId = dataElementProperties[0]
+										set minMessagePayloadLength = dataElementProperties[1]
+										set maxMessagePayloadLength = dataElementProperties[2]
+									}
+									index = index + 1
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	subentrypoint DiagnosticRequestDownloadClass for ServiceTableItem {
+		on diagnosticExtractVar foreach serviceTables on diagnosticServiceTable {
+			var<bool> isExist = validateServiceInstance(serviceInstances, "DiagnosticRequestDownload")
+			if(isExist) new instances {
+				set serviceId = 0x34
+				foreach serviceInstances {
+					list<uint8> listOfAssociatedSessions = []
+					list<string> listOfAssociatedSecLevel = []
+					var<bool> isValid = false
+					is DiagnosticRequestDownload {
+						isValid = true
+					}
+					if(isValid) {
+						on accessPermission {
+							foreach diagnosticSessions {
+								listOfAssociatedSessions += id
+							}
+							foreach securityLevels {
+								listOfAssociatedSecLevel += shortName
+							}
+						}
+						is DiagnosticRequestDownload new subFunctionIds {
+							set subFuncId = 0
+							set runLevel = 1
+							set lengthOfDid = 0
+
+							if(size(listOfAssociatedSessions) == 0) {
+								foreach element in listOfAllSessions new allowedSessions {
+									set accessPermLevelSession = element
+								}
+							}
+							else {
+								foreach element in listOfAssociatedSessions new allowedSessions {
+									set accessPermLevelSession = element
+								}
+							}
+							if(size(listOfAssociatedSecLevel) != 0) {
+								foreach element in listOfAssociatedSecLevel new reqSecLvls {
+									set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_" + element
+								}
+							}
+							else {
+								new reqSecLvls {
+									set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	subentrypoint DiagnosticDataTransferClass for ServiceTableItem {
+		on diagnosticExtractVar foreach serviceTables on diagnosticServiceTable {
+			var<bool> isExist = validateServiceInstance(serviceInstances, "DiagnosticTransferExit")
+			if(isExist) new instances {
+				set serviceId = 0x36
+				foreach serviceInstances {
+					list<uint8> listOfAssociatedSessions = []
+					list<string> listOfAssociatedSecLevel = []
+					var<bool> isValid = false
+					is DiagnosticTransferExit {
+						isValid = true
+					}
+					if(isValid) {
+						on accessPermission {
+							foreach diagnosticSessions {
+								listOfAssociatedSessions += id
+							}
+							foreach securityLevels {
+								listOfAssociatedSecLevel += shortName
+							}
+						}
+						is DiagnosticTransferExit new subFunctionIds {
+							set subFuncId = 0
+							set runLevel = 1
+							set lengthOfDid = 0
+
+							if(size(listOfAssociatedSessions) == 0) {
+								foreach element in listOfAllSessions new allowedSessions {
+									set accessPermLevelSession = element
+								}
+							}
+							else {
+								foreach element in listOfAssociatedSessions new allowedSessions {
+									set accessPermLevelSession = element
+								}
+							}
+							if(size(listOfAssociatedSecLevel) != 0) {
+								foreach element in listOfAssociatedSecLevel new reqSecLvls {
+									set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_" + element
+								}
+							}
+							else {
+								new reqSecLvls {
+									set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	subentrypoint DiagnosticTransferExitClass for ServiceTableItem {
+		on diagnosticExtractVar foreach serviceTables on diagnosticServiceTable {
+			var<bool> isExist = validateServiceInstance(serviceInstances, "DiagnosticTransferExit")
+			if(isExist) new instances {
+				set serviceId = 0x37
+				foreach serviceInstances {
+					list<uint8> listOfAssociatedSessions = []
+					list<string> listOfAssociatedSecLevel = []
+					var<bool> isValid = false
+					is DiagnosticTransferExit {
+						isValid = true
+					}
+					if(isValid) {
+						on accessPermission {
+							foreach diagnosticSessions {
+								listOfAssociatedSessions += id
+							}
+							foreach securityLevels {
+								listOfAssociatedSecLevel += shortName
+							}
+						}
+						is DiagnosticTransferExit new subFunctionIds {
+							set subFuncId = 0
+							set runLevel = 1
+							set lengthOfDid = 0
+
+							if(size(listOfAssociatedSessions) == 0) {
+								foreach element in listOfAllSessions new allowedSessions {
+									set accessPermLevelSession = element
+								}
+							}
+							else {
+								foreach element in listOfAssociatedSessions new allowedSessions {
+									set accessPermLevelSession = element
+								}
+							}
+							if(size(listOfAssociatedSecLevel) != 0) {
+								foreach element in listOfAssociatedSecLevel new reqSecLvls {
+									set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_" + element
+								}
+							}
+							else {
+								new reqSecLvls {
+									set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	subentrypoint DiagnosticRequestFileTransferClass for ServiceTableItem {
+		on diagnosticExtractVar foreach serviceTables on diagnosticServiceTable {
+			var<bool> isExist = validateServiceInstance(serviceInstances, "DiagnosticRequestFileTransfer")
+			if(isExist) new instances {
+				set serviceId = 0x38
+				foreach serviceInstances {
+					list<uint8> listOfAssociatedSessions = []
+					list<string> listOfAssociatedSecLevel = []
+					var<bool> isValid = false
+					is DiagnosticRequestFileTransfer {
+						isValid = true
+					}
+					if(isValid) {
+						on accessPermission {
+							foreach diagnosticSessions {
+								listOfAssociatedSessions += id
+							}
+							foreach securityLevels {
+								listOfAssociatedSecLevel += shortName
+							}
+						}
+						is DiagnosticRequestFileTransfer new subFunctionIds {
+							set subFuncId = 0
+							set runLevel = 1
+							set lengthOfDid = 0
+
+							if(size(listOfAssociatedSessions) == 0) {
+								foreach element in listOfAllSessions new allowedSessions {
+									set accessPermLevelSession = element
+								}
+							}
+							else {
+								foreach element in listOfAssociatedSessions new allowedSessions {
+									set accessPermLevelSession = element
+								}
+							}
+							if(size(listOfAssociatedSecLevel) != 0) {
+								foreach element in listOfAssociatedSecLevel new reqSecLvls {
+									set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_" + element
+								}
+							}
+							else {
+								new reqSecLvls {
+									set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	subentrypoint DiagnosticControlDTCSettingClass for ServiceTableItem {
+		on diagnosticExtractVar foreach serviceTables on diagnosticServiceTable {
+			var<bool> isExist = validateServiceInstance(serviceInstances, "DiagnosticControlDTCSetting")
+			if(isExist) new instances {
+				set serviceId = 0x85
+				foreach serviceInstances {
+					list<uint8> listOfAssociatedSessions = []
+					list<string> listOfAssociatedSecLevel = []
+					var<bool> isValid = false
+					is DiagnosticControlDTCSetting {
+						isValid = true
+					}
+					if(isValid) {
+						on accessPermission {
+							foreach diagnosticSessions {
+								listOfAssociatedSessions += id
+							}
+							foreach securityLevels {
+								listOfAssociatedSecLevel += shortName
+							}
+						}
+						is DiagnosticControlDTCSetting {
+							new subFunctionIds {
+								set subFuncId = 1
+								set runLevel = 1
+								set lengthOfDid = 1
+								if(size(listOfAssociatedSessions) == 0) {
+									foreach element in listOfAllSessions new allowedSessions {
+										set accessPermLevelSession = element
+									}
+								}
+								else {
+									foreach element in listOfAssociatedSessions new allowedSessions {
+										set accessPermLevelSession = element
+									}
+								}
+								if(size(listOfAssociatedSecLevel) != 0) {
+									foreach element in listOfAssociatedSecLevel new reqSecLvls {
+										set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_" + element
+									}
+								}
+								else {
+									new reqSecLvls {
+										set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+									}
+								}
+							}
+							new subFunctionIds {
+								set subFuncId = 2
+								set runLevel = 1
+								set lengthOfDid = 1
+								if(size(listOfAssociatedSessions) == 0) {
+									foreach element in listOfAllSessions new allowedSessions {
+										set accessPermLevelSession = element
+									}
+								}
+								else {
+									foreach element in listOfAssociatedSessions new allowedSessions {
+										set accessPermLevelSession = element
+									}
+								}
+								if(size(listOfAssociatedSecLevel) != 0) {
+									foreach element in listOfAssociatedSecLevel new reqSecLvls {
+										set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_" + element
+									}
+								}
+								else {
+									new reqSecLvls {
+										set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	subentrypoint DiagnosticCustomServiceClass for ServiceTableItem new instances {
+		if exists(customServiceId) {
+			set serviceId = customServiceId
+			var currentServiceId = customServiceId
+			on diagnosticExtractVar foreach serviceTables on diagnosticServiceTable {
+				foreach serviceInstances {
+					list<uint8> listOfAssociatedSessions = []
+					list<string> listOfAssociatedSecLevel = []
+					var<bool> isValid = false
+					is DiagnosticCustomServiceInstance {
+						if customServiceClass.customServiceId == currentServiceId {
+							isValid = true
+						}
+					}
+					if(isValid) {
+						on accessPermission {
+							foreach diagnosticSessions {
+								listOfAssociatedSessions += id
+							}
+							foreach securityLevels {
+								listOfAssociatedSecLevel += shortName
+							}
+						}
+						is DiagnosticCustomServiceInstance new subFunctionIds {
+							set subFuncId = 0
+							set runLevel = 1
+							set lengthOfDid = 0
+
+							if(size(listOfAssociatedSessions) == 0) {
+								foreach element in listOfAllSessions new allowedSessions {
+									set accessPermLevelSession = element
+								}
+							}
+							else {
+								foreach element in listOfAssociatedSessions new allowedSessions {
+									set accessPermLevelSession = element
+								}
+							}
+							if(size(listOfAssociatedSecLevel) != 0) {
+								foreach element in listOfAssociatedSecLevel new reqSecLvls {
+									set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_" + element
+								}
+							}
+							else {
+								new reqSecLvls {
+									set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		else {
+			error "customServiceId is not configured for DiagnosticCustomServiceClass " + it.shortName
+		}
+	}
+
+	//
+	// \brief : Get the value of the subfunction of ResponseOnEvent based on the configuration
+	// \params : responseOnEvent : reference to DiagnosticResponseOnEvent node having configured responseOnEventAction
+	// \return : Value of the configured subfunction of DiagnosticResponseOnEvent
+	//
+	function getSubFuncIdForResponseOnEvent(DiagnosticResponseOnEvent responseOnEvent) : uint {
+		var action = responseOnEvent.responseOnEventAction
+
+		// stopResponseOnEvent
+		if(action == "STOP") {
+			return 0x00
+		}
+
+		// onDTCStatusChange
+		if(action == "ON-DTC-STATUS-CHANGE") {
+			return 0x01
+		}
+
+		// Subfunction 0x02 is reserved by ISO
+		//
+		// onChangeOfDataIdentifier
+		if(action == "ON-CHANGE-OF-DATA-IDENTIFIER") {
+			return 0x03
+		}
+
+		// reportActivatedEvents
+		if(action == "REPORT") {
+			return 0x04
+		}
+
+		// startResponseOnEvent
+		if(action == "START") {
+			return 0x05
+		}
+
+		// clearResponseOnEvent
+		if(action == "CLEAR") {
+			return 0x06
+		}
+
+		// onComparisonOfValues
+		if(action == "ON-COMPARISON-OF-VALUES") {
+			return 0x07
+		}
+
+		// reportMostRecentDtcOnStatusChange
+		if(action == "REPORT-MOST-RECENT-DTC-ON-STATUS-CHANGE") {
+			return 0x08
+		}
+
+		// reportDTCRecordInformationOnDtcStatusChange
+		if(action == "REPORT-DTC-RECORD-INFORMATION-ON-DTC-STATUS-CHANGE") {
+			return 0x09
+		}
+
+		error "Invalid DiagnosticResponseOnEvent.responseOnEventAction: " + action
+	}
+
+	subentrypoint DiagnosticResponseOnEventClass for ServiceTableItem {
+		on diagnosticExtractVar foreach serviceTables on diagnosticServiceTable {
+			var<bool> isExist = validateServiceInstance(serviceInstances, "DiagnosticResponseOnEvent")
+			if(isExist) new instances {
+				set serviceId = 0x86
+				foreach serviceInstances {
+					list<uint8> listOfAssociatedSessions = []
+					list<string> listOfAssociatedSecLevel = []
+					var<bool> isValid = false
+					is DiagnosticResponseOnEvent {
+						isValid = true
+					}
+					if(isValid) {
+						on accessPermission {
+							foreach diagnosticSessions {
+								listOfAssociatedSessions += id
+							}
+							foreach securityLevels {
+								listOfAssociatedSecLevel += shortName
+							}
+						}
+						is DiagnosticResponseOnEvent {
+							new subFunctionIds {
+								set subFuncId = getSubFuncIdForResponseOnEvent(it)
+								set runLevel = 1
+								set lengthOfDid = 1
+								if(size(listOfAssociatedSessions) == 0) {
+									foreach element in listOfAllSessions new allowedSessions {
+										set accessPermLevelSession = element
+									}
+								}
+								else {
+									foreach element in listOfAssociatedSessions new allowedSessions {
+										set accessPermLevelSession = element
+									}
+								}
+								if(size(listOfAssociatedSecLevel) != 0) {
+									foreach element in listOfAssociatedSecLevel new reqSecLvls {
+										set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_" + element
+									}
+								}
+								else {
+									new reqSecLvls {
+										set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+									}
+								}
+							}
+							if(responseOnEventAction == "START") {
+								new subFunctionIds {
+									// set subFuncId to start and storeEvent
+									set subFuncId = 0x45
+									set runLevel = 1
+									set lengthOfDid = 1
+									if(size(listOfAssociatedSessions) == 0) {
+										foreach element in listOfAllSessions new allowedSessions {
+											set accessPermLevelSession = element
+										}
+									}
+									else {
+										foreach element in listOfAssociatedSessions new allowedSessions {
+											set accessPermLevelSession = element
+										}
+									}
+									if(size(listOfAssociatedSecLevel) != 0) {
+										foreach element in listOfAssociatedSecLevel new reqSecLvls {
+											set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_" + element
+										}
+									}
+									else {
+										new reqSecLvls {
+											set securityAccessPermissionLevel = "DIA_SECURITY_LEVEL_NOT_ACTIVE"
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	subentrypoint DiagnosticResponseOnEvent for Dcm new responseOnEventInstances {
+		set roeInstanceName = shortName
+		set subFunction = getSubFuncIdForResponseOnEvent(it)
+
+		foreach eventWindows on eventWindowTime new eventWindows {
+			set eventWindowTime = it
+		}
+
+		// Attributes from responseOnEventClass
+		set maxNumberOfStoredDtcStatusChangedEvents = responseOnEventClass.maxNumberOfStoredDTCStatusChangedEvents
+		set maxNumChangeOfDataIdentifierEvents = responseOnEventClass.maxNumChangeOfDataIdentfierEvents
+		set maxNumComparisonOfValueEvents = responseOnEventClass.maxNumComparisionOfValueEvents
+		set maxSupportedDidLength = responseOnEventClass.maxSupportedDIDLength
+		set responseOnEventSchedulerRate = responseOnEventClass.responseOnEventSchedulerRate
+	}
+
+	subentrypoint SoftwareCluster for Dem new eventMemoryConfigurationData {
+		do subentrypoint
+	}
+
+	subentrypoint SoftwareCluster for EventMemoryConfigurationData {
+		set generalDemInformationFilename = "DemGeneralInfo"
+		on diagnosticExtract do elements.diagnosticCommonElement.subentrypoint()
+	}
+
+	subentrypoint DiagnosticMemoryDestination for EventMemoryConfigurationData new memories {
+		memoryDestinationVar = shortName
+		dtcForMemoryDestination = false
+		set memoryId = shortName
+		set memoryKind = type(it)
+		is DiagnosticMemoryDestinationUserDefined {
+			set udsMemoryId = memoryId
+		}
+		set protocolId = 0
+		set statusAvailabilityMask = dtcStatusAvailabilityMask
+		set fileName = getFileName(it)
+		on diagnosticExtractVar do elements.diagnosticCommonElement.subentrypoint()
+		if dtcForMemoryDestination == false {
+			warn memoryDestinationVar + " has no DTC."
+		}
+	}
+
+	subentrypoint DiagnosticEventToTroubleCodeUdsMapping as dtcMap for Memory {
+		on troubleCodeUds {
+			on dtcProps {
+				on diagnosticMemory {
+					if shortName == memoryDestinationVar {
+						dtcForMemoryDestination = true
+						on dtcMap new eventRecords {
+							on diagnosticEvent {
+								set itc = getFnv1aHash(shortName)
+								set tripCounterAlgorithm = enum("DEM_TRIP_COUNTER_ON_EACH_FAILED_ONCE_A_OPERATION_CYCLE", "TripCounterAlgorithm")
+								set tripCounterThreshold =(confirmationThreshold ?: 1) - 1
+								referredby DiagnosticEventToOperationCycleMapping with diagnosticEvent {
+									set operationCycle = operationCycle
+								}
+							}
+							on troubleCodeUds {
+								set dtc = udsDtcValue
+								set dtcName = shortName
+								set severity = long(severity)
+								on dtcProps {
+									set significance = long(significance)
+									on aging {
+										set agingAllowed = true
+										set agingThreshold = threshold
+										if agingCycles.size() == 1 {
+											set agingCycle = agingCycles.diagnosticOperationCycle.shortName
+										}
+										else {
+											error "DiagnosticAging " + it.shortName + " shall refer to exactly one agingCycle. Currently " + agingCycles.size() + " aging cycles are configured."
+										}
+									}
+									on diagnosticMemory {
+										set snapshotDataTypeOfRecordNumeration = long(typeOfFreezeFrameRecordNumeration)
+										set agingRequiresTestedCycle = agingRequiresTestedCycle ?: false
+										set statusBitHandlingTestFailedSinceLastClear = statusBitHandlingTestFailedSinceLastClear ?: enum("STATUS-BIT-NORMAL", "StatusBitHandlingTestFailedSinceLastClear")										
+									}
+									set snapshotDataMaxNumberOfRecords = maxNumberFreezeFrameRecords ?: 5
+									foreach freezeFrames new snapshotDataConfigured {
+										on diagnosticFreezeFrame {
+											set snapshotName = shortName
+											set recordNumber = recordNumber
+											set update = update
+											set trigger = long(trigger)
+										}
+									}
+									foreach snapshotRecordContents {
+										on diagnosticDataIdentifierSet {
+											foreach dataIdentifiers new snapshotDataFreezeFrameIds {
+												set snapShotRecordDid = id
+											}
+										}
+									}
+									foreach extendedDataRecords new extendedDataRecords {
+										on diagnosticExtendedDataRecord do subentrypoint()
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	subentrypoint DiagnosticExtendedDataRecord for ExtendedDataRecord {
+		var<uint> bitOffsetVar = 0
+		var<uint> baseTypeSizeVar = 0
+		var<uint32> arraySizeSemanticsVar = 0
+		var<uint> maxNumberOfElementsVar = 0
+		set extendedDataName = shortName
+		set recordNumber = recordNumber
+		set update = update
+		set trigger = long(trigger)
+		foreach recordElements {
+			bitOffsetVar = bitOffset
+			foreach dataElements {
+				new recordElements {
+					set bitOffset = bitOffsetVar
+					maxNumberOfElementsVar = maxNumberOfElements ?: 0
+					set maxNumberOfElements = maxNumberOfElementsVar
+					if(noempty(arraySizeSemantics) == "FIXED-SIZE" || noempty(arraySizeSemantics) == "null") {
+						arraySizeSemanticsVar = 0
+					}
+					else {
+						arraySizeSemanticsVar = 1
+					}
+					set arraySizeSemantics = arraySizeSemanticsVar
+					set recordName = shortname(it)
+					on swDataDefProps {
+						foreach swDataDefPropsVariants {
+							on baseType {
+								set baseTypeName = shortname(it)
+								on baseTypeDefinition is BaseTypeDirectDefinition {
+									baseTypeSizeVar = baseTypeSize
+									set baseTypeSize = baseTypeSizeVar
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	///
+	/// plugin dia_vrteplugin_rbdiag_eventmanagement
+	///
+	subentrypoint SoftwareCluster for DiaVrtepluginRbdiagEventmanagement {
+		on diagnosticExtract do elements.diagnosticCommonElement.subentrypoint()
+	}
+
+	subentrypoint DiagnosticMonitorPortMapping for DiaVrtepluginRbdiagEventmanagement new diagnosticEvents {
+
+		on diagnosticEvent {
+			set eventName = shortName
+			set itc = getFnv1aHash(shortName)
+		}
+		set rbdiagInstanceSpecifier = getRbdiagInstanceSpecifier(it.rPortPrototypeInExecutable)
+		set rbdiagProcessIdentifier = getRbdiagProcessIdentifier(it.process)
+	}
+
+	subentrypoint DiagnosticMemoryDestinationPortMapping for DiaVrtepluginRbdiagEventmanagement new dtcInformations {
+		on memoryDestination {
+			memoryDestinationVar = shortName
+			set memoryId = shortName
+			set memoryKind = type(it)
+			is DiagnosticMemoryDestinationUserDefined {
+				if(false == exists(memoryId)) {
+					warn "Memory ID does not defined"
+					set udsMemoryId = 0xffff
+				}
+				else {
+					set udsMemoryId = memoryId
+				}
+			}
+			on diagnosticExtractVar do elements.diagnosticCommonElement.subentrypoint()
+		}
+	}
+
+	subentrypoint DiagnosticEventToTroubleCodeUdsMapping as dtcMap for DtcInformation {
+		on troubleCodeUds {
+			on dtcProps {
+				on diagnosticMemory {
+					if shortName == memoryDestinationVar {
+						on dtcMap new dtcCodes {
+							on troubleCodeUds {
+								set dtc = udsDtcValue
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	subentrypoint DiagnosticOperationCycle for DiaVrtepluginRbdiagEventmanagement new operationCycles {
+		set operationCycleName = shortName
+	}
+
+	///
+	/// plugin dia_vrteplugin_rbdiag_udsservices
+	///
+	subentrypoint SoftwareCluster for DiaVrtepluginRbdiagUdsservices {
+		on diagnosticProps do validationConfiguration.subentrypoint()
+		on diagnosticExtract do elements.diagnosticCommonElement.subentrypoint()
+	}
+
+	subentrypoint DiagnosticAuthentication for DiaVrtepluginRbdiagUdsservices {
+
+		// Not all the subfunctions have an AuthenticationPortMapping.
+		// Subfunctions deAuthentication (0x00) and authenticationConfiguration (0x08) is processed internally by DM
+		// For these 2 subfunctions, the instance specifier and process identifier is set to "InternalPort" and is not used by DM.
+		var subFunction = getSubFunctionIdForAuthentication(it)
+		var<string> instanceSpecifier = "InternalPort"
+		var<string> processIdentifier = "InternalPort"
+
+		// Check if the current DiagnosticAuthentication has a port mapping
+		referredby DiagnosticAuthenticationPortMapping with diagnosticAuthentication {
+			instanceSpecifier = getRbdiagInstanceSpecifier(it.pPortPrototypeInExecutable)
+			processIdentifier = getRbdiagProcessIdentifier(it.process)
+		}
+
+		new authentications {
+			set subFunction = subFunction
+			set rbdiagInstanceSpecifier = instanceSpecifier
+			set rbdiagProcessIdentifier = processIdentifier
+		}
+	}
+
+	subentrypoint DiagnosticDataIdentifier as didRef for DiaVrtepluginRbdiagUdsservices {
+		var<uint16> did = id
+		var<bool> hasDataElementMapping = false
+		var<uint32> maxNumberOfElementsVar = 0
+		var<uint> baseTypeSize = 0
+		var<uint32> numberOfParameters = 0
+		list<any> dataParameterTupleList = []
+		list<any> dataParameterTuple = [] // tuple with byteOffset, minDataElementLength, rbdiagProcessIdentifier, rbdiagInstanceSpecifier
+		var<uint32> byteOffset = 0
+		var<uint32> minDataElementLength = 0
+		var<string> rbdiagProcessIdentifier = null
+		var<string> rbdiagInstanceSpecifier = null
+
+		// Parsing port mappings for DataElements.
+		foreach dataElements { // attribute dataElement of DiagnosticDataIdentifier is of type DiagnosticParameter
+			numberOfParameters = numberOfParameters + 1
+			byteOffset = bitOffset / 8
+			foreach dataElements { // attribute dataElement of DiagnosticParameter is of type DiagnosticDataElement
+				maxNumberOfElementsVar = maxNumberOfElements ?: 1
+				on swDataDefProps {
+					foreach swDataDefPropsVariants {
+						on baseType {
+							on baseTypeDefinition is BaseTypeDirectDefinition {
+								baseTypeSize = baseTypeSize
+							}
+						}
+					}
+				}
+				if(noempty(arraySizeSemantics) == "FIXED-SIZE" || noempty(arraySizeSemantics) == "null") {
+					minDataElementLength = maxNumberOfElementsVar *(baseTypeSize / 8)
+				}
+				else {
+					minDataElementLength = 0
+				}
+				referredby DiagnosticDataPortMapping with diagnosticDataElement {
+					rbdiagInstanceSpecifier = getRbdiagInstanceSpecifier(it.pPortPrototypeInExecutable)
+					rbdiagProcessIdentifier = getRbdiagProcessIdentifier(it.process)
+					dataParameterTuple = [byteOffset, minDataElementLength, rbdiagProcessIdentifier, rbdiagInstanceSpecifier]
+					dataParameterTupleList += dataParameterTuple
+					hasDataElementMapping = true
+				}
+			}
+		}
+
+		list<uint32> responseLengths = getMinAndMaxDataElementLengthForDid(didRef, 0)
+
+		// Add node for ReadDataByElement.
+		if(hasDataElementMapping) {
+			dataParameterTupleList = sort(dataParameterTupleList) // sort list by byteOffset - byteOffset is first tuple element
+			if(size(dataParameterTupleList) == numberOfParameters) {
+				new readDataByElements {
+					set dataIdentifier = did
+					set maxResponseLength = responseLengths[1]
+					foreach tuple in dataParameterTupleList new dataParameters {
+						set byteOffset = tuple[0]
+						set minDataElementLength = tuple[1]
+						set rbdiagProcessIdentifier = tuple[2]
+						set rbdiagInstanceSpecifier = tuple[3]
+					}
+				}
+			}
+			else {
+				error "DataElementPortMapping missing for DataIdentifier " + did
+			}
+		}
+
+		// Add nodes for ReadDataByIdentifier and WriteDataByIdentifier.
+		referredby DiagnosticDataPortMapping with diagnosticDataIdentifier {
+			var<string> instanceSpecifier = getRbdiagInstanceSpecifier(it.pPortPrototypeInExecutable)
+			var<string> processIdentifier = getRbdiagProcessIdentifier(it.process)
+			on diagnosticDataIdentifier {
+				referredby DiagnosticReadDataByIdentifier with dataIdentifier {
+					new readDataByIdentifiers {
+						set dataIdentifier = did
+						set minResponseLength = responseLengths[0]
+						set maxResponseLength = responseLengths[1]
+						set rbdiagProcessIdentifier = processIdentifier
+						set rbdiagInstanceSpecifier = instanceSpecifier
+					}
+				}
+				referredby DiagnosticWriteDataByIdentifier with dataIdentifier {
+					new writeDataByIdentifiers {
+						set dataIdentifier = did
+						set rbdiagProcessIdentifier = processIdentifier
+						set rbdiagInstanceSpecifier = instanceSpecifier
+					}
+				}
+
+				referredby DiagnosticDataIdentifierSet with dataIdentifiers {
+					if(null == indexof(listOfSnapshotDids, did)) {
+						listOfSnapshotDids += did
+						new snapshotDataDids {
+							set did = did
+							set length = responseLengths[0]
+						}
+					}
+				}
+			}
+		}
+	}
+
+	subentrypoint DiagnosticExtendedDataRecord for DiaVrtepluginRbdiagUdsservices {
+		var<uint> baseTypeSize = 0
+		var<uint> maxNumberOfElementsVar = 0
+		var<bool> hasDataElementMapping = false
+		var<uint32> minDataElementLength = 0
+		var<string> rbdiagProcessIdentifier = null
+		var<string> rbdiagInstanceSpecifier = null
+		var<DiagnosticParameter> dataElementWithLargestBitOffsetRef = null
+		var<uint32> byteOffsetMax = 0
+		var<uint32> byteOffset = 0
+		list<uint32> dataElementLengths = []
+		var<bool> hasVectorElement = false
+		var<uint> indexOfVector = 0
+		var<int> numberOfElements = 0
+		list<any> dataParameterTupleList = []
+		list<any> dataParameterTuple = [] // tuple with byteOffset, minDataElementLength, rbdiagProcessIdentifier, rbdiagInstanceSpecifier
+		foreach recordElements {
+			byteOffset =(bitOffset / 8) ?: 0
+			if(byteOffset == 0) {
+				dataElementWithLargestBitOffsetRef = it
+			}
+			else if(byteOffset> byteOffsetMax) {
+				byteOffsetMax = byteOffset
+				dataElementWithLargestBitOffsetRef = it
+			}
+			foreach dataElements {
+				maxNumberOfElementsVar = maxNumberOfElements ?: 1
+				numberOfElements = numberOfElements + 1
+				on swDataDefProps {
+					foreach swDataDefPropsVariants {
+						on baseType {
+							on baseTypeDefinition is BaseTypeDirectDefinition {
+								baseTypeSize = baseTypeSize
+							}
+						}
+					}
+				}
+				if(noempty(arraySizeSemantics) == "FIXED-SIZE" || noempty(arraySizeSemantics) == "null") {
+					minDataElementLength = maxNumberOfElementsVar *(baseTypeSize / 8)
+				}
+				else {
+					minDataElementLength = 0
+					indexOfVector = numberOfElements
+					hasVectorElement = true
+				}
+
+				referredby DiagnosticDataPortMapping with diagnosticDataElement {
+					rbdiagInstanceSpecifier = getRbdiagInstanceSpecifier(it.pPortPrototypeInExecutable)
+					rbdiagProcessIdentifier = getRbdiagProcessIdentifier(it.process)
+					dataParameterTuple = [byteOffset, minDataElementLength, rbdiagProcessIdentifier, rbdiagInstanceSpecifier]
+					dataParameterTupleList += dataParameterTuple
+					hasDataElementMapping = true
+				}
+			}
+		}
+		dataElementLengths = getMinAndMaxDataElementLength(dataElementWithLargestBitOffsetRef, 0)
+		if(hasDataElementMapping) {
+			dataParameterTupleList = sort(dataParameterTupleList) // sort list by byteOffset - byteOffset is first tuple element
+			if(numberOfElements == size(dataParameterTupleList)) {
+				if((true == hasVectorElement) &&(indexOfVector != size(dataParameterTupleList))) {
+					error "Vector DataElement is not Configured at end for ExtendedDataRecord : " + recordNumber + " Index Of Vector Data Element : " + indexOfVector + " Total Data ELements : " + size(dataParameterTupleList)
+				}
+				else {
+					new readExtDataRecordByDataElements {
+						set recordNumber = recordNumber
+						if(dataElementLengths ==[]) {
+							set maxResponseLength = 0
+						}
+						else {
+							set maxResponseLength = dataElementLengths[1]
+						}
+						foreach tuple in dataParameterTupleList new dataParameters {
+							set byteOffset = tuple[0]
+							set minDataElementLength = tuple[1]
+							set rbdiagProcessIdentifier = tuple[2]
+							set rbdiagInstanceSpecifier = tuple[3]
+						}
+					}
+				}
+			}
+			else {
+				error "DataElementPortMapping missing for ExtendedDataRecord " + recordNumber
+			}
+		}
+	}
+
+	subentrypoint DiagnosticServiceGenericMapping for DiaVrtepluginRbdiagUdsservices {
+		var<string> instanceSpecifier = getRbdiagInstanceSpecifier(it.pPortPrototypeInExecutable)
+		var<string> processIdentifier = getRbdiagProcessIdentifier(it.process)
+		on diagnosticServiceInstance {
+			is DiagnosticEcuReset {
+				new ecuResets {
+					set ecuResetName = shortName
+					set type = getSubFuncIdForEcuReset(it)
+					set rbdiagInstanceSpecifier = instanceSpecifier
+					set rbdiagProcessIdentifier = processIdentifier
+				}
+			}
+
+			is DiagnosticComControl {
+				new genericServices {
+					set serviceId = 40 // CommunicationControl (0x28) service
+					set hasSubFuncId = true
+					set subFuncId = getSubFuncIdForCommunicationControl(it)
+					set rbdiagInstanceSpecifier = instanceSpecifier
+					set rbdiagProcessIdentifier = processIdentifier
+				}
+			}
+
+			is DiagnosticRequestDownload {
+				new genericServices {
+					set serviceId = 52 // RequestDownload (0x34) service
+					set hasSubFuncId = false
+					set subFuncId = 0 // not relevant for RequestDownload
+					set rbdiagInstanceSpecifier = instanceSpecifier
+					set rbdiagProcessIdentifier = processIdentifier
+				}
+			}
+
+			is DiagnosticDataTransfer {
+				new genericServices {
+					set serviceId = 54 // TransferData (0x36) service
+					set hasSubFuncId = false
+					set subFuncId = 0 // not relevant for TransferData
+					set rbdiagInstanceSpecifier = instanceSpecifier
+					set rbdiagProcessIdentifier = processIdentifier
+				}
+			}
+
+			is DiagnosticTransferExit {
+				new genericServices {
+					set serviceId = 55 // RequestTransferExit (0x37) service
+					set hasSubFuncId = false
+					set subFuncId = 0 // not relevant for RequestTransferExit
+					set rbdiagInstanceSpecifier = instanceSpecifier
+					set rbdiagProcessIdentifier = processIdentifier
+				}
+			}
+
+			is DiagnosticCustomServiceInstance {
+				new genericServices {
+					set serviceId = customServiceClass.customServiceId // Custom service
+					set hasSubFuncId = false
+					set subFuncId = 0 // not relevant for Custom Service
+					set rbdiagInstanceSpecifier = instanceSpecifier
+					set rbdiagProcessIdentifier = processIdentifier
+				}
+			}
+
+			is DiagnosticRequestFileTransfer {
+				new genericServices {
+					set serviceId = 56 // RequestFileTransfer (0x38) service
+					set hasSubFuncId = false
+					set subFuncId = 0 // not relevant for RequestFileTransfer
+					set rbdiagInstanceSpecifier = instanceSpecifier
+					set rbdiagProcessIdentifier = processIdentifier
+				}
+			}
+
+			is DiagnosticRoutineControl new routines {
+				set routineName = shortName
+				set rbdiagInstanceSpecifier = instanceSpecifier
+				set rbdiagProcessIdentifier = processIdentifier
+				on routine as diagnosticRoutineRef {
+					set rid = id
+					var<uint> index = 0
+					list<uint32> dataElementProperties = [] // contains the min and max length for a subfunction
+					list<any> dataElementMap = []
+					dataElementMap = getMinAndMaxDataElementLengthForRoutine(diagnosticRoutineRef, false, 0)
+					while(index<size(dataElementMap)) {
+						dataElementProperties = dataElementMap[index]
+						new subfunction {
+							set type = dataElementProperties[0]
+							set minResponseLength = dataElementProperties[1]
+							set maxResponseLength = dataElementProperties[2]
+						}
+						index = index + 1
+					}
+				}
+			}
+			is DiagnosticReadDTCInformation {
+				new genericServices {
+					set serviceId = 25 // ReadDTCInformation (0x19) service
+					set hasSubFuncId = true
+					set subFuncId = getSubFuncIdForReadDTCInformation(it)
+					set rbdiagInstanceSpecifier = instanceSpecifier
+					set rbdiagProcessIdentifier = processIdentifier
+				}
+			}
+			is DiagnosticClearDiagnosticInformation {
+				new genericServices {
+					set serviceId = 20 // ClearDiagnosticInformation (0x14) service
+					set hasSubFuncId = false
+					set rbdiagInstanceSpecifier = instanceSpecifier
+					set rbdiagProcessIdentifier = processIdentifier
+				}
+			}
+			is DiagnosticControlDTCSetting {
+				new genericServices {
+					set serviceId = 133 // ControlDTCSetting (0x85) service
+					set hasSubFuncId = true
+					set subFuncId = 1
+					set rbdiagInstanceSpecifier = instanceSpecifier
+					set rbdiagProcessIdentifier = processIdentifier
+				}
+				new genericServices {
+					set serviceId = 133 // ControlDTCSetting (0x85) service
+					set hasSubFuncId = true
+					set subFuncId = 2
+					set rbdiagInstanceSpecifier = instanceSpecifier
+					set rbdiagProcessIdentifier = processIdentifier
+				}
+			}
+		}
+	}
+
+	subentrypoint DiagnosticServiceValidationConfiguration for DiaVrtepluginRbdiagUdsservices {
+		foreach manufacturerValidationOrders {
+			new serviceValidations {
+				set validationType = enum("MANUFACTURER_VALIDATION", "ValidationType")
+				set instanceSpecifier = getRbdiagInstanceSpecifier(it.pPortPrototypeInExecutable)
+				set processIdentifier = getRbdiagProcessIdentifier(it.process)
+			}
+		}
+		foreach supplierValidationOrders {
+			new serviceValidations {
+				set validationType = enum("SUPPLIER_VALIDATION", "ValidationType")
+				set instanceSpecifier = getRbdiagInstanceSpecifier(it.pPortPrototypeInExecutable)
+				set processIdentifier = getRbdiagProcessIdentifier(it.process)
+			}
+		}
+	}
+
+	subentrypoint DiagnosticSecurityLevelPortMapping for DiaVrtepluginRbdiagUdsservices new securityLevels {
+		on securityLevel {
+			set name = "DIA_SECURITY_LEVEL_" + shortName
+			set seedSize = seedSize ?: 0
+			set keySize = keySize ?: 0
+			set numFailedSecurityAccess = numFailedSecurityAccess ?: 0
+			set securityDelayTime = securityDelayTime ?: 0
+			referredby DiagnosticSecurityAccess with securityLevel {
+				set requestSeedId = requestSeedId ?: 0
+				set compareKeyId = requestSeedId + 1
+			}
+		}
+		set rbdiagInstanceSpecifier = getRbdiagInstanceSpecifier(it.pPortPrototypeInExecutable)
+		set rbdiagProcessIdentifier = getRbdiagProcessIdentifier(it.process)
+	}
+
+	///
+	/// @brief : API to get the authentication subfunction from Authentication Instance
+	/// @params : authentication : reference to DiagnosticAuthentication instance
+	/// @return : Subfunction value of the passed DiagnosticAuthentication instance
+	///
+	function getSubFunctionIdForAuthentication(DiagnosticAuthentication authentication) : uint {
+		on authentication {
+			is DiagnosticDeAuthentication {
+				return 0
+			}
+			is DiagnosticVerifyCertificateUnidirectional {
+				return 1
+			}
+			is DiagnosticVerifyCertificateBidirectional {
+				return 2
+			}
+			is DiagnosticProofOfOwnership {
+				return 3
+			}
+			is DiagnosticAuthenticationConfiguration {
+				return 8
+			}
+
+			error("Invalid authentication subfunction configured " + type(authentication))
+		}
+	}
+
+	///
+	/// @brief : API to get the value of the category of EcuReset based on the configuration
+	/// @params : ecuReset : reference to DiagnosticEcuReset node having configured category
+	/// @return : Value of the configured category of DiagnosticEcuReset
+	///
+	function getSubFuncIdForEcuReset(DiagnosticEcuReset ecuReset) : uint {
+		var<string> category = ecuReset.category
+		if(category == "HARD_RESET") {
+			return 1
+		}
+		if(category == "KEY_OFF_ON_RESET") {
+			return 2
+		}
+		if(category == "SOFT_RESET") {
+			return 3
+		}
+		if(category == "ENABLE_RAPID_POWER_SHUT_DOWN") {
+			return 4
+		}
+		if(category == "DISABLE_RAPID_POWER_SHUT_DOWN") {
+			return 5
+		}
+		var existCustomSubFunctionNumber = exists(ecuReset.customSubFunctionNumber)
+		if(existCustomSubFunctionNumber) {
+			return ecuReset.customSubFunctionNumber
+		}
+		else {
+			error "Invalid EcuReset category / subFuncNumber, category: " + category
+		}
+	}
+
+	///
+	/// @brief : API to get the value of the category of CommunicationControl based on the configuration
+	/// @params : comControl : reference to DiagnosticComControl node having configured category
+	/// @return : Value of the configured category of DiagnosticComControl
+	///
+	function getSubFuncIdForCommunicationControl(DiagnosticComControl comControl) : uint {
+		var<string> category = comControl.category
+		if(category == "ENABLE_RX_AND_TX") {
+			return 0
+		}
+		if(category == "ENABLE_RX_AND_DISABLE_TX") {
+			return 1
+		}
+		if(category == "DISABLE_RX_AND_ENABLE_TX") {
+			return 2
+		}
+		if(category == "DISABLE_RX_AND_TX") {
+			return 3
+		}
+		if(category == "ENABLE_RX_AND_DISABLE_TX_WITH_ENHANCE_ADDRESS_INFORMATION") {
+			return 4
+		}
+		if(category == "ENABLE_RX_AND_TX_WITH_ENHANCE_ADDRESS_INFORMATION") {
+			return 5
+		}
+		var existCustomSubFunctionNumber = exists(comControl.customSubFunctionNumber)
+		if(existCustomSubFunctionNumber) {
+			return comControl.customSubFunctionNumber
+		}
+		else {
+			error "Invalid CommunicationControl category / subFuncNumber, category: " + category
+		}
+	}
+	///
+	/// @brief : API to get the value of the category of ReadDTCInformation based on the configuration
+	/// @params : reportType : reference to DiagnosticReadDTCInformation node having configured category
+	/// @return : Value of the configured category of DiagnosticReadDTCInformation
+	///
+	function getSubFuncIdForReadDTCInformation(DiagnosticReadDTCInformation readDTC) : uint {
+		var<string> categoryVar = readDTC.category
+		list<string> listReadDtcCategory = []
+		list<uint> listReadDtcCategoryVal = []
+		listReadDtcCategory += "Reserved"
+		listReadDtcCategoryVal += 0x00
+		listReadDtcCategory += "REPORT_NUMBER_OF_DTC_BY_STATUS_MASK"
+		listReadDtcCategoryVal += 0x01
+		listReadDtcCategory += "REPORT_DTC_BY_STATUS_MASK"
+		listReadDtcCategoryVal += 0x02
+		listReadDtcCategory += "REPORT_DTC_SNAPSHOT_IDENTIFICATION"
+		listReadDtcCategoryVal += 0x03
+		listReadDtcCategory += "REPORT_DTC_SNAPSHOT_RECORD_BY_DTC_NUMBER"
+		listReadDtcCategoryVal += 0x04
+		listReadDtcCategory += "REPORT_DTC_EXT_DATA_RECORD_BY_DTC_NUMBER"
+		listReadDtcCategoryVal += 0x06
+		listReadDtcCategory += "REPORT_SUPPORTED_DTC"
+		listReadDtcCategoryVal += 0x0A
+		listReadDtcCategory += "REPORT_USER_DEF_MEMORY_DTC_BY_STATUS_MASK"
+		listReadDtcCategoryVal += 0x17
+		listReadDtcCategory += "REPORT_USER_DEF_MEMORY_DTC_SNAPSHOT_RECORD_BY_DTC_NUMBER"
+		listReadDtcCategoryVal += 0x18
+		index = indexof(listReadDtcCategory, categoryVar)
+		return listReadDtcCategoryVal[index]
+	}
+
+	///
+	/// @brief : API to find out dataElement with maximum bit offset for DataIdentifier service and calculate minimum and maximum lengths using that dataElement
+	/// @params : didContainerRef : reference to DiagnosticDataIdentifier node having all the associated dataElements
+	/// fAdditionalPayloadBytes : extra offset bytes representing sid, rid etc. which need to be added while calculating min and max length
+	/// @return : Returns list consisting calculated minimum and maximum length
+	///
+	function getMinAndMaxDataElementLengthForDid(DiagnosticDataIdentifier didContainerRef, uint32 fAdditionalPayloadBytes) : list<uint32> {
+		list<uint32> dataElementLengths = []
+		list<uint32> dataElementLengthsRet = []
+		var<DiagnosticParameter> dataElementWithLargestBitOffsetRef = null
+		var<uint32> bitOffsetMax = 0
+		var<uint32> bitOffsetVar = 0
+		var<bool> isVectorDataElement = false
+		var<uint32> totalDidSize = 0
+
+		on didContainerRef {
+			is DiagnosticDataIdentifier {
+				totalDidSize = didSize ?: 0
+				totalDidSize += fAdditionalPayloadBytes
+				// find out data element with maximum bit offset
+				foreach dataElements {
+					bitOffsetVar = bitOffset ?: 0
+					if(bitOffsetVar == 0) {
+						dataElementWithLargestBitOffsetRef = it
+					}
+					else if(bitOffsetVar> bitOffsetMax) {
+						bitOffsetMax = bitOffsetVar
+						dataElementWithLargestBitOffsetRef = it
+					}
+					on it {
+						foreach dataElements {
+							if(noempty(arraySizeSemantics) == "VARIABLE-SIZE") {
+								isVectorDataElement = true
+							}
+						}
+					}
+				}
+				dataElementLengths = getMinAndMaxDataElementLength(dataElementWithLargestBitOffsetRef, fAdditionalPayloadBytes)
+				// if Data Elements are not configured then set request value to 3 bytes i.e. (sid + did)
+				if(dataElementLengths ==[]) {
+					dataElementLengthsRet += fAdditionalPayloadBytes
+					dataElementLengthsRet += fAdditionalPayloadBytes
+				}
+				else {
+					if(isVectorDataElement) {
+						dataElementLengthsRet = dataElementLengths
+						if(totalDidSize> dataElementLengths[1]) {
+							error "Invalid Configuration for DID: 0x" + hex(id) + "(Gap after vector data element). DID Size Configured :" + totalDidSize + " . Kindly change did size to " + dataElementLengths[1]
+						}
+					}
+					else {
+						if(totalDidSize >= dataElementLengths[1]) {
+							dataElementLengthsRet += totalDidSize
+							dataElementLengthsRet += totalDidSize
+						}
+						else {
+							dataElementLengthsRet = dataElementLengths
+							if(0 == totalDidSize) {
+								warn "DID Size for DID 0x" + hex(id) + " is not configured. DID Size Configured :" + totalDidSize + " . Calculated Size: " + dataElementLengths[1] + " Setting calculated DID size."
+							}
+							else {
+								warn "DID Size configured for DID 0x" + hex(id) + " is invalid. DID Size Configured :" + totalDidSize + " . Calculated Size: " + dataElementLengths[1] + " Setting calculated DID size."
+							}
+						}
+					}
+				}
+			}
+		}
+
+		return dataElementLengthsRet
+	}
+
+	///
+	/// @brief : API to find out dataElement with maximum bit offset for RoutineControl service and calculate minimum and maximum lengths using that dataElement
+	/// @params : routineContainerRef : Reference to DiagnosticRoutineControl node having all the associated dataElements
+	/// calculateRequestParams : Parameter indicating minimum and maximum data length need to be calculated for Request or Response message
+	/// fAdditionalPayloadBytes : extra offset bytes representing sid, rid etc. which need to be added while calculating min and max length
+	/// @return : Returns list consisting calculated minimum and maximum length
+	///
+	function getMinAndMaxDataElementLengthForRoutine(DiagnosticRoutine routineContainerRef, bool calculateRequestParams, uint32 fAdditionalPayloadBytes) : list<any> {
+		list<uint32> dataElementLengths = []
+		list<any> dataElementMap = []
+		var<DiagnosticParameter> dataElementWithLargestBitOffsetRef = null
+		var<uint32> bitOffsetMax = 0
+		var<uint32> bitOffsetVar = 0
+
+		on routineContainerRef {
+			// Start Subroutine
+			on start {
+				if(calculateRequestParams == true) {
+					// Calculating min and max data length for request
+					foreach requests {
+						bitOffsetVar = bitOffset ?: 0
+						// find out data element with maximum bit offset
+						if(bitOffsetVar == 0) {
+							dataElementWithLargestBitOffsetRef = it
+						}
+						else if(bitOffsetVar> bitOffsetMax) {
+							bitOffsetMax = bitOffsetVar
+							dataElementWithLargestBitOffsetRef = it
+						}
+						dataElementLengths = getMinAndMaxDataElementLength(dataElementWithLargestBitOffsetRef, fAdditionalPayloadBytes)
+					}
+				}
+				else {
+					// Calculating min and max data length for response
+					foreach responses {
+						bitOffsetVar = bitOffset ?: 0
+						// find out data element with maximum bit offset
+						if(bitOffsetVar == 0) {
+							dataElementWithLargestBitOffsetRef = it
+						}
+						else if(bitOffsetVar> bitOffsetMax) {
+							bitOffsetMax = bitOffsetVar
+							dataElementWithLargestBitOffsetRef = it
+						}
+						dataElementLengths = getMinAndMaxDataElementLength(dataElementWithLargestBitOffsetRef, fAdditionalPayloadBytes)
+					}
+				}
+				// if Data Elements for startRoutine are not configured then set request value to 4 bytes i.e. (sid + subfunction + rid)
+				if(dataElementLengths ==[]) {
+					dataElementMap +=[0x01, fAdditionalPayloadBytes, fAdditionalPayloadBytes]
+				}
+				else {
+					dataElementMap +=[0x01, dataElementLengths[0], dataElementLengths[1]]
+				}
+			}
+			dataElementLengths = []
+			// Stop Subroutine
+			on stop {
+				if(calculateRequestParams == true) {
+					// Calculating min and max data length for request
+					foreach requests {
+						bitOffsetVar = bitOffset ?: 0
+						// find out data element with maximum bit offset
+						if(bitOffsetVar == 0) {
+							dataElementWithLargestBitOffsetRef = it
+						}
+						else if(bitOffsetVar> bitOffsetMax) {
+							bitOffsetMax = bitOffsetVar
+							dataElementWithLargestBitOffsetRef = it
+						}
+						dataElementLengths = getMinAndMaxDataElementLength(dataElementWithLargestBitOffsetRef, fAdditionalPayloadBytes)
+					}
+				}
+				else {
+					// Calculating min and max data length for response
+					foreach responses {
+						bitOffsetVar = bitOffset ?: 0
+						// find out data element with maximum bit offset
+						if(bitOffsetVar == 0) {
+							dataElementWithLargestBitOffsetRef = it
+						}
+						else if(bitOffsetVar> bitOffsetMax) {
+							bitOffsetMax = bitOffsetVar
+							dataElementWithLargestBitOffsetRef = it
+						}
+						dataElementLengths = getMinAndMaxDataElementLength(dataElementWithLargestBitOffsetRef, fAdditionalPayloadBytes)
+					}
+				}
+				// if Data Elements for stopRoutine are not configured then set request value to 4 bytes i.e. (sid + subfunction + rid)
+				if(dataElementLengths ==[]) {
+					dataElementMap +=[0x02, fAdditionalPayloadBytes, fAdditionalPayloadBytes]
+				}
+				else {
+					dataElementMap +=[0x02, dataElementLengths[0], dataElementLengths[1]]
+				}
+			}
+			dataElementLengths = []
+			// RequestResult Subroutine
+			on requestResult {
+				if(calculateRequestParams == true) {
+					// Calculating min and max data length for request
+					foreach requests {
+						bitOffsetVar = bitOffset ?: 0
+						// find out data element with maximum bit offset
+						if(bitOffsetVar == 0) {
+							dataElementWithLargestBitOffsetRef = it
+						}
+						else if(bitOffsetVar> bitOffsetMax) {
+							bitOffsetMax = bitOffsetVar
+							dataElementWithLargestBitOffsetRef = it
+						}
+						dataElementLengths = getMinAndMaxDataElementLength(dataElementWithLargestBitOffsetRef, fAdditionalPayloadBytes)
+					}
+				}
+				else {
+					// Calculating min and max data length for response
+					foreach responses {
+						bitOffsetVar = bitOffset ?: 0
+						// find out data element with maximum bit offset
+						if(bitOffsetVar == 0) {
+							dataElementWithLargestBitOffsetRef = it
+						}
+						else if(bitOffsetVar> bitOffsetMax) {
+							bitOffsetMax = bitOffsetVar
+							dataElementWithLargestBitOffsetRef = it
+						}
+						dataElementLengths = getMinAndMaxDataElementLength(dataElementWithLargestBitOffsetRef, fAdditionalPayloadBytes)
+					}
+				}
+				// if Data Elements for stopRoutine are not configured then set request value to 4 bytes i.e. (sid + subfunction + rid)
+				if(dataElementLengths ==[]) {
+					dataElementMap +=[0x03, fAdditionalPayloadBytes, fAdditionalPayloadBytes]
+				}
+				else {
+					dataElementMap +=[0x03, dataElementLengths[0], dataElementLengths[1]]
+				}
+			}
+		}
+		return dataElementMap
+	}
+
+	///
+	/// @brief : API to calculate minimum and maximum lengths from that dataElement having highest bit offset
+	/// @params : dataElementRef : Reference to dataElement with highest bit offset
+	/// fAdditionalPayloadBytes : Extra offset bytes representing sid, did etc. which need to be added while calculating min and max length
+	/// @return : Returns list consisting calculated minimum and maximum length
+	///
+	function getMinAndMaxDataElementLength(DiagnosticParameter dataElementRef, uint32 fAdditionalPayloadBytes) : list<uint32> {
+		list<uint32> dataElementLengths = []
+		var<uint32> bitOffsetMax = 0
+		var<uint32> arraySizeSemanticsVar = 0
+		var<uint32> maxNumberOfElementsVar = 0
+		var<uint32> baseTypeSizeVar = 0
+		on dataElementRef {
+			// Extract the bit offset of dataElement having maximum bit offset value
+			bitOffsetMax =(bitOffset / 8) ?: 0
+			foreach dataElements {
+				// Extract arraySizeSemantics to get if dataElement is Scalar or Vector (if configured)
+				if(noempty(arraySizeSemantics) == "FIXED-SIZE" || noempty(arraySizeSemantics) == null) {
+					arraySizeSemanticsVar = 0
+				}
+				else {
+					arraySizeSemanticsVar = 1
+				}
+				// Extract maxNumberOfElements to get size of the array (if configured)
+				maxNumberOfElementsVar = maxNumberOfElements ?: 0
+
+				on swDataDefProps {
+					foreach swDataDefPropsVariants {
+						on baseType {
+							on baseTypeDefinition is BaseTypeDirectDefinition {
+								// Extract baseTypeSize to get size of dataElement with maximum bit offset (if configured)
+								baseTypeSizeVar =(baseTypeSize / 8) ?: 0
+							}
+						}
+					}
+				}
+			}
+		}
+		var<uint32> dataElementByteCount = 0
+		// Calculation of total size of the dataElement with max bit offset which is number of elements * size of individual element
+		if(maxNumberOfElementsVar == 0) {
+			dataElementByteCount = baseTypeSizeVar
+		}
+		else {
+			dataElementByteCount =(baseTypeSizeVar * maxNumberOfElementsVar)
+		}
+
+		var<uint32> minMessagePayloadLength = 0
+		var<uint32> maxMessagePayloadLength = 0
+		// Calculate the minimum length of which is length of all the data elements except the data element with highest bit offset
+		minMessagePayloadLength = bitOffsetMax + fAdditionalPayloadBytes
+		// Maximum length is size of all the data element (i.e. add the size of the last data element which might be vector)
+		maxMessagePayloadLength = minMessagePayloadLength + dataElementByteCount
+		// If last data element is also scalar then minimum and maximum data lengths are same
+		if(arraySizeSemanticsVar == 0) {
+			minMessagePayloadLength = maxMessagePayloadLength
+		}
+
+		dataElementLengths += minMessagePayloadLength
+		dataElementLengths += maxMessagePayloadLength
+
+		return dataElementLengths
+	}
+
+	///
+	/// @brief : API to get List of all the configured session IDs
+	/// @params : None
+	/// @return : Returns true if extraction of session is successful
+	///
+	function getListOfAllSessions() : bool {
+		var<bool> result = false
+		on diagnosticExtractVar foreach elements on diagnosticCommonElement {
+			is DiagnosticSession {
+				listOfAllSessions += id
+				result = true
+			}
+		}
+		return result
+	}
+
+	///
+	/// @brief : API to get Process ShortName value from ProcessDesign class
+	/// @params : ProcessDesign class
+	/// @return : Process shortname string value
+	///
+	function getRbdiagProcessIdentifier(ProcessDesign processDesignContainer) : string {
+		on processDesignContainer {
+			referredby Process with design {
+				return shortName
+			}
+		}
+	}
+
+	///
+	/// @brief : API to get Process ShortName value from ProcessDesign class
+	/// @params : ProcessDesign class
+	/// @return : Process shortname string value
+	///
+	function getRbdiagProcessIdentifier(ProcessDesign processDesignContainer) : string {
+		on processDesignContainer {
+			referredby Process with design {
+				return shortName
+			}
+		}
+	}
+
+	///
+	/// @brief : API to construct InstanceSpecifier value from iref
+	/// @params : PortPrototypeInExecutable reference
+	/// @return : InstanceSpecifier string value
+	///
+	function getRbdiagInstanceSpecifier(AbstractPortPrototypeInExecutableInstanceRef iref) : string {
+		var<string> instanceSpecifier = null
+		on iref {
+			// Extracting the Instance specifier string which is represented as shortnames of executable/contextRootSwComponentPrototype/contextComponentPrototypes/targetPPortPrototype
+			is PPortPrototypeInExecutableInstanceRef {
+				on contextRootSwComponentPrototype on executable {
+					instanceSpecifier = shortname(it)
+				}
+				on contextRootSwComponentPrototype {
+					instanceSpecifier = instanceSpecifier + "/" + shortname(it)
+				}
+				foreach contextComponentPrototypes {
+					instanceSpecifier = instanceSpecifier + "/" + shortname(it)
+				}
+				on targetPPortPrototype {
+					instanceSpecifier = instanceSpecifier + "/" + shortname(it)
+				}
+			}
+			// Extracting the Instance specifier string which is represented as shortnames of executable/contextRootSwComponentPrototype/contextComponentPrototypes/targetRPortPrototype
+			is RPortPrototypeInExecutableInstanceRef {
+				on contextRootSwComponentPrototype on executable {
+					instanceSpecifier = shortname(it)
+				}
+				on contextRootSwComponentPrototype {
+					instanceSpecifier = instanceSpecifier + "/" + shortname(it)
+				}
+				foreach contextComponentPrototypes {
+					instanceSpecifier = instanceSpecifier + "/" + shortname(it)
+				}
+				on targetRPortPrototype {
+					instanceSpecifier = instanceSpecifier + "/" + shortname(it)
+				}
+			}
+		}
+		return instanceSpecifier
+	}
+
+	///
+	/// @brief : API to construct Memory Destination file name depending on destination memory configured
+	/// @params : DiagnosticMemoryDestination class
+	/// @return : Filename String value
+	///
+	function getFileName(DiagnosticMemoryDestination memoryDest) : string {
+		on memoryDest {
+			is DiagnosticMemoryDestinationUserDefined {
+				if(exists(it.memoryId)) {
+					if(it.memoryId<10) {
+						return "/" + "0001" + "-demUser00" + it.memoryId
+					}
+					else if(it.memoryId<100) {
+						return "/" + "0001" + "-demUser0" + it.memoryId
+					}
+					else {
+						return "/" + "0001" + "-demUser" + it.memoryId
+					}
+				}
+				else {
+					return "/" + "0001" + "-demUser000"
+				}
+			}
+			return "/" + "0001" + "-demPrimary"
+		}
+	}
+
+	///
+	/// @brief : Function to calculate fnv_1a hash (32-bit) of a string
+	/// @params : String to hash
+	/// @return : fnv_1a hash as uint32
+	///
+	function getFnv1aHash(string text) : uint32 {
+
+		var<uint32> fnv_offset_basis = 2166136261
+		var<uint32> fnv_prime = 16777619
+		var<uint32> result = fnv_offset_basis
+
+		do text.split("").ascii().{
+			var<uint32> val = it
+			result =(result ^ val)
+			result = result * fnv_prime
+			result = result & 0xFFFFFFFF // Take only the lower 32 bits
+		}
+		return result
+	}
+
+	///
+	/// @brief : Function to check if service instance is configured
+	/// @params : instanceRef: reference to service instances
+	///           instanceType: service instance to be configured
+	/// @return : true: if at lease one service instance exits
+	///
+	function validateServiceInstance(DiagnosticServiceInstance instanceRef, string instanceType) : bool {
+		foreach instanceRef {
+			if(it.type() == instanceType) {
+				return true
+			}
+		}
+		return false
+	}
+
+}

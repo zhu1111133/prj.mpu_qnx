@@ -1,0 +1,4 @@
+junit-xml == 1.9
+# To avoid conflicts between ara-dev and pytatoo versions, we use ara-meta  
+ara-dev==2.3.5.3670885631.dev2
+pytatoo==4.1.0

@@ -1,0 +1,164 @@
+@startuml FGCTRL
+
+hide footbox 
+!pragma teoz true
+box "FG" #LightGoldenRodYellow 
+
+box "PIPCSTM" #LightSeaGreen
+participant PipcMessageSTM order 18
+end box
+
+
+box "FGCTRL" #LightBlue
+participant FGCTRL_FuncGroupController as fgctrl order 10
+participant FGCTRL_FuncGroupRequest as FGrequest order 11
+participant FGCTRL_FuncGroupRequestContainer as FGReqContainer order 12
+end box
+end box 
+participant Caller order 1
+box "utils" #LightYellow
+participant utils_PipcChannelSTM
+participant utils_thread
+end box
+
+!pragma teoz true
+note over fgctrl
+handle the ExM-external communication
+with entities wishing to change or
+read Function Group States
+end note
+/ note over FGrequest
+Manages a single "set state" request
+end note
+/ note over FGReqContainer
+container allows finding currently 
+active FuncGroupRequest
+end note
+
+
+==FuncGroupStateChanged==
+
+Caller -> fgctrl: FuncGroupStateChanged(group, state)
+activate fgctrl 
+fgctrl -> fgctrl : FuncGroupStateChangedInternal(group)
+fgctrl -> FGReqContainer : GetRequest(group, &request) 
+break invalid arguments 
+    fgctrl <-- FGReqContainer : INVALID_ARGUMENTS
+end 
+FGReqContainer -> FGReqContainer : findRequest(group)
+Loop maxNrOfRequests
+    FGReqContainer -> FGrequest : GetFunctionGroupId()
+    FGReqContainer <-- FGrequest : funcGroupStateId
+    FGReqContainer -> FGrequest : IsUnused()
+    FGrequest -> FGrequest : GetState()
+end 
+break  request not found 
+    FGrequest --> FGReqContainer : nullptr
+    fgctrl <-- FGReqContainer : GENERAL_ERROR
+end
+FGrequest --> FGReqContainer : true
+fgctrl <-- FGReqContainer : FuncGroupRequest* 
+fgctrl -> FGrequest :FuncGroupStateChanged(state, translator)
+break funcGroupStateId = state_ 
+    fgctrl <-- FGrequest : OK
+else CANCELED = state
+    fgctrl <-- FGrequest : CANCELLED
+end 
+FGrequest -> FGrequest : FuncGroupStateChanged(state_, translator, result)
+FGrequest -> FGrequest : GetState()
+break !=is WaitForResult
+    note over FGrequest
+        INVALID_STATE
+    end note 
+end
+FGrequest -> FGrequest : SendSetStateResponse(cause, translator) 
+FGrequest -> MFE : GetFuncGroup(funcGroupId, funcGroupName)
+break result =! OK 
+    note over FGrequest 
+        Translating FGID failed
+    end note
+end 
+FGrequest -> MFE :GetFuncGroupState(FGId, FGStateId, FGStateName)
+break result =! OK 
+    note over FGrequest 
+        Translating FGID failed
+    end note
+end 
+activate PipcMessageSTM
+FGrequest -> PipcMessageSTM : transactionId, SET_STATE_RESPONSE, result, funcGroupName, funcGroupStateName
+FGrequest <-- PipcMessageSTM : response
+deactivate PipcMessageSTM
+FGrequest -> utils_PipcChannelSTM: SendMessage(&response)
+FGrequest -> FGrequest : SetState(State::Unused)
+note over FGrequest
+    State set to Unused 
+end note 
+deactivate fgctrl
+
+==FuncGroupStateChangedWithCauseOfFailure==
+
+Caller -> fgctrl: FuncGroupStateChanged(group,state,cause)
+activate fgctrl 
+fgctrl -> fgctrl : FuncGroupStateChangedInternal(group)
+fgctrl -> FGReqContainer : GetRequest(group, &request) 
+break invalid arguments 
+    fgctrl <-- FGReqContainer : INVALID_ARGUMENTS
+end 
+FGReqContainer -> FGReqContainer : findRequest(group)
+Loop maxNrOfRequests
+    FGReqContainer -> FGrequest : GetFunctionGroupId()
+    FGReqContainer <-- FGrequest : funcGroupStateId
+    FGReqContainer -> FGrequest : IsUnused()
+    FGrequest -> FGrequest : GetState()
+end 
+break  request not found 
+    FGrequest --> FGReqContainer : nullptr
+    fgctrl <-- FGReqContainer : GENERAL_ERROR
+end
+FGrequest --> FGReqContainer : FuncGroupRequest
+FGrequest -> FGrequest : FuncGroupStateChanged(state, translator, cause)
+FGrequest -> FGrequest : IsWaitingForResult()
+break State != WaitForResult 
+    note over FGrequest
+        State set to Unused
+    end note 
+end
+FGrequest -> FGrequest : SendSetStateResponse(cause, translator) 
+FGrequest -> MFE : GetFuncGroup(funcGroupId, funcGroupName)
+break result =! OK 
+    note over FGrequest 
+        Translating FGID failed
+    end note
+end 
+FGrequest -> MFE :GetFuncGroupState(FGId, FGStateId, FGStateName)
+break result =! OK 
+    note over FGrequest 
+        Translating FGID failed
+    end note
+end 
+activate PipcMessageSTM
+FGrequest -> PipcMessageSTM : transactionId, SET_STATE_RESPONSE, result, funcGroupName, funcGroupStateName
+FGrequest <-- PipcMessageSTM : response
+deactivate PipcMessageSTM
+FGrequest -> utils_PipcChannelSTM: SendMessage(&response)
+FGrequest -> FGrequest : SetState(State::Unused)
+note over FGrequest
+    State set to Unused 
+end note 
+deactivate fgctrl
+
+== initialize==
+Caller -> fgctrl: StartWaitingForRequests()
+activate fgctrl
+fgctrl -> utils_PipcChannelSTM : Init(server, client)
+break result not OK
+    Caller <-- fgctrl: result
+end
+fgctrl -> utils_thread : create(readTHread,"EM_FgControl")
+break result not OK
+    Caller <-- fgctrl: result
+end
+fgctrl <-- Caller:  OK
+deactivate fgctrl
+
+@enduml

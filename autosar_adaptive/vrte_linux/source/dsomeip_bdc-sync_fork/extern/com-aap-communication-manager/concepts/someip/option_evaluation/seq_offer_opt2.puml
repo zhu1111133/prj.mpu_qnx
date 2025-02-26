@@ -1,0 +1,26 @@
+@startuml OfferService
+title Offer Service
+hide footbox
+box
+actor user_code
+create "MyServiceSkeleton" as skeleton
+user_code -> skeleton: create
+user_code -> skeleton : OfferService()
+skeleton -> protocol_handler_factory : getUdpPort(portConfig)
+protocol_handler_factory -> protocol_handler_factory : checkExistingPorts()
+create udp_handler
+protocol_handler_factory -> udp_handler: port_ref = create
+protocol_handler_factory -> udp_handler : addReceiver(serviceId)
+skeleton <-- protocol_handler_factory : port_ref
+end box
+box
+participant service_discovery_manager
+end box
+
+skeleton ->> service_discovery_manager : [OfferService (service_id, port_info, ttl)]
+note over skeleton: Which config to forward?
+service_discovery_manager -> service_discovery_manager : startSdOfferStateMachine
+boundary network
+service_discovery_manager ->> network : SDMessage
+
+@enduml

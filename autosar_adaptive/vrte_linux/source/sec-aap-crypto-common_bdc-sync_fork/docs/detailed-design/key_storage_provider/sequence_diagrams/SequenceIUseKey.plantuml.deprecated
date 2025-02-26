@@ -1,0 +1,50 @@
+@startuml SequenceSetKey
+
+Lib -> SomeTransformationCtx : ReqId::<SetKey>
+
+alt usedKeyHandle!=0
+    SomeTransformationCtx -> IRamKeyContainer : DecrementRefCount(usedKeyHandle)
+    SomeTransformationCtx <-- IRamKeyContainer
+end alt
+
+SomeTransformationCtx -> IRamKeyContainer : GetContentProps(newKeyHandle)
+SomeTransformationCtx <-- IRamKeyContainer
+
+SomeTransformationCtx -> SomeTransformationCtx : Check that ContentProps are matching for requested operation
+
+alt contentProps matching
+    SomeTransformationCtx -> IRamKeyContainer : Find(newKeyHandle)
+    SomeTransformationCtx <-- IRamKeyContainer
+
+    note over SomeTransformationCtx, IRamKeyContainer
+        Find can directly increment the refcount. However care has to be taken, since still a call to DecrementRefCount is mandatory
+
+        SomeTransformationCtx -> IRamKeyContainer : InrementRefCount(newKeyHandle)
+        SomeTransformationCtx <-- IRamKeyContainer
+    end note
+    SomeTransformationCtx -> SomeTransformationCtx : Save Handle & Pointer
+end alt
+
+Lib <-- SomeTransformationCtx : status
+
+== Perform keyed Operation ==
+
+Lib -> SomeTransformationCtx : ReqId::<PerformKeyedOperation>
+
+SomeTransformationCtx -> SomeTransformationCtx : Use key via storedPointer
+
+Lib <-- SomeTransformationCtx
+
+== Close Transformation Ctx ==
+
+Lib -> SomeTransformationCtx : <CloseCtx>
+
+alt usedKeyHandle!=0
+    SomeTransformationCtx -> IRamKeyContainer : DecrementRefCount(keyHandle)
+    SomeTransformationCtx <-- IRamKeyContainer
+end alt
+
+Lib <-- SomeTransformationCtx
+destroy SomeTransformationCtx
+
+@enduml

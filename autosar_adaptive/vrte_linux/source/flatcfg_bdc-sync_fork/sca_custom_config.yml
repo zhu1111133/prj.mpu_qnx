@@ -1,0 +1,3 @@
+exclude_path: ["/examples"]
+
+custom_include_path: []

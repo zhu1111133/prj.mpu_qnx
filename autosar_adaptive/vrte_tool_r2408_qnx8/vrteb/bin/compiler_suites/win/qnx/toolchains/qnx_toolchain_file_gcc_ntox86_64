@@ -1,0 +1,73 @@
+#####################################################################################################
+##                                                                                                 ##
+##                        Copyright (c) 2023 ETAS GmbH. All rights reserved.                       ##
+## The reproduction, distribution and utilization of this document as well as the communication    ##
+## of its contents to others without explicit authorization is prohibited. Offenders will be held  ##
+## liable for the payment of damages. All rights reserved in the event of the grant of a patent,   ##
+## utility model or design.                                                                        ##
+#####################################################################################################
+
+set(CMAKE_SYSTEM_NAME QNX)
+
+# Using <arch>_cxx causes linking against the LLVM C++ Std Library (libc++) in the QNX SDK. 
+set(arch gcc_ntox86_64_cxx)
+set(VRTEB_CURRENT_COMPILER_ARCH ${arch} CACHE STRING "" FORCE)
+
+set(CMAKE_C_COMPILER qcc)
+set(CMAKE_C_COMPILER_TARGET ${arch})
+
+set(CMAKE_CXX_COMPILER q++)
+set(CMAKE_CXX_COMPILER_TARGET ${arch})
+
+set(CMAKE_ASM_COMPILER qcc)
+set(CMAKE_ASM_TARGET ${arch})
+
+set(CMAKE_AR ntox86_64-ar CACHE STRING "QNX ar program" FORCE)
+set(CMAKE_LINKER ntox86_64-ld CACHE STRING "QNX linker program" FORCE)
+set(CMAKE_RANLIB ntox86_64-ranlib CACHE STRING "QNX ranlib program" FORCE)
+set(CMAKE_OBJCOPY ntox86_64-objcopy CACHE STRING "QNX objcopy program" FORCE)
+set(CMAKE_STRIP ntox86_64-strip CACHE STRING "QNX strip program" FORCE)
+
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
+
+set(CMAKE_FIND_ROOT_PATH "$ENV{RB_VRTE_dependencies}" "$ENV{RB_VRTEB_SDK_TARGET}" "$ENV{RB_VRTEB_SDK_TARGET}/opt/vrte" "$ENV{QNX_TARGET}/x86_64" "$ENV{QNX_TARGET}")
+
+include_directories("$ENV{RB_VRTEB_SDK_TARGET}/include")
+include_directories("$ENV{RB_VRTEB_SDK_TARGET}/usr/include")
+include_directories("$ENV{RB_VRTEB_SDK_TARGET}/opt/vrte/include")
+
+
+set(CMAKE_C_FLAGS $ENV{VRTEB_C_FLAGS} CACHE STRING "" FORCE)    
+set(CMAKE_CXX_FLAGS $ENV{VRTEB_CXX_FLAGS} CACHE STRING "" FORCE)
+set(CMAKE_ASM_FLAGS $ENV{VRTEB_ASM_FLAGS} CACHE STRING "" FORCE)
+set(CMAKE_EXE_LINKER_FLAGS $ENV{VRTEB_LINKER_FLAGS} CACHE STRING "" FORCE)
+set(CMAKE_SHARED_LINKER_FLAGS $ENV{VRTEB_LINKER_FLAGS} CACHE STRING "" FORCE)
+set(CMAKE_STATIC_LINKER_FLAGS $ENV{VRTEB_LINKER_FLAGS} CACHE STRING "" FORCE)
+set(CMAKE_MODULE_LINKER_FLAGS $ENV{VRTEB_LINKER_FLAGS} CACHE STRING "" FORCE)
+
+#avoid default compiler flags from cmake
+set(CMAKE_C_FLAGS_RELEASE "" CACHE STRING "" FORCE)
+set(CMAKE_CXX_FLAGS_RELEASE "" CACHE STRING "" FORCE)
+
+#avoid installation under "Program Files" on Windows or "/usr/local" on Linux hosts
+set(CMAKE_INSTALL_PREFIX "" CACHE STRING "" FORCE)
+
+# To avoid RPATH issue in Windows
+set(CMAKE_BUILD_WITH_INSTALL_RPATH TRUE)
+
+# For position independent code
+if(NOT ${CMAKE_TOOLCHAIN_FILE} STREQUAL "")
+    cmake_path(GET CMAKE_TOOLCHAIN_FILE PARENT_PATH CMAKE_TOOLCHAIN_DIR)
+    set(CMAKE_PROJECT_INCLUDE "${CMAKE_TOOLCHAIN_DIR}/toolchain-include.cmake" CACHE STRING "" FORCE)
+endif()
+
+# include variant specific values
+if(EXISTS "$ENV{RB_CMAKE_VARIANT_CONFIG}")
+    # Not set yet, set to avoid warning
+    cmake_policy(SET CMP0011 NEW) 
+    cmake_policy(SET CMP0054 NEW)
+    include("$ENV{RB_CMAKE_VARIANT_CONFIG}")
+endif()

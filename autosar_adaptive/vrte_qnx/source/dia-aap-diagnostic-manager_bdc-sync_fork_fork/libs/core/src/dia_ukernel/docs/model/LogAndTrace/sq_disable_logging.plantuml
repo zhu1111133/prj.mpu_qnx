@@ -1,0 +1,39 @@
+' \copyright  (c) 2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+@startuml
+
+actor Client
+participant Logger
+participant LogContext
+
+Client ->  Logger : setLoggerMode( false )
+note right
+   set logging mode on global level. Logging is enabled for all traces 
+   (on global and context level)
+end note
+
+Logger ->  Logger : setActive( false )
+
+loop over all contexts in context repo
+   Logger ->  LogContext : setMode( false )
+   LogContext -> LogContext : setActive( false )
+   Logger <-- LogContext
+end
+
+Client <-- Logger
+
+...
+
+Client ->  Logger : setLoggerModeContext( ctxtID, false )
+note right
+   Enables logging only for the given trace context.
+end note
+
+Logger ->  LogContext : mContextRep[ctxtID]->setMode( false )
+LogContext -> LogContext : setActive( false )
+Logger <-- LogContext
+Client <-- Logger
+
+...
+
+@enduml

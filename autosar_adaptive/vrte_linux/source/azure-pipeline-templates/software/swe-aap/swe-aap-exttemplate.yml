@@ -1,0 +1,2592 @@
+# ********************************************************************************************************************
+# *                                                                                                                  *
+# * COPYRIGHT RESERVED, Robert Bosch GmbH, 2021. All rights reserved.                                                *
+# * The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+# * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+# * All rights reserved in the event of the grant of a patent, utility model or design.                              *
+# *                                                                                                                  *
+# ********************************************************************************************************************
+
+# ========================================================================
+#                              Parameters
+# ========================================================================
+parameters:
+  # The below agent pool is used by default for all pipeline stages.
+  - name: Pool
+    type: string
+    default: "vrte-build-agent-pool"
+
+  # At the job level, job specific agent pools will be used if specified.
+  - name: prepareJobPool
+    type: string
+    default: "vrte-build-agent-pool"
+
+  - name: MainlineBranchName
+    type: string
+    default: "develop-vrte"
+
+  - name: UtLibPath
+    type: string
+    default: ""
+
+    # The full name of the package that will be published when running a build on this repository using this azure pipeline file.
+    # If not given/empty and also none of the "CompClusterName" and "CompPackageName" parameters are given then by default the git
+    # repo name is taken as the package name.
+    # ATTENTION: If the repository where this azure pipeline file is located shall be creating multiple component specific packages then this
+    # parameter MUST NOT be used but instead the "Comp..." ones since the "Comp..." parameters are also an implicit activation switch for
+    # special dependency resoluton related behaviour
+  - name: PackageName
+    type: string
+    default: ""
+
+    # ----- Multiple packages per Git repo context - Parameters - START -------- #
+    #
+    # Parameters required to specify the package name in a multi package per repo context
+    #
+    # ATTENTION: Do NOT USE these parameters if the repository is only resulting in a single package since the "Comp..." parameters are also an
+    #   implicit activation switch for special dependency resoluton related behaviour (custom dependencies file) that will fail in a single package
+    #   per repo context.
+    # PackageName=CompClusterName-CompPackageName
+  - name: CompClusterName # name of architecturally defined component cluster that this repository belongs to
+    type: string
+    default: ""
+  - name: CompPackageName # the name of the component(s) within the cluster for which the package will be created for
+    type: string
+    default: ""
+    # ----- Multiple packages per Git repo context - Parameters - END ---------- #
+
+  - name: CachingDirectory
+    type: string
+    default: "/host" # Adjust accordingly to the docker volume mount options
+
+  - name: timeoutInMinutes # How long to run the job before automatically cancelling. Applicable for all jobs.
+    type: number
+    default: 90
+
+  # Regular expression which matches the name of the variants which have to be ignored during the pipeline run
+  # Example to run `prp_class1_qnx_qemu_x86_VRTEonQNX` only: `VRTEonLinux|AR_21_11_enabler_QEMU_QNX_VRTEonQNX|prp_class1_qnx_rcarh3_VRTEonQNX`
+  - name: ignore_variants_regex
+    type: string
+    default: "UNDEFINED"
+
+  - name: astreeLicenceServerAddress
+    type: string
+    default: "139.15.232.102@42424"
+
+  - name: min_severity_level_mandatory_sca_checks
+    type: string
+    default: "9"
+
+  # Notation for several servers irrelevant if IP/FQDN: "<port>@<ip>:<port>@<fqdn>"
+  - name: qnxLicenceServerAddress
+    type: string
+    default: "6287@rb-lic-qnxlm-cloud.bosch.tech"
+
+  - name: isStaticCodeAnalysisEnabled
+    type: boolean
+    default: true
+
+  - name: lizard_code_duplicate_detector_enabled
+    displayName: Flag for the lizard code duplicate detector step of the VRTE_AAP_SRC_CODE_METRICS job
+    type: boolean
+    default: false
+
+  - name: lizard_exclude
+    displayName: Exclude files for lizard of the VRTE_AAP_SRC_CODE_METRICS. Multiple patterns can be specificed (see https://github.com/terryyin/lizard#options).
+    type: string
+    default: '-x "./dependencies/*" -x "*/boost/*"'
+
+    # ---- Parameter defines required folders for Static Code Analysis ----
+    # By default 'src' or 'source' folder is considered for SCA in the pipeline run
+    # If different folders (other than source or src) or more folders have to be analysed, then 'SCAIncludes' is passed as parameter from azure-pipelines.yml
+    #
+    # Example : SCAIncludes: 'source daemon' ( Folders separated by space )
+    # Will be cleaned by https://dev.azure.com/bosch-denso-common/VRTE-Infrastructure/_workitems/edit/24237/
+  - name: SCAIncludes
+    type: string
+    default: "src source"
+
+  - name: shallPublishStaticWebsite
+    displayName: Publish static website?
+    type: boolean
+    default: true
+
+  - name: shallDownloadWorkItems
+    displayName: Download Azure Boards WIs for linking?
+    type: boolean
+    default: true
+
+  - name: exportedWorkItemsProjectName
+    displayName: Name of Azure project containing work items to be exported
+    type: string
+    default: "VRTE-Infrastructure"
+
+  - name: exportedWorkItemsPipelineId
+    displayName: ID of Azure pipeline containing work item json as artifact. Pipeline is in project defined by "exportedWorkItemsProjectName"
+    type: number
+    default: 80
+
+  # Conan Package that contains process bundle for VRTE (e.g. vrte-docs-conf, docs_as_code_theme) that is installed into
+  # git repo root before the sphinx build is started.
+  - name: vrte_process_bundle_package
+    displayName: Conan package containing VRTE process bundle
+    type: string
+    default: "vrte-process-bundle/2.0.0@vrte-ci/stable"
+
+  # When true, sphinx-build will run with option '-j auto' and distributes build over number of available CPUs
+  # Currently default set to false to avoid breaking changes as parallel build might result in individual build problems
+  - name: parallelDocsBuild
+    displayName: Runs sphinx-build with option to distribute build over auto number of CPUs
+    type: boolean
+    default: false
+
+  - name: fail_on_docu_build_warnings
+    displayName: "Sphinx-build with '-W' instead of '-w' to fail on warnings, won't produce _sphinx_warnings.log"
+    type: boolean
+    default: false
+
+  - name: docsBuildForPR
+    displayName: Will execute the doc stage also in PR builds
+    type: boolean
+    default: false
+
+  - name: ossScanCentralIgnoreListPackage
+    displayName: Conan package containing central ignore list for OSS Scan
+    type: string
+    default: oss-scan-central-ignore-list/1.0.0@vrte-ci/tools
+
+  - name: customUnitTestSteps
+    type: stepList
+    default: []
+
+  - name: customBinaryTestSteps
+    type: stepList
+    default: []
+
+  - name: customComponentTestSteps
+    type: stepList
+    default: []
+
+  - name: customUnitTestImageName
+    type: string
+    default: vrte-build-images/qnx-runtime-image_7_1:1.1.2
+
+  - name: customUnitTestImageOptions
+    type: string
+    default: "--device=/dev/kvm"
+
+  - name: customBinaryTestImageName
+    type: string
+    default: vrte-build-images/ubuntu2004-extended:2.0.5
+
+  - name: customBinaryTestImageOptions
+    type: string
+    default: "--device=/dev/kvm"
+
+  - name: customComponentTestImageName
+    type: string
+    default: vrte-build-images/ubuntu2004-extended:2.0.5
+
+  - name: customComponentTestImageOptions
+    type: string
+    default: "--device=/dev/kvm"
+
+  - name: customPostBuildSteps
+    type: stepList
+    default: []
+
+  - name: shallEnableVrtebPrePostCommands
+    type: boolean
+    default: true
+
+  - name: VrtebPrePostCommandsCustomParam
+    type: string
+    default: ""
+
+  - name: enableCtcLicenseCheck
+    displayName: Enable/Disable CTC license checkout for FCs. True/true for enabling or false/False for disabling CTC license checkout
+    type: boolean
+    default: true
+
+  # ------------------------------------------------
+  # Variant Configuration related
+  # ------------------------------------------------
+  - name: MatrixFile # json file from variant config sets package for matrix setup
+    type: string
+    default: "pipeline_matrix_swe.json"
+  - name: VariantDataPackageName  # name of Conan package where the variant configuration data is contained
+    type: string
+    default: "system_variant_profiles"
+  - name: VariantDataPackageVersion  # Version string
+    type: string
+  - name: VariantDataPackageChannel # Channel string
+    type: string
+    default: "stable"
+  - name: VariantDataPackageUser # User string
+    type: string
+    default: "vrte-ci"
+
+  # Overwrites the settings by the system_variant_profiles's `build_branch_policy` entries.
+  # Branch types will be calculated by https://dev.azure.com/bosch-denso-common/VRTE-Infrastructure/_git/node_semver_tool?path=/helper/branch_to_channel.py
+  # Example usage:
+  #  default:
+  #    prp_class1_linux_rcarh3_VRTEonLinux: stable, prerelease, feature
+  #    prp_class1_qnx_rcarh3_VRTEonQNX: stable, prerelease
+  # Expected outcome: {'prp_class1_linux_rcarh3_VRTEonLinux': 'stable, prerelease, feature', 'prp_class1_qnx_rcarh3_VRTEonQNX': 'stable, prerelease'}
+  - name: BuildBranchPolicyOverwrite
+    type: object
+    default: []
+
+  # ------------------------------------------------
+  # Conan related
+  # ------------------------------------------------
+  # To be used for common configuration, will be installed first using conan config install
+  - name: conan_config_repo_name # Name of git repo where the conan configuration is located to be used
+    type: string
+    default: "default"
+  - name: conan_config_repo_project_name # Name of AZDO project that contains the GIT repo
+    type: string
+    default: "default"
+    # Ref (=version) of conan config repo to use, either full branch name (e.g. feature/1345_impl_a_feature) or tag name (e.g. 1.0.0)
+  - name: conan_config_repo_version_ref
+    type: string
+    default: "default"
+
+  # To be used for org specific configuration, will be installed after the above defined conan configuration is installed using conan config install command
+  - name: conan_config_repo2_enabled # 'true' if second conan config repo shall be used, anything else if not
+    type: string
+    default: "default"
+  - name: conan_config_repo2_name # Name of git repo where the conan configuration is located to be used
+    type: string
+    default: "default"
+  - name: conan_config_repo2_project_name # Name of AZDO project that contains the GIT repo
+    type: string
+    default: "default"
+    # Ref (=version) of conan config repo to use, either full branch name (e.g. feature/1345_impl_a_feature) or tag name (e.g. 1.0.0)
+  - name: conan_config_repo2_version_ref
+    type: string
+    default: "default"
+
+  # Bash extended regular expression that must match the conan repo remote names to which a login shall be done.
+  # Login credentials must be defined in provided secret shell script that is used in setup-conan-template.yml
+  - name: conan_remotes_to_login_regex
+    type: string
+    default: "default"
+
+  - name: conan_upload_remote_snapshots
+    type: string
+    default: "vrte-rbdn-conan-snapshots-local"
+
+    # "true" to publish the created Conan package to specified Conan releases repository remote "conan_upload_remote_releases"
+    # (in addition to publishing to snapshots repository remote) when pipeline runs on main branch and all previous stages
+    # for the current variant are green. If false then publishing to release repo is disabled in general.
+    # ATTENTION: If ForceDeployment pipeline variable is set to 'true' then never publishing to the releases repo is done
+    # independent of the value given in this parameter.
+  - name: shall_publish_to_releases_repo
+    type: boolean
+    # It was decided 2022-05 that the swe pipeline shall no more by default publish packages to the releases repository
+    # at all. To still keep the capability (to maybe reenable it later) this parameter can be set to true
+    default: false
+
+    # Specifies to which Conan repo to publish Conan package when pipeline runs on release branch and all previous stages
+    # for the current variant are green. Must not be empty, if same value like "conan_upload_remote_snapshots" parameter
+    # then no publishing to release repo happens at all.
+  - name: conan_upload_remote_releases
+    type: string
+    default: "vrte-rbdn-conan-releases-local"
+
+  - name: conan_package_user # name of user that is used when uploading conan packages
+    type: string
+    default: "vrte-ci"
+  - name: conan_package_channel # name of channel that is used when uploading conan packages
+    type: string
+    default: "baselines"
+
+  # Optional cmd line parameter that is put at the end of the cmd line call: "conan install ..... <conan_install_custom_param>"
+  - name: conan_install_custom_param
+    type: string
+    default: ""
+
+  # Optional cmd line parameter that is put at the end of the cmd line call: "conan upload ..... <conan_upload_custom_param>"
+  - name: conan_upload_custom_param
+    type: string
+    default: ""
+
+  # Optional parameter to specify custom conan package cache folder (see setup-conan-template.yml)
+  # Must be a valid absolute path to a folder
+  - name: custom_conan_package_cache_folder
+    type: string
+    default: ""
+
+  # Deployment configuration ruleset parameters.
+  # * used by steps/deployment-config-rulecheck-template.yml
+  # Rule File. Full path, relative to repository root. Default set to DEFAULT to use auto generated value (see deployment-config-rulecheck-template.yml).
+  - name: deployment_config_ruleset
+    type: string
+    default: "DEFAULT"
+
+  # Tool version range for Conan package gitversion-dotnet
+  - name: semver_tool_version
+    type: string
+    default: "[~=5.9.0]"
+
+  # Allows pipeline to not fail even if the dependencies are not validated
+  - name: override_conan_dependency_requirements
+    type: boolean
+    default: false
+
+# ========================================================================
+#                          Variables
+# ========================================================================
+variables:
+  - name: serviceEndpoint
+    value: "azure-customer-acr-service-connection-pull"
+  - name: vrteAapBuildImageName
+    value: "ubuntu2004-extended"
+  - name: vrteAapBuildImageFolder
+    value: "vrte-build-images"
+  - name: vrteAapBuildImageTag
+    value: "2.2.0"
+  - name: vrteAapDocImageName
+    value: "sphinxneeds"
+  - name: vrteAapDocImageFolder
+    value: "vrte-build-images"
+  - name: vrteAapDocImageTag
+    value: "2.1.0"
+
+  - name: shallUseCustomDependenciesFile
+    value: ${{ and(eq(parameters['PackageName'], ''), not(eq(parameters['CompClusterName'], '')), not(eq(parameters['CompPackageName'], ''))) }}
+
+  # Used only in a multipackage per repo context
+  - name: customConanRecipeFile
+    value: conanfile-${{ parameters.CompPackageName }}.py
+
+  - name: conan_package_user
+    value: "NOT_SET_YET__ADD_TO_SET_CONFIG_VARS_STEP"
+  - name: conan_package_channel
+    value: "NOT_SET_YET__ADD_TO_SET_CONFIG_VARS_STEP"
+
+  - name: conan_upload_remote_snapshots
+    value: NOT_SET_YET__ADD_TO_SET_CONFIG_VARS_STEP
+  - name: conan_upload_remote_releases
+    value: NOT_SET_YET__ADD_TO_SET_CONFIG_VARS_STEP
+
+  - name: python_requires_version
+    value: "vrte-conan-base/1.2.0@vrte-ci/tools"
+
+  - name: VariantDataPackageName
+    value: NOT_SET_YET__ADD_TO_SET_CONFIG_VARS_STEP
+  - name: VariantDataPackageVersion
+    value: NOT_SET_YET__ADD_TO_SET_CONFIG_VARS_STEP
+  - name: VariantDataPackageChannel
+    value: NOT_SET_YET__ADD_TO_SET_CONFIG_VARS_STEP
+  - name: VariantDataPackageUser
+    value: NOT_SET_YET__ADD_TO_SET_CONFIG_VARS_STEP
+
+  - name: returnCodeForTestrunnerUTFailure
+    value: 100
+
+  - name: cmake_build_folder
+    value: _build
+  - name: cmake_install_folder
+    value: _bin
+  # Setting this azure ppl variable here so that it is available in all script steps as env var with same name and value
+  - name: CMAKE_EXPORT_COMPILE_COMMANDS
+    value: ON # yamllint disable-line rule:truthy
+
+  - name: host_cache_folder
+    value: /var/hostcache/
+  - name: host_cache_folder_docker_mount
+    value: /host
+
+  # Default agent pool for every job (except for prepare).
+  # These will be overwriten by the matrix JSON via system_variant_profiles (e.g. running qnx/qemu build on highperf).
+  - name: job_pool_build
+    value: "vrte-build-agent-pool"
+  - name: job_pool_sca
+    value: "vrte-build-agent-pool"
+  - name: job_pool_unit_test
+    value: "vrte-build-agent-pool"
+  - name: job_pool_component_test
+    value: "vrte-build-agent-pool"
+  - name: job_pool_binary_test
+    value: "vrte-build-agent-pool"
+  - name: job_pool_doc
+    value: "vrte-build-agent-pool"
+  - name: job_pool_deploy
+    value: "vrte-build-agent-pool"
+
+  - name: fc_swe_ref
+    value: $[ resources.repositories['templates'].ref ]
+
+  # ctcLicenseServerAddress: Overwrite codecoverage configuration parameter "FLEXLM_LICENSE_FILE" from codecoverage ctc.ini file
+  # by using vendor specific environment variable "TESTWELLD_LICENSE_FILE"
+  - name: TESTWELLD_LICENSE_FILE
+    value: "1714@rb-lic-testwelld-cloud.bosch.tech"
+
+  - template: ../../common/variables/branch-variables-template.yml
+
+# ========================================================================
+#                              Resources
+# ========================================================================
+resources:
+  containers:
+    - container: ${{ variables.vrteAapBuildImageName }}
+      image: ${{ variables.vrteAapBuildImageFolder }}/${{ variables.vrteAapBuildImageName }}:${{ variables.vrteAapBuildImageTag }}
+      endpoint: ${{ variables.serviceEndpoint }}
+      options: --hostname $(Agent.Name) -v ${{ variables.host_cache_folder }}:${{ variables.host_cache_folder_docker_mount }}:rshared
+      # Do not use buildid in docker host name, otherwise the same agent will consume for every new job a new qnx licence.
+      # Since an agent can run only one job at a time using always the same docker host name ()= always consuming/keeping the same licence) is valid
+
+    - container: ${{ variables.vrteAapDocImageName }}
+      image: ${{ variables.vrteAapDocImageFolder }}/${{ variables.vrteAapDocImageName }}:${{ variables.vrteAapDocImageTag }}
+      endpoint: ${{ variables.serviceEndpoint }}
+      options: --hostname $(Agent.Name) -v ${{ variables.host_cache_folder }}:${{ variables.host_cache_folder_docker_mount }}:rshared
+
+    - container: customUnitTestImageName
+      image: ${{ parameters.customUnitTestImageName }}
+      endpoint: ${{ variables.serviceEndpoint }}
+      options:
+        --hostname $(Agent.Name) -v ${{ variables.host_cache_folder }}:${{ variables.host_cache_folder_docker_mount }}:rshared
+        ${{ parameters.customUnitTestImageOptions }}
+
+    - container: customComponentTestImageName
+      image: ${{ parameters.customComponentTestImageName }}
+      endpoint: ${{ variables.serviceEndpoint }}
+      options:
+        --hostname $(Agent.Name) -v ${{ variables.host_cache_folder }}:${{ variables.host_cache_folder_docker_mount }}:rshared
+        ${{ parameters.customComponentTestImageOptions }}
+
+    - container: customBinaryTestImageName
+      image: ${{ parameters.customBinaryTestImageName }}
+      endpoint: ${{ variables.serviceEndpoint }}
+      options:
+        --hostname $(Agent.Name) -v ${{ variables.host_cache_folder }}:${{ variables.host_cache_folder_docker_mount }}:rshared
+        ${{ parameters.customBinaryTestImageOptions }}
+
+# ========================================================================
+#                              Stages
+# ========================================================================
+stages:
+  # ======================================================================
+  - stage: VRTE_AAP_PREPARE_STAGE # Do not change the starting string VRTE_AAP of this stage id, rest can be changed.
+                                  # It is referred to from reporting to identify a pipeline to be of type SWE
+    displayName: VRTE_AAP_PREPARE_STAGE
+    # ======================================================================
+    pool: ${{ parameters.Pool }}
+    jobs:
+      # ======================================================================================================================
+      - job: VRTE_AAP_PREPARE
+        # ======================================================================================================================
+        workspace:
+          clean: all
+        pool:
+          name: ${{ parameters.prepareJobPool }}
+        container: ${{ variables.vrteAapBuildImageName }}
+
+        steps:
+          - checkout: self
+            clean: true
+            persistCredentials: true
+            path: s # Multiple repositories changes folder structure on agents, therefore path: s
+            submodules: recursive
+
+          - bash: |
+              set -eou pipefail
+              # If override variable exists, env var will use the override variable value, otherwise the default parameter value will be used.
+              # Watch out: All vars are accessible via the UPPER_CASE_NAMING_STYLE.
+              set_variable(){
+                default_value=$1
+                variable_name=$2
+                override_variable=$3
+
+                [[ ! -v "${override_variable}" ]] && var="${default_value}" || var="${!override_variable}"
+                echo "##vso[task.setvariable variable=${variable_name};]${var}"
+                echo "##vso[task.setvariable variable=${variable_name};isOutput=true]${var}"
+                echo "${variable_name} is set to: ${var}"
+              }
+
+              # --------------------
+              # Conan related
+              # --------------------
+              set_variable "${{parameters.conan_upload_remote_snapshots}}" "conan_upload_remote_snapshots" "CONAN_UPLOAD_REMOTE_SNAPSHOTS_OVERRIDE"
+              set_variable "${{parameters.conan_upload_remote_releases}}" "conan_upload_remote_releases" "CONAN_UPLOAD_REMOTE_RELEASES_OVERRIDE"
+              set_variable "${{parameters.conan_package_user}}" "conan_package_user" "CONAN_PACKAGE_USER_OVERRIDE"
+              set_variable "${{parameters.conan_package_channel}}" "conan_package_channel" "CONAN_PACKAGE_CHANNEL_OVERRIDE"
+
+              # ---------------------------
+              # Variant config related
+              # ---------------------------
+              set_variable "${{parameters.VariantDataPackageName}}" "VariantDataPackageName" "VARIANT_DATA_PACKAGE_NAME_OVERRIDE"
+              set_variable "${{parameters.VariantDataPackageVersion}}" "VariantDataPackageVersion" "VARIANT_DATA_PACKAGE_VERSION_OVERRIDE"
+              set_variable "${{parameters.VariantDataPackageChannel}}" "VariantDataPackageChannel" "VARIANT_DATA_PACKAGE_CHANNEL_OVERRIDE"
+              set_variable "${{parameters.VariantDataPackageUser}}" "VariantDataPackageUser" "VARIANT_DATA_PACKAGE_USER_OVERRIDE"
+
+              # ---------------------------
+              # Solution project related
+              # ---------------------------
+              if [[ "${SYSTEM_TEAMPROJECT}" =~ VRTE-Solution-.+ ]]; then
+                set_variable "vrte-sol-conan-snapshots-local" "conan_upload_remote_snapshots" "CONAN_UPLOAD_REMOTE_SNAPSHOTS_OVERRIDE"
+                set_variable "vrte-sol-conan-releases-local" "conan_upload_remote_releases" "CONAN_UPLOAD_REMOTE_RELEASES_OVERRIDE"
+                set_variable "vrte-ci-`export _solprj=${SYSTEM_TEAMPROJECT:14} && echo ${_solprj,,}`" "VariantDataPackageUser" "VARIANT_DATA_PACKAGE_USER_OVERRIDE"
+              fi
+
+            displayName: "Set pipeline configuration variables"
+            name: "setConfigVars"
+
+          - template: /common/steps/pull-request-title-validation-template.yml
+
+          - template: /software/swe-aap/steps/validate-variant-data-package-version-template.yml
+            parameters:
+              VariantDataPackageVersion: $(VariantDataPackageVersion)
+
+          - template: /common/steps/get-azure-pipeline-templates-reference-template.yml
+
+          - script: |
+              set -eou pipefail
+
+              # parameter validation
+              if [[ "${{ parameters.CompClusterName }}" == "" ]]; then
+                if [[ "${{ parameters.CompPackageName }}" != "" ]]; then
+                  echo "##vso[task.logissue type=error]Parameter CompPackageName was given but not CompClusterName. \
+                  Either both must be given or none!"
+                  echo "##vso[task.complete result=Failed;]"
+                  exit 0
+                fi
+              else
+                if [[ "${{ parameters.CompPackageName }}" == "" ]]; then
+                  echo "##vso[task.logissue type=error]Parameter CompClusterName was given but not CompPackageName. \
+                  Either both must be given or none!"
+                  echo "##vso[task.complete result=Failed;]"
+                  exit 0
+                else
+                  if [[ "${{ parameters.PackageName }}" != "" ]]; then
+                    echo "##vso[task.logissue type=error]Parameter PackageName, CompPackageName and CompClusterName was given. \
+                    Either use PackageName or the other Comp... parameters but not all!"
+                    echo "##vso[task.complete result=Failed;]"
+                    exit 0
+                  fi
+                fi
+              fi
+
+              # set packageName
+              if [[ "${{ parameters.PackageName }}" == "" && "${{ parameters.CompClusterName }}" != "" && "${{ parameters.CompPackageName }}" != "" ]]; then
+                echo "Using parameters CompClusterName and CompPackageName: ${{ parameters.CompClusterName }}-${{ parameters.CompPackageName }}"
+                export packageName=${{ parameters.CompClusterName }}-${{ parameters.CompPackageName }}
+              elif [[ "${{ parameters.PackageName }}" != "" ]]; then
+                echo "Using parameter PackageName: ${{ parameters.PackageName }}"
+                export packageName=${{ parameters.PackageName }}
+              else
+                echo "No parameters given for package name, falling back to the git repository name: $(Build.Repository.Name)"
+                # shellcheck disable=SC2155
+                export packageName=$(Build.Repository.Name)
+              fi
+
+              #export and print
+              echo "##vso[task.setvariable variable=packageName]${packageName}"
+              echo "##vso[task.setvariable variable=packageName;isOutput=true]${packageName}"
+              echo "packageName is set to: ${packageName}"
+            displayName: "Setup packageName"
+            name: setupPackageName
+
+          - script: |
+              set -eou pipefail
+              echo "packageName = $(packageName)"
+              if [ -z "$(packageName)" ]
+              then
+                    echo "ERROR: packageName not defined"
+                    echo "##vso[task.complete result=Failed;]"
+                    exit 0
+              fi
+            displayName: "Check packageName"
+
+          - script: |
+              set -eou pipefail
+              if [ "$(shallUseCustomDependenciesFile)" = "True" ]; then
+                 if [[ -f "$(customConanRecipeFile)" ]]; then
+                   CONANFILE=$(customConanRecipeFile)
+                   echo "##vso[task.setvariable variable=ConanRecipeFile]$(customConanRecipeFile)"
+                   echo "##vso[task.setvariable variable=ConanRecipeFile;isOutput=true]$(customConanRecipeFile)"
+                   echo "Conan recipe file is: $(customConanRecipeFile)"
+                 else
+                   echo "##vso[task.logissue type=error]Mandatory Conan recipe file $(customConanRecipeFile) not found, aborting pipeline!"
+                   echo "##vso[task.complete result=Failed;]"
+                   exit 0
+                 fi
+              else
+                 if [[ -f "conanfile.py" ]]; then
+                   CONANFILE=conanfile.py
+                   echo "##vso[task.setvariable variable=ConanRecipeFile]conanfile.py"
+                   echo "##vso[task.setvariable variable=ConanRecipeFile;isOutput=true]conanfile.py"
+                   echo Conan recipe file is: conanfile.py
+                 else
+                   echo "##vso[task.logissue type=error]Mandatory Conan recipe file conanfile.py not found, aborting pipeline!"
+                   echo "##vso[task.complete result=Failed;]"
+                   exit 0
+                 fi
+              fi
+              echo "Verifying that given package name ${PACKAGENAME} is also set in the given conanfile. If the pipeline aborts after this message; \
+              then the package name defined in the pipeline is not consistent with the name defined in the conanfile!"
+              # if no match is found then the grep command will return a non zero return code which will make the step/pipeline fail
+              grep  "name.*${PACKAGENAME}" $CONANFILE
+            name: DefineConanRecipeFile
+            displayName: "Verify and Define Conan recipe file to use"
+
+          # Downloads a JSON via conan that defines the Azure Pipeline job matrix strategy for all subsequent jobs, see details below
+          # The matrix will define all variants of the package to be built.
+          # https://docs.microsoft.com/en-us/azure/devops/pipelines/process/phases?view=azure-devops&tabs=yaml#multi-job-configuration
+          - template: setup-pipeline-matrix-swe-template.yml
+            parameters:
+              MatrixFile: ${{parameters.MatrixFile}}
+              VariantDataPackageName: $(VariantDataPackageName)
+              VariantDataPackageVersion: $(VariantDataPackageVersion)
+              VariantDataPackageChannel: $(VariantDataPackageChannel)
+              VariantDataPackageUser: $(VariantDataPackageUser)
+              ignore_variants_regex: ${{ parameters.ignore_variants_regex }}
+              semver_tool_version: ${{ parameters.semver_tool_version }}
+              BuildBranchPolicyOverwrite: ${{ parameters.BuildBranchPolicyOverwrite }}
+              conan_config_repo_name: ${{parameters.conan_config_repo_name}}
+              conan_config_repo_project_name: ${{parameters.conan_config_repo_project_name}}
+              conan_config_repo_version_ref: ${{parameters.conan_config_repo_version_ref}}
+              conan_config_repo2_enabled: ${{parameters.conan_config_repo2_enabled}}
+              conan_config_repo2_name: ${{parameters.conan_config_repo2_name}}
+              conan_config_repo2_project_name: ${{parameters.conan_config_repo2_project_name}}
+              conan_config_repo2_version_ref: ${{parameters.conan_config_repo2_version_ref}}
+              conan_remotes_to_login_regex: ${{parameters.conan_remotes_to_login_regex}}
+
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: $(Build.SourcesDirectory)/$(VariantDataPackageName)
+              artifactName: $(VariantDataPackageName)
+              parallel: true
+            displayName: "Publish official variant configuration data"
+
+          - template: /common/steps/prepare-doc-job-template.yml
+            parameters:
+              vrte_process_bundle_package: ${{ parameters.vrte_process_bundle_package }}
+
+          - template: /common/steps/prepare-env-legacy-template.yml
+            parameters:
+              gitBranch: $(Build.SourceBranch)
+              MainlineBranchName: ${{ parameters.MainlineBranchName }}
+
+          - script: |
+              set -eou pipefail
+              echo "VRTE_ON_AZUREPIPELINE = ${VRTE_ON_AZUREPIPELINE}"
+              echo "VRTE_DEPENDENCY_VERSION = ${VRTE_DEPENDENCY_VERSION}"
+              echo "VRTE_DEPENDENCY_INFRASTRUCTURE = ${VRTE_DEPENDENCY_INFRASTRUCTURE}"
+              echo "IS_RELEASE_BUILD = ${IS_RELEASE_BUILD}"
+              echo "IS_MAINLINE_BUILD = ${IS_MAINLINE_BUILD}"
+              echo "IS_CROSSCUTTING_VIRTUAL_FEATURE = ${IS_CROSSCUTTING_VIRTUAL_FEATURE}"
+              echo "IS_NORMAL_FEATURE = ${IS_NORMAL_FEATURE}"
+
+              echo "TEMPLATE_TESTING_MODE = ${TEMPLATE_TESTING_MODE}"
+            displayName: "Show exported environment variables"
+
+          - script: |
+              set -eou pipefail
+              echo "##vso[task.setvariable variable=prepare_job_status;isOutput=true]$(Agent.JobStatus)"
+              echo "Job status $(Agent.JobStatus)"
+            displayName: Save prepare job status in output variable
+            name: ProvidePrepareJobStatus
+            condition: always()
+
+  # ======================================================================
+  - stage: VRTE_AAP_BUILD_STAGE   # Do not change the starting string VRTE_AAP of this stage id, rest can be changed.
+                                  # It is referred to from reporting to identify a pipeline to be of type SWE
+    displayName: VRTE_AAP_BUILD_STAGE
+    # ======================================================================
+    pool: ${{ parameters.Pool }}
+    dependsOn:
+      - VRTE_AAP_PREPARE_STAGE
+    condition: succeeded('VRTE_AAP_PREPARE_STAGE')
+    jobs:
+      # ======================================================================================================================
+      - job: VRTE_AAP_BUILD
+        # ======================================================================================================================
+        timeoutInMinutes: ${{ parameters.timeoutInMinutes }}
+        workspace:
+          clean: all
+        condition: eq(stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['ProvidePrepareJobStatus.prepare_job_status'], 'Succeeded')
+        strategy:
+          matrix: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['getVariantConfig.azure_matrix'] ]
+        pool:
+          name: $(job_pool_build)
+        container: ${{ variables.vrteAapBuildImageName }}
+
+        variables:
+          packageName: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['setupPackageName.packageName'] ]
+          ConanRecipeFile: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['DefineConanRecipeFile.ConanRecipeFile'] ]
+          conan_package_user: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['setConfigVars.conan_package_user'] ]
+          conan_package_channel: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['setConfigVars.conan_package_channel'] ]
+          conan_upload_remote_snapshots: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['setConfigVars.conan_upload_remote_snapshots'] ]
+          conan_upload_remote_releases: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['setConfigVars.conan_upload_remote_releases'] ]
+          VariantDataPackageName: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['setConfigVars.VariantDataPackageName'] ]
+          IS_RELEASE_BUILD: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['PrepareEnv.IS_RELEASE_BUILD'] ]
+          IS_MAINLINE_BUILD: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['PrepareEnv.IS_MAINLINE_BUILD'] ]
+          IS_CROSSCUTTING_VIRTUAL_FEATURE: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['PrepareEnv.IS_CROSSCUTTING_VIRTUAL_FEATURE'] ]
+          SemVer: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['GitVersion.SemVer'] ]
+          ComputedBranchType: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['ComputeBranchType.BRANCH_TYPE'] ]
+          ComputedTargetBranchType: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['ComputeBranchType.TARGET_BRANCH_TYPE'] ]
+          conan_install_remote_option: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['setConanInstallRemote.conan_install_remote_option'] ] # yamllint disable-line rule:line-length
+
+        steps:
+          - checkout: self
+            clean: true
+            path: s # Multiple repositories changes folder structure on agents, therefore path: s
+            submodules: recursive
+
+          - task: DownloadPipelineArtifact@2
+            inputs:
+              source: "current"
+              artifact: $(VariantDataPackageName)
+              path: $(Build.SourcesDirectory)/$(VariantDataPackageName)
+            displayName: "Download variant configuration data"
+
+          - template: ../../common/steps/show-workspace-information-template.yml
+            parameters:
+              CachingDirectory: "${{ parameters.CachingDirectory }}"
+
+          - template: ../../common/steps/setup-conan-template.yml
+            parameters:
+              custom_conan_package_cache_folder: ${{ parameters.custom_conan_package_cache_folder }}
+              conan_config_repo_name: ${{parameters.conan_config_repo_name}}
+              conan_config_repo_project_name: ${{parameters.conan_config_repo_project_name}}
+              conan_config_repo_version_ref: ${{parameters.conan_config_repo_version_ref}}
+              conan_config_repo2_enabled: ${{parameters.conan_config_repo2_enabled}}
+              conan_config_repo2_name: ${{parameters.conan_config_repo2_name}}
+              conan_config_repo2_project_name: ${{parameters.conan_config_repo2_project_name}}
+              conan_config_repo2_version_ref: ${{parameters.conan_config_repo2_version_ref}}
+              conan_remotes_to_login_regex: ${{parameters.conan_remotes_to_login_regex}}
+
+          - template: /common/steps/validate-conan-dependency-template.yml
+            parameters:
+              override_conan_dependency_requirements: ${{ parameters.override_conan_dependency_requirements }}
+              branch_type: $(ComputedBranchType)
+              target_branch_type: $(ComputedTargetBranchType)
+
+          - script: |
+              set -ou pipefail
+              echo "Installing dependencies..."
+              set -x # Print commands and their arguments as they are executed.
+              # shellcheck disable=SC2086
+              conan install "${CONANRECIPEFILE}" -pr:b default \
+              -pr:h "${VARIANTDATAPACKAGENAME}/${DOMAIN_PROFILE_SWE}" -pr:h "${VARIANTDATAPACKAGENAME}/${BUILD_PROFILE_SWE}" \
+              -u ${CONAN_INSTALL_REMOTE_OPTION} -g txt -g virtualenv ${{ parameters.conan_install_custom_param }}
+
+              return_code=$?
+              set +x
+              if [[ "$return_code" == "0" ]]; then
+                echo "##vso[task.setvariable variable=conan_install_succeeded]true"
+              else
+                echo "##vso[task.setvariable variable=conan_install_succeeded]false"
+              fi
+              exit $return_code
+            displayName: "Download Conan Dependencies"
+            # The environment variable AZURE_DEVOPS_EXT_PAT is required since some teams perform a git clone in the
+            #     implementation of conan build() function and can then use this PAT to avoid authentication failures
+            env:
+              AZURE_DEVOPS_EXT_PAT: $(System.AccessToken)
+
+          # Run the deployment configuration ruleset check. Done early to fail early
+          # if something is wrong.
+          - template: ./steps/deployment-config-rulecheck-template.yml
+            parameters:
+              RulesetFile: ${{ parameters.deployment_config_ruleset }}
+
+          # ------------------------------
+          #   QNX Setup steps - START
+          # ------------------------------
+          # Template will also call ../../common/steps/license-checkout-loop-template.yml which checks for other licenses
+          - template: ../../common/steps/setup-qnx-license-template.yml
+            parameters:
+              qnxLicenceServerAddress: "${{ parameters.qnxLicenceServerAddress }}"
+              enableCtcLicenseCheck: "${{ parameters.enableCtcLicenseCheck }}"
+
+          # ------------------------------
+          #   QNX Setup steps - END
+          # ------------------------------
+
+          - template: ../../common/steps/get-target-details-from-conan-template.yml
+            parameters:
+              ConanProfilesFolder: "$(VariantDataPackageName)"
+              ConanProfile: "$(domain_profile_swe)"
+
+          - script: |
+              set -eou pipefail
+              # Todo: That's variant specific information and should never be in a template!!!! Never.
+              #       Extending variants is thus impossible without adding here something.
+              if [ "${TARGET_ARCH}" == "x86_64" ] && [ "${TARGET_OS}" == "Neutrino" ]; then
+                echo "##vso[task.setvariable variable=vrteb_arch_info]qnx_x86_64"
+              elif [[ "${TARGET_ARCH}" == armv8* ]] && [ "${TARGET_OS}" == "Neutrino" ]; then
+                echo "##vso[task.setvariable variable=vrteb_arch_info]qnx_aarch64"
+              elif [ "${TARGET_ARCH}" == "x86_64" ] && [ "${TARGET_OS}" == "Linux" ]; then
+                echo "##vso[task.setvariable variable=vrteb_arch_info]linux_x86_64"
+              elif [[ "${TARGET_ARCH}" == armv8* ]] && [ "${TARGET_OS}" == "Linux" ]; then
+                echo "##vso[task.setvariable variable=vrteb_arch_info]linux_aarch64"
+              else
+                echo "##vso[task.logissue type=warning]Unexpected target arch 'ARCH=${TARGET_ARCH}' or \
+                target os 'OS=${TARGET_OS}' found for vrteb pre/post build."
+              fi
+            displayName: "Set arch info for vrteb pre/post commands"
+            condition: and(succeeded(), eq('${{ parameters.shallEnableVrtebPrePostCommands }}', 'true'))
+
+          # ------------------------------
+          #   Run build/cmake
+          # ------------------------------
+          - script: |
+              set -eou pipefail
+              # activate.sh is generated from Conan via virtualenv generator and sets env vars provided by the dependent packages
+              # shellcheck source=/dev/null
+              if [ ! -v PS1 ]; then
+                # set PS1 variable with empty value to avoid unbound error when sourcing activate.sh
+                export PS1=""
+              fi
+              source activate.sh
+
+              echo "Running vrteb prebuild mode"
+              # shellcheck disable=SC2086
+              # shellcheck source=/dev/null
+
+              if [ ! -v VRTEB_ADDITIONAL_JAVA_ARGS ]; then
+                # set VRTEB_ADDITIONAL_JAVA_ARGS variable with empty value to avoid unbound error when sourcing activate.sh
+                export VRTEB_ADDITIONAL_JAVA_ARGS=""
+              fi
+
+              source vrteb.sh prebuild -a "${VRTEB_ARCH_INFO}" -Dvrte.build.dir="$(Build.SourcesDirectory)/${CMAKE_BUILD_FOLDER}" \
+              ${{ parameters.VrtebPrePostCommandsCustomParam }}
+
+            displayName: "Run pre-cmake configuration!"
+            condition: and(succeeded(), eq('${{ parameters.shallEnableVrtebPrePostCommands }}', 'true'))
+
+          - script: |
+              # set -o pipefail required to make step fail or pass depending on the status of conan build (left command of the pipe)
+              set -eou pipefail
+              # Passing build log as build_log.txt needed for vrteb post-build step
+              conan build "${CONANRECIPEFILE}" 2>&1 | tee build_log.txt
+
+            displayName: "Run cmake via Conan build command"
+            # The environment variable AZURE_DEVOPS_EXT_PAT is required since some teams perform a git clone in the implementation of
+            #    conan build() function and can then use this PAT to avoid authentication failures.
+            env:
+              AZURE_DEVOPS_EXT_PAT: $(System.AccessToken)
+
+          - script: |
+              set -ou pipefail
+
+              # activate.sh is generated from Conan via virtualenv generator and sets env vars provided by the dependent packages
+              # shellcheck source=/dev/null
+              if [ ! -v PS1 ]; then
+                # set PS1 variable with empty value to avoid unbound error when sourcing activate.sh
+                export PS1=""
+              fi
+              source activate.sh
+
+              echo "Running vrteb postbuild mode"
+              # shellcheck disable=SC2086
+              # shellcheck source=/dev/null
+              if [ ! -v VRTEB_ADDITIONAL_JAVA_ARGS ]; then
+                # set VRTEB_ADDITIONAL_JAVA_ARGS variable with empty value to avoid unbound error when sourcing activate.sh
+                export VRTEB_ADDITIONAL_JAVA_ARGS=""
+              fi
+
+              source vrteb.sh postbuild -a "${VRTEB_ARCH_INFO}" -Dvrte.build.dir="$(Build.SourcesDirectory)/${CMAKE_BUILD_FOLDER}" \
+              -build_log_in build_log.txt ${{ parameters.VrtebPrePostCommandsCustomParam }}
+
+              return_code=$?
+              echo "return code is $return_code"
+
+              mkdir -p _step_status
+              if [[ "$return_code" != "0" ]]; then
+                echo "##vso[task.logissue type=warning]VRTEB post-build check found some issues, check the VRTEB logs!"
+              else
+                echo "VRTEB post-build check did not find any issues!"
+              fi
+            displayName: "Run post-build checks and save step status"
+            condition: and(succeeded(), eq('${{ parameters.shallEnableVrtebPrePostCommands }}', 'true'), eq(variables.conan_install_succeeded, 'true'))
+
+          # Always publish folder even if empty for job VRTE_AAP_DOC, will be always downloaded then even if empty.
+          # Create a empty warning.log in case it was not already created, so that the link would still be available.
+          - script: |
+              set -eou pipefail
+              mkdir -p "$(System.DefaultWorkingDirectory)/${CMAKE_BUILD_FOLDER}"/_log/vrteb
+              if [ -f build_log.txt ]; then
+                cp build_log.txt "$(System.DefaultWorkingDirectory)/${CMAKE_BUILD_FOLDER}"/_log/vrteb
+                touch "$(System.DefaultWorkingDirectory)/${CMAKE_BUILD_FOLDER}"/_log/vrteb/warning.log
+              else
+                echo "##[error] Failure copying build logs"
+              fi
+            displayName: Always create vrteb log folder
+            condition: always()
+
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: $(Build.SourcesDirectory)/$(cmake_build_folder)/_log/vrteb
+              artifactName: build_logs_$(variant_id)_$(domain)
+              parallel: true
+            displayName: "Publish vrteb post-build results"
+            condition: succeeded()
+
+          # -----------------------------------------
+          #   Unit test preparation steps - START
+          #       For custom Unit tests FC's should take care of these steps with their custom logic
+          # -----------------------------------------
+          - script: |
+              set -eou pipefail
+              # activate.sh is generated from Conan via virtualenv generator and sets required env vars provided optionally by every dependent package
+              # Adds executable scripts from package test-runner to the PATH env variable
+              # shellcheck source=/dev/null
+              if [ ! -v PS1 ]; then
+                # set PS1 variable with empty value to avoid unbound error when sourcing activate.sh
+                export PS1=""
+              fi
+              source activate.sh
+
+              echo Showing content of Conan created script to set env vars
+              cat environment.sh.env
+
+              # create the folder so that subsequent publish step does not break even if there are no tests available at all
+              mkdir -p "$(System.DefaultWorkingDirectory)"/_ut_project
+
+              # --------------------------------------------------------------------
+              #  Disable test collection for non QNX target since it is
+              #      unknown whether test-runner and test environment is also
+              #      supporting Linux as of now.
+              # TODO: Check with VRTE project and test infra team how/whether unit tests shall be executed for more than one OS and arch
+              # --------------------------------------------------------------------
+              # Assumption: Only for QNX target the QNX SDK is at all downloaded as a dependency
+              if [ "${QNX_SDK_AVAILABLE}" != 'true' ]; then
+                # So if no QNX sdk is there then we are building e.g. for Linux and the tests are not supported yet for Linux so I am aborting this step
+                #   so that no test binaries are collected and this actually leads to no test execution
+                exit 0
+              fi
+
+              # ---------------------------------------------------
+              # Check if VRTE_UT folder/files are available
+              # ---------------------------------------------------
+              vrte_ut_exists="$(find ./ -name "*VRTE_UT" | wc -l)"
+              if [ "$vrte_ut_exists" -gt "0" ]; then
+                echo "VRTE_UT directory/files are available -> Checking now if they also have any test binaries"
+              else
+                echo "VRTE_UT directory/files do not exist -> disabling unit tests."
+                # exiting early so that the variables for enabling unit tests are not set to true, see bottom of this script
+                exit 0
+              fi
+
+              # ---------------------------------------------------
+              # WORKAROUND
+              # Copy all lib folders from dependencies into _dep_files/lib/<dep name>/... folder.
+              #    These lib folders are supposed to be optionally specified in parameter UtLibPath
+              # TODO: Remove this workaround once the test-runner can fetch the defined UT libs
+              #     directly from the Conan cache and does not require it to be located in workspace folder.
+              # ---------------------------------------------------
+              # parse the flle, created by the 'txt' Conan generator and retrieve the rootpath of every dependency so
+              #     that the contained lib folders can be retrieved.
+              # File format is described here: https://docs.conan.io/en/latest/reference/generators/text.html
+              workingdir=$(pwd)
+              mkdir -p _dep_files/lib
+              rm -rf _dep_files/lib/*
+              rootSection=""
+              while IFS="" read -r p || [ -n "$p" ]
+              do
+                # shellcheck disable=SC2076
+                if [[ $p =~ "[rootpath_" ]]; then
+                  rootSection=$p
+                elif [[ -n $rootSection ]]; then
+                  # The next row after the [rootpath_<pkg name>] section is the root path to the dependency package
+                  dep=${rootSection:10}
+                  dep=${dep::-1}
+
+                  echo "Checking if dependency package $dep has lib folders to be copied..."
+
+                  cd "$p"
+                  find . -type d -name 'lib' -exec echo Found lib folders within dependency:  "$dep" \; \
+                  -exec mkdir -p "$workingdir"/_dep_files/lib/"$dep" \;  \
+                  -exec cp -f -r -v --parents {}/ "$workingdir"/_dep_files/lib/"$dep"/ \;
+
+                  rootSection=""
+                fi
+              cd "$workingdir"
+              done < conanbuildinfo.txt
+              echo Copying lib folders from dependencies finished!
+              echo
+              echo
+
+
+              # ---------------------------------------------------
+              # Collect all unit test binaries and UT libs
+              # ---------------------------------------------------
+
+              # Create symlinks so that the test-runner expected (=hardcoded) folders are existing
+              # TODO: Remove this workaround when test-runner can deal with other bin/build folders
+              ln -s "$(Build.SourcesDirectory)/${CMAKE_INSTALL_FOLDER}" _bin_qnx_x86_64
+              ln -s "$(Build.SourcesDirectory)/${CMAKE_BUILD_FOLDER}" _build_qnx_x86_64
+
+              echo "Collecting all unit test binaries and defined UT libs required for test execution!"
+              echo "UtLibPath: ${{ parameters.UtLibPath }}"
+              if [[ "${{ parameters.UtLibPath }}" != "" ]]; then
+                # shellcheck source=/dev/null
+                if [ ! -v USER ]; then
+                  # set USER variable with empty value to avoid unbound error when sourcing activate.sh
+                  export USER=""
+                fi
+                set +u
+                source do_prep_ut_env.sh x86_64 "${{ parameters.UtLibPath }}"
+                set -u
+              else
+                # shellcheck source=/dev/null
+                if [ ! -v USER ]; then
+                  # set USER variable with empty value to avoid unbound error when sourcing activate.sh
+                  export USER=""
+                fi
+
+                # Temporarily disable set u option until do_prep_ut_env.sh check variable before using it.
+                set +u
+                source do_prep_ut_env.sh x86_64
+                set -u
+              fi
+
+              # Sym links are no more required after tests were collected
+              # TODO: Remove this workaround when test-runner can deal with other bin/build folders
+              unlink _bin_qnx_x86_64
+              unlink _build_qnx_x86_64
+
+              echo "Prepared _ut_project folder"
+            displayName: "Preparing Unit Test Binaries for Publishing"
+            name: PrepareUTEnv
+
+          # Publish pipeline artifacts
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: $(System.DefaultWorkingDirectory)/_ut_project
+              artifactName: _ut_project_$(variant_id)_$(domain)
+              parallel: true
+            displayName: "Publish unit test binaries"
+          # -----------------------------------------
+          #   Unit test preparation steps - END
+          # -----------------------------------------
+
+          # ========================================================================
+          #                          codecoverage stage steps
+          # ========================================================================
+
+          - script: |
+              set -eou pipefail
+
+              # The below mkdir is required to not break the publish and download of _codecoverageArtifacts task
+              # Even though it is possible to conditionally publish artifacts by setting additional variables,
+              # it is not possible to pass this variable down to the test job for downloading the artifacts based on this variable
+              mkdir -p _codecoverageArtifacts/"${CMAKE_BUILD_FOLDER}"
+
+              # If codecoverage is enabled via cmake flag, then ALL.sym file will be generated after conan build
+              # This file is used to conditionally check if codecoverage is enabled or not for a particular variant
+              all_sym_exists="$(find "${CMAKE_BUILD_FOLDER}" -type f -name ALL.sym | wc -l)"
+              if [ "$all_sym_exists" -gt "0" ]; then
+                # shellcheck disable=SC2044,SC2154
+                for file in $(find "${CMAKE_BUILD_FOLDER}" -type f -name ALL.sym)
+                do
+                  echo "cp -r $file _codecoverageArtifacts/${CMAKE_BUILD_FOLDER}"
+                  # shellcheck disable=SC2225
+                  cp -r "$file" _codecoverageArtifacts/"${CMAKE_BUILD_FOLDER}"
+                done
+              else
+                echo "No codecoverage related files/folders found"
+              fi
+            displayName: "Collect codecoverage related files/folders"
+
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: $(System.DefaultWorkingDirectory)/_codecoverageArtifacts
+              artifactName: _codecoverageArtifacts_$(variant_id)_$(domain)
+              parallel: true
+              # This artifact can be empty for certain variants
+            displayName: "Publish _codecoverageArtifacts"
+
+          - template: ../../common/steps/show-workspace-information-template.yml
+            parameters:
+              CachingDirectory: "${{ parameters.CachingDirectory }}"
+
+          - script: |
+              set -eou pipefail
+              mkdir -p _buildJobArtifacts
+              for bindir in "${CMAKE_INSTALL_FOLDER}"*
+              do
+                echo "cp -r $bindir _buildJobArtifacts"
+                # shellcheck disable=SC2225
+                cp -r "$bindir" _buildJobArtifacts
+              done
+            displayName: "Copy all relevant output to _buildJobArtifacts"
+
+          - script: |
+              # shellcheck disable=SC2035
+              cd _buildJobArtifacts && tar cf _buildJobArtifacts.tar *
+            displayName: "Create _buildJobArtifacts_ tar to preserve permissions"
+
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: $(System.DefaultWorkingDirectory)/_buildJobArtifacts/_buildJobArtifacts.tar
+              artifactName: _buildJobArtifacts_$(variant_id)_$(domain)
+              parallel: true
+            displayName: "Publish _buildJobArtifacts as tar"
+
+          - script: |
+              set -eou pipefail
+              # Append _dep_files/doc to preserve file structure before renaming
+              mkdir -p _buildJobDepDocArtifacts/_dep_files/doc
+              rootSection=""
+
+              if [ ! -r "conanbuildinfo.txt" ]; then
+                echo "##vso[task.logissue type=error]conanbuildinfo.txt file not available/readable. Make sure Conan 'txt' generator \
+                is used during dependencies installation!"
+                echo "##vso[task.complete result=Failed;]"
+                exit 0
+              fi
+
+              # parse the file, created by the 'txt' Conan generator and retrieve the rootpath of every dependency,
+              #    so that the contained /share/doc folder can be retrieved.
+              # File format is described here: https://docs.conan.io/en/latest/reference/generators/text.html
+              while IFS="" read -r p || [ -n "$p" ]
+              do
+                # shellcheck disable=SC2076
+                if [[ $p =~ "[rootpath_" ]]; then
+                  rootSection=$p
+                elif [[ -n $rootSection ]]; then
+                  # The next row after the [rootpath_<pkg name>] section is the root path to the dependency package
+                  dep=${rootSection:10}
+                  dep=${dep::-1}
+                  echo "Check if dependency package $dep has a share/doc folder"
+                  # the doc of every dep packages is stored in the folder <dep pkg root>/share/doc/<package name>,
+                  #     so just copying the share/doc folder recursively is enough
+                  [ -d "$p"/share/doc ] && echo "##[debug] Copy doc files from dependency $dep from folder $p/share/doc"
+                  [ -d "$p"/share/doc ] || echo "##[debug] No doc folder found on path: $p/share/doc representing dependency $dep"
+                  [ -d "$p"/share/doc ] && cp -f -r "$p"/share/doc/* _buildJobDepDocArtifacts/_dep_files/doc
+                  rootSection=""
+                fi
+              done < conanbuildinfo.txt
+            displayName: "Copy all _buildJobDepDocArtifacts"
+
+          - script: |
+              cd _buildJobDepDocArtifacts && tar cf _buildJobDepDocArtifacts.tar ./*
+            displayName: "Create _buildJobDepDocArtifacts tar"
+
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: $(System.DefaultWorkingDirectory)/_buildJobDepDocArtifacts/_buildJobDepDocArtifacts.tar
+              artifactName: _buildJobDepDocArtifacts_$(variant_id)_$(domain)
+              parallel: true
+            displayName: "Publish _buildJobDepDocArtifacts as tar"
+
+          - script: |
+              set -eou pipefail
+              # activate -> deactivate was necessary to allow Linux variant to run properly, where yocto-sdk gets activated by the activate.sh script
+              # and would overwrite the default Python distribution env vars that are coming with the Docker image.
+              # Therefore the logic would store the necessary environment variable so that even after deactivating the variable can still be used.
+              # shellcheck source=/dev/null
+              if [ ! -v PS1 ]; then
+                # set PS1 variable with empty value to avoid unbound error when sourcing activate.sh
+                export PS1=""
+              fi
+              source activate.sh
+
+              SCA_WRAPPER_PATH_temp=${SCA_WRAPPER_PATH}
+              source deactivate.sh
+
+              export SCA_WRAPPER_PATH=${SCA_WRAPPER_PATH_temp}
+
+              cp "$(System.DefaultWorkingDirectory)"/"${CMAKE_BUILD_FOLDER}"/compile_commands.json "$(System.DefaultWorkingDirectory)"/
+              # Need to adapt the original compile commands json so that sca can properly make use of it
+              # Needs sca-wrapper >= 3.0.0
+              python3 "${SCA_WRAPPER_PATH}"/astree_launcher/compile_commands_post_process.py
+            displayName: "Post process compile commands JSON"
+            condition: and(succeeded(), eq('${{ parameters.isStaticCodeAnalysisEnabled }}', 'true'), eq(variables.swe_test_sca, 'true'))
+
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: $(System.DefaultWorkingDirectory)/compile_commands.json
+              artifactName: _compileCommandsJson_forSCA_$(variant_id)_$(domain)
+              parallel: true
+            displayName: "Publish adapted compile_commands.json needed for SCA"
+            condition: and(succeeded(), eq('${{ parameters.isStaticCodeAnalysisEnabled }}', 'true'), eq(variables.swe_test_sca, 'true'))
+
+          - script: |
+              set -ou pipefail
+
+              export AI_LICENSE=${{ parameters.astreeLicenceServerAddress }}
+
+              # activate.sh is generated from Conan via virtualenv generator and sets required env vars provided optionally by every dependent package
+              # Adds executable scripts from package sca-wrapper located in conan cache folder to the PATH env variable
+              # shellcheck source=/dev/null
+              if [ ! -v PS1 ]; then
+                # set PS1 variable with empty value to avoid unbound error when sourcing activate.sh
+                export PS1=""
+              fi
+              source activate.sh
+
+              # Create configuration file for SCA
+              # shellcheck source=/dev/null
+              set +u
+              source launch_astree_config_prepare.sh
+              set -u
+
+              return_code=$?
+
+              echo "return code is $return_code"
+              if [[ "$return_code" != "0" ]]; then
+                echo "##vso[task.logissue type=error]SCA tool returned an error, please check SCA logs and/or reports!"
+                echo "##vso[task.complete result=Failed;]"
+                exit 0
+              fi
+            condition: and(succeeded(), eq('${{ parameters.isStaticCodeAnalysisEnabled }}', 'true'), eq(variables.swe_test_sca, 'true'))
+            displayName: "Preparing configuration file for SCA"
+
+          - script: |
+              set -eou pipefail
+
+              mkdir -p "${CMAKE_BUILD_FOLDER}"_sca
+
+              rsync -hvr \
+              --exclude '*.cmake' \
+              --exclude '*.make' \
+              --exclude 'CTC*.*' \
+              --exclude '*.so' \
+              --exclude '*.o' \
+              --exclude '*.d' \
+              --exclude '*.map' \
+              --exclude '*.sym' \
+              --exclude '*.log' \
+              --exclude '*.bin' \
+              --exclude '*_UT' \
+              --exclude '*_CT' \
+              --exclude '*_BT' \
+              --exclude '*_IT' \
+              --exclude '*_QT' "${CMAKE_BUILD_FOLDER}" "${CMAKE_BUILD_FOLDER}"_sca/
+
+            condition: and(succeeded(), eq('${{ parameters.isStaticCodeAnalysisEnabled }}', 'true'), eq(variables.swe_test_sca, 'true'))
+            displayName: "Create stripped build folder with only generated files"
+
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: "$(System.DefaultWorkingDirectory)/$(cmake_build_folder)_sca"
+              artifactName: _sca_build_folder_$(variant_id)_$(domain)
+              parallel: true
+            displayName: "Publish stripped build folder so that SCA tool can process these too"
+            condition: and(succeeded(), eq('${{ parameters.isStaticCodeAnalysisEnabled }}', 'true'), eq(variables.swe_test_sca, 'true'))
+
+          - template: ../../common/steps/show-workspace-information-template.yml
+
+          - script: |
+              mkdir -p "$(System.DefaultWorkingDirectory)"/_test_qnx_aarch64
+            displayName: Create SCA configuration artifacts folder.
+            condition: and(succeeded(), eq('${{ parameters.isStaticCodeAnalysisEnabled }}', 'true'), eq(variables.swe_test_sca, 'true'))
+
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: "$(System.DefaultWorkingDirectory)/_test_qnx_aarch64"
+              artifactName: _scaConfigArtifacts_$(variant_id)_$(domain)
+              parallel: true
+            displayName: "Publish SCA configuration pipeline artefact, even if empty"
+            condition: and(succeeded(), eq('${{ parameters.isStaticCodeAnalysisEnabled }}', 'true'), eq(variables.swe_test_sca, 'true'))
+
+          - template: ../../common/steps/tear-down-qnx-license-template.yml
+
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: $(System.DefaultWorkingDirectory)/_qnx_license_ping
+              artifactName: qnx_license_ping_log_$(variant_id)_$(domain)
+              parallel: true
+            displayName: "Publish QNX license ping log"
+            condition: eq(variables.keep_qnx_license_loop_started, 'true')
+
+          # ----------------------------------------------------------------------------------------------
+          # Create conan package with source files for OSS scan using upload-src-package-template.yml
+          # ----------------------------------------------------------------------------------------------
+          - template: upload-oss-scan-src-package-template.yml
+            parameters:
+              ossScanCentralIgnoreListPackage: ${{ parameters.ossScanCentralIgnoreListPackage }}
+              conan_upload_custom_param: ${{ parameters.conan_upload_custom_param }}
+
+          # ----------------------------------------------------------------------------------------------
+          # Publish Build job status so that subsequent jobs for the same variant can fail properly
+          # ----------------------------------------------------------------------------------------------
+          - template: /software/swe-aap/steps/job-status-template.yml
+            parameters:
+              publish_job_status: true
+              job_status_name: "build_job_status"
+
+          - template: /common/steps/publish-workspace-template.yml
+            parameters:
+              publishName: "WorkspaceAfterBuild_$(variant_id)_$(domain)"
+
+          ##############################################################
+          # Customized Post Build Steps
+          ##############################################################
+          - ${{ if ne(length(parameters.customPostBuildSteps), '0') }}:
+              - ${{ each step in parameters.customPostBuildSteps }}:
+                  - ${{ step }}
+
+  # ======================================================================
+  - stage: VRTE_AAP_TEST_STAGE # Do not change the starting string VRTE_AAP of this stage id, rest can be changed.
+                               # It is referred to from reporting to identify a pipeline to be of type SWE
+    displayName: VRTE_AAP_TEST_STAGE
+    # ======================================================================
+    dependsOn:
+      - VRTE_AAP_PREPARE_STAGE
+      - VRTE_AAP_BUILD_STAGE
+    condition: succeeded('VRTE_AAP_PREPARE_STAGE')
+    pool: ${{ parameters.Pool }}
+    variables:
+      VariantDataPackageName: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['setConfigVars.VariantDataPackageName'] ]
+      ConanRecipeFile: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['DefineConanRecipeFile.ConanRecipeFile'] ]
+      conan_package_user: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['setConfigVars.conan_package_user'] ]
+      conan_package_channel: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['setConfigVars.conan_package_channel'] ]
+      conan_install_remote_option: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['setConanInstallRemote.conan_install_remote_option'] ]
+
+    jobs:
+      # ======================================================================================================================
+      - job: VRTE_AAP_SRC_CODE_METRICS
+        # ======================================================================================================================
+        timeoutInMinutes: ${{ parameters.timeoutInMinutes }}
+        condition: and(succeeded(),
+          eq(stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['ProvidePrepareJobStatus.prepare_job_status'], 'Succeeded'))
+        workspace:
+          clean: all
+        pool:
+          name: $(job_pool_sca)
+        container: ${{ variables.vrteAapBuildImageName }}
+
+        steps:
+          # Only run potentially runtime costly checkout if metrics shall be gathered
+          - checkout: self
+            fetchDepth: 0
+            condition: and(succeeded(), eq('${{ parameters.isStaticCodeAnalysisEnabled }}', 'true'))
+
+          - script: |
+              mkdir -p lizard
+            condition: always()
+            displayName: "_Always create lizard reports folder"
+
+          - script: |
+              echo "##vso[task.setvariable variable=LIZARD_BASE_CMD]lizard -l cpp ${{ parameters.lizard_exclude }}"
+            displayName: "Set LIZARD_BASE_CMD"
+
+          - script: |
+              set -ou pipefail
+              # No set -e since lizard generates a non zero return code in case the thresholds are exceeded.
+              # Since I do not care about this right now it is ok to get a non-zero return code for such cases
+              # https://pypi.org/project/lizard/
+              # Hint: Using -t > 1 leads to random deadlocks (bug?) so not using it
+
+              # Functional code
+              echo "##[group]Getting default code metrics for functional code via Lizard tool"
+              {LIZARD_BASE_CMD} -o ./lizard/lizard_fct_code_noheader.csv -x"./tests/*"
+              # Adding header to csv since it is not added by lizard
+              echo "NLOC,CCN,Token_Count,Param_Count,Lines_Count,Location,File,Short_Name,Long_Name,Start_Line,End_Line" > ./lizard/lizard_fct_code.csv
+              cat ./lizard/lizard_fct_code_noheader.csv >> ./lizard/lizard_fct_code.csv
+              rm ./lizard/lizard_fct_code_noheader.csv
+              {LIZARD_BASE_CMD} -o ./lizard/lizard_fct_code_cppncss.xml -x"./tests/*"
+              {LIZARD_BASE_CMD} -o ./lizard/lizard_fct_code.html -x"./tests/*"
+              # Run it once more so that the output is visible on the console
+              {LIZARD_BASE_CMD} -x"./tests/*" > ./lizard/lizard_fct_code.log
+              cat ./lizard/lizard_fct_code.log
+              echo "##[endgroup]"
+
+              # Test code
+              echo "##[group]Getting default code metrics for test code via Lizard tool"
+              {LIZARD_BASE_CMD} -o ./lizard/lizard_test_code_noheader.csv ./tests
+              # Adding header to csv since it is not added by lizard
+              echo "NLOC,CCN,Token_Count,Param_Count,Lines_Count,Location,File,Short_Name,Long_Name,Start_Line,End_Line" > ./lizard/lizard_test_code.csv
+              cat ./lizard/lizard_test_code_noheader.csv >> ./lizard/lizard_test_code.csv
+              rm ./lizard/lizard_test_code_noheader.csv
+              {LIZARD_BASE_CMD} -o ./lizard/lizard_test_code_cppncss.xml ./tests
+              {LIZARD_BASE_CMD} -o ./lizard/lizard_test_code.html ./tests
+              # Run it once more so that the output is visible on the console
+              {LIZARD_BASE_CMD} ./tests > ./lizard/lizard_test_code.log
+              cat ./lizard/lizard_test_code.log
+              echo "##[endgroup]"
+            condition: and(succeeded(), eq('${{ parameters.isStaticCodeAnalysisEnabled }}', 'true'))
+            displayName: "Get default code metrics using Lizard (non gen code)"
+
+          - script: |
+              set -ou pipefail
+              # No set -e since lizard generates a non zero return code in case the thresholds are exceeded.
+              # Since I do not care about this right now it is ok to get a non-zero return code for such cases
+              # https://pypi.org/project/lizard/
+              # Hint: Using -t > 1 leads to random deadlocks (bug?) so not using it
+
+              # Functional code
+              echo "##[group]Getting duplicate code metrics for functional code via Lizard tool"
+              {LIZARD_BASE_CMD} -Eduplicate -x"./tests/*" > ./lizard/lizard_fct_code_duplicates.log
+              cat ./lizard/lizard_fct_code_duplicates.log
+              echo "##[endgroup]"
+
+              # Test code
+              echo "##[group]Getting duplicate code metrics for test code via Lizard tool"
+              {LIZARD_BASE_CMD} -Eduplicate ./tests > ./lizard/lizard_test_code_duplicates.log
+              cat ./lizard/lizard_test_code_duplicates.log
+              echo "##[endgroup]"
+            condition: and(succeeded(), eq('${{ parameters.isStaticCodeAnalysisEnabled }}', 'true'), eq('${{ parameters.lizard_code_duplicate_detector_enabled }}', 'true'))
+            displayName: "Get duplicate code metrics using Lizard (non gen code)"
+
+            # Publish pipeline artifacts always so that qu package can get it even if empty
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: $(System.DefaultWorkingDirectory)/lizard
+              artifactName: _lizard_code_metric_reports
+              parallel: true
+            displayName: "_Always publish Lizard code metric reports (for non gen code)"
+            condition: always()
+
+      # ======================================================================================================================
+      - job: VRTE_AAP_SCA
+        # ======================================================================================================================
+        timeoutInMinutes: ${{ parameters.timeoutInMinutes }}
+        # SucceededOrFailed() required for the handling described in step "Check build job status"
+        condition: and(succeededOrFailed(),
+          eq(stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['ProvidePrepareJobStatus.prepare_job_status'], 'Succeeded'))
+        workspace:
+          clean: all
+        strategy:
+          matrix: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['getVariantConfig_reduced.azure_matrix_swe_test_sca'] ]
+        pool:
+          name: $(job_pool_sca)
+        container: ${{ variables.vrteAapBuildImageName }}
+
+        steps:
+          # Make this job fail if depending job for the same variant failed already.
+          - template: /software/swe-aap/steps/job-status-template.yml
+            parameters:
+              download_job_status: true
+              job_status_name: "build_job_status"
+
+          - template: /software/swe-aap/sca-template.yml
+            parameters:
+              conan_install_custom_param: ${{ parameters.conan_install_custom_param }}
+              astreeLicenceServerAddress: ${{ parameters.astreeLicenceServerAddress }}
+              isStaticCodeAnalysisEnabled: ${{ parameters.isStaticCodeAnalysisEnabled }}
+              SCAIncludes: ${{ parameters.SCAIncludes }}
+              min_severity_level_sca_checks: ${{ parameters.min_severity_level_mandatory_sca_checks }}
+              sca_report_name: "sca_reports"
+
+          - script: |
+              mkdir -p lizard
+            condition: always()
+            displayName: "_Always create lizard reports folder"
+
+          - script: |
+
+              # No set -e since lizard generates a non zero return code in case the thresholds are exceeded.
+              # Since I do not care about this right now it is ok to get a non-zero return code for such cases
+              set -ou pipefail
+              # https://pypi.org/project/lizard/
+
+              # Hint: Using -t > 1 leads to random deadlocks (bug?) so not using it
+
+              # Hint 1: PYTHON3_ENV comes from sca-template and is required since the Linux yocto variant brings its own Python
+              #         that of course does not contain the same Python modules that are installed in the Docker image.
+
+              # Hint 2: When running this step the generated non-test code shall be available in the workspace in
+              #         folder ${CMAKE_BUILD_FOLDER}/_gen so that it can also be scanned.
+
+              # Hint 3: Only the generated code is scanned here since the non-gen code is scanned in dedicated non-matrix
+              #         job.
+
+              ${PYTHON3_ENV} -m lizard -l cpp -o ./lizard/lizard_fct_gen_code_noheader.csv ${CMAKE_BUILD_FOLDER}/_gen
+              # Adding header to csv since it is not added by lizard
+              echo "NLOC,CCN,Token_Count,Param_Count,Lines_Count,Location,File,Short_Name,Long_Name,Start_Line,End_Line" > ./lizard/lizard_fct_gen_code.csv
+              cat ./lizard/lizard_fct_gen_code_noheader.csv >> ./lizard/lizard_fct_gen_code.csv
+              rm ./lizard/lizard_fct_gen_code_noheader.csv
+              ${PYTHON3_ENV} -m lizard -l cpp -o ./lizard/lizard_fct_gen_code_cppncss.xml ${CMAKE_BUILD_FOLDER}/_gen
+              ${PYTHON3_ENV} -m lizard -l cpp -o ./lizard/lizard_fct_gen_code.html ${CMAKE_BUILD_FOLDER}/_gen
+              # Run it once more so that the output is visible on the console
+              ${PYTHON3_ENV} -m lizard -l cpp ${CMAKE_BUILD_FOLDER}/_gen > ./lizard/lizard_fct_gen_code.log
+              cat ./lizard/lizard_fct_gen_code.log
+
+            condition: and(succeeded(), eq('${{ parameters.isStaticCodeAnalysisEnabled }}', 'true'))
+            displayName: "Get default code metrics using Lizard (generated code)"
+
+            # Publish pipeline artifacts always so that qu package can get it even if empty
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: $(System.DefaultWorkingDirectory)/lizard
+              artifactName: _lizard_code_metric_reports_$(variant_id)_$(domain)
+              parallel: true
+            displayName: "_Always publish Lizard code metric reports (for generated code)"
+            condition: always()
+
+          - template: /software/swe-aap/steps/job-status-template.yml
+            parameters:
+              publish_job_status: true
+              job_status_name: "sca_job_status"
+
+      # ======================================================================================================================
+      - job: VRTE_AAP_EXTENDED_SCA
+        # ======================================================================================================================
+        timeoutInMinutes: ${{ parameters.timeoutInMinutes }}
+        # SucceededOrFailed() required for the handling described in step "Check build job status"
+        condition: and(succeededOrFailed(),
+          eq(stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['ProvidePrepareJobStatus.prepare_job_status'], 'Succeeded'))
+        workspace:
+          clean: all
+        strategy:
+          matrix: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['getVariantConfig_reduced.azure_matrix_swe_test_sca'] ]
+        pool:
+          name: $(job_pool_sca)
+        container: ${{ variables.vrteAapBuildImageName }}
+
+        steps:
+          # Make this job fail if depending job for the same variant failed already.
+          - template: /software/swe-aap/steps/job-status-template.yml
+            parameters:
+              download_job_status: true
+              job_status_name: "build_job_status"
+
+          - template: sca-template.yml
+            parameters:
+              conan_install_custom_param: ${{ parameters.conan_install_custom_param }}
+              astreeLicenceServerAddress: ${{ parameters.astreeLicenceServerAddress }}
+              isStaticCodeAnalysisEnabled: ${{ parameters.isStaticCodeAnalysisEnabled }}
+              SCAIncludes: ${{ parameters.SCAIncludes }}
+              min_severity_level_sca_checks: "All"
+              sca_report_name: "sca_extended_reports"
+
+          - template: /software/swe-aap/steps/job-status-template.yml
+            parameters:
+              publish_job_status: true
+              job_status_name: "sca_extended_job_status"
+
+      # ======================================================================================================================
+      - job: VRTE_AAP_UNIT_TEST
+        # ======================================================================================================================
+        timeoutInMinutes: ${{ parameters.timeoutInMinutes }}
+        # SucceededOrFailed() required for the handling described in step "Check build job status"
+        condition: and(succeededOrFailed(),
+          eq(stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['ProvidePrepareJobStatus.prepare_job_status'], 'Succeeded'))
+        workspace:
+          clean: all
+        strategy:
+          matrix: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['getVariantConfig_reduced.azure_matrix_swe_test_ut'] ]
+        pool:
+          name: $(job_pool_unit_test)
+        container: customUnitTestImageName
+
+        steps:
+          # Make this job fail if depending job for the same variant failed already.
+          - template: /software/swe-aap/steps/job-status-template.yml
+            parameters:
+              download_job_status: true
+              job_status_name: "build_job_status"
+
+          # Call the checkout only if the job should be running otherwise runtime is consumed for nothing
+          - checkout: self
+            clean: true
+            path: s # Multiple repositories changes folder structure on agents, therefore path: s
+            submodules: recursive
+
+          - task: DownloadPipelineArtifact@2
+            inputs:
+              source: "current"
+              artifact: $(VariantDataPackageName)
+              path: $(Build.SourcesDirectory)/$(VariantDataPackageName)
+            displayName: "Download variant configuration data"
+
+          # Depends on step "Download variant configuration data" where the variant configuration data is made available
+          - template: ../../common/steps/get-target-details-from-conan-template.yml
+            parameters:
+              ConanProfilesFolder: "$(VariantDataPackageName)"
+              ConanProfile: "$(domain_profile_swe)"
+
+          # Customized UT logic
+          # Check for customUnitTestSteps. If available execute the steps
+          - ${{ if ne(length(parameters.customUnitTestSteps), '0') }}:
+              - ${{ each step in parameters.customUnitTestSteps }}:
+                  - ${{ step }}
+
+          # Generic UT logic Starts
+          # Only if no custom logic available!
+          - ${{ if eq(length(parameters.customUnitTestSteps), '0') }}:
+              - template: unit-test-generic-template.yml
+                parameters:
+                  conan_install_custom_param: ${{ parameters.conan_install_custom_param }}
+                  enableCtcLicenseCheck: ${{ parameters.enableCtcLicenseCheck }}
+                  cmake_build_folder: "$(cmake_build_folder)"
+
+          # Publish folder even if empty for job VRTE_AAP_DOC as variants can't be specified in variables.
+          # Will be always downloaded then even if empty.
+          - script: |
+              mkdir -p "$(System.DefaultWorkingDirectory)"/_quality/CoverageReport
+            displayName: Create _codecoverageReports_ even if no tests ran
+
+          - script: |
+              set -eou pipefail
+              CTC_INDEX_FILE="$(System.DefaultWorkingDirectory)/_quality/CoverageReport/CTC_Index.xml"
+              if [ -f "$CTC_INDEX_FILE" ]; then
+                if ! grep -Pq '<hits>[1-9]\d*</hits>' "$CTC_INDEX_FILE"; then
+                  echo "##vso[task.logissue type=warning]Code coverage report _codecoverageReports_$(variant_id)_$(domain) is empty!"
+                fi
+              fi
+            displayName: Sanity check of _codecoverageReports_$(variant_id)_$(domain)
+
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: "$(System.DefaultWorkingDirectory)/_quality"
+              artifactName: _codecoverageReports_$(variant_id)_$(domain)
+              parallel: true
+            displayName: "Always publish codecoverage report as pipeline artifact, even if empty"
+
+          # Create empty folder if not existent yet as no test cases are executed. Enables to publish folder which is required for VRTE_AAP_DOC.
+          - script: mkdir -p $(System.DefaultWorkingDirectory)/UTReports
+            displayName: Create UTReports folder even if no tests ran
+            condition: always()
+
+          # Publish folder even if empty for job VRTE_AAP_DOC as variants can't be specified in variables.
+          # Will be always downloaded then even if empty.
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: "$(System.DefaultWorkingDirectory)/UTReports"
+              artifactName: _ut_reports_$(variant_id)_$(domain)
+              parallel: true
+            displayName: "Publish unit test reports as pipeline artifact"
+            condition: always()
+
+          # ----------------------------------------------------------------------------------------------
+          # Publish Test job status so that subsequent jobs for the same variant can fail properly
+          # ----------------------------------------------------------------------------------------------
+          - template: /software/swe-aap/steps/job-status-template.yml
+            parameters:
+              publish_job_status: true
+              job_status_name: "ut_job_status"
+
+          - template: ../../common/steps/publish-workspace-template.yml
+            parameters:
+              publishName: "UT_WorkspaceAfterTest_$(variant_id)_$(domain)"
+
+      # ======================================================================================================================
+      - job: VRTE_AAP_COMPONENT_TEST
+        # ======================================================================================================================
+        timeoutInMinutes: ${{ parameters.timeoutInMinutes }}
+        # SucceededOrFailed() required for the handling described in step "Check build job status"
+        condition: and(succeededOrFailed(),
+          eq(stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['ProvidePrepareJobStatus.prepare_job_status'], 'Succeeded'))
+        workspace:
+          clean: all
+        strategy:
+          matrix: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['getVariantConfig_reduced.azure_matrix_swe_test_ct'] ]
+        pool:
+          name: $(job_pool_component_test)
+        container: customComponentTestImageName
+
+        steps:
+          - checkout: self
+            clean: true
+            path: s # Multiple repositories changes folder structure on agents, therefore path: s
+            submodules: recursive
+
+          # Make this job fail if depending job for the same variant failed already.
+          - template: /software/swe-aap/steps/job-status-template.yml
+            parameters:
+              download_job_status: true
+              job_status_name: "build_job_status"
+
+          - task: DownloadPipelineArtifact@2
+            inputs:
+              source: "current"
+              artifact: $(VariantDataPackageName)
+              path: $(Build.SourcesDirectory)/$(VariantDataPackageName)
+            displayName: "Download variant configuration data"
+
+          - template: ../../common/steps/get-target-details-from-conan-template.yml
+            parameters:
+              ConanProfilesFolder: "$(VariantDataPackageName)"
+              ConanProfile: "$(domain_profile_swe)"
+
+          # Check for customComponentTestSteps. If available execute the steps
+          - ${{ if ne(length(parameters.customComponentTestSteps), '0') }}:
+              - ${{ each step in parameters.customComponentTestSteps }}:
+                  - ${{ step }}
+
+          # Check for customComponentTestSteps. If not available execute common steps
+          # NOTE: No Common Component test steps available for now
+          - ${{ if eq(length(parameters.customComponentTestSteps), '0') }}:
+              - script: |
+                  echo "No Common Component Tests defined yet ... "
+                displayName: "Component Tests - NA"
+
+          # Create empty folder if not existent yet as no test cases are executed. Enables to publish folder which is required for VRTE_AAP_DOC.
+          - script: mkdir -p $(System.DefaultWorkingDirectory)/CTReports
+            displayName: Create CTReports folder even if no tests ran
+            condition: always()
+
+          # Publish folder even if empty for job VRTE_AAP_DOC as variants can't be specified in variables.
+          # Will be always downloaded then even if empty.
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: "$(System.DefaultWorkingDirectory)/CTReports"
+              artifactName: _ct_reports_$(variant_id)_$(domain)
+              parallel: true
+            displayName: "Publish component test reports as pipeline artifact"
+            condition: always()
+
+          # ----------------------------------------------------------------------------------------------
+          # Publish Test job status so that subsequent jobs for the same variant can fail properly
+          # ----------------------------------------------------------------------------------------------
+          - template: /software/swe-aap/steps/job-status-template.yml
+            parameters:
+              publish_job_status: true
+              job_status_name: "ct_job_status"
+
+      # ======================================================================================================================
+      - job: VRTE_AAP_BINARY_TEST
+        # ======================================================================================================================
+        timeoutInMinutes: ${{ parameters.timeoutInMinutes }}
+        # SucceededOrFailed() required for the handling described in step "Check build job status"
+        condition: and(succeededOrFailed(),
+          eq(stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['ProvidePrepareJobStatus.prepare_job_status'], 'Succeeded'))
+        workspace:
+          clean: all
+        strategy:
+          matrix: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['getVariantConfig_reduced.azure_matrix_swe_test_bt'] ]
+        pool:
+          name: $(job_pool_binary_test)
+        container: customBinaryTestImageName
+
+        steps:
+          - checkout: self
+            clean: true
+            path: s # Multiple repositories changes folder structure on agents, therefore path: s
+            submodules: recursive
+
+          # Make this job fail if depending job for the same variant failed already.
+          - template: /software/swe-aap/steps/job-status-template.yml
+            parameters:
+              download_job_status: true
+              job_status_name: "build_job_status"
+
+          - task: DownloadPipelineArtifact@2
+            inputs:
+              source: "current"
+              artifact: $(VariantDataPackageName)
+              path: $(Build.SourcesDirectory)/$(VariantDataPackageName)
+            displayName: "Download variant configuration data"
+
+          - template: ../../common/steps/get-target-details-from-conan-template.yml
+            parameters:
+              ConanProfilesFolder: "$(VariantDataPackageName)"
+              ConanProfile: "$(domain_profile_swe)"
+
+          # Check for customBinaryTestSteps. If available execute the steps
+          - ${{ if ne(length(parameters.customBinaryTestSteps), '0') }}:
+              - ${{ each step in parameters.customBinaryTestSteps }}:
+                  - ${{ step }}
+
+          # Check for customBinaryTestSteps. If not available execute common steps
+          # NOTE: No Common Binary test steps available for now
+          - ${{ if eq(length(parameters.customBinaryTestSteps), '0') }}:
+              - script: |
+                  echo "No Common Binary Tests defined yet ... "
+                displayName: "Binary Tests - NA"
+
+          # Create empty folder if not existent yet as no test cases are executed. Enables to publish folder which is required for VRTE_AAP_DOC.
+          - script: mkdir -p $(System.DefaultWorkingDirectory)/BTReports
+            displayName: Create BTReports folder even if no tests ran
+            condition: always()
+
+          # Publish folder even if empty for job VRTE_AAP_DOC as variants can't be specified in variables
+          # Will be always downloaded then even if empty.
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: "$(System.DefaultWorkingDirectory)/BTReports"
+              artifactName: _bt_reports_$(variant_id)_$(domain)
+              parallel: true
+            displayName: "Publish Binary test reports as pipeline artifact"
+            condition: always()
+
+          # ----------------------------------------------------------------------------------------------
+          # Publish Test job status so that subsequent jobs for the same variant can fail properly
+          # ----------------------------------------------------------------------------------------------
+          - template: /software/swe-aap/steps/job-status-template.yml
+            parameters:
+              publish_job_status: true
+              job_status_name: "bt_job_status"
+
+          - template: ../../common/steps/publish-workspace-template.yml
+            parameters:
+              publishName: "BT_WorkspaceAfterTest_$(variant_id)_$(domain)"
+
+  # ======================================================================================================================
+  - stage: VRTE_AAP_DOC_STAGE # Do not change the starting string VRTE_AAP of this stage id, rest can be changed.
+                              # It is referred to from reporting to identify a pipeline to be of type SWE
+    # ======================================================================================================================
+    displayName: VRTE_AAP_DOC_STAGE
+    dependsOn:
+      - VRTE_AAP_PREPARE_STAGE
+      - VRTE_AAP_BUILD_STAGE
+      - VRTE_AAP_TEST_STAGE
+    pool: ${{ parameters.Pool }}
+    condition: succeeded('VRTE_AAP_PREPARE_STAGE')
+    variables:
+      docsAvailable: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['CheckDocsConfAvailable.docs_available'] ]
+      packageName: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['setupPackageName.packageName'] ]
+      VariantDataPackageName: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['setConfigVars.VariantDataPackageName'] ]
+      SemVer: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['GitVersion.SemVer'] ]
+      ComputedBranchType: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['ComputeBranchType.BRANCH_TYPE'] ]
+      conan_install_remote_option: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['setConanInstallRemote.conan_install_remote_option'] ]
+
+    jobs:
+      # ======================================================================================================================
+      - job: VRTE_AAP_DOC
+        # ======================================================================================================================
+        timeoutInMinutes: ${{ parameters.timeoutInMinutes }}
+        # SucceededOrFailed() required for the handling described in step "Check build job status"
+        # Skip Docjob for feature branches unless it's a ForceDeployment or variable 'ExecuteDocJob' is set to true
+        condition: and(succeededOrFailed(),
+          eq(stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['getVariantConfig_reduced.azure_matrix_swe_doc_is_empty'], 'false'),
+          eq(stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['ProvidePrepareJobStatus.prepare_job_status'], 'Succeeded'),
+          or(eq(stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['PrepareEnv.IS_RELEASE_BUILD'], 'true'),
+          eq(stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['PrepareEnv.IS_MAINLINE_BUILD'], 'true'),
+          eq(stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['PrepareEnv.IS_CROSSCUTTING_VIRTUAL_FEATURE'], 'true'),
+          eq(variables.isDeploymentBranch, 'true'),
+          eq(variables.ForceDeployment, 'true'),
+          eq(variables.ExecuteDocJob, 'true'),
+          and(eq('${{ parameters.docsBuildForPR }}', 'true'), eq(variables['Build.Reason'], 'PullRequest')) ))
+        workspace:
+          clean: all
+        strategy:
+          matrix: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['getVariantConfig_reduced.azure_matrix_swe_doc'] ]
+        pool:
+          name: $(job_pool_doc)
+        variables:
+          - name: condition_prepare_job_status
+            value: $[ eq(stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['ProvidePrepareJobStatus.prepare_job_status'], 'Succeeded') ]
+          - name: condition_IS_RELEASE_BUILD
+            value: $[ eq(stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['PrepareEnv.IS_RELEASE_BUILD'], 'true') ]
+          - name: condition_IS_MAINLINE_BUILD
+            value: $[ eq(stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['PrepareEnv.IS_RELEASE_BUILD'], 'true') ]
+          - name: condition_IS_CROSSCUTTING_VIRTUAL_FEATURE
+            value: $[ eq(stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['PrepareEnv.IS_RELEASE_BUILD'], 'true') ]
+          - name: condition_PR
+            value: $[ and(eq('${{ parameters.docsBuildForPR }}', 'true'), eq(variables['Build.Reason'], 'PullRequest')) ]
+          - name: condition_azure_matrix_swe_doc_is_empty
+            value: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['getVariantConfig_reduced.azure_matrix_swe_doc_is_empty'] ]
+
+        steps:
+          - script: |
+              echo "##[debug] isMain: $(isMain)"
+              echo "##[debug] isRelease: $(isRelease)"
+              echo "##[debug] isDeploymentBranch: $(isDeploymentBranch)"
+              echo "##[debug] ForceDeployment: $(ForceDeployment)"
+              echo "##[debug] ExecuteDocJob: $(ExecuteDocJob)"
+              echo "##[debug] Docs available: $(docsAvailable)"
+
+              echo "##[debug] eq(stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['ProvidePrepareJobStatus.prepare_job_status'], 'Succeeded'): $(condition_prepare_job_status)"
+              echo "##[debug] eq(stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['PrepareEnv.IS_RELEASE_BUILD'], 'true'): $(condition_IS_RELEASE_BUILD)"
+              echo "##[debug] eq(stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['PrepareEnv.IS_MAINLINE_BUILD'], 'true'): $(condition_IS_MAINLINE_BUILD)"
+              echo "##[debug] eq(stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['PrepareEnv.CROSSCUTTING_VIRTUAL_FEATURE'], 'true'): $(condition_IS_CROSSCUTTING_VIRTUAL_FEATURE)"
+
+              echo "##[debug] and(eq('${{ parameters.docsBuildForPR }}', 'true'), eq(variables['Build.Reason'], 'PullRequest')): $(condition_PR)"
+
+              echo "##[debug] stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['getVariantConfig_reduced.azure_matrix_swe_doc_is_empty']: $(condition_azure_matrix_swe_doc_is_empty)"
+            displayName: "_Debug Display variables and conditions"
+
+          - task: DownloadPipelineArtifact@2
+            displayName: "_Download UT Job Status"
+            condition: eq(variables.swe_test_ut, 'True')
+            inputs:
+              source: "current"
+              artifact: "ut_job_status_$(variant_id)_$(domain)"
+              path: $(System.DefaultWorkingDirectory)/_job_status
+
+          - task: DownloadPipelineArtifact@2
+            displayName: "_Download CT Job Status"
+            condition: eq(variables.swe_test_ct, 'True')
+            inputs:
+              source: "current"
+              artifact: "ct_job_status_$(variant_id)_$(domain)"
+              path: $(System.DefaultWorkingDirectory)/_job_status
+
+          - task: DownloadPipelineArtifact@2
+            displayName: "_Download BT Job Status"
+            condition: eq(variables.swe_test_bt, 'True')
+            inputs:
+              source: "current"
+              artifact: "bt_job_status_$(variant_id)_$(domain)"
+              path: $(System.DefaultWorkingDirectory)/_job_status
+
+          - task: DownloadPipelineArtifact@2
+            displayName: "_Download SCA Job Status"
+            condition: eq(variables.swe_test_sca, 'True')
+            inputs:
+              source: "current"
+              artifact: "sca_job_status_$(variant_id)_$(domain)"
+              path: $(System.DefaultWorkingDirectory)/_job_status
+
+          - task: DownloadPipelineArtifact@2
+            displayName: "_Download SCA-Extended Job Status"
+            condition: eq(variables.swe_test_sca, 'True')
+            inputs:
+              source: "current"
+              artifact: "sca_extended_job_status_$(variant_id)_$(domain)"
+              path: $(System.DefaultWorkingDirectory)/_job_status
+
+          - script: |
+              set -eou pipefail
+              if ! grep -q Succeeded _job_status/ut_job_status.txt; then
+                echo "Variant: $(variant_id)_$(domain)"
+                echo "Previous job 'test' for this variant has failed so this job 'doc' needs to abort!"
+                echo "##vso[task.complete result=Failed;]"
+                exit 0
+              fi
+            displayName: "Check UT job status"
+            condition: eq(variables.swe_test_ut, 'True')
+
+          - script: |
+              set -eou pipefail
+              if ! grep -q Succeeded _job_status/ct_job_status.txt; then
+                echo "Variant: $(variant_id)_$(domain)"
+                echo "Previous job 'test' for this variant has failed so this job 'doc' needs to abort!"
+                echo "##vso[task.complete result=Failed;]"
+                exit 0
+              fi
+            displayName: "Check CT job status"
+            condition: eq(variables.swe_test_ct, 'True')
+
+          - script: |
+              set -eou pipefail
+              if ! grep -q Succeeded _job_status/bt_job_status.txt; then
+                echo "Variant: $(variant_id)_$(domain)"
+                echo "Previous job 'test' for this variant has failed so this job 'doc' needs to abort!"
+                echo "##vso[task.complete result=Failed;]"
+                exit 0
+              fi
+            displayName: "Check BT job status"
+            condition: eq(variables.swe_test_bt, 'True')
+
+          - script: |
+              set -eou pipefail
+              if ! grep -q Succeeded _job_status/sca_job_status.txt; then
+                echo "Variant: $(variant_id)_$(domain)"
+                echo "Previous job 'test' for this variant has failed so this job 'doc' needs to abort!"
+                echo "##vso[task.complete result=Failed;]"
+                exit 0
+              fi
+            displayName: "Check SCA test job status"
+            condition: eq(variables.swe_test_sca, 'True')
+
+          - script: |
+              set -eou pipefail
+              if ! grep -q Succeeded _job_status/sca_extended_job_status.txt; then
+                echo "Variant: $(variant_id)_$(domain)"
+                echo "Previous job 'test' for this variant has failed so this job 'doc' needs to abort!"
+                echo "##vso[task.complete result=Failed;]"
+                exit 0
+              fi
+            displayName: "Check test job status"
+            condition: eq(variables.swe_test_sca, 'True')
+
+          # Call the checkout only if the job should be running otherwise runtime is consumed for nothing
+          - checkout: self
+            clean: true
+            path: s # Multiple repositories changes folder structure on agents, therefore path: s
+            submodules: recursive
+
+          - task: DownloadPipelineArtifact@2
+            displayName: "_Download variant configuration data"
+            inputs:
+              source: "current"
+              artifact: $(VariantDataPackageName)
+              path: $(Build.SourcesDirectory)/$(VariantDataPackageName)
+
+          - template: ../../common/steps/get-target-details-from-conan-template.yml
+            parameters:
+              ConanProfilesFolder: "$(VariantDataPackageName)"
+              ConanProfile: "$(domain_profile_swe)"
+
+          - script: |
+              set -eou pipefail
+              if [ "${TARGET_ARCH}" == "x86_64" ] && [ "${TARGET_OS}" == "Neutrino" ]; then
+                echo "target_arch=${TARGET_ARCH}"
+                echo "target_os=${TARGET_OS}"
+                echo "##vso[task.setvariable variable=enable_doc_gen]true"
+              fi
+            displayName: "Check Variant for Activating Doc Generation"
+
+          - task: DownloadPipelineArtifact@2
+            condition: and(eq(variables.docsAvailable, 'true'), eq(variables.enable_doc_gen, 'true'))
+            displayName: "_Download _vrte_aap_build (_buildJobDepDocArtifacts)"
+            inputs:
+              source: "current"
+              artifact: "_buildJobDepDocArtifacts_$(variant_id)_$(domain)"
+              path: $(System.DefaultWorkingDirectory)/_buildJobDepDocArtifacts_$(variant_id)_$(domain)_tar
+
+          - script: |
+              set -eou pipefail
+              cd "$(System.DefaultWorkingDirectory)"
+              mkdir _vrte_aap_build && tar xf _buildJobDepDocArtifacts_"$(variant_id)_$(domain)"_tar/_buildJobDepDocArtifacts.tar -C _vrte_aap_build
+              rm -rf _buildJobDepDocArtifacts_"$(variant_id)_$(domain)"_tar
+            displayName: "_Extract _buildJobDepDocArtifacts tar"
+            condition: and(eq(variables.docsAvailable, 'true'), eq(variables.enable_doc_gen, 'true'))
+
+          - task: DownloadPipelineArtifact@2
+            condition: and(eq(variables.docsAvailable, 'true'), eq(variables.enable_doc_gen, 'true'), eq(variables.swe_test_ut, 'True'))
+            displayName: "_Download unit test reports"
+            inputs:
+              source: "current"
+              artifact: "_ut_reports_$(variant_id)_$(domain)"
+              path: $(System.DefaultWorkingDirectory)/_test_reports/_ut_reports
+
+          - task: DownloadPipelineArtifact@2
+            condition: and(eq(variables.docsAvailable, 'true'), eq(variables.enable_doc_gen, 'true'), eq(variables.swe_test_ct, 'True'))
+            displayName: "_Download component test reports"
+            inputs:
+              source: "current"
+              artifact: "_ct_reports_$(variant_id)_$(domain)"
+              path: $(System.DefaultWorkingDirectory)/_test_reports/_ct_reports
+
+          - task: DownloadPipelineArtifact@2
+            condition: and(eq(variables.docsAvailable, 'true'), eq(variables.enable_doc_gen, 'true'), eq(variables.swe_test_bt, 'True'))
+            displayName: "Download Binary test reports"
+            inputs:
+              source: "current"
+              artifact: "_bt_reports_$(variant_id)_$(domain)"
+              path: $(System.DefaultWorkingDirectory)/_test_reports/_bt_reports
+
+          - task: DownloadPipelineArtifact@2
+            condition: and(eq(variables.docsAvailable, 'true'), eq(variables.enable_doc_gen, 'true'), eq(variables.swe_test_sca, 'True'))
+            displayName: "Download sca reports"
+            inputs:
+              source: "current"
+              artifact: "sca_reports_$(variant_id)_$(domain)"
+              path: $(System.DefaultWorkingDirectory)/_doc/html/_sca_reports
+
+          - task: DownloadPipelineArtifact@2
+            condition: and(eq(variables.docsAvailable, 'true'), eq(variables.enable_doc_gen, 'true'), eq(variables.swe_test_sca, 'True'))
+            displayName: "Download extended sca reports"
+            inputs:
+              source: "current"
+              artifact: "sca_extended_reports_$(variant_id)_$(domain)"
+              path: $(System.DefaultWorkingDirectory)/_doc/html/_sca_extended_reports
+
+          - task: DownloadPipelineArtifact@2
+            condition: and(eq(variables.docsAvailable, 'true'), eq(variables.enable_doc_gen, 'true'))
+            displayName: Download _vrte_process_bundle
+            inputs:
+              source: "current"
+              artifact: "_vrte_process_bundle"
+              path: $(System.DefaultWorkingDirectory)
+
+          - script: |
+              cd $(System.DefaultWorkingDirectory)
+              tar xf _vrte_process_bundle.tar
+              rm -rf _vrte_process_bundle.tar
+              ls -la
+
+              # Rename folders accordingly to avoid breaking change
+              mv _tools/process/docs-conf vrte-docs-conf
+              mv _tools/process/docs-theme docs_as_code_theme
+            condition: and(eq(variables.docsAvailable, 'true'), eq(variables.enable_doc_gen, 'true'))
+            displayName: "Extract _vrte_process_bundle"
+
+          # Remove date prefix from sca reports as workaround. Wokaround will be removed with WI:
+          #   https://dev.azure.com/bosch-denso-common/VRTE-Infrastructure/_workitems/edit/14772
+          # Sample file name: 2021_10_26_vrte_astree_report_metrics.html renamed to vrte_astree_report_metrics.html
+          - script: |
+              set -eou pipefail
+              for filename in "$(System.DefaultWorkingDirectory)"/_doc/html/_sca_reports/*; do
+                # shellcheck disable=SC2001
+                filename_without_prefix=$(echo "$filename" | sed 's/[0-9]*_[0-9]*_[0-9]*_//')
+                if [[ $filename != "$filename_without_prefix" ]]; then
+                  mv "$filename" "$filename_without_prefix"
+                fi
+              done
+            condition: and(eq(variables.docsAvailable, 'true'), eq(variables.enable_doc_gen, 'true'))
+            displayName: Remove prefix from SCA files
+
+          - task: DownloadPipelineArtifact@2
+            condition: and(eq(variables.docsAvailable, 'true'), eq(variables.enable_doc_gen, 'true'), eq(variables.swe_test_ctc, 'True'))
+            displayName: "Download codecoverage reports"
+            inputs:
+              source: "current"
+              artifact: "_codecoverageReports_$(variant_id)_$(domain)"
+              path: $(System.DefaultWorkingDirectory)/_doc/html/
+
+          # Artifact _codecoverageReports_$(variant_id)_$(domain) is created by script and called CoverageReport. Renaming it for consistency with _sca_reports.
+          - script: |
+              set -eou pipefail
+              ls -la "$(System.DefaultWorkingDirectory)"/_doc/html
+              mv "$(System.DefaultWorkingDirectory)"/_doc/html/CoverageReport "$(System.DefaultWorkingDirectory)"/_doc/html/_codecoverage_reports
+            condition: and(eq(variables.docsAvailable, 'true'), eq(variables.enable_doc_gen, 'true'), eq(variables.swe_test_ctc, 'True'))
+            displayName: Renaming CoverageReport
+
+          - task: DownloadPipelineArtifact@2
+            condition: and(eq(variables.docsAvailable, 'true'), eq(variables.enable_doc_gen, 'true'))
+            displayName: "Download compiler warning logs"
+            inputs:
+              source: "current"
+              artifact: "build_logs_$(variant_id)_$(domain)"
+              path: $(System.DefaultWorkingDirectory)/_doc/html/_compiler_warnings
+
+          - task: DownloadPipelineArtifact@2
+            condition: and(eq(variables.docsAvailable, 'true'), eq(${{parameters.shallDownloadWorkItems}}, true), eq(variables.enable_doc_gen, 'true'))
+            displayName: "Download Work Items"
+            inputs:
+              source: specific
+              project: ${{ parameters.exportedWorkItemsProjectName }}
+              pipeline: ${{ parameters.exportedWorkItemsPipelineId }}
+              runVersion: "latestFromBranch"
+              runBranch: "refs/heads/release/2.0.1"
+              artifactName: "AZB-WorkItem-Export"
+              path: "$(System.DefaultWorkingDirectory)/.doc_externals"
+
+          - template: /common/steps/show-workspace-information-template.yml
+
+          - task: Docker@2
+            displayName: "Login to docker registry"
+            condition: and(eq(variables.docsAvailable, 'true'), eq(variables.enable_doc_gen, 'true'))
+            inputs:
+              containerRegistry: ${{ variables.serviceEndpoint }}
+              command: "login"
+
+          - template: /common/steps/get-docker-registry-name-template.yml
+
+          - script: |
+              set -eou pipefail
+              mkdir -p _doc/html/_sphinx_reports
+              mkdir -p _doc/doxygen/html/doxygen
+
+              [ -f "Doxyfile" ] && docker run --rm -u "$(id -u "${USER}")":"$(id -g "${USER}")" -v "$(pwd)":/sphinxneeds \
+              "${DOCKERREGISTRYNAME}"/${{ variables.vrteAapDocImageFolder }}/${{ variables.vrteAapDocImageName }}:${{ variables.vrteAapDocImageTag }} \
+              doxygen Doxyfile
+
+              [ -f "Doxyfile" ] || echo "##vso[task.logissue type=warning]Doxyfile not found in repo root folder, therefore Doxygen build is not executed."
+
+              if [[ "${{ parameters.parallelDocsBuild }}" == "False" ]]; then
+                parallel_docs_build=""
+              else
+                parallel_docs_build="-j auto"
+                echo "##[debug] Enable parallel docs build"
+              fi
+
+              if [[ "${{ parameters.fail_on_docu_build_warnings }}" == "False" ]]; then
+                _fail_on_docu_build_warnings="-w _doc/html/_sphinx_reports/_sphinx_warnings.log"
+              else
+                # -W does not accept file output
+                _fail_on_docu_build_warnings="-W"
+                echo "##[debug] Enabled fail_on_docu_build_warnings: Run sphinx-build -W"
+              fi
+
+              # shellcheck disable=SC2086,SC2046
+              docker run --rm -u $(id -u ${USER}):$(id -g ${USER}) -v $(pwd):/sphinxneeds \
+              -v "$(pwd)"/vrte-docs-conf:/conf \
+              ${DOCKERREGISTRYNAME}/${{ variables.vrteAapDocImageFolder }}/${{ variables.vrteAapDocImageName }}:${{ variables.vrteAapDocImageTag }} \
+              sphinx-build -b needs . _doc/needs ${parallel_docs_build}
+
+              # shellcheck disable=SC2086,SC2046
+              docker run --rm -u $(id -u ${USER}):$(id -g ${USER}) -v $(pwd):/sphinxneeds -v $(pwd)/vrte-docs-conf:/conf \
+              "${DOCKERREGISTRYNAME}"/${{ variables.vrteAapDocImageFolder }}/${{ variables.vrteAapDocImageName }}:${{ variables.vrteAapDocImageTag }} \
+              sphinx-build -b html . _doc/html ${_fail_on_docu_build_warnings} ${parallel_docs_build}
+            displayName: "Run docu generation"
+            condition: and(eq(variables.docsAvailable, 'true'), eq(variables.enable_doc_gen, 'true'))
+
+          # Output _doxygen_warnings.log is a setting with Doxyfile that lives in FC repos; not possible to add path to Doxygen command
+          # Therefore file is copied manually to the _sphinx_reports where also the _sphinx_warnings.log live
+          - script: |
+              set -eou pipefail
+              ls -la _doc
+              if [ -e _doc/_doxygen_warnings.log ]; then
+                mv _doc/_doxygen_warnings.log _doc/html/_sphinx_reports/_doxygen_warnings.log
+              else
+                echo "No _doxygen_warnings.log"
+                echo "##vso[task.complete result=Skipped;]"
+              fi
+            displayName: "Move doxygen logs to _sphinx_reports"
+            condition: and(eq(variables.docsAvailable, 'true'), eq(variables.enable_doc_gen, 'true'))
+
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: $(System.DefaultWorkingDirectory)/_doc
+              artifactName: _docJobArtifacts_$(variant_id)_$(domain)
+              parallel: true
+            displayName: "Publish _docJobArtifacts"
+            condition: and(eq(variables.docsAvailable, 'true'), eq(variables.enable_doc_gen, 'true'))
+
+          # Set param for publish-docs-template.yml
+          - script: |
+              set -eou pipefail
+              echo "##vso[task.setvariable variable=documentationName]${PACKAGENAME}"
+            displayName: "Set documentationName"
+            condition: eq(variables.docsAvailable, 'true')
+
+          - ${{ if eq(parameters.shallPublishStaticWebsite, true) }}:
+              - template: /common/steps/publish-docs-template.yml
+                parameters:
+                  documentationName: $(documentationName)
+                  htmlFolderPath: _doc/html
+                  shallPublishStaticWebsite: ${{ parameters.shallPublishStaticWebsite }}
+                  BRANCH_TYPE: $(ComputedBranchType)
+                  SEMVER: $(SemVer)
+                  step_name_suffix: _publish
+
+          # ----------------------------------------------------------------------------------------------
+          # Publish Doc job status so that subsequent jobs for the same variant can fail properly
+          # ----------------------------------------------------------------------------------------------
+          - template: /software/swe-aap/steps/job-status-template.yml
+            parameters:
+              publish_job_status: true
+              job_status_name: "doc_job_status"
+
+  # ======================================================================================================================
+  - stage: VRTE_AAP_DEPLOY_STAGE # Do not change the starting string VRTE_AAP of this stage id, rest can be changed.
+                                 # It is referred to from reporting to identify a pipeline to be of type SWE
+    # ======================================================================================================================
+    displayName: VRTE_AAP_DEPLOY_STAGE
+    dependsOn:
+      - VRTE_AAP_PREPARE_STAGE
+      - VRTE_AAP_BUILD_STAGE
+      - VRTE_AAP_TEST_STAGE
+      - VRTE_AAP_DOC_STAGE
+    condition: succeeded('VRTE_AAP_PREPARE_STAGE')
+    pool: ${{ parameters.Pool }}
+    variables:
+      # map the output variable from previous jobs into this jobs variables
+      IS_RELEASE_BUILD: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['PrepareEnv.IS_RELEASE_BUILD'] ]
+      IS_MAINLINE_BUILD: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['PrepareEnv.IS_MAINLINE_BUILD'] ]
+      IS_CROSSCUTTING_VIRTUAL_FEATURE: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['PrepareEnv.IS_CROSSCUTTING_VIRTUAL_FEATURE'] ]
+      VRTE_DEPENDENCY_VERSION: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['PrepareEnv.VRTE_DEPENDENCY_VERSION'] ]
+      GIT_BRANCH: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['PrepareEnv.GIT_BRANCH'] ]
+      ConanRecipeFile: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['DefineConanRecipeFile.ConanRecipeFile'] ]
+      packageName: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['setupPackageName.packageName'] ]
+      conan_package_channel: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['setConfigVars.conan_package_channel'] ]
+      conan_package_user: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['setConfigVars.conan_package_user'] ]
+      conan_upload_remote_snapshots: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['setConfigVars.conan_upload_remote_snapshots'] ]
+      conan_upload_remote_releases: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['setConfigVars.conan_upload_remote_releases'] ]
+      VariantDataPackageName: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['setConfigVars.VariantDataPackageName'] ]
+      docsAvailable: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['CheckDocsConfAvailable.docs_available'] ]
+      SemVer: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['GitVersion.SemVer'] ]
+      ComputedBranchType: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['ComputeBranchType.BRANCH_TYPE'] ]
+      conan_install_remote_option: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['setConanInstallRemote.conan_install_remote_option'] ]
+    jobs:
+      # ======================================================================================================================
+      - job: VRTE_AAP_DEPLOY
+        # ======================================================================================================================
+        timeoutInMinutes: ${{ parameters.timeoutInMinutes }}
+        # SucceededOrFailed() required for the handling described in step "Check build job status"
+        condition: and(succeededOrFailed(),
+          eq(stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['ProvidePrepareJobStatus.prepare_job_status'], 'Succeeded'),
+          or(eq(variables.isDeploymentBranch, 'true'), eq(variables.IS_RELEASE_BUILD, 'true'), eq(variables.IS_MAINLINE_BUILD, 'true'),
+          eq(variables.IS_CROSSCUTTING_VIRTUAL_FEATURE, 'true'), eq(variables.ForceDeployment, 'true')))
+        workspace:
+          clean: all
+        strategy:
+          matrix: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['getVariantConfig.azure_matrix'] ]
+        pool:
+          name: $(job_pool_deploy)
+        container: ${{ variables.vrteAapBuildImageName }}
+
+        steps:
+          # Make this job fail if depending job for the same variant failed already.
+          - template: /software/swe-aap/steps/job-status-template.yml
+            parameters:
+              download_job_status: true
+              job_status_name: "build_job_status"
+
+          - template: /software/swe-aap/steps/job-status-template.yml
+            parameters:
+              download_job_status: true
+              download_condition: variables.swe_doc
+              job_status_name: "doc_job_status"
+
+          - script: |
+              set -eou pipefail
+              if ! grep -q Succeeded _doc_job_status/doc_job_status.txt; then
+                echo "##vso[task.setvariable variable=previous_job_succeeded]false"
+              else
+                echo "##vso[task.setvariable variable=previous_job_succeeded]true"
+              fi
+            displayName: "Set variable according to doc job status"
+            condition: and(succeeded(), eq(variables.swe_doc, 'true'))
+
+          - template: /software/swe-aap/steps/job-status-template.yml
+            parameters:
+              download_job_status: true
+              download_condition: variables.swe_test_ut
+              job_status_name: "ut_job_status"
+
+          - template: /software/swe-aap/steps/job-status-template.yml
+            parameters:
+              download_job_status: true
+              download_condition: variables.swe_test_bt
+              job_status_name: "bt_job_status"
+
+          - template: /software/swe-aap/steps/job-status-template.yml
+            parameters:
+              download_job_status: true
+              download_condition: variables.swe_test_ct
+              job_status_name: "ct_job_status"
+
+          - template: /software/swe-aap/steps/job-status-template.yml
+            parameters:
+              download_job_status: true
+              download_condition: variables.swe_test_sca
+              job_status_name: "sca_job_status"
+
+          - template: /software/swe-aap/steps/job-status-template.yml
+            parameters:
+              download_job_status: true
+              download_condition: variables.swe_test_sca
+              job_status_name: "sca_extended_job_status"
+
+          - script: |
+              echo "UT_JOB_STATUS_SUCCEEDED=${UT_JOB_STATUS_SUCCEEDED}" >  _test_jobs_status.txt
+              echo "BT_JOB_STATUS_SUCCEEDED=${BT_JOB_STATUS_SUCCEEDED}" >> _test_jobs_status.txt
+              echo "CT_JOB_STATUS_SUCCEEDED=${CT_JOB_STATUS_SUCCEEDED}" >> _test_jobs_status.txt
+              echo "SCA_JOB_STATUS_SUCCEEDED=${SCA_JOB_STATUS_SUCCEEDED}" >> _test_jobs_status.txt
+              echo "SCA_EXTENDED_JOB_STATUS_SUCCEEDED=${SCA_EXTENDED_JOB_STATUS_SUCCEEDED}" >> _test_jobs_status.txt
+              cat _test_jobs_status.txt
+            displayName: "Print test jobs status"
+
+          - script: |
+              set -eou pipefail
+              if grep -q "=false" _test_jobs_status.txt; then
+                echo "##vso[task.setvariable variable=previous_job_succeeded]false"
+              else
+                echo "##vso[task.setvariable variable=previous_job_succeeded]true"
+              fi
+            displayName: "Set variable according to test jobs status"
+            condition: and(succeeded(), eq(variables.swe_doc, 'false'))
+
+          - checkout: self
+            clean: true
+            path: s # Multiple repositories changes folder structure on agents, therefore path: s
+            submodules: recursive
+
+          - task: DownloadPipelineArtifact@2
+            inputs:
+              source: "current"
+              artifact: $(VariantDataPackageName)
+              path: $(Build.SourcesDirectory)/$(VariantDataPackageName)
+            displayName: "Download variant configuration data"
+
+          - script: |
+              set -eo pipefail
+              echo "IS_RELEASE_BUILD = ${IS_RELEASE_BUILD}"
+              echo "IS_MAINLINE_BUILD = ${IS_MAINLINE_BUILD}"
+              echo "IS_CROSSCUTTING_VIRTUAL_FEATURE = ${IS_CROSSCUTTING_VIRTUAL_FEATURE}"
+              echo "VRTE_DEPENDENCY_VERSION = ${VRTE_DEPENDENCY_VERSION}"
+              # FORCEDEPLOYMENT env variable is provided by the potentially given Azure Pipeline variable ForceDeployment
+              # shellcheck disable=SC2153
+              echo "FORCEDEPLOYMENT = $FORCEDEPLOYMENT"
+              echo "packageName = ${PACKAGENAME}"
+            displayName: "Show deployment related variables"
+
+          # download so that the cmake install... folders are directly located in the root folder as if the build was running
+          - task: DownloadPipelineArtifact@2
+            inputs:
+              source: "current"
+              artifact: "_buildJobArtifacts_$(variant_id)_$(domain)"
+              path: $(System.DefaultWorkingDirectory)/_buildJobArtifacts_$(variant_id)_$(domain)_tar
+            condition: eq(variables.build_job_status_succeeded, 'true')
+
+          - script: |
+              set -eou pipefail
+              tar xf _buildJobArtifacts_"$(variant_id)_$(domain)"_tar/_buildJobArtifacts.tar
+              rm -rf _buildJobArtifacts_"$(variant_id)_$(domain)"_tar
+            displayName: "Extract _buildJobArtifacts tar"
+            condition: eq(variables.build_job_status_succeeded, 'true')
+
+          - template: ../../common/steps/get-target-details-from-conan-template.yml
+            parameters:
+              ConanProfilesFolder: "$(VariantDataPackageName)"
+              ConanProfile: "$(domain_profile_swe)"
+
+          - script: |
+              set -eou pipefail
+
+              echo "target_arch=${TARGET_ARCH}"
+              echo "target_os=${TARGET_OS}"
+
+              if [ "${TARGET_ARCH}" == "x86_64" ] && [ "${TARGET_OS}" == "Neutrino" ]; then
+                echo "##vso[task.setvariable variable=enable_doc_gen]true"
+              else
+                echo "##vso[task.setvariable variable=enable_doc_gen]false"
+              fi
+            displayName: "Check if doc generation is supported for this variant"
+            condition: eq(variables.previous_job_succeeded, 'true')
+
+          - task: DownloadPipelineArtifact@2
+            condition:
+              and(eq(variables.docsAvailable, 'true'), eq(variables.enable_doc_gen, 'true'), eq(variables.swe_doc, 'true'),
+              eq(variables.previous_job_succeeded, 'true'))
+            inputs:
+              source: "current"
+              artifact: "_docJobArtifacts_$(variant_id)_$(domain)"
+              path: $(System.DefaultWorkingDirectory)/_vrte_aap_doc
+
+          - template: ../../common/steps/show-workspace-information-template.yml
+
+          - template: ../../common/steps/setup-conan-template.yml
+            parameters:
+              custom_conan_package_cache_folder: ${{ parameters.custom_conan_package_cache_folder }}
+              conan_config_repo_name: ${{parameters.conan_config_repo_name}}
+              conan_config_repo_project_name: ${{parameters.conan_config_repo_project_name}}
+              conan_config_repo_version_ref: ${{parameters.conan_config_repo_version_ref}}
+              conan_config_repo2_enabled: ${{parameters.conan_config_repo2_enabled}}
+              conan_config_repo2_name: ${{parameters.conan_config_repo2_name}}
+              conan_config_repo2_project_name: ${{parameters.conan_config_repo2_project_name}}
+              conan_config_repo2_version_ref: ${{parameters.conan_config_repo2_version_ref}}
+              conan_remotes_to_login_regex: ${{parameters.conan_remotes_to_login_regex}}
+
+          - script: |
+              set -eou pipefail
+              if [[ -v FORCEDEPLOYMENT ]] && [[ "${FORCEDEPLOYMENT}" == "true" ]]; then
+                echo "##vso[task.setvariable variable=softwarePackageChannelNameUpload]${FORCEDDEPLOYMENTCONANCHANNELNAME}"
+                echo "setting var softwarePackageChannelNameUpload to value: ${FORCEDDEPLOYMENTCONANCHANNELNAME}"
+
+                echo "##vso[task.setvariable variable=swPkgChannelNameBasedOnBranchName]${FORCEDDEPLOYMENTCONANCHANNELNAME}"
+                echo "setting var swPkgChannelNameBasedOnBranchName to value: ${FORCEDDEPLOYMENTCONANCHANNELNAME}"
+              else
+                echo "##vso[task.setvariable variable=softwarePackageChannelNameUpload]${CONAN_PACKAGE_CHANNEL}"
+                echo "setting var softwarePackageChannelNameUpload to value: ${CONAN_PACKAGE_CHANNEL}"
+
+                echo "##vso[task.setvariable variable=swPkgChannelNameBasedOnBranchName]${COMPUTEDBRANCHTYPE}"
+                echo "setting var swPkgChannelNameBasedOnBranchName to value: ${COMPUTEDBRANCHTYPE}"
+              fi
+              # Even FORCEDEPLOYMENT must not enforce deployment if the pipeline is not green until here.
+              # It shall only enforce deployment for branches that normally are not leading to a deployment
+              echo "##vso[task.setvariable variable=shallUploadSoftwarePackage]${PREVIOUS_JOB_SUCCEEDED}"
+              # If build job was successfull only then the Conan package can be created
+              echo "##vso[task.setvariable variable=shall_create_package]${BUILD_JOB_STATUS_SUCCEEDED}"
+            displayName: "Set variables for upload-conan-package tmpl execution"
+
+          - script: |
+              set -eou pipefail
+              echo "##[debug] softwarePackageChannelNameUpload: ${SOFTWAREPACKAGECHANNELNAMEUPLOAD}"
+              echo "##[debug] swPkgChannelNameBasedOnBranchName: ${SWPKGCHANNELNAMEBASEDONBRANCHNAME}"
+              echo "##[debug] shallUploadSoftwarePackage: ${SHALLUPLOADSOFTWAREPACKAGE}"
+              echo "##[debug] shall_create_package: ${SHALL_CREATE_PACKAGE}"
+            displayName: "Show variables required for upload-conan-package template"
+
+          - template: upload-conan-package-template.yml
+            parameters:
+              shall_publish_to_releases_repo: ${{ parameters.shall_publish_to_releases_repo }}
+              conan_upload_custom_param: ${{ parameters.conan_upload_custom_param }}
+
+          - bash: |
+              set -eou pipefail
+              if [[ -v FORCEDEPLOYMENT ]] && [[ "${FORCEDEPLOYMENT}" == "true" ]]; then
+                echo "##vso[task.setvariable variable=DOC_PKG_CHANNEL_NAME_BASED_ON_BRANCH_NAME]${FORCEDDEPLOYMENTCONANCHANNELNAME}"
+                echo "setting var DOC_PKG_CHANNEL_NAME_BASED_ON_BRANCH_NAME to value: ${FORCEDDEPLOYMENTCONANCHANNELNAME}"
+              else
+                echo "##vso[task.setvariable variable=DOC_PKG_CHANNEL_NAME_BASED_ON_BRANCH_NAME]${COMPUTEDBRANCHTYPE}"
+                echo "setting var DOC_PKG_CHANNEL_NAME_BASED_ON_BRANCH_NAME to value: ${COMPUTEDBRANCHTYPE}"
+              fi
+              
+              # Even FORCEDEPLOYMENT must not enforce deployment if the pipeline is not green until here.
+              # It shall only enforce deployment for branches that normally are not leading to a deployment
+              if [[ "${PREVIOUS_JOB_SUCCEEDED}" == "true" ]] && [[ "${DOCSAVAILABLE}" == "true" ]] && [[ "${ENABLE_DOC_GEN}" == "true" ]] && [[ "${SWE_DOC,,}" == "true" ]]; then
+                echo "##vso[task.setvariable variable=SHALL_UPLOAD_DOCS_PACKAGE]true"
+              else
+                echo "##vso[task.setvariable variable=SHALL_UPLOAD_DOCS_PACKAGE]false"
+              fi
+            displayName: "Set variables for upload-docs-package tmpl execution"
+
+          - script: |
+              set -eou pipefail
+              # show  some inputs
+              echo "##[debug] PREVIOUS_JOB_SUCCEEDED: ${PREVIOUS_JOB_SUCCEEDED}"
+              echo "##[debug] DOCSAVAILABLE: ${DOCSAVAILABLE}"
+              echo "##[debug] ENABLE_DOC_GEN: ${ENABLE_DOC_GEN}"
+              echo "##[debug] SWE_DOC: ${SWE_DOC}"
+
+              echo "##[debug] DOC_PKG_CHANNEL_NAME_BASED_ON_BRANCH_NAME: ${DOC_PKG_CHANNEL_NAME_BASED_ON_BRANCH_NAME}"
+              echo "##[debug] SHALL_UPLOAD_DOCS_PACKAGE: ${SHALL_UPLOAD_DOCS_PACKAGE}"
+            displayName: "Show variables required for upload-docs-package template"
+
+          - template: upload-docs-package-template.yml
+            parameters:
+              conan_upload_custom_param: ${{ parameters.conan_upload_custom_param }}
+
+          - template: prepare-quality-folders-template.yml
+
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: $(Build.SourcesDirectory)/_quality
+              artifactName: _quality_artifacts_$(variant_id)_$(domain)
+              parallel: true
+            displayName: "Publish quality pipeline artifact"
+
+          - script: |
+              set -eou pipefail
+              if [[ "${PREVIOUS_JOB_SUCCEEDED}" == "true" ]]; then
+                echo "##vso[task.setvariable variable=shallUploadQualityPackage]true"
+              else
+                # Only if build was fine (= build job succeeded) it makes even sense to provide
+                # quality data at all, meaning build job successfull is precondition for quality package creation and upload
+                if [[ "${BUILD_JOB_STATUS_SUCCEEDED}" == "true" ]]; then
+                  echo "##vso[task.setvariable variable=shallUploadQualityPackage]true"
+                else
+                  echo "##vso[task.setvariable variable=shallUploadQualityPackage]false"
+                fi
+              fi
+
+              if [[ -v FORCEDEPLOYMENT ]] && [[ "${FORCEDEPLOYMENT}" == "true" ]]; then
+                echo "##vso[task.setvariable variable=qualityPackageChannelNameUpload]${FORCEDDEPLOYMENTCONANCHANNELNAME}"
+                echo "##vso[task.setvariable variable=quPkgChannelNameBasedOnBranchName]${FORCEDDEPLOYMENTCONANCHANNELNAME}"
+              else
+                echo "##vso[task.setvariable variable=qualityPackageChannelNameUpload]${CONAN_PACKAGE_CHANNEL}"
+                echo "##vso[task.setvariable variable=quPkgChannelNameBasedOnBranchName]${COMPUTEDBRANCHTYPE}"
+              fi
+            displayName: "Set variables for upload-quality-package tmpl execution"
+
+          - script: |
+              set -eou pipefail
+              echo "shallUploadQualityPackage: ${SHALLUPLOADQUALITYPACKAGE}"
+              echo "qualityPackageChannelNameUpload: ${QUALITYPACKAGECHANNELNAMEUPLOAD}"
+              echo "quPkgChannelNameBasedOnBranchName: ${QUPKGCHANNELNAMEBASEDONBRANCHNAME}"
+            displayName: "Debug variables for upload-quality-package template execution"
+
+          - template: upload-quality-package-template.yml
+            parameters:
+              conan_upload_custom_param: ${{ parameters.conan_upload_custom_param }}
+              shall_publish_to_releases_repo: ${{ parameters.shall_publish_to_releases_repo }}
+
+          # This step to make the job fail was moved here because we want to upload quality packages even if previous jobs for same variant failed
+          - script: |
+              set -eou pipefail
+              echo Variant: "$(variant_id)_$(domain)"
+              echo "Previous stages/jobs for this variant have failed so this job -deploy- needs to fail too!"
+              echo "##vso[task.complete result=Failed;]"
+              exit 0
+            displayName: "Make deploy job fail if previous jobs failed"
+            # if build_job_status_suceeded is false then this job will already fail much earlier so I do not need to create
+            # another error message
+            condition: and(eq(variables.swe_doc, 'true'), eq(variables.previous_job_succeeded, 'false'), eq(variables.build_job_status_succeeded, 'true'))
+
+  # ======================================================================================================================
+  - stage: VRTE_AAP_GIT_TAG_STABLE_RELEASE_STAGE # Do not change the starting string VRTE_AAP of this stage id, rest can be changed.
+                                                 # It is referred to from reporting to identify a pipeline to be of type SWE
+  # ======================================================================================================================
+    displayName: VRTE_AAP_GIT_TAG_STABLE_RELEASE_STAGE
+    dependsOn:
+      - VRTE_AAP_PREPARE_STAGE
+      - VRTE_AAP_BUILD_STAGE
+      - VRTE_AAP_TEST_STAGE
+      - VRTE_AAP_DOC_STAGE
+      - VRTE_AAP_DEPLOY_STAGE
+    condition: >-
+      and(succeeded('VRTE_AAP_PREPARE_STAGE'),
+          succeeded('VRTE_AAP_BUILD_STAGE'),
+          succeeded('VRTE_AAP_TEST_STAGE'),
+          succeeded('VRTE_AAP_DOC_STAGE'),
+          succeeded('VRTE_AAP_DEPLOY_STAGE'),
+          or( eq(variables.isTaggingBranch, 'true'),
+              eq(variables.ForceDeployment, 'true')))
+    pool: ${{ parameters.Pool }}
+    variables:
+      SemVer: $[ stageDependencies.VRTE_AAP_PREPARE_STAGE.VRTE_AAP_PREPARE.outputs['GitVersion.SemVer'] ]
+
+    jobs:
+      - template: ../../common/jobs/tag-stable-release-template.yml
+        parameters:
+          SemVer: ${SEMVER}
+          # Using normal agent pool that is used in prepare stage, since this job is light weight and there is no need to use high perf agents
+          gitTagJobPool: ${{ parameters.prepareJobPool }}
+          gitTagContainerReference: ${{ variables.vrteAapBuildImageName }}

@@ -1,0 +1,21 @@
+@startuml
+actor User
+User -> LogConfigFlatcfg : ProcessFlatBuffer()
+LogConfigFlatcfg -> LogConfigFlatcfg : get log_cfg from flatbuffer
+alt log_cfg is nullptr
+    User <- LogConfigFlatcfg : false
+else
+    LogConfigFlatcfg -> LogConfigFlatcfg : check major and minor version
+    LogConfigFlatcfg -> LogConfigFlatcfg : get user_config from log_cfg
+    alt log_cfg is nullptr
+        User <- LogConfigFlatcfg : false
+    else
+        LogConfigFlatcfg -> LogConfigFlatcfg : sinks = log_cfg->dltSinksUser
+        loop sinks
+            LogConfigFlatcfg -> LogConfigFlatcfg :get ctid, mode and cfg_lc
+            LogConfigFlatcfg -> LogConfigFlatcfg :UpdateLogChannelMap(ctid, mode, cfg_lc)
+        end
+    end
+end
+User <- LogConfigFlatcfg : true
+@enduml

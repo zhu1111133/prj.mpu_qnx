@@ -1,0 +1,119 @@
+@startuml SecOcParseConfigDD
+!pragma teoz true
+
+title Parse SecOC Configuration Detailed Design\n
+
+box Gateway
+participant "State Management" as StateManagement
+end box
+
+box ConfigReader
+participant "Config Reader" as Reader
+end box
+
+group Parse EcuCfg
+activate StateManagement
+StateManagement -> Reader : prepareServiceInstances()
+activate Reader
+Reader -> Reader : collectEcuConfig()
+return
+StateManagement -> Reader : getServiceInstances()
+activate Reader
+return list of ServiceDefinitions
+deactivate StateManagement
+end
+
+group collectEcuConfig
+    activate Reader
+    loop For each SecOcSecureComProps in EcuCfg
+        Reader -> Reader : extract freshnessValueTxLength, authInfoTxLength, authAlgorithm and freshnessValueLength
+        Reader -> Reader : save SecOcSecureComProps into secOcInstanceConfigMap
+        note over Reader
+            the key of the map can be considered to be "ruleContextKey"
+        end note
+    end
+
+    loop For each Provided Service in EcuCfg
+        Reader -> Reader : create service definition object
+        Reader -> Reader : set service as Provided
+        Reader -> Reader : parse EcuCfg and set service ServiceId
+        Reader -> Reader : parse EcuCfg and set service InstanceId
+        Reader -> Reader : collectEvents(service definition)
+        Reader -> Reader : collectMethods(service definition)
+        Reader -> Reader : collectFields(service definition)
+        Reader -> Reader : collectElementSecureComConfig(service definition)
+
+        Reader -> Reader : append service definition to the list of serviceDefinitions
+    end
+
+    loop For each Required Service in EcuCfg
+        Reader -> Reader : same as Provided Service\nbut set the service as Required
+    end
+
+    loop For each ComSecOcToCryptoKeySlotMapping in EcuCfg
+        Reader -> Reader : extract crypto provider, crypto key slot and ServiceInterfaceElementSecureComConfig reference
+        Reader -> Reader : use ServiceInterfaceElementSecureComConfig reference to search for event or method reference
+        Reader -> Reader : set crypto provider and crypto key slot to the event or method object. Using shortName since InstanceSpecifier is not yet determined
+    end
+
+    loop For each SomeipServiceInstanceToMachineMapping in EcuCfg
+        alt SomeipServiceInstanceToMachineMapping has secureComPropsForTcps or secureComPropsForUdps references
+            Reader -> Reader : search for secureComPropsForTcps and secureComPropsForUdps in secOcInstanceConfigMap
+            alt SecOcSecureComProps found in secOcInstanceConfigMap
+                loop for each Provided/Required Service Instance reference in SomeipServiceInstanceToMachineMapping
+                    Reader -> Reader : search for Service Instance reference in the service difinition list
+                    alt service definition found
+                        Reader -> Reader : set freshnessValueTxLength, authInfoTxLength, authAlgorithm and freshnessValueLength to the service definition
+                    end
+                end
+            end
+        end
+    end
+
+    Reader -> Reader : clear secOcInstanceConfigMap
+    deactivate Reader
+end
+
+group collectEvents(service definition)
+    loop for each event in EcuCfg
+        Reader -> Reader : create event object
+        Reader -> Reader : parse EcuCfg and set the event Id
+        Reader -> Reader : append event to service.vEventCfg
+    end
+end
+
+group collectMethods(service definition)
+    loop for each method in EcuCfg
+        Reader -> Reader : create method object
+        Reader -> Reader : parse EcuCfg and set the method Id
+        Reader -> Reader : append method to service.vMethodCfg
+    end
+end
+
+group collectFields(service definition)
+    loop for each field in EcuCfg
+        Reader -> Reader : create field object
+        alt Field has notifier
+            Reader -> Reader : same as Events
+            Reader -> Reader : set field notifier
+        end
+        alt Field has setter
+            Reader -> Reader : same as Methods
+            Reader -> Reader : set field setter
+        end
+        alt Field has getter
+            Reader -> Reader : same as Methods
+            Reader -> Reader : set field getter
+        end
+        Reader -> Reader : append field to service.vFieldCfg
+    end
+end
+
+group collectElementSecureComConfig(service definition)
+    loop for each ServiceInterfaceElementSecureComConfig in EcuCfg
+        Reader -> Reader : extract freshnessValueId, dataId and event or method reference
+        Reader -> Reader : search for event or method reference through ID and set freshnessValueId, dataId
+    end
+end
+
+@enduml

@@ -1,0 +1,53 @@
+@startuml Shmem_Classes
+!pragma teoz true
+
+skinparam backgroundColor<<trans>> transparent
+
+title Shmem: Classes Overview\n
+
+class File 
+{
+    -utils::String path_
+    -size_t size_
+    -int fd_
+    +int getFd()
+    +size_t getSize()
+    +bool create(const utils::String& path, mode_t mode, size_t size, bool exclusive)
+    +bool close()
+    +bool unlink()
+    +utils::String getPath() const
+}
+
+
+class Mapping {
+    -utils::String name_
+    -size_t size_
+    -void* addr_
+    -int fd_
+    -bool created_
+    +int getFd()
+    +const utils::String& getName() const
+    +void setName(const utils::StringView& name)
+    +ReturnCode create(const char* name, int oflag, mode_t mode, size_t size)
+    +ReturnCode create(int oflag, mode_t mode, size_t size)
+    +ReturnCode open(const char* name, int oflag, size_t size)
+    +ReturnCode open(int oflag, size_t size)
+    +ReturnCode close()
+    +inline void* get() const noexcept
+    -static int OflagToProt(int oflag)
+    -int mapAndLock(int oflag)
+}
+
+class MappedPtr {
+    -Mapping mapping_
+    +void init(const utils::StringView& name)
+    +ReturnCode create<Args>(mode_t mode, Args&&... args)
+    +ReturnCode open()
+    +inline T* get() const noexcept
+    +inline T& operator*() const noexcept
+    +inline T* operator->() const noexcept
+}
+
+MappedPtr *-- Mapping
+
+@enduml

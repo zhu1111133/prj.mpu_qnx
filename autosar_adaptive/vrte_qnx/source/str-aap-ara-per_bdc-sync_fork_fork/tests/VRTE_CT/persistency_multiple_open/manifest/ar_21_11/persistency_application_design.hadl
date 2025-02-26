@@ -1,0 +1,16 @@
+import AUTOSAR.StdTypes.int8_t
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.IF_KVS_01
+
+package RB.VRTE.PER.APP_DESIGN.APP_SWC_TYPE{
+	component persistency_multiple_open {
+		bidirectional KVS_01 for IF_KVS_01
+	}
+}
+package RB.VRTE.PER.APP_DESIGN.INTERFACES {
+	interface<PerKeyValueStorage> IF_KVS_01 {
+		minimumSustainedSize = 1024
+		redundancy = REDUNDANT
+		updateStrategy = DELETE
+		dataTypeForSerializationRefs of int8_t
+	}
+}

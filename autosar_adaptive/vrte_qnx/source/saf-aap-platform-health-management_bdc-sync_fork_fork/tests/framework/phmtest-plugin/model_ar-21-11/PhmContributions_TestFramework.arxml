@@ -1,0 +1,1632 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>PhmContributionPkg</SHORT-NAME>
+      <ELEMENTS>
+        <PLATFORM-HEALTH-MANAGEMENT-CONTRIBUTION>
+          <SHORT-NAME>PhmContribution</SHORT-NAME>
+          <CHECKPOINTS>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_alv_se0_ex0_prc0_prt0_201</SHORT-NAME>
+              <CHECKPOINT-ID>201</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_alv_201</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_alv_se0_ex0_prc0_prt0_202</SHORT-NAME>
+              <CHECKPOINT-ID>202</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_alv_202</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_alv_se0_ex0_prc0_prt1_203</SHORT-NAME>
+              <CHECKPOINT-ID>203</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_1</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_alv_203</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_alv_se0_ex0_prc1_prt0_204</SHORT-NAME>
+              <CHECKPOINT-ID>204</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_alv_204</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_1</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_ddl_se0_ex0_prc0_prt0_301</SHORT-NAME>
+              <CHECKPOINT-ID>301</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_ddl_301</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_ddl_se0_ex0_prc0_prt0_302</SHORT-NAME>
+              <CHECKPOINT-ID>302</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_ddl_302</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_ddl_se0_ex0_prc1_prt0_301</SHORT-NAME>
+              <CHECKPOINT-ID>301</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_ddl_301</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_1</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_ddl_se0_ex0_prc1_prt0_302</SHORT-NAME>
+              <CHECKPOINT-ID>302</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_ddl_302</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_1</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_ddl_se0_ex0_prc0_prt1_303</SHORT-NAME>
+              <CHECKPOINT-ID>303</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_1</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_ddl_303</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_ddl_se0_ex0_prc0_prt1_304</SHORT-NAME>
+              <CHECKPOINT-ID>304</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_1</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_ddl_304</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_ddl_se1_ex0_prc0_prt2_305</SHORT-NAME>
+              <CHECKPOINT-ID>305</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_2</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_ddl_305</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_ddl_se1_ex0_prc0_prt2_306</SHORT-NAME>
+              <CHECKPOINT-ID>306</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_2</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_ddl_306</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_ddl_se0_ex0_prc0_prt0_307</SHORT-NAME>
+              <CHECKPOINT-ID>307</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_ddl_307</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_ddl_se0_ex0_prc0_prt0_308</SHORT-NAME>
+              <CHECKPOINT-ID>308</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_ddl_308</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_ddl_exm_prt0_351</SHORT-NAME>
+              <CHECKPOINT-ID>351</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/exm_fake/exm_fake_executable/exm_fake_rootSwCompProto</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/exm_fake/swcomptype_exm_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_exm/cp_ddl_exm_351</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/exm_fake/exm_fake_process</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_alv_stm_prt0_353</SHORT-NAME>
+              <CHECKPOINT-ID>353</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/stm_fake/stm_fake_executable/stm_fake_rootSwCompProto</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/stm_fake/swcomptype_stm_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_stm/cp_alv_stm_353</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/stm_fake/stm_fake_process</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT S="">
+              <SHORT-NAME>scp_log_se0_ex0_prc0_prt0_501</SHORT-NAME>
+              <CHECKPOINT-ID>501</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_logsv_501</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_log_se0_ex0_prc0_prt0_502</SHORT-NAME>
+              <CHECKPOINT-ID>502</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_logsv_502</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_log_se0_ex0_prc0_prt0_511</SHORT-NAME>
+              <CHECKPOINT-ID>511</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_logsv_511</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_log_se0_ex0_prc0_prt0_512</SHORT-NAME>
+              <CHECKPOINT-ID>512</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_logsv_512</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_log_se0_ex0_prc0_prt0_513</SHORT-NAME>
+              <CHECKPOINT-ID>513</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_logsv_513</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_log_se0_ex0_prc0_prt0_514</SHORT-NAME>
+              <CHECKPOINT-ID>514</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_logsv_514</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_log_se0_ex0_prc0_prt0_515</SHORT-NAME>
+              <CHECKPOINT-ID>515</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_logsv_515</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_log_se0_ex0_prc0_prt0_516</SHORT-NAME>
+              <CHECKPOINT-ID>516</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_logsv_516</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_log_se0_ex0_prc0_prt0_517</SHORT-NAME>
+              <CHECKPOINT-ID>517</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_logsv_517</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_log_se0_ex0_prc0_prt0_521</SHORT-NAME>
+              <CHECKPOINT-ID>521</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_logsv_521</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_log_se0_ex0_prc0_prt0_522</SHORT-NAME>
+              <CHECKPOINT-ID>522</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_logsv_522</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_log_se0_ex0_prc0_prt0_523</SHORT-NAME>
+              <CHECKPOINT-ID>523</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_logsv_523</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_log_se0_ex0_prc0_prt1_524</SHORT-NAME>
+              <CHECKPOINT-ID>524</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_1</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_logsv_524</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_log_se0_ex0_prc0_prt1_525</SHORT-NAME>
+              <CHECKPOINT-ID>525</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_1</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_logsv_525</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_log_se0_ex0_prc2_prt0_521</SHORT-NAME>
+              <CHECKPOINT-ID>521</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_logsv_521</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_2</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_log_se0_ex0_prc2_prt0_522</SHORT-NAME>
+              <CHECKPOINT-ID>522</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_logsv_522</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_2</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_alv_exm_prt0_350</SHORT-NAME>
+              <CHECKPOINT-ID>350</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/exm_fake/exm_fake_executable/exm_fake_rootSwCompProto</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/exm_fake/swcomptype_exm_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_exm/cp_alv_exm_350</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/exm_fake/exm_fake_process</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_ddl_exm_prt0_352</SHORT-NAME>
+              <CHECKPOINT-ID>352</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/exm_fake/exm_fake_executable/exm_fake_rootSwCompProto</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/exm_fake/swcomptype_exm_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_exm/cp_ddl_exm_352</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/exm_fake/exm_fake_process</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_log_exm_prt0_353</SHORT-NAME>
+              <CHECKPOINT-ID>353</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/exm_fake/exm_fake_executable/exm_fake_rootSwCompProto</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/exm_fake/swcomptype_exm_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_exm/cp_logsv_exm_353</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/exm_fake/exm_fake_process</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_log_exm_prt0_354</SHORT-NAME>
+              <CHECKPOINT-ID>354</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/exm_fake/exm_fake_executable/exm_fake_rootSwCompProto</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/exm_fake/swcomptype_exm_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_exm/cp_logsv_exm_354</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/exm_fake/exm_fake_process</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT S="">
+              <SHORT-NAME>scp_log_se0_ex0_prc0_prt0_526</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <CHECKPOINT-ID>526</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_logsv_526</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT S="" UUID="">
+              <SHORT-NAME>scp_log_se0_ex0_prc0_prt0_527</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <CHECKPOINT-ID>527</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_logsv_527</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_0</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT S="" UUID="">
+              <SHORT-NAME>scp_log_se0_ex0_prc1_prt0_528</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <CHECKPOINT-ID>528</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_logsv_528</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_1</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT S="">
+              <SHORT-NAME>scp_alv_se0_ex0_prc3_prt0_201</SHORT-NAME>
+              <CHECKPOINT-ID>201</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_alv_201</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_3</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT S="">
+              <SHORT-NAME>scp_alv_se0_ex0_prc3_prt0_202</SHORT-NAME>
+              <CHECKPOINT-ID>202</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_alv_202</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_3</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_ddl_se0_ex0_prc3_prt0_301</SHORT-NAME>
+              <CHECKPOINT-ID>301</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_ddl_301</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_3</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_ddl_se0_ex0_prc3_prt0_302</SHORT-NAME>
+              <CHECKPOINT-ID>302</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_ddl_302</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_3</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT UUID="">
+              <SHORT-NAME>scp_ddl_se0_ex0_prc3_prt1_303</SHORT-NAME>
+              <CHECKPOINT-ID>303</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_1</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_ddl_303</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_3</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>scp_ddl_se0_ex0_prc3_prt1_304</SHORT-NAME>
+              <CHECKPOINT-ID>304</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_1</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/librb_phmtest/phmtest_se_0/cp_se0_ddl_304</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_3</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+          </CHECKPOINTS>
+          <SUPERVISION-MODE-CONDITIONS>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>svmodecondition_FG0_Mon1_normal</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_Mon1_init</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_Mon1_modeA</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_Mon1_modeB</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_Mon1_shutdown</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>svmodecondition_FG0_Mon2_degraded</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_Mon2_degradedsupervision</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>svmodecondition_FG_exm</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroupEXM/Startup</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroupEXM/Verify</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>svmodecondition_FG0_Mon3_minProcessError</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_Mon3_minProcessError</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>svmodecondition_FG0_Mon4_maxProcessError</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_Mon4_maxProcessError</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>svmodecondition_FG0_Mon5_noProcessError</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_Mon5_noProcessError</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>svmodecondition_FG0_Mon6</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_Mon6_modeA</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_Mon6_modeB</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>svmodecondition_FG0_Mon7</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_Mon7_modeA</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_Mon7_modeB</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>svmodecondition_FG0_Mon8</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_Mon8</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>svmodecondition_FG0_Mon9_cfg1</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_Mon9_cfg1</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>svmodecondition_FG0_Mon9_cfg2</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_Mon9_cfg2</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>svmodecondition_FG0_Mon10</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_Mon10</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>svmodecondition_FG0_Mon11</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_Mon11</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>svmodecondition_FG0_Mon12</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_Mon12</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>svmodecondition_FG0_Mon13</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclarationGroups/testframework_functionGroupSet/MachineFG0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclarationGroups/ModeDeclarationGroup_MachineFG0/MachineFG0_Mon13</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+          </SUPERVISION-MODE-CONDITIONS>
+          <GLOBAL-SUPERVISIONS>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>gsv_1</SHORT-NAME>
+              <ALIVE-SUPERVISIONS>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>asv_prc0_prt0_201</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>0.1</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_alv_se0_ex0_prc0_prt0_201</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>5</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>2</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>2</MAX-MARGIN>
+                  <MIN-MARGIN>1</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>asv_prc0_prt0_201_degraded</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>0.1</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_alv_se0_ex0_prc0_prt0_201</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>5</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>10</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>2</MAX-MARGIN>
+                  <MIN-MARGIN>1</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>asv_prc0_prt0_202</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>0.1</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_alv_se0_ex0_prc0_prt0_202</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>5</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>1</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>2</MAX-MARGIN>
+                  <MIN-MARGIN>0</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+              </ALIVE-SUPERVISIONS>
+              <DEADLINE-SUPERVISIONS>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_prc1_prt0_301_302</SHORT-NAME>
+                  <MAX-DEADLINE>1.0</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.0</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_1/ct_ddl_prc1_prt0_301_prc1_prt0_302</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_prc0_prt1_303_304</SHORT-NAME>
+                  <MAX-DEADLINE>INF</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.01</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_1/ct_ddl_prc0_prt1_303_prc0_prt1_304</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_prc0_prt1_303_304_degraded</SHORT-NAME>
+                  <MAX-DEADLINE>INF</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.1</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_1/ct_ddl_prc0_prt1_303_prc0_prt1_304</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_prc0_prt0_307_308</SHORT-NAME>
+                  <MAX-DEADLINE>0.2</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.02</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_1/ct_ddl_prc0_prt0_307_prc0_prt0_308</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+              </DEADLINE-SUPERVISIONS>
+              <LOGICAL-SUPERVISIONS>
+                <LOGICAL-SUPERVISION>
+                  <SHORT-NAME>logsv_prc0_prt0_511_517</SHORT-NAME>
+                  <INITIAL-CHECKPOINT-REFS>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_511</INITIAL-CHECKPOINT-REF>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_512</INITIAL-CHECKPOINT-REF>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_516</INITIAL-CHECKPOINT-REF>
+                  </INITIAL-CHECKPOINT-REFS>
+                  <FINAL-CHECKPOINT-REFS>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_513</FINAL-CHECKPOINT-REF>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_515</FINAL-CHECKPOINT-REF>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_517</FINAL-CHECKPOINT-REF>
+                  </FINAL-CHECKPOINT-REFS>
+                  <TRANSITION-REFS>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_1/ct_log_prc0_prt0_511_prc0_prt0_512</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_1/ct_log_prc0_prt0_511_prc0_prt0_513</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_1/ct_log_prc0_prt0_511_prc0_prt0_514</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_1/ct_log_prc0_prt0_512_prc0_prt0_511</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_1/ct_log_prc0_prt0_512_prc0_prt0_513</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_1/ct_log_prc0_prt0_514_prc0_prt0_513</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_1/ct_log_prc0_prt0_514_prc0_prt0_514</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_1/ct_log_prc0_prt0_514_prc0_prt0_515</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_1/ct_log_prc0_prt0_516_prc0_prt0_517</TRANSITION-REF>
+                  </TRANSITION-REFS>
+                </LOGICAL-SUPERVISION>
+                <LOGICAL-SUPERVISION>
+                  <SHORT-NAME>logsv_prc0_prt0_prt1_521_525</SHORT-NAME>
+                  <INITIAL-CHECKPOINT-REFS>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_521</INITIAL-CHECKPOINT-REF>
+                  </INITIAL-CHECKPOINT-REFS>
+                  <FINAL-CHECKPOINT-REFS>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt1_525</FINAL-CHECKPOINT-REF>
+                  </FINAL-CHECKPOINT-REFS>
+                  <TRANSITION-REFS>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_1/ct_log_prc0_prt0_521_prc0_prt0_522</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_1/ct_log_prc0_prt0_522_prc0_prt0_523</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_1/ct_log_prc0_prt0_523_prc0_prt1_524</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_1/ct_log_prc0_prt1_524_prc0_prt1_525</TRANSITION-REF>
+                  </TRANSITION-REFS>
+                </LOGICAL-SUPERVISION>
+                <LOGICAL-SUPERVISION>
+                  <SHORT-NAME>logsv_prc0_prt0_prt1_521_524_degraded</SHORT-NAME>
+                  <INITIAL-CHECKPOINT-REFS>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_521</INITIAL-CHECKPOINT-REF>
+                  </INITIAL-CHECKPOINT-REFS>
+                  <FINAL-CHECKPOINT-REFS>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt1_524</FINAL-CHECKPOINT-REF>
+                  </FINAL-CHECKPOINT-REFS>
+                  <TRANSITION-REFS>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_1/ct_log_prc0_prt0_521_prc0_prt0_522</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_1/ct_log_prc0_prt0_522_prc0_prt0_523</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_1/ct_log_prc0_prt0_523_prc0_prt1_524</TRANSITION-REF>
+                  </TRANSITION-REFS>
+                </LOGICAL-SUPERVISION>
+                <LOGICAL-SUPERVISION>
+                  <SHORT-NAME>logsv_prc1_prt0_301_302</SHORT-NAME>
+                  <INITIAL-CHECKPOINT-REFS>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_ddl_se0_ex0_prc1_prt0_301</INITIAL-CHECKPOINT-REF>
+                  </INITIAL-CHECKPOINT-REFS>
+                  <FINAL-CHECKPOINT-REFS>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_ddl_se0_ex0_prc1_prt0_302</FINAL-CHECKPOINT-REF>
+                  </FINAL-CHECKPOINT-REFS>
+                  <TRANSITION-REFS>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_1/ct_ddl_prc1_prt0_301_prc1_prt0_302</TRANSITION-REF>
+                  </TRANSITION-REFS>
+                </LOGICAL-SUPERVISION>
+              </LOGICAL-SUPERVISIONS>
+              <NO-SUPERVISIONS>
+                <NO-SUPERVISION>
+                  <SHORT-NAME>no_sup_p1_gsv_1</SHORT-NAME>
+                  <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_1</PROCESS-REF>
+                  <TARGET-PHM-SUPERVISED-ENTITY-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</TARGET-R-PORT-PROTOTYPE-REF>
+                  </TARGET-PHM-SUPERVISED-ENTITY-IREF>
+                </NO-SUPERVISION>
+                <NO-SUPERVISION>
+                  <SHORT-NAME>no_sup_p2_gsv_1</SHORT-NAME>
+                  <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_2</PROCESS-REF>
+                  <TARGET-PHM-SUPERVISED-ENTITY-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/librb_phmtest/librb_phmtest_executable_0/rootswcomp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/librb_phmtest/swcomptype_phmtest_0/prototype_0</TARGET-R-PORT-PROTOTYPE-REF>
+                  </TARGET-PHM-SUPERVISED-ENTITY-IREF>
+                </NO-SUPERVISION>
+              </NO-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon1_normal_gsv_1</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_1/dsv_prc0_prt1_303_304</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_1/dsv_prc1_prt0_301_302</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="LOGICAL-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_1/logsv_prc0_prt0_511_517</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="LOGICAL-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_1/logsv_prc0_prt0_prt1_521_525</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_1/asv_prc0_prt0_201</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_1/asv_prc0_prt0_202</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="LOGICAL-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_1/logsv_prc1_prt0_301_302</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="NO-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_1/no_sup_p2_gsv_1</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_1/dsv_prc0_prt0_307_308</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.2</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon1_normal</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon2_degraded_gsv_1</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_1/asv_prc0_prt0_201_degraded</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_1/dsv_prc0_prt1_303_304_degraded</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="LOGICAL-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_1/logsv_prc0_prt0_prt1_521_524_degraded</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="NO-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_1/no_sup_p1_gsv_1</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="NO-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_1/no_sup_p2_gsv_1</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>2.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon2_degraded</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>ct_ddl_prc1_prt0_301_prc1_prt0_302</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_ddl_se0_ex0_prc1_prt0_301</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_ddl_se0_ex0_prc1_prt0_302</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>ct_ddl_prc0_prt1_303_prc0_prt1_304</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_ddl_se0_ex0_prc0_prt1_303</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_ddl_se0_ex0_prc0_prt1_304</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>ct_ddl_prc0_prt0_307_prc0_prt0_308</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_ddl_se0_ex0_prc0_prt0_307</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_ddl_se0_ex0_prc0_prt0_308</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>ct_log_prc0_prt0_512_prc0_prt0_511</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_512</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_511</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>ct_log_prc0_prt0_512_prc0_prt0_513</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_512</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_513</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>ct_log_prc0_prt0_511_prc0_prt0_514</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_511</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_514</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>ct_log_prc0_prt0_511_prc0_prt0_512</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_511</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_512</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>ct_log_prc0_prt0_511_prc0_prt0_513</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_511</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_513</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>ct_log_prc0_prt0_516_prc0_prt0_517</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_516</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_517</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>ct_log_prc0_prt0_514_prc0_prt0_513</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_514</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_513</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>ct_log_prc0_prt0_514_prc0_prt0_515</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_514</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_515</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>ct_log_prc0_prt0_514_prc0_prt0_514</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_514</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_514</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>ct_log_prc0_prt0_521_prc0_prt0_522</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_521</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_522</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>ct_log_prc0_prt0_522_prc0_prt0_523</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_522</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_523</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>ct_log_prc0_prt0_523_prc0_prt1_524</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_523</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt1_524</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>ct_log_prc0_prt1_524_prc0_prt1_525</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt1_524</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt1_525</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>gsv_2</SHORT-NAME>
+              <LOGICAL-SUPERVISIONS>
+                <LOGICAL-SUPERVISION>
+                  <SHORT-NAME>logsv_prc0_prt0_501_502</SHORT-NAME>
+                  <INITIAL-CHECKPOINT-REFS>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_501</INITIAL-CHECKPOINT-REF>
+                  </INITIAL-CHECKPOINT-REFS>
+                  <FINAL-CHECKPOINT-REFS>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_502</FINAL-CHECKPOINT-REF>
+                  </FINAL-CHECKPOINT-REFS>
+                  <TRANSITION-REFS>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_2/ct_log_prc0_prt0_501_prc0_prt0_502</TRANSITION-REF>
+                  </TRANSITION-REFS>
+                </LOGICAL-SUPERVISION>
+                <LOGICAL-SUPERVISION>
+                  <SHORT-NAME>logsv_prc0_prc1_prt0_526_528</SHORT-NAME>
+                  <INITIAL-CHECKPOINT-REFS>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_526</INITIAL-CHECKPOINT-REF>
+                  </INITIAL-CHECKPOINT-REFS>
+                  <FINAL-CHECKPOINT-REFS>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc1_prt0_528</FINAL-CHECKPOINT-REF>
+                  </FINAL-CHECKPOINT-REFS>
+                  <TRANSITION-REFS>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_2/ct_log_prc0_prt0_526_prc0_prt0_527</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_2/ct_log_prc0_prt0_527_prc1_prt0_528</TRANSITION-REF>
+                  </TRANSITION-REFS>
+                </LOGICAL-SUPERVISION>
+              </LOGICAL-SUPERVISIONS>
+              <NO-SUPERVISIONS>
+                <NO-SUPERVISION>
+                  <SHORT-NAME>no_sup_p2_gsv_2</SHORT-NAME>
+                  <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_2</PROCESS-REF>
+                </NO-SUPERVISION>
+              </NO-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon6_gsv_2</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="LOGICAL-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_2/logsv_prc0_prt0_501_502</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="LOGICAL-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_2/logsv_prc0_prc1_prt0_526_528</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="NO-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_2/no_sup_p2_gsv_2</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.1</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon6</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>ct_log_prc0_prt0_501_prc0_prt0_502</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_501</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_502</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION S="">
+                  <SHORT-NAME>ct_log_prc0_prt0_526_prc0_prt0_527</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_526</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_527</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION S="">
+                  <SHORT-NAME>ct_log_prc0_prt0_527_prc1_prt0_528</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc0_prt0_527</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc1_prt0_528</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>gsv_3</SHORT-NAME>
+              <ALIVE-SUPERVISIONS>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>asv_prc1_prt0_204</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>2.0</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_alv_se0_ex0_prc1_prt0_204</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>5</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>2</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>2</MAX-MARGIN>
+                  <MIN-MARGIN>1</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+              </ALIVE-SUPERVISIONS>
+              <DEADLINE-SUPERVISIONS>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_prc0_prt0_301_302</SHORT-NAME>
+                  <MAX-DEADLINE>0.1</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.01</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_3/ct_ddl_prc0_prt0_301_prc0_prt0_302</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+              </DEADLINE-SUPERVISIONS>
+              <NO-SUPERVISIONS>
+                <NO-SUPERVISION>
+                  <SHORT-NAME>no_sup_p2_gsv_3</SHORT-NAME>
+                  <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_2</PROCESS-REF>
+                </NO-SUPERVISION>
+              </NO-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon7_gsv_3</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_3/dsv_prc0_prt0_301_302</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_3/asv_prc1_prt0_204</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="NO-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_3/no_sup_p2_gsv_3</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon7</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>ct_ddl_prc0_prt0_301_prc0_prt0_302</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_ddl_se0_ex0_prc0_prt0_301</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_ddl_se0_ex0_prc0_prt0_302</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>gsv_4</SHORT-NAME>
+              <ALIVE-SUPERVISIONS>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>asv_prc0_prt1_203</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>0.1</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_alv_se0_ex0_prc0_prt1_203</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>5</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>1</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>4294967295</MAX-MARGIN>
+                  <MIN-MARGIN>1</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+              </ALIVE-SUPERVISIONS>
+              <NO-SUPERVISIONS>
+                <NO-SUPERVISION>
+                  <SHORT-NAME>no_sup_p1_gsv_4</SHORT-NAME>
+                  <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_1</PROCESS-REF>
+                </NO-SUPERVISION>
+                <NO-SUPERVISION>
+                  <SHORT-NAME>no_sup_p2_gsv_4</SHORT-NAME>
+                  <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_2</PROCESS-REF>
+                </NO-SUPERVISION>
+              </NO-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon8_gsv_4</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_4/asv_prc0_prt1_203</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="NO-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_4/no_sup_p1_gsv_4</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="NO-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_4/no_sup_p2_gsv_4</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.1</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon8</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>gsv_5</SHORT-NAME>
+              <DEADLINE-SUPERVISIONS>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_prc0_prt2_305_306</SHORT-NAME>
+                  <MAX-DEADLINE>0.1</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.01</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_5/ct_ddl_prc0_prt2_305_prc0_prt2_306</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_prc0_prc1_prt0_301_302</SHORT-NAME>
+                  <MAX-DEADLINE>0.02</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.01</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_5/ct_ddl_prc0_prt0_301_prc1_prt0_302</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+              </DEADLINE-SUPERVISIONS>
+              <NO-SUPERVISIONS>
+                <NO-SUPERVISION>
+                  <SHORT-NAME>no_sup_p1_gsv_5</SHORT-NAME>
+                  <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_1</PROCESS-REF>
+                </NO-SUPERVISION>
+                <NO-SUPERVISION>
+                  <SHORT-NAME>no_sup_p2_gsv_5</SHORT-NAME>
+                  <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_2</PROCESS-REF>
+                </NO-SUPERVISION>
+              </NO-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon9_cfg1_gsv_5</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_5/dsv_prc0_prt2_305_306</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="NO-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_5/no_sup_p1_gsv_5</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="NO-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_5/no_sup_p2_gsv_5</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_5/dsv_prc0_prc1_prt0_301_302</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.1</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon9_cfg1</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon9_cfg2_gsv_5</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_5/dsv_prc0_prt2_305_306</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="NO-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_5/no_sup_p1_gsv_5</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="NO-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_5/no_sup_p2_gsv_5</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_5/dsv_prc0_prc1_prt0_301_302</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.1</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon9_cfg2</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon3_minProcessError_gsv_5</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_5/dsv_prc0_prt2_305_306</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="NO-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_5/no_sup_p1_gsv_5</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="NO-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_5/no_sup_p2_gsv_5</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_5/dsv_prc0_prc1_prt0_301_302</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.1</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon3_minProcessError</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon4_maxProcessError_gsv_5</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_5/dsv_prc0_prt2_305_306</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="NO-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_5/no_sup_p1_gsv_5</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="NO-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_5/no_sup_p2_gsv_5</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_5/dsv_prc0_prc1_prt0_301_302</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.1</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon4_maxProcessError</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon5_noProcessError_gsv_5</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_5/dsv_prc0_prt2_305_306</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="NO-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_5/no_sup_p1_gsv_5</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="NO-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_5/no_sup_p2_gsv_5</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_5/dsv_prc0_prc1_prt0_301_302</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.1</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon5_noProcessError</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>ct_ddl_prc0_prt2_305_prc0_prt2_306</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_ddl_se1_ex0_prc0_prt2_305</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_ddl_se1_ex0_prc0_prt2_306</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>ct_ddl_prc0_prt0_301_prc1_prt0_302</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_ddl_se0_ex0_prc0_prt0_301</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_ddl_se0_ex0_prc1_prt0_302</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>gsv_exm</SHORT-NAME>
+              <ALIVE-SUPERVISIONS>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>alv_exm_prt0_350</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>0.5</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_alv_exm_prt0_350</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>2</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>20</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>0</MAX-MARGIN>
+                  <MIN-MARGIN>1</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+              </ALIVE-SUPERVISIONS>
+              <DEADLINE-SUPERVISIONS>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_exm_prt0_351_352</SHORT-NAME>
+                  <MAX-DEADLINE>0.1</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.01</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_exm/ct_ddl_exm_prt0_351_exm_prt0_352</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+              </DEADLINE-SUPERVISIONS>
+              <LOGICAL-SUPERVISIONS>
+                <LOGICAL-SUPERVISION>
+                  <SHORT-NAME>logsv_exm_prt0_353_354</SHORT-NAME>
+                  <INITIAL-CHECKPOINT-REFS>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_exm_prt0_353</INITIAL-CHECKPOINT-REF>
+                  </INITIAL-CHECKPOINT-REFS>
+                  <FINAL-CHECKPOINT-REFS>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_exm_prt0_354</FINAL-CHECKPOINT-REF>
+                  </FINAL-CHECKPOINT-REFS>
+                  <TRANSITION-REFS>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_exm/ct_log_exm_prt0_353_exm_prt0_354</TRANSITION-REF>
+                  </TRANSITION-REFS>
+                </LOGICAL-SUPERVISION>
+              </LOGICAL-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG_exm_gsv_exm</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_exm/alv_exm_prt0_350</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_exm/dsv_exm_prt0_351_352</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="LOGICAL-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_exm/logsv_exm_prt0_353_354</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>1.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG_exm</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>ct_ddl_exm_prt0_351_exm_prt0_352</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_ddl_exm_prt0_351</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_ddl_exm_prt0_352</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>ct_log_exm_prt0_353_exm_prt0_354</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_exm_prt0_353</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_exm_prt0_354</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>gsv_stm</SHORT-NAME>
+              <ALIVE-SUPERVISIONS>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>alv_stm_prt0_353</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>0.1</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_alv_stm_prt0_353</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>2</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>10</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>0</MAX-MARGIN>
+                  <MIN-MARGIN>1</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+              </ALIVE-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon1_normal_gsv_stm</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_stm/alv_stm_prt0_353</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>1.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon1_normal</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon2_degraded_gsv_stm</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_stm/alv_stm_prt0_353</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>1.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon2_degraded</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon3_minProcessError_gsv_stm</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_stm/alv_stm_prt0_353</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>1.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon3_minProcessError</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon4_maxProcessError_gsv_stm</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_stm/alv_stm_prt0_353</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>1.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon4_maxProcessError</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon5_noProcessError_gsv_stm</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_stm/alv_stm_prt0_353</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>1.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon5_noProcessError</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon6_gsv_stm</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_stm/alv_stm_prt0_353</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>1.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon6</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon7_gsv_stm</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_stm/alv_stm_prt0_353</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>1.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon7</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon8_gsv_stm</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_stm/alv_stm_prt0_353</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>1.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon8</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon9_cfg1_gsv_stm</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_stm/alv_stm_prt0_353</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>1.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon9_cfg1</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon9_cfg2_gsv_stm</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_stm/alv_stm_prt0_353</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>1.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon9_cfg2</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon10_gsv_stm</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_stm/alv_stm_prt0_353</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>1.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon10</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon11_gsv_stm</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_stm/alv_stm_prt0_353</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>1.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon11</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon12_gsv_stm</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_stm/alv_stm_prt0_353</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>1.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon12</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon13_gsv_stm</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_stm/alv_stm_prt0_353</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>1.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon13</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>gsv_6_multi_process</SHORT-NAME>
+              <ALIVE-SUPERVISIONS>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>asv_gsv6_prc0_prt0_201</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>0.1</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_alv_se0_ex0_prc0_prt0_201</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>5</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>2</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>2</MAX-MARGIN>
+                  <MIN-MARGIN>1</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+              </ALIVE-SUPERVISIONS>
+              <DEADLINE-SUPERVISIONS>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_gsv6_prc1_prt0_301_302</SHORT-NAME>
+                  <MAX-DEADLINE>1.0</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.0</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_6_multi_process/ct_ddl_prc1_prt0_301_prc1_prt0_302</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+              </DEADLINE-SUPERVISIONS>
+              <LOGICAL-SUPERVISIONS>
+                <LOGICAL-SUPERVISION>
+                  <SHORT-NAME>logsv_gsv6_prc2_prt0_521_522</SHORT-NAME>
+                  <INITIAL-CHECKPOINT-REFS>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc2_prt0_521</INITIAL-CHECKPOINT-REF>
+                  </INITIAL-CHECKPOINT-REFS>
+                  <FINAL-CHECKPOINT-REFS>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc2_prt0_522</FINAL-CHECKPOINT-REF>
+                  </FINAL-CHECKPOINT-REFS>
+                  <TRANSITION-REFS>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_6_multi_process/ct_lsv_prc2_prt0_521_prc2_prt0_522</TRANSITION-REF>
+                  </TRANSITION-REFS>
+                </LOGICAL-SUPERVISION>
+              </LOGICAL-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon10_gsv_6</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_6_multi_process/asv_gsv6_prc0_prt0_201</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="LOGICAL-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_6_multi_process/logsv_gsv6_prc2_prt0_521_522</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_6_multi_process/dsv_gsv6_prc1_prt0_301_302</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.1</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon10</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>ct_ddl_prc1_prt0_301_prc1_prt0_302</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_ddl_se0_ex0_prc1_prt0_301</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_ddl_se0_ex0_prc1_prt0_302</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION UUID="">
+                  <SHORT-NAME>ct_lsv_prc2_prt0_521_prc2_prt0_522</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc2_prt0_521</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_log_se0_ex0_prc2_prt0_522</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>gsv_4_multiple_rcns</SHORT-NAME>
+              <ALIVE-SUPERVISIONS>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>asv_multiple_rcns_prc0_prt1_203</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>0.1</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_alv_se0_ex0_prc0_prt1_203</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>5</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>1</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>4294967295</MAX-MARGIN>
+                  <MIN-MARGIN>1</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+              </ALIVE-SUPERVISIONS>
+              <NO-SUPERVISIONS>
+                <NO-SUPERVISION>
+                  <SHORT-NAME>no_sup_p1_gsv_4_multiple_rcns</SHORT-NAME>
+                  <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_1</PROCESS-REF>
+                </NO-SUPERVISION>
+                <NO-SUPERVISION>
+                  <SHORT-NAME>no_sup_p2_gsv_4_multiple_rcns</SHORT-NAME>
+                  <PROCESS-REF DEST="PROCESS">/librb_phmtest/librb_phmtest_process_2</PROCESS-REF>
+                </NO-SUPERVISION>
+              </NO-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon11_gsv_4_multiple_rcns</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_4_multiple_rcns/asv_multiple_rcns_prc0_prt1_203</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="NO-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_4_multiple_rcns/no_sup_p1_gsv_4_multiple_rcns</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="NO-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_4_multiple_rcns/no_sup_p2_gsv_4_multiple_rcns</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.1</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon11</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>gsv_7_prc3_boundary</SHORT-NAME>
+              <ALIVE-SUPERVISIONS>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>asv_prc3_prt0_201_max_boundary</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>10.0</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_alv_se0_ex0_prc3_prt0_201</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>4500</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>0</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>500</MAX-MARGIN>
+                  <MIN-MARGIN>500</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+                <ALIVE-SUPERVISION S="">
+                  <SHORT-NAME>asv_prc3_prt0_202_min_boundary</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>0.01</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_alv_se0_ex0_prc3_prt0_202</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>2</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>0</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>0</MAX-MARGIN>
+                  <MIN-MARGIN>1</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+              </ALIVE-SUPERVISIONS>
+              <DEADLINE-SUPERVISIONS>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_prc3_prt0_301_302_max_boundary</SHORT-NAME>
+                  <MAX-DEADLINE>10.0</MAX-DEADLINE>
+                  <MIN-DEADLINE>9.0</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_7_prc3_boundary/ct_ddl_prc3_prt0_301_302</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>dsv_prc3_prt1_303_304_min_boundary</SHORT-NAME>
+                  <MAX-DEADLINE>0.003</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.001</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContributionPkg/PhmContribution/gsv_7_prc3_boundary/ct_ddl_prc3_prt1_303_304</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+              </DEADLINE-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_Mon12_gsv_7_prc3_boundary</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_7_prc3_boundary/asv_prc3_prt0_201_max_boundary</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_7_prc3_boundary/asv_prc3_prt0_202_min_boundary</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_7_prc3_boundary/dsv_prc3_prt0_301_302_max_boundary</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_7_prc3_boundary/dsv_prc3_prt1_303_304_min_boundary</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.1</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContributionPkg/PhmContribution/svmodecondition_FG0_Mon12</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION S="">
+                  <SHORT-NAME>ct_ddl_prc3_prt0_301_302</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_ddl_se0_ex0_prc3_prt0_301</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_ddl_se0_ex0_prc3_prt0_302</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION S="">
+                  <SHORT-NAME>ct_ddl_prc3_prt1_303_304</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_ddl_se0_ex0_prc3_prt1_303</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContributionPkg/PhmContribution/scp_ddl_se0_ex0_prc3_prt1_304</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+          </GLOBAL-SUPERVISIONS>
+          <HEALTH-CHANNELS>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>hcsv_1</SHORT-NAME>
+              <RECOVERY-NOTIFICATION>
+                <SHORT-NAME>rcn_1</SHORT-NAME>
+                <RECOVERY-NOTIFICATION-TIMEOUT>0.02</RECOVERY-NOTIFICATION-TIMEOUT>
+              </RECOVERY-NOTIFICATION>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_1</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>hcsv_exm</SHORT-NAME>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_exm</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>hcsv_stm</SHORT-NAME>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_stm</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>hcsv_gsv_4_multiple_rcns_1</SHORT-NAME>
+              <RECOVERY-NOTIFICATION>
+                <SHORT-NAME>rcn_gsv_4_multiple_rcns_1</SHORT-NAME>
+                <RECOVERY-NOTIFICATION-TIMEOUT>5.0</RECOVERY-NOTIFICATION-TIMEOUT>
+              </RECOVERY-NOTIFICATION>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_4_multiple_rcns</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>hcsv_gsv_4_multiple_rcns_2</SHORT-NAME>
+              <RECOVERY-NOTIFICATION>
+                <SHORT-NAME>rcn_gsv_4_multiple_rcns_2</SHORT-NAME>
+                <RECOVERY-NOTIFICATION-TIMEOUT>5.0</RECOVERY-NOTIFICATION-TIMEOUT>
+              </RECOVERY-NOTIFICATION>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_4_multiple_rcns</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>hcsv_gsv_4_multiple_rcns_3</SHORT-NAME>
+              <RECOVERY-NOTIFICATION>
+                <SHORT-NAME>rcn_gsv_4_multiple_rcns_3</SHORT-NAME>
+                <RECOVERY-NOTIFICATION-TIMEOUT>5.0</RECOVERY-NOTIFICATION-TIMEOUT>
+              </RECOVERY-NOTIFICATION>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_4_multiple_rcns</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>hcsv_gsv_4_multiple_rcns_4</SHORT-NAME>
+              <RECOVERY-NOTIFICATION>
+                <SHORT-NAME>rcn_gsv_4_multiple_rcns_4</SHORT-NAME>
+                <RECOVERY-NOTIFICATION-TIMEOUT>5.0</RECOVERY-NOTIFICATION-TIMEOUT>
+              </RECOVERY-NOTIFICATION>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_4_multiple_rcns</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>hcsv_gsv_4_multiple_rcns_5</SHORT-NAME>
+              <RECOVERY-NOTIFICATION>
+                <SHORT-NAME>rcn_gsv_4_multiple_rcns_5</SHORT-NAME>
+                <RECOVERY-NOTIFICATION-TIMEOUT>5.0</RECOVERY-NOTIFICATION-TIMEOUT>
+              </RECOVERY-NOTIFICATION>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_4_multiple_rcns</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>hcsv_gsv_4_multiple_rcns_6</SHORT-NAME>
+              <RECOVERY-NOTIFICATION>
+                <SHORT-NAME>rcn_gsv_4_multiple_rcns_6</SHORT-NAME>
+                <RECOVERY-NOTIFICATION-TIMEOUT>5.0</RECOVERY-NOTIFICATION-TIMEOUT>
+              </RECOVERY-NOTIFICATION>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_4_multiple_rcns</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>hcsv_gsv_4_multiple_rcns_7</SHORT-NAME>
+              <RECOVERY-NOTIFICATION>
+                <SHORT-NAME>rcn_gsv_4_multiple_rcns_7</SHORT-NAME>
+                <RECOVERY-NOTIFICATION-TIMEOUT>5.0</RECOVERY-NOTIFICATION-TIMEOUT>
+              </RECOVERY-NOTIFICATION>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_4_multiple_rcns</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>hcsv_gsv_4_multiple_rcns_8</SHORT-NAME>
+              <RECOVERY-NOTIFICATION>
+                <SHORT-NAME>rcn_gsv_4_multiple_rcns_8</SHORT-NAME>
+                <RECOVERY-NOTIFICATION-TIMEOUT>5.0</RECOVERY-NOTIFICATION-TIMEOUT>
+              </RECOVERY-NOTIFICATION>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_4_multiple_rcns</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>hcsv_gsv_4_multiple_rcns_9</SHORT-NAME>
+              <RECOVERY-NOTIFICATION>
+                <SHORT-NAME>rcn_gsv_4_multiple_rcns_9</SHORT-NAME>
+                <RECOVERY-NOTIFICATION-TIMEOUT>5.0</RECOVERY-NOTIFICATION-TIMEOUT>
+              </RECOVERY-NOTIFICATION>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_4_multiple_rcns</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>hcsv_gsv_4_multiple_rcns_10</SHORT-NAME>
+              <RECOVERY-NOTIFICATION>
+                <SHORT-NAME>rcn_gsv_4_multiple_rcns_10</SHORT-NAME>
+                <RECOVERY-NOTIFICATION-TIMEOUT>5.0</RECOVERY-NOTIFICATION-TIMEOUT>
+              </RECOVERY-NOTIFICATION>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_4_multiple_rcns</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>hcsv_2</SHORT-NAME>
+              <RECOVERY-NOTIFICATION>
+                <SHORT-NAME>rcn_2</SHORT-NAME>
+                <RECOVERY-NOTIFICATION-TIMEOUT>10.0</RECOVERY-NOTIFICATION-TIMEOUT>
+              </RECOVERY-NOTIFICATION>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_2</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>hcsv_5</SHORT-NAME>
+              <RECOVERY-NOTIFICATION>
+                <SHORT-NAME>rcn_5</SHORT-NAME>
+                <RECOVERY-NOTIFICATION-TIMEOUT>0.9</RECOVERY-NOTIFICATION-TIMEOUT>
+              </RECOVERY-NOTIFICATION>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PhmContributionPkg/PhmContribution/gsv_5</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+          </HEALTH-CHANNELS>
+        </PLATFORM-HEALTH-MANAGEMENT-CONTRIBUTION>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

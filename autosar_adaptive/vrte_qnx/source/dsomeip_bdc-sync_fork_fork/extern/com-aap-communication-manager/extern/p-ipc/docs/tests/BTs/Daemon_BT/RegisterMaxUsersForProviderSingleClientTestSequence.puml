@@ -1,0 +1,32 @@
+@startuml
+
+participant "PIPC Daemon" as Daemon
+participant "Client A" as ClientA
+participant "Client B" as ClientB
+
+ClientA -> Daemon: Register client
+ClientA <-- Daemon: kRegisterAck
+
+loop 64 times
+    ClientA -> Daemon: Register user
+    ClientA <-- Daemon: kOk
+end
+
+loop 64 times
+    ClientA -> Daemon: Unregister user
+    ClientA <-- Daemon: kOk
+end
+
+loop 64 times
+    ClientA -> Daemon: Register user
+    ClientA <-- Daemon: kOk
+end
+
+loop 64 times
+    ClientA -> Daemon: Unregister user
+    ClientA <-- Daemon: kOk
+end
+
+== Barrier ==
+
+@enduml

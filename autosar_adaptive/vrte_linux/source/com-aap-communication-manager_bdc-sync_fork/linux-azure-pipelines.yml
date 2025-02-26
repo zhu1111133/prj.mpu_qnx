@@ -1,0 +1,75 @@
+trigger:
+- develop-vrte
+
+pool:
+  vmImage: 'ubuntu-18.04'
+
+variables:
+  N_PROC: 2
+  CREATE_ARTIFACT: "YES"
+  RUN_IN_BACKROUND: "YES"
+
+steps:
+- checkout: self
+  submodules: recursive
+
+- script: |
+   sudo apt-get install libacl1-dev
+   sudo apt-get install lcov
+   sudo apt-get install libtinfo-dev
+   pip install lcov_cobertura
+  displayName: 'Install dependencies'
+
+- task: UniversalPackages@0
+  displayName: 'Download SDK Dev R2101'
+  inputs:
+    downloadDirectory: '$(Pipeline.Workspace)/a/'
+    # feed VRTE/vrte_2_ubuntu
+    vstsFeed: '4e566a2c-0054-433b-971f-19ec5d5945be/a283ba67-29ad-488d-a2d3-a7c04c82f287'
+    vstsFeedPackage: 'sdk_develop_vrte'
+    vstsPackageVersion: '*'
+    
+- script: |
+   cd $(Pipeline.Workspace)/a/
+   tar -xf sdk_develop_vrte.tar.gz
+   sudo cp -R sdk_develop_vrte/* /
+  displayName: 'Unpack SDK Dev R2101'
+
+- script: sudo chmod -R 777 /opt; source /env.sh; ./do_build_linux.sh
+  displayName: 'Compile and Install CM_dev'
+
+- task: PublishPipelineArtifact@1
+  displayName: 'Publish COM Artifacts'
+  inputs:
+    targetPath: '$(Pipeline.Workspace)/s/com_aap_com_manager_artifacts.tar.gz'
+    artifact: 'COMArtifacts'
+
+- script: source $(Pipeline.Workspace)/a/sdk_develop_vrte/env.sh; ./do_test_linux.sh createImage
+  displayName: 'Create test Image'
+  
+- script: ./do_test_linux.sh run_all
+  displayName: 'Running all tests'
+  continueOnError: true
+
+- script: source /env.sh; ./do_test_linux.sh run_coverage
+  displayName: 'Running coverage UT'
+  continueOnError: true
+
+- task: PythonScript@0
+  displayName: Converting lcov to cobertura
+  inputs:
+    scriptSource: 'filePath'
+    scriptPath: '$(Pipeline.Workspace)/s/lcov_to_cobertura.py'
+    arguments: '$(Pipeline.Workspace)/s/build/coverage/ merged_coverage.info'
+
+- task: PublishCodeCoverageResults@1
+  displayName: 'Publish Coverage Results'
+  inputs:
+    codeCoverageTool: 'Cobertura' 
+    summaryFileLocation: '$(Pipeline.Workspace)/s/build/coverage/coverage.xml'
+  
+- task: PublishPipelineArtifact@1
+  displayName: 'Publish Test Logs'
+  inputs:
+    targetPath: '$(Pipeline.Workspace)/s/linux_tests/logs'
+    artifact: 'TestLogs'

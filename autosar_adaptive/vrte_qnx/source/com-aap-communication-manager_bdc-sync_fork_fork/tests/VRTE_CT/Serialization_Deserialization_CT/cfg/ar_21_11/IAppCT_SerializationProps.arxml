@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>com</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>testing</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ct</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>ser_der</SHORT-NAME>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>IAppCTProps</SHORT-NAME>
+                      <AR-PACKAGES>
+                        <AR-PACKAGE>
+                          <SHORT-NAME>TransformationPropsSets</SHORT-NAME>
+                          <ELEMENTS>
+                            <TRANSFORMATION-PROPS-SET>
+                              <SHORT-NAME>transformationPropsSet</SHORT-NAME>
+                              <TRANSFORMATION-PROPSS>
+                                <AP-SOMEIP-TRANSFORMATION-PROPS>
+                                  <SHORT-NAME>ApSomeipTransformationProps</SHORT-NAME>
+                                  <BYTE-ORDER>OPAQUE</BYTE-ORDER>
+                                  <SESSION-HANDLING>SESSION-HANDLING-ACTIVE</SESSION-HANDLING>
+                                  <SIZE-OF-ARRAY-LENGTH-FIELD>4</SIZE-OF-ARRAY-LENGTH-FIELD>
+                                  <SIZE-OF-STRING-LENGTH-FIELD>4</SIZE-OF-STRING-LENGTH-FIELD>
+                                  <SIZE-OF-STRUCT-LENGTH-FIELD>4</SIZE-OF-STRUCT-LENGTH-FIELD>
+                                </AP-SOMEIP-TRANSFORMATION-PROPS>
+                              </TRANSFORMATION-PROPSS>
+                            </TRANSFORMATION-PROPS-SET>
+                          </ELEMENTS>
+                        </AR-PACKAGE>
+                        <AR-PACKAGE>
+                          <SHORT-NAME>TransformationPropsToServiceInterfaceElementMappingSets</SHORT-NAME>
+                          <ELEMENTS>
+                            <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                              <SHORT-NAME>transformationPropsToServiceInterfaceElementMappingSet_SerialiserMapping</SHORT-NAME>
+                              <EVENT-REFS>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCT/bVectorCT</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCT/u8largeArrayCT</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCT/sVectorCT</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCT/complexMapCT</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCT/variantCT</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCT/typeRefStructSubelement</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCT/u32ArrayCT</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCT/complexStructCT</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCT/simpleStructCT</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCT/u8ArrayCT</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCT/simpleMapCT</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCT/stringCT</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCT/enumDataCT</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCT/enumVectorCT</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCT/enumArrayCT</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCT/enumTypeVectorCT</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCT/enumTypeArrayCT</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCT/u32largeArrayCT</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCT/emptyStructCT</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCT/arrayOfStructsCT</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCT/vectorArrayStringCT</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/ser_der/IAppCT/mapStringCT</EVENT-REF>
+                              </EVENT-REFS>
+                              <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/com/testing/ct/ser_der/IAppCTProps/TransformationPropsSets/transformationPropsSet/ApSomeipTransformationProps</TRANSFORMATION-PROPS-REF>
+                            </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                          </ELEMENTS>
+                        </AR-PACKAGE>
+                      </AR-PACKAGES>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>Processes</SHORT-NAME>
+              <ELEMENTS>
+                <PROCESS>
+                  <SHORT-NAME>app1</SHORT-NAME>
+                  <EXECUTABLE-REF DEST="EXECUTABLE">/com/testing/Executables/app1</EXECUTABLE-REF>
+                  <STATE-DEPENDENT-STARTUP-CONFIGS>
+                    <STATE-DEPENDENT-STARTUP-CONFIG>
+                      <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/com/testing/common/StartupConfig_0</STARTUP-CONFIG-REF>
+                    <FUNCTION-GROUP-STATE-IREFS><FUNCTION-GROUP-STATE-IREF><CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/com/testing/common/FGS/FC1</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF><TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/com/testing/common/ModeDeclarationGroup_0/State1</TARGET-MODE-DECLARATION-REF></FUNCTION-GROUP-STATE-IREF></FUNCTION-GROUP-STATE-IREFS><RESOURCE-GROUP-REF DEST="RESOURCE-GROUP">/com/testing/common/Machine_common/OsModuleInstalation_0/ResourceGroup_0</RESOURCE-GROUP-REF></STATE-DEPENDENT-STARTUP-CONFIG>
+                  </STATE-DEPENDENT-STARTUP-CONFIGS>
+                <ADMIN-DATA><SDGS><SDG GID="VRTE"><SDG GID="dependencies" /></SDG></SDGS></ADMIN-DATA></PROCESS>
+                <STARTUP-CONFIG>
+                  <SHORT-NAME>StartupConfig</SHORT-NAME>
+                  <TIMEOUT>
+                    <ENTER-TIMEOUT-VALUE>1000.0</ENTER-TIMEOUT-VALUE>
+                    <EXIT-TIMEOUT-VALUE>1000.0</EXIT-TIMEOUT-VALUE>
+                  </TIMEOUT>
+                  <ENVIRONMENT-VARIABLES>
+                    <TAG-WITH-OPTIONAL-VALUE>
+                      <KEY>LD_LIBRARY_PATH</KEY>
+                      <VALUE>/opt/vrte/stm-project/lib:/opt/vrte/usr/lib:/opt/vrte/lib:/usr/lib:/lib:/proc/boot</VALUE>
+                    </TAG-WITH-OPTIONAL-VALUE>
+                    <TAG-WITH-OPTIONAL-VALUE>
+                      <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
+                      <VALUE>/opt/vrte/stm-project/etc/ecu-cfg</VALUE>
+                    </TAG-WITH-OPTIONAL-VALUE>
+                    <TAG-WITH-OPTIONAL-VALUE>
+                      <KEY>PROCESSIDENTIFIER</KEY>
+                      <VALUE>rb_stm</VALUE>
+                    </TAG-WITH-OPTIONAL-VALUE>
+                  </ENVIRONMENT-VARIABLES>
+                </STARTUP-CONFIG>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>Executables</SHORT-NAME>
+              <ELEMENTS>
+                <EXECUTABLE>
+                  <SHORT-NAME>app1</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="path">/opt/app/app1</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <ROOT-SW-COMPONENT-PROTOTYPE>
+                    <SHORT-NAME>RootSwComponentPrototype</SHORT-NAME>
+                    <APPLICATION-TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/com/testing/ct/ser_der/app1</APPLICATION-TYPE-TREF>
+                  </ROOT-SW-COMPONENT-PROTOTYPE>
+                </EXECUTABLE>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

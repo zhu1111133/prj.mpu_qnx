@@ -1,0 +1,1232 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<style type="text/css">
+
+html {
+    height:100%; /* fix height to 100% for IE */
+    width: 100%;
+    max-height:100%; /* fix height for other browsers */
+    padding:0; /*remove padding */
+    margin:0; /* remove margins */
+    border:0; /* remove borders */
+}
+
+.ptitle h2 {
+    text-align: center
+}
+
+.stitle {
+    font-size: 100%;
+    font-weight: bold;
+    text-align: left;
+}
+
+.headcontent {
+    font-size: 90%;
+    max-height: 250px;
+}
+
+.toc {
+    display: inline-block;
+}
+
+.summary {
+    margin:0;
+    padding:0;
+    background:transparent;
+    height:100%;
+    margin-right:100px;
+    padding-right:100px;
+    padding-top:10px;
+    display: inline-block;
+    float:right;
+}
+
+.toc {
+    margin:0;
+    padding:0;
+    background:transparent;
+    height:100%;
+    margin-left:100px;
+    padding-left:100px;
+    padding-top:10px;
+}
+
+.toc ul { list-style-type:none }
+
+.toc ol li a { padding-left:20px;  color: #0000EE;; text-decoration:none;}
+.toc ol li a:hover { color:#BABABA;  }
+a:hover { color:#BABABA;  }
+.diagrams { display: inline-block;}
+
+.rgtable td { width:70px; text-align:center;}
+
+
+td {
+    font-family:Consolas,Monaco,Lucida Console,Liberation Mono,DejaVu Sans Mono,Bitstream Vera Sans Mono,Courier New, monospace;
+}
+
+.pie-container {
+box-sizing: border-box;
+width: 850px;
+height: 450px;
+padding: 20px 15px 15px 15px;
+margin: 15px auto 30px auto;
+border: 1px solid #ddd;
+background: #fff;
+background: linear-gradient(#f6f6f6 0, #fff 50px);
+background: -o-linear-gradient(#f6f6f6 0, #fff 50px);
+background: -ms-linear-gradient(#f6f6f6 0, #fff 50px);
+background: -moz-linear-gradient(#f6f6f6 0, #fff 50px);
+background: -webkit-linear-gradient(#f6f6f6 0, #fff 50px);
+box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+-o-box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+-ms-box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+-moz-box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+-webkit-box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.pie-placeholder {
+width: 100%;
+height: 100%;
+font-size: 14px;
+line-height: 1.2em;
+}
+
+.padded { padding: 0 10px; }
+
+.paddedleft { padding: 0 10px; text-align: left; }
+.paddedright { padding: 0 10px; text-align: right; }
+
+.lightheader { background-color: lightgreen; }
+.boldheader  { background-color: lime; }
+
+
+</style>
+<title>Helix QAC Rule Compliance Report (Draft)</title>
+</head>
+  <div id="head">
+   <div class="ptitle"><h2>Helix QAC Rule Compliance Report (Draft)</h2></div>
+   <div class="skip"><h4><i>Warning: Dependency checking was disabled when generating this report - the results may not be 100% complete.</i></h4></div>
+   <div class="stitle"><h4><i>Note: This report was generated using Helix QAC and is the Intellectual Property of Programming Research Limited.</i></h4></div>
+   <div class="stitle">Project&nbsp;&nbsp;&nbsp;: D:/PRQA/sca_tools_package/sca_tools/integration_test/test_src/qac1.5_project<br/>Status at&nbsp;: 20 Mar, 2020 at 10:37:12</div>
+   <div class="headcontent">
+    <div class="toc">
+       <ul>
+        <li>Enabled Rules<ol>
+        <li><a href="#DiagsPerParents1">Diagnostics Per Parent Rules</a></li>
+        <li><a href="#WorstRules1">Most Violated Rules</a></li>
+        </ol></li>
+        <li>Disabled Rules<ol>
+        <li><a href="#DiagsPerParents2">Diagnostics Per Parent Rules</a></li>
+        <li><a href="#WorstRules2">Most Violated Rules</a></li>
+        </ol></li>
+        <li>General<ol>
+        <li><a href="#FileStatus">File Status</a></li>
+        <li><a href="#AnalysisSettings">Analysis Settings</a></li>
+        <li><a href="#RCFInfo">Rule Configuration Status</a></li>
+        <li><a href="#StatCalc">Calculation Information</a></li>
+        </ol></li>
+       </ul>
+    </div>
+    <div class="summary">
+    <h3>Summary for Enabled Rules</h3>
+     <table border="0">
+      <col border="50"/>
+      <tr><td>Number of Files</td><td>6</td></tr>
+      <tr><td>Lines of Code (including headers)</td><td>29</td></tr>
+      <tr><td>Total preprocessed code lines (STTLN)</td><td>15</td></tr>
+      <tr><td>Diagnostic Count</td><td>23</td></tr>
+      <tr><td>Rule Violation Count</td><td>56</td></tr>
+      <tr><td>Violated Rules</td><td>24</td></tr>
+      <tr><td>Compliant Rules</td><td>306</td></tr>
+      <tr><td>File Compliance Index</td><td>98.08%</td></tr>
+      <tr><td>Project Compliance Index</td><td>92.73%</td></tr>
+     </table>
+    </div>
+   </div>
+  </div>
+
+  <div id="content">
+ <body>
+<h2>Diagnostics in Enabled Rule Groups</h2>
+   <div class="dpp">
+    <div class="sec"><h3><a name="DiagsPerParents1">Diagnostics Per Parent Rules</a></h3></div>
+    <p>These are the top level rules for each rule group (i.e. these rules are primary rules that are not sub-rules used to enforce parent rules).<br/>    The table presents the violation counts for each top-level rule. Note that a message may be used to enforce more than one rule. In such a case, one diagnostic will result in multiple violations (i.e. one for each rule that the message is used to enforce).<br/>    Diagnostic counts are available in <a href="#FileStatus">File Status</a> table.</p>    <div class="subsec"><h5>MISRA Cpp Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th><th>MCPP Rule 0</th><th>MCPP Rule 1</th><th>MCPP Rule 2</th><th>MCPP Rule 3</th><th>MCPP Rule 4</th><th>MCPP Rule 5</th><th>MCPP Rule 6</th><th>MCPP Rule 7</th><th>MCPP Rule 8</th><th>MCPP Rule 9</th><th>MCPP Rule 10</th><th>MCPP Rule 11</th><th>MCPP Rule 12</th><th>MCPP Rule 13</th><th>MCPP Rule 14</th><th>MCPP Rule 15</th><th>MCPP Rule 16</th><th>MCPP Rule 17</th><th>MCPP Rule 18</th><th>MCPP Rule 19</th><th>MCPP Rule 27</th><td><b>Total Violations</b></td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileA.cpp" title="..\..\..\..\..\fileA.cpp">fileA.cpp</a></td><td>1</td><td>0</td><td>0</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>4</b></td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileB.cpp" title="..\..\..\..\..\fileB.cpp">fileB.cpp</a></td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>2</b></td></tr>
+<tr><td align="left"><a>cma</a></td><td>0</td><td>0</td><td>0</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>2</b></td></tr>
+<tr><td align="left"><a href="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp" title="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp">CMakeCXXCompilerABI.cpp</a></td><td>0</td><td>0</td><td>0</td><td>3</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>4</b></td></tr>
+<tr><td><b>Total Violations</b></td><td><b>3</b></td><td><b>0</b></td><td><b>0</b></td><td><b>7</b></td><td><b>1</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>1</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>12</b></td></tr>
+     </table>
+    </div>
+<br/><center>Share of total violations (per parent rule)</center>
+<svg width="1000" height="400"><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: red; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="30" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: red"/><text x="570" y="45" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">MCPP Rule 11 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: lime; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="60" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: lime"/><text x="570" y="75" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">MCPP Rule 10 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: navy; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="90" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: navy"/><text x="570" y="105" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">MCPP Rule 13 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: fuchsia; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="120" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: fuchsia"/><text x="570" y="135" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">MCPP Rule 12 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: olive; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="150" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: olive"/><text x="570" y="165" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">MCPP Rule 15 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: aqua; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="180" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: aqua"/><text x="570" y="195" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">MCPP Rule 14 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: maroon; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="210" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: maroon"/><text x="570" y="225" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">MCPP Rule 17 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: yellow; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="240" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: yellow"/><text x="570" y="255" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">MCPP Rule 16 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: blue; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="270" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: blue"/><text x="570" y="285" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">MCPP Rule 19 (0.00)</text><path d="M200 200 L360 200.279 A160 160 0 1 1 360 200 z" style="fill: purple; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="300" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: purple"/><text x="570" y="315" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Others (21.44)</text></svg>    <div class="subsec"><h5>IVS Cpp Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th><th>Rule 2</th><th>Rule 3</th><th>Rule 4</th><th>Rule 5</th><th>Rule 6</th><th>Rule 7</th><th>Rule 8</th><th>Rule 9</th><th>Rule 10</th><th>Rule 11</th><th>Rule 12</th><th>Rule 13</th><th>Rule 14</th><th>Rule 15</th><td><b>Total Violations</b></td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileA.cpp" title="..\..\..\..\..\fileA.cpp">fileA.cpp</a></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td><b>1</b></td></tr>
+<tr><td align="left"><a href="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp" title="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp">CMakeCXXCompilerABI.cpp</a></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td><b>1</b></td></tr>
+<tr><td><b>Total Violations</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>2</b></td><td><b>2</b></td></tr>
+     </table>
+    </div>
+<br/><center>Share of total violations (per parent rule)</center>
+<svg width="1000" height="400"><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: red; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="30" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: red"/><text x="570" y="45" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 11 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: lime; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="60" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: lime"/><text x="570" y="75" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 10 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: navy; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="90" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: navy"/><text x="570" y="105" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 13 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: fuchsia; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="120" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: fuchsia"/><text x="570" y="135" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 12 (0.00)</text><path d="M200 200 L360 200.279 A160 160 0 1 1 360 200 z" style="fill: olive; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="150" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: olive"/><text x="570" y="165" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 15 (3.57)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: aqua; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="180" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: aqua"/><text x="570" y="195" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 14 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: maroon; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="210" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: maroon"/><text x="570" y="225" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 3 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: yellow; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="240" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: yellow"/><text x="570" y="255" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 2 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: blue; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="270" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: blue"/><text x="570" y="285" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 5 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: purple; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="300" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: purple"/><text x="570" y="315" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Others (0.0)</text></svg>    <div class="subsec"><h5>CERT Cpp Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th><th>Rule 01</th><th>Rule 02</th><th>Rule 03</th><th>Rule 04</th><th>Rule 05</th><th>Rule 06</th><th>Rule 07</th><th>Rule 08</th><th>Rule 09</th><th>Rule 10</th><th>Rule 49</th><td><b>Total Violations</b></td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileA.cpp" title="..\..\..\..\..\fileA.cpp">fileA.cpp</a></td><td>0</td><td>0</td><td>2</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td><b>4</b></td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileB.cpp" title="..\..\..\..\..\fileB.cpp">fileB.cpp</a></td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td><b>2</b></td></tr>
+<tr><td align="left"><a>cma</a></td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>1</b></td></tr>
+<tr><td align="left"><a href="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp" title="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp">CMakeCXXCompilerABI.cpp</a></td><td>0</td><td>0</td><td>3</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>3</b></td></tr>
+<tr><td><b>Total Violations</b></td><td><b>1</b></td><td><b>0</b></td><td><b>5</b></td><td><b>0</b></td><td><b>2</b></td><td><b>0</b></td><td><b>0</b></td><td><b>2</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>10</b></td></tr>
+     </table>
+    </div>
+<br/><center>Share of total violations (per parent rule)</center>
+<svg width="1000" height="400"><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: red; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="30" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: red"/><text x="570" y="45" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 09 (0.00)</text><path d="M200 200 L249.55 47.8658 A160 160 0 0 1 360 200 z" style="fill: lime; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="60" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: lime"/><text x="570" y="75" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 08 (3.57)</text><path d="M200 200 L150.45 47.8658 A160 160 0 0 1 249.55 47.8658 z" style="fill: navy; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="90" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: navy"/><text x="570" y="105" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 01 (1.79)</text><path d="M200 200 L249.55 352.134 A160 160 0 0 1 150.45 47.8658 z" style="fill: fuchsia; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="120" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: fuchsia"/><text x="570" y="135" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 03 (8.93)</text><path d="M200 200 L249.55 352.134 A160 160 0 0 1 249.55 352.134 z" style="fill: olive; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="150" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: olive"/><text x="570" y="165" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 02 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 249.55 352.134 z" style="fill: aqua; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="180" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: aqua"/><text x="570" y="195" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 05 (3.57)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: maroon; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="210" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: maroon"/><text x="570" y="225" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 04 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: yellow; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="240" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: yellow"/><text x="570" y="255" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 07 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: blue; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="270" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: blue"/><text x="570" y="285" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 06 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: purple; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="300" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: purple"/><text x="570" y="315" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Others (0.0)</text></svg>    <div class="subsec"><h5>AR Cpp14 Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th><th>ARCPP14 Rule 0</th><th>ARCPP14 Rule 1</th><th>ARCPP14 Rule 2</th><th>ARCPP14 Rule 3</th><th>ARCPP14 Rule 4</th><th>ARCPP14 Rule 5</th><th>ARCPP14 Rule 6</th><th>ARCPP14 Rule 7</th><th>ARCPP14 Rule 8</th><th>ARCPP14 Rule 9</th><th>ARCPP14 Rule 10</th><th>ARCPP14 Rule 11</th><th>ARCPP14 Rule 12</th><th>ARCPP14 Rule 13</th><th>ARCPP14 Rule 14</th><th>ARCPP14 Rule 15</th><th>ARCPP14 Rule 16</th><th>ARCPP14 Rule 17</th><th>ARCPP14 Rule 18</th><th>ARCPP14 Rule 19</th><th>ARCPP14 Rule 20</th><th>ARCPP14 Rule 21</th><th>ARCPP14 Rule 23</th><th>ARCPP14 Rule 25</th><th>ARCPP14 Rule 27</th><td><b>Total Violations</b></td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileA.cpp" title="..\..\..\..\..\fileA.cpp">fileA.cpp</a></td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>2</b></td></tr>
+<tr><td align="left"><a href="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp" title="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp">CMakeCXXCompilerABI.cpp</a></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>1</b></td></tr>
+<tr><td><b>Total Violations</b></td><td><b>2</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>1</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>3</b></td></tr>
+     </table>
+    </div>
+<br/><center>Share of total violations (per parent rule)</center>
+<svg width="1000" height="400"><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: red; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="30" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: red"/><text x="570" y="45" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">ARCPP14 Rule 25 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: lime; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="60" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: lime"/><text x="570" y="75" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">ARCPP14 Rule 27 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: navy; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="90" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: navy"/><text x="570" y="105" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">ARCPP14 Rule 20 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: fuchsia; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="120" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: fuchsia"/><text x="570" y="135" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">ARCPP14 Rule 21 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: olive; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="150" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: olive"/><text x="570" y="165" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">ARCPP14 Rule 23 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: aqua; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="180" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: aqua"/><text x="570" y="195" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">ARCPP14 Rule 9 (0.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: maroon; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="210" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: maroon"/><text x="570" y="225" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">ARCPP14 Rule 8 (0.00)</text><path d="M200 200 L119.459 61.7496 A160 160 0 0 1 360 200 z" style="fill: yellow; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="240" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: yellow"/><text x="570" y="255" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">ARCPP14 Rule 5 (1.79)</text><path d="M200 200 L119.459 61.7496 A160 160 0 0 1 119.459 61.7496 z" style="fill: blue; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="270" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: blue"/><text x="570" y="285" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">ARCPP14 Rule 4 (0.00)</text><path d="M200 200 L360 200 A160 160 0 1 1 119.459 61.7496 z" style="fill: purple; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="300" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: purple"/><text x="570" y="315" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Others (3.57)</text></svg>    <div class="subsec"><h5>C++11 Usage Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th><th>Rules</th><td><b>Total Violations</b></td></tr>
+<tr><td align="left"><a>cma</a></td><td>1</td><td><b>1</b></td></tr>
+<tr><td><b>Total Violations</b></td><td><b>1</b></td><td><b>1</b></td></tr>
+     </table>
+    </div>
+<br/><center>Share of total violations (per parent rule)</center>
+<svg width="1000" height="400"><path d="M200 200 L360 200.279 A160 160 0 1 1 360 200 z" style="fill: red; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="30" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: red"/><text x="570" y="45" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule Rules (1.79)</text></svg>    <div class="subsec"><h5>C++ Name Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th><th>Rule 1</th><td><b>Total Violations</b></td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileA.cpp" title="..\..\..\..\..\fileA.cpp">fileA.cpp</a></td><td>2</td><td><b>2</b></td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileB.cpp" title="..\..\..\..\..\fileB.cpp">fileB.cpp</a></td><td>1</td><td><b>1</b></td></tr>
+<tr><td align="left"><a href="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp" title="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp">CMakeCXXCompilerABI.cpp</a></td><td>2</td><td><b>2</b></td></tr>
+<tr><td><b>Total Violations</b></td><td><b>5</b></td><td><b>5</b></td></tr>
+     </table>
+    </div>
+<br/><center>Share of total violations (per parent rule)</center>
+<svg width="1000" height="400"><path d="M200 200 L360 200.279 A160 160 0 1 1 360 200 z" style="fill: red; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="30" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: red"/><text x="570" y="45" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 1 (8.93)</text></svg>    <div class="subsec"><h5>Severity Levels 1.5</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th><th>severitylevels</th><td><b>Total Violations</b></td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileA.cpp" title="..\..\..\..\..\fileA.cpp">fileA.cpp</a></td><td>10</td><td><b>10</b></td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileB.cpp" title="..\..\..\..\..\fileB.cpp">fileB.cpp</a></td><td>4</td><td><b>4</b></td></tr>
+<tr><td align="left"><a>cma</a></td><td>1</td><td><b>1</b></td></tr>
+<tr><td align="left"><a href="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp" title="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp">CMakeCXXCompilerABI.cpp</a></td><td>8</td><td><b>8</b></td></tr>
+<tr><td><b>Total Violations</b></td><td><b>23</b></td><td><b>23</b></td></tr>
+     </table>
+    </div>
+<br/><center>Share of total violations (per parent rule)</center>
+<svg width="1000" height="400"><path d="M200 200 L360 200.279 A160 160 0 1 1 360 200 z" style="fill: red; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="30" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: red"/><text x="570" y="45" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">severitylevels (41.07)</text></svg>   </div>
+   <div class="worstrules">
+    <div class="sec"><h3><a name="WorstRules1">Most Violated Rules</a></h3></div>
+    <p>These are the most violated rules that are directly enforced (i.e. these rules have messages directly mapped to them and are not being enforced solely by sub-rules).<br/>    Again, the table presents the violation counts. Note that a message may be used to enforce more than one rule. In such a case, one diagnostic will result in multiple violations (i.e. one for each rule that the message is used to enforce).<br/>    Diagnostic counts are available in <a href="#FileStatus">File Status</a> table.</p>    <div class="subsec"><h5>AR Cpp14 Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th><th>Rule A5-2-2</th><th>Rule A0-1-4</th></tr>
+<tr><td align="left"><a href="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp" title="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp">CMakeCXXCompilerABI.cpp</a></td><td>1</td><td>0</td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileA.cpp" title="..\..\..\..\..\fileA.cpp">fileA.cpp</a></td><td>0</td><td>2</td></tr>
+     </table>
+<br/><center>Share of total violations (most violated rules)</center><svg width="1000" height="400"><path d="M200 200 L120.029 61.4192 A160 160 0 0 1 360 200 z" style="fill: red; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="30" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: red"/><text x="570" y="45" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule A5-2-2 (33.33)</text><path d="M200 200 L360 200 A160 160 0 1 1 120.029 61.4192 z" style="fill: lime; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="60" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: lime"/><text x="570" y="75" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule A0-1-4 (66.67)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: navy; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="90" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: navy"/><text x="570" y="105" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Other (0.00)</text></svg>    </div>
+    <div class="subsec"><h5>C++ Name Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th><th>Rule 4.6</th><th>Rule 4.2</th></tr>
+<tr><td align="left"><a href="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp" title="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp">CMakeCXXCompilerABI.cpp</a></td><td>2</td><td>0</td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileA.cpp" title="..\..\..\..\..\fileA.cpp">fileA.cpp</a></td><td>2</td><td>0</td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileB.cpp" title="..\..\..\..\..\fileB.cpp">fileB.cpp</a></td><td>0</td><td>1</td></tr>
+     </table>
+<br/><center>Share of total violations (most violated rules)</center><svg width="1000" height="400"><path d="M200 200 L249.443 352.169 A160 160 0 1 1 360 200 z" style="fill: red; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="30" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: red"/><text x="570" y="45" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 4.6 (80.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 249.443 352.169 z" style="fill: lime; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="60" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: lime"/><text x="570" y="75" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 4.2 (20.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: navy; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="90" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: navy"/><text x="570" y="105" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Other (0.00)</text></svg>    </div>
+    <div class="subsec"><h5>C++11 Usage Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th><th>Rule R1</th></tr>
+<tr><td align="left"><a>cma</a></td><td>1</td></tr>
+     </table>
+<br/><center>Share of total violations (most violated rules)</center><svg width="1000" height="400"><path d="M200 200 L360 200.279 A160 160 0 1 1 360 200 z" style="fill: red; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="30" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: red"/><text x="570" y="45" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule R1 (100.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: lime; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="60" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: lime"/><text x="570" y="75" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Other (0.00)</text></svg>    </div>
+    <div class="subsec"><h5>CERT Cpp Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th><th>INT35-C</th><th>DCL60-CPP</th><th>ERR33-C</th><th>STR30-C</th></tr>
+<tr><td align="left"><a href="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp" title="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp">CMakeCXXCompilerABI.cpp</a></td><td>3</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileA.cpp" title="..\..\..\..\..\fileA.cpp">fileA.cpp</a></td><td>2</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileB.cpp" title="..\..\..\..\..\fileB.cpp">fileB.cpp</a></td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td align="left"><a>cma</a></td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+     </table>
+<br/><center>Share of total violations (most violated rules)</center><svg width="1000" height="400"><path d="M200 200 L40 200 A160 160 0 0 1 360 200 z" style="fill: red; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="30" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: red"/><text x="570" y="45" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">INT35-C (50.00)</text><path d="M200 200 L70.5573 294.046 A160 160 0 0 1 40 200 z" style="fill: lime; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="60" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: lime"/><text x="570" y="75" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">DCL60-CPP (10.00)</text><path d="M200 200 L249.443 352.169 A160 160 0 0 1 70.5573 294.046 z" style="fill: navy; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="90" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: navy"/><text x="570" y="105" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">ERR33-C (20.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 249.443 352.169 z" style="fill: fuchsia; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="120" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: fuchsia"/><text x="570" y="135" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">STR30-C (20.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: olive; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="150" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: olive"/><text x="570" y="165" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Other (0.00)</text></svg>    </div>
+    <div class="subsec"><h5>IVS Cpp Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th><th>15.0.9</th></tr>
+<tr><td align="left"><a href="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp" title="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp">CMakeCXXCompilerABI.cpp</a></td><td>1</td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileA.cpp" title="..\..\..\..\..\fileA.cpp">fileA.cpp</a></td><td>1</td></tr>
+     </table>
+<br/><center>Share of total violations (most violated rules)</center><svg width="1000" height="400"><path d="M200 200 L360 200.279 A160 160 0 1 1 360 200 z" style="fill: red; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="30" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: red"/><text x="570" y="45" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">15.0.9 (100.00)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: lime; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="60" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: lime"/><text x="570" y="75" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Other (0.00)</text></svg>    </div>
+    <div class="subsec"><h5>MISRA Cpp Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th><th>Rule 0-1-7</th><th>Rule 8-4-4</th><th>Rule 3-2-4</th><th>Rule 3-9-2</th><th>Rule 3-2-2</th><th>Rule 0-1-10</th><th>Rule 4-5-3</th></tr>
+<tr><td align="left"><a href="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp" title="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp">CMakeCXXCompilerABI.cpp</a></td><td>0</td><td>0</td><td>0</td><td>3</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileA.cpp" title="..\..\..\..\..\fileA.cpp">fileA.cpp</a></td><td>1</td><td>1</td><td>0</td><td>2</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileB.cpp" title="..\..\..\..\..\fileB.cpp">fileB.cpp</a></td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td align="left"><a>cma</a></td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+     </table>
+<br/><center>Share of total violations (most violated rules)</center><svg width="1000" height="400"><path d="M200 200 L279.956 61.4108 A160 160 0 0 1 360 200 z" style="fill: red; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="30" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: red"/><text x="570" y="45" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 0-1-7 (16.67)</text><path d="M200 200 L199.975 40 A160 160 0 0 1 279.956 61.4108 z" style="fill: lime; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="60" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: lime"/><text x="570" y="75" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 8-4-4 (8.33)</text><path d="M200 200 L120 61.4359 A160 160 0 0 1 199.975 40 z" style="fill: navy; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="90" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: navy"/><text x="570" y="105" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 3-2-4 (8.33)</text><path d="M200 200 L200.075 360 A160 160 0 0 1 120 61.4359 z" style="fill: fuchsia; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="120" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: fuchsia"/><text x="570" y="135" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 3-9-2 (41.67)</text><path d="M200 200 L280.044 338.539 A160 160 0 0 1 200.075 360 z" style="fill: olive; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="150" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: olive"/><text x="570" y="165" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 3-2-2 (8.33)</text><path d="M200 200 L338.577 279.978 A160 160 0 0 1 280.044 338.539 z" style="fill: aqua; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="180" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: aqua"/><text x="570" y="195" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 0-1-10 (8.33)</text><path d="M200 200 L360 200 A160 160 0 0 1 338.577 279.978 z" style="fill: maroon; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="210" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: maroon"/><text x="570" y="225" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Rule 4-5-3 (8.33)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: yellow; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="240" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: yellow"/><text x="570" y="255" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Other (0.00)</text></svg>    </div>
+    <div class="subsec"><h5>Severity Levels 1.5</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th><th>severitylevel9</th><th>severitylevel8</th><th>severitylevel1</th><th>severitylevel0</th><th>severitylevel2</th><th>severitylevel5</th><th>severitylevel6</th></tr>
+<tr><td align="left"><a href="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp" title="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp">CMakeCXXCompilerABI.cpp</a></td><td>0</td><td>3</td><td>2</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileA.cpp" title="..\..\..\..\..\fileA.cpp">fileA.cpp</a></td><td>1</td><td>3</td><td>2</td><td>1</td><td>0</td><td>3</td><td>0</td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileB.cpp" title="..\..\..\..\..\fileB.cpp">fileB.cpp</a></td><td>1</td><td>1</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td align="left"><a>cma</a></td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+     </table>
+<br/><center>Share of total violations (most violated rules)</center><svg width="1000" height="400"><path d="M200 200 L309.234 83.0901 A160 160 0 0 1 360 200 z" style="fill: red; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="30" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: red"/><text x="570" y="45" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">severitylevel9 (13.04)</text><path d="M200 200 L53.2793 136.18 A160 160 0 0 1 309.234 83.0901 z" style="fill: lime; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="60" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: lime"/><text x="570" y="75" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">severitylevel8 (30.43)</text><path d="M200 200 L146.37 350.744 A160 160 0 0 1 53.2793 136.18 z" style="fill: navy; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="90" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: navy"/><text x="570" y="105" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">severitylevel1 (26.09)</text><path d="M200 200 L232.544 356.655 A160 160 0 0 1 146.37 350.744 z" style="fill: fuchsia; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="120" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: fuchsia"/><text x="570" y="135" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">severitylevel0 (8.70)</text><path d="M200 200 L273.622 342.056 A160 160 0 0 1 232.544 356.655 z" style="fill: olive; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="150" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: olive"/><text x="570" y="165" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">severitylevel2 (4.35)</text><path d="M200 200 L354.061 243.189 A160 160 0 0 1 273.622 342.056 z" style="fill: aqua; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="180" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: aqua"/><text x="570" y="195" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">severitylevel5 (13.04)</text><path d="M200 200 L360 200 A160 160 0 0 1 354.061 243.189 z" style="fill: maroon; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="210" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: maroon"/><text x="570" y="225" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">severitylevel6 (4.35)</text><path d="M200 200 L360 200 A160 160 0 0 1 360 200 z" style="fill: yellow; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="240" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: yellow"/><text x="570" y="255" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Other (0.00)</text></svg>    </div>
+   </div>
+<hr>
+<h2>Diagnostics in Disabled Rule Groups</h2>
+   <div class="dpp">
+    <div class="sec"><h3><a name="DiagsPerParents2">Diagnostics Per Parent Rules</a></h3></div>
+    <p>These are the top level rules for each rule group (i.e. these rules are primary rules that are not sub-rules used to enforce parent rules).<br/>    The table presents the violation counts for each top-level rule. Note that a message may be used to enforce more than one rule. In such a case, one diagnostic will result in multiple violations (i.e. one for each rule that the message is used to enforce).<br/>    Diagnostic counts are available in <a href="#FileStatus">File Status</a> table.</p>    <div class="subsec"><h5>MISRA Cpp Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th><td><b>Total Violations</b></td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileA.cpp" title="..\..\..\..\..\fileA.cpp">fileA.cpp</a></td><td><b>0</b></td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileB.cpp" title="..\..\..\..\..\fileB.cpp">fileB.cpp</a></td><td><b>0</b></td></tr>
+<tr><td align="left"><a>cma</a></td><td><b>0</b></td></tr>
+<tr><td align="left"><a href="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp" title="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp">CMakeCXXCompilerABI.cpp</a></td><td><b>0</b></td></tr>
+<tr><td><b>Total Violations</b></td><td><b>0</b></td></tr>
+     </table>
+    </div>
+<br/><center>Share of total violations (per parent rule)</center>
+<svg width="1000" height="400"></svg>    <div class="subsec"><h5>IVS Cpp Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th><td><b>Total Violations</b></td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileA.cpp" title="..\..\..\..\..\fileA.cpp">fileA.cpp</a></td><td><b>0</b></td></tr>
+<tr><td align="left"><a href="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp" title="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp">CMakeCXXCompilerABI.cpp</a></td><td><b>0</b></td></tr>
+<tr><td><b>Total Violations</b></td><td><b>0</b></td></tr>
+     </table>
+    </div>
+<br/><center>Share of total violations (per parent rule)</center>
+<svg width="1000" height="400"></svg>    <div class="subsec"><h5>CERT Cpp Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th><td><b>Total Violations</b></td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileA.cpp" title="..\..\..\..\..\fileA.cpp">fileA.cpp</a></td><td><b>0</b></td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileB.cpp" title="..\..\..\..\..\fileB.cpp">fileB.cpp</a></td><td><b>0</b></td></tr>
+<tr><td align="left"><a>cma</a></td><td><b>0</b></td></tr>
+<tr><td align="left"><a href="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp" title="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp">CMakeCXXCompilerABI.cpp</a></td><td><b>0</b></td></tr>
+<tr><td><b>Total Violations</b></td><td><b>0</b></td></tr>
+     </table>
+    </div>
+<br/><center>Share of total violations (per parent rule)</center>
+<svg width="1000" height="400"></svg>    <div class="subsec"><h5>AR Cpp14 Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th><td><b>Total Violations</b></td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileA.cpp" title="..\..\..\..\..\fileA.cpp">fileA.cpp</a></td><td><b>0</b></td></tr>
+<tr><td align="left"><a href="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp" title="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp">CMakeCXXCompilerABI.cpp</a></td><td><b>0</b></td></tr>
+<tr><td><b>Total Violations</b></td><td><b>0</b></td></tr>
+     </table>
+    </div>
+<br/><center>Share of total violations (per parent rule)</center>
+<svg width="1000" height="400"></svg>    <div class="subsec"><h5>C++11 Usage Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th><td><b>Total Violations</b></td></tr>
+<tr><td align="left"><a>cma</a></td><td><b>0</b></td></tr>
+<tr><td><b>Total Violations</b></td><td><b>0</b></td></tr>
+     </table>
+    </div>
+<br/><center>Share of total violations (per parent rule)</center>
+<svg width="1000" height="400"></svg>    <div class="subsec"><h5>C++ Name Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th><td><b>Total Violations</b></td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileA.cpp" title="..\..\..\..\..\fileA.cpp">fileA.cpp</a></td><td><b>0</b></td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileB.cpp" title="..\..\..\..\..\fileB.cpp">fileB.cpp</a></td><td><b>0</b></td></tr>
+<tr><td align="left"><a href="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp" title="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp">CMakeCXXCompilerABI.cpp</a></td><td><b>0</b></td></tr>
+<tr><td><b>Total Violations</b></td><td><b>0</b></td></tr>
+     </table>
+    </div>
+<br/><center>Share of total violations (per parent rule)</center>
+<svg width="1000" height="400"></svg>    <div class="subsec"><h5>Severity Levels 1.5</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th><td><b>Total Violations</b></td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileA.cpp" title="..\..\..\..\..\fileA.cpp">fileA.cpp</a></td><td><b>0</b></td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileB.cpp" title="..\..\..\..\..\fileB.cpp">fileB.cpp</a></td><td><b>0</b></td></tr>
+<tr><td align="left"><a>cma</a></td><td><b>0</b></td></tr>
+<tr><td align="left"><a href="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp" title="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp">CMakeCXXCompilerABI.cpp</a></td><td><b>0</b></td></tr>
+<tr><td><b>Total Violations</b></td><td><b>0</b></td></tr>
+     </table>
+    </div>
+<br/><center>Share of total violations (per parent rule)</center>
+<svg width="1000" height="400"></svg>   </div>
+   <div class="worstrules">
+    <div class="sec"><h3><a name="WorstRules2">Most Violated Rules</a></h3></div>
+    <p>These are the most violated rules that are directly enforced (i.e. these rules have messages directly mapped to them and are not being enforced solely by sub-rules).<br/>    Again, the table presents the violation counts. Note that a message may be used to enforce more than one rule. In such a case, one diagnostic will result in multiple violations (i.e. one for each rule that the message is used to enforce).<br/>    Diagnostic counts are available in <a href="#FileStatus">File Status</a> table.</p>    <div class="subsec"><h5>AR Cpp14 Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th></tr>
+     </table>
+<br/><center>Share of total violations (most violated rules)</center><svg width="1000" height="400"><path d="M200 200 L360 200.279 A160 160 0 1 1 360 200 z" style="fill: red; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="30" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: red"/><text x="570" y="45" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Other (100.00)</text></svg>    </div>
+    <div class="subsec"><h5>C++ Name Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th></tr>
+     </table>
+<br/><center>Share of total violations (most violated rules)</center><svg width="1000" height="400"><path d="M200 200 L360 200.279 A160 160 0 1 1 360 200 z" style="fill: red; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="30" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: red"/><text x="570" y="45" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Other (100.00)</text></svg>    </div>
+    <div class="subsec"><h5>C++11 Usage Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th></tr>
+     </table>
+<br/><center>Share of total violations (most violated rules)</center><svg width="1000" height="400"><path d="M200 200 L360 200.279 A160 160 0 1 1 360 200 z" style="fill: red; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="30" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: red"/><text x="570" y="45" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Other (100.00)</text></svg>    </div>
+    <div class="subsec"><h5>CERT Cpp Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th></tr>
+     </table>
+<br/><center>Share of total violations (most violated rules)</center><svg width="1000" height="400"><path d="M200 200 L360 200.279 A160 160 0 1 1 360 200 z" style="fill: red; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="30" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: red"/><text x="570" y="45" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Other (100.00)</text></svg>    </div>
+    <div class="subsec"><h5>IVS Cpp Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th></tr>
+     </table>
+<br/><center>Share of total violations (most violated rules)</center><svg width="1000" height="400"><path d="M200 200 L360 200.279 A160 160 0 1 1 360 200 z" style="fill: red; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="30" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: red"/><text x="570" y="45" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Other (100.00)</text></svg>    </div>
+    <div class="subsec"><h5>MISRA Cpp Rules</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th></tr>
+     </table>
+<br/><center>Share of total violations (most violated rules)</center><svg width="1000" height="400"><path d="M200 200 L360 200.279 A160 160 0 1 1 360 200 z" style="fill: red; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="30" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: red"/><text x="570" y="45" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Other (100.00)</text></svg>    </div>
+    <div class="subsec"><h5>Severity Levels 1.5</h5></div>
+    <div class="rgtable">
+     <table border="1" >
+      <tr><th>Files</th></tr>
+     </table>
+<br/><center>Share of total violations (most violated rules)</center><svg width="1000" height="400"><path d="M200 200 L360 200.279 A160 160 0 1 1 360 200 z" style="fill: red; fill-opacity: 1; stroke: black; stroke-width: 1"/><rect x="535" y="30" width="30" height="20" style="stroke-linejoin: miter; stroke-width: 1; stroke: black; fill: red"/><text x="570" y="45" style="font-family arial, sans-serif; font-size: 14; fill black; stroke none">Other (100.00)</text></svg>    </div>
+   </div>
+<hr>
+<h2>General</h2>
+   <div class="analstat">
+    <div class="sec"><h3><a name="FileStatus">File Status</a></h3></div>
+    <p>Active Diagnostics refers to diagnostics that are not suppressed (note: no suppressed diagnostics have been taken into account for the calculation of information in this document).</p>    <p>The counts in the table below are representative of the sum of enabled and disabled rules.</p>    <p>Analysis Status as of: 20 Mar, 2020 at 10:37:12</p>     <table border="1" id="filestat" class="tablesorter">
+<thead>
+     <tr><th>Files</th><th>Active Diagnostics</th><th>Violated Rules</th><th>Violation Count</th><th>Compliance Index</th></tr>
+</thead>
+<tbody>
+<tr><td align="left"><a href="..\..\..\..\..\fileA.cpp" title="..\..\..\..\..\fileA.cpp">fileA.cpp</a></td><td align="right">10</td><td align="right">14</td><td align="right">23</td><td align="right">95.76%</td></tr>
+<tr><td align="left"><a href="..\..\..\..\..\fileB.cpp" title="..\..\..\..\..\fileB.cpp">fileB.cpp</a></td><td align="right">4</td><td align="right">8</td><td align="right">9</td><td align="right">97.58%</td></tr>
+<tr><td align="left"><a>cma</a></td><td align="right">1</td><td align="right">5</td><td align="right">5</td><td align="right">98.48%</td></tr>
+<tr><td align="left"><a href="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp" title="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp">CMakeCXXCompilerABI.cpp</a></td><td align="right">8</td><td align="right">11</td><td align="right">19</td><td align="right">96.67%</td></tr>
+<tr><td><b>Total</b></td><td align="right"><b>23</b></td><td></td><td align="right"><b>56</b></td><td align="right"><b>98.08%</b></td></tr>
+     </tbody>
+</table>
+   </div>
+   <div class="analsettings">
+    <div class="sec"><h3><a name="AnalysisSettings">Analysis Settings</a></h3></div>
+     <table border="1" >
+<thead>
+     <tr><th>Analyzed File</th><th class="padded">Settings File 1</th><th class="padded">Settings File 2</th><th class="padded">Settings File 3</th><th class="padded">Settings File 4</th><th class="padded">Settings File 5</th><th class="padded">Settings File 6</th></tr>
+</thead>
+<tbody>
+     <tr><td><a href="..\..\..\..\..\fileB.cpp" title="..\..\..\..\..\fileB.cpp">fileB.cpp</a></td><td class="padded"><a href="..\output\_SOURCE_ROOT\fileB.cpp.ascm.via" title="..\output\_SOURCE_ROOT\fileB.cpp.ascm.via">fileB.cpp.ascm.via</a></td><td class="padded"><a href="..\output\_SOURCE_ROOT\fileB.cpp.certcppcm.via" title="..\output\_SOURCE_ROOT\fileB.cpp.certcppcm.via">fileB.cpp.certcppcm.via</a></td><td class="padded"><a href="..\output\_SOURCE_ROOT\fileB.cpp.mcpp.via" title="..\output\_SOURCE_ROOT\fileB.cpp.mcpp.via">fileB.cpp.mcpp.via</a></td><td class="padded"><a href="..\output\_SOURCE_ROOT\fileB.cpp.namecheck.via" title="..\output\_SOURCE_ROOT\fileB.cpp.namecheck.via">fileB.cpp.namecheck.via</a></td><td class="padded"><a href="..\output\_SOURCE_ROOT\fileB.cpp.qacpp.faster.via" title="..\output\_SOURCE_ROOT\fileB.cpp.qacpp.faster.via">fileB.cpp.qacpp.faster.via</a></td><td class="padded"><a href="..\output\_SOURCE_ROOT\fileB.cpp.qacpp.via" title="..\output\_SOURCE_ROOT\fileB.cpp.qacpp.via">fileB.cpp.qacpp.via</a></td></tr>
+     <tr><td><a href="..\..\..\..\..\fileA.cpp" title="..\..\..\..\..\fileA.cpp">fileA.cpp</a></td><td class="padded"><a href="..\output\_SOURCE_ROOT\fileA.cpp.ascm.via" title="..\output\_SOURCE_ROOT\fileA.cpp.ascm.via">fileA.cpp.ascm.via</a></td><td class="padded"><a href="..\output\_SOURCE_ROOT\fileA.cpp.certcppcm.via" title="..\output\_SOURCE_ROOT\fileA.cpp.certcppcm.via">fileA.cpp.certcppcm.via</a></td><td class="padded"><a href="..\output\_SOURCE_ROOT\fileA.cpp.mcpp.via" title="..\output\_SOURCE_ROOT\fileA.cpp.mcpp.via">fileA.cpp.mcpp.via</a></td><td class="padded"><a href="..\output\_SOURCE_ROOT\fileA.cpp.namecheck.via" title="..\output\_SOURCE_ROOT\fileA.cpp.namecheck.via">fileA.cpp.namecheck.via</a></td><td class="padded"><a href="..\output\_SOURCE_ROOT\fileA.cpp.qacpp.faster.via" title="..\output\_SOURCE_ROOT\fileA.cpp.qacpp.faster.via">fileA.cpp.qacpp.faster.via</a></td><td class="padded"><a href="..\output\_SOURCE_ROOT\fileA.cpp.qacpp.via" title="..\output\_SOURCE_ROOT\fileA.cpp.qacpp.via">fileA.cpp.qacpp.via</a></td></tr>
+     <tr><td><a href="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp" title="C:/Program Files/CMake/share/cmake-3.11/Modules/CMakeCXXCompilerABI.cpp">CMakeCXXCompilerABI.cpp</a></td><td class="padded"><a href="..\output\Modules-94e46d403e17d848d0d1\CMakeCXXCompilerABI.cpp.ascm.via" title="..\output\Modules-94e46d403e17d848d0d1\CMakeCXXCompilerABI.cpp.ascm.via">CMakeCXXCompilerABI.cpp.ascm.via</a></td><td class="padded"><a href="..\output\Modules-94e46d403e17d848d0d1\CMakeCXXCompilerABI.cpp.certcppcm.via" title="..\output\Modules-94e46d403e17d848d0d1\CMakeCXXCompilerABI.cpp.certcppcm.via">CMakeCXXCompilerABI.cpp.certcppcm.via</a></td><td class="padded"><a href="..\output\Modules-94e46d403e17d848d0d1\CMakeCXXCompilerABI.cpp.mcpp.via" title="..\output\Modules-94e46d403e17d848d0d1\CMakeCXXCompilerABI.cpp.mcpp.via">CMakeCXXCompilerABI.cpp.mcpp.via</a></td><td class="padded"><a href="..\output\Modules-94e46d403e17d848d0d1\CMakeCXXCompilerABI.cpp.namecheck.via" title="..\output\Modules-94e46d403e17d848d0d1\CMakeCXXCompilerABI.cpp.namecheck.via">CMakeCXXCompilerABI.cpp.namecheck.via</a></td><td class="padded"><a href="..\output\Modules-94e46d403e17d848d0d1\CMakeCXXCompilerABI.cpp.qacpp.faster.via" title="..\output\Modules-94e46d403e17d848d0d1\CMakeCXXCompilerABI.cpp.qacpp.faster.via">CMakeCXXCompilerABI.cpp.qacpp.faster.via</a></td><td class="padded"><a href="..\output\Modules-94e46d403e17d848d0d1\CMakeCXXCompilerABI.cpp.qacpp.via" title="..\output\Modules-94e46d403e17d848d0d1\CMakeCXXCompilerABI.cpp.qacpp.via">CMakeCXXCompilerABI.cpp.qacpp.via</a></td></tr>
+     </tbody>
+</table>
+   </div>
+   <div class="rcfinfo">
+    <div class="sec"><h3><a name="RCFInfo">Rule Configuration Status</a></h3></div>
+    <div class="subsec"><h5>MISRA Cpp Rules</h5></div>
+     <table border="0">
+<tr><td></td><td title="Language independent issues">MCPP Rule 0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Unnecessary constructs">Rule 0-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A project shall not contain unreachable code.">Rule 0-1-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A project shall not contain infeasible paths.">Rule 0-1-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A project shall not contain unused variables.">Rule 0-1-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A project shall not contain non-volatile POD variables having only one use.">Rule 0-1-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A project shall not contain unused type declarations.">Rule 0-1-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A project shall not contain instances of non-volatile variables being given values that are never subsequently used.">Rule 0-1-6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The value returned by a function having a non-void return type that is not an overloaded operator shall always be used.">Rule 0-1-7</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" All functions with void return type shall have external side effect(s).">Rule 0-1-8</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" There shall be no dead code.">Rule 0-1-9</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Every defined function shall be called at least once.">Rule 0-1-10</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Storage">Rule 0-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" An object shall not be assigned to an overlapping object.">Rule 0-2-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Runtime Failures">Rule 0-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Minimization of run-time failures shall be ensured by the use of at least one of: (a) static analysis tools/techniques (b) dynamic analysis tools/techniques (c) explicit coding of checks to handle run-time faults.">Rule 0-3-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" If a function generates error information, then that error information shall be tested.">Rule 0-3-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Arithmetic">Rule 0-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Use of scaled-integer or fixed-point arithmetic shall be documented.">Rule 0-4-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Use of floating-point arithmetic shall be documented.">Rule 0-4-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Floating-point implementations shall comply with a defined floatingpoint standard.">Rule 0-4-3</td><td>yes</td></tr>
+<tr><td></td><td title="General">MCPP Rule 1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Language">Rule 1-0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Multiple compilers shall only be used if they have a common, defined interface.">Rule 1-0-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The implementation of integer division in the chosen compiler shall be determined and documented.">Rule 1-0-3</td><td>yes</td></tr>
+<tr><td></td><td title="Lexical conventions">MCPP Rule 2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Character sets">Rule 2-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The character set and the corresponding encoding shall be documented.">Rule 2-2-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Trigraph sequences">Rule 2-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Trigraphs shall not be used.">Rule 2-3-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Alternative tokens">Rule 2-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Digraphs should not be used.">Rule 2-5-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Comments">Rule 2-7</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The character sequence /* shall not be used within a C-style comment.">Rule 2-7-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Sections of code shall not be “commented out” using C-style comments.">Rule 2-7-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Sections of code should not be “commented out” using C++ comments.">Rule 2-7-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Identifiers">Rule 2-10</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Different identifiers shall be typographically unambiguous.">Rule 2-10-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Identifiers declared in an inner scope shall not hide an identifier declared in an outer scope.">Rule 2-10-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" If an identifier refers to a type, it shall not also refer to an object or a function in the same scope.">Rule 2-10-6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Literals">Rule 2-13</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Octal constants (other than zero) and octal escape sequences (other than “\0”) shall not be used.">Rule 2-13-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A “U” suffix shall be applied to all octal or hexadecimal integer literals of unsigned type.">Rule 2-13-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Literal suffixes shall be upper case.">Rule 2-13-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Narrow and wide string literals shall not be concatenated.">Rule 2-13-5</td><td>yes</td></tr>
+<tr><td></td><td title="Basic concepts">MCPP Rule 3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Declarations and definitions">Rule 3-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" It shall be possible to include any header file in multiple translation units without violating the One Definition Rule.">Rule 3-1-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Functions shall not be declared at block scope.">Rule 3-1-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" When an array is declared, its size shall either be stated explicitly or defined implicitly by initialization.">Rule 3-1-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="One Definition Rule">Rule 3-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" All declarations of an object or function shall have compatible types.">Rule 3-2-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The One Definition Rule shall not be violated.">Rule 3-2-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A type, object or function that is used in multiple translation units shall be declared in one and only one file.">Rule 3-2-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" An identifier with external linkage shall have exactly one definition.">Rule 3-2-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Declarative regions and scope">Rule 3-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Objects or functions with external linkage shall be declared in a header file.">Rule 3-3-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" If a function has internal linkage then all re-declarations shall include the static storage class specifier.">Rule 3-3-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Name lookup">Rule 3-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" An identifier declared to be an object or type shall be defined in a block that minimizes its visibility.">Rule 3-4-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Types">Rule 3-9</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The types used for an object, a function return type, or a function parameter shall be token-for-token identical in all declarations and re-declarations.">Rule 3-9-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" typedefs that indicate size and signedness should be used in place of the basic numerical types.">Rule 3-9-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The underlying bit representations of floating-point values shall not be used.">Rule 3-9-3</td><td>yes</td></tr>
+<tr><td></td><td title="Standard conversions">MCPP Rule 4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Integral promotions">Rule 4-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Expressions with type bool shall not be used as operands to built-in operators other than the assignment operator =, the logical operators &&, ||, !, the equality operators == and !=, the unary & operator, and the conditional operator.">Rule 4-5-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Expressions with type enum shall not be used as operands to builtin operators other than the subscript operator [ ], the assignment operator =, the equality operators == and !=, the unary & operator, and the relational operators <, <=, >, >=.">Rule 4-5-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Expressions with type (plain) char and wchar_t shall not be used as operands to built-in operators other than the assignment operator =, the equality operators == and !=, and the unary & operator.">Rule 4-5-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Pointer conversions">Rule 4-10</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" NULL shall not be used as an integer value.">Rule 4-10-1</td><td>yes</td></tr>
+<tr><td></td><td title="Expressions">MCPP Rule 5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="General">Rule 5-0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The value of an expression shall be the same under any order of evaluation that the standard permits.">Rule 5-0-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Limited dependence should be placed on C++ operator precedence">Rule 5-0-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A cvalue expression shall not be implicitly converted to a different underlying type.">Rule 5-0-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" An implicit integral conversion shall not change the signedness of the underlying type.">Rule 5-0-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" There shall be no implicit floating-integral conversions.">Rule 5-0-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" An implicit integral or floating-point conversion shall not reduce the size of the underlying type.">Rule 5-0-6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" There shall be no explicit floating-integral conversions of a cvalue expression.">Rule 5-0-7</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" An explicit integral or floating-point conversion shall not increase the size of the underlying type of a cvalue expression.">Rule 5-0-8</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" An explicit integral conversion shall not change the signedness of the underlying type of a cvalue expression.">Rule 5-0-9</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" If the bitwise operators ~ and << are applied to an operand with an underlying type of unsigned char or unsigned short, the result shall be immediately cast to the underlying type of the operand.">Rule 5-0-10</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The plain char type shall only be used for the storage and use of character values.">Rule 5-0-11</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" signed char and unsigned char type shall only be used for the storage and use of numeric values.">Rule 5-0-12</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The condition of an if-statement and the condition of an iterationstatement shall have type bool.">Rule 5-0-13</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The first operand of a conditional-operator shall have type bool.">Rule 5-0-14</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Array indexing shall be the only form of pointer arithmetic.">Rule 5-0-15</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A pointer operand and any pointer resulting from pointer arithmetic using that operand shall both address elements of the same array.">Rule 5-0-16</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Subtraction between pointers shall only be applied to pointers that address elements of the same array.">Rule 5-0-17</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" >, >=, <, <= shall not be applied to objects of pointer type, except where they point to the same array.">Rule 5-0-18</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The declaration of objects shall contain no more than two levels of pointer indirection.">Rule 5-0-19</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Non-constant operands to a binary bitwise operator shall have the same underlying type.">Rule 5-0-20</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Bitwise operators shall only be applied to operands of unsigned underlying type.">Rule 5-0-21</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Postfix expressions">Rule 5-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Each operand of a logical && or || shall be a postfix‑expression.">Rule 5-2-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A pointer to a virtual base class shall only be cast to a pointer to a derived class by means of dynamic_cast.">Rule 5-2-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Casts from a base class to a derived class should not be performed on polymorphic types.">Rule 5-2-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A cast shall not remove any const or volatile qualification from the type of a pointer or reference.">Rule 5-2-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A cast shall not convert a pointer to a function to any other pointer type, including a pointer to function type.">Rule 5-2-6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" An object with pointer type shall not be converted to an unrelated pointer type, either directly or indirectly.">Rule 5-2-7</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" An object with integer type or pointer to void type shall not be converted to an object with pointer type.">Rule 5-2-8</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A cast should not convert a pointer type to an integral type.">Rule 5-2-9</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The increment (++) and decrement (--) operators should not be mixed with other operators in an expression.">Rule 5-2-10</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The comma operator, && operator and the || operator shall not be overloaded.">Rule 5-2-11</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" An identifier with array type passed as a function argument shall not decay to a pointer.">Rule 5-2-12</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Unary expressions">Rule 5-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Each operand of the ! operator, the logical && or the logical || operators shall have type bool.">Rule 5-3-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The unary minus operator shall not be applied to an expression whose underlying type is unsigned.">Rule 5-3-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The unary & operator shall not be overloaded.">Rule 5-3-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Evaluation of the operand to the sizeof operator shall not contain side effects.">Rule 5-3-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Shift operators">Rule 5-8</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The right hand operand of a shift operator shall lie between zero and one less than the width in bits of the underlying type of the left hand operand.">Rule 5-8-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Logical AND operator">Rule 5-14</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The right hand operand of a logical && or || operator shall not contain side effects.">Rule 5-14-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Assignment operators">Rule 5-17</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The semantic equivalence between a binary operator and its assignment operator form shall be preserved.">Rule 5-17-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Comma operator">Rule 5-18</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The comma operator shall not be used.">Rule 5-18-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Constant expressions">Rule 5-19</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Evaluation of constant unsigned integer expressions should not lead to wrap-around.">Rule 5-19-1</td><td>yes</td></tr>
+<tr><td></td><td title="Statements">MCPP Rule 6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Expression statements">Rule 6-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Assignment operators shall not be used in sub-expressions.">Rule 6-2-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Floating-point expressions shall not be directly or indirectly tested for equality or inequality.">Rule 6-2-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Before preprocessing, a null statement shall only occur on a line by itself">Rule 6-2-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Compound statements">Rule 6-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The statement forming the body of a switch, while, do ... while or for statement shall be a compound statement.">Rule 6-3-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Selection statements">Rule 6-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" An if ( condition ) construct shall be followed by a compound statement. The else keyword shall be followed by either a compound statement, or another if statement.">Rule 6-4-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" All if … else if constructs shall be terminated with an else clause.">Rule 6-4-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A switch statement shall be a well-formed switch statement.">Rule 6-4-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A switch-label shall only be used when the most closely-enclosing compound statement is the body of a switch statement.">Rule 6-4-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" An unconditional throw or break statement shall terminate every non‑empty switch-clause.">Rule 6-4-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The final clause of a switch statement shall be the default-clause.">Rule 6-4-6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The condition of a switch statement shall not have bool type.">Rule 6-4-7</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Every switch statement shall have at least one case-clause.">Rule 6-4-8</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Iteration statements">Rule 6-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A for loop shall contain a single loop-counter which shall not have floating type.">Rule 6-5-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" If loop-counter is not modified by -- or ++, then, within condition, the loop-counter shall only be used as an operand to <=, <, > or >=.">Rule 6-5-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The loop-counter shall not be modified within condition or statement.">Rule 6-5-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The loop-counter shall be modified by one of: --, ++, -=n, or +=n">Rule 6-5-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A loop-control-variable other than the loop-counter shall not be modified within condition or expression.">Rule 6-5-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A loop-control-variable other than the loop-counter which is modified in statement shall have type bool.">Rule 6-5-6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Jump statements">Rule 6-6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The continue statement shall only be used within a well-formed for loop.">Rule 6-6-3</td><td>yes</td></tr>
+<tr><td></td><td title="Declarations">MCPP Rule 7</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Specifiers">Rule 7-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A variable which is not modified shall be const qualified.">Rule 7-1-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A pointer or reference parameter in a function shall be declared as pointer to const or reference to const if the corresponding object is not modified.">Rule 7-1-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Enumeration declarations">Rule 7-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" An expression with enum underlying type shall only have values corresponding to the enumerators of the enumeration.">Rule 7-2-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Namespaces">Rule 7-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The global namespace shall only contain main, namespace declarations and extern "C" declarations.">Rule 7-3-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The identifier main shall not be used for a function other than the global function main.">Rule 7-3-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" There shall be no unnamed namespaces in header files.">Rule 7-3-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" using-directives shall not be used.">Rule 7-3-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Multiple declarations for an identifier in the same namespace shall not straddle a using-declaration for that identifier.">Rule 7-3-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" using-directives and using-declarations (excluding class scope or function scope using-declarations) shall not be used in header files.">Rule 7-3-6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="The asm declaration">Rule 7-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" All usage of assembler shall be documented.">Rule 7-4-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Assembler instructions shall only be introduced using the asm declaration.">Rule 7-4-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Assembly language shall be encapsulated and isolated.">Rule 7-4-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Linkage specifications">Rule 7-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A function shall not return a reference or a pointer to an automatic variable (including parameters), defined within the function.">Rule 7-5-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The address of an object with automatic storage shall not be assigned to another object that may persist after the first object has ceased to exist.">Rule 7-5-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A function shall not return a reference or a pointer to a parameter that is passed by reference or const reference.">Rule 7-5-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Functions should not call themselves, either directly or indirectly.">Rule 7-5-4</td><td>yes</td></tr>
+<tr><td></td><td title="Declarators">MCPP Rule 8</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="General">Rule 8-0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" An init-declarator-list or a member-declarator-list shall consist of a single init-declarator or member-declarator respectively.">Rule 8-0-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Meaning of declarators">Rule 8-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Parameters in an overriding virtual function shall either use the same default arguments as the function they override, or else shall not specify any default arguments.">Rule 8-3-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Function definitions">Rule 8-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Functions shall not be defined using the ellipsis notation.">Rule 8-4-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The identifiers used for the parameters in a re-declaration of a function shall be identical to those in the declaration.">Rule 8-4-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" All exit paths from a function with non-void return type shall have an explicit return statement with an expression.">Rule 8-4-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A function identifier shall either be used to call the function or it shall be preceded by &.">Rule 8-4-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Initializers">Rule 8-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" All variables shall have a defined value before they are used.">Rule 8-5-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Braces shall be used to indicate and match the structure in the nonzero initialization of arrays and structures.">Rule 8-5-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" In an enumerator list, the = construct shall not be used to explicitly initialize members other than the first, unless all items are explicitly initialized.">Rule 8-5-3</td><td>yes</td></tr>
+<tr><td></td><td title="Classes">MCPP Rule 9</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Member functions">Rule 9-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" const member functions shall not return non-const pointers or references to class-data.">Rule 9-3-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Member functions shall not return non-const handles to class-data.">Rule 9-3-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" If a member function can be made static then it shall be made static, otherwise if it can be made const then it shall be made const.">Rule 9-3-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Unions">Rule 9-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Unions shall not be used.">Rule 9-5-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Bit-fields">Rule 9-6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" When the absolute positioning of bits representing a bit-field is required, then the behaviour and packing of bit-fields shall be documented.">Rule 9-6-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Named bit-fields with signed integer type shall have a length of more than one bit.">Rule 9-6-4</td><td>yes</td></tr>
+<tr><td></td><td title="Derived classes">MCPP Rule 10</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Multiple base classes">Rule 10-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Classes should not be derived from virtual bases.">Rule 10-1-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A base class shall only be declared virtual if it is used in a diamond hierarchy.">Rule 10-1-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" An accessible base class shall not be both virtual and non-virtual in the same hierarchy.">Rule 10-1-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Member name lookup">Rule 10-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" All accessible entity names within a multiple inheritance hierarchy should be unique.">Rule 10-2-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Virtual functions">Rule 10-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" There shall be no more than one definition of each virtual function on each path through the inheritance hierarchy.">Rule 10-3-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A virtual function shall only be overridden by a pure virtual function if it is itself declared as pure virtual.">Rule 10-3-3</td><td>yes</td></tr>
+<tr><td></td><td title="Member access control">MCPP Rule 11</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="General">Rule 11-0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Member data in non-POD class types shall be private.">Rule 11-0-1</td><td>yes</td></tr>
+<tr><td></td><td title="Special member functions">MCPP Rule 12</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Constructors">Rule 12-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" An object’s dynamic type shall not be used from the body of its constructor or destructor.">Rule 12-1-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" All constructors of a class should explicitly call a constructor for all of its immediate base classes and all virtual base classes.">Rule 12-1-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" All constructors that are callable with a single argument of fundamental type shall be declared explicit.">Rule 12-1-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Copying class objects">Rule 12-8</td><td>yes</td></tr>
+<tr><td></td><td title="N.A.">MCPP Rule 13</td><td>yes</td></tr>
+<tr><td></td><td title="Templates">MCPP Rule 14</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Template declarations">Rule 14-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A non-member generic function shall only be declared in a namespace that is not an associated namespace.">Rule 14-5-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A copy constructor shall be declared when there is a template constructor with a single parameter that is a generic parameter.">Rule 14-5-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A copy assignment operator shall be declared when there is a template assignment operator with a parameter that is a generic parameter.">Rule 14-5-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Name resolution">Rule 14-6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" In a class template with a dependent base, any name that may be found in that dependent base shall be referred to using a qualified-id or this->">Rule 14-6-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The function chosen by overload resolution shall resolve to a function declared previously in the translation unit.">Rule 14-6-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Template instantiation and specialization">Rule 14-7</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" All class templates, function templates, class template member functions and class template static members shall be instantiated at least once.">Rule 14-7-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" For any given template specialization, an explicit instantiation of the template with the template-arguments used in the specialization shall not render the program ill-formed.">Rule 14-7-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" All partial and explicit specializations for a template shall be declared in the same file as the declaration of their primary template.">Rule 14-7-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Function template specialization">Rule 14-8</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Overloaded function templates shall not be explicitly specialized.">Rule 14-8-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The viable function set for a function call should either contain no function specializations, or only contain function specializations.">Rule 14-8-2</td><td>yes</td></tr>
+<tr><td></td><td title="Exception Handling">MCPP Rule 15</td><td>yes</td></tr>
+<tr><td></td><td title="Preprocessing directives">MCPP Rule 16</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="General">Rule 16-0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" #include directives in a file shall only be preceded by other preprocessor directives or comments.">Rule 16-0-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Macros shall only be #define’d or #undef’d in the global namespace.">Rule 16-0-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" #undef shall not be used.">Rule 16-0-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Function-like macros shall not be defined.">Rule 16-0-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Arguments to a function-like macro shall not contain tokens that look like preprocessing directives.">Rule 16-0-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" In the definition of a function-like macro, each instance of a parameter shall be enclosed in parentheses, unless it is used as the operand of # or ##.">Rule 16-0-6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Undefined macro identifiers shall not be used in #if or #elif preprocessor directives, except as operands to the defined operator.">Rule 16-0-7</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" If the # token appears as the first token on a line, then it shall be immediately followed by a preprocessing token.">Rule 16-0-8</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Conditional inclusion">Rule 16-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The defined preprocessor operator shall only be used in one of the two standard forms.">Rule 16-1-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" All #else, #elif and #endif preprocessor directives shall reside in the same file as the #if or #ifdef directive to which they are related.">Rule 16-1-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Source file inclusion">Rule 16-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The pre-processor shall only be used for file inclusion and include guards.">Rule 16-2-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" C++ macros shall only be used for: include guards, type qualifiers, or storage class specifiers.">Rule 16-2-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Include guards shall be provided.">Rule 16-2-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The ', ", /* or // characters shall not occur in a header file name.">Rule 16-2-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The \ character should not occur in a header file name.">Rule 16-2-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The #include directive shall be followed by either a <filename> or "filename" sequence.">Rule 16-2-6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Macro replacement">Rule 16-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" There shall be at most one occurrence of the # or ## operators in a single macro definition.">Rule 16-3-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The # and ## operators should not be used.">Rule 16-3-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Pragma directive">Rule 16-6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" All uses of the #pragma directive shall be documented.">Rule 16-6-1</td><td>yes</td></tr>
+<tr><td></td><td title="Library introduction">MCPP Rule 17</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="General">Rule 17-0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Reserved identifiers, macros and functions in the standard library shall not be defined, redefined or undefined.">Rule 17-0-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The names of standard library macros and objects shall not be reused.">Rule 17-0-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The names of standard library functions shall not be overridden.">Rule 17-0-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" All library code shall conform to MISRA C++.">Rule 17-0-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The setjmp macro and the longjmp function shall not be used.">Rule 17-0-5</td><td>yes</td></tr>
+<tr><td></td><td title="Language support library">MCPP Rule 18</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="General">Rule 18-0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The C library shall not be used.">Rule 18-0-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The library functions atof, atoi and atol from library <cstdlib> shall not be used.">Rule 18-0-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The library functions abort, exit, getenv and system from library <cstdlib> shall not be used.">Rule 18-0-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The time handling functions of library <ctime> shall not be used.">Rule 18-0-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The unbounded functions of library <cstring> shall not be used.">Rule 18-0-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Implementation properties">Rule 18-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The macro offsetof shall not be used.">Rule 18-2-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Dynamic memory management">Rule 18-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Dynamic heap memory allocation shall not be used.">Rule 18-4-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Other runtime support">Rule 18-7</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The signal handling facilities of <csignal> shall not be used.">Rule 18-7-1</td><td>yes</td></tr>
+<tr><td></td><td title="Diagnostics library">MCPP Rule 19</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Error numbers">Rule 19-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The error indicator errno shall not be used.">Rule 19-3-1</td><td>yes</td></tr>
+<tr><td></td><td title="Input/output library">MCPP Rule 27</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="General">Rule 27-0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The stream input/output library <cstdio> shall not be used.">Rule 27-0-1</td><td>yes</td></tr>
+     </table>
+    <div class="subsec"><h5>IVS Cpp Rules</h5></div>
+     <table border="0">
+<tr><td></td><td title="Class">2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="General">2.1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" If a class has a raw pointer member, make the intended copy and delete operations explicit.">2.1.2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Only inline simple and non virtual functions, such as one line getters and setters.">2.1.4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Declare ’const’ any class member function that does not modify the externally visible state of the object.">2.1.5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Behaviour should be implemented by only one member function in a class.">2.1.6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not declare implicit conversion operators to fundamental or class types.">2.1.7</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Constructors and Destructors">2.2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Ensure all constructors supply an initial value (or invoke a constructor) for each virtual base class, each non virtual base class and all non-static data members.">2.2.1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Write members in an initialisation list in the order in which they are declared.">2.2.2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Use the "Ressource Acquisition Is Initialisation" (RAII) idiom where possible.">2.2.5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Inheritance">2.3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Use public derivation only.">2.3.1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Write a ’virtual’ destructor or a ’protected’ destructor for base classes.">2.3.2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not downcast base class object pointers to derived class pointers.">2.3.3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Override all overloads of a base class virtual function.">2.3.4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Ensure that the return type of the virtual function being overridden is compatible.">2.3.8</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not override or hide inherited non-virtual functions.">2.3.9</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" When redeclaring and overriding functions use the same default parameter values as in other declarations.">2.3.10</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Object Oriented Design">2.4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Usage of friend classes is not allowed.">2.4.4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" All members of a public base class must be valid for a derived class.">2.4.5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Differentiate among member functions, non-member functions and friend functions.">2.4.6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Operator Overloading">2.5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Ensure that overloaded binary operators have expected behaviour.">2.5.3</td><td>yes</td></tr>
+<tr><td></td><td title="Complexity">3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Complexity">3.0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not write functions with an excessive MCCABE Cyclomatic Complexity.">3.0.1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Avoid functions with a high static program path count.">3.0.2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Avoid functions with many arguments.">3.0.3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Avoid functions with an excessive nesting depth.">3.0.4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Avoid functions with an excessive length.">3.0.5</td><td>yes</td></tr>
+<tr><td></td><td title="Control Flow">4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Control Flow">4.0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not use ’goto’.">4.0.6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Declare for loop control variables within the for statement instead of using an existing variable.">4.0.8</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Consider the number of exit points of a function under the aspects of "ressource leakage" and "understandability".">4.0.9</td><td>yes</td></tr>
+<tr><td></td><td title="Conversion">5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Conversion">5.0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not use pointer or reference casts.">5.0.4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not convert floating values to integral types except through use of (standard) library routines.">5.0.5</td><td>yes</td></tr>
+<tr><td></td><td title="Declarations and Definitions">6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Structure">6.1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Scope">6.2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Language Restrictions">6.3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not use the ’extern’ keyword.">6.3.2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Object Declarations and Definitions">6.4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Initialise all scalar variables at definition. Never use a variable before it has been given a value.">6.4.1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Use SI unit types, class types or typedefs to indicate scalar quantities.">6.4.3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not use unbounded (C-style) aggregate types.">6.4.5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Prefer to use signed numeric values, not unsigned.">6.4.7</td><td>yes</td></tr>
+<tr><td></td><td title="Exceptions">7</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Exceptions">7.0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not use exceptions in an embedded environment.">7.0.1</td><td>yes</td></tr>
+<tr><td></td><td title="Expressions">8</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Expressions">8.0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Use symbolic names instead of literal values in code. Do not use "magic" numbers.">8.0.1</td><td>yes</td></tr>
+<tr><td></td><td title="Functions">9</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Functions">9.0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Use "pass by reference" (or "pass by const-reference" for read-only parameters) in preference to "pass by value" for parameter types with a size greater than 16 bytes.">9.0.4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Enable the Return Value Optimization ("RVO").">9.0.7</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Declare trivial, very small and time-critical functions ’inline’.">9.0.9</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not overload on both numeric and pointer types.">9.0.10</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not use default arguments with overloaded functions.">9.0.11</td><td>yes</td></tr>
+<tr><td></td><td title="Dynamic Memory Management">10</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Dynamic Memory Management">10.0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not use built-in dynamic memory functionality in embedded systems.">10.0.1</td><td>yes</td></tr>
+<tr><td></td><td title="Portability">11</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Portability">11.0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Use standard language features and standard library functions in preference to extra functionality provided by the operating system or environment.">11.0.1</td><td>yes</td></tr>
+<tr><td></td><td title="Pre-Processor">12</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Pre-Processor">12.0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do NOT use the ’NULL’ macro.">12.0.7</td><td>yes</td></tr>
+<tr><td></td><td title="Structures, Unions and Enumeration">13</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Structures, Unions and Enumeration">13.0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not use variant structures (unions).">13.0.1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not include member functions or access specifiers in struct types.">13.0.2</td><td>yes</td></tr>
+<tr><td></td><td title="Templates">14</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Templates">14.0</td><td>yes</td></tr>
+<tr><td></td><td title="Standard Template Library (STL)">15</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Standard Template Library (STL)">15.0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not use STL components that handle with memory allocation and deallocation in embedded systems.">15.0.1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Use Standard Template Library containers and algorithms in preference to custom designs. Provide custom allocators if necessary.">15.0.3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Make copying efficient for objects in containers.">15.0.4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Where copying is expensive use containers of pointers or smart pointers.">15.0.5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Never create containers of auto_ptr.">15.0.9</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Minimise mixing of iterator types.">15.0.17</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Use STL algorithms rather than hand-written loops.">15.0.18</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Directly include necessary STL headers.">15.0.20</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not use string format functions from the standard library.">15.0.21</td><td>yes</td></tr>
+     </table>
+    <div class="subsec"><h5>CERT Cpp Rules</h5></div>
+     <table border="0">
+<tr><td></td><td title="Declarations and Initialization">Rule 01</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Declarations and Initialization">DCL</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not define a C-style variadic function">DCL50-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not declare or define a reserved identifier">DCL51-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Never qualify a reference type with const or volatile">DCL52-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not write syntactically ambiguous declarations">DCL53-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Avoid information leakage when passing a class object across a trust boundary">DCL55-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Avoid cycles during initialization of static objects">DCL56-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not modify the standard namespaces">DCL58-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not define an unnamed namespace in a header file">DCL59-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Obey the one-definition rule">DCL60-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Declare objects with appropriate storage durations">DCL30-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Avoid information leakage when passing a structure across a trust boundary">DCL39-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not create incompatible declarations of the same function or object">DCL40-C</td><td>yes</td></tr>
+<tr><td></td><td title="Expressions">Rule 02</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Expressions">EXP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not depend on the order of evaluation for side effects">EXP50-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not rely on side effects in unevaluated operands">EXP52-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not read uninitialized memory">EXP53-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not access an object outside of its lifetime">EXP54-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not access a cv-qualified object through a cv-unqualified type">EXP55-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not call a function with a mismatched language linkage">EXP56-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not pass a nonstandard-layout type object across execution boundaries">EXP60-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A lambda object must not outlive any of its reference captured objects">EXP61-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not access the bits of an object representation that are not part of the object's value representation">EXP62-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not dereference null pointers">EXP34-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not modify objects with temporary lifetime">EXP35-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not cast pointers into more strictly aligned pointer types">EXP36-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Call functions with the correct number and type of arguments">EXP37-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not access a variable through a pointer of an incompatible type">EXP39-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not compare padding data">EXP42-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not perform assignments in selection statements">EXP45-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not use a bitwise operator with a Boolean-like operand">EXP46-C</td><td>yes</td></tr>
+<tr><td></td><td title="Integers">Rule 03</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Integers">INT</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not cast to an out-of-range enumeration value">INT50-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Ensure that unsigned integer operations do not wrap">INT30-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Ensure that integer conversions do not result in lost or misinterpreted data">INT31-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Ensure that operations on signed integers do not result in overflow">INT32-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Ensure that division and remainder operations do not result in divide-by-zero errors">INT33-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not shift an expression by a negative number of bits or by greater than or equal to the number of bits that exist in the operand">INT34-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Use correct integer precisions">INT35-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Converting a pointer to integer or integer to pointer">INT36-C</td><td>yes</td></tr>
+<tr><td></td><td title="Containers">Rule 04</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Containers">CTR</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Guarantee that container indices and iterators are within the valid range">CTR50-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Use valid references, pointers, and iterators to reference elements of a container">CTR51-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Guarantee that library functions do not overflow">CTR52-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Use valid iterator ranges">CTR53-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not subtract iterators that do not refer to the same container">CTR54-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not use an additive operator on an iterator if the result would overflow">CTR55-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not use pointer arithmetic on polymorphic objects">CTR56-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Provide a valid ordering predicate">CTR57-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Predicate function objects should not be mutable">CTR58-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Arrays">ARR</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not form or use out-of-bounds pointers or array subscripts">ARR30-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not add or subtract an integer to a pointer to a non-array object">ARR37-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Guarantee that library functions do not form invalid pointers">ARR38-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not add or subtract a scaled integer to a pointer">ARR39-C</td><td>yes</td></tr>
+<tr><td></td><td title="Characters and Strings">Rule 05</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Characters and Strings">STR</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not attempt to modify string literals">STR30-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Guarantee that storage for strings has sufficient space for character data and the null terminator">STR31-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not pass a non-null-terminated character sequence to a library function that expects a string">STR32-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Cast characters to unsigned char before converting to larger integer sizes">STR34-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Arguments to character-handling functions must be representable as an unsigned char">STR37-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not confuse narrow and wide character strings and functions">STR38-C</td><td>yes</td></tr>
+<tr><td></td><td title="Memory Management">Rule 06</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Memory Management">MEM</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Provide placement new with properly aligned pointers to sufficient storage capacity">MEM54-CPP</td><td>yes</td></tr>
+<tr><td></td><td title="Input Output">Rule 07</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Input Output">FIO</td><td>yes</td></tr>
+<tr><td></td><td title="Exceptions and Error Handling">Rule 08</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Exceptions and Error Handling">ERR</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not abruptly terminate the program">ERR50-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not use setjmp() or longjmp()">ERR52-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Detect errors when converting a string to a number">ERR62-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Detect and handle standard library errors">ERR33-C</td><td>yes</td></tr>
+<tr><td></td><td title="Object Oriented Programming">Rule 09</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Object Oriented Programming">OOP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not invoke virtual functions from constructors or destructors">OOP50-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not slice derived objects">OOP51-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not delete a polymorphic object without a virtual destructor">OOP52-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Write constructor member initializers in the canonical order">OOP53-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Gracefully handle self-copy assignment">OOP54-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not use pointer-to-member operators to access nonexistent members">OOP55-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Prefer special member functions and overloaded operators to C Standard Library functions">OOP57-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Copy operations must not mutate the source object">OOP58-CPP</td><td>yes</td></tr>
+<tr><td></td><td title="Concurrency">Rule 10</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Concurrency">CON</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not destroy a mutex while it is locked">CON50-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Prevent data races when accessing bit-fields from multiple threads">CON52-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Avoid deadlock by locking in a predefined order">CON53-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Wrap functions that can spuriously wake up in a loop">CON54-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Avoid race conditions when using library functions">CON33-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not call signal() in a multithreaded program">CON37-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not refer to an atomic variable twice in an expression">CON40-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Wrap functions that can fail spuriously in a loop">CON41-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not allow data races in multithreaded code">CON43-C</td><td>yes</td></tr>
+<tr><td></td><td title="Miscellaneous">Rule 49</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Miscellaneous">MSC</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not use std::rand() for generating pseudorandom numbers">MSC50-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Ensure your random number generator is properly seeded">MSC51-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Value-returning functions must return a value from all exit paths">MSC52-CPP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Ensure that control never reaches the end of a non-void function">MSC37-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not violate constraints">MSC40-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Floating Point">FLP</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not use floating-point variables as loop counters">FLP30-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Prevent or detect domain and range errors in math functions">FLP32-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Ensure that floating-point conversions are within range of the new type">FLP34-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Preserve precision when converting integral values to floating-point type">FLP36-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not use object representations to compare floating-point values">FLP37-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Environment">ENV</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not call system()">ENV33-C</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Signals">SIG</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Preprocessor">PRE</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not create a universal character name through concatenation">PRE30-C</td><td>yes</td></tr>
+     </table>
+    <div class="subsec"><h5>AR Cpp14 Rules</h5></div>
+     <table border="0">
+<tr><td></td><td title="Language independent issues">ARCPP14 Rule 0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Unnecessary constructs">Rule A0-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="There shall be no unused named parameters in non-virtual functions.">Rule A0-1-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="There shall be no unused named parameters in the set of parameters for a virtual function and all the functions that override it.">Rule A0-1-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Storage">Rule A0-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Runtime failures">Rule A0-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Arithmetic">Rule A0-4</td><td>yes</td></tr>
+<tr><td></td><td title="General">ARCPP14 Rule 1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Scope">Rule A1-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Normative references">Rule A1-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Implementation compliance">Rule A1-3</td><td>yes</td></tr>
+<tr><td></td><td title="Lexical conventions">ARCPP14 Rule 2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Character sets">Rule A2-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Alternative tokens">Rule A2-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Comments">Rule A2-7</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Header names">Rule A2-8</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Identifiers">Rule A2-10</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="The identifier name of a non-member object with static storage duration or static function shall not be reused within a namespace.">Rule A2-10-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Keywords">Rule A2-11</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Literals">Rule A2-13</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Only those escape sequences that are defined in ISO/IEC 14882:2014 shall be used.">Rule A2-13-1</td><td>yes</td></tr>
+<tr><td></td><td title="Basic concepts">ARCPP14 Rule 3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Declarations and definitions">Rule A3-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="One Definition Rule">Rule A3-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Scope">Rule A3-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Name lookup">Rule A3-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Object lifetime">Rule A3-8</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Types">Rule A3-9</td><td>yes</td></tr>
+<tr><td></td><td title="Standard conversions">ARCPP14 Rule 4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Integral promotions">Rule A4-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Integral conversions">Rule A4-7</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Pointer conversions">Rule A4-10</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Only nullptr literal shall be used as the null-pointer-constant.">Rule A4-10-1</td><td>yes</td></tr>
+<tr><td></td><td title="Expressions">ARCPP14 Rule 5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="General">Rule A5-0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Primary expression">Rule A5-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Variables shall not be implicitly captured in a lambda expression.">Rule A5-1-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Parameter list (possibly empty) shall be included in every lambda expression.">Rule A5-1-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="A lambda expression object shall not outlive any of its reference-captured objects.">Rule A5-1-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Return type of a non-void return type lambda expression should be explicitly specified.">Rule A5-1-6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="A lambda shall not be an operand to decltype or typeid.">Rule A5-1-7</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Lambda expressions should not be defined inside another lambda expression.">Rule A5-1-8</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Identical unnamed lambda expressions shall be replaced with a named function or a named lambda expression.">Rule A5-1-9</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Postfix expressions">Rule A5-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Traditional C-style casts shall not be used.">Rule A5-2-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="reinterpret_cast shall not be used.">Rule A5-2-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Unary expressions">Rule A5-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Pointer - to - member">Rule A5-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Multiplicative operators">Rule A5-6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Shift operators">Rule A5-8</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Equality operators">Rule A5-10</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Logical AND operator">Rule A5-14</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Conditional operator">Rule A5-16</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Assignment and compound assignment operation">Rule A5-18</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Comma operator">Rule A5-19</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Constant expression">Rule A5-20</td><td>yes</td></tr>
+<tr><td></td><td title="Statements">ARCPP14 Rule 6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Expression statement">Rule A6-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Compound statement or block">Rule A6-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Selection statements">Rule A6-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Iteration statements">Rule A6-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Jump statements">Rule A6-6</td><td>yes</td></tr>
+<tr><td></td><td title="Declaration">ARCPP14 Rule 7</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Specifiers">Rule A7-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Enumeration declaration">Rule A7-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Namespaces">Rule A7-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="The asm declaration">Rule A7-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Linkage specification">Rule A7-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Attributes">Rule A7-6</td><td>yes</td></tr>
+<tr><td></td><td title="Declarators">ARCPP14 Rule 8</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="General">Rule A8-0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Ambiguity resolution">Rule A8-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="When declaring function templates, the trailing return type syntax shall be used if the return type depends on the type of parameters.">Rule A8-2-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Meaning of declarators">Rule A8-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Function definitions">Rule A8-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Initializers">Rule A8-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="A variable of type auto shall not be initialized using {} or ={} braced-initialization.">Rule A8-5-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="If a class has a user-declared constructor that takes a parameter of type std::initializer_list, then it shall be the only constructor apart from special member function constructors.">Rule A8-5-4</td><td>yes</td></tr>
+<tr><td></td><td title="Classes">ARCPP14 Rule 9</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Member function">Rule A9-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Unions">Rule A9-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Bit-fields">Rule A9-6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Data types used for interfacing with hardware or conforming to communication protocols shall be trivial, standard-layout and only contain members of types with defined sizes.">Rule A9-6-1</td><td>yes</td></tr>
+<tr><td></td><td title="Derived Classes">ARCPP14 Rule 10</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="General">Rule A10-0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Multiple base Classes">Rule A10-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Member name lookup">Rule A10-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Virtual functions">Rule A10-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Virtual function declaration shall contain exactly one of the three specifiers: (1) virtual, (2) override, (3) final.">Rule A10-3-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Each overriding virtual function shall be declared with the override or final specifier.">Rule A10-3-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Virtual functions shall not be introduced in a final class.">Rule A10-3-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="A user-defined assignment operator shall not be virtual.">Rule A10-3-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Abstract Classes">Rule A10-4</td><td>yes</td></tr>
+<tr><td></td><td title="Member access control">ARCPP14 Rule 11</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="General">Rule A11-0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Friends">Rule A11-3</td><td>yes</td></tr>
+<tr><td></td><td title="Special member functions">ARCPP14 Rule 12</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="General">Rule A12-0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Constructors">Rule A12-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Both NSDMI and a non-static member initializer in a constructor shall not be used in the same type.">Rule A12-1-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="If all user-defined constructors of a class initialize data members with constant values that are the same across all constructors, then data members shall be initialized using NSDMI instead.">Rule A12-1-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Common class initialization for non-constant members shall be done by a delegating constructor.">Rule A12-1-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Derived classes that do not need further explicit initialization and require all the constructors from the base class shall use inheriting constructors.">Rule A12-1-6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Destructors">Rule A12-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Initialization">Rule A12-6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Construction and destructions">Rule A12-7</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Copying and moving class objects">Rule A12-8</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Move and copy constructors shall move and respectively copy base classes and data members of a class, without any side effects.">Rule A12-8-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="A copy assignment and a move assignment operators shall handle self-assignment.">Rule A12-8-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Copy and move constructors and copy assignment and move assignment operators shall be declared protected or defined '=delete' in base class.">Rule A12-8-6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Assignment operators should be declared with the ref-qualifier &.">Rule A12-8-7</td><td>yes</td></tr>
+<tr><td></td><td title="Overloading">ARCPP14 Rule 13</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Overloadable declarations">Rule A13-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Declaration matching">Rule A13-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="An assignment operator shall return a reference to 'this'.">Rule A13-2-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Overload resolution">Rule A13-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Overloaded operators">Rule A13-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Build -in operators">Rule A13-6</td><td>yes</td></tr>
+<tr><td></td><td title="Templates">ARCPP14 Rule 14</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="General">Rule A14-0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Template parameters">Rule A14-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Template declarations">Rule A14-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Name resolution">Rule A14-6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Template instantiation and specialization">Rule A14-7</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Function template specializations">Rule A14-8</td><td>yes</td></tr>
+<tr><td></td><td title="Exception handling">ARCPP14 Rule 15</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="General">Rule A15-0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Throwing an exception">Rule A15-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Constructors and destructors">Rule A15-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Handling an exception">Rule A15-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Exception specifications">Rule A15-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Special functions">Rule A15-5</td><td>yes</td></tr>
+<tr><td></td><td title="Preprocessing directives">ARCPP14 Rule 16</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="General">Rule A16-0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Conditional inclusion">Rule A16-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Source file inclusion">Rule A16-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Macro replacement">Rule A16-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Error directive">Rule A16-6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Pragma directive">Rule A16-7</td><td>yes</td></tr>
+<tr><td></td><td title="Library introduction - partial">ARCPP14 Rule 17</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="General">Rule A17-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="The C standard library">Rule A17-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Definitions">Rule A17-3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Library-wide requirements">Rule A17-6</td><td>yes</td></tr>
+<tr><td></td><td title="Language support library - partial">ARCPP14 Rule 18</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="General">Rule A18-0</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Types">Rule A18-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Implementation properties">Rule A18-2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Dynamic memory management">Rule A18-5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Other runtime support">Rule A18-9</td><td>yes</td></tr>
+<tr><td></td><td title="Diagnostics library - partial">ARCPP14 Rule 19</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Error numbers">Rule A19-4</td><td>yes</td></tr>
+<tr><td></td><td title="General utilities library - partial">ARCPP14 Rule 20</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Smart pointers">Rule A20-8</td><td>yes</td></tr>
+<tr><td></td><td title="Strings library">ARCPP14 Rule 21</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Null-terminated sequence utilities">Rule A21-8</td><td>yes</td></tr>
+<tr><td></td><td title="Containers library - partial">ARCPP14 Rule 23</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="General">Rule A23-1</td><td>yes</td></tr>
+<tr><td></td><td title="Algorithms library">ARCPP14 Rule 25</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="General">Rule A25-1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Sorting and related operations">Rule A25-4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Random number generation">Rule A25-5</td><td>yes</td></tr>
+<tr><td></td><td title="Input/output library - partial">ARCPP14 Rule 27</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="General">Rule A27-1</td><td>yes</td></tr>
+     </table>
+    <div class="subsec"><h5>C++11 Usage Rules</h5></div>
+     <table border="0">
+<tr><td></td><td title="Rules">Rules</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Rules">R</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" All code shall conform to the following subset of ISO/IEC 14882:2011 (Only use these explicitly allowed C++11 features).">R1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Do not use ’auto’ for integer types, and only if the type can be deduced from a function call.">R2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Rvalue references: understand the meaning of ’&&’.">R3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="For use of variable number of arguments, use variadic templates.">R4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Prefer ’using’ over ’typedef’ for introducing type name aliases.">R5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Prefer using range-based for-loops to iterate all elements of containers.">R6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Use ’constexpr’ where possible.">R7</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Prefer typed and class enums over "plain" enums.">R8</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Follow the "rule of zero or three/five": If a class defines any of the special member functions, define all of them ("rule of three/five") or none of them ("rule of zero").">R9</td><td>yes</td></tr>
+     </table>
+    <div class="subsec"><h5>C++ Name Rules</h5></div>
+     <table border="0">
+<tr><td></td><td title="Naming and Layout Rules">1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Generic">1.</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="If a source file does not follow this naming/layout conventions: Follow the existing layout, or reformat the source file at once.">1.1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Use names that are self descriptive, do not use abbrevations.">1.2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Don'ts: Do not comment obvious properties of the code.">1.3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Use correct spelling, grammar and punctuation.">1.4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Use special keywords 'TODO' and 'DEPRECATED' to indicate incomplete or out-of-date code.">1.5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="File/Folder Naming">2.</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Use lower-case with componentname_ as prefix for file and directory names and references to file names (such as include directives).">2.1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" File naming shall satisfy the following conditions.">2.2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Layout">3.</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" A line shall not consist of more than 120 characters.">3.1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The indentation depth shall be increased by four space characters and not tabs.">3.2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Always break before braces without indentation.">3.3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Use the C++ comment delimiters "//". Do not use the C comment delimiters "/*...*/".">3.4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="In general, pre-processor directives shall not be used. Write pre-processor directives to begin in column 1 with spaces between ’#’ and the pre-processor directive, representing nesting in preprocessor conditionals by 4 spaces per nesting level.">3.5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Organize ’class’ definitions by access level, in the following order: ’public’, ’protected’, ’private’.">3.6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Function layout shall have the return type and the function arguments on the same line if they fit.">3.7</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Naming">4.</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" The following declarations are mandatory for the naming of compound types (enums, classes, structs and unions).">4.1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Identifiers for functions and class member functions shall follow the camelCase convention.">4.2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Use recommended identifiers for functions and class member functions with a common purpose.">4.3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Namespace names shall be all lowercase.">4.4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title="Macro names shall be all uppercase with underscore separators.">4.5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Identifiers for variables and symbolic constants shall satisfy the following conditions.">4.6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Identifiers for enumerators shall satisfy the following conditions.">4.7</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Identifiers for template parameter shall satisfy the following conditions.">4.8</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Include guards shall comply to the following naming.">4.9</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Rules for externally provided SW (from external vendors)">5.</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not define names at file scope which start with rb/RB/Rb/rB.">5.1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Do not define macros which contains a lower case letter.">5.2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Header filenames shall not begin with rb/RB/Rb/rB">5.3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td title=" Source filenames shall not begin with rb/RB/Rb/rB">5.4</td><td>yes</td></tr>
+     </table>
+    <div class="subsec"><h5>Severity Levels 1.5</h5></div>
+     <table border="0">
+<tr><td></td><td title="Severity Levels">severitylevels</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Severity Level 9">severitylevel9</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Severity Level 8">severitylevel8</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Severity Level 7">severitylevel7</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Severity Level 6">severitylevel6</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Severity Level 5">severitylevel5</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Severity Level 4">severitylevel4</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Severity Level 3">severitylevel3</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Severity Level 2">severitylevel2</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Severity Level 1">severitylevel1</td><td>yes</td></tr>
+<tr><td></td><td></td><td></td><td title="Severity Level 0">severitylevel0</td><td>yes</td></tr>
+     </table>
+   </div>
+
+<div class="statclac">
+<div class="sec"><h3><a name="StatCalc">Calculation Information</a></h3></div>
+<p>
+Note that headers in suppressed directories are ignored in the following statistics.
+<br/>
+The number of files is the number of source files in the project, plus the number of header files included by those source files.
+<br/>
+The Lines of Code is the sum of all lines in both source and header files.
+<br/>
+The total number of diagnostics is the sum of all diagnostics appearing in all files. Diagnostics in header files are only counted once, even if they are included in more than one source file.
+<br/>
+The number of violated rules is the number of rules in the project Rule Configuration File that have at least one one diagnostic appearing in the files. The number of Compliant groups is the difference between the total number of rules and the number of rules groups.
+<br/>
+Since a message can be used to enforce one or more rules in the Rule Configuration File, violation counts are not the same as diagnostic counts. Total Diagnostics is a count of atomic message instances appearing in the files, whereas one diagnostic may infringe more than one rule, possibly resulting in multiple violations. These metrics are not the same. Therefore, it is possible that violation counts may differ from diagnostic counts, depending on how the user has organised the Rule Configuration File.
+</p>
+<p>
+<b>Calculation of Compliance Index</b><br/>
+The Compliance Index is the percentage of groups which have no messages in them.
+<br/>
+For each file it is calculated as follows:
+<br/>
+<br/>
+( <i>N<sub>total</sub> - N<sub>error</sub>
+</i> ) / <i>N<sub>total</sub>
+</i> x 100
+<br/>
+<br/>
+
+<i>N<sub>total</sub>
+</i> is the total number of enforced rules (i.e. the number of rules that have at least one message mapped to it directly).
+<br/>
+
+<i>N<sub>error</sub>
+</i> is the number of rules for which messages appear in that file.
+<br/>
+The File Compliance Index is the mean of all the individual file compliances.
+<br/>
+The Project Compliance Index is calculated in a similar way but with <i>N<sub>error</sub>
+</i> as the number of rules for which messages appear in all analysed files.
+<br/>
+A high File Compliance Index and low Project Compliance Index indicates that each file violates only a small number of rules but each file violates a different rule.
+<br/>
+If the Compliance Indices are close then each file is violating more or less the same rules.
+</p>
+</div>
+  </div>
+ </body>
+</html>

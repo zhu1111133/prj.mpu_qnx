@@ -1,0 +1,21 @@
+@startuml mutex-operation-not-permitted
+actor "Thread A" as TA
+actor "Thread B" as TB
+database "Shared Resource" as SR
+
+== Case 1. ==
+TA -> SR: unlock()
+TA -> TA: ara::core::Abort("Operation not permitted")
+== Case 2. == 
+TA -> SR: lock()
+TA -> TA: acquires lock
+TA -> SR: unlock()
+TA -> TA: releases lock
+TA -> SR: unlock()
+TA -> TA: ara::core::Abort("Operation not permitted")
+== Case 3. == 
+TA -> SR: lock()
+TA -> TA: acquires lock
+TB -> SR: unlock()
+TB -> TB: ara::core::Abort("Operation not permitted")
+@enduml

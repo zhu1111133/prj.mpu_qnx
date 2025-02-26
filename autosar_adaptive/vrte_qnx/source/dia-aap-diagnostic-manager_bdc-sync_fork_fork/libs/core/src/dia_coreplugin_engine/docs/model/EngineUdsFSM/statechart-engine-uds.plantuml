@@ -1,0 +1,144 @@
+' \copyright  (c) 2021-2022 Robert Bosch GmbH. All rights reserved.
+' \copyright  (c) 2023-2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+@startuml
+
+state TopLevel {
+
+   TopLevel : evReqRx / vFsmIgnoreRequest
+   TopLevel : evIntMsgRx / vFsmDispatchInternalMsg
+
+   [*] --> ReadyForReqRx
+
+   state ReadyForReqRx {
+
+      ReadyForReqRx : entry / vFsmInitRx
+      ReadyForReqRx : exit / vFsmResetRx
+      [H] --> IdleReadyForReqRx
+
+      state IdleReadyForReqRx {
+
+         [*] --> Idle
+
+         state Idle  {
+         }
+
+         Idle --> Idle: evReqRx [!bFsmIsConversationValid] / vFsmIgnoreRequest
+
+         Idle --> IdleValidate : evReqRx [bFsmIsConversationValid] / vFsmAdoptRequest ^ evStartValidation
+
+         state IdleValidate {
+
+            IdleValidate : exit / {vFsmStopValidationTimer vFsmFinalizeValidation}
+            IdleValidate : defer / evReqRx
+
+            IdleValidate : evStartValidation / {vFsmStartValidationTimer vFsmInitValidation vFsmStartNextValidation}
+            IdleValidate : evValidationCheckOk [bFsmIsCanceled] ^ evReqChecked
+            IdleValidate : evValidationCheckOk [bFsmIsValidationComplete] / vFsmValidationComplete ^ evReqChecked
+            IdleValidate : evValidationCheckOk [else] / vFsmStartNextValidation
+            IdleValidate : evValidationCheckNok / vFsmHandleValidationFailure ^ evReqChecked
+            IdleValidate : evTimeout [bFsmIsCanceled] ^ evReqChecked
+            IdleValidate : evTimeout / vFsmValidationTimeout ^ evReqChecked
+            IdleValidate : evReqChecked [bFsmIsCanceled] ^ evReset
+         }
+
+         IdleValidate --> Busy : evReqChecked [bFsmIsServiceAccepted bFsmIsServiceInternal]
+         IdleValidate --> ActiveValidate : evReqChecked [bFsmIsServiceAccepted] / {vFsmSetDiagActive vFsmStartTests} ^ evReqRxOk
+         IdleValidate --> WaitConfTxAndQuit : evReqChecked / {vFsmStartProcessing vFsmCleanupProcessing}
+         IdleValidate ---> ReadyForReqRx : evReset
+      }
+
+      state ActiveReadyForReqRx {
+
+         [*] --> Active
+         ActiveReadyForReqRx -down-> Busy : evReqRxOk
+         ActiveReadyForReqRx -left-> IdleReadyForReqRx : evIdle / vFsmSetDiagInactive
+
+         state Active {
+         }
+
+         Active --> Active: evReqRx [!bFsmIsConversationValid] / vFsmIgnoreRequest
+
+         Active --> ActiveValidate : evReqRx [bFsmIsConversationValid] / vFsmAdoptRequest ^ evStartValidation
+
+         state ActiveValidate {
+
+            ActiveValidate : exit / {vFsmStopValidationTimer vFsmFinalizeValidation}
+            ActiveValidate : defer / evReqRx
+
+            ActiveValidate : evStartValidation / {vFsmStartValidationTimer vFsmInitValidation vFsmStartNextValidation}
+            ActiveValidate : evValidationCheckOk [bFsmIsCanceled] ^ evReqChecked
+            ActiveValidate : evValidationCheckOk [bFsmIsValidationComplete] / vFsmValidationComplete ^ evReqChecked
+            ActiveValidate : evValidationCheckOk [else] / vFsmStartNextValidation
+            ActiveValidate : evValidationCheckNok / vFsmHandleValidationFailure ^ evReqChecked
+            ActiveValidate : evTimeout [bFsmIsCanceled] ^ evReqChecked
+            ActiveValidate : evTimeout / vFsmValidationTimeout ^ evReqChecked
+            ActiveValidate : evReqChecked [bFsmIsCanceled] ^ evReset
+         }
+
+         ActiveValidate --> Busy : evReqChecked [bFsmIsServiceAccepted]
+         ActiveValidate --> WaitConfTxAndQuit : evReqChecked [else] / {vFsmStartProcessing vFsmCleanupProcessing}
+         ActiveValidate ---> ReadyForReqRx : evReset
+      }
+   }
+
+   state Busy {
+
+      [*] --> Processing
+      Busy : entry / vFsmPrepareProcessing
+      Busy : exit / vFsmCleanupProcessing
+      Busy : defer / evReqRx
+      Busy : defer / evIdle
+
+      state Processing {
+
+         Processing : entry / {vFsmStartProcessingTimer vFsmStartProcessing}
+         Processing : exit / vFsmStopProcessingTimer
+         Processing : evCancel / vFsmCancelProcessing
+         Processing : evTimeout / vFsmProcessingTimeout
+      }
+
+      Processing --> ReadyForReqRx : evCancellationConfirmed\nevResReady [bFsmIsCanceled]\nevResReadyAndQuit [bFsmIsCanceled]\nevTimeout [bFsmIsCanceled]
+      Processing -[#blue]-> WaitConfTx : evResReady
+      Processing -[#blue]-> WaitConfTxAndQuit : evResReadyAndQuit
+
+      state WaitConfTx #blue {
+
+         WaitConfTx : entry / {vFsmStartConfirmationTimer vFsmSendResponse}
+         WaitConfTx : exit / vFsmStopConfirmationTimer
+         WaitConfTx : defer / evReqRx
+         WaitConfTx : defer / evIdle
+         WaitConfTx : defer / evIntMsgRx
+         WaitConfTx : evTimeout / vFsmConfirmationTimeout
+      }
+
+      WaitConfTx -[#blue]-> PostProcessing : evConfTxOk / vFsmConfirmationReceived
+      WaitConfTx -[#blue]-> ReadyForReqRx : evConfTxNotOk / vFsmConfirmationFailed
+
+      state PostProcessing {
+
+         PostProcessing : entry / {vFsmStartPostProcessingTimer vFsmStartPostProcessing}
+         PostProcessing : exit / vFsmStopPostProcessingTimer
+         PostProcessing : evTimeout / vFsmPostProcessingTimeout
+      }
+
+      PostProcessing -[#blue]-> ReadyForReqRx : evResReadyAndQuit
+   }
+
+   state WaitConfTxAndQuit {
+
+      WaitConfTxAndQuit : entry / {vFsmStartConfirmationTimer vFsmSendResponse}
+      WaitConfTxAndQuit : exit / vFsmStopConfirmationTimer
+      WaitConfTxAndQuit : defer / evReqRx
+      WaitConfTxAndQuit : defer / evIdle
+      WaitConfTxAndQuit : defer / evIntMsgRx
+      WaitConfTxAndQuit : evTimeout / vFsmConfirmationTimeout
+   }
+
+   WaitConfTxAndQuit --> ReadyForReqRx : evConfTxOk / vFsmConfirmationReceived
+   WaitConfTx -[#blue]-> ReadyForReqRx : evConfTxNotOk / vFsmConfirmationFailed
+}
+
+[*] --> TopLevel
+
+@enduml

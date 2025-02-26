@@ -1,0 +1,41 @@
+import AUTOSAR.StdTypes.uint8_t
+
+package com.bosch.vrte.com.it.short_interval {
+	typedef VectorData_t of vector<uint8_t>
+	enum OpState of uint8_t {
+		Idle = 0
+		Offered = 1
+		NotOffered = 2
+		Subscribed = 3
+		NotSubscribed = 4
+		Sending = 5
+		Receiving = 6
+		SendDone = 7
+		RecvDone = 8
+		Done = 9
+	}
+	interface VectorDataEventTCP namespace com.bosch.vrte.com.it.short_interval {
+		event Data of VectorData_t
+	}
+	interface VectorDataEventUDP namespace com.bosch.vrte.com.it.short_interval {
+		event Data of VectorData_t
+	}
+	interface OpStateNotifier namespace com.bosch.vrte.com.it.short_interval {
+		method GetOpState(out state of OpState)
+		method SetOpState(in state of OpState)
+	}
+	component app1 {
+		provide pp_app1_VectorDataEventTCP id single for VectorDataEventTCP
+		require rp_app1_VectorDataEventTCP id single for VectorDataEventTCP
+		provide pp_app1_VectorDataEventUDP id single for VectorDataEventUDP
+		require rp_app1_VectorDataEventUDP id single for VectorDataEventUDP
+		provide pp_app1_OpStateNotifier id single for OpStateNotifier
+	}
+	component app2 {
+		require rp_app2_VectorDataEventTCP id single for VectorDataEventTCP
+		provide pp_app2_VectorDataEventTCP id single for VectorDataEventTCP
+		require rp_app2_VectorDataEventUDP id single for VectorDataEventUDP
+		provide pp_app2_VectorDataEventUDP id single for VectorDataEventUDP
+		require rp_app1_OpStateNotifier id single for OpStateNotifier
+	}
+}

@@ -1,0 +1,55 @@
+@startuml
+
+!include ../common/ClassCommonLibrary.plantuml
+
+package CryptoLibrary <<Rectangle>> {
+        interface DecryptorPrivateCtx
+        class DecryptorPrivateCtxImpl
+        class EncryptorDecryptorCtxHandler
+        class ErrorHandlerDecryptorPrivateCtx
+}
+
+class EncryptorDecryptorCtxHandler {
+        +EncryptorDecryptorCtxHandler(ipc::Connection::Uptr conn)
+        +encDec(const ipc::ReqID iReqID, ReadOnlyMemRegion in, std::size_t iOutSizeHint)
+}
+
+interface DecryptorPrivateCtx {
+        +{abstract}CryptoService::Uptr GetCryptoService()
+        +{abstract}ara::core::Result<void> SetKey(const PrivateKey& key)
+        +{abstract}ara::core::Result<void> Reset()
+        +{abstract}ara::core::Result<ara::core::Vector<ara::core::Byte>> ProcessBlock(ReadOnlyMemRegion in, bool suppressPadding = false)
+}
+
+class DecryptorPrivateCtxImpl {
+        +DecryptorPrivateCtxImpl(AlgId iAlgId, CryptoProvider* cryptoProvider, ipc::Connection::Uptr conn)
+        +bool IsInitialized()
+        +CryptoPrimitiveId::Uptr GetCryptoPrimitiveId()
+        +CryptoService::Uptr GetCryptoService()
+        +ara::core::Result<void> SetKey(const PrivateKey& key)
+        +ara::core::Result<void> Reset()
+        +ara::core::Result<ara::core::Vector<core::Byte>> ProcessBlock(ReadOnlyMemRegion in, bool suppressPadding = false)
+        +CryptoProvider& MyProvider()
+
+        -std::unique_ptr<CryptoServiceImpl> m_CryptoService
+        -std::unique_ptr<CryptoPrimitiveIdImpl> m_PrimitiveId
+        -std::unique_ptr<ExtensionServiceImpl> m_ExtensionService
+        -std::unique_ptr<EncryptorDecryptorCtxHandler> m_handler
+        -CryptoProvider* m_Provider
+        -ErrorHandlerDecryptorPrivateCtx m_ErrorHandler
+}
+
+class ErrorHandlerDecryptorPrivateCtx {
+        +ErrorHandlerDecryptorPrivateCtx(std::uint32_t algId)
+        +core::Result<void> ValidateSetKey(std::uint32_t checkUsage, std::uint32_t usage, CryptoObjectType type)
+        +core::Result<core::Vector<core::Byte>> ValidateProcessBlock(bool isInit, std::size_t inSize)
+}
+
+ara::crypto::cryp::ErrorHandlerCommon <|-- ErrorHandlerDecryptorPrivateCtx
+ara::crypto::cryp::CryptoContext <|-- DecryptorPrivateCtx
+DecryptorPrivateCtx <|-- DecryptorPrivateCtxImpl
+DecryptorPrivateCtxImpl o-- EncryptorDecryptorCtxHandler
+DecryptorPrivateCtxImpl *-- ErrorHandlerDecryptorPrivateCtx
+ara::crypto::cryp::CryptoHandlerCommon <|-- EncryptorDecryptorCtxHandler
+
+@enduml

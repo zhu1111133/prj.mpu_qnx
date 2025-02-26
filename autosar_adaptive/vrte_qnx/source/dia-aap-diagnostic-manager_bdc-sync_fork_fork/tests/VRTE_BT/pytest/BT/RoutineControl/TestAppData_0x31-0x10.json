@@ -1,0 +1,12 @@
+{
+  "app_result_sequence": [ "0x00" ],
+  "time_out": 0,
+  "repetition": 255,
+  "element_data_map": [
+    {
+      "sid": "514", "messages": [
+        { "msg": [ ] }
+      ]
+    }
+  ]
+}

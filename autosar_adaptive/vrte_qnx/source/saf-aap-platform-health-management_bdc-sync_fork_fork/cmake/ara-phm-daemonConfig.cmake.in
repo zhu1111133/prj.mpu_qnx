@@ -1,0 +1,10 @@
+# Exported variables are:
+# ARA_PHM_ARXML_DIR                             Path to the directory containing phm static arxml files
+# ARA_PHM_COMMUNICATION_DEPLOYMENT_GENERATOR    Path to the java file implementing the M2M update for generating explicit IPC deployment
+
+# build the current directory path
+get_filename_component(ARA_PHM_CONFIG_DIR "${CMAKE_CURRENT_LIST_FILE}" PATH)
+# build the directory path containing Arxml files
+get_filename_component(ARA_PHM_ARXML_DIR "${ARA_PHM_CONFIG_DIR}/../share/arxml" ABSOLUTE)
+# CommunicationDeployment Model2Model jar file
+get_filename_component(ARA_PHM_COMMUNICATION_DEPLOYMENT_GENERATOR "${ARA_PHM_CONFIG_DIR}/../share/CommunicationDeployment/src/xaap/phm/CommunicationDeployment.java" ABSOLUTE)

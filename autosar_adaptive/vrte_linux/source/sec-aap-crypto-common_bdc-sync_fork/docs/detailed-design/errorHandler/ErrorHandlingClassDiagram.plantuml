@@ -1,0 +1,6 @@
+@startuml
+
+ErrorHandlerCommon <|-- KeyDerivationFunctionCtxErrorHandler
+KeyDerivationFunctionCtxErrorHandler --* KeyDerivationFunctionCtxHandle
+
+@enduml

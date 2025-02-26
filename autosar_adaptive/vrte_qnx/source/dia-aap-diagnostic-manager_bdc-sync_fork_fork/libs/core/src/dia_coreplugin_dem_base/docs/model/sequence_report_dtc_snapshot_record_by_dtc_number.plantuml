@@ -1,0 +1,114 @@
+' \copyright  (c) 2021 Robert Bosch GmbH. All rights reserved.
+'
+@startuml
+
+actor Tester
+participant ServiceHandlerGenericReadFaultMemory
+participant DemEngine
+participant EventMemoryManager
+participant EventMemory
+participant EventRecord
+participant EventRecordConfiguration
+
+Tester -> ServiceHandlerGenericReadFaultMemory++ : <<TP,UDS>> vProcessRequest
+note right
+TP layer is used to deliver a UDS message to the ECU.
+A TP stack is encapsulated within a concrete CommChannel
+end note
+
+alt queryInterface<IDem>(&pInterface)
+   hnote over ServiceHandlerGenericReadFaultMemory : set listener
+   ServiceHandlerGenericReadFaultMemory -> ServiceHandlerGenericReadFaultMemory : extractUdsMessage
+   alt check for invalid data length
+      hnote over ServiceHandlerGenericReadFaultMemory : unset listener
+      Tester <-- ServiceHandlerGenericReadFaultMemory : vSendNegativeResponse(DIA_E_U8_UDS_INVALID_MESSAGE_LENGTH_OR_INVALID_FORMAT)
+   else
+      hnote over ServiceHandlerGenericReadFaultMemory : get the dtcMaskRecord, dtcSnapshotRecordNumber and memID
+      ServiceHandlerGenericReadFaultMemory -> DemEngine++ : postGetSnapShotDataByDtcNumber( memID, dtcMaskRecord, dtcSnapshotRecordNumber )
+      DemEngine -> DemEngine++ : handleGetSnapShotDataByDTCNumber( memID, dtcMaskRecord, dtcSnapshotRecordNumber )
+      DemEngine -> EventMemoryManager++ : getInstanceOfEventMemoryManager()
+      return
+      alt nullptr != pMemManager
+         DemEngine -> EventMemoryManager++ : processGetSnapShotDataByDTCNumber( memID, dtcMaskRecord, dtcSnapshotRecordNumber, snapShotDataVector )
+         hnote over EventMemoryManager : Get the UID from the MemID
+         alt DIA_SUCCESS == queryPluginByKey( uid, pEventMemory )
+            EventMemoryManager -> EventMemory++ : getSnapshotData( dtcMaskRecord, dtcSnapshotRecordNumber, outSnapshotDataRecordVector )
+            loop for all records
+               EventMemory -> EventRecord++ : dtc = getDTC()
+               return
+               alt dtc ==  dtcMaskRecord
+                  alt DIA_DTC_SNAPSHOT_ALL_RECORDS == dtcSnapshotDataRecordNumber
+                     EventMemory -> EventRecord++ : outSnapshotDataRecordVector = getSnapshotDataRecords()
+                     return
+                     hnote over EventMemory : retCode = DIA_SUCCESS
+                  else
+                     EventMemory -> EventRecord++ : isSupportedRecordNumber( dtcSnapshotRecordNumber )
+                        EventRecord -> EventRecordConfiguration++ : snapshotDataTypeOfNumeration = getSnapshotDataTypeOfRecordNumeration()
+                        return
+                        alt snapshotDataTypeOfEnumeration == CONFIGURED
+                           hnote over EventRecord : CONFIGURED
+                           EventRecord -> EventRecordConfiguration++ : snapshotDataConfiguration = getSnapshotDataConfiguration()
+                           return
+                           hnote over EventRecord : Evaluate if dtcSnapshotRecordNumber is configured
+                        else
+                           hnote over EventRecord : CALCLATED
+                           EventRecord -> EventRecordConfiguration++ : snapshotDataMaxNumberOfRecords = getSnapshotDataMaxNumberOfRecords( dtcSnapshotRecordNumber )
+                           return
+                           hnote over EventRecord : Evaluate if dtcSnapshotRecordNumber is\nbetween 01 to snapshotDataMaxNumberOfRecords
+                        end
+                     return resultOfisSupportedRecordNumber
+                     alt true == resultOfIsSupportedRecordNumber
+                        EventMemory -> EventRecord++ : snapshotDataRecord = getSnapshotDataRecord( dtcSnapshotRecordNumber )
+                        loop for all records in m_SnapshotDataRecords
+                           alt snapshotRecordNumber == dtcSnapshotRecordNumber
+                              hnote over EventRecord : Found SnapshotDataRecord
+                           end
+                        end
+                        return
+                        hnote right EventMemory : Add snapshotDataRecord to outSnapshotDataRecordVector
+                        hnote over EventMemory : retCode = DIA_SUCCESS
+                     else
+                        hnote over EventMemory : retCode = DIA_FALSE
+                     end
+                  end
+               end
+            end
+            return retCode
+         end
+         return retCodeGetSnapshotRecord
+         alt DIA_SUCCESS == retCodeGetSnapshotRecord
+            DemEngine -> EventMemoryManager++ : processGetStatusByDTC( memID, dtcMaskRecord, status )
+            hnote over EventMemoryManager : Get the UID from the MemID
+            alt DIA_SUCCESS == queryPluginByKey( uid, pEventMemory )
+               EventMemoryManager -> EventMemory++ : getStatusByDTC( dtcMaskRecord, outMaskedStatus )
+               EventMemory -> EventRecord++ : dtc = getDTC()
+               return
+               EventMemory -> EventRecord++ : itc = getITC()
+               return
+               EventMemory -> EventRecord++ : outMaskedStatus = getStatus().getMaskedStatus()
+               return
+               return retCode
+            end
+            return retCodeGetStatusByDTC
+            alt DIA_SUCCESS == retCodeGetStatusByDTC
+               hnote over DemEngine : Inform listener status and outSnapshotDataRecordVector
+            else
+              hnote over DemEngine : Get status by DTC failed, inform listener
+            end
+         else
+            hnote over DemEngine : Get SnapshotRecord by dtc snapshot number failed, inform listener
+         end
+      end
+      return
+      return
+      alt postGetSnapShotDataByDtcNumber( memID, dtcMaskRecord, dtcSnapshotRecordNumber ) != DIA_SUCCESS
+         hnote over ServiceHandlerGenericReadFaultMemory : unset listener
+         Tester <-- ServiceHandlerGenericReadFaultMemory : vSendNegativeResponse(DIA_E_U8_UDS_CONDITIONS_NOT_CORRECT)
+      end
+   end
+else
+   hnote over ServiceHandlerGenericReadFaultMemory : unset listener
+   Tester <-- ServiceHandlerGenericReadFaultMemory : vSendNegativeResponse(DIA_E_U8_UDS_CONDITIONS_NOT_CORRECT)
+end
+
+@enduml

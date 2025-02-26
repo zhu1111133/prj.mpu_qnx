@@ -1,0 +1,90 @@
+!pragma teoz true
+
+title Shutdown of Machine - external view
+
+participant "OS/Init" as OS order 3
+participant ExM order 4
+box MachineFG #LightGrey
+    participant arapipc order 5 
+    participant PHM order 6
+    participant STM order 7
+    participant ShutdownProcess order 8
+end box
+
+box FG_X #LightGrey
+    participant "SmControlApplication" as ExampleApp order 11
+end box 
+
+activate OS
+activate ExM 
+activate arapipc
+activate PHM
+activate STM 
+activate ExampleApp
+
+ExampleApp -[#blue]>> STM : RequestState(value)
+STM -> STM : Controller process\n Shutdown/Restart\n ActionList
+note left
+    The Controller StateMachine
+    contains the configured
+    project specific sequence 
+    for shutdown/restart of 
+    the adaptive machine.
+end note
+
+== Project specific shutdown/restart ==
+
+STM -[#blue]>> ExM : StateClient::setState(FG_X,Off)
+ExM -[#black]> ExampleApp : SIGTERM
+destroy ExampleApp
+ExM -[#blue]->> STM : setState() : result
+
+... **other StateMachines are stopped** ...
+
+
+== Expected general shutdown/restart in each project ==
+
+STM -[#blue]>> ExM : StateClient::setState(MachineFG,Shutdown/Restart)
+note right
+    This is the predefined AUTOSAR state. 
+    Here might already some Processes terminated.
+    At minimum (xAAP definition) arapipc, PHM and STM
+    shall NOT(!) be terminated.
+end note
+ExM -[#blue]->> STM:setState() : result
+
+STM -[#blue]>> ExM : StateClient::setState(MachineFG,ShutdownOS/RestartOS)
+note right
+    Please note that if needed, the Afterrun timeout shall
+    be configured as a Sleep element in the Controller ActionList.
+end note 
+
+ExM -[#black]> STM : SIGTERM
+destroy STM
+
+ExM -[#black]> PHM : SIGTERM
+destroy PHM
+
+ExM -[#black]> arapipc : SIGTERM
+destroy arapipc
+
+ExM -[#black]> ShutdownProcess : exec()
+activate ShutdownProcess
+ShutdownProcess -[#blue]> ExM : ExecutionClient::reportExecutionState(kRunning)
+
+note right
+    This is an extension to AUTOSAR. 
+    Here additionally the Process is spawned,
+    which does the shutdown/restart of the OS
+end note
+
+ShutdownProcess -[#black]> OS : shutdown -s/-r
+
+ShutdownProcess -> ShutdownProcess : terminate
+destroy ShutdownProcess
+
+OS -[#black]> ExM: kill
+destroy ExM
+destroy OS
+
+@enduml

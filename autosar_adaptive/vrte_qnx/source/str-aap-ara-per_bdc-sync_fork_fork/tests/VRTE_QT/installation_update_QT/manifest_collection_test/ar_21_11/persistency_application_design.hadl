@@ -1,0 +1,59 @@
+import AUTOSAR.StdTypes.bool
+import AUTOSAR.StdTypes.double
+import AUTOSAR.StdTypes.int16_t
+import AUTOSAR.StdTypes.int32_t
+import AUTOSAR.StdTypes.int8_t
+import AUTOSAR.StdTypes.string
+import AUTOSAR.StdTypes.uint8_t
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.FileStorage2
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.KVS2
+
+package RB.VRTE.PER.APP_DESIGN.APP_SWC_TYPE{
+	component ASWC1 {
+		require KVS_R_Port2 for KVS2{
+			KeyA_i16 = 4711
+			KeyB_i32 = 24480
+			KeyD_double = 3.14159265
+			KeyE_bool = FALSE
+			KeyF_string = "Vorname Nachname"
+		}
+		require FS_R_Port2 for FileStorage2
+	}
+}
+package RB.VRTE.PER.APP_DESIGN.INTERFACES {
+	interface<PerKeyValueStorage> KVS2 {
+		minimumSustainedSize = 1024
+		redundancy = NONE
+		updateStrategy = KEEP_EXISTING
+		dataElement KeyA_i16 of int16_t = {
+			updateStrategy = KEEP_EXISTING
+		}
+		dataElement KeyB_i32 of int32_t = {
+			updateStrategy = KEEP_EXISTING
+		}
+		dataElement KeyC_u8 of uint8_t = {
+			updateStrategy = DELETE
+		}
+		dataElement KeyD_double of double = {
+			updateStrategy = OVERWRITE
+		}
+		dataElement KeyE_bool of bool = {
+			updateStrategy = OVERWRITE
+		}
+		dataElement KeyF_string of string = {
+		}
+		dataTypeForSerializationRefs of int8_t
+	}
+	interface<PerFileStorage> FileStorage2 {
+		fileType = TEXT_FILE
+		maxNumberOfFiles = 1
+		minimumSustainedSize = 1024
+		redundancy = NONE
+		updateStrategy = KEEP_EXISTING
+		fileElement File3 = {
+			contentURI = "/opt/vrte/share/demo/str-aap-ara-per/initFiles/file3",
+			fileName = "File3",
+			updateStrategy = KEEP_EXISTING
+		}
+	}
+}

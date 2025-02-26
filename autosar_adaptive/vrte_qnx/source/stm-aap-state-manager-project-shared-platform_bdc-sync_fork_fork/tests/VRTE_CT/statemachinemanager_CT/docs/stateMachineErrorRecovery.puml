@@ -1,0 +1,41 @@
+@startuml 
+title stateMachineErrorRecovery
+box StateManagement #LightBlue
+    participant StateMachineManager_CT order 2
+    participant SMM order 3
+    participant EH order 4
+    participant FGM order 5
+end box
+
+StateMachineManager_CT -[#Black]> SMM : acceptEvent(EV_EH_SET_SM_EXEC_ERROR_EVENT, "DefaultFG;1")
+
+SMM -[#Black]> SMM : identify affected state machine
+note right
+    DefaultFG is within Agent_01
+end note
+
+SMM -[#Black]> SMM : identify next state
+note right
+    Lookup table doesn't contain a transition
+    for error 1. We proceed with ANY. 
+    Next state is set to S_Off
+end note
+
+
+SMM -[#Black]>> EH : EV_FGM_SET_FG_STATE("DefaultFG;Off")
+EH -[#Black]>> FGM : EV_FGM_SET_FG_STATE("DefaultFG;Off")
+FGM -[#Black]->> EH : EV_FGM_SET_FG_STATE_SUCCESS("DefaultFG;Off")
+EH -[#Black]->> SMM : EV_FGM_SET_FG_STATE_SUCCESS("DefaultFG;Off")
+
+SMM -[#Black]>> EH : EV_FGM_SET_FG_STATE("PlatformFG;Off")
+EH -[#Black]>> FGM : EV_FGM_SET_FG_STATE("PlatformFG;Off")
+FGM -[#Black]->> EH : EV_FGM_SET_FG_STATE_SUCCESS("PlatformFG;Off")
+EH -[#Black]->> SMM : EV_FGM_SET_FG_STATE_SUCCESS("PlatformFG;Off")
+
+SMM -[#Black]->> EH : EV_EH_SET_SM_EXEC_ERROR_EVENT_SUCCESS\n("DefaultFG;1")
+
+StateMachineManager_CT -[#Black]> StateMachineManager_CT : 
+note right
+    Agent_01.m_currentState == "S_Off"
+end note
+@enduml

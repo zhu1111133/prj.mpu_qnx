@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>com</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>testing</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ct</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>byteorder</SHORT-NAME>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>IAppCTByteOrder</SHORT-NAME>
+                      <AR-PACKAGES>
+                        <AR-PACKAGE>
+                          <SHORT-NAME>TransformationPropsSets</SHORT-NAME>
+                          <ELEMENTS>
+                            <TRANSFORMATION-PROPS-SET>
+                              <SHORT-NAME>transformationPropsSet</SHORT-NAME>
+                              <TRANSFORMATION-PROPSS>
+                                <AP-SOMEIP-TRANSFORMATION-PROPS>
+                                  <SHORT-NAME>ApSomeipTransformationPropsLengthField1byteLittleEndian</SHORT-NAME>
+                                  <BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</BYTE-ORDER>
+                                  <SIZE-OF-ARRAY-LENGTH-FIELD>1</SIZE-OF-ARRAY-LENGTH-FIELD>
+                                  <SIZE-OF-STRING-LENGTH-FIELD>1</SIZE-OF-STRING-LENGTH-FIELD>
+                                  <SIZE-OF-STRUCT-LENGTH-FIELD>1</SIZE-OF-STRUCT-LENGTH-FIELD>
+                                  <SIZE-OF-UNION-LENGTH-FIELD>1</SIZE-OF-UNION-LENGTH-FIELD>
+                                  <SIZE-OF-UNION-TYPE-SELECTOR-FIELD>1</SIZE-OF-UNION-TYPE-SELECTOR-FIELD>
+                                </AP-SOMEIP-TRANSFORMATION-PROPS>
+                                <AP-SOMEIP-TRANSFORMATION-PROPS>
+                                  <SHORT-NAME>ApSomeipTransformationPropsLengthField2byteBigEndian</SHORT-NAME>
+                                  <BYTE-ORDER>MOST-SIGNIFICANT-BYTE-FIRST</BYTE-ORDER>
+                                  <SIZE-OF-ARRAY-LENGTH-FIELD>2</SIZE-OF-ARRAY-LENGTH-FIELD>
+                                  <SIZE-OF-STRING-LENGTH-FIELD>2</SIZE-OF-STRING-LENGTH-FIELD>
+                                  <SIZE-OF-STRUCT-LENGTH-FIELD>2</SIZE-OF-STRUCT-LENGTH-FIELD>
+                                  <SIZE-OF-UNION-LENGTH-FIELD>2</SIZE-OF-UNION-LENGTH-FIELD>
+                                  <SIZE-OF-UNION-TYPE-SELECTOR-FIELD>2</SIZE-OF-UNION-TYPE-SELECTOR-FIELD>
+                                </AP-SOMEIP-TRANSFORMATION-PROPS>
+                                <AP-SOMEIP-TRANSFORMATION-PROPS>
+                                  <SHORT-NAME>ApSomeipTransformationPropsLengthField2byteOpaque</SHORT-NAME>
+                                  <BYTE-ORDER>OPAQUE</BYTE-ORDER>
+                                  <SIZE-OF-ARRAY-LENGTH-FIELD>2</SIZE-OF-ARRAY-LENGTH-FIELD>
+                                  <SIZE-OF-STRING-LENGTH-FIELD>2</SIZE-OF-STRING-LENGTH-FIELD>
+                                  <SIZE-OF-STRUCT-LENGTH-FIELD>2</SIZE-OF-STRUCT-LENGTH-FIELD>
+                                  <SIZE-OF-UNION-LENGTH-FIELD>2</SIZE-OF-UNION-LENGTH-FIELD>
+                                  <SIZE-OF-UNION-TYPE-SELECTOR-FIELD>2</SIZE-OF-UNION-TYPE-SELECTOR-FIELD>
+                                </AP-SOMEIP-TRANSFORMATION-PROPS>
+                                <AP-SOMEIP-TRANSFORMATION-PROPS>
+                                  <SHORT-NAME>ApSomeipTransformationPropsLengthField4byteUndefEndian</SHORT-NAME>
+                                  <SIZE-OF-ARRAY-LENGTH-FIELD>4</SIZE-OF-ARRAY-LENGTH-FIELD>
+                                  <SIZE-OF-STRING-LENGTH-FIELD>4</SIZE-OF-STRING-LENGTH-FIELD>
+                                  <SIZE-OF-STRUCT-LENGTH-FIELD>4</SIZE-OF-STRUCT-LENGTH-FIELD>
+                                  <SIZE-OF-UNION-LENGTH-FIELD>4</SIZE-OF-UNION-LENGTH-FIELD>
+                                  <SIZE-OF-UNION-TYPE-SELECTOR-FIELD>4</SIZE-OF-UNION-TYPE-SELECTOR-FIELD>
+                                </AP-SOMEIP-TRANSFORMATION-PROPS>
+                                <AP-SOMEIP-TRANSFORMATION-PROPS>
+                                  <SHORT-NAME>ApSomeipTransformationPropsLengthField4byteOpaque</SHORT-NAME>
+                                  <BYTE-ORDER>OPAQUE</BYTE-ORDER>
+                                  <SIZE-OF-ARRAY-LENGTH-FIELD>4</SIZE-OF-ARRAY-LENGTH-FIELD>
+                                  <SIZE-OF-STRING-LENGTH-FIELD>4</SIZE-OF-STRING-LENGTH-FIELD>
+                                  <SIZE-OF-STRUCT-LENGTH-FIELD>4</SIZE-OF-STRUCT-LENGTH-FIELD>
+                                  <SIZE-OF-UNION-LENGTH-FIELD>4</SIZE-OF-UNION-LENGTH-FIELD>
+                                  <SIZE-OF-UNION-TYPE-SELECTOR-FIELD>4</SIZE-OF-UNION-TYPE-SELECTOR-FIELD>
+                                </AP-SOMEIP-TRANSFORMATION-PROPS>
+                                <AP-SOMEIP-TRANSFORMATION-PROPS>
+                                  <SHORT-NAME>ApSomeipTransformationPropsLengthField2byteLittleEndian</SHORT-NAME>
+                                  <BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</BYTE-ORDER>
+                                  <SIZE-OF-ARRAY-LENGTH-FIELD>2</SIZE-OF-ARRAY-LENGTH-FIELD>
+                                  <SIZE-OF-STRING-LENGTH-FIELD>2</SIZE-OF-STRING-LENGTH-FIELD>
+                                  <SIZE-OF-STRUCT-LENGTH-FIELD>2</SIZE-OF-STRUCT-LENGTH-FIELD>
+                                  <SIZE-OF-UNION-LENGTH-FIELD>2</SIZE-OF-UNION-LENGTH-FIELD>
+                                  <SIZE-OF-UNION-TYPE-SELECTOR-FIELD>2</SIZE-OF-UNION-TYPE-SELECTOR-FIELD>
+                                </AP-SOMEIP-TRANSFORMATION-PROPS>
+                                <AP-SOMEIP-TRANSFORMATION-PROPS>
+                                  <SHORT-NAME>ApSomeipTransformationPropsLengthField4byteLittleEndian</SHORT-NAME>
+                                  <BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</BYTE-ORDER>
+                                  <SIZE-OF-ARRAY-LENGTH-FIELD>4</SIZE-OF-ARRAY-LENGTH-FIELD>
+                                  <SIZE-OF-STRING-LENGTH-FIELD>4</SIZE-OF-STRING-LENGTH-FIELD>
+                                  <SIZE-OF-STRUCT-LENGTH-FIELD>4</SIZE-OF-STRUCT-LENGTH-FIELD>
+                                  <SIZE-OF-UNION-LENGTH-FIELD>4</SIZE-OF-UNION-LENGTH-FIELD>
+                                  <SIZE-OF-UNION-TYPE-SELECTOR-FIELD>4</SIZE-OF-UNION-TYPE-SELECTOR-FIELD>
+                                </AP-SOMEIP-TRANSFORMATION-PROPS>
+                                <AP-SOMEIP-TRANSFORMATION-PROPS>
+                                  <SHORT-NAME>ApSomeipTransformationPropsLengthField1byteBigEndian</SHORT-NAME>
+                                  <BYTE-ORDER>MOST-SIGNIFICANT-BYTE-FIRST</BYTE-ORDER>
+                                  <SIZE-OF-ARRAY-LENGTH-FIELD>1</SIZE-OF-ARRAY-LENGTH-FIELD>
+                                  <SIZE-OF-STRING-LENGTH-FIELD>1</SIZE-OF-STRING-LENGTH-FIELD>
+                                  <SIZE-OF-STRUCT-LENGTH-FIELD>1</SIZE-OF-STRUCT-LENGTH-FIELD>
+                                  <SIZE-OF-UNION-LENGTH-FIELD>1</SIZE-OF-UNION-LENGTH-FIELD>
+                                  <SIZE-OF-UNION-TYPE-SELECTOR-FIELD>1</SIZE-OF-UNION-TYPE-SELECTOR-FIELD>
+                                </AP-SOMEIP-TRANSFORMATION-PROPS>
+                                <AP-SOMEIP-TRANSFORMATION-PROPS>
+                                  <SHORT-NAME>ApSomeipTransformationPropsLengthField4byteBigEndian</SHORT-NAME>
+                                  <BYTE-ORDER>MOST-SIGNIFICANT-BYTE-FIRST</BYTE-ORDER>
+                                  <SIZE-OF-ARRAY-LENGTH-FIELD>4</SIZE-OF-ARRAY-LENGTH-FIELD>
+                                  <SIZE-OF-STRING-LENGTH-FIELD>4</SIZE-OF-STRING-LENGTH-FIELD>
+                                  <SIZE-OF-STRUCT-LENGTH-FIELD>4</SIZE-OF-STRUCT-LENGTH-FIELD>
+                                  <SIZE-OF-UNION-LENGTH-FIELD>4</SIZE-OF-UNION-LENGTH-FIELD>
+                                  <SIZE-OF-UNION-TYPE-SELECTOR-FIELD>4</SIZE-OF-UNION-TYPE-SELECTOR-FIELD>
+                                </AP-SOMEIP-TRANSFORMATION-PROPS>
+                                <AP-SOMEIP-TRANSFORMATION-PROPS>
+                                  <SHORT-NAME>ApSomeipTransformationPropsLengthField1byteOpaque</SHORT-NAME>
+                                  <BYTE-ORDER>OPAQUE</BYTE-ORDER>
+                                  <SIZE-OF-ARRAY-LENGTH-FIELD>1</SIZE-OF-ARRAY-LENGTH-FIELD>
+                                  <SIZE-OF-STRING-LENGTH-FIELD>1</SIZE-OF-STRING-LENGTH-FIELD>
+                                  <SIZE-OF-STRUCT-LENGTH-FIELD>1</SIZE-OF-STRUCT-LENGTH-FIELD>
+                                  <SIZE-OF-UNION-LENGTH-FIELD>1</SIZE-OF-UNION-LENGTH-FIELD>
+                                  <SIZE-OF-UNION-TYPE-SELECTOR-FIELD>1</SIZE-OF-UNION-TYPE-SELECTOR-FIELD>
+                                </AP-SOMEIP-TRANSFORMATION-PROPS>
+                              </TRANSFORMATION-PROPSS>
+                            </TRANSFORMATION-PROPS-SET>
+                          </ELEMENTS>
+                        </AR-PACKAGE>
+                        <AR-PACKAGE>
+                          <SHORT-NAME>TransformationPropsToServiceInterfaceElementMappingSets</SHORT-NAME>
+                          <ELEMENTS>
+                            <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                              <SHORT-NAME>transformationPropsToServiceInterfaceElementMappingSet_ByteOrderLengthField1byteLittleEndianMapping</SHORT-NAME>
+                              <EVENT-REFS>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/byteorder/IAppCTByteOrderLengthField1byteLittleEndian/ByteOrderEvent1LE</EVENT-REF>
+                              </EVENT-REFS>
+                              <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/com/testing/ct/byteorder/IAppCTByteOrder/TransformationPropsSets/transformationPropsSet/ApSomeipTransformationPropsLengthField1byteLittleEndian</TRANSFORMATION-PROPS-REF>
+                            </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                            <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                              <SHORT-NAME>transformationPropsToServiceInterfaceElementMappingSet_ByteOrderLengthField2byteBigEndianMapping</SHORT-NAME>
+                              <EVENT-REFS>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/byteorder/IAppCTByteOrderLengthField2byteBigEndian/ByteOrderEvent2BE</EVENT-REF>
+                              </EVENT-REFS>
+                              <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/com/testing/ct/byteorder/IAppCTByteOrder/TransformationPropsSets/transformationPropsSet/ApSomeipTransformationPropsLengthField2byteBigEndian</TRANSFORMATION-PROPS-REF>
+                            </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                            <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                              <SHORT-NAME>transformationPropsToServiceInterfaceElementMappingSet_ByteOrderLengthField2byteOpaqueMapping</SHORT-NAME>
+                              <EVENT-REFS>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/byteorder/IAppCTByteOrderLengthField2byteOpaque/ByteOrderEvent2OP</EVENT-REF>
+                              </EVENT-REFS>
+                              <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/com/testing/ct/byteorder/IAppCTByteOrder/TransformationPropsSets/transformationPropsSet/ApSomeipTransformationPropsLengthField2byteOpaque</TRANSFORMATION-PROPS-REF>
+                            </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                            <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                              <SHORT-NAME>transformationPropsToServiceInterfaceElementMappingSet_ByteOrderLengthField4byteundefEndianMapping</SHORT-NAME>
+                              <EVENT-REFS>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/byteorder/IAppCTByteOrderLengthField4byteUndefEndian/ByteOrderEvent4UD</EVENT-REF>
+                              </EVENT-REFS>
+                              <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/com/testing/ct/byteorder/IAppCTByteOrder/TransformationPropsSets/transformationPropsSet/ApSomeipTransformationPropsLengthField4byteUndefEndian</TRANSFORMATION-PROPS-REF>
+                            </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                            <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                              <SHORT-NAME>transformationPropsToServiceInterfaceElementMappingSet_ByteOrderLengthField4byteOpaqueMapping</SHORT-NAME>
+                              <EVENT-REFS>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/byteorder/IAppCTByteOrderLengthField4byteOpaque/ByteOrderEvent4OP</EVENT-REF>
+                              </EVENT-REFS>
+                              <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/com/testing/ct/byteorder/IAppCTByteOrder/TransformationPropsSets/transformationPropsSet/ApSomeipTransformationPropsLengthField4byteOpaque</TRANSFORMATION-PROPS-REF>
+                            </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                            <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                              <SHORT-NAME>transformationPropsToServiceInterfaceElementMappingSet_ByteOrderLengthField2byteLittleEndianMapping</SHORT-NAME>
+                              <EVENT-REFS>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/byteorder/IAppCTByteOrderLengthField2byteLittleEndian/ByteOrderEvent2LE</EVENT-REF>
+                              </EVENT-REFS>
+                              <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/com/testing/ct/byteorder/IAppCTByteOrder/TransformationPropsSets/transformationPropsSet/ApSomeipTransformationPropsLengthField2byteLittleEndian</TRANSFORMATION-PROPS-REF>
+                            </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                            <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                              <SHORT-NAME>transformationPropsToServiceInterfaceElementMappingSet_ByteOrderLengthField4byteLittleEndianMapping</SHORT-NAME>
+                              <EVENT-REFS>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/byteorder/IAppCTByteOrderLengthField4byteLittleEndian/ByteOrderEvent4LE</EVENT-REF>
+                              </EVENT-REFS>
+                              <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/com/testing/ct/byteorder/IAppCTByteOrder/TransformationPropsSets/transformationPropsSet/ApSomeipTransformationPropsLengthField4byteLittleEndian</TRANSFORMATION-PROPS-REF>
+                            </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                            <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                              <SHORT-NAME>transformationPropsToServiceInterfaceElementMappingSet_ByteOrderLengthField1byteBigEndianMapping</SHORT-NAME>
+                              <EVENT-REFS>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/byteorder/IAppCTByteOrderLengthField1byteBigEndian/ByteOrderEvent1BE</EVENT-REF>
+                              </EVENT-REFS>
+                              <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/com/testing/ct/byteorder/IAppCTByteOrder/TransformationPropsSets/transformationPropsSet/ApSomeipTransformationPropsLengthField1byteBigEndian</TRANSFORMATION-PROPS-REF>
+                            </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                            <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                              <SHORT-NAME>transformationPropsToServiceInterfaceElementMappingSet_ByteOrderLengthField4byteBigEndianMapping</SHORT-NAME>
+                              <EVENT-REFS>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/byteorder/IAppCTByteOrderLengthField4byteBigEndian/ByteOrderEvent4BE</EVENT-REF>
+                              </EVENT-REFS>
+                              <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/com/testing/ct/byteorder/IAppCTByteOrder/TransformationPropsSets/transformationPropsSet/ApSomeipTransformationPropsLengthField4byteBigEndian</TRANSFORMATION-PROPS-REF>
+                            </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                            <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                              <SHORT-NAME>transformationPropsToServiceInterfaceElementMappingSet_ByteOrderLengthField1byteOpaqueMapping</SHORT-NAME>
+                              <EVENT-REFS>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/ct/byteorder/IAppCTByteOrderLengthField1byteOpaque/ByteOrderEvent1OP</EVENT-REF>
+                              </EVENT-REFS>
+                              <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/com/testing/ct/byteorder/IAppCTByteOrder/TransformationPropsSets/transformationPropsSet/ApSomeipTransformationPropsLengthField1byteOpaque</TRANSFORMATION-PROPS-REF>
+                            </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                          </ELEMENTS>
+                          <AR-PACKAGES>
+                            <AR-PACKAGE>
+                              <SHORT-NAME>TransformationPropsToServiceInterfaceElementMappings</SHORT-NAME>
+                            </AR-PACKAGE>
+                          </AR-PACKAGES>
+                        </AR-PACKAGE>
+                      </AR-PACKAGES>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

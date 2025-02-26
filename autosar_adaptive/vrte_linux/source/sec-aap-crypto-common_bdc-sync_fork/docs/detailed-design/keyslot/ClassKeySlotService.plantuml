@@ -1,0 +1,24 @@
+@startuml
+
+!include ../common/ClassCommonService.plantuml
+!include ../keystore/ClassKeyStoreService.plantuml
+
+class svc::crypto::handlers::KeySlot {
+        +KeySlot(ara::crypto::ipc::CryptoDataType* shmObj)
+        +ara::crypto::ipc::IPCReturnCode handleClientRequest(const ara::crypto::ipc::IPCRequest& req) override
+
+        -ara::crypto::ipc::IPCReturnCode clear()
+        -ara::crypto::ipc::IPCReturnCode open()
+        -ara::crypto::ipc::IPCReturnCode decrementRefCount()
+        -ara::crypto::ipc::IPCReturnCode saveCopy()
+
+        -ara::crypto::ipc::CryptoDataType* mShmObj
+        -keystore::KeySlotTable& mKSTable
+        -keystore::RAMKeyStore& mRamKS
+}
+
+svc::crypto::handlers::Handler <|-- svc::crypto::handlers::KeySlot
+svc::crypto::handlers::KeySlot *-- svc::crypto::keystore::RAMKeyStore
+svc::crypto::handlers::KeySlot *-- svc::crypto::keystore::KeySlotTable
+
+@enduml

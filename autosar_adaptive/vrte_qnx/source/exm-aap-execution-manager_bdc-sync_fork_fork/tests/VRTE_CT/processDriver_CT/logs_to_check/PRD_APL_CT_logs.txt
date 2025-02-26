@@ -1,0 +1,4 @@
+CTEST: PRD_APL_CT.spawn_terminate_terminateForced
+spawn() successful
+ProcessDriver::terminate() sends SIGTERM
+ProcessDriver::terminateForced() sends SIGKILL

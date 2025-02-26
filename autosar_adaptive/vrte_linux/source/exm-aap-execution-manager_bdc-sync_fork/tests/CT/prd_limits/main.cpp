@@ -1,0 +1,46 @@
+//=============================================================================
+// C O P Y R I G H T
+//-----------------------------------------------------------------------------
+// Copyright (c) 2022 by DENSO Corporation. All rights reserved.
+//
+// This file is property of DENSO Corporation. Any unauthorized copy, use or
+// distribution is an offensive act against international law and may be
+// prosecuted under federal law. Its content is company confidential.
+//=============================================================================
+
+/*! \file
+ *  \brief
+ *  \copyright DENSO Corporation 2021
+ *  \author
+ *  \version
+ *  \remarks   to be changed by user: no <BR>
+ *             platform dependent:    no
+ *
+ *  <B>Description</B>
+ *  -
+ */
+
+#include "gtest/gtest.h"
+#include "test_support.hpp"
+#include "FileSync.hpp"
+#include <unistd.h>
+#include "TestLogger.hpp"
+
+TestLogger logger;
+
+extern "C" void __gcov_flush();
+
+int main(int argc, char* argv[])
+{
+    ::testing::InitGoogleTest(&argc, argv);
+
+    TEST_START("gtest_prd_linux_limits");
+
+    int result = RUN_ALL_TESTS();
+    ASSERT_EQUAL(0, result, "One or more test cases failed.");
+
+    TEST_PASSED();
+
+    return 0;
+}
+

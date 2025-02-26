@@ -1,0 +1,23 @@
+[
+    {
+        "name": "QNX_aarch64_7_1",
+        "toolchainFile": "${workspaceFolder}/cmake/QNX_aarch64_7_1.cmake"
+    },
+    {
+        "name": "QNX_x86_64_7_0",
+        "toolchainFile": "${workspaceFolder}/cmake/QNX_x86_64_7_0.cmake"
+    },
+    {
+        "name": "QNX_x86_64_7_1",
+        "toolchainFile": "${workspaceFolder}/cmake/QNX_x86_64_7_1.cmake"
+    },
+    {
+        "name": "Linux",
+        "toolchainFile": "${workspaceFolder}/cmake/linux.cmake"
+    },
+    {
+        "name": "conan",
+        "environmentSetupScript": "${workspaceFolder}/activate.sh",
+        "toolchainFile": "${workspaceFolder}/conan_toolchain.cmake"
+    }
+]

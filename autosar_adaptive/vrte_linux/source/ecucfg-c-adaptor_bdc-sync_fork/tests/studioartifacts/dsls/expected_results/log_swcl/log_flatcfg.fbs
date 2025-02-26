@@ -1,0 +1,77 @@
+namespace LOGFlatBuffer;
+
+// LOG version 3.0
+
+file_identifier "BLOG";
+file_extension "bin";
+
+enum LogStorageOverwriteStrategy : byte {
+  DISCARD_OLD = 0, // DISCARD_OLD
+  DISCARD_NEW = 1  // DISCARD_NEW
+}
+
+table LOGEcuCfg {
+  functionCluster: string (id:0);
+  versionMajor: int (id:1);
+  versionMinor: int (id:2);
+  dltSinksDaemon: [DltSinkDaemon] (id:3);
+  userConfig: [UserConfig] (id:4);
+  dltSinksUser: [DltSinkUser] (id:5);
+  dltApplication: [DltApplication] (id:6);
+  dltContext: [DltContext] (id:7);
+}
+
+table DltSinkDaemon {
+  ruleContextKey: string (id:0);
+  category: int (id:1);
+  nonVerboseMode: bool (id:2);
+  defaultLogLevel: int (id:3);
+  logStoragePath: string (id:4);
+  logStorageMaxFileSizeB: int (id:5);
+  logStorageMaxNoFiles: int (id:6);
+  logStorageSyncBehavior: int (id:7);
+  logStorageSpecificSizeB: int (id:8);
+  logStorageOverwriteStrategy: LogStorageOverwriteStrategy (id:9);
+  application: DltApplication (id:10);
+  context: DltContext (id:11);
+}
+
+table UserConfig {
+  ruleContextKey: string (id:0);
+  queueSize: int (id:1);
+  sessionIdSupport: bool (id:2);
+  disableLogging: bool (id:3);
+  defaultChannelContextId: string (id:4);
+  defaultChannelContextDescription: string (id:5);
+  defaultLibQueueSize: int (id:6);
+  defaultApplicationId: string (id:7);
+  defaultApplicationDescription: string (id:8);
+  receiverThreadName: string (id:9);
+  ipcPath: string (id:10);
+  ipcUserDirPath: string (id:11);
+  fifoWaitMillisec: int (id:12);
+  fifoAgainWait: int (id:13);
+  application: DltApplication (id:14);
+}
+
+table DltSinkUser {
+  ruleContextKey: string (id:0);
+  category: int (id:1);
+  nonVerboseMode: bool (id:2);
+  defaultLogLevel: int (id:3);
+  context: DltContext (id:4);
+}
+
+table DltApplication {
+  ruleContextKey: string (id:0);
+  id: string (id:1);
+  description: string (id:2);
+}
+
+table DltContext {
+  ruleContextKey: string (id:0);
+  id: string (id:1);
+  description: string (id:2);
+}
+
+root_type LOGEcuCfg;

@@ -1,0 +1,5 @@
+CTEST: FGCTRL_FGClient_CT.FuncGroupStateChanged_with_two_params_And_SendMessage
+FuncGroupController::FuncGroupStateChanged(_, _) successfully executed
+PipcChannelSTM::SendMessage successfully executed
+CTEST: FGCTRL_FGClient_CT.FuncGroupStateChanged_with_three_params
+FuncGroupController::FuncGroupStateChanged(_, _, _) successfully executed

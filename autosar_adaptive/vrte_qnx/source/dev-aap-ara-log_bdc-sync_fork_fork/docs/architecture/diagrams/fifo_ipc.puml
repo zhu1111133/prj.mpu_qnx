@@ -1,0 +1,14 @@
+@startuml
+
+    [dlt-daemon] -> client_ipc
+    () client_ipc -> [dlt-viewer]
+    package "safety-relevant app" {
+    [dlt-daemon] --> user_ipc
+    user_ipc -> [librb-aralog-*]
+    }
+    package "QM app" {
+    user_ipc --> [libdlt]
+    [libdlt] - [dlt-qnx-system] : link
+    }
+
+@enduml

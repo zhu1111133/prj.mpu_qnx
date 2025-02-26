@@ -1,0 +1,31 @@
+//=====================================================================================
+// C O P Y R I G H T
+//-------------------------------------------------------------------------------------
+// @copyright (c) 2023 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+//
+// The reproduction, distribution and utilization of this file as
+// well as the communication of its contents to others without express
+// authorization is prohibited. Offenders will be held liable for the
+// payment of damages. All rights reserved in the event of the grant
+// of a patent, utility model or design.
+//=====================================================================================
+
+#ifndef PIPC_RTE_PROVIDERENDPOINT_HPP
+#define PIPC_RTE_PROVIDERENDPOINT_HPP
+
+#include "mocks/pipc/protocol/Mock_DefaultLayer.hpp"
+#include "mocks/pipc/session/Mock_ProviderEndpoint.hpp"
+
+namespace pipc
+{
+namespace session
+{
+template<size_t NUsers,
+         typename TAppLayer     = protocol::mock::Mock_DefaultLayer,
+         typename TAppPtmpLayer = protocol::mock::Mock_DefaultLayer>
+using ProviderEndpoint = mock::Mock_ProviderEndpoint<NUsers, TAppLayer, TAppPtmpLayer>;
+
+} // namespace session
+} // namespace pipc
+
+#endif // PIPC_RTE_PROVIDERENDPOINT_HPP

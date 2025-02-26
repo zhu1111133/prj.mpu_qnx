@@ -1,0 +1,38 @@
+@startuml
+
+title "Processes mapped to MachineFG FunctionGroupStates" 
+
+  rectangle "MachineFG" as mfg <<FunctionGroup>> {
+    rectangle "Verify" as mfg_verify <<FunctionGroupState>>
+  }
+  
+  rectangle "state_machine_\nagent_01_\nproxy_process" as agent1_proxy <<Process>>
+  rectangle "state_machine_\nagent_02_\nproxy_process" as agent2_proxy <<Process>>
+  rectangle "state_machine_\ncontroller_\nproxy_process" as controller_proxy <<Process>>
+  rectangle "state_machine_\none_shot_agent1_\nproxy_process" as agent1_one <<Process>>
+  rectangle "state_machine_\none_shot_agent2_\nproxy_process" as agent2_one <<Process>>
+  rectangle "state_machine_\none_shot_\nproxy_process" as stm_one <<Process>>
+  rectangle "triggerOut\n_agent_01_\nproxy_process" as trigOuta1 <<Process>>
+  rectangle "triggerOut\n_agent_02_\nproxy_process" as trigOuta2 <<Process>>
+  rectangle "triggerOut_\ncontroller_\nproxy_process" as trigOutCon <<Process>>
+  rectangle "triggerOut_one_\nshot_agent1_\nproxy_process" as trigOuta1one <<Process>>
+  rectangle "triggerOut_one_\nshot_agent2_\nproxy_process" as trigOuta2one <<Process>>
+  rectangle "triggerOut_\none_shot_\nproxy_process" as trigOutOne <<Process>>
+  rectangle "update_allowed\n_proxy_process" as updproxy <<Process>>
+
+  mfg_verify -up-> agent1_proxy
+  mfg_verify -up-> agent2_proxy
+  mfg_verify -up-> controller_proxy
+  mfg_verify -up-> agent2_one
+  mfg_verify -up-> stm_one
+  mfg_verify -up-> trigOuta2
+  mfg_verify -up-> trigOutOne
+  mfg_verify -up-> updproxy
+  mfg_verify -up-> trigOuta2one
+  mfg_verify -down-> agent1_one
+  mfg_verify -down-> trigOuta1
+  mfg_verify -down-> trigOutCon
+  mfg_verify -down-> trigOuta1one
+
+
+@enduml

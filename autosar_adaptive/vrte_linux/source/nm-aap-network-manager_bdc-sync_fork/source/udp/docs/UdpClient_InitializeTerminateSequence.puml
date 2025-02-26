@@ -1,0 +1,33 @@
+@startuml CUdpClient initialize / terminate sequence
+title "CUdpClient initialize / terminate sequence"
+
+skinparam backgroundcolor transparent
+skinparam Shadowing false
+participant CNmMain
+participant CNmMessage
+participant CUdpClient
+
+note across : initialize sequence
+create CNmMessage
+CNmMain -> CNmMessage
+create CUdpClient
+CNmMain -> CUdpClient
+note over CUdpClient : bind socket and set socket option
+
+CNmMain -> CUdpClient : startSendingThread
+CNmMessage <- CUdpClient : registerNmMessageSendRequestHandler()
+note right : register onSendRequestReceived() as a handler\nthat detect requests to send a NM message.
+CUdpClient -> CUdpClient : sendingThread
+note right : this function is executed using a thread dedicated to CUdpClient.
+CUdpClient -> CUdpClient : sleep until send request is received
+
+...
+...
+
+note across : terminate sequence
+CNmMain -> CNmMain : killSwitch is detected
+CNmMain -> CUdpClient : stopSendingThread
+CUdpClient -> CUdpClient : stop sendingThread
+CNmMessage <- CUdpClient : unregisterNmMessageSendRequestHandler()
+
+@enduml

@@ -1,0 +1,91 @@
+@startuml SequenceImportObjectKSP
+
+actor User
+
+box "SVC" 
+participant "//svc::crypto::providers::provider//\n**CryptoProviderImpl**" as CrypPvdr
+participant "//svc::crypto::ksp//\n**KeyStorageProvider**" as KSP
+participant "//svc::crypto::importfmt//\n**Decoder**" as fmtDecode
+participant "//svc::crypto::ksp//\n**KeySlotManager**" as KSManager
+participant "//svc::crypto::ksp//\n**RuntimeKeyContainer**" as RuntimeKeyContainer
+participant "//svc::crypto::ksp//\n**DeploymentManager**" as DepMgr
+participant "//svc::crypto::config//\n**IKeyManagerConfig**" as KsConfig
+participant "//svc::crypto::providers//\n**DeploymentConfig**" as DepConfig
+participant "//svc::crypto::ksp::deployment//\n**IPersistentKeyManager**" as PerKeyMgr
+participant "//svc::crypto::ksp::deployment//\n**IRuntimeObject**" as RunKeyMgr
+end box
+
+User -> CrypPvdr : ImportObject(..)
+CrypPvdr -> KSP : ImportToIOInterface(ioi, data, \n     provider, expectedObject, isEportable)
+note right : provider is introduced
+
+KSP -> fmtDecode : Decode(importObject)
+
+alt#Gold #PaleGreen Decoding Successful
+        KSP <-- fmtDecode : Decoding done
+else #LightPink Decoding returning error
+        KSP <-- fmtDecode : CryptoErrc::kUnexpectedValue
+        CrypPvdr <-- KSP : CryptoErrc::kUnexpectedValue
+        User <-- CrypPvdr : CryptoErrc::kUnexpectedValue
+end
+
+alt #LightPink xpectedObject != Undefined && expectedObject != importObject.contentProps.mObjectType
+        CrypPvdr <-- KSP : CryptoErrc::kBadObjectType
+        User <-- CrypPvdr : CryptoErrc::kBadObjectType
+end
+
+KSP -> KSP : getContainerProps(ioi)
+activate KSP
+    note over KSP
+            Validate the target Ioi and get the destIoi Container Props which 
+            describes provider, deployment, and encoding format
+    end note 
+
+    KSP -> KSP : IsIOInterfaceValid(ioi)
+    alt#Gold #PaleGreen Valid Ioi
+            KSP <-- KSP : OK
+    else #LightPink Invalid Ioi
+            KSP <-- KSP : CryptoErrc::kModifiedResource
+            CrypPvdr <-- KSP : CryptoErrc::kModifiedResource
+            User <-- CrypPvdr : CryptoErrc::kModifiedResource
+    end
+
+    KSP -> KSP : isIoiKeySlot(ioi)
+    KSP <-- KSP : keySlotStatus
+    alt keySlotStatus == True
+            KSP --> KSManager : getResourceId
+            KSP <-- KSManager : resourceId
+            KSP --> RuntimeKeyContainer : GetContentProps(resourceId)
+            KSP <-- RuntimeKeyContainer: contentProps
+            alt Getting contentProps Successful
+                KSP <-- KSP : contentProps.ContainerProps
+            else Getting contentProps returned error
+                note right of KSP
+                        In case of no content props being available, the container props of the key slot are 
+                        identified from the configuration data which defines the deployment and associated
+                        provider for the keyslot
+                end note
+                KSP --> KsConfig: getKeyDeployment(ioi.Id)
+                KSP <-- KsConfig: deployment
+                KSP --> KsConfig: getAssociatedProviderHandle(ioi.Id)
+                KSP <-- KsConfig: provider
+                KSP <-- KSP: ContainerProps (deployment + provider is filled)
+            end
+    else False
+            KSP --> RuntimeKeyContainer : GetContentProps(actualResourceId)
+            KSP <-- RuntimeKeyContainer : contentProps
+            KSP <-- KSP : contentProps.ContainerProps
+    end
+deactivate KSP
+
+note over KSP
+    ContainerProps of the import object are updated with
+     - deployment type of the destination ioi
+     - provider according to function arg
+     - encoding format according the decoded info
+end note
+KSP --> KSP : Update the importData containerProps
+
+KSP -> KSP : isIoiKeySlot(ioi)
+KSP <-- KSP : keySlotStatus
+@enduml

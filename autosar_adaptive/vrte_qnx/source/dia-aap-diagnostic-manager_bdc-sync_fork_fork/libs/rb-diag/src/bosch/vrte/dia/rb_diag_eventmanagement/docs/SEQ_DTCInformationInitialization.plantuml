@@ -1,0 +1,87 @@
+@startuml
+' @copyright 2021-2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+
+title ara::diag::DTCInformation Initialization and notification
+skinparam wrapWidth 200
+
+participant "bosch::vrte::dia::rb_diag_common::\nara_com::CAraComProxyFactory" as dtcinfo_proxy_factory
+boundary "bosch::vrte::dia::rb_diag_eventmanagement::ara_com::\ndtcinformation::proxy::CRbDiagDTCInformationProxy" as dtcinfo_proxy
+
+participant "ara::diag::internal::\nDTCInformationImpl" as handler
+participant "ara::diag::\nDTCInformation" as api
+participant "Swc1::\nDTCInformationUser" as asw
+
+== Initialization ==
+
+]->asw**: DTCInformationUser(\ncontext="MyExecutable/RootSwComposition/Swc1")
+activate asw
+    note left: The application SWC gets the context passed in from the outside in case the Swc1 is instantiated multiple times. The context is the list of shortnames of the path from the executable through the SwComponentType hierarchy to the SwComponentType being instantiated, separated by "/". It then appends the shortname of the port as specified in the AdaptiveApplicationSwComponentType for Swc1.
+    asw->api**: DTCInformation(\nara::core::InstanceSpecifier(context + "/RPort_DiagnosticDTCInformation"))
+    activate api
+        api->handler**: impl = std::make_unique<DTCInformationImpl>(specifier)
+        activate handler
+            handler->handler : m_dtcInformationCfg_sp( getDTCInformaitonPtrFromFlatbuffer( f_specifier ) )
+            handler->handler++ : m_proxy(getDTCInformationProxy(f_specifier))
+
+                handler -> handler : aracom_specifier = ara::core::InstanceSpecifier( ara::core::String( f_aradiag_specifier.ToString() ) + "__rCRbDiagDTCInformation" )
+                handler -> dtcinfo_proxy_factory++ : getSingleProxyHandle(aracom_specifier)
+                    ref over dtcinfo_proxy_factory
+                    see bosch::vrte::dia::rb_diag_common::ara_com::CAraComProxyFactory Detailed Design
+                    end ref
+                return
+        return
+    return
+...
+
+== Runtime ==
+
+]->asw++
+    asw->api++: result = SetDTCStatusChangedNotifier(notifier=onDTCStatusChange)
+        api->handler++: implSetDTCStatusChangedNotifier(notifier)
+            handler->handler: m_notifier = notifier
+            break !m_notifier
+                handler->dtcinfo_proxy++: DTCStatusChanged.Unsubscribe()
+                    return
+                handler->handler: return (leave method call)
+            end
+            handler->handler++: subscribeAtProxyForDtcStatusChanges()
+                alt m_notifier not null
+                    handler->dtcinfo_proxy++: DTCStatusChanged.SetReceiveHandler(DTCInformationImpl::DtcStatusChangedNotifierCallback))
+                        return
+                    handler->dtcinfo_proxy++: DTCStatusChanged.Subscribe(kMaxSampleCount)
+                        note right: kMaxSampleCount is statically defined (currently 3).
+                        return
+                end
+                return
+            return
+        return
+    return
+...
+    [->dtcinfo_proxy: ara::com event update notification
+
+    dtcinfo_proxy->handler++: DTCStatusChangedNotifierCallback()
+        handler->dtcinfo_proxy++: DTCStatusChanged.GetNewSamples(callback)
+            loop Samples available
+                dtcinfo_proxy->handler++: callback(samplePtr)
+                break !samplePtr
+                    handler->handler: log error and return
+                end
+                break !m_notifier
+                    handler->handler: log error and return
+                end
+                handler->asw++: onDTCStateChanged(samplePtr->result)
+                    asw->asw: do something with the new value
+                    return
+                return
+            end
+            return
+        return
+...
+
+== Destruction ==
+]->asw!!
+    asw->api!!
+        api->handler!!
+            handler->dtcinfo_proxy!!
+
+@enduml

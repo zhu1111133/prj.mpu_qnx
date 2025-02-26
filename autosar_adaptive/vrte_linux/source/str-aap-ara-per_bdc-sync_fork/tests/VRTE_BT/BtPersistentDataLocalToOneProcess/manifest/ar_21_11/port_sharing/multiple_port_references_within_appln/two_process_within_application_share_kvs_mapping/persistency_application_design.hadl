@@ -1,0 +1,16 @@
+import AUTOSAR.StdTypes.uint8_t
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.iKeyValueStorage
+package RB.VRTE.PER.APP_DESIGN.INTERFACES.APP_SWC_TYPE {
+	component ASWC {
+		require KeyValueStorage for iKeyValueStorage
+	}
+}
+
+package RB.VRTE.PER.APP_DESIGN.INTERFACES {
+	interface<PerKeyValueStorage> iKeyValueStorage {
+		minimumSustainedSize = 1024
+		redundancy = NONE
+		updateStrategy = KEEP_EXISTING
+		dataTypeForSerializationRefs of uint8_t
+	}
+}

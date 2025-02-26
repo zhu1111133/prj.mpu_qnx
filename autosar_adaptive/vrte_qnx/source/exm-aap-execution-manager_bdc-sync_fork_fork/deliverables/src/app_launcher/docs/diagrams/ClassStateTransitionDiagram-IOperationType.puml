@@ -1,0 +1,22 @@
+@startuml
+hide empty description
+
+    state "No Operation" as NoOperation
+    state "Starting" as Starting
+    state "Check Unexpected Termination" as CheckUnexpectedTermination
+    state "Stopping" as Stopping
+
+    [*] --> NoOperation
+
+    NoOperation ---> Starting : A1:Process Start Request
+
+    Starting ---> CheckUnexpectedTermination : B1:Process Running Transition
+    Starting --> Stopping : B2:Process Stop Request
+    Starting --> NoOperation : B3:Process Restart (kRunning Timeout), \n B4:Process Spawn Failed, \n B5:kRunning Timeout, \n B6:Process Termination Detection
+
+    CheckUnexpectedTermination --> Stopping : C1:Process Stop Request
+    CheckUnexpectedTermination --> NoOperation : C2:Process Termination Detection (Oneshot), \n C3:Process Termination Detection
+
+    Stopping --> NoOperation : D1:Process Termination Detection, \n D2:Process Termination Timeout
+
+@enduml

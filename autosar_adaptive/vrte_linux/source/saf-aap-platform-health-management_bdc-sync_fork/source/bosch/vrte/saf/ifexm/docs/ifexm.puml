@@ -1,0 +1,31 @@
+@startuml
+
+!include ../../../../../../docs/architecture/components/_comp-style-sheet.puml
+!include ../../../../../../docs/architecture/components/_comp-default-legend.puml
+
+component IfExm 
+component Common
+component Logging
+component Timers
+
+interface ProcessStateReader 
+interface ProcessState 
+
+package "Package:\nexm-processstate-client-lib" as EXM #LightSteelBlue  {
+    interface "PublicInterface:\nIProcessStateClient" as IProcessStateClient #LightCyan
+}
+
+'Exported Interfaces
+IfExm .. ProcessStateReader : provides
+IfExm .. ProcessState : provides
+
+'Required Interfaces
+Common .. Observable
+    Observable ).. IfExm
+IProcessStateClient ).. IfExm
+Logging .. PhmLogger
+    PhmLogger ).. IfExm
+Timers .. OsClock
+    OsClock ).. IfExm
+
+@enduml

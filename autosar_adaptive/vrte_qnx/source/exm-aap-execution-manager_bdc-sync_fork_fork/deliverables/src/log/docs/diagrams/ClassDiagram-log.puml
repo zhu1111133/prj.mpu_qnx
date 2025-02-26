@@ -1,0 +1,77 @@
+@startuml
+skinparam groupInheritance 1
+
+set namespaceSeparator ::
+
+namespace ara #LightCoral {
+    namespace log {
+        class Logger
+    }
+}
+
+'namespace EXM_daemon #LightYellow {
+
+exm::log::ILog <|-- exm::log::Logger
+exm::log::Logger *-- ara::log::Logger
+exm::log::Logger *-left- exm::utils::Mutex
+exm::log::ILog --> exm::log::Attributes: uses
+
+exm::log::ILogStaticDataAccessor <|-- exm::mfe::ManifestFrontEnd
+exm::fga::IFuncGroupUniqueIdTranslator <|-down-- exm::mfe::ManifestFrontEnd
+'}
+
+interface exm::log::ILog {
+__ Variables __
+__ Methods __
++ ~ILog()
++  void Log(const Severity severity, const MessageString& message) = 0
++  StdReturnType Lock() = 0
++  StdReturnType Unlock() = 0
++  SetLogger(log::ILog& logger_, log::ILogStaticDataAccessor& istatDataAccessor_,
+                fga::IFuncGroupUniqueIdTranslator& funcIdtranslator_)
++  void LogStop() = 0
++  void SetLogLevel(const Severity severity)
+}
+
+class exm::log::Logger {
+__ Variables __
+-  ara::log::Logger* aralogger = nullptr
+-  utils::Mutex m_guard
+-  bool logStopFlg{false}
+__ Methods __
++  ~Logger( )
++  Logger() noexcept
++  void LogStop() override
++  void Log(const Severity severity, const MessageString& message)
++  StdReturnType Lock() override
++  StdReturnType Unlock() override
+}
+
+'struct exm::log::Attributes  {
+class exm::log::Attributes  {
+    + log::ILog* logger = nullptr
+    + log::ILogStaticDataAccessor* processAccessor
+    + fga::IFuncGroupUniqueIdTranslator* funcGroupAccessor
+    + Severity LogSeverityLevel = Severity::INFO
+}
+
+interface exm::log::ILogStaticDataAccessor {
+__ Variables __
+__ Methods __
++  StdReturnType GetProcessName(AppInstId appId, char** processName) = 0
++  ~ILogStaticDataAccessor()
+}
+
+interface exm::fga::IFuncGroupUniqueIdTranslator {
+__ Variables __
+__ Methods __
++ ~IFuncGroupUniqueIdTranslator()
++ StdReturnType GetFuncGroup(FuncGroupId funcGroupId, FuncGroupName& funcGroupName) = 0
++ FuncGroupId GetFuncGroupId(const char* const functionGroup) = 0
++ StdReturnType GetFuncGroupState(FuncGroupId funcGroupId,
+            FuncGroupStateId funcGroupStateId, fga::FuncGroupStateName& funcGroupState) = 0
++ FuncGroupStateId GetFuncGroupStateId(FuncGroupId funcGroupId,
+            const char funcGroupState[utils::MAXSIZE_FUNC_GROUP_OR_STATE_ARPATH]) = 0
+}
+
+@enduml

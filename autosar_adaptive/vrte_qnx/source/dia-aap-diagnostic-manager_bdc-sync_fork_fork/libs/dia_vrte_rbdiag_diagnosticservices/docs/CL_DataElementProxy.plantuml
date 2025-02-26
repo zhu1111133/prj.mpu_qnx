@@ -1,0 +1,40 @@
+@startuml DataElementProxy Static view
+' @copyright 2023 ETAS GmbH. All rights reserved.
+
+title DataElementProxy Static view
+
+skinparam wrapWidth 500
+set namespaceSeparator ::
+
+namespace dia {
+   namespace vrte {
+      namespace rbdiag {
+         namespace diagnosticservices {
+            interface IUdsServiceHandlerWrapper
+            interface IDataIdentifierReader 
+            {
+               {abstract} +ara::core::Future<bosch::vrte::dia::rb_diag_udsservices::ServiceResponse> read (f_message: std::shared_ptr<ukernel::Message>)
+               {abstract} +ara::core::Future<bosch::vrte::dia::rb_diag_udsservices::ServiceResponse> readWithPadding(f_message: const std::shared_ptr<ukernel::Message> , f_paddingValue: std::uint8_t)
+               {abstract} +void cancel ()
+            }
+            struct ProcessProxyHandler
+            {
+               processProxy: std::shared_ptr<IUdsServiceHandlerWrapper>
+               araDiagInstanceSpecifier: ara::core::String                            
+               byteOffset: std::uint32_t
+               minDataElementLength: std::uint32_t    
+            }
+            class DataElementProxy implements IDataIdentifierReader 
+            {
+               +DataElementProxy(f_processProxyHandlerLst: std::vector<ProcessProxyHandler>&&, f_maxResponseLength: std::uint32_t)
+               +ara::core::Future<bosch::vrte::dia::rb_diag_udsservices::ServiceResponse> read (f_message: std::shared_ptr<ukernel::Message>) @override
+               +ara::core::Future<bosch::vrte::dia::rb_diag_udsservices::ServiceResponse> readWithPadding(f_message: const std::shared_ptr<ukernel::Message> , f_paddingValue: std::uint8_t) @override
+               +void cancel () @override
+            }
+
+         }
+      }  
+   }
+}
+
+@enduml

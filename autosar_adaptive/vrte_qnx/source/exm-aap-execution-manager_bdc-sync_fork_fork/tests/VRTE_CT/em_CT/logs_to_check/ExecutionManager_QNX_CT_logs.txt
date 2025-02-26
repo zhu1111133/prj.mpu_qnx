@@ -1,0 +1,7 @@
+CTEST: ExecutionManager_QNX_CT.EM_Start
+ExecutionManagerBase::start successfully executed
+ExecutionManagerBase::cancel successfully executed
+ExecutionManagerBase::join successfully executed
+ExecutionManagerBase::ParseArguments executed
+ExecutionManagerBase::getILogStaticDataAccessor successfully executed
+ExecutionManagerBase::getIFuncGroupUniqueIdTranslator successfully executed

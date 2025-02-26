@@ -1,0 +1,50 @@
+@startuml
+
+class com::service_deployment::Proxy
+
+class "<MyService>Proxy" as proxy extends com::service_deployment::Proxy{
+  + ServiceHandle
+  +{static} ara::core::Result<ara::com::ServiceHandleContainer<HandleType>> FindService(ara::com::InstanceIdentifier instance)
+  +{static} ara::core::Result<ara::com::ServiceHandleContainer<HandleType>> FindService(ara::com::InstanceSpecifier instance)
+  +{static} ara::core::Result<ara::com::FindServiceHandle> StartFindService(ara::com::FindServiceHandler<MyServiceProxy::HandleType> handler, ara::com::InstanceIdentifier instance)
+  +{static} ara::core::Result<ara::com::FindServiceHandle> StartFindService(ara::com::FindServiceHandler<MyServiceProxy::HandleType> handler, ara::com::InstanceSpecifier instance)
+  +{static} void StopFindService(FindServiceHandle handle)
+}
+
+class "ProxyEvent" as event <<MyEventType>>{
+  + ara::core::Result<void> Subscribe(size_t maxSampleCount)
+  + void Unsubscribe() 
+  + ara::com::SubscriptionState GetSubscriptionState()
+  + ara::core::Result<void> SetReceiveHandler(ara::com::EventReceiveHandler handler)
+  + ara::core::Result<void> UnsetReceiveHandler()
+  + ara::core::Result<std::size_t> GetNewSamples(F &&f, std::size_t maxNumberOfSamples = std::numeric_limits<std::size_t>::max())
+  + ara::core::Result<void> SetSubscriptionStateChangeHandler(ara::com::SubscriptionStateChangeHandler handler)
+  + void UnsetSubscriptionStateChangeHandler()
+  + std::size_t GetFreeSampleCount() 
+  + ara::com::e2e::SMState GetE2EStateMachineState()
+}
+class "ProxyMethod" as method <<MyMethodType>>{
+  + ara::core::Future<MethodOutput_T> operator()(const TArgs... args)
+  + ara::com::e2e::SMState GetE2EStateMachineState()
+}
+class "ProxyField" as field <<MyFieldType, HasGetter, HasSetter, HasNotify>>{
+  + ara::core::Result<void> Subscribe(size_t maxSampleCount)
+  + void Unsubscribe()
+  + ara::com::SubscriptionState GetSubscriptionState()
+  + ara::core::Result<void> SetReceiveHandler(ara::com::EventReceiveHandler handler)
+  + ara::core::Result<void> UnsetReceiveHandler()
+  + ara::core::Result<std::size_t> GetNewSamples(F &&f, std::size_t maxNumberOfSamples = std::numeric_limits<std::size_t>::max())
+  + ara::core::Result<void> SetSubscriptionStateChangeHandler(ara::com::SubscriptionStateChangeHandler handler)
+  + void UnsetSubscriptionStateChangeHandler()
+  + std::size_t GetFreeSampleCount() 
+  + ara::com::e2e::SMState GetE2EStateMachineState()
+  + ara::core::Future<FieldType> Get()
+  + ara::core::Future<FieldType> Set(const FieldType &value)
+}
+proxy "0..*" *--> event
+proxy "0..*" *--> method
+proxy "0..*" *--> field
+field "0..2" *-->method
+field "0..1" *--> event
+
+@enduml

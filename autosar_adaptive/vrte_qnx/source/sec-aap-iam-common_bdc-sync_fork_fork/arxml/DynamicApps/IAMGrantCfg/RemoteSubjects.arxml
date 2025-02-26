@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00049.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="2aa5315b-5b3c-47d0-90c7-0f9267850abf">
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Examples</SHORT-NAME>
+              <ELEMENTS>
+                <IP-IAM-REMOTE-SUBJECT>
+                  <SHORT-NAME>IAMCofigExampleRemoteSubject</SHORT-NAME>
+                  <AUTHENTIC-CONNECTION-PROPSS>
+                    <IP-IAM-AUTHENTIC-CONNECTION-PROPS>
+                      <IP-PROTOCOL>TCP</IP-PROTOCOL>
+                      <LOCAL-NETWORK-ENDPOINT-REF DEST="ETHERNET-PHYSICAL-CHANNEL">/RB/VRTE/CommuncationClusters/FlexibleSafety_MD_EthernetCluster/FlexibleSafety_MD_PhysicalChannel</LOCAL-NETWORK-ENDPOINT-REF>
+                      <REMOTE-NETWORK-ENDPOINT-REF DEST="ETHERNET-PHYSICAL-CHANNEL">/RB/VRTE/CommuncationClusters/FlexibleSafety_MD_EthernetCluster/FlexibleSafety_MD_PhysicalChannel</REMOTE-NETWORK-ENDPOINT-REF>
+                    </IP-IAM-AUTHENTIC-CONNECTION-PROPS>
+                  </AUTHENTIC-CONNECTION-PROPSS>
+                </IP-IAM-REMOTE-SUBJECT>
+                <IP-IAM-REMOTE-SUBJECT>
+                  <SHORT-NAME>IAMCofigExampleRemoteSubject2</SHORT-NAME>
+                  <AUTHENTIC-CONNECTION-PROPSS>
+                    <IP-IAM-AUTHENTIC-CONNECTION-PROPS>
+                      <IP-PROTOCOL>TCP</IP-PROTOCOL>
+                      <LOCAL-NETWORK-ENDPOINT-REF DEST="ETHERNET-PHYSICAL-CHANNEL">/RB/VRTE/CommuncationClusters/FlexibleSafety_MD_EthernetCluster/FlexibleSafety_MD_PhysicalChannel</LOCAL-NETWORK-ENDPOINT-REF>
+                      <REMOTE-NETWORK-ENDPOINT-REF DEST="ETHERNET-PHYSICAL-CHANNEL">/RB/VRTE/CommuncationClusters/FlexibleSafety_MD_EthernetCluster/FlexibleSafety_MD_PhysicalChannel</REMOTE-NETWORK-ENDPOINT-REF>
+                    </IP-IAM-AUTHENTIC-CONNECTION-PROPS>
+                  </AUTHENTIC-CONNECTION-PROPSS>
+                </IP-IAM-REMOTE-SUBJECT>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

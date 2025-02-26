@@ -1,0 +1,30 @@
+' \copyright  (c) 2022 Robert Bosch GmbH. All rights reserved.
+'
+@startuml name
+title MultipleRead FSM
+
+[*] --> TopLevelState 
+
+state TopLevelState {
+
+    [*] --> IdleState
+
+    IdleState : entry / vFsmReset
+    IdleState : evIdle
+
+    IdleState --> ProcessingState : evStartProcessing
+
+    state ProcessingState {
+
+        ProcessingState : entry / {vFsmPrepareProcessing vFsmStartProcessingTimer vFsmProcessDID}
+        ProcessingState : exit / vFsmStopProcessingTimer
+        ProcessingState : evResponseReceived / vFsmEvaluateResponse ^ evCheckCompletion
+        ProcessingState : evCheckCompletion [!bIsProcessingComplete] / {vFsmSetNextDID vFsmProcessDID}
+
+        ProcessingState ---> IdleState             : evCheckCompletion [bIsProcessingComplete] / vFsmSendResponse\nevTimeout / {vFsmSetErrCode_Timeout vFsmSendResponse}\nevCancel / vFsmHandleCancel
+
+    }
+}
+@enduml
+
+

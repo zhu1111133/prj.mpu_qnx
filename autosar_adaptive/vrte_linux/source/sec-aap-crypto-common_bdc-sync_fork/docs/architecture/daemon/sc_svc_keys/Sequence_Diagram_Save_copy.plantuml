@@ -1,0 +1,236 @@
+@startuml Sequencekeyslot
+
+
+box "sc_svc_keys" 
+        participant "//svc::crypto::handlers//\n**KeySlot**" as Handler
+        participant "//svc::crypto::keystore//\n**KeyStorageProvider**" as KSP
+        participant "//svc::crypto::keystore//\n**KeySlotManager**" as KSManager  
+        participant "//svc::crypto::keystore//\n**RamKeyContainer**" as RamKeyContainer 
+        participant "//svc::crypto::config//\n**IKeyManagerConfig**" as KsConfig
+
+end box
+
+'***********************Save Copy Start**********************
+
+==  KeySlotSaveCopy  ==
+->Handler:handleClientRequest(ReqID::SaveCopy)
+activate Handler
+        note right of Handler
+        Populate keyslotId,Runtime Version,WriteAccess,InstanceHandle for Ioi and Id and RuntimeVersion for Keyslot
+        endnote
+        Handler->KsConfig:fetching kspinstance by using keystorageProviderFactory class using targetKSId.
+        note right of KsConfig
+        ksp instance is created and retruned based on the associated provider, if the a valid targetKSId.
+        endnote
+        activate KsConfig
+                activate Handler
+                        KsConfig-->Handler:ksp
+                  deactivate KsConfig
+                        Handler ->Handler:ksp
+               
+        deactivate Handler       
+        Handler -> KSP :SaveCopyToKeySlot(targetKeySlot, sourceIoiHandle)
+        activate Handler
+                note right of KSP
+                It will check whether IO is valid or not
+                endnote
+                activate KSP
+                        KSP->KSP:IsIOInterfaceValid(IOIHandle)
+                        alt #PaleGreen Successful VaildIO
+                        KSP-->KSP:true
+                        
+                        else #pink Not a Valid IO
+                        Handler<--KSP:CryptoErrc::kModifiedResource
+                        <--Handler:CryptoErrc::kModifiedResource
+                        end
+                        activate KSP
+                         
+                                        KSP -> KSManager:getRuntimeVersionOfKeySlot
+                                        activate KSManager
+                                        KSP<--KSManager:RuntimeVersion
+                        deactivate KSManager
+                        KSP->KSP:getRuntimeVersionOfKeySlot(keySlot.Id) == keySlot.RuntimeVersion
+                        alt#Gold #PaleGreen whenIoIsKeySlot
+                        KSP->KSP:Runtime version is same 
+                        activate KSP
+                        deactivate KSP
+                                               
+                        note right of KSP
+                                when runtimeversion in keyslotable is different than runtimeversion of particular id in keySlotTable  then it will return error
+                                otherwise it will move ahead.
+                        endnote
+                        else #pink RuntimeVersion  different than keySlotTable
+                        Handler<--KSP:CryptoErrc::kModifiedResource
+                        <--Handler:CryptoErrc::kModifiedResource
+                        end
+                        deactivate KSP
+                        alt whenIoIsKeySlot
+                        note right of KSP
+                        when keyslot is IOInterface
+                        endnote
+                        KSP->KsConfig:isKeySlotEmpty()
+                        activate KSP
+                        activate KsConfig
+                        note right of KsConfig
+                        To retrieve deployment for given keyslotId which is key-value pair .i.e
+                        ("SWKeyFile", "/opt/vrte/crypto_daemon/per/type2/customkeyslot1.bin")
+                        endnote                    
+                        KsConfig->KsConfig:getDeployment(keySlotId)
+                        activate KsConfig 
+                        deactivate KsConfig
+                        KsConfig->KsConfig:Deployment.HasValue()
+                        alt #PaleGreen Successful
+                        KsConfig->KsConfig:isFileEmpty(deployment.Value()->DeploymentType.second)
+
+                        else #pink Deployment for KeySlotId not exists returning error
+                        KSP<--KsConfig:CryptoErrc::kRuntimeFault
+                        Handler<--KSP:CryptoErrc::kResourceFault
+                        <--Handler:CryptoErrc::kResourceFault
+                        end
+                        alt #PaleGreen #successful
+                        KsConfig-->KsConfig:fileEmpty==false
+                        KsConfig-->KSP:isKeySlotEmpty==false
+                        KSP -> KSManager:getResourceId(sourceIO.Id)
+                        activate KSManager
+                        activate KSP
+                        KSManager-->KSP:ResourceId
+                        deactivate KSManager
+                        deactivate KSP
+                           
+                        
+                        else #Pink FileEmptyforParticular KSId returning error
+                        KsConfig-->KsConfig:fileEmpty==true
+                        KsConfig-->KSP:isKeySlotEmpty==true
+                        KSP -> Handler:CryptoErrc::kEmptyContainer
+                        <--Handler:CryptoErrc::kEmptyContainer
+                        end
+
+                deactivate KSP
+               
+                alt#Gold  whenIoI is Volatle Container
+                note right of RamKeyContainer
+                It will look for keys in resourcetable  and check its keymaterial
+                endnote
+                KSP -> RamKeyContainer:IsElementEmpty
+                activate KSP
+                activate RamKeyContainer
+                alt #PaleGreen #successful
+                 note left of KSP
+                if the source IOInterface is empty
+                endnote
+                KSP <-- RamKeyContainer:IsElementEmpty==false
+                KSP->RamKeyContainer:DuplicateElement(resourceId,ISReadOnly==true)
+                else #pink #failure
+                KSP --> Handler:CryptoErrc::kEmptyContainer
+                <--Handler:CryptoErrc::kEmptyContainer
+
+            end
+                deactivate RamKeyContainer
+                deactivate KSP               
+                activate KSP
+                activate RamKeyContainer
+                RamKeyContainer->RamKeyContainer:Insert(contentProps,keyData,keyDataSize,IsReadOnly)
+                activate RamKeyContainer
+                note right of RamKeyContainer
+                this will allocateElement,update resourcedata,set ContentProps and mark ksElement as read only
+                endnote
+                deactivate RamKeyContainer
+                note right of KSP
+                update resourceId and sourceIOI InstanceHandle
+                endnote
+                end
+                KSP<--RamKeyContainer:updated deatils
+                deactivate KSP
+                deactivate RamKeyContainer
+               
+                KSP -> KSManager:openKeySlot(keySlotId,rwAccess)
+                 activate KSP
+                activate KSManager
+                KSManager->KSManager:incrementRefCount()
+                activate KSManager
+                deactivate KSManager
+                
+                KSP<--KSManager:Successful
+                deactivate KSP
+                deactivate KSManager
+                KSP -> KSManager:importToKeySlot(id,cacheCryptoHandle)
+                activate KSP
+                activate KSManager 
+                        note right of KSManager
+                        It should look for keySlotId in keySlotTable
+                        endnote
+                        activate KSManager
+                        KSManager->KsConfig:getPrototypeProps(keySlotId)          
+                       
+                                KSManager<--KsConfig:PrototypeProps
+                        
+                        deactivate KsConfig
+                        deactivate KSManager
+                        KSManager->RamKeyContainer:GetContentProps
+                        activate RamKeyContainer
+                                KSManager<--RamKeyContainer:ContentProps
+                        deactivate RamKeyContainer
+                        alt #PaleGreen
+                        KSManager<- KSManager:contentProps.Value().mIsSession=false
+                        else #LightPink
+                        note right of KSManager
+                        contentprops msession is already set as true 
+                        and according to AR this error come  if the source object has property "session"
+                        endnote
+                        KSP<--KSManager:CryptoErrc::kIncompatibleObject
+                        Handler<--KSP:CryptoErrc::kIncompatibleObject
+                        <--Handler:CryptoErrc::kIncompatibleObject
+                        end
+                     
+                        alt #LightGreen contentProps already has session set returning error                    
+                        KSManager->KSManager:protoProps.Value().mObjectType != ara::crypto::CryptoObjectType::kUndefined && protoProps.Value().mObjectType != contentProps.Value().mObjectType              
+                        else #pink update exceeded for KS returning error      
+                        note left of KSManager
+                        update excceded for keyslot
+                        endnote
+                        KSP<--KSManager:CryptoErrc::kContentRestrictions
+                        Handler<--KSP:CryptoErrc::kContentRestrictions
+                        <--Handler:CryptoErrc::kContentRestrictions
+                        end   
+                        activate KSManager
+                        KSManager->KsConfig:update(keySlotId,contentProps,keyMaterialData,targetCounter)
+                        activate KsConfig                   
+                        KSManager<--KsConfig:updated
+                        deactivate KsConfig
+                        activate RamKeyContainer
+                        activate KSManager                
+                        KSManager->RamKeyContainer:IncrementRefCount(cached CryptoHandle is not same resourceId)
+                        activate RamKeyContainer
+                        KSManager<--RamKeyContainer:Incremented       
+                        deactivate RamKeyContainer                 
+                        KSManager->RamKeyContainer:DecrementRefCount(when keyslotid respective cachehandle is not zero(0))
+                        activate RamKeyContainer
+                        KSManager<--RamKeyContainer:decremented
+                        deactivate RamKeyContainer
+                        deactivate KSManager
+                        deactivate RamKeyContainer
+                        deactivate KSManager
+                        deactivate KSP  
+
+                        KSP->KSManager:closeKeySlot(keySlotId,true)
+                        activate KSP
+                        activate KSManager
+                                KSP<--KSManager:closedSuccess
+                        deactivate KSManager
+                        deactivate KSP
+                        note right of KSP
+                        We have come to this point means saveCopy operation was successful so we should incerment runtimeVersion by 1
+                        endnote
+                        KSP-->Handler:resourceId
+                deactivate KSP
+                note left of Handler
+                Handleid,Id_1,RefKeyHandleId,ErrorCode  on shared memory will be updated with \n keySlotIoi->Id,keySlotIoi->RuntimeVersion,refhandle and error code respectively
+                endnote
+                Handler-->Handler:NO_ERROR
+        deactivate Handler
+        <--Handler:NO_ERROR
+deactivate Handler
+
+'*********************save copy end***************************
+
+@endumls

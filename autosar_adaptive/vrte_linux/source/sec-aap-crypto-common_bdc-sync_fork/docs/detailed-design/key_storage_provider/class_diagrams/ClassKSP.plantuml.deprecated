@@ -1,0 +1,36 @@
+@startuml ClassKSP
+
+!include ../../common/ClassListKSP.iuml
+!include ../../common/ClassListConfig.iuml
+hide @unlinked
+
+note as floatingNote
+    1. New Types (Handles) introduced, some new APIs and some new dependencies
+    2. Merge of IRamKeyContainer methods to IKeyStorageProvider
+    3. Discuss DN KSID
+       - Does not comply to current IOIInterface handling (isKeySlot determined based on IOIId)
+       - If KSID is only means of access control, InstanceSpecifier & UID have to be kept secret
+    4. Access Control on IKeyContainer (or the methods on it)
+       - Not covered by KSID
+end note
+
+note bottom of IRamKeyContainer
+        Setters and Getters for ContentProps and individual Parts of the ContentProps can be added as per demand
+end note
+
+ICryptoProvider --> KeyStorageProviderFactory
+
+KeyStorageProviderFactory o-- "1..*" IKeyStorageProvider
+KeyStorageProviderFactory --> ConfigFactory
+ConfigFactory o-- IKeyManagerConfig
+
+IKeyStorageProvider --> ConfigFactory
+IKeyStorageProvider o-- "1..1" IRamKeyContainer
+KeySlotManager --> IRamKeyContainer
+IKeyStorageProvider o-- KeySlotManager
+IKeyStorageProvider --> IOIInterfaceHandelType
+
+IRamKeyContainer --> RamKeyContainerDataType
+RamKeyContainerDataType --> ConfigFactory
+
+@enduml

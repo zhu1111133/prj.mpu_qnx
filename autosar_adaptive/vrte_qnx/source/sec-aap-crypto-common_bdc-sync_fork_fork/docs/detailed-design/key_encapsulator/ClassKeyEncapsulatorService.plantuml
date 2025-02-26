@@ -1,0 +1,48 @@
+@startuml
+
+!include ../common/ClassCommonService.plantuml
+
+interface svc::crypto::providers::KeyEncapsulator{
+        +{abstract} bool SetKey()
+        +{abstract} bool AddKeyingData()
+        +{abstract} bool Encapsulate()
+}
+
+class svc::crypto::providers::wolfssl::KeyEncapsulatorImpl{
+        + bool SetKey()
+        + bool AddKeyingData()
+        + bool Encapsulate()
+
+        + bool encapsulateMaterial()
+        + bool encapsulateGenerateMaterial()
+
+        - KeyDerivFuncImpl m_KDF
+        - EncryptorPublicImpl mEncryptor
+        - RngImpl mRng
+        - datastore::kdf::DataWrapper::Sptr m_KDFDataWrapper
+        - std::uint32_t m_ActivePubKeyId
+        - keystore::RAMKeyStore& mRamKs
+        - std::unique_ptr<std::uint8_t[]> m_EncCipherTxt
+        - size_t m_EncCipherTxtSz
+        - std::uint32_t m_KeyingDataId
+
+}
+
+class svc::crypto::providers::Factory{
+        KeyEncapsulator::Uptr CreateKeyEncapsulator(ara::crypto::ipc::crypto_providers::CryptoProviderId provider,
+                                                    datastore::kdf::DataWrapper::Sptr dataWrapper)
+}
+
+class svc::crypto::handlers::KeyEncapsulator{
+        +KeyEncapsulator()
+        +ara::crypto::ipc::IPCReturnCode handleClientRequest()
+
+        -ara::crypto::ipc::CryptoDataType* mShmObj;
+        -providers::KeyEncapsulator::Uptr mSvc;
+}
+
+svc::crypto::providers::KeyEncapsulator<|-- svc::crypto::providers::wolfssl::KeyEncapsulatorImpl
+svc::crypto::providers::Factory ..> svc::crypto::providers::wolfssl::KeyEncapsulatorImpl
+svc::crypto::handlers::Handler <|-- svc::crypto::handlers::KeyEncapsulator
+svc::crypto::handlers::KeyEncapsulator*-- svc::crypto::providers::KeyEncapsulator
+@enduml

@@ -1,0 +1,100 @@
+@startuml CNmMain initialize/terminate sequence
+title "CNmMain initialize/terminate sequence"
+
+skinparam backgroundcolor transparent
+skinparam Shadowing false
+participant CNmMain
+participant CNmSkeletonImp
+participant CNmNetworkHandleStateProvider
+participant CNmChannel
+participant CNmPNStateMachine
+participant CNmTimer
+
+note across : initialize sequence
+note over CNmMain : execute via mainLoop thread
+CNmMain -> CNmTimer : initialize()
+CNmMain -> CNmMain : createServiceInstanceIdStateMachineMap()
+
+loop Number of CN configurations
+    create CNmChannel
+    CNmMain -> CNmChannel
+end
+
+loop Number of PN configurations
+    create CNmPNStateMachine
+    CNmMain -> CNmPNStateMachine
+    CNmMain -> CNmPNStateMachine : registerRequestedStateUpdateCallback()
+    note right
+    callback registration is performed
+    for each CN associated with PN
+    end note
+end
+
+loop Number of NetworkHandle configurations
+    create CNmNetworkHandleStateProvider
+    CNmMain -> CNmNetworkHandleStateProvider
+    create CNmSkeletonImp
+    CNmMain -> CNmSkeletonImp
+end
+
+loop Number of NetworkHandle configurations
+    CNmMain -> CNmNetworkHandleStateProvider : initialize()
+    loop Number of stateMachine
+        alt Channel
+            CNmNetworkHandleStateProvider -> CNmChannel : addNmMessageReceivedHandler()
+            CNmNetworkHandleStateProvider -> CNmChannel : initialize()
+            note over CNmChannel : initialize sub state
+            CNmChannel -> CNmMessage : addNmMessageReceivedHandler()
+            CNmChannel -> CNmMessage : addNmMessageSentHandler()
+        else PartialNetwork
+            CNmNetworkHandleStateProvider -> CNmPNStateMachine : addNmMessageReceivedHandler()
+            CNmNetworkHandleStateProvider -> CNmPNStateMachine : initialize()
+            note over CNmPNStateMachine : initialize sub state
+
+            loop Number of associated CNmMessages
+                CNmPNStateMachine -> CNmMessage : addNmMessageReceivedHandler()
+                CNmPNStateMachine -> CNmMessage : addNmMessageSentHandler()
+            end
+
+            CNmPNStateMachine -> CNmPnStateMachineAction : registerTimer(ENmPnTimerType::resetTimer)
+            CNmPNStateMachine -> CNmPnStateMachineAction : registerTimer(ENmPnTimerType::prepareSleepTimer)
+        end
+    end
+    CNmMain -> CNmSkeletonImp : initialize()
+    CNmSkeletonImp -> CNmNetworkHandleStateProvider : registerCurrentStateUpdateCallback()
+    note over CNmSkeletonImp : initialize com API (OfferService, etc)
+end
+
+CNmMain -> CNmMain : startUdpCommunication()
+...
+...
+note across : terminate sequence
+note over CNmMain : execute via mainLoop thread\n\
+after detecting killSwitch
+CNmMain -> CNmMain : stopUdpCommunication()
+
+loop Number of NetworkHandle configurations
+    CNmMain -> CNmSkeletonImp : terminate()
+    CNmSkeletonImp -> CNmNetworkHandleStateProvider : unregisterCurrentStateUpdateCallback()
+    note over CNmSkeletonImp : terminate com API (StopOfferService, etc)
+
+    CNmMain -> CNmNetworkHandleStateProvider : terminate()
+    loop Number of stateMachine
+        alt Channel
+            CNmNetworkHandleStateProvider -> CNmChannel : terminate()
+            CNmChannel -> CNmMessage : removeNmMessageReceivedHandler()
+            CNmChannel -> CNmMessage : removeNmMessageSentHandler()
+            note over CNmChannel : terminate sub state
+            CNmChannel -> CNmChannel : removeNmMessageReceivedHandler()
+        else PartialNetwork
+            CNmNetworkHandleStateProvider -> CNmPNStateMachine : terminate()
+
+            CNmPNStateMachine -> CNmPNStateMachine : unregisterRequestedStateUpdateCallback()
+            CNmPNStateMachine -> CNmPNStateMachine : removeNmMessageReceivedHandler()
+        end
+    end
+end
+
+CNmMain -> CNmTimer : terminate()
+
+@enduml

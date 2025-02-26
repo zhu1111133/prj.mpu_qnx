@@ -1,0 +1,10 @@
+@startuml
+actor User
+User -> LogConfigFlatcfg : GetAllLogChannelConfig(context_id)
+LogConfigFlatcfg -> LogConfigFlatcfg : ctx_mode_channels_map_.find(context_id)
+alt it_with_ctxid != ctx_mode_channels_map_.end()
+    User <- LogConfigFlatcfg :it_with_ctxid->second
+else
+    User <- LogConfigFlatcfg :nullptr
+end
+@enduml

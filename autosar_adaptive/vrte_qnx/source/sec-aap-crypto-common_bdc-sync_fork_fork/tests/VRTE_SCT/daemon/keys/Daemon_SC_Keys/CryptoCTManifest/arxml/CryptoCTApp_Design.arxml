@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="b05ed8f5-59ee-4451-840b-29ec732df5f9">
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <ELEMENTS>
+            <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+              <SHORT-NAME>SWC_CryptoCTApp</SHORT-NAME>
+              <PORTS>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_EmptyFile</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoCTApp_PrvKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_aes128_1_symkey</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoCTApp_SymKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_aes128_1_copy</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoCTApp_SymKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_Savecopy</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_Savecopy</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_HW_SymKeySlot</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoCTApp_SymKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_CryptoCTApp_CP_SP1</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-PROVIDER-INTERFACE">/RB/VRTE/CPI_CryptoCTApp</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_HW_SymKeySlot_Copy</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoCTApp_SymKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_CorrectAccess</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoCTApp_SymKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_WrongAccess</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoCTApp_SymKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+              </PORTS>
+            </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+            <CRYPTO-PROVIDER-INTERFACE>
+              <SHORT-NAME>CPI_CryptoCTApp</SHORT-NAME>
+              <IS-SERVICE>false</IS-SERVICE>
+            </CRYPTO-PROVIDER-INTERFACE>
+            <CRYPTO-KEY-SLOT-INTERFACE>
+              <SHORT-NAME>KSI_CryptoCTApp_SymKey</SHORT-NAME>
+              <IS-SERVICE>false</IS-SERVICE>
+              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+              <CRYPTO-OBJECT-TYPE>SYMMETRIC-KEY</CRYPTO-OBJECT-TYPE>
+              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+            </CRYPTO-KEY-SLOT-INTERFACE>
+            <CRYPTO-KEY-SLOT-INTERFACE>
+              <SHORT-NAME>KSI_CryptoCTApp_PrvKey</SHORT-NAME>
+              <IS-SERVICE>false</IS-SERVICE>
+              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+              <CRYPTO-OBJECT-TYPE>PRIVATE-KEY</CRYPTO-OBJECT-TYPE>
+              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+            </CRYPTO-KEY-SLOT-INTERFACE>
+            <CRYPTO-KEY-SLOT-INTERFACE>
+              <SHORT-NAME>KSI_CryptoCTApp_EmptyKeySlot</SHORT-NAME>
+              <IS-SERVICE>false</IS-SERVICE>
+              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+              <CRYPTO-OBJECT-TYPE>UNDEFINED</CRYPTO-OBJECT-TYPE>
+              <SLOT-CAPACITY>4096</SLOT-CAPACITY>
+              <SLOT-TYPE>MACHINE</SLOT-TYPE>
+            </CRYPTO-KEY-SLOT-INTERFACE>
+            <CRYPTO-KEY-SLOT-INTERFACE>
+              <SHORT-NAME>KSI_Savecopy</SHORT-NAME>
+              <IS-SERVICE>false</IS-SERVICE>
+              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+              <CRYPTO-OBJECT-TYPE>SYMMETRIC-KEY</CRYPTO-OBJECT-TYPE>
+            </CRYPTO-KEY-SLOT-INTERFACE>
+            <PROCESS-DESIGN>
+              <SHORT-NAME>ProcessDesignCT</SHORT-NAME>
+            </PROCESS-DESIGN>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

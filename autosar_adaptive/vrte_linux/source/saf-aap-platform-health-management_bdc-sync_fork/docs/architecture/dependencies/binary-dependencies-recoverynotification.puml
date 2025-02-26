@@ -1,0 +1,43 @@
+@startuml
+'=============================================================================
+' C O P Y R I G H T
+'-----------------------------------------------------------------------------
+' copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=============================================================================
+
+package com-communication-manager {
+    artifact "'libara_com' represents\nmultiple static libraries" as aracom
+}
+
+package core-types{
+    artifact "libcore-types.so" as coretypes
+}
+
+package exm-stateclient-lib {
+    artifact "librb-state-client.so" as stateclient
+}
+
+package log-framework-if{
+    artifact "librb-aralog-if.so" as logframework
+}
+
+artifact "librb-phm-recovery-notification.so" as recoverylib #LightBlue
+
+recoverylib .(0. aracom : Static
+recoverylib .(0. stateclient : Dynamic
+recoverylib .(0. coretypes : Dynamic
+recoverylib .(0. logframework : Dynamic
+
+legend right
+    Dependencies to OS libraries e.g. libc.so, libc++.so are not shown.
+end legend
+
+footer File: %filename()
+
+@enduml

@@ -1,0 +1,262 @@
+/*
+ * ==============================================================================
+ * =====================================================================================
+ * C O P Y R I G H T
+ * -------------------------------------------------------------------------------------
+ * © [2023] Robert Bosch GmbH and DENSO CORPORATION. All rights reserved.
+ *
+ * The reproduction, distribution and utilization of this file as
+ * well as the communication of its contents to others without express
+ * authorization is prohibited. Offenders will be held liable for the
+ * payment of damages. All rights reserved in the event of the grant
+ * of a patent, utility model or design.
+ * =====================================================================================
+ */
+
+// Version History:
+// 1.0 - Maintain machine configuration
+// 2.0 - Overhauled machine configuration
+// 3.0 - Added support for sub-TLV and CRC configuration
+structure(TSYNC, 3.0, FBS) {
+
+	container<GlobalTimeDomain> globalTimeDomain(3)
+	container<EthernetCommunicationConnector> ethernetCommunicationConnector(4)
+
+
+	node GlobalTimeDomain {
+		string shortName(0)
+		uint domainId(1)
+		double syncLossTimeout(2)
+		double debounceTime(3)
+		container<GlobalTimeEthMaster> globalTimeEthMaster(4)
+		container<GlobalTimeEthSlave> globalTimeEthSlave(5)
+		container<SynchronizedTimeBaseProvider> synchronizedTimeBaseProviders(6)
+		container<SynchronizedTimeBaseConsumer> synchronizedTimeBaseConsumers(7)
+		container<EthGlobalTimeDomainProps> ethGlobalTimeDomainProps(8)
+	}
+
+	node EthGlobalTimeDomainProps {
+		string destinationPhysicalAddress(0)
+		list<uint8> fupDataIdList(1)
+		enum<EthGlobalTimeMessageFormatEnum> messageCompliance(2)
+		uint vlanPriority(3)
+		container<CrcFlags> crcFlags(4)
+	}
+
+	node CrcFlags {
+		bool crcCorrectionField(0)
+		bool crcDomainNumber(1)
+		bool crcMessageLength(2)
+		bool crcPreciseOriginTimestamp(3)
+		bool crcSourcePortIdentity(4)
+		bool crcSequenceId(5)
+	}
+
+	node SynchronizedTimeBaseProvider {
+		string shortName(0)
+		reference<GlobalTimeEthMaster> networkTimeProvider(1)
+		container<TimeSyncCorrection> timeSyncCorrection(2)
+	}
+
+	node SynchronizedTimeBaseConsumer {
+		string shortName(0)
+		reference<GlobalTimeEthSlave> networkTimeConsumer(1)
+	}
+
+	node GlobalTimeEthMaster {
+		string shortName(0)
+		reference<EthernetCommunicationConnector> communicationConnector(1)
+		double immediateResumeTime(2)
+		bool isSystemWideGlobalTimeMaster(3)
+		double syncPeriod(4)
+		enum<GlobalTimeCrcSupportEnum> crcSecured(5)
+		container<SubTlvConfig> subTlvConfig(6)
+	}
+
+	node SubTlvConfig {
+		bool statusSubTlv(0)
+		bool timeSubTlv(1)
+		bool userDataSubTlv(2)
+	}
+
+	node GlobalTimeEthSlave {
+		string shortName(0)
+		reference<EthernetCommunicationConnector> communicationConnector(1)
+		double followUpTimeoutValue(2)
+		double timeLeapFutureThreshold(3)
+		uint timeLeapHealingCounter(4)
+		double timeLeapPastThreshold(5)
+		enum<GlobalTimeCrcValidationEnum> crcValidated(6)
+		container<SubTlvConfig> subTlvConfig(7)
+	}
+
+	node EthernetCommunicationConnector {
+		string shortName(0)
+		bool createEcuWakeupSource(1)
+		list<uint> pncFilterArrayMasks(2)
+		bool dynamicPncToChannelMappingEnabled(3)
+		uint maximumTransmissionUnit(4)
+		uint neighborCacheSize(5)
+		bool pathMtuEnabled(6)
+		double pathMtuTimeout(7)
+		uint pncFilterDataMask(8)
+		enum<PncGatewayTypeEnum> pncGatewayType(9)
+	}
+
+	node TimeSyncCorrection {
+		bool allowProviderRateCorrection(0)
+		double offsetCorrectionAdaptionInterval(1)
+		double offsetCorrectionJumpThreshold(2)
+		uint rateCorrectionsPerMeasurementDuration(3)
+		double rateDeviationMeasurementDuration(4)
+	}
+
+}
+
+transform(TSYNC, 3.0) {
+   function default_bool(bool value, bool default) : bool {
+        return (value != null ? value : default)
+    }
+
+	// main
+	rootentrypoint Machine {
+		file(filename(it)) {
+			if(moduleInstantiations.size() != 0) {
+				foreach moduleInstantiations is TimeSyncModuleInstantiation {
+					foreach timeBases {
+						is SynchronizedTimeBaseProvider {
+							on networkTimeProvider {
+								referredby GlobalTimeDomain with globalTimeMasters do ondemand
+							}
+						}
+						is SynchronizedTimeBaseConsumer {
+							on networkTimeConsumer {
+								referredby GlobalTimeDomain with slaves do ondemand
+							}
+						}
+					}
+				}
+			}
+			else {
+				warn "No moduleInstantiations found in " + filename(it)
+			}
+		}
+	}
+
+
+	ondemand GlobalTimeDomain as gtd new globalTimeDomain {
+		set shortName
+		set domainId
+		set syncLossTimeout
+		set debounceTime
+		foreach globalTimeMasters {
+			is GlobalTimeEthMaster new globalTimeEthMaster {
+				if ! communicationConnector {
+					error "GlobalTimeEthMaster must have a valid reference to communication connector"
+				}
+
+				if ! isSystemWideGlobalTimeMaster {
+					error "IS-SYSTEM-WIDE-GLOBAL-TIME-MASTER element not defined for GlobalTimeEthMaster"
+				}
+
+				if ! syncPeriod {
+					error "SYNC-PERIOD element not defined for GlobalTimeEthMaster"
+				}
+
+				set shortName
+				set communicationConnector
+				set immediateResumeTime
+				set isSystemWideGlobalTimeMaster
+				set syncPeriod
+				set crcSecured = crcSecured ?: "crcNotSupported"
+
+				on subTlvConfig new subTlvConfig {
+					set statusSubTlv
+					set timeSubTlv
+					set userDataSubTlv
+				}
+			}
+		}
+
+		foreach slaves {
+			is GlobalTimeEthSlave new globalTimeEthSlave {
+
+				if ! communicationConnector {
+					error "GlobalTimeEthSlave must have a valid reference to communication connector"
+				}
+
+
+				set shortName
+				set communicationConnector
+				set followUpTimeoutValue
+				set timeLeapFutureThreshold
+				set timeLeapHealingCounter
+				set timeLeapPastThreshold
+				set crcValidated = crcValidated ?: "crcIgnored"
+				new subTlvConfig {
+					set statusSubTlv = default_bool(it.sdg("STATUS-SUB-TLV"), false)
+					set timeSubTlv = default_bool(it.sdg("TIME-SUB-TLV"), false)
+					set userDataSubTlv = default_bool(it.sdg("USER-DATA-SUB-TLV"), false)
+				}
+			}
+		}
+
+		// master
+		foreach globalTimeMasters {
+			referredby SynchronizedTimeBaseProvider with networkTimeProvider new synchronizedTimeBaseProviders {
+				set shortName
+				set networkTimeProvider
+				on timeSyncCorrection new timeSyncCorrection {
+					set allowProviderRateCorrection
+					set offsetCorrectionAdaptionInterval
+					set offsetCorrectionJumpThreshold
+					set rateCorrectionsPerMeasurementDuration
+					set rateDeviationMeasurementDuration
+				}
+			}
+		}
+		// slave
+		foreach slaves {
+			referredby SynchronizedTimeBaseConsumer with networkTimeConsumer new synchronizedTimeBaseConsumers {
+				set shortName
+				set networkTimeConsumer
+			}
+		}
+
+		foreach globalTimeDomainProperties is EthGlobalTimeDomainProps new ethGlobalTimeDomainProps {
+
+				set destinationPhysicalAddress
+
+				if(fupDataIDLists != null && fupDataIDLists.size() != 0 && fupDataIDLists.size() != 16) {
+					error "fupDataIDLists for GlobalTimeDomain '" + gtd.shortName + "' must contain exactly 16 or 0 elements"
+				}
+				set fupDataIdList = fupDataIDLists
+				set messageCompliance = messageCompliance ?: "IEEE802_1AS_AUTOSAR"
+				set vlanPriority
+
+				on crcFlags new crcFlags {
+					set crcCorrectionField
+					set crcDomainNumber
+					set crcMessageLength
+					set crcPreciseOriginTimestamp
+					set crcSequenceId
+					set crcSourcePortIdentity
+				}
+		}
+	}
+
+
+	ondemand EthernetCommunicationConnector new ethernetCommunicationConnector {
+		set shortName
+		set createEcuWakeupSource
+		set pncFilterArrayMasks
+		set dynamicPncToChannelMappingEnabled
+		set maximumTransmissionUnit
+		set neighborCacheSize
+		set pathMtuEnabled
+		set pathMtuTimeout
+		set pncFilterDataMask
+		set pncGatewayType = pncGatewayType ?: "NONE"
+	}
+
+}

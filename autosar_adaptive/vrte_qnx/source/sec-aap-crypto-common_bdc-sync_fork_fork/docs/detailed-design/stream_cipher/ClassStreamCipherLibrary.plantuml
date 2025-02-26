@@ -1,0 +1,86 @@
+@startuml
+
+!include ../common/ClassCommonLibrary.plantuml
+
+class ara::crypto::cryp::StreamCipherCtxHandler{
+        + core::Result<void> Seek()
+        + core::Result<core::Vector<core::Byte>> ProcessBlocks()
+        + core::Result<void> Start();
+        + core::Result<size_t> ProcessSingleShotEncDec()
+}
+
+interface ara::crypto::cryp::StreamCipherCtx {
+        +{abstract} BlockService::Uptr GetBlockService()
+        +{abstract} bool IsBytewiseMode()
+        +{abstract} bool IsSeekableMode()
+        +{abstract} ara::core::Result<void> Seek()
+        +{abstract} ara::core::Result<ara::core::Vector<ara::core::Byte>> ProcessBlocks()
+        +{abstract} ara::core::Result<void> ProcessBlocks()
+        +{abstract} ara::core::Result<ara::core::Vector<ara::core::Byte>> ProcessBytes()
+        +{abstract} ara::core::Result<ara::core::Vector<ara::core::Byte>> FinishBytes()
+        +{abstract} std::size_t CountBytesInCache()
+        +{abstract} std::size_t EstimateMaxInputSize()
+        +{abstract} std::size_t EstimateRequiredCapacity()
+        +{abstract} ara::core::Result<void> SetKey()
+        +{abstract} ara::core::Result<CryptoTransform> GetTransformation()
+        +{abstract} ara::core::Result<void> Start()
+        +{abstract} ara::core::Result<void> Start()
+        +{abstract} ara::core::Result<void> Reset()
+        +{abstract} ara::core::Result<size_t> ProcessSingleShot()
+}
+
+class ara::crypto::cryp::StreamCipherCtxImpl {
+        + bool IsInitialized()
+        + CryptoPrimitiveId::Uptr GetCryptoPrimitiveId()
+        + BlockService::Uptr GetBlockService()
+        + bool IsBytewiseMode()
+        + bool IsSeekableMode()
+        + core::Result<void> Seek()
+
+        + core::Result<core::Vector<core::Byte>> ProcessBlocks()
+        + core::Result<void> ProcessBlocks()
+        + core::Result<core::Vector<core::Byte>> ProcessBytes()
+        + core::Result<core::Vector<core::Byte>> FinishBytes()
+
+        + std::size_t CountBytesInCache()
+        + core::Result<void> SetKey()
+        + core::Result<CryptoTransform> GetTransformation()
+        + core::Result<void> Start()
+        + core::Result<void> Start()
+        + core::Result<void> Reset()
+        + core::Result<size_t> ProcessSingleShot()
+
+        + CryptoProvider& MyProvider()
+
+        - core::Result<core::Vector<core::Byte>> process()
+
+        - CryptoTransform m_DirectTransform;
+        - AlgId m_AlgId;
+
+        - BlockServiceImpl m_BlockService;
+        - CryptoPrimitiveIdImpl m_PrimitiveId;
+        - std::unique_ptr<StreamCipherCtxHandler> m_handler;
+        - CryptoProvider* mProvider;
+        - ErrorHandlerStreamCipher m_ErrorHandler;
+}
+
+class ara::crypto::cryp::ErrorHandlerStreamCipherCtx{
+        + core::Result<void> ValidateSeek()
+        + core::Result<core::Vector<core::Byte>> ValidateProcessBlocks()
+        + core::Result<core::Vector<core::Byte>> ValidateProcessBytes()
+        + core::Result<core::Vector<core::Byte>> ValidateFinishBytes()
+        + core::Result<void> ValidateSetKey()
+        + core::Result<CryptoTransform> ValidateGetTransformation()
+        + core::Result<void> ValidateStart()
+        + core::Result<void> ValidateStart()
+}
+
+ara::crypto::cryp::ErrorHandlerCommon <|-- ara::crypto::cryp::ErrorHandlerStreamCipherPrivateCtx
+ara::crypto::cryp::CryptoContext <|-- ara::crypto::cryp::StreamCipherPrivateCtx
+ara::crypto::cryp::StreamCipherPrivateCtx <|-- ara::crypto::cryp::StreamCipherPrivateCtxImpl
+ara::crypto::cryp::StreamCipherPrivateCtxImpl *-- ara::crypto::cryp::StreamCipherPrivateCtxHandler
+ara::crypto::cryp::StreamCipherPrivateCtxImpl *-- ara::crypto::cryp::ErrorHandlerStreamCipherPrivateCtx
+
+ara::crypto::cryp::CryptoHandlerCommon <|-- ara::crypto::cryp::StreamCipherPrivateCtxHandler
+
+@enduml

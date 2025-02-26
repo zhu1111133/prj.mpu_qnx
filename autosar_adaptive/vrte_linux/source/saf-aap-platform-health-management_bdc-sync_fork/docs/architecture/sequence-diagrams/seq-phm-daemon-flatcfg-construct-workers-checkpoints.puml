@@ -1,0 +1,77 @@
+@startuml
+'=============================================================================
+' C O P Y R I G H T
+'-----------------------------------------------------------------------------
+' copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=============================================================================
+
+!include _seq-style-sheet.puml
+
+title Construct Worker - Supervision Checkpoints
+
+box "SC: Daemon"
+    participant SwClusterHandler
+end box
+box "SC: Factory"
+    participant "FlatCfgFactory" as IPhmFactory
+end box
+box "SC: Interface Application"
+    collections SupervisedEntityIfDaemon
+    collections CheckpointObserver
+end box
+box "Package:\nflatbuffers" #LightSteelBlue
+    participant "PublicInterface:\nPHMEcuCfg\n(generated code)" as PHMEcuCfg #LightCyan
+end box
+
+SwClusterHandler -> IPhmFactory ++ : createSupervisionCheckpoints(\n    vector<CheckpointObserver>\n    vector<SupervisedEntityIfDaemon>)
+    group#Gold Construct Supervision Checkpoints
+
+        IPhmFactory -> IPhmFactory : success = True
+
+        IPhmFactory -> PHMEcuCfg ++ : flatBuffer->PhmSupervisionCheckpoint()->size()
+        return
+
+        loop for each configured Supervision Checkpoint
+
+            IPhmFactory -> PHMEcuCfg ++ : ruleContextKey()
+            return checkpointName
+            IPhmFactory -> PHMEcuCfg ++ : checkpointId()
+            return checkpointId
+            IPhmFactory -> PHMEcuCfg ++ : supervisedEntityId()
+            return supervisedEntityId
+            IPhmFactory -> PHMEcuCfg ++ : processShortName()
+            return processShortName
+            IPhmFactory -> PHMEcuCfg ++ : portPrototype()
+            return portPrototype
+            note right
+                To calculate the path
+                "/phm_<processShortName>_<supervisedEntityId>_<portPrototype>"
+                in order to find the matching SupervisedEntityIfDaemon.getPath()
+            end note
+
+            IPhmFactory -> CheckpointObserver ** : vector<CheckpointObserver>.emplace_back(checkpointName, checkpointId)
+            activate CheckpointObserver
+            return
+
+            IPhmFactory -> IPhmFactory : supervisedEntityInterface =\n vector<SupervisedEntityIfDaemon>.at(indexSupervisedEntityInterface)
+            IPhmFactory -> SupervisedEntityIfDaemon ++ : supervisedEntityInterface.attachCheckpoint('created CheckpointObserver')
+            return
+
+        end loop
+
+        alt #Pink Exception
+            IPhmFactory -> IPhmFactory : success = False
+            IPhmFactory -> CheckpointObserver !! : vector<CheckpointObserver>.clear()
+        end alt
+    end group
+return success
+
+footer File: %filename()
+
+@enduml

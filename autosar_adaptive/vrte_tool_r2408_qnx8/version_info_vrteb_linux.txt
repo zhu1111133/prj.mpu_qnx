@@ -1,0 +1,3 @@
+vrteb=r24-04
+cmake=3.28.0-x86_64
+java_jre=11.0.12

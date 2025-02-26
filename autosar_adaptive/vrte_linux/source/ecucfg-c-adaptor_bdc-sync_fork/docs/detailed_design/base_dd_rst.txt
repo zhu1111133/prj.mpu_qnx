@@ -1,0 +1,11 @@
+log-cfg-adaptor::XXX data type
+==============================
+
+YYY
+
+.. doxygenclass:: logcfg_adaptor::XXX
+   :project: log-cfg-adaptor
+   :members:
+   :protected-members:
+   :private-members:
+   :undoc-members:

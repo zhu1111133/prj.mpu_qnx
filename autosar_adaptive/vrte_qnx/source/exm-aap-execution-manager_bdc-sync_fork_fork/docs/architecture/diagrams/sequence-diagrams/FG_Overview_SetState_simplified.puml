@@ -1,0 +1,47 @@
+@startuml
+
+hide footbox
+
+box "FG_Overview_SetState" #White
+
+participant ":StateClient lib" as stateclientlib
+participant ":FGCTRL" as fgctrl
+participant ":FGM" as fgm
+participant ":APW,APL,PRD,OS" as mix
+
+stateclientlib ->> fgctrl : FG state transition request \ntransported on pipc channel \nusing pipcstm
+note right: SetState() will start on a new thread\nThis allows the State Manager to call multiple SetState() in parallel.
+
+fgctrl-> fgm : fgm.SetState(fgid, \n        fgsid, notifier)
+
+fgm -> fgm : get the list of processes \nfor fgid::fgsid from mfe
+
+group Start all processes
+    fgm ->> mix : start Process A
+    fgm ->> mix : start Process B
+    fgm ->> mix : start Process C
+end
+
+fgctrl <- fgm : OK
+
+group Process C running
+    mix <- fgm : fgm.AppInstStatusChanged(C, Running)
+    fgm -> fgm : check if transition \nis complete: NO
+    fgm --> mix : OK
+end
+
+group Process A running
+    mix <- fgm : fgm.AppInstStatusChanged(A, Running)
+    fgm -> fgm : check if transition \nis complete: NO
+    fgm --> mix : OK
+end
+
+group Process B running
+    mix <- fgm : fgm.AppInstStatusChanged(B, Running)
+    fgm -> fgm : check if transition \nis complete: YES
+    fgctrl <- fgm : notifier.FuncGroupStateChanged(fgid, fgsid)
+    stateclientlib <<- fgctrl : FG State transtition successful \ntransported on pipc channel \nusing pipcstm
+    fgm --> mix : OK
+end
+
+@enduml

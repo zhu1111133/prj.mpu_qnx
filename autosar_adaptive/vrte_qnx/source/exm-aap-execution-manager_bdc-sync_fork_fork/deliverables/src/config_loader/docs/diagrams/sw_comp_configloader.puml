@@ -1,0 +1,25 @@
+@startuml
+
+component  [Config Loader] as CFGLDR
+
+interface "IConfigLoaderDriver" as CfgLdrDriver
+interface "IFlatBufferParser" as FBParser
+interface "IFunctionDependancies" as FuncDeps
+interface "IProcessDataBaseProvider" as ProcDBProvider
+interface "ManifestFrontEnd" as MFE
+
+
+' -------------- Config Loader ----------------
+
+
+FuncDeps <-- CFGLDR : provides
+
+ProcDBProvider <..> CFGLDR : bridges
+CFGLDR <..> MFE : bridges
+ProcDBProvider <..> MFE
+
+CFGLDR --> CfgLdrDriver : provides
+
+CFGLDR -- FBParser : provides
+
+@enduml

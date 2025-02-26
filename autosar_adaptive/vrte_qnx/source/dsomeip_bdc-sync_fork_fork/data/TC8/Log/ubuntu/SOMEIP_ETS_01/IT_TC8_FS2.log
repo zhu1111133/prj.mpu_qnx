@@ -1,0 +1,5 @@
+-----------------------------------------------------------------------------------
+[Error] - (De-)Serialization failed
+in function: 
+virtual bool com::bosch::vrte::com::it::tc8::dutserverff00_SD::Deserializer_echoUINT8Array_reqValArray_Uint8::deserialize(const uint8_t*, uint32_t, ara::core::Vector<unsigned char>*, uint32_t*)
+-----------------------------------------------------------------------------------

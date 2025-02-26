@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="1740a7f0-dc85-4830-b3f9-f3e76d517bbf">
+      <SHORT-NAME>phmdemoapp_se6</SHORT-NAME>
+      <ELEMENTS>
+        <EXECUTABLE>
+          <SHORT-NAME>phm_se6Normal</SHORT-NAME>
+          <ROOT-SW-COMPONENT-PROTOTYPE>
+            <SHORT-NAME>RootSwComponentPrototype_se6Normal</SHORT-NAME>
+            <APPLICATION-TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/RootSwComponentPrototype_se6_Normal/SwComponentType_se6_Normal</APPLICATION-TYPE-TREF>
+          </ROOT-SW-COMPONENT-PROTOTYPE>
+        </EXECUTABLE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

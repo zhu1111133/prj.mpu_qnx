@@ -1,0 +1,17 @@
+import AUTOSAR.StdTypes.uint8_t
+
+package com.testing.bt.listenerthread_pool {
+
+    interface BT_ThreadPool_ServiceInterface namespace com.testing.bt.listenerthread_pool {
+		method testConnection (in inData of uint8_t, out outData of uint8_t)
+	}
+
+	component app1 {
+		require rp_app1_BT_ThreadPool_ServiceInterface id single for BT_ThreadPool_ServiceInterface
+		provide pp_app1_BT_ThreadPool_ServiceInterface id single for BT_ThreadPool_ServiceInterface
+	}
+	
+	component app3 {
+		provide pp_app3_BT_ThreadPool_ServiceInterface id single for BT_ThreadPool_ServiceInterface
+	}
+}

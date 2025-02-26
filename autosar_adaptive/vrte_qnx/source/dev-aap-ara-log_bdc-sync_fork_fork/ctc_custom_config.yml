@@ -1,0 +1,1 @@
+blacklist_data: ['tests', 'examples', '_bin', '_build', '_tools', 'tools']

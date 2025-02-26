@@ -1,0 +1,5 @@
+-----------------------------------------------------------------------------------
+[Error] - (De-)Serialization failed
+in function: 
+virtual bool com::bosch::vrte::com::it::tc8::dutserverff00_SD::Deserializer_triggerEventUINT8_duration::deserialize(const uint8_t*, uint32_t, uint16_t*, uint32_t*)
+-----------------------------------------------------------------------------------

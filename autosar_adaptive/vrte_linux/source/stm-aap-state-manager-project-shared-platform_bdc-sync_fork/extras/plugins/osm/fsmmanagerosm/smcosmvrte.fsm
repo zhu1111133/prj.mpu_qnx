@@ -1,0 +1,177 @@
+//=============================================================================
+// C O P Y R I G H T
+//-----------------------------------------------------------------------------
+// Copyright (c) 2018-2022 by Robert Bosch GmbH. All rights reserved.
+//
+// This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
+// distribution is an offensive act against international law and may be
+// prosecuted under federal law. Its content is company confidential.
+//=============================================================================
+//
+/// @file      smcosmvrte.fsm
+/// @brief     Main State Machine of the OSM
+/// @copyright Robert Bosch GmbH 2018-2022
+/// @author    VRTE StM Team
+//
+//=============================================================================
+
+FSMName smcosmvrte
+Context spm_CSmcOSMContext
+Initial TOPLEVEL {}
+Version Generic StateMachine Version 1 Vrte Stm Team 2022/01
+{
+   (TOPLEVEL)
+   [
+      Default     INIT     {}
+   ]
+   {
+      //<event>                  <NextState>        <guard>                                                 <event>  <action>
+      evReqRestart               PREPARE_SHUTDOWN   {isDiagNotActivated isUCMNOTActivated isPONRnotReached} {}       {vPrepareShutdownEntered}
+      evReqRstMachineFromUpdate  PREPARE_SHUTDOWN   {isDiagNotActivated isPONRnotReached}                   {}       {vPrepareShutdownEntered}
+      evReqShutdown              PREPARE_SHUTDOWN   {isDiagNotActivated isUCMNOTActivated isPONRnotReached} {}       {vPrepareShutdownEntered}
+   }
+//######################
+//####### INIT #########
+//######################
+   INIT : TOPLEVEL
+   [
+      entry     EntryInit
+      exit      ExitInit
+   ]
+   {
+      //<event>                <NextState>        <guard>                                                 <event>  <action>
+      evMachineStateStartup    RUN                {}                                                      {}       {vRunEntered}
+      evStartUpdateRequest     *                  {}                                                      {}       {vSendStartUpdateReqNOK}
+      evReqDiagnosticReset     *                  {}                                                      {}       {vSendDiagnosticResetReqNOK}
+   }
+
+//######################
+//####### RUN #########
+//######################
+   RUN : TOPLEVEL
+   [
+      entry     EntryRun
+      exit      ExitRun
+   ]
+   {
+      //<event>                <NextState>        <guard>                                                 <event>  <action>
+
+      //retain the transitions from TOPLEVEL. otherwise all those will be replaced by ANY event.
+      //Comments here.
+      evRequestStateCalibrate  CALIBRATE          {}                                                      {}       {vCalibrateEntered}
+      evRequestStateDiagnostic DIAGNOSTIC         {}                                                      {}       {vDiagnosticEntered}
+      evStartUpdateRequest     UPDATE             {isPONRnotReached}                                      {}       {vActivateUCMActivity vUpdateEntered vSetPreventShutdown}
+      evReqDiagnosticReset     DIAGNOSTICRESET    {isPONRnotReached}                                      {}       {vDiagnosticResetEntered}
+   }
+
+//######################
+//####### UPDATE #######
+//######################
+   UPDATE : TOPLEVEL
+   [
+      entry     EntryUpdate
+      exit      ExitUpdate
+   ]
+   {
+      //<event>                <NextState>        <guard>                                                 <event>  <action>
+
+      //retain the transitions from TOPLEVEL. otherwise all those will be replaced by ANY event.
+      //Comments here.
+      // This TimeOut is used for prevent shutdown (3 hours)
+      evUCMActivityTimeOut     RUN                {}                                                      {}       {vRunEntered vDeactivateUCMActivity}
+      evStartUpdateRequest     *                  {}                                                      {}       {vSendStartUpdateReqNOK}
+      evStopUpdateRequest      RUN                {}                                                      {}       {vRunEntered vDeactivateUCMActivity}
+      //Event DiagnosticReset might have to remove in future because update state has own reset
+      evReqDiagnosticReset     *                  {}                                                      {}       {vSendDiagnosticResetReqNOK}
+   }
+
+//###############################
+//####### DIAGNOSTICRESET #######
+//###############################
+   DIAGNOSTICRESET : TOPLEVEL
+   [
+      entry     EntryDiagnosticReset
+      exit      ExitDiagnosticReset
+   ]
+   {
+      //<event>                <NextState>        <guard>                                                 <event>  <action>
+
+      //retain the transitions from TOPLEVEL. otherwise all those will be replaced by ANY event.
+      //Comments here.
+      evStartUpdateRequest     *                 {}                                                      {}       {vSendStartUpdateReqNOK}
+      evReqDiagnosticReset     *                 {}                                                      {}       {vSendDiagnosticResetReqOK}
+      evReqDiagnosticResetDone RUN               {}                                                      {}       {vRunEntered}
+   }
+
+//######################
+//## CALIBRATE ##
+//######################
+   CALIBRATE : TOPLEVEL
+   [
+      entry     EntryCalibrate
+      exit      ExitCalibrate
+   ]
+   {
+      //<event>                <NextState>        <guard>                                                 <event>  <action>
+
+      //retain the transitions from TOPLEVEL. otherwise all those will be replaced by ANY event.
+      //Comments here.
+      evRequestStateRun        RUN                {}                                                      {}       {}
+      evStartUpdateRequest     *                  {}                                                      {}       {vSendStartUpdateReqNOK}
+      evReqDiagnosticReset     *                  {}                                                      {}       {vSendDiagnosticResetReqNOK}
+   }
+//######################
+//## DIAGNOSTIC ##
+//######################
+   DIAGNOSTIC : TOPLEVEL
+   [
+      entry     EntryDiagnostic
+      exit      ExitDiagnostic
+   ]
+   {
+     //<event>                <NextState>        <guard>                                                 <event>  <action>
+
+      //retain the transitions from TOPLEVEL. otherwise all those will be replaced by ANY event.
+      //Comments here.
+      evRequestStateRun       RUN                {}                                                      {}       {}
+      evStartUpdateRequest    UPDATE             {isPONRnotReached}                                      {}       {vActivateUCMActivity vUpdateEntered vSetPreventShutdown}
+      evReqDiagnosticReset    DIAGNOSTICRESET    {isPONRnotReached}                                      {}       {vDiagnosticResetEntered}
+   }
+
+//######################
+//## PREPARE_SHUTDOWN ##
+//######################
+   PREPARE_SHUTDOWN : TOPLEVEL
+   [
+      entry     EntryPrepare_Shutdown
+      exit      ExitPrepare_Shutdown
+   ]
+   {
+      //<event>                <NextState>        <guard>                                                 <event>  <action>
+
+      //retain the transitions from TOPLEVEL. otherwise all those will be replaced by ANY event.
+      //Comments here.
+      evAllCmpPreparedShutdown SHUTDOWN           {}                                                       {}      {vPrepareShutdownReached vPointOfNoReturnReached vShutdownEntered}
+      evPrepareShutdownTimeout SHUTDOWN           {}                                                       {}      {vPrepareShutdownReached vPointOfNoReturnReached vShutdownEntered}
+      evStartUpdateRequest     *                  {}                                                       {}      {vSendStartUpdateReqNOK}
+      evReqDiagnosticReset     *                  {}                                                       {}      {vSendDiagnosticResetReqNOK}
+   }
+
+//######################
+//###### SHUTDOWN ######
+//######################
+   SHUTDOWN : TOPLEVEL
+   [
+      entry     EntryShutdown
+   ]
+   {
+      //<event>                <NextState>        <guard>                                                 <event>  <action>
+
+      //retain the transitions from TOPLEVEL. otherwise all those will be replaced by ANY event.
+      //Comments here.
+      evRestart                *                  {}                                                       {}      {vShutdownReached}
+      evShutdown               *                  {}                                                       {}      {vShutdownReached}
+      evStartUpdateRequest     *                  {}                                                       {}      {vSendStartUpdateReqNOK}
+      evReqDiagnosticReset     *                  {}                                                       {}      {vSendDiagnosticResetReqNOK}
+   }
+}

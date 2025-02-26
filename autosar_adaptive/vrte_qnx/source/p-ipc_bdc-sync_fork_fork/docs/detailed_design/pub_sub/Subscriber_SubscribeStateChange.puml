@@ -1,0 +1,90 @@
+@startuml Detailed_Message_Sequence
+!pragma teoz true
+skinparam maxMessageSize 200
+
+title Subscriber API: Subscribe and Unsubscribe
+
+box Process A
+  participant Publisher
+end box
+
+box Process B
+    participant "PtpEndpoint (protocol)" as PtpEndpoint 
+    participant "SubscriberPtpLayer (app layer)" as SubscriberPtpLayer
+    participant Subscriber
+    participant UserCode
+end box
+
+group Register subscription state change callback
+    activate UserCode
+    UserCode -> Subscriber: registerSubscriptionStateChangeCbk(userFunction)
+    activate Subscriber
+    Subscriber -> SubscriberPtpLayer: registerSubscriptionStateChangeCbk(userFunction)
+    activate SubscriberPtpLayer
+    return
+    return
+    deactivate UserCode
+end
+
+group Subscribe
+    activate UserCode
+    UserCode -> Subscriber : subscribe()
+    activate Subscriber
+    Subscriber -> SubscriberPtpLayer: requestActivation(endpoint)
+    activate SubscriberPtpLayer
+    SubscriberPtpLayer -> PtpEndpoint: send(SubscriptionIndicationPdu)
+    activate PtpEndpoint
+    PtpEndpoint -> PtpEndpoint: prepare pdu in protocol layers
+    PtpEndpoint ---> Publisher: send pdu via network layer (shm ipc MW sockets, etc.)
+    return
+    return
+    return
+    deactivate UserCode
+    activate Publisher
+    Publisher -> Publisher: process subscription request
+    Publisher ---> PtpEndpoint: send subscription ack msg indirectly via MW
+    deactivate Publisher
+    activate PtpEndpoint
+    PtpEndpoint -> SubscriberPtpLayer: process msg in lower layers /\nforward to app layer\nreceive(...)
+    activate SubscriberPtpLayer
+    SubscriberPtpLayer -> SubscriberPtpLayer: update subscription state state machine
+    SubscriberPtpLayer -> UserCode: userFunction(SubscriberPublicState)
+    activate UserCode
+    UserCode -> UserCode: process \nstate \nchange
+    return
+    return
+    deactivate PtpEndpoint
+end
+
+group Unsubscribe
+    activate UserCode
+    UserCode -> Subscriber : unsubscribe()
+    activate Subscriber
+    Subscriber -> SubscriberPtpLayer: requestDeactivation(endpoint)
+    activate SubscriberPtpLayer
+    SubscriberPtpLayer -> PtpEndpoint: send(UnsubscriptionIndicationPdu)
+    activate PtpEndpoint
+    PtpEndpoint -> PtpEndpoint: prepare pdu in protocol layers
+    PtpEndpoint ---> Publisher: send pdu via network layer (shm ipc MW sockets, etc.)
+    return
+    return
+    return
+    deactivate UserCode
+    activate Publisher
+    Publisher -> Publisher: process unsubscription request
+    Publisher ---> PtpEndpoint: send unsubscription ack msg indirectly via MW
+    deactivate Publisher
+    activate PtpEndpoint
+    PtpEndpoint -> SubscriberPtpLayer: process msg in lower layers /\nforward to app layer\nreceive(...)
+    activate SubscriberPtpLayer
+    SubscriberPtpLayer -> SubscriberPtpLayer: update subscription state state machine
+    SubscriberPtpLayer -> UserCode: userFunction(SubscriberPublicState)
+    activate UserCode
+    UserCode -> UserCode: process \nstate \nchange
+    return
+    return
+    deactivate PtpEndpoint
+end
+
+
+@enduml

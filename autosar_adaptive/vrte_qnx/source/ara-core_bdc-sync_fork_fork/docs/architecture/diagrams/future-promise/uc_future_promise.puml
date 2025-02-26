@@ -1,0 +1,37 @@
+@startuml future-promise-uc-diagram
+
+title Use-Case Diagram
+
+left to right direction
+
+actor Application as App
+package "Concurrency" {
+package "Initialization" {
+    usecase "Create Promise" as PrepProm
+    usecase "Obtain Future" as ObtFut
+    usecase "Register Continuation" as RegCont
+}
+
+package Processing {
+    usecase "Check ready state" as ChkRdy
+    usecase "Wait For Completion" as WaitComp
+    usecase "Parallel Processing" as PerformOther
+}
+
+package "Processing Complete" {
+    usecase "Get Result/Error" as GetRes
+    usecase "Handle Continuation Call" as HandleCont
+}
+
+}
+
+App --> PrepProm
+App --> ObtFut
+App --> RegCont
+App --> ChkRdy
+App --> WaitComp
+App --> PerformOther
+App --> GetRes
+App --> HandleCont
+
+@enduml

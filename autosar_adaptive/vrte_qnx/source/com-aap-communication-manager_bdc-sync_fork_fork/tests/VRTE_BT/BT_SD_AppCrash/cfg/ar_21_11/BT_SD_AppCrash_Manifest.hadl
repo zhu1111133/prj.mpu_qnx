@@ -1,0 +1,16 @@
+import AUTOSAR.StdTypes.uint8_t
+
+package com.testing.bt.ipc {
+
+	interface TestMethods namespace com.testing.bt.ipc {
+		method inc (in inData of uint8_t, out outData of uint8_t)
+	}
+
+	component app1 {
+		require pp_app1_TestMethods id single for TestMethods
+	}
+
+	component app2 {
+		provide rp_app2_TestMethods id single for TestMethods
+	}
+}

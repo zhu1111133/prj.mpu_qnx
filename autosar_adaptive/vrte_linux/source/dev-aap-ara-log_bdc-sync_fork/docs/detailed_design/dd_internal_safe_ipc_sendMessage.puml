@@ -1,0 +1,13 @@
+@startuml
+start
+:ConnectIPC;
+if (IPC FIFO connect successfully) then (yes)
+  :sendMessage;
+else (no)
+endif
+stop
+
+/'
+Alt + D to see it works
+'/
+@enduml

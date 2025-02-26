@@ -1,0 +1,15 @@
+@startuml
+
+
+
+class "<MyService>Skeleton" as skeleton
+class "SkeletonEvent" as event <<MyEventType>>
+class "SkeletonMethod" as method <<MyMethodType>>
+class "SkeletonField" as field <<MyFieldType, HasGetter, HasSetter, HasNotify>>
+skeleton "0..*" *--> event
+skeleton "0..*" *--> method
+skeleton "0..*" *--> field
+field "0..2" *-->method
+field "0..1" *--> event
+
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+title stateMachineErrorRecoveryWrongFGExpectPhmToGetResponse
+box StateManagement #LightBlue
+    participant SMM order 3
+    participant EH order 4
+    participant RecoveryActionAsync order 6
+end box
+
+box "phm" #LightGray
+    participant "phm-recovery-lib" order  7
+end box
+
+"phm-recovery-lib" -[#Black]>> RecoveryActionAsync : RecoveryHandlerAsync\n(struct{1,"WrongFG"}, <TypeOfSupervision>)
+
+RecoveryActionAsync -[#Black]> RecoveryActionAsync : create promise and await Result
+
+RecoveryActionAsync -[#Black]>> EH : EV_EH_SET_SM_EXEC_ERROR_EVENT\n("WrongFG;1")
+
+EH -[#Black]>> SMM : EV_EH_SET_SM_EXEC_ERROR_EVENT\n("WrongFG;1")
+
+SMM -[#Black]> SMM : identify affected state machine
+note right
+    WrongFG is not a configured FG
+end note
+
+SMM -[#Black]> SMM : stop alive supervision
+SMM -[#Black]->> EH : EV_EH_SET_SM_EXEC_ERROR_EVENT_FAILED\n("WrongFG;1")
+
+EH -[#Black]->> RecoveryActionAsync : EV_EH_SET_SM_EXEC_ERROR_EVENT_FAILED\n("WrongFG;1")
+
+RecoveryActionAsync -[#Black]> RecoveryActionAsync : set promise value on 0
+RecoveryActionAsync -[#Black]->> "phm-recovery-lib" : promise value returned
+@enduml

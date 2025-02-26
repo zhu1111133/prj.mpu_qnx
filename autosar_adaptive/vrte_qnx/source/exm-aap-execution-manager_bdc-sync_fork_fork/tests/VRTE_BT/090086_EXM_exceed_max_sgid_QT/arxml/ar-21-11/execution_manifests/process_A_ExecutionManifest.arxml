@@ -1,0 +1,511 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>xaap</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>Executables</SHORT-NAME>
+          <ELEMENTS>
+            <EXECUTABLE>
+              <SHORT-NAME>process_A_exe</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="VRTE">
+                    <SD GID="path">/opt/vrte/tests/VRTE_BT/090086_EXM_exceed_max_arg_QT/apps/process_A/bin/process_A_090086</SD>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+              <REPORTING-BEHAVIOR>REPORTS-EXECUTION-STATE</REPORTING-BEHAVIOR>
+            </EXECUTABLE>
+          </ELEMENTS>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>Processes</SHORT-NAME>
+          <ELEMENTS>
+            <PROCESS>
+              <SHORT-NAME>process_A</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="VRTE">
+                    <SDG GID="dependencies" />
+                    <SD GID="uid">0</SD>
+                    <SD GID="gid">0</SD>
+                    <SD GID="sgid">0</SD>
+                    <SD GID="sgid">1</SD>
+                    <SD GID="sgid">2</SD>
+                    <SD GID="sgid">3</SD>
+                    <SD GID="sgid">4</SD>
+                    <SD GID="sgid">5</SD>
+                    <SD GID="sgid">6</SD>
+                    <SD GID="sgid">7</SD>
+                    <SD GID="sgid">8</SD>
+                    <SD GID="sgid">9</SD>
+                    <SD GID="sgid">10</SD>
+                    <SD GID="sgid">11</SD>
+                    <SD GID="sgid">12</SD>
+                    <SD GID="sgid">13</SD>
+                    <SD GID="sgid">14</SD>
+                    <SD GID="sgid">15</SD>
+                    <SD GID="sgid">16</SD>
+                    <SD GID="sgid">17</SD>
+                    <SD GID="sgid">18</SD>
+                    <SD GID="sgid">19</SD>
+                    <SD GID="sgid">20</SD>
+                    <SD GID="sgid">21</SD>
+                    <SD GID="sgid">22</SD>
+                    <SD GID="sgid">23</SD>
+                    <SD GID="sgid">24</SD>
+                    <SD GID="sgid">25</SD>
+                    <SD GID="sgid">26</SD>
+                    <SD GID="sgid">27</SD>
+                    <SD GID="sgid">28</SD>
+                    <SD GID="sgid">29</SD>
+                    <SD GID="sgid">30</SD>
+                    <SD GID="sgid">31</SD>
+                    <SD GID="sgid">32</SD>
+                    <SD GID="sgid">33</SD>
+                    <SD GID="sgid">34</SD>
+                    <SD GID="sgid">35</SD>
+                    <SD GID="sgid">36</SD>
+                    <SD GID="sgid">37</SD>
+                    <SD GID="sgid">38</SD>
+                    <SD GID="sgid">39</SD>
+                    <SD GID="sgid">40</SD>
+                    <SD GID="sgid">41</SD>
+                    <SD GID="sgid">42</SD>
+                    <SD GID="sgid">43</SD>
+                    <SD GID="sgid">44</SD>
+                    <SD GID="sgid">45</SD>
+                    <SD GID="sgid">46</SD>
+                    <SD GID="sgid">47</SD>
+                    <SD GID="sgid">48</SD>
+                    <SD GID="sgid">49</SD>
+                    <SD GID="sgid">50</SD>
+                    <SD GID="sgid">51</SD>
+                    <SD GID="sgid">52</SD>
+                    <SD GID="sgid">53</SD>
+                    <SD GID="sgid">54</SD>
+                    <SD GID="sgid">55</SD>
+                    <SD GID="sgid">56</SD>
+                    <SD GID="sgid">57</SD>
+                    <SD GID="sgid">58</SD>
+                    <SD GID="sgid">59</SD>
+                    <SD GID="sgid">60</SD>
+                    <SD GID="sgid">61</SD>
+                    <SD GID="sgid">62</SD>
+                    <SD GID="sgid">63</SD>
+                    <SD GID="sgid">64</SD>
+                    <SD GID="sgid">65</SD>
+                    <SD GID="sgid">66</SD>
+                    <SD GID="sgid">67</SD>
+                    <SD GID="sgid">68</SD>
+                    <SD GID="sgid">69</SD>
+                    <SD GID="sgid">70</SD>
+                    <SD GID="sgid">71</SD>
+                    <SD GID="sgid">72</SD>
+                    <SD GID="sgid">73</SD>
+                    <SD GID="sgid">74</SD>
+                    <SD GID="sgid">75</SD>
+                    <SD GID="sgid">76</SD>
+                    <SD GID="sgid">77</SD>
+                    <SD GID="sgid">78</SD>
+                    <SD GID="sgid">79</SD>
+                    <SD GID="sgid">80</SD>
+                    <SD GID="sgid">81</SD>
+                    <SD GID="sgid">82</SD>
+                    <SD GID="sgid">83</SD>
+                    <SD GID="sgid">84</SD>
+                    <SD GID="sgid">85</SD>
+                    <SD GID="sgid">86</SD>
+                    <SD GID="sgid">87</SD>
+                    <SD GID="sgid">88</SD>
+                    <SD GID="sgid">89</SD>
+                    <SD GID="sgid">90</SD>
+                    <SD GID="sgid">91</SD>
+                    <SD GID="sgid">92</SD>
+                    <SD GID="sgid">93</SD>
+                    <SD GID="sgid">94</SD>
+                    <SD GID="sgid">95</SD>
+                    <SD GID="sgid">96</SD>
+                    <SD GID="sgid">97</SD>
+                    <SD GID="sgid">98</SD>
+                    <SD GID="sgid">99</SD>
+                    <SD GID="sgid">100</SD>
+                    <SD GID="sgid">101</SD>
+                    <SD GID="sgid">102</SD>
+                    <SD GID="sgid">103</SD>
+                    <SD GID="sgid">104</SD>
+                    <SD GID="sgid">105</SD>
+                    <SD GID="sgid">106</SD>
+                    <SD GID="sgid">107</SD>
+                    <SD GID="sgid">108</SD>
+                    <SD GID="sgid">109</SD>
+                    <SD GID="sgid">110</SD>
+                    <SD GID="sgid">111</SD>
+                    <SD GID="sgid">112</SD>
+                    <SD GID="sgid">113</SD>
+                    <SD GID="sgid">114</SD>
+                    <SD GID="sgid">115</SD>
+                    <SD GID="sgid">116</SD>
+                    <SD GID="sgid">117</SD>
+                    <SD GID="sgid">118</SD>
+                    <SD GID="sgid">119</SD>
+                    <SD GID="sgid">120</SD>
+                    <SD GID="sgid">121</SD>
+                    <SD GID="sgid">122</SD>
+                    <SD GID="sgid">123</SD>
+                    <SD GID="sgid">124</SD>
+                    <SD GID="sgid">125</SD>
+                    <SD GID="sgid">126</SD>
+                    <SD GID="sgid">127</SD>
+                    <SD GID="sgid">128</SD>
+                    <SD GID="sgid">129</SD>
+                    <SD GID="sgid">130</SD>
+                    <SD GID="sgid">131</SD>
+                    <SD GID="sgid">132</SD>
+                    <SD GID="sgid">133</SD>
+                    <SD GID="sgid">134</SD>
+                    <SD GID="sgid">135</SD>
+                    <SD GID="sgid">136</SD>
+                    <SD GID="sgid">137</SD>
+                    <SD GID="sgid">138</SD>
+                    <SD GID="sgid">139</SD>
+                    <SD GID="sgid">140</SD>
+                    <SD GID="sgid">141</SD>
+                    <SD GID="sgid">142</SD>
+                    <SD GID="sgid">143</SD>
+                    <SD GID="sgid">144</SD>
+                    <SD GID="sgid">145</SD>
+                    <SD GID="sgid">146</SD>
+                    <SD GID="sgid">147</SD>
+                    <SD GID="sgid">148</SD>
+                    <SD GID="sgid">149</SD>
+                    <SD GID="sgid">150</SD>
+                    <SD GID="sgid">151</SD>
+                    <SD GID="sgid">152</SD>
+                    <SD GID="sgid">153</SD>
+                    <SD GID="sgid">154</SD>
+                    <SD GID="sgid">155</SD>
+                    <SD GID="sgid">156</SD>
+                    <SD GID="sgid">157</SD>
+                    <SD GID="sgid">158</SD>
+                    <SD GID="sgid">159</SD>
+                    <SD GID="sgid">160</SD>
+                    <SD GID="sgid">161</SD>
+                    <SD GID="sgid">162</SD>
+                    <SD GID="sgid">163</SD>
+                    <SD GID="sgid">164</SD>
+                    <SD GID="sgid">165</SD>
+                    <SD GID="sgid">166</SD>
+                    <SD GID="sgid">167</SD>
+                    <SD GID="sgid">168</SD>
+                    <SD GID="sgid">169</SD>
+                    <SD GID="sgid">170</SD>
+                    <SD GID="sgid">171</SD>
+                    <SD GID="sgid">172</SD>
+                    <SD GID="sgid">173</SD>
+                    <SD GID="sgid">174</SD>
+                    <SD GID="sgid">175</SD>
+                    <SD GID="sgid">176</SD>
+                    <SD GID="sgid">177</SD>
+                    <SD GID="sgid">178</SD>
+                    <SD GID="sgid">179</SD>
+                    <SD GID="sgid">180</SD>
+                    <SD GID="sgid">181</SD>
+                    <SD GID="sgid">182</SD>
+                    <SD GID="sgid">183</SD>
+                    <SD GID="sgid">184</SD>
+                    <SD GID="sgid">185</SD>
+                    <SD GID="sgid">186</SD>
+                    <SD GID="sgid">187</SD>
+                    <SD GID="sgid">188</SD>
+                    <SD GID="sgid">189</SD>
+                    <SD GID="sgid">190</SD>
+                    <SD GID="sgid">191</SD>
+                    <SD GID="sgid">192</SD>
+                    <SD GID="sgid">193</SD>
+                    <SD GID="sgid">194</SD>
+                    <SD GID="sgid">195</SD>
+                    <SD GID="sgid">196</SD>
+                    <SD GID="sgid">197</SD>
+                    <SD GID="sgid">198</SD>
+                    <SD GID="sgid">199</SD>
+                    <SD GID="sgid">200</SD>
+                    <SD GID="sgid">201</SD>
+                    <SD GID="sgid">202</SD>
+                    <SD GID="sgid">203</SD>
+                    <SD GID="sgid">204</SD>
+                    <SD GID="sgid">205</SD>
+                    <SD GID="sgid">206</SD>
+                    <SD GID="sgid">207</SD>
+                    <SD GID="sgid">208</SD>
+                    <SD GID="sgid">209</SD>
+                    <SD GID="sgid">210</SD>
+                    <SD GID="sgid">211</SD>
+                    <SD GID="sgid">212</SD>
+                    <SD GID="sgid">213</SD>
+                    <SD GID="sgid">214</SD>
+                    <SD GID="sgid">215</SD>
+                    <SD GID="sgid">216</SD>
+                    <SD GID="sgid">217</SD>
+                    <SD GID="sgid">218</SD>
+                    <SD GID="sgid">219</SD>
+                    <SD GID="sgid">220</SD>
+                    <SD GID="sgid">221</SD>
+                    <SD GID="sgid">222</SD>
+                    <SD GID="sgid">223</SD>
+                    <SD GID="sgid">224</SD>
+                    <SD GID="sgid">225</SD>
+                    <SD GID="sgid">226</SD>
+                    <SD GID="sgid">227</SD>
+                    <SD GID="sgid">228</SD>
+                    <SD GID="sgid">229</SD>
+                    <SD GID="sgid">230</SD>
+                    <SD GID="sgid">231</SD>
+                    <SD GID="sgid">232</SD>
+                    <SD GID="sgid">233</SD>
+                    <SD GID="sgid">234</SD>
+                    <SD GID="sgid">235</SD>
+                    <SD GID="sgid">236</SD>
+                    <SD GID="sgid">237</SD>
+                    <SD GID="sgid">238</SD>
+                    <SD GID="sgid">239</SD>
+                    <SD GID="sgid">240</SD>
+                    <SD GID="sgid">241</SD>
+                    <SD GID="sgid">242</SD>
+                    <SD GID="sgid">243</SD>
+                    <SD GID="sgid">244</SD>
+                    <SD GID="sgid">245</SD>
+                    <SD GID="sgid">246</SD>
+                    <SD GID="sgid">247</SD>
+                    <SD GID="sgid">248</SD>
+                    <SD GID="sgid">249</SD>
+                    <SD GID="sgid">250</SD>
+                    <SD GID="sgid">251</SD>
+                    <SD GID="sgid">252</SD>
+                    <SD GID="sgid">253</SD>
+                    <SD GID="sgid">254</SD>
+                    <SD GID="sgid">255</SD>
+                    <SD GID="sgid">256</SD>
+                    <SD GID="sgid">257</SD>
+                    <SD GID="sgid">258</SD>
+                    <SD GID="sgid">259</SD>
+                    <SD GID="sgid">260</SD>
+                    <SD GID="sgid">261</SD>
+                    <SD GID="sgid">262</SD>
+                    <SD GID="sgid">263</SD>
+                    <SD GID="sgid">264</SD>
+                    <SD GID="sgid">265</SD>
+                    <SD GID="sgid">266</SD>
+                    <SD GID="sgid">267</SD>
+                    <SD GID="sgid">268</SD>
+                    <SD GID="sgid">269</SD>
+                    <SD GID="sgid">270</SD>
+                    <SD GID="sgid">271</SD>
+                    <SD GID="sgid">272</SD>
+                    <SD GID="sgid">273</SD>
+                    <SD GID="sgid">274</SD>
+                    <SD GID="sgid">275</SD>
+                    <SD GID="sgid">276</SD>
+                    <SD GID="sgid">277</SD>
+                    <SD GID="sgid">278</SD>
+                    <SD GID="sgid">279</SD>
+                    <SD GID="sgid">280</SD>
+                    <SD GID="sgid">281</SD>
+                    <SD GID="sgid">282</SD>
+                    <SD GID="sgid">283</SD>
+                    <SD GID="sgid">284</SD>
+                    <SD GID="sgid">285</SD>
+                    <SD GID="sgid">286</SD>
+                    <SD GID="sgid">287</SD>
+                    <SD GID="sgid">288</SD>
+                    <SD GID="sgid">289</SD>
+                    <SD GID="sgid">290</SD>
+                    <SD GID="sgid">291</SD>
+                    <SD GID="sgid">292</SD>
+                    <SD GID="sgid">293</SD>
+                    <SD GID="sgid">294</SD>
+                    <SD GID="sgid">295</SD>
+                    <SD GID="sgid">296</SD>
+                    <SD GID="sgid">297</SD>
+                    <SD GID="sgid">298</SD>
+                    <SD GID="sgid">299</SD>
+                    <SD GID="sgid">300</SD>
+                    <SD GID="sgid">301</SD>
+                    <SD GID="sgid">302</SD>
+                    <SD GID="sgid">303</SD>
+                    <SD GID="sgid">304</SD>
+                    <SD GID="sgid">305</SD>
+                    <SD GID="sgid">306</SD>
+                    <SD GID="sgid">307</SD>
+                    <SD GID="sgid">308</SD>
+                    <SD GID="sgid">309</SD>
+                    <SD GID="sgid">310</SD>
+                    <SD GID="sgid">311</SD>
+                    <SD GID="sgid">312</SD>
+                    <SD GID="sgid">313</SD>
+                    <SD GID="sgid">314</SD>
+                    <SD GID="sgid">315</SD>
+                    <SD GID="sgid">316</SD>
+                    <SD GID="sgid">317</SD>
+                    <SD GID="sgid">318</SD>
+                    <SD GID="sgid">319</SD>
+                    <SD GID="sgid">320</SD>
+                    <SD GID="sgid">321</SD>
+                    <SD GID="sgid">322</SD>
+                    <SD GID="sgid">323</SD>
+                    <SD GID="sgid">324</SD>
+                    <SD GID="sgid">325</SD>
+                    <SD GID="sgid">326</SD>
+                    <SD GID="sgid">327</SD>
+                    <SD GID="sgid">328</SD>
+                    <SD GID="sgid">329</SD>
+                    <SD GID="sgid">330</SD>
+                    <SD GID="sgid">331</SD>
+                    <SD GID="sgid">332</SD>
+                    <SD GID="sgid">333</SD>
+                    <SD GID="sgid">334</SD>
+                    <SD GID="sgid">335</SD>
+                    <SD GID="sgid">336</SD>
+                    <SD GID="sgid">337</SD>
+                    <SD GID="sgid">338</SD>
+                    <SD GID="sgid">339</SD>
+                    <SD GID="sgid">340</SD>
+                    <SD GID="sgid">341</SD>
+                    <SD GID="sgid">342</SD>
+                    <SD GID="sgid">343</SD>
+                    <SD GID="sgid">344</SD>
+                    <SD GID="sgid">345</SD>
+                    <SD GID="sgid">346</SD>
+                    <SD GID="sgid">347</SD>
+                    <SD GID="sgid">348</SD>
+                    <SD GID="sgid">349</SD>
+                    <SD GID="sgid">350</SD>
+                    <SD GID="sgid">351</SD>
+                    <SD GID="sgid">352</SD>
+                    <SD GID="sgid">353</SD>
+                    <SD GID="sgid">354</SD>
+                    <SD GID="sgid">355</SD>
+                    <SD GID="sgid">356</SD>
+                    <SD GID="sgid">357</SD>
+                    <SD GID="sgid">358</SD>
+                    <SD GID="sgid">359</SD>
+                    <SD GID="sgid">360</SD>
+                    <SD GID="sgid">361</SD>
+                    <SD GID="sgid">362</SD>
+                    <SD GID="sgid">363</SD>
+                    <SD GID="sgid">364</SD>
+                    <SD GID="sgid">365</SD>
+                    <SD GID="sgid">366</SD>
+                    <SD GID="sgid">367</SD>
+                    <SD GID="sgid">368</SD>
+                    <SD GID="sgid">369</SD>
+                    <SD GID="sgid">370</SD>
+                    <SD GID="sgid">371</SD>
+                    <SD GID="sgid">372</SD>
+                    <SD GID="sgid">373</SD>
+                    <SD GID="sgid">374</SD>
+                    <SD GID="sgid">375</SD>
+                    <SD GID="sgid">376</SD>
+                    <SD GID="sgid">377</SD>
+                    <SD GID="sgid">378</SD>
+                    <SD GID="sgid">379</SD>
+                    <SD GID="sgid">380</SD>
+                    <SD GID="sgid">381</SD>
+                    <SD GID="sgid">382</SD>
+                    <SD GID="sgid">383</SD>
+                    <SD GID="sgid">384</SD>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+              <EXECUTABLE-REF DEST="EXECUTABLE">/xaap/Executables/process_A_exe</EXECUTABLE-REF>
+              <STATE-DEPENDENT-STARTUP-CONFIGS>
+                <STATE-DEPENDENT-STARTUP-CONFIG>
+                  <FUNCTION-GROUP-STATE-IREFS>
+                    <FUNCTION-GROUP-STATE-IREF>
+                      <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/QT_AM_FunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                      <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/FunctionGroups/MachineFG/Startup</TARGET-MODE-DECLARATION-REF>
+                    </FUNCTION-GROUP-STATE-IREF>
+                  </FUNCTION-GROUP-STATE-IREFS>
+                  <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/xaap/StartupConfigSets/Process_A_StartupConfigSet_process_A_StartupConfig</STARTUP-CONFIG-REF>
+                </STATE-DEPENDENT-STARTUP-CONFIG>
+              </STATE-DEPENDENT-STARTUP-CONFIGS>
+            </PROCESS>
+          </ELEMENTS>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>ProcessToMachineMappings</SHORT-NAME>
+          <ELEMENTS>
+            <PROCESS-TO-MACHINE-MAPPING-SET>
+              <SHORT-NAME>Process_A_ExecutionManifest_ProcessToMachineMappingSet</SHORT-NAME>
+              <PROCESS-TO-MACHINE-MAPPINGS>
+                <PROCESS-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Process_A_Mapping</SHORT-NAME>
+                  <MACHINE-REF DEST="MACHINE">/xaap/qt_am/qt_am_machine</MACHINE-REF>
+                  <PROCESS-REF DEST="PROCESS">/xaap/Processes/process_A</PROCESS-REF>
+                </PROCESS-TO-MACHINE-MAPPING>
+              </PROCESS-TO-MACHINE-MAPPINGS>
+            </PROCESS-TO-MACHINE-MAPPING-SET>
+          </ELEMENTS>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>StartupConfigSets</SHORT-NAME>
+          <ELEMENTS>
+            <STARTUP-CONFIG>
+              <SHORT-NAME>Process_A_StartupConfigSet_process_A_StartupConfig</SHORT-NAME>
+              <ENVIRONMENT-VARIABLES>
+                <TAG-WITH-OPTIONAL-VALUE>
+                  <KEY>LD_LIBRARY_PATH</KEY>
+                  <VALUE>/opt/vrte/rb-com/lib:/opt/vrte/lib:/opt/vrte/usr/lib:/usr/lib:/lib:/proc/boot</VALUE>
+                </TAG-WITH-OPTIONAL-VALUE>
+                <TAG-WITH-OPTIONAL-VALUE>
+                  <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
+                  <VALUE>/opt/vrte/tests/VRTE_BT/090086_EXM_exceed_max_arg_QT/apps/process_A/etc/ecu-cfg/ar-21-11</VALUE>
+                </TAG-WITH-OPTIONAL-VALUE>
+                
+              </ENVIRONMENT-VARIABLES>
+              <SCHEDULING-POLICY>SCHED_RR</SCHEDULING-POLICY>
+              <SCHEDULING-PRIORITY>1</SCHEDULING-PRIORITY>
+              <TIMEOUT>
+                <ENTER-TIMEOUT-VALUE>10.0</ENTER-TIMEOUT-VALUE>
+                <EXIT-TIMEOUT-VALUE>10.0</EXIT-TIMEOUT-VALUE>
+              </TIMEOUT>
+            </STARTUP-CONFIG>
+          </ELEMENTS>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>LogChannelToProcessMappings</SHORT-NAME>
+          <ELEMENTS>
+            <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+              <SHORT-NAME>process_A_logChannelMapping</SHORT-NAME>
+              <DLT-LOG-SINK-REFS>
+                <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/xaap/LogChannelToProcessMappings/Machine_qt_am_LogAndTraceInstantiation_process_A_DLTLogChannel_Console</DLT-LOG-SINK-REF>
+                <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/xaap/LogChannelToProcessMappings/Machine_qt_am_LogAndTraceInstantiation_process_A_DLTLogChannel_Network</DLT-LOG-SINK-REF>
+              </DLT-LOG-SINK-REFS>
+              <PROCESS-REF DEST="PROCESS">/xaap/Processes/process_A</PROCESS-REF>
+            </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+            <DLT-LOG-SINK>
+              <SHORT-NAME>Machine_qt_am_LogAndTraceInstantiation_process_A_DLTLogChannel_Console</SHORT-NAME>
+              <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+              <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+              <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+            </DLT-LOG-SINK>
+            <DLT-LOG-SINK>
+              <SHORT-NAME>Machine_qt_am_LogAndTraceInstantiation_process_A_DLTLogChannel_Network</SHORT-NAME>
+              <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+              <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+              <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+            </DLT-LOG-SINK>
+            <DLT-APPLICATION-TO-PROCESS-MAPPING>
+              <SHORT-NAME>DltApplication_PROAToprocess_AMapping</SHORT-NAME>
+              <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/xaap/qt_am/qt_am_machine_Machine_qt_am_LogAndTraceInstantiation_DltEcu/DltApplication_PROA</DLT-APPLICATION-REF>
+              <PROCESS-REF DEST="PROCESS">/xaap/Processes/process_A</PROCESS-REF>
+            </DLT-APPLICATION-TO-PROCESS-MAPPING>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

@@ -1,0 +1,236 @@
+@startuml Daemon_Classes
+!pragma teoz true
+
+title Daemon: Classes Overview\n
+
+
+enum ProcEntryState {
+    kTerminated
+    kRunning
+}
+
+enum SdEntryState
+{
+    kFree
+    kReserved
+    kRegistered
+}
+
+enum ConnectionState
+{
+    kNotConnected
+    kConnected
+}
+
+class SdSocket {
+    +ReturnCode create(uint32_t socketId)
+    +const ProcEntry& getProcEntry()
+    -void setProcEntry(const ProcEntry& procEntry)
+    -const ProcEntry* procEntry
+}
+
+class ProcEntry {
+    +FixedString<128> name
+    +SdSocket socket
+    +network::Listener<transport::MsgDispatcher> listener
+    +uid_t uid
+    +int pid
+    +ProcEntryState state
+    +const FixedString<128>& getKey()
+    +void setKey(const FixedString<128>& key)
+    +bool setAccessPermission(uid_t uid, bool firstSetting)
+    +void setThreadPoolSize(const uint8_t)
+    +bool hasConnectionThreadAvailable()
+    -uint8_t threadPoolSize
+    -uint8_t threadsCounter
+}
+
+note as NoteProcess
+`name` is used as the identifier
+for the Process
+end note
+
+NoteProcess .up. ProcEntry
+
+class ProcRegistry {
+    -ProcEntry entries[]
+    +ProcEntry* get(const FixedString<128>& name, bool& created)
+}
+
+class Segment {
+    +size_t getSize()
+    +utils::StringView getPath()
+    +bool create(utils::StringView path, size_t size)
+    +bool hasValue()
+    +bool addPermissionEntry(uid_t uid, Permission permission)
+    +bool closeAndUnlink()
+
+    -shmem::File file
+    -psx::AccessControlList acl
+    -bool hasValue
+}
+
+class SdUserSegmentEntry {
+    +uint16_t segmentIdx
+    +const ProcEntry* proc
+}
+
+class SdProviderEntry {
+    +const ProcEntry* proc
+    +uint16_t segmentIdx
+    +transport::Port port
+    +bool isOffering
+}
+
+class SdUserEntry {
+    +ProcEntry* getKey()
+    +void setKey(ProcEntry* key)
+    +const ProcEntry* proc
+    +bool isPending
+    +bool isRegistered
+}
+
+class SdEntry
+{
+    +ProviderId& getKey()
+    +void setKey(ProviderId& key)
+    +SdProviderEntry provider
+    +Registry<SdUserEntry> userProcs
+    +UserSegmentContainer userSegments
+    +session::ProviderId providerId
+    +SdEntryState state
+}
+
+class SdRegistry
+{
+    -SdEntry entries[]
+    +SdEntry* get(session::ProviderId providerId, bool& created)
+    +SdEntry* find(session::ProviderId providerId)
+}
+
+class ProcEntryPair
+{
+    +ProcEntry* p0
+    +ProcEntry* p1
+    +ConnectionState p0ConnectionState
+    +ConnectionState p1ConnectionState
+}
+
+class ProcSocketEntry
+{
+    +ProcEntryPair procs
+    +network::Socket socket
+    +uint32_t socketId
+    +ProcEntryPair& getKey()
+    +void setKey(ProcEntryPair& key)
+    -bool setAccessPermission()
+}
+
+class ProcSocketRegistry
+{
+    -ProcSocketEntry entries[]
+    +ProcSocketEntry* get(ProcEntryPair& key)
+    +ProcSocketEntry* get(ProcEntryPair procPair, bool& created)
+    +ProcSocketEntry* find(ProcEntryPair procPair)
+}
+
+class SegmentContainer
+{
+    +uint16_t allocate(utils::StringView path, size_t size)
+    +void free(uint16_t index)
+    +Segment& operator[](uint16_t index)
+
+    -Segment entries_[];
+}
+
+class UserSegmentContainer
+{
+    +SdUserSegmentEntry* allocate(uint16_t segmentIdx)
+    +SdUserSegmentEntry* begin()
+    +SdUserSegmentEntry* end()
+    
+    -SdUserSegmentEntry entries_[];
+}
+
+enum ContextReturnCode
+{
+    kOk,
+    kAlreadyPresent,
+    kContainerFull
+}
+
+class ContexEntry
+{
+    +ProcSocketEntry* procSocketEntry;
+    +SdEntry* sdEntry;
+    +SdUserEntry* sdUserEntry;
+    +bool isFree;
+}
+
+class ContextContainer
+{
+    +ContextReturnCode add(ProcSocketEntry* procSocketEntry, SdEntry* sdEntry, SdUserEntry* sdUserEntry)
+    +ContexEntry* begin()
+    +ContexEntry* end()
+
+    -ContexEntry entries_[];
+}
+
+class Daemon {
+    +void start()
+    +void stop()
+    #void processProcDisconnect(ProcEntry& disconnectedProc)
+    #{abstract}bool checkRegisterProviderRequestGranted(uid_t uid, pipc::session::ProviderId providerId)
+    #{abstract}bool checkRegisterUserRequestGranted(uid_t uid, pipc::session::ProviderId providerId)
+    -ReturnCode send(network::Socket& socket, const transport::Datagram<sd::ServerMsg>& msg)
+    -void receiveSdMessage(SdSocket& socket, transport::Datagram<sd::ClientMsgs::Container>& msg)
+    -void onDisconnectNotification(int pid)
+    -void onConnectionRequest(const proc_reg::ClientInfo& clientInfo, proc_reg::ServerMsg& reply)
+    -void receiveRegisterProviderRequest(SdSocket& socket, const sd::ClientMsgs::RegisterProviderRequest& msg)
+    -void receiveRegisterUserRequest(SdSocket& socket, const sd::ClientMsgs::RegisterUserRequest& msg)
+    -void receiveStopFindProviderNotification(SdSocket& socket, const sd::ClientMsgs::StopFindProviderNotification& msg)
+    -void receiveUnregisterProviderNotification(const sd::ClientMsgs::UnregisterProviderNotification& msg)
+    -void receiveUnregisterUserNotification(SdSocket& socket, const sd::ClientMsgs::UnregisterUserNotification& msg)
+    -{static} void receiveSyncIndication(SdSocket& socket)
+    -void receiveSocketOfflineCompleteNotification(const sd::ClientMsgs::SocketOfflineCompleteNotification& msg)
+    -void receiveStartOfferNotification(const sd::ClientMsgs::StartOfferNotification& msg)
+    -void receiveStopOfferNotification(const sd::ClientMsgs::StopOfferNotification& msg)
+    -void receiveThreadPoolSizeNotification(SdSocket& socket, const sd::ClientMsgs::ThreadPoolSizeNotification& msg)
+    -void processPendingUser(SdEntry& sdEntry, SdUserEntry& user)
+    -void connectProcs(ProcSocketEntry* procSocketEntry, SdEntry& sdEntry, SdUserEntry& user, bool saveContext)
+    -void saveConnectContext(ProcSocketEntry* procSocketEntry, SdEntry& sdEntry, SdUserEntry& user)
+    -void sendProviderOnlineNotification(SdEntry& sdEntry, SdUserEntry& user)
+    -{static} void sendProviderOfflineNotifications(SdEntry& sdEntry)
+    -{static} ReturnCode createProviderSegment(const sd::ClientMsgs::RegisterProviderRequest& msg, SdProviderEntry& provider, uid_t uid)
+    -{static} ReturnCode createUserSegment(const sd::ClientMsgs::RegisterUserRequest& msg, SdEntry& entry, SdUserEntry& user, network::NodeId nodeId, uid_t uid)
+    -void sendRegisterProviderReply(network::Socket& socket, SdEntry& entry, const session::ProviderId& providerId, const ReturnCode& replyCode)
+    -void sendRegisterUserReply(network::Socket& socket, SdEntry& entry, const session::ProviderId& providerId, const ReturnCode& replyCode)
+    -void updateStatusDisconnect(ProcEntry* disconnectedProc)
+    -ProcRegistry procRegistry;
+    -ProcSocketRegistry procSocketRegistry;
+    -SegmentContainer segments;
+    -ContextContainer contexts;
+    -SdRegistry sdRegistry;
+    -proc_reg::Server procRegServer
+    -std::mutex registryMutex;
+}
+
+Daemon -down-> ProcRegistry
+Daemon -down-> ProcSocketRegistry
+Daemon -down-> SegmentContainer
+Daemon -down-> ContextContainer
+Daemon -down-> SdRegistry
+ProcRegistry *-down- ProcEntry
+ProcEntry *-left- SdSocket
+SdSocket -up-|> network::Socket
+SdRegistry *-down- SdEntry
+SdEntry *-down- SdProviderEntry
+SdEntry *-down- SdEntryState
+SdEntry *-down- SdUserEntry
+SdEntry *-down- UserSegmentContainer
+UserSegmentContainer *-down- SdUserSegmentEntry
+ProcSocketRegistry *-down- ProcSocketEntry
+ProcSocketEntry *-down- ProcEntryPair
+SegmentContainer *-down- Segment
+ContextContainer *-down- ContexEntry
+@enduml

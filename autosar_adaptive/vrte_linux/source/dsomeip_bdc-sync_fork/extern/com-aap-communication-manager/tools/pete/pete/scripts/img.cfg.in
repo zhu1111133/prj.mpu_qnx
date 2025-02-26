@@ -1,0 +1,12 @@
+# **********************************************************************************************************************
+# *                                                                                                                    *
+# * COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                  *
+# * The reproduction, distribution and utilization of this document as well as the communication of its contents to    *
+# * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.     *
+# * All rights reserved in the event of the grant of a patent, utility model or design.                                *
+# *                                                                                                                    *
+# **********************************************************************************************************************
+
+[cylinders=${cylinders} heads=64 sectors_per_track=32 start_at_cylinder=1]
+[partition=1 boot=true type=177 num_sectors=${boot_part_sectors}] "${boot_partition_file_path}"
+[partition=2 boot=false type=177 num_sectors=${file_part_sectors}] "${file_partition_file_path}"

@@ -1,0 +1,95 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Variant-Config/Conan get variants",
+            "type": "shell",
+            "linux": {
+                "command": "conan install \"system_variant_profiles/[^2.0.0,include_prerelease=True]@vrte-ci-prj10/stable\" -u"
+            }
+        },
+        {
+            "label": "Variant-Config/Conan install (QNX config with Quality, Qemu)",
+            "type": "shell",
+            "dependsOn": [
+                "Variant-Config/Conan get variants"
+            ],
+            "linux": {
+                "command": "conan install ${workspaceFolder} -u -pr:b=default -pr:h ${workspaceFolder}/_sys_variants/prp_class1_qnx_qemu_x86_VRTEonQNX.quality"
+            },
+            "args": []
+        },
+        {
+            "label": "Variant-Config/Conan install (QNX config with Quality, Qemu, AR21-11)",
+            "type": "shell",
+            "dependsOn": [
+                "Variant-Config/Conan get variants"
+            ],
+            "linux": {
+                "command": "conan install ${workspaceFolder} -u -pr:b=default -pr:h ${workspaceFolder}/_sys_variants/AR_21_11_enabler_QEMU_QNX_VRTEonQNX.quality"
+            },
+            "args": []
+        },
+        {
+            "label": "Build",
+            "type": "shell",
+            "linux": {
+                "command": "conan build ${workspaceFolder}/conanfile.py",
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Clean",
+            "type": "shell",
+            "linux": {
+                "command": "rm -rf ${workspaceFolder}/_build",
+            },
+            "args": [],
+            "problemMatcher": []
+        },
+        {
+            "label": "DocAsCode/!Prepare Environment (needed only once)",
+            "type": "shell",
+            "command": "conan install -u \"vrte-docs-conf/[^1.0.0,include_prerelease=True]@vrte-ci/tools\"; conan install -u \"docs_as_code_theme/[^1.0.0,include_prerelease=True]@vrte-ci/tools\""
+        },
+        {
+            "label": "DocAsCode/Generate HTML",
+            "type": "shell",
+            "command": "docker",
+            "args": [
+                "run",
+                "-it",
+                "--rm",
+                "-v",
+                "${workspaceRoot}:/sphinxneeds",
+                "-v",
+                "${workspaceRoot}/vrte-docs-conf:/conf",
+                "cloudia5customerdtr.azurecr.io/vrte-build-images/sphinxneeds:2.0.0",
+                "/sphinxneeds/build_doc.sh"
+            ],
+        },
+        {
+            "label": "DocAsCode/Generate HTML (no doxygen)",
+            "type": "shell",
+            "command": "docker",
+            "args": [
+                "run",
+                "-it",
+                "--rm",
+                "-v",
+                "${workspaceRoot}:/sphinxneeds",
+                "-v",
+                "${workspaceRoot}/vrte-docs-conf:/conf",
+                "cloudia5customerdtr.azurecr.io/vrte-build-images/sphinxneeds:2.0.0",
+                "/sphinxneeds/build_doc.sh",
+                "--skip_doxygen"
+            ],
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+@startuml
+
+
+participant "ExampleApp" order 1
+box "StateManagement" #lightblue
+participant "triggerinout_defaultfg" order 2
+participant "EH" order 3
+participant "FG" order 4
+end box
+participant StateClient order 5
+
+
+"ExampleApp" -[#Black]> "triggerinout_defaultfg" : Subscribe()
+
+"ExampleApp" -[#Black]> "triggerinout_defaultfg" : Trigger=Calibrate
+"triggerinout_defaultfg" -[#Black]> "EH" : acceptEvent(EV_EH_SET_FG_STATE\DefaultFG\OFF)
+"EH" -[#Black]> "FG" : acceptEvent(EV_EH_SET_FG_STATE\DefaultFG\OFF)
+"FG" -[#Black]> "StateClient" : setState(DefaultFG, Calibrate)
+"StateClient" -[#Black]> "FG" : success
+"FG" -[#Black]> "EH" : acceptEvent(EV_FGM_SET_FG_STATE_SUCCESS)
+"EH" -[#Black]> "triggerinout_defaultfg" : Notifier=Calibrate
+@enduml

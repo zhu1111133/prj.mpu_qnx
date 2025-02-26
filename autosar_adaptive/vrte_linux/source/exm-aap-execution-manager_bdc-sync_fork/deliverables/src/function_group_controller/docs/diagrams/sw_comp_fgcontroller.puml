@@ -1,0 +1,20 @@
+@startuml
+
+component  [Function Group Controller] as FGC
+component  [Function Group Channel] as FGCh
+
+interface "IFuncGroupUniqueIdTranslator" as IFGUT
+interface "IFuncGroupNotificator" as IFGN
+interface "IFuncGroup" as IFG
+
+
+' -------------- Function Group Controller ----------------
+
+FGC .> FGCh : uses
+
+IFGUT <- FGC : uses
+FGC --> IFG : uses
+
+FGC -- IFGN : provides
+
+@enduml

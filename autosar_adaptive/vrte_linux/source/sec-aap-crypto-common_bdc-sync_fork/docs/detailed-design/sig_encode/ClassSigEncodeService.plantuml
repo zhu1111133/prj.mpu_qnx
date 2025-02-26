@@ -1,0 +1,34 @@
+@startuml
+
+!include ../common/ClassCommonService.plantuml
+
+interface svc::crypto::providers::SigEncode{
+        +{abstract} bool SetKey()
+        +{abstract} bool SignAndEncode()
+}
+
+class svc::crypto::providers::wolfssl::SigEncodeImpl{
+        + bool SetKey()
+        + bool SignAndEncode()
+
+        - std::uint32_t mKeyId
+}
+
+class svc::crypto::providers::Factory{
+        SigEncode::Uptr CreateSigEncode(ara::crypto::ipc::crypto_providers::CryptoProviderId provider)
+}
+
+class svc::crypto::handlers::SigEncode{
+        +SigEncode(ara::crypto::ipc::CryptoDataType* shmObj, providers::SigEncode::Uptr svc)
+        +ara::crypto::ipc::IPCReturnCode handleClientRequest()
+
+        -ara::crypto::ipc::CryptoDataType* mShmObj;
+        -providers::SigEncode::Uptr mSvc;
+}
+
+svc::crypto::providers::SigEncode <|-- svc::crypto::providers::wolfssl::SigEncodeImpl
+svc::crypto::providers::Factory ..> svc::crypto::providers::wolfssl::SigEncodeImpl
+svc::crypto::handlers::Handler <|-- svc::crypto::handlers::SigEncode
+svc::crypto::handlers::SigEncode *-- svc::crypto::providers::SigEncode
+
+@enduml

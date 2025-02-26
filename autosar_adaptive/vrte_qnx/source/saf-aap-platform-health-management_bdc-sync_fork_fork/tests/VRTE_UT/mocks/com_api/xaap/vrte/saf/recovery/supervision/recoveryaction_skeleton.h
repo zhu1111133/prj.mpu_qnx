@@ -1,0 +1,87 @@
+//=============================================================================
+// C O P Y R I G H T
+//-----------------------------------------------------------------------------
+/// \copyright (c) 2022-2024 by Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+//
+// The reproduction, distribution and utilization of this file as
+// well as the communication of its contents to others without express
+// authorization is prohibited. Offenders will be held liable for the
+// payment of damages. All rights reserved in the event of the grant
+// of a patent, utility model or design.
+//=============================================================================
+
+#ifndef RECOVERYACTION_SKELETON_H_INCLUDED
+#define RECOVERYACTION_SKELETON_H_INCLUDED
+
+#include <ara/core/future.h>
+#include <ara/core/instance_specifier.h>
+#include <ara/core/string.h>
+
+#include "gmock/gmock.h"
+#include "xaap/vrte/saf/recovery/supervision/recoveryaction_common.h"
+
+namespace xaap
+{
+namespace vrte
+{
+namespace saf
+{
+namespace recovery
+{
+namespace supervision
+{
+namespace skeleton
+{
+
+class RecoveryActionSkeleton
+{
+public:
+    explicit RecoveryActionSkeleton(
+        const ara::core::InstanceSpecifier& instanceSpec,
+        ara::com::MethodCallProcessingMode mode = ara::com::MethodCallProcessingMode::kEvent);
+
+    ~RecoveryActionSkeleton() = default;
+
+    ara::core::Result<void> OfferService();
+
+    void StopOfferService();
+
+    virtual ara::core::Future<OutputRecoveryHandlerWrapper> RecoveryHandlerWrapper(
+        const xaap::vrte::saf::recovery::supervision::SupervisionErrorInfo input0) = 0;
+};
+
+class MockRecoveryActionSkeleton : public RecoveryActionSkeleton
+{
+public:
+    explicit MockRecoveryActionSkeleton(
+        const ara::core::InstanceSpecifier& instanceSpec,
+        ara::com::MethodCallProcessingMode mode = ara::com::MethodCallProcessingMode::kEvent);
+
+    virtual ~MockRecoveryActionSkeleton() = default;
+
+    MOCK_METHOD0(OfferService, ara::core::Result<void>(void));
+
+    MOCK_METHOD0(StopOfferService, void(void));
+
+    MOCK_METHOD1(RecoveryHandlerWrapper,
+                 ara::core::Future<OutputRecoveryHandlerWrapper>(
+                     const xaap::vrte::saf::recovery::supervision::SupervisionErrorInfo input0));
+};
+
+extern ara::core::String s_mockServiceInstancePath;
+extern ara::com::InstanceIdentifier s_mockServiceInstanceIdentifier;
+extern ara::core::InstanceSpecifier s_mockServiceInstanceSpecifier;
+extern ara::core::String s_mockServiceInstanceSpecifierResult;
+extern MockRecoveryActionSkeleton* s_mockRecoveryActionSkeleton_p;
+extern bool s_mockRecoveryActionSkeletonThrowException;
+void checkConstructorCall(ara::core::StringView);
+void checkConstructorCall(const ara::core::InstanceSpecifier&);
+
+}  // namespace skeleton
+}  // namespace supervision
+}  // namespace recovery
+}  // namespace saf
+}  // namespace vrte
+}  // namespace xaap
+
+#endif

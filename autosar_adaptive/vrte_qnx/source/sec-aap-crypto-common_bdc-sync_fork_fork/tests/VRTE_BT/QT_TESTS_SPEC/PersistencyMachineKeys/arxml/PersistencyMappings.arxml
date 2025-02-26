@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <ELEMENTS>
+            <PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+              <SHORT-NAME>MyPersistencyPortPrototypeToFSMapping</SHORT-NAME>
+              <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/PersistencyUserProcess1</PROCESS-REF>
+              <FILE-STORAGE-REF DEST="PERSISTENCY-FILE-STORAGE">/RB/VRTE/Machines/CryptoTestFileStorage</FILE-STORAGE-REF>
+            </PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+            <PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+              <SHORT-NAME>MyPersistencyPortPototypeToKVSMapping</SHORT-NAME>
+              <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processs/PersistencyUserProcess2</PROCESS-REF>
+              <KEY-VALUE-STORAGE-REF DEST="PERSISTENCY-KEY-VALUE-STORAGE">/RB/VRTE/Machines/CryptoMachineKeyKVS</KEY-VALUE-STORAGE-REF>
+            </PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

@@ -1,0 +1,100 @@
+@startuml
+'skinparam style strictuml
+'=============================================================================
+' C O P Y R I G H T
+'-----------------------------------------------------------------------------
+' copyright (c) 2023 by Robert Bosch GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=============================================================================
+
+!include _seq-style-sheet.puml
+
+entity "PHM Daemon" as PHMD
+'as PHMD
+entity "ara::com" as ARA_COM
+box "Package:\nphm-recovery-lib" #LightSteelBlue
+    participant "Package:\nvrte_fs_processor_cli\n\nPublic Interface:\nRecoveryActionSkeleton\n(generated code)" as RecoveryActionSkeleton #LightCyan
+    participant RecoveryActionImpl
+    participant "Public Interface:\nRecoveryAction" as RecoveryAction #LightCyan
+end box
+
+box "Package:\nexm-stateclient-lib" #LightSteelBlue
+    participant "Public Interface:\nara::exec::FunctionGroup" as FunctionGroup #LightCyan
+end box
+
+entity "SM Daemon COM Thread" as SMD_COM_THREAD
+entity "SM Daemon Background Thread" as SMD_BG_THREAD
+
+!procedure invokeRecoveryHandler($usesAsyncApi)
+
+activate PHMD
+PHMD ->> ARA_COM ++ : RecoveryHandlerWrapper(processExecutionErrorInfo)
+group Invoke RecoveryHandler service on request from PHM
+    ARA_COM -> RecoveryActionSkeleton ++ : RecoveryHandlerWrapper(processExecutionErrorInfo)
+        RecoveryActionSkeleton -> RecoveryActionImpl ++ :  RecoveryHandlerWrapper(processExecutionErrorInfo)
+
+            RecoveryActionImpl -> FunctionGroup** : ara::exec::FunctionGroup::Create()
+            RecoveryActionImpl <-- FunctionGroup : result
+
+            alt #Pink FunctionGroup creation failed
+            RecoveryActionImpl -> RecoveryActionSkeleton : set promise to false
+            RecoveryActionImpl -> RecoveryActionSkeleton : futureRecoveryHandlerResult
+            RecoveryActionSkeleton -> ARA_COM
+            ARA_COM -> PHMD
+            end alt
+
+            RecoveryActionImpl -> RecoveryAction ++ : RecoveryHandlerAsync(executionError)
+                RecoveryAction -> SMD_COM_THREAD ++ : RecoveryHandlerAsync(executionError)
+
+!if $usesAsyncApi == $true
+                    SMD_COM_THREAD ->> SMD_BG_THREAD ++ : Perform recovery action (e.g.\ntrigger change in FunctionGroup state)
+                    note right 
+                    The actual execution of the recovery action is done in parallel
+                    end note
+!else
+                SMD_COM_THREAD -> SMD_COM_THREAD : RecoveryHandler(executionError)
+                SMD_COM_THREAD -> SMD_COM_THREAD : set promise to true
+!endif
+
+                RecoveryAction <- SMD_COM_THREAD : futureRecoveryHandlerResult
+                deactivate SMD_COM_THREAD 
+            RecoveryActionImpl <- RecoveryAction: futureRecoveryHandlerResult
+            deactivate RecoveryAction
+        RecoveryActionSkeleton <- RecoveryActionImpl: futureRecoveryHandlerResult
+        deactivate RecoveryActionImpl
+    ARA_COM <- RecoveryActionSkeleton: futureRecoveryHandlerResult
+    deactivate RecoveryActionSkeleton
+end group
+PHMD <<-- ARA_COM : futureRecoveryHandlerResult 
+!if $usesAsyncApi == $true
+SMD_BG_THREAD -->> SMD_COM_THREAD ++ :  Finished execution of recovery action
+deactivate SMD_BG_THREAD
+SMD_COM_THREAD -> PHMD : Set promise / futureRecoveryHandlerResult is ready
+!endif
+deactivate SMD_COM_THREAD
+deactivate ARA_COM
+deactivate PHMD
+/' without PHMD-[hidden]->PHMD, deactivate PHMD in the line before is not allowed
+   see also https://forum.plantuml.net/11017/activate-deactivate-already-done-error-in-sequence-diagram '/
+PHMD-[hidden]->PHMD 
+footer File: %filename()
+
+!endprocedure
+
+
+== Using asynchronous RecoveryHandler API (the library and daemon are running asynchronously) ==
+
+!$useAsyncApi = $true
+invokeRecoveryHandler($useAsyncApi)
+
+== Using synchronous RecoveryHandler API (the library and daemon are running asynchronously) ==
+
+!$useAsyncApi = $false
+invokeRecoveryHandler($useAsyncApi)
+
+@enduml

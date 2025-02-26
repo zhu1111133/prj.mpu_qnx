@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<projectDescription>
+	<name>dsl</name>
+	<comment></comment>
+	<projects>
+	</projects>
+	<buildSpec>
+	</buildSpec>
+	<natures>
+		<nature>org.artop.aal.workspace.autosarnature</nature>
+	</natures>
+	<linkedResources>
+		<link>
+			<name>.sdgdefs</name>
+			<type>2</type>
+			<locationURI>VRTE_PLUGIN_SDGDEFS_FOLDER</locationURI>
+		</link>
+		<link>
+			<name>VRTE_PlatformTypes.arxml</name>
+			<type>1</type>
+			<locationURI>VRTE_PLUGIN_PLATFORM_TYPES</locationURI>
+		</link>
+	</linkedResources>
+</projectDescription>

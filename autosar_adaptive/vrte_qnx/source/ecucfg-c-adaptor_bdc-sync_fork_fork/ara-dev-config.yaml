@@ -1,0 +1,46 @@
+meta:
+  schema:
+    version: 1
+
+packages:
+  - name: log-ecucfg-adaptor
+    software-binaries:
+      conanfile:
+        filename: conanfile.py
+    software-tests:
+      unit:
+        conanfile:
+          filename: conanfile.py
+        build-test-environment-command: ${PYTHON} tests/VRTE_UT/ut_setup.py -p ${VARIANT_PATH} -v ${VARIANT} -d ${DOMAIN}
+        run-tests-command: ${PYTHON} tests/VRTE_UT/ut_run.py  -s ./_ut/variant-store.tar.gz
+        result-path: _test_reports/_ut_reports/
+        runtime-dependencies-descriptor: tests/framework/setup_common.py:get_conan_runtime_dependencies
+      component:
+        conanfile:
+          filename: conanfile.py
+        build-test-environment-command: ${PYTHON} tests/VRTE_CT/ct_setup.py -p ${VARIANT_PATH} -v ${VARIANT} -d ${DOMAIN}
+        run-tests-command: ${PYTHON} tests/VRTE_CT/ct_run.py  -s ./_ct/variant-store.tar.gz
+        result-path: _test_reports/_ct_reports/
+        runtime-dependencies-descriptor: tests/framework/setup_common.py:get_conan_runtime_dependencies
+      binary:
+        conanfile:
+          filename: conanfile.py
+        build-test-environment-command: ${PYTHON} tests/VRTE_BT/bt_setup.py -p ${VARIANT_PATH} -v ${VARIANT} -d ${DOMAIN}
+        run-tests-command: ${PYTHON} ./tests/VRTE_BT/bt_run.py  -s ./_bt/variant-store.tar.gz
+        result-path: _test_reports/_bt_reports/
+        runtime-dependencies-descriptor: tests/framework/setup_common.py:get_conan_runtime_dependencies
+    sca:
+      exclude-directories:
+        - "_build/*"
+        - "tests/*"
+      exclude-file-patterns: # only for Coverity, to be verified in ara-dev stable ver
+        - "*/_*/*"
+        - "*/_build/*_generated.h"
+        - "*/_build/model/"
+    code-coverage:
+      exclude-file-patterns:
+        - "*/tests/*"
+        - "*/example/*"
+        - "*/_bin/*"
+        - "*/_build/*"
+        - "*/_tools/*"

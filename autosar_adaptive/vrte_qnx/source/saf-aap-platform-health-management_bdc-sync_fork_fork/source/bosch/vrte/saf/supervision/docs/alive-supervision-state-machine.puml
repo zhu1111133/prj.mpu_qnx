@@ -1,0 +1,25 @@
+@startuml Alive Supervision - State Machine
+footer File: %filename()
+
+state Deactivated #LightGray : inactive
+
+state " " as Active #White {
+    state Ok #LightGreen : Error free
+    state Failed #Yellow : Error up/down debouncing
+    state Expired #Pink : Error debouncing lapsed
+
+    [*] --> Ok
+    [*] -[#red]-> Expired : Alive Supervision \n data loss OR overflow
+
+    Ok -[#orange]-> Failed : Alive Supervision cycle \nerror debouncing
+    Ok -[#red]-> Expired : Alive Supervision cycle \nerrors debouncing lapsed \nOR data loss OR overflow
+
+    Failed -[#green]-> Ok : Alive Supervision cycle \nerror free \ndebouncing 0
+    Failed -[#red]-> Expired : Alive Supervision cycle \nerrors debouncing lapsed \nOR data loss OR overflow
+}
+
+[*] --> Deactivated
+Deactivated -> Active : Supervised __process kRunning__ AND \n__Function Group State__ mapped \nto __active Supervision__
+Active --> Deactivated : Supervised __process is terminating__ OR \n __process is crashed and restarts__ \n __via kRunning__
+
+@enduml

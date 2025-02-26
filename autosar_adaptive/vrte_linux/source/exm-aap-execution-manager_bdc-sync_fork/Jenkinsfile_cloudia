@@ -1,0 +1,53 @@
+
+ /*
+
+ Basic example of a Jenkinsfile that will execute 3 parallel QNX tests on  3 QNX pods
+
+ Notes on how the kubernetes Jenkins plugins schedules:
+ - by using a random "buildid" it is ensured that every stage gets created on a new, dedicated pod.
+ - the pod will be stopped again immediately after the job has finished. [which is configured in the jenkins kubernetes plugin]
+
+ - it would be possible to reuse pods for multiple jobs by using the same build1 (=label) again and making sure that the pods will not be
+ removed immediately, however for reproducability this approach is currently not recommended.
+
+ */
+
+def buildid = "${UUID.randomUUID().toString()}"
+def stageMap = [
+     "component" : theStage("component","1",buildid),
+//    "integration" : theStage("integration","2",buildid),
+     "unit" :  theStage("unit","3",buildid),
+]
+
+def theStage(test, executionNode,buildid) {
+    return {
+        stage("stage: ${test}") {
+            podTemplate(label: "exm${executionNode}-${buildid}", inheritFrom: 'qnx',containers:[
+                containerTemplate(name: 'qnx', image: 'cloudia4customerdtr.azurecr.io/vrte-build-images/qnx-runtime-image_7_1:1.0.0')                 
+               ]) {
+                node("exm${executionNode}-${buildid}") {
+                    stage('run')
+                    {
+                        container('qnx')
+                        {
+                            sh('curl --cacert /var/run/secrets/kubernetes.io/serviceaccount/ca.crt $downloadurl -o build.zip')
+                            unzip(zipFile: "build.zip", dir: "./", quiet: true )
+                            sh "chmod a+x test_framework/prepare_cloudia_test.sh"
+                            sh "test_framework/prepare_cloudia_test.sh"
+                            sh "chmod a+x do_exm_tests.sh"
+                            /* Workaraound for missing access rights*/
+                            sh "chmod a+x /qnx/stop_qnx.sh"
+                            sh "./do_exm_tests.sh -d -o QNX -B RELEASE -L PRINTF -A R2011 -C ECUCFG -t ${test} run"
+                            sh "sleep 1"
+                            archiveArtifacts artifacts: "_test_bin_qnx_x86_64/tests/**/*.log", fingerprint: true
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+parallel stageMap
+

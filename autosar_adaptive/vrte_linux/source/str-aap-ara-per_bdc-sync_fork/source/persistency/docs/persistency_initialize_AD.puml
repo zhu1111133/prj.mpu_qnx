@@ -1,0 +1,19 @@
+@startuml
+
+title Persistency::initialize()
+
+start
+partition "mutex" {
+if(isInitialized()) then (true)
+  stop
+else (false)
+    if(initConfig()) then (failed)
+        end
+    else (successful)
+      :set isInitialized to true;
+    endif
+endif
+stop
+}
+
+@enduml

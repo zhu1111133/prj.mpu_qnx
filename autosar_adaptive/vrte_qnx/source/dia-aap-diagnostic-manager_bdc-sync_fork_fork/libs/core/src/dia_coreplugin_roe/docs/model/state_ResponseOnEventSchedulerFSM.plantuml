@@ -1,0 +1,40 @@
+' \copyright (c) 2022 Robert Bosch GmbH. All rights reserved.
+'
+@startuml
+
+title Response On Event Scheduler FSM
+
+[*] --> TopLevel
+
+state TopLevel {
+
+
+    state Idle {
+        Idle: evIdle / {}
+        Idle: evStop / {}
+        Idle: evOnChangeOfDataIdentifier / { vFsmOnChangeOfDataIdentifier }
+        Idle: evClear / { vFsmOnClear }
+    }
+
+    state Active {
+        Active: evStart / {}\n
+        Active: evOnChangeOfDataIdentifier [bIsMarkedAsPendingStart] / { \n\tvFsmStartScheduler\n\tvFsmUnmarkAsPendingStart\n\tvFsmOnChangeOfDataIdentifier\n}\n
+        Active: evOnChangeOfDataIdentifier / { vFsmOnChangeOfDataIdentifier }
+        Active: evClear / { vFsmOnClear } ^ evStop
+    }
+
+    [*] --> Idle : <<default>>
+}
+
+Idle ----> Active 
+note on link
+    evStart [bHasAnyEvents] / { vFsmStartScheduler }
+    evStart / { vFsmMarkAsPendingStart }
+end note
+
+Active ----> Idle 
+note on link
+    evStop / { vFsmStopScheduler }
+end note
+
+@enduml

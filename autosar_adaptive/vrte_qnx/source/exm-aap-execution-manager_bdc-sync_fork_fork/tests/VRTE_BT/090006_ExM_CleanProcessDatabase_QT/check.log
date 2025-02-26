@@ -1,0 +1,10 @@
+UCM IPC event arrived in callback
+SWS_EM_EXT_100001
+ConfigLoader::ConfigureFuncGroups - Checking for function groups that have to be removed after reloading the configuration
+-
+ConfigLoader::ConfigureFuncGroups - Checking for function groups that have to be removed after reloading the configuration
+SWS_EM_EXT_100104, SWS_EM_EXT_181286, SWS_EM_EXT_100003
+ConfigLoader::ConfigureProcesses - Checking for processes that have to be removed after reloading the configuration
+-
+ConfigLoader::ConfigureProcesses - Checking for processes that have to be removed after reloading the configuration
+SWS_EM_EXT_100104, SWS_EM_EXT_181286, SWS_EM_EXT_100003

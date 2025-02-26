@@ -1,0 +1,7 @@
+@startuml PersistencyStorageInfo_clear
+
+start
+   :clear the storageListMap;
+stop
+
+@enduml

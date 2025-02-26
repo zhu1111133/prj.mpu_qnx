@@ -1,0 +1,63 @@
+
+import AUTOSAR.StdTypes.int16_t
+import AUTOSAR.StdTypes.uint16_t
+import AUTOSAR.StdTypes.uint32_t
+import AUTOSAR.StdTypes.uint8_t
+
+package com.testing.ct.s2s {
+
+	typedef U8Array of array<uint8_t,10>
+	typedef s2sEnumArray of array<s2sEnum, 10>
+
+	// SWS_COM_00675
+	enum s2sEnum of uint8_t {
+		red = 0,
+		green = 2,
+		blue = 4
+	}
+
+	enum enumSignedBasetype of int16_t {
+		VALUE1 = -123,
+		VALUE2 = 123
+	}
+
+	struct S2SStruct {
+		Data1 of uint16_t
+		Data2 of int16_t
+	}
+
+	enum enumData of uint16_t {
+		yesterday = 0,
+		today = 514,
+		tomorrow = 20048,
+		never = 4152
+	} 
+	
+	interface IAppCTS2S namespace com.testing.ct.s2s {
+		event S2SE2EEventA of uint8_t
+		event S2SE2EEventC of uint8_t
+		event S2SEvent1 of uint8_t
+		event S2SEvent2 of uint32_t
+		event S2SEvent3 of int16_t
+		event S2SEvent4 of S2SStruct
+		event S2SEvent5 of U8Array
+		event S2SEvent6 of enumData
+		event S2SEvent7 of s2sEnumArray
+		event S2SEvent8 of enumSignedBasetype
+		field S2SField1 of uint8_t(set get notify)
+	}
+
+	interface IAppCTS2S_2 namespace com.testing.ct.s2s {
+		event S2SEvent1 of uint8_t
+		event S2SEvent2 of uint32_t
+	}
+
+	component app1 {
+		provide pp_app1_TestInterface id single for IAppCTS2S
+		provide pp_app1_TestInterface2 id single for IAppCTS2S_2
+	}
+
+	component app2 {
+		require rp_app2_TestInterface id single for IAppCTS2S
+	}
+}

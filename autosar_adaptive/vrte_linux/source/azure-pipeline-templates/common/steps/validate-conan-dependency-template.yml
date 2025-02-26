@@ -1,0 +1,315 @@
+# ********************************************************************************************************************
+# *                                                                                                                  *
+# * COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+# * The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+# * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+# * All rights reserved in the event of the grant of a patent, utility model or design.                              *
+# *                                                                                                                  *
+# ********************************************************************************************************************
+# This template is used to validate conan dependencies according to the following table:
+#
+# No. | Branch/PR            | allowed                                                    | allowed             | expected behavior
+#     |                      | dependencies                                               | version ranges      |
+# ----+----------------------+------------------------------------------------------------+----------------------------------------------------------------------
+#   1 | main                 | stable, hotfix, tools(*1)                                  | fixed or [^M.m.b]   |  fail if (dependency or version) range mismatch
+#   2 | hotfix               | stable, hotfix, tools(*1)                                  | fixed or [^M.m.b]   |  fail if (dependency or version) range mismatch
+#   3 | support              | stable, hotfix, tools(*1), support                         | fixed               |  fail if (dependency or version) range mismatch
+#   4 | release              | stable, hotfix, tools(*1), prerelease                      | fixed or [^M.m.b]   |  warn if (dependency or version) range mismatch
+#   5 | develop-vrte         | stable, hotfix, tools(*1), prerelease, develop, tools (*2) | all ranges allowed  |  warn if dependency mismatch
+#   6 | bugfix               | anything                                                   | all ranges allowed  |  always succeed, no warning
+#   7 | feature              | anything                                                   | all ranges allowed  |  always succeed, no warning
+#   8 | unmatched            | anything                                                   | all ranges allowed  |  always succeed, no warning
+#   9 | PR release->main     | stable, hotfix, tools(*1)                                  | fixed or [^M.m.b]   |  warn if (dependency or version) range mismatch
+#  10 | PR hotfix->main      | stable, hotfix, tools(*1)                                  | fixed or [^M.m.b]   |  warn if (dependency or version) range mismatch
+#  11 | PR develop->release  | stable, hotfix, tools(*1), prerelease                      | fixed or [^M.m.b]   |  warn if (dependency or version) range mismatch
+#  12 | PR *->develop        | stable, hotfix, tools(*1), prerelease, develop, tools (*2) | all ranges allowed  |  warn if dependency mismatch
+#  13 | PR *->*              | anything                                                   | all ranges allowed  |  always succeed, no warning
+# ----+----------------------+------------------------------------------------------------+---------------------+------------------------------------------------
+#
+# (*1) tools with restriction to "stable" semantic versions (M.m.b), not with -snapshot or anything else.
+# (*2) tools channel allowed, with no restriction to any semantic version
+#
+# Hint: The step pipeline template assumes that python_requires_version variable is set in the main pipeline
+
+parameters:
+# Allows pipeline to not fail even if the dependencies are not validated
+- name: override_conan_dependency_requirements
+  type: boolean
+  default: false
+
+- name: branch_type
+  type: string
+
+- name: target_branch_type
+  type: string
+
+
+steps:
+  - bash: |
+      set -eou pipefail
+
+      export CONAN_INFO_TEMP_FILE='mktemp'
+      echo "Conanfile is ${CONANRECIPEFILE}"
+      if [ -z ${VARIANTDATAPACKAGENAME+x} ] || [ -z ${DOMAIN_PROFILE_SWE+x} ] || [ -z ${BUILD_PROFILE_SWE+x} ]; then
+        export CONAN_INFO_OUTPUT=$(conan info ${CONANRECIPEFILE} --json $CONAN_INFO_TEMP_FILE)
+        echo ${CONAN_INFO_OUTPUT}
+      else
+        export CONAN_INFO_OUTPUT=$(conan info ${CONANRECIPEFILE} -pr:b=default -pr:h "${VARIANTDATAPACKAGENAME}/${DOMAIN_PROFILE_SWE}" -pr:h "${VARIANTDATAPACKAGENAME}/${BUILD_PROFILE_SWE}" --json $CONAN_INFO_TEMP_FILE)
+        echo ${CONAN_INFO_OUTPUT}
+      fi
+
+      export PYTHON_REQUIRES=$(jq -r '.[-1].python_requires' ${CONAN_INFO_TEMP_FILE})
+      echo "Got PYTHON_REQUIRES: ${PYTHON_REQUIRES}"
+      if [[ "${PYTHON_REQUIRES}" != *"${PYTHON_REQUIRES_VERSION}"* ]]; then
+        if [[ "${{ parameters.override_conan_dependency_requirements }}" == "True" ]]; then
+          echo "##vso[task.logissue type=warning]PYTHON_REQUIRES must be '${PYTHON_REQUIRES_VERSION}'"
+        else
+          echo "##vso[task.logissue type=error]PYTHON_REQUIRES must be '${PYTHON_REQUIRES_VERSION}'"
+          echo "##vso[task.complete result=Failed;]"
+          exit 0
+        fi
+      else
+        echo "Given python_requires_version '${PYTHON_REQUIRES_VERSION}' matches the expected version!"
+      fi
+
+      export BUILD_REQUIRES=$(jq -r '.[-1].build_requires' ${CONAN_INFO_TEMP_FILE})
+      echo "Got BUILD_REQUIRES: ${BUILD_REQUIRES}"
+      export BUILD_REQUIRES_LENGTH=$(jq -r '.[-1].build_requires | length' ${CONAN_INFO_TEMP_FILE})
+      echo "Length of build requires : ${BUILD_REQUIRES_LENGTH}"
+
+      export REQUIRES=$(jq -r '.[-1].requires' ${CONAN_INFO_TEMP_FILE})
+      echo "Got REQUIRES: ${REQUIRES}"
+      export REQUIRES_LENGTH=$(jq -r '.[-1].requires | length' ${CONAN_INFO_TEMP_FILE})
+      echo "Length of requires : ${REQUIRES_LENGTH}"
+
+      # Temp fix for failing main branch
+      _IGNORE_TOOLS_LIST=("yocto-sdk" "vrte_fs_processor_cli" "qnx-sdk" "googletest-vrte")
+
+      INPUT=0
+      CHANNELS=()
+      while [ $INPUT -ne ${BUILD_REQUIRES_LENGTH} ]
+      do
+        export BUILD_REQUIRES_INPUT=$(jq -r --argjson index "$INPUT" '.[-1].build_requires[$index]' ${CONAN_INFO_TEMP_FILE})
+        IFS='/'
+        read -ra ADDR <<< "${BUILD_REQUIRES_INPUT}"
+        IFS=''
+        # Ignore the tools that are in ignore list (only for build_requires)
+        if [[ "${_IGNORE_TOOLS_LIST[@]}" =~ "${ADDR[0]}" ]]; then
+          echo "Ignoring: $ADDR"
+          INPUT=$((INPUT+1))
+          continue
+        fi
+        # tools-strict: tools with restriction to "stable" semantic versions (M.m.b), not with -snapshot or anything else.
+        # tools:  tools channel allowed, with no restriction to any semantic version
+        if [[ "${ADDR[2]}" =~ "tools" ]]; then          
+          if [[ "${ADDR[1]}" =~ ^[0-9]+\.[0-9]+\.[0-9]+@.*$ ]] || [[ "${ADDR[1]}" =~ ^[0-9]+\.[0-9]+@.*$ ]]; then
+            CHANNELS+=("${ADDR[2]}-restricted ")
+          else
+         	  CHANNELS+=("${ADDR[2]}-unrestricted ")
+          fi
+        else
+          CHANNELS+=("${ADDR[2]} ")
+        fi
+        INPUT=$((INPUT+1))
+      done
+
+      INPUT2=0
+      while [ $INPUT2 -ne ${REQUIRES_LENGTH} ]
+      do
+        export REQUIRES_INPUT=$(jq -r --argjson index "$INPUT2" '.[-1].requires[$index]' ${CONAN_INFO_TEMP_FILE})
+        IFS='/'
+        read -ra ADDR <<< "${REQUIRES_INPUT}"
+        IFS=''
+        if [[ "${ADDR[2]}" =~ "tools" ]]; then
+          if [[ "${ADDR[1]}" =~ ^[0-9]+\.[0-9]+\.[0-9]+@.*$ ]] || [[ "${ADDR[1]}" =~ ^[0-9]+\.[0-9]+@.*$ ]]; then
+            CHANNELS+=("${ADDR[2]}-restricted ")
+          else
+         	  CHANNELS+=("${ADDR[2]}-unrestricted ")
+          fi
+        else
+          CHANNELS+=("${ADDR[2]} ")
+        fi
+        INPUT2=$((INPUT2+1))
+      done
+
+      echo "##[INFO] tools-restricted: tools with restriction to 'stable' semantic versions M.m.b, not with -snapshot or anything else."
+      echo "##[INFO] tools-unrestricted: tools channel allowed, with no restriction to any semantic version"
+      echo "These are the BUILD_REQUIRES and REQUIRES channels: ${CHANNELS[@]}"
+
+      SORTED_CHANNELS=($(echo "${CHANNELS[@]}" | tr ' ' '\n' | sort -u | tr '\n' ' '))
+      echo "These are the extracted dependency channels: ${SORTED_CHANNELS}"
+      echo "##vso[task.setvariable variable=SORTED_CHANNELS]${SORTED_CHANNELS}"
+
+      RANGES=()
+      IFS=$'\n'
+      for line in ${CONAN_INFO_OUTPUT}; do
+        if [[ "${line}" =~ Version.range.\'.*\'.required ]]; then
+          RANGE=$(echo "${line}" | grep -o -P "(?<=range ').*?(?=' required)")
+          RANGES+=("${RANGE} ")
+        fi
+      done
+
+      echo "These are the extracted version ranges: ${RANGES[@]}"
+      echo "##vso[task.setvariable variable=RANGES]${RANGES[@]}"
+
+      VERSION_TYPES=()
+      for range in "${RANGES[@]}"; do
+          if [[ "${range}" =~ ^[0-9]+\.[0-9]+\.[0-9]+ ]] || [[ "${range}" =~ ^[0-9]+\.[0-9]+ ]] || [[ "${range}" =~ ^[0-9]+ ]]; then
+              VERSION_TYPES+=("fixed ")
+          elif [[ "${range}" =~ \^[0-9]+\.[0-9]+\.[0-9]+ ]] || [[ "${range}" =~ \^[0-9]+\.[0-9]+ ]] || [[ "${range}" =~ \^[0-9]+ ]]; then
+              VERSION_TYPES+=("semantic ")
+          else
+              VERSION_TYPES+=("unrestricted ")
+          fi
+      done
+
+      SORTED_VERSION_TYPES=($(echo "${VERSION_TYPES[@]}" | tr ' ' '\n' | sort -u | tr '\n' ' '))
+      echo "##[INFO] Version Type 'fixed' can be [M.m.b] or [M.m] or [M]"
+      echo "##[INFO] Version Type 'semantic' can be [^M.m.b] or [^M.m] or [^M]"
+      echo "##[INFO] Version Type 'unrestricted' can be anything else for example [>=M.m.b]"
+
+      echo "These are the extracted dependency version range types: ${SORTED_VERSION_TYPES}"
+      echo "##vso[task.setvariable variable=SORTED_VERSION_TYPES]${SORTED_VERSION_TYPES}"
+    displayName: "Check PYTHON_REQUIRES and get dependency channels and version ranges"
+
+  - bash: |
+      set -eou pipefail
+
+      BRANCH_TYPE=${{ parameters.branch_type }}
+      TARGET_BRANCH_TYPE=${{ parameters.target_branch_type }}
+
+      match_check_return () {
+        INPUT=0
+        IFS=' '
+        read -a SORTED_CHANNELS_LIST <<< "${SORTED_CHANNELS}"
+
+        echo "Branch type is: ${BRANCH_TYPE}"
+        echo "Allowed dependency from channel(s): ${ALLOWED_CHANNELS[@]}"
+        echo "Dependency found in the conanfile: ${SORTED_CHANNELS}"
+        echo "Total number of dependency channels: ${#SORTED_CHANNELS_LIST[@]}"
+        echo "Checking for disallowed dependencies..."
+
+        while [ $INPUT -ne "${#SORTED_CHANNELS_LIST[@]}" ]
+          do
+            echo "Channel: ${SORTED_CHANNELS_LIST[$INPUT]}"
+            if ! [[ "${ALLOWED_CHANNELS[@]}"  =~ "${SORTED_CHANNELS_LIST[$INPUT]}" ]]; then
+              if [[ $1 == "warning" ]] || ( [[ $1 == "error" ]] && [[ "${{ parameters.override_conan_dependency_requirements }}" == "True" ]]); then
+                echo "##vso[task.logissue type=warning]Disallowed dependency from channel: ${SORTED_CHANNELS_LIST[$INPUT]} found."
+              else
+                echo "##vso[task.logissue type=error]Disallowed dependency from channel: ${SORTED_CHANNELS_LIST[$INPUT]} found. Interrupting the Job. This check can be overridden by setting "override_conan_dependency_requirements: True" in azure_pipelines.yaml."
+                echo "##vso[task.complete result=Failed;]"
+                exit 0
+              fi
+            else
+              echo "Allowed conan dependency found."
+            fi
+            INPUT=$((INPUT+1))
+          done
+      }
+
+      match_check_return_version () {
+        INPUT=0
+        IFS=' '
+        read -a SORTED_VERSIONS_LIST <<< "${SORTED_VERSION_TYPES}"
+
+        echo "Allowed dependency version types: ${ALLOWED_VERSIONS[@]}"
+        echo "Dependency Version types found in the conanfile: ${SORTED_VERSION_TYPES}"
+        echo "Total number of dependency channels: ${#SORTED_VERSIONS_LIST[@]}"
+        echo "Checking for disallowed version ranges:"
+
+        while [ $INPUT -ne "${#SORTED_VERSIONS_LIST[@]}" ]
+          do
+            echo "Range: ${SORTED_VERSIONS_LIST[$INPUT]}"
+            if ! [[ " ${ALLOWED_VERSIONS[@]} "  =~ " ${SORTED_VERSIONS_LIST[$INPUT]} " ]]; then
+              if [[ $1 == "warning" ]] || ( [[ $1 == "error" ]] && [[ "${{ parameters.override_conan_dependency_requirements }}" == "True" ]]); then
+                echo "##vso[task.logissue type=warning]Disallowed version range: ${SORTED_VERSIONS_LIST[$INPUT]} found."
+              else
+                echo "##vso[task.logissue type=error]Disallowed version range: ${SORTED_VERSIONS_LIST[$INPUT]} found. Interrupting the Job. This check can be overridden by setting "override_conan_dependency_requirements: True" in azure_pipelines.yaml."
+                echo "##vso[task.complete result=Failed;]"
+                exit 0
+              fi
+            else
+              echo "Allowed version ranges found."
+            fi
+            INPUT=$((INPUT+1))
+          done
+      }
+
+      # tools-restricted: tools with restriction to "stable" semantic versions (M.m.b), not with -snapshot or anything else.
+      # tools-unrestricted:  tools channel allowed, with no restriction to any semantic version
+
+      if [[ "${BUILD_SOURCEBRANCH}" != *"refs/pull/"* ]]; then
+        case ${BRANCH_TYPE} in
+          stable | hotfix)
+          ALLOWED_CHANNELS=("hotfix" "stable" "tools-restricted")
+          ALLOWED_VERSIONS=("fixed" "semantic")
+          match_check_return "error"
+          match_check_return_version "error"
+          ;;
+
+          support)
+          ALLOWED_CHANNELS=("hotfix" "stable" "support" "tools-restricted")
+          ALLOWED_VERSIONS=("fixed")
+          match_check_return "error"
+          match_check_return_version "error"
+          ;;
+
+          prerelease)
+          ALLOWED_CHANNELS=("hotfix" "stable" "prerelease" "tools-restricted")
+          ALLOWED_VERSIONS=("fixed" "semantic")
+          match_check_return "warning"
+          match_check_return_version "warning"
+          ;;
+
+          develop)
+          ALLOWED_CHANNELS=("hotfix" "stable" "prerelease" "develop" "tools-restricted" "tools-unrestricted")
+          ALLOWED_VERSIONS=("")
+          match_check_return "warning"
+          echo "All ranges are allowed. No check for the ranges will be performed."
+          ;;
+
+          bugfix | feature)
+          echo "Branch type is: ${BRANCH_TYPE}"
+          ALLOWED_CHANNELS=("")
+          ALLOWED_VERSIONS=("")
+          echo "Dependency found in the conanfile: ${SORTED_CHANNELS}"
+          echo "Dependency Version types found in the conanfile: ${SORTED_VERSION_TYPES}"
+          echo "All dependencies and ranges are allowed. No check will be performed."
+          ;;
+
+          *)
+          echo "Branch type is unmatched."
+          ALLOWED_CHANNELS=("")
+          ALLOWED_VERSIONS=("")
+          echo "Dependency found in the conanfile: ${SORTED_CHANNELS}"
+          echo "Dependency Version types found in the conanfile: ${SORTED_VERSION_TYPES}"
+          echo "All dependencies and ranges are allowed. No check will be performed."
+          ;;
+        esac
+      else
+        if ([[ "${SYSTEM_PULLREQUEST_SOURCEBRANCH}" == *"refs/heads/release"* ]] || [[ "${SYSTEM_PULLREQUEST_SOURCEBRANCH}" == *"refs/heads/hotfix/"* ]]) && [ "${TARGET_BRANCH_TYPE}" == "stable" ]; then
+          echo "This is a PR with source branch ${SYSTEM_PULLREQUEST_SOURCEBRANCH} and target branch ${SYSTEM_PULLREQUEST_TARGETBRANCH}"
+          ALLOWED_CHANNELS=("hotfix" "stable" "tools-restricted")
+          ALLOWED_VERSIONS=("fixed" "semantic")
+          match_check_return "warning"
+          match_check_return_version "warning"
+        elif [[ "${SYSTEM_PULLREQUEST_SOURCEBRANCH}" == *"refs/heads/develop-vrte"* ]] && [ "${TARGET_BRANCH_TYPE}" == "prerelease" ]; then
+          echo "This is a PR with source branch ${SYSTEM_PULLREQUEST_SOURCEBRANCH} and target branch ${SYSTEM_PULLREQUEST_TARGETBRANCH}"
+          ALLOWED_CHANNELS=("hotfix" "stable" "prerelease" "tools-restricted")
+          ALLOWED_VERSIONS=("fixed" "semantic")
+          match_check_return "warning"
+          match_check_return_version "warning"
+        elif [ "${TARGET_BRANCH_TYPE}" == "develop" ]; then
+          echo "This is a PR with source branch ${SYSTEM_PULLREQUEST_SOURCEBRANCH} and target branch ${SYSTEM_PULLREQUEST_TARGETBRANCH}"
+          ALLOWED_CHANNELS=("hotfix" "stable" "prerelease" "develop" "tools-restricted" "tools-unrestricted")
+          ALLOWED_VERSIONS=("")
+          match_check_return "warning"
+          echo "All ranges are allowed. No check for the ranges will be performed."
+        else
+          echo "This is a PR with source branch ${SYSTEM_PULLREQUEST_SOURCEBRANCH} and target branch ${SYSTEM_PULLREQUEST_TARGETBRANCH}"
+          ALLOWED_CHANNELS=("")
+          ALLOWED_VERSIONS=("")
+          echo "All dependencies and ranges are allowed. No check will be performed."
+        fi
+      fi
+    displayName: "Check allowed conan dependency from channel(s)"

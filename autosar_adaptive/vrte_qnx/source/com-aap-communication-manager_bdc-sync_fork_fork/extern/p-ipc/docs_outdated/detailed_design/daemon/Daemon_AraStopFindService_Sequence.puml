@@ -1,0 +1,35 @@
+@startuml Daemon_AraStopFindService_Sequence
+!pragma teoz true
+
+title PIPC Daemon: Ara Stop Find Service\n
+
+box Process
+participant "Ara Proxy" as Proxy
+participant "PIPC SD Client" as SdClient
+end box
+
+box Daemon
+participant "PIPC SD Server" as SdServer
+participant "SdRegistry" as SdRegistry
+end box
+
+activate Proxy
+Proxy -> Proxy : translate Ara find service callback\nto an find unique id
+Proxy -> SdClient : stopFindService(find unique id)
+activate SdClient
+SdClient -> SdClient : get callback and ProviderId based \non the find unique id
+SdClient -> SdClient : remove find unique id mapping
+alt If there are no more find unique id's\nmapped to the same ProviderId
+    SdClient -> SdServer : stopFindService(ProviderId)
+    activate SdServer
+    SdServer -> SdRegistry : get(ProviderId, created)
+    activate SdRegistry
+    return SdEntry*
+    alt SdEntry* != nullptr
+        SdServer -> SdServer : SdEntry.pendingRequesters.remove(ProcEntry*)
+        SdServer -> SdServer : SdEntry.activeRequesters.remove(ProcEntry*)
+    end
+    deactivate SdServer
+end
+
+@enduml

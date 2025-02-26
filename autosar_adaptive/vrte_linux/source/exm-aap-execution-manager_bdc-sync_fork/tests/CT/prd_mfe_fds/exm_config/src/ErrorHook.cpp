@@ -1,0 +1,53 @@
+//=============================================================================
+// C O P Y R I G H T
+//-----------------------------------------------------------------------------
+/// @copyright (c) 2018 by Robert Bosch GmbH. All rights reserved.
+//
+// This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
+// distribution is an offensive act against international law and may be
+// prosecuted under federal law. Its content is company confidential.
+//=============================================================================
+
+/// @file        ErrorHook.cpp
+/// @brief       Error reporting hooks for ExM
+///
+
+#include <stdio.h>
+
+#include "rep/IApplicationError.hpp"
+#include "rep/ICriticalError.hpp"
+
+namespace exm {
+namespace rep {
+
+/// @brief      application related error in the system
+/// @param[in]  errortype = error code
+/// @param[in]  appid = application instance id
+/// @param[in]  errordata = data relevant to the error
+///
+/// <B>Description</B>
+///   - Inside this API, it is expected that integrator decides the necessary error reaction to be triggered.
+
+void ErrorApp(IApplicationError::ApplicationError errortype, AppInstId appid, const void* const errordata)
+{
+    (void)errortype;   // suppress unused variable warning
+    (void)appid;       // suppress unused variable warning
+    (void)errordata;   // suppress unused variable warning
+
+    /* write your project specific error handling code here */
+}
+
+/// @brief      critical error in the system
+/// @param[in]  errortype = error code
+///
+/// <B>Description</B>
+///   - Inside this API, it is expected that integrator decides the necessary error reaction to be triggered.
+
+void ErrorCritical(ICriticalError::CriticalError errortype)
+{
+    (void)errortype;   // suppress unused variable warning
+
+    /* write your project specific error handling code here */
+}
+
+}} // namespaces

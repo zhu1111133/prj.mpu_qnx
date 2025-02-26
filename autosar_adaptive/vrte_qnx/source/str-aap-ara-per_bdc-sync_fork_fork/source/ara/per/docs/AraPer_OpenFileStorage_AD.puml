@@ -1,0 +1,21 @@
+@startuml 
+title ara::per::OpenFileStorage(instanceSpecifier)
+start 
+if (Persistency Initialized?) then (Yes)
+   if (Get FS from instanceSpecifier) then (successful)
+      if (FS.open()) then (successful)
+         :return shared handle to FS;
+         stop
+      else (failed)
+         :return Error;
+         end
+      endif
+   else (failed)
+      :return Error;
+      end
+   endif
+else (No)
+   :ara::core::Abort();
+   end
+endif
+@enduml

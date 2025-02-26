@@ -1,0 +1,21 @@
+@startuml mutex-try-lock
+actor "Thread A" as TA
+actor "Thread B" as TB
+database "Shared Resource" as SR
+
+TA -> SR: try_lock() 
+TA -> TA: acquires lock
+SR --> TA: true
+== Thread A holds the lock ==
+TB -> SR: try_lock() 
+SR --> TB: false
+TA -> SR: try_lock() 
+SR --> TA: false
+TA -> SR: unlock() 
+TA -> TA: releases lock
+== lock is released ==
+TB -> SR: try_lock() 
+TB -> TB: acquires lock
+SR --> TB: true
+== Thread B holds the lock ==
+@enduml

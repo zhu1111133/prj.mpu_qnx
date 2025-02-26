@@ -1,0 +1,15 @@
+==================
+stm-project-daemon
+==================
+
+.. package:: stm-project-daemon-with-cm
+   :id: STM_PROJECT_WITH_CM
+   :status: accepted
+   :includes: SB_LIB_STM_PROJECT_PLUGIN_CM_EXAMPLECOMPONENT,
+              SB_LIB_STM_PROJECT_PLUGIN_CM_LOOKUPDEFAULT,
+              SB_LIB_STM_PROJECT_PLUGIN_INTERFACE_COMPSTATE_REQUEST,
+              SB_LIB_STM_PROJECT_PLUGIN_INTERFACE_COMPSTATE_STATUS
+  
+        ``stm-project-daemon`` Conan Package 
+
+   containig project specific parts of StateManagement

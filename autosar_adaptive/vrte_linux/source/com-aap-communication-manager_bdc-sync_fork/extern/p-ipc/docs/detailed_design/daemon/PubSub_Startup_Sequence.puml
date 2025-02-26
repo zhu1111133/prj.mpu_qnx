@@ -1,0 +1,91 @@
+@startuml PubSub_Startup_Sequence
+!pragma teoz true
+
+title PIPC: Pub-Sub Startup with SD\n
+
+box Process A
+  participant "PIPC SD Client" as Runtime_A
+  participant Publisher
+end box
+
+box Daemon
+    'participant Daemon_QnxMp
+    participant "PIPC SD Server" as Daemon_Sd
+end box
+
+box Process B
+    participant Subscriber
+    participant "PIPC SD Client" as Runtime_B
+end box
+
+group Publisher register
+  activate Publisher
+  Publisher --> Daemon_Sd : registerProviderId(ProviderId, PortPair, 0)
+  activate Daemon_Sd
+  Daemon_Sd -> Daemon_Sd : registerProviderId\n(ProviderId, PortPair, 0)
+  Daemon_Sd --> Publisher : ackRegister(status, ProviderId)
+  deactivate Daemon_Sd
+  deactivate Publisher
+end group
+
+group Subscriber init
+  activate Subscriber
+  Subscriber -> Subscriber : state = kDisconnected
+  Subscriber -> Runtime_B : startFindProviderId(Subscriber*)
+  activate Runtime_B
+  Runtime_B -> Daemon_Sd : startFindProviderId(ProviderId)
+  deactivate Subscriber
+  deactivate Runtime_B
+end
+
+group Connect
+  Daemon_Sd --> Daemon_Sd :
+  activate Daemon_Sd
+  Daemon_Sd -> Daemon_Sd : startFindProviderId(ProviderId) &\ncheck connection
+  group if (connection not established)
+    Daemon_Sd -> Daemon_Sd : create socket_AB
+    Daemon_Sd --> Runtime_A : connect(socket_AB)
+    Daemon_Sd --> Runtime_B : connect(socket_AB)
+  end
+  Daemon_Sd --> Runtime_B : report(ProviderId, Endpoint)
+  deactivate Daemon_Sd
+  group if (connection not established)
+    Runtime_A --> Runtime_A :
+    activate Runtime_A
+    Runtime_A -> Runtime_A : connect\n(socket_AB)
+    deactivate Runtime_A
+  end
+  group if (connection not established)
+    Runtime_B --> Runtime_B :
+    activate Runtime_B
+    Runtime_B -> Runtime_B : connect\n(socket_AB)
+    deactivate Runtime_B
+  end
+  Runtime_B --> Runtime_B :
+  activate Runtime_B
+  Runtime_B -> Runtime_B : retrieve\n(ProviderId, Endpoint)
+  Runtime_B -> Subscriber : setPublisher(Endpoint)
+  activate Subscriber
+  Subscriber -> Subscriber : setPublisher(Endpoint) &\nstate = kNotSubscribed
+  return
+  deactivate Runtime_B
+end
+
+group Subscribe
+  activate Subscriber
+  Subscriber -> Subscriber : state = kSubscriptionPending
+  Subscriber --> Publisher : reqSubscription(Endpoint)
+  deactivate Subscriber
+  
+  Publisher --> Publisher :
+  activate Publisher
+  Publisher -> Publisher : subscribe(Endpoint)
+  Publisher --> Subscriber : ackSubscription
+  deactivate Publisher
+  Subscriber --> Subscriber :
+  activate Subscriber
+  Subscriber -> Subscriber : state = kSubscribed
+  deactivate Subscriber
+end group
+
+@enduml

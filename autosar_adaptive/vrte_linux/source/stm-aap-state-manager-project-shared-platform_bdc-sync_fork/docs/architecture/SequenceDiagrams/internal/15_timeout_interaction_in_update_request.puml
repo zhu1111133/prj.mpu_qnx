@@ -1,0 +1,87 @@
+@startuml timeout_interaction_in_update_request
+!pragma teoz true
+
+participant UCM as UCM order 1
+
+box "STM" #LightBlue
+participant UpdateRequestIF as UR order 2
+participant EH  order 3
+participant EventLoop  order 4
+participant OSM order 5
+participant OSMFSM order 6
+participant FSM order 7
+
+end box
+
+UCM ->> UR: RequestUpdateSession()
+UR -> UR: is call allowed?
+group #Pink Is call allowed? - Failure
+    UR ->> UCM: kRejected (errorCode=5)
+end
+UR -> UR: request()
+note right
+timeout: prepareshutdownToShutdownTimeoutDuration;
+default value: 10 second
+for more info refer: /docs/product_documentation/configuration_and_integration.rst
+end note
+UR -> UR: condition.wait_for(expected event)
+UR ->> EH: EV_EH_START_UPDATE
+EH -> EventLoop: push(EV_EH_START_UPDATE)
+note right
+timeout: eventLoopTimeout
+default value: 10 seconds
+for more info refer: /docs/product_documentation/configuration_and_integration.rst
+end note
+EventLoop -> EH: handleEvent(EV_EH_START_UPDATE)
+EH -> OSM: acceptEvent(EV_EH_START_UPDATE)
+OSM -> EventLoop: push(EV_EH_START_UPDATE)
+note left
+timeout: eventLoopTimeout
+end note
+EventLoop -> OSM: handleEvent(EV_EH_START_UPDATE)
+OSM -> OSMFSM: acceptEvent(EV_EH_START_UPDATE)
+OSMFSM -> FSM: acceptEvent(evStartUpdateRequest)
+FSM -> EH: acceptEvent(EV_OSM_UPDATE_ENTERED)
+EH -> EventLoop: push(EV_OSM_UPDATE_ENTERED)
+note right
+timeout: eventLoopTimeout
+end note
+EventLoop -> EH : handlerEvent(EV_OSM_UPDATE_ENTERED)
+FSM -> EH: acceptEvent(EV_OSM_FSM_UCM_DOMAIN_INFO_SW_UPDATE)
+EH -> EventLoop: push(EV_OSM_FSM_UCM_DOMAIN_INFO_SW_UPDATE)
+note right
+timeout: eventLoopTimeout
+end note
+EventLoop -> EH : handlerEvent(EV_OSM_FSM_UCM_DOMAIN_INFO_SW_UPDATE)
+FSM -> OSMFSM: vSetPreventShutdown()
+{start} OSMFSM -> OSMFSM: start m_preventShutdownTimeoutThread()
+note left
+timeout: shutdownPreventionTimeout
+default value and in config: 6 hours
+QT config: 20s
+for more info refer: /docs/product_documentation/configuration_and_integration.rst
+end note
+FSM -> FSM: setState(S_UPDATE)
+OSMFSM -> EH: acceptEvent(EV_OSM_START_UPDATE_OK)
+EH -> EventLoop: push(EV_OSM_START_UPDATE_OK)
+note right
+timeout: eventLoopTimeout
+end note
+EventLoop -> EH : handlerEvent(EV_OSM_START_UPDATE_OK)
+EH -> UR: acceptEventFromEh(EV_OSM_START_UPDATE_OK)
+group #LightGreen alt [in case of timeout not reached]
+UR -> UR: condition.notify_all()
+end
+UR ->> UCM: errorCode=0
+
+group #LightGreen alt [exit Update]
+OSMFSM -> OSMFSM: stop m_preventShutdownTimeoutThread()
+end
+
+group #Pink alt [in case of timeout shutdownPreventionTimeout reached]
+{end} OSMFSM -> OSMFSM: acceptEvent(EV_OSM_FSM_UCM_ACTIVITY_TIMEOUT)
+OSMFSM -> EH : EV_OSM_FSM_PREVENTSHUTDOWN_DISABLE
+end
+
+{start} <-> {end} : prepareshutdownToShutdownTimeoutDuration
+@enduml

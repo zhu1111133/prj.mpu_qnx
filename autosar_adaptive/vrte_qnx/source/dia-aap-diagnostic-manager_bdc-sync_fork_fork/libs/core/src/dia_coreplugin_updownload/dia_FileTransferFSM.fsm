@@ -1,0 +1,121 @@
+FSMName dia_FileTransferFSM
+Context dia_FileTransferFSMContext
+NAMESPACES dia updownload
+Initial Toplevel {}
+Version File Transfer via service $38 07/2017
+Copyright (c) 2017-2022 Robert Bosch GmbH. All rights reserved.
+{
+//##########################################################################################################################################
+//#     event                          next_state              guards                     send_event  actions
+//##########################################################################################################################################
+
+    (Toplevel)
+    [
+        Default                        NotActive                                                      {}
+    ]
+    {
+        evInvalidLength                NotActive               {}                         {}          vFsmSendErrorInvalidLength
+        evInvalidFormat                NotActive               {}                         {}          vFsmSendErrorInvalidFormat
+        evInvalidRequest               NotActive               {}                         {}          vFsmSendErrorInvalidRequest
+        evNoPermission                 NotActive               {}                         {}          vFsmSendErrorNoPermission
+        evIdle                         NotActive               {}                         {}          {}
+        evTimeout                      NotActive               {}                         {}          {}
+    }
+
+    NotActive : Toplevel
+    [
+        Entry                                                                                         vFsmReset
+    ]
+    {
+        evRequestFileTransfer          *                       {}                         {}          vFsmValidateFileTransferRequest
+        evRequestFileAdd               DownloadData            areFileAddConditionsOK     {}          {vFsmPrepareFileAdd vFsmSendRequestFileAddResponse}
+        evRequestFileAdd               *                       {}                         {}          vFsmSendErrorRequestRejectedFileAdd
+        evRequestFileReplace           DownloadData            areFileReplaceConditionsOK {}          {vFsmPrepareFileReplace vFsmSendRequestFileReplaceResponse}
+        evRequestFileReplace           *                       {}                         {}          vFsmSendErrorRequestRejectedFileReplace
+        evRequestFileDelete            DeleteFile              areFileDeleteConditionsOK  {}          vFsmPrepareFileDelete
+        evRequestFileDelete            *                       {}                         {}          vFsmSendErrorRequestRejectedFileDelete
+        evRequestFileRead              UploadData              areFileReadConditionsOK    {}          {vFsmPrepareFileRead vFsmSendRequestFileReadResponse}
+        evRequestFileRead              *                       {}                         {}          vFsmSendErrorRequestRejectedFileRead
+        evRequestDirRead               UploadData              areDirReadConditionsOK     {}          {vFsmPrepareDirRead vFsmSendRequestDirReadResponse}
+        evRequestDirRead               *                       {}                         {}          vFsmSendErrorRequestRejectedDirRead
+        evDataTransferRx               *                       {}                         {}          vFsmSendErrorInvalidSequence
+        evDataTransferExit             *                       {}                         {}          vFsmSendErrorInvalidSequence
+    }
+
+    (DownloadData) : Toplevel
+    [
+        Default                        DownloadDataTransfer                                           {}
+        Entry                                                                                         vFsmSetDownloadActive
+    ]
+    {
+        evRequestFileTransfer          *                       {}                         {}          vFsmSendErrorAlreadyRequested
+        evSessionChange                NotActive               {}                         {}          vFsmPostprocessDownload
+    }
+
+    DownloadDataTransfer : DownloadData
+    [
+        Entry                                                                                         vFsmCheckForCompletion
+    ]
+    {
+        evDataTransferRx               *                       {}                         {}          vFsmValidateTransferredData
+        evDataTransferValidated        DownloadingData         bFsmIsDataValid            {}          {}
+        evDataTransferValidated        *                       {}                         {}          vFsmSendErrorInvalidData
+        evDataTransferComplete         DownloadDone            {}                         {}          vFsmCalcCrcRam
+        evDataTransferExit             NotActive               bFsmIsCrcOk                {}          { vFsmSaveFile vFsmPostprocessDownload vFsmSendTransExitResponse }
+        evDataTransferExit             NotActive               {}                         {}          vFsmSendErrorInvalidDataTransExit
+    }
+
+    DownloadingData : DownloadData
+    [
+        Entry                                                                                         vFsmDownloadData
+    ]
+    {
+        evDataTransferDone             DownloadDataTransfer    {}                         {}          vFsmSendDownloadTransferDataResponse
+        evDataTransferExit             NotActive               bFsmIsCrcOk                {}          { vFsmSaveFile vFsmPostprocessDownload vFsmSendTransExitResponse }
+        evDataTransferExit             NotActive               {}                         {}          vFsmSendErrorInvalidDataTransExit
+    }
+
+    DownloadDone : DownloadData
+    {
+        evDataTransferRx               *                       {}                         {}          vFsmSendErrorInvalidSequence
+        evDataTransferExit             NotActive               bFsmIsCrcOk                {}          { vFsmSaveFile vFsmPostprocessDownload vFsmSendTransExitResponse }
+        evDataTransferExit             NotActive               {}                         {}          vFsmSendErrorInvalidDataTransExit
+    }
+
+    (UploadData) : Toplevel
+    [
+        Default                        UploadDataTransfer                                             {}
+        Entry                                                                                         vFsmSetUploadActive
+    ]
+    {
+        evRequestFileTransfer          *                       {}                         {}          vFsmSendErrorAlreadyRequested
+        evSessionChange                NotActive               {}                         {}          vFsmPostprocessUpload        
+
+}
+
+    UploadDataTransfer : UploadData
+    [
+        Entry                                                                                         vFsmCheckForCompletion
+    ]
+    {
+        evDataTransferRx               UploadDataTransfer      {}                         {}          { vFsmUploadData vFsmSendUploadTransferDataResponse }
+        evDataTransferComplete         UploadDone              {}                         {}          {}
+        evDataTransferExit             NotActive               {}                         {}          { vFsmPostprocessUpload vFsmSendTransExitResponse }
+    }
+
+    UploadDone : UploadData
+    {
+        evDataTransferRx               *                       {}                         {}          vFsmSendErrorInvalidSequence
+        evDataTransferExit             NotActive               {}                         {}          { vFsmPostprocessUpload vFsmSendTransExitResponse }
+    }
+    
+    DeleteFile : Toplevel
+    [
+        Entry                                                                                         vFsmDeleteFile
+    ]
+    {
+        evRequestFileTransfer          *                       {}                         {}          vFsmSendErrorAlreadyRequested
+        evDataTransferRx               *                       {}                         {}          vFsmSendErrorInvalidSequence
+        evFileDeleted                  NotActive               {}                         {}          vFsmSendRequestFileDeleteResponse
+    }
+}

@@ -1,0 +1,12 @@
+@startuml WorkTransaction - Rollback
+start
+if (transactionActive) then (true)
+    :synchToDisk();
+    #AAAAAA:Restore from Backup;
+    :atomicCopyPath(backupPath, workingPath);
+    :atomicDeletePath(backupPath);
+    :transactionActive = false;
+else (false)
+endif
+stop
+@enduml

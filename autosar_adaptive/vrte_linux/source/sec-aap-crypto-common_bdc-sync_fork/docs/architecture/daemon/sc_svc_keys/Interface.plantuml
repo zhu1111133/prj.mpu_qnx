@@ -1,0 +1,102 @@
+
+   class KeyStorageProvider :  public Handler
+   {
+    +KeyStorageProvider(ara::crypto::ipc::CryptoDataType* shmObj, uid_t peerUid);
+    +ara::crypto::ipc::IPCReturnCode
+    +handleClientRequest(const ara::crypto::ipc::IPCRequest& req) override;
+    +ara::crypto::ipc::IPCReturnCode loadKeySlot();    
+   }
+
+
+
+    class KeySlot : public Handler
+    {
+    +KeySlot(ara::crypto::ipc::CryptoDataType* shmObj);
+    +ara::crypto::ipc::IPCReturnCode
+    +handleClientRequest(const ara::crypto::ipc::IPCRequest& req) override;
+    +ara::crypto::ipc::IPCReturnCode clear() const;
+    +ara::crypto::ipc::IPCReturnCode open() const;
+    +ara::crypto::ipc::IPCReturnCode decrementRefCount() const;
+    +ara::crypto::ipc::IPCReturnCode saveCopy() const;
+    +ara::crypto::ipc::IPCReturnCode getIsEmpty() const;
+    +ara::crypto::ipc::IPCReturnCode getContentProps() const;
+    +ara::crypto::ipc::IPCReturnCode getPrototypeProps() const;
+   }
+
+
+         
+
+class KeyStorageProvider : public IKeyStorageProvider
+{
+     +KeyStorageProvider(std::shared_ptr<IMemoryManager> pMemoryManager,
+                       std::shared_ptr<IRamKeyContainer> pramKeyContainer,
+                       std::shared_ptr<IKeySlotManager> pkeySlotManager,
+                       config::IKeyManagerConfig& config);
+     +~KeyStorageProvider() override;
+    
+     +ara::core::Result<IOInterfaceHandleType> OpenKeySlot(const KeySlotHandleType& keySlot,
+                                                                 bool subscribeForUpdates = false,
+                                                                 bool writeable = false) = 0;
+     +void ReleaseKeySlotObject(const KeySlotHandleType& keySlot) = 0;
+
+     +ara::core::Result<bool> IsKeySlotEmpty(const KeySlotHandleType& keySlot) const = 0;
+     +ara::core::Result<CryptoMaterialContentPropertiesType>
+     +GetKeySlotContentProps(const KeySlotHandleType& keySlot) const = 0;
+     +ara::core::Result<ara::crypto::keys::KeySlotPrototypeProps>
+     +GetKeySlotPrototypeProps(const KeySlotHandleType& keySlot) const = 0;
+     +ara::core::Result<ara::crypto::ipc::crypto_providers::CryptoProviderId>
+     +GetAssociatedProviderHandle(const KeySlotHandleType& keySlot) const = 0;
+
+     +ara::core::Result<void> ClearKeySlot(const KeySlotHandleType& keySlot) = 0;
+     +ara::core::Result<CryptoObjectHandleType>
+     +SaveCopyToKeySlot(KeySlotHandleType& destKeySlot, const IOInterfaceHandleType& sourceIoi) = 0;
+
+     +void CloseIOInterface(const IOInterfaceHandleType& sourceIoi) = 0;
+     +ara::core::Result<bool> IsIOInterfaceValid(const IOInterfaceHandleType& sourceIoi) const = 0;
+     +ara::core::Result<const CryptoMaterialContentPropertiesType>
+     +GetIOInterfaceContentProps(const IOInterfaceHandleType& ioiHandle) const = 0;
+
+     +ara::core::Result<void>
+     +SetIOInterfaceData(IOInterfaceHandleType& ioi,
+                       const CryptoMaterialContentPropertiesType& contentProps,
+                       CryptoMaterialDataType data) = 0;
+
+     +ara::core::Result<void>
+     +SaveCryptoObject(IOInterfaceHandleType& destIoi,
+                     const CryptoObjectHandleType& sourceCryptoObject) = 0;
+
+     +ara::core::Result<IOInterfaceHandleType>
+     AllocVolatileContainer(ara::crypto::ipc::crypto_providers::CryptoProviderId provider, std::size_t size = 0) = 0;
+
+     +ara::core::Result<CryptoObjectHandleType>
+     LoadFromIOInterface(const IOInterfaceHandleType& ioi,
+                        ara::crypto::CryptoObjectType expectedType) = 0;
+
+     +ara::core::Result<ara::core::Vector<ara::core::Byte>>
+      ExportCryptoObject(const CryptoObjectHandleType& cryptoObject,
+                       ara::crypto::Serializable::FormatId formatId =
+                           ara::crypto::Serializable::kFormatDefault) const = 0;
+     +ara::core::Result<ara::core::Vector<ara::core::Byte>>
+      ExportFromIOInterface(const IOInterfaceHandleType& ioi,
+                          ara::crypto::Serializable::FormatId formatId =
+                              ara::crypto::Serializable::kFormatDefault) const = 0;
+     +ara::core::Result<void> ImportToIOInterface(
+        IOInterfaceHandleType& destIoi,
+        ara::crypto::ReadOnlyMemRegion serialized,
+        ara::crypto::CryptoObjectType expectedObject = ara::crypto::CryptoObjectType::kUndefined,
+        bool isExportable = false) = 0;
+
+     +ara::core::Result<ResourceId>
+     InsertCryptoObject(const CryptoMaterialContentPropertiesType& contentProps,
+                       const std::uint8_t* keyData,
+                       size_t keyDataSize) = 0;
+
+     +ara::core::Result<CryptoMaterialContentPropertiesType>
+     GetCryptoObjectContentProps(ResourceId resourceId) const = 0;
+     +ara::core::Result<const CryptoMaterialDataType>
+     GetCryptoObjectData(ResourceId resourceId) const = 0;
+     +ara::core::Result<void> IncrementRefCountCryptoObject(ResourceId resourceId) = 0;
+     +ara::core::Result<void> DecrementRefCountCryptoObject(ResourceId resourceId) = 0;
+     +ara::core::Result<ResourceId> FindPublicKey(ResourceId privKeyResourceId) const = 0;
+
+}

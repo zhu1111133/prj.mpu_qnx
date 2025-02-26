@@ -1,0 +1,54 @@
+#********************************************************************************************************************
+#*                                                                                                                  *
+#* COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+#* The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+#* others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+#* All rights reserved in the event of the grant of a patent, utility model or design.                              *
+#*                                                                                                                  *
+#********************************************************************************************************************
+# This template allows to get the cloudia doc hub storage account name depending on the Azure org and Azure DevOps project
+# where the pipeline is running.
+# If the Azure org url is not supported by this template then this template simply does nothing and produces an error.
+#
+# Prerequisite:
+#     Template get-cloudia-environment-name-template.yml must be called before using this one.
+#
+# Dependencies to pipeline variables:
+#     None
+#
+# Other dependencies:
+#     None
+#
+# Parameters:
+#     None
+#
+# Sets following Azure pipeline variables:
+#     docHubAccountName
+#
+# Sets following Azure pipeline output variables:
+#     docHubAccountName
+#
+# ========================================================================
+
+# In case this template is used in same pipeline multiple times (even if different jobs) then Azure Pipelines
+#     throws an error saying same step name cannot appear multiple times. To avoid that a suffix can be added to
+#     the step name using this parameter. Must be alphanumeric with underscores and not starting with a number.
+parameters:
+  - name: stepNameSuffix
+    type: string
+    default: ""
+
+steps:
+  - bash: |
+      set -eou pipefail
+      if [ "${CLOUDIA_ENVIRONMENT_NAME}" == "cloudia12" ] && [ "$(System.TeamProject)" == "BOOST" ]; then
+        echo "##vso[task.setvariable variable=docHubAccountName]${CLOUDIA_ENVIRONMENT_NAME}boostweb"
+        echo "##vso[task.setvariable variable=docHubAccountName;isOutput=true]${CLOUDIA_ENVIRONMENT_NAME}boostweb"
+        echo "docHubAccountName is set to: ${CLOUDIA_ENVIRONMENT_NAME}boostweb"
+      else
+        echo "##vso[task.setvariable variable=docHubAccountName]${CLOUDIA_ENVIRONMENT_NAME}docasweb"
+        echo "##vso[task.setvariable variable=docHubAccountName;isOutput=true]${CLOUDIA_ENVIRONMENT_NAME}docasweb"
+        echo "docHubAccountName is set to: ${CLOUDIA_ENVIRONMENT_NAME}docasweb"
+      fi
+    displayName: Get doc as code storage account name for this Azure organization
+    name: get_doc_hub_name${{ parameters.stepNameSuffix }}

@@ -1,0 +1,41 @@
+@startuml BigPicture
+
+skinparam component {
+    BorderColor<<planned>> LightGrey
+    BackgroundColor<<tbd>> White
+    BorderColor<<tbd>> LightGrey
+}
+
+package pipc {
+    [socket]
+    component transport {
+        [message]
+        [dispatch]
+        [endpoint]
+    }
+    transport --> socket
+    [pubsub]
+    [zerocopy] <<planned>>
+    [request_response] <<tbd>>
+    pubsub --> transport
+    zerocopy --> transport
+    request_response --> transport
+    [ipc_daemon] <<planned>>
+
+}
+
+package vrte_com {
+    [service_discovery]
+    component binding_pipc {
+        [event]
+        [method]
+    }
+    [binding]
+    [service_deployment]
+    [someip_gw]
+}
+
+service_deployment -[hidden]- ipc_daemon
+someip_gw -[hidden]- ipc_daemon
+endpoint -[hidden]- socket
+@enduml

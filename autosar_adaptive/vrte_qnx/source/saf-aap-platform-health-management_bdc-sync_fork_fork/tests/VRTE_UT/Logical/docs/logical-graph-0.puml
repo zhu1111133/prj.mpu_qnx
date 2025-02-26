@@ -1,0 +1,34 @@
+@startuml
+
+title logicalSupAllGraphFeatures
+
+state Graph0_Initial_0 
+state Graph0_Initial_1
+state Graph0_Checkpoint_2 
+state Graph0_Checkpoint_3 
+state Graph0_Checkpoint_4 
+state Graph0_Checkpoint_5 
+state Graph0_Checkpoint_6 
+state Graph0_Final_7
+state Graph0_Final_8
+
+[*] --> Graph0_Initial_0
+[*] --> Graph0_Initial_1
+
+Graph0_Initial_0 --> Graph0_Checkpoint_2
+Graph0_Initial_1 --> Graph0_Checkpoint_2
+Graph0_Checkpoint_2 --> Graph0_Checkpoint_3
+Graph0_Checkpoint_3 --> Graph0_Checkpoint_4
+Graph0_Checkpoint_3 --> Graph0_Checkpoint_5
+Graph0_Checkpoint_4 --> Graph0_Checkpoint_4
+Graph0_Checkpoint_4 --> Graph0_Checkpoint_6
+Graph0_Checkpoint_5 -> Graph0_Checkpoint_2
+Graph0_Checkpoint_6 --> Graph0_Final_7
+Graph0_Checkpoint_6 --> Graph0_Final_8
+
+Graph0_Final_7 --> [*]
+Graph0_Final_8 --> [*]
+
+footer File: %filename()
+
+@enduml

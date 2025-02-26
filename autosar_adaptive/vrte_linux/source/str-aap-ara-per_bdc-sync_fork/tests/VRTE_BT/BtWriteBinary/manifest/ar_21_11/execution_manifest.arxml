@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>PER</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>EXECUTABLES</SHORT-NAME>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>Executables</SHORT-NAME>
+                      <ELEMENTS>
+                        <EXECUTABLE>
+                          <SHORT-NAME>BtWriteBinary</SHORT-NAME>
+                          <REPORTING-BEHAVIOR>REPORTS-EXECUTION-STATE</REPORTING-BEHAVIOR>
+                          <ROOT-SW-COMPONENT-PROTOTYPE>
+                            <SHORT-NAME>BtWriteBinary_RootSwComponent</SHORT-NAME>
+                            <APPLICATION-TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/RB/VRTE/PER/APP_DESIGN/APP_SWC_TYPE/ASWC1</APPLICATION-TYPE-TREF>
+                          </ROOT-SW-COMPONENT-PROTOTYPE>
+                        </EXECUTABLE>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>PROCESS</SHORT-NAME>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>Processes</SHORT-NAME>
+                      <ELEMENTS>
+                        <PROCESS>
+                          <SHORT-NAME>BtWriteBinary</SHORT-NAME>
+                          <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/PER/EXECUTABLES/Executables/BtWriteBinary</EXECUTABLE-REF>
+                          <STATE-DEPENDENT-STARTUP-CONFIGS>
+                            <STATE-DEPENDENT-STARTUP-CONFIG>
+                              <FUNCTION-GROUP-STATE-IREFS>
+                                <FUNCTION-GROUP-STATE-IREF>
+                                  <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/DefaultFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                                  <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/DefaultFG/On</TARGET-MODE-DECLARATION-REF>
+                                </FUNCTION-GROUP-STATE-IREF>
+                              </FUNCTION-GROUP-STATE-IREFS>
+                              <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/VRTE/StartupConfigSets/BtWriteBinary_StartupConfigSet_BtWriteBinary_StartupConfig</STARTUP-CONFIG-REF>
+                            </STATE-DEPENDENT-STARTUP-CONFIG>
+                          </STATE-DEPENDENT-STARTUP-CONFIGS>
+                        </PROCESS>
+                        <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>BtWriteBinary_LogChannelMapping</SHORT-NAME>
+                          <DLT-LOG-SINK-REFS>
+                            <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/FlexibleSafety_LogAndTraceInstantiation_DltApplication_BT</DLT-LOG-SINK-REF>
+                          </DLT-LOG-SINK-REFS>
+                          <PROCESS-REF DEST="PROCESS">/RB/VRTE/PER/PROCESS/Processes/BtWriteBinary</PROCESS-REF>
+                        </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>PROCESSTOMACHINEMAPPINGS</SHORT-NAME>
+                  <ELEMENTS>
+                    <PROCESS-TO-MACHINE-MAPPING-SET>
+                      <SHORT-NAME>BtWriteBinary_ExecutionManifest_ProcessToMachineMappingSet</SHORT-NAME>
+                      <PROCESS-TO-MACHINE-MAPPINGS>
+                        <PROCESS-TO-MACHINE-MAPPING>
+                          <SHORT-NAME>BtWriteBinary_M1_EcuA_Mapping</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/RB/VRTE/Machines/FlexibleSafety</MACHINE-REF>
+                          <PROCESS-REF DEST="PROCESS">/RB/VRTE/PER/PROCESS/Processes/BtWriteBinary</PROCESS-REF>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                      </PROCESS-TO-MACHINE-MAPPINGS>
+                    </PROCESS-TO-MACHINE-MAPPING-SET>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>StartupConfigSets</SHORT-NAME>
+              <ELEMENTS>
+                <STARTUP-CONFIG>
+                  <SHORT-NAME>BtWriteBinary_StartupConfigSet_BtWriteBinary_StartupConfig</SHORT-NAME>
+                  <ENVIRONMENT-VARIABLES>
+                    <TAG-WITH-OPTIONAL-VALUE>
+                      <KEY>LD_LIBRARY_PATH</KEY>
+                      <VALUE>$LD_LIBRARY_PATH:/opt/vrte/usr/lib:/opt/vrte/lib</VALUE>
+                    </TAG-WITH-OPTIONAL-VALUE>
+                  </ENVIRONMENT-VARIABLES>
+                  <SCHEDULING-POLICY>SCHED_RR</SCHEDULING-POLICY>
+                  <TIMEOUT>
+                    <ENTER-TIMEOUT-VALUE>10.0</ENTER-TIMEOUT-VALUE>
+                  </TIMEOUT>
+                </STARTUP-CONFIG>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

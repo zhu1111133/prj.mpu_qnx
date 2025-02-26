@@ -1,0 +1,574 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>PER</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>APP_DESIGN</SHORT-NAME>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>APP_SWC_TYPE</SHORT-NAME>
+                      <ELEMENTS>
+                        <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                          <SHORT-NAME>ASWC1</SHORT-NAME>
+                          <PORTS>
+                            <R-PORT-PROTOTYPE>
+                              <SHORT-NAME>KVS_R_Port1</SHORT-NAME>
+                              <REQUIRED-COM-SPECS>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS1/Key1</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>1</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS1/Key2</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>2</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS1/Key3</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>3</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS1/Key4</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>4</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                              </REQUIRED-COM-SPECS>
+                              <REQUIRED-INTERFACE-TREF DEST="PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS1</REQUIRED-INTERFACE-TREF>
+                            </R-PORT-PROTOTYPE>
+                            <R-PORT-PROTOTYPE>
+                              <SHORT-NAME>KVS_R_Port2</SHORT-NAME>
+                              <REQUIRED-COM-SPECS>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS2/Key1</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>5</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS2/Key2</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>6</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS2/Key3</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>7</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS2/Key4</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>8</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                              </REQUIRED-COM-SPECS>
+                              <REQUIRED-INTERFACE-TREF DEST="PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS2</REQUIRED-INTERFACE-TREF>
+                            </R-PORT-PROTOTYPE>
+                            <R-PORT-PROTOTYPE>
+                              <SHORT-NAME>KVS_R_Port3</SHORT-NAME>
+                              <REQUIRED-COM-SPECS>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS3/Key1</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>9</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS3/Key2</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>10</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS3/Key3</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>11</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS3/Key4</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>12</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                              </REQUIRED-COM-SPECS>
+                              <REQUIRED-INTERFACE-TREF DEST="PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS3</REQUIRED-INTERFACE-TREF>
+                            </R-PORT-PROTOTYPE>
+                            <R-PORT-PROTOTYPE>
+                              <SHORT-NAME>KVS_R_Port4</SHORT-NAME>
+                              <REQUIRED-COM-SPECS>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS4/Key1</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>13</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS4/Key2</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>14</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS4/Key3</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>15</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS4/Key4</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>16</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                              </REQUIRED-COM-SPECS>
+                              <REQUIRED-INTERFACE-TREF DEST="PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS4</REQUIRED-INTERFACE-TREF>
+                            </R-PORT-PROTOTYPE>
+                            <R-PORT-PROTOTYPE>
+                              <SHORT-NAME>KVS_R_Port5</SHORT-NAME>
+                              <REQUIRED-COM-SPECS>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS5/Key1</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>17</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS5/Key2</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>18</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS5/Key3</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>19</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS5/Key4</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>20</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                              </REQUIRED-COM-SPECS>
+                              <REQUIRED-INTERFACE-TREF DEST="PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS5</REQUIRED-INTERFACE-TREF>
+                            </R-PORT-PROTOTYPE>
+                            <R-PORT-PROTOTYPE>
+                              <SHORT-NAME>KVS_R_Port6</SHORT-NAME>
+                              <REQUIRED-COM-SPECS>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS6/Key1</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>21</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS6/Key2</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>22</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS6/Key3</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>23</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS6/Key4</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>24</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                              </REQUIRED-COM-SPECS>
+                              <REQUIRED-INTERFACE-TREF DEST="PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS6</REQUIRED-INTERFACE-TREF>
+                            </R-PORT-PROTOTYPE>
+                            <R-PORT-PROTOTYPE>
+                              <SHORT-NAME>KVS_R_Port7</SHORT-NAME>
+                              <REQUIRED-COM-SPECS>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS7/Key1</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>25</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                              </REQUIRED-COM-SPECS>
+                              <REQUIRED-INTERFACE-TREF DEST="PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS7</REQUIRED-INTERFACE-TREF>
+                            </R-PORT-PROTOTYPE>
+                            <R-PORT-PROTOTYPE>
+                              <SHORT-NAME>KVS_R_Port8</SHORT-NAME>
+                              <REQUIRED-COM-SPECS>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS8/Key1</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>26</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                              </REQUIRED-COM-SPECS>
+                              <REQUIRED-INTERFACE-TREF DEST="PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS8</REQUIRED-INTERFACE-TREF>
+                            </R-PORT-PROTOTYPE>
+                            <R-PORT-PROTOTYPE>
+                              <SHORT-NAME>KVS_R_Port9</SHORT-NAME>
+                              <REQUIRED-COM-SPECS>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS9/Key1</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>27</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                              </REQUIRED-COM-SPECS>
+                              <REQUIRED-INTERFACE-TREF DEST="PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS9</REQUIRED-INTERFACE-TREF>
+                            </R-PORT-PROTOTYPE>
+                            <R-PORT-PROTOTYPE>
+                              <SHORT-NAME>KVS_R_Port10</SHORT-NAME>
+                              <REQUIRED-COM-SPECS>
+                                <PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                                  <DATA-ELEMENT-REF DEST="PERSISTENCY-DATA-ELEMENT">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS10/Key1</DATA-ELEMENT-REF>
+                                  <INIT-VALUE>
+                                    <NUMERICAL-VALUE-SPECIFICATION>
+                                      <VALUE>28</VALUE>
+                                    </NUMERICAL-VALUE-SPECIFICATION>
+                                  </INIT-VALUE>
+                                </PERSISTENCY-DATA-REQUIRED-COM-SPEC>
+                              </REQUIRED-COM-SPECS>
+                              <REQUIRED-INTERFACE-TREF DEST="PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVS10</REQUIRED-INTERFACE-TREF>
+                            </R-PORT-PROTOTYPE>
+                          </PORTS>
+                        </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>INTERFACES</SHORT-NAME>
+                      <ELEMENTS>
+                        <PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                          <SHORT-NAME>KVS1</SHORT-NAME>
+                          <MINIMUM-SUSTAINED-SIZE>100</MINIMUM-SUSTAINED-SIZE>
+                          <REDUNDANCY>NONE</REDUNDANCY>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <DATA-ELEMENTS>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key1</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key2</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key3</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key4</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                          <DATA-TYPE-FOR-SERIALIZATION-REFS>
+                            <DATA-TYPE-FOR-SERIALIZATION-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</DATA-TYPE-FOR-SERIALIZATION-REF>
+                          </DATA-TYPE-FOR-SERIALIZATION-REFS>
+                        </PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                        <PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                          <SHORT-NAME>KVS2</SHORT-NAME>
+                          <MINIMUM-SUSTAINED-SIZE>100</MINIMUM-SUSTAINED-SIZE>
+                          <REDUNDANCY>NONE</REDUNDANCY>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <DATA-ELEMENTS>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key1</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key2</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key3</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key4</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                          <DATA-TYPE-FOR-SERIALIZATION-REFS>
+                            <DATA-TYPE-FOR-SERIALIZATION-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</DATA-TYPE-FOR-SERIALIZATION-REF>
+                          </DATA-TYPE-FOR-SERIALIZATION-REFS>
+                        </PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                        <PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                          <SHORT-NAME>KVS3</SHORT-NAME>
+                          <MINIMUM-SUSTAINED-SIZE>100</MINIMUM-SUSTAINED-SIZE>
+                          <REDUNDANCY>NONE</REDUNDANCY>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <DATA-ELEMENTS>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key1</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key2</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key3</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key4</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                          <DATA-TYPE-FOR-SERIALIZATION-REFS>
+                            <DATA-TYPE-FOR-SERIALIZATION-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</DATA-TYPE-FOR-SERIALIZATION-REF>
+                          </DATA-TYPE-FOR-SERIALIZATION-REFS>
+                        </PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                        <PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                          <SHORT-NAME>KVS4</SHORT-NAME>
+                          <MINIMUM-SUSTAINED-SIZE>100</MINIMUM-SUSTAINED-SIZE>
+                          <REDUNDANCY>NONE</REDUNDANCY>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <DATA-ELEMENTS>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key1</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key2</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key3</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key4</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                          <DATA-TYPE-FOR-SERIALIZATION-REFS>
+                            <DATA-TYPE-FOR-SERIALIZATION-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</DATA-TYPE-FOR-SERIALIZATION-REF>
+                          </DATA-TYPE-FOR-SERIALIZATION-REFS>
+                        </PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                        <PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                          <SHORT-NAME>KVS5</SHORT-NAME>
+                          <MINIMUM-SUSTAINED-SIZE>100</MINIMUM-SUSTAINED-SIZE>
+                          <REDUNDANCY>NONE</REDUNDANCY>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <DATA-ELEMENTS>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key1</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key2</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key3</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key4</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                          <DATA-TYPE-FOR-SERIALIZATION-REFS>
+                            <DATA-TYPE-FOR-SERIALIZATION-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</DATA-TYPE-FOR-SERIALIZATION-REF>
+                          </DATA-TYPE-FOR-SERIALIZATION-REFS>
+                        </PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                        <PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                          <SHORT-NAME>KVS6</SHORT-NAME>
+                          <MINIMUM-SUSTAINED-SIZE>100</MINIMUM-SUSTAINED-SIZE>
+                          <REDUNDANCY>NONE</REDUNDANCY>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <DATA-ELEMENTS>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key1</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key2</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key3</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key4</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                          <DATA-TYPE-FOR-SERIALIZATION-REFS>
+                            <DATA-TYPE-FOR-SERIALIZATION-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</DATA-TYPE-FOR-SERIALIZATION-REF>
+                          </DATA-TYPE-FOR-SERIALIZATION-REFS>
+                        </PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                        <PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                          <SHORT-NAME>KVS7</SHORT-NAME>
+                          <MINIMUM-SUSTAINED-SIZE>100</MINIMUM-SUSTAINED-SIZE>
+                          <REDUNDANCY>NONE</REDUNDANCY>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <DATA-ELEMENTS>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key1</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                          <DATA-TYPE-FOR-SERIALIZATION-REFS>
+                            <DATA-TYPE-FOR-SERIALIZATION-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</DATA-TYPE-FOR-SERIALIZATION-REF>
+                          </DATA-TYPE-FOR-SERIALIZATION-REFS>
+                        </PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                        <PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                          <SHORT-NAME>KVS8</SHORT-NAME>
+                          <MINIMUM-SUSTAINED-SIZE>100</MINIMUM-SUSTAINED-SIZE>
+                          <REDUNDANCY>NONE</REDUNDANCY>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <DATA-ELEMENTS>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key1</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                          <DATA-TYPE-FOR-SERIALIZATION-REFS>
+                            <DATA-TYPE-FOR-SERIALIZATION-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</DATA-TYPE-FOR-SERIALIZATION-REF>
+                          </DATA-TYPE-FOR-SERIALIZATION-REFS>
+                        </PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                        <PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                          <SHORT-NAME>KVS9</SHORT-NAME>
+                          <MINIMUM-SUSTAINED-SIZE>100</MINIMUM-SUSTAINED-SIZE>
+                          <REDUNDANCY>NONE</REDUNDANCY>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <DATA-ELEMENTS>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key1</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                          <DATA-TYPE-FOR-SERIALIZATION-REFS>
+                            <DATA-TYPE-FOR-SERIALIZATION-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</DATA-TYPE-FOR-SERIALIZATION-REF>
+                          </DATA-TYPE-FOR-SERIALIZATION-REFS>
+                        </PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                        <PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                          <SHORT-NAME>KVS10</SHORT-NAME>
+                          <MINIMUM-SUSTAINED-SIZE>100</MINIMUM-SUSTAINED-SIZE>
+                          <REDUNDANCY>NONE</REDUNDANCY>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <DATA-ELEMENTS>
+                            <PERSISTENCY-DATA-ELEMENT>
+                              <SHORT-NAME>Key1</SHORT-NAME>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                              <UPDATE-STRATEGY>OVERWRITE</UPDATE-STRATEGY>
+                            </PERSISTENCY-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                          <DATA-TYPE-FOR-SERIALIZATION-REFS>
+                            <DATA-TYPE-FOR-SERIALIZATION-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</DATA-TYPE-FOR-SERIALIZATION-REF>
+                          </DATA-TYPE-FOR-SERIALIZATION-REFS>
+                        </PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

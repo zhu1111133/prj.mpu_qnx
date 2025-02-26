@@ -1,0 +1,115 @@
+#include "message_impl.h"
+
+namespace ara
+{
+namespace com
+{
+namespace someip
+{
+message_impl::message_impl()
+{
+}
+message_impl::~message_impl()
+{
+}
+
+void message_impl::set_service_id(service_id_t svc_id)
+{
+}
+void message_impl::set_instance_id(instance_id_t inst_id)
+{
+}
+void message_impl::set_method_id(method_id_t method_id)
+{
+}
+void message_impl::set_length(length_t len)
+{
+}
+void message_impl::set_client_id(client_id_t client_id)
+{
+}
+void message_impl::set_session_id(session_id_t session_id)
+{
+}
+void message_impl::set_protocol_version(protocol_ver_t pro_version)
+{
+}
+void message_impl::set_interface_version(interface_ver_t if_version)
+{
+}
+void message_impl::set_message_type(e_message_type msg_type)
+{
+}
+void message_impl::set_return_code(e_return_code return_code)
+{
+}
+void message_impl::set_payload(ara::core::Vector<uint8_t> payload)
+{
+}
+void message_impl::set_event_id(event_id_t event_id)
+{
+}
+void message_impl::set_request_id(request_id_t request_id)
+{
+}
+
+service_id_t message_impl::get_service_id()
+{
+    return m_service_id;
+}
+instance_id_t message_impl::get_instance_id()
+{
+    return m_instance_id;
+}
+method_id_t message_impl::get_method_id()
+{
+    return m_method_id;
+}
+length_t message_impl::get_length()
+{
+    return m_length;
+}
+client_id_t message_impl::get_client_id()
+{
+    return m_client_id;
+}
+session_id_t message_impl::get_session_id()
+{
+    return m_session_id;
+}
+protocol_ver_t message_impl::get_protocol_version()
+{
+    return m_protocol_version;
+}
+interface_ver_t message_impl::get_interface_version()
+{
+    return m_interface_version;
+}
+e_message_type message_impl::get_message_type()
+{
+    return m_msg_type;
+}
+e_return_code message_impl::get_return_code()
+{
+    return m_return_code;
+}
+message_id_t message_impl::get_message_id()
+{
+    return (this->m_service_id << sizeof(method_id_t) * 8) | (this->m_method_id);
+}
+ara::core::Vector<uint8_t> message_impl::get_payload()
+{
+    return m_payload;
+}
+event_id_t message_impl::get_event_id()
+{
+    return m_method_id;
+}
+request_id_t message_impl::get_request_id()
+{
+    return (this->m_client_id << 16) | this->m_session_id;
+}
+
+} // namespace someip
+} // namespace com
+} // namespace ara

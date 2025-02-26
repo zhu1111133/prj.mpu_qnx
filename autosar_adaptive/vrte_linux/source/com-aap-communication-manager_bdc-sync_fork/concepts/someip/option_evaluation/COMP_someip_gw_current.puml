@@ -1,0 +1,76 @@
+@startuml
+Title "SOME/IP Component Diagram - Current Picture"
+
+
+'This image shows a brief overview of the planned COM gateway
+note "Warning: This diagram is work in progress!" as N1
+
+node "iceoryx" as ipc_impl {
+}
+
+node "server application" {
+    interface "ara::com" as s_ara_com
+    frame com_lib as server_lib {
+        frame "binding::icx" as s_someip {
+            frame ProvidedService {
+                [event]
+            }
+        }
+    }
+    server_lib - s_ara_com
+}
+s_someip --> ipc_impl
+
+
+node "server side gateway" as s_gw {
+
+    frame dsomeip {
+        [server state machine]
+        frame "socket handling" as s_sockets {
+            [UDP port] as s_udp
+            [TCP Port] as s_tcp
+        }
+    }
+    [iceoryx subscriber] as icx_sub
+    [method demon] as meth_s
+    ' interface SOMEIPRuntime
+    ' dsomeip - SOMEIPRuntime
+    ' icx_sub -> SOMEIPRuntime
+    ' meth_s -> SOMEIPRuntime
+}
+cloud network
+s_gw -> ipc_impl
+s_gw --> network
+
+node "client side gateway" as c_gw {
+    frame dsomeip as c_dsomeip{
+        [client state machine]
+        frame "socket handling" as c_sockets {
+            [UDP port] as c_udp
+            [TCP Port] as c_tcp
+        }
+    }
+    [iceoryx publisher] as icx_pub
+    [method demon] as meth_c
+}
+network <-- c_gw
+
+node "iceoryx" as client_ipc {
+}
+
+node "client application" {
+    interface "ara::com" as c_ara_com
+    frame com_lib as client_lib {
+        frame "binding::icx" as c_someip {
+            frame RequiredService {
+                [event] as rs_event
+            }
+        }
+    }
+    client_lib - c_ara_com
+}
+client_ipc <-- c_someip
+c_gw -left-> client_ipc
+
+
+@enduml

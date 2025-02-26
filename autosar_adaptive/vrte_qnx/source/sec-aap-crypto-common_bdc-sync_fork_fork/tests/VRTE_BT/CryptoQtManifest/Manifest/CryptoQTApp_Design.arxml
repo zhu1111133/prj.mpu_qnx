@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00049.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="b05ed8f5-59ee-4451-840b-29ec732df5f9">
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <ELEMENTS>
+            <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+              <SHORT-NAME>SWC_CryptoQTApp</SHORT-NAME>
+              <PORTS>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_CryptoQTApp_CP</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-PROVIDER-INTERFACE">/RB/VRTE/CPI_CryptoQTApp</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_missingKeyFile</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_PrvKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_ed25519_privateKey</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_PrvKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_ed25519_privateKey2</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_PrvKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_ed25519_publicKey</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_PubKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_ed25519_publicKey2</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_PubKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_keywrapKek_symkey</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_SymKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_eccP256_publicKey</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_PubKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_importTestKey</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_PrvKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_WrongAccessKey</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_SymKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_keyDataToWrap_symkey</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_SymKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_Commoncmactestkey</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_SymKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_EmptyFile</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_PrvKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_NoKeyVal</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_PrvKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_ed25519_publicKey_mismatch</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_PubKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_aes128_1_copy</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_SymKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_master_symmetric_key</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_SymKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_ecb_symmetric_key</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_SymKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_pbkdf2_password</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_SymKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_SHE_Master</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_SymKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_SHE_Key1</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_SymKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_wrap_symmetric_key</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_SymKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_public_key</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_PubKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_private_key</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_PrvKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_keyslot_to_be_cleared</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_PubKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_key_from_trusted</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_SymKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_test_symmetricKeySlotWithInsufficientSize</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_SymKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_SecOCCmac</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_SymKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_AllowPrototypedOnly</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_PrvKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_OneTimeUpdatable</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_SymKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_COMMachineKey</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_COMMachineKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_MachineKey</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_MachineKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_empty_keyslot</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_EmptyKeySlot</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_CryptoQTApp_CP_SP1</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-PROVIDER-INTERFACE">/RB/VRTE/CPI_CryptoQTApp</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_CryptoQTApp_CP_WP1</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-PROVIDER-INTERFACE">/RB/VRTE/CPI_CryptoQTApp</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_CryptoQTApp_DummyCP</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-PROVIDER-INTERFACE">/RB/VRTE/CPI_CryptoQTApp</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_empty_ks_with_restricted_type</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_EmptyKeySlotWithContentRestriction</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_aes128_1_symkey</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoQTApp_SymKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_iam_ks_1</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_iam_ks</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_iam_ks_2</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_iam_ks</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_Customkeyslot1</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoApp_Customkeyslot1</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_ucm_VerifierPublicKey</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/KSI_CryptoApp_ucm_VerifierPublicKey</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+              </PORTS>
+            </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+            <PROCESS-DESIGN>
+              <SHORT-NAME>PD_CryptoQTApp</SHORT-NAME>
+              <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/FlexibleSafety/Executables/CryptoQTExecutable</EXECUTABLE-REF>
+            </PROCESS-DESIGN>
+            <CRYPTO-PROVIDER-INTERFACE>
+              <SHORT-NAME>CPI_CryptoQTApp</SHORT-NAME>
+              <IS-SERVICE>false</IS-SERVICE>
+            </CRYPTO-PROVIDER-INTERFACE>
+            <CRYPTO-KEY-SLOT-INTERFACE>
+              <SHORT-NAME>KSI_CryptoQTApp_PrvKey</SHORT-NAME>
+              <IS-SERVICE>false</IS-SERVICE>
+              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+              <CRYPTO-OBJECT-TYPE>PRIVATE-KEY</CRYPTO-OBJECT-TYPE>
+              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+            </CRYPTO-KEY-SLOT-INTERFACE>
+            <CRYPTO-KEY-SLOT-INTERFACE>
+              <SHORT-NAME>KSI_CryptoQTApp_PubKey</SHORT-NAME>
+              <IS-SERVICE>false</IS-SERVICE>
+              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+              <CRYPTO-OBJECT-TYPE>PUBLIC-KEY</CRYPTO-OBJECT-TYPE>
+              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+            </CRYPTO-KEY-SLOT-INTERFACE>
+            <CRYPTO-KEY-SLOT-INTERFACE>
+              <SHORT-NAME>KSI_CryptoQTApp_SymKey</SHORT-NAME>
+              <IS-SERVICE>false</IS-SERVICE>
+              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+              <CRYPTO-OBJECT-TYPE>SYMMETRIC-KEY</CRYPTO-OBJECT-TYPE>
+              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+            </CRYPTO-KEY-SLOT-INTERFACE>
+            <CRYPTO-KEY-SLOT-INTERFACE>
+              <SHORT-NAME>KSI_CryptoQTApp_COMMachineKey</SHORT-NAME>
+              <IS-SERVICE>false</IS-SERVICE>
+              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+              <CRYPTO-OBJECT-TYPE>SYMMETRIC-KEY</CRYPTO-OBJECT-TYPE>
+              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+              <SLOT-TYPE>MACHINE</SLOT-TYPE>
+            </CRYPTO-KEY-SLOT-INTERFACE>
+            <CRYPTO-KEY-SLOT-INTERFACE>
+              <SHORT-NAME>KSI_CryptoQTApp_MachineKey</SHORT-NAME>
+              <IS-SERVICE>false</IS-SERVICE>
+              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+              <CRYPTO-OBJECT-TYPE>SYMMETRIC-KEY</CRYPTO-OBJECT-TYPE>
+              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+              <SLOT-TYPE>MACHINE</SLOT-TYPE>
+            </CRYPTO-KEY-SLOT-INTERFACE>
+            <CRYPTO-KEY-SLOT-INTERFACE>
+              <SHORT-NAME>KSI_CryptoQTApp_EmptyKeySlot</SHORT-NAME>
+              <IS-SERVICE>false</IS-SERVICE>
+              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+              <CRYPTO-OBJECT-TYPE>UNDEFINED</CRYPTO-OBJECT-TYPE>
+              <SLOT-CAPACITY>4096</SLOT-CAPACITY>
+              <SLOT-TYPE>MACHINE</SLOT-TYPE>
+            </CRYPTO-KEY-SLOT-INTERFACE>
+            <CRYPTO-KEY-SLOT-INTERFACE>
+              <SHORT-NAME>KSI_CryptoQTApp_EmptyKeySlotWithContentRestriction</SHORT-NAME>
+              <IS-SERVICE>false</IS-SERVICE>
+              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+              <CRYPTO-OBJECT-TYPE>SYMMETRIC-KEY</CRYPTO-OBJECT-TYPE>
+              <SLOT-CAPACITY>4096</SLOT-CAPACITY>
+              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+            </CRYPTO-KEY-SLOT-INTERFACE>
+            <CRYPTO-KEY-SLOT-INTERFACE>
+              <SHORT-NAME>KSI_iam_ks</SHORT-NAME>
+              <IS-SERVICE>false</IS-SERVICE>
+              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+              <CRYPTO-OBJECT-TYPE>SYMMETRIC-KEY</CRYPTO-OBJECT-TYPE>
+              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+            </CRYPTO-KEY-SLOT-INTERFACE>
+            <CRYPTO-KEY-SLOT-INTERFACE>
+              <SHORT-NAME>KSI_CryptoApp_Customkeyslot1</SHORT-NAME>
+              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+              <CRYPTO-OBJECT-TYPE>UNDEFINED</CRYPTO-OBJECT-TYPE>
+              <SLOT-CAPACITY>4096</SLOT-CAPACITY>
+              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+            </CRYPTO-KEY-SLOT-INTERFACE>
+            <CRYPTO-KEY-SLOT-INTERFACE>
+              <SHORT-NAME>KSI_CryptoApp_ucm_VerifierPublicKey</SHORT-NAME>
+              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+              <CRYPTO-OBJECT-TYPE>PUBLIC-KEY</CRYPTO-OBJECT-TYPE>
+              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+              <SLOT-TYPE>APPLICATION</SLOT-TYPE>
+            </CRYPTO-KEY-SLOT-INTERFACE>
+          </ELEMENTS>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>CERT</SHORT-NAME>
+              <ELEMENTS>
+                <CRYPTO-CERTIFICATE-INTERFACE>
+                  <SHORT-NAME>CCI_CryptoQTApp_Certificate</SHORT-NAME>
+                  <IS-PRIVATE>false</IS-PRIVATE>
+                  <WRITE-ACCESS>false</WRITE-ACCESS>
+                </CRYPTO-CERTIFICATE-INTERFACE>
+                <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                  <SHORT-NAME>SWC_CryptoQTApp_Certificate</SHORT-NAME>
+                  <PORTS>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_TrustAnchorRootCertificate</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="CRYPTO-CERTIFICATE-INTERFACE">/RB/VRTE/CERT/CCI_CryptoQTApp_Certificate</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_GoodCACert</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="CRYPTO-CERTIFICATE-INTERFACE">/RB/VRTE/CERT/CCI_CryptoQTApp_Certificate</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_RSA4096RootCertificate</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="CRYPTO-CERTIFICATE-INTERFACE">/RB/VRTE/CERT/CCI_CryptoQTApp_Certificate</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_EECert1</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="CRYPTO-CERTIFICATE-INTERFACE">/RB/VRTE/CERT/CCI_CryptoQTApp_Certificate</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_RandomObject</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="CRYPTO-CERTIFICATE-INTERFACE">/RB/VRTE/CERT/CCI_CryptoQTApp_Certificate</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_RSA3072RootCertificate</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="CRYPTO-CERTIFICATE-INTERFACE">/RB/VRTE/CERT/CCI_CryptoQTApp_Certificate</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_RSA2048RootCA</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="CRYPTO-CERTIFICATE-INTERFACE">/RB/VRTE/CERT/CCI_CryptoQTApp_Certificate</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_RootForIntermediateIssuerNotMatchingRoot</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="CRYPTO-CERTIFICATE-INTERFACE">/RB/VRTE/CERT/CCI_CryptoQTApp_Certificate</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_RootForInValidSignedRoot</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="CRYPTO-CERTIFICATE-INTERFACE">/RB/VRTE/CERT/CCI_CryptoQTApp_Certificate</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_RootForNotYetValidRoot</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="CRYPTO-CERTIFICATE-INTERFACE">/RB/VRTE/CERT/CCI_CryptoQTApp_Certificate</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_RootForExpiredRoot</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="CRYPTO-CERTIFICATE-INTERFACE">/RB/VRTE/CERT/CCI_CryptoQTApp_Certificate</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_EECertReadOnly</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="CRYPTO-CERTIFICATE-INTERFACE">/RB/VRTE/CERT/CCI_CryptoQTApp_Certificate</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_SecureAuth_root_cert</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="CRYPTO-CERTIFICATE-INTERFACE">/RB/VRTE/CERT/CCI_CryptoQTApp_Certificate</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_SECP256R1Root</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="CRYPTO-CERTIFICATE-INTERFACE">/RB/VRTE/CERT/CCI_CryptoQTApp_Certificate</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_RSA4096CA</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="CRYPTO-CERTIFICATE-INTERFACE">/RB/VRTE/CERT/CCI_CryptoQTApp_Certificate</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_MachineRoot_2048</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="CRYPTO-CERTIFICATE-INTERFACE">/RB/VRTE/CERT/CCI_CryptoQTApp_Certificate</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_SECP256R1CA</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="CRYPTO-CERTIFICATE-INTERFACE">/RB/VRTE/CERT/CCI_CryptoQTApp_Certificate</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_ExtensionParserRoot</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="CRYPTO-CERTIFICATE-INTERFACE">/RB/VRTE/CERT/CCI_CryptoQTApp_Certificate</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_ExtensionParserexpireRoot</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="CRYPTO-CERTIFICATE-INTERFACE">/RB/VRTE/CERT/CCI_CryptoQTApp_Certificate</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                  </PORTS>
+                </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

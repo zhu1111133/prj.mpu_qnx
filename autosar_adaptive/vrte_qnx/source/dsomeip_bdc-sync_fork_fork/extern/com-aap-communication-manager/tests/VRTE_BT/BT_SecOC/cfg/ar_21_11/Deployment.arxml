@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>Machines</SHORT-NAME>
+      <ELEMENTS>
+        <MACHINE>
+          <SHORT-NAME>Machine_0</SHORT-NAME>
+          <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/MachineDesigns/MachineDesign_0</MACHINE-DESIGN-REF>
+          <MODULE-INSTANTIATIONS>
+            <CRYPTO-MODULE-INSTANTIATION>
+              <SHORT-NAME>CryptoModuleInstantiation_0</SHORT-NAME>
+              <CRYPTO-PROVIDERS>
+                <CRYPTO-PROVIDER>
+                  <SHORT-NAME>WOLFCRYPT_PROVIDER</SHORT-NAME>
+                  <KEY-SLOTS>
+                    <CRYPTO-KEY-SLOT>
+                      <SHORT-NAME>com_secoc_symkey</SHORT-NAME>
+                      <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+                      <CRYPTO-ALG-ID>wolfssl</CRYPTO-ALG-ID>
+                      <CRYPTO-OBJECT-TYPE>SYMMETRIC-KEY</CRYPTO-OBJECT-TYPE>
+                      <KEY-SLOT-ALLOWED-MODIFICATION>
+                        <ALLOW-CONTENT-TYPE-CHANGE>true</ALLOW-CONTENT-TYPE-CHANGE>
+                        <EXPORTABILITY>false</EXPORTABILITY>
+                        <MAX-NUMBER-OF-ALLOWED-UPDATES>16</MAX-NUMBER-OF-ALLOWED-UPDATES>
+                      </KEY-SLOT-ALLOWED-MODIFICATION>
+                      <KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                        <CRYPTO-KEY-SLOT-CONTENT-ALLOWED-USAGE />
+                      </KEY-SLOT-CONTENT-ALLOWED-USAGES>
+                      <SLOT-CAPACITY>512</SLOT-CAPACITY>
+                    </CRYPTO-KEY-SLOT>
+                  </KEY-SLOTS>
+                </CRYPTO-PROVIDER>
+              </CRYPTO-PROVIDERS>
+            </CRYPTO-MODULE-INSTANTIATION>
+            <LOG-AND-TRACE-INSTANTIATION>
+              <SHORT-NAME>LogAndTraceInstantiation_0</SHORT-NAME>
+              <DLT-ECU-REF DEST="DLT-ECU">/DltLogSinks/DltEcu</DLT-ECU-REF>
+              <LOG-SINK-REFS>
+                <LOG-SINK-REF DEST="DLT-LOG-SINK">/DltLogSinks/DltLogSink_0</LOG-SINK-REF>
+              </LOG-SINK-REFS>
+            </LOG-AND-TRACE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+          <PROCESSORS>
+            <PROCESSOR>
+              <SHORT-NAME>Processor_0</SHORT-NAME>
+              <CORES>
+                <PROCESSOR-CORE>
+                  <SHORT-NAME>ProcessorCore_0</SHORT-NAME>
+                  <CORE-ID>1</CORE-ID>
+                </PROCESSOR-CORE>
+              </CORES>
+            </PROCESSOR>
+          </PROCESSORS>
+          <TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>NO-TRUSTED-PLATFORM-SUPPORT</TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>MachineDesigns</SHORT-NAME>
+      <ELEMENTS>
+        <MACHINE-DESIGN>
+          <SHORT-NAME>MachineDesign_0</SHORT-NAME>
+          <COMMUNICATION-CONNECTORS>
+            <ETHERNET-COMMUNICATION-CONNECTOR>
+              <SHORT-NAME>EthernetCommunicationConnector_0</SHORT-NAME>
+              <AP-APPLICATION-ENDPOINTS>
+                <AP-APPLICATION-ENDPOINT>
+                  <SHORT-NAME>MachineDesign_0_SSITMM_2_tcpPort_5</SHORT-NAME>
+                  <TP-CONFIGURATION>
+                    <TCP-TP>
+                      <TCP-TP-PORT>
+                        <PORT-NUMBER>5</PORT-NUMBER>
+                      </TCP-TP-PORT>
+                    </TCP-TP>
+                  </TP-CONFIGURATION>
+                </AP-APPLICATION-ENDPOINT>
+                <AP-APPLICATION-ENDPOINT>
+                  <SHORT-NAME>MachineDesign_0_SSITMM_2_tcpPort_5101</SHORT-NAME>
+                  <TP-CONFIGURATION>
+                    <TCP-TP>
+                      <TCP-TP-PORT>
+                        <PORT-NUMBER>5101</PORT-NUMBER>
+                      </TCP-TP-PORT>
+                    </TCP-TP>
+                  </TP-CONFIGURATION>
+                </AP-APPLICATION-ENDPOINT>
+                <AP-APPLICATION-ENDPOINT>
+                  <SHORT-NAME>MachineDesign_0_SSITMM_2_tcpPort_501</SHORT-NAME>
+                  <TP-CONFIGURATION>
+                    <TCP-TP>
+                      <TCP-TP-PORT>
+                        <PORT-NUMBER>501</PORT-NUMBER>
+                      </TCP-TP-PORT>
+                    </TCP-TP>
+                  </TP-CONFIGURATION>
+                </AP-APPLICATION-ENDPOINT>
+                <AP-APPLICATION-ENDPOINT>
+                  <SHORT-NAME>MachineDesign_0_SSITMM_2_tcpPort_5001</SHORT-NAME>
+                  <TP-CONFIGURATION>
+                    <TCP-TP>
+                      <TCP-TP-PORT>
+                        <PORT-NUMBER>5001</PORT-NUMBER>
+                      </TCP-TP-PORT>
+                    </TCP-TP>
+                  </TP-CONFIGURATION>
+                </AP-APPLICATION-ENDPOINT>
+                <AP-APPLICATION-ENDPOINT>
+                  <SHORT-NAME>MachineDesign_0_SSITMM_2_udpPort_5101</SHORT-NAME>
+                  <TP-CONFIGURATION>
+                    <UDP-TP>
+                      <UDP-TP-PORT>
+                        <PORT-NUMBER>5101</PORT-NUMBER>
+                      </UDP-TP-PORT>
+                    </UDP-TP>
+                  </TP-CONFIGURATION>
+                </AP-APPLICATION-ENDPOINT>
+                <AP-APPLICATION-ENDPOINT>
+                  <SHORT-NAME>MachineDesign_0_SSITMM_3_tcpPort_5201</SHORT-NAME>
+                  <TP-CONFIGURATION>
+                    <TCP-TP>
+                      <TCP-TP-PORT>
+                        <PORT-NUMBER>5201</PORT-NUMBER>
+                      </TCP-TP-PORT>
+                    </TCP-TP>
+                  </TP-CONFIGURATION>
+                </AP-APPLICATION-ENDPOINT>
+                <AP-APPLICATION-ENDPOINT>
+                  <SHORT-NAME>MachineDesign_0_SSITMM_3_udpPort_5</SHORT-NAME>
+                  <TP-CONFIGURATION>
+                    <UDP-TP>
+                      <UDP-TP-PORT>
+                        <PORT-NUMBER>5</PORT-NUMBER>
+                      </UDP-TP-PORT>
+                    </UDP-TP>
+                  </TP-CONFIGURATION>
+                </AP-APPLICATION-ENDPOINT>
+                <AP-APPLICATION-ENDPOINT>
+                  <SHORT-NAME>MachineDesign_0_SSITMM_3_udpPort_5301</SHORT-NAME>
+                  <TP-CONFIGURATION>
+                    <UDP-TP>
+                      <UDP-TP-PORT>
+                        <PORT-NUMBER>5301</PORT-NUMBER>
+                      </UDP-TP-PORT>
+                    </UDP-TP>
+                  </TP-CONFIGURATION>
+                </AP-APPLICATION-ENDPOINT>
+              </AP-APPLICATION-ENDPOINTS>
+              <NETWORK-ENDPOINT-REFS>
+                <NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/Multicast</NETWORK-ENDPOINT-REF>
+              </NETWORK-ENDPOINT-REFS>
+              <UNICAST-NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/Endpoint</UNICAST-NETWORK-ENDPOINT-REF>
+            </ETHERNET-COMMUNICATION-CONNECTOR>
+          </COMMUNICATION-CONNECTORS>
+          <SERVICE-DISCOVERY-CONFIGS>
+            <SOMEIP-SERVICE-DISCOVERY>
+              <MULTICAST-SD-IP-ADDRESS-REF DEST="NETWORK-ENDPOINT">/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/Multicast</MULTICAST-SD-IP-ADDRESS-REF>
+              <SOMEIP-SERVICE-DISCOVERY-PORT>30490</SOMEIP-SERVICE-DISCOVERY-PORT>
+            </SOMEIP-SERVICE-DISCOVERY>
+          </SERVICE-DISCOVERY-CONFIGS>
+        </MACHINE-DESIGN>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>CommunicationClusters</SHORT-NAME>
+      <ELEMENTS>
+        <ETHERNET-CLUSTER>
+          <SHORT-NAME>EthernetCluster_0</SHORT-NAME>
+          <ETHERNET-CLUSTER-VARIANTS>
+            <ETHERNET-CLUSTER-CONDITIONAL>
+              <PHYSICAL-CHANNELS>
+                <ETHERNET-PHYSICAL-CHANNEL>
+                  <SHORT-NAME>EthernetPhysicalChannel_0</SHORT-NAME>
+                  <NETWORK-ENDPOINTS>
+                    <NETWORK-ENDPOINT>
+                      <SHORT-NAME>Endpoint</SHORT-NAME>
+                      <NETWORK-ENDPOINT-ADDRESSES>
+                        <IPV-4-CONFIGURATION>
+                          <IPV-4-ADDRESS>192.168.111.10</IPV-4-ADDRESS>
+                          <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
+                        </IPV-4-CONFIGURATION>
+                      </NETWORK-ENDPOINT-ADDRESSES>
+                    </NETWORK-ENDPOINT>
+                    <NETWORK-ENDPOINT>
+                      <SHORT-NAME>Multicast</SHORT-NAME>
+                      <NETWORK-ENDPOINT-ADDRESSES>
+                        <IPV-4-CONFIGURATION>
+                          <IPV-4-ADDRESS>224.244.224.245</IPV-4-ADDRESS>
+                          <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
+                        </IPV-4-CONFIGURATION>
+                      </NETWORK-ENDPOINT-ADDRESSES>
+                    </NETWORK-ENDPOINT>
+                  </NETWORK-ENDPOINTS>
+                </ETHERNET-PHYSICAL-CHANNEL>
+              </PHYSICAL-CHANNELS>
+            </ETHERNET-CLUSTER-CONDITIONAL>
+          </ETHERNET-CLUSTER-VARIANTS>
+        </ETHERNET-CLUSTER>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>ara</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>com</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>testing</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>ServiceInstanceToMachineMappings</SHORT-NAME>
+                  <ELEMENTS>
+                    <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                      <SHORT-NAME>MachineDesign_0_SSITMM_2</SHORT-NAME>
+                      <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/MachineDesigns/MachineDesign_0/EthernetCommunicationConnector_0</COMMUNICATION-CONNECTOR-REF>
+                      <SECURE-COM-PROPS-FOR-TCP-REF DEST="SEC-OC-SECURE-COM-PROPS">/SecureComProps/SecOcSecureComProps_0</SECURE-COM-PROPS-FOR-TCP-REF>
+                      <SECURE-COM-PROPS-FOR-UDP-REF DEST="SEC-OC-SECURE-COM-PROPS">/SecureComProps/SecOcSecureComProps_0</SECURE-COM-PROPS-FOR-UDP-REF>
+                      <SERVICE-INSTANCE-REFS>
+                        <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/ara/com/testing/ServiceInstances/Instance20</SERVICE-INSTANCE-REF>
+                      </SERVICE-INSTANCE-REFS>
+                      <TCP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/MachineDesigns/MachineDesign_0/EthernetCommunicationConnector_0/MachineDesign_0_SSITMM_2_tcpPort_5001</TCP-PORT-REF>
+                      <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/MachineDesigns/MachineDesign_0/EthernetCommunicationConnector_0/MachineDesign_0_SSITMM_2_udpPort_5101</UDP-PORT-REF>
+                    </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                    <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                      <SHORT-NAME>MachineDesign_0_SSITMM_3</SHORT-NAME>
+                      <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/MachineDesigns/MachineDesign_0/EthernetCommunicationConnector_0</COMMUNICATION-CONNECTOR-REF>
+                      <SECURE-COM-PROPS-FOR-TCP-REF DEST="SEC-OC-SECURE-COM-PROPS">/SecureComProps/SecOcSecureComProps_0</SECURE-COM-PROPS-FOR-TCP-REF>
+                      <SECURE-COM-PROPS-FOR-UDP-REF DEST="SEC-OC-SECURE-COM-PROPS">/SecureComProps/SecOcSecureComProps_0</SECURE-COM-PROPS-FOR-UDP-REF>
+                      <SERVICE-INSTANCE-REFS>
+                        <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/ara/com/testing/ServiceInstances/Instance19</SERVICE-INSTANCE-REF>
+                      </SERVICE-INSTANCE-REFS>
+                      <TCP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/MachineDesigns/MachineDesign_0/EthernetCommunicationConnector_0/MachineDesign_0_SSITMM_3_tcpPort_5201</TCP-PORT-REF>
+                      <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/MachineDesigns/MachineDesign_0/EthernetCommunicationConnector_0/MachineDesign_0_SSITMM_3_udpPort_5301</UDP-PORT-REF>
+                    </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>SomeipSdTimingConfigs</SHORT-NAME>
+                  <ELEMENTS>
+                    <SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG>
+                      <SHORT-NAME>MachineDesign_0_SSDCSIC</SHORT-NAME>
+                      <INITIAL-FIND-BEHAVIOR>
+                        <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+                        <INITIAL-DELAY-MIN-VALUE>0.01</INITIAL-DELAY-MIN-VALUE>
+                      </INITIAL-FIND-BEHAVIOR>
+                      <SERVICE-FIND-TIME-TO-LIVE>10</SERVICE-FIND-TIME-TO-LIVE>
+                    </SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG>
+                    <SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+                      <SHORT-NAME>MachineDesign_0_SSDSSIC</SHORT-NAME>
+                      <INITIAL-OFFER-BEHAVIOR>
+                        <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+                        <INITIAL-DELAY-MIN-VALUE>0.01</INITIAL-DELAY-MIN-VALUE>
+                      </INITIAL-OFFER-BEHAVIOR>
+                      <OFFER-CYCLIC-DELAY>2.0</OFFER-CYCLIC-DELAY>
+                      <REQUEST-RESPONSE-DELAY>
+                        <MAX-VALUE>1.5</MAX-VALUE>
+                        <MIN-VALUE>1.5</MIN-VALUE>
+                      </REQUEST-RESPONSE-DELAY>
+                      <SERVICE-OFFER-TIME-TO-LIVE>10</SERVICE-OFFER-TIME-TO-LIVE>
+                    </SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>ServiceInterfaceDeployments</SHORT-NAME>
+                  <ELEMENTS>
+                    <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                      <SHORT-NAME>SecOCDeployment</SHORT-NAME>
+                      <EVENT-DEPLOYMENTS>
+                        <SOMEIP-EVENT-DEPLOYMENT>
+                          <SHORT-NAME>tcpEvent</SHORT-NAME>
+                          <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/ara/com/testing/Test_SecOC/tcpEvent</EVENT-REF>
+                          <EVENT-ID>1</EVENT-ID>
+                          <TRANSPORT-PROTOCOL>TCP</TRANSPORT-PROTOCOL>
+                        </SOMEIP-EVENT-DEPLOYMENT>
+                        <SOMEIP-EVENT-DEPLOYMENT>
+                          <SHORT-NAME>udpUnicastEvent</SHORT-NAME>
+                          <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/ara/com/testing/Test_SecOC/udpUnicastEvent</EVENT-REF>
+                          <EVENT-ID>2</EVENT-ID>
+                          <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                        </SOMEIP-EVENT-DEPLOYMENT>
+                        <SOMEIP-EVENT-DEPLOYMENT>
+                          <SHORT-NAME>udpMulticastEvent</SHORT-NAME>
+                          <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/ara/com/testing/Test_SecOC/udpMulticastEvent</EVENT-REF>
+                          <EVENT-ID>3</EVENT-ID>
+                          <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                        </SOMEIP-EVENT-DEPLOYMENT>
+                      </EVENT-DEPLOYMENTS>
+                      <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/ara/com/testing/Test_SecOC</SERVICE-INTERFACE-REF>
+                      <EVENT-GROUPS>
+                        <SOMEIP-EVENT-GROUP>
+                          <SHORT-NAME>TcpGroup</SHORT-NAME>
+                          <EVENT-GROUP-ID>1</EVENT-GROUP-ID>
+                          <EVENT-REFS>
+                            <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/ara/com/testing/ServiceInterfaceDeployments/SecOCDeployment/tcpEvent</EVENT-REF>
+                          </EVENT-REFS>
+                        </SOMEIP-EVENT-GROUP>
+                        <SOMEIP-EVENT-GROUP>
+                          <SHORT-NAME>UdpUnicastGroup</SHORT-NAME>
+                          <EVENT-GROUP-ID>2</EVENT-GROUP-ID>
+                          <EVENT-REFS>
+                            <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/ara/com/testing/ServiceInterfaceDeployments/SecOCDeployment/udpUnicastEvent</EVENT-REF>
+                          </EVENT-REFS>
+                        </SOMEIP-EVENT-GROUP>
+                        <SOMEIP-EVENT-GROUP>
+                          <SHORT-NAME>UdpMulticastGroup</SHORT-NAME>
+                          <EVENT-GROUP-ID>3</EVENT-GROUP-ID>
+                          <EVENT-REFS>
+                            <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/ara/com/testing/ServiceInterfaceDeployments/SecOCDeployment/udpMulticastEvent</EVENT-REF>
+                          </EVENT-REFS>
+                        </SOMEIP-EVENT-GROUP>
+                      </EVENT-GROUPS>
+                      <SERVICE-INTERFACE-ID>23</SERVICE-INTERFACE-ID>
+                      <SERVICE-INTERFACE-VERSION>
+                        <MAJOR-VERSION>1</MAJOR-VERSION>
+                        <MINOR-VERSION>0</MINOR-VERSION>
+                      </SERVICE-INTERFACE-VERSION>
+                    </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>ServiceInstances</SHORT-NAME>
+                  <ELEMENTS>
+                    <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                      <SHORT-NAME>Instance20</SHORT-NAME>
+                      <SECURE-COM-CONFIGS>
+                        <SERVICE-INTERFACE-ELEMENT-SECURE-COM-CONFIG>
+                          <SHORT-NAME>RequiredElementSecureComConfig_0</SHORT-NAME>
+                          <DATA-ID>10</DATA-ID>
+                          <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/ara/com/testing/ServiceInterfaceDeployments/SecOCDeployment/tcpEvent</EVENT-REF>
+                          <FRESHNESS-VALUE-ID>140</FRESHNESS-VALUE-ID>
+                        </SERVICE-INTERFACE-ELEMENT-SECURE-COM-CONFIG>
+                        <SERVICE-INTERFACE-ELEMENT-SECURE-COM-CONFIG>
+                          <SHORT-NAME>RequiredElementSecureComConfig_1</SHORT-NAME>
+                          <DATA-ID>11</DATA-ID>
+                          <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/ara/com/testing/ServiceInterfaceDeployments/SecOCDeployment/udpMulticastEvent</EVENT-REF>
+                          <FRESHNESS-VALUE-ID>141</FRESHNESS-VALUE-ID>
+                        </SERVICE-INTERFACE-ELEMENT-SECURE-COM-CONFIG>
+                        <SERVICE-INTERFACE-ELEMENT-SECURE-COM-CONFIG>
+                          <SHORT-NAME>RequiredElementSecureComConfig_2</SHORT-NAME>
+                          <DATA-ID>12</DATA-ID>
+                          <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/ara/com/testing/ServiceInterfaceDeployments/SecOCDeployment/udpUnicastEvent</EVENT-REF>
+                          <FRESHNESS-VALUE-ID>142</FRESHNESS-VALUE-ID>
+                        </SERVICE-INTERFACE-ELEMENT-SECURE-COM-CONFIG>
+                      </SECURE-COM-CONFIGS>
+                      <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/ara/com/testing/ServiceInterfaceDeployments/SecOCDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                      <REQUIRED-EVENT-GROUPS>
+                        <SOMEIP-REQUIRED-EVENT-GROUP>
+                          <SHORT-NAME>SomeipRequiredEventGroup_0</SHORT-NAME>
+                          <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/ara/com/testing/ServiceInterfaceDeployments/SecOCDeployment/TcpGroup</EVENT-GROUP-REF>
+                          <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/SomeipSdTimingConfigs/SomeipSdClientEventGroupTimingConfig_0</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                        </SOMEIP-REQUIRED-EVENT-GROUP>
+                        <SOMEIP-REQUIRED-EVENT-GROUP>
+                          <SHORT-NAME>SomeipRequiredEventGroup_1</SHORT-NAME>
+                          <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/ara/com/testing/ServiceInterfaceDeployments/SecOCDeployment/UdpUnicastGroup</EVENT-GROUP-REF>
+                          <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/SomeipSdTimingConfigs/SomeipSdClientEventGroupTimingConfig_0</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                        </SOMEIP-REQUIRED-EVENT-GROUP>
+                        <SOMEIP-REQUIRED-EVENT-GROUP>
+                          <SHORT-NAME>SomeipRequiredEventGroup_2</SHORT-NAME>
+                          <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/ara/com/testing/ServiceInterfaceDeployments/SecOCDeployment/UdpMulticastGroup</EVENT-GROUP-REF>
+                          <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/SomeipSdTimingConfigs/SomeipSdClientEventGroupTimingConfig_0</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                        </SOMEIP-REQUIRED-EVENT-GROUP>
+                      </REQUIRED-EVENT-GROUPS>
+                      <REQUIRED-MINOR-VERSION>0</REQUIRED-MINOR-VERSION>
+                      <REQUIRED-SERVICE-INSTANCE-ID>20</REQUIRED-SERVICE-INSTANCE-ID>
+                      <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/ara/com/testing/SomeipSdTimingConfigs/MachineDesign_0_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                      <VERSION-DRIVEN-FIND-BEHAVIOR>MINIMUM-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                    </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                    <PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                      <SHORT-NAME>Instance19</SHORT-NAME>
+                      <SECURE-COM-CONFIGS>
+                        <SERVICE-INTERFACE-ELEMENT-SECURE-COM-CONFIG>
+                          <SHORT-NAME>ProvidedElementSecureComConfig_0</SHORT-NAME>
+                          <DATA-ID>10</DATA-ID>
+                          <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/ara/com/testing/ServiceInterfaceDeployments/SecOCDeployment/tcpEvent</EVENT-REF>
+                          <FRESHNESS-VALUE-ID>140</FRESHNESS-VALUE-ID>
+                        </SERVICE-INTERFACE-ELEMENT-SECURE-COM-CONFIG>
+                        <SERVICE-INTERFACE-ELEMENT-SECURE-COM-CONFIG>
+                          <SHORT-NAME>ProvidedElementSecureComConfig_1</SHORT-NAME>
+                          <DATA-ID>11</DATA-ID>
+                          <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/ara/com/testing/ServiceInterfaceDeployments/SecOCDeployment/udpMulticastEvent</EVENT-REF>
+                          <FRESHNESS-VALUE-ID>141</FRESHNESS-VALUE-ID>
+                        </SERVICE-INTERFACE-ELEMENT-SECURE-COM-CONFIG>
+                        <SERVICE-INTERFACE-ELEMENT-SECURE-COM-CONFIG>
+                          <SHORT-NAME>ProvidedElementSecureComConfig_2</SHORT-NAME>
+                          <DATA-ID>12</DATA-ID>
+                          <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/ara/com/testing/ServiceInterfaceDeployments/SecOCDeployment/udpUnicastEvent</EVENT-REF>
+                          <FRESHNESS-VALUE-ID>142</FRESHNESS-VALUE-ID>
+                        </SERVICE-INTERFACE-ELEMENT-SECURE-COM-CONFIG>
+                      </SECURE-COM-CONFIGS>
+                      <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/ara/com/testing/ServiceInterfaceDeployments/SecOCDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                      <PROVIDED-EVENT-GROUPS>
+                        <SOMEIP-PROVIDED-EVENT-GROUP>
+                          <SHORT-NAME>UdpMulticast</SHORT-NAME>
+                          <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/ara/com/testing/ServiceInterfaceDeployments/SecOCDeployment/UdpMulticastGroup</EVENT-GROUP-REF>
+                          <EVENT-MULTICAST-UDP-PORT>30400</EVENT-MULTICAST-UDP-PORT>
+                          <IPV-4-MULTICAST-IP-ADDRESS>224.244.224.245</IPV-4-MULTICAST-IP-ADDRESS>
+                          <MULTICAST-THRESHOLD>1</MULTICAST-THRESHOLD>
+                        </SOMEIP-PROVIDED-EVENT-GROUP>
+                      </PROVIDED-EVENT-GROUPS>
+                      <SD-SERVER-CONFIG-REF DEST="SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG">/ara/com/testing/SomeipSdTimingConfigs/MachineDesign_0_SSDSSIC</SD-SERVER-CONFIG-REF>
+                      <SERVICE-INSTANCE-ID>19</SERVICE-INSTANCE-ID>
+                    </PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>FCInteractions</SHORT-NAME>
+      <ELEMENTS>
+        <COM-SEC-OC-TO-CRYPTO-KEY-SLOT-MAPPING>
+          <SHORT-NAME>ComSecOcToCryptoKeySlotMapping_0</SHORT-NAME>
+          <CRYPTO-KEY-SLOT-REF DEST="CRYPTO-KEY-SLOT">/Machines/Machine_0/CryptoModuleInstantiation_0/WOLFCRYPT_PROVIDER/com_secoc_symkey</CRYPTO-KEY-SLOT-REF>
+          <SERVICE-ELEMENT-SECURE-COM-CONFIG-REF DEST="SERVICE-INTERFACE-ELEMENT-SECURE-COM-CONFIG">/ara/com/testing/ServiceInstances/Instance19/ProvidedElementSecureComConfig_0</SERVICE-ELEMENT-SECURE-COM-CONFIG-REF>
+        </COM-SEC-OC-TO-CRYPTO-KEY-SLOT-MAPPING>
+        <COM-SEC-OC-TO-CRYPTO-KEY-SLOT-MAPPING>
+          <SHORT-NAME>ComSecOcToCryptoKeySlotMapping_1</SHORT-NAME>
+          <CRYPTO-KEY-SLOT-REF DEST="CRYPTO-KEY-SLOT">/Machines/Machine_0/CryptoModuleInstantiation_0/WOLFCRYPT_PROVIDER/com_secoc_symkey</CRYPTO-KEY-SLOT-REF>
+          <SERVICE-ELEMENT-SECURE-COM-CONFIG-REF DEST="SERVICE-INTERFACE-ELEMENT-SECURE-COM-CONFIG">/ara/com/testing/ServiceInstances/Instance19/ProvidedElementSecureComConfig_1</SERVICE-ELEMENT-SECURE-COM-CONFIG-REF>
+        </COM-SEC-OC-TO-CRYPTO-KEY-SLOT-MAPPING>
+        <COM-SEC-OC-TO-CRYPTO-KEY-SLOT-MAPPING>
+          <SHORT-NAME>ComSecOcToCryptoKeySlotMapping_2</SHORT-NAME>
+          <CRYPTO-KEY-SLOT-REF DEST="CRYPTO-KEY-SLOT">/Machines/Machine_0/CryptoModuleInstantiation_0/WOLFCRYPT_PROVIDER/com_secoc_symkey</CRYPTO-KEY-SLOT-REF>
+          <SERVICE-ELEMENT-SECURE-COM-CONFIG-REF DEST="SERVICE-INTERFACE-ELEMENT-SECURE-COM-CONFIG">/ara/com/testing/ServiceInstances/Instance19/ProvidedElementSecureComConfig_2</SERVICE-ELEMENT-SECURE-COM-CONFIG-REF>
+        </COM-SEC-OC-TO-CRYPTO-KEY-SLOT-MAPPING>
+        <COM-SEC-OC-TO-CRYPTO-KEY-SLOT-MAPPING>
+          <SHORT-NAME>ComSecOcToCryptoKeySlotMapping_3</SHORT-NAME>
+          <CRYPTO-KEY-SLOT-REF DEST="CRYPTO-KEY-SLOT">/Machines/Machine_0/CryptoModuleInstantiation_0/WOLFCRYPT_PROVIDER/com_secoc_symkey</CRYPTO-KEY-SLOT-REF>
+          <SERVICE-ELEMENT-SECURE-COM-CONFIG-REF DEST="SERVICE-INTERFACE-ELEMENT-SECURE-COM-CONFIG">/ara/com/testing/ServiceInstances/Instance20/RequiredElementSecureComConfig_0</SERVICE-ELEMENT-SECURE-COM-CONFIG-REF>
+        </COM-SEC-OC-TO-CRYPTO-KEY-SLOT-MAPPING>
+        <COM-SEC-OC-TO-CRYPTO-KEY-SLOT-MAPPING>
+          <SHORT-NAME>ComSecOcToCryptoKeySlotMapping_4</SHORT-NAME>
+          <CRYPTO-KEY-SLOT-REF DEST="CRYPTO-KEY-SLOT">/Machines/Machine_0/CryptoModuleInstantiation_0/WOLFCRYPT_PROVIDER/com_secoc_symkey</CRYPTO-KEY-SLOT-REF>
+          <SERVICE-ELEMENT-SECURE-COM-CONFIG-REF DEST="SERVICE-INTERFACE-ELEMENT-SECURE-COM-CONFIG">/ara/com/testing/ServiceInstances/Instance20/RequiredElementSecureComConfig_1</SERVICE-ELEMENT-SECURE-COM-CONFIG-REF>
+        </COM-SEC-OC-TO-CRYPTO-KEY-SLOT-MAPPING>
+        <COM-SEC-OC-TO-CRYPTO-KEY-SLOT-MAPPING>
+          <SHORT-NAME>ComSecOcToCryptoKeySlotMapping_5</SHORT-NAME>
+          <CRYPTO-KEY-SLOT-REF DEST="CRYPTO-KEY-SLOT">/Machines/Machine_0/CryptoModuleInstantiation_0/WOLFCRYPT_PROVIDER/com_secoc_symkey</CRYPTO-KEY-SLOT-REF>
+          <SERVICE-ELEMENT-SECURE-COM-CONFIG-REF DEST="SERVICE-INTERFACE-ELEMENT-SECURE-COM-CONFIG">/ara/com/testing/ServiceInstances/Instance20/RequiredElementSecureComConfig_2</SERVICE-ELEMENT-SECURE-COM-CONFIG-REF>
+        </COM-SEC-OC-TO-CRYPTO-KEY-SLOT-MAPPING>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>SecureComProps</SHORT-NAME>
+      <ELEMENTS>
+        <SEC-OC-SECURE-COM-PROPS>
+          <SHORT-NAME>SecOcSecureComProps_0</SHORT-NAME>
+          <AUTH-ALGORITHM>CMAC/AES-128</AUTH-ALGORITHM>
+          <AUTH-INFO-TX-LENGTH>128</AUTH-INFO-TX-LENGTH>
+          <FRESHNESS-VALUE-LENGTH>64</FRESHNESS-VALUE-LENGTH>
+          <FRESHNESS-VALUE-TX-LENGTH>64</FRESHNESS-VALUE-TX-LENGTH>
+        </SEC-OC-SECURE-COM-PROPS>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>SomeipSdTimingConfigs</SHORT-NAME>
+      <ELEMENTS>
+        <SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG>
+          <SHORT-NAME>SomeipSdClientEventGroupTimingConfig_0</SHORT-NAME>
+          <REQUEST-RESPONSE-DELAY>
+            <MAX-VALUE>0.41</MAX-VALUE>
+            <MIN-VALUE>0.4</MIN-VALUE>
+          </REQUEST-RESPONSE-DELAY>
+          <TIME-TO-LIVE>23</TIME-TO-LIVE>
+        </SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInstanceToPortPrototypeMappings</SHORT-NAME>
+              <ELEMENTS>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Instance20_rp_app1_Test_SecOC</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app1/app1_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ara/com/testing/app1/rp_app1_Test_SecOC</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_secoc_app1</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/ara/com/testing/ServiceInstances/Instance20</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Instance19_pp_app3_Test_SecOC</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app1/app1_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/ara/com/testing/app1/pp_app3_Test_SecOC</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_secoc_app1</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/ara/com/testing/ServiceInstances/Instance19</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>DltLogSinks</SHORT-NAME>
+      <ELEMENTS>
+        <DLT-ECU>
+          <SHORT-NAME>DltEcu</SHORT-NAME>
+          <APPLICATIONS>
+            <DLT-APPLICATION>
+              <SHORT-NAME>DltApplication</SHORT-NAME>
+              <APPLICATION-DESCRIPTION>COM</APPLICATION-DESCRIPTION>
+              <APPLICATION-ID>COM</APPLICATION-ID>
+            </DLT-APPLICATION>
+          </APPLICATIONS>
+          <ECU-ID>ECU1</ECU-ID>
+        </DLT-ECU>
+        <DLT-LOG-SINK>
+          <SHORT-NAME>DltLogSink_0</SHORT-NAME>
+          <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+          <DEFAULT-LOG-THRESHOLD>WARN</DEFAULT-LOG-THRESHOLD>
+          <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+          <QUEUE-SIZE>60000</QUEUE-SIZE>
+        </DLT-LOG-SINK>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

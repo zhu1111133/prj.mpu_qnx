@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>Process_Contribution0</SHORT-NAME>
+      <ELEMENTS>
+        <PROCESS>
+          <SHORT-NAME>process0</SHORT-NAME>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="VRTE">
+                <SD GID="uid">65533</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+          <EXECUTABLE-REF DEST="EXECUTABLE">/Generic/exe_pee</EXECUTABLE-REF>
+          <STATE-DEPENDENT-STARTUP-CONFIGS>
+            <STATE-DEPENDENT-STARTUP-CONFIG>
+              <FUNCTION-GROUP-STATE-IREFS>
+                <FUNCTION-GROUP-STATE-IREF>
+                  <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclaration0/FunctionGroupSet/MachineFG_functionGroup0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                  <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0</TARGET-MODE-DECLARATION-REF>
+                </FUNCTION-GROUP-STATE-IREF>
+              </FUNCTION-GROUP-STATE-IREFS>
+              <RESOURCE-GROUP-REF DEST="RESOURCE-GROUP">/MachineErrors/Machine_Error0/OsModuleInstantiation/ResourceGroup</RESOURCE-GROUP-REF>
+              <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/Process_Contribution0/StartupConfigs/StartupConfig_NoProcessExecutionError</STARTUP-CONFIG-REF>
+            </STATE-DEPENDENT-STARTUP-CONFIG>
+            <STATE-DEPENDENT-STARTUP-CONFIG>
+              <FUNCTION-GROUP-STATE-IREFS>
+                <FUNCTION-GROUP-STATE-IREF>
+                  <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclaration0/FunctionGroupSet/MachineFG_functionGroup0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                  <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1</TARGET-MODE-DECLARATION-REF>
+                </FUNCTION-GROUP-STATE-IREF>
+              </FUNCTION-GROUP-STATE-IREFS>
+              <RESOURCE-GROUP-REF DEST="RESOURCE-GROUP">/MachineErrors/Machine_Error0/OsModuleInstantiation/ResourceGroup</RESOURCE-GROUP-REF>
+              <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/Process_Contribution0/StartupConfigs/StartupConfig_MinProcessExecutionError</STARTUP-CONFIG-REF>
+            </STATE-DEPENDENT-STARTUP-CONFIG>
+            <STATE-DEPENDENT-STARTUP-CONFIG>
+              <FUNCTION-GROUP-STATE-IREFS>
+                <FUNCTION-GROUP-STATE-IREF>
+                  <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclaration0/FunctionGroupSet/MachineFG_functionGroup0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                  <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State2</TARGET-MODE-DECLARATION-REF>
+                </FUNCTION-GROUP-STATE-IREF>
+              </FUNCTION-GROUP-STATE-IREFS>
+              <RESOURCE-GROUP-REF DEST="RESOURCE-GROUP">/MachineErrors/Machine_Error0/OsModuleInstantiation/ResourceGroup</RESOURCE-GROUP-REF>
+              <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/Process_Contribution0/StartupConfigs/StartupConfig_MidProcessExecutionError</STARTUP-CONFIG-REF>
+            </STATE-DEPENDENT-STARTUP-CONFIG>
+          </STATE-DEPENDENT-STARTUP-CONFIGS>
+        </PROCESS>
+        <PROCESS>
+          <SHORT-NAME>process1</SHORT-NAME>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="VRTE">
+                <SD GID="uid">1</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+          <EXECUTABLE-REF DEST="EXECUTABLE">/Generic/exe_pee</EXECUTABLE-REF>
+          <STATE-DEPENDENT-STARTUP-CONFIGS>
+            <STATE-DEPENDENT-STARTUP-CONFIG S="">
+              <FUNCTION-GROUP-STATE-IREFS>
+                <FUNCTION-GROUP-STATE-IREF>
+                  <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclaration0/FunctionGroupSet/MachineFG_functionGroup0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                  <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0</TARGET-MODE-DECLARATION-REF>
+                </FUNCTION-GROUP-STATE-IREF>
+              </FUNCTION-GROUP-STATE-IREFS>
+              <RESOURCE-GROUP-REF DEST="RESOURCE-GROUP">/MachineErrors/Machine_Error0/OsModuleInstantiation/ResourceGroup</RESOURCE-GROUP-REF>
+              <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/Process_Contribution0/StartupConfigs/StartupConfig_MaxProcessExecutionError</STARTUP-CONFIG-REF>
+            </STATE-DEPENDENT-STARTUP-CONFIG>
+          </STATE-DEPENDENT-STARTUP-CONFIGS>
+        </PROCESS>
+      </ELEMENTS>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>StartupConfigs</SHORT-NAME>
+          <ELEMENTS>
+            <STARTUP-CONFIG>
+              <SHORT-NAME>StartupConfig_NoProcessExecutionError</SHORT-NAME>
+              <TIMEOUT>
+                <ENTER-TIMEOUT-VALUE>0.05</ENTER-TIMEOUT-VALUE>
+                <EXIT-TIMEOUT-VALUE>0.05</EXIT-TIMEOUT-VALUE>
+              </TIMEOUT>
+            </STARTUP-CONFIG>
+            <STARTUP-CONFIG S="">
+              <SHORT-NAME>StartupConfig_MinProcessExecutionError</SHORT-NAME>
+              <EXECUTION-ERROR-REF DEST="PROCESS-EXECUTION-ERROR">/Process_Contribution0/StartupConfigs/ProcessExecutionError_Min</EXECUTION-ERROR-REF>
+              <TIMEOUT>
+                <ENTER-TIMEOUT-VALUE>0.05</ENTER-TIMEOUT-VALUE>
+                <EXIT-TIMEOUT-VALUE>0.05</EXIT-TIMEOUT-VALUE>
+              </TIMEOUT>
+            </STARTUP-CONFIG>
+            <PROCESS-EXECUTION-ERROR>
+              <SHORT-NAME>ProcessExecutionError_Min</SHORT-NAME>
+              <EXECUTION-ERROR>0</EXECUTION-ERROR>
+            </PROCESS-EXECUTION-ERROR>
+            <PROCESS-EXECUTION-ERROR>
+              <SHORT-NAME>ProcessExecutionError_Mid</SHORT-NAME>
+              <EXECUTION-ERROR>100</EXECUTION-ERROR>
+            </PROCESS-EXECUTION-ERROR>
+            <PROCESS-EXECUTION-ERROR>
+              <SHORT-NAME>ProcessExecutionError_Max</SHORT-NAME>
+              <EXECUTION-ERROR>4294967295</EXECUTION-ERROR>
+            </PROCESS-EXECUTION-ERROR>
+            <STARTUP-CONFIG S="">
+              <SHORT-NAME>StartupConfig_MaxProcessExecutionError</SHORT-NAME>
+              <EXECUTION-ERROR-REF DEST="PROCESS-EXECUTION-ERROR">/Process_Contribution0/StartupConfigs/ProcessExecutionError_Max</EXECUTION-ERROR-REF>
+              <TIMEOUT>
+                <ENTER-TIMEOUT-VALUE>0.05</ENTER-TIMEOUT-VALUE>
+                <EXIT-TIMEOUT-VALUE>0.05</EXIT-TIMEOUT-VALUE>
+              </TIMEOUT>
+            </STARTUP-CONFIG>
+            <STARTUP-CONFIG S="">
+              <SHORT-NAME>StartupConfig_MidProcessExecutionError</SHORT-NAME>
+              <EXECUTION-ERROR-REF DEST="PROCESS-EXECUTION-ERROR">/Process_Contribution0/StartupConfigs/ProcessExecutionError_Mid</EXECUTION-ERROR-REF>
+              <TIMEOUT>
+                <ENTER-TIMEOUT-VALUE>0.05</ENTER-TIMEOUT-VALUE>
+                <EXIT-TIMEOUT-VALUE>0.05</EXIT-TIMEOUT-VALUE>
+              </TIMEOUT>
+            </STARTUP-CONFIG>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

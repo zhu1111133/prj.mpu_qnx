@@ -1,0 +1,93 @@
+<?xml version="1.0" ?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+            <SHORT-NAME>VRTE</SHORT-NAME>
+            <AR-PACKAGES>
+                <AR-PACKAGE>
+                    <SHORT-NAME>Executables</SHORT-NAME>
+                    <ELEMENTS>
+                        <EXECUTABLE>
+                            <SHORT-NAME>process_FG1_exe</SHORT-NAME>
+                            <ADMIN-DATA>
+                                <SDGS>
+                                    <SDG GID="VRTE">
+                                        <SD GID="path">/opt/vrte/share/test/stm-app-example-apps/bin/process_FG1</SD>
+                                    </SDG>
+                                </SDGS>
+                            </ADMIN-DATA>
+                            <REPORTING-BEHAVIOR>REPORTS-EXECUTION-STATE</REPORTING-BEHAVIOR>
+                            <VERSION>1.0.0</VERSION>
+                        </EXECUTABLE>
+                    </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                    <SHORT-NAME>Processes</SHORT-NAME>
+                    <ELEMENTS>
+                        <PROCESS>
+                            <SHORT-NAME>process_FG1</SHORT-NAME>
+                            <ADMIN-DATA>
+                                <SDGS>
+                                    <SDG GID="VRTE">
+                                        <SD GID="uid">0</SD>
+                                        <SD GID="gid">0</SD>
+                                    </SDG>
+                                </SDGS>
+                            </ADMIN-DATA>
+                            <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/Executables/process_FG1_exe</EXECUTABLE-REF>
+                            <STATE-DEPENDENT-STARTUP-CONFIGS>
+                                <STATE-DEPENDENT-STARTUP-CONFIG>
+                                    <FUNCTION-GROUP-STATE-IREFS>
+                                        <FUNCTION-GROUP-STATE-IREF>
+                                            <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/FG1</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                                            <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/FG1/On</TARGET-MODE-DECLARATION-REF>
+                                        </FUNCTION-GROUP-STATE-IREF>
+                                    </FUNCTION-GROUP-STATE-IREFS>
+                                    <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/VRTE/StartupConfigs/process_FG1_StartupConfig</STARTUP-CONFIG-REF>
+                                </STATE-DEPENDENT-STARTUP-CONFIG>
+                            </STATE-DEPENDENT-STARTUP-CONFIGS>
+                        </PROCESS>
+                    </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                    <SHORT-NAME>StartupConfigs</SHORT-NAME>
+                    <ELEMENTS>
+                        <STARTUP-CONFIG>
+                            <SHORT-NAME>process_FG1_StartupConfig</SHORT-NAME>
+                            <ENVIRONMENT-VARIABLES>
+                                <TAG-WITH-OPTIONAL-VALUE>
+                                    <KEY>LD_LIBRARY_PATH</KEY>
+                                    <VALUE>$LD_LIBRARY_PATH:/opt/vrte/usr/lib:/opt/vrte/lib</VALUE>
+                                </TAG-WITH-OPTIONAL-VALUE>
+                                <TAG-WITH-OPTIONAL-VALUE>
+                                    <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
+                                    <VALUE>/opt/vrte/usr/etc/ecu-cfg/processes/process_FG1</VALUE>
+                                </TAG-WITH-OPTIONAL-VALUE>
+                                <TAG-WITH-OPTIONAL-VALUE>
+                                    <KEY>waitkRunning</KEY>
+                                    <VALUE>3</VALUE>
+                                </TAG-WITH-OPTIONAL-VALUE>
+                            </ENVIRONMENT-VARIABLES>
+                            <EXECUTION-ERROR-REF DEST="PROCESS-EXECUTION-ERROR">/RB/VRTE/StartupConfigs/ProcessExecutionError_FG1</EXECUTION-ERROR-REF>
+                            <SCHEDULING-POLICY>SCHED_RR</SCHEDULING-POLICY>
+                            <TIMEOUT>
+                                <ENTER-TIMEOUT-VALUE>10.0</ENTER-TIMEOUT-VALUE>
+                                <EXIT-TIMEOUT-VALUE>10.0</EXIT-TIMEOUT-VALUE>
+                            </TIMEOUT>
+                        </STARTUP-CONFIG>
+                        <PROCESS-EXECUTION-ERROR>
+                            <SHORT-NAME>ProcessExecutionError_FG1</SHORT-NAME>
+                            <EXECUTION-ERROR>230</EXECUTION-ERROR>
+                        </PROCESS-EXECUTION-ERROR>
+                    </ELEMENTS>
+                </AR-PACKAGE>
+            </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

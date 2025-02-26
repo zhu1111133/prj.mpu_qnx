@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>ARPackage_0</SHORT-NAME>
+      <ELEMENTS>
+        <MACHINE>
+          <SHORT-NAME>Machine_0</SHORT-NAME>
+          <MODULE-INSTANTIATIONS>
+            <LOG-AND-TRACE-INSTANTIATION>
+              <SHORT-NAME>Machine_0_LogAndTraceInstantiation</SHORT-NAME>
+              <DLT-ECU-REF DEST="DLT-ECU">/ARPackage_0/Machine_0_Machine_0_LogAndTraceInstantiation_DltEcu</DLT-ECU-REF>
+              <LOG-SINK-REFS>
+                <LOG-SINK-REF DEST="DLT-LOG-SINK">/ARPackage_0/Machine_0_LogAndTraceInstantiation_CityManager_DLTLogChannel</LOG-SINK-REF>
+                <LOG-SINK-REF DEST="DLT-LOG-SINK">/ARPackage_0/Machine_0_LogAndTraceInstantiation_HighWayManager_DLTLogChannel</LOG-SINK-REF>
+                <LOG-SINK-REF DEST="DLT-LOG-SINK">/ARPackage_0/Machine_0_LogAndTraceInstantiation_InstanceSM_DLTLogChannel</LOG-SINK-REF>
+              </LOG-SINK-REFS>
+            </LOG-AND-TRACE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+        <FUNCTION-GROUP-SET>
+          <SHORT-NAME>Machine_0FunctionGroupSet</SHORT-NAME>
+          <FUNCTION-GROUPS>
+            <MODE-DECLARATION-GROUP-PROTOTYPE>
+              <SHORT-NAME>CruiseControlPrototype</SHORT-NAME>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/CruiseControl/CruiseControl</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE>
+              <SHORT-NAME>MachineFGPrototype</SHORT-NAME>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/MachineFG/MachineFG</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE>
+              <SHORT-NAME>EmptyFuncGroupPrototype</SHORT-NAME>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/EmptyFuncGroup/EmptyFuncGroup</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+          </FUNCTION-GROUPS>
+        </FUNCTION-GROUP-SET>
+        <DLT-LOG-SINK>
+          <SHORT-NAME>Machine_0_LogAndTraceInstantiation_InstanceSM_DLTLogChannel</SHORT-NAME>
+          <ADMIN-DATA/>
+          <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+          <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+        </DLT-LOG-SINK>
+        <DLT-ECU>
+          <SHORT-NAME>Machine_0_Machine_0_LogAndTraceInstantiation_DltEcu</SHORT-NAME>
+          <APPLICATIONS>
+            <DLT-APPLICATION>
+              <SHORT-NAME>DltApplication_CM</SHORT-NAME>
+              <APPLICATION-ID>CM</APPLICATION-ID>
+            </DLT-APPLICATION>
+            <DLT-APPLICATION>
+              <SHORT-NAME>DltApplication_HWM</SHORT-NAME>
+              <APPLICATION-ID>HWM</APPLICATION-ID>
+            </DLT-APPLICATION>
+            <DLT-APPLICATION>
+              <SHORT-NAME>DltApplication_SM</SHORT-NAME>
+              <APPLICATION-ID>SM</APPLICATION-ID>
+            </DLT-APPLICATION>
+          </APPLICATIONS>
+        </DLT-ECU>
+        <DLT-LOG-SINK>
+          <SHORT-NAME>Machine_0_LogAndTraceInstantiation_CityManager_DLTLogChannel</SHORT-NAME>
+          <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+          <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+        </DLT-LOG-SINK>
+        <DLT-APPLICATION-TO-PROCESS-MAPPING>
+          <SHORT-NAME>DltApplication_CMToCityManagerMapping</SHORT-NAME>
+          <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/ARPackage_0/Machine_0_Machine_0_LogAndTraceInstantiation_DltEcu/DltApplication_CM</DLT-APPLICATION-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/CityManager</PROCESS-REF>
+        </DLT-APPLICATION-TO-PROCESS-MAPPING>
+        <DLT-APPLICATION-TO-PROCESS-MAPPING>
+          <SHORT-NAME>DltApplication_CMToHighWayManagerMapping</SHORT-NAME>
+          <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/ARPackage_0/Machine_0_Machine_0_LogAndTraceInstantiation_DltEcu/DltApplication_CM</DLT-APPLICATION-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/HighWayManager</PROCESS-REF>
+        </DLT-APPLICATION-TO-PROCESS-MAPPING>
+        <DLT-APPLICATION-TO-PROCESS-MAPPING>
+          <SHORT-NAME>DltApplication_CMToInstanceSMMapping</SHORT-NAME>
+          <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/ARPackage_0/Machine_0_Machine_0_LogAndTraceInstantiation_DltEcu/DltApplication_CM</DLT-APPLICATION-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/InstanceSM</PROCESS-REF>
+        </DLT-APPLICATION-TO-PROCESS-MAPPING>
+        <DLT-LOG-SINK>
+          <SHORT-NAME>Machine_0_LogAndTraceInstantiation_HighWayManager_DLTLogChannel</SHORT-NAME>
+          <DEFAULT-LOG-THRESHOLD>WARN</DEFAULT-LOG-THRESHOLD>
+          <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+        </DLT-LOG-SINK>
+        <DLT-APPLICATION-TO-PROCESS-MAPPING>
+          <SHORT-NAME>DltApplication_HWMToCityManagerMapping</SHORT-NAME>
+          <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/ARPackage_0/Machine_0_Machine_0_LogAndTraceInstantiation_DltEcu/DltApplication_HWM</DLT-APPLICATION-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/CityManager</PROCESS-REF>
+        </DLT-APPLICATION-TO-PROCESS-MAPPING>
+        <DLT-APPLICATION-TO-PROCESS-MAPPING>
+          <SHORT-NAME>DltApplication_HWMToHighWayManagerMapping</SHORT-NAME>
+          <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/ARPackage_0/Machine_0_Machine_0_LogAndTraceInstantiation_DltEcu/DltApplication_HWM</DLT-APPLICATION-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/HighWayManager</PROCESS-REF>
+        </DLT-APPLICATION-TO-PROCESS-MAPPING>
+        <DLT-APPLICATION-TO-PROCESS-MAPPING>
+          <SHORT-NAME>DltApplication_HWMToInstanceSMMapping</SHORT-NAME>
+          <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/ARPackage_0/Machine_0_Machine_0_LogAndTraceInstantiation_DltEcu/DltApplication_HWM</DLT-APPLICATION-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/InstanceSM</PROCESS-REF>
+        </DLT-APPLICATION-TO-PROCESS-MAPPING>
+        <DLT-APPLICATION-TO-PROCESS-MAPPING>
+          <SHORT-NAME>DltApplication_SMToCityManagerMapping</SHORT-NAME>
+          <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/ARPackage_0/Machine_0_Machine_0_LogAndTraceInstantiation_DltEcu/DltApplication_SM</DLT-APPLICATION-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/CityManager</PROCESS-REF>
+        </DLT-APPLICATION-TO-PROCESS-MAPPING>
+        <DLT-APPLICATION-TO-PROCESS-MAPPING>
+          <SHORT-NAME>DltApplication_SMToHighWayManagerMapping</SHORT-NAME>
+          <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/ARPackage_0/Machine_0_Machine_0_LogAndTraceInstantiation_DltEcu/DltApplication_SM</DLT-APPLICATION-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/HighWayManager</PROCESS-REF>
+        </DLT-APPLICATION-TO-PROCESS-MAPPING>
+        <DLT-APPLICATION-TO-PROCESS-MAPPING>
+          <SHORT-NAME>DltApplication_SMToInstanceSMMapping</SHORT-NAME>
+          <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/ARPackage_0/Machine_0_Machine_0_LogAndTraceInstantiation_DltEcu/DltApplication_SM</DLT-APPLICATION-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/InstanceSM</PROCESS-REF>
+        </DLT-APPLICATION-TO-PROCESS-MAPPING>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

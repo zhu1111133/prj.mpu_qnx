@@ -1,0 +1,14 @@
+{
+  "functionCluster" : "PHM",
+  "versionMajor" : 6,
+  "versionMinor" : 0,
+  "PhmSupervisedEntityInterface" : [ {
+    "ruleContextKey" : "0",
+    "instanceSpecifier" : "exe0/RootSwComponentPrototype_exe0/Composition1/se0_procNameMaxChar",
+    "processShortName" : "Process_Hitchhikers_Guide_says_there_is_an_art_to_flying_The_knack_lies_in_learning_how_to_throw_yourself_at_the_ground_and_miss",
+    "portPrototype" : "se0_procNameMaxChar",
+    "interfacePath" : "phm_Process_Hitchhikers_Guide_says_there_is_an_art_to_flying_The_knack_lies_in_learning_how_to_throw_yourself_at_the_ground_and_miss_7d264f212407844e",
+    "refProcessIndex" : 4,
+    "permittedUid" : 42
+  } ]
+}

@@ -1,0 +1,48 @@
+# ********************************************************************************************************************
+# *                                                                                                                  *
+# * COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+# * The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+# * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+# * All rights reserved in the event of the grant of a patent, utility model or design.                              *
+# *                                                                                                                  *
+# ********************************************************************************************************************
+# Contains commonly used variables
+#
+parameters:
+  - name: MainlineBranchName
+    type: string
+    default: develop-vrte
+  - name: noPublishing
+    type: boolean
+    displayName: >-
+      True to only build and scan the image but not publish the docker image or
+      report package
+  - name: imageFolder
+    type: string
+    default: vrte-build-images
+    displayName: Folder of image where it should be stored in docker registry and where the Dockerfile in the Git repo must be located in
+  - name: imageName
+    type: string
+    displayName: Name of image
+
+variables:
+  # TODO: The next row makes this template only usable in bosch-cap azure org. This must be changed by a generic mechanism
+  registry: cloudia4customerdtr.azurecr.io
+  serviceEndpoint: azure-customer-acr-service-connection-push
+  serviceEndpointDockerPull: azure-customer-acr-service-connection-pull
+  publishJobContainerImageName: ubuntu2004-extended
+  publishJobContainerImageFolder: vrte-build-images
+  publishJobContainerImageTag: 2.0.5
+  isMain: >-
+    $[ or (eq(variables.simulateMain, 'True'),
+           eq(variables['Build.SourceBranchName'], '${{ parameters.MainlineBranchName }}')) ]
+  isScheduledRun: >-
+    $[ or (eq(variables.simulateScheduledRun, 'True'),
+           eq(variables['Build.Reason'], 'Schedule')) ]
+  # Only publish if the pipeline is manually triggered, it is the main branch and publishing is not disabled, or if forcePublish is set
+  shallPublish: >-
+    $[ or (eq(variables.forcePublish,'True'),
+           and (ne(variables['isScheduledRun'], 'True'),
+                eq(variables['isMain'], 'True'),
+                eq('${{ parameters.noPublishing }}', 'False'))) ]
+  buildDirectory: ${{ parameters.imageFolder }}/${{ parameters.imageName }}

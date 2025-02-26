@@ -1,0 +1,7 @@
+import AUTOSAR.StdTypes.uint8_t
+package RB.VRTE.Examples.datatypes {
+		struct DataPacket {
+		MsgString of uint8_t[32]
+
+	}
+}

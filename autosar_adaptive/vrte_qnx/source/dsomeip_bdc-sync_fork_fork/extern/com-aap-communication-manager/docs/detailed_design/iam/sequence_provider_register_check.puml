@@ -1,0 +1,61 @@
+@startuml
+
+box Malicious process 
+    participant "Application" as app
+endbox
+box com::binding_pipc
+    participant "Components" as components
+endbox
+box pipc
+    participant "sd::Runtime" as pipcRuntime
+    participant "daemon::DaemonBase" as DaemonBase
+endbox
+box com
+    participant "daemon::AraOnPipcDaemon" as AraOnPipcDaemon
+    participant "iam::Iam" as Iam
+endbox
+
+activate app
+activate components
+app -> components : Try to offer component
+activate pipcRuntime
+components -> pipcRuntime : registerProvider(...)
+activate DaemonBase
+pipcRuntime -> DaemonBase : receiveRegisterProviderRequest(socket, msg)
+activate AraOnPipcDaemon
+DaemonBase -> AraOnPipcDaemon : checkRegisterProviderRequestGranted(socket.getPeerUID(), msg.providerId)
+AraOnPipcDaemon -> AraOnPipcDaemon : componentGrantInfo = extractComponentGrantInfo(msg.providerId) 
+note over AraOnPipcDaemon
+    Uses the context in providerId to get the type and
+    extracts the instanceId, serviceId and componendId.
+    Currently, the contexts ara::com::NetworkBindingEnum::IPC,
+    SOMEIP and IMPLICIT are existing.
+endnote
+AraOnPipcDaemon -> AraOnPipcDaemon : offerGrantInfo = componentGrantInfo (without componentId)
+note over AraOnPipcDaemon
+    For provider components we actually check if
+    the service has the necessary grants, so
+    we don't actually care about the compoentId
+endnote
+alt Granted
+    AraOnPipcDaemon -> Iam++ : isOfferGranted(iam::OfferGrantInfo)
+    return true
+    DaemonBase <-- AraOnPipcDaemon : true
+    note over DaemonBase
+    Continue normally ...
+    endnote
+else Not Granted
+    AraOnPipcDaemon -> Iam++ : isOfferGranted(iam::OfferGrantInfo)
+    return false
+    note over AraOnPipcDaemon
+        Log error
+    endnote
+    DaemonBase <-- AraOnPipcDaemon : false
+    note over DaemonBase
+        replyCode = ReturnCode::kSdIamGrantDenied
+    endnote
+end
+return sendRegisterProviderReply(..., replyCode)
+return 
+
+@enduml

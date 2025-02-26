@@ -1,0 +1,84 @@
+@startuml ClientAuthenticationHandleLifecycle
+'Copyright (c) 2024 ETAS GmbH. All rights reserved.
+
+participant "Swc1::\nAuthenticationApplication" as asw
+participant "ara::diag::\nExternalAuthentication" as extAuthentication
+participant "ara::diag::\nClientAuthentication" as clientAuthentication
+participant "ara::diag::\nClientAuthentication::Impl" as clientAuthenticationImpl
+participant "ara::diag::\nClientAuthenticationHandle" as clientAuthenticationHandle
+participant "ara::diag::\nClientAuthenticationHandleImplAuthenticate" as clientAuthHandleImplAuthenticate
+participant "ara::diag::\nClientAuthenticationHandleImplOverrideDefaultRoles" as clientAutHandleImplOverrideDefaultRoles
+participant "ara::diag::\nClientAuthenticationHandle::Impl" as clientAuthenticationHandleImpl
+participant "CAraComProxyFactory" as CAraComProxyFactory
+boundary "bosch::vrte::dia::rb_diag_udsservices::ara::com::authentication::proxy::AuthenticationProxy \nm_authenticationProxy" as proxy
+
+asw -> asw++
+    create extAuthentication
+    asw -> extAuthentication++: ExternalAuthentication(instanceSpecifier)
+        extAuthentication -> extAuthentication: : m_instanceIdentifier(instanceSpecifier + "__rAuthentication)
+    return externalAuthentication
+    ...
+
+    asw -> extAuthentication++: clientAuthentication = Get(address)
+        ref over extAuthentication, clientAuthentication, clientAuthenticationImpl
+            See ClientAuthentication interface Lifecycle
+        end ref
+    return clientAuthentication
+    ...
+
+    note over asw, clientAuthentication
+        Application either authenticate or overrides default roles
+    end note
+
+    asw -> clientAuthentication++: clientAuthenticationHandle = Authenticate(userRoles)
+        clientAuthentication -> clientAuthenticationImpl++: Authenticate(userRoles)
+        ref over clientAuthentication, clientAuthenticationImpl, proxy
+            See ClientAuthentication Processing of method Authenticate
+        end ref
+            clientAuthenticationImpl -> clientAuthHandleImplAuthenticate++: clientAuthHandleImpl = std::make_shared\n<ClientAuthenticationHandleImplAuthenticate>(clientSourceAddress, instanceSpecifier)
+                clientAuthHandleImplAuthenticate -> clientAuthenticationHandleImpl++ : ClientAuthenticationHandle::Impl(clientSourceAddress, instanceSpecifier)
+                    clientAuthenticationHandleImpl -> clientAuthenticationHandleImpl: m_clientSourceAddress(sourceAddress)
+                    clientAuthenticationHandleImpl -> clientAuthenticationHandleImpl++: m_authenticationProxy(getSingleProxyHandle(instanceSpecifier))
+                        clientAuthenticationHandleImpl -> CAraComProxyFactory++: proxyHandle = CAraComProxyFactory::getSingleProxyHandle( instanceSpecifier );
+                            ref over CAraComProxyFactory
+                                see CAraComProxyFactory detailed design
+                            end ref
+                        return
+                        create proxy
+                        clientAuthenticationHandleImpl -> proxy++ : m_authenticationProxy( proxyHandle )
+                        return
+                    return
+                return
+            return
+            clientAuthenticationImpl -> clientAuthenticationHandle++: clientAuthenticationHandle = \nClientAuthenticationHandle(clientAuthHandleImpl)
+            return
+        return ara::core::Result<clientAuthenticationHandle>
+    return ara::core::Result<clientAuthenticationHandle>
+return
+    ...
+asw -> asw++
+    asw -> clientAuthentication++: clientAuthenticationHandle = OverrideDefaultRoles(userRoles, timeout)
+        clientAuthentication -> clientAuthenticationImpl++: Authenticate(userRoles)
+        ref over clientAuthentication, clientAuthenticationImpl, proxy
+            See ClientAuthentication Processing of method OverrideDefaultRoles
+        end ref
+            clientAuthenticationImpl -> clientAutHandleImplOverrideDefaultRoles++: clientAuthHandleImpl = std::make_shared\n<ClientAuthenticationHandleImplOverrideDefaultRoles>(m_clientSourceAddress, instanceSpecifier)
+                clientAutHandleImplOverrideDefaultRoles -> clientAuthenticationHandleImpl++ : ClientAuthenticationHandle::Impl(clientSourceAddress, instanceSpecifier)
+                    clientAuthenticationHandleImpl -> clientAuthenticationHandleImpl: m_clientSourceAddress(sourceAddress)
+                    clientAuthenticationHandleImpl -> clientAuthenticationHandleImpl++: m_authenticationProxy(getSingleProxyHandle(instanceSpecifier))
+                        clientAuthenticationHandleImpl -> CAraComProxyFactory++: proxyHandle = CAraComProxyFactory::getSingleProxyHandle(instanceSpecifier);
+                            ref over CAraComProxyFactory
+                                see CAraComProxyFactory detailed design
+                            end ref
+                        return
+                        create proxy
+                        clientAuthenticationHandleImpl -> proxy++ : m_authenticationProxy( proxyHandle )
+                        return
+                    return
+                return
+            return
+            clientAuthenticationImpl -> clientAuthenticationHandle++: clientAuthenticationHandle = \nClientAuthenticationHandle(clientAuthHandleImpl)
+            return
+        return ara::core::Result<clientAuthenticationHandle>
+    return ara::core::Result<clientAuthenticationHandle>
+return

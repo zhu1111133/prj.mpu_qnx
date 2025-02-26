@@ -1,0 +1,43 @@
+@startuml
+
+!include ../common/ClassCommonService.plantuml
+
+abstract class svc::crypto::providers::KeyWrapper{
+    +{abstract}bool SetKey()
+    +{abstract}bool WrapKeyMaterial()
+    +{abstract}bool UnwrapSeed()
+    +{abstract}bool UnwrapKey()
+    +{abstract}bool UnwrapData()
+    +{abstract}bool WrapData()
+    +void SetDataWrapper()
+    #datastore::keywrapper::DataWrapper::Sptr mDataWrapper
+
+}
+
+class svc::crypto::providers::wolfssl::KeyWrapperImpl{
+    +bool SetKey()
+    +bool WrapKeyMaterial()
+    +bool UnwrapSeed()
+    +bool UnwrapKey()
+    +bool UnwrapData()
+    +bool WrapData()
+    -std::uint32_t getPublicKeyFromPrivate()
+}
+
+class svc::crypto::providers::Factory{
+    KeyWrapper::Uptr CreateKeyWrapper(ara::crypto::ipc::crypto_providers::CryptoProviderId provider, datastore::keywrapper::DataWrapper::Sptr dataWrapper)
+}
+
+class svc::crypto::handlers::KeyWrapper{
+    +KeyWrapper(ara::crypto::ipc::CryptoDataType* shmObj, providers::KeyWrapper::Uptr svc)
+    +ara::crypto::ipc::IPCReturnCode handleClientRequest()
+    -ara::crypto::ipc::CryptoDataType* mShmObj;
+    -providers::KeyWrapper::Uptr mSvc;
+}
+
+svc::crypto::providers::KeyWrapper <|-- svc::crypto::providers::wolfssl::KeyWrapperImpl
+svc::crypto::providers::Factory ..> svc::crypto::providers::wolfssl::KeyWrapperImpl
+svc::crypto::handlers::Handler <|-- svc::crypto::handlers::KeyWrapper
+svc::crypto::handlers::KeyWrapper *-- svc::crypto::providers::KeyWrapper
+
+@enduml

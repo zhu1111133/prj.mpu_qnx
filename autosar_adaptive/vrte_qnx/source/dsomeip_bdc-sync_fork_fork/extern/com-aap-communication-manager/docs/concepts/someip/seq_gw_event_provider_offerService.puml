@@ -1,0 +1,86 @@
+@startuml
+
+hide footbox
+
+
+box UserProcss
+actor UserCode
+participant ServiceSkeleton
+participant EventPublisherSomeIp
+database ServiceConfig
+participant RuntimeSomeIp
+participant "pipc::publisher" as event_pub
+end box
+
+participant "pipc-daemon" as daemon
+
+box "SOME/IP Gateway"
+participant SDGateway
+participant "pipc::subscriber" as event_sub
+participant EventSubscriberDelegate
+participant dsomeip
+end box
+
+alt Option 1: Individual offer messages
+
+    'Event offering (publisher side)
+    UserCode -> ServiceSkeleton : OfferService()
+
+    ServiceSkeleton -> EventPublisherSomeIp : offer(serviceConfig, refToSomeIPRuntime?)
+    'note over EventPublisherSomeIp : TODO: Exact path to send component offer msg to GW.
+    EventPublisherSomeIp -> RuntimeSomeIp : offerServiceComponent(eventConfig)
+    RuntimeSomeIp ->> SDGateway : offerSIPComponent (serviceConfig, eventConfig)
+
+    RuntimeSomeIp -> RuntimeSomeIp : wait()
+    note over EventPublisherSomeIp : Optimization: Return immediately, do global wait in skeleton.\nTODO: Depends on RPC. Future/Promise?
+    'Proxy creation in Gateway
+    create EventSubscriberDelegate
+    SDGateway -> EventSubscriberDelegate : Create(sourceEndpoint, config, ...)
+    create event_sub
+    EventSubscriberDelegate -> event_sub: create(phi(SOME/IP, service, event, instance))
+    event_sub ->> daemon : FindSicIdRequest(sicid)
+    event_sub -> event_sub : wait()
+    event_sub <<-- daemon : FindSicIdReply(sicid, port, socket)
+    event_sub ->> event_pub : Connect()
+    event_sub <<-- event_pub : ConnectAck()
+    note over event_sub : Immediate subscription is ok, as Skeleton won't send a message.\nAlso, currently no callback from dsomeip available
+    event_sub ->> event_pub : Subscribe()
+    event_sub <<-- event_pub : SubscribeAck()
+    EventSubscriberDelegate <-- event_sub :
+    SDGateway <-- EventSubscriberDelegate :
+
+    RuntimeSomeIp <<-- SDGateway : offerSIPComponentAck()
+    EventPublisherSomeIp <-- RuntimeSomeIp :
+    ServiceSkeleton <-- EventPublisherSomeIp
+
+    loop 
+        ServiceSkeleton -> ServiceSkeleton : repeat for other components
+    end
+
+    ServiceSkeleton -> RuntimeSomeIp : offerService()
+    RuntimeSomeIp ->> SDGateway : offerService(service ID, instanceID, major, minor)
+    note over SDGateway : Register in SD registry in gateway.
+    SDGateway -> dsomeip : offer_service(service_id, instance_id, major, minor)
+    RuntimeSomeIp <<-- SDGateway : OfferServiceAck()
+    ServiceSkeleton <-- RuntimeSomeIp :
+
+else Option 2: Single offer message with all content
+    ServiceSkeleton -> ServiceSkeleton : Create message(serviceID, instanceId, versionInfo)
+    loop for all components
+        ServiceSkeleton -> EventPublisherSomeIp : eventId, eventGroups = getEventInfo()
+        ServiceSkeleton -> ServiceSkeleton : addToMsg(eventId, eventGroups)
+    end
+    ServiceSkeleton -> RuntimeSomeIp : offerService(fullMessage)
+    RuntimeSomeIp ->> SDGateway : offerService(fullMessage)
+    loop for all components
+        SDGateway -> SDGateway : create all Delegate elements\n as above
+    end
+    note over SDGateway : Register in SD registry in gateway.
+    SDGateway -> dsomeip : offer_service(service_id, instance_id, major, minor)
+    RuntimeSomeIp <<-- SDGateway : OfferServiceAck()
+    ServiceSkeleton <-- RuntimeSomeIp :
+end
+
+
+
+@enduml

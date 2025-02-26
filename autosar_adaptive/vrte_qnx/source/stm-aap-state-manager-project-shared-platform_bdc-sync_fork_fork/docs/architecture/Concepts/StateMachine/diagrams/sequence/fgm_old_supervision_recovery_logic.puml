@@ -1,0 +1,76 @@
+@startuml
+
+Title FGM deprecated alive supervision reaction after duplicated recovery action
+
+participant PHM as phm
+
+box "StateManagement" #LightBlue
+    participant FGM as fgm
+end box
+
+participant EXM as exm
+
+note across : This diagram shows only the FGM old implementation about recovery actions and alive supervision
+
+activate phm
+activate fgm
+activate exm
+
+== Alive supervision ==
+
+loop CheckPoints
+    fgm -> phm 
+    note over fgm 
+        The supervision path is
+        simplified here, since 
+        the FGM sends the CheckPoint
+        only internally, and another
+        thread sends the alive CheckPoint
+        to PHM.
+    end note 
+end 
+
+== First recovery action ==
+
+alt coming from PHM 
+    phm -> fgm : ExecutionError X
+else coming from EXM 
+    exm -> fgm : ExecutionError X
+end 
+
+fgm -> fgm : get FunctionGroupState\n from ARXML
+note right of fgm : example: FGS_A
+
+loop CheckPoints
+    fgm -> phm
+end 
+
+fgm -> exm : SetState(FGS_A)
+return 
+
+loop CheckPoints
+    fgm -> phm
+end 
+
+== Second (identical) recovery action ==
+
+note across #FF0000 : FGS_A failed
+
+alt SAME error coming from PHM 
+    phm -> fgm : ExecutionError X
+else SAME error coming from EXM 
+    exm -> fgm : ExecutionError X
+end 
+
+fgm -> fgm : get FunctionGroupState\n from ARXML
+note right of fgm #FF0000 : example: AGAIN FGS_A
+
+fgm -> fgm : stop alive supervision
+fgm -X phm
+
+== PHM reaction ==
+
+phm -> phm : detect STM failure
+
+
+@enduml

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>Machines</SHORT-NAME>
+      <ELEMENTS>
+        <MACHINE>
+          <SHORT-NAME>DltdStartStop_ST_M</SHORT-NAME>
+          <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/MachineDesigns/DltdStartStop_ST_MD</MACHINE-DESIGN-REF>
+          <MODULE-INSTANTIATIONS>
+            <LOG-AND-TRACE-INSTANTIATION>
+              <SHORT-NAME>DltdStartStop_ST_LTI</SHORT-NAME>
+              <DLT-ECU-REF DEST="DLT-ECU">/Machines/DltdStartStop_ST_M_DltdStartStop_ST_LTI_DltEcu</DLT-ECU-REF>
+              <LOG-SINK-REFS>
+                <LOG-SINK-REF DEST="DLT-LOG-SINK">/Machines/DltdStartStop_ST_LTI_DltdStartStop_ST_LC_Console</LOG-SINK-REF>
+                <LOG-SINK-REF DEST="DLT-LOG-SINK">/Machines/DltdStartStop_ST_LTI_DltdStartStop_ST_LC_File</LOG-SINK-REF>
+                <LOG-SINK-REF DEST="DLT-LOG-SINK">/Machines/DltdStartStop_ST_LTI_DltdStartStop_ST_LC_Network</LOG-SINK-REF>
+              </LOG-SINK-REFS>
+            </LOG-AND-TRACE-INSTANTIATION>
+            <OS-MODULE-INSTANTIATION>
+              <SHORT-NAME>Os_module_name</SHORT-NAME>
+              <RESOURCE-GROUPS>
+                <RESOURCE-GROUP>
+                  <SHORT-NAME>rg_tmp</SHORT-NAME>
+                </RESOURCE-GROUP>
+              </RESOURCE-GROUPS>
+            </OS-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+          <PROCESSORS>
+            <PROCESSOR>
+              <SHORT-NAME>processor</SHORT-NAME>
+              <CORES>
+                <PROCESSOR-CORE>
+                  <SHORT-NAME>i10_plus</SHORT-NAME>
+                  <CORE-ID>1234</CORE-ID>
+                </PROCESSOR-CORE>
+              </CORES>
+            </PROCESSOR>
+          </PROCESSORS>
+          <TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>NO-TRUSTED-PLATFORM-SUPPORT</TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>
+        </MACHINE>
+        <DLT-LOG-SINK>
+          <SHORT-NAME>DltdStartStop_ST_LTI_DltdStartStop_ST_LC_Console</SHORT-NAME>
+          <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+          <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+          <NON-VERBOSE-MODE>true</NON-VERBOSE-MODE>
+          <PATH>DLC_logTraceFilePath</PATH>
+        </DLT-LOG-SINK>
+        <DLT-ECU>
+          <SHORT-NAME>DltdStartStop_ST_M_DltdStartStop_ST_LTI_DltEcu</SHORT-NAME>
+          <APPLICATIONS>
+            <DLT-APPLICATION>
+              <SHORT-NAME>DltApplication_RSBT</SHORT-NAME>
+              <APPLICATION-DESCRIPTION>RSBT_applicationDescription</APPLICATION-DESCRIPTION>
+              <APPLICATION-ID>RSBT</APPLICATION-ID>
+              <CONTEXTS>
+                <DLT-CONTEXT-REF-CONDITIONAL>
+                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/Machines/DltContext_LTOF</DLT-CONTEXT-REF>
+                </DLT-CONTEXT-REF-CONDITIONAL>
+              </CONTEXTS>
+            </DLT-APPLICATION>
+          </APPLICATIONS>
+        </DLT-ECU>
+        <DLT-LOG-SINK>
+          <SHORT-NAME>DltdStartStop_ST_LTI_DltdStartStop_ST_LC_File</SHORT-NAME>
+          <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="xAAP">
+                <SD GID="syncBehavior">ON_MSG</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+          <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+          <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+          <PATH>DLC_logTraceFilePath</PATH>
+        </DLT-LOG-SINK>
+        <DLT-LOG-SINK>
+          <SHORT-NAME>DltdStartStop_ST_LTI_DltdStartStop_ST_LC_Network</SHORT-NAME>
+          <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="xAAP">
+                <SD GID="syncBehavior">ON_MSG</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+          <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+          <NON-VERBOSE-MODE>true</NON-VERBOSE-MODE>
+        </DLT-LOG-SINK>
+        <DLT-CONTEXT>
+          <SHORT-NAME>DltContext_LTOF</SHORT-NAME>
+          <CONTEXT-DESCRIPTION>DLC_contextDescription</CONTEXT-DESCRIPTION>
+          <CONTEXT-ID>LTOF</CONTEXT-ID>
+        </DLT-CONTEXT>
+        <DLT-APPLICATION-TO-PROCESS-MAPPING>
+          <SHORT-NAME>DltApplication_RSBTToDltdStartStop_STMapping</SHORT-NAME>
+          <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/Machines/DltdStartStop_ST_M_DltdStartStop_ST_LTI_DltEcu/DltApplication_RSBT</DLT-APPLICATION-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/DltdStartStop_ST</PROCESS-REF>
+        </DLT-APPLICATION-TO-PROCESS-MAPPING>
+        <STARTUP-CONFIG>
+          <SHORT-NAME>startup_cfg_tmp</SHORT-NAME>
+          <TIMEOUT S="">
+            <ENTER-TIMEOUT-VALUE>0.0</ENTER-TIMEOUT-VALUE>
+            <EXIT-TIMEOUT-VALUE>0.0</EXIT-TIMEOUT-VALUE>
+          </TIMEOUT>
+        </STARTUP-CONFIG>
+        <FUNCTION-GROUP-SET>
+          <SHORT-NAME>FlexibleSafetyFunctionGroupSet</SHORT-NAME>
+          <FUNCTION-GROUPS>
+            <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+              <SHORT-NAME>DefaultFG</SHORT-NAME>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/Mode_Declaration_Groups/DefaultFG</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+          </FUNCTION-GROUPS>
+        </FUNCTION-GROUP-SET>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>Mode_Declaration_Groups</SHORT-NAME>
+      <ELEMENTS>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>DefaultFG</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/Mode_Declaration_Groups/DefaultFG/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>On</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

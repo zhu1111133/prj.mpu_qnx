@@ -1,0 +1,29 @@
+add_crypto_ut(
+  TARGET
+  DaemonWolfsslFactory_UT
+
+  SOURCES
+  Factory_UT.cpp
+  ${DAEMON_DIR}/providers/wolfcrypt_provider/Factory.cpp
+  stubs/KeyAgreeImpl.cpp
+  stubs/MsgRecoveryImpl.cpp
+  stubs/SigEncodeImpl.cpp
+  stubs/KeyDecapsulatorImpl.cpp
+  stubs/KeyEncapsulatorImpl.cpp
+  stubs/DecryptorPrivateImpl.cpp
+  stubs/EncryptorPublicImpl.cpp
+  stubs/VerifierImpl.cpp
+  stubs/SignerImpl.cpp
+  stubs/RngImpl.cpp
+  stubs/AuthCipherImpl.cpp
+  stubs/StreamCipherImpl.cpp
+  stubs/BlockCipherImpl.cpp
+  stubs/CryptoProviderImpl.cpp
+  stubs/HashFuncImpl.cpp
+  stubs/KeyDerivFuncImpl.cpp
+  stubs/KeyWrapperImpl.cpp
+  stubs/MacImpl.cpp
+
+  LIBS
+  daemon_ksp_mock
+)

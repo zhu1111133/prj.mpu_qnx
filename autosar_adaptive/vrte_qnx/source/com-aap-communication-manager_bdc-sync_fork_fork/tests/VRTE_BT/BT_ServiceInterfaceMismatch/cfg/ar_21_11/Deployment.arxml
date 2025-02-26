@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>com</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>testing</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInterfaceDeployments</SHORT-NAME>
+              <ELEMENTS>
+                <USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>Interface_1_serviceDeployment</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="Service-Id">1</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <EVENT-DEPLOYMENTS>
+                    <USER-DEFINED-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>event</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Event-Id">1</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/ipc/Interface_1/testEvent</EVENT-REF>
+                    </USER-DEFINED-EVENT-DEPLOYMENT>
+                  </EVENT-DEPLOYMENTS>
+                  <FIELD-DEPLOYMENTS>
+                    <USER-DEFINED-FIELD-DEPLOYMENT>
+                      <SHORT-NAME>field</SHORT-NAME>
+                      <FIELD-REF DEST="FIELD">/com/testing/bt/ipc/Interface_1/testField</FIELD-REF>
+                      <GET>
+                        <SHORT-NAME>getter</SHORT-NAME>
+                        <ADMIN-DATA>
+                          <SDGS>
+                            <SDG GID="VRTE">
+                              <SD GID="Method-Id">11</SD>
+                            </SDG>
+                          </SDGS>
+                        </ADMIN-DATA>
+                      </GET>
+                      <NOTIFIER>
+                        <SHORT-NAME>notifier</SHORT-NAME>
+                        <ADMIN-DATA>
+                          <SDGS>
+                            <SDG GID="VRTE">
+                              <SD GID="Event-Id">33</SD>
+                            </SDG>
+                          </SDGS>
+                        </ADMIN-DATA>
+                      </NOTIFIER>
+                      <SET>
+                        <SHORT-NAME>setter</SHORT-NAME>
+                        <ADMIN-DATA>
+                          <SDGS>
+                            <SDG GID="VRTE">
+                              <SD GID="Method-Id">22</SD>
+                            </SDG>
+                          </SDGS>
+                        </ADMIN-DATA>
+                      </SET>
+                    </USER-DEFINED-FIELD-DEPLOYMENT>
+                  </FIELD-DEPLOYMENTS>
+                  <METHOD-DEPLOYMENTS>
+                    <USER-DEFINED-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>method</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Method-Id">3</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/testing/bt/ipc/Interface_1/testMethod</METHOD-REF>
+                    </USER-DEFINED-METHOD-DEPLOYMENT>
+                    <USER-DEFINED-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>methodFF</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Method-Id">4</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/testing/bt/ipc/Interface_1/testMethodFireAndForget</METHOD-REF>
+                    </USER-DEFINED-METHOD-DEPLOYMENT>
+                  </METHOD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/ipc/Interface_1</SERVICE-INTERFACE-REF>
+                </USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                <USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>Interface_2_serviceDeployment</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="Service-Id">1</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <EVENT-DEPLOYMENTS>
+                    <USER-DEFINED-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>event</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Event-Id">1</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/ipc/Interface_2/testEvent</EVENT-REF>
+                    </USER-DEFINED-EVENT-DEPLOYMENT>
+                  </EVENT-DEPLOYMENTS>
+                  <FIELD-DEPLOYMENTS>
+                    <USER-DEFINED-FIELD-DEPLOYMENT>
+                      <SHORT-NAME>field</SHORT-NAME>
+                      <FIELD-REF DEST="FIELD">/com/testing/bt/ipc/Interface_2/testField</FIELD-REF>
+                      <GET>
+                        <SHORT-NAME>getter</SHORT-NAME>
+                        <ADMIN-DATA>
+                          <SDGS>
+                            <SDG GID="VRTE">
+                              <SD GID="Method-Id">11</SD>
+                            </SDG>
+                          </SDGS>
+                        </ADMIN-DATA>
+                      </GET>
+                      <NOTIFIER>
+                        <SHORT-NAME>notifier</SHORT-NAME>
+                        <ADMIN-DATA>
+                          <SDGS>
+                            <SDG GID="VRTE">
+                              <SD GID="Event-Id">33</SD>
+                            </SDG>
+                          </SDGS>
+                        </ADMIN-DATA>
+                      </NOTIFIER>
+                      <SET>
+                        <SHORT-NAME>setter</SHORT-NAME>
+                        <ADMIN-DATA>
+                          <SDGS>
+                            <SDG GID="VRTE">
+                              <SD GID="Method-Id">22</SD>
+                            </SDG>
+                          </SDGS>
+                        </ADMIN-DATA>
+                      </SET>
+                    </USER-DEFINED-FIELD-DEPLOYMENT>
+                  </FIELD-DEPLOYMENTS>
+                  <METHOD-DEPLOYMENTS>
+                    <USER-DEFINED-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>method</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Method-Id">3</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/testing/bt/ipc/Interface_2/testMethod</METHOD-REF>
+                    </USER-DEFINED-METHOD-DEPLOYMENT>
+                    <USER-DEFINED-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>methodFF</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Method-Id">4</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/testing/bt/ipc/Interface_2/testMethodFireAndForget</METHOD-REF>
+                    </USER-DEFINED-METHOD-DEPLOYMENT>
+                  </METHOD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/ipc/Interface_2</SERVICE-INTERFACE-REF>
+                </USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                <USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>Interface_3_serviceDeployment</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="Service-Id">1</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <EVENT-DEPLOYMENTS>
+                    <USER-DEFINED-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>events</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Event-Id">1</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/ipc/Interface_3/testEvent</EVENT-REF>
+                    </USER-DEFINED-EVENT-DEPLOYMENT>
+                  </EVENT-DEPLOYMENTS>
+                  <FIELD-DEPLOYMENTS>
+                    <USER-DEFINED-FIELD-DEPLOYMENT>
+                      <SHORT-NAME>field</SHORT-NAME>
+                      <FIELD-REF DEST="FIELD">/com/testing/bt/ipc/Interface_3/testField</FIELD-REF>
+                      <GET>
+                        <SHORT-NAME>getter</SHORT-NAME>
+                        <ADMIN-DATA>
+                          <SDGS>
+                            <SDG GID="VRTE">
+                              <SD GID="Method-Id">11</SD>
+                            </SDG>
+                          </SDGS>
+                        </ADMIN-DATA>
+                      </GET>
+                      <NOTIFIER>
+                        <SHORT-NAME>notifier</SHORT-NAME>
+                        <ADMIN-DATA>
+                          <SDGS>
+                            <SDG GID="VRTE">
+                              <SD GID="Event-Id">33</SD>
+                            </SDG>
+                          </SDGS>
+                        </ADMIN-DATA>
+                      </NOTIFIER>
+                      <SET>
+                        <SHORT-NAME>setter</SHORT-NAME>
+                        <ADMIN-DATA>
+                          <SDGS>
+                            <SDG GID="VRTE">
+                              <SD GID="Method-Id">22</SD>
+                            </SDG>
+                          </SDGS>
+                        </ADMIN-DATA>
+                      </SET>
+                    </USER-DEFINED-FIELD-DEPLOYMENT>
+                  </FIELD-DEPLOYMENTS>
+                  <METHOD-DEPLOYMENTS>
+                    <USER-DEFINED-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>method</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Method-Id">3</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/testing/bt/ipc/Interface_3/testMethod</METHOD-REF>
+                    </USER-DEFINED-METHOD-DEPLOYMENT>
+                    <USER-DEFINED-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>methodFF</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Method-Id">4</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/testing/bt/ipc/Interface_3/testMethodFireAndForget</METHOD-REF>
+                    </USER-DEFINED-METHOD-DEPLOYMENT>
+                  </METHOD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/ipc/Interface_3</SERVICE-INTERFACE-REF>
+                </USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                <USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>Interface_4_serviceDeployment</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="Service-Id">2</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <EVENT-DEPLOYMENTS>
+                    <USER-DEFINED-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>event</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Event-Id">1</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/ipc/Interface_4/testEvent_4</EVENT-REF>
+                    </USER-DEFINED-EVENT-DEPLOYMENT>
+                  </EVENT-DEPLOYMENTS>
+                  <!-- Please see the comment in the hadl file about why this is commented. 
+                  <METHOD-DEPLOYMENTS>
+                    <USER-DEFINED-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>method</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Method-Id">2</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/testing/bt/ipc/Interface_4/testMethod_4</METHOD-REF>
+                    </USER-DEFINED-METHOD-DEPLOYMENT>
+                  </METHOD-DEPLOYMENTS> -->
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/ipc/Interface_4</SERVICE-INTERFACE-REF>
+                </USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                <USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>Interface_5_serviceDeployment</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="Service-Id">2</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <!-- Please see the comment in the hadl file about why this is commented. 
+                  <EVENT-DEPLOYMENTS>
+                    <USER-DEFINED-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>event</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Event-Id">2</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/ipc/Interface_5/testEvent_5</EVENT-REF>
+                    </USER-DEFINED-EVENT-DEPLOYMENT>
+                  </EVENT-DEPLOYMENTS> -->
+                  <METHOD-DEPLOYMENTS>
+                    <USER-DEFINED-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>method</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Method-Id">1</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/testing/bt/ipc/Interface_5/testMethod_5</METHOD-REF>
+                    </USER-DEFINED-METHOD-DEPLOYMENT>
+                  </METHOD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/ipc/Interface_5</SERVICE-INTERFACE-REF>
+                </USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInstances</SHORT-NAME>
+              <ELEMENTS>
+                <PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                  <SHORT-NAME>Interface_1_ProvidedServiceInstance</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="Service-Instance-Id">1</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Interface_1_serviceDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                </PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                <REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+                  <SHORT-NAME>Interface_2_RequiredServiceInstance</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="Service-Instance-Id">1</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Interface_2_serviceDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                </REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+                <REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+                  <SHORT-NAME>Interface_3_RequiredServiceInstance</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="Service-Instance-Id">1</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Interface_3_serviceDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                </REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+                <PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                  <SHORT-NAME>Interface_4_ProvidedServiceInstance</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="Service-Instance-Id">1</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Interface_4_serviceDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                </PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                <REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+                  <SHORT-NAME>Interface_5_RequiredServiceInstance</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="Service-Instance-Id">1</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Interface_5_serviceDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                </REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInstanceToPortPrototypeMappings</SHORT-NAME>
+              <ELEMENTS>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>app1_Interface_1_to_pp_app1_TestInterface_1</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/ipc/app1/pp_app1_TestInterface_1</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/com/testing/Processes/bt_serviceinterfacemismatch_gtest</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/ServiceInstances/Interface_1_ProvidedServiceInstance</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>app2_Interface_2_to_pp_app2_TestInterface_2</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/Executables/app2/app2RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/ipc/app2/rp_app2_TestInterface_2</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/com/testing/Processes/bt_serviceinterfacemismatch_app2</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/ServiceInstances/Interface_2_RequiredServiceInstance</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>app3_Interface_3_to_pp_app3_TestInterface_3</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/Executables/app3/app3RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/ipc/app3/rp_app3_TestInterface_3</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/com/testing/Processes/bt_serviceinterfacemismatch_app3</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/ServiceInstances/Interface_3_RequiredServiceInstance</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>app1_Interface_4_to_pp_app1_TestInterface_4</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/ipc/app1/pp_app1_TestInterface_4</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/com/testing/Processes/bt_serviceinterfacemismatch_gtest</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/ServiceInstances/Interface_4_ProvidedServiceInstance</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>app2_Interface_5_to_pp_app2_TestInterface_5</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/Executables/app2/app2RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/ipc/app2/rp_app2_TestInterface_5</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/com/testing/Processes/bt_serviceinterfacemismatch_app2</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/ServiceInstances/Interface_5_RequiredServiceInstance</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInstanceToMachineMapping</SHORT-NAME>
+              <ELEMENTS>
+                <USER-DEFINED-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Interface_1_to_FS1</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/ServiceInstances/Interface_1_ProvidedServiceInstance</SERVICE-INSTANCE-REF>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/ServiceInstances/Interface_2_RequiredServiceInstance</SERVICE-INSTANCE-REF>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/ServiceInstances/Interface_3_RequiredServiceInstance</SERVICE-INSTANCE-REF>
+                    <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/ServiceInstances/Interface_4_ProvidedServiceInstance</SERVICE-INSTANCE-REF>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/ServiceInstances/Interface_5_RequiredServiceInstance</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                </USER-DEFINED-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

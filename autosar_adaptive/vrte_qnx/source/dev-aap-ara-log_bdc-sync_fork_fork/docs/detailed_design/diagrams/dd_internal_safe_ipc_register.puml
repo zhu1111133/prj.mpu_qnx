@@ -1,0 +1,51 @@
+@startuml
+box "Main thread" #LightPink
+    actor "FC/AA" as app order 5
+    participant "LogManager" as lm order 10
+    participant "LogChannel" as lc order 20
+end box
+queue "RingBuffer" as rb order 25
+box "Consumer thread" #LightBlue
+    participant "ConsumerThread" as ct order 30
+    participant "RemoteSink" as rs order 50
+    participant "StreamSink" as ss order 70
+end box
+box "Receiver thread" #LightGreen
+    participant "ReceiverThread" as rt order 80
+end box
+
+app -> lm ++ : CreateLogger
+lm -> lm : CreateLogContext
+alt kConsole
+    lm -> lm : Add StreamSink
+end
+alt kRemote/kFile
+    lm -> lm : Add RemoteSink
+end
+lm --> app --
+app -> lm ++ : ara::core::Initialize()
+lm -> ct : Setup()/Start()
+ct -> lm : SecondInit
+lm -> rs : RegiserApp
+lm -> rt : Setup()/Start()
+lm -> app --
+app -> lm ++ : Logger.LogInfo
+lm -> rb ++ : Enqueue
+rb -> lm --
+lm -> app --
+rb -> ct : Dequeue
+alt kConosole
+    ct -> ss : SendMessage
+end
+alt kRemote/kFile
+    ct -> rs : SendMessage
+    alt Logger is not registered yet
+        rs -> rs : RegisterContext
+    end
+    rs -> rs : SendLog
+end
+
+/'
+Alt + D to see it works
+'/
+@enduml

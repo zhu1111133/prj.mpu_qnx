@@ -1,0 +1,25 @@
+@startuml
+
+package core-types{
+    artifact "libcore-types.so" as coretypes
+}
+
+package flatcfg-lib {
+    artifact "libflatcfg.so" as flatcfg
+}
+
+package log-framework-if {
+    artifact "librb-aralog-if.so" as logframework
+}
+
+artifact "librb-phm.so" as PHMLIB #LightBlue
+
+PHMLIB .(0. flatcfg : Dynamic
+PHMLIB .(0. coretypes : Dynamic
+PHMLIB .(0. logframework : Dynamic
+
+legend right
+    Dependencies to OS libraries e.g. libc.so, libc++.so are not shown.
+end legend
+
+@enduml

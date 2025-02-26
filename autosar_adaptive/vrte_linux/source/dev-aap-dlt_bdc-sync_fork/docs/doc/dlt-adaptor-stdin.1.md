@@ -1,0 +1,1 @@
+../../doc/dlt-adaptor-stdin.1.md

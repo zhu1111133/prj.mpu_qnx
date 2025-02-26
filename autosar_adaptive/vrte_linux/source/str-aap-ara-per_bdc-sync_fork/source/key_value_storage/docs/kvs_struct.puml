@@ -1,0 +1,79 @@
+@startjson
+#highlight "data block 2" / "2" / "KvsPayload"
+#highlight "data block 2" / "2" / "KvsKey"
+#highlight "data block 2" / "2" / "KvsKey" / "uint8_t[keyLength]"
+#highlight "data block 2" / "2" / "KvsKey" / "uint32_t"
+#highlight "data block 2" / "2" / "KvsValue" 
+#highlight "data block 2" / "2" / "KvsValue" / "uint8_t[valueLength]"
+#highlight "data block 2" / "2" / "KvsValue" / "uint32_t"
+{
+    "data block 0" :
+    [
+        {
+            "FileHeader" :
+            {
+                "char[16]" : "id", 
+                "char[16]" : "version", 
+                "uint32_t" : "blockCount",
+                "uint32_t" : "crc"
+            }
+        },
+        "KVS entry 0",
+        "KVS entry 1",
+        "...",
+        "KVS entry x start"        
+    ],
+    "data block 1" :
+    [
+        "KVS entry x continue",
+        "..."
+    ],
+    "data block 2" :
+    [
+        "...",
+        "previous KVS entry  ",
+        {
+            "KvsMetaData" :
+            {
+            "uint32_t" : "magic \"KVP_SYNC\"", 
+            "uint32_t" : "valueLength", 
+            "uint16_t" : "keyLength", 
+            "uint16_t" : "type",
+            "uint32_t" : "crc" 
+            },
+            "KvsKey": {
+            "uint8_t[keyLength]" : "value",
+            "uint32_t" : "crc"
+            },
+            "KvsValue": {
+            "uint8_t[valueLength]" : "value",
+            "uint32_t" : "crc"
+            }
+        },
+        "next KVS entry",
+        "..."
+        
+    ],
+    "data block 3" : "",
+    "..." : "...",
+    "data block \"k-1\"" :
+    [
+            "...",
+            "last valid KVS entry"
+        ,
+        {
+            "KvsMetaData" :
+            {
+            "uint32_t" : "magic \"KVS_END\"", 
+            "uint32_t" : "crc", 
+            "uint32_t" : "0", 
+            "uint16_t" : "0", 
+            "uint16_t" : "0"
+            }
+        },
+        "undefined or no data"
+        
+    ]
+
+}
+@endjson

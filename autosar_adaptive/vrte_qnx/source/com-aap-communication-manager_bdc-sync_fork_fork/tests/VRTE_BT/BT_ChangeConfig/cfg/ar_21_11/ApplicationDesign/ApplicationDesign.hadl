@@ -1,0 +1,14 @@
+import AUTOSAR.StdTypes.uint8_t
+
+package com.testing.bt.test_changeconfig {
+	
+	interface BT_ChangeConfig_ServiceInterface namespace com.testing.bt.test_changeconfig {
+		event eventUint8 of uint8_t
+		method methodUint8(in inArg of uint8_t, out outArg of uint8_t)
+	}
+
+	component app1 {
+		require rp_app1_BT_ChangeConfig_ServiceInterface id single for BT_ChangeConfig_ServiceInterface
+		provide pp_app1_BT_ChangeConfig_ServiceInterface id single for BT_ChangeConfig_ServiceInterface
+	}
+}

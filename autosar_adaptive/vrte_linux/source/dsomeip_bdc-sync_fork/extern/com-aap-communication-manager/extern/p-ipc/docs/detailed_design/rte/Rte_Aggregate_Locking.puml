@@ -1,0 +1,45 @@
+@startuml Rte_Aggregate_InitDeinit
+!pragma teoz true
+skinparam ParticipantPadding 30
+
+title Aggregates & Thread Safety\n
+
+participant "User Code" as User
+participant Aggregate
+participant "PIPC App" as PipcApp
+participant "Listener" as Listener
+
+group API invocation
+    activate User
+    User -> Aggregate : someCustomAPI(...)
+    activate Aggregate
+    group#Salmon #Salmon Critical Section
+        Aggregate -> PipcApp : getMutex()
+        activate PipcApp
+        return mutex
+        Aggregate -> Aggregate : lock mutex
+        Aggregate -> PipcApp : somePipcAPI(..., **NoLock{}**)
+        activate PipcApp
+        return
+        Aggregate -> Aggregate : unlock mutex
+    end
+    return
+    deactivate User
+end
+
+group Callback invocation
+    activate Listener
+    Listener -> PipcApp : receive(...)
+    activate PipcApp
+    group#Salmon #Salmon Critical Section
+        PipcApp -> PipcApp : lock mutex
+        PipcApp -> Aggregate : someCbk()
+        activate Aggregate
+        return
+        PipcApp -> PipcApp : unlock mutex
+    end
+    return
+    deactivate Listener
+end
+
+@enduml

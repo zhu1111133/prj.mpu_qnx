@@ -1,0 +1,105 @@
+' @copyright 2024 ETAS GmbH. All rights reserved.
+
+@startuml
+
+title MonitorCounterBasedDebouncing Initialization
+
+skinparam wrapWidth 200
+
+actor "myEventMonitor\n:ASW" as myEventMonitor
+participant ExecutionClientExt
+participant "m_monitor\n:ara::diag::Monitor" as m_monitor
+participant "m_monitor->impl\n:CMonitorCounterBasedDebouncing" as CMonitorCounterBasedDebouncing
+participant "CMonitorCounterBasedDebouncing->m_monitorInternalDebouncing_up\n:CMonitorInternalDebouncing" as CMonitorInternalDebouncing
+boundary "monitorSkeleton\n:CAraComRbDiagMonitorSkeleton" as monitorSkeleton
+boundary "m_operationCycleProxy\nbosch::vrte::dia::rb_diag_eventmanagement::ara_com::operationcycle::proxy::CRbDiagOperationCycleProxy" as m_operationCycleProxy
+participant "CAraComProxyFactory" as CAraComProxyFactory
+
+myEventMonitor -> myEventMonitor++ : myEventMonitor(context)
+  create m_monitor
+  myEventMonitor -> m_monitor++ : Monitor(ara::core::InstanceSpecifier(context + "/RPort_MyEventMonitor"),\n myInitMonitoringForEvent, myDebouncing)
+    m_monitor -> m_monitor++ : m_monitorCfg = getMonitorPtrFromFlatbuffer( specifier )
+    return
+    m_monitor -> m_monitor++ : skeleton_up = getMonitorSkeleton( specifier, m_monitorCfg.get() )
+      m_monitor -> ExecutionClientExt++ : processIdentifier=GetProcessIdentifier()
+      return
+      create monitorSkeleton
+      m_monitor -> monitorSkeleton++ : std::make_unique<CAraComRbDiagMonitorSkeleton>(\n specifier, processIdentifier, m_monitorCfg)
+        note right: The instancespecifier and process identifier are shortened using hash function here to adapt to instance id length limitation in COM.
+
+        monitorSkeleton -> monitorSkeleton++ : : IRbDiagMonitorSkeleton(),\n  event::skeleton::CRbDiagEventSkeleton( ara::core::InstanceSpecifier(ara::core::String(f_instanceSpecifier.ToString())+ "__pCRbDiagEvent") ),\n  monitor::skeleton::CRbDiagMonitorSkeleton( ara::core::String( f_instanceSpecifier.ToString() ) + "__pCRbDiagMonitor" ),\n  m_monitorSkeletonCallback_p( nullptr ),\n  m_operationCycleProxy( getOperationCycleProxyHandle( f_instanceSpecifier ) ) )
+
+          monitorSkeleton -> monitorSkeleton++ : getOperationCycleProxyHandle( f_instanceSpecifier )
+
+            monitorSkeleton -> CAraComProxyFactory++ : handle = getSingleProxyHandle( ara::core::InstanceSpecifier( ara::core::String( f_instanceSpecifier.ToString() ) + "__rCRbDiagOperationCycle" )
+              ref over CAraComProxyFactory
+                see bosch::vrte::dia::rb_diag_common::ara_com::CAraComProxyFactory Detailed Design
+              end ref
+            return
+          return handle
+          create m_operationCycleProxy
+          monitorSkeleton -> m_operationCycleProxy : m_operationCycleProxy( handle )
+          return
+        return
+      return
+    return skeleton
+
+      alt nullptr == getCounterBasedDebouncingConfig( m_monitorCfg )
+        alt false == areCntrBasedDebouncingParamsOK( f_counterBasedDebouncing )
+          m_monitor ->x m_monitor : Abort( "Abort! constructor parameters not configured correctly" )
+        else
+          m_monitor -> m_monitor : debouncingParam = fillCntrBasedDebouncingParams(debouncing)
+          note right
+            No counterBasedDebouncing configuration found, take over the values from the constructor
+          end note
+        end
+      else
+        m_monitor -> m_monitor : debouncingParam = fillCntrBasedDebouncingParams( m_monitorCfg->counterBasedDebouncing() )
+        note right
+          counterBasedDebouncing configuration found and correct, take it over
+        end note
+
+      end
+
+    create CMonitorCounterBasedDebouncing
+    m_monitor -> CMonitorCounterBasedDebouncing++ : impl=std::make_unique<CMonitorCounterBasedDebouncing>(\n std::move(skeleton), initMonitor,\n debouncingParam)
+      CMonitorCounterBasedDebouncing -> CMonitorCounterBasedDebouncing++ : : CMonitor(std::move(f_initMonitor)), \n m_counterBasedParams{ f_counterBasedDebouncing }
+      create CMonitorInternalDebouncing
+        CMonitorCounterBasedDebouncing -> CMonitorInternalDebouncing++ : m_monitorInternalDebouncing_up=std::make_unique<CMonitorInternalDebouncing>(\n std::move(skeleton), CMonitorCounterBasedDebouncing::initMonitor,\n CMonitorCounterBasedDebouncing::getFaultDetectionCounter)
+          CMonitorInternalDebouncing -> CMonitorInternalDebouncing++ : : CMonitor( std::move( f_init_monitor ) ), \n IRbDiagMonitorSkeletonCallback(), \n m_skeleton( std::move( f_skeleton ) ), \n m_get_fault_detection_counter( std::move( f_get_fault_detection_counter ) ), \n m_isDisabled( false ), \n m_eventStatus( ERbDiagEventStatus::kTestNotCompletedThisOperationCycle )
+          CMonitorInternalDebouncing -> monitorSkeleton++ : updateEventStatus(m_eventStatus)
+            monitorSkeleton -> monitorSkeleton: EventStatus.Update(f_newStatus)
+            return
+          CMonitorInternalDebouncing -> monitorSkeleton++ : offer(this)
+            monitorSkeleton -> monitorSkeleton : m_monitorSkeletonCallback_p=f_callback
+            monitorSkeleton -> monitorSkeleton++ : FaultDetectionCounter.RegisterGetHandler(std::bind(getEventFaultDetectionCounter, this))
+            monitorSkeleton -> monitorSkeleton : FaultDetectionCounter.Update(getFaultDetectionCounterValue())
+            monitorSkeleton -> monitorSkeleton++ : CRbDiagEventSkeleton::OfferService()
+              monitorSkeleton ->>] : Offer ara::com service CRbDiagEventSkeleton
+              return
+            monitorSkeleton -> monitorSkeleton++ : CRbDiagMonitorSkeleton::OfferService()
+              monitorSkeleton ->>] : Offer ara::com service CRbDiagMonitorSkeleton
+              return
+            return
+            monitorSkeleton -> monitorSkeleton++ : registerForOperationCycleStateChanges()
+              monitorSkeleton -> m_operationCycleProxy++ : result = m_state.SetReceiveHandler(onOperationCycleUpdate)
+              return
+              break !result.HasValue()
+                monitorSkeleton ->x monitorSkeleton : Log ara::com SetReceiveHandler error and Abort()
+              end
+
+              monitorSkeleton -> m_operationCycleProxy++ : result = m_state.Subscribe( OPERATION_CYCLE_SUBSCRIBE_BUFFER_SIZE );
+              return
+              break !result.HasValue()
+                monitorSkeleton ->x monitorSkeleton : Log ara::com Subscribe error and Abort()
+              end
+              return
+            return
+          return
+        return
+      return
+    return
+
+  return
+
+@enduml

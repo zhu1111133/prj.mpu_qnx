@@ -1,0 +1,91 @@
+@startuml ClassMultiProviderKspOverview
+set namespaceseparator ::
+!include ClassIPersistantKeyManager.iuml
+!include ClassIRuntimeObject.iuml
+!include ../../common/CustomSkin.iuml
+
+hide @unlinked
+hide members
+
+package svc::crypto::config
+{
+    class ConfigFactory
+    interface IKeyManagerConfig
+}
+
+ConfigFactory -> IKeyManagerConfig
+note right of IKeyManagerConfig 
+    <b>added APIs</b>
+    getDeployment()
+
+    <b>removed APIs</b>
+    update()
+    clear()
+    getKeyMaterial()
+    getContentProps()
+    isKeySlotEmpty()        
+end note
+
+
+IKeyManagerConfig --o svc::crypto::ksp::KeyStorageProvider
+ConfigFactory <-- svc::crypto::ksp::KeyStorageProvider
+
+
+note top of svc::crypto::ksp::deployment::IRuntimeObject : allocateRuntimeHandle(), freeRuntimeHandle() etc
+note top of svc::crypto::ksp::deployment::IPersistantKeyManager : updateKeySlot(), Clear() etc
+svc::crypto::ksp::KeyStorageProvider *-- svc::crypto::ksp::deployment::IPersistantKeyManager
+svc::crypto::ksp::KeyStorageProvider *-- svc::crypto::ksp::deployment::IRuntimeObject
+
+
+package svc::crypto::ksp::deployment
+{
+    class HeapRuntimeObject implements IRuntimeObject
+    class FileSystemKeyStoreManager implements IPersistantKeyManager
+    class HardwareKeyStoreManager implements IPersistantKeyManager
+    class HardwareRuntimeObject implements IRuntimeObject
+    class HardwareEphemeralObject implements IRuntimeObject
+    class KeyStoreManager implements IPersistantKeyManager
+}
+
+package svc::crypto::providers
+{
+    class DeploymentConfig
+    interface PersistantKeyStorage
+    interface EphemeralKeyStorage
+}
+
+note bottom of EphemeralKeyStorage
+Implemented by new crypto provider
+when ephemeral keys are stored and
+managed by the provider itself
+end note
+
+note bottom of PersistantKeyStorage
+Implemented by new crypto provider
+when keyslot and its contents are
+managed by the provider itself
+end note
+
+note bottom of DeploymentConfig
+Adapted when new deployments
+are required to support added
+crypto provider or new ksp functionality
+end note
+
+svc::crypto::ksp::deployment::HardwareKeyStoreManager --> PersistantKeyStorage
+svc::crypto::ksp::deployment::HardwareRuntimeObject --> PersistantKeyStorage
+svc::crypto::ksp::deployment::HardwareEphemeralObject --> EphemeralKeyStorage
+
+svc::crypto::ksp::KeyStorageProvider --> DeploymentConfig : get applicable persistent or \n runtime deployment implementation
+svc::crypto::ksp::deployment::FileSystemKeyStoreManager <--- DeploymentConfig : used in ecucfg
+svc::crypto::ksp::deployment::HardwareKeyStoreManager <--- DeploymentConfig
+svc::crypto::ksp::deployment::HeapRuntimeObject <--- DeploymentConfig
+svc::crypto::ksp::deployment::HardwareRuntimeObject <--- DeploymentConfig
+svc::crypto::ksp::deployment::HardwareEphemeralObject <--- DeploymentConfig
+svc::crypto::ksp::deployment::KeyStoreManager <---- DeploymentConfig : used in seccfg
+
+
+'show RuntimeObjectImplementations methods
+'show PersistantKeyManagerImplementations methods
+
+@enduml

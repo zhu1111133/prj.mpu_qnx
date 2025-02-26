@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>xAAP</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>diag</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>UserDefinedServiceInterfaceDeployments</SHORT-NAME>
+              <ELEMENTS>
+                <USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>Authentication</SHORT-NAME>
+                  <CATEGORY>SERVICE_INTERFACE_DEPLOYMENT_IPC</CATEGORY>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="Service-Id">65472</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <EVENT-DEPLOYMENTS>
+                    <USER-DEFINED-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>m_authenticationStateNotifier</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Event-Id">1</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/Diagnostics/Authentication/Authentication/m_authenticationStateNotifier</EVENT-REF>
+                    </USER-DEFINED-EVENT-DEPLOYMENT>
+                  </EVENT-DEPLOYMENTS>
+                  <METHOD-DEPLOYMENTS>
+                    <USER-DEFINED-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>authenticate</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Method-Id">1</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/Diagnostics/Authentication/Authentication/authenticate</METHOD-REF>
+                    </USER-DEFINED-METHOD-DEPLOYMENT>
+                    <USER-DEFINED-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>overrideDefaultRoles</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Method-Id">2</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/Diagnostics/Authentication/Authentication/overrideDefaultRoles</METHOD-REF>
+                    </USER-DEFINED-METHOD-DEPLOYMENT>
+                    <USER-DEFINED-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>getState</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Method-Id">3</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/Diagnostics/Authentication/Authentication/getState</METHOD-REF>
+                    </USER-DEFINED-METHOD-DEPLOYMENT>
+                    <USER-DEFINED-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>setDynamicAccessList</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Method-Id">4</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/Diagnostics/Authentication/Authentication/setDynamicAccessList</METHOD-REF>
+                    </USER-DEFINED-METHOD-DEPLOYMENT>
+                    <USER-DEFINED-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>revoke</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Method-Id">5</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/Diagnostics/Authentication/Authentication/revoke</METHOD-REF>
+                    </USER-DEFINED-METHOD-DEPLOYMENT>
+                    <USER-DEFINED-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>refresh</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Method-Id">6</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/Diagnostics/Authentication/Authentication/refresh</METHOD-REF>
+                    </USER-DEFINED-METHOD-DEPLOYMENT>
+                  </METHOD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/RB/VRTE/Diagnostics/Authentication/Authentication</SERVICE-INTERFACE-REF>
+                </USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                <USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>Condition</SHORT-NAME>
+                  <CATEGORY>SERVICE_INTERFACE_DEPLOYMENT_IPC</CATEGORY>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="Service-Id">65473</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <FIELD-DEPLOYMENTS>
+                    <USER-DEFINED-FIELD-DEPLOYMENT>
+                      <SHORT-NAME>m_conditionState</SHORT-NAME>
+                      <FIELD-REF DEST="FIELD">/RB/VRTE/Diagnostics/CRbDiagCondition/CRbDiagCondition/m_conditionState</FIELD-REF>
+                      <GET>
+                        <SHORT-NAME>m_conditionState_getter</SHORT-NAME>
+                        <ADMIN-DATA>
+                          <SDGS>
+                            <SDG GID="VRTE">
+                              <SD GID="Method-Id">1</SD>
+                            </SDG>
+                          </SDGS>
+                        </ADMIN-DATA>
+                      </GET>
+                      <NOTIFIER>
+                        <SHORT-NAME>m_conditionState_event</SHORT-NAME>
+                        <ADMIN-DATA>
+                          <SDGS>
+                            <SDG GID="VRTE">
+                              <SD GID="Event-Id">1</SD>
+                            </SDG>
+                          </SDGS>
+                        </ADMIN-DATA>
+                      </NOTIFIER>
+                    </USER-DEFINED-FIELD-DEPLOYMENT>
+                  </FIELD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/RB/VRTE/Diagnostics/CRbDiagCondition/CRbDiagCondition</SERVICE-INTERFACE-REF>
+                </USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                <USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>Conversation</SHORT-NAME>
+                  <CATEGORY>SERVICE_INTERFACE_DEPLOYMENT_IPC</CATEGORY>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="Service-Id">65474</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <FIELD-DEPLOYMENTS>
+                    <USER-DEFINED-FIELD-DEPLOYMENT>
+                      <SHORT-NAME>ConversationIdentifier</SHORT-NAME>
+                      <FIELD-REF DEST="FIELD">/RB/VRTE/Diagnostics/DiagnosticConversation/ConversationIdentifier</FIELD-REF>
+                      <GET>
+                        <SHORT-NAME>ConversationIdentifier_getter</SHORT-NAME>
+                        <ADMIN-DATA>
+                          <SDGS>
+                            <SDG GID="VRTE">
+                              <SD GID="Method-Id">1</SD>
+                            </SDG>
+                          </SDGS>
+                        </ADMIN-DATA>
+                      </GET>
+                    </USER-DEFINED-FIELD-DEPLOYMENT>
+                    <USER-DEFINED-FIELD-DEPLOYMENT>
+                      <SHORT-NAME>ActivityStatus</SHORT-NAME>
+                      <FIELD-REF DEST="FIELD">/RB/VRTE/Diagnostics/DiagnosticConversation/ActivityStatus</FIELD-REF>
+                      <GET>
+                        <SHORT-NAME>ActivityStatus_getter</SHORT-NAME>
+                        <ADMIN-DATA>
+                          <SDGS>
+                            <SDG GID="VRTE">
+                              <SD GID="Method-Id">2</SD>
+                            </SDG>
+                          </SDGS>
+                        </ADMIN-DATA>
+                      </GET>
+                      <NOTIFIER>
+                        <SHORT-NAME>ActivityStatus_event</SHORT-NAME>
+                        <ADMIN-DATA>
+                          <SDGS>
+                            <SDG GID="VRTE">
+                              <SD GID="Event-Id">1</SD>
+                            </SDG>
+                          </SDGS>
+                        </ADMIN-DATA>
+                      </NOTIFIER>
+                    </USER-DEFINED-FIELD-DEPLOYMENT>
+                    <USER-DEFINED-FIELD-DEPLOYMENT>
+                      <SHORT-NAME>DiagnosticSession</SHORT-NAME>
+                      <FIELD-REF DEST="FIELD">/RB/VRTE/Diagnostics/DiagnosticConversation/DiagnosticSession</FIELD-REF>
+                      <GET>
+                        <SHORT-NAME>DiagnosticSession_getter</SHORT-NAME>
+                        <ADMIN-DATA>
+                          <SDGS>
+                            <SDG GID="VRTE">
+                              <SD GID="Method-Id">3</SD>
+                            </SDG>
+                          </SDGS>
+                        </ADMIN-DATA>
+                      </GET>
+                      <NOTIFIER>
+                        <SHORT-NAME>DiagnosticSession_event</SHORT-NAME>
+                        <ADMIN-DATA>
+                          <SDGS>
+                            <SDG GID="VRTE">
+                              <SD GID="Event-Id">2</SD>
+                            </SDG>
+                          </SDGS>
+                        </ADMIN-DATA>
+                      </NOTIFIER>
+                    </USER-DEFINED-FIELD-DEPLOYMENT>
+                    <USER-DEFINED-FIELD-DEPLOYMENT>
+                      <SHORT-NAME>DiagnosticSecurityLevel</SHORT-NAME>
+                      <FIELD-REF DEST="FIELD">/RB/VRTE/Diagnostics/DiagnosticConversation/DiagnosticSecurityLevel</FIELD-REF>
+                      <GET>
+                        <SHORT-NAME>DiagnosticSecurityLevel_getter</SHORT-NAME>
+                        <ADMIN-DATA>
+                          <SDGS>
+                            <SDG GID="VRTE">
+                              <SD GID="Method-Id">4</SD>
+                            </SDG>
+                          </SDGS>
+                        </ADMIN-DATA>
+                      </GET>
+                      <NOTIFIER>
+                        <SHORT-NAME>DiagnosticSecurityLevel_event</SHORT-NAME>
+                        <ADMIN-DATA>
+                          <SDGS>
+                            <SDG GID="VRTE">
+                              <SD GID="Event-Id">3</SD>
+                            </SDG>
+                          </SDGS>
+                        </ADMIN-DATA>
+                      </NOTIFIER>
+                    </USER-DEFINED-FIELD-DEPLOYMENT>
+                  </FIELD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/RB/VRTE/Diagnostics/DiagnosticConversation</SERVICE-INTERFACE-REF>
+                </USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                <USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>DTCInformation</SHORT-NAME>
+                  <CATEGORY>SERVICE_INTERFACE_DEPLOYMENT_IPC</CATEGORY>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="Service-Id">65475</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <EVENT-DEPLOYMENTS>
+                    <USER-DEFINED-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>m_dtcStatusChanged</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Event-Id">1</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/Diagnostics/CRbDiagDTCInformation/CRbDiagDTCInformation/m_dtcStatusChanged</EVENT-REF>
+                    </USER-DEFINED-EVENT-DEPLOYMENT>
+                    <USER-DEFINED-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>m_snapshotRecordUpdated</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Event-Id">2</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/Diagnostics/CRbDiagDTCInformation/CRbDiagDTCInformation/m_snapshotRecordUpdated</EVENT-REF>
+                    </USER-DEFINED-EVENT-DEPLOYMENT>
+                  </EVENT-DEPLOYMENTS>
+                  <METHOD-DEPLOYMENTS>
+                    <USER-DEFINED-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>GetCurrentStatus</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Method-Id">1</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/Diagnostics/CRbDiagDTCInformation/CRbDiagDTCInformation/GetCurrentStatus</METHOD-REF>
+                    </USER-DEFINED-METHOD-DEPLOYMENT>
+                    <USER-DEFINED-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>Clear</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Method-Id">2</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/Diagnostics/CRbDiagDTCInformation/CRbDiagDTCInformation/Clear</METHOD-REF>
+                    </USER-DEFINED-METHOD-DEPLOYMENT>
+                  </METHOD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/RB/VRTE/Diagnostics/CRbDiagDTCInformation/CRbDiagDTCInformation</SERVICE-INTERFACE-REF>
+                </USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                <USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>Event</SHORT-NAME>
+                  <CATEGORY>SERVICE_INTERFACE_DEPLOYMENT_IPC</CATEGORY>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="Service-Id">65476</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <FIELD-DEPLOYMENTS>
+                    <USER-DEFINED-FIELD-DEPLOYMENT>
+                      <SHORT-NAME>EventStatus</SHORT-NAME>
+                      <FIELD-REF DEST="FIELD">/RB/VRTE/Diagnostics/CRbDiagEvent/CRbDiagEvent/EventStatus</FIELD-REF>
+                      <GET>
+                        <SHORT-NAME>EventStatus_getter</SHORT-NAME>
+                        <ADMIN-DATA>
+                          <SDGS>
+                            <SDG GID="VRTE">
+                              <SD GID="Method-Id">1</SD>
+                            </SDG>
+                          </SDGS>
+                        </ADMIN-DATA>
+                      </GET>
+                      <NOTIFIER>
+                        <SHORT-NAME>EventStatus_event</SHORT-NAME>
+                        <ADMIN-DATA>
+                          <SDGS>
+                            <SDG GID="VRTE">
+                              <SD GID="Event-Id">1</SD>
+                            </SDG>
+                          </SDGS>
+                        </ADMIN-DATA>
+                      </NOTIFIER>
+                    </USER-DEFINED-FIELD-DEPLOYMENT>
+                    <USER-DEFINED-FIELD-DEPLOYMENT>
+                      <SHORT-NAME>FaultDetectionCounter</SHORT-NAME>
+                      <FIELD-REF DEST="FIELD">/RB/VRTE/Diagnostics/CRbDiagEvent/CRbDiagEvent/FaultDetectionCounter</FIELD-REF>
+                      <GET>
+                        <SHORT-NAME>FaultDetectionCounter_getter</SHORT-NAME>
+                        <ADMIN-DATA>
+                          <SDGS>
+                            <SDG GID="VRTE">
+                              <SD GID="Method-Id">2</SD>
+                            </SDG>
+                          </SDGS>
+                        </ADMIN-DATA>
+                      </GET>
+                    </USER-DEFINED-FIELD-DEPLOYMENT>
+                  </FIELD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/RB/VRTE/Diagnostics/CRbDiagEvent/CRbDiagEvent</SERVICE-INTERFACE-REF>
+                </USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                <USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>Monitor</SHORT-NAME>
+                  <CATEGORY>SERVICE_INTERFACE_DEPLOYMENT_IPC</CATEGORY>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="Service-Id">65477</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <EVENT-DEPLOYMENTS>
+                    <USER-DEFINED-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>m_monitorAction</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Event-Id">1</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/Diagnostics/CRbDiagMonitor/CRbDiagMonitor/m_monitorAction</EVENT-REF>
+                    </USER-DEFINED-EVENT-DEPLOYMENT>
+                  </EVENT-DEPLOYMENTS>
+                  <METHOD-DEPLOYMENTS>
+                    <USER-DEFINED-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>initMonitor</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Method-Id">1</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/Diagnostics/CRbDiagMonitor/CRbDiagMonitor/initMonitor</METHOD-REF>
+                    </USER-DEFINED-METHOD-DEPLOYMENT>
+                    <USER-DEFINED-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>handleControlDtcStatusChanged</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Method-Id">2</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/Diagnostics/CRbDiagMonitor/CRbDiagMonitor/handleControlDtcStatusChanged</METHOD-REF>
+                    </USER-DEFINED-METHOD-DEPLOYMENT>
+                    <USER-DEFINED-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>getMonitorFaultDetectionCounter</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Method-Id">3</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/Diagnostics/CRbDiagMonitor/CRbDiagMonitor/getMonitorFaultDetectionCounter</METHOD-REF>
+                    </USER-DEFINED-METHOD-DEPLOYMENT>
+                  </METHOD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/RB/VRTE/Diagnostics/CRbDiagMonitor/CRbDiagMonitor</SERVICE-INTERFACE-REF>
+                </USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                <USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>OperationCycle</SHORT-NAME>
+                  <CATEGORY>SERVICE_INTERFACE_DEPLOYMENT_IPC</CATEGORY>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="Service-Id">65478</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <FIELD-DEPLOYMENTS>
+                    <USER-DEFINED-FIELD-DEPLOYMENT>
+                      <SHORT-NAME>m_state</SHORT-NAME>
+                      <FIELD-REF DEST="FIELD">/RB/VRTE/Diagnostics/CRbDiagOperationCycle/CRbDiagOperationCycle/m_state</FIELD-REF>
+                      <NOTIFIER>
+                        <SHORT-NAME>m_state_event</SHORT-NAME>
+                        <ADMIN-DATA>
+                          <SDGS>
+                            <SDG GID="VRTE">
+                              <SD GID="Event-Id">1</SD>
+                            </SDG>
+                          </SDGS>
+                        </ADMIN-DATA>
+                      </NOTIFIER>
+                      <SET>
+                        <SHORT-NAME>m_state_setter</SHORT-NAME>
+                        <ADMIN-DATA>
+                          <SDGS>
+                            <SDG GID="VRTE">
+                              <SD GID="Method-Id">1</SD>
+                            </SDG>
+                          </SDGS>
+                        </ADMIN-DATA>
+                      </SET>
+                    </USER-DEFINED-FIELD-DEPLOYMENT>
+                  </FIELD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/RB/VRTE/Diagnostics/CRbDiagOperationCycle/CRbDiagOperationCycle</SERVICE-INTERFACE-REF>
+                </USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                <USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>ServiceHandler</SHORT-NAME>
+                  <CATEGORY>SERVICE_INTERFACE_DEPLOYMENT_IPC</CATEGORY>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="Service-Id">65479</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <METHOD-DEPLOYMENTS>
+                    <USER-DEFINED-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>process</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Method-Id">1</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/Diagnostics/ServiceHandler/ServiceHandler/process</METHOD-REF>
+                    </USER-DEFINED-METHOD-DEPLOYMENT>
+                    <USER-DEFINED-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>cancel</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Method-Id">2</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/Diagnostics/ServiceHandler/ServiceHandler/cancel</METHOD-REF>
+                    </USER-DEFINED-METHOD-DEPLOYMENT>
+                  </METHOD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/RB/VRTE/Diagnostics/ServiceHandler/ServiceHandler</SERVICE-INTERFACE-REF>
+                </USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                <USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>EcuResetHandler</SHORT-NAME>
+                  <CATEGORY>SERVICE_INTERFACE_DEPLOYMENT_IPC</CATEGORY>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="Service-Id">65480</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <METHOD-DEPLOYMENTS>
+                    <USER-DEFINED-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>process</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Method-Id">1</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/Diagnostics/ServiceHandler/EcuResetHandler/processReset</METHOD-REF>
+                    </USER-DEFINED-METHOD-DEPLOYMENT>
+                    <USER-DEFINED-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>cancel</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Method-Id">2</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/Diagnostics/ServiceHandler/EcuResetHandler/cancelReset</METHOD-REF>
+                    </USER-DEFINED-METHOD-DEPLOYMENT>
+                  </METHOD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/RB/VRTE/Diagnostics/ServiceHandler/EcuResetHandler</SERVICE-INTERFACE-REF>
+                </USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

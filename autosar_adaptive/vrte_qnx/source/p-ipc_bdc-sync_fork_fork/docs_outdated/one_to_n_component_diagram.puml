@@ -1,0 +1,32 @@
+@startuml
+
+package "Publisher" as pub {
+    component "Business Logic\nPublisher" as BLP
+    interface "API" as pub_api
+    component "Publisher\nPort" as pub_port
+    BLP .> pub_api
+    pub_api - pub_port
+}
+() " " as pubsub
+pub_port - pubsub
+
+package "Subscriber 1" as sub_1 {
+    component "Subscriber\nPort" as sub1_port
+    interface "API" as sub1_api
+    component "Business Logic\nSubscriber 1" as BLS1
+    sub1_port - sub1_api
+    sub1_api <. BLS1
+}
+pubsub )- sub1_port
+
+package "Subscriber 2" as sub_2 {
+    component "Subscriber\nPort" as sub2_port
+    interface "API" as sub2_api
+    component "Business Logic\nSubscriber 2" as BLS2
+    sub2_port - sub2_api
+    sub2_api <. BLS2
+}
+BLS1 -[hidden]- BLS2
+pubsub )- sub2_port
+
+@enduml

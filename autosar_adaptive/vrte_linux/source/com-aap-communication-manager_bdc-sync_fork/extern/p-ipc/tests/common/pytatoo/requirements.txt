@@ -1,0 +1,2 @@
+pytatoo == 0.6.2
+pytest-timeout == 2.1.0

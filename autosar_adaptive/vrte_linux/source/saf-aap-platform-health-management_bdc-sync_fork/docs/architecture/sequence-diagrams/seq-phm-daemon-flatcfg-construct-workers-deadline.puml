@@ -1,0 +1,122 @@
+@startuml
+'=============================================================================
+' C O P Y R I G H T
+'-----------------------------------------------------------------------------
+' copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=============================================================================
+
+!include _seq-style-sheet.puml
+
+title Construct Worker - Deadline Supervisions
+
+box "SC: Daemon"
+    participant SwClusterHandler
+end box
+box "SC: Factory"
+    participant "FlatCfgFactory" as IPhmFactory
+end box
+box "SC: Interface Exeuction Manager"
+    collections ProcessState 
+end box
+box "SC: Interface Application"
+    collections CheckpointObserver
+end box
+box "SC: Supervision"
+    collections Deadline
+end box
+box "Package:\nflatbuffers" #LightSteelBlue
+    participant "PublicInterface:\nPHMEcuCfg\n(generated code)" as PHMEcuCfg #LightCyan
+end box
+box "Package:\nexm-processstate-client-lib" #LightSteelBlue
+    participant "PublicInterface:\nIProcessDataBaseClient" as ProcessDataBase #LightCyan
+end box
+
+SwClusterHandler -> IPhmFactory ++ : createDeadlineSupervisions(\n   vector<Deadline>,\n   vector<CheckpointObserver>)
+    group#Gold Construct Deadline Supervisions
+
+        IPhmFactory -> IPhmFactory : success = True
+
+        IPhmFactory -> PHMEcuCfg ++ : flatBuffer->PhmDeadlineSupervision()->size()
+        return
+
+        loop for each configured Deadline Supervision
+
+            IPhmFactory -> PHMEcuCfg ++ : ruleContextKey()
+            return name
+            IPhmFactory -> PHMEcuCfg ++ : minDeadline()
+            return minDeadline
+            alt maxDeadline() == infinite
+                IPhmFactory -> IPhmFactory : maxDeadline = UINT64_MAX (~584 years)
+            else maxDeadline() == finite
+                IPhmFactory -> PHMEcuCfg ++ : maxDeadline()
+                return maxDeadline
+            end alt
+            IPhmFactory -> PHMEcuCfg ++ : checkpointTransition->refSourceCPIndex()
+            return refSourceCPIndex
+            IPhmFactory -> PHMEcuCfg ++ : checkpointTransition->refTargetCPIndex()
+            return refTargetCPIndex
+
+            IPhmFactory -> PHMEcuCfg ++ : refFunctionGroupStates()
+            return Vector of referenced Function Group States
+
+            loop for each configured Function Group State reference
+                IPhmFactory -> PHMEcuCfg ++ : autosarPath()
+                return Autosar path of Function Group State 
+                IPhmFactory --> IPhmFactory : add Autosar path to vector 'refFunctionGroupStates'
+            end loop
+
+            IPhmFactory -> ProcessDataBase ++  : GetFunctionGroupStateIdsByNames(refFunctionGroupStates)
+            return Vector of referenced Function Group State IDs 'refFunctionGroupStateIds'
+            loop for each referenced FGState ID
+                alt #Pink referenced FGState ID == -1 (invalid)
+                    IPhmFactory -> IPhmFactory : success = False
+                    IPhmFactory -> IPhmFactory : break loop
+                end alt
+            end loop
+            alt #Pink success == False
+                IPhmFactory -> IPhmFactory : break loop
+            end alt
+            
+            IPhmFactory -> IPhmFactory : source = vector<CheckpointObserver>.at(refSourceCPIndex)
+            IPhmFactory -> IPhmFactory : target = vector<CheckpointObserver>.at(refTargetCPIndex)
+            
+            IPhmFactory -> IPhmFactory : create deadline config from \n - name\n - minDeadline\n - maxDeadline\n - source\n - target\n - refFunctionGroupStateIds\n - checkpointBufferSize
+
+            IPhmFactory -> Deadline ** : vector<Deadline>.emplace_back(deadline config)
+            activate Deadline
+                Deadline -> CheckpointObserver ++ : attachObserver(source)
+                return
+                Deadline -> CheckpointObserver ++ : attachObserver(target)
+                return
+            return
+
+            IPhmFactory -> PHMEcuCfg ++ : refProcesses()
+            return Vector of referenced proceses
+            
+            loop for each referenced process
+                IPhmFactory -> PHMEcuCfg ++ : index()
+                return index
+
+                IPhmFactory -> IPhmFactory : Get ProcessState object for attaching observer \nvector<ProcessState>.at(index)
+                IPhmFactory -> ProcessState ++ : Attach created Deadline Supervision as Observer \nattachObserver(vector<Deadline>.back())
+                return
+            end loop
+
+        end loop
+
+        alt #Pink Exception or (success == False)
+            IPhmFactory -> IPhmFactory : success = False
+            IPhmFactory -> Deadline !! : vector<Deadline>.clear()
+        end alt
+    end group
+return success
+
+footer File: %filename()
+
+@enduml

@@ -1,0 +1,9 @@
+---
+name: iam-common
+rules:
+  # rule for collecting test binaries
+  - name: tests
+    include:
+      - share/test/**/*
+    flags:
+      - test

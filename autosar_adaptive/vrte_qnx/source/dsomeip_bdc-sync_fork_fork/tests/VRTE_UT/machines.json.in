@@ -1,0 +1,14 @@
+{
+    "machines":
+    [
+        {
+            "mode": "attachcomvm",
+            "name": "M0",
+            "ip": "192.168.111.10",
+            "port": "22",
+            "username":"root",
+            "password":""
+        }
+    ],
+    "machineManager": { "type": "comvm" , "baseDir" : "@CMAKE_SOURCE_DIR@/tools/pete", "qnxSDKPath" : "@TESTING_QNX_SDK_PATH@" }
+}

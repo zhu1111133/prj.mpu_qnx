@@ -1,0 +1,10 @@
+CTEST: CFGLDR_MFE_CT.GetAppDependenciesSuccess
+ConfigGetter::GetAppDependencies successfully retrieved app dependencies for testProcess 
+CTEST: CFGLDR_MFE_CT.GetAppResolversSuccess
+ConfigGetter::GetAppResolvers successfully retrieved app resolvers for testProcess
+CTEST: CFGLDR_MFE_CT.GetAppInfoSuccess
+ConfigGetter::GetAppInfo successfully retrieved app info for testProcess
+CTEST: CFGLDR_MFE_CT.GetStaticAttrSuccess
+ConfigGetter::GetStaticAttr successfully retrieved attributes for testProcess
+CTEST: CFGLDR_MFE_CT.GetEmProcessConfigSuccess
+ConfigGetter::GetEmProcessConfig successfully retrieved EM process config

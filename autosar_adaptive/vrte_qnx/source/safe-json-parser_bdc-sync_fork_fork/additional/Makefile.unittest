@@ -1,0 +1,181 @@
+GOOGLETEST_ROOT = $(HOME)/HAD/bsot_prj_had/bsot_framework/googletest/
+
+# export LD_LIBRARY_PATH=$HOME/HAD/bsot_prj_had/prebuilt/linux/lib/
+
+MOCKPATH = ../tests/VRTE_UT/mocks
+
+MAKE_FILE = Makefile.unittest
+
+GCOV = gcov -b
+
+SRC = ../source/bosch/vrte/json
+INC = ../include
+
+INCLUDE = -I$(GOOGLETEST_ROOT)/googletest/include -I$(GOOGLETEST_ROOT)/googletest \
+	-I$(GOOGLETEST_ROOT)/googlemock/include -I$(MOCKPATH) -I. -I$(SRC) -I$(INC)
+
+LIB =  -L$(HOME)/HAD/bsot_prj_had/prebuilt/linux/lib/ -lgtest_main -lgtest -lgmock -lpthread
+
+SOURCES = $(SRC)/json_parser_array.cpp $(SRC)/json_parser.cpp $(SRC)/json_parser_keywords.cpp $(SRC)/json_parser_object.cpp $(SRC)/json_parser_value.cpp \
+        $(SRC)/json_parser_base.cpp  $(SRC)/json_parser_factory.cpp $(SRC)/json_parser_number.cpp $(SRC)/json_parser_string.cpp  $(SRC)/json_parser_whitespace.cpp
+
+
+LD_LIBRARY_PATH=$(HOME)/HAD/bsot_prj_had/prebuilt/linux/lib
+
+UT = ../tests/VRTE_UT
+
+HEADER = $(INC)/json_input_interface.h $(INC)/json_input_istream.h $(INC)/json_parser_interface.h $(INC)/json_storer_interface.h $(INC)/json_types.h \
+	$(SRC)/json_memory.h $(SRC)/json_parser_array.h $(SRC)/json_parser_base.h $(SRC)/json_parser_factory.h $(SRC)/json_parser.h $(SRC)/json_parser_keywords.h $(SRC)/json_parser_number.h \
+	$(SRC)/json_parser_object.h $(SRC)/json_parser_string.h $(SRC)/json_parser_value.h $(SRC)/json_parser_whitespace.h
+
+DEP = $(HEADER) $(SOURCES)
+
+MOCKS = $(MOCKPATH)/mock_json_parser.h \
+     $(MOCKPATH)/mock_json_parser_base.h \
+     $(MOCKPATH)/mock_json_storer.h \
+     $(MOCKPATH)/mock_json_input.h \
+     $(MOCKPATH)/mock_json_factory.h
+
+CPPFLAGS = -Wunused-variable -Wextra  -Wuninitialized -Wpedantic -Wstrict-aliasing -Wcast-align -Werror -O0 -g -std=c++11 -fprofile-arcs -ftest-coverage
+
+all: json_parser.cpp.coverage json_memory.h.coverage json_parser_factory.cpp.coverage json_parser_base.cpp.coverage json_input_interface.h.coverage\
+	json_parser_whitespace.cpp.coverage json_parser_keywords.cpp.coverage json_parser_number.cpp.coverage json_parser_string.cpp.coverage \
+	json_parser_value.cpp.coverage json_parser_array.cpp.coverage json_parser_object.cpp.coverage
+
+tests: json_parser_UT json_memory_UT json_parser_factory_UT json_parser_base_UT \
+	json_parser_whitespace_UT json_parser_keywords_UT json_parser_number_UT json_parser_string_UT \
+	json_input_interface_UT json_parser_value_UT json_parser_array_UT json_parser_object_UT
+	./json_parser_UT
+	./json_memory_UT
+	./json_parser_whitespace_UT
+	./json_parser_factory_UT
+	./json_parser_keywords_UT
+	./json_parser_number_UT
+	./json_parser_string_UT
+	./json_parser_base_UT
+	./json_input_interface_UT
+	./json_parser_value_UT
+	./json_parser_array_UT
+	./json_parser_object_UT
+
+json_parser_UT:  $(UT)/json_parser_UT/json_parser_UT.cpp $(MOCKS) $(MAKE_FILE) $(DEP)
+	g++ $(CPPFLAGS)  $(INCLUDE) -o $@ $< $(ADDITIONAL) $(LIB)
+
+json_parser.cpp.coverage: json_parser_UT
+	LD_LIBRARY_PATH=$(LD_LIBRARY_PATH) ./$<
+	$(GCOV) $<
+	mv json_parser.cpp.$(GCOV) $@
+	mv json_parser.h.$(GCOV) json_parser.h.coverage
+	rm *.gc*
+
+json_memory_UT:  $(UT)/json_memory_UT/json_memory_UT.cpp $(MOCKS) $(MAKE_FILE) $(DEP)
+	g++ $(CPPFLAGS)  $(INCLUDE) -o $@ $< $(ADDITIONAL) $(LIB)
+
+json_memory.h.coverage: json_memory_UT
+	LD_LIBRARY_PATH=$(LD_LIBRARY_PATH) ./$<
+	$(GCOV) $<
+	mv json_memory.h.$(GCOV) $@
+	rm *.gc*
+
+json_parser_factory_UT:   $(UT)/json_parser_factory_UT/json_parser_factory_UT.cpp $(MOCKS) $(MAKE_FILE) $(DEP)
+	g++ $(CPPFLAGS)  $(INCLUDE) -o $@ $< $(ADDITIONAL) $(LIB)
+
+json_parser_factory.cpp.coverage: json_parser_factory_UT
+	LD_LIBRARY_PATH=$(LD_LIBRARY_PATH) ./$<
+	$(GCOV) $<
+	mv json_parser_factory.cpp.$(GCOV) $@
+	mv json_parser_factory.h.$(GCOV) json_parser_factory.h.coverage
+	rm *.gc*
+
+json_parser_whitespace_UT:   $(UT)/json_parser_whitespace_UT/json_parser_whitespace_UT.cpp $(MOCKS) $(MAKE_FILE) $(DEP)
+	g++ $(CPPFLAGS)  $(INCLUDE) -o $@ $< $(ADDITIONAL) $(LIB)
+
+json_parser_whitespace.cpp.coverage: json_parser_whitespace_UT
+	LD_LIBRARY_PATH=$(LD_LIBRARY_PATH) ./$<
+	$(GCOV) $<
+	mv json_parser_whitespace.cpp.$(GCOV) $@
+	mv json_parser_whitespace.h.$(GCOV) json_parser_whitespace.h.coverage
+	rm *.gc*
+
+json_parser_keywords_UT:   $(UT)/json_parser_keywords_UT/json_parser_keywords_UT.cpp $(MOCKS) $(MAKE_FILE) $(DEP)
+	g++ $(CPPFLAGS)  $(INCLUDE) -o $@ $< $(ADDITIONAL) $(LIB)
+
+json_parser_keywords.cpp.coverage: json_parser_keywords_UT
+	LD_LIBRARY_PATH=$(LD_LIBRARY_PATH) ./$<
+	$(GCOV) $<
+	mv json_parser_keywords.cpp.$(GCOV) $@
+	mv json_parser_keywords.h.$(GCOV) json_parser_keywords.h.coverage
+	rm *.gc*
+
+json_parser_number_UT:   $(UT)/json_parser_number_UT/json_parser_number_UT.cpp $(MOCKS) $(MAKE_FILE) $(DEP)
+	g++ $(CPPFLAGS)  $(INCLUDE) -o $@ $< $(ADDITIONAL) $(LIB)
+
+json_parser_number.cpp.coverage: json_parser_number_UT
+	LD_LIBRARY_PATH=$(LD_LIBRARY_PATH) ./$<
+	$(GCOV) $<
+	mv json_parser_number.cpp.$(GCOV) $@
+	mv json_parser_number.h.$(GCOV) json_parser_number.h.coverage
+	rm *.gc*
+
+json_parser_string_UT:   $(UT)/json_parser_string_UT/json_parser_string_UT.cpp $(MOCKS) $(MAKE_FILE) $(DEP)
+	g++ $(CPPFLAGS)  $(INCLUDE) -o $@ $< $(ADDITIONAL) $(LIB)
+
+json_parser_string.cpp.coverage: json_parser_string_UT
+	LD_LIBRARY_PATH=$(LD_LIBRARY_PATH) ./$<
+	$(GCOV) $<
+	mv json_parser_string.cpp.$(GCOV) $@
+	mv json_parser_string.h.$(GCOV) json_parser_string.h.coverage
+	rm *.gc*
+
+json_parser_base_UT:   $(UT)/json_parser_base_UT/json_parser_base_UT.cpp $(MOCKS) $(MAKE_FILE) $(DEP)
+	g++ $(CPPFLAGS)  $(INCLUDE) -o $@ $< $(ADDITIONAL) $(LIB)
+
+json_parser_base.cpp.coverage: json_parser_base_UT
+	LD_LIBRARY_PATH=$(LD_LIBRARY_PATH) ./$<
+	$(GCOV) $<
+	mv json_parser_base.cpp.$(GCOV) $@
+	mv json_parser_base.h.$(GCOV) json_parser_base.h.coverage
+	rm *.gc*
+
+json_input_interface_UT:   $(UT)/json_input_interface_UT/json_input_interface_UT.cpp $(MOCKS) $(MAKE_FILE) $(DEP)
+	g++ $(CPPFLAGS)  $(INCLUDE) -o $@ $< $(ADDITIONAL) $(LIB)
+
+json_input_interface.h.coverage: json_input_interface_UT
+	LD_LIBRARY_PATH=$(LD_LIBRARY_PATH) ./$<
+	$(GCOV) $<
+	mv json_input_interface.h.$(GCOV) $@
+	mv json_input_istream.h.$(GCOV) json_input_istream.h.coverage
+	rm *.gc*
+
+json_parser_value_UT:   $(UT)/json_parser_value_UT/json_parser_value_UT.cpp $(MOCKS) $(MAKE_FILE) $(DEP)
+	g++ $(CPPFLAGS)  $(INCLUDE) -o $@ $< $(ADDITIONAL) $(LIB)
+
+json_parser_value.cpp.coverage: json_parser_value_UT
+	LD_LIBRARY_PATH=$(LD_LIBRARY_PATH) ./$<
+	$(GCOV) $<
+	mv json_parser_value.cpp.$(GCOV) $@
+	mv json_parser_value.h.$(GCOV) json_parser_value.h.coverage
+	rm *.gc*
+
+json_parser_array_UT:   $(UT)/json_parser_array_UT/json_parser_array_UT.cpp $(MOCKS) $(MAKE_FILE) $(DEP)
+	g++ $(CPPFLAGS)  $(INCLUDE) -o $@ $< $(ADDITIONAL) $(LIB)
+
+json_parser_array.cpp.coverage: json_parser_array_UT
+	LD_LIBRARY_PATH=$(LD_LIBRARY_PATH) ./$<
+	$(GCOV) $<
+	mv json_parser_array.cpp.$(GCOV) $@
+	mv json_parser_array.h.$(GCOV) json_parser_array.h.coverage
+	rm *.gc*
+
+json_parser_object_UT:   $(UT)/json_parser_object_UT/json_parser_object_UT.cpp $(MOCKS) $(MAKE_FILE) $(DEP)
+	g++ $(CPPFLAGS)  $(INCLUDE) -o $@ $< $(ADDITIONAL) $(LIB)
+
+json_parser_object.cpp.coverage: json_parser_object_UT
+	LD_LIBRARY_PATH=$(LD_LIBRARY_PATH) ./$<
+	$(GCOV) $<
+	mv json_parser_object.cpp.$(GCOV) $@
+	mv json_parser_object.h.$(GCOV) json_parser_object.h.coverage
+	rm *.gc*
+
+clean:
+	rm -f *_UT *.h.coverage *.cpp.coverage *.gc* json_parser_test

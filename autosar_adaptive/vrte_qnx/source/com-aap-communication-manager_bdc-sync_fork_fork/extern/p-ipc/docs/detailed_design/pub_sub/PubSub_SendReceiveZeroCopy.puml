@@ -1,0 +1,107 @@
+@startuml Detailed_Message_Sequence
+!pragma teoz true
+
+title Publisher & Subscriber API: Detailed Send & Receive (zero copy)
+
+box Process A
+  participant "User (Sender)" as UserCodePub
+  participant Publisher
+  participant "Publisher (AppLayer)" as PubAppLayer
+  participant Creditor
+  participant "Listener" as PubListener
+end box
+
+    participant Socket
+
+box Process B
+    participant Listener
+    participant MsgDispatcher
+    participant Subscriber
+    participant Debitor
+    participant "User (Receiver)" as UserCodeSub
+end box
+
+group Register event receive callback
+    activate UserCodeSub
+    UserCodeSub -> Subscriber : registerEventReceivedCbk(eventHandler)
+    activate Subscriber
+    return
+    deactivate UserCodeSub
+end
+
+
+group Send & Loan
+    activate UserCodePub
+    UserCodePub -> UserCodePub : Write data to buffer
+    UserCodePub -> Publisher : send(T buffer)
+    activate Publisher
+    Publisher -> Publisher : ptr = allocate()
+    Publisher -> Publisher : ~*ptr = buffer
+    Publisher -> PubAppLayer : send(ptr)
+    activate PubAppLayer
+    PubAppLayer -> PubAppLayer : getActiveSubscribersWithFreeSlots(endpoint)
+    PubAppLayer -> Creditor : loan = loan(ptr)
+    activate Creditor
+    return
+    alt activeSubscriversWithFreeSlots > 0
+    PubAppLayer -> Socket : send(loanMsg)
+    activate Socket
+    Socket ---> Listener
+    return
+    PubAppLayer -> PubAppLayer : Increment currentSampleCount for the subscribers who received a loan 
+    end
+    return   
+    return
+    deactivate UserCodePub
+end
+
+group Receive
+    activate Listener
+    Listener -> Socket : receive(msg)
+    activate Socket
+    return msg
+    Listener -> MsgDispatcher : dispatch(msg)
+    activate MsgDispatcher
+    MsgDispatcher -> Subscriber : receiveLoan(msg) \n(callback)
+    activate Subscriber
+    Subscriber -> Subscriber : deleter = TDeleter{&SendRestitute}
+    Subscriber -> Debitor : ptr = getSamplePtr(msg, deleter) 
+    activate Debitor
+    return
+    Subscriber -> Subscriber : Put ptr in\nmailbox
+    Subscriber -> UserCodeSub : eventHandler()
+    activate UserCodeSub
+    UserCodeSub -> Subscriber : tryReceive(SamplePtr<T>& buffer)
+    Subscriber --> UserCodeSub: ptr
+    UserCodeSub -> UserCodeSub : process data\nas ~*ptr
+    UserCodeSub -> Subscriber : Call deleter when\nptr destructs:\nSendRestitute(msg)
+    Subscriber -> Socket : send(restituteMsg)
+    activate Socket
+    Socket ---> PubListener
+    return
+    return
+    return
+    return
+    deactivate Listener
+end
+
+group Restitute
+    activate PubListener
+    PubListener ---> Publisher : receiveRestitution(msg)
+    activate Publisher
+    Publisher -> PubAppLayer : restitute(msg)
+    activate PubAppLayer
+    PubAppLayer -> Creditor : restitute(loan)
+    activate Creditor
+    return
+    PubAppLayer -> PubAppLayer : Decrement currentSampleCount for the subscriber who restituted a loan
+    return
+    return
+    deactivate PubListener
+end
+
+
+'{start} <-> {end} : some time
+
+
+@enduml

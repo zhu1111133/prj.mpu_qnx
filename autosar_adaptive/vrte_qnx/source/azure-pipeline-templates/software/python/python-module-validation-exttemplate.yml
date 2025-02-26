@@ -1,0 +1,83 @@
+---
+# ********************************************************************************************************************
+# *                                                                                                                  *
+# * COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+# * The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+# * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+# * All rights reserved in the event of the grant of a patent, utility model or design.                              *
+# *                                                                                                                  *
+# ********************************************************************************************************************
+
+# Template job to validate that Python files do not contain any malicious code.
+# The pipeline can use this temoplate to validate its own repository and the build could be used as PR validation.
+
+# ========================================================================
+#                              Parameters
+# ========================================================================
+parameters:
+  - name: agentPoolName
+    displayName: agent pool to use
+    type: string
+    default: 'vrte-build-agent-pool'
+
+  - name: maliciousLibs
+    displayName: malicious libraries
+    type: object
+    default:
+      - loglib-modules
+      - pyg-modules
+      - pygrata
+      - pygrata-utils
+      - hkg-sol-utils
+
+# ========================================================================
+#                              Variables
+# ========================================================================
+variables:
+  serviceEndpoint: 'azure-customer-acr-service-connection-pull'
+
+  # container image settings
+  imageName: 'ubuntu2004-extended'
+  imageFolder: 'vrte-build-images'
+  imageTag: '2.0.5'
+
+  maliciousLibs: ${{ join('|',parameters.maliciousLibs) }}
+
+# ========================================================================
+#                              Resources
+# ========================================================================
+resources:
+  containers:
+    - container: ${{ variables.imageName }}
+      image: ${{ variables.imageFolder }}/${{ variables.imageName }}:${{ variables.imageTag }}
+      endpoint: ${{ variables.serviceEndpoint }}
+      options: --hostname $(Agent.Name) -v /var/hostcache/:/host:rshared
+
+# ========================================================================
+#                          Pipeline start
+# ========================================================================
+jobs:
+  - job: validate_python_files
+    displayName: Validate Python Files
+
+    pool:
+      name: ${{ parameters.agentPoolName }}
+    container: ${{ variables.imageName }}
+
+    workspace:
+      clean: all
+
+    steps:
+      - script: |
+          set -e
+          MALICIOUS_LIBS="${{ variables.maliciousLibs }}"
+          MALICIOUS_CODE_MATCHES=$(grep -ir --include=\*.{yaml,yml,py,txt,sh} -E "${MALICIOUS_LIBS}" || true; )
+          if [[ -z ${MALICIOUS_CODE_MATCHES} ]]; then
+            echo 'No files contain defined malicious libs.'
+          else
+            echo "${MALICIOUS_CODE_MATCHES}"
+            echo "##vso[task.logissue type=error]Malicious code was found."
+            echo "##vso[task.complete result=Failed;]"
+            exit 0
+          fi
+        displayName: 'Searching for malicious code'

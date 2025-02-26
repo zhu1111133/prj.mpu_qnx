@@ -1,0 +1,15 @@
+<CRYPTO-MODULE-INSTANTIATION>
+    <SHORT-NAME>CryptoModuleInstantiation</SHORT-NAME>
+    <ADMIN-DATA>
+    <SDGS>
+        <SDG GID="CryptoUsers-Stack">
+            <SDG GID="COM">
+                <SDX-REF DEST="PROCESS">/ARPath/to/the/SIPGWProces</SDX-REF>
+                <SDX-REF DEST="PROCESS">/ARPath/to/the/PIPCDProcess</SDX-REF>
+                ...
+            </SDG>
+        </SDG>
+    </SDGS>
+    </ADMIN-DATA>
+    ...
+</CRYPTO-MODULE-INSTANTIATION>

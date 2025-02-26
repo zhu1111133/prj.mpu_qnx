@@ -1,0 +1,30 @@
+' \copyright  (c) 2020 Robert Bosch GmbH. All rights reserved.
+'
+@startuml
+
+participant Factory
+participant uCore <<active_object>>
+participant PluginManager
+participant Plugin <<place_holder>> #LightGrey
+
+hnote over uCore #Application : process event EV_ACTIVATE_PLUGINS
+
+uCore -> PluginManager : activatePlugins()
+loop over all Plugins
+PluginManager -> Plugin : activate()
+Plugin -> Plugin : doActivate()
+note left
+During activation objects publish their interfaces and offer their services to other components
+end note
+Plugin --> PluginManager
+PluginManager -> PluginManager : push plugin to map m_pluginRepo
+end
+PluginManager ->> uCore : postEvent(EV_PLUGINS_LOADED)
+PluginManager --> uCore
+
+hnote over uCore #Application : event EV_ACTIVATE_PLUGINS processed
+hnote over uCore #Application : process EV_ADAPTERS_LOADED
+hnote over uCore #Application : process EV_PLUGINS_LOADED
+hnote over uCore #lime: Application Startup Done
+
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+
+title "LOG Libraries - Component Overview"
+
+component "LOG Configuration" as LOGCFG
+component "LOG Library Core Impl" as LOGCORE {
+    port LoggerImpl
+    port LogStreamImpl
+    port LoggingImpl
+}
+component "LOG Message Parser" as MSGPSR
+component "LOG Message Handler" as MSGHDLR
+component "LOG DLT Manager" as DLTMGR
+component "LOG Library Interface Adapter R21-11" as LOGIFACE
+
+interface "Logger APIs" as IFLOGGER
+interface "LogStream APIs" as IFLOGSTREAM
+interface "Logging APIs" as IFLOGGING
+interface "Sync API" as IFSYNC
+
+label "Cfg" as CFG
+LOGCORE -( CFG
+
+LOGIFACE -up- IFLOGGER
+LOGIFACE -up- IFLOGSTREAM
+LOGIFACE -up- IFLOGGING
+LOGIFACE -up- IFSYNC
+LOGIFACE --> LoggerImpl : <uses>
+LOGIFACE --> LogStreamImpl : <uses>
+LOGIFACE --> LoggingImpl : <uses>
+
+LOGCORE .. MSGHDLR
+LOGCORE .. MSGPSR
+LOGCORE .. DLTMGR
+
+LOGCFG ..> CFG
+
+@enduml

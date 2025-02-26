@@ -1,0 +1,30 @@
+@startuml
+
+' title \nAZB-4728 Update usecases \n SoftwareCluster and FunctionGroup\npartitioning\n\n
+
+
+node "SWCLRoot" as SWCLRoot{
+    [ExM] as ExM
+
+    folder "MachineFG"{
+        [STM] as STM
+        [PHM] as PHM
+        [COM] as COM
+        [CRYPTO] as CRYPTO
+        [...]
+    }
+
+    folder "DefaultFG"{
+        [DefaultProc] as Default
+        [...]
+    }
+
+    folder "PlatformFG"{
+        [DIAG] as DIAG
+        [UCM] as UCM
+        [...]
+    }
+} 
+
+
+@enduml

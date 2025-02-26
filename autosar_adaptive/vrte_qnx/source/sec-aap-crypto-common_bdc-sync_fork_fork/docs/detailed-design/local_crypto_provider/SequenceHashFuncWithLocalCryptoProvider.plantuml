@@ -1,0 +1,81 @@
+@startuml
+
+actor User
+
+box "API library" #LightBlue
+        participant "//ara::crypto::cryp:://\n**CryptoProvider**" as CP
+        participant "//ara::crypto::cryp:://\n**HashFunctionCtx**" as HashCtx
+        participant "//ara::crypto::cryp:://\n**LocalSvcProvider**" as LCP
+
+        participant "//svc::crypto::providers//\n**Factory**" as Fct
+        participant "//svc::crypto::handlers//\n**HashFunc**" as Handler
+        participant "//svc::crypto::providers::wolfssl//\n**HashImpl**" as Provider
+end box
+
+
+== Stage1: create the context ==
+
+User -> CP: LoadCryptoProvider(api::utils::kWolfsslLocalInstanceSpecifier)
+CP --> User
+
+User -> CP: ConvertToAlgId("SHA-1")
+CP --> User
+
+User -> CP: CreateHashFunctionCtx(algId)
+activate CP
+        CP -> LCP: LocalSvcProvider{ReqID::CreateHashFuncCtx, WOLFSSL_PROVIDER}
+        activate LCP
+                note over LCP: allocate memory on heap for TargetMem instead of SHM
+                LCP -> Fct: CreateHashFunc(WOLFCRYPT_PROVIDER)
+                Fct -> Provider: wolfssl::HashImpl{}
+                Provider --> Fct: provider
+                Fct --> LCP: provider
+                LCP -> Handler: HashFunc{provider}
+                Handler --> LCP: handler
+                LCP --> CP: connection
+        deactivate LCP
+        CP -> HashCtx: HashFunctionCtx{connection}
+        HashCtx --> CP: ctx
+        CP --> User: ctx
+deactivate CP
+
+== Stage2: use the context ==
+
+note over LCP
+        Between HashFunctionCtx and LocalSvcProvider there are two other classes(HashFunctionCtxHandler and CryptoHandlerCommon).
+        Including them would make the diagram harder to read, so they are omitted.
+end note
+
+User -> HashCtx: Update(Message)
+activate HashCtx
+        HashCtx -> LCP: GetTargetMem()
+        activate LCP
+                note over LCP: return heap object
+                LCP --> HashCtx: mem
+        deactivate LCP
+        HashCtx -> HashCtx: mem.buffType.inOut_1 = Message
+
+        HashCtx -> LCP: Send(ReqID::HashUpdate)
+        activate LCP
+                LCP -> Handler: handleClientRequest(ReqID::HashUpdate)
+                activate Handler
+                        Handler -> Provider: Update(Message, MsgSize)
+                        activate Provider
+                                Provider -> Provider : wc_HashUpdate
+                                Provider --> Handler
+                        deactivate Provider
+                        Handler --> LCP
+                deactivate Handler
+                LCP --> HashCtx
+        deactivate LCP
+
+        HashCtx -> LCP: Recv()
+        activate LCP
+                note over LCP: get return code set by handler
+                LCP --> HashCtx
+        deactivate LCP
+
+        HashCtx --> User
+deactivate HashCtx
+
+@enduml

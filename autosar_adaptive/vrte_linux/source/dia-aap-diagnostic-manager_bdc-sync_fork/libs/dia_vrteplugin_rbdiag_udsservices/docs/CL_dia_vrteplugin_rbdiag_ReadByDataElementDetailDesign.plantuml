@@ -1,0 +1,39 @@
+@startuml
+'@copyright 2021-2023 ETAS GmbH. All rights reserved.
+
+title Structure dia_vrteplugin_rbdiag_udsservices: ara::diag::ReadByDataElement Static View
+
+skinparam wrapWidth 200
+set namespaceSeparator ::
+namespace dia::vrteplugin::rbdiag::udsservices {
+    class UdsServiceRequest {
+        +UdsServiceRequest( bosch::vrte::dia::rb_diag_udsservices::UdsServiceRequestType requestType, ara::core::Span<const std::uint8_t> requestData )
+        +UdsServiceRequest( bosch::vrte::dia::rb_diag_udsservices::UdsServiceRequestType requestType, ara::core::Span<const std::uint8_t> requestData, const std::shared_ptr<ukernel::Message>& message )
+        +ara::core::Span<const std::uint8_t> getData()
+        +bosch::vrte::dia::rb_diag_udsservices::UdsServiceRequestType getType()
+        +std::shared_ptr<ukernel::Message> getMessage()
+    }
+
+    class ProcessProxyHandler << (S,#FF7700) >> 
+    {
+        std::shared_ptr<IUdsServiceHandlerWrapper> processProxy
+        ara::core::String araDiagInstanceSpecifier
+    }
+
+    class ReadByDataElement extends dia::engine::ServiceHandlerUDS implements dia::ukernel::IActivatable, IUdsServiceListener {
+        +ReadByDataElement(std::uint16_t did, std::vector<ProcessProxyHandler> processProxyHandlerList, std::uint32_t maxResponseLength)
+        +activate(): tDiaResult @override
+        +deactivate(): tDiaResult @override
+        +vProcessRequest(const std::vector<tArgsType>& ) @override 
+        +vOnCancel( ) @override 
+        +onServiceResponse(bosch::vrte::dia::ServiceResponse) @override
+    }
+
+    ProcessProxyHandler --> "processProxy" IUdsServiceHandlerWrapper
+    IUdsServiceHandlerWrapper --> UdsServiceRequest
+    ReadByDataElement --> "processProxyHandlerList" ProcessProxyHandler
+    ReadByDataElement --> UdsServiceRequest
+    AraComUdsServiceFactory ..> ReadByDataElement: creates
+
+}
+@enduml

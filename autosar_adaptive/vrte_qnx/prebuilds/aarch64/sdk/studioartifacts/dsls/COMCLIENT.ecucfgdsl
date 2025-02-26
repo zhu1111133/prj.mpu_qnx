@@ -1,0 +1,785 @@
+/// © 2023 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+
+structure(COMCLIENT, 1.0, FBS) {
+	// HINT: Need to start with id 3 due to internal values
+	// string functionCluster(0)
+	// int versionMajor(1)
+	// int versionMinor(2)
+	container<SomeipDeployment> someipDeployments(3)
+	container<IpcDeployment> ipcDeployments(4)
+	container<ProvidedSomeipInstance> providedSomeipInstances(5)
+	container<ProvidedIpcInstance> providedIpcInstances(6)
+	container<RequiredSomeipInstance> requiredSomeipInstances(7)
+	container<RequiredIpcInstance> requiredIpcInstances(8)
+	container<SomeipEvent> fieldSomeipNotifiers(9)
+	container<IpcEvent> fieldIpcNotifiers(10)
+	container<SomeipMethod> fieldSomeipMethods(11)
+	container<IpcMethod> fieldIpcMethods(12)
+	container<E2EProfileConfig> e2eProfileConfigs(13)
+	container<ISignalTriggering> iSignalTriggerings(14)
+	container<ISignal> iSignals(15)
+	container<ISignalGroup> iSignalGroups(16)
+	container<ISignalIPdu> iSignalIPdus(17)
+	container<ISignalIPduMapping> iSignalIPduMappings(18)
+	container<InstanceSpecifier> instanceSpecifiers(19)
+	uint8 threadPoolSize(20)
+	
+	
+	node SomeipDeployment(ARPATH, 20) {
+		string serviceInterfaceName(1)
+		uint16 serviceId(2)
+		uint8 majorVersion(3)
+		uint32 minorVersion(4)
+		container<SomeipEvent> events(5)
+		container<SomeipMethod> methods(6)
+		container<SomeipField> fields(7)
+	}
+	
+	node IpcDeployment(ARPATH, 21) {
+		string serviceInterfaceName(1)
+		uint16 serviceId(2)
+		uint8 majorVersion(3)
+		uint32 minorVersion(4)
+		container<IpcEvent> events(5)
+		container<IpcMethod> methods(6)
+		container<IpcField> fields(7)
+	}
+	
+	node ProvidedSomeipInstance(ARPATH, 22) {
+		string name(1)
+		uint32 instanceId(2)
+		reference<SomeipDeployment> deployment(3, MANDATORY)
+		container<E2EProtectionProps> eventProtectionProps(4)
+		container<E2EProtectionProps> methodProtectionProps(5)
+		container<SignalTriggeringToEventMap> signalTriggeringToEventMap(6)
+	}
+	
+	node ProvidedIpcInstance(ARPATH, 13) {
+		string name(1)
+		uint32 instanceId(2)
+		reference<IpcDeployment> deployment(3, MANDATORY)
+	}
+	
+	node RequiredSomeipInstance(ARPATH, 23) {
+		string name(1)
+		uint32 instanceId(2)
+		uint32 requiredMinVersion(3)
+		bool minimumMinorVersionFlag(4)
+		reference<SomeipDeployment> deployment(5, MANDATORY)
+		container<BlacklistVersion> blacklistVersions(6)
+		container<E2EProtectionProps> eventProtectionProps(7)
+		container<E2EProtectionProps> methodProtectionProps(8)
+		container<SignalTriggeringToEventMap> signalTriggeringToEventMap(9)
+	}
+	
+	node RequiredIpcInstance(ARPATH, 24) {
+		string name(1)
+		uint32 instanceId(2)
+		uint32 requiredMinVersion(3)
+		bool minimumMinorVersionFlag(4)
+		reference<IpcDeployment> deployment(5, MANDATORY)
+		container<BlacklistVersion> blacklistVersions(6)
+	}
+	
+	node SomeipEvent(SHORTNAME, 25) {
+		string name(1)
+		uint16 id(2)
+		uint32 maxSerializationSize(3)
+		uint32 maxPublisherSlots(4)
+		uint32 maxSubscriberSlots(5)
+		enum <TransportLayerProtocolEnum> transportProtocol(6)
+		uint32 segmentLength(7)
+		bool sessionHandling(8)
+		bool signalBased(9)
+	}
+	
+	node IpcEvent(SHORTNAME, 26) {
+		string name(1)
+		uint16 id(2)
+		uint32 maxSerializationSize(3)
+		uint32 maxPublisherSlots(4)
+		uint32 maxSubscriberSlots(5)
+	}
+	
+	node SomeipMethod(SHORTNAME, 27) {
+	    string name(1)
+    	uint16 id(2)
+    	uint32 requestMaxSerializationSize(3)
+    	uint32 responseMaxSerializationSize(4)
+		uint32 maxSlots(5)
+	}
+	
+	node IpcMethod(SHORTNAME, 28) {
+	    string name(1)
+    	uint16 id(2)
+    	uint32 requestMaxSerializationSize(3)
+    	uint32 responseMaxSerializationSize(4)
+		uint32 maxSlots(5)
+	}
+	
+	
+	node SomeipField(SHORTNAME, 29) {
+		string name(1)
+		bool hasNotifier(2)
+		bool hasGetter(3)
+		bool hasSetter(4)
+		reference<SomeipEvent> notifier(5)
+		reference<SomeipMethod> setter(6)
+		reference<SomeipMethod> getter(7)
+	}
+
+	node IpcField(SHORTNAME, 30) {
+		string name(1)
+		bool hasNotifier(2)
+		bool hasGetter(3)
+		bool hasSetter(4)
+		reference<IpcEvent> notifier(5)
+		reference<IpcMethod> setter(6)
+		reference<IpcMethod> getter(7)
+	}
+	
+	node BlacklistVersion(SHORTNAME, 31) {
+		uint32 minorVersion(1)
+	}
+	
+	node E2EProtectionProps(SHORTNAME, 32) {
+		uint32 dataId(1)
+		uint32 minDataLength(2)
+		uint32 maxDataLength(3)
+		uint32 dataLength(4)
+		uint32 sourceId(5)
+		reference<E2EProfileConfig> profileConfig(6, MANDATORY)
+		uint16 componentId(7)
+	}
+	
+	node E2EProfileConfig(ARPATH, 33) {
+		string profileName(1)
+		bool clearFromValidToInvalid(2)
+		uint32 maxDeltaCounter(3)
+		enum <DataIdModeEnum> dataIdMode(4)
+		uint8 maxErrorStateInit(5)
+		uint8 maxErrorStateInvalid(6)
+		uint8 maxErrorStateValid(7)
+		uint8 minOkStateInit(8)
+		uint8 minOkStateInvalid(9)
+		uint8 minOkStateValid(10)
+		uint8 windowSizeInit(11)
+		uint8 windowSizeInvalid(12)
+		uint8 windowSizeValid(13)
+	}
+	
+	node SignalTriggeringToEventMap(SHORTNAME, 34) {
+		reference<ISignalTriggering> iSignalTrigerring(1, MANDATORY)
+		string eventName(2)
+	}
+	
+	node ISignalTriggering(ARPATH, 35) {
+		reference<ISignal> iSignal(1)
+		reference<ISignalGroup> iSignalGroup(2)
+	}
+	
+	node ISignal(ARPATH, 36) {
+		string name(1)
+		enum <ISignalTypeEnum> type(2)
+		uint32 length(3)
+		reference<ISignalIPduMapping> iSignalIPduMapping(4, MANDATORY)
+	}
+	
+	node ISignalRefs(SHORTNAME, 37) {
+		reference<ISignal> iSignal(1, MANDATORY)
+	}
+	
+	node ISignalGroup(ARPATH, 38) {
+		container<ISignalRefs> iSignals(1)
+		container<E2EProtectionProps> s2sProtectionProps(2)
+	}
+	
+	node ISignalIPdu(ARPATH, 39) {
+		uint32 length(1)
+		uint8 unusedBitPattern(2)
+	}
+	
+	node ISignalIPduMapping(ARPATH, 40) {
+		enum<ByteOrderEnum> packingByteOrder(1)
+		uint32 startPosition(2)
+		reference<ISignalIPdu> iSignalIPdu(3, MANDATORY)
+	}
+	
+	enum DeploymentType {
+		IPC(0)
+		SOMEIP(1)
+	}
+
+	node InstanceSpecifier(ARPATH, 41) {
+		string name(1)
+		uint32 instanceId(2)
+		uint16 serviceId(3)
+		enum<DeploymentType> deploymentType(4)
+	}
+}
+
+transform(COMCLIENT, 1.0) {
+
+    rootentrypoint ProcessToMachineMappingSet {} // added for STUDIO validation
+
+	rootentrypoint ServiceInstanceToPortPrototypeMapping {} // added for STUDIO validation
+
+	rootentrypoint SoftwareCluster {
+		foreach containedProcess {
+			file(filename(it.parent(), it)) {
+				set threadPoolSize  = sdg(it, "connectionThreadpoolSize")?:0
+				referredby ServiceInstanceToPortPrototypeMapping with process on serviceInstance do entrypoint
+				referredby ServiceInstanceToPortPrototypeMapping with process do entrypoint
+			}
+		}
+	}
+	
+	entrypoint ServiceInstanceToPortPrototypeMapping { // new instanceSpecifier
+		
+		// Format of the specifier is the following: 
+		// - <executable shortName>/<root Sw Comp shortName>/<port shortName>
+		// - <executable shortName>/<root Sw Comp shortName>/<Component 1>/<Component 2>/.../<port shortName>
+		
+		var<string> specifierName = ""
+		var targetPort = it.portPrototype.targetPortPrototype
+
+		list<SwComponentPrototype> contextComponents = []
+		on portPrototype
+		{
+			foreach component in contextComponentPrototypes
+			{
+				contextComponents += component
+			}
+		}
+		
+		on process {
+			var<string> rootSwComponentName = it.executable.shortName + "/" + it.executable.rootSwComponentPrototype.shortName
+			on executable on rootSwComponentPrototype {
+				on applicationType is AdaptiveApplicationSwComponentType {
+					// specifierName = {rootSwComponentName}/<port shortName>
+					specifierName = rootSwComponentName + "/" + targetPort.shortName
+				}
+				
+				on applicationType is CompositionSwComponentType {
+					// specifierName = {rootSwComponentName}/<Component 1>/<Component 2>/.../<port shortName>
+					specifierName = getInstanceSpecifier(it, targetPort, rootSwComponentName, contextComponents, 0)
+				}
+			}
+		}
+
+		// These values are just placeholders because each variable has to be initialized
+		var<uint32> instanceId_ = ""
+		var deploymentType_ = ""
+		var<uint16> serviceId_ = ""
+		
+		on serviceInstance is ProvidedSomeipServiceInstance {
+			instanceId_ = it.serviceInstanceId
+			on serviceInterfaceDeployment is SomeipServiceInterfaceDeployment {
+				serviceId_ = it.serviceInterfaceId
+			}
+			deploymentType_ = enum("SOMEIP", "DeploymentType")
+		}
+		on serviceInstance is RequiredSomeipServiceInstance {
+			instanceId_ = getRequiredInstanceId(it)
+			on serviceInterfaceDeployment is SomeipServiceInterfaceDeployment {
+				serviceId_ = it.serviceInterfaceId
+			}
+			deploymentType_ = enum("SOMEIP", "DeploymentType")
+		}
+		on serviceInstance is ProvidedUserDefinedServiceInstance {
+			instanceId_ = sdg(it, "Service-Instance-Id")
+			serviceId_ = sdg(it.serviceInterfaceDeployment, "Service-Id")
+			deploymentType_ = enum("IPC", "DeploymentType")
+		}
+		on serviceInstance is RequiredUserDefinedServiceInstance {
+			instanceId_ = sdg(it, "Service-Instance-Id")
+			serviceId_ = sdg(it.serviceInterfaceDeployment, "Service-Id")
+			deploymentType_ = enum("IPC", "DeploymentType")
+		}
+		
+		new instanceSpecifiers
+		{
+			set name = specifierName
+			set instanceId = instanceId_
+			set serviceId = serviceId_
+			set deploymentType = deploymentType_
+		}
+	}
+	
+	entrypoint ProvidedSomeipServiceInstance new providedSomeipInstances {
+		set name = it.shortName
+		set instanceId = it.serviceInstanceId
+		set deployment = it.serviceInterfaceDeployment
+		
+		foreach e2eEventProtectionProps new eventProtectionProps {
+			set dataId = it.dataIds[0]
+			set minDataLength
+			set maxDataLength
+			set dataLength
+			set profileConfig = it.e2eProfileConfiguration
+			on event is SomeipEventDeployment {
+				set componentId = eventId
+			}
+		}
+		
+		foreach e2eMethodProtectionProps new methodProtectionProps {
+			set dataId = it.dataIds[0]
+			set minDataLength
+			set maxDataLength
+			set dataLength
+			set sourceId
+			set profileConfig = it.e2eProfileConfiguration
+			on method is SomeipMethodDeployment {
+				set componentId = methodId
+			}
+		}
+		
+		referredby ServiceInstanceToSignalMapping with serviceInstance {
+			foreach eventElementMappings new signalTriggeringToEventMap {
+				set iSignalTrigerring = it.iSignalTriggering
+				on dataPrototypeInServiceInterfaceRef {
+					on dataPrototype {
+						set eventName = it.targetDataPrototype.shortName
+					}
+					on elementInImplDatatype {
+						set eventName = it.rootDataPrototype.shortName
+					}
+				}
+			}
+		}
+	}
+
+	entrypoint ProvidedUserDefinedServiceInstance new providedIpcInstances {
+		set name = it.shortName
+		set instanceId = sdg(it, "Service-Instance-Id")
+		set deployment = it.serviceInterfaceDeployment
+	}
+	
+	entrypoint RequiredSomeipServiceInstance new requiredSomeipInstances {
+		set name = it.shortName
+		
+		set instanceId = getRequiredInstanceId(it)
+		
+		if requiredMinorVersion == null {
+			set requiredMinVersion = 4294967295
+		} else if requiredMinorVersion == "ANY" {
+			set requiredMinVersion = 4294967295
+		} else {
+			set requiredMinVersion = it.requiredMinorVersion
+		}
+		
+		var findBehavior_ = "EXACT-OR-ANY-MINOR-VERSION"
+		if it.versionDrivenFindBehavior != null {
+			findBehavior_ = it.versionDrivenFindBehavior
+		}
+
+		set minimumMinorVersionFlag = findBehavior_ != "EXACT-OR-ANY-MINOR-VERSION"
+
+		set deployment = it.serviceInterfaceDeployment
+		
+		foreach blacklistedVersions new blacklistVersions {
+			set minorVersion
+		}
+		
+		foreach e2eEventProtectionProps new eventProtectionProps {
+			set dataId = it.dataIds[0]
+			set minDataLength
+			set maxDataLength
+			set dataLength
+			set profileConfig = it.e2eProfileConfiguration
+			on event is SomeipEventDeployment {
+				set componentId = eventId
+			}
+		}
+		
+		foreach e2eMethodProtectionProps new methodProtectionProps {
+			set dataId = it.dataIds[0]
+			set minDataLength
+			set maxDataLength
+			set dataLength
+			set sourceId
+			set profileConfig = it.e2eProfileConfiguration
+			on method is SomeipMethodDeployment {
+				set componentId = methodId
+			}
+		}
+		
+		referredby ServiceInstanceToSignalMapping with serviceInstance {
+			foreach eventElementMappings new signalTriggeringToEventMap {
+				set iSignalTrigerring = it.iSignalTriggering
+				on dataPrototypeInServiceInterfaceRef {
+					on dataPrototype {
+						set eventName = it.targetDataPrototype.shortName
+					}
+					on elementInImplDatatype {
+						set eventName = it.rootDataPrototype.shortName
+					}
+				}
+			}
+		}
+	}
+	
+	entrypoint RequiredUserDefinedServiceInstance new requiredIpcInstances {
+		set name = it.shortName
+		set instanceId = sdg(it, "Service-Instance-Id")
+		set deployment = it.serviceInterfaceDeployment
+		set requiredMinVersion = 4294967295
+		set minimumMinorVersionFlag = false
+	}
+	
+	ondemand ISignalTriggering new iSignalTriggerings {
+		set iSignal
+		set iSignalGroup
+	}
+	
+	ondemand ISignal new iSignals {
+		set name = it.shortName
+		set type = it.iSignalType
+		set length
+		referredby ISignalToIPduMapping with iSignal {
+			set iSignalIPduMapping = it
+		}
+	}
+	
+	ondemand ISignalGroup new iSignalGroups {
+		foreach iSignals new iSignals {
+			set iSignal = it
+		}
+		
+		foreach transformationISignalProps is EndToEndTransformationISignalProps {
+			foreach endToEndTransformationISignalPropsVariants new s2sProtectionProps {
+				set dataId = it.dataIds[0]
+				set dataLength
+				set maxDataLength
+				set minDataLength
+				set sourceId
+				set profileConfig = it.transformer
+				set componentId = 0
+			}
+		}	
+	}
+	
+	ondemand ISignalToIPduMapping new iSignalIPduMappings {
+		set packingByteOrder
+		set startPosition
+		referredby ISignalIPdu with iSignalToPduMappings {
+			set iSignalIPdu = it
+		}
+	}
+	
+	ondemand ISignalIPdu new iSignalIPdus {
+		set length
+		set unusedBitPattern
+	}
+	
+	ondemand SomeipServiceInterfaceDeployment new someipDeployments {
+		set serviceInterfaceName = getInterfaceFullName(it.serviceInterface)
+		set serviceId = it.serviceInterfaceId
+		on serviceInterfaceVersion {
+			set majorVersion
+			set minorVersion
+		}
+		
+		foreach eventDeployments is SomeipEventDeployment new events {
+			set name = it.event.shortName
+			set id = eventId
+			set maxSerializationSize = sdg(it.event, "size")?:10240
+			set maxPublisherSlots    = sdg(it.event, "maxslotsperpublisher")?:20
+			set maxSubscriberSlots   = sdg(it.event, "maxslotspersubscriber")?:10
+			set transportProtocol = it.transportProtocol?:"TransportLayerProtocolEnum.Udp"
+			set segmentLength = it.maximumSegmentLength?:1404
+			on event {
+				referredby TransformationPropsToServiceInterfaceElementMapping with events on transformationProps is ApSomeipTransformationProps {
+					set sessionHandling = it.sessionHandling == "SESSION-HANDLING-ACTIVE"
+				}
+			}
+			var isSignalBased = false
+			if exists(it.serializer) {
+				isSignalBased = it.serializer.uppercase() == "SIGNAL-BASED"
+			}
+			set signalBased = isSignalBased
+		}
+		
+		foreach methodDeployments is SomeipMethodDeployment new methods {
+			set name = it.method.shortName
+			set id = methodId
+			set requestMaxSerializationSize = getRequestSerializationSize(it.method)
+			set responseMaxSerializationSize = getResponseSerializationSize(it.method)
+			set maxSlots = sdg(it.method, "maxslots")?:20
+		}
+		
+		foreach fieldDeployments is SomeipFieldDeployment new fields {
+			set name = it.field.shortName
+			set hasNotifier = it.field.hasNotifier
+			set hasGetter = it.field.hasGetter
+			set hasSetter = it.field.hasSetter
+			set notifier
+			set setter = it.set
+			set getter = it.get
+		}
+	}
+	
+	ondemand UserDefinedServiceInterfaceDeployment new ipcDeployments {
+		set serviceInterfaceName = getInterfaceFullName(it.serviceInterface)
+		set serviceId = sdg(it, "Service-Id")
+		set majorVersion = 1
+		set minorVersion = 0
+		
+		foreach eventDeployments is UserDefinedEventDeployment new events {
+			set name = it.event.shortName
+			set id = sdg(it, "Event-Id")
+			set maxSerializationSize = sdg(it.event, "size")?:10240
+			set maxPublisherSlots    = sdg(it.event, "maxslotsperpublisher")?:20
+			set maxSubscriberSlots   = sdg(it.event, "maxslotspersubscriber")?:10
+		}
+		
+		foreach methodDeployments is UserDefinedMethodDeployment new methods {
+			set name = it.method.shortName
+			set id = sdg(it, "Method-Id")
+			set requestMaxSerializationSize = getRequestSerializationSize(it.method)
+			set responseMaxSerializationSize = getResponseSerializationSize(it.method)
+			set maxSlots = sdg(it.method, "maxslots")?:20
+		}
+		
+		foreach fieldDeployments is UserDefinedFieldDeployment new fields {
+			set name = it.field.shortName
+			set hasNotifier = it.field.hasNotifier
+			set hasGetter = it.field.hasGetter
+			set hasSetter = it.field.hasSetter
+			set notifier
+			set setter = it.set
+			set getter = it.get
+		}
+	}
+	
+	ondemand SomeipEventDeployment new fieldSomeipNotifiers {
+		set name = it.shortName
+		set id = eventId
+		set transportProtocol = it.transportProtocol?:"TransportLayerProtocolEnum.Udp"
+		set segmentLength = it.maximumSegmentLength?:1404 
+		
+		referredby SomeipFieldDeployment with notifier {
+			set maxSerializationSize = sdg(it.field, "size")?:10240
+			set maxPublisherSlots    = sdg(it.field, "maxslotsperpublisher")?:20
+			set maxSubscriberSlots   = sdg(it.field, "maxslotspersubscriber")?:10
+			on field {
+				referredby TransformationPropsToServiceInterfaceElementMapping with fields on transformationProps is ApSomeipTransformationProps {
+					set sessionHandling = it.sessionHandling == "SESSION-HANDLING-ACTIVE"
+				}
+			}
+		}
+	}
+	
+	ondemand UserDefinedEventDeployment new fieldIpcNotifiers {
+		set name = it.shortName
+		set id = sdg(it, "Event-Id")
+		
+		referredby UserDefinedFieldDeployment with notifier {
+			set maxSerializationSize = sdg(it.field, "size")?:10240
+			set maxPublisherSlots    = sdg(it.field, "maxslotsperpublisher")?:20
+			set maxSubscriberSlots   = sdg(it.field, "maxslotspersubscriber")?:10
+		}
+	}
+	
+	ondemand SomeipMethodDeployment new fieldSomeipMethods {
+		set name = it.shortName
+		set id = methodId
+		
+		referredby SomeipFieldDeployment with get {
+			set requestMaxSerializationSize = sdg(it.field, "size")?:10240
+			set responseMaxSerializationSize = sdg(it.field, "size")?:10240
+			set maxSlots = sdg(it.field, "maxslots")?:20
+		}
+		referredby SomeipFieldDeployment with set {
+			set requestMaxSerializationSize = sdg(it.field, "size")?:10240
+			set responseMaxSerializationSize = sdg(it.field, "size")?:10240
+			set maxSlots = sdg(it.field, "maxslots")?:20
+		}
+	}
+	
+	ondemand UserDefinedMethodDeployment new fieldIpcMethods {
+		set name = it.shortName
+		set id = sdg(it, "Method-Id")
+		
+		referredby UserDefinedFieldDeployment with get {
+			set requestMaxSerializationSize = sdg(it.field, "size")?:10240
+			set responseMaxSerializationSize = sdg(it.field, "size")?:10240
+			set maxSlots = sdg(it.field, "maxslots")?:20
+		}
+		referredby UserDefinedFieldDeployment with set {
+			set requestMaxSerializationSize = sdg(it.field, "size")?:10240
+			set responseMaxSerializationSize = sdg(it.field, "size")?:10240
+			set maxSlots = sdg(it.field, "maxslots")?:20
+		}
+	}
+	
+	ondemand E2EProfileConfiguration new e2eProfileConfigs {
+		set profileName
+		set clearFromValidToInvalid
+		set maxDeltaCounter
+		set dataIdMode
+		set maxErrorStateInit
+		set maxErrorStateInvalid
+		set maxErrorStateValid
+		set minOkStateInit
+		set minOkStateInvalid
+		set minOkStateValid
+		set windowSizeInit
+		set windowSizeInvalid
+		set windowSizeValid
+	}
+	
+	ondemand TransformationTechnology new e2eProfileConfigs {
+		foreach transformationDescriptions is EndToEndTransformationDescription {
+			set profileName
+			set clearFromValidToInvalid
+			set maxDeltaCounter
+			set dataIdMode
+			set maxErrorStateInit
+			set maxErrorStateInvalid
+			set maxErrorStateValid
+			set minOkStateInit
+			set minOkStateInvalid
+			set minOkStateValid
+			set windowSizeInit
+			set windowSizeInvalid
+			set windowSizeValid	
+		}
+	}
+	
+	function getInterfaceFullName(ServiceInterface interface) : string
+	{
+		var fullName = interface.namespace() + "." + interface.shortName
+		return fullName
+	}
+
+	function getRequiredInstanceId(RequiredSomeipServiceInstance instance) : uint32
+	{
+		var instanceId = 0xFFFFFFFF
+		if instance.requiredServiceInstanceId == null {
+			instanceId = 0xFFFFFFFF
+		} else if instance.requiredServiceInstanceId == "ALL" {
+			instanceId = 0xFFFFFFFF
+		} else if instance.requiredServiceInstanceId == "ANY" {
+			instanceId = 0xFFFFFFFF
+		} else {
+			instanceId = instance.requiredServiceInstanceId
+		}
+		return instanceId
+	}
+	
+	function getInstanceSpecifier(CompositionSwComponentType composition, PortPrototype targetPort, string pathSoFar, list<SwComponentPrototype> contextComponents, uint16 componentIdx) : string
+	{
+		on composition
+		{
+			var<string> compositionName = it.shortName
+			foreach components
+			{
+				if(componentIdx < contextComponents.size() && it == contextComponents[componentIdx])
+				{
+					componentIdx = componentIdx + 1
+					var<string> componentName = it.shortName
+					on type is AdaptiveApplicationSwComponentType 
+					{
+						// Check that we indeed went through all contextComponents and port is ok
+						if(componentIdx == contextComponents.size() && indexof(ports, targetPort) != null)
+						{
+							return pathSoFar + "/" + componentName + "/" + targetPort.shortName
+						}
+					}
+					on type is CompositionSwComponentType 
+					{
+						return getInstanceSpecifier(it, targetPort, pathSoFar + "/" + componentName, contextComponents, componentIdx)
+					}
+					// Found correct path but smth went wrong
+					return ""
+				}
+			}
+		}
+		return ""
+	}
+
+	function methodHasInArgs(ClientServerOperation method) : bool
+	{
+		var hasInArgs = false
+		on method {
+			foreach arguments {
+				if it.direction == "IN" {
+					hasInArgs = true
+				}
+			}
+		}
+		return hasInArgs
+	}
+
+	function methodHasOutArgs(ClientServerOperation method) : bool
+	{
+		var hasOutArgs = false
+		on method {
+			foreach arguments {
+				if it.direction == "OUT" {
+					hasOutArgs = true
+				}				
+			}
+		}
+		return hasOutArgs
+	}
+
+	function getRequestSerializationSize(ClientServerOperation method) : uint32
+	{
+		var reqSerSize = 0
+		on method
+		{
+			var isFF = it.fireAndForget?:false
+			if isFF
+			{
+				if !methodHasInArgs(it)
+				{
+					reqSerSize = 0
+				}
+				else
+				{
+					reqSerSize = sdg(it, "size")?:10240
+				}
+			}
+			else
+			{
+				reqSerSize = sdg(it, "size")?:10240
+			}
+		}
+		return reqSerSize
+	}
+	
+	function getResponseSerializationSize(ClientServerOperation method) : uint32
+	{
+		var respSerSize = 0
+		on method
+		{
+			var isFF = it.fireAndForget?:false
+			if isFF
+			{
+				respSerSize = 0
+			}
+			else if methodHasOutArgs(it)
+			{
+				respSerSize = sdg(it, "size")?:10240
+			}
+			else
+			{
+				respSerSize = 32
+			}
+		}
+		return respSerSize
+	}
+		
+	validate Referrable with 
+		"com.bosch.vrte.adaptive.constraints.serviceinterface",
+		"com.bosch.vrte.adaptive.constraints.serviceinstance",
+		"com.bosch.vrte.adaptive.constraints.someipdeployment",
+		"com.bosch.vrte.adaptive.constraints.mappingset",
+		"com.bosch.vrte.adaptive.constraints.serviceinterfacedeployment",
+		"com.bosch.vrte.adaptive.constraints.e2e",
+		"com.bosch.vrte.adaptive.constraints.com" {
+		do check(it)
+	}
+}

@@ -1,0 +1,59 @@
+{
+    "qemu": {
+        "ram_size": 1024,
+        "cpu_count": 4,
+        "enable_kvm": true,
+        "kernel_rootfs_folder": "./",
+        "disk_image": "qemu-disk-bt-tmp.qcow2",
+        "startup_timeout": 90,
+        "logfile": "logs/qemu.log",
+        "host_qemu_network": {
+            "subnet_address": "192.168.115",
+            "machine_address": ".20",
+            "mac_address": "52:54:00:12:34:15",
+            "port_forwarding": [
+                {
+                    "descripton": "SSH",
+                    "host_port": 2215,
+                    "target_port": 22
+                },
+                {
+                    "descripton": "DOIP",
+                    "host_port": 13405,
+                    "target_port": 13400
+                },
+                {
+                    "descripton": "TESTAPP1",
+                    "host_port": 14500,
+                    "target_port": 14000
+                },
+                {
+                    "descripton": "TESTAPP2",
+                    "host_port": 14501,
+                    "target_port": 14001
+                },
+                {
+                    "descripton": "TESTAPP3",
+                    "host_port": 13540,
+                    "target_port": 13040
+                },
+                {
+                    "descripton": "TESTAPP4",
+                    "host_port": 13541,
+                    "target_port": 13041
+                },
+                {
+                    "descripton": "TESTAPP5",
+                    "host_port": 13542,
+                    "target_port": 13042
+                },
+                {
+                  "descripton": "TESTAPP6",
+                  "host_port": 13255,
+                  "target_port": 13050
+                }
+            ]
+        },
+        "qemu_network": {}
+    }
+}

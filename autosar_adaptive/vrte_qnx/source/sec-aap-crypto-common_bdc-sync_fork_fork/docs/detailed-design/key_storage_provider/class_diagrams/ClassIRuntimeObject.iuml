@@ -1,0 +1,33 @@
+@startuml ClassIRuntimeObject
+'set namespaceseparator ::
+interface svc::crypto::ksp::deployment::IRuntimeObject{
+    using Sptr = std::shared_ptr<IRuntimeObject>
+    using RuntimeHandle = void*
+    using RuntimeData = ksp::IKeyStorageProvider::CryptoObjectData
+    using RuntimeObjectType = ksp::IKeyStorageProvider::CryptoObject
+..
+    + ~IRuntimeObject()
+    + {abstract}ara::core::Result<void> AllocateRuntimeHandle(ksp::IKeyStorageProvider::CryptoObjectContainerProps targetType,\n\
+                size_t requiredSize)
+
+    + {abstract}ara::core::Result<size_t> GetCapacityOfRuntimeHandle() const
+    + {abstract}ara::core::Result<void> ClearRuntimeHandle()
+    + {abstract}ara::core::Result<ksp::IKeyStorageProvider::CryptoMaterialDataType> GetDataFromRuntimeHandle()
+    + {abstract}ara::core::Result<IRuntimeObject::Sptr> DuplicateRuntimeHandle()
+    + {abstract}ara::core::Result<void> SetDataInRuntimeHandle(RuntimeObjectType& setData)
+    + {abstract}ara::core::Result<ksp::IKeyStorageProvider::CryptoObjectContainerProps> GetContainerInfo() const
+    + {abstract}ara::core::Result<ksp::IKeyStorageProvider::CryptoObjectContainerProps> GetDataInfo() const
+    + {abstract}ara::core::Result<void> CopyFromRuntimeHandle(IRuntimeObject::Sptr source,\n\
+        ksp::IKeyStorageProvider::CryptoMaterialContentPropertiesType sourceProps)
+
+    + {abstract}ara::core::Result<RuntimeData> GetFormattedDataFromRuntimeHandle(\n\
+                ksp::IKeyStorageProvider::CryptoObjectContainerProps targetFormat)
+
+    .. Import and Export Interfaces ..
+    + {abstract}ara::core::Result<void> GetExportDataFromRuntimeHandle(RuntimeObjectType& exportData)
+    + {abstract}ara::core::Result<void> GetPlainTextDataFromRuntimeHandle(RuntimeObjectType& plainTextData)
+    + {abstract}ara::core::Result<void> ImportToRuntimeHandle(RuntimeObjectType importData)
+
+}
+
+@enduml

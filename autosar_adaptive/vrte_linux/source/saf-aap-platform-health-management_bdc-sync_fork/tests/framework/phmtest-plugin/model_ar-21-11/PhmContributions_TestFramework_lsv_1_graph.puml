@@ -1,0 +1,33 @@
+@startuml
+
+title Graph of Logical Supervision "lsv_1"
+
+state svcp_22 : 22
+state svcp_23 : 23
+state svcp_24 : 24
+state svcp_25 : 25
+state svcp_26 : 26
+state svcp_27 : 27
+state svcp_28 : 28
+
+[*] -> svcp_22
+[*] -> svcp_23
+[*] -> svcp_27
+
+svcp_22 --> svcp_23
+svcp_22 --> svcp_24
+svcp_22 --> svcp_25
+svcp_23 --> svcp_22
+svcp_23 --> svcp_24
+svcp_25 --> svcp_24
+svcp_25 --> svcp_25
+svcp_25 --> svcp_26
+svcp_27 --> svcp_28
+
+svcp_24 --> [*]
+svcp_26 --> [*]
+svcp_28 --> [*]
+
+footer File: %filename()
+
+@enduml

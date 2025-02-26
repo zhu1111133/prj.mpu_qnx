@@ -1,0 +1,121 @@
+configuration:
+  ld-library-path: /opt/vrte/lib:/lib
+  prefix-path: /opt/vrte/VRTE_BT
+tests:
+  - executable: BtDeleteFile/BtDeleteFile
+    google-test: true
+    name: BtDeleteFile
+  - executable: BtEnumerations/BtEnumerations
+    google-test: true
+    name: BtEnumerations
+  - executable: BtErrors/BtErrors
+    google-test: true
+    name: BtErrors
+  - executable: BtFileExists/BtFileExists
+    google-test: true
+    name: BtFileExists
+  - executable: BtFileInfo/BtFileInfo
+    google-test: true
+    name: BtFileInfo
+  - executable: BtFileStorage/BtFileStorage
+    google-test: true
+    name: BtFileStorage
+  - executable: BtFsImplicitRecovery/BtFsImplicitRecovery
+    google-test: true
+    name: BtFsImplicitRecovery
+  - executable: BtGetAllFileNames/BtGetAllFileNames
+    google-test: true
+    name: BtGetAllFileNames
+  - executable: BtGetAllKeysAndRemoveAllKeys/BtGetAllKeysAndRemoveAllKeys
+    google-test: true
+    name: BtGetAllKeysAndRemoveAllKeys
+  - executable: BtGetByte/BtGetByte
+    google-test: true
+    name: BtGetByte
+  - executable: BtGetChar/BtGetChar
+    google-test: true
+    name: BtGetChar
+  - executable: BtGetCurrentFileSize/BtGetCurrentFileSize
+    google-test: true
+    name: BtGetCurrentFileSize
+  - executable: BtGetPosition/BtGetPosition
+    google-test: true
+    name: BtGetPosition
+  - executable: BtGetSize/BtGetSize
+    google-test: true
+    name: BtGetSize
+  - executable: BtGetValueAndSetValue/BtGetValueAndSetValue
+    google-test: true
+    name: BtGetValueAndSetValue
+  - executable: BtInitializeDeinitialize/BtInitializeDeinitialize
+    google-test: true
+    name: BtInitializeDeinitialize
+  - executable: BtIsEof/BtIsEof
+    google-test: true
+    name: BtIsEof
+  - executable: BtKeyExistsAndRemoveKey/BtKeyExistsAndRemoveKey
+    google-test: true
+    name: BtKeyExistsAndRemoveKey
+  - executable: BtKeyValueStorage/BtKeyValueStorage
+    google-test: true
+    name: BtKeyValueStorage
+  - executable: BtKvsImplicitRecovery/BtKvsImplicitRecovery
+    google-test: true
+    name: BtKvsImplicitRecovery
+  - executable: BtKvsUnderlyingStorage/BtKvsUnderlyingStorage
+    google-test: true
+    name: BtKvsUnderlyingStorage
+  - executable: BtMovePosition/BtMovePosition
+    google-test: true
+    name: BtMovePosition
+  - executable: BtNamespace/BtNamespace
+    google-test: true
+    name: BtNamespace
+  - executable: BtOpenKeyValueStorage/BtOpenKeyValueStorage
+    google-test: true
+    name: BtOpenKeyValueStorage
+  - executable: BtPeekByte/BtPeekByte
+    google-test: true
+    name: BtPeekByte
+  - executable: BtPeekChar/BtPeekChar
+    google-test: true
+    name: BtPeekChar
+  - executable: BtReadAccessor/BtReadAccessor
+    google-test: true
+    name: BtReadAccessor
+  - executable: BtReadBinary/BtReadBinary
+    google-test: true
+    name: BtReadBinary
+  - executable: BtReadLine/BtReadLine
+    google-test: true
+    name: BtReadLine
+  - executable: BtReadText/BtReadText
+    google-test: true
+    name: BtReadText
+  - executable: BtReadWriteAccessor/BtReadWriteAccessor
+    google-test: true
+    name: BtReadWriteAccessor
+  - executable: BtResetKey/BtResetKey
+    google-test: true
+    name: BtResetKey
+  - executable: BtResetPersistency/BtResetPersistency
+    google-test: true
+    name: BtResetPersistency
+  - executable: BtSetPosition/BtSetPosition
+    google-test: true
+    name: BtSetPosition
+  - executable: BtSharedHandle/BtSharedHandle
+    google-test: true
+    name: BtSharedHandle
+  - executable: BtSyncToStorage/BtSyncToStorage
+    google-test: true
+    name: BtSyncToStorage
+  - executable: BtUniqueHandle/BtUniqueHandle
+    google-test: true
+    name: BtUniqueHandle
+  - executable: BtWriteBinary/BtWriteBinary
+    google-test: true
+    name: BtWriteBinary
+  - executable: BtWriteText/BtWriteText
+    google-test: true
+    name: BtWriteText

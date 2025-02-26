@@ -1,0 +1,96 @@
+@startuml
+package Supervision_Handler {
+  class CSupervisionHandler #00C0FF {
+    #CEventLoop : m_events
+    #eh::CIEventHandler& : m_eh
+    +CSupervisionHandler(eh::CIEventHandler&)
+  }
+
+  class CAliveSupervision #00D000 {
+  }
+}
+
+package Supervision_Handler_Project {
+  class CSupervisionHandlerProject #00C0FF {
+    #ara::phm::SupervisedEntity& : m_supervisedEntityStm
+    +reportAliveSupervisionHeartbeat()
+  }
+}
+
+package Platform_Health_Management {
+  class SupervisedEntity {
+    +ReportCheckpoint()
+  }
+}
+
+package Event_Handler {
+  class CIEvenHandler {
+    +registerClient(..., <color:red>const std::string& f_name, bool f_isSupervised<color:black>)
+    +intRegisterAtEventHandler(..., <color:red>const std::string& f_name, bool f_isSupervised<color:black>)
+    +intRemoveClientAtEventHandler(..., <color:red>const std::string& f_name, bool f_isSupervised<color:black>)
+  }
+
+  class CIExternalInterface {
+    +acceptEventFromEh()
+  }
+}
+
+package Common {
+  class CEventLoop {
+    +CEventLoop()
+    +push()
+  }
+  note top of CEventLoop : The CEventLoop class is intentionally not chosen\nto interact with the CSupervisionHandler. Class\nCIEventHandler is the better option. See the\ndetailed design of the "Alive-Supervision".
+
+  class CIEvenAcceptor {
+    +acceptEvent()
+  }
+}
+
+package Interface_Plugin_XYZ {
+  class CXYZ {
+    #CEventLoop : m_events
+    #eh::CIEventHandler& : m_eh
+    +XYZ(eh::CIEventHandler&)
+  }
+}
+
+package Subsystem_ABC {
+  class CABC {
+    #CEventLoop : m_events
+    #eh::CIEventHandler& : m_eh
+    +ABC(eh::CIEventHandler&)
+  }
+}
+
+Supervision_Handler_Project -[hidden]d-> Platform_Health_Management
+Platform_Health_Management -[hidden]r-> Supervision_Handler
+Supervision_Handler_Project -[hidden]r--> Event_Handler
+Event_Handler -[hidden]d--> Subsystem_ABC
+Subsystem_ABC -[hidden]r-> Interface_Plugin_XYZ
+Supervision_Handler -[hidden]r--> Common
+
+CIExternalInterface -[hidden]r-> CIEvenHandler
+CEventLoop -[hidden]r-> CIEvenAcceptor
+CSupervisionHandler -[hidden]d-> CAliveSupervision
+
+CIEvenHandler -d-|> CIEvenAcceptor 
+CIEvenHandler "1" o-d--> CEventLoop
+
+CSupervisionHandler "1" o-d-> CAliveSupervision
+CSupervisionHandlerProject -d-|> CSupervisionHandler
+CSupervisionHandlerProject "1" o-d-> SupervisedEntity
+
+CSupervisionHandler -r-|> CIEvenAcceptor
+CSupervisionHandler "1" o-r-> CEventLoop
+CSupervisionHandler "1" o-r-> CIEvenHandler
+
+CABC -u-|> CIEvenAcceptor
+CABC "1" o-u-> CEventLoop
+CABC "1" o-u-> CIEvenHandler
+
+CXYZ -u-|> CIExternalInterface
+CXYZ "1" o-u-> CEventLoop
+CXYZ "1" o-u-> CIEvenHandler
+
+@enduml

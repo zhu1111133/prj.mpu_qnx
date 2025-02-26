@@ -1,0 +1,32 @@
+@startuml 
+title KvsImpl::RecoverKeyValueStorage()
+
+start
+:Try to lock the file;
+:Call "RestoreKeyValueStorage".;
+:Clear "m_kvsRamDb".;
+    note left
+      RestoreKeyValueStorage() from here 
+    endnote
+:Call "deserialize_recover".;
+    note left
+      deserialize_recover() from here 
+    endnote
+:Read file header;
+if() then (failed)
+  end
+endif
+:Read kvsMetaData;
+:Check kvsMetaData crc;
+:Read Key;
+:Check Key crc;
+:Resize kvs.value;
+:Check Value crc;
+if(crc check) then (failed)
+  end
+endif
+:KVS pair is read successfully and put into the map;
+:m_kvsRamDb[{ temp.begin(), temp.end() }] = kvs; 
+:Release Lock;
+stop
+@enduml

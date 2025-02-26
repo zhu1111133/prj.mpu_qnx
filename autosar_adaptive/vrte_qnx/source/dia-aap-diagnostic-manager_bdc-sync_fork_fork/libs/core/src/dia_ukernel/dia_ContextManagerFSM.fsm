@@ -1,0 +1,64 @@
+FSMName dia_ContextManagerFSM
+Context dia_ContextManagerFSMContext
+NAMESPACES dia ukernel
+Initial TopLevel { }
+Version Diagnosis Context Manager 1.0 11/2022
+Copyright (c) 2022 Robert Bosch GmbH. All rights reserved.
+{
+//-- trigger ------------------------ next state ------------------------ guards ------------------------------- events ------------------- actions ---------------------------------------------------
+
+   (TopLevel)
+   [
+      default                         Idle                                                                                                  {}
+   ]
+   {
+   }
+
+   Idle : TopLevel
+   [
+      entry                                                                                                                                 {}
+   ]
+   {
+      evInstall                      Install                              {}                                     {}                         {vFsmResetErrorCode}
+      evActivate                     Activate                             {}                                     {}                         {vFsmResetErrorCode}
+      evDeactivate                   Deactivate                           {}                                     {}                         {vFsmResetErrorCode}
+      evDeinstall                    Deinstall                            {}                                     {}                         {vFsmResetErrorCode}
+   }
+
+   Install : TopLevel
+   [
+      entry                                                                                                                                 {vFsmInstall}
+   ]
+   {
+      evInstallFinished               Idle                                {}                                     {}                         {}
+      evError                         Idle                                {}                                     {}                         {vFsmHandleError}
+   }
+
+   Activate : TopLevel
+   [
+      entry                                                                                                                                 {vFsmActivate}
+   ]
+   {
+      evActivateFinished              Idle                                {}                                     {}                         {}
+      evError                         Idle                                {}                                     {}                         {vFsmHandleError}
+   }
+
+   Deactivate : TopLevel
+   [
+      entry                                                                                                                                 {vFsmDeactivate}
+   ]
+   {
+      evDeactivateFinished            Idle                                {}                                     {}                         {}
+      evError                         Idle                                {}                                     {}                         {vFsmHandleError}
+   }
+
+   Deinstall : TopLevel
+   [
+      entry                                                                                                                                 {vFsmDeinstall}
+   ]
+   {
+      evDeinstallFinished             Idle                                {}                                     {}                         {}
+      evError                         Idle                                {}                                     {}                         {vFsmHandleError}
+   }
+
+}

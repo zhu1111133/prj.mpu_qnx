@@ -1,0 +1,124 @@
+@startuml ClassListKeyM
+
+' This file is meant to be re-used in other diagrams. 
+' This is not intended to be a diagram of its own.
+
+!include CustomSkin.iuml
+
+class KeyStorageProvider {
+    m_keyStorageProviders
+    getProviderByKeySlotInstanceSpecifier()
+}
+
+class mapKSP $spotMap  {
+    CryptoProviderHandleType
+    IKeyStorageProvider
+}
+
+interface IKeyStorageProvider {
+}
+
+class WolfsslKeyStorageProvider {
+    m_pKeySlotManager
+    loadKeySlot()
+}
+
+class WolfsslKeySlotManager {
+    m_keySlotTable
+    loadKeySlot()
+    getVersionOfKeySlot()
+    -loadKeyMaterialToRam()
+}
+
+class mapKST $spotMap {
+    KeySlotIdType
+    KeySlotTableDynamicContentType
+    insert()
+}
+
+class KeySlotTableDynamicContentType $spotType {
+    version
+    refCount
+    cachedRHandle
+    isEmpty
+    busy
+    asscoiatedTransactionId
+    updateCounter
+}
+
+class WolfsslKeyFileManager {
+    loadFromFile()
+    m_pContainer
+}
+
+class WolfsslCryptoMaterialContainer {
+    m_pContainer
+    
+    allocateRawContainer()
+    getRawContainer()
+    allocateResource()
+
+    getCryptoMaterialProperties()
+    getCryptoMaterial()
+}
+
+class PersistentStorageHeaderType $spotType {
+    mMetadataVersionNumber
+    mObjectEncoding
+    mExportAllowed
+    mUpdateCounter
+    mSkekEnabled
+    mSkekReference
+    mSkekIv[16]
+}
+
+class PersistentStoragePayloadPropertiesType $spotType {
+    mObjectSize
+    mAlgId
+    mContentAllowedUsage
+    mObjectType
+    mObjectUid
+}
+
+class ResourceContainer {
+    m_pResourceTable
+    m_pMemoryManager
+
+    allocateResource()
+    setOwner()
+    getContainerData()
+}
+
+' using a map stereotype instead of array, just for simplicity
+class ResourceTableRowType $spotMap {
+    resourceId
+    refCount
+    owner
+    *data
+}
+
+interface IMemoryManager
+class MemoryManagerHeap {
+    allocateMemory()
+}
+
+class CryptoMaterialRuntimeType $spotType {
+    void* data
+}
+
+class KeySlotContentProps $spotType {
+    mObjectUid
+    mAlgId
+    mObjectSize
+    mContentAllowedUsage
+    mObjectType
+}
+
+class CryptoMaterialPropertiesType $spotType {
+    bool mIsSession
+    bool mIsExportable
+}
+
+
+
+@enduml

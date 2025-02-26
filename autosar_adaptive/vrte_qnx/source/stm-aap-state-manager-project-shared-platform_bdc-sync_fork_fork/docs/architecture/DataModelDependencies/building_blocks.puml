@@ -1,0 +1,197 @@
+@startuml
+
+skinparam componentFontColor automatic
+
+package UCM {
+    component UpdateAndConfigurationManager as UCM_FC #green
+}
+
+package NM {
+    component NetworkManager as NM_FC #green
+    interface NetworkState as NMIF #orange
+}
+
+package PHM {
+    component PlatformHealthManager as PHM_FC #green
+}
+
+package PER {
+    component Persistency as PER_FC #green
+}
+
+package Application {
+    component AdaptiveApplication as AA #green
+}
+
+package EXM {
+    component ExecutionManager as EXM_FC #green
+}
+
+package STM {
+
+    ' NM-STM
+    component NetworkManager as CNM #blue
+
+    ' EXM-STM
+    component [librb-executionclient] as libexm #grey
+    interface ExecutionClientIF as EXCLIF #orange
+
+    component [librb-stateclient] as libstate #grey
+    interface StateClientIF as STATEIF #orange
+
+    ' LOG-STM
+    component [log-framework-if] as liblog #grey
+
+    ' UCM-STM
+    component UpdateRequest as CUR #blue
+    interface UpdateRequestIF as URIF #blue
+
+    ' PER-STM
+    interface GetSetValueIF as PERIF #orange
+    component PersistencyHandler as CPER #orange
+    component [librb-per] as libper #grey
+
+    ' DIA-STM
+    component [librb-diag] as libdia #grey
+    interface DiagnosticMonitorIF as DMIF #blue
+    component DiagnosticMonitor as CDM #blue
+    interface "ECUResetRequestIF\nDiagnosticResetIF" as ECURIF #blue
+    component EcuResetRequest as CECURR #blue
+
+    ' PHM-STM
+    component [librb-phm-recovery-notification] as libnotphm #grey
+    component RecoveryAction as CRA #blue
+    interface RecoveryHandler as RHIF #blue
+
+    component [librb-phm] as libphm #grey
+    component SupervisionHandler as CSH #blue
+    interface ReportCheckpoint as CPIF #blue
+
+    ' STM-App
+    interface UpdateAllowedServiceIF as UALLIF #blue
+    component UpdateAllowedService as CUALL #blue
+
+    interface StateMachineServiceIF as SMSIF #blue
+    component StateMachineService as CSMS #blue
+    
+    interface TriggerOutStateMachineIF as TOSMIF #blue
+    component TriggerOut_StateMachine as CTOSM #blue
+
+    interface TriggerOutFunctionGroupIF as TOFGIF #blue
+    component TriggerOut_FunctionGroup as CTOFG #blue
+
+    ' More STM SwComponents
+    component StateMachineManager as CSMM #orange
+    component FunctionGroupManager as CFGM #orange
+    component EventHandler as CEH #orange
+    component PluginManager as CPM #orange
+    interface "ConfigManagerIF\n[all plugins,\nSMM\nEH,\nFGM]" as ECUCFGIF #orange
+    component ConfigManager as CECUCFG #orange
+    component TimeoutSystem as CTOUTS #orange
+}
+
+package DIA {
+    component DiagnosticManager as DM_FC #green
+}
+
+package LOG {
+    component AraLog as LOG_FC #green
+}
+
+' ------EXM-STM------
+EXM_FC -down- libstate
+libstate -down- STATEIF
+
+EXM_FC -down- libexm
+libexm -down- EXCLIF
+
+' ------LOG-STM------
+LOG_FC -down- liblog
+
+' -----UCM-STM-------
+URIF -- CUR
+UCM_FC --( URIF
+CUR -right- CUALL
+CUR -down- CPER
+
+' ------App-STM-----
+AA -down-( SMSIF
+SMSIF -down- CSMS
+
+AA -down-( TOSMIF
+TOSMIF -down- CTOSM
+
+AA -down-( UALLIF
+UALLIF -down- CUALL
+
+AA .down.( TOFGIF
+TOFGIF .down. CTOFG
+CTOFG .down. CFGM
+
+' -----SMM interaction-----
+CSMM -right- CFGM
+CUR -down- CSMM
+
+CSMM -down- CRA
+CSMM -down- CSH
+
+CSMM -down- CNM
+
+CSMS -down- CSMM
+CTOSM -down- CSMM
+
+STATEIF -down- CFGM
+
+CSMM .down. CECURR
+CFGM -down- CDM
+
+CSMM -down- CPER
+
+' -----ECUCFG interaction-----
+CECUCFG -down- ECUCFGIF
+
+' -------PER-STM -----
+CPER -down-( PERIF
+PERIF -down- libper
+libper -down- PER_FC
+
+' -----DIA-STM------
+CECURR .down.( ECURIF
+CDM -down-( DMIF
+ECURIF .down. libdia
+DMIF -down- libdia
+libdia -down- DM_FC
+
+' ------PHM-STM------
+CRA -down-( RHIF
+RHIF -down- libnotphm
+libnotphm -down- PHM_FC
+
+CSH -down-( CPIF
+CPIF -down- libphm
+libphm -- PHM_FC
+
+' -------NM-STM -----
+CNM -down-( NMIF
+NMIF -down- NM_FC
+
+' ----helper connections-----
+CSMM -[hidden]down- CPER
+PER -[hidden]right- NM
+NM -[hidden]right- PHM
+libper -[hidden]right- CNM
+PHM -[hidden]right- DIA
+
+liblog -[hidden]down- CEH 
+CEH -[hidden]down- CPM
+CPM -[hidden]down- CTOUTS
+
+EXCLIF -[hidden]down- CECUCFG
+
+CUALL -[hidden]right- CSMS
+CSMS -[hidden]right- CTOSM
+CTOSM -[hidden]right- CTOFG
+
+libstate -[hidden]right- libexm
+
+@enduml

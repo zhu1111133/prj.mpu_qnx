@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="2971fa56-d427-4ca6-bdeb-23004d28d64b">
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Machines</SHORT-NAME>
+              <ELEMENTS>
+                <MACHINE>
+                  <SHORT-NAME>FlexibleSafety</SHORT-NAME>
+                  <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/RB/VRTE/MachineDesign/FlexibleSafety_MD</MACHINE-DESIGN-REF>
+                  <MODULE-INSTANTIATIONS>
+                    <IAM-MODULE-INSTANTIATION>
+                      <SHORT-NAME>IAMCfg</SHORT-NAME>
+                      <GRANT-REFS>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/Grants/TextTransferOfferServiceUDGrant</GRANT-REF>
+                        <GRANT-REF DEST="COM-FIELD-GRANT">/RB/VRTE/Grants/TextTransferFieldRecieverUDGrant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/Grants/TextTransferMethodProviderGrant</GRANT-REF>
+                        <GRANT-REF DEST="COM-FIND-SERVICE-GRANT">/RB/VRTE/Grants/TextTransferFindServiceUDGrant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/Grants/TextTransferMethodProviderUDGrant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/Grants/TextTransferMethodRecieverUDGrant</GRANT-REF>
+                        <GRANT-REF DEST="COM-FIND-SERVICE-GRANT">/RB/VRTE/Grants/TextTransferFindServiceUDGrant_1</GRANT-REF>
+                        <GRANT-REF DEST="COM-EVENT-GRANT">/RB/VRTE/Grants/TextTransferEventProviderUDGrant</GRANT-REF>
+                        <GRANT-REF DEST="COM-EVENT-GRANT">/RB/VRTE/Grants/TextTransferEventConsumerUDGrant</GRANT-REF>
+                        <GRANT-REF DEST="COM-FIELD-GRANT">/RB/VRTE/Grants/TextTransferFeildGrant</GRANT-REF>
+                        <GRANT-REF DEST="COM-EVENT-GRANT">/RB/VRTE/Grants/TextTransferEventProviderGrant</GRANT-REF>
+                        <GRANT-REF DEST="COM-EVENT-GRANT">/RB/VRTE/Grants/TextTransferEventConsumerGrant</GRANT-REF>
+                        <GRANT-REF DEST="COM-FIND-SERVICE-GRANT">/RB/VRTE/Grants/TextTransferFindServiceGrant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/Grants/TextTransferRecieverGrant</GRANT-REF>
+                        <GRANT-REF DEST="COM-FIELD-GRANT">/RB/VRTE/Grants/TextTransferFieldProviderUDGrant</GRANT-REF>
+                        <GRANT-REF DEST="COM-FIELD-GRANT">/RB/VRTE/Grants/TextTransferFeildProviderGrant</GRANT-REF>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/Grants/TextTransferOfferServiceGrant</GRANT-REF>
+                      </GRANT-REFS>
+                      <LOCAL-COM-ACCESS-CONTROL-ENABLED>true</LOCAL-COM-ACCESS-CONTROL-ENABLED>
+                      <REMOTE-ACCESS-CONTROL-ENABLED>false</REMOTE-ACCESS-CONTROL-ENABLED>
+                    </IAM-MODULE-INSTANTIATION>
+                    <OS-MODULE-INSTANTIATION>
+                      <SHORT-NAME>OsModuleInstantiation_IAM</SHORT-NAME>
+                      <RESOURCE-GROUPS>
+                        <RESOURCE-GROUP>
+                          <SHORT-NAME>ResourceGroup_FlexibleSafety</SHORT-NAME>
+                        </RESOURCE-GROUP>
+                      </RESOURCE-GROUPS>
+                    </OS-MODULE-INSTANTIATION>
+                  </MODULE-INSTANTIATIONS>
+                </MACHINE>
+                <FUNCTION-GROUP-SET>
+                  <SHORT-NAME>FlexibleSafetyFunctionGroupSet</SHORT-NAME>
+                  <FUNCTION-GROUPS>
+                    <MODE-DECLARATION-GROUP-PROTOTYPE>
+                      <SHORT-NAME>MachineFG</SHORT-NAME>
+                      <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/RB/VRTE/Mode_Declaration_Groups/MachineFG</TYPE-TREF>
+                    </MODE-DECLARATION-GROUP-PROTOTYPE>
+                    <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+                      <SHORT-NAME>DefaultFG</SHORT-NAME>
+                      <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/RB/VRTE/Mode_Declaration_Groups/DefaultFG</TYPE-TREF>
+                    </MODE-DECLARATION-GROUP-PROTOTYPE>
+                  </FUNCTION-GROUPS>
+                </FUNCTION-GROUP-SET>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>MachineDesign</SHORT-NAME>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>CommuncationClusters</SHORT-NAME>
+              <ELEMENTS>
+                <ETHERNET-CLUSTER>
+                  <SHORT-NAME>FlexibleSafety_MD_EthernetCluster</SHORT-NAME>
+                  <ETHERNET-CLUSTER-VARIANTS>
+                    <ETHERNET-CLUSTER-CONDITIONAL>
+                      <PHYSICAL-CHANNELS>
+                        <ETHERNET-PHYSICAL-CHANNEL>
+                          <SHORT-NAME>FlexibleSafety_MD_PhysicalChannel</SHORT-NAME>
+                          <NETWORK-ENDPOINTS>
+                            <NETWORK-ENDPOINT>
+                              <SHORT-NAME>FlexibleSafety_MD_EthernetCluster</SHORT-NAME>
+                              <NETWORK-ENDPOINT-ADDRESSES>
+                                <IPV-4-CONFIGURATION>
+                                  <IPV-4-ADDRESS>127.0.0.1</IPV-4-ADDRESS>
+                                </IPV-4-CONFIGURATION>
+                              </NETWORK-ENDPOINT-ADDRESSES>
+                            </NETWORK-ENDPOINT>
+                            <NETWORK-ENDPOINT>
+                              <SHORT-NAME>FlexibleSafety_SD_EthernetCluster</SHORT-NAME>
+                              <NETWORK-ENDPOINT-ADDRESSES>
+                                <IPV-4-CONFIGURATION>
+                                  <IPV-4-ADDRESS>127.0.0.1</IPV-4-ADDRESS>
+                                </IPV-4-CONFIGURATION>
+                              </NETWORK-ENDPOINT-ADDRESSES>
+                            </NETWORK-ENDPOINT>
+                          </NETWORK-ENDPOINTS>
+                        </ETHERNET-PHYSICAL-CHANNEL>
+                      </PHYSICAL-CHANNELS>
+                    </ETHERNET-CLUSTER-CONDITIONAL>
+                  </ETHERNET-CLUSTER-VARIANTS>
+                </ETHERNET-CLUSTER>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

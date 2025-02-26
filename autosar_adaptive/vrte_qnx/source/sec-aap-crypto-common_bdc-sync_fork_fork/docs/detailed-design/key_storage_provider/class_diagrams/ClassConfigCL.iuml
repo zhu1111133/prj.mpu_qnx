@@ -1,0 +1,11 @@
+@startuml configClass
+set namespaceseparator ::
+interface svc::crypto::config::IKeyManagerConfig
+
+class svc::crypto::config::ConfigFactory
+{
+    +bool Init(const std::string& keyParserType, const std::string& rootPath)
+    +IKeyManagerConfig& GetInstance()
+    +bool IsEcuCfgConfigSelected()
+}
+@enduml

@@ -1,0 +1,66 @@
+@startuml
+skinparam groupInheritance 1
+skinparam linetype polyline
+
+set namespaceSeparator ::
+
+exm::em::ExecutionManagerBase o-- exm::utils::ITimeoutServer
+exm::em::ExecutionManagerBase o-- exm::fds::FileDescriptorServer
+
+exm::em::ExecutionManagerBase o-- exm::rep::Reporter
+exm::em::ExecutionManagerBase o-- exm::prd::ProcessDriver
+exm::em::ExecutionManagerBase o-- exm::apl::ApplicationLauncher
+exm::em::ExecutionManagerBase o-- exm::apw::ApplicationWorker
+exm::em::ExecutionManagerBase o-- exm::mfe::ManifestFrontEnd
+exm::em::IEarlyAppAccessor <|-- exm::mfe::ManifestFrontEnd
+
+class exm::em::ExecutionManagerBase #LightCyan {
+__ Variables __
+{static} uint32_t EXMD_MAXTIMEOUTS
+{static} uint32_t POLLING_TIME
+{static} uint16_t SIGNALPOLLING_TIME
+{static} uint16_t SIGNAL_REG_MAX
+# utils::ITimeoutServer& toutserver
+# fds::FileDescriptorServer fdsObject
+# mfe::ManifestFrontEnd mfeObject
+# rep::Reporter repObject
+# prd::ProcessDriver prdObject
+# apl::ApplicationLauncher aplObject
+# apw::ApplicationWorker apwObject
+# utils::Thread signalThread
+# char* helpMessage
+# bool cancelFlag
+__ Methods __
++ explicit ExecutionManagerBase(utils::ITimeoutServer& timeoutServer)
++  ~ExecutionManagerBase( )
++  ExecutionManagerBase(const ExecutionManagerBase&)
++ StdReturnType start(ldr::ILoaderControl& ldrctrl)
++ void routine( )
++ void cancel( )
++ void join( )
++ StdReturnType ParseArguments(Integer argc, char* argv[])
++ log::ILogStaticDataAccessor& getILogStaticDataAccessor( )
++ fga::IFuncGroupUniqueIdTranslator& getIFuncGroupUniqueIdTranslator( )
+#  StartEMUserMode( )
+#  CancelEMUserMode( )
+#  JoinEMUserMode( )
+#  ExtendOptString(OptString& opt_string)
+#  ParseMoreArguments(Integer selection)
+#  GetSubclassHelpMessage( )
+#  em_scheduling(ldr::ILoaderControl& ldrctrl)
+#  SetTerminateBehavior( )
+#  RegisterSignalHandlers( )
+#  SignalHandler(int signal)
+}
+
+interface exm::em::IEarlyAppAccessor {
+__ Variables __
+__ Methods __
++ IEarlyAppAccessor()
++ ~IEarlyAppAccessor()
++ StdReturnType GetListOfAppByRole(utils::AppRole role, AppInstIds& appInstIds) = 0
++ StdReturnType GetFullListOfApps(AppInstIds& appInstIds) = 0
++ StdReturnType GetEmProcessConfig(cfgldr::EmProcessConfig& emProcessConfig) = 0
+}
+
+@enduml

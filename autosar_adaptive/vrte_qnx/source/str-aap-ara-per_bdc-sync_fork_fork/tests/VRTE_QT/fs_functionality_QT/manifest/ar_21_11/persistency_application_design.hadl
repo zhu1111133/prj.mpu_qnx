@@ -1,0 +1,32 @@
+import AUTOSAR.StdTypes.int8_t
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.FileProxyIF1
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.KVSIF1
+
+package RB.VRTE.PER.APP_DESIGN.APP_SWC_TYPE{
+	component ASWC1 {
+		require DB1_R_PORT for KVSIF1
+		bidirectional File_R_Port for FileProxyIF1
+	}
+}
+package RB.VRTE.PER.APP_DESIGN.INTERFACES {
+	interface<PerKeyValueStorage> KVSIF1 {
+		minimumSustainedSize = 1024
+		redundancy = REDUNDANT
+		updateStrategy = DELETE
+		dataTypeForSerializationRefs of int8_t
+	}
+	interface<PerFileStorage> FileProxyIF1 {
+		fileType = TEXT_FILE
+		encoding = "encodingText"
+		maxNumberOfFiles = 3
+		minimumSustainedSize = 1024
+		redundancy = REDUNDANT
+		updateStrategy = DELETE
+		fileElement FileArray1_File1 = {
+			fileName = "File1"
+		}
+		fileElement FileArray1_File2 = {
+			fileName = "File2"
+		}
+	}
+}

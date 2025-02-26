@@ -1,0 +1,51 @@
+@startuml
+
+title Service Definition
+
+    class ServiceDefinition {
+        
+        -ara::com::someip::service_t ServiceID
+        -std::string ServiceName
+        -ara::com::someip::instance_id_t InstanceID
+        -std::string InstanceName
+        -bool ServiceInstanceIsOfferedByDomain
+        -bool ServiceInstanceIsRequiredByDomain
+    }
+
+    entity EventDefinition {
+        ara::com::someip::event_t EventID
+        std::string EventName
+        bool structValid
+        com::someip::ElementSecOcConfig secOcConfig
+    }
+
+    entity MethodDefinition{
+        ara::com::someip::method_t MethodID
+        std::string MethodName
+        bool structValid
+    }
+
+    entity FieldDefinition{
+        std::string FieldName
+        ara::com::someip::event_t FieldNotifierID
+        ara::com::someip::method_t FieldGetterID
+        ara::com::someip::method_t FieldSetterID
+        std::array<uint8_t, 3> FieldHasNotifierGetterSetter
+        bool structValid
+    }
+
+    entity InstanceSecOcConfig
+    {
+        std::string authAlgorithm
+        uint16_t authInfoTxLength
+        uint16_t freshnessValueLength
+        uint16_t freshnessValueTxLength
+        bool structValid
+    }
+
+    ServiceDefinition -down-> EventDefinition
+    ServiceDefinition -down-> MethodDefinition
+    ServiceDefinition -down-> FieldDefinition
+    ServiceDefinition -down-> InstanceSecOcConfig
+
+@enduml

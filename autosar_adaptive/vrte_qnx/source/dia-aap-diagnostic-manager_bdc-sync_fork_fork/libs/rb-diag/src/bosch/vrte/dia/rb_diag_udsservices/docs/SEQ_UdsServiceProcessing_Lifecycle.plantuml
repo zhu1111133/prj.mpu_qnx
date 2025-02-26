@@ -1,0 +1,89 @@
+@startuml
+' @copyright 2021-2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+
+title rb-diag: UDS Service Processing - Lifecycle
+skinparam wrapWidth 200
+
+participant "ara::diag::internal::\nExampleUdsServiceHandler::Impl" as handler
+participant "bosch::vrte::dia::rb_diag_udsservices::ara_com::\nAraComUdsServiceSkeletonFactory" as skeleton_factory
+boundary "bosch::vrte::dia::rb_diag_udsservices::ara_com::\nAraComUdsServiceSkeleton" as skeleton
+
+
+== Initialization ==
+
+[->handler**: m_impl = std::make_shared<Impl>(\nara_diag_instance_specifier, interfaceObj=this)
+activate handler
+    handler->skeleton_factory**: AbstractUdsServiceSkeletonFactory::getConcreteFactory()
+    handler->skeleton_factory++: udsServiceSkeleton = getSkeleton(ara_diag_instance_specifier, request_type)
+        skeleton_factory->skeleton_factory: skeleton = processSkeleton.lock()
+        opt skeleton is not valid
+            skeleton_factory->skeleton_factory: std::lock_guard create_lock(creationMutex)
+            opt processSkeleton.expired()
+                note left: Recheck for ""processSkeleton.expired()"" necessary in case another thread created the skeleton in between.
+                opt flatBufferPtr is nullptr || flatBufferPtr->serviceHandler() is nullptr
+                skeleton_factory->handler: Log error and abort
+                end
+                handler -> handler++ : serviceHandler = flatBufferPtr->serviceHandler()->Get( 0U )
+                opt serviceHandler is nullptr || serviceHandler->instanceSpecifier() is nullptr
+                skeleton_factory->handler: Log error and abort
+                end
+                skeleton_factory->skeleton**: skeleton = std::make_shared<AraComUdsServiceSkeleton>( ara::core::InstanceSpecifier( serviceHandler->instanceSpecifier()->str() ) )
+                skeleton_factory->skeleton_factory: processSkeleton = skeleton
+            end
+        end
+        return skeleton
+    return
+
+[->handler++: implRegisterHandler(m_impl)
+    handler->skeleton++: registerHandler(ara_diag_instance_specifier, m_impl)
+        skeleton->skeleton: result = handlers.emplace(ara_diag_instance_specifier, m_impl)
+        opt !result.second
+            skeleton->skeleton: registered_service_handler = result.first->second
+            note left: Key was already in the map.
+            break registered_service_handler != m_impl
+                skeleton->skeleton: Log error and return error code
+            end
+        end
+        return
+    return
+
+...
+
+[->handler++: offer()
+    handler->handler: isOffered = true
+    handler->handler++: implOffer()
+        handler->skeleton++: udsServiceSkeleton.offer()
+            skeleton->skeleton: offerCount++
+            opt first
+                skeleton->skeleton++:ServiceHandlerSkeleton::Offer()
+                    skeleton->>]: Offer ara::com service
+                    return
+            end
+            return
+        return
+    return
+...
+
+== Destruction ==
+[->handler++: stopOffer()
+    handler->handler++: implStopOffer()
+        handler->skeleton++: udsServiceSkeleton.stopOffer()
+            skeleton->skeleton: offerCount--
+            opt last
+                skeleton->skeleton++: ServiceHandlerSkeleton::StopOffer()
+                    skeleton->>]: Stop offering ara::com service
+                    return
+            end
+            return
+        return
+    handler->handler: isOffered = false
+    return
+
+...
+
+[->handler++: ~EcuResetRequest()
+    handler->skeleton!!: [Last shared_ptr destroyed]
+    return
+destroy handler
+
+@enduml

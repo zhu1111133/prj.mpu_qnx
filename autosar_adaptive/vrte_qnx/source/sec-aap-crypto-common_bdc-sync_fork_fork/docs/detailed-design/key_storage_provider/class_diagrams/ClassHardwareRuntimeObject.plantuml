@@ -1,0 +1,101 @@
+@startuml RuntimeDeployment
+set namespaceseparator ::
+!include ../../common/CustomSkin.iuml
+!include ClassConfigCL.iuml
+
+!include ClassIRuntimeObject.iuml
+'!include ClassDeploymentConfigFilemanagerCL.iuml
+
+'hide @unlinked
+
+class svc::crypto::ksp::deployment::HeapRuntimeObject
+{
+    # ara::core::Result<IRuntimeObject::RuntimeData> GetFormattedDataFromRuntimeHandle(\n\
+        ksp::IKeyStorageProvider::CryptoObjectContainerProps targetFormat) const 
+
+    - std::size_t mContainerCapacity
+    - ksp::IKeyStorageProvider::CryptoObjectContainerProps mContainerInfo
+    - std::size_t mContentSize
+    - ksp::IKeyStorageProvider::CryptoObjectContainerProps mContentInfo
+    - bool mIsContentImportData
+    - IRuntimeObject::RuntimeHandle mContent
+    
+}
+
+class svc::crypto::ksp::deployment::HardwareRuntimeObject
+{
+    + ara::core::Result<void> GetExportDataFromRuntimeHandle(RuntimeObjectType& exportData)
+    + ara::core::Result<void> \n\
+    GetPlainTextDataFromRuntimeHandle(RuntimeObjectType& plainTextData)
+
+    - providers::PersistentKeyStorage::Uptr getPersistentKeyManagerProvider(\n\
+        ara::crypto::ipc::crypto_providers::CryptoProviderId provider) const
+
+    - template<typename T>\n\
+    ara::core::Result<void> getDataFromProvider(RuntimeObjectType& data, T func)
+}
+
+class svc::crypto::providers::CryptoProviderRegistryFactory
+{
+    + static CryptoProviderRegistry& GetInstance()
+}
+
+class svc::crypto::providers::CryptoProviderRegistry
+{
+    + const Factory* GetFactory(ara::crypto::ipc::crypto_providers::CryptoProviderId provider)
+    + bool Init(const std::string& providersLibPath)
+    + void Deinit()
+}
+
+class svc::crypto::providers::Factory
+{
+    + PersistentKeyStorage::Uptr CreatePersistentKeyStorage() const
+    + EphemeralKeyStorage::Uptr CreateEphemeralKeyStorage() const
+    ..
+    + otherCryptoPrimitveCtxs
+}
+
+svc::crypto::ksp::deployment::IRuntimeObject <|-- svc::crypto::ksp::deployment::HeapRuntimeObject
+svc::crypto::ksp::deployment::HeapRuntimeObject <|-- svc::crypto::ksp::deployment::HardwareRuntimeObject
+
+
+package svc::crypto::ksp::deployment
+{
+    note left of HeapRuntimeObject
+    RuntimeKeyStore handler which is used
+    in case of FILESYSTEM deployment of keys.
+    The key data is stored during runtime in 
+    the heap memory. This deployment also
+    holds ephemeral plaintext key data in the
+    heap memory
+    end note
+
+    note right of HardwareRuntimeObject
+    RuntimeKeyStore handler which is used
+    in case of HARDWARE deployment of keys.
+    The key data of the hardware keyslot
+    is stored during runtime in the heap 
+    memory. This deployment is similar to 
+    Heapruntime except while key exporting, 
+    the call is routed to the underlying 
+    peristent key handler.
+    end note
+}
+
+interface svc::crypto::providers::PersistentKeyStorage
+
+svc::crypto::providers::CryptoProviderRegistry *-- svc::crypto::providers::Factory
+
+svc::crypto::ksp::deployment::HardwareRuntimeObject --> svc::crypto::config::ConfigFactory
+svc::crypto::ksp::deployment::HardwareRuntimeObject "1" o-- "1" svc::crypto::config::IKeyManagerConfig
+
+svc::crypto::config::IKeyManagerConfig <-- svc::crypto::config::ConfigFactory
+
+svc::crypto::ksp::deployment::HardwareRuntimeObject --> svc::crypto::providers::CryptoProviderRegistryFactory
+svc::crypto::providers::CryptoProviderRegistryFactory --> svc::crypto::providers::CryptoProviderRegistry
+svc::crypto::providers::Factory -> svc::crypto::providers::hardware::PersistantKeyStorageProvider
+svc::crypto::providers::PersistentKeyStorage <|-- svc::crypto::providers::hardware::PersistantKeyStorageProvider
+svc::crypto::ksp::deployment::HardwareRuntimeObject --> svc::crypto::providers::PersistentKeyStorage : uses >
+
+
+@enduml

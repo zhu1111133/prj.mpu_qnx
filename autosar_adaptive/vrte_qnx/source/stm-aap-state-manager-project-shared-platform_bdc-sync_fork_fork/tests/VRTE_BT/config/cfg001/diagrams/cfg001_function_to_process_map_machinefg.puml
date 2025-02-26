@@ -1,0 +1,46 @@
+@startuml
+
+title "Processes mapped to MachineFG FunctionGroupStates" 
+
+  rectangle "MachineFG" as mfg <<FunctionGroup>> {
+    rectangle "Restart" as mfg_restart <<FunctionGroupState>>
+    rectangle "RestartOs" as mfg_restartOs <<FunctionGroupState>>
+    rectangle "Shutdown" as mfg_shutdown <<FunctionGroupState>>
+    rectangle "ShutdownOs" as mfg_shutdownOs <<FunctionGroupState>>
+    rectangle "Startup" as mfg_startup <<FunctionGroupState>>
+    rectangle "Verify" as mfg_verify <<FunctionGroupState>>
+  }
+
+  rectangle "arapipcd" as arp <<Process>>
+  rectangle "dlt_daemon" as dlt <<Process>>
+  rectangle "rb_stm" as rbstm <<Process>>
+  rectangle "rb_phmd" as rphm <<Process>>
+  rectangle "phmrecoveryactionproxy_\nprocess" as phm <<Process>>
+  rectangle "rb_stm_\nnetwork_state_\nmockapp" as net_mockapp <<Process>>
+  rectangle "rb_stm_restart_os" as stm_restart <<Process>>
+  rectangle "rb_stm_shutdown_os" as stm_shutdown <<Process>>
+  rectangle "someip_domain_gateway" as someip <<Process>>
+
+  mfg_restart -[#00FF00]d-> arp
+  mfg_shutdown -[#00FF00]d-> arp
+  mfg_startup -[#00FF00]d-> arp
+  mfg_restart -[#FF0000]d-> dlt
+  mfg_shutdown -[#FF0000]d-> dlt
+  mfg_startup -[#FF0000]d-> dlt
+  mfg_verify --> phm
+  mfg_restart -[#0000FF]-> net_mockapp
+  mfg_shutdown -[#0000FF]-> net_mockapp
+  mfg_startup -[#0000FF]-> net_mockapp
+  mfg_shutdownOs --> stm_shutdown
+  mfg_restartOs --> stm_restart
+  mfg_restart -[#FFA500]-> rbstm
+  mfg_shutdown -[#FFA500]-> rbstm
+  mfg_startup -[#FFA500]-> rbstm
+  mfg_restart -[#800080]u-> rphm
+  mfg_shutdown -[#800080]u-> rphm
+  mfg_startup -[#800080]u-> rphm
+  mfg_restart -[#006400]u-> someip
+  mfg_shutdown -[#006400]u-> someip
+  mfg_startup -[#006400]u-> someip
+
+@enduml

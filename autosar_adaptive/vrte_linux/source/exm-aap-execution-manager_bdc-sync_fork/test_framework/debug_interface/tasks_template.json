@@ -1,0 +1,101 @@
+{
+    "version":"2.0.0",
+    "tasks":[
+        {
+            "type": "shell",
+            "label": "test build & run active",
+            "command": "./do_exm_tests.sh -A R1911 -L PRINTF -n ${command:extension.commandvariable.file.fileDirBasename}",
+            "args": [],
+            "options": {},
+            "presentation": {
+                "clear": true
+            },
+            "problemMatcher": [
+                "$gcc",
+                {
+                    "owner": "gtest",
+                    "fileLocation": [
+                        "autodetect",
+                        "${workspaceFolder}"
+                    ],
+                    "pattern": [
+                        {
+                            "regexp": "^(.+):(\\d+): (Failure)$",
+                            "file": 1,
+                            "location": 2,
+                            "severity": 3
+                        },
+                        {
+                            "regexp": "^(.+)$",
+                            "message": 1
+                        },
+                        {
+                            "regexp": "^(.+)$",
+                            "message": 1
+                        },
+                        {
+                            "regexp": "^(.+)$",
+                            "message": 1
+                        },
+                        {
+                            "regexp": "^(.+)$",
+                            "message": 1
+                        },
+                        {
+                            "regexp": "^(.+)$",
+                            "message": 1
+                        }
+                    ]
+                }
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "type": "shell",
+            "label": "build default",
+            "command": "./do_build_qnx_x86_64.sh R1911",
+            "args": [],
+            "options": {},
+            "presentation": {
+                "clear": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+        {
+            "type": "shell",
+            "label": "qemu prepare active test",
+            "command": "python3 test_framework/debug_interface/DebugInterface.py --prepare ${file}",
+            "args": [],
+            "options": {},
+            "presentation": {
+                "clear": true
+            }
+        },
+        {
+            "type": "shell",
+            "label": "qemu kill",
+            "command": "pkill qemu",
+            "args": [],
+            "options": {},
+            "presentation": {
+                "clear": true
+            }
+        },
+        {
+            "type": "shell",
+            "label": "qemu (re-)start",
+            "command": "./test_framework/qemu-run.sh",
+            "args": [],
+            "options": {},
+            "presentation": {
+                "clear": true
+            },
+            "problemMatcher": []
+        }
+    ]
+}

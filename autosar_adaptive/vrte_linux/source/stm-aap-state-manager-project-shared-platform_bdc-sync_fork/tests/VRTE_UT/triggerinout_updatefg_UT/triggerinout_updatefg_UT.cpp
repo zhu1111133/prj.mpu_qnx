@@ -1,0 +1,145 @@
+//=============================================================================
+// C O P Y R I G H T
+//-----------------------------------------------------------------------------
+// Copyright (c) 2018-2022 by DENSO Corporation. All rights reserved.
+//
+// This file is property of DENSO Corporation. Any unauthorized copy, use or
+// distribution is an offensive act against international law and may be
+// prosecuted under federal law. Its content is company confidential.
+//=============================================================================
+//
+/// @file      tests/VRTE_UT/triggerinout_updatefg_UT/triggerinout_updatefg_UT.cpp
+/// @brief     Unit test for CUpdateFgPlugin
+/// @copyright DENSO Corporation 2018-2022
+/// @author    VRTE StM Team
+//
+//=============================================================================
+
+/// <ts_dt>Description</ts_dt><ts_dd>Unit test for the CUpdateFgPlugin class.</ts_dd>
+
+#include "bosch/vrte/stm/ecucfg/mock_configmanagerproject.h"
+#include "mocks/bosch/vrte/stm/ecucfg/mock_configmanager.h"
+#include "mocks/bosch/vrte/stm/eh/mock_eventhandler.h"
+#include "mocks/bosch/vrte/stm/mock_logging.h"
+#include "mocks/bosch/vrte/stm/persistency/mock_ipersistencyhandler.h"
+#include "triggerinout_updatefgplugin.hpp"
+
+#include <gtest/gtest.h>
+
+using ::testing::_;
+using ::testing::Return;
+
+#ifndef STM_USES_STATIC_LINKING
+extern "C"
+{
+    extern bosch::vrte::stm::pluginmanager::CIPlugin* plugin_init();
+}
+#endif
+
+namespace bosch
+{
+namespace vrte
+{
+namespace stm
+{
+namespace eh
+{
+namespace test
+{
+
+#ifndef STM_USES_STATIC_LINKING
+/// <dt>Description</dt><dd>Initialize plugin</dd>
+/// <dt>Expected result</dt><dd>Plugin is initialized</dd>
+TEST(CUpdateFgPlugin, initPlugin)
+{
+    EXPECT_NE(nullptr, plugin_init());
+}
+#endif
+
+/// <dt>Description</dt><dd>Instantiate external interface</dd>
+/// <dt>Expected result</dt><dd>Interface is initiliazed</dd>
+TEST(CUpdateFgPlugin, createExternalInterface)
+{
+    auto                                           pluginHandle = std::make_shared<CUpdateFgPlugin>();
+    eh::testing::CMockEventHandler                 eh;
+    ecucfg::testing::CMockConfigManager            ecucfg;
+    persistency::testing::CMockIPersistencyHandler persistency;
+    EXPECT_CALL(eh, intRegisterAtEventHandler).Times(1);
+    EXPECT_CALL(eh, intRemoveClientAtEventHandler).Times(1);
+    std::vector<ecucfg::FunctionGroupInfo> fgDataList = {{"UpdateFG", "On", {"On, Off"}, {}, true}};
+    EXPECT_CALL(ecucfg, getFGDataInfoList()).WillOnce(Return(fgDataList));
+    // We do not test the config elements given to the wrapper. This is outside the scope of unit test
+    pluginHandle->createExternalInterfaces(eh, ecucfg, persistency);
+    pluginHandle.reset();
+}
+
+/// <dt>Description</dt><dd>Destroy external interface</dd>
+/// <dt>Expected result</dt><dd>Interface is destroyed</dd>
+TEST(CUpdateFgPlugin, destroyExternalInterface)
+{
+    auto                                           pluginHandle = std::make_shared<CUpdateFgPlugin>();
+    eh::testing::CMockEventHandler                 eh;
+    ecucfg::testing::CMockConfigManager            ecucfg;
+    persistency::testing::CMockIPersistencyHandler persistency;
+    EXPECT_CALL(eh, intRegisterAtEventHandler).Times(1);
+    EXPECT_CALL(eh, intRemoveClientAtEventHandler).Times(1);
+    std::vector<ecucfg::FunctionGroupInfo> fgDataList = {{"UpdateFG", "On", {"On, Off"}, {}, true}};
+    EXPECT_CALL(ecucfg, getFGDataInfoList()).WillOnce(Return(fgDataList));
+    // We do not test the config elements given to the wrapper. This is outside the scope of unit test
+    pluginHandle->createExternalInterfaces(eh, ecucfg, persistency);
+    pluginHandle->destroyExternalInterfaces();
+    pluginHandle.reset();
+}
+
+/// <dt>Description</dt><dd>Instantiate external interface without configuring it in ecucfg</dd>
+/// <dt>Expected result</dt><dd>An error trace is observed</dd>
+TEST(CUpdateFgPlugin, createExternalInterface_fgNotConfiguredInEcuCfg_observeErrorTrace)
+{
+    auto                                           pluginHandle = std::make_shared<CUpdateFgPlugin>();
+    eh::testing::CMockEventHandler                 eh;
+    ecucfg::testing::CMockConfigManager            ecucfg;
+    persistency::testing::CMockIPersistencyHandler persistency;
+    EXPECT_CALL(eh, intRegisterAtEventHandler).Times(1);
+    EXPECT_CALL(eh, intRemoveClientAtEventHandler).Times(1);
+    std::vector<ecucfg::FunctionGroupInfo> fgDataList = {{"UnknownFG", "On", {"On, Off"}, {}, true}};
+    EXPECT_CALL(ecucfg, getFGDataInfoList()).WillOnce(Return(fgDataList));
+    {
+        bosch::vrte::stm::testing::CCaptureTraces traces;
+
+        pluginHandle->createExternalInterfaces(eh, ecucfg, persistency);
+
+        EXPECT_TRUE(traces.contains(CLogger::LogLevel::Error, "Not found the information of"));
+    }
+
+    pluginHandle.reset();
+}
+
+/// <dt>Description</dt><dd>Try to create an already created interface</dd>
+/// <dt>Expected result</dt><dd>Request is rejected and situation is logged</dd>
+TEST(CUpdateFgPlugin, createExternalInterface_interfaceIsAlreadyCreated_rejectAndLog)
+{
+    auto                                           pluginHandle = std::make_shared<CUpdateFgPlugin>();
+    eh::testing::CMockEventHandler                 eh;
+    ecucfg::testing::CMockConfigManager            ecucfg;
+    persistency::testing::CMockIPersistencyHandler persistency;
+    EXPECT_CALL(eh, intRegisterAtEventHandler).Times(1);
+    EXPECT_CALL(eh, intRemoveClientAtEventHandler).Times(1);
+    std::vector<ecucfg::FunctionGroupInfo> fgDataList = {{"UpdateFG", "On", {"On, Off"}, {}, true}};
+    EXPECT_CALL(ecucfg, getFGDataInfoList()).WillOnce(Return(fgDataList));
+    // We do not test the config elements given to the wrapper. This is outside the scope of unit test
+    pluginHandle->createExternalInterfaces(eh, ecucfg, persistency);
+
+    bosch::vrte::stm::testing::CCaptureTraces traces;
+
+    pluginHandle->createExternalInterfaces(eh, ecucfg, persistency);
+
+    EXPECT_TRUE(traces.contains(CLogger::LogLevel::Warn, "External interfaces have already been created for"));
+
+    pluginHandle.reset();
+}
+
+}  // namespace test
+}  // namespace eh
+}  // namespace stm
+}  // namespace vrte
+}  // namespace bosch

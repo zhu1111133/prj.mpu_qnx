@@ -1,0 +1,29 @@
+** Structure Coverage **
+--------------------------------------------
+ Node name | members | missing | coverage 
+--------------------------------------------
+ Root              2         0    100.00% 
+ Watchdog          7         0    100.00% 
+ PhmConfig         9         0    100.00% 
+--------------------------------------------
+ Total            16         0    100.00% 
+--------------------------------------------
+
+** Transform Coverage **
+------------------------------------------------------------------------------------
+ Type           | Node name           | statements | missing | partial | coverage 
+------------------------------------------------------------------------------------
+ rootentrypoint   SoftwareCluster                5         0         0    100.00% 
+ function         hasPhmMachineConfig            3         0         0    100.00% 
+ function         hasPhmModuleConfig             3         0         0    100.00% 
+ function         hasWatchdogConfig              3         0         0    100.00% 
+ function         navigateToWatchdogs            9         0         0    100.00% 
+ function         addWatchdogConfig             27         0         0    100.00% 
+ function         isAbsolutePath                 4         0         0    100.00% 
+ function         addPhmModuleConfig            50         0         0    100.00% 
+ function         navigateToMachine             10         0         0    100.00% 
+ function         navigateToPhmConfig           11         0         0    100.00% 
+------------------------------------------------------------------------------------
+ Total                                         125         0         0    100.00% 
+------------------------------------------------------------------------------------
+

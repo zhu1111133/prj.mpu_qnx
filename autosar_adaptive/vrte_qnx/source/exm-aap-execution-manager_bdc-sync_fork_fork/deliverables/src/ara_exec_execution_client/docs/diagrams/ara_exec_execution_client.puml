@@ -1,0 +1,65 @@
+@startuml
+
+set namespaceSeparator ::
+
+abstract class ara::exec::IExecutionClient
+interface ara::exec::IExecutionClient
+
+ara::exec::IExecutionClient <|-- ara::exec::ExecutionClient
+ara::exec::ExecutionClient ..> ara::exec::ExecutionState : uses
+
+exm::exclt::ExecutionClientImpl --> exm::exclt::ExecutionState : uses
+
+ara::exec::ExecutionClient *. exm::exclt::ExecutionClientImpl : implements
+note as N5 #LightCoral
+
+    The ara::exec::IExecutionClient interface of librb-ara-exec.so 
+    has a pseudo implemenation in the file   
+    ara::exec::ExecutionClientR211.cpp 
+    This pseudo implementation is used to access 
+    the actual implementation in
+    exm::exclt::ExecutionClientImpl
+    
+end note
+
+interface ara::exec::IExecutionClient #LightCyan {
+    __ Variables __
+    __ Methods __
+    + ~IExecutionClient()
+{abstract} + ara::core::Result<void> ReportExecutionState(ara::exec::ExecutionState state) const
+} 
+
+class ara::exec::ExecutionClient  {
+    __ Variables __
+    - exm::exclt::ExecutionClientImpl& client
+    __ Methods __
+    + ExecutionClient() noexcept
+    + ~ExecutionClient() noexcept
+    + ExecutionClient(const ExecutionClient&)
+    + ExecutionClient& operator=(const ExecutionClient&)
+    + ara::core::Result<void> ReportExecutionState(ExecutionState state) const noexcept
+}
+
+class ara::exec::ExecutionState
+{
+    -kRunning : Integer
+}
+
+class exm::exclt::ExecutionState
+{
+    -kRunning : Integer
+    -kTerminating : Integer
+}
+
+class exm::exclt::ExecutionClientImpl #LightGoldenRodYellow {
+    __ Variables __
+    - int32_t envVar
+    - exm::utils::PipcChannel pipcc
+    __ Methods __
+    + ExecutionClientImpl() 
+    + ~ExecutionClientImpl() 
+    + StdReturnType ReportExecutionState(const exm::exclt::ExecutionState state)
+}
+
+
+@enduml

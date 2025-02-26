@@ -1,0 +1,8 @@
+CTEST: MFE_FGC_CT.GetFuncGroup_GetFuncGroupId_GetFuncGroupState_GetFuncGroupStateId
+FuncGroupController::HandleSetStateMessage() - FuncGroupData::GetFuncGroupId returned valid FG id
+FuncGroupData::GetFuncGroupStateId returned valid FG state id
+FuncGroupData::GetFuncGroup successfully retrieved FG
+FuncGroupData::GetFuncGroupState successfully retrieved FG state
+CTEST: MFE_FGC_CT.ResourceGroup_GetOrCreate_ResourceGroup_SetBudget
+ResourceGroupData::ResourceGroup_GetOrCreate successfully executed
+ResourceGroupData::ResourceGroup_SetBudget successfully executed

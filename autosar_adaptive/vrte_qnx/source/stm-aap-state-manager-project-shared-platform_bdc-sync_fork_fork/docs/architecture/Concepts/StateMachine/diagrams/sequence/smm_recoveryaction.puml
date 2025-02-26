@@ -1,0 +1,176 @@
+@startuml
+title RecoveryActions in SMM scope 
+participant "app" as req
+box phm
+    participant "phm-recovery-lib" as phm_lib
+end box
+box stm
+    participant "SM_1 service" as sms
+    participant "RecoveryActionAsync" as phm_if
+    participant "SMM" as smm
+    participant "SM_1" as sm1
+    participant "FGM" as fgm
+end box
+box exm
+    participant exm
+end box
+participant "process" as pro_a
+
+activate req
+activate phm_lib
+activate sms
+activate phm_if
+activate smm
+activate sm1
+activate fgm
+activate exm
+
+== STM CONSTRUCTOR ==
+phm_if -> phm_lib: ara::phm::RecoveryAction\n(ara::core::InstanceSpecifier) : \ncreate the RecoveryAction
+note right 
+  ara::core::InstanceSpecifier hardcoded(defined in PHM).
+  In future it will be derived from configuration.
+end note 
+phm_if ->> phm_lib: Offer() : Start recovery action
+
+== PROCESS STARTS SUPERVISION ==
+fgm <<- smm: Change\nFunctionGroup\nstate\nevent
+fgm ->>  exm : StateClient::SetState\n("DefaultFG", "On")
+exm -> pro_a : spawn()
+activate pro_a
+loop many times
+    pro_a -> phm_lib : ReportCheckpoint()
+end
+exm -->> fgm : Result of SetState \nvia the  ara::core::Future
+
+== ERROR OCCURS ==
+note across
+    An error occured in a process from DefaultFG
+
+    It is irrelevant, if it occured during a FunctionGroupState transition or after.
+
+    As long as PHM is supervising the process and/or the FunctionGroup, PHM will trigger a RecoveryAction.
+end note 
+
+note left of pro_a
+  <color:red>**reportCheckpoint() not in time or wrong checkpoint reported**</color>
+end note
+pro_a -> phm_lib : ReportCheckpoint()
+
+== RECOVERY ACTION REQUEST AND FAILED EXAMPLE ==
+phm_lib ->> phm_if: RecoveryHandlerAsync(\n    struct{145,"DefaultFG"},\n    <TypeOfSupervision>)
+
+note right phm_lib
+    ExecutionErrorEvent:
+    - ExecutionError: 145
+    - FunctionGroup: DefaultFG
+
+    Type of supervision: not relevant
+end note
+
+phm_if ->> smm : EV_EH_SET_SM_EXEC_ERROR_EVENT;\nDefaultFG;145
+
+smm -> smm : retrieves impacted SM
+
+note right of smm 
+    Based on the DefaultFG and the :need:`SWS_SM_CONSTR_00013` 
+    the impacted StateMachine can be easily found
+
+    SM_1 contains DefaultFG
+end note 
+
+note right of smm #FFFF00 : SWS_SM_00601
+smm -> sm1 : ErrorRecoveryOngoing = true
+
+group #Pink SM_1 in ErrorRecovery phase SWS_SM_00605
+    req ->> sms : RequestState(100)
+    sms -> smm : EV_EH_SET_SM_STATE;SM_1;100
+    smm -> sm1 : validate transition allowed
+    smm <-- sm1 : NOK
+    sms <<-- smm : EV_EH_SET_SM_STATE_RECOVERY_TRANSITION_ONGOING
+    req <<-- sms : kRecoveryTransitionOngoing
+    note left of sms #FFFF00 : SWS_SM_00605
+end
+
+smm -> smm : retrieve "nextState"\n from Error table
+
+opt #Pink SM_1 has current ongoing request
+    note right of smm #FFFF00 : SWS_SM_00601
+    note right of smm
+        Assuming, that the original request from the failed StateMachineState transition was 2001, 
+        the event informing that the transition was failed would be EV_EH_SET_SM_STATE_TRANSITION_FAILED;SM_1;2001
+    end note
+    smm -> sm1 : stopCurrentRequest()
+    sm1 -->> sms: EV_EH_SET_SM_STATE_TRANSITION_FAILED;SM_1;2001
+end opt
+
+smm -> sm1 : transition request to S_Recovery
+
+group #CCCCCC ActionItems in SM_1::S_Recovery ActionList
+    sm1 ->> fgm : EV_EH_SET_FG_STATE;UpdateFG;Off
+
+    alt FG and FG-state of the current recovery action are different to the previous one
+
+        fgm ->> exm : setState(UpdateFG,Off)
+        exm -->> fgm : return (OK)
+        fgm -->> smm : EV_FGM_SET_FG_STATE_SUCCESS;UpdateFG;Off
+        smm -> sm1 : OK
+
+        sm1 ->> fgm : EV_EH_SET_FG_STATE;DefaultFG;Recovery
+        fgm ->> exm : setState(DefaultFG,Recovery)
+
+        alt #LightGreen Successful example 
+            exm -->> fgm : return (OK)
+            fgm -->> smm : EV_FGM_SET_FG_STATE_SUCCESS;DefaultFG;Recovery
+        else #Pink Recovery failed
+            exm -->> fgm : return (NOK)
+            fgm -->> smm : EV_FGM_SET_FG_STATE_FAIL;DefaultFG;Recovery
+            smm -> sm1 : OK
+
+            sm1 -->> phm_if : EV_EH_SET_SM_EXEC_ERROR_EVENT_FAILED;DefaultFG;145
+
+            note right of sm1 #FFFF00 : SWS_SM_00602
+            sm1 -> sm1 : ErrorRecoveryOngoing = false
+
+            phm_lib <-- phm_if : 0
+
+            note over smm, fgm 
+                Note that an error during a recovery action will/should trigger a new recovery action,
+                where either PHM reacts and triggers a new ExecutionError and/or the ExecutionError comes 
+                from the FGM requesting the StateClient::GetExecutionError().
+
+                In any case, please refer again to the respective recovery action diagram.
+            end note 
+        end
+    else else 
+        note right of fgm #FF0000
+            Stop to participate in the alive supervision 
+            and thereby force a reset of the STM via the PHM
+        end note
+        
+        fgm -> fgm : Set \nm_sendAliveTokenResponse\n to false
+    end 
+end
+
+== RECOVERY ACTION RESPONSE IF NO ERROR ==
+
+group #LightGreen alt [Recovery successful]
+    note over sm1 
+        IMPORTANT! 
+        The StateMachine has to answer at FunctionGroup level
+        to the RecoveryHandler interface.
+    end note 
+    sm1 -->> phm_if : EV_EH_SET_SM_EXEC_ERROR_EVENT_SUCCESS;DefaultFG;145
+
+    note right of sm1 #FFFF00 : SWS_SM_00602
+    sm1 -> sm1 : ErrorRecoveryOngoing = false
+
+    phm_lib <-- phm_if : 1
+    
+    note right phm_lib : xAAP implementation is not void, but ara::core::Future<void> 
+end
+
+== STM DESTRUCTOR ==
+phm_if ->> phm_lib : StopOffer() : Disable recovery action
+
+@enduml

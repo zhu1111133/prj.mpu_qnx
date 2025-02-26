@@ -1,0 +1,61 @@
+@startuml ClassKeySlotManager
+set namespaceseparator ::
+!include ClassIKeySlotManager.iuml
+!include ClassIPersistantKeyManager.iuml
+!include ClassIDeploymentManager.iuml
+!include ClassIRuntimeKeyContainer.iuml
+'!include ClassConfigCL.iuml
+!include ../../common/CustomSkin.iuml
+
+'hide @unlinked
+class svc::crypto::ksp::KeySlotTableDynamicContentType $spotType
+{
+    KeySlotVersionType version
+    KeySlotTableRefCountType refCount
+    KeySlotTableCachedRHandleType cachedRHandle
+    bool isEmpty
+    bool busy
+    ara::crypto::keys::TransactionId asscoiatedTransactionId
+    std::uint32_t updateCounter
+    deployment::IPersistantKeyManager::Sptr keyHandler
+}
+
+class svc::crypto::ksp::KeySlotManager
+{
+    - Map<KeySlotId, KeySlotTableDynamicContentType> m_keySlotTable
+    
+    - ara::core::Result<CryptoObjectHandleType> loadKeyMaterialToRam(KeySlotId keySlotId, \n\
+                            deployment::IPersistantKeyManager::Sptr keyHandler)
+    
+    - template<typename T> ara::core::Result<void> \n\
+    doKeySlotUpdate(KeySlotId keySlotId, CryptoObjectHandleType sourceHandle, T updateFunc)
+}
+
+svc::crypto::ksp::IKeySlotManager <|.. svc::crypto::ksp::KeySlotManager
+
+svc::crypto::ksp::KeySlotTableDynamicContentType --o svc::crypto::ksp::KeySlotManager
+
+svc::crypto::ksp::KeySlotManager "1" *-- "*" svc::crypto::ksp::deployment::IPersistantKeyManager : uses >
+
+svc::crypto::ksp::KeySlotManager o-- svc::crypto::ksp::DeploymentManager
+
+svc::crypto::ksp::IDeploymentManager <|- svc::crypto::ksp::DeploymentManager
+
+svc::crypto::ksp::DeploymentManager --> svc::crypto::ksp::deployment::PersistentStorageHandlerObject
+
+svc::crypto::ksp::deployment::PersistentStorageHandlerObject --|> svc::crypto::ksp::deployment::IPersistantKeyManager
+
+'svc::crypto::config::ConfigFactory --> svc::crypto::config::IKeyManagerConfig
+interface svc::crypto::config::IKeyManagerConfig
+
+svc::crypto::ksp::KeySlotManager o- svc::crypto::config::IKeyManagerConfig
+
+'svc::crypto::ksp::KeySlotManager -> svc::crypto::config::ConfigFactory
+
+svc::crypto::ksp::RuntimeKeyContainer -o svc::crypto::ksp::KeySlotManager
+
+svc::crypto::ksp::IRuntimeKeyContainer <|- svc::crypto::ksp::RuntimeKeyContainer
+
+
+
+@enduml

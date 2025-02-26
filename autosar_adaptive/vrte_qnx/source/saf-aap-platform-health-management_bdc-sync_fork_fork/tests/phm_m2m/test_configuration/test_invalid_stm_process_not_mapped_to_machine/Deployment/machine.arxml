@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="c47d8ee8-6a0b-49d7-98fb-e457e23cd5e4">
+      <SHORT-NAME>Deployment</SHORT-NAME>
+      <ELEMENTS> 
+        <MACHINE>
+          <SHORT-NAME>Machine</SHORT-NAME>
+          
+          <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/Design/MachineDesign</MACHINE-DESIGN-REF>
+          
+          <MODULE-INSTANTIATIONS>
+            
+            <IAM-MODULE-INSTANTIATION>
+              <SHORT-NAME>IamModuleInstantiation1</SHORT-NAME>
+              <LOCAL-COM-ACCESS-CONTROL-ENABLED>true</LOCAL-COM-ACCESS-CONTROL-ENABLED>
+            </IAM-MODULE-INSTANTIATION>
+            
+            <OS-MODULE-INSTANTIATION>
+              <SHORT-NAME>OsModuleInstantiation</SHORT-NAME>
+              <RESOURCE-GROUPS>
+                <RESOURCE-GROUP>
+                  <SHORT-NAME>Resourcegroup</SHORT-NAME>
+                  <CPU-USAGE>1</CPU-USAGE>
+                  <MEM-USAGE>1</MEM-USAGE>
+                </RESOURCE-GROUP>
+              </RESOURCE-GROUPS>
+            </OS-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+        <PROCESS-TO-MACHINE-MAPPING-SET>
+          <SHORT-NAME></SHORT-NAME>
+          <PROCESS-TO-MACHINE-MAPPINGS>
+            
+            <PROCESS-TO-MACHINE-MAPPING>
+              <SHORT-NAME>phmd_process_machine_mapping</SHORT-NAME>
+              <MACHINE-REF DEST="MACHINE">/Deployment/Machine</MACHINE-REF>
+              <PROCESS-REF DEST="PROCESS">/Deployment/phmd_process</PROCESS-REF>
+            </PROCESS-TO-MACHINE-MAPPING>
+            
+            <PROCESS-TO-MACHINE-MAPPING>
+              <SHORT-NAME>reporter_process_machine_mapping</SHORT-NAME>
+              <MACHINE-REF DEST="MACHINE">/Deployment/Machine</MACHINE-REF>
+              <PROCESS-REF DEST="PROCESS">/Deployment/reporter_process</PROCESS-REF>
+            </PROCESS-TO-MACHINE-MAPPING>
+            
+          </PROCESS-TO-MACHINE-MAPPINGS>
+        </PROCESS-TO-MACHINE-MAPPING-SET>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

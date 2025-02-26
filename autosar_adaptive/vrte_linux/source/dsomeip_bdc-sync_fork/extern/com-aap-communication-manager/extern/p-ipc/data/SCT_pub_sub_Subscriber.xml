@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="4" failures="0" disabled="0" errors="0" time="0.005" timestamp="2022-03-10T09:17:42.843" name="AllTests">
+  <testsuite name="Subscriber_CT" tests="4" failures="0" disabled="0" skipped="0" errors="0" time="0.001" timestamp="2022-03-10T09:17:42.848">
+    <testcase name="InitThenSubscribe" status="run" result="completed" time="0" timestamp="2022-03-10T09:17:42.848" classname="Subscriber_CT" />
+    <testcase name="SubscribeThenInit" status="run" result="completed" time="0" timestamp="2022-03-10T09:17:42.848" classname="Subscriber_CT" />
+    <testcase name="SubscribeThenUnsubscribe" status="run" result="completed" time="0" timestamp="2022-03-10T09:17:42.848" classname="Subscriber_CT" />
+    <testcase name="ReceiveValue_OK" status="run" result="completed" time="0" timestamp="2022-03-10T09:17:42.848" classname="Subscriber_CT" />
+  </testsuite>
+</testsuites>

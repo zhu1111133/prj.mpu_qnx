@@ -1,0 +1,124 @@
+' \copyright (c) 2022 Robert Bosch GmbH. All rights reserved.
+'
+
+@startuml
+
+title Response On Event Service Handler :: validateSTRT
+
+box "dia::roe" #AliceBlue
+   participant ServiceHandlerResponseOnEvent as handler
+end box
+
+box "dia::engine"
+   participant EngineManager as engineManager
+   participant EngineServer as engineServer
+end box
+
+box "dia::security"
+   participant ISecurityManager as secmanager
+end box
+
+handler -> handler++: validateSTRT( f_sid, f_strtBuffer_p, f_strtBufferLength )
+
+   alt ( 0U == f_sid ) || (DIA_C_ROE_ACCEPTED_STRT != f_sid) || ( nullptr == f_strtBuffer_p ) || ( 0U == f_strtBufferLength )
+      hnote over handler: Invalid STRT record!
+      handler --> handler: DIA_E_OUT_OF_RANGE
+   else
+      handler -> engineManager++: engineManager_p = engine::getInstanceOfEngineManager()
+      return
+         
+      alt \t( nullptr != engineManager_p ) && \n \
+          (DIA_SUCCESS != engineManager_p->queryEngineServer( engine::DIA_UID_ENGINE_CUSTOMER_UDS, &engine_p )) && \n \
+          (nullptr != engine_p )
+         handler --> handler: DIA_E_GENERAL_REJECT
+      else
+         handler -> handler++: validateResult = validateSTRT_length( engine_p, f_sid, f_strtBufferLength )
+            
+            handler -> engineServer++: serviceConfig_sp = engine_p->getServerConfiguration().getServiceConfiguration( f_sid )
+            return
+            
+            alt ( f_strtBufferLength < serviceConfig_sp->getMinBytes() ) || ( f_strtBufferLength > serviceConfig_sp->getMaxBytes() )
+               hnote over handler: STRT: Invalid length!
+               handler --> handler: DIA_E_OUT_OF_RANGE
+            else
+               handler --> handler: DIA_SUCCESS
+            end
+
+         return
+
+         alt DIA_SUCCESS != validateResult
+            handler --> handler: validateResult
+         else
+            handler -> handler++: validateResult = validateSTRT_securityLevels( engine_p, f_sid )
+               
+               handler -> secmanager++ : getActiveLevels( activeSecurityLevels )
+               return
+
+               handler -> engineServer++: serviceConfig_sp = engine_p->getServerConfiguration().getServiceConfiguration( f_sid )
+               return
+
+               alt false == serviceConfig_sp->checkSecurityLevels( activeSecurityLevels )
+                  hnote over handler: STRT: Cannot be executed, unaccepted security levels!
+                  handler --> handler: DIA_E_OUT_OF_RANGE
+               else
+                  handler --> handler: DIA_SUCCESS
+               end
+
+            return
+
+            alt DIA_SUCCESS != validateResult
+               handler --> handler: validateResult
+            else
+               handler -> handler++: validateResult = validateSTRT_activeSession( engine_p, f_sid )
+
+                  handler -> engineServer++: activeSessionID = f_engineServer_p->getActiveSessionID()
+                  return
+                  
+                  handler -> engineServer++: serviceConfig_sp = engine_p->getServerConfiguration().getServiceConfiguration( f_sid )
+                  return
+
+                  alt false == serviceConfig_sp->checkSession( activeSessionID )
+                     hnote over handler: STRT: Cannot be executed in current session!
+                     handler --> handler: DIA_E_OUT_OF_RANGE
+                  else
+                     handler --> handler: DIA_SUCCESS
+                  end
+
+               return
+
+               alt DIA_SUCCESS != validateResult
+                  handler --> handler: validateResult
+               else
+                  handler -> handler++: validateResult = validateSTRT_suppressPosResponseBit( f_sid, f_strtBuffer_p, f_strtBufferLength )
+                     alt false == strtMessageBufferWrapper.getServiceHasSubfunction( f_sid )
+                        handler --> handler: DIA_SUCCESS
+                     else
+                        rnote over handler
+                           <b>ISO 14229-1:2020(E)</b>
+                           * The "suppressPosResponseMessageIndicationBit" = "yes" should only be used by the 
+                           client for the eventType = stopResponseOnEvent, startResponseOnEvent or clearResponseOnEvent. 
+                           * The server shall always return a response to the event-triggered response when the specified 
+                           event is detected.
+                           * For the serviceToRespondToRecord the "suppressPosResponseMessageIndicationBit"
+                           shall always be set to 0.
+                        end rnote
+
+                        handler -> handler: suppressPosResponseMessageIndicationBit = ( ( subFunction& engine::defsUds::DIA_C_U8_UDS_SUPPRESS_POS_RESPONSE_MASK ) == engine::defsUds::DIA_C_U8_UDS_SUPPRESS_POS_RESPONSE_MASK )
+                        
+                        alt suppressPosResponseMessageIndicationBit
+                           hnote over handler: STRT cannot have [suppressPosResponseMessageIndicationBit] = 1!
+                           handler --> handler: DIA_FAILED
+                        else
+                           handler --> handler: DIA_SUCCESS
+                        end
+                     end
+                     
+                  return
+
+               end
+            end
+         end
+      end
+   end
+return validateResult
+@enduml

@@ -1,0 +1,57 @@
+@startuml
+
+Title "SOME/IP Gateway - Skeleton delegate create"
+
+hide footbox
+
+actor OtherMachine
+
+box "SOME/IP Gateway"
+participant Gateway
+participant SkeletonDelegate
+participant EventPublisherDelegate
+participant MethodServerDelegate
+participant MethodServerFireAndForgetDelegate
+end box
+
+OtherMachine -> Gateway : SOMEIP(OfferService)
+Gateway -> Gateway : check locally\nfor service definition
+alt If we have a local service definition &&\ndelegates were not created for this service definition
+    Gateway -> SkeletonDelegate : createDelegates(ServiceDefinition, Runtime)
+    activate SkeletonDelegate
+    note over SkeletonDelegate: The Runtime is the Gateway Runtime
+    loop eventDefinition in ServiceDefinition
+        SkeletonDelegate -> EventPublisherDelegate : construct(eventDefinition, Runtime)
+        activate EventPublisherDelegate
+        return
+    end
+    loop methodDefinition in ServiceDefinition
+        alt methodDefinition.isFireAndForget == true
+            SkeletonDelegate -> MethodServerFireAndForgetDelegate : construct(methodDefinition, Runtime)
+            activate MethodServerFireAndForgetDelegate
+            return
+        else methodDefinition.isFireAndForget == false
+            SkeletonDelegate -> MethodServerDelegate : construct(methodDefinition, Runtime)
+            activate MethodServerDelegate
+            return
+        end
+    end
+    loop fieldDefinition in ServiceDefinition
+        alt fieldDefinition.hasNotifier()
+            SkeletonDelegate -> EventPublisherDelegate : construct(fieldDefinition, Runtime)
+            activate EventPublisherDelegate
+            return
+        else fieldDefinition.hasSetter()
+            SkeletonDelegate -> MethodServerDelegate : construct(fieldDefinition, Runtime, isSetter=true)
+            activate MethodServerDelegate
+            return
+        else fieldDefinition.hasGetter()
+            SkeletonDelegate -> MethodServerDelegate : construct(fieldDefinition, Runtime, isSetter=false)
+            activate MethodServerDelegate
+            return
+        end
+    end
+    return
+end
+
+@enduml

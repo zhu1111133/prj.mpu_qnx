@@ -1,0 +1,2 @@
+exclude_file_duplicate: [['/_build/deliverables/src/ara_exec_state_client','deliverables/src/ara_exec_state_client/src/CallbackStateClient.cpp',''],
+                         ['/_build/deliverables/src/ara_exec_state_client','deliverables/src/ara_exec_state_client/src/StateClientR2111.cpp','']]

@@ -1,0 +1,49 @@
+@startuml
+
+hide footbox
+
+box "FGM_SCL_Interaction_nominal" #white
+
+participant ":FGM" as fgm
+participant ":APL" as apl
+
+note over fgm : Receives state change request.\nFGS needs app 1 and 2\n App 1 depends on 2 \nApp 3 is stopped
+
+
+fgm -> apl : OK=stopAppInst(3)
+
+activate fgm
+activate apl
+
+apl -> fgm : AppInstStatusChanged(3, TERMINATED)
+fgm -> apl : OK=StartAppInst(1)
+
+note over apl : Does not start due to dependency
+
+deactivate apl
+
+fgm -> apl : OK=StartAppInst(2)
+
+activate apl
+note over apl : Launches app 2, then app 1.
+deactivate apl
+
+apl -> fgm : AppInstStatusChanged(2, RUNNING)
+
+note over fgm : Checks state app 1 not yet running
+
+activate apl
+deactivate fgm
+
+apl -> fgm : AppInstStatusChanged(1, RUNNING)
+
+activate fgm
+
+note over fgm : Checks state\nState change done
+
+deactivate apl
+deactivate fgm
+
+end box
+
+@enduml

@@ -1,0 +1,7 @@
+#      -------------------------------------------------------------------------------------------------------------------
+#      | Event name                     | Version    | Sender context | Logging       | Interface ID        | Event ID   |
+#      -------------------------------------------------------------------------------------------------------------------
+@EVENT | EV_SMM_NOTIFY_UPDATE_SESSION_GRANTED_OK   | EV_VERSION | EV_SMM | EV_LOGGING_ON | SMM_GENERIC_EVENT_ID | 0x000000081
+@EVENT | EV_SMM_UPDATE_SESSION_ACTIVE   | EV_VERSION | EV_SMM         | EV_LOGGING_ON | SMM_GENERIC_EVENT_ID| 0x000000082
+@EVENT | EV_SMM_UPDATE_SESSION_INACTIVE | EV_VERSION | EV_SMM         | EV_LOGGING_ON | SMM_GENERIC_EVENT_ID| 0x000000083
+#      -------------------------------------------------------------------------------------------------------------------

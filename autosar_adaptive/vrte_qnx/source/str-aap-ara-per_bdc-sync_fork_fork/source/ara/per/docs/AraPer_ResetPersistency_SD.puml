@@ -1,0 +1,50 @@
+@startuml 
+title ara::per::ResetPersistency()
+boundary Appl as App
+collections ara_per as Per
+
+App -> Per : ResetPersistency()
+
+group Only needed until ara::core::initialize() is integrated
+Per -> Persistency : initialize()
+end
+
+Per -> Persistency : loadConfig()
+
+note right of Per: Try to lock all storages
+loop over all KVS in persistencyKvsMap
+    Per -> PersistencyKeyValueStorage : AcquireLock()
+end
+loop over all FS in persistencyFsMap
+    Per -> PersistencyFileStorage : AcquireLock()
+end
+
+note right of Per: Locking was not successful - release the locks and abort
+alt not all locks successfully requested
+    loop over all KVS in persistencyKvsMap with successful lock
+        Per -> PersistencyKeyValueStorage : ReleaseLock
+    end
+    loop over all FS in persistencyFsMap with successful lock
+        Per -> PersistencyFileStorage : ReleaseLock
+    end
+    Per --> App : kResourceBusy
+end
+
+note right of Per: Call remove of the storages
+loop over all KVS in persistencyKvsMap
+    Per -> PersistencyKeyValueStorage : remove()
+end
+loop over all FS in persistencyFsMap
+    Per -> PersistencyFileStorage : remove()
+end
+
+note right of Per: Unload configuration
+Per -> Persistency : unloadConfig()
+
+alt all remove-calls were successful
+    Per --> App : Return success
+else
+    Per --> App : ErrorCode from failed remove()
+end
+
+@enduml

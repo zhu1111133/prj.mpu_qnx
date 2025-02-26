@@ -1,0 +1,40 @@
+@startuml
+' 21_01_Influence_Internal_States_CM
+
+participant "ExampleApp" order 1
+participant "ExampleComponent" order 8
+box "StateManagement" #lightblue
+participant "ComponentRequestSkeleton" order 6
+participant "TriggerInternalStates" order 2
+participant "ComponentStatusProxy" order 7
+end box
+
+== influence Component State ==
+"ExampleApp" -[hidden]> "ExampleComponent"
+note right
+In this scenario, example_componnet registers itself with Component Manager via 
+TriggerOut_ComponentStateStatusProxy interface.
+ 
+The ExampleApp triggers a change to state "Update" for the example_component. 
+end note 
+
+"ExampleApp" -[#Black]> "TriggerInternalStates" : Subscribe()
+"ExampleComponent" <[#Black]- "ComponentStatusProxy" : Subscribe()
+note left
+The example component registers with 
+StateManagement via Interface
+TriggerOut_ComponentStateStatusProxy.
+The connection id (denoted with x)  
+is determined at run-time.
+end note
+
+"ExampleApp" -[#Black]> "TriggerInternalStates" : Trigger("example_component",  "Update")
+note right
+Trigger example_component to 
+change state to state UPDATE
+end note
+"TriggerInternalStates" -[#Black]->? : request\nComponentState\n change\nevent
+?-[#Black]-> "ComponentRequestSkeleton" : requestState("Update)
+"ComponentRequestSkeleton" -[#Black]> "ExampleComponent" : ComponentStateRequest("Update")
+"ExampleComponent" -[#Black]> "ComponentStatusProxy" : ComponentStateStatus("Update")
+@enduml

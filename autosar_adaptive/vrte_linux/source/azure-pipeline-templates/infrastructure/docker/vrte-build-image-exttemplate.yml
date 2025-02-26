@@ -1,0 +1,308 @@
+# ********************************************************************************************************************
+# *                                                                                                                  *
+# * COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+# * The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+# * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+# * All rights reserved in the event of the grant of a patent, utility model or design.                              *
+# *                                                                                                                  *
+# ********************************************************************************************************************
+#
+# Builds a Docker image based on defined Dockerfile and a given version information.
+#
+# After image creation the Docker image is scanned for invalid licence and security vulnerabilities.
+# If a policy is violated the pipeline aborts but uploads the report as pipeline artefact to allow fixing the issue.
+#
+# If the pipeline runs on the mainline branch and was manually triggered:
+# The Docker image is tagged and published to the defined Docker registry and write protected, the Git repo is tagged
+# with the name and digest of the docker image.
+#
+# For testing purposes the image can be also published on non-main branches by setting in the UI a pipeline variable "forcePublish" to "True".
+# Then the branchname is added as suffix to the image tag: <img name>-dev-<branchname>.
+#
+---
+parameters:
+  - name: imageFolder
+    type: string
+    default: vrte-build-images
+    displayName: Folder of image where it should be stored in docker registry and where the Dockerfile in the Git repo must be located in
+
+  - name: imageName
+    type: string
+    displayName: Name of image
+
+  - name: imageTag
+    type: string
+    displayName: Tag based on semver (without build metadata and pre release) that the image will get after creation
+
+  - name: PoolInternetAccess
+    type: string
+    default: 'vrte-build-agent-pool-bcn'
+
+  - name: MainlineBranchName
+    type: string
+    default: 'develop-vrte'
+
+  - name: ignoreImageScanFindings
+    type: boolean
+    default: false
+    displayName: Continue pipeline even with whitesource findings
+    #Only to be used during development and never for image releases
+
+  - name: noPublishing
+    type: boolean
+    default: false
+    displayName: True to only build and scan the image but not publish the docker image or report package at all
+
+  - name: dockerfile # The name of the Dockerfile to use
+    type: string
+    default: 'Dockerfile'
+
+  - name: dockerExtraBuildArgs # Optional extra arguments to use when calling docker build
+    type: string
+    default: ''
+
+  - name: prebuildSteplist # Optional list of steps to run before building the Docker image
+    type: stepList
+    default: []
+
+  - name: disableImageScan
+    type: boolean
+    default: false
+    displayName: True to disable image scanning, False to enable it
+
+  - name: repoAlias
+    displayName: Alias for repository ressource defined in pipeline yml that is using this template, mandatory and must not be empty.
+    type: string
+    default: self
+
+  - name: repoPath
+    displayName: Path to folder where repository defined by parameter repoAlias is cloned/checked out, mandatory and must not be empty.
+    type: string
+    default: 'dockerfiles'
+
+variables:
+  - template: docker-variables-template.yml
+    parameters:
+      noPublishing: ${{ parameters.noPublishing }}
+      MainlineBranchName: ${{ parameters.MainlineBranchName }}
+      imageFolder: ${{ parameters.imageFolder }}
+      imageName: ${{ parameters.imageName }}
+
+resources:
+  containers:
+    - container: ${{ variables.publishJobContainerImageName }}
+      image: ${{ variables.publishJobContainerImageFolder }}/${{ variables.publishJobContainerImageName }}:${{ variables.publishJobContainerImageTag }}
+      endpoint: ${{ variables.serviceEndpointDockerPull }}
+      options: --hostname $(Agent.Name) -v /var/hostcache/:/host:rshared
+
+jobs:
+  # #########################################
+  - job: Docker_Image_Provisioning
+  # #########################################
+    displayName: Docker Build Image Provisioning
+    pool:
+      name: ${{ parameters.PoolInternetAccess }}
+    workspace:
+      clean: all  # Clean up whole workspace incl. previous git tags
+    steps:
+      - checkout: ${{ parameters.repoAlias }}
+        path: 's/${{ parameters.repoPath }}'
+        persistCredentials: true  # To allow git tagging in the later steps
+        clean: true
+
+      - bash: |
+          if [ "$(isMain)" = "True" ] && [ "${{parameters.ignoreImageScanFindings}}" = "True" ]; then
+            echo "##vso[task.logissue type=error]Parameter ignoreImageScanFindings with value true can only be used on non-main branches, aborting pipeline!"
+            echo "##vso[task.complete result=Failed;]Make step fail"
+            exit 0
+          fi
+
+          # Full qualified name must not exceed 51 characters due to Conan package max name length of 51 characters
+          report_package_name=docker-scan_${{ parameters.imageFolder }}_${{ parameters.imageName }}
+          length="${#report_package_name}"
+          if [ "${length}" -gt 51 ]; then
+            exceeded_by=$((length - 51))
+            echo "##vso[task.logissue type=error]Scan report Conan package name  \"${report_package_name}\" is too long, reduce Docker image name length by at least ${exceeded_by} characters. Name must not exceed 51 characters for being able to publish report as Conan package, aborting pipeline!"
+            echo "##vso[task.complete result=Failed;]"
+            exit 0
+          fi
+        displayName: 'Validate input'
+
+      - task: Docker@1
+        inputs:
+          azureSubscriptionEndpoint: $(serviceEndpoint)
+          azureContainerRegistry: $(registry)
+          command: 'login'
+        displayName: 'Login to ACR'
+
+      - task: DownloadSecureFile@1
+        name: caCertificate
+        inputs:
+          secureFile: 'bosch_cacerts.pem'
+        displayName: 'Download Bosch CA certificates'
+
+      - bash: |
+          echo "##[command]cd ${{ variables.buildDirectory }}"
+          cd ${{ variables.buildDirectory }}
+          pwd
+          mkdir -p certificates/
+          cp $(caCertificate.secureFilePath) certificates/
+          chmod 644 certificates/*
+          ls -la
+          ls certificates/
+        displayName: Copy certificate to build directory
+
+      - script: |
+          # Setup SSL Certificate for Azure CLI for Agents running in BCN
+          cd ${{ variables.buildDirectory }}
+          REQUESTS_CA_BUNDLE=$(pwd)/certificates/bosch_cacerts.pem
+          echo "##vso[task.setvariable variable=REQUESTS_CA_BUNDLE;]$REQUESTS_CA_BUNDLE"
+        displayName: 'Setup Bosch certificates env var for Python tools'
+
+      - template: ../../common/steps/set-proxy-vars-template.yml
+
+      - ${{ parameters.prebuildSteplist }}
+
+      - bash: |
+          echo "Extracting semantic version information from the imageTag parameter"
+
+          if [[ ${{ parameters.imageTag }} =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "Valid semver defined as imageTag parameter: ${{ parameters.imageTag }}"
+            echo "Docker Image Version: $semver"
+          else
+            echo "##vso[task.logissue type=error]Docker image tag information is not valid! It must be a semver without pre release and without build metadata. Given image tag: ${{ parameters.imageTag }}"
+            echo "##vso[task.complete result=Failed;]Make step fail"
+            exit 0
+          fi
+
+          # Extract major, minor, patch
+          semver=${{ parameters.imageTag }}
+          semver=( ${semver//./ } )
+          major="${semver[0]}"
+          minor="${semver[1]}"
+          patch="${semver[2]}"
+
+          branchName=""
+          if [ "$(isMain)" = "False" ]; then
+            branchName="-dev-$(Build.SourceBranchName)"
+            echo "Setting branch postfix to: ${branchName}, don't publish scan report."
+          fi
+
+          # Setting version as variable
+          echo "##vso[task.setvariable variable=major;]$major"
+          echo "##vso[task.setvariable variable=minor;]$minor"
+          echo "##vso[task.setvariable variable=patch;]$patch"
+          echo "##vso[task.setvariable variable=branchName;]$branchName"
+          echo "##vso[task.setvariable variable=version;isOutput=true]$major.$minor.$patch$branchName"
+        displayName: 'Derive semantic version from imageTag param'
+        name: DeriveVersion
+
+      - bash: |
+          set -e
+
+          # Change into image folder
+          cd ${{ variables.buildDirectory }}
+
+          # Start build and setup tags
+          docker build \
+            -t $(registry)/${{ parameters.imageFolder }}/${{ parameters.imageName }}:$(major).$(minor).$(patch)$(branchName) \
+            -t $(registry)/${{ parameters.imageFolder }}/${{ parameters.imageName }}:$(major).$(minor)$(branchName) \
+            -t $(registry)/${{ parameters.imageFolder }}/${{ parameters.imageName }}:$(major)$(branchName) \
+            -t $(registry)/${{ parameters.imageFolder }}/${{ parameters.imageName }}:latest$(branchName) \
+            --build-arg HTTP_PROXY=$(HTTP_PROXY) \
+            --build-arg HTTPS_PROXY=$(HTTPS_PROXY) \
+            --build-arg http_proxy=$(HTTP_PROXY) \
+            --build-arg https_proxy=$(HTTPS_PROXY) \
+            --build-arg BUILD_DATE=$(date -u +'%Y-%m-%dT%H:%M:%SZ') \
+            --build-arg BUILD_REVISION=$(Build.SourceVersion) \
+            --build-arg IMAGE_NAME=${{ parameters.imageName }} \
+            --build-arg IMG_FOLDER=${{ parameters.imageFolder }} \
+            --build-arg REGISTRY=$(registry) \
+            ${{ parameters.dockerExtraBuildArgs }} \
+            -f ${{ parameters.dockerfile }} ../../ --no-cache
+        displayName: 'Build Docker image'
+
+      - template: docker-cleanup-cache-template.yml
+        parameters:
+          imageName: ${{parameters.imageName}}
+          imageFolder: ${{parameters.imageFolder}}
+
+      - bash: |
+          set -eou pipefail
+          echo "Value of shallPublish: ${SHALLPUBLISH}"
+
+          echo "##vso[task.setvariable variable=fullDockerImageReference]$(registry)/${{ parameters.imageFolder }}/${{ parameters.imageName }}:$(major).$(minor).$(patch)$(branchName)"
+          echo "##vso[task.setvariable variable=excludeImgsByTag]$(major).$(minor)$(branchName), $(major)$(branchName), latest$(branchName)"
+          echo "##vso[task.setvariable variable=tagSuffix;]$(branchName)"
+
+          echo "Setting image tag postfix to: ${BRANCHNAME}"
+
+          if [ "$(shallPublish)" = "True" ]; then
+            echo "##vso[task.setvariable variable=shallUpdateWhitesourceInventory]True"
+            echo "##vso[task.setvariable variable=disableGitTagging]False"
+          else
+            echo "##vso[task.setvariable variable=shallUpdateWhitesourceInventory]False"
+            echo "##vso[task.setvariable variable=disableGitTagging]True"
+          fi
+        displayName: "Set vars required for subsequent steps"
+        name: setvars
+
+      - bash: |
+          set -eou pipefail
+          echo "Value of shallPublish: ${SHALLPUBLISH}"
+          echo "Setting shallUpdateWhitesourceInventory: ${SHALLUPDATEWHITESOURCEINVENTORY}"
+          echo "Setting disableGitTagging: ${DISABLEGITTAGGING}"
+        displayName: "Display vars required for subsequent steps"
+
+      - ${{ if not(parameters.disableImageScan) }}:
+        - template: docker-image-scan-template.yml
+          parameters:
+            imageName: ${{parameters.imageName}}
+            ignoreImageScanFindings: ${{parameters.ignoreImageScanFindings}}
+            dockerFile: ${{ parameters.dockerfile }}
+
+      - bash: |
+          # Let bash exit on error
+          set -e
+          # Push all tags, starting with the full semver version - if its locked it will fail - do not change the order
+          docker push $(registry)/${{ parameters.imageFolder }}/${{ parameters.imageName }}:$(major).$(minor).$(patch)$(branchName)
+          docker push $(registry)/${{ parameters.imageFolder }}/${{ parameters.imageName }}:$(major).$(minor)$(branchName)
+          docker push $(registry)/${{ parameters.imageFolder }}/${{ parameters.imageName }}:$(major)$(branchName)
+          docker push $(registry)/${{ parameters.imageFolder }}/${{ parameters.imageName }}:latest$(branchName)
+        displayName: 'Push image'
+        condition: and (succeeded(), eq(variables.shallPublish, 'True'))
+
+      - template: docker-tag-repo-for-image-template.yml
+        parameters:
+          imageName: ${{parameters.imageName}}
+          imageFolder: ${{parameters.imageFolder}}
+          imageTag: ${{parameters.imageTag}}
+          repoPath: ${{parameters.repoPath}}
+
+      - task: AzureCLI@2
+        displayName: 'Apply write-protection'
+        # For non-main branches (feature branches) never lock is to that subsequent pipeline do not abort
+        condition: and (succeeded(), eq(variables.shallPublish, 'True'), eq(variables.isMain, 'True') )
+        inputs:
+          azureSubscription: $(serviceEndpoint)
+          scriptType: bash
+          scriptLocation: inlineScript
+          inlineScript: |
+            # Login into container registry
+            az acr login -n $(registry)
+
+            echo "Write lock docker image in container registry"
+
+            # Lock image in container registry
+            tag="$(major).$(minor).$(patch)$(branchName)"
+            # Details https://docs.microsoft.com/en-us/azure/container-registry/container-registry-image-lock
+            az acr repository update --name $(registry) --image ${{ parameters.imageFolder }}/${{ parameters.imageName }}:$tag --write-enabled false
+
+  # ##########################################
+  # Job template to publish the scan report
+  # ##########################################
+  - ${{ if not(parameters.disableImageScan) }}:
+    - template:  docker-publish-scan-report-package-template.yml
+      parameters:
+        imageName: ${{ parameters.imageFolder }}/${{ parameters.imageName }}
+        publishJobContainerImageName: ${{ variables.publishJobContainerImageName }}

@@ -1,0 +1,88 @@
+@startuml
+
+participant "EXM" as exm
+participant "PHM" as phm
+participant "STM" as stm
+participant "deamonX" as daemonX
+
+ -> exm : started
+ activate exm
+
+exm -> exm : load config
+
+note right of exm
+    Any error here will make that the PHM daemon is not started,
+    and the watchdog will trigger a restart of the Adaptive Machine.
+end note
+
+exm -> phm : spawn
+activate phm
+exm -> exm : prepares shared memory \n for ProcessStateClient
+phm -> exm : kRunning
+
+note left of phm
+    From now on, the unrecoverable state
+    could be notified to PHM.
+end note
+
+group "Possible ERRORs"
+
+==  ==
+    exm -> daemonX : spawn : ERROR
+    note right of exm : OS API not working
+    exm -> exm : go to unrecoverable state
+    note right of exm #FF0000: ProcessStateClientErrc = kNoOsInteraction
+
+==  ==
+    exm -> stm : spawn
+    activate stm
+    stm -> stm : unexpected termination
+    deactivate stm
+
+    exm -> exm : /FunctionGroups/MachineFG/Startup not reached
+    note right of exm
+        Without STM, no possibilty for recovery action.
+        PHM daemon could not start STM supervion yet!
+    end note
+    exm -> exm : go to unrecoverable state
+    note right of exm #FF0000: ProcessStateClientErrc = kNoStateManagement
+
+==  ==
+
+    exm -> stm : spawn
+    activate stm
+    exm -> exm : startup timeout \nfor STM elapsed
+
+    exm -> exm : /FunctionGroups/MachineFG/Startup not reached
+    note right of exm
+        Without STM, no possibilty for recovery action.
+        PHM daemon could not start STM supervion yet!
+    end note
+
+    exm -> exm : go to unrecoverable state
+    note right of exm #FF0000: ProcessStateClientErrc = kNoStateManagement
+end
+
+
+== PHM Usage of ProcessStateClient ==
+
+note right of exm : Any IProcessDataBaseClient API shall report the ProcessStateClientErrc
+
+exm <- phm : GetFunctionGroupStateIdsByNames
+exm --> phm : ProcessStateClientErrc
+
+exm <- phm : GetProcessIdsByNames
+exm --> phm : ProcessStateClientErrc
+
+exm <- phm : GetIdByProcess
+exm --> phm : ProcessStateClientErrc
+
+note right of exm : Any IProcessStateClient API shall report the ProcessStateClientErrc
+
+exm <- phm : AnyProcessStateChanged
+exm --> phm : ProcessStateClientErrc
+
+exm <- phm : GetNextChangedPosixProcess
+exm --> phm : ProcessStateClientErrc
+
+@enduml

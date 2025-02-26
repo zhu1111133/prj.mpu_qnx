@@ -1,0 +1,44 @@
+--- /home/fun1rlz/VRTE/sphinx_tmp/docutils/parsers/rst/states_original.py	2023-02-09 09:02:02.000000000 +0100
++++ /home/fun1rlz/VRTE/sphinx_tmp/docutils/parsers/rst/states.py	2024-05-06 10:16:23.500435811 +0200
+@@ -431,9 +431,9 @@
+     def unindent_warning(self, node_name):
+         # the actual problem is one line below the current line
+         lineno = self.state_machine.abs_line_number()+1
+-        return self.reporter.warning('%s ends without a blank line; '
+-                                     'unexpected unindent.' % node_name,
+-                                     line=lineno)
++        text, _, _, _ = self.state_machine.get_indented()
++        return self.reporter.warning(f'{node_name} ends without a blank line; '
++                                     f'unexpected unindent: {text}', line=lineno)
+ 
+ 
+ def build_regexp(definition, compile=True):
+@@ -722,8 +722,9 @@
+             return (string[:matchstart], [node],
+                     string[textend:], [], endmatch.group(1))
+         msg = self.reporter.warning(
+-              'Inline %s start-string without end-string.'
++              f'Inline %s start-string without end-string for {string}'
+               % nodeclass.__name__, line=lineno)
++
+         text = unescape(string[matchstart:matchend], True)
+         prb = self.problematic(text, text, msg)
+         return string[:matchstart], [prb], string[matchend:], [msg], ''
+@@ -792,7 +793,7 @@
+                         string[textend:], messages)
+         msg = self.reporter.warning(
+               'Inline interpreted text or phrase reference start-string '
+-              'without end-string.', line=lineno)
++              f'without end-string for {string}', line=lineno)
+         text = unescape(string[matchstart:matchend], True)
+         prb = self.problematic(text, text, msg)
+         return string[:matchstart], [prb], string[matchend:], [msg]
+@@ -1604,7 +1605,7 @@
+             self.goto_line(new_line_offset)
+         if not blank_finish:
+             self.parent += self.reporter.warning(
+-                'Line block ends without a blank line.',
++                f'Line block ends without a blank line for block {block}',
+                 line=lineno+1)
+         if len(block):
+             if block[0].indent is None:

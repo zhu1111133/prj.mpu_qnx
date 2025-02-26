@@ -1,0 +1,499 @@
+{
+  "type" : "http://www.bosch.com/vrte/ecucfg#//DataNodeStructureModel",
+  "name" : "PHM",
+  "majorVersion" : 4,
+  "minorVersion" : 6,
+  "dataNodeStructures" : [ {
+    "name" : "PhmIRefSupervisionCheckpoint",
+    "ruleContextKey" : "IREF",
+    "index" : 31,
+    "dataNodeAttributeStructures" : [ {
+      "name" : "supervisedEntityId",
+      "index" : 7
+    }, {
+      "name" : "checkpointId",
+      "index" : 6
+    }, {
+      "name" : "checkpointName",
+      "index" : 5
+    }, {
+      "name" : "processShortName",
+      "index" : 4
+    }, {
+      "name" : "portPrototype",
+      "index" : 2
+    } ]
+  }, {
+    "name" : "RecoveryNotification",
+    "ruleContextKey" : "ARPATH",
+    "index" : 30,
+    "dataNodeAttributeStructures" : [ {
+      "name" : "contextkeyIref",
+      "index" : 8
+    }, {
+      "name" : "recoveryNotificationRetry",
+      "index" : 7
+    }, {
+      "name" : "shouldFireWatchdog",
+      "index" : 6
+    }, {
+      "name" : "instaceSpecifier",
+      "index" : 5
+    }, {
+      "name" : "refGlobalSupervisionIndex",
+      "index" : 4
+    }, {
+      "name" : "functionGroupMetaModelIdentifier",
+      "index" : 3
+    }, {
+      "name" : "recoveryNotificationTimeout",
+      "index" : 2
+    }, {
+      "name" : "shortName",
+      "index" : 1
+    } ]
+  }, {
+    "name" : "PhmRecoveryNotificationToPPortPrototypeMapping",
+    "ruleContextKey" : "ARPATH",
+    "index" : 29,
+    "dataNodeContainerStructures" : [ {
+      "name" : "recoveryNotification",
+      "processingHints" : "ORD(TEXT)",
+      "childDataNodeStructure" : 30,
+      "index" : 0
+    } ]
+  }, {
+    "name" : "PhmRefFunctionGroupStatesGlobal",
+    "ruleContextKey" : "INDEX",
+    "index" : 28,
+    "dataNodeAttributeStructures" : [ {
+      "name" : "expiredSupervisionTolerance",
+      "index" : 1
+    }, {
+      "name" : "autosarPath",
+      "index" : 0
+    } ]
+  }, {
+    "name" : "PhmGlobalSupervisionLocalRef",
+    "ruleContextKey" : "INDEX",
+    "index" : 27,
+    "dataNodeAttributeStructures" : [ {
+      "name" : "refLocalSupervisionIndex",
+      "index" : 0
+    } ]
+  }, {
+    "name" : "PhmGlobalSupervision",
+    "ruleContextKey" : "SHORTNAME",
+    "index" : 26,
+    "dataNodeAttributeStructures" : [ {
+      "name" : "expiredSupervisionCyclesTolerance",
+      "index" : 1
+    }, {
+      "name" : "supervisionCycle",
+      "index" : 0
+    } ],
+    "dataNodeContainerStructures" : [ {
+      "name" : "refFunctionGroupStates",
+      "processingHints" : "ORD(NUM)",
+      "childDataNodeStructure" : 28,
+      "index" : 4
+    }, {
+      "name" : "refProcesses",
+      "processingHints" : "ORD(NUM)",
+      "childDataNodeStructure" : 12,
+      "index" : 3
+    }, {
+      "name" : "localSupervision",
+      "processingHints" : "ORD(NUM)",
+      "childDataNodeStructure" : 27,
+      "index" : 2
+    } ]
+  }, {
+    "name" : "PhmRefLogicalSupervision",
+    "ruleContextKey" : "INDEX",
+    "index" : 25,
+    "dataNodeAttributeStructures" : [ {
+      "name" : "refLogicalSupervisionIdx",
+      "index" : 1
+    }, {
+      "name" : "autosarPath",
+      "index" : 0
+    } ],
+    "dataNodeAssociationStructures" : [ {
+      "name" : "refPhmLogicalSupervision",
+      "associatedDataNodeStructure" : 18,
+      "index" : 0
+    } ]
+  }, {
+    "name" : "PhmRefAliveSupervision",
+    "ruleContextKey" : "INDEX",
+    "index" : 24,
+    "dataNodeAttributeStructures" : [ {
+      "name" : "refAliveSupervisionIdx",
+      "index" : 1
+    }, {
+      "name" : "autosarPath",
+      "index" : 0
+    } ],
+    "dataNodeAssociationStructures" : [ {
+      "name" : "refPhmAliveSupervision",
+      "associatedDataNodeStructure" : 16,
+      "index" : 0
+    } ]
+  }, {
+    "name" : "PhmRefDeadlineSupervision",
+    "ruleContextKey" : "INDEX",
+    "index" : 23,
+    "dataNodeAttributeStructures" : [ {
+      "name" : "refDeadlineSupervisionIdx",
+      "index" : 1
+    }, {
+      "name" : "autosarPath",
+      "index" : 0
+    } ],
+    "dataNodeAssociationStructures" : [ {
+      "name" : "refPhmDeadlineSupervision",
+      "associatedDataNodeStructure" : 17,
+      "index" : 0
+    } ]
+  }, {
+    "name" : "PhmLocalSupervision",
+    "ruleContextKey" : "SHORTNAME",
+    "index" : 22,
+    "dataNodeAttributeStructures" : [ {
+      "name" : "infoRefInterfacePath",
+      "index" : 0
+    } ],
+    "dataNodeContainerStructures" : [ {
+      "name" : "PhmRefLogicalSupervision",
+      "processingHints" : "ORD(NUM)",
+      "childDataNodeStructure" : 25,
+      "index" : 2
+    }, {
+      "name" : "PhmRefDeadlineSupervision",
+      "processingHints" : "ORD(NUM)",
+      "childDataNodeStructure" : 23,
+      "index" : 1
+    }, {
+      "name" : "PhmRefAliveSupervision",
+      "processingHints" : "ORD(NUM)",
+      "childDataNodeStructure" : 24,
+      "index" : 0
+    } ]
+  }, {
+    "name" : "PhmLogicalTransition",
+    "ruleContextKey" : "INDEX",
+    "index" : 20,
+    "dataNodeAttributeStructures" : [ {
+      "name" : "checkpointTargetIdx",
+      "index" : 1
+    }, {
+      "name" : "checkpointSourceIdx",
+      "index" : 0
+    } ]
+  }, {
+    "name" : "PhmLogicalCheckpoint",
+    "ruleContextKey" : "INDEX",
+    "index" : 19,
+    "dataNodeAttributeStructures" : [ {
+      "name" : "isFinal",
+      "index" : 2
+    }, {
+      "name" : "isInitial",
+      "index" : 1
+    }, {
+      "name" : "refCheckPointIndex",
+      "index" : 0
+    } ]
+  }, {
+    "name" : "PhmLogicalSupervision",
+    "ruleContextKey" : "SHORTNAME",
+    "index" : 18,
+    "dataNodeContainerStructures" : [ {
+      "name" : "refFunctionGroupStates",
+      "processingHints" : "ORD(NUM)",
+      "childDataNodeStructure" : 11,
+      "index" : 3
+    }, {
+      "name" : "refProcesses",
+      "processingHints" : "ORD(NUM)",
+      "childDataNodeStructure" : 12,
+      "index" : 2
+    }, {
+      "name" : "transitions",
+      "processingHints" : "ORD(NUM)",
+      "childDataNodeStructure" : 20,
+      "index" : 1
+    }, {
+      "name" : "checkpoints",
+      "processingHints" : "ORD(NUM)",
+      "childDataNodeStructure" : 19,
+      "index" : 0
+    } ]
+  }, {
+    "name" : "PhmDeadlineSupervision",
+    "ruleContextKey" : "SHORTNAME",
+    "index" : 17,
+    "dataNodeAttributeStructures" : [ {
+      "name" : "minDeadline",
+      "index" : 2
+    }, {
+      "name" : "maxDeadline",
+      "index" : 1
+    } ],
+    "dataNodeAssociationStructures" : [ {
+      "name" : "checkpointTransition",
+      "associatedDataNodeStructure" : 15,
+      "index" : 0
+    } ],
+    "dataNodeContainerStructures" : [ {
+      "name" : "refFunctionGroupStates",
+      "processingHints" : "ORD(NUM)",
+      "childDataNodeStructure" : 11,
+      "index" : 1
+    }, {
+      "name" : "refProcesses",
+      "processingHints" : "ORD(NUM)",
+      "childDataNodeStructure" : 12,
+      "index" : 0
+    } ]
+  }, {
+    "name" : "PhmAliveSupervision",
+    "ruleContextKey" : "SHORTNAME",
+    "index" : 16,
+    "dataNodeAttributeStructures" : [ {
+      "name" : "refProcessIndex",
+      "index" : 7
+    }, {
+      "name" : "failedSupervisionCyclesTolerance",
+      "index" : 6
+    }, {
+      "name" : "isMaxCheckDisabled",
+      "index" : 5
+    }, {
+      "name" : "isMinCheckDisabled",
+      "index" : 4
+    }, {
+      "name" : "maxAliveIndications",
+      "index" : 3
+    }, {
+      "name" : "minAliveIndications",
+      "index" : 2
+    }, {
+      "name" : "aliveReferenceCycle",
+      "index" : 1
+    }, {
+      "name" : "refCheckPointIndex",
+      "index" : 0
+    } ],
+    "dataNodeAssociationStructures" : [ {
+      "name" : "infoCheckpoint",
+      "associatedDataNodeStructure" : 14,
+      "index" : 0
+    } ],
+    "dataNodeContainerStructures" : [ {
+      "name" : "refFunctionGroupStates",
+      "processingHints" : "ORD(NUM)",
+      "childDataNodeStructure" : 11,
+      "index" : 0
+    } ]
+  }, {
+    "name" : "PhmCheckpointTransition",
+    "ruleContextKey" : "SHORTNAME",
+    "index" : 15,
+    "dataNodeAttributeStructures" : [ {
+      "name" : "refTargetCPIndex",
+      "index" : 1
+    }, {
+      "name" : "refSourceCPIndex",
+      "index" : 0
+    } ],
+    "dataNodeAssociationStructures" : [ {
+      "name" : "infoTarget",
+      "associatedDataNodeStructure" : 14,
+      "index" : 1
+    }, {
+      "name" : "infoSource",
+      "associatedDataNodeStructure" : 14,
+      "index" : 0
+    } ]
+  }, {
+    "name" : "PhmSupervisionCheckpoint",
+    "ruleContextKey" : "ARPATH",
+    "index" : 14,
+    "dataNodeAttributeStructures" : [ {
+      "name" : "infoPortPrototype",
+      "index" : 8
+    }, {
+      "name" : "infoSupervisedEntityId",
+      "index" : 7
+    }, {
+      "name" : "infoInterfaceName",
+      "index" : 6
+    }, {
+      "name" : "infoRootCPT",
+      "index" : 5
+    }, {
+      "name" : "infoExecutable",
+      "index" : 4
+    }, {
+      "name" : "infoProcess",
+      "index" : 3
+    }, {
+      "name" : "refInterfaceIndex",
+      "index" : 2
+    }, {
+      "name" : "checkpointId",
+      "index" : 1
+    }, {
+      "name" : "shortName",
+      "index" : 0
+    } ],
+    "dataNodeAssociationStructures" : [ {
+      "name" : "process",
+      "associatedDataNodeStructure" : 10,
+      "index" : 1
+    }, {
+      "name" : "iref",
+      "associatedDataNodeStructure" : 31,
+      "index" : 0
+    } ]
+  }, {
+    "name" : "PhmSupervisedEntityInterface",
+    "ruleContextKey" : "INDEX",
+    "index" : 13,
+    "dataNodeAttributeStructures" : [ {
+      "name" : "refProcessIndex",
+      "index" : 5
+    }, {
+      "name" : "interfacePath",
+      "index" : 4
+    }, {
+      "name" : "portPrototype",
+      "index" : 3
+    }, {
+      "name" : "supervisedEntityId",
+      "index" : 2
+    }, {
+      "name" : "processShortName",
+      "index" : 1
+    }, {
+      "name" : "instanceSpecifier",
+      "index" : 0
+    } ]
+  }, {
+    "name" : "PhmRefProcess",
+    "ruleContextKey" : "INDEX",
+    "index" : 12,
+    "dataNodeAttributeStructures" : [ {
+      "name" : "index",
+      "index" : 0
+    } ]
+  }, {
+    "name" : "PhmRefFunctionGroupStates",
+    "ruleContextKey" : "INDEX",
+    "index" : 11,
+    "dataNodeAttributeStructures" : [ {
+      "name" : "autosarPath",
+      "index" : 1
+    } ]
+  }, {
+    "name" : "Process",
+    "ruleContextKey" : "ARPATH",
+    "index" : 10,
+    "dataNodeAttributeStructures" : [ {
+      "name" : "index",
+      "index" : 3
+    }, {
+      "name" : "autosarPath",
+      "index" : 2
+    }, {
+      "name" : "executableName",
+      "index" : 1
+    }, {
+      "name" : "shortName",
+      "index" : 0
+    } ],
+    "dataNodeContainerStructures" : [ {
+      "name" : "refFunctionGroupStates",
+      "processingHints" : "ORD(NUM)",
+      "childDataNodeStructure" : 11,
+      "index" : 0
+    } ]
+  }, {
+    "name" : "IREFS",
+    "ruleContextKey" : "STRUCTURE",
+    "index" : 5,
+    "dataNodeContainerStructures" : [ {
+      "name" : "irefSupervisionCheckpoint",
+      "processingHints" : "ORD(TEXT)",
+      "childDataNodeStructure" : 31,
+      "index" : 11
+    } ]
+  }, {
+    "name" : "ROOT",
+    "ruleContextKey" : "STRUCTURE",
+    "index" : 0,
+    "dataNodeContainerStructures" : [ {
+      "name" : "PhmRecoveryNotificationToPPortPrototypeMapping",
+      "processingHints" : "ORD(TEXT)",
+      "childDataNodeStructure" : 29,
+      "index" : 12
+    }, {
+      "name" : "PhmRecoveryNotification",
+      "processingHints" : "ORD(TEXT)",
+      "childDataNodeStructure" : 30,
+      "index" : 10
+    }, {
+      "name" : "PhmGlobalSupervision",
+      "processingHints" : "ORD(TEXT)",
+      "childDataNodeStructure" : 26,
+      "index" : 9
+    }, {
+      "name" : "PhmLocalSupervision",
+      "processingHints" : "ORD(TEXT)",
+      "childDataNodeStructure" : 22,
+      "index" : 8
+    }, {
+      "name" : "PhmLogicalSupervision",
+      "processingHints" : "ORD(TEXT)",
+      "childDataNodeStructure" : 18,
+      "index" : 7
+    }, {
+      "name" : "PhmDeadlineSupervision",
+      "processingHints" : "ORD(TEXT)",
+      "childDataNodeStructure" : 17,
+      "index" : 6
+    }, {
+      "name" : "PhmAliveSupervision",
+      "processingHints" : "ORD(TEXT)",
+      "childDataNodeStructure" : 16,
+      "index" : 5
+    }, {
+      "name" : "PhmCheckpointTransition",
+      "processingHints" : "ORD(TEXT)",
+      "childDataNodeStructure" : 15,
+      "index" : 4
+    }, {
+      "name" : "PhmSupervisionCheckpoint",
+      "processingHints" : "ORD(TEXT)",
+      "childDataNodeStructure" : 14,
+      "index" : 3
+    }, {
+      "name" : "PhmSupervisedEntityInterface",
+      "processingHints" : "ORD(NUM)",
+      "childDataNodeStructure" : 13,
+      "index" : 2
+    }, {
+      "name" : "Process",
+      "processingHints" : "ORD(TEXT)",
+      "childDataNodeStructure" : 10,
+      "index" : 1
+    }, {
+      "name" : "IREFS",
+      "processingHints" : "ORD(N.A.)",
+      "childDataNodeStructure" : 5,
+      "index" : 0
+    } ]
+  } ]
+}

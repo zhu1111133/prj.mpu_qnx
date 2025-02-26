@@ -1,0 +1,67 @@
+@startuml
+
+class Chunk {
+    shm
+    offset
+    state
+}
+
+class ChunkRef {
+    int ref_count
+    clone()
+}
+
+class ChunkAllocator{
+    Chunk allocate()
+    void free(Chunk)
+}
+
+class Port {
+    Chunk allocate_chunk()
+    void restitute_chunk(ChannelId, Chunk)
+    send(vfc::vec<ChannelId>, Chunk)
+    PortId
+}
+
+class "RxQueue<Chunk>" as RxQueue
+
+Port *-- "1" RxQueue
+
+Chunk <.. ChunkAllocator : provides
+Chunk "1" <. "1" ChunkRef : manages
+
+Port "1" *- "*" ChunkRef
+Port "*" o- "1" ChunkAllocator
+
+interface Channel {
+    ack send(ChannelId, RawData)
+    Handle receive()
+    register_port(Port&)
+}
+
+Port "*" o-- "1" Channel
+
+class QnxMsgPassing {
+    path
+    chid
+}
+class UnixDomainSocket {
+    socket
+}
+
+Channel <|-- QnxMsgPassing
+Channel <|-- UnixDomainSocket
+
+class QnxId {
+    coid
+}
+
+class UdsId {
+    socket
+}
+
+interface ChannelId
+ChannelId <|-- QnxId
+ChannelId <|-- UdsId
+
+@enduml

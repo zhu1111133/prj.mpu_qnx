@@ -1,0 +1,22 @@
+###### START ######
+@CMAKE_INSTALL_PREFIX@/nm-network-manager/bin/*
+/bin
+@CONAN_COM-COMMUNICATION-MANAGER_ROOT@/rb-com/bin/*
+/bin
+@CONAN_LIB_DIRS_CORE-TYPES@/*.so
+/lib
+@CONAN_LIB_DIRS_FLATCFG-LIB@/*.so
+/lib
+./tests/common/logflatcfg/*.bin
+/etc/config/ar-21-11/
+@CONAN_LIB_DIRS_LOG-FRAMEWORK-IF@/*.so
+/lib
+@CONAN_LIB_DIRS_LOG-FRAMEWORK-CORE@/*.so
+/lib
+@CONAN_LIB_DIRS_LOG-DLT-LIB@/*.so
+/lib
+@CONAN_LIB_DIRS_EXM-EXECUTIONCLIENT-LIB@/*.so
+/lib
+@CONAN_LIB_DIRS_SAFE-JSON-PARSER-LIB@/*.so
+/lib
+###### END ######

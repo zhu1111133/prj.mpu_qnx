@@ -1,0 +1,106 @@
+namespace dia.dmconfig;
+
+table TargetSaRouteNumberTable {
+  RouteNumber:uint8;
+  TargetSa:string;
+}
+
+table TesterSaRouteNumberTable {
+  RouteNumber:uint8;
+  TesterSa:string;
+}
+
+table TargetSaRoutingActivationTargetTable {
+  BusNumber:uint8;
+  TargetRouting:string;
+  TargetSa:string;
+}
+
+table TesterSaTesterCfgTable {
+  NumEchoBytesDiagAckNack:uint16;
+  Priority:uint8;
+  TesterSa:string;
+}
+
+table ServerTable {
+  AliveCheckResponseTimeout:uint;
+  GeneralInactivityTime:uint;
+  InitialInactivityTime:uint;
+  InitialVehicleAnnouncementTime:uint;
+  RouteNumberToRouteTarget:[TargetSaRouteNumberTable];
+  TcpBufferSize:uint;
+  TcpMaxRequestSize:uint;
+  TargetSaToRoutingActivationTarget:[TargetSaRoutingActivationTargetTable];
+  TesterSaToRouteNumber:[TesterSaRouteNumberTable];
+  TesterSaToTesterCfg:[TesterSaTesterCfgTable];
+  UdpBufferSize:uint;
+  VehicleAnnouncementInterval:uint;
+  VehicleAnnouncementRepetition:uint8;
+  Thread:ThreadType;
+}
+
+table DoIpConfigTable {
+  BusNumberEthernet:uint8;
+  DoIpProtocolVersion:uint8;
+  DoIpSaLocal:uint16;
+  Eid:string;
+  EthernetName:string;
+  EthernetNameParent:string;
+  Gid:string;
+  GidVinStatusByteUsed:bool;
+  OemSpecificRoutingActivationResponseBytesUsed:bool;
+  RouteNumberLocal:uint8;
+  Server:ServerTable;
+  Port:uint16;
+  Vin:string;
+}
+
+/// Table to configure uCore specific parts
+table uCoreConfigTable {
+  Timer:TimerTable;
+}
+
+/// Table to configure uCore->Timer specific parts
+table TimerTable {
+  Thread:ThreadType;
+}
+
+/// Table to configure Uds plugin specific parts
+table UdsConfigTable {
+  Engine:EngineTable;
+  ServiceHandler:ServiceHandlerType;
+  ConversationManager:ConversationManagerTable;
+}
+
+/// Table to configure Uds->ConversationManager specific parts
+struct ServiceHandlerType {
+  MaxProcessingTime:uint;
+}
+
+/// Table to configure Uds->ConversationManager specific parts
+table ConversationManagerTable {
+  Thread:ThreadType;
+}
+
+/// Table to configure Uds->Engine specific parts
+table EngineTable {
+  Thread:ThreadType;
+  MaxTimeValidationAndConfirmation:uint32;
+  MaxTimeWaitConfAndQuit:uint32;
+}
+
+/// Struct to configure Uds->Engine->Thread specific parts
+///   - Priority for Engine thread
+///   - Scheduler for Engine thread
+struct ThreadType {
+  Priority:int;
+  Scheduler:int;
+}
+
+table DmConfigTable {
+  DoIp:DoIpConfigTable;
+  Uds:UdsConfigTable;
+  uCore:uCoreConfigTable;
+}
+
+root_type DmConfigTable;

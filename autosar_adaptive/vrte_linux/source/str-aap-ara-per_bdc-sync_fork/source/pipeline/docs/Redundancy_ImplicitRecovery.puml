@@ -1,0 +1,21 @@
+@startuml
+title implicitRecovery(uint8_t* block, const uint32_t blockId, const ResultUint32_t origResult)
+
+start
+if(crc) then (configured)
+ :read bytes = checkBlockCrc;
+endif
+if(moon configured and (crc exists and checkBlockCrc)-failed ) then (true)
+ :read bytes = checkBlockMOutOfN;
+endif
+
+if (blockId >= m_max_blockid) then (true)
+ :m_max_blockid = blockId;
+ if (read bytes > m_max_bytes) the (true)
+   :m_max_bytes = bytes;
+ endif
+endif
+
+stop
+
+@enduml

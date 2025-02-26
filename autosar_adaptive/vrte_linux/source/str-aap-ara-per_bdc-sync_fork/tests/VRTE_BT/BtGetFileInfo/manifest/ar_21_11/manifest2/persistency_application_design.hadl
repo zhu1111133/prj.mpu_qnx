@@ -1,0 +1,24 @@
+package RB.VRTE.PER.APP_DESIGN.APP_SWC_TYPE {
+    component ASWC1 {
+        require FileStorage1 for iFileStorage1
+    }
+}
+package RB.VRTE.PER.APP_DESIGN.INTERFACES {
+    interface<PerFileStorage> iFileStorage1{
+        fileType = TEXT_FILE
+        maxNumberOfFiles = 3
+        minimumSustainedSize = 1024
+        redundancy = NONE
+        updateStrategy = KEEP_EXISTING
+        fileElement File1 = {
+            contentURI = "/opt/vrte/apps/BtGetFileInfo/per/initFiles/init1",
+            fileName = "File1",
+            updateStrategy = OVERWRITE
+        }
+        fileElement File2 = {
+            contentURI = "/opt/vrte/apps/BtGetFileInfo/per/initFiles/init2",
+            fileName = "File2",
+            updateStrategy = OVERWRITE
+        }
+    }
+}

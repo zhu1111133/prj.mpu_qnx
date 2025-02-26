@@ -1,0 +1,111 @@
+@startuml Sd_Runtime_Classes
+!pragma teoz true
+
+title Runtime: Classes Overview\n
+
+enum EntryState
+{
+    kUsed
+    kFree
+}
+
+class AppEntry
+{
+    +EntryState state
+    +rte::IApp* app
+}
+
+class AppContainer
+{
+    -AppEntry entries_[]
+    +AppEntry* get(rte::IApp* key, bool& exists)
+    +AppEntry* get(rte::IApp* key)
+    +void free(rte::IApp* key)
+    +AppEntry* begin()
+    +AppEntry* end()
+}
+
+class ProcConnectionEntry
+{
+    +ProcEntryPair procs
+    +network::Socket socket
+    +uint32_t socketId
+    -bool setAccessPermission()
+}
+
+class ProcConnectionRegistry
+{
+    -ProcConnectionEntry entries[]
+    +ProcConnectionEntry* get(ProcEntryPair procPair, bool& created)
+    +ProcConnectionEntry* find(ProcEntryPair procPair)
+    +void setThreadPoolSize(const size_t threadPoolSize)
+    -SdThreadPool threadPool_
+}
+
+class SdThreadPool
+{
+    +void startThreads()
+    +void stopThreads()
+    +bool assignThreadToExecute(ListenerThread::Command)
+    +void setPoolSize(const size_t)
+    -size_t size_
+    -std::array<ListenerThread, N> threads_
+}
+
+class ListenerThread
+{
+    +void start(bool setCustomName = false)
+    +void stop()
+    +static void *listen(void *ptr)
+    +bool startListening(ListenerThread::Command command)
+    +bool isStarted()
+    -bool started_
+    -pthread_t thread_
+    -ListenerThread::State state_
+    -ListenerThread::Command listen_
+    -utils::FastSemaphore signal
+}
+
+class Runtime {
+    +static void Runtime& GetInstance(const char* = nullptr)
+    -Runtime()
+    +~Runtime()
+    +NodeId getNodeId()
+    +MsgDispatcher& getDispatcher()
+    +const char* getProcessId()
+    +network::Socket& getSdSocket()
+    +void threadSync()
+    +void sdSync(bool ignoreFillLevel = false)
+    +ReturnCode registerProvider(rte::IApp&)
+    +ReturnCode registerUser(rte::IApp&)
+    +void startOffer(rte::IApp&)
+    +void stopOffer(rte::IApp&)
+    +void unregisterProvider(rte::IApp&)
+    +void unregisterUser(rte::IApp&)
+    +void setConnectionThreadPoolSize(const uint8_t)
+    -void receiveConnectionRefusedNotification()
+    -char processId_[PIPC_MAX_PROCID_STRING_LENGTH];
+    -network::Socket sdSocket_;
+    -network::Listener sdListener_;
+    -NodeId nodeId_;
+    -ProcConnectionRegistry procConnectionRegistry_;
+    -AppContainer apps_;
+    -std::mutex appsMutex_;
+    -std::mutex transActionMutex_;
+    -utils::FastSemaphore transactionSignal_;
+    -ReturnCode lastRegisterResponse_;
+    -std::atomic<size_t> threadSyncCnt_;
+    -std::mutex threadSyncMutex_;
+    -utils::FastSemaphore threadSyncSignal_;
+    -proc_Reg::Client client_;
+}
+
+Runtime *-right- ProcConnectionRegistry
+ProcConnectionRegistry *-down- ProcConnectionEntry
+ProcConnectionRegistry *-down- SdThreadPool
+SdThreadPool *-down- ListenerThread
+Runtime *-left- AppContainer
+AppContainer *-down- AppEntry
+AppEntry *-right- EntryState
+
+@enduml

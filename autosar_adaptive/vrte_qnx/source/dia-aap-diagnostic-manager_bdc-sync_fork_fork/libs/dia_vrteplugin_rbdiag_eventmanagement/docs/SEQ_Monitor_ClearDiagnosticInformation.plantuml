@@ -1,0 +1,43 @@
+@startuml
+'Copyright (c) 2021 Robert Bosch GmbH. All rights reserved.
+
+title dia_vrteplugin_rbdiag_eventmanagement: Monitor ClearDiagnosticInformation
+
+skinparam wrapWidth 200
+
+participant "dia::dem::EventMemory" as eventMemory
+participant "m_monitorManager\n:CRbDiagMonitorManager" as m_monitorManager
+participant "m_eventConfiguration\n:CEventConfigurationStorage" as m_eventConfiguration
+participant "monitorWrapper\n:CRbDiagMonitorWrapper" as monitorWrapper
+boundary "m_monitorProxy\n:CRbDiagMonitorProxy" as m_monitorProxy
+
+eventMemory->m_monitorManager++: onEventMemoryClear(f_memId)
+  loop monitor in m_monitors
+    m_monitorManager->m_eventConfiguration++: config = m_eventConfiguration.getConfig( monitor.first )
+    return
+    opt (config !=nullptr) && (config->memoryId() == f_memId)
+      m_monitorManager->monitorWrapper++: m_monitors[monitor].initMonitor(kClear)
+        monitorWrapper->m_monitorProxy++: initMonitor(kClear)
+          m_monitorProxy->>]: ara::com fire & forget method call
+          return
+        return
+    end
+  end
+  return
+
+...
+
+eventMemory->m_monitorManager++: onEventMemoryClear(f_memId, f_eventRecords)
+  loop eventRecord in f_eventRecords
+    m_monitorManager->m_monitorManager: itc = eventRecord.getITC()
+    m_monitorManager->m_eventConfiguration++: monitorIdentifier=m_eventConfiguration.getMonitorIdentifierByItc(itc)
+      return
+      m_monitorManager->monitorWrapper++: m_monitors[monitorIdentifier].initMonitor(kClear)
+        monitorWrapper->m_monitorProxy++: initMonitor(kClear)
+          m_monitorProxy->>]: ara::com fire & forget method call
+          return
+        return
+  end
+  return
+
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+
+title State_Transition cfg001
+
+'Controller
+state "StateMachine: Controller" as Controller {
+
+  [*] --> S_Startup
+
+  ' TransitionRequestTable
+  S_Startup --> S_Agents_Off : 100
+  S_Startup --> S_Full : 101
+  S_Full --> S_Agents_Off : 100
+  S_Agents_Off --> S_Full : 101
+  S_Agents_Off --> S_AgentNoParameter : 102
+  S_AgentNoParameter --> S_AgentRunningNoParameter : 103
+  S_Agents_Off --> S_AgentHasParameter : 104
+  S_AgentHasParameter --> S_AgentRunningHasParameterCalibrate : 105
+  S_Startup --> S_RequestCanceled : 106
+  S_Startup --> S_Shutdown : 107
+  S_Startup --> S_SyncBug : 108
+  S_Startup --> S_AgentStopStart : 109
+  S_Full --> S_Shutdown : 110
+  S_Startup --> S_AgentStopWaitStart : 111
+  S_Startup --> S_TimeoutExceeded : 112
+  S_Startup --> S_Agent01_Off : 113
+  S_Startup --> S_PN1_On : 114
+  S_PN1_On --> S_PN1_Off : 115
+  S_Agent01_Off --> S_Startup : NM_NetworkHandle_PN1/noCom
+  S_PN1_On --> S_Shutdown : NM_NetworkHandle_PN1/fullCom
+  S_PN1_Off --> S_Startup : NM_NetworkHandle_PN1/fullCom
+
+  ' ErrorRecoveryTable
+  [*] --> S_Agents_Off : 1023 (error)
+  [*] --> S_Agents_Off : 56 (error)
+  [*] --> S_Agents_Off : 9 (error)
+  [*] --> S_Agents_Off : ANY (error)
+
+  S_Restart --> [*]
+  S_Shutdown --> [*]
+}
+@enduml

@@ -1,0 +1,14 @@
+import RB.VRTE.StateManagement.StateMachineService
+
+package RB.VRTE.StateMachineServiceProvidedPort namespace ara.nm
+{
+    component STM_StateMachineService
+    {
+        provide PP_SMS_Controller id single for StateMachineService
+        require RP_SMS_Controller id single for StateMachineService
+        provide PP_SMS_Agent_01 id single for StateMachineService
+        require RP_SMS_Agent_01 id single for StateMachineService
+        provide PP_SMS_Agent_02 id single for StateMachineService
+        provide RP_SMS_Agent_02 id single for StateMachineService
+    }
+}

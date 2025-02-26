@@ -1,0 +1,7 @@
+#!/bin/sh
+VRTE_ROOT=/opt/vrte
+ECU_CFG="$VRTE_ROOT/rb-com/etc/ecu-cfg/ar-20-11"
+echo "Placeholder app3"
+cat "$VRTE_ROOT"/dummy.txt
+cat "$ECU_CFG"/dummy_dep3.txt
+cat "$ECU_CFG"/dummy_dep_common.txt

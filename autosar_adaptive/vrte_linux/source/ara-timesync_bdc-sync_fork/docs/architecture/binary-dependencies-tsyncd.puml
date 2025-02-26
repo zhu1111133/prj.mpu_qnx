@@ -1,0 +1,34 @@
+@startuml
+
+component "rb-tsyncd" as tsynd
+
+package core-types {
+    component "libcore-types.so" as coretypes
+}
+
+package exm-executionclient-lib {
+   component "librb-ara-exec.so" as araexec
+}
+
+package phm-lib #fffc33 {
+   component "librb-phm.so" as phm
+}
+
+package tsync-lib {
+   component "librb-tsync.so" as tsync
+}
+
+
+tsynd ..> araexec
+tsynd ..> tsync
+tsynd ..> phm
+tsynd ..> coretypes
+
+legend right
+    |        | State |
+    |<#00000>| current |
+    |<#fffc33>| future |
+    only direct dependencies are modeled
+endlegend
+
+@endpuml

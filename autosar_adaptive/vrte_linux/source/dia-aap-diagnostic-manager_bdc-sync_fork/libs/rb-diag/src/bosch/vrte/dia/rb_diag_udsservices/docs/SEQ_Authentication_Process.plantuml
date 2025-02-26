@@ -1,0 +1,115 @@
+@startuml
+'Copyright (c) 2023 ETAS GmbH. All rights reserved.
+
+title ara::diag::Authentication - Execution
+skinparam wrapWidth 200
+
+participant "Swc1::\nWorkerThread" as worker
+participant "Swc1::\nAuthenticationApplication" as asw
+participant "ara::diag::internal::\nAuthentication::Impl" as handler
+boundary "bosch::vrte::dia::rb_diag_udsservices::ara_com::\nAraComUdsServiceSkeleton" as skeleton
+
+== Runtime ==
+
+]->>skeleton: ara::com method call
+...
+
+skeleton->skeleton++: process(ara_diag_instance_specifier, request_id, Authentication, request_data, meta_info)
+    ref over skeleton, handler
+        See UDS Service Processing: Process UDS Request
+    end ref
+    activate handler
+    handler->handler++: impl_future = implProcess(Authentication, request_data, meta_info, cancellation_handler)
+        handler->handler : authenticationSubfunction = request_data[1]
+        break validateRequestData(request_data) == false
+            handler->handler : promise.setError(DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat)
+            note right: Validate the request data according to ISO.
+            return promise.get_future()
+            note right: Error is returned to AraComUdsServiceSkeleton
+        end
+        alt authenticationSubfunction == verifyCertificateUnidirectional (0x01)
+            handler->handler++
+            handler->asw++: asw_verifyCertificateUnidirectional_future = VerifyCertificateUnidirectional(communicationConfiguration, clientCertificate, clientChallenge, meta_info, cancellation_handler)
+                asw->>worker
+                return future
+            return asw_verifyCertificateUnidirectional_future.then(onVerifyCertificateUnidirectionalFutureReady)
+        else authenticationSubfunction == verifyCertificateBidirectional (0x02)
+            handler -> handler++
+            handler->asw++: asw_verifyCertificateBidirectional_future = VerifyCertificateBidirectional(communicationConfiguration, clientCertificate, clientChallenge, meta_info, cancellation_handler)
+                asw->>worker
+                return future
+            return asw_verifyCertificateBidirectional_future.then(onVerifyCertificateBidirectionalFutureReady)
+        else authenticationSubfunction == proofOfOwnership (0x03)
+            handler->handler++
+            handler->asw++: asw_result = VerifyOwnership(clientPOWN, clientEphemeralPublicKey, metaInfo, cancellation_handler)
+                return
+            alt asw_result.HasValue()
+                handler->handler : promise.set_value({f_responseData = asw_response})
+            else
+                handler->handler : promise.setError({asw_result.Error()})
+            end
+            return promise.get_future()
+        else authenticationSubfunction == transmitCertificate (0x04)
+            handler->handler++
+            handler->asw++: asw_response = TransmitCertificate(certificateData, metaInfo, cancellationHandler)
+                return
+            alt asw_result.HasValue()
+                handler->handler : promise.set_value({f_responseData = asw_response})
+            else
+                handler->handler : promise.setError({asw_result.Error()})
+            end
+            return promise.get_future())
+
+        else
+            handler->handler++: promise.setError(ara::diag::kSubfunctionNotSupported)
+            return promise.get_future())
+        end
+    ref over skeleton, handler
+        See UDS Service Processing: Process UDS Request
+    end ref
+    deactivate handler
+
+==VerifyCertificateUnidirectional request processed by application==
+worker->worker++
+    ...
+    worker->worker: asw_verifyCertificateUnidirectional_promise.set_value({err_code})
+    worker->>handler++:asw_verifyCertificateUnidirectional_future ready
+    worker-->worker!!
+
+handler->>handler: onVerifyCertificateUnidirectionalFutureReady(asw_verifyCertificateUnidirectional_future)
+    note left: Which thread context is active here is implementation-defined
+    handler->handler: asw_verifyCertificateUnidirectional_future.get()
+    return {err_code, response_data}
+handler->>skeleton: impl_future ready
+    ref over skeleton
+        See UDS Service Processing: Process UDS Request
+    end ref
+
+skeleton->>]: ara::com method return
+
+==VerifyCertificateBidirectional request processed by application==
+worker->worker++
+    ...
+    worker->worker: asw_verifyCertificateBidirectional_promise.set_value({err_code})
+    worker->>handler++:asw_verifyCertificateBidirectional_future ready
+    worker-->worker!!
+
+handler->>handler: onVerifyCertificateBidirectionalFutureReady(asw_verifyCertificateBidirectional_future)
+    note left: Which thread context is active here is implementation-defined
+    handler->handler: asw_verifyCertificateBidirectional_future.get()
+    return {err_code, response_data}
+handler->>skeleton: impl_future ready
+    ref over skeleton
+        See UDS Service Processing: Process UDS Request
+    end ref
+
+skeleton->>]: ara::com method return
+...
+
+== Cancellation ==
+skeleton->skeleton++: cancel(ara_diag_instance_specifier,request_id,meta_info)
+    ref over skeleton, handler
+        See UDS Service Processing: Cancel UDS Request
+    end ref
+
+@enduml

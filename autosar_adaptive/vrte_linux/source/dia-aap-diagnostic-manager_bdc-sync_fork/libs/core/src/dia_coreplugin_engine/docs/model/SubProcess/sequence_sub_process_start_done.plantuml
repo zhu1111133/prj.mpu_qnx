@@ -1,0 +1,32 @@
+' \copyright  (c) 2021 Robert Bosch GmbH. All rights reserved.
+'
+SEQUENCE
+@startuml
+actor Tester
+Tester ->>Engine: UDS_REQ(RtCtrl, Start)
+Engine ->> RtCtrlSysCmd: start()
+RtCtrlSysCmd -> SubProcess: create(this)
+RtCtrlSysCmd -> SubProcess: start()
+
+SubProcess -> SubProcess_Thread: start()
+SubProcess_Thread -> SubProcess_Process: fork()
+SubProcess_Thread ->> Engine: createAndPost(RUNNING)
+SubProcess_Thread -> SubProcess_Process: wait_pid()
+
+Engine -> SubProcess:onMsg(RUNNING)
+SubProcess -> RtCtrlSysCmd: onSubProcessState(RUNNING)
+RtCtrlSysCmd ->> Tester: UDS_POS_RSP()
+
+SubProcess_Process ->> SubProcess_Thread: return
+SubProcess_Thread ->> Engine: createAndPost(DONE)
+
+Engine -> SubProcess:onMsg(DONE)
+SubProcess -> SubProcess_Thread: join()
+SubProcess -> RtCtrlSysCmd: onSubProcessState(DONE)
+
+Tester ->>Engine: UDS_REQ(RtCtrl, RequestResult)
+Engine ->> RtCtrlSysCmd: requestResult()
+RtCtrlSysCmd ->> Tester: UDS_POS_RSP()
+
+
+@enduml

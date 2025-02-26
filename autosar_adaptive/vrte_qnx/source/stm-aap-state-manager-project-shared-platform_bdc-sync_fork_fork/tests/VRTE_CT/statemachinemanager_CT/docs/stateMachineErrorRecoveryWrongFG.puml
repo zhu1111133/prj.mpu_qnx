@@ -1,0 +1,21 @@
+@startuml
+title stateMachineErrorRecoveryWrongFG
+participant "ExtIf" order 1
+box StateManagement #LightBlue
+    participant StateMachineManager_CT order 2
+    participant SMM order 3
+    participant EH order 4
+end box
+
+StateMachineManager_CT -[#Black]> EH : acceptEvent(EV_EH_SET_SM_EXEC_ERROR_EVENT, "WrongFG;1")
+
+EH -[#Black]>> SMM : EV_EH_SET_SM_EXEC_ERROR_EVENT("WrongFG;1")
+
+SMM -[#Black]> SMM : identify affected state machine
+note right
+    WrongFG is not a configured FG
+end note
+
+SMM -[#Black]> SMM : stop alive supervision
+SMM -[#Black]->> EH : EV_EH_SET_SM_EXEC_ERROR_EVENT_FAILED("WrongFG;1")
+@enduml

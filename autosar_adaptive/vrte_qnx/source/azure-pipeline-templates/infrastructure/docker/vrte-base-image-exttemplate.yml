@@ -1,0 +1,203 @@
+#********************************************************************************************************************
+#*                                                                                                                  *
+#* COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+#* The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+#* others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+#* All rights reserved in the event of the grant of a patent, utility model or design.                              *
+#*                                                                                                                  *
+#********************************************************************************************************************
+#
+# Pulls docker images from docker hub and stores them in the defined docker registry.
+#
+# After image pulling the Docker image is scanned for invalid licence and security vulnerabilities.
+# If a policy is violated the pipeline aborts but uploads the report as pipeline artefact to allow fixing the issue.
+#
+# If the pipeline runs on the mainline branch and was manually triggered:
+# The Docker image is published to the defined Docker registry and the Git repo is tagged
+# with the name and digest of the docker image.
+#
+# For testing purposes the image can be also published on non-main branches by setting in the UI a pipeline variable "forcePublish" to "True".
+# Then the branchname is added as suffix to the image tag: <img name>-dev-<branchname>.
+#
+
+parameters:
+  - name: imageFolder
+    type: string
+    default: vrte-base-images
+    displayName: Folder of image where it should be stored in docker registry
+
+  - name: imageName
+    type: string
+    displayName: Name of image
+
+  - name: imageTag
+    type: string
+    default: latest
+    displayName: Tag of image, without image digest
+
+  - name: imageDigest
+    type: string
+    displayName: The sha256 digest of the docker image to pull
+    # Example: sha256:7267bb1321f6e1d2e531022f11ed96a39c8b6d9bb1013c3d7e0e26a4066f2e06
+
+  - name: MainlineBranchName
+    type: string
+    default: 'develop-vrte'
+
+  - name: noPublishing
+    type: boolean
+    default: false
+    displayName: True to only build and scan the image but not publish the docker image or report package
+
+  - name: ignoreImageScanFindings
+    type: boolean
+    default: false
+    displayName: Continue pipeline even with whitesource findings
+    #Only to be used during development and never for image releases
+
+  - name: PoolInternetAccess
+    type: string
+    default: 'vrte-build-agent-pool-bcn'
+
+  - name: disableImageScan
+    type: boolean
+    default: false
+    displayName: True to disable image scanning, False to enable it
+
+
+variables:
+  - template: docker-variables-template.yml
+    parameters:
+      noPublishing: ${{ parameters.noPublishing}}
+      MainlineBranchName: ${{ parameters.MainlineBranchName}}
+      imageFolder: ${{ parameters.imageFolder }}
+      imageName: ${{ parameters.imageName }}
+
+resources:
+  containers:
+    - container: ${{ variables.publishJobContainerImageName }}
+      image: ${{ variables.publishJobContainerImageFolder }}/${{ variables.publishJobContainerImageName }}:${{ variables.publishJobContainerImageTag }}
+      endpoint: ${{ variables.serviceEndpointDockerPull }}
+      options: --hostname $(Agent.Name) -v /var/hostcache/:/host
+
+jobs:
+  # #########################################
+- job: Docker_Image_Provisioning
+  # #########################################
+  displayName: Docker Base Image Provisioning
+  pool:
+    name: ${{parameters.PoolInternetAccess}}
+  workspace:
+    clean: all  # Clean up whole workspace incl. previous git tags
+  steps:
+  - checkout: self
+    persistCredentials: true  # To allow git tagging in the later steps
+    clean: true
+
+  - bash: |
+      if [ "$(isMain)" = "True" ] && [ "${{parameters.ignoreImageScanFindings}}" = "True" ]; then
+        echo "##vso[task.logissue type=error]Parameter ignoreImageScanFindings with value true can only be used on non-main branches, aborting pipeline!"
+        echo "##vso[task.complete result=Failed;]Make step fail"
+        exit 0
+      fi
+    displayName: 'Validate input'
+
+  - task: Docker@1
+    inputs:
+      command: pull
+      arguments: ${{parameters.imageName}}:${{parameters.imageTag}}@${{parameters.imageDigest}}
+    displayName: Pull external image
+
+  - template: ../../common/steps/set-proxy-vars-template.yml
+
+  - bash: |
+      echo "Value of shallPublish: $(shallPublish)"
+      # When an image is pulled using the tag and the digest the tag is simply ignored and not stored in the local docker image cache
+      # Therefore the tag cannot be given in the full ref and instead the name and digest must be named
+      echo "##vso[task.setvariable variable=fullDockerImageReference]${{parameters.imageName}}@${{parameters.imageDigest}}"
+      if [ "$(shallPublish)" = "True" ]; then
+        echo "##vso[task.setvariable variable=shallUpdateWhitesourceInventory]true"
+        echo "##vso[task.setvariable variable=disableGitTagging]False"
+      else
+        echo "##vso[task.setvariable variable=shallUpdateWhitesourceInventory]false"
+        echo "##vso[task.setvariable variable=disableGitTagging]True"
+      fi
+      # Setting it to no value on purpose since for base images there is only image/tag downloaded
+      # and because of that there's no need to exclude the same image using other tags from redundant
+      # whitesource scanning.
+      echo "##vso[task.setvariable variable=excludeImgsByTag]"
+
+      branchName=""
+      if [ "$(isMain)" = "False" ]; then
+        branchName="-dev-$(Build.SourceBranchName)"
+        echo "Setting image tag postfix to: ${branchName}, don't publish scan report.""
+      fi
+      echo "##vso[task.setvariable variable=tagSuffix]$branchName"
+    displayName: Set vars required for subsequent steps
+    name: setvars
+
+  - ${{ if not(parameters.disableImageScan) }}:
+    - template: docker-image-scan-template.yml
+      parameters:
+        imageName: ${{parameters.imageName}}
+        ignoreImageScanFindings: ${{parameters.ignoreImageScanFindings}}
+
+  #
+  # All steps/jobs below here must NOT run if the whitesource scan found a lib with a whitesource policy violation.
+  # If the violation is a false-positive or can be fixed by changing the policy then do the change on Whitesource and retrigger the pipeline
+  # BUT IF IT IS A REAL/VALID POLICY VIOLATION and changes are required to the Docker image then
+  # this Docker image must become a "build" image and no more a "base" image.
+  #
+
+  - bash: |
+      set -e
+      echo "##[debug] ImageId: $(imageId)"
+      echo "##[debug] Registry: $(registry)"
+      echo "##[debug] ImageFolder: ${{ parameters.imageFolder }}"
+      echo "##[debug] ImageName: ${{ parameters.imageName }}"
+      echo "##[debug] ImageTag: ${{ parameters.imageTag }}"
+
+      # Remind docker of its own images as tagging might fail otherwise
+      docker image ls
+
+      # Identify the pulled Docker image image by its image id
+      docker tag $(imageId) $(registry)/${{parameters.imageFolder}}/${{parameters.imageName}}:${{parameters.imageTag}}$(tagSuffix)
+    displayName: Create tag on pulled image
+    condition: and (succeeded(), eq(variables.shallPublish, 'True'))
+
+  # Need to cleanup after image is tagged otherwise the non tagged images are pruned and then there is no image id found for the current image
+  - template: docker-cleanup-cache-template.yml
+    parameters:
+      imageName: ${{parameters.imageName}}
+      imageFolder: ${{parameters.imageFolder}}
+
+  - task: Docker@1
+    inputs:
+      azureSubscriptionEndpoint: $(serviceEndpoint)
+      azureContainerRegistry: $(registry)
+      command: push
+      imageName: ${{parameters.imageFolder}}/${{parameters.imageName}}:${{parameters.imageTag}}$(tagSuffix)
+    displayName: Push image to docker registry
+    condition: and (succeeded(), eq(variables.shallPublish, 'True'))
+
+  - template: docker-tag-repo-for-image-template.yml
+    parameters:
+      imageName: ${{parameters.imageName}}
+      imageFolder: ${{parameters.imageFolder}}
+      imageTag: ${{parameters.imageTag}}
+
+  - bash: |
+      echo "##vso[task.setvariable variable=version;isOutput=true]${{ parameters.imageTag }}$(tagSuffix)"
+    displayName: "Set vars required for publish scan report job"
+    name: DeriveVersion
+    condition: and (succeeded(), eq(variables.shallPublish, 'True'))
+
+# ##########################################
+# Job template to publish the scan report
+# ##########################################
+- ${{ if not(parameters.disableImageScan) }}:
+  - template:  docker-publish-scan-report-package-template.yml
+    parameters:
+      imageName: ${{ parameters.imageFolder }}/${{ parameters.imageName }}
+      publishJobContainerImageName: ${{ variables.publishJobContainerImageName }}
+

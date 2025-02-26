@@ -1,0 +1,80 @@
+#********************************************************************************************************************
+#*                                                                                                                  *
+#* COPYRIGHT RESERVED, Robert Bosch GmbH, 2020. All rights reserved.                                                *
+#* The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+#* others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+#* All rights reserved in the event of the grant of a patent, utility model or design.                              *
+#*                                                                                                                  *
+#********************************************************************************************************************
+name: '[$(Date:yyyyMMdd).$(Rev:r)][$(Build.SourceBranchName)]'
+
+# ========================================================================
+#                          Pipeline Triggers
+# ========================================================================
+trigger:
+  batch: true # Batch changes and don't build for each push
+  branches:
+    include:
+    - develop-vrte
+    - feature/F_* # Cross-cutting feature branches
+    - main
+    - release/*
+  paths:
+    exclude:
+    - '*.md'
+
+pr:
+  autoCancel: true # Cancel old builds when new changes are pushed
+
+schedules:
+- cron: "0 22 * * *" # time in UTC timezone
+  displayName: Daily midnight build for mainline branches
+  branches:
+    include:
+    - develop-vrte
+    - main
+  always: true # whether to always run the pipeline or only if there have been source code changes since the last successful scheduled run.
+               # this is required because even if there is no code changes, dependencies may have been changed and a build is required
+- cron: "0 22 * * *" # time in UTC timezone
+  displayName: Daily midnight build for release branches
+  branches:
+    include:
+    - release/*
+  always: false # for release branches we do not want to rebuild if there are no code changes
+
+# ========================================================================
+#                          Template resource
+# ========================================================================
+resources:
+  repositories:
+  - repository: templates # id for reuse in below script code
+    type: git
+    name: VRTE-Infrastructure/azure-pipeline-templates
+    ref: refs/tags/software/swe-aap/10.2.3
+    #Added this template to display a list of files and sub-directories in the current directory.
+  - repository: jspl-templates
+    type: git
+    name: VRTE-SysPL-Convergence/jspl-azure-pipeline-templates
+    ref: develop-vrte
+
+# ========================================================================
+#                          Template reference
+# ========================================================================
+extends:
+  template: software/swe-aap/swe-aap-exttemplate.yml@templates # Template reference
+
+  parameters:
+    # Parameters required to specify the package name in a multi package per repo context
+    # ATTENTION: Do NOT USE these parameters if the repository is only resulting in a single package since the "Comp..." parameters are also an
+    # implicit activation switch for special dependency resoluton related behaviour that will fail in a single package per repo context
+    CompClusterName: crypto
+    CompPackageName: provider-sdk
+    VrtebPrePostCommandsCustomParam: '-Dvrte.output.parser.filter=/tests/,/examples/,/.conan/'
+
+    VariantDataPackageVersion: "2.19.37"
+    VariantDataPackageChannel: "stable"
+
+    docsBuildForPR: false
+    parallelDocsBuild: false
+    override_conan_dependency_requirements: true
+    isStaticCodeAnalysisEnabled : false

@@ -1,0 +1,1 @@
+exclude_file_duplicate: [['/_build','src/versioninfo.cpp','']]

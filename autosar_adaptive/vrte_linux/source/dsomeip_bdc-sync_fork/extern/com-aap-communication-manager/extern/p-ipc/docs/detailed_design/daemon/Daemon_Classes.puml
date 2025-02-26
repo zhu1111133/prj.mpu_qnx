@@ -1,0 +1,147 @@
+@startuml Daemon_Classes
+!pragma teoz true
+
+title Daemon: Classes Overview\n
+
+
+enum ProcEntryState {
+    kTerminated
+    kRunning
+}
+
+enum SdEntryState
+{
+    kFree
+    kReserved
+    kRegistered
+}
+
+enum ConnectionState
+{
+    kNotConnected
+    kConnected
+}
+
+class SdSocket {
+    +ReturnCode create(uint32_t socketId)
+    +const ProcEntry& getProcEntry()
+    -void setProcEntry(const ProcEntry& procEntry)
+    -const ProcEntry* procEntry
+}
+
+class ProcEntry {
+    +string name
+    +SdSocket socket
+    +network::Listener<transport::MsgDispatcher> listener
+    +uid_t uid
+    +int pid
+    +ProcEntryState state
+    +bool setAccessPermission(uid_t uid, bool firstSetting)
+}
+
+note as NoteProcess
+`name` is used as the identifier 
+for the Process
+end note
+
+NoteProcess .up. ProcEntry
+
+class ProcRegistry {
+    -ProcEntry entries[]
+    +ProcEntry* get(string name, bool& created)
+}
+
+class Segment {
+    +size_t getSize()
+    +bool create(string path, size_t size)
+    +bool hasValue()
+    +bool addPermissionEntry(uid_t uid, Permission permission)
+    +void close()
+
+    -shmem::File file
+    -Permission permissions[]
+    -bool hasValue
+}
+
+class SdProviderEntry {
+    +const ProcEntry* proc
+    +Segment segment
+    +transport::Port port
+    +bool isOffering
+}
+
+class SdUserEntry {
+    +const ProcEntry* proc
+    +bool isPending
+    +bool isRegistered
+}
+
+class SdEntry
+{
+    +SdProviderEntry provider
+    +Registry<SdUserEntry> users
+    +Registry<Segment> userSegments
+    +session::ProviderId providerId
+    +SdEntryState state
+}
+
+class SdRegistry
+{
+    -SdEntry entries[]
+    +SdEntry* get(session::ProviderId providerId, bool& created)
+    +SdEntry* find(session::ProviderId providerId)
+}
+
+class ProcEntryPair
+{
+    +ProcEntry* p0
+    +ProcEntry* p1
+    +ConnectionState p0ConnectionState
+    +ConnectionState p1ConnectionState
+}
+
+class ProcSocketEntry
+{
+    +ProcEntryPair procs
+    +network::Socket socket
+    +uint32_t socketId
+    -bool setAccessPermission()
+}
+
+class ProcSocketRegistry
+{
+    -ProcSocketEntry entries[]
+    +ProcSocketEntry* get(ProcEntryPair procPair, bool& created)
+    +ProcSocketEntry* find(ProcEntryPair procPair)
+}
+
+class Daemon {
+    +void start()
+    +void stop()
+    -void receiveSdMessage(SdSocket& socket, sd::ClientMsgs::Container& msg)
+    -void onDisconnectNotification(int pid)
+    -void onConnectionRequest(const proc_reg::ClientInfo& clientInfo, proc_reg::ServerMsg& reply)
+    -ProcRegistry procRegistry;
+    -ProcSocketRegistry procSocketRegistry;
+    -SdRegistry sdRegistry;
+    -std::mutex registryMutex;
+}
+
+Daemon *-down- ProcRegistry
+ProcRegistry *-down- ProcEntry
+ProcEntry *-left- ProcEntryState
+ProcEntry *-right- SdSocket
+SdSocket --|> network::Socket
+Daemon *-left- SdRegistry
+SdRegistry *-down- SdEntry
+SdEntry *-left- SdProviderEntry
+SdEntry *-right- SdEntryState
+SdEntry *-down- Segment
+SdEntry *-down- SdUserEntry
+SdProviderEntry *-- Segment
+Daemon *-right- ProcSocketRegistry
+ProcSocketRegistry *-down- ProcSocketEntry
+ProcSocketEntry *-right- ProcEntryPair
+ProcEntryPair *-right- ConnectionState
+
+@enduml

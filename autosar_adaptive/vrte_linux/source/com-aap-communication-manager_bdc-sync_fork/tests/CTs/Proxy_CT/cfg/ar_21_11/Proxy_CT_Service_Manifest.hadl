@@ -1,0 +1,28 @@
+import AUTOSAR.StdTypes.int16_t
+import AUTOSAR.StdTypes.uint32_t
+
+package com.testing.ct.proxy {
+	
+	interface IProxyCT namespace com.testing.ct.proxy {
+		method Method1() fireAndForget
+		method Method2(in Arg1 of uint32_t, in Arg2 of int16_t) fireAndForget
+	}
+	
+	component app1 {
+		require rp_app1_IProxyCT id single for IProxyCT
+	}
+	
+	component app2 {
+		require rp_app2_IProxyCT id single for IProxyCT
+	}
+
+	component app3 {
+		require rp_app3_1_IProxyCT id single for IProxyCT
+		require rp_app3_2_IProxyCT id single for IProxyCT
+	}
+
+	component app4 {
+		require rp_app4_IProxyCT id single for IProxyCT
+	}
+}
+

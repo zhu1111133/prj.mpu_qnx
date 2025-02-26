@@ -1,0 +1,7 @@
+
+package RB.VRTE namespace serializerutil_ut {
+    interface<DiagnosticRoutineInterface> SerializerUtil_UT
+    {
+        start()
+    }
+}

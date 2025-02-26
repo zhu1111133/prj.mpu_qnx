@@ -1,0 +1,60 @@
+@startuml
+'=================================================================================
+' C O P Y R I G H T
+'---------------------------------------------------------------------------------
+' copyright (c) 2022-2024 by Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=================================================================================
+
+!include ../../../../../../docs/architecture/sequence-diagrams/_seq-style-sheet.puml
+
+title Initialize FlatCfg Factory
+
+box "SC: Factory"
+    participant "FlatCfgFactory" as IPhmFactory
+end box
+box "Package:\nflatcfg-lib" #LightSteelBlue
+    participant "Public Interface:\nFlatCfg" as FlatCfg #LightCyan
+end box
+box "Package:\nflatbuffers" #LightSteelBlue
+    participant "PublicInterface:\nPHMEcuCfg\n(generated code)" as PHMFlatBuffer #LightCyan
+end box
+box "Package: \nexm-processstate-client-lib" #LightSteelBlue
+    participant "Public Interface:\nProcessDataBaseClient" as ExmProcessDataBaseClient #LightCyan
+end box
+
+-> IPhmFactory ++ : init(flatCfgPhm, SwCluster)
+
+    group#Gold #White Initialize FlatCfg Factory
+        IPhmFactory -> FlatCfg ++ : load(SwCluster)
+            FlatCfg -> PHMFlatBuffer **
+            activate PHMFlatBuffer
+            return
+        return Result<shared_ptr<PHMFlatBuffer>>
+        
+        alt #White Result valid: Buffer successfully loaded and compatible version
+            IPhmFactory -> IPhmFactory : success = True
+        else #Pink Result invalid: Error loading buffer or incompatible version
+            IPhmFactory -> IPhmFactory : success = False
+        end alt
+
+        alt success == True
+            IPhmFactory -> ExmProcessDataBaseClient ++ : Init()
+            return initResult
+            alt #White initResult has no error
+                IPhmFactory -> IPhmFactory : success = True
+            else #Pink initResult has error
+                IPhmFactory -> IPhmFactory : success = False
+            end alt
+        end alt
+    end group
+return success
+
+footer File: %filename()
+
+@enduml

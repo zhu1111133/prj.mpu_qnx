@@ -1,0 +1,10 @@
+@startuml ClassKeyStorageProvider
+
+!include ClassIKeyStorageProvider.plantuml
+
+class svc::crypto::keystore::KeyStorageProvider{
+}
+
+svc::crypto::keystore::IKeyStorageProvider <|-- svc::crypto::keystore::KeyStorageProvider
+
+@enduml

@@ -1,0 +1,328 @@
+# ********************************************************************************************************************
+# * COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+# * The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+# * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+# * All rights reserved in the event of the grant of a patent, utility model or design.                              *
+# ********************************************************************************************************************
+# Template for downloading the quality related artifacts from pipeline artifacts, and reorder the files to a pre-defined
+# folder structure. For more information about the general description of quality packages and folder structures,
+# refer to the arch doc:
+# https://docs.platform.ara.bosch-cloudia.com/develop-vrte/VRTE-Infrastructure/architecture_vrte_dev_infra/rst/08_crosscutting_concepts/quality_conan_package.html
+# Also, it would download the package_info of the correct variant & job from pipeline artifact to store the collected package_id
+# and package/recipe revision info as traceability file.
+#
+# Uses template:
+#     None
+#
+# Dependencies to pipeline variables:
+#     build_job_status_succeeded: Variable defining if the build job was successfull or not. If set to "true" then this template would download certain build related pipeline artifacts. If "false" then it is not downloaded
+#     previous_job_succeeded: Variable defining if the previous job had succeeded or not. Depending on whether this variable is set to "true" or "false", which pipeline artifact to download would change.
+#     Variant: Variable defining the variant name for the current job. Used to distinguish which pipeline artifacts to download.
+#
+# Other dependencies:
+#     This template downloads the pipeline artifact "_sw_package_info_$(variant_id)_$(domain)", which is expected to be uploaded in some preceeding steps.
+#     This template downloads the pipeline artifact "_lizard_code_metric_reports_$(variant_id)_$(domain)", which is expected to be uploaded in some preceeding steps.
+#     It would also try to download other quality related pipeline artifacts as well, search for "DownloadPipelineArtifact" to find out all the artifacts it actually tries to download.
+#
+# Parameters:
+#     None
+#
+# Sets following Azure pipeline variables:
+#     None
+#
+# Sets following Azure pipeline output variables:
+#     None
+
+# ========================================================================
+#                              Steps
+# ========================================================================
+steps:
+  - task: DownloadPipelineArtifact@2
+    inputs:
+      source: 'current'
+      artifact: '_lizard_code_metric_reports_$(variant_id)_$(domain)'
+      path: $(System.DefaultWorkingDirectory)/_quality/static_code_analysis/reports
+    displayName: 'Download Lizard Code Metric Reports (generated code)'
+
+  - task: DownloadPipelineArtifact@2
+    inputs:
+      source: 'current'
+      artifact: '_lizard_code_metric_reports'
+      path: $(System.DefaultWorkingDirectory)/_quality/static_code_analysis/reports
+    displayName: 'Download Lizard Code Metric Reports (non gen code)'
+
+  - task: DownloadPipelineArtifact@2
+    inputs:
+      source: 'current'
+      artifact: 'ut_job_status_$(variant_id)_$(domain)'
+      path: $(System.DefaultWorkingDirectory)/_ut_job_status
+    displayName: 'Download ut_job_status'
+    condition: and(succeeded(), eq(variables.swe_test_ut, 'True'))
+
+  - task: DownloadPipelineArtifact@2
+    inputs:
+      source: 'current'
+      artifact: 'sca_job_status_$(variant_id)_$(domain)'
+      path: $(System.DefaultWorkingDirectory)/_sca_job_status
+    displayName: 'Download sca_job_status'
+    condition: and(succeeded(), eq(variables.swe_test_sca, 'True'))
+
+  - task: DownloadPipelineArtifact@2
+    inputs:
+      source: 'current'
+      artifact: 'sca_extended_job_status_$(variant_id)_$(domain)'
+      path: $(System.DefaultWorkingDirectory)/_sca_extended_job_status
+    displayName: 'Download sca_extended_job_status'
+    condition: and(succeeded(), eq(variables.swe_test_sca, 'True'))
+
+  - task: DownloadPipelineArtifact@2
+    inputs:
+      source: 'current'
+      artifact: 'ct_job_status_$(variant_id)_$(domain)'
+      path: $(System.DefaultWorkingDirectory)/_ct_job_status
+    displayName: 'Download ct_job_status'
+    condition: and(succeeded(), eq(variables.swe_test_ct, 'True'))
+
+  - task: DownloadPipelineArtifact@2
+    inputs:
+      source: 'current'
+      artifact: 'bt_job_status_$(variant_id)_$(domain)'
+      path: $(System.DefaultWorkingDirectory)/_bt_job_status
+    displayName: 'Download bt_job_status'
+    condition: and(succeeded(), eq(variables.swe_test_ct, 'True'))
+
+  # Set parameters based on previous job status
+  - script: |
+      set -eou pipefail
+      if ! grep -q Succeeded _ut_job_status/ut_job_status.txt; then
+        echo "##vso[task.setvariable variable=ut_job_succeeded]false"
+      else
+        echo "##vso[task.setvariable variable=ut_job_succeeded]true"
+      fi
+    displayName: 'Set variable according to previous ut job status'
+    condition: and(succeeded(), eq(variables.swe_test_ut, 'True'))
+
+  - script: |
+      set -eou pipefail
+      if ! grep -q Succeeded _sca_job_status/sca_job_status.txt; then
+        echo "##vso[task.setvariable variable=sca_job_succeeded]false"
+      else
+        echo "##vso[task.setvariable variable=sca_job_succeeded]true"
+      fi
+    displayName: 'Set variable according to previous sca job status'
+    condition: and(succeeded(), eq(variables.swe_test_sca, 'True'))
+
+  - script: |
+      set -eou pipefail
+      if ! grep -q Succeeded _sca_extended_job_status/sca_extended_job_status.txt; then
+        echo "##vso[task.setvariable variable=sca_extended_job_succeeded]false"
+      else
+        echo "##vso[task.setvariable variable=sca_extended_job_succeeded]true"
+      fi
+    displayName: 'Set variable according to previous sca ext job status'
+    condition: and(succeeded(), eq(variables.swe_test_sca, 'True'))
+
+  - script: |
+      set -eou pipefail
+      if ! grep -q Succeeded _ct_job_status/ct_job_status.txt; then
+        echo "##vso[task.setvariable variable=ct_job_succeeded]false"
+      else
+        echo "##vso[task.setvariable variable=ct_job_succeeded]true"
+      fi
+    displayName: 'Set variable according to previous ct job status'
+    condition: and(succeeded(), eq(variables.swe_test_ct, 'True'))
+
+  - script: |
+      set -eou pipefail
+      if ! grep -q Succeeded _bt_job_status/bt_job_status.txt; then
+        echo "##vso[task.setvariable variable=bt_job_succeeded]false"
+      else
+        echo "##vso[task.setvariable variable=bt_job_succeeded]true"
+      fi
+    displayName: 'Set variable according to previous bt job status'
+    condition: and(succeeded(), eq(variables.swe_test_bt, 'True'))
+
+  - task: DownloadPipelineArtifact@2
+    displayName: 'Download build_logs'
+    inputs:
+      source: 'current'
+      artifact: 'build_logs_$(variant_id)_$(domain)'
+      path: $(System.DefaultWorkingDirectory)/_quality/build/logs
+    condition: and(succeeded(), eq(variables.build_job_status_succeeded, 'true'))
+
+  - task: DownloadPipelineArtifact@2
+    displayName: 'Download _codecoverageReports'
+    inputs:
+      source: 'current'
+      artifact: '_codecoverageReports_$(variant_id)_$(domain)'
+      path: $(System.DefaultWorkingDirectory)/_vrte_aap_coverage
+    condition: and(succeeded(), eq(variables.ut_job_succeeded, 'true'), eq(variables.swe_test_ctc, 'True'))
+
+  - task: DownloadPipelineArtifact@2
+    displayName: 'Download sca_reports'
+    inputs:
+      source: 'current'
+      artifact: 'sca_reports_$(variant_id)_$(domain)'
+      path: $(System.DefaultWorkingDirectory)/_quality/static_code_analysis/reports
+    condition: and(succeeded(), eq(variables.sca_job_succeeded, 'true'))
+
+  - task: DownloadPipelineArtifact@2
+    displayName: 'Download sca_extended_reports'
+    inputs:
+      source: 'current'
+      artifact: 'sca_extended_reports_$(variant_id)_$(domain)'
+      path: $(System.DefaultWorkingDirectory)/_quality/static_code_analysis/reports
+    condition: eq(variables.sca_extended_job_succeeded, 'true')
+
+  - task: DownloadPipelineArtifact@2
+    displayName: 'Download _ut_reports'
+    inputs:
+      source: 'current'
+      artifact: '_ut_reports_$(variant_id)_$(domain)'
+      path: $(System.DefaultWorkingDirectory)/_quality/unit_tests/test_reports
+    condition: and(succeeded(), eq(variables.ut_job_succeeded, 'true'))
+
+  - task: DownloadPipelineArtifact@2
+    displayName: 'Download ct_reports'
+    inputs:
+      source: 'current'
+      artifact: '_ct_reports_$(variant_id)_$(domain)'
+      path: $(System.DefaultWorkingDirectory)/_quality/component_tests/test_reports
+    condition: and(succeeded(), eq(variables.ct_job_succeeded, 'true'))
+
+  - task: DownloadPipelineArtifact@2
+    displayName: 'Download bt_reports'
+    inputs:
+      source: 'current'
+      artifact: '_bt_reports_$(variant_id)_$(domain)'
+      path: $(System.DefaultWorkingDirectory)/_quality/binary_tests/test_reports
+    condition: and(succeeded(), eq(variables.bt_job_succeeded, 'true'))
+
+  - task: DownloadPipelineArtifact@2
+    inputs:
+      source: 'current'
+      artifact: '_sw_package_info_$(variant_id)_$(domain)'
+      path: $(System.DefaultWorkingDirectory)/_package_info
+    displayName: 'Download revision info'
+    condition: and(succeeded(), eq(variables.build_job_status_succeeded, 'true'))
+    # Only if build job was green then a SW Conan package is created at all for which the package info is provided.
+
+  - task: DownloadPipelineArtifact@2
+    inputs:
+      source: 'current'
+      artifact: '_doc_package_info_$(variant_id)_$(domain)'
+      path: $(System.DefaultWorkingDirectory)/_doc_package_info
+    displayName: 'Download Docs package info'
+    condition: and(succeeded(),
+               eq(variables.SHALL_UPLOAD_DOCS_PACKAGE, 'true'), 
+               or (eq(variables.isDeploymentBranch, 'true'), eq(variables.ForceDeployment, 'true')))
+
+  - script: |
+      set -eou pipefail
+      # No set -e to prevent step failure if quality package files might not be available
+      echo "Prepare quality package workspace"
+      # Caution: Conan omits empty directories: https://github.com/conan-io/conan/issues/8013
+
+      #########################
+      # Modify build artifacts
+      mkdir -p $(System.DefaultWorkingDirectory)/_quality/build/warnings
+
+      mv $(System.DefaultWorkingDirectory)/_quality/build/logs/warning.log \
+        $(System.DefaultWorkingDirectory)/_quality/build/warnings \
+        || echo "##[debug] Quality file warning.log not found - skipping"
+
+      mv $(System.DefaultWorkingDirectory)/_quality/build/logs/compiler.ulf \
+        $(System.DefaultWorkingDirectory)/_quality/build/warnings \
+        || echo "##[debug] Quality file compiler.ulf not found - skipping"
+
+      mv $(System.DefaultWorkingDirectory)/_quality/build/logs/error.log \
+        $(System.DefaultWorkingDirectory)/_quality/build/warnings \
+        || echo "##[debug] No error.log found - skipping"
+
+      #########################
+      # Unit test structure
+      cp -R $(System.DefaultWorkingDirectory)/_vrte_aap_coverage/CoverageReport \
+        $(System.DefaultWorkingDirectory)/_quality/unit_tests/code_coverage_reports \
+        || echo "##[debug] Quality files CoverageReport not found - skipping"
+      mkdir -p _quality/unit_tests/test_execution_logs _quality/unit_tests/code_coverage_reports
+
+      #########################
+      # Static code analysis structure
+      mkdir -p _quality/static_code_analysis/logs
+      mv $(System.DefaultWorkingDirectory)/_quality/static_code_analysis/reports/*.log \
+        $(System.DefaultWorkingDirectory)/_quality/static_code_analysis/logs \
+        || echo "##[debug] No lizard log files found found - skipping"
+
+
+      #########################
+      # Doc generation structure
+      mkdir -p _quality/doc_gen/logs
+      cp $(System.DefaultWorkingDirectory)/_vrte_aap_doc/html/_sphinx_reports/_doxygen_warnings.log \
+        $(System.DefaultWorkingDirectory)/_quality/doc_gen/logs \
+        || echo "##[debug]No _doxygen_warnings.log found - skipping"
+
+      cp $(System.DefaultWorkingDirectory)/_vrte_aap_doc/html/_sphinx_reports/_sphinx_warnings.log \
+        $(System.DefaultWorkingDirectory)/_quality/doc_gen/logs \
+        || echo "##[debug] No _sphinx_warnings.log found - skipping"
+
+      #########################
+      # Dev artefacts structure
+      mkdir -p _quality/dev_artefact_coverage_reports
+      cp $(System.DefaultWorkingDirectory)/_vrte_aap_doc/needs/needs.json \
+        $(System.DefaultWorkingDirectory)/_quality/dev_artefact_coverage_reports \
+        || echo "##[debug] Quality file needs.json not found - skipping"
+
+      #########################
+      # Component test structure
+      mkdir -p _quality/component_tests/code_coverage_reports \
+              _quality/component_tests/test_execution_logs
+
+      #########################
+      # Binary test structure
+      mkdir -p _quality/binary_tests/code_coverage_reports \
+              _quality/binary_tests/test_executuion_logs
+
+      #########################
+      # Azure Pipeline Variables for traceability to software package
+      mkdir -p _quality/traceability
+
+      PACKAGE_ID=$(cat $(System.DefaultWorkingDirectory)/_package_info/package_id.txt)
+      RECIPE_REVISION=$(cat $(System.DefaultWorkingDirectory)/_package_info/recipe_revision.txt)
+      PACKAGE_REVISION=$(cat $(System.DefaultWorkingDirectory)/_package_info/package_revision.txt)
+      echo "PACKAGE_ID:$PACKAGE_ID"
+      echo "RECIPE_REVISION:$RECIPE_REVISION"
+      echo "PACKAGE_REVISION:$PACKAGE_REVISION"
+
+      echo "conan_package_id=$PACKAGE_ID" >> _quality/traceability/sw_pkg_traceability.env
+      echo "conan_recipe_revision=$RECIPE_REVISION" >> _quality/traceability/sw_pkg_traceability.env
+      echo "conan_package_revision=$PACKAGE_REVISION" >> _quality/traceability/sw_pkg_traceability.env
+
+      echo "git_repo_url=$(Build.Repository.Uri)" >> _quality/traceability/git_repo_traceability.env
+      echo "git_commit_sha1=$(Build.SourceVersion)" >> _quality/traceability/git_repo_traceability.env
+      echo "git_tags=$(echo $(git tag --points-at HEAD) | sed -e  's/ /,/g')" >> _quality/traceability/git_repo_traceability.env
+
+      echo "pipeline_definition_url=$(System.TeamFoundationCollectionUri)$(System.TeamProject)/_build?definitionId=$(System.DefinitionId)" >> _quality/traceability/pipeline_traceability.env
+      echo "pipeline_run_url=$(System.TeamFoundationCollectionUri)$(System.TeamProject)/_build/results?buildId=$(Build.BuildId)" >> _quality/traceability/pipeline_traceability.env
+      echo "pipeline_trigger_source=$(Build.SourceBranch)" >> _quality/traceability/pipeline_traceability.env
+      echo "$(date --utc +'%Y-%m-%d %T %:z')" > _quality/traceability/timestamp.txt
+    displayName: 'Create quality package folder structure'
+
+  - script: |
+      #########################
+      # Azure Pipeline Variables for traceability to docs package
+      mkdir -p _quality/traceability
+
+      DOC_PACKAGE_ID=$(cat $(System.DefaultWorkingDirectory)/_doc_package_info/package_id.txt)
+      DOC_RECIPE_REVISION=$(cat $(System.DefaultWorkingDirectory)/_doc_package_info/recipe_revision.txt)
+      DOC_PACKAGE_REVISION=$(cat $(System.DefaultWorkingDirectory)/_doc_package_info/package_revision.txt)
+      echo "DOC_PACKAGE_ID:$DOC_PACKAGE_ID"
+      echo "DOC_RECIPE_REVISION:$DOC_RECIPE_REVISION"
+      echo "DOC_PACKAGE_REVISION:$DOC_PACKAGE_REVISION"
+
+      echo "conan_package_id=$DOC_PACKAGE_ID" >> _quality/traceability/doc_pkg_traceability.env
+      echo "conan_recipe_revision=$DOC_RECIPE_REVISION" >> _quality/traceability/doc_pkg_traceability.env
+      echo "conan_package_revision=$DOC_PACKAGE_REVISION" >> _quality/traceability/doc_pkg_traceability.env
+    displayName: 'Add package info for traceability to docs package'
+    condition: and(succeeded(),
+               eq(variables.SHALL_UPLOAD_DOCS_PACKAGE, 'true'), 
+               or (eq(variables.isDeploymentBranch, 'true'), eq(variables.ForceDeployment, 'true')))

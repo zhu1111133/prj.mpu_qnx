@@ -1,0 +1,19 @@
+@startuml mutex-lock-unlock-seq
+actor "Thread A" as TA
+actor "Thread B" as TB
+database "Shared Resource" as SR
+
+TA -> SR: lock()
+TA -> TA: acquires lock
+== Thread A holds the lock ==
+TB -> SR: lock() 
+TB -> TB: blocking (idle)
+TA -> SR: unlock() 
+TA -> TA: releases lock
+== lock is released ==
+TB -> TB: acquires lock (wake up)
+== Thread B holds the lock ==
+TB -> SR: unlock()
+TB -> TB: releases lock
+== lock is released ==
+@enduml 

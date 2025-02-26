@@ -1,0 +1,38 @@
+@startuml
+'Copyright (c) 2021-2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+
+title ara::diag::OperationCycle Static View
+
+set namespaceSeparator ::
+'skinparam linetype ortho
+skinparam wrapWidth 200
+
+namespace bosch::vrte::dia::rb_diag_eventmanagement {
+    namespace ara_com {
+
+        namespace operationcycle {
+            namespace proxy {
+                class CRbDiagOperationCycleProxy
+            }
+        }
+
+        ara::diag::internal::OperationCycleImpl ..> bosch::vrte::dia::rb_diag_common::ara_com::CAraComProxyFactory : <<use>>
+    }
+}
+
+namespace ara::diag {
+    class OperationCycle {
+        + OperationCycle(const ara::core::InstanceSpecifier& specifier)
+        + ara::core::Result<void> SetNotifier( std::function<void (void)> notifier )
+        + ara::core::Result<void> RestartOperationCycle( )
+    }
+
+    namespace internal {
+        class OperationCycleImpl
+
+        OperationCycleImpl *-- bosch::vrte::dia::rb_diag_eventmanagement::ara_com::operationcycle::proxy::CRbDiagOperationCycleProxy : m_proxy
+    }
+    OperationCycle *-- ara::diag::internal::OperationCycleImpl : m_impl
+}
+
+@enduml

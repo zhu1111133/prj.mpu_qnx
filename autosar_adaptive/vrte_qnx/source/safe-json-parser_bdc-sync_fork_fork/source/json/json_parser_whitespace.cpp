@@ -1,0 +1,62 @@
+//=============================================================================
+// C O P Y R I G H T
+//-----------------------------------------------------------------------------
+// Copyright (c) 2019 by Robert Bosch GmbH. All rights reserved.
+//
+// This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
+// distribution is an offensive act against international law and may be
+// prosecuted under federal law. Its content is company confidential.
+//=============================================================================
+
+//******************************************************************************
+//* @file        json_parser_whitespace.cpp
+//* @brief       json parser whitespace implementation
+//*
+//* @swcomponent json_parser
+//*******************************************************************************/
+
+#include "json_parser_whitespace.h"
+
+namespace bosch
+{
+namespace vrte
+{
+namespace json
+{
+
+/**
+ * @brief parser call
+ * @param[in] input : object to read the data from
+ * @return "JSON_NO_ERROR" or cause of failure. see "json_types.h"
+ */
+
+JsonError JsonParserWhitespaceItem::parse(JsonInputInterface& input) noexcept
+{
+    char c { 0 };
+    while (input.get(c))
+    {
+        bool is_whitespace;
+        switch (c)
+        {
+            case ' ':
+            case '\r':
+            case '\n':
+            case '\t':
+                is_whitespace = true;
+                break;
+            default:
+                is_whitespace = false;
+                break;
+        }
+        if (!is_whitespace)
+        {
+            break;
+        }
+    }
+    input.unget();
+    return JsonError::JSON_NO_ERROR;
+}
+
+}
+}
+}

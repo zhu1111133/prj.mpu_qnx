@@ -1,0 +1,13 @@
+@startuml multi CP
+
+package "Source files" {
+    folder "Other sources" as other
+    folder "CryptoProvider 1" as cp1
+    folder "CryptoProvider 2" as cp2
+}
+database "registry" {
+    agent "name <> value"
+}
+
+
+@enduml

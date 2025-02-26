@@ -1,0 +1,20 @@
+process_A IDLE
+SWS_EM_01002
+process_B IDLE
+SWS_EM_01002
+Initiate a start request for Process process_A
+SWS_EM_01003
+Initiate a start request for Process process_B
+SWS_EM_01003
+process_A RUNNING
+SWS_EM_01004
+process_B RUNNING
+SWS_EM_01402
+process_A TERMINATING
+SWS_EM_01404
+process_B TERMINATING
+SWS_EM_01404
+process_A TERMINATED
+SWS_EM_01006
+process_B TERMINATED
+SWS_EM_01006

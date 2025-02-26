@@ -1,0 +1,40 @@
+' \copyright (c) 2022 Robert Bosch GmbH. All rights reserved.
+'
+
+@startuml
+
+title ResponseOnEventDIDScheduler setup and tearDown diagram
+
+box "dia::roe" #AliceBlue
+    participant "ResponseOnEventManager" as manager <<Singleton>>
+    participant "ResponseOnEventDIDScheduler" as scheduler <<ResponseOnEventScheduler>>
+    participant "dia_ResponseOnEventFSM::Fsm" as fsm <<ROE FSM>>
+end box
+
+== setup ==
+
+manager -> scheduler++: setup()
+
+    scheduler -> scheduler++: ResponseOnEventScheduler::setup()
+        
+        scheduler -> scheduler: dia_ResponseOnEventFSM::Fsm* fsm = nullptr
+
+        scheduler -> fsm**: dia_ResponseOnEventFSM::Fsm::createFSM( &fsm, this, nullptr )
+            fsm++
+            fsm -> fsm : setup( nullptr )
+        return bool
+
+        scheduler -> scheduler:  m_Fsm.reset( fsm );
+    return
+
+return : DIA_SUCCESS
+
+== tearDown ==
+
+manager -> scheduler++: tearDown()
+return : DIA_SUCCESS
+
+destroy scheduler
+destroy fsm
+
+@enduml

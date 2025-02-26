@@ -1,0 +1,42 @@
+' \copyright  (c) 2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+@startuml
+
+actor Client
+participant uCore
+participant Logger
+participant LogContext
+participant LoggingBackend <<place_holder>> #lightgrey
+
+hnote over LoggingBackend
+   The LoggingBackend represents a concrete implementation 
+   of a logging adapter derived from abstract class AdapterLogger
+end note
+
+Client -> uCore : DIA_TR_CTX_MIN("my trace message")
+uCore -> Logger : isActive()
+uCore <-- Logger : true or false
+
+alt isActive() returned true
+   uCore -> uCore : getTraceContext()
+   uCore -> Logger : isActiveContext(ctxt)
+   uCore <-- Logger : true or false
+
+   alt isActiveContext(ctxt) returned true
+      uCore -> Logger : getLogLevelContext()
+      uCore <-- Logger : ctxtLevel
+
+      alt ctxtLevel >= LogLevel::Minimal )
+         uCore -> Logger : logMinimalCtxt(ctxt,"my trace message")
+         Logger -> LoggingBackend : logMinimalCtxt(ctxt,"my trace message")
+         LoggingBackend -> LoggingBackend : logMessage(ctxt,"my trace message")
+         Logger <-- LoggingBackend
+      end
+      
+      uCore <-- Logger
+   end
+end
+
+Client <-- uCore
+
+@enduml

@@ -1,0 +1,25 @@
+
+
+cmake_minimum_required(VERSION 2.8.1)
+project(sec-aap-iam-common)
+
+set(APP_NAME "iamerror_UT")
+
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON CACHE INTERNAL "")
+
+
+file(GLOB_RECURSE application_FILES RELATIVE
+       ${CMAKE_CURRENT_SOURCE_DIR} *.cpp  
+)
+       
+
+add_executable(${APP_NAME} ${application_FILES})
+
+target_link_libraries(${APP_NAME} PRIVATE GTest::gmock_main)
+
+target_include_directories(${APP_NAME} PRIVATE  
+${IAM_LIB_DIR}/common
+)
+
+install(TARGETS ${APP_NAME} DESTINATION share/test/UT/bin/)
+

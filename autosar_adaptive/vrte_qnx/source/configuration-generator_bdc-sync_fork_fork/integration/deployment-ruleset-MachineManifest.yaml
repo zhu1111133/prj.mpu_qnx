@@ -1,0 +1,21 @@
+---
+name: MachineManifest
+rules:
+  # rule for collecting secpol.bin
+  - name: secpol
+    exclude:
+      - integration/*
+      - share/*
+    include:
+      - "security-configuration/*"
+    flags:
+      - integration
+      - qemu
+  - name: all
+    include:
+      - "**/*"
+    exclude:
+      - integration/*
+      - security-configuration/*
+    flags:
+      - sdk

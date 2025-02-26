@@ -1,0 +1,780 @@
+#[Wed Dec  6 12:30:13 UTC 2023: IPERF-SERVER]
+Mem: 103052K used, 3396520K free, 9956K shrd, 2072K buff, 45304K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.05 0.01 1/75 268
+#[Wed Dec  6 12:30:13 UTC 2023: IPERF-SERVER]
+Mem: 102824K used, 3396748K free, 9956K shrd, 2072K buff, 45304K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.05 0.01 1/75 273
+#[Wed Dec  6 12:30:13 UTC 2023: IPERF-SERVER]
+Mem: 102856K used, 3396716K free, 9956K shrd, 2072K buff, 45304K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.05 0.01 1/74 278
+#[Wed Dec  6 12:30:14 UTC 2023: IPERF-SERVER]
+Mem: 102540K used, 3397032K free, 9956K shrd, 2072K buff, 45304K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.05 0.01 1/74 283
+#[Wed Dec  6 12:30:14 UTC 2023: IPERF-SERVER]
+Mem: 102792K used, 3396780K free, 9956K shrd, 2072K buff, 45304K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.05 0.01 1/75 289
+#[Wed Dec  6 12:30:14 UTC 2023: IPERF-SERVER]
+Mem: 102856K used, 3396716K free, 9956K shrd, 2072K buff, 45304K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.05 0.01 1/75 294
+#[Wed Dec  6 12:30:14 UTC 2023: IPERF-SERVER]
+Mem: 102824K used, 3396748K free, 9956K shrd, 2072K buff, 45304K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.05 0.01 1/75 299
+#[Wed Dec  6 12:30:15 UTC 2023: IPERF-SERVER]
+Mem: 102824K used, 3396748K free, 9956K shrd, 2072K buff, 45304K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.05 0.01 1/75 304
+#[Wed Dec  6 12:30:15 UTC 2023: IPERF-SERVER]
+Mem: 102792K used, 3396780K free, 9956K shrd, 2072K buff, 45304K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.05 0.01 1/75 309
+#[Wed Dec  6 12:30:15 UTC 2023: IPERF-SERVER]
+Mem: 102792K used, 3396780K free, 9956K shrd, 2072K buff, 45304K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.05 0.01 1/75 314
+#[Wed Dec  6 12:30:15 UTC 2023: IPERF-SERVER]
+Mem: 102760K used, 3396812K free, 9956K shrd, 2072K buff, 45304K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.05 0.01 1/75 319
+#[Wed Dec  6 12:30:16 UTC 2023: IPERF-SERVER]
+Mem: 102824K used, 3396748K free, 9956K shrd, 2072K buff, 45304K cached
+CPU:   0% usr  10% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.05 0.01 1/75 324
+#[Wed Dec  6 12:30:16 UTC 2023: IPERF-SERVER]
+Mem: 102824K used, 3396748K free, 9956K shrd, 2072K buff, 45304K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.05 0.01 1/75 329
+#[Wed Dec  6 12:30:16 UTC 2023: IPERF-SERVER]
+Mem: 102824K used, 3396748K free, 9956K shrd, 2072K buff, 45304K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.05 0.01 1/75 334
+#[Wed Dec  6 12:30:16 UTC 2023: IPERF-SERVER]
+Mem: 102824K used, 3396748K free, 9956K shrd, 2072K buff, 45304K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.05 0.01 1/75 339
+#[Wed Dec  6 12:30:16 UTC 2023: IPERF-SERVER]
+Mem: 102856K used, 3396716K free, 9956K shrd, 2072K buff, 45304K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.05 0.01 1/75 344
+#[Wed Dec  6 12:30:17 UTC 2023: IPERF-SERVER]
+Mem: 102856K used, 3396716K free, 9956K shrd, 2072K buff, 45304K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.05 0.01 1/75 349
+#[Wed Dec  6 12:30:17 UTC 2023: IPERF-SERVER]
+Mem: 102856K used, 3396716K free, 9956K shrd, 2072K buff, 45304K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.05 0.01 1/75 354
+#[Wed Dec  6 12:30:17 UTC 2023: IPERF-SERVER]
+Mem: 102856K used, 3396716K free, 9956K shrd, 2072K buff, 45304K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.05 0.01 1/75 359
+#[Wed Dec  6 12:30:17 UTC 2023: IPERF-SERVER]
+Mem: 102800K used, 3396772K free, 9956K shrd, 2072K buff, 45304K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.06 0.02 1/75 364
+#[Wed Dec  6 12:30:18 UTC 2023: IPERF-SERVER]
+Mem: 102864K used, 3396708K free, 9956K shrd, 2076K buff, 45300K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.06 0.02 1/75 369
+#[Wed Dec  6 12:30:18 UTC 2023: IPERF-SERVER]
+Mem: 102800K used, 3396772K free, 9956K shrd, 2076K buff, 45300K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.06 0.02 2/75 374
+#[Wed Dec  6 12:30:18 UTC 2023: IPERF-SERVER]
+Mem: 102864K used, 3396708K free, 9960K shrd, 2076K buff, 45308K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.06 0.02 1/75 379
+#[Wed Dec  6 12:30:18 UTC 2023: IPERF-SERVER]
+Mem: 102832K used, 3396740K free, 9960K shrd, 2076K buff, 45308K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.06 0.02 1/75 384
+#[Wed Dec  6 12:30:19 UTC 2023: IPERF-SERVER]
+Mem: 102832K used, 3396740K free, 9960K shrd, 2076K buff, 45308K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.06 0.02 1/75 389
+#[Wed Dec  6 12:30:19 UTC 2023: IPERF-SERVER]
+Mem: 102864K used, 3396708K free, 9960K shrd, 2076K buff, 45308K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.06 0.02 1/75 394
+#[Wed Dec  6 12:30:19 UTC 2023: IPERF-SERVER]
+Mem: 102832K used, 3396740K free, 9960K shrd, 2076K buff, 45308K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.06 0.02 1/75 399
+#[Wed Dec  6 12:30:19 UTC 2023: IPERF-SERVER]
+Mem: 102832K used, 3396740K free, 9960K shrd, 2076K buff, 45308K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.06 0.02 1/75 404
+#[Wed Dec  6 12:30:20 UTC 2023: IPERF-SERVER]
+Mem: 102832K used, 3396740K free, 9960K shrd, 2076K buff, 45308K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.06 0.02 1/75 409
+#[Wed Dec  6 12:30:20 UTC 2023: IPERF-SERVER]
+Mem: 102832K used, 3396740K free, 9960K shrd, 2076K buff, 45308K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.06 0.02 1/75 414
+#[Wed Dec  6 12:30:20 UTC 2023: IPERF-SERVER]
+Mem: 102768K used, 3396804K free, 9960K shrd, 2076K buff, 45308K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.06 0.02 1/75 419
+#[Wed Dec  6 12:30:20 UTC 2023: IPERF-SERVER]
+Mem: 102800K used, 3396772K free, 9960K shrd, 2076K buff, 45308K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.06 0.02 2/75 424
+#[Wed Dec  6 12:30:21 UTC 2023: IPERF-SERVER]
+Mem: 102832K used, 3396740K free, 9960K shrd, 2076K buff, 45308K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.06 0.02 1/75 429
+#[Wed Dec  6 12:30:21 UTC 2023: IPERF-SERVER]
+Mem: 102832K used, 3396740K free, 9960K shrd, 2076K buff, 45308K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.06 0.02 1/75 434
+#[Wed Dec  6 12:30:21 UTC 2023: IPERF-SERVER]
+Mem: 102832K used, 3396740K free, 9960K shrd, 2076K buff, 45308K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.06 0.02 1/75 439
+#[Wed Dec  6 12:30:21 UTC 2023: IPERF-SERVER]
+Mem: 102824K used, 3396748K free, 9960K shrd, 2076K buff, 45308K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.06 0.02 1/75 444
+#[Wed Dec  6 12:30:22 UTC 2023: IPERF-SERVER]
+Mem: 102832K used, 3396740K free, 9960K shrd, 2076K buff, 45308K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.06 0.02 1/75 449
+#[Wed Dec  6 12:30:22 UTC 2023: IPERF-SERVER]
+Mem: 102896K used, 3396676K free, 9960K shrd, 2076K buff, 45308K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.06 0.02 1/75 454
+#[Wed Dec  6 12:30:22 UTC 2023: IPERF-SERVER]
+Mem: 102824K used, 3396748K free, 9960K shrd, 2076K buff, 45308K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.06 0.02 2/75 459
+#[Wed Dec  6 12:30:22 UTC 2023: IPERF-SERVER]
+Mem: 102832K used, 3396740K free, 9964K shrd, 2076K buff, 45312K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.06 0.02 1/75 464
+#[Wed Dec  6 12:30:23 UTC 2023: IPERF-SERVER]
+Mem: 102832K used, 3396740K free, 9964K shrd, 2076K buff, 45312K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.06 0.02 1/75 469
+#[Wed Dec  6 12:30:23 UTC 2023: IPERF-SERVER]
+Mem: 102800K used, 3396772K free, 9964K shrd, 2076K buff, 45312K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.06 0.02 1/75 474
+#[Wed Dec  6 12:30:23 UTC 2023: IPERF-SERVER]
+Mem: 102832K used, 3396740K free, 9964K shrd, 2076K buff, 45312K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.06 0.02 1/75 479
+#[Wed Dec  6 12:30:23 UTC 2023: IPERF-SERVER]
+Mem: 102832K used, 3396740K free, 9964K shrd, 2076K buff, 45312K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.06 0.02 1/75 484
+#[Wed Dec  6 12:30:24 UTC 2023: IPERF-SERVER]
+Mem: 102832K used, 3396740K free, 9964K shrd, 2076K buff, 45312K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.06 0.02 1/75 489
+#[Wed Dec  6 12:30:24 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9964K shrd, 2076K buff, 45312K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.06 0.02 1/74 494
+#[Wed Dec  6 12:30:24 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9964K shrd, 2076K buff, 45312K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.06 0.02 1/75 500
+#[Wed Dec  6 12:30:24 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9964K shrd, 2076K buff, 45312K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.06 0.02 1/75 505
+#[Wed Dec  6 12:30:25 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9964K shrd, 2076K buff, 45312K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.06 0.02 1/75 510
+#[Wed Dec  6 12:30:25 UTC 2023: IPERF-SERVER]
+Mem: 102548K used, 3397024K free, 9964K shrd, 2076K buff, 45312K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.06 0.02 1/75 515
+#[Wed Dec  6 12:30:25 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9964K shrd, 2076K buff, 45312K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.06 0.02 1/75 520
+#[Wed Dec  6 12:30:25 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9964K shrd, 2076K buff, 45312K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.06 0.02 1/75 525
+#[Wed Dec  6 12:30:26 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9964K shrd, 2076K buff, 45312K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.06 0.02 2/75 530
+#[Wed Dec  6 12:30:26 UTC 2023: IPERF-SERVER]
+Mem: 102548K used, 3397024K free, 9964K shrd, 2076K buff, 45312K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.06 0.02 1/75 535
+#[Wed Dec  6 12:30:26 UTC 2023: IPERF-SERVER]
+Mem: 102612K used, 3396960K free, 9964K shrd, 2076K buff, 45312K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.06 0.02 1/75 540
+#[Wed Dec  6 12:30:26 UTC 2023: IPERF-SERVER]
+Mem: 102548K used, 3397024K free, 9968K shrd, 2076K buff, 45316K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.06 0.02 1/75 545
+#[Wed Dec  6 12:30:27 UTC 2023: IPERF-SERVER]
+Mem: 102620K used, 3396952K free, 9968K shrd, 2076K buff, 45316K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.06 0.02 1/75 550
+#[Wed Dec  6 12:30:27 UTC 2023: IPERF-SERVER]
+Mem: 102612K used, 3396960K free, 9968K shrd, 2076K buff, 45316K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.06 0.02 1/75 555
+#[Wed Dec  6 12:30:27 UTC 2023: IPERF-SERVER]
+Mem: 102612K used, 3396960K free, 9968K shrd, 2076K buff, 45316K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.06 0.02 2/75 560
+#[Wed Dec  6 12:30:27 UTC 2023: IPERF-SERVER]
+Mem: 102548K used, 3397024K free, 9968K shrd, 2076K buff, 45316K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.06 0.02 1/75 565
+#[Wed Dec  6 12:30:28 UTC 2023: IPERF-SERVER]
+Mem: 102548K used, 3397024K free, 9968K shrd, 2076K buff, 45316K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.06 0.02 1/75 570
+#[Wed Dec  6 12:30:28 UTC 2023: IPERF-SERVER]
+Mem: 102548K used, 3397024K free, 9968K shrd, 2076K buff, 45316K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.06 0.02 1/75 575
+#[Wed Dec  6 12:30:28 UTC 2023: IPERF-SERVER]
+Mem: 102644K used, 3396928K free, 9968K shrd, 2076K buff, 45316K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.06 0.02 2/75 580
+#[Wed Dec  6 12:30:28 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9968K shrd, 2076K buff, 45316K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.06 0.02 1/75 585
+#[Wed Dec  6 12:30:29 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9968K shrd, 2076K buff, 45316K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.06 0.02 1/75 590
+#[Wed Dec  6 12:30:29 UTC 2023: IPERF-SERVER]
+Mem: 102548K used, 3397024K free, 9968K shrd, 2076K buff, 45316K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.06 0.02 1/75 595
+#[Wed Dec  6 12:30:29 UTC 2023: IPERF-SERVER]
+Mem: 102548K used, 3397024K free, 9968K shrd, 2076K buff, 45316K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.06 0.02 1/75 600
+#[Wed Dec  6 12:30:29 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9968K shrd, 2076K buff, 45316K cached
+CPU:  10% usr   0% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.06 0.02 1/75 605
+#[Wed Dec  6 12:30:29 UTC 2023: IPERF-SERVER]
+Mem: 102548K used, 3397024K free, 9968K shrd, 2076K buff, 45316K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.06 0.02 2/75 610
+#[Wed Dec  6 12:30:30 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9968K shrd, 2076K buff, 45316K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.06 0.02 1/75 615
+#[Wed Dec  6 12:30:30 UTC 2023: IPERF-SERVER]
+Mem: 102548K used, 3397024K free, 9968K shrd, 2076K buff, 45316K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.06 0.02 1/75 620
+#[Wed Dec  6 12:30:30 UTC 2023: IPERF-SERVER]
+Mem: 102516K used, 3397056K free, 9968K shrd, 2076K buff, 45316K cached
+CPU:   0% usr   0% sys   0% nic  90% idle   0% io   0% irq   9% sirq
+Load average: 0.20 0.06 0.02 1/75 625
+#[Wed Dec  6 12:30:30 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9968K shrd, 2076K buff, 45316K cached
+CPU:   0% usr  10% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.06 0.02 1/75 630
+#[Wed Dec  6 12:30:31 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9968K shrd, 2076K buff, 45316K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.06 0.02 1/75 635
+#[Wed Dec  6 12:30:31 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9968K shrd, 2076K buff, 45316K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.06 0.02 1/75 640
+#[Wed Dec  6 12:30:31 UTC 2023: IPERF-SERVER]
+Mem: 102612K used, 3396960K free, 9972K shrd, 2076K buff, 45320K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.06 0.02 1/75 645
+#[Wed Dec  6 12:30:31 UTC 2023: IPERF-SERVER]
+Mem: 102612K used, 3396960K free, 9972K shrd, 2076K buff, 45320K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.06 0.02 1/75 650
+#[Wed Dec  6 12:30:32 UTC 2023: IPERF-SERVER]
+Mem: 102548K used, 3397024K free, 9972K shrd, 2076K buff, 45320K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.06 0.02 1/75 655
+#[Wed Dec  6 12:30:32 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9972K shrd, 2076K buff, 45320K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.06 0.02 2/75 660
+#[Wed Dec  6 12:30:32 UTC 2023: IPERF-SERVER]
+Mem: 102548K used, 3397024K free, 9972K shrd, 2076K buff, 45320K cached
+CPU:   9% usr   0% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.06 0.02 1/75 665
+#[Wed Dec  6 12:30:32 UTC 2023: IPERF-SERVER]
+Mem: 102548K used, 3397024K free, 9972K shrd, 2076K buff, 45320K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.06 0.02 1/75 670
+#[Wed Dec  6 12:30:33 UTC 2023: IPERF-SERVER]
+Mem: 102612K used, 3396960K free, 9972K shrd, 2076K buff, 45320K cached
+CPU:   9% usr   0% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.06 0.02 1/75 675
+#[Wed Dec  6 12:30:33 UTC 2023: IPERF-SERVER]
+Mem: 102548K used, 3397024K free, 9972K shrd, 2076K buff, 45320K cached
+CPU:   0% usr   0% sys   0% nic  90% idle   0% io   0% irq   9% sirq
+Load average: 0.18 0.06 0.02 1/75 680
+#[Wed Dec  6 12:30:33 UTC 2023: IPERF-SERVER]
+Mem: 102548K used, 3397024K free, 9972K shrd, 2076K buff, 45320K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.06 0.02 1/75 685
+#[Wed Dec  6 12:30:33 UTC 2023: IPERF-SERVER]
+Mem: 102516K used, 3397056K free, 9972K shrd, 2076K buff, 45320K cached
+CPU:   9% usr   0% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.06 0.02 1/75 690
+#[Wed Dec  6 12:30:34 UTC 2023: IPERF-SERVER]
+Mem: 102516K used, 3397056K free, 9972K shrd, 2076K buff, 45320K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.06 0.02 1/75 695
+#[Wed Dec  6 12:30:34 UTC 2023: IPERF-SERVER]
+Mem: 102516K used, 3397056K free, 9972K shrd, 2076K buff, 45320K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.06 0.02 1/75 700
+#[Wed Dec  6 12:30:34 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9968K shrd, 2076K buff, 45316K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.06 0.02 1/74 705
+#[Wed Dec  6 12:30:34 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9972K shrd, 2076K buff, 45320K cached
+CPU:   0% usr  11% sys   0% nic  88% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.06 0.02 2/75 711
+#[Wed Dec  6 12:30:35 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9972K shrd, 2076K buff, 45320K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.06 0.02 1/75 716
+#[Wed Dec  6 12:30:35 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9972K shrd, 2076K buff, 45320K cached
+CPU:  10% usr   0% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.06 0.02 1/75 721
+#[Wed Dec  6 12:30:35 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9976K shrd, 2076K buff, 45324K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.06 0.02 1/75 726
+#[Wed Dec  6 12:30:35 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9976K shrd, 2076K buff, 45324K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.06 0.02 1/75 731
+#[Wed Dec  6 12:30:36 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9976K shrd, 2076K buff, 45324K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.06 0.02 1/75 736
+#[Wed Dec  6 12:30:36 UTC 2023: IPERF-SERVER]
+Mem: 102572K used, 3397000K free, 9976K shrd, 2076K buff, 45324K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.06 0.02 1/75 741
+#[Wed Dec  6 12:30:36 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9976K shrd, 2076K buff, 45324K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.06 0.02 1/75 746
+#[Wed Dec  6 12:30:36 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9976K shrd, 2076K buff, 45324K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.06 0.02 1/75 751
+#[Wed Dec  6 12:30:37 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9976K shrd, 2076K buff, 45324K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.06 0.02 1/75 756
+#[Wed Dec  6 12:30:37 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9976K shrd, 2076K buff, 45324K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.06 0.02 2/75 761
+#[Wed Dec  6 12:30:37 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9976K shrd, 2076K buff, 45324K cached
+CPU:   0% usr  10% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.06 0.02 1/75 766
+#[Wed Dec  6 12:30:37 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9976K shrd, 2076K buff, 45324K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.06 0.02 1/75 771
+#[Wed Dec  6 12:30:38 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9976K shrd, 2076K buff, 45324K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.06 0.02 1/75 776
+#[Wed Dec  6 12:30:38 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9976K shrd, 2076K buff, 45324K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.06 0.02 1/75 781
+#[Wed Dec  6 12:30:38 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9976K shrd, 2076K buff, 45324K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.06 0.02 1/75 786
+#[Wed Dec  6 12:30:38 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9976K shrd, 2076K buff, 45324K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.06 0.02 1/75 791
+#[Wed Dec  6 12:30:39 UTC 2023: IPERF-SERVER]
+Mem: 102652K used, 3396920K free, 9976K shrd, 2076K buff, 45324K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.06 0.02 1/75 796
+#[Wed Dec  6 12:30:39 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9976K shrd, 2076K buff, 45324K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.06 0.02 1/75 801
+#[Wed Dec  6 12:30:39 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9976K shrd, 2076K buff, 45324K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.06 0.02 1/75 806
+#[Wed Dec  6 12:30:39 UTC 2023: IPERF-SERVER]
+Mem: 102620K used, 3396952K free, 9976K shrd, 2076K buff, 45324K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.06 0.02 1/75 811
+#[Wed Dec  6 12:30:40 UTC 2023: IPERF-SERVER]
+Mem: 102620K used, 3396952K free, 9976K shrd, 2076K buff, 45324K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.06 0.02 1/75 816
+#[Wed Dec  6 12:30:40 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9980K shrd, 2076K buff, 45328K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.06 0.02 1/75 821
+#[Wed Dec  6 12:30:40 UTC 2023: IPERF-SERVER]
+Mem: 102620K used, 3396952K free, 9980K shrd, 2076K buff, 45328K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.06 0.02 1/75 826
+#[Wed Dec  6 12:30:40 UTC 2023: IPERF-SERVER]
+Mem: 102620K used, 3396952K free, 9980K shrd, 2076K buff, 45328K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.06 0.02 1/75 831
+#[Wed Dec  6 12:30:40 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9980K shrd, 2076K buff, 45328K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.06 0.02 1/75 836
+#[Wed Dec  6 12:30:41 UTC 2023: IPERF-SERVER]
+Mem: 102620K used, 3396952K free, 9980K shrd, 2076K buff, 45328K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.06 0.02 1/75 841
+#[Wed Dec  6 12:30:41 UTC 2023: IPERF-SERVER]
+Mem: 102524K used, 3397048K free, 9980K shrd, 2076K buff, 45328K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.06 0.02 1/75 846
+#[Wed Dec  6 12:30:41 UTC 2023: IPERF-SERVER]
+Mem: 102524K used, 3397048K free, 9980K shrd, 2076K buff, 45328K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.06 0.02 1/75 851
+#[Wed Dec  6 12:30:41 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9980K shrd, 2076K buff, 45328K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.06 0.02 1/75 856
+#[Wed Dec  6 12:30:42 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9980K shrd, 2076K buff, 45328K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.06 0.02 1/75 861
+#[Wed Dec  6 12:30:42 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9980K shrd, 2076K buff, 45328K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.06 0.02 1/75 866
+#[Wed Dec  6 12:30:42 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9980K shrd, 2076K buff, 45328K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.06 0.02 1/75 871
+#[Wed Dec  6 12:30:42 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9980K shrd, 2076K buff, 45328K cached
+CPU:   0% usr  10% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.16 0.06 0.02 1/75 876
+#[Wed Dec  6 12:30:43 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9980K shrd, 2076K buff, 45328K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.16 0.06 0.02 1/75 881
+#[Wed Dec  6 12:30:43 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9980K shrd, 2076K buff, 45328K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.16 0.06 0.02 1/75 886
+#[Wed Dec  6 12:30:43 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9980K shrd, 2076K buff, 45328K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.16 0.06 0.02 1/75 891
+#[Wed Dec  6 12:30:43 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9980K shrd, 2076K buff, 45328K cached
+CPU:   9% usr   0% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.16 0.06 0.02 1/75 896
+#[Wed Dec  6 12:30:44 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9980K shrd, 2076K buff, 45328K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.16 0.06 0.02 2/75 901
+#[Wed Dec  6 12:30:44 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9980K shrd, 2076K buff, 45328K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.16 0.06 0.02 1/75 906
+#[Wed Dec  6 12:30:44 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9984K shrd, 2076K buff, 45332K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.16 0.06 0.02 1/75 911
+#[Wed Dec  6 12:30:44 UTC 2023: IPERF-SERVER]
+Mem: 102492K used, 3397080K free, 9980K shrd, 2076K buff, 45328K cached
+CPU:   9% usr   0% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.16 0.06 0.02 1/74 916
+#[Wed Dec  6 12:30:45 UTC 2023: IPERF-SERVER]
+Mem: 102524K used, 3397048K free, 9980K shrd, 2076K buff, 45328K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.16 0.06 0.02 1/74 921
+#[Wed Dec  6 12:30:45 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9984K shrd, 2076K buff, 45332K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.16 0.06 0.02 1/75 927
+#[Wed Dec  6 12:30:45 UTC 2023: IPERF-SERVER]
+Mem: 102620K used, 3396952K free, 9984K shrd, 2076K buff, 45332K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.16 0.06 0.02 1/75 932
+#[Wed Dec  6 12:30:45 UTC 2023: IPERF-SERVER]
+Mem: 102620K used, 3396952K free, 9984K shrd, 2076K buff, 45332K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.16 0.06 0.02 1/75 937
+#[Wed Dec  6 12:30:46 UTC 2023: IPERF-SERVER]
+Mem: 102620K used, 3396952K free, 9984K shrd, 2076K buff, 45332K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.16 0.06 0.02 1/75 942
+#[Wed Dec  6 12:30:46 UTC 2023: IPERF-SERVER]
+Mem: 102620K used, 3396952K free, 9984K shrd, 2076K buff, 45332K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.16 0.06 0.02 1/75 947
+#[Wed Dec  6 12:30:46 UTC 2023: IPERF-SERVER]
+Mem: 102620K used, 3396952K free, 9984K shrd, 2076K buff, 45332K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.16 0.06 0.02 1/75 952
+#[Wed Dec  6 12:30:46 UTC 2023: IPERF-SERVER]
+Mem: 102620K used, 3396952K free, 9984K shrd, 2076K buff, 45332K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.16 0.06 0.02 1/75 957
+#[Wed Dec  6 12:30:47 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9984K shrd, 2076K buff, 45332K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.16 0.06 0.02 1/75 962
+#[Wed Dec  6 12:30:47 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9984K shrd, 2076K buff, 45332K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.16 0.06 0.02 1/75 967
+#[Wed Dec  6 12:30:47 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9984K shrd, 2076K buff, 45332K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.16 0.06 0.02 1/75 972
+#[Wed Dec  6 12:30:47 UTC 2023: IPERF-SERVER]
+Mem: 102604K used, 3396968K free, 9984K shrd, 2076K buff, 45332K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.16 0.06 0.02 1/75 977
+#[Wed Dec  6 12:30:48 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9984K shrd, 2076K buff, 45332K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.14 0.05 0.02 1/75 982
+#[Wed Dec  6 12:30:48 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9984K shrd, 2076K buff, 45332K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.14 0.05 0.02 1/75 987
+#[Wed Dec  6 12:30:48 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9984K shrd, 2076K buff, 45332K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.14 0.05 0.02 1/75 992
+#[Wed Dec  6 12:30:48 UTC 2023: IPERF-SERVER]
+Mem: 102620K used, 3396952K free, 9984K shrd, 2076K buff, 45332K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.14 0.05 0.02 1/75 997
+#[Wed Dec  6 12:30:49 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9984K shrd, 2076K buff, 45332K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.14 0.05 0.02 1/75 1002
+#[Wed Dec  6 12:30:49 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9984K shrd, 2076K buff, 45332K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.14 0.05 0.02 1/75 1007
+#[Wed Dec  6 12:30:49 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9984K shrd, 2076K buff, 45332K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.14 0.05 0.02 1/75 1012
+#[Wed Dec  6 12:30:49 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9988K shrd, 2076K buff, 45336K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.14 0.05 0.02 1/75 1017
+#[Wed Dec  6 12:30:49 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9988K shrd, 2076K buff, 45336K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.14 0.05 0.02 1/75 1022
+#[Wed Dec  6 12:30:50 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9988K shrd, 2076K buff, 45336K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.14 0.05 0.02 1/75 1027
+#[Wed Dec  6 12:30:50 UTC 2023: IPERF-SERVER]
+Mem: 102652K used, 3396920K free, 9988K shrd, 2076K buff, 45336K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.14 0.05 0.02 2/75 1032
+#[Wed Dec  6 12:30:50 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9988K shrd, 2076K buff, 45336K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.14 0.05 0.02 1/75 1037
+#[Wed Dec  6 12:30:50 UTC 2023: IPERF-SERVER]
+Mem: 102620K used, 3396952K free, 9988K shrd, 2076K buff, 45336K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.14 0.05 0.02 1/75 1042
+#[Wed Dec  6 12:30:51 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9988K shrd, 2076K buff, 45336K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.14 0.05 0.02 1/75 1047
+#[Wed Dec  6 12:30:51 UTC 2023: IPERF-SERVER]
+Mem: 102524K used, 3397048K free, 9988K shrd, 2076K buff, 45336K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.14 0.05 0.02 1/75 1052
+#[Wed Dec  6 12:30:51 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9988K shrd, 2076K buff, 45336K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.14 0.05 0.02 2/75 1057
+#[Wed Dec  6 12:30:51 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9988K shrd, 2076K buff, 45336K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.14 0.05 0.02 1/75 1062
+#[Wed Dec  6 12:30:52 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9988K shrd, 2076K buff, 45336K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.14 0.05 0.02 1/75 1067
+#[Wed Dec  6 12:30:52 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9988K shrd, 2076K buff, 45336K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.14 0.05 0.02 1/75 1072
+#[Wed Dec  6 12:30:52 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9988K shrd, 2076K buff, 45336K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.14 0.05 0.02 1/75 1077
+#[Wed Dec  6 12:30:52 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9988K shrd, 2076K buff, 45336K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.13 0.05 0.02 1/75 1082
+#[Wed Dec  6 12:30:53 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9988K shrd, 2076K buff, 45336K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.13 0.05 0.02 1/75 1087
+#[Wed Dec  6 12:30:53 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9992K shrd, 2076K buff, 45340K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.13 0.05 0.02 1/75 1092
+#[Wed Dec  6 12:30:53 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9992K shrd, 2076K buff, 45340K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.13 0.05 0.02 1/75 1097
+#[Wed Dec  6 12:30:53 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9992K shrd, 2076K buff, 45340K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.13 0.05 0.02 1/75 1102
+#[Wed Dec  6 12:30:54 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9992K shrd, 2076K buff, 45340K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.13 0.05 0.02 1/75 1107
+#[Wed Dec  6 12:30:54 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9992K shrd, 2076K buff, 45340K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.13 0.05 0.02 1/75 1112
+#[Wed Dec  6 12:30:54 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9992K shrd, 2076K buff, 45340K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.13 0.05 0.02 1/75 1117
+#[Wed Dec  6 12:30:54 UTC 2023: IPERF-SERVER]
+Mem: 102596K used, 3396976K free, 9992K shrd, 2076K buff, 45340K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.13 0.05 0.02 1/75 1122
+#[Wed Dec  6 12:30:55 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9992K shrd, 2076K buff, 45340K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.13 0.05 0.02 1/75 1127
+#[Wed Dec  6 12:30:55 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9992K shrd, 2076K buff, 45340K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.13 0.05 0.02 1/74 1132
+#[Wed Dec  6 12:30:55 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9992K shrd, 2076K buff, 45340K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.13 0.05 0.02 2/75 1138
+#[Wed Dec  6 12:30:55 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9992K shrd, 2076K buff, 45340K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.13 0.05 0.02 1/75 1143
+#[Wed Dec  6 12:30:56 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9992K shrd, 2076K buff, 45340K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.13 0.05 0.02 1/75 1148
+#[Wed Dec  6 12:30:56 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9992K shrd, 2076K buff, 45340K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.13 0.05 0.02 1/75 1153
+#[Wed Dec  6 12:30:56 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9992K shrd, 2076K buff, 45340K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.13 0.05 0.02 1/75 1158
+#[Wed Dec  6 12:30:56 UTC 2023: IPERF-SERVER]
+Mem: 102620K used, 3396952K free, 9992K shrd, 2076K buff, 45340K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.13 0.05 0.02 1/75 1163
+#[Wed Dec  6 12:30:57 UTC 2023: IPERF-SERVER]
+Mem: 102620K used, 3396952K free, 9992K shrd, 2076K buff, 45340K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.13 0.05 0.02 1/75 1168
+#[Wed Dec  6 12:30:57 UTC 2023: IPERF-SERVER]
+Mem: 102620K used, 3396952K free, 9992K shrd, 2076K buff, 45340K cached
+CPU:   9% usr   0% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.13 0.05 0.02 1/75 1173
+#[Wed Dec  6 12:30:57 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9992K shrd, 2076K buff, 45340K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.13 0.05 0.02 1/75 1178
+#[Wed Dec  6 12:30:57 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9996K shrd, 2076K buff, 45344K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.13 0.05 0.02 1/75 1183
+#[Wed Dec  6 12:30:58 UTC 2023: IPERF-SERVER]
+Mem: 102620K used, 3396952K free, 9996K shrd, 2076K buff, 45344K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.12 0.05 0.02 1/75 1188
+#[Wed Dec  6 12:30:58 UTC 2023: IPERF-SERVER]
+Mem: 102620K used, 3396952K free, 9996K shrd, 2076K buff, 45344K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.12 0.05 0.02 1/75 1193
+#[Wed Dec  6 12:30:58 UTC 2023: IPERF-SERVER]
+Mem: 102620K used, 3396952K free, 9996K shrd, 2076K buff, 45344K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.12 0.05 0.02 1/75 1198
+#[Wed Dec  6 12:30:58 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9996K shrd, 2076K buff, 45344K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.12 0.05 0.02 1/75 1203
+#[Wed Dec  6 12:30:59 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9996K shrd, 2076K buff, 45344K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.12 0.05 0.02 1/75 1208
+#[Wed Dec  6 12:30:59 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9996K shrd, 2076K buff, 45344K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.12 0.05 0.02 1/75 1213
+#[Wed Dec  6 12:30:59 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9996K shrd, 2076K buff, 45344K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.12 0.05 0.02 1/75 1218
+#[Wed Dec  6 12:30:59 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9996K shrd, 2076K buff, 45344K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.12 0.05 0.02 1/75 1223
+#[Wed Dec  6 12:31:00 UTC 2023: IPERF-SERVER]
+Mem: 102556K used, 3397016K free, 9996K shrd, 2076K buff, 45344K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.12 0.05 0.02 1/75 1228
+#[Wed Dec  6 12:31:00 UTC 2023: IPERF-SERVER]
+Mem: 102620K used, 3396952K free, 9996K shrd, 2076K buff, 45344K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.12 0.05 0.02 1/75 1233
+#[Wed Dec  6 12:31:00 UTC 2023: IPERF-SERVER]
+Mem: 102588K used, 3396984K free, 9996K shrd, 2076K buff, 45344K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.12 0.05 0.02 2/75 1238
+#[Wed Dec  6 12:31:00 UTC 2023: IPERF-SERVER]
+Mem: 102580K used, 3396992K free, 9992K shrd, 2076K buff, 45340K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.12 0.05 0.02 1/74 1243

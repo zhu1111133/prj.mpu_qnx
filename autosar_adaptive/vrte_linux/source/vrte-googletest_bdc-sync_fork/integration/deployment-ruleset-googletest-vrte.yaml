@@ -1,0 +1,9 @@
+---
+name: googletest-vrte
+rules:
+  # rule for collecting shared libraries
+  - name: shared libs
+    include:
+      - lib/**/*.so*
+    flags:
+      - target

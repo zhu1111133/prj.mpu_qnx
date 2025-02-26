@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Diagnostics</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>rb_diag</SHORT-NAME>
+                  <ELEMENTS>
+                    <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                      <SHORT-NAME>rb_diag_common</SHORT-NAME>
+                    </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                    <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                      <SHORT-NAME>rb_diag_eventmanagement</SHORT-NAME>
+                      <PORTS>
+                        <P-PORT-PROTOTYPE>
+                          <SHORT-NAME>PCRbDiagMonitor</SHORT-NAME>
+                          <PORT-PROTOTYPE-PROPS>
+                            <R-PORT-PROTOTYPE-PROPS>
+                              <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                            </R-PORT-PROTOTYPE-PROPS>
+                          </PORT-PROTOTYPE-PROPS>
+                          <PROVIDED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/RB/VRTE/Diagnostics/CRbDiagMonitor/CRbDiagMonitor</PROVIDED-INTERFACE-TREF>
+                        </P-PORT-PROTOTYPE>
+                        <P-PORT-PROTOTYPE>
+                          <SHORT-NAME>PCRbDiagEvent</SHORT-NAME>
+                          <PORT-PROTOTYPE-PROPS>
+                            <R-PORT-PROTOTYPE-PROPS>
+                              <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                            </R-PORT-PROTOTYPE-PROPS>
+                          </PORT-PROTOTYPE-PROPS>
+                          <PROVIDED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/RB/VRTE/Diagnostics/CRbDiagEvent/CRbDiagEvent</PROVIDED-INTERFACE-TREF>
+                        </P-PORT-PROTOTYPE>
+                        <R-PORT-PROTOTYPE>
+                          <SHORT-NAME>RCRbDiagEvent</SHORT-NAME>
+                          <PORT-PROTOTYPE-PROPS>
+                            <R-PORT-PROTOTYPE-PROPS>
+                              <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                            </R-PORT-PROTOTYPE-PROPS>
+                          </PORT-PROTOTYPE-PROPS>
+                          <REQUIRED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/RB/VRTE/Diagnostics/CRbDiagEvent/CRbDiagEvent</REQUIRED-INTERFACE-TREF>
+                        </R-PORT-PROTOTYPE>
+                        <R-PORT-PROTOTYPE>
+                          <SHORT-NAME>RCRbDiagDTCInformation</SHORT-NAME>
+                          <PORT-PROTOTYPE-PROPS>
+                            <R-PORT-PROTOTYPE-PROPS>
+                              <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                            </R-PORT-PROTOTYPE-PROPS>
+                          </PORT-PROTOTYPE-PROPS>
+                          <REQUIRED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/RB/VRTE/Diagnostics/CRbDiagDTCInformation/CRbDiagDTCInformation</REQUIRED-INTERFACE-TREF>
+                        </R-PORT-PROTOTYPE>
+                        <R-PORT-PROTOTYPE>
+                          <SHORT-NAME>RCRbDiagOperationCycle</SHORT-NAME>
+                          <PORT-PROTOTYPE-PROPS>
+                            <R-PORT-PROTOTYPE-PROPS>
+                              <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                            </R-PORT-PROTOTYPE-PROPS>
+                          </PORT-PROTOTYPE-PROPS>
+                          <REQUIRED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/RB/VRTE/Diagnostics/CRbDiagOperationCycle/CRbDiagOperationCycle</REQUIRED-INTERFACE-TREF>
+                        </R-PORT-PROTOTYPE>
+                      </PORTS>
+                    </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                    <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                      <SHORT-NAME>rb_diag_udsservices</SHORT-NAME>
+                      <PORTS>
+                        <P-PORT-PROTOTYPE>
+                          <SHORT-NAME>PServiceHandler</SHORT-NAME>
+                          <PORT-PROTOTYPE-PROPS>
+                            <R-PORT-PROTOTYPE-PROPS>
+                              <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                            </R-PORT-PROTOTYPE-PROPS>
+                          </PORT-PROTOTYPE-PROPS>
+                          <PROVIDED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/RB/VRTE/Diagnostics/ServiceHandler/ServiceHandler</PROVIDED-INTERFACE-TREF>
+                        </P-PORT-PROTOTYPE>
+                        <R-PORT-PROTOTYPE>
+                          <SHORT-NAME>RDiagnosticConversation</SHORT-NAME>
+                          <PORT-PROTOTYPE-PROPS>
+                            <R-PORT-PROTOTYPE-PROPS>
+                              <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                            </R-PORT-PROTOTYPE-PROPS>
+                          </PORT-PROTOTYPE-PROPS>
+                          <REQUIRED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/RB/VRTE/Diagnostics/DiagnosticConversation</REQUIRED-INTERFACE-TREF>
+                        </R-PORT-PROTOTYPE>
+                      </PORTS>
+                    </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

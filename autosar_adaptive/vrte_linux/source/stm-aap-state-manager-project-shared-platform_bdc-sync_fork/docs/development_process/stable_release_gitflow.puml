@@ -1,0 +1,97 @@
+@startuml
+
+title Semantic Versioning Gitflow
+
+participant "develop-vrte" as DEV
+participant "main" as MAIN
+participant "release/M.m.b" as REL
+participant "feature-branch" as FEATURE
+
+skinparam maxMessageSize 500
+
+DEV -> DEV : Select commit from develop-vrte branch to be released
+
+DEV -> REL : Branch off develop-vrte from selected commit and naming branch as release/M.m.b
+note right
+M.m.b means (Major, minor, bugfix) version of the release
+end note
+
+REL -> REL : Push initial commit to remote
+
+REL -> FEATURE: Branch off release/M.m.b branch
+note right
+- Create feature branch to update semantic version stuffs for release/M.m.b branch.
+- Release branch will not be updated directly, but from feature branch via pull request.
+end note
+
+note over FEATURE
+Refer to offical guideline for Semantic version by VRTE:
+https://dev.azure.com/bosch-denso-common/VRTE-Adaptive/_wiki/wikis/VRTE-Adaptive.wiki/7679/Semver-Howto
+end note
+group  Update semantic version
+FEATURE -> FEATURE: Pin version for azure-pipeline.yml.
+note right
+- pin azure pipeline reference: "refs/tags/software/swe-aap/3.1.0" or latest version if available
+- if you pass parameter "VariantDataPackageVersion" to the swe-ext-template: please remove it
+end note
+
+FEATURE -> FEATURE: Pin all version ranges in your conan recipe file(s) (package and test!)
+note right
+- There are conanfiles for business logic, UT, CT and QT (stm-project repo)
+- Pin version of dependency packages can be found with: conan search <package_name> -r all | grep stable
+- Multi-Package-Repo: use [^M.m.b-0]/prerelease to build intra-repo-dependencies
+end note
+
+FEATURE -> FEATURE: Pin the pytatoo version in your requirement.txt file
+
+FEATURE -> FEATURE: Update cmake project version in CMakeLists.txt file with M.m.b release version
+note right
+- CMakeLists.txt can be found at root location of repositories.
+- Example for stm-generic:
+
+    project(stm-aap-state-manager
+        VERSION M.m.b
+        DESCRIPTION "Generic parts of the VRTE STM component")
+end note
+
+FEATURE -> FEATURE: Update release notes in file "RELEASES.md" for respective release
+note right
+    By collecting all commits from base commit from develop-vrte to commit after previous release.
+end note
+
+FEATURE -> FEATURE: Make sure build and all the tests are passed
+
+end
+
+FEATURE -> REL: Intermediate merge to release branch
+
+FEATURE -> FEATURE: Fix bug if there are any (optional)
+
+FEATURE -> REL: Intermediate merge to release branch
+
+FEATURE -> FEATURE: Resolve conflict with main branch (optional)
+
+FEATURE -> REL: Final merge to release branch
+
+REL -> REL: Make sure release branch is green
+
+FEATURE -> FEATURE: Delete branch
+
+REL -> MAIN: Merge release to main
+note left
+    PR title should be followed by pattern:
+    Merge '?(?<SourceBranch>[^']+)'? to (?<TargetBranch>.+)
+    Verify your title at: https://regex101.com/r/J0WRzF/2
+end note
+
+MAIN -> MAIN: Automatically tag version M.m.b as name of release/M.m.b branch after merging. This merge automatically leads to a "stable" version
+
+REL -> DEV: Merge release back to develop-vrte
+note right
+    To make sure all bug fixes from release are synced back to develop-vrte
+    NOTE: Should NOT merge pin versions of dependency packages.
+end note
+
+REL -> REL: Delete branch
+
+@enduml

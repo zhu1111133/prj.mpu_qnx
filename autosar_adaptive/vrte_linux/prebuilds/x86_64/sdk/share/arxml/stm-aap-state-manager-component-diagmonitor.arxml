@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>StateManagement</SHORT-NAME>
+              <ELEMENTS>
+                <DIAGNOSTIC-MONITOR-INTERFACE>
+                  <SHORT-NAME>DiagnosticMonitor</SHORT-NAME>
+                </DIAGNOSTIC-MONITOR-INTERFACE>
+                <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                  <SHORT-NAME>stm_component_diag_monitor</SHORT-NAME>
+                  <PORTS>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_DiagnosticMonitor_DefaultFG</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="DIAGNOSTIC-MONITOR-INTERFACE">/RB/VRTE/StateManagement/DiagnosticMonitor</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_DiagnosticMonitor_MachineStateFG</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="DIAGNOSTIC-MONITOR-INTERFACE">/RB/VRTE/StateManagement/DiagnosticMonitor</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_DiagnosticMonitor_CM</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="DIAGNOSTIC-MONITOR-INTERFACE">/RB/VRTE/StateManagement/DiagnosticMonitor</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                  </PORTS>
+                </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

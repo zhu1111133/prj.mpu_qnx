@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="30533179-20de-447b-888d-2bbebd00f63a">
+      <SHORT-NAME>com</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>testing</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>TransformationProps</SHORT-NAME>
+              <ELEMENTS>
+                <TRANSFORMATION-PROPS-SET S="">
+                  <SHORT-NAME>SerializerPropsSet</SHORT-NAME>
+                  <TRANSFORMATION-PROPSS>
+                    <AP-SOMEIP-TRANSFORMATION-PROPS>
+                      <SHORT-NAME>ApSomeipTransformationPropsMethods</SHORT-NAME>
+                      <BYTE-ORDER>MOST-SIGNIFICANT-BYTE-FIRST</BYTE-ORDER>
+                      <SIZE-OF-ARRAY-LENGTH-FIELD>2</SIZE-OF-ARRAY-LENGTH-FIELD>
+                      <SIZE-OF-STRING-LENGTH-FIELD>2</SIZE-OF-STRING-LENGTH-FIELD>
+                      <SIZE-OF-STRUCT-LENGTH-FIELD>2</SIZE-OF-STRUCT-LENGTH-FIELD>
+                      <SIZE-OF-UNION-LENGTH-FIELD>2</SIZE-OF-UNION-LENGTH-FIELD>
+                      <SIZE-OF-UNION-TYPE-SELECTOR-FIELD>2</SIZE-OF-UNION-TYPE-SELECTOR-FIELD>
+                    </AP-SOMEIP-TRANSFORMATION-PROPS>
+                  </TRANSFORMATION-PROPSS>
+                </TRANSFORMATION-PROPS-SET>
+                <TLV-DATA-ID-DEFINITION-SET>
+                  <SHORT-NAME>TlvDataIdDefinitionSet_Methods</SHORT-NAME>
+                  <TLV-DATA-ID-DEFINITIONS>
+                    <TLV-DATA-ID-DEFINITION>
+                      <ID>11</ID>
+                      <TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF DEST="CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT">/com/bosch/vrte/com/it/method/StructTlv/a</TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF>
+                    </TLV-DATA-ID-DEFINITION>
+                    <TLV-DATA-ID-DEFINITION>
+                      <ID>22</ID>
+                      <TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF DEST="CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT">/com/bosch/vrte/com/it/method/StructTlv/b</TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF>
+                    </TLV-DATA-ID-DEFINITION>
+                    <TLV-DATA-ID-DEFINITION>
+                      <ID>33</ID>
+                      <TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF DEST="CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT">/com/bosch/vrte/com/it/method/StructTlv/c</TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF>
+                    </TLV-DATA-ID-DEFINITION>
+                  </TLV-DATA-ID-DEFINITIONS>
+                </TLV-DATA-ID-DEFINITION-SET>
+                <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                  <SHORT-NAME>TransformationPropsToServiceInterfaceElementMappingSets</SHORT-NAME>
+                  <METHOD-REFS>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/method/IMethodApp3/InOut</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/method/IMethodApp3/InOutU8</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/method/IMethodApp3/InOutStruct</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/method/IMethodApp3/OnlyIn</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/method/IMethodApp3/OnlyInU8</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/method/IMethodApp3/OnlyOut</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/method/IMethodApp3/OnlyOutU8</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/method/IMethodApp3/VoidMethod</METHOD-REF>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/bosch/vrte/com/it/method/IMethodApp3/InOutStructTlv</METHOD-REF>
+                  </METHOD-REFS>
+                  <TLV-DATA-ID-DEFINITION-REFS>
+                    <TLV-DATA-ID-DEFINITION-REF DEST="TLV-DATA-ID-DEFINITION-SET">/com/testing/TransformationProps/TlvDataIdDefinitionSet_Methods</TLV-DATA-ID-DEFINITION-REF>
+                  </TLV-DATA-ID-DEFINITION-REFS>
+                  <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/com/testing/TransformationProps/SerializerPropsSet/ApSomeipTransformationPropsMethods</TRANSFORMATION-PROPS-REF>
+                </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

@@ -1,0 +1,17 @@
+{
+    "[cpp]": {
+        "editor.defaultFormatter": "zachflower.uncrustify"
+    },
+    "C/C++ Include Guard.Comment Style": "Line",
+    "C/C++ Include Guard.Macro Type": "Filepath",
+    "C/C++ Include Guard.Remove Extension": false,
+    "C/C++ Include Guard.Suffix": "_INCLUDED",
+    "cmake.buildDirectory": "${workspaceFolder}/_build",
+    "cmake.configureArgs": [
+        "-DCMAKE_TOOLCHAIN_FILE=${env:CONAN_CMAKE_TOOLCHAIN_FILE}"
+    ],
+    "cmake.configureOnOpen": true,
+    "cmake.generator": "Unix Makefiles",
+    "editor.tabSize": 3,
+    "uncrustify.configPath.linux": "${workspaceFolder}/libs/core/src/uncrustify.cfg"
+}

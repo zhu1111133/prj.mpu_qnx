@@ -1,0 +1,18 @@
+add_crypto_ut(
+  TARGET
+  EncryptorPublicCtx_UT
+
+  SOURCES
+  EncryptorPublicCtx_UT.cpp
+  ${API_DIR}/src/EncryptorPublicCtxImpl.cpp
+  ${API_DIR}/src/EncryptorDecryptorCtxHandler.cpp
+  ${API_DIR}/src/ErrorHandlerEncryptorPublicCtx.cpp
+
+  LIBS
+  api_crypto_primitive_id
+  api_ipc_connection_mock
+  api_crypto_handler_common
+  api_error_handler_common
+  api_extension_service
+  api_crypto_service
+)

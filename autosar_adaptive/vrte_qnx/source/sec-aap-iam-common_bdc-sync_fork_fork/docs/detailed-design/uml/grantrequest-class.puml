@@ -1,0 +1,37 @@
+@startuml
+
+class IGrantRequest<T> {  
+  + IGrantRequest()  
+  # IsGrantExists(subject: T, ServiceId: uint64_t, InstanceId: uint64_t, OperationId: uint64_t, Operation: grant::Operations): bool  
+  + ~IGrantRequest()
+  + IsGrantedOfferService(subject: T, ServiceId: uint16_t, InstanceId: uint32_t): bool
+  + IsGrantedFindService(subject: T, ServiceId: uint16_t, InstanceId: uint32_t): bool
+  + IsGrantedRequiredComponent(subject: T, ServiceId: uint16_t, InstanceId: uint32_t, ComponentID: uint16_t): bool
+}  
+    
+class GrantRequestPIPC {  
+  - m_store: std::shared_ptr<ara::iam::grantstore::GrantStore<ara::iam::grant::GrantPIPC>>
+  - m_isAccessEnabled: bool 
+  + GrantRequestPIPC(store: std::shared_ptr<ara::iam::grantstore::GrantStore<ara::iam::grant::GrantPIPC>>, isAccessEnabled: bool)
+  + ~GrantRequestPIPC()
+  + IsGrantedOfferService(subject: uint64_t, ServiceId: uint16_t, InstanceId: uint32_t): bool
+  + IsGrantedFindService(subject: uint64_t, ServiceId: uint16_t, InstanceId: uint32_t): bool
+  + IsGrantedRequiredComponent(subject: uint64_t, ServiceId: uint16_t, InstanceId: uint32_t, ComponentID: uint16_t): bool
+  # IsGrantExists(subject: uint64_t, ServiceId: uint64_t, InstanceId: uint64_t, OperationId: uint64_t, Operation: ara::iam::grant::Operations): bool  
+} 
+
+class GrantRequestSomeIP {  
+  - m_store: std::shared_ptr<ara::iam::grantstore::GrantStore<ara::iam::grant::GrantSomeIP>>  
+  + GrantRequestSomeIP(store: std::shared_ptr<ara::iam::grantstore::GrantStore<ara::iam::grant::GrantSomeIP>>,isAccessEnabled:bool)
+  + ~GrantRequestSomeIP()
+  + IsGrantedOfferService(subject: std::string, ServiceId: uint16_t, InstanceId: uint32_t): bool
+  + IsGrantedFindService(subject: std::string, ServiceId: uint16_t, InstanceId: uint32_t): bool
+  + IsGrantedRequiredComponent(subject: std::string, ServiceId: uint16_t, InstanceId: uint32_t, ComponentID: uint16_t): bool
+  - m_isAccessEnabled: bool
+  # IsGrantExists(subject: std::string, ServiceId: uint64_t, InstanceId: uint64_t, OperationId: uint64_t, Operation: ara::iam::grant::Operations): bool
+}  
+  
+IGrantRequest <|-- GrantRequestPIPC  
+IGrantRequest <|-- GrantRequestSomeIP 
+
+@enduml

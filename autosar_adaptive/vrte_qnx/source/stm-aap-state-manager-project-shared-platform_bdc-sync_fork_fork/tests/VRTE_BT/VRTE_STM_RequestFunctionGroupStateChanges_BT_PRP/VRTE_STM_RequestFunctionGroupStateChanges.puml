@@ -1,0 +1,49 @@
+@startuml
+
+actor ExampleApp as EAPP
+actor STM
+actor EXM
+actor OS
+
+note right of STM: STM startup completed
+
+EAPP->> STM: FooFG.TriggerIn.Set("On")
+activate STM
+STM -> EXM: StateClient.SetState("FooFG", "On")
+activate EXM
+EAPP->> STM: BarFG.TriggerIn.Set("On")
+activate STM
+EAPP->> STM: FooBarFG.TriggerIn.Set("On")
+activate STM
+
+STM -> EXM: StateClient.SetState("BarFG", "On")
+activate EXM
+STM -> EXM: StateClient.SetState("FooBarFG", "On")
+activate EXM
+
+EXM -> OS: spawn processes of FooFG:On
+activate OS
+EXM -> OS: spawn processes of BarFG:On
+activate OS
+EXM -> OS: spawn processes of FooBarFG:On
+activate OS
+
+EXM <- OS: all FooBarFG processes report kRunning
+STM <- EXM: success
+deactivate EXM
+EAPP <-- STM: FooBarFG .TriggerOut.Update(kSuccess, "On")
+deactivate STM
+
+EXM <- OS: all BarFG processes report kRunning
+STM <- EXM: success
+deactivate EXM
+EAPP <-- STM: BarFG .TriggerOut.Update(kSuccess, "On")
+deactivate STM
+
+EXM <- OS: all FooFG processes report kRunning
+STM <- EXM: success
+deactivate EXM
+EAPP <-- STM: FooFG.TriggerOut.Update(kSuccess, "On")
+deactivate STM
+
+@enduml

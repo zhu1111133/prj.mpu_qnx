@@ -1,0 +1,49 @@
+@startuml exclusive control of timer sequence
+title "exclusive control of timer sequence"
+
+skinparam backgroundcolor transparent
+skinparam Shadowing false
+
+participant CNmMain
+participant CNmSkeletonImp
+participant CNmNetworkHandleStateProvider
+participant CNmStateMachine
+participant CNmTimer
+
+CNmMain -> CNmTimer : initialize()
+CNmTimer -> CNmTimer : waitThread()
+note right
+Start a timer thread
+and wait for an execution request
+end note
+
+loop !g_killSwitch
+    loop number of CNmSkeletonImp
+        CNmMain -> CNmSkeletonImp : updateState()
+        CNmSkeletonImp -> CNmNetworkHandleStateProvider : updateState()
+        loop number of StateMachine
+            CNmNetworkHandleStateProvider -> CNmNetworkHandleStateProvider : lock s_timerUpdateMutex
+            note right
+            Suppress timer thread execution until updateState execution is completed
+            end note
+
+            CNmNetworkHandleStateProvider -> CNmStateMachine : updateState()
+            CNmStateMachine -> CNmTimer : registerTimer() / startTimer() / restartTimer() / stopTimer()
+        end
+    end
+    CNmMain -> CNmMain : Sleep\n(nmMainFunctionPeriod)
+end
+
+CNmTimer -> CNmTimer : detect execution request
+CNmTimer -> CNmTimer : lock s_timerUpdateMutex
+CNmTimer -> CNmTimer : wait for a specified amount of time
+note right
+Unlock s_timerUpdateMutex while waiting
+end note
+CNmTimer -> CNmTimer : lock s_timerUpdateMutex
+note right
+Suppress updateState execution until callback execution is completed
+end note
+CNmTimer -> CNmStateMachine : call the timeout callback
+
+@enduml

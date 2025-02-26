@@ -1,0 +1,91 @@
+@startuml
+
+title "Component overview of the Communication User Library"
+note as note1
+Warning! This diagram is outdated, and needs checking before integrataion in documentation.
+SW components, libraries and classes don't match.
+end note
+
+node AdaptiveStudio
+node "User Application COM Library" {
+
+  skinparam {
+    ComponentBorderColor<<future extension>> Grey
+    ComponentBackgroundColor<<future extension>> White
+    ComponentFontColor<<future extension>> Grey
+    ComponentStereotypeFontColor<<future extension>> Grey
+  }
+
+  frame "ara::com" as acom {
+    [Event Interface] as event_if
+    [Event]
+    [Method]
+    [Field]
+    Event o-> event_if
+  }
+  note top of acom: Relations for methods and fields ar analogous to those for events.\nDetails ommited for brevity
+
+  frame generated_code {
+    [<MyServiceName>Proxy] as proxy
+    [<MyServiceName>Skeleton] as skeleton
+    [<MyServiceName>Mapping] as gen_mapping
+    [<MyServiceName>Serializer] as gen_serializer
+    note left of gen_mapping: Contains hard-coded\nservice deployment configuration
+    [Other generated files]
+    gen_serializer <-- proxy : instantiate
+    gen_mapping <-- proxy : instantiate
+    gen_serializer <-- skeleton : instantiate
+    gen_mapping <-- skeleton : instantiate
+  }
+
+
+  frame service_deployment {
+    [Proxy]
+    [Skeleton]
+    [Factory]
+
+    frame Configuration {
+      interface IServiceInterfaceConfig
+      [ServiceConfigurationStatic]
+      [ServiceConfigurationEcucfg] <<future extension>>
+    }
+
+    ServiceConfigurationStatic - IServiceInterfaceConfig
+    IServiceInterfaceConfig - ServiceConfigurationEcucfg
+
+    Proxy --> Factory : uses
+    Skeleton --> Factory  : uses
+    Proxy --> Configuration : uses
+    Skeleton --> Configuration : uses
+    Factory -> Configuration : uses
+  }
+  proxy --|> Proxy
+  skeleton --|> Skeleton
+  AdaptiveStudio --> generated_code : generates
+
+
+  proxy o--> Event : Members
+  skeleton o--> Event : Members
+
+
+  frame binding {
+    [someip] <<future extension>>
+    [Field] as field_generic
+    note right of field_generic: Common parts of field handling 
+    [Methods]
+    frame binding_iox {
+      [EventIox]
+      [EventIoxSerialized]
+      [FieldIoxSerialized]
+
+    }
+  }
+
+  Factory -> binding: creates
+  field_generic <|- FieldIoxSerialized
+  event_if <|-- EventIox
+  event_if <|-- EventIoxSerialized
+}
+
+
+@enduml

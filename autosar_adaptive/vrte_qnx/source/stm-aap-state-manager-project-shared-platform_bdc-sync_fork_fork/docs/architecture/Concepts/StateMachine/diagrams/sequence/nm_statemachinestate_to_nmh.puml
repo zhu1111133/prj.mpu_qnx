@@ -1,0 +1,120 @@
+@startuml
+
+title StateMachine state transition triggers NmNetworkHandle state transition
+
+note across : this diagram shows only the relevant elements for the STM-NM interaction
+
+box "StateManagement" #LightBlue
+    participant "<<StateMachine>>\nAgent1" as agent1
+    participant "FGM" as fgm
+    participant "<<ServiceInterface>>\nNetworkState" as nm_if
+end box
+participant NM as nm
+entity "PN1" as pn1 #00FFFF
+participant EXM as exm
+
+activate exm 
+activate agent1
+activate nm
+
+== STM-NM ara::com phase ==
+
+nm_if ->> nm : subscribe to all offered \nService Instances from the \nNetworkState Service Interface
+activate nm_if
+nm_if <<-- nm
+deactivate nm_if
+
+note left nm 
+    Based on the current example:
+    - 1 Service Instance is offered: 1000
+
+    This is the only relevant information for the
+    NetworkState plugin.
+end note
+
+== Adaptive machine running ==
+
+note across
+    Assumption:
+    - The MachineFG::Startup was reached.
+    - The Controller and its interfaces are ready.
+    - Agent1 is already initialized and in S_Off.
+    - Adaptive applications are already connected to the service interfaces from Controller and Agent1.
+end note
+
+?->> agent1 : S_On transition request
+agent1 -> agent1 : transition valid
+
+== Agent_01 in StateMachineState S_On  ==
+
+agent1 -> agent1 : S_On reached
+note right of agent1
+    Reminder: the StateMachineState S_On is reached immediatly as long as the transition is valid.
+    The processing of the ActionList starts "on entry" (once the S_On is already reached)
+end note
+
+agent1 ->>  fgm : EV_EH_SET_FG_STATE;PlatformFG;On
+activate fgm
+fgm ->> exm : setState(PlatformFG;On)
+exm -->> fgm : return (OK) for PlatformFG;On
+fgm -->> agent1 : EV_FGM_SET_FG_STATE_SUCCESS;PlatformFG;On
+deactivate fgm
+
+agent1 -> agent1 : infer Service Identifier
+note right agent1
+    for this Example: 
+    - PartialNetwork_1 - 1000
+end note
+
+agent1 ->> nm_if : EV_NM_SET_NMH_STATE, "1000;kFullCom"
+activate nm_if
+
+agent1 -> agent1 : start SYNC
+activate agent1
+
+
+nm_if -> nm_if : get NetworkHandle Instance\n by InstanceID
+
+== PartialNetwork_1 activation ==
+
+note right nm_if #00FF33 : [SWS_SM_00303]
+nm_if ->> nm : NetworkRequestedState(kFullCom)
+
+group #Pink pn_1 failed
+    nm -->> nm_if : return (NOK)
+    nm_if -->> agent1 : EV_NM_SET_NMH_STATE_FAILED,"1000;kFullCom"
+
+    agent1 -> agent1 : end SYNC
+    deactivate agent1
+
+    agent1 -> agent1 : stop ActionList processing
+
+    ?<<-- agent1 : S_On failed
+else #LightGreen alt [PN_1 activated]
+
+    
+    activate agent1
+    nm -> pn1 : start nm_messages
+    activate pn1
+    nm -->> nm_if : OK
+    nm_if -->> agent1 : EV_NM_SET_NMH_STATE_SUCCESS,"1000;kFullCom"
+
+    agent1 -> agent1 : end SYNC
+    deactivate agent1
+
+    agent1 ->>  fgm : EV_EH_SET_FG_STATE;FG100;On
+    activate fgm
+    fgm ->> exm : setState(FG100;On)
+    exm -->> fgm : return (OK) for FG100;On
+    fgm ->> agent1 : EV_FGM_SET_FG_STATE_SUCCESS;FG100;On
+    deactivate fgm
+
+    agent1 -> agent1: ActionList for S_On completed
+
+    ?<<-- agent1 : S_On complete
+end
+
+deactivate nm_if
+
+
+@enduml

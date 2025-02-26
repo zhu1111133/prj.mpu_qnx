@@ -1,0 +1,86 @@
+@startuml Rpc_RequestReply_Sequence
+!pragma teoz true
+
+title RPC: Request & Reply\n
+
+box Process A
+  participant "User (Client)" as RpcClientUser
+  participant RpcClient
+  'participant RpcClientBase
+end box
+
+    participant Socket
+
+box Process B
+    participant RpcServer
+    participant "User (Server)" as RpcServerUser
+end box
+
+group Init
+    activate RpcClientUser
+    RpcClientUser -> RpcClient : Client(providerId, replyReceivedCbk)
+    activate RpcClient
+    return
+    deactivate RpcClientUser
+    
+    activate RpcServerUser
+    RpcServerUser -> RpcServer : Server(providerId)
+    activate RpcServer
+    return
+    RpcServerUser -> RpcServer : registerExecutor(cbk)
+    activate RpcServer
+    return
+    alt register rcv callback
+        RpcServerUser -> RpcServer : registerRequestReceivedCbk(cbk)
+        activate RpcServer
+        return
+    end
+    deactivate RpcServerUser
+end
+
+group Request
+    activate RpcClientUser
+    RpcClientUser -> RpcClient : sendRequest(TReq&, RequestId&)
+    activate RpcClient
+    RpcClient -> RpcClient : nextRequestId++
+    RpcClient -> Socket : send(RpcRequest)
+    activate Socket
+    return
+    return RequestId
+    RpcClientUser -> RpcClientUser : store RequestId
+    deactivate RpcClientUser
+
+    Socket --> RpcServer : receiveRequest(RpcRequest)
+    activate RpcServer
+    RpcServer -> RpcServer : store request in\npendingRequests
+    alt rcv callback registered
+        RpcServer -> RpcServerUser : requestReceivedCbk\n(processNextRequestCmd)
+        activate RpcServerUser
+        return
+    end
+    deactivate RpcServer
+end
+
+group Reply
+    activate RpcServerUser
+    RpcServerUser -> RpcServer : processNextRequest()
+    activate RpcServer
+    RpcServer -> RpcServer : fetch RpcRequest & prepare RpcReply
+    RpcServer -> RpcServer : call executor(TRep&, const TReq&)
+    RpcServer -> Socket : send(RpcReply)
+    activate Socket
+    return
+    return
+    deactivate RpcServerUser
+
+    Socket --> RpcClient : receiveReply(RpcReply)
+    activate RpcClient
+    RpcClient -> RpcClientUser : replyReceivedCbk\n(Optional<TRep>, RequestId)
+    activate RpcClientUser
+    RpcClientUser -> RpcClientUser : user-defined reaction\n(e.g. map RequestId &\nprocess the reply)
+    return
+    deactivate RpcClient
+end
+
+
+@enduml

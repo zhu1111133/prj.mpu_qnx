@@ -1,0 +1,9 @@
+CTEST: FGM_EM_CT.StartAppInst_StopAppInst
+FGM::AppInstanceController::StartAppInst
+FGM::AppInstanceController::StopAppInst
+CTEST: FGM_EM_CT.StartCheckingForUnexpectedTermination
+FGM::AppInstanceController::VerifyUnexpectedTermination
+CTEST: FGM_EM_CT.FuncGroupStateChanged_when_notifyAboutTransitionToSameState
+StartupStateStarter::FuncGroupStateChanged: group=
+CTEST: FGM_EM_CT.FuncGroupStateChanged_when_notifyAboutStateChange
+StartupStateStarter::FuncGroupStateChanged: cause=

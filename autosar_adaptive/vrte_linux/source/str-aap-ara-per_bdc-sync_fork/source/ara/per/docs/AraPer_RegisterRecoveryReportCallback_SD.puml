@@ -1,0 +1,17 @@
+@startuml
+title  AraPer::RegisterRecoveryReportCallback()
+actor User
+
+User -> AraPer ++ : RegisterRecoveryReportCallback()
+AraPer->PersistencyCallback ++ :call RegisterRecoveryReportCallback(recoveryReportCallback)
+PersistencyCallback->PersistencyCallback ++ : call RegisterRecoveryReportCallback()
+note over PersistencyCallback : register callback function pointer
+return
+return
+return
+User -> PersistencyCallback ++ : CallRecoveryReportCallback()
+PersistencyCallback->PersistencyCallback ++ : call Registered callback function
+return
+return
+
+@enduml

@@ -1,0 +1,105 @@
+@startuml
+'Copyright (c) 2021 Robert Bosch GmbH. All rights reserved.
+
+title Execution of ara::diag ServiceValidation based on ara::com
+skinparam wrapWidth 200
+
+participant "Swc1::\nWorkerThread" as worker
+participant "Swc1::\nServiceValidationUser" as asw
+participant "ara::diag::internal::\nServiceValidation::Impl" as handler
+participant "bosch::vrte::dia::rb_diag_udsservices::ara_com::\nAraComUdsServiceSkeletonFactory" as skeleton_factory
+boundary "bosch::vrte::dia::rb_diag_udsservices::ara_com::\nAraComUdsServiceSkeleton" as skeleton
+
+== Runtime ==
+
+]->>skeleton: ara::com method call
+...
+
+skeleton->skeleton++: process(ara_diag_instance_specifier, request_id, Validate, request_data, meta_info)
+    ref over skeleton, handler
+        See UDS Service Processing: Process UDS Request
+    end ref
+    activate handler
+    handler->handler++: impl_future = implProcess(Validate, request_data, meta_info, cancellation_handler)
+        handler->asw++: asw_future = Validate(requestData, meta_info)
+        note right
+        This is an example when Validation() is implemented by User.
+
+        If Validation() is not implemented, default implementation which return success is executed.
+        end note
+            asw->>worker
+            return future
+        return asw_future.then(onValidateOperationOutputFutureReady)
+    ref over skeleton, handler
+        See UDS Service Processing: Process UDS Request
+    end ref
+    deactivate handler
+    return
+
+worker->worker++
+    ...
+    worker->worker: asw_promise.set_value()
+    worker->>handler:asw_future ready
+    worker-->worker!!
+
+handler->>handler++: onValidateOperationOutputFutureReady()
+    note left: Which thread context is active here is implementation-defined
+    handler->handler: asw_future.GetResult()
+    handler->handler: impl_future.set_value( serviceResponse )
+    return
+handler->>skeleton: impl_future ready
+    ref over skeleton
+        See UDS Service Processing: Process UDS Request
+    end ref
+
+skeleton->>]: ara::com method return
+...
+
+note over skeleton: Response transmitted to tester and TxConfirmation is received
+
+]->>skeleton: ara::com method call
+...
+
+skeleton->skeleton++: process(ara_diag_instance_specifier, request_id, Confirmation, request_data, meta_info)
+    ref over skeleton, handler
+        See UDS Service Processing: Process UDS Request
+    end ref
+    activate handler
+    handler->handler++: impl_future = implProcess(Confirmation, request_data, meta_info, cancellation_handler)
+        handler->asw++: asw_future = Confirmation(StatusType, meta_info)
+        note right
+        This is an example when Confirmation() is implemented by User.
+
+        If Confirmation() is not implemented, default implementation which return success is executed.
+        end note
+            asw->>worker
+            return future
+        return asw_future.then(onConfirmationOperationOutputFutureReady)
+    ref over skeleton, handler
+        See UDS Service Processing: Process UDS Request
+    end ref
+    deactivate handler
+    return
+
+worker->worker++
+    ...
+    worker->worker: asw_promise.set_value()
+    worker->>handler:asw_future ready
+    worker-->worker!!
+
+handler->>handler++: onConfirmationOperationOutputFutureReady()
+    note left: Which thread context is active here is implementation-defined
+    handler->handler: asw_future.GetResult()
+    handler->handler: impl_future.set_value( serviceResponse )
+    return
+handler->>skeleton: impl_future ready
+    ref over skeleton
+        See UDS Service Processing: Process UDS Request
+    end ref
+
+skeleton->>]: ara::com method return
+...
+
+note left: No any response shall be transmitted to tester after ServiceValidation and this need to be handled in DM
+
+@enduml

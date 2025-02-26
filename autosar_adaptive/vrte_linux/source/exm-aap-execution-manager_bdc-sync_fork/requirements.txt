@@ -1,0 +1,2 @@
+pytatoo == 2.0.0
+junit-xml == 1.9

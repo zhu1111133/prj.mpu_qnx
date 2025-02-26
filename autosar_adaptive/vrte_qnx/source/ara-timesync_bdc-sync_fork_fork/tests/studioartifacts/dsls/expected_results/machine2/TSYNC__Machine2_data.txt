@@ -1,0 +1,7 @@
+file = {
+  name = null
+  refId = null
+  contextKey = null
+  fileName = machine2/TSYNC__Machine2
+  structureNode = TSYNC null: 3.0
+}

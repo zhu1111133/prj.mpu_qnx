@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <ELEMENTS>
+        <EXECUTABLE>
+          <SHORT-NAME>Executable_1</SHORT-NAME>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="VRTE">
+                <SD GID="path">/path/to/Executable_1</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+        </EXECUTABLE>
+        <PROCESS-TO-MACHINE-MAPPING-SET>
+          <SHORT-NAME>Process1_ExecutionManifest_ProcessToMachineMappingSet</SHORT-NAME>
+          <PROCESS-TO-MACHINE-MAPPINGS>
+            <PROCESS-TO-MACHINE-MAPPING>
+              <SHORT-NAME>Process_1_A_PluginMachine_Mapping</SHORT-NAME>
+              <MACHINE-REF DEST="MACHINE">/ARPackage_0/PluginMachine</MACHINE-REF>
+              <PROCESS-REF DEST="PROCESS">/RB/Process_1_A</PROCESS-REF>
+            </PROCESS-TO-MACHINE-MAPPING>
+            <PROCESS-TO-MACHINE-MAPPING>
+              <SHORT-NAME>Process_1_B_PluginMachine_Mapping</SHORT-NAME>
+              <MACHINE-REF DEST="MACHINE">/ARPackage_0/PluginMachine</MACHINE-REF>
+              <PROCESS-REF DEST="PROCESS">/RB/Process_1_B</PROCESS-REF>
+            </PROCESS-TO-MACHINE-MAPPING>
+            <PROCESS-TO-MACHINE-MAPPING>
+              <SHORT-NAME>Process_1_C_PluginMachine_Mapping</SHORT-NAME>
+              <MACHINE-REF DEST="MACHINE">/ARPackage_0/PluginMachine</MACHINE-REF>
+              <PROCESS-REF DEST="PROCESS">/RB/Process_1_C</PROCESS-REF>
+            </PROCESS-TO-MACHINE-MAPPING>
+          </PROCESS-TO-MACHINE-MAPPINGS>
+        </PROCESS-TO-MACHINE-MAPPING-SET>
+        <PROCESS>
+          <SHORT-NAME>Process_1_A</SHORT-NAME>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="VRTE">
+                <SD GID="uid">1</SD>
+                <SD GID="gid">1</SD>
+                <SDG GID="dependencies">
+                  <SD GID="TERMINATED">Process_1_B</SD>
+                </SDG>
+                <SD GID="sgid">1</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+          <EXECUTABLE-REF DEST="EXECUTABLE">/RB/Executable_1</EXECUTABLE-REF>
+          <STATE-DEPENDENT-STARTUP-CONFIGS>
+            <STATE-DEPENDENT-STARTUP-CONFIG>
+              <FUNCTION-GROUP-STATE-IREFS>
+                <FUNCTION-GROUP-STATE-IREF>
+                  <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ARPackage_0/PluginMachineFunctionGroupSet/SomeFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                  <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ARPackage_0/SomeFG/SomeFG_State1</TARGET-MODE-DECLARATION-REF>
+                </FUNCTION-GROUP-STATE-IREF>
+              </FUNCTION-GROUP-STATE-IREFS>
+              <RESOURCE-CONSUMPTION>
+                <SHORT-NAME>ResourceConsumption</SHORT-NAME>
+                <HEAP-USAGES>
+                  <WORST-CASE-HEAP-USAGE>
+                    <SHORT-NAME>WorstHeapUsage</SHORT-NAME>
+                    <MEMORY-CONSUMPTION>10</MEMORY-CONSUMPTION>
+                  </WORST-CASE-HEAP-USAGE>
+                </HEAP-USAGES>
+                <SYSTEM-MEMORY-USAGES>
+                  <SYSTEM-MEMORY-USAGE>
+                    <SHORT-NAME>MemoryUsage</SHORT-NAME>
+                    <MEMORY-CONSUMPTION>10</MEMORY-CONSUMPTION>
+                  </SYSTEM-MEMORY-USAGE>
+                </SYSTEM-MEMORY-USAGES>
+              </RESOURCE-CONSUMPTION>
+              <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/Process_1_A_StartupConfigSet_Process_1_A_StartupConfig</STARTUP-CONFIG-REF>
+            </STATE-DEPENDENT-STARTUP-CONFIG>
+          </STATE-DEPENDENT-STARTUP-CONFIGS>
+        </PROCESS>
+        <PROCESS>
+          <SHORT-NAME>Process_1_B</SHORT-NAME>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="VRTE">
+                <SD GID="uid">1</SD>
+                <SD GID="gid">1</SD>
+                <SDG GID="dependencies">
+                  <SD GID="RUNNING">Process_1_C</SD>
+                </SDG>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+          <EXECUTABLE-REF DEST="EXECUTABLE">/RB/Executable_1</EXECUTABLE-REF>
+          <STATE-DEPENDENT-STARTUP-CONFIGS>
+            <STATE-DEPENDENT-STARTUP-CONFIG>
+              <FUNCTION-GROUP-STATE-IREFS>
+                <FUNCTION-GROUP-STATE-IREF>
+                  <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ARPackage_0/PluginMachineFunctionGroupSet/SomeFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                  <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ARPackage_0/SomeFG/SomeFG_State2</TARGET-MODE-DECLARATION-REF>
+                </FUNCTION-GROUP-STATE-IREF>
+              </FUNCTION-GROUP-STATE-IREFS>
+              <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/Process_1_B_StartupConfigSet_Process_1_B_StartupConfig</STARTUP-CONFIG-REF>
+            </STATE-DEPENDENT-STARTUP-CONFIG>
+          </STATE-DEPENDENT-STARTUP-CONFIGS>
+        </PROCESS>
+        <PROCESS>
+          <SHORT-NAME>Process_1_C</SHORT-NAME>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="VRTE">
+                <SD GID="uid">3</SD>
+                <SD GID="gid">3</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+          <EXECUTABLE-REF DEST="EXECUTABLE">/RB/Executable_1</EXECUTABLE-REF>
+          <STATE-DEPENDENT-STARTUP-CONFIGS>
+            <STATE-DEPENDENT-STARTUP-CONFIG>
+              <FUNCTION-GROUP-STATE-IREFS>
+                <FUNCTION-GROUP-STATE-IREF>
+                  <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ARPackage_0/PluginMachineFunctionGroupSet/SomeFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                  <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ARPackage_0/SomeFG/SomeFG_State1</TARGET-MODE-DECLARATION-REF>
+                </FUNCTION-GROUP-STATE-IREF>
+              </FUNCTION-GROUP-STATE-IREFS>
+              <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/Process_1_C_StartupConfigSet_Process_1_C_StartupConfig</STARTUP-CONFIG-REF>
+            </STATE-DEPENDENT-STARTUP-CONFIG>
+          </STATE-DEPENDENT-STARTUP-CONFIGS>
+        </PROCESS>
+        <STARTUP-CONFIG>
+          <SHORT-NAME>Process_1_A_StartupConfigSet_Process_1_A_StartupConfig</SHORT-NAME>
+          <ENVIRONMENT-VARIABLES>
+            <TAG-WITH-OPTIONAL-VALUE>
+              <KEY>A</KEY>
+              <VALUE>1</VALUE>
+            </TAG-WITH-OPTIONAL-VALUE>
+            <TAG-WITH-OPTIONAL-VALUE>
+              <KEY>B</KEY>
+              <VALUE>2</VALUE>
+            </TAG-WITH-OPTIONAL-VALUE>
+          </ENVIRONMENT-VARIABLES>
+          <PROCESS-ARGUMENTS>
+            <PROCESS-ARGUMENT>
+              <ARGUMENT>-x -y "</ARGUMENT>
+            </PROCESS-ARGUMENT>
+            <PROCESS-ARGUMENT>
+              <ARGUMENT>some</ARGUMENT>
+            </PROCESS-ARGUMENT>
+            <PROCESS-ARGUMENT>
+              <ARGUMENT>\" value "</ARGUMENT>
+            </PROCESS-ARGUMENT>
+            <PROCESS-ARGUMENT>
+              <ARGUMENT>a\"b "</ARGUMENT>
+            </PROCESS-ARGUMENT>
+          </PROCESS-ARGUMENTS>
+          <SCHEDULING-POLICY>SCHED_RR</SCHEDULING-POLICY>
+          <TIMEOUT>
+            <ENTER-TIMEOUT-VALUE>0.0</ENTER-TIMEOUT-VALUE>
+            <EXIT-TIMEOUT-VALUE>0.0</EXIT-TIMEOUT-VALUE>
+          </TIMEOUT>
+        </STARTUP-CONFIG>
+        <STARTUP-CONFIG>
+          <SHORT-NAME>Process_1_B_StartupConfigSet_Process_1_B_StartupConfig</SHORT-NAME>
+          <ENVIRONMENT-VARIABLES>
+            <TAG-WITH-OPTIONAL-VALUE>
+              <KEY>A</KEY>
+              <VALUE>1</VALUE>
+            </TAG-WITH-OPTIONAL-VALUE>
+            <TAG-WITH-OPTIONAL-VALUE>
+              <KEY>B</KEY>
+              <VALUE>2</VALUE>
+            </TAG-WITH-OPTIONAL-VALUE>
+            <TAG-WITH-OPTIONAL-VALUE>
+              <KEY>C</KEY>
+              <VALUE>3</VALUE>
+            </TAG-WITH-OPTIONAL-VALUE>
+          </ENVIRONMENT-VARIABLES>
+          <SCHEDULING-POLICY>SCHED_OTHER</SCHEDULING-POLICY>
+          <TERMINATION-BEHAVIOR>PROCESS-IS-SELF-TERMINATING</TERMINATION-BEHAVIOR>
+        </STARTUP-CONFIG>
+        <STARTUP-CONFIG>
+          <SHORT-NAME>Process_1_C_StartupConfigSet_Process_1_C_StartupConfig</SHORT-NAME>
+          <ENVIRONMENT-VARIABLES>
+            <TAG-WITH-OPTIONAL-VALUE>
+              <KEY>KEY</KEY>
+              <VALUE>value</VALUE>
+            </TAG-WITH-OPTIONAL-VALUE>
+          </ENVIRONMENT-VARIABLES>
+        </STARTUP-CONFIG>
+        <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+          <SHORT-NAME>Process_1_A_LogChannelMapping</SHORT-NAME>
+          <DLT-LOG-SINK-REFS>
+            <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/ARPackage_0/PluginMachine/PluginMachine_LogAndTraceInstantiation/PluginMachine_LogAndTraceInstantiation_Process_1_A_DLTLogChannel</DLT-LOG-SINK-REF>
+          </DLT-LOG-SINK-REFS>
+          <PROCESS-REF DEST="PROCESS">/RB/Process_1_A</PROCESS-REF>
+        </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+        <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+          <SHORT-NAME>Process_1_B_LogChannelMapping</SHORT-NAME>
+          <DLT-LOG-SINK-REFS>
+            <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/ARPackage_0/PluginMachine/PluginMachine_LogAndTraceInstantiation/PluginMachine_LogAndTraceInstantiation_Process_1_B_DLTLogChannel</DLT-LOG-SINK-REF>
+          </DLT-LOG-SINK-REFS>
+          <PROCESS-REF DEST="PROCESS">/RB/Process_1_B</PROCESS-REF>
+        </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+        <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+          <SHORT-NAME>Process_1_C_LogChannelMapping</SHORT-NAME>
+          <DLT-LOG-SINK-REFS>
+            <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/ARPackage_0/PluginMachine/PluginMachine_LogAndTraceInstantiation/PluginMachine_LogAndTraceInstantiation_Process_1_C_DLTLogChannel</DLT-LOG-SINK-REF>
+          </DLT-LOG-SINK-REFS>
+          <PROCESS-REF DEST="PROCESS">/RB/Process_1_C</PROCESS-REF>
+        </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

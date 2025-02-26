@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.bosch.vrte.adaptive.headless.core</groupId>
+    <artifactId>plugins</artifactId>
+    <version>8.0.3</version>
+  </parent>
+  <artifactId>com.bosch.vrte.adaptive.headless.app</artifactId>
+  <version>8.0.3</version>
+  <packaging>eclipse-plugin</packaging>
+  <name>VRTE Adaptive Headless App</name>
+  <organization>
+    <name>Robert Bosch GmbH</name>
+  </organization>
+</project>

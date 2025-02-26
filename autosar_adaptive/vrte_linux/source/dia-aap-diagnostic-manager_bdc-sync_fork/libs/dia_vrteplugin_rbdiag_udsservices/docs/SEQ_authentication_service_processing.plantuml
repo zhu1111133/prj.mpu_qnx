@@ -1,0 +1,102 @@
+@startuml
+'Copyright (c) 2023 ETAS GmbH. All rights reserved.
+
+title Processing of authentication service request
+skinparam wrapWidth 200
+
+
+participant Tester
+box DM
+participant "dia::vrteplugin::rbdiag::udsservices::\nAuthenticationService" as service_handler
+participant "dia::vrteplugin::rbdiag::udsservices::\nAraComUdsServiceHandlerWrapper" as proxy_wrapper
+participant "bosch::vrte::dia::rb_diag_udsservices::ara_com::servicehandler::\nproxy::ServiceHandlerProxy" as proxy
+participant "dia::vrteplugin::rbdiag::udsservices::\nAuthenticationManager" as authentication_manager
+end box
+
+==Authentication Request with subfunction 0x00, 0x01, 0x02, 0x03, 0x04 or 0x08==
+
+    hnote over service_handler
+        Following Authentication are supported by AR
+        deAuthenticate (0x00)
+        verifyCertificateUnidirectional (0x01)
+        verifyCertificateBidirectional (0x02)
+        proofOfOwnership (0x03)
+        transmitCertificate (0x04)
+        authenticationConfiguration (0x08)
+
+    end note
+
+    Tester->>service_handler: Authentication Request
+
+    service_handler->service_handler++: vProcessRequest
+
+    alt subfunction == deAuthenticate (0x00)
+        service_handler->authentication_manager++: getInstance()
+            authentication_manager->authentication_manager: deAuthenticateTester()
+        return
+        service_handler->service_handler: oDiagMsgBuffer( ).vSetPosResp( )
+        service_handler->service_handler: oDiagMsgBuffer( ).vSetDataLength( DIA_C_U8_DATA_START + 1U )
+        service_handler->service_handler: (void) oDiagMsgBuffer( ).setDataU8( DIA_C_U8_DATA_START +1U, 0x10)
+        note right
+            There is no NRC defined for this sub-function. DM returns a positive response with authenticationReturnParameter set to 0x10.
+        end note
+        service_handler->service_handler: vResReadyAndQuit()
+        service_handler-->>Tester: Positive Response
+    else subfunction == authenticationConfiguration (0x08)
+        service_handler->service_handler: oDiagMsgBuffer( ).vSetPosResp( )
+        service_handler->service_handler: oDiagMsgBuffer( ).vSetDataLength( DIA_C_U8_DATA_START + 1U )
+        service_handler->service_handler: (void) oDiagMsgBuffer( ).setDataU8( DIA_C_U8_DATA_START +1U, 0x02)
+        note right
+            DM returns a hard-coded positive response with authenticationReturnParameter set to 0x02(AuthenticationConfiguration APCE).
+            This value is sent as it is a limitation from Adaptive Autosar Specification. See SWS_DM_01226.
+        end note
+        service_handler->service_handler: vResReadyAndQuit()
+        service_handler-->>Tester: Positive Response
+    else
+        break subfunction == transmitCerticate (0x04) && isCertificationEvaluationIdSupported() == false
+            service_handler->> Tester : vSendNegativeResponse ( 0x31)
+        end
+
+        service_handler->proxy_wrapper++: process(inListener: this, araDiagInstanceSpecifier, UdsServiceRequest(UdsServiceRequestType::AuthenticationRequest, ara::core::Span<const uint8_t>(request_data), oDiagMsgBuffer().getMessage()))
+            proxy_wrapper->proxy_wrapper: this->listener = inListener
+            ref over  proxy_wrapper, proxy
+                See UDS Service Processing: Runtime
+            end ref
+            break serviceHandlerProxy not valid
+                proxy_wrapper->service_handler++: listener->onServiceResponse({.response_code = kGeneralReject})
+                service_handler ->> Tester : vSendNegativeResponse ( serviceResponse.response_code )
+                return
+            end
+            proxy_wrapper->proxy++: process(this, araDiagInstanceSpecifier, UdsServiceRequestType::AuthenticationRequest, request_data)
+            proxy->>skeleton: ara::com method call
+            return
+
+        ref over service_handler, proxy_wrapper
+            See UDS Service Processing: Runtime
+        end ref
+        return
+
+        service_handler-->>Tester: NRC_ResponsePending
+    end
+    return
+
+    ...
+
+    skeleton->>proxy: ara::com method return
+    ref over service_handler, proxy_wrapper, proxy
+        See UDS Service Processing: Runtime
+    end ref
+    service_handler->service_handler++: onServiceResponse(serviceResponse)
+        alt outputProcess.response_code == kPositiveResponse
+            hnote over service_handler: Authentication::onServiceResponse: Positive response received
+            service_handler->service_handler: oDiagMsgBuffer( ).vSetPosResp( )
+            service_handler->service_handler: oDiagMsgBuffer( ).vSetDataLength( DIA_C_U8_DATA_START + finalResponse.size( ) )
+            service_handler->service_handler: (void) oDiagMsgBuffer( ).setDataArray( DIA_C_U8_DATA_START, finalResponse( ), TotalResponse.begin( ) )
+            service_handler->service_handler: vResReadyAndQuit()
+            service_handler->>Tester: Positive Response
+        else
+            service_handler->> Tester : vSendNegativeResponse ( serviceResponse.response_code )
+            return
+        end
+
+@enduml

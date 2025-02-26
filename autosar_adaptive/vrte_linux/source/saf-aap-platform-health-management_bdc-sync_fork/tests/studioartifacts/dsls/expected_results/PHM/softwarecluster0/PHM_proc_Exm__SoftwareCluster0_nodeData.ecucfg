@@ -1,0 +1,38 @@
+{
+  "type" : "http://www.bosch.com/vrte/ecucfg#//DataNodeModel",
+  "structureName" : "PHM",
+  "dataCategory" : "EXTRACTED",
+  "structureMajorVersion" : 4,
+  "structureMinorVersion" : 6,
+  "relatedDataNodeStructureModel" : "PHM",
+  "rootDataNode" : {
+    "relatedDataNodeStructure" : 0,
+    "contextKey" : "ROOT",
+    "dataNodeContainers" : [ {
+      "relatedDataNodeContainerStructure" : 2,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 13,
+        "contextKey" : "0",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 5,
+          "value" : "0"
+        }, {
+          "relatedDataNodeAttributeStructure" : 4,
+          "value" : "phm_proc_Exm_3683083495_se1_port_0"
+        }, {
+          "relatedDataNodeAttributeStructure" : 3,
+          "value" : "se1_port_0"
+        }, {
+          "relatedDataNodeAttributeStructure" : 2,
+          "value" : "3683083495"
+        }, {
+          "relatedDataNodeAttributeStructure" : 1,
+          "value" : "proc_Exm"
+        }, {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "exe_Exm/RootSwComponentPrototype_exm/se1_port_0"
+        } ]
+      } ]
+    } ]
+  }
+}

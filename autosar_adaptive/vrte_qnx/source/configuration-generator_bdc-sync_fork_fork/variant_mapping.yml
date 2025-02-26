@@ -1,0 +1,55 @@
+- path: ./configuration/class1_qemu_qnx_ar-21-11
+  variant: prp_class1_qnx_qemu_x86
+  domain: VRTEonQNX
+  ARA_VERSION: ar-21-11
+
+- path: ./configuration/class1_qemu_qnx_ar-21-11
+  variant: prp_class1_qnx_qemu_x86_qos
+  domain: VRTEonQNX
+  ARA_VERSION: ar-21-11
+
+- path: ./configuration/class1_qemu_qnx_sec_ar-21-11
+  variant: prp_class1_qnx_qemu_x86_sec
+  domain: VRTEonQNX
+  ARA_VERSION: ar-21-11
+
+- path: ./configuration/class1_qemu_linux_ar-21-11
+  variant: prp_class1_linux_qemu_x86
+  domain: VRTEonLinux
+  ARA_VERSION: ar-21-11
+
+- path: ./configuration/class1_rcar_qnx_ar-21-11
+  variant: prp_class1_qnx_rcarh3
+  domain: VRTEonQNX
+  ARA_VERSION: ar-21-11
+
+- path: ./configuration/class1_rcar_qnx_ar-21-11
+  variant: prp_class1_qnx_rcarh3_qos
+  domain: VRTEonQNX
+  ARA_VERSION: ar-21-11
+
+- path: ./configuration/class1_qemu_linux_ar-21-11
+  variant: prp_class1_linux_rcarh3
+  domain: VRTEonLinux
+  ARA_VERSION: ar-21-11
+
+- path: ./configuration/class1_qemu_linux_ar-21-11
+  variant: prp_class1_linux_qemu_x86_systest
+  domain: VRTEonLinux
+  ARA_VERSION: ar-21-11
+  
+- path: ./configuration/class1_qemu_qnx_iam_ar-21-11
+  variant: prp_class1_qnx_qemu_x86_iam
+  domain: VRTEonQNX
+  ARA_VERSION: ar-21-11
+
+  # prj10 configuration
+- path: ./configuration/prj10_armv8_qnx
+  variant: xc_eco_prj10_armv8_qnx
+  domain: VRTEonQNX
+  ARA_VERSION: ar-21-11
+
+- path: ./configuration/prj10_x86_qnx
+  variant: xc_eco_prj10_x86-64_qnx
+  domain: VRTEonQNX
+  ARA_VERSION: ar-21-11

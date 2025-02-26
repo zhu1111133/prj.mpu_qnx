@@ -1,0 +1,87 @@
+@startuml SecOCEventReceiveDD
+!pragma teoz true
+
+title SecOC Event Receive Detailed Design\n
+
+box Gateway
+participant "ConnectionStorageUnit" as Storage
+participant "IOX Publisher" as Publisher
+participant "Event S2P" as EventS2P
+participant "Someip Runtime" as Runtime
+participant "Someip Application" as SomeipApp
+end box
+
+box SecOc
+participant "SecOCVerify" as SecOCVerify
+end box
+
+group Event S2P Constructor
+    Storage -> EventS2P : pass shr_ptr<SecOCVerify>, secoc dataId, global SecOC-mutex 
+    activate EventS2P
+    EventS2P -> EventS2P : save secoc objects as members
+    deactivate EventS2P
+end
+
+group Event Receive
+    SomeipApp -> Runtime : on_get(someip message)
+    activate Runtime
+    Runtime -> EventS2P : call event handler(\n\tsomeip message)
+    activate EventS2P
+    alt event is of type SIGNALBASED
+        EventS2P -> Publisher : allocateChunkWithHeader(\n\tsomeip message payload size, true)
+        activate Publisher
+        return ChunkHeader*
+        alt ChunkHeader.payload != nullptr
+            EventS2P -> EventS2P : copy someip message payload\ninto ChunkHeader.payload
+        end
+    else event is of type SOMEIP
+        EventS2P -> Publisher : allocateChunkWithHeader(someip message payload size + 8, true)
+        activate Publisher
+        return ChunkHeader*
+        alt ChunkHeader.payload != nullptr
+            EventS2P -> EventS2P : Get the SomeipHeader from someip message\nand copy into ChunkHeader.payload on the first 8 bytes
+            note over EventS2P 
+                The first 8 bytes from ChunkHeader.payload should contain the SomeipHeader
+                See AUTOSAR_PRS_SOMEIPProtocol '4.1.2 Header' for the 
+                someip header structure
+            end note
+            EventS2P -> EventS2P : Copy someip message payload into ChunkHeader.payload + 8
+            alt SecOc configuration available (SecOCVerify != nullptr)
+                EventS2P -> EventS2P : lock global SecOC-mutex
+                note over EventS2P 
+                    The global SecOC-mutex purpose is to prevent multiple calls to SecOC
+                end note
+                EventS2P -> SecOCVerify : SecOCGetAuthenticationLen(dataId)
+                activate SecOCVerify
+                return VerifySize
+                alt VerifySize == 0 || VerifySize > someip message payload size
+                    EventS2P -> Publisher : freeChunk(ChunkHeader*)
+                    activate Publisher
+                    return
+                    EventS2P -> EventS2P : log error, unlock global SecOC-mutex and return
+                end 
+                EventS2P -> SecOCVerify : SecOCVerifyMessage(dataId, ChunkHeader.payload, ChunkHeader.payloadSize)
+                activate SecOCVerify
+                return VerificationStatusResult
+                alt VerificationStatusResult != kSecOcVerificationSuccess
+                    EventS2P -> Publisher : freeChunk(ChunkHeader*)
+                    activate Publisher
+                    return
+                    EventS2P -> EventS2P : log error, unlock global SecOC-mutex and return
+                end 
+                EventS2P -> EventS2P : unlock global SecOC-mutex
+                EventS2P -> EventS2P : decrement ChunkHeader.payloadSize by VerifySize
+            end
+        end
+    end
+
+    alt ChunkHeader* != nullptr
+        EventS2P -> Publisher : sendChunk(ChunkHeader*)
+        activate Publisher
+        return
+    end
+    return
+    deactivate Runtime
+end
+
+@enduml

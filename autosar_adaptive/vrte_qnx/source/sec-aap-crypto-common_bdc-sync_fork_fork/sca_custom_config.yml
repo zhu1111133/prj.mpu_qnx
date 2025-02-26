@@ -1,0 +1,8 @@
+exclude_file_duplicate: [
+
+# needed for "duplicate file" issue
+["/_build/source/crypto_ipc", "source/crypto_ipc/src/uds_shm/SyscallerImpl.cpp", ""],
+["/_build/source/crypto_ipc", "source/crypto_ipc/src/uds_shm/ConnectionImpl.cpp", ""],
+["/_build/source/crypto_ipc", "source/crypto_ipc/src/uds_shm/Shm.cpp", ""],
+
+]

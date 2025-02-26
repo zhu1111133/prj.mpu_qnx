@@ -1,0 +1,131 @@
+@startuml
+
+title VerifyUpdate Part 1/2
+
+actor UCMS as ucm
+box "StateManagement" #LightBlue
+    participant "<<ServiceInterface>>\nUpdateRequest" as ucm_if
+    participant StateMachineManager as smm
+    participant "<<StateMachine\nService>>\nController" as controller_if
+    participant "<<StateMachine>>\nagent_01" as agent1
+    participant "<<StateMachine>>\nagent_02" as agent2
+    participant "<<plugin>>\nStateMachine\nService" as smsplugin
+    participant "<<StateMachine\nService>>\nagent_01" as agent1_if
+    participant "<<StateMachine\nService>>\nagent_02" as agent2_if
+end box
+actor App as app
+
+activate controller_if
+activate ucm
+activate ucm_if
+activate smm
+activate app
+
+note across : Please note that the UpdateRequest ErrorCodes are based on AUTOSAR 21-11 SWS_SM_91010
+
+== Running Adaptive Machine ==
+
+note across
+    Assumption:
+        The adaptive machine is already running.
+        MachineFG::Startup was reached.
+end note 
+
+== Verify if method call can be performed ==
+
+ucm ->> ucm_if: VerifyUpdate(\nFG50,FG60,FG1000,FG2000)
+note right of ucm
+    UCM has to always send the list of all FunctionGroups from the impacted SoftwareCluster.
+    In this example, the SoftwareCluster is covered by 2 StateMachines: agent_01 and agent_02.
+end note
+
+ucm_if -> ucm_if: update_session active?
+group #Pink false
+    ucm_if -->> ucm: kRejected (errorCode=5)
+    note left of ucm_if #FFFF00: SWS_SM_91017, SWS_SM_91010
+end
+
+ucm_if -> ucm_if: any given FG matches\n rejectUpdateFGList?
+group #Pink true
+    ucm_if -->> ucm: kRejected (errorCode=5)
+    note left of ucm_if #FFFF00: see chapter "Not updatable FunctionGroups"
+end
+
+ucm_if ->> smm: EV_EH_VERIFY_UPDATE,\nFG50,FG60,FG1000,FG2000
+
+== Controller interface fully blocked ==
+
+note right of smm
+    Before even start analyzing the list of FunctionGroups, 
+    the Controller shall no longer react to any incoming request
+    until the StopUpdateSession is called! See also SWS_SM_00647
+end note 
+
+group CLARIFICATION
+
+    note over smm, controller_if
+        Please note, that an update session may consist in just installing
+        new StateMachines and therefore the PrepareUpdate() is never called!
+
+        Once the RequestUpdateSession() is granted, the UCMS may install
+        the new StateMachines and call directly the VerifyUpdate().
+
+        Therefore the VerifyUpdate shall also block the controller 
+        interface. In case it was already blocked during a previous
+        PrepareUpdate call, bloking it again shall not affect anything.
+    end note 
+
+    smm -> smm : controller fully blocked
+
+    smm ->> controller_if : EV_SMM_UPDATE_SESSION_ACTIVE,Controller
+    controller_if -> controller_if : rejecting\n incoming \nrequests
+    activate controller_if
+
+    smm <<-- controller_if : EV_EH_UPDATE_SESSION_ACTIVE_OK,Controller
+    note right of smm 
+        Waiting for the EV_EH_UPDATE_SESSION_ACTIVE_OK from 
+        Controller is important, since this means, that the 
+        Controller is ready to block incoming requests. Otherwise 
+        the update session cannot be guaranteed.
+
+        If the return value is never received, the timeout will
+        elapse and the VerifyUpdate will return kFailed. 
+        See more details in the Timeout section and diagrams.
+    end note 
+end
+
+group #Pink request blocked
+    controller_if <<- app : RequestState(100)
+    controller_if -->> app : kUpdateInProgress
+    note right of controller_if #FFFF00: SWS_SM_00637
+end 
+
+== Get StateMachines by FunctionGroup names ==
+
+smm -> smm : infer StateMachine(s) \nfrom FunctionGroups
+
+group #Pink FG(s) not found
+    ucm_if <<-- smm: EV_EH_VERIFY_UPDATE_FAILURE
+    ucm  <<-- ucm_if: kVerifyFailed (errorCode=6)
+    note left of ucm_if #FFFF00 : SWS_SM_00639
+end
+
+note right of smm
+    SMM has to retrieve the StateMachines, where the impacted FunctionGroups are mapped. 
+    This is possible, since a FunctionGroup is mapped to only 1 StateMachine, and
+    StateMachines (of type Agents) can only contain FunctionGroups from the same SoftwareCluster.
+    SWS_SM_CONSTR_00018, SWS_SM_CONSTR_00013.
+
+    Return value for this example = **agent_01, agent_02**
+end note
+
+smm -> smm : block incoming\n recovery actions\n for impacted \n agents
+note right of smm
+    agent_01 and agent_02 shall not transit to any other 
+    StateMachineState due to errors during transiting to the
+    VerifyUpdate states.
+end note 
+
+note across #FF0000 : sequence continues in diagram ucm_verifyupdate_part2.puml
+
+@enduml

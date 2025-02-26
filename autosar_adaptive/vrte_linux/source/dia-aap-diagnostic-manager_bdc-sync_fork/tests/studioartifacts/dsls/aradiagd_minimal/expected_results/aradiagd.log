@@ -1,0 +1,3 @@
+WARN  ** VRTE_FS_0127 DiagnosticMemoryDestinationPrimary_0 has no DTC.
+       at SubEntryPoint for DiagnosticMemoryDestination (etc/ar-21-11/ARADIAGD.ecucfgdsl:1628)
+WARN  ** VRTE_AS_161: The Attribute <vendorSignature> of <Software Cluster> is missing from <SoftwareCluster SoftwareCluster_platform> but declared mandatory in the Adaptive AUTOSAR meta-model. Please check the VRTE documentation of this domain in case you face problems in this area. [Infos] </SoftwareClusters/SoftwareCluster_platform>.  : SoftwareClusters_platform.arxml
