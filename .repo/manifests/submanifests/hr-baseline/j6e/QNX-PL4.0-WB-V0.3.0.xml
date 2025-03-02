@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="gerrit" fetch=".." review="gerrit.hobot.cc"/>
+  
+  <default remote="gerrit" revision="feat-qnx" sync-j="4" sync-c="true"/>
+  
+  <project name="build/build_tools/hobot_tools" path="build_tools/hobot_tools" revision="027a34d1c95d3a2db788d25bba59d2d938439f0f" upstream="feat-qnx">
+    <linkfile src="core/build.sh" dest="build.sh"/>
+    <linkfile src="core/envsetup.sh" dest="envsetup.sh"/>
+  </project>
+  <project name="build/build_tools/kbuild_tools" path="build_tools/kbuild_tools" revision="df2201c82561c397b0ccb96409e8f4d531e32b1f" upstream="feat-qnx"/>
+  <project name="build/device" path="device/horizon/j6" revision="7800d58a473a4b1592c9c47be8a39f5284520927" upstream="feat-qnx"/>
+  <project name="build/device_common" path="device/common" revision="7e7bef0d276d5339a6faad38909362e8e5aa751f" upstream="feat-qnx"/>
+  <project name="build/hbbin" path="hbbin" revision="dbcbfe7f0e8aff07892c4213d013a50ef2f7726c" upstream="feat-qnx"/>
+  <project name="build/mcubin" path="hbbin/mcubin" revision="9047effee9b7c6faab9732159f2f26641749dfae" upstream="feat-qnx"/>
+  <project name="ext/android-tools" path="build_tools/android_tools" revision="b6ec84e270715b6d2077ce52ce69255628271016" upstream="feat-qnx"/>
+  <project name="ext/cjson" path="external/cjson" revision="4ffa9798c800d2bf513526e82c769780e5d988dd" upstream="feat-qnx"/>
+  <project name="ext/hpatchz" path="external/hpatchz" revision="4880278a1e9781f5542e3d7b4b1a4321feda9504" upstream="feat-qnx"/>
+  <project name="ext/minizip" path="external/minizip" revision="89cd1b90352425fa8f9dc06d14c913186339a223" upstream="feat-qnx"/>
+  <project name="ext/optee_client" path="external/optee_client" revision="4d64e82bc1a7dd9a6da4a00a40976982318493ae" upstream="feat-qnx"/>
+  <project name="ext/uboot" path="uboot" revision="0b219045017d2f9d2c72fd64c02f64a1776f96ac" upstream="feat-qnx"/>
+  <project name="ext/zlib" path="external/zlib" revision="22d6c7e4fd6f4b6727214cb5518fd441306c1b25" upstream="feat-qnx"/>
+  <project name="sample/platform_samples" path="test/samples/platform_samples" revision="bb53aff83a43f89dc9c12b01fa11d72a5515917a" upstream="feat-qnx"/>
+  <project name="self/driver-inter/bpu" path="hardware/bpu" revision="b20cab057282cfda9b0e581a0cefffa8b88d152e" upstream="feat-qnx"/>
+  <project name="self/driver-inter/kernel-stl/a78" path="hardware/basesys-qnx/cpu/stl" revision="f8c15f38c5ae79d573f51cf1dca50f633abb212b" upstream="feat-qnx"/>
+  <project name="self/driver-inter/kernel-stl/bpu" path="hardware/bpu/stl" revision="37d95b78a9c95e5280ce2f5a01546a69c16f3098" upstream="feat-qnx"/>
+  <project name="self/driver-inter/kernel-stl/camsys" path="hardware/camsys/stl" revision="a3563caef223c7376794deef2e32de4e1f5dc3e5" upstream="feat-qnx"/>
+  <project name="self/driver-inter/kernel-stl/ide" path="hardware/ide/stl" revision="4cb81d80cdb79696e4617516fd3e79d0e39267dd" upstream="feat-qnx"/>
+  <project name="self/driver/camsys" path="hardware/camsys" revision="f52813e65e5f853b12e146b99a3e737939ab83cc" upstream="feat-qnx"/>
+  <project name="self/driver/ddr_config" path="hbbin/ddr" revision="584062c6b06acef3f48bb339d0f2a749c4035c4e" upstream="feat-qnx"/>
+  <project name="self/driver/fusa" path="hardware/fusa" revision="63a78207795365c2197ee94700959b7b30bf9107" upstream="feat-qnx"/>
+  <project name="self/driver/ide" path="hardware/ide" revision="5c9170b90ee60e0e0a148941713b99b112f7cb02" upstream="feat-qnx"/>
+  <project name="self/driver/osal" path="hardware/osal" revision="82904a668d3055c587b5f9e4da16da2ea9278744" upstream="feat-qnx"/>
+  <project name="self/driver/vdsp" path="hardware/vdsp" revision="fc5a5b651daf0f4c5a9c45f9b4453d763c8448f4" upstream="feat-qnx"/>
+  <project name="self/driver/videosys" path="hardware/videosys" revision="3a3a666156257577a7822e565eb36428c0df9fdb" upstream="feat-qnx"/>
+  <project name="self/drivers/basesys-common" path="hardware/basesys-common" revision="96ec9a115186c6df403714d968086deca9a42a84" upstream="feat-qnx"/>
+  <project name="self/drivers/basesys-qnx" path="hardware/basesys-qnx" revision="e31e5c226135b921745b4d2d4cce45646efb643a" upstream="feat-qnx"/>
+  <project name="self/drivers/minsys-qnx" path="hardware/minsys-qnx" revision="6b3071acf3eeb3ac7faeb3015a9ac12a037274ac" upstream="feat-qnx">
+    <linkfile src="Makefile.all" dest="Makefile"/>
+    <linkfile src="Makefile.hbre" dest="hbre/Makefile"/>
+    <linkfile src="Makefile.extern" dest="external/Makefile"/>
+    <linkfile src="Makefile.hw" dest="hardware/Makefile"/>
+    <linkfile src="Makefile.test" dest="test/Makefile"/>
+    <linkfile src="Makefile.recursive" dest="test/samples/Makefile"/>
+    <linkfile src="Makefile.tool" dest="tools/Makefile"/>
+    <linkfile src="ExternalKconfig" dest="external/Kconfig"/>
+    <linkfile src="prebuilt" dest="prebuilt"/>
+  </project>
+  <project name="self/hbre-inter/libhbmem" path="hbre/libhbmem" revision="5a44f90814a897d1c9591bea1af7ec998b6f9e72" upstream="feat-qnx"/>
+  <project name="self/hbre-inter/secure_storage" path="hbre/secure_storage" revision="47aa8d41b6fb7c821b362a7f38a5d066acbfbd19" upstream="feat-qnx"/>
+  <project name="self/hbre/boot-utils" path="hbre/boot-utils" revision="50f67d45a6dcdca0547df42d0612af52057f9aa2" upstream="feat-qnx"/>
+  <project name="self/hbre/camsys" path="hbre/camsys" revision="c57efc14d85018831be60cafd742c8ee0e4655a6" upstream="feat-qnx"/>
+  <project name="self/hbre/gpu" path="hbre/gpu" revision="39a67e6052a256e5390df40d64a1205b4a39b6fc" upstream="feat-qnx"/>
+  <project name="self/hbre/hbutils" path="hbre/hbutils" revision="a28794aaf1f5022f4ac49b43ddaf20f8559d0df1" upstream="feat-qnx"/>
+  <project name="self/hbre/libarmce" path="hbre/libarmce" revision="e40a8370b04dcda14ed4453d4dbd6e255953e8c8" upstream="feat-qnx"/>
+  <project name="self/hbre/libautosense" path="hbre/libautosense" revision="0da9797abd3fc90e0f66f93aadf482c8a4fdc4f8" upstream="feat-qnx"/>
+  <project name="self/hbre/libdisp" path="hbre/libdisp" revision="46d604e360af3dc6ed20c2cc2e7b73fbcdda17e3" upstream="feat-qnx"/>
+  <project name="self/hbre/libefuse" path="hbre/libefuse" revision="ccf78744b88ec38a93df4cc9bbfb5d1cce608998" upstream="feat-qnx"/>
+  <project name="self/hbre/libfusa" path="hbre/libfusa" revision="58738e911a6a0d7d7c7a758aa512b68a060ffa02" upstream="feat-qnx"/>
+  <project name="self/hbre/libhb_crypto" path="hbre/libhb_crypto" revision="d7129ef51f218a2decce8a00f7721d64b6fa6b09" upstream="feat-qnx"/>
+  <project name="self/hbre/libhost-prov" path="hbre/libhost-prov" revision="b0a39d2028bdd472b1d68b414ee3aa1a286a9fd3" upstream="feat-qnx"/>
+  <project name="self/hbre/libhsm-prov" path="hbre/libhsm-prov" revision="6b6c627bef4525b01329613215d521b310214232" upstream="feat-qnx"/>
+  <project name="self/hbre/libhsm-update" path="hbre/libhsm-update" revision="1d7a0252286693a4cccf4d5470dde0aebabd6cb2" upstream="feat-qnx"/>
+  <project name="self/hbre/libipc" path="hbre/libipc" revision="1bf9dbcb8e5c103073e1fb5873fdf4c318371735" upstream="feat-qnx"/>
+  <project name="self/hbre/liblifecycle" path="hbre/liblifecycle" revision="a68eea343ac0dda007b3ccbc82d55b06786c9177" upstream="feat-qnx"/>
+  <project name="self/hbre/libload-hbm" path="hbre/libload-hbm" revision="1525b058ee52ee57d3ef73f681424b597a4be1b0" upstream="feat-qnx"/>
+  <project name="self/hbre/liblog" path="external/liblog" revision="96e46c07ea9000e2451cdbb75edfeaebb6d6ad8c" upstream="feat-qnx"/>
+  <project name="self/hbre/libmm" path="hbre/libmm" revision="c57087669d93b3a056cbf3078de06d6658d4eec5" upstream="feat-qnx"/>
+  <project name="self/hbre/libotfcrc" path="hbre/libotfcrc" revision="c69b4dda1a2bb4ab78880790162fa86ae10aacff" upstream="feat-qnx"/>
+  <project name="self/hbre/openssl-engine" path="hbre/openssl-engine" revision="1959a7f2fd7f4da986cb15b759f96d3530b1086d" upstream="feat-qnx"/>
+  <project name="self/hbre/otaupdate" path="hbre/otaupdate" revision="377380bef7c5dccbbd65599147ab4fbaaea5e29c" upstream="feat-qnx"/>
+  <project name="self/hbre/power-ctl" path="hbre/power-ctl" revision="4c223b6695acf2dd1e882693616bd7c023629c87" upstream="feat-qnx"/>
+  <project name="self/hbre/sensor_calibration" path="hbre/camsys/libcam/res/sensor_calibration" revision="88b256642f8e608a5de769d9a6e587f7c050ba7c" upstream="feat-qnx"/>
+  <project name="self/hbre/timesync" path="hbre/timesync" revision="bb5a306f11765428609726d05a5b36a2f7ef15a3" upstream="feat-qnx"/>
+  <project name="self/hbre/vdsp" path="hbre/libvdsp" revision="d1da71cebc98e315afef3bb07de4c5b2d8c92407" upstream="feat-qnx"/>
+  <project name="self/hbre/virt_can" path="hbre/virt_can" revision="8d5e78267f0aacc36922d019d54bb6a17625f837" upstream="feat-qnx"/>
+  <project name="self/tools/viotool" path="tools/viotool" revision="2c57fafd5d6aebe41b249a3f776d926e6129f87f" upstream="feat-qnx"/>
+  <project name="self/tools/xmodem-download" path="tools/misc_tools" revision="d505fe4851bb5415e1ce90ba456dc35bff4b34d9" upstream="feat-qnx"/>
+  <project name="self/vdsp/vdsp" path="vdsp_fw" revision="1a82b5ec3e32f73063f61cb4ab8ff65f35ed3cda" upstream="feat-qnx"/>
+</manifest>

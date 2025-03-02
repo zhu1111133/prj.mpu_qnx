@@ -1,0 +1,13 @@
+[core]
+	repositoryFormatVersion = 1
+	filemode = true
+[filter "lfs"]
+	smudge = git-lfs smudge --skip -- %f
+	process = git-lfs filter-process --skip
+[extensions]
+	preciousObjects = true
+[remote "customer-adcc"]
+	url = ssh://rbcm-gerrit.de.bosch.com:29418/projects/customer-adcc/system/diag
+	review = rbcm-gerrit.de.bosch.com
+	projectname = system/diag
+	fetch = +refs/heads/*:refs/remotes/customer-adcc/*

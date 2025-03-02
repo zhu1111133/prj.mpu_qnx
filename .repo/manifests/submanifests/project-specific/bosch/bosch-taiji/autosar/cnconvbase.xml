@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+        <!-- <remote fetch="ssh://rbcm-gerrit.de.bosch.com:29418/" name="origin" review="https://rbcm-gerrit.de.bosch.com"/> -->
+        <!-- ConvBase autosar -->
+        <project groups="autosar" name="cnconvbase/autosar/customer-diagnostics" path="Autosar/cnconvbase/diagnostic-platform" remote="root" revision="master"/>
+        <project groups="autosar" name="cnconvbase/autosar/errorMemory" path="Autosar/cnconvbase/errorMemory" remote="root" revision="master"/>
+        <project groups="autosar" name="cnconvbase/autosar/hsm-keymgr" path="Autosar/cnconvbase/hsm-keymgr" remote="root" revision="master"/>
+        <project groups="autosar" name="cnconvbase/autosar/lifecycle" path="Autosar/cnconvbase/lifecycle" remote="root" revision="master"/>
+        <project groups="autosar" name="cnconvbase/autosar/mocks" path="Autosar/cnconvbase/mocks" remote="root" revision="master"/>
+        <project groups="autosar" name="cnconvbase/autosar/platformivi" path="Autosar/cnconvbase/platformivi" remote="root" revision="master"/>
+        <project groups="autosar" name="cnconvbase/autosar/safety-applications" path="Autosar/cnconvbase/safety-applications" remote="root" revision="master"/>
+        <project groups="autosar" name="cnconvbase/autosar/security" path="Autosar/cnconvbase/security" remote="root" revision="master"/>
+        <project groups="autosar" name="cnconvbase/autosar/thermal-mgnt" path="Autosar/cnconvbase/thermal-mgnt" remote="root" revision="master"/>
+        <project groups="autosar" name="cnconvbase/autosar/variant-handling" path="Autosar/cnconvbase/variant-handling" remote="root" revision="master"/>
+        <project groups="autosar" name="projects/cnconv/autosar/DLT" path="Autosar/cnconvbase/DLT" remote="root" revision="master"/>
+        <project groups="autosar" name="projects/cnconv/autosar/PncHandler" path="Autosar/cnconvbase/PncHandler" remote="root" revision="master"/>
+        <project groups="autosar" name="projects/cnconv/autosar/rtmo_RtaOs" path="Autosar/cnconvbase/OsServices_RtaOS" remote="root" revision="master"/>
+        <project groups="autosar" name="projects/cnconvbase/autosar/KDS" path="Autosar/cnconvbase/KDS" remote="root" revision="master"/>
+        <project groups="autosar" name="projects/cnconv/autosar/RFW" path="Autosar/cnconvbase/RFW" remote="root" revision="master"/>
+        <project groups="autosar" remote="root" name="projects/gwm/v35/qnx/bosch/cluster/safetyapps/common-data-types" path="Common/FuSa/common-data-types" revision="rb-taiji-common-j6m-zeekr-scc-maindev"/>
+        <project groups="autosar" name="projects/cnconv/bootloader/bootmanager" path="Bootloader/cnconvbase/BootManager" remote="root" revision="master"/>
+        <project groups="autosar" name="projects/cnconv/bootloader/bootloader" path="Bootloader/cnconvbase/Bootloader" remote="root" revision="master"/>
+</manifest>

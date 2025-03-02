@@ -1,3 +1,3 @@
 global_time.o: \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/libglobaltime/src/global_time.c \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/libglobaltime/include/global_time.h
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/libglobaltime/src/global_time.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/libglobaltime/include/global_time.h

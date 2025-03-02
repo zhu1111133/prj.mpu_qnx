@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- This manifest contains the QNX repositories -->
+<manifest>
+
+
+
+<!-- bosch swupdate -->
+
+<project groups="zeekr" remote="customer-adcc" name="system/swupdate" path="system/swupdate/zeekr" revision="a301ae35d59c688f0c9a548cf681957fa36ba5ab" upstream="rb-zeekr-adcc-swupdate-maindev" dest-branch="rb-zeekr-adcc-swupdate-maindev"/>
+
+  <!--Audio-->
+
+<project groups="zeekr" remote="customer-adcc" name="system/diag" path="system/diag/zeekr" revision="d2d56b45e7f8aad40ceb708bd25f9ea4f62bd5a0" upstream="rb-zeekr-adcc-diagnostics-maindev" dest-branch="rb-zeekr-adcc-diagnostics-maindev"/> 
+
+<project groups="zeekr" remote="customer-adcc" name="system/lcm" path="system/lcm/zeekr" revision="3f4e2be7e90067c3de03d5ee527603899d6cfcc6" upstream="rb-zeekr-adcc-lcm-maindev" dest-branch="rb-zeekr-adcc-lcm-maindev"/>
+
+<project groups="zeekr" remote="customer-adcc" name="customer" path="customers/zeekr_qnx" revision="3182a4ad8e31c6278059a1d1b71db7235e552c1e" upstream="rb-zeekr-adcc-common-qnx-maindev" dest-branch="rb-zeekr-adcc-common-qnx-maindev"/> 
+
+<!-- ipcp -->
+<project groups="zeekr" remote="customer-adcc" name="system/ipcp" path="system/ipcp" revision="d48f9a357a4250b0c3026deb1f2669aba0648cb1" upstream="rb-zeekr-adcc-ipcp-maindev" dest-branch="rb-zeekr-adcc-ipcp-maindev"/> 
+
+<!-- iplm -->
+<project groups="zeekr" remote="customer-adcc" name="system/iplm" path="system/iplm" revision="56dba44f2d83ca2da7c028cf2c006ab280458dca" upstream="rb-zeekr-adcc-ipcp-iplm-maindev" dest-branch="rb-zeekr-adcc-ipcp-iplm-maindev"/> 
+
+</manifest>

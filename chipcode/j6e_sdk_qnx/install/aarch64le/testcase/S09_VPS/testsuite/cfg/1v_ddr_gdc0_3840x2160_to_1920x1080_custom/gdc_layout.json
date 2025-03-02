@@ -1,0 +1,44 @@
+{
+    "inputRes": [
+        3840,
+        2160
+    ],
+    "param": {
+        "fov": 192.0,
+        "diameter": 2160,
+        "offsetX": 0,
+        "offsetY": 0
+    },
+    "outputRes": [
+        1920,
+        1080
+    ],
+    "transformations": [
+        {
+            "transformation": "Custom",
+            "position": [
+                0,
+                0,
+                1920,
+                1080
+            ],
+            "ptz": [
+                0,
+                0,
+                1
+            ],
+            "roi": {
+                "x": 0,
+                "y": 0,
+                "w": 3840,
+                "h": 2160
+            },
+            "param": {
+                "customTransformation": "/app/testcase/S09_VPS/testsuite/cfg/1v_ddr_gdc0_3840x2160_to_1920x1080_custom/gdc_custom_points.txt"
+            }
+        }
+    ],
+    "mode": "semiplanar420",
+    "eccMode": "eccDisabled",
+    "colourspace": "yuv"
+}

@@ -744,7 +744,6 @@ static int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 				vin_err("write imx728_zeekr_desay_front_30fps_init_setting error\n");
 				return ret;
 			}
-			return ret;
 		} else {
 			setting_size = sizeof(imx728_hdr_4exp_30fps_init_setting) / sizeof(uint32_t)/2;
 			vin_info("port:%d imx728_hdr_4exp_30fps_init_setting = %d\n",
@@ -762,22 +761,47 @@ static int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 			return fov;
 		}
 		if (fov == 120) {
-			setting_size = sizeof(imx728_fov120_lens_calibration_setting) / sizeof(uint32_t)/2;
-			vin_info("now write imx728_fov120_lens_calibration_setting\n");
-			ret = imx728_vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, 2,
-							setting_size, imx728_fov120_lens_calibration_setting);
-			if (ret < 0) {
-				vin_err("write imx728_fov%d_lens_calibration_setting error\n", fov);
+			if(sensor_info->extra_mode == DESAY_M24B0F120D12_S1R0T4E5)
+			{
+				setting_size = sizeof(zeekr_imx728_fov120_lens_calibration_setting) / sizeof(uint32_t)/2;
+				vin_info("now write zeekr_imx728_fov120_lens_calibration_setting\n");
+				ret = imx728_vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, 2,
+								setting_size, zeekr_imx728_fov120_lens_calibration_setting);
+				if (ret < 0) {
+					vin_err("write imx728_fov%d_lens_calibration_setting error\n", fov);
+					return ret;
+				}
 				return ret;
+			}else {
+				setting_size = sizeof(imx728_fov120_lens_calibration_setting) / sizeof(uint32_t)/2;
+				vin_info("now write imx728_fov120_lens_calibration_setting\n");
+				ret = imx728_vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, 2,
+								setting_size, imx728_fov120_lens_calibration_setting);
+				if (ret < 0) {
+					vin_err("write imx728_fov%d_lens_calibration_setting error\n", fov);
+					return ret;
+				}
 			}
 		} else if (fov == 30) {
-			setting_size = sizeof(imx728_fov30_lens_calibration_setting) / sizeof(uint32_t)/2;
-			vin_info("now write imx728_fov30_lens_calibration_setting\n");
-			ret = imx728_vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, 2,
-							setting_size, imx728_fov30_lens_calibration_setting);
-			if (ret < 0) {
-				vin_err("write imx728_fov%d_lens_calibration_setting error\n", fov);
+			if(sensor_info->extra_mode == DESAY_M24B0F30D12_S1R0T4E5) {
+				setting_size = sizeof(zeekr_imx728_fov30_lens_calibration_setting) / sizeof(uint32_t)/2;
+				vin_info("now write zeekr_imx728_fov30_lens_calibration_setting\n");
+				ret = imx728_vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, 2,
+								setting_size, zeekr_imx728_fov30_lens_calibration_setting);
+				if (ret < 0) {
+					vin_err("write imx728_fov%d_lens_calibration_setting error\n", fov);
+					return ret;
+				}
 				return ret;
+			}else {
+				setting_size = sizeof(imx728_fov30_lens_calibration_setting) / sizeof(uint32_t)/2;
+				vin_info("now write imx728_fov30_lens_calibration_setting\n");
+				ret = imx728_vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, 2,
+								setting_size, imx728_fov30_lens_calibration_setting);
+				if (ret < 0) {
+					vin_err("write imx728_fov%d_lens_calibration_setting error\n", fov);
+					return ret;
+				}
 			}
 		} else {
 			vin_dbg("not need write lens_calibration_setting\n");

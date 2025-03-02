@@ -1,0 +1,5 @@
+hb_pwr_cblib.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/power-ctl/src/lib/hb_pwr_cblib.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/power-ctl/src/lib/log.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/power-ctl/src/lib/../../include/hb_powerctl.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/power-ctl/src/lib/message.h

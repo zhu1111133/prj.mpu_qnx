@@ -1,0 +1,1 @@
+0000000000000000000000000000000000000000 3d9476d2efdcbe0f6b32b0ac7ed178fb577ced7b Sachin Kumar (MS/EDX3-XC) <Kumar.Sachin@in.bosch.com> 1740075896 +0000	fetch --quiet --progress root --prune --recurse-submodules=no --tags +refs/heads/*:refs/remotes/root/* +refs/heads/rb-platform-adcc-maindev:refs/remotes/root/rb-platform-adcc-maindev +refs/tags/*:refs/tags/*: storing head

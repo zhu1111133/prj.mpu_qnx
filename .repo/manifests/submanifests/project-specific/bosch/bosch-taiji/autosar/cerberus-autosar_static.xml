@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+	<project groups="autosar" remote="root" name="clusterbase/autosar/bsp-tc377tp/mcal" path="Autosar/clusterbase/bsp-tc377tp/mcal" revision="6ff8b7edc2f9931e8d41196bca66600b9fbb3715"/>
+	<project groups="autosar" remote="root" name="clusterbase/autosar/bsp-tc377tp/platform" path="Autosar/clusterbase/bsp-tc377tp/platform" revision="eefe1bad599c1586f1c369ef2614ad777fa96796"/>
+	<project groups="autosar" remote="root" name="clusterbase/autosar/bsp-tc377tp/startup" path="Autosar/clusterbase/bsp-tc377tp/startup" revision="a85b8bf79e59444b977203932bc645933ce65ced"/>
+	<project groups="autosar" remote="root" name="clusterbase/autosar/bsp-tc377tp/startup" path="Bootloader/cnconvbase/startup" revision="783493d83812f6886e234e690fe9e64445707e7a"/>
+	<project groups="autosar" remote="root" name="clusterbase/tools/laut-tc3xx" path="Tools/laut-tc3xx" revision="eac76af5c7da1ecbbb8ef6489b3b9f4503057350"/>
+	<project groups="autosar" remote="root" name="projects/cerberus/tools/automation" path="Tools/Automation" revision="1d2e4bfb132eacfa329c69ba4ead5292b4d9376d" upstream="master" dest-branch="master"/>
+	<!--<remote fetch="ssh://rbcm-gerrit.de.bosch.com:29418/" name="origin" review="https://rbcm-gerrit.de.bosch.com"/> -->
+</manifest>

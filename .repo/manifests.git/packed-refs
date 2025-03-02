@@ -1,0 +1,1369 @@
+# pack-refs with: peeled fully-peeled sorted 
+cdbe8ead7db02f064b633f3bc7e321735e9cf5ac refs/remotes/origin/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev
+ced019139dfc85078baeb0169a9dec7bb942c738 refs/tags/rb-bjev-adcc-test-202411131445CST
+^049c66dc7ec656b43175d0bcdd528704d0394f2e
+b773954230d14f09bee54be1a0503cce3f3c6d92 refs/tags/rb-bjev-adcc-test-202411131449CST
+^8d01ae58e4842ccbaed83e211b01ebd81bf61f08
+635cb1906abb669a56015d258a91f4b28bb9912d refs/tags/rb-bjev-adcc-test-202411131601CST
+^12abf0c221488e5d37a3a503bd0ad5a4de22c4fb
+feba1244421fc107e19bcd85ce87834ed2ae39f5 refs/tags/rb-bjev-adcc-test-202411131617CST
+^ead22cff27f3a06811206cb3ed070425d74c2379
+6202703244ac8312cab27fa2800343434a29e978 refs/tags/rb-bjev-adcc-test-202411131626CST
+^c731568573590cf084c43eb14dc86be677a9cbb5
+0cde1d78059176ce13ef49669bb4604becb56f99 refs/tags/rb-bjev-adcc-test-202411131637CST
+^499b25869dd22cbce7ea7600e694d79e96e436a9
+4939f37c449b8312786ad8298fee445879d5a64d refs/tags/rb-jetour-adcc-j6-v0.6.1-maindev_2024.31.1
+^029a27553923e617e6abd1a6967d61b6a059c73e
+2cb4920d3cac129ee05e3421e103cb6e0af6cac8 refs/tags/rb-jetour-adcc-j6-v0.6.1-maindev_2024.32.1
+^e26e5f6421ce2bcd07384c536c7daf4b68878229
+ab87c4c6e1d3b6c69403031daa640e81d6e31e98 refs/tags/rb-jetour-adcc-j6-v0.6.1-maindev_2024.32.2
+^f501ef5027f953bfc9fff534219517689269f042
+f7cac5a9e1b1674179d695c7a01fbc79b0202c22 refs/tags/rb-jetour-adcc-j6-v0.6.1-maindev_2024.32.3
+^05e4490202b8dc70cdb5293cb131f6880ef6e26d
+f5a88da17fe115c3dacd361048ca08be8fe841a1 refs/tags/rb-jetour-adcc-j6-v0.6.1-maindev_2024.32.4
+^6a0f94caea97083796e6feaf3278bab55f4f02bb
+f6b7dc20ef4d92753d85837b51e02f5cfc7607aa refs/tags/rb-jetour-adcc-j6-v0.6.1-maindev_2024.32.5
+^c8052f0cce9e92082c034fdd6b97725a331f6acf
+ca794962177f1bf39a2922c03ddfd92c437b9320 refs/tags/rb-jetour-adcc-j6-v0.6.1-maindev_2024.32.6
+^4792263e2ec46d9a5a9364d56b06aaa4abf5d144
+3a0c16e8d8d930850f9b9517cd9ba6c86f2bdf91 refs/tags/rb-jetour-adcc-j6-v0.6.1-maindev_2024.32.7
+^dbb11c74dcfdb32bf08b35af55e8ddd0192f367e
+ac650d4434b4c811501379fdca232664f5198b8e refs/tags/rb-jetour-adcc-j6-v0.6.1-maindev_2024.32.8
+^7e3c14f2e1a2aa5fc7d6dbf5e1a898dc224d0da2
+ba54d9f028b310a6df6740f60d5dedce48d11e64 refs/tags/rb-jetour-adcc-j6-v0.6.1-maindev_2024.33.1
+^c9b60a078b8519129c21cc7094171679246f68a6
+e6f1f1ff4bf8a4484f89b8aab3fe14eecf3992d0 refs/tags/rb-jetour-adcc-j6-v0.6.1-maindev_2024.33.2
+^f7ec45ee6168c4526446abf395aa50d4439eb41d
+7b2d265f9374fdaee83499d9bb06db66229ee32d refs/tags/rb-jetour-adcc-j6-v0.6.1-maindev_2024.33.3
+^9873b6481b1edcb787cada4b0297b7513ef024f4
+51fc8ce0c1582023012755ae075476e22db1e389 refs/tags/rb-jetour-adcc-maindev_2024.25.1
+^8adc44718c0d249bb0a1786bda544d457275e6fc
+90365a09a7819cfb8d928a14772f93bf3bf76d47 refs/tags/rb-jetour-adcc-maindev_2024.26.1
+^eeb437b51df7c43da61c07db781ea3c1f6910b10
+cc787047e2c6f476cbdde1418179a65232e20b44 refs/tags/rb-jetour-adcc-maindev_2024.26.2
+^f33511f63931ef2a6f5ca6867336bbccc5605be3
+d1e1cbcc4e8add6f5ff248e6a62a50dbce80996d refs/tags/rb-jetour-adcc-maindev_2024.26.3
+^e1cd6153d4a42dd5d456d05c43ed8a840f501d1a
+6ad9702574994c45989e8d09b763dfc0f3e192c2 refs/tags/rb-jetour-adcc-maindev_2024.26.4
+^2812c45ee2fde02f70f1f04c8e7bf5a34d34263e
+01d37aa28fe7e810bfb59fb9f8b01c087cb01817 refs/tags/rb-jetour-adcc-maindev_2024.26.5
+^c269b6aa77beafb54e81c73339f266f22d172736
+0ed43f34474a2756d3c15704025d96e81d930f83 refs/tags/rb-jetour-adcc-maindev_2024.27.1
+^dac69aad51f6bcadb59ccb561f2d5c295b26eaeb
+c0cc1486d1bfa92849f9d259acb68ed55aac98dd refs/tags/rb-jetour-adcc-maindev_2024.27.2
+^b6d93e7db96b097770d4c0129fede6ddcc49599c
+d119f9bcaa374af69cb1a0d15da0a1016dabbdb5 refs/tags/rb-jetour-adcc-maindev_2024.27.3
+^9a3bd44aad08a183fbd05db24b8f75423dab4389
+117078704f5e3a10446cffb2f61e542b8a55fbcf refs/tags/rb-jetour-adcc-maindev_2024.27.4
+^f7d04d18aae5d19a382b19e076e889844f3b0f30
+185a553417670150caa9df352c2676edab4303d1 refs/tags/rb-jetour-adcc-maindev_2024.28.1
+^5db0d8ba989d019b5211b2006471162f9da940e6
+63e0ed6d58ae5bedb07fb21c310fc8a7ff630a37 refs/tags/rb-jetour-adcc-maindev_2024.28.2
+^e37dcecf308fa2527079b14de1ceaeb6b352b8e8
+0613aa967e75afd389f0f9497596af9de5a2a984 refs/tags/rb-jetour-adcc-maindev_2024.28.3
+^0aae7ddcf0180fbedf4bb933a76d55d38749d985
+f69efd3b81020148161ccb8769cebb3a5cccf44f refs/tags/rb-jetour-adcc-maindev_2024.28.4
+^723f0889135de9d386a3fb2a0734832b4e88744c
+413d239815164f5fc5711a1e0507c4db14895671 refs/tags/rb-jetour-adcc-maindev_2024.29.1
+^a967e2ab292aa6e5cac411ec6d79399fddc154dd
+70f7e9ac08644b84b77859f9d60e34f7fa6a9a82 refs/tags/rb-jetour-adcc-maindev_2024.29.2
+^2973561db1edd73d96a2c7552c6f2e1554887682
+bd4fe927f1109fcc8091ef4755e55a7141112368 refs/tags/rb-jetour-adcc-maindev_2024.29.3
+^59c856f98252edc74733d4f34f84bac6c48666dc
+734614aa343a387b3f17a5a81fcb1502b29af667 refs/tags/rb-jetour-adcc-maindev_2024.29.4
+^dec6fc2f77a5beb61484ed86259fb7f716c4ab46
+1f10a97caa5deaae32be00ee2439d0ab3847f3db refs/tags/rb-jetour-adcc-maindev_2024.29.5
+^cb2ec8e344e97c982c10fc3159234b3bd9fbf435
+9e187d8ae82ce6cdc5cfbfcbea96c27c1022b260 refs/tags/rb-jetour-adcc-maindev_2024.29.6
+^df5d1765e0cd1aa3b123324b4c45cff2b60c2e45
+302bd1d2984a2a7688a3c1557b6466be51a8ed65 refs/tags/rb-jetour-adcc-maindev_2024.29.7
+^470a17bb3a1e12c9ea1b3cf8792eeffdaf90af36
+516fa771d001f1792fc7a8ff557ff955246b9eb3 refs/tags/rb-jetour-adcc-maindev_2024.30.1
+^ae47b6393df82cbf85b2f7587ebc2bb579c01f93
+11cab545b4ea4b416266eea220c7702a7eb0b0af refs/tags/rb-jetour-adcc-maindev_2024.30.2
+^213c371bae69ca86365b2a145664a6b8cc531af0
+c822effb33668f2fbca59d7e02fa14f7570486a9 refs/tags/rb-jetour-adcc-maindev_2024.30.3
+^3cb6736260ade6b80ee9674cde3c3b3031980c40
+98af41c6a2d2f2b0accd294439dc8c6917313eed refs/tags/rb-jetour-adcc-maindev_2024.30.4
+^e7404e60bacd9d71bc71f545c1ec7fc5a977ef5f
+6d9a8dfd6cdfdbc8d6b32083b561e69b3aa6533f refs/tags/rb-jetour-adcc-maindev_2024.30.5
+^b2c851a7e7c470b5adbe450dd344243a4340bc2d
+b0aa135cc0c12474ea8e37680f9a692ad956e2fa refs/tags/rb-jetour-adcc-maindev_2024.30.6
+^116484a2e9d2788c116b716abcd483fdb222cbd5
+f3e4d52e71eefe588f0a4c73013f8277e4a48635 refs/tags/rb-jetour-adcc-maindev_2024.30.7
+^3a0515f884a68a68e9584db43934a4c8901b6532
+b1e2de4f909fb2afbba9770cd1d38dba9c4fa30b refs/tags/rb-jetour-adcc-maindev_2024.31.1
+^0863fe89907f8e6bcc54fdf12219d21fb693d9b2
+63af9db3c8c02b92660e6b198c316d890159ac83 refs/tags/rb-jetour-adcc-maindev_2024.31.2
+^dc6185a1007d21a6b1e27f7b52a5d1fba63dd6ca
+88d2f7a15706a839e636f755894220f6db86d3f2 refs/tags/rb-jetour-adcc-maindev_2024.31.3
+^cc957bba451325af4fcb741b34244c7c28e88eae
+f1fba723b47a1f80db1c65aeb3ffcbf9e90830f9 refs/tags/rb-jetour-adcc-maindev_2024.31.4
+^42c225015464cb97c4ef4c334cdcfd12e90661c0
+b09cd6d85d4545689e2e26e66645ba63552d8323 refs/tags/rb-jetour-adcc-maindev_2024.31.5
+^b2336fd1797482f2b04059fd6ef3f2378fd15a45
+ee6beebd76417d2032f8afb30354b1508b2e36de refs/tags/rb-jetour-adcc-maindev_2024.31.6
+^4180540a1aef1aacf06febf9fd893d4a29e74899
+42a52c888304dcd01ae58f8a24136320673b6a7e refs/tags/rb-jetour-adcc-maindev_2024.31.7
+^ae9ff8cc5f64c905f3f3dcee1e5cd71f90d84d0a
+9224912b86ad304ad4ab946c2f4e26018d48e176 refs/tags/rb-jetour-adcc-maindev_2024.31.8
+^e4da2c08a9a311cb9d456bf74007eca41594ba24
+8b08237e7903bc6ca83f2af256f88fc537675680 refs/tags/rb-jetour-adcc-maindev_2024.31.9
+^6397c03b0e15bc6670d008a524734f89551064fc
+ace562d5ac80d7de293c5ab6c33c2759c2737cf2 refs/tags/rb-jetour-adcc-maindev_2024.32.1
+^4817985d52eff208146f220893c1ba2961687daa
+02a9d15578365de5eeb46c961af66adf190e98d6 refs/tags/rb-jetour-adcc-maindev_2024.32.2
+^a7b48f2e55a2e8fea0df5aba24951d08d00ecb6a
+5408a1cc1b6dba7545535aa4ebac38930eb3460f refs/tags/rb-jetour-adcc-maindev_2024.32.3
+^4b32505bc039457fa163f36ba33532990e1b2fd6
+da9491e5ea6ab2438b493f324be784b49c05e4df refs/tags/rb-jetour-adcc-maindev_2024.32.4
+^6d1b867bfdf5432ec46cb4b522c08f380a54f51e
+8c014bf07cd6e2f7df0ec3b789f7da88af624bf4 refs/tags/rb-jetour-adcc-maindev_2024.32.5
+^150e20ba98d36e2b1eb89532ad4e8cae7cc023a7
+e7264c272d5bd3383c3787215dc89bc2c11459f9 refs/tags/rb-jetour-adcc-maindev_2024.32.6
+^dfa2c13a5a756ea42d7ef4e603cc8cb07cb193be
+28229777dafc71fd1158235034deeff5217fb78a refs/tags/rb-jetour-adcc-maindev_2024.32.7
+^fbd2a18b3a0f5b3c615df43fe277e970f2be6a8c
+dcc77606f3aef8e8942a7a193935224b08e4dc0d refs/tags/rb-jetour-adcc-maindev_2024.32.8
+^d3094b4712a3b12b37758ff0baf55b28eb221f25
+7f9b410ae9b6fa215fe0b14edaa3a9a67d248ea9 refs/tags/rb-jetour-adcc-maindev_2024.32.9
+^fd853227c716411053d8b5dedf42f2c3a96c6396
+973300a9513843a25533f968e21667b7298f526a refs/tags/rb-jetour-adcc-maindev_2024.33.1
+^fb31ae4b84280110f66ce82676ee3b96b7fe6023
+da148708a4dfdd30365b13b2bba492e920d8a36d refs/tags/rb-jetour-adcc-maindev_2024.33.2
+^debff18e65362e94b42e2fe1994a4547d1c760b4
+8a46b7e7f68fe5a1e083ad0c9aa227b62ac5ec47 refs/tags/rb-jetour-adcc-maindev_asample_version_2024.32.1
+^74ed888deba1de351a54af3bf0c98a852e4d064b
+addcaea39742e4eba2d2c82cdc8c112975dd93a9 refs/tags/rb-jetour-adcc-maindev_asample_version_2024.33.1
+^bdd0e37bc0b4521c465e54a68a6cffaf09812af2
+c0258f54db45447f6d17a577b627eceaa2b8fff5 refs/tags/rb-jetour-adcc-maindev_asample_version_2024.33.10
+^b8f3008c0f64f4c7fbbbbc9f3c2664c88a573f53
+3ef02952af43f7f88f2b4ac92c2489d637fd7c5f refs/tags/rb-jetour-adcc-maindev_asample_version_2024.33.11
+^32a521267e0013bc76e8aa65b76d6ebd3049f23d
+24c7af91093fc1e2b8300ce1dff23356d41814b6 refs/tags/rb-jetour-adcc-maindev_asample_version_2024.33.12
+^36dcddf64d5949e69b7c54027e69771e9619de93
+4651cb685ee11dbb95a48dadef63eed590ea53c2 refs/tags/rb-jetour-adcc-maindev_asample_version_2024.33.2
+^00b6b3f99255cdc68fc7fe89d45c47651c616b14
+a156c6bd674fc43ff32c584ae27e098e2234c70a refs/tags/rb-jetour-adcc-maindev_asample_version_2024.33.3
+^1fcfa527a18034be02c11be7f4125f8ed5a85b1d
+d75ab70ebb9dba2220d5eae5a8024f2abb249500 refs/tags/rb-jetour-adcc-maindev_asample_version_2024.33.4
+^dca367a2745250ff48d58472f683ec39d8193e84
+a358b0ba77c1c48014a318d8d67cd2e722dd4849 refs/tags/rb-jetour-adcc-maindev_asample_version_2024.33.5
+^1279dadce90ffa5af12e205b234dafd303ca223e
+3a071e1880c92b1911f6495801de94f989f6597a refs/tags/rb-jetour-adcc-maindev_asample_version_2024.33.6
+^87b4f6cce8ce83d5e5ee3ed7ba2dc9655e675211
+d0602e7c5e681107474ca65c7b2378913e9da9bd refs/tags/rb-jetour-adcc-maindev_asample_version_2024.33.7
+^d7703a4129bca52ddb668c7591826c95e7a3d649
+c5f81bcf27d87792afe87869a63ffe02a082aa1a refs/tags/rb-jetour-adcc-maindev_asample_version_2024.33.8
+^d0563fa1e37719fea83b69b4e4d1ceea2427cd76
+ce314c7fed49319d3a65a136e1098fc22e6926ad refs/tags/rb-jetour-adcc-maindev_asample_version_2024.33.9
+^17251d05c10499c972494b85a2e4faf0f87b2eb4
+e2e776800bc41384c5e5373f1f87e978c7bcfefb refs/tags/rb-jetour-adcc-maindev_asample_version_2024.34.1
+^7d9dbe2ed9150e587eb0a3830fc27590e283cef1
+16434a3dcb7e1c805b7505253a1bfbefc8f93c14 refs/tags/rb-jetour-adcc-maindev_asample_version_2024.34.2
+^c7c4072a6a8627bd799a76e55b8110f74cc73ca0
+364760716c8973a7539b039383d94ca5cee87b4b refs/tags/rb-jetour-adcc-maindev_dv_version_2024.32.1
+^c6deb765904ab39dc910cc8425007429c3e81381
+f0e3bc2f4eee9e64899fe7795ab6f940c82f80e6 refs/tags/rb-jetour-adcc-maindev_dv_version_2024.33.1
+^36dbe0deb6326269622d10f1bd4de8b6c9e715a3
+6c98bda5b6f8be07fcb5eaf8279339d61470f2ca refs/tags/rb-jetour-adcc-maindev_dv_version_2024.34.1
+^dc6152ffca82d30323730b571ed26f5953dd3f4b
+084945f1215e2eb0d5930db71021157c66ae5a24 refs/tags/rb-jetour-adcc-maindev_dv_version_2024.34.2
+^1afc52bddde157425aa9a50d4d8b3a9ab266d8e5
+f7e83dd61f3e04a4fd900148c8c841b9d0ecb26a refs/tags/rb-jetour-adcc-maindev_dv_version_2024.34.3
+^521817ec3fbd4fe097b9317da346dbbfe487fdb1
+892aba305584db49991ce971f8494aa2d3f1e27b refs/tags/rb-jetour-adcc-maindev_dv_version_2024.35.1
+^247646e24d869978696583f247fba97e6a72bdcc
+77502223b6296fb10477aaf1d22df34833ecd51b refs/tags/rb-jetour-adcc-maindev_dv_version_2024.35.2
+^7fdd33816e7443a3fd25b9cd136e1ce27755a2dc
+bf3607bc1988ecaf9b85869de43dbc4ca75ba2c6 refs/tags/rb-jetour-adcc-maindev_dv_version_2024.36.1
+^ab35a9960952b928a22935996db0f81acb781fc9
+48ced91b73fda3dfcd59749c5fd153ada5144f2d refs/tags/rb-jetour-adcc-maindev_dv_version_2024.36.2
+^de2925e4ed7fa37526f400a5526a16189a3cdac3
+5fbfc9b21f0c9ff233cb8936254c616a190fc108 refs/tags/rb-jetour-adcc-maindev_dv_version_2024.37.1
+^e16ff106ed7abc099ac2aacc9532ca4e03a9ccee
+79c8430be01582ef1d71a06bc94b0280561737c0 refs/tags/rb-jetour-adcc-maindev_dv_version_2024.39.1
+^61c3908f5ca22d5d2e5a7f464550b7f4945fe41a
+fee620aa80425a049aa71b249403bd8cc464b694 refs/tags/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev_security_2024.28.1
+^dcb0683438412e169fcfdcd5ddd9dc8e43ccae13
+00519a645f76de1a8ed9fd9eef9232922cb8f78c refs/tags/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev_security_2024.29.1
+^f929fa69ac5bbbc0fa7451d8383777bad921c5ff
+0c0bee68b9ba8c5e4bcc98f75b6eb1288ea316c6 refs/tags/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev_security_2024.29.2
+^13a9b26487d3d0ecc50ea24cf771aa7a6453d882
+43a68fbe0960af9e31f045f0687b0b9d941f30a0 refs/tags/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev_security_2024.29.3
+^66e967b994619edd2360315369560717f09a0794
+6fe49efb7da91da4ea9f6c1913f4ff10e269f999 refs/tags/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev_security_2024.29.4
+^08cf2181b53c2c4f9c34e5321e24eb388d14a5e9
+89574034ddcc1144991e3919d09cb5bef304dfa1 refs/tags/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev_security_2024.30.1
+^6514d53c4a2ebbdb257abda06fe14ba9e69db52c
+8fb14c2e85abcbf397b3e40a1f2e44b63a563629 refs/tags/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev_security_2024.30.2
+^6fedc5a86ea73578c24b307d9c2c9dcf3d10685c
+a87ed72323f9866b72900db38a3dfe613666fd52 refs/tags/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev_security_2024.31.1
+^c186388ae2316fb9093053673b11ce9e1450fd17
+a78815a3e63d50905b094746828b5a67c7b2b5fb refs/tags/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev_security_2024.31.2
+^417e46a41e3538b759968afe497b578946379d35
+7fe6b60509224d523277e0f5cedc0c52ad2ad49a refs/tags/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev_security_2024.32.1
+^195d4737818979c19d0f3978448a9223bb15d063
+7fcd6828fbb0631894a596b01fcfd758d96a362b refs/tags/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev_security_2024.32.2
+^4a16c05b02f654d732e7011b2d9372033c36fc32
+9db053dc53ec10d75087c86548ebb3b446c6a4f8 refs/tags/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev_security_2024.33.1
+^601aba28c82d5f550c6b9893c11be54ebcc986d8
+77e5138dc5a1ea796d146d9b846d77116b05ca85 refs/tags/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev_security_2024.34.1
+^ce300e1139aec8c48ad964519ef1c57bc4274d04
+7afb03d96087624991a154fe9398b68e151ff52e refs/tags/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev_security_2024.35.1
+^dca0c90e027a5365de1f8d75c02ed05e13d06ea3
+ca3778d8f4bbcdee944a03958e770343d6407396 refs/tags/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev_security_2024.36.1
+^5d259da181eb26a7c6ffdf196cb0f73b2a1f9a58
+90da5a1431fce5562e2c1c3d0ec986d5ba5a285b refs/tags/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev_security_2024.36.2
+^1ecc24cd47434b7618eef36990c484b489250784
+e5a838277c8e1da8f25c3aa127894092c16510f3 refs/tags/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev_security_2024.38.1
+^229dbc7873d3b81d8381941e5adbcd9c6fb85de9
+1176846ca6a33ee960944480b7633c9de7965ed0 refs/tags/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev_security_2024.39.1
+^2d0c1f69880f314a0c902ebbc86d13197587524a
+76e4939110081ed5a0cbcbeffc3187a7b39c113b refs/tags/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev_security_2024.40.1
+^0703e5872f7826040e7b33fbd9f591a7c0d2f7dd
+056d6e6e218495778f1c1e4946e56e2cf05038ba refs/tags/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev_security_2024.41.1
+^3a6cc727e02e081bb5dcf173754b83f27b6340f2
+d9684609cb7d940390246f691ba1fe00b93d42da refs/tags/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev_security_2024.41.2
+^cb16fcca0f2ea24349f74a3612bb8214e50a8a3e
+176c468fd113821b4343779f2c5d93ae98aa0a38 refs/tags/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev_security_2024.41.3
+^67c0d1e4333fc4b9c36f4bcbcf86c366f57248c1
+a59dbc139ea134087cca3a5d79c2e67ae1f7586b refs/tags/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev_security_2024.42.1
+^3b574a9e15ce797e84b48d31563889355f17c1d0
+9f22d79b4119356d9ae277bed9427ae4bf3024fb refs/tags/rb-platform-adcc-j6-0915-v0.8.0-maindev_2024.41.1
+^2a8889b213c1635c50b8ff0a6982142363036440
+ec4b70610497d56e573a4229f456ea9bc11f2b31 refs/tags/rb-platform-adcc-j6-0915-v0.8.0-maindev_2024.41.2
+^162651ec98c8840fcff271f6b790f4687d5c8010
+1d7efeb9c869c7575875c56b2a1a69f877c550e4 refs/tags/rb-platform-adcc-j6-0915-v0.8.0-maindev_2024.41.3
+^823f8c328a9069783656b8f94baee1c59d53c0b0
+62b368571666587ed4ef71af8bf823837ffaf2f9 refs/tags/rb-platform-adcc-j6-0915-v0.8.0-maindev_2024.41.4
+^d6a28e41c2fe479fe8e9c1c2a4c784c05564b886
+6a1c4c6d35513d55f8d3a88a5ba5b87a68ddb661 refs/tags/rb-platform-adcc-j6-0915-v0.8.0-maindev_2024.42.1
+^97e91b58da4aff2c10852ebea633fcde6159b30a
+1c7b3728eec31ee14e02c743c880aa6949f5e948 refs/tags/rb-platform-adcc-j6-0915-v0.8.0-maindev_2024.42.2
+^aac5dd5717388a2ed7c060cbd44fb11933713d1c
+e02b49b83b414fc265ed49725c8651f1fdbd6436 refs/tags/rb-platform-adcc-j6-0915-v0.8.0-maindev_2024.42.3
+^c1b9f47a2050a8e5244a27345de398ffa53b6af4
+7bf1d4ae0615cdd9ba3162981069fa9f6cb448d8 refs/tags/rb-platform-adcc-j6-0915-v0.8.0-maindev_2024.42.4
+^1397c1ec17ded9799709f66f676dd19cbd21ff23
+b91561fc1964480fd84640307c894f394c0396bb refs/tags/rb-platform-adcc-j6-0915-v0.8.0-maindev_2024.42.5
+^f71a9741b066284e5779342db40a897d9de901fa
+c95f761c722971660dd12a63edad4898b82173bf refs/tags/rb-platform-adcc-j6-0915-v0.8.0-maindev_2024.42.6
+^7fb70fc1cba49ede75008f0190f157b5910fe18a
+31208e0cb93595a677a5534d2fb7686b55f63fef refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.47.1
+^5b69044c0e3da55c7d619593503a03282190c66c
+d5414a4f9eb1ad83aa633156d38c5730ae68b02c refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.47.2
+^b6ef0a8b7d63f3420e24214d72a726510c8c68f8
+c14791d20fb81e15cf6fbd877adda300b68df6d7 refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.48.1
+^b41298f46ddf46a39c5f8313219f8543b9bfee9c
+09dfc9abdff8595598e83bb204bc944adafae7c1 refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.48.2
+^d9034f4ae9eb0620208a84aff69f32dcd68919f1
+d36abb6d90252884cf2c943315e484cd5c91470c refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.48.3
+^12e7aba26e3fa57387b95078398260dd7f6dece8
+8faaac3cf6bdf1b5ebaf74fbdb3a3f752dd1140d refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.48.4
+^240d3dcbd89e86270f427829ac070490c82cf844
+0b7c1f5f04bbfb6865332aa27ec862ce3a92b2ca refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.48.5
+^252e31a9f42822640f5a8f7e811fd971069ed1fa
+b3929a644ebc1b6c995514cb9446e0187d3cad0f refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.48.6
+^8fde39e8013ed25435f71417bd599d769fc24b63
+355c5c425803f75e7d4bff31e2064e080c5f3250 refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.48.7
+^9c590c03420003d66e5a67d6778b1975bb7212e5
+61eb7f9531a249f7ea3108609ffe6e5bf53374c7 refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.49.1
+^0694f2bf34b797574181db0f2737476ea697877f
+dfe79c0dd2f3679dacce5f66c508d566694aff21 refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.49.2
+^cd7ab336df1515aec2c74a3f65af4844ba46a598
+afecc2bfb40019e17b8bd787faeff4035788c6d5 refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.49.3
+^c949aeefe87a2caae0a8022e2be81344bc05ff2a
+ff201b33748e4fb2b10039e969edc1992ea74958 refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.49.4
+^017e3a6255f3ac49987c5d91d94ab160764fc4ec
+f636fdf6e5d67d227f90e2f77fe8079c760b144c refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.49.5
+^8ec2751f99d7ea4eacec1c0c5b8831030d565647
+7821f458cf6377d3f7fba69906385c57491ef693 refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.49.6
+^0536e0f8623e6266aa8e367278c68ed8f2081670
+9773eaea74cdadb8eeb9ba1bbaa277daba3eb6a3 refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.49.7
+^df509d4d38addd8e06a9bab712bd14eaf79e5f59
+b449a22f4710315c56ded7ba1556625630a17a86 refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.50.1
+^1a24da7ccf298ba0e8c6edfa72d938b5ead2d773
+85909ec3fda3949d95a8c586948d3d0e9fd6b486 refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.50.2
+^f6375b6a626e749ea7aa820011f517358ddc0aba
+f5085fd017bcf4fce61dea4cf80c8e184a4fe899 refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.50.3
+^bfde059236e5b5e32877200396e3e134a37a8344
+73cec9f1b9f41833d1a5ffa7f0bf52a484ff0802 refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.50.4
+^78b0ee8974a715caf7a2420be7425b62b2ce60c4
+6c8f44a56dd6f6a35c6b41687dfdc147261c73b8 refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.50.5
+^d3cf513a790c0bd4ef6e43558c43e799460f7727
+bd5692337afec4b46c5a1ba4499a02f394e8f959 refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.50.6
+^d8c86574ab68eabcc87f8e8e1a769c1b5f6bdbd1
+5f246243ea9e73a72b1cb6024c709b87e0eeea88 refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.50.7
+^b5efec36c9ae6d38c84511f3b2ce5b573a2c5cf7
+6a2899d69c55c71b55d66d8c15cd8e958a129d98 refs/tags/rb-platform-adcc-j6-1115-qnx-v0.2.0-maindev_2024.51.1
+^f791dd11f993dccf164ad0f7df3102804a05b243
+74c3a0f3ea5c09007e35d7af48f2f5f28f46ac75 refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2024.50.1
+^79dbb836be4214f41ee1b65f9c8d1d38bd75d224
+ae3e26c5e0b4f3007c0f81f453a94994463a0743 refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2024.50.2
+^1387673cf456aab0f57d8b8cb4df29f181fff856
+1ac7bc3f8447096be39f33c56f02a5408c59b498 refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2024.50.3
+^e780ce55a6e1191e933406009ddb6c9f2c03f468
+d0c13d6ff5c8841db01f98a33741f4db6362803e refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2024.50.4
+^24ebe4332cd0df8e49e02e3c7b1854b3c4b623be
+4183d18be31e69b91798e1cf234641b34bb5290c refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2024.50.5
+^98f0021aab76027624b4deb6494de6e90552cd83
+175bf612b5b7a1683667bf250d7ce8fcec0be828 refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2024.50.6
+^aaf8e0969e91fb9df0e1b4c77bdc632959bb34bc
+6491556208526b1b9eb66eb968c5a15618f66b60 refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2024.50.7
+^384353c8873968fb795430a9e144f8d40d2adaf2
+1a3a663f7ca499beffc13165940581c779a7fb25 refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2024.51.1
+^bbedb0b76f2ded4e95a1c6f28830eb58cdb78e4c
+8493a9886a8076dc03f73364cc35a9029d890230 refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2024.51.2
+^6eba5dfdd3656c681868c3b0e765c93174ab48ed
+b532185ef7e49de26bf8007713337d2dc137e5fd refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2024.51.3
+^75f1dba6caa71ba84baf6c5ec0fa3830229bbf93
+773afc60b98049362861f8e2411621fc3e886654 refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2024.51.4
+^c4a973cfcb8ae0c39209ce46c63be1af326f6595
+b803e4714ef0bdd5d853f5f743c99c68dfc26c69 refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2024.51.5
+^c830f2ce458a5c6570e2d97c058c66dafa942b28
+0fb2c41a9fbcc9fc40d3bc265b1c57b16d78a842 refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2024.51.6
+^5ca013d17b7407eec41c9ec0b9894622c43e0e75
+4b6ef50cb7949c68914757df0604adf1b4e811aa refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2024.51.7
+^56a7db26877e846c861b61bd67aad82a5394db9b
+c39ed3ea848af2e1bf58ca14ea033893e1bb9c5f refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2024.52.1
+^7744dfc06e3a27ff64e87b4f20d196e82023e7f1
+49d4059929c01c7e5d65b35dd61c45437995b8d4 refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2024.52.2
+^8885233354702ee8185d595da092092ec45d90d7
+4feadd7713e5126a58912489f89559c4151886aa refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2024.52.3
+^06427db560af954a93c8a9f9bc59f0fa8b1eb2ff
+65e9437604d913a2f8298c7c4093730c94709abd refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2024.52.4
+^279be1217ab0fd171bb5d8224f14e128b77df9ff
+06df9cdbae2d93426581310331cff7cc819683a7 refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2024.52.5
+^b7a9ef7b5d5f619428467ee44925c3e88d6b7322
+d21bcc4e131fcbf5481f7bcd7bee24838b151ef0 refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2024.52.6
+^eeb10747276225a78fa1150a76252b4d630ec0ba
+83247a1f8e180af4054db14aa3d2eb339132b92c refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2024.52.7
+^1a7ff825209fff91d719a3baa166631403502207
+64301c9a035cb0c846a4b0b1062ba7ca09d1b04f refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2025.01.1
+^20040104362b6958073d659e7ba87f20831cd08e
+64426a2f1da1e3e6c81e16464c38ba08d56df4cc refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2025.01.2
+^b75aa58540018ed88aed66ca2876980051edc57e
+c5f56ff9d34fba53e1db1c25a6dfe0467697a4ee refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2025.01.3
+^8acec7b6d4b1b00e1c304fbe574b2181ed5abb41
+f14de31692a6ddf769605670e20fbc7b28b79273 refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2025.01.4
+^f3d343eebeb16be7b94cf33f9d431517d6e09b66
+1eecae3017a708aba1275c91b5400d3a75c84155 refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2025.01.5
+^9cc1f7603dbca77d464ecbacd119ddb62740c80b
+6f495d5375e4ca4c3feddffae849f7cc1d491c4b refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2025.01.6
+^ffdfab6f3182c2f78ab3192e7194ccdb1983858b
+2296ec9fb5b83ce66c587f6e408849e027e06b91 refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2025.02.1
+^e1a4a3a855eea82ab26baa92b21519d04c09cb8a
+1dd88380a144243eae4eeef8868cd52f3eadc26c refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2025.02.2
+^3c015673ee57236cc86cb03e8c3fad4bd230a57f
+30341066e1b1a4a0cb6e5df7b070bd3f300f4836 refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2025.02.3
+^48301510d18d73a4fb8eb6d92c27f4a1283cfe31
+d974789312227804ed82cacb24d3346635a83aac refs/tags/rb-platform-adcc-j6-1130-qnx-v0.2.1-maindev_2025.02.4
+^a0540385ade294d75560346908f2a723f8a07a68
+d8d4d0977631de0258f9deda38b8bba177d73136 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.01.1
+^65bd09a8b221c6aee661bb22af9d1a99fba669a7
+8215bb561833d22745c436f0029d106b1797cf81 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.01.2
+^5f778aa43dfe70f389aba1fada9fd2cec9bae112
+bbd3f745afb73786cfab7a40eefeb492f6f07188 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.01.3
+^ad21931dc1b98d9206076c1d270d11f4d146b71b
+ac37246ae56bae3ce4a9019d558ed784215a2fc8 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.01.4
+^f87d115dabda558716afb62569d155c2211a182a
+18e05ac9e9088d56b32d1966d092676751c3a5bc refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.01.5
+^06b3cf35ebd65baec99482c5d8a69b24e3a42e6f
+78cdda60bdb6250312cd1969dbd899b55dd3a5da refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.01.6
+^3f1b8fb6390c45347da590dc38d1fc32413f5905
+ab9dce5b8168dfffc02a70ec92653a43fb1a4726 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.02.1
+^358cd2ecdd8d6098a198286740bee408d8bbe39a
+5a56d619e558ec6884f36c51bcd7176bf2f3a10b refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.02.2
+^0e586fe8da016da217c8f5a34f9558bef0e951bc
+4c8f69572a24c202bd78627e1e6d5f0aa28a690a refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.02.3
+^306dbc2a3f31bb55077fc8ee7b878be3e8f53c1d
+48991ebc81d5e08a4671e04ee7c4b578ffb92908 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.02.4
+^2447d7166baee824b29e28958c73a94cafa55bc9
+210a368e463fad685e4e38648985b23e1c5908b1 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.02.5
+^dfc6eeba7809026b3c073f2d8d2184bd153e89f8
+e7cd24e4e93190789174031172f2219bf6af45bd refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.02.6
+^fbad004449c71d659d1b3944fcd418ccea31ec30
+38b6cbd4985b5ad0ae3a5be00d3fea0a01d32179 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.02.7
+^3025851a8776308d8c02960af1cbabc17dc7f0eb
+92fe93bc455bfced3884d485d6ac976f88ca076e refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.03.1
+^90783176bcaf7a9cf6ad0c85345036e67864ca53
+594ae71335c20d6de83fd5fa3ff24b3a77de1f72 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.03.2
+^99364e2e2fbf38ea5b4e0bfd35d2250e9b6a4fd3
+f3ffc060176a62e563759e287386234f8564a137 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.03.3
+^4dd4609397fa69e34f980da2d3b78419b78a521e
+2417f3337d5da3753c12e222fd636c13c3105a5a refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.03.4
+^ab253e095ccf94f3efada89c5ef3bc608c0b81d7
+7cd530d0ca228d6f30b3dc74055acc74c7067ad5 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.03.5
+^51402d36a11debf885750521655fcfb52c7f0431
+7a21113ece53f8cc1c0b43b2f96e5148608fc521 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.03.6
+^a0e5e1d10adb5f2b60cd5970d911bc079bf7515d
+5e38744a2d72def638f1a3dc6576d4b4ac58b798 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.03.7
+^8de9e6b072b38f0481351535afe06119af86760a
+1e188c4819d720977258ebf682b22c341dd4075e refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.03.8
+^76a6c34fbe2af1abd3e193c75a33d756edaab8c0
+49fafd74d52bfdd5fed4c433931e0623d556a5d4 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.03.9
+^1b7793bccbd5f8073926f937a2b3610620555ff1
+a2ceb7c593c073c4f22cf480e6c0764619642582 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.04.1
+^a6b2e61a5f4ef1ad6c9143f909d3840f15555cd0
+97342605e21c5221ab71995b44259f08b938ffb9 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.04.2
+^ca69257f9cc431fcdece134830446affa67bd79d
+ebdf90fd35c6dfdb925d21ef9f68844be429b203 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.04.3
+^658e8f79a56d0e1128cd8436ad85ba47f15023b6
+faf360ef7070403dd6f511e3a74cbb720173ba3a refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.04.4
+^69582de5ec57fb65cd032d390b7c5c8f41c759f5
+1bb1ade1d313fab478c966fdc3443b8431d44618 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.04.5
+^dd555680eaf155376de576a1ac0e9750e1ab0bd9
+3011fb848265769daf6f294dc81839531f6d1d0c refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.04.6
+^0546b399fbe90482305a98a8599c3ad8ebde4b1d
+0f0e5fbc54db20a2e16c614b019cf684ab4441a4 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.04.7
+^8f9a1802bd4ba3895fc5036667be4ccf9f648c34
+6e1ca736c2b1c4de78bfb8f85eccaf81db6d77eb refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.05.1
+^145bcd6ebcc4f36689b7806ba9b4e543e59d5459
+8cfc0eb69a8d3f6fe4e68e86ae00f54905dca6ee refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.05.2
+^2160b7f61a8a36ac909a9db5b5f369ce3355ac05
+b797c1880d708d5cccbf7b151906100de2c09ebd refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.05.3
+^7b46f521d93c0b226d3335fe26cba8da1192a8f3
+2c3120abd2f715d1cb06d649da54453fcc94ad0b refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.05.4
+^429984f60804f250e553c7b0db0a66a7290c9a72
+1d247096fe4b4cf7659b93950b5f8a75081adaf6 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.05.5
+^4c380dad05c9c092011120646f96382eb151a201
+7a24197f11d127bbf287f7a22c683eb1143be1d6 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.05.6
+^22a7a1ce35a3568fd7d9b75123a4002dc072f3a4
+a59bece3ddaf752ccd70fd5b8fa1420a0a700207 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.05.7
+^4b368664722f42e577ff3ffd31966985710de578
+a67b933395c44d0ae90c6d4a8cd2f2ed144b2f41 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.06.1
+^7c7f863032a6fb01a4f956c5d8ff345f664385fa
+c3f65600b6e55e6379b899481d93b3255a2bd7d3 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.06.2
+^87b766b08f113812e9ae57b39a3a8d8ed84ce288
+21c9a652c1145f762611b193790e6a6c51ca0494 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.06.3
+^047023ea7dcdaf257f37f92c0f8f3968223e1322
+f6dd3593914b701d21697fb9b1a84b0f8a61dd9a refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.06.4
+^64076899b29863b9e820461c8a5d614f06e9870a
+fd31d9718815b4364ffd570a6f2ef393c7944f35 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.06.5
+^d89a821d2ad3ebae32d6cd8610d238d3095b7a9f
+c7e1e0c2dceffc2cb1ea9b772d82949b4d2efe09 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.06.6
+^44bcb91155018ab97c998afa7e9f1389e1d05a26
+2a595ed2b3baa5433bf469315f15d93f8baff3ef refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.06.7
+^619cad5dc0b395de45ec590a62b45775bbfb613a
+99287ff32c210041ff317896b0b25eabc146b6c5 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.06.8
+^8ec98e3980b28c3ac7f37388e51fe8cb23a06ea3
+9110c439d1c489a22f9d418a6da00b2045deb88f refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.06.9
+^d8c5f85efe4d0b781b279800525d5e7996aaa398
+d1895b6e307ca844c8b1c2b08938be27f6acc1c1 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.07.1
+^374d2aaa3a6a9321113d55433a57aec2c0e6b70c
+de82c46dce6e1aeb07d7c4f1f2fa5417d5c852a1 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.07.2
+^0ebc26356668a6aa688183f5b122fe08a7c3302d
+0038a9425959a2e8413352a93b05f1f6904e5d43 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.07.3
+^0b8bb26c31303c3a9ffcd11233d3ccf033147c62
+47ea4cf42a6c90f78aee204a394eadc7c4eb70cf refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.07.4
+^f42eb7cc3f88fbef9d5dfd27e0dd010cde0c19eb
+e4ad7de601b0ff76830e0b1f88c6a33a8d4336bd refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.07.5
+^3f2cf01201123830063a67549fbc8fc5982669a9
+216053b1684fc3c744b2bbbfafaf4afaa445a1d3 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.07.6
+^56a6b4b7e863b91c26e6fbae2912b2ed12d7013e
+97c83061c2846d3dded1a170020540c566b3a319 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.07.7
+^87da2bfc181b67b00056757dae794aca2c0491ba
+fe77040d87ca20efbb3fad0601647c94618b080c refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.07.8
+^f0d3e21db5c5e0e90ba2ac3ad2251cf724ce3359
+2c9f22678fdb6e7529abc6440f449078c2df7239 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.08.1
+^6849458eaaf078b8d447a60d15a5fbd6a3886fc9
+a5c41395c76a381c88a472614e1f074b338b7bff refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.08.2
+^ca8f6fd7b878366ffb99d42965a4dd728dea13ad
+3f4f70e653e5d66cbeec25203f2ed8252d6c519e refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.08.3
+^b21c8933b1275a32bf50f7bcb40beafdac9e796c
+640a8e86aa0a58492045b1de6abe6e897e25bbb1 refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.08.4
+^345037758bec3132b38f32d70b13a2dfa2adcf1c
+f35344ef3d5722cd8a8f73b8eca4f567da949ddc refs/tags/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev_2025.08.5
+^28283dddf5f17000c13f6d0c26fe573613a82808
+7b945a1ed68c5a9459cbe5cc67f04d733dae0e76 refs/tags/rb-platform-adcc-maindev_1130_release_2024.47.1
+^d55c15ab4be0c9dfb551388a0facc8e4b5711fdb
+ee0df49f507cb7cd013582a425de008d9e5332b3 refs/tags/rb-platform-adcc-maindev_1130_release_2024.47.2
+^fa47e795c5ef869bddadcfd5d0adcb6e2a636371
+59ac8a8761885e64143fb2112a4cd21f8732ed47 refs/tags/rb-platform-adcc-maindev_1130_release_2024.47.3
+^26380b63ac0ca4ce5ba1ac91a9fa4586a72b5931
+e1ab93566726ffdca7b59fabfbbd89b2a1f2c98e refs/tags/rb-platform-adcc-maindev_1130_release_2024.47.4
+^7717215d0b3a2e34284889381d2ad51f214d2e61
+218bf886ce01ce1137f991f7ff298a246593395a refs/tags/rb-platform-adcc-maindev_1130_release_2024.47.5
+^e60719e39ca206a30bab027b1395b1f74503a366
+02584da36e985291b0cc378855c8f68af4126d44 refs/tags/rb-platform-adcc-maindev_1130_release_2024.48.1
+^de4aa3448a7027c0dd3c611134cd872e4b49d5f9
+844f95d4dc89aecd5740ae90ebfa6639a07142f7 refs/tags/rb-platform-adcc-maindev_1130_release_2024.48.2
+^8a4af24f6b909655d33b550c5332c09c025ce378
+1c6fb6afee6b088dfc271f499e78a4e544dc63de refs/tags/rb-platform-adcc-maindev_1130_release_2024.48.3
+^5446b5be3c1753ce053436397f5d7f54af47cd64
+c28dfa5ebe0a9f7cb3bfdaf4396ef6df1be80fc6 refs/tags/rb-platform-adcc-maindev_1130_release_2024.48.4
+^1153c58ccc6b34f9ca3607212b76a84c9a5b75f5
+e84d150cee59fda01ca11db5062475a4f54f9ed6 refs/tags/rb-platform-adcc-maindev_1130_release_2024.48.5
+^3edca8b72e5c8aca483c0a3b30e6179c6820cc9d
+f4937b5d7b96de9979dfb0434306ab83949a7f71 refs/tags/rb-platform-adcc-maindev_1130_release_2024.52.1
+^2a8a9534d999452263898c3abcf2b26a58674563
+59aa4b19be95497ce358d702ae29874132a61d95 refs/tags/rb-platform-adcc-maindev_1130_release_2025.02.1
+^699dc1d9dbd3f1b7cf7c7068115dfea5cf097879
+5b7993a0ecbe5edb9bf1671f5ae099a98f7e09ef refs/tags/rb-platform-adcc-maindev_1130_release_2025.03.1
+^24166be52236b6fba19724a8b22d90e90b9ceb2b
+8762f9eec27369d793da66e8239c12ff58a11008 refs/tags/rb-platform-adcc-maindev_1130_release_2025.04.1
+^eaa877b042777f7728adef2093f6cec2336db961
+5815bcc5ac34fb21630411e070397474c72790ce refs/tags/rb-platform-adcc-maindev_1130_release_2025.06.1
+^2def2a5dcb236686992b118987b0ca18edd6392e
+530743cac4b737753423c9ecf1b71352adf02b49 refs/tags/rb-platform-adcc-maindev_2024.33.1
+^1a46ed1eb4ff5760648bfc57d2b75a88861b210d
+ed95aa10ca67937952b2b71fafa4ade649aecd8f refs/tags/rb-platform-adcc-maindev_2024.33.2
+^14c5665a4b026e668b6876c1a0ea44633e549011
+35a85b9cc9b4c01f1dd760513d51d506da950219 refs/tags/rb-platform-adcc-maindev_2024.33.3
+^644c06dd8ace99eafc3de60729ab2b03e27c7e44
+0a9cba7cd089fa50a4f5fc72b047d9211215d0a5 refs/tags/rb-platform-adcc-maindev_2024.33.4
+^5d1ea97f737f99367e94e0c0e2680fda0101b15f
+8bf405d38ecf8863948aef26910a796df8626dcc refs/tags/rb-platform-adcc-maindev_2024.33.5
+^5ee051e7b537cfa8d0cfafb437921499000038cf
+369c96e9c8ffda8a60c9555fe1d23a4d4581abef refs/tags/rb-platform-adcc-maindev_2024.33.6
+^efa072fd2608c6877cd82941cf19286c3778046b
+f458fc53a22d2b1be3a0bb33ffcb4fddf94196b9 refs/tags/rb-platform-adcc-maindev_2024.33.7
+^9ab11175d60b678e770d06fd2d6cee1d08907782
+026c10b7397622400f219daf57cfec0598da7018 refs/tags/rb-platform-adcc-maindev_2024.33.8
+^fe3e4868113495107a8f492bf2400a3b2da99b52
+503af19f221410ff56c35705645b641c2c22828c refs/tags/rb-platform-adcc-maindev_2024.34.1
+^2d3e0b580f53a0fec047e2d583b56c412155fcff
+79e1af74d385532b51447fb50672b1172c1bed77 refs/tags/rb-platform-adcc-maindev_2024.34.2
+^6499793c64ddd9e54e5e4a55a057dc3e65cd80c5
+83c26c2e17be906c4da3d04bf7f09de43c3c3c04 refs/tags/rb-platform-adcc-maindev_2024.34.3
+^f012a0c926674c17574936876de2ca0aba3a2a76
+88290578331b206525d2e7b863bc7ea91fcd92a2 refs/tags/rb-platform-adcc-maindev_2024.34.4
+^28d3c31e6034d68b4e58b682a6b5633120415212
+6eb14a7634022f644af00d76b803ec05dc6c3197 refs/tags/rb-platform-adcc-maindev_2024.34.5
+^a232c68f74844f64dd3b85025f638b4fef3dc98f
+5a28d7b07b7750730c11f0e0ff0e51fe35fc52ab refs/tags/rb-platform-adcc-maindev_2024.34.6
+^0482bce3da0a8931bf22d4ba13183e4b5f59601a
+66fdf9c49f8b25c703e17d2f7caae062ba438045 refs/tags/rb-platform-adcc-maindev_2024.34.7
+^70011731ff77b7415076ea0f83568ffa3663dbfb
+23e95fefdea298cc8a27ce28dd5b10d19387e046 refs/tags/rb-platform-adcc-maindev_2024.34.8
+^7aacbfb40b491bfe5847ae81b7172622e89e3826
+7d4ff694a495d1665e81723cfccc67aa83ecf9d6 refs/tags/rb-platform-adcc-maindev_2024.34.9
+^6d34d7ea575f9e0a5d3480d07a915b8b07332a2c
+b1b9df418b16ea1662cfe7e3643e0c1092aac944 refs/tags/rb-platform-adcc-maindev_2024.35.1
+^26d41189baa55a890fc7eb2366d2b3922ae7d473
+c0832be1f581e5c0aa98a4fc5ad91e9a89e411f8 refs/tags/rb-platform-adcc-maindev_2024.35.2
+^cd6244ce61c6cf874b9c048b12e2abb1258d6c8a
+3687239caeac7f90bc3e08f623a1bc476fde3e0b refs/tags/rb-platform-adcc-maindev_2024.35.3
+^8a76bb4552751ef4bd32f40868800590980b25ed
+ed53f4c90f3629e0d15b83d7b1af86a624149b22 refs/tags/rb-platform-adcc-maindev_2024.35.4
+^70315639c72997b6158f68b96fc5fbe7374c8354
+f581cd2d7490a2c12774dbfa59671df68e7db3ea refs/tags/rb-platform-adcc-maindev_2024.35.5
+^9ec2776109376e070c4fe2e857aba509875cd00e
+af2d9b031b9bd9ec4c435fd697ce1d21ee10fb39 refs/tags/rb-platform-adcc-maindev_2024.35.6
+^a178b7311bd02ed9416e23df9633577b844affc6
+93ba584369783e2553a5274803dbb8117721bdb7 refs/tags/rb-platform-adcc-maindev_2024.35.7
+^4441fcd7ee77ad76219f45a2cc09e63cb6a5c7d3
+e70e44fad45159d0c4077059954d8558dcf652ef refs/tags/rb-platform-adcc-maindev_2024.35.8
+^f91da44765f8508d0f4981e3391beb4d89ce9a55
+7eaddb56a70cb351212297c8ad8a479fd30989e3 refs/tags/rb-platform-adcc-maindev_2024.36.1
+^1fd5fcc8a0d5a0370e7e265588809b4154063787
+baec046d4dd9032b6b669ada2fc96a7c365b96d4 refs/tags/rb-platform-adcc-maindev_2024.36.10
+^cf4a481fb5e1e2c0c5d4320aa314aa48f38a599f
+4c7cdd5b5e8247b3419c73162c46a52d82b69602 refs/tags/rb-platform-adcc-maindev_2024.36.2
+^4d65e53587b77a7f0250463d9988c0b5f9645fd2
+1a71be8a4efe58be9c1aaf7c19cfccf66d3414f0 refs/tags/rb-platform-adcc-maindev_2024.36.3
+^cfe8bcbe1e7cd20cca4281c55ca5247586837422
+7bdbbae63063f8dd1f0750b0e7721932ccef4f20 refs/tags/rb-platform-adcc-maindev_2024.36.4
+^dad467b0ca219cb3132da61a3f442938000274db
+2c55f4cb711e4491dac51191bdd07c4221435ac7 refs/tags/rb-platform-adcc-maindev_2024.36.5
+^df9ca62df000829092a1b3d6f06ed48958c10976
+f4cb11817a0b51adafb138622e02abd835de6846 refs/tags/rb-platform-adcc-maindev_2024.36.6
+^68008383c652f3eda5d17076ee296228807b575b
+bf98f2845fc9a6718ca5c4732101257bd7dac0ff refs/tags/rb-platform-adcc-maindev_2024.36.7
+^0c5f5d37e70d74d0dedad884aceb190ba326dc20
+80b1f11ff755fb824613e4a6f05e1b2ae0bfedda refs/tags/rb-platform-adcc-maindev_2024.36.8
+^6710fb03d1e18a244f1feb413e24f8c3c3744e84
+46b87f11843c1df22abeda6b23b50f3682ad0335 refs/tags/rb-platform-adcc-maindev_2024.36.9
+^6ca440bf30af6839bbccdeb9d07c737ba77a4096
+3fbbb30f4aa2e84f639484ee8fb6413d55a48a0d refs/tags/rb-platform-adcc-maindev_2024.37.1
+^4e087d49e82f38b4838020f4eee4f1c7e7c9ad7c
+e4bf8183a15433799ad8b7f2489cd32256103c50 refs/tags/rb-platform-adcc-maindev_2024.37.2
+^3ddcd101fefa0a1e18a90807da76a0b4cf207e0c
+41a66df1694d42d4b52946644f9ae52630ba457f refs/tags/rb-platform-adcc-maindev_2024.37.3
+^4d364caeb05c72595fed846ee4910e1728ca91d0
+0cd421161423ff4bb754b8de45d915c14267c72a refs/tags/rb-platform-adcc-maindev_2024.37.4
+^6410bf76bca3fb509070654a543d81e4385c3d79
+c74584c5fe22f22eb0308d7380cafd66cc0499d7 refs/tags/rb-platform-adcc-maindev_2024.37.5
+^53960791439d57187ee8820ea6c8aabcb1b5c165
+9051cfbe2a88ec21d7da3e5390b248eab87b9806 refs/tags/rb-platform-adcc-maindev_2024.37.6
+^85b6ce7a90449ba608de1448c3973eb888bd5f8e
+ddf62b67854c970bc7b126f32b33db1b4192a02b refs/tags/rb-platform-adcc-maindev_2024.37.7
+^c3c781a72438c4e861b8db4c751f29ac4b647ac1
+bf530af0c076a3a71853de69d193c48dcf70441e refs/tags/rb-platform-adcc-maindev_2024.37.8
+^c71f62c662885f8cb35ffff7942fdfc78ab12bc7
+0faee5c4e7e9b4c9ee1b467477a704cb29a3dc68 refs/tags/rb-platform-adcc-maindev_2024.37.9
+^3aa112bd14028653ccb25a3228da00049e6e1f6c
+f5c25579e73ce0a8350b23190cd117b43219fd25 refs/tags/rb-platform-adcc-maindev_2024.38.1
+^8cc4f9b7b6346be3b2f82166ab956a7712ba6707
+f3f21a659caaa98ef0b1e0a0b8297088915a9f8f refs/tags/rb-platform-adcc-maindev_2024.38.2
+^7b687dcf12c2e0a8304d342f2fa2f56d144d7953
+bda35c2fd6085b68be3794ef3e8e8d46a09568b7 refs/tags/rb-platform-adcc-maindev_2024.38.3
+^4112d9f4669848473a1637c3f7de9279b3284909
+c713374b192a026ab9e6e3ffa0645098592d6a87 refs/tags/rb-platform-adcc-maindev_2024.38.4
+^800c97fc4f6cd830953eab85a339b8e1f36fc555
+903c8e2db26614aeaae26aff8cce34265bfcc696 refs/tags/rb-platform-adcc-maindev_2024.38.5
+^df6dc041937b2b9c40eb8d7166a10b2c643c5f0b
+658c42fd3d15c5136a6b69167e9b348b3ccbd16a refs/tags/rb-platform-adcc-maindev_2024.38.6
+^7d9f6402e34c5d0e3a3454a1acf8350a846f110b
+9933bb956a6f6b740a0533ae44fe8b76a5efaae4 refs/tags/rb-platform-adcc-maindev_2024.38.7
+^a795c22e4dda4a413f5a002f9a9b05985d3c3f6a
+d5e2a7d91b9b6bb5662f66659714f98649f26b6a refs/tags/rb-platform-adcc-maindev_2024.38.8
+^dd8962408fea54148e287b428f181ac297276205
+300e8053075721e9146991477b31b9216226e7a9 refs/tags/rb-platform-adcc-maindev_2024.39.1
+^2755a0953f58b9eaa2ad58921288696c004ef5d5
+8070f6b2f4f023cfcc2ab463eb80ffb73546d113 refs/tags/rb-platform-adcc-maindev_2024.39.2
+^1f827b38e7aee7f51ba27efea44296ece9e311a9
+4bc3718257f5bb438485b001e82c4f017148708a refs/tags/rb-platform-adcc-maindev_2024.39.3
+^f99186b0259dff5e879f4ad5a7760df11b39a2bd
+4e84b5e0e52b9f139ec09cd6c0d21f4c0c9b1cd2 refs/tags/rb-platform-adcc-maindev_2024.39.4
+^047c8d318a94a8190f3cbabcfa5868f65c78d73a
+fc9372eb91957b17474127c2bfdfd2de0781e8b1 refs/tags/rb-platform-adcc-maindev_2024.39.5
+^bf8e782158f04bb152306f76bf2f01dbe6afe12c
+de825733ef56797f9d6271b193ad7af78c73cd8c refs/tags/rb-platform-adcc-maindev_2024.39.6
+^ca9328576a629a22a1268120cee0257e076b6d7d
+33a16518e98f6e61f75b241124e3461fc2316c0b refs/tags/rb-platform-adcc-maindev_2024.39.7
+^121ce4ec9ddfdfde30b447f64d38b295e0981cde
+a4b981d6d3b0f2bffe7dcbe643a5fbaae9068376 refs/tags/rb-platform-adcc-maindev_2024.40.1
+^18ebce02c6e039ceac855b92046847b3b86e05d2
+13c51ca28a81eb0839c66ee0bf3e9bd40b50afc8 refs/tags/rb-platform-adcc-maindev_2024.40.2
+^8722b584da76ef61d440df457c940930d96a5d3e
+a2380297283feaca4db30dfe3cf5c3f674db2352 refs/tags/rb-platform-adcc-maindev_2024.40.3
+^86c8eee10c9e75fc55925b155005c78a74b5b6f8
+7b41ca1cd08da401d083720b71ab0eb1fcf87150 refs/tags/rb-platform-adcc-maindev_2024.40.4
+^54589c029fa994413a6b04d859fe415e776aa3f0
+3f481e2956762b0f3072a6baa6348bb634cbdaf8 refs/tags/rb-platform-adcc-maindev_2024.40.5
+^5d20e184edc6b73383b03ef374708432784b8452
+71c32516e998297cec75ca34550be389093c5358 refs/tags/rb-platform-adcc-maindev_2024.40.6
+^718e24886d7b69bc50c2ea6dd3d1ac4c419d2e75
+126ea7056149e2da5829703a90918842c1322136 refs/tags/rb-platform-adcc-maindev_2024.40.7
+^9b85871d84fca9058349d6c764d1e34f860126c8
+904605226f7b36baf1b4fd4c5492758ec7ce631d refs/tags/rb-platform-adcc-maindev_2024.41.1
+^6a06476d8fa5cd50aab5d71190565733312fb34a
+91b5d6229344b562597b9d193fa6a21df6ce4933 refs/tags/rb-platform-adcc-maindev_2024.41.2
+^61746af7ccee57fdb6094f8ad752f95012402ad5
+c2d397a5dc8fad442f8b8a2cb7897a4020e76dbd refs/tags/rb-platform-adcc-maindev_2024.41.3
+^94d6b77c507b71fbfd14b1a71ebc9a06f8773aed
+3f8a090bac20c437a92f724374e477c166ee35e6 refs/tags/rb-platform-adcc-maindev_2024.41.4
+^4fde27ab98e95a3413d0beb4d4d4479f86d6dd81
+a22671b339af2dcce450bdebb23bfae799f0ff8c refs/tags/rb-platform-adcc-maindev_2024.41.5
+^c85fb9b8f956633021382d8093cd33d29cd0fcb2
+a0050b7dd8b18efbbbde95a1998f7ad7e24dff93 refs/tags/rb-platform-adcc-maindev_2024.41.6
+^47fbcd2e760b6d7f2e1ab5fe0e31f00fb976da2a
+df02134009d140a4cab9c3f63ed001991c8410b4 refs/tags/rb-platform-adcc-maindev_2024.41.7
+^ec29fc1f9e323555b481f9c6bd8b4082268714b4
+a11df2c45003b4a0324b72c8568b5c80b63f5c1b refs/tags/rb-platform-adcc-maindev_2024.41.8
+^83f0d796823b800b3fa3c1bee06c1028768a7a8a
+0449bfbaf601ae7403495bd8e7fc4920765ee96c refs/tags/rb-platform-adcc-maindev_2024.41.9
+^cb7d3cd6b1a78a84ea573cb7687092251de8ac17
+b07e55d7d8de9f65207234aabea3b377c0f25dcb refs/tags/rb-platform-adcc-maindev_2024.42.1
+^1daf7b6a1baf850b6f6465413703d403c228d44f
+14f86c02beddcc553747cec73e8a2fab3f79d45a refs/tags/rb-platform-adcc-maindev_2024.42.10
+^2ceb9eddb3e9c128312cd7a842b70f8f7e8e63c1
+cf3d807e4f77a906a8c159c8e4daf75f72a7328a refs/tags/rb-platform-adcc-maindev_2024.42.2
+^92f8cbcd5f0da174f3bc06abb3e228dccc54d1cd
+c0b131b90d3cea2eb79ab91299a2e9f5cf1dab9c refs/tags/rb-platform-adcc-maindev_2024.42.3
+^eadc0b6194fda56c9f0b627f9034b97450b9a3fc
+a171d6b96a6aef53b4499a343f59e101a6e51729 refs/tags/rb-platform-adcc-maindev_2024.42.4
+^7e0e61726bd5daa308399f8a121f35edef40c80a
+d2aeb73b74d3d48342361f07452f57f9a6284903 refs/tags/rb-platform-adcc-maindev_2024.42.5
+^98cbb7622582b2061ab62abe166171b5664bebb6
+477cf711291d1dd69aeb489f78655471056ec8f1 refs/tags/rb-platform-adcc-maindev_2024.42.6
+^7feb325df62d042c2ad754a4d14c8edf9aa72e27
+e02a28360714541f66dc98f3c3ce0d553ca9a5c5 refs/tags/rb-platform-adcc-maindev_2024.42.7
+^a4d979f11232ca97037ec32337dbcc0495748265
+09cbb89292ab4448fad1f3ca146e3b3bc42cbf52 refs/tags/rb-platform-adcc-maindev_2024.42.8
+^572a67ec8fbe2cf4c6553b4b74fa5469ddd40fdc
+fa313ba40603be4bd6313391e230ded14124d47e refs/tags/rb-platform-adcc-maindev_2024.42.9
+^09ebb77a60496da5686c21463a83c49e3850a22a
+e9983586729aa42c4a538e4a2d39ecd90feb9448 refs/tags/rb-platform-adcc-maindev_2024.43.1
+^6bc1eeb018d1b041d53c0777b57486f1747fe0c7
+2b7535d2881db310921ddcb80d9a78b092fc5c3f refs/tags/rb-platform-adcc-maindev_2024.43.2
+^ecfabdd503ee127b96a3d39ab174ccd76921828a
+9c56c0e62061f14f7371b61b3f4e640bffd5dbf9 refs/tags/rb-platform-adcc-maindev_2024.43.3
+^5742a2caab8ce0b6f285add4e36da664cd5f3f0a
+70ca948241f1b59b7cbc06e53fcc95343e62a235 refs/tags/rb-platform-adcc-maindev_2024.43.4
+^0f010412892fa5576521f57f4e5735650c7bfb6c
+b63fe82866c0af5163b1283c57d62d85285dd0c4 refs/tags/rb-platform-adcc-maindev_2024.43.5
+^61ce6bfe8475410e253c093e9911e6a085d1682b
+fdeefac54e9b255f274523415fa7513564afdc71 refs/tags/rb-platform-adcc-maindev_2024.43.6
+^4bf9497820c55b787fc65a62154ec0a97cf6f77f
+f72fa048bd899eb8dafc9794a44d41bdfaae00bc refs/tags/rb-platform-adcc-maindev_2024.43.7
+^12369fa97abb7cac1b750a8f449410bbb422c88d
+328ebdc3a2027becd7fb6f1fd3f13a719af5279a refs/tags/rb-platform-adcc-maindev_2024.43.8
+^1b7c86d242e22cde3eb4fa6f6f9bea640450048a
+c3f63474880d8936fd9bd9e14815bd0b1d4230d6 refs/tags/rb-platform-adcc-maindev_2024.43.9
+^9164294393d40bbf60d3ccf3c6a16b492b0345fa
+65a224268fa3ce701529b9d63798363bf689436a refs/tags/rb-platform-adcc-maindev_2024.44.1
+^90da64318bc1132d86b1fe551f39c279d02003e1
+26cbd9689a506d0065dd540204e27a4cba55ceae refs/tags/rb-platform-adcc-maindev_2024.44.2
+^96f4f9722ab045ee24e3f213b1d91a173a3c61f2
+c9c92718e6f37757bbaf1fcdf8c189102f8ef454 refs/tags/rb-platform-adcc-maindev_2024.44.3
+^93d37e761587eeab7efed3a4c7735c180a2d7a98
+d8ec5ec3cd9c50ac767b3bbc10fcc6009ee4f52d refs/tags/rb-platform-adcc-maindev_2024.44.4
+^ede1e1569119229981943212b5dbdde0bc39404c
+81ca7f62775dfd7c8186701da3fbeffaaab188da refs/tags/rb-platform-adcc-maindev_2024.44.5
+^2b80a1fd0c48a826c20f9992b9b5e449783dda23
+d64e48159bbde93609e11cab4f236125e05ded48 refs/tags/rb-platform-adcc-maindev_2024.44.6
+^41743d8bfef4ee16f6d05eb57733c1bba6724ac8
+c2296df3bfd3d734eefc51bc65b439f5234c6e11 refs/tags/rb-platform-adcc-maindev_2024.44.7
+^d47a8dc0ebf799d68f3d2e8e133f788cf295753d
+c0fba76a560486abac55eb2a62d584a0e005e6b8 refs/tags/rb-platform-adcc-maindev_2024.44.8
+^a4388b148b1ac7841b9d7c6ec178c5b030a6ee27
+9b6a3f346a26c0a6ff326c85c0f7735af3f6e1ab refs/tags/rb-platform-adcc-maindev_2024.44.9
+^df12068e907184a60b861a7c696a17f6955a2d04
+73d94a1e5300757798ddb0c94cec3e702162a0e1 refs/tags/rb-platform-adcc-maindev_2024.45.1
+^81739cf9acf1184395e441fd2a5686b804e75172
+5e177cd0dff40d3321f6a371f439271901233951 refs/tags/rb-platform-adcc-maindev_2024.45.2
+9d77cc4b86919755cffd17166433eef55b92852c refs/tags/rb-platform-adcc-maindev_2024.45.3
+^5e177cd0dff40d3321f6a371f439271901233951
+a5116a2b689ffdd0eb2d68c60702411e56099697 refs/tags/rb-platform-adcc-maindev_2024.45.4
+^60e19d88184cc9959b909d1ddaaa88d963914fa8
+307e2114534c9261bd13b69b19a5b522e844e78a refs/tags/rb-platform-adcc-maindev_2024.45.5
+^640497efe54a19d39a0dd69c4da163a3bbb64996
+231a2a74c4fe635a8e3ec82436fdff91ea8bb265 refs/tags/rb-platform-adcc-maindev_2024.45.6
+^1f628d44b71e568dcd85bd8aa7168bd69d13c49e
+2b59a5f1c9650b03ab3e181a9a940c2f35ec7682 refs/tags/rb-platform-adcc-maindev_2024.45.7
+^692c4ea2aa27b121a262f733416cd9c2e186e50c
+a78a935619c810ef7f908fa6cb30e554eb5aa27d refs/tags/rb-platform-adcc-maindev_2024.45.8
+^776f606da838429dc897f36ead8cfe8d61ca8f7a
+afde7915327f4fe8f0da95fc0cac5ebc09a0986f refs/tags/rb-platform-adcc-maindev_2024.45.9
+^5aa457cad10c816a3cd0d21567d26dbdf41b4366
+7df94eef1360f5208cc738490408c98f651e4a8e refs/tags/rb-platform-adcc-maindev_2024.46.1
+^140ec2582dccdb3b8b4df2367f73ce9a513ea6c2
+4cd185cc2ce1c8071d305e9f4c595bd534d6bfc2 refs/tags/rb-platform-adcc-maindev_2024.46.2
+^2cb58e85ceab3ad2503a43f19bf5985323113e5f
+17f035719c4b9ab3cdefecea5dd98f9bed419831 refs/tags/rb-platform-adcc-maindev_2024.46.3
+^4cc668a4ed86a7e4f62f882a2915e3cdb9f5eaa5
+81146ea9f992c168175ec16df5a11b29b51dc33b refs/tags/rb-platform-adcc-maindev_2024.46.4
+^008aac161a28dde40c8fba189b52602cda704167
+05c592e544cf93e38edb1d430158697b052bc771 refs/tags/rb-platform-adcc-maindev_2024.46.5
+^2377e7d263643ceca4ca0c4ca9d0dc60b1969043
+14dd8f42a3bbfcbc247a34eed0101feb3c96f1dd refs/tags/rb-platform-adcc-maindev_2024.46.6
+^404234088aa127f76bae9762722039db0f2e83d6
+2f3db377255f7e692c62dadd21bb921c697054f3 refs/tags/rb-platform-adcc-maindev_2024.46.7
+^7628f9121a2e72dba966f8abccfa371ab975b94f
+d38e0c803a1edbfe76eb28c02324fc253adaa9ad refs/tags/rb-platform-adcc-maindev_2024.46.8
+^b7d470b2ab375b54879d61b088a7a29463d99229
+4e6d3ee1d267b7264990cf7812f6c7f7fa9eff9e refs/tags/rb-platform-adcc-maindev_2024.46.9
+^dc3ca93737664032199ba4bfce219aa56306cb43
+35cd90236bead055348a257f6f78f8dfcf665195 refs/tags/rb-platform-adcc-maindev_2024.47.1
+^d70b83188e9bba46465c8cb8f73e38afb3d176a5
+def008130c0aea0e31fb45fbabc971d1ddb1c5ea refs/tags/rb-platform-adcc-maindev_2024.47.2
+^5473984d267f231672c290695df35013828d87cb
+59c66f0389959b65b79f26668904a03c2c8f6046 refs/tags/rb-platform-adcc-maindev_2024.47.3
+^0a465f846464c2755273f30271e8af60274deaae
+3d19c196cff9bcd25507fa45cb2dee08beb78f87 refs/tags/rb-platform-adcc-maindev_2024.47.4
+^d9c74dedd08b63ec93d4777b70f0848efb468e28
+81bbd1fa395bd4062e12bcdec8cac8ca1b5132e7 refs/tags/rb-platform-adcc-maindev_2024.47.5
+^7039c3e3ce51339516473a0ee87e876379255846
+6c9d9d2e9278762b78f48bb65fc6ba56f8d47638 refs/tags/rb-platform-adcc-maindev_2024.47.6
+^11fc6924e23eb01e58a4e7f5df7c8438c55a802b
+052df8c26d91018cf53a3918dedb3587b9cc2828 refs/tags/rb-platform-adcc-maindev_2024.48.1
+^10c1884eea773699d7e984997152b9dffac42629
+fb9c98441819049478dadf0d52bb66b5fc5027ea refs/tags/rb-platform-adcc-maindev_2024.48.10
+^fe3a72bffbb7473b56d76cf29f257883ff857550
+c8d06342c20d69116854f9a471ebc676c9d77f1c refs/tags/rb-platform-adcc-maindev_2024.48.11
+^0d3491cd8eca2e91df52d1b96b8d33496176bcce
+bea465bf939062c0a56c510d6ab7ace6fc63aa47 refs/tags/rb-platform-adcc-maindev_2024.48.2
+^9ebf91802a730d87e4733a9c7b1b4d9b0694f4d6
+3aaa15986bc7cd0706251d07ad4308b4b4f1f14a refs/tags/rb-platform-adcc-maindev_2024.48.3
+^e5315e8a2efd408b9c13fe3f4b2a6a4d5a2ddff9
+a77f3d089a12e6616b323e14d0657943e3a5780c refs/tags/rb-platform-adcc-maindev_2024.48.4
+^6f465f7d382541cc1069bca41ea758feb1cd29a4
+0636d1e2f8c9a050dd3b0c9245ed8ea9874ce727 refs/tags/rb-platform-adcc-maindev_2024.48.5
+^676e7162f24d308eb4a63fd012682df34249ec2d
+95110da1312e5cfa66df0455c79e188c04c137b1 refs/tags/rb-platform-adcc-maindev_2024.48.6
+^0c0f6686cd8276248a82665b4169a471d600f905
+fcd7f67d365873b9d0ebd0d6db3565861e44b886 refs/tags/rb-platform-adcc-maindev_2024.48.7
+^13145af6e6b8eab8d9064c479e95b2950e5a1a9e
+f3e38068e00bd96403f318e3b9b6bd66973faeb2 refs/tags/rb-platform-adcc-maindev_2024.48.8
+^e6b4b728ca7dbcfb84805ef59605a6d3cedefee8
+6d4f04889234f18697d13f8f7d6fee34bdcd71d6 refs/tags/rb-platform-adcc-maindev_2024.48.9
+^5debf9eae718b5cff7d246adf9709d80f81cb98d
+0fdca9086320bc82faa38704fde8c11a0c633fa5 refs/tags/rb-platform-adcc-maindev_2024.49.1
+^6495ebd400142c06935dc1a11b80cab1b0064072
+b8872c6151e039caa0832bbf6e5f456d1b3cf5e9 refs/tags/rb-platform-adcc-maindev_2024.49.10
+^77e11fb1193267b40a424f94dbcaab6e66ef4efc
+1ab98db29ce51b817eaa223a9c2a5f78cf803cf6 refs/tags/rb-platform-adcc-maindev_2024.49.2
+^52546b5687906e5721d04c495ebfed71014f585b
+95cd799b9014849bd88c4d22c57182ae48762e88 refs/tags/rb-platform-adcc-maindev_2024.49.3
+^c6e7884fb76b138205c6eda3ebf21998acfed383
+b2371229ce46ed2fef001991429bc2863d569419 refs/tags/rb-platform-adcc-maindev_2024.49.4
+^1be533d5187d07096c3dd9c85257f49644407170
+d5602b03c2216acc80b3504ba9a6a28c896e0eb2 refs/tags/rb-platform-adcc-maindev_2024.49.5
+^525db26fc3f61c2ab3a2b475bc2ae5b083dce918
+6bc217cf8aeb139cf7a10b3547c8bb5d7143c1db refs/tags/rb-platform-adcc-maindev_2024.49.6
+^d8420655d75ec36f6e2e5452a4f2062c41857599
+335e796ea119d91b3525e89b60078bd42cb80492 refs/tags/rb-platform-adcc-maindev_2024.49.7
+^3054dd00b9ceb9b7f15a3b55d77865fc2c2fd6fe
+5a607015a96b729dd3fa34ef73c68e06f528eba2 refs/tags/rb-platform-adcc-maindev_2024.49.8
+^f205b925e256dfa41c336eab0a36dd2b594a4e5f
+f0e232ee73f31cc064d0dc83e7d6dd2f19c4597b refs/tags/rb-platform-adcc-maindev_2024.49.9
+^a2377cd0e804292bd1c4b6ce3f331adad33f7173
+24236d692548b05d549d107b10a5fd760c3ab3c4 refs/tags/rb-platform-adcc-maindev_2024.50.1
+^e378ac0f2559a39c162c480d4949c21086f8c80c
+41ea88c6fcedd2106cc69d429660a486af9b409e refs/tags/rb-platform-adcc-maindev_2024.50.2
+^97bf8670466d7fcf44108313be8cc05b3d6f76ed
+0e5d067ffab0bf17266f810839fff68369e252b6 refs/tags/rb-platform-adcc-maindev_2024.50.3
+^e19a8d3bd62016af1caf710b84cd8febeed52ae3
+c091679bb04174b035896582fab7d4588e2ba79d refs/tags/rb-platform-adcc-maindev_2024.50.4
+^658be2aa2fd70934af110df44cda250d8368eb2f
+1ae391a3daf149f9c3df91573a99c29f32653f44 refs/tags/rb-platform-adcc-maindev_2024.50.5
+^0cd863caf5b0f24b3ef8b41ef22791ba29fde64a
+81951ae9256ca10b94b8218d26d998708260b263 refs/tags/rb-platform-adcc-maindev_2024.50.6
+^2fb444b711655a9df04b1a5e7dedd5e10648b6a7
+3bc3bb8fa4e894ab4a8110fe54ebc626ddcb0ce9 refs/tags/rb-platform-adcc-maindev_2024.50.7
+^bbde51e96c6e4cd9679ac9bcec1c00a5eb67a3c4
+8a5d4705c94559c4b4f1e6c8c05dc4f4e62ece24 refs/tags/rb-platform-adcc-maindev_2024.50.8
+^fdb015e2e9cc315f7b1877eb5b4c7de19dc30b51
+5785f40c27fc1efc995fdada1c764d25a4d26ab6 refs/tags/rb-platform-adcc-maindev_2024.51.1
+^cf0899acf65d4195485fb8d3119fa172b74189f4
+a1be178213a749a0fcaaf9d9dff1929df9403757 refs/tags/rb-platform-adcc-maindev_2024.51.2
+^67d4538c950a8f0da3e1dd0a1d5f543209bde937
+a43db2a799377df7daeae06873700ae864236aae refs/tags/rb-platform-adcc-maindev_2024.51.3
+^5768117e0c6d397d9a74227d35c372d3e5b16511
+08e5d330152d63fe0fd01785e51cfdfb4de8ed30 refs/tags/rb-platform-adcc-maindev_2024.51.4
+^fb9922fa2a5e5487c6dfeac41750c7377cd0c9e5
+5bff687e0af32ef51d8d33d24213939cfbbed0b7 refs/tags/rb-platform-adcc-maindev_2024.51.5
+^a03a6a6a388734c3d556cb0b60780d7cfb4fe5a4
+37cc28c39766df6b4217bb507efbeaccd5cf8671 refs/tags/rb-platform-adcc-maindev_2024.51.6
+^83e214d8cb277b90754b364c3c3343e1332d6545
+ffd1dc7027825942a6c24eb5f5b1d4424e7dee3d refs/tags/rb-platform-adcc-maindev_2024.51.7
+^7702f344a3ab91eb9e2afbcf658a256375c4730e
+ef72de7f59cdda0d7c0164903eaf2a41ccebdea2 refs/tags/rb-platform-adcc-maindev_2024.51.8
+^99ddf30c4dc7873325de3f88be39ab5150b3c6b8
+a61a9c242975a1df5dcfe1d1e1d727fb50773a78 refs/tags/rb-platform-adcc-maindev_2024.52.1
+^b62cc3f9a7c2a3276a3672e72fab863ecaa9c14e
+04992d9d20934be58e912a072e986e6c896de7e8 refs/tags/rb-platform-adcc-maindev_2024.52.10
+^44b7c3fb79610380aabf67a08d2c6efce5692043
+7672045e8034c2e1ecb35d2c037e052cf44b4e12 refs/tags/rb-platform-adcc-maindev_2024.52.11
+^27e707f54ca86dd4834fb2605a7fef4afc90114f
+42fe7e16d9d6e81a394ccbb8dcbd05471ad55256 refs/tags/rb-platform-adcc-maindev_2024.52.2
+^0d1e9099620b2778e101cdd43d006825eb185cdf
+59da32cea341bc34a6a271f9cbaccd3c804c17f5 refs/tags/rb-platform-adcc-maindev_2024.52.3
+^6d09a6b2c231d84088d8ae42294fc540e121f00e
+e30f5fa0bfe58d4d10649c88e7d95e920263850f refs/tags/rb-platform-adcc-maindev_2024.52.4
+^77c25c1aa64c287c2d108afce63a5ea363fc82f1
+41aab0b3e544c5fcd743e054c017381afb2ff2dd refs/tags/rb-platform-adcc-maindev_2024.52.5
+^cf02fafa9722bcf4b9e0828efed535394b8b693f
+bfb855ada766a28ebb330c02de58b0e082b0cc79 refs/tags/rb-platform-adcc-maindev_2024.52.6
+^afbcaa628a246d651af5f052ab4c2439a8987f33
+e3686e1e6cb38b146c1dd15256d55795a4b54586 refs/tags/rb-platform-adcc-maindev_2024.52.7
+^c638d24b89c788437be01638bc9d8a8aff169bf9
+25d0036b198351a0b515c57febf64efc7e41a865 refs/tags/rb-platform-adcc-maindev_2024.52.8
+^ea29d137e8abdfd49ee2725b97cb79b6f19959cc
+d3c15958102976b5e8ed43c1131d16a3c6b81fc0 refs/tags/rb-platform-adcc-maindev_2024.52.9
+^5775c65332570d617172e9c75c174f778d36aa18
+e42d7c278f2bb8c7dfc7196e20267a05535c20e8 refs/tags/rb-platform-adcc-maindev_2025.01.1
+^12e4a8948470867392e6646bff0216c32df8743f
+58b7f1053ede1943624fcfed289a1609b0885ba2 refs/tags/rb-platform-adcc-maindev_2025.01.2
+^be0d43a6dcbaf69aecffd44924902e382bbae746
+87e7f4bbce6561c3efc5826b15b2b4bb33d5d784 refs/tags/rb-platform-adcc-maindev_2025.01.3
+^76be77f42c0d6794cff68ed0f12c5e16612fbab7
+039751719d4a683526e59048bb2e3bfc2241216c refs/tags/rb-platform-adcc-maindev_2025.01.4
+^4eae4e2268d5149b14fb8f887b095b5a662de5cd
+f86c41bd663e60eb84834da9ff3f78d6cad1b2f4 refs/tags/rb-platform-adcc-maindev_2025.01.5
+^d723bd379381cfc926b7700212cb92d05c60c72e
+bd5eb61648b56be16bc07ad001e12c406e4341e2 refs/tags/rb-platform-adcc-maindev_2025.01.6
+^a4a22d27eba99641664c67793b4aff60c2e63938
+c92dcbf8b8b86d539c5205d00f47847675b3a175 refs/tags/rb-platform-adcc-maindev_2025.01.7
+^5d7731852696f23ad579f91ae2c0730e79d35d1c
+8cb27a4aaa86c31da6bc7709d09df1112a6aef7c refs/tags/rb-platform-adcc-maindev_2025.01.8
+^f173291318f881b25ea944912bf54083f08e9a6d
+7f4a2eb8bb714c624cfa3251aa33b139a676bfdd refs/tags/rb-platform-adcc-maindev_2025.02.1
+^fc0d53ba118709ca6465d88768ed1085efa3deb5
+2d39bc1283b31363e3d25e6299b4e846b8216231 refs/tags/rb-platform-adcc-maindev_2025.02.2
+^a0fb4636e4b194d953d8668c83d299007367adf1
+9a6e0a8a3dfcd8a399270d95e425259b9da9c3d9 refs/tags/rb-platform-adcc-maindev_2025.02.3
+^31c2dc14ea22c3ffb38252779f1d3973658fec34
+c2d9b292198d846d7b8332a3df854f6f12f25eaf refs/tags/rb-platform-adcc-maindev_2025.02.4
+^9836a961147986db98ab200fcc7e111153cf9997
+89e7b23868924713341b018c58a8bc82c8c51e0f refs/tags/rb-platform-adcc-maindev_2025.02.5
+^1d37850cc0b76314c06b3806efd7d0d800c60099
+31b78aa31c8214b99987cdab7cd0b240de916694 refs/tags/rb-platform-adcc-maindev_2025.02.6
+^d1ecca356d7e8730decfda708bb12e41f4190789
+8a86b585d465174babaeb091195231d4fbf625e0 refs/tags/rb-platform-adcc-maindev_2025.02.7
+^33fac54ab130c575194b2194ac1a4174ce74c4c4
+313d43806a366efce903f38a2591b66a26def13a refs/tags/rb-platform-adcc-maindev_2025.03.1
+^2e8bccec38e9d40067ace70e996cda95221e405c
+828eee82cd9bd1dbc38626065866f4b5eb9b342e refs/tags/rb-platform-adcc-maindev_2025.03.2
+^c5250a24c983536db8deb2adc1cbc82cc8cf6d45
+05c88fd82c0a89920b6ea621f4dfa9b415be8dd6 refs/tags/rb-platform-adcc-maindev_2025.03.3
+^50feffbedd19589a82264bce1efe1bbf9b8d264d
+8415dae4317953f77f2548f8197bcf4f0ef80064 refs/tags/rb-platform-adcc-maindev_2025.03.4
+^2f166b886b06bca6c9850732d7ddbea28c21e26c
+f35741a40270a209f4b0d2ec8ff013e298142de7 refs/tags/rb-platform-adcc-maindev_2025.03.5
+^d49f55449b2edd0e292026e2c916d7b6481cedf0
+c5056793b4b52b492b794438a6f920e2d293c999 refs/tags/rb-platform-adcc-maindev_2025.03.6
+^2f7d96ed3342ea9666234c81784937ddb90fed96
+2f3d212772dc79ca4efa914a68f0376f24dac2c8 refs/tags/rb-platform-adcc-maindev_2025.03.7
+^1bc74e8c21f0699867a0f88a0d47cc8ae935b827
+6a955f731cb9df381298fdcf5f4e36ac68ed2501 refs/tags/rb-platform-adcc-maindev_2025.04.1
+^5e743722dc9d4f7459979a141632eed6fa9fa2e2
+71154ee69efa9ce8b918fc374c392cef3d0ff5b2 refs/tags/rb-platform-adcc-maindev_2025.04.2
+^f40c9cae2698ddd7e28c27c15f9d79cd7f5a40a8
+f9e95fcdc96066de042d6d9fc65ebc083ab357dc refs/tags/rb-platform-adcc-maindev_2025.04.3
+^dc908935b5abf39d5bf0026dbb2c17fed3438a62
+e7159a7f5e88eee15dc31c02e87dd920b6414a56 refs/tags/rb-platform-adcc-maindev_2025.04.4
+^85ebb7f1b6c18aa7ba7ae8fa326f10a184f1468c
+004fa4c8951ae06b9cdd44fa1798f956340647d3 refs/tags/rb-platform-adcc-maindev_2025.04.5
+^760e0256861fdb9f98a4a04ca2b71d24a5b8b72c
+2977fffafd3a0d36a03e9d85d306543eb49e63c9 refs/tags/rb-platform-adcc-maindev_2025.04.6
+^a5276a4baea2bf961f4561d528015eef11ecc29d
+3d250cac57e6045e39255d047f49cc0f73645ef3 refs/tags/rb-platform-adcc-maindev_2025.04.7
+^0dd0cb218aa5b6ef97e115eef4348e91c1051f7d
+7debac64c195b5d9694734a4c8d346574260cbae refs/tags/rb-platform-adcc-maindev_2025.05.1
+^00214e3d933c632ad79f2fb80de9a68653646330
+58e1a3e627c27c89a0155628bc7138690b4a8f8c refs/tags/rb-platform-adcc-maindev_2025.05.2
+^23f9c3069817636c43ca7c649030c2369c39e52f
+f0ee87b5a1bc04041d5006ab4da6ba2a05a406e5 refs/tags/rb-platform-adcc-maindev_2025.05.3
+^a283c40f39997496b195ed67dc7f61a23de4db31
+a5d0964665b413ed9bd907fda3693cdd32fb3169 refs/tags/rb-platform-adcc-maindev_2025.05.4
+^b6fcadd6e0a71c1ddfb754c137c97651182c92e2
+12e938d8466d1ab51ff90ce4da2646288c451dfa refs/tags/rb-platform-adcc-maindev_2025.05.5
+^0d6dfb5f55ccb26d4e885b24e9f0c00c91b87912
+71be36d8d117a60ed109e2228738772f5a2af962 refs/tags/rb-platform-adcc-maindev_2025.05.6
+^ea9cdb852b4850914eaec52553bccc504f8934a4
+93aef436eabcae2a4df4d5b3af9e7b7adde2ed5e refs/tags/rb-platform-adcc-maindev_2025.05.7
+^84ad1083bd7aa8c30d7da89ca48f03604edd04a8
+1c48395a752d73bcf36dee9ebc521ad8b5c12469 refs/tags/rb-platform-adcc-maindev_2025.06.1
+^dea9e58e11777a3dc0a499fbe97c0d2bb348219c
+8fe59f0289c1a778e313a9d86575c05f00c215ef refs/tags/rb-platform-adcc-maindev_2025.06.2
+^8197faab751d6564955385ae5d665918e9008919
+98d5eb3591a5d89bd0dfa010009cb10ee9590f30 refs/tags/rb-platform-adcc-maindev_2025.06.3
+^134c6b3deced936962bd3705a160cb73432a35b1
+f6c2d04aa67607f3023401ec2b828df3e361aff2 refs/tags/rb-platform-adcc-maindev_2025.06.4
+^c648139bf830d531b1bdb402442765c718fcf3f0
+54641fbd3e6cf45ce06777fe4f64387bee0c874f refs/tags/rb-platform-adcc-maindev_2025.06.5
+^4a8920f409cabfb6b020e4eb976d39cf116875f7
+7dd4a053ee4c3d6c9901974ce61845fd8b42e586 refs/tags/rb-platform-adcc-maindev_2025.06.6
+^69465300631e0efa145f5e08f23ed1b265c13ff9
+23ea71f45691c4ca271c5b7cb664d9ecbd4fa60b refs/tags/rb-platform-adcc-maindev_2025.06.7
+^8c66acef47df45aaebc03d4fd84533091ee76e0f
+1141647a89d1f6e3ae81a5e30ce3a349a71e3807 refs/tags/rb-platform-adcc-maindev_2025.07.1
+^1c7b9e8c0d98fecde5fc064905192465b91e9648
+a3345e00a649885b6ce4d2e8456333953ea3d593 refs/tags/rb-platform-adcc-maindev_2025.07.2
+^68c4d9a97118706c2bea2749760a446678e4df6f
+8868bf2ca51fc9e1c8efc4c0ff7323895a0bbf42 refs/tags/rb-platform-adcc-maindev_2025.07.3
+^434f270f123848ef0ad85cd55905869c4f8404ce
+eed9f2997540e5a4777809d09dc32096e471cf80 refs/tags/rb-platform-adcc-maindev_2025.07.4
+^8f8933ae314a43acf112799a0afef9266cf407dd
+8777d2bdd2dff6ece4ab1bd585c49e9de62a43cd refs/tags/rb-platform-adcc-maindev_2025.07.5
+^f24e4484c2191a6c4779479aee6977398182f50e
+1475e5838e833b9a5bfd7beee302a3d267edb344 refs/tags/rb-platform-adcc-maindev_2025.07.6
+^60735b5bf0305a3d32a2082aadcee9ce02686235
+46557c97b9340e6b6986ce224b861c6d262a1ebd refs/tags/rb-platform-adcc-maindev_2025.07.7
+^b9e14436dd58247b91ea76b2e44310a77995ac2c
+2fe16edd516d260ebfa388978a957b70b43c040d refs/tags/rb-platform-adcc-maindev_2025.08.1
+^8dd1221c6ec0a7fb16723b50384d0c136c432ae1
+65e484510ef09a1ace1cd8ccf057692146e32422 refs/tags/rb-platform-adcc-maindev_2025.08.2
+^15d3af0288a7d8aa3e153112da01e71352d46982
+803c77653b8d3c6c42d0802f59f13e1f09f24033 refs/tags/rb-platform-adcc-maindev_2025.08.3
+^fe9b83922d79d38de22fb23374d5cd2b6a754d68
+20506430f42adbed9aac7bea9f1df44175117a71 refs/tags/rb-platform-adcc-maindev_bl05_release_2024.52.1
+^642bde63b1ab98702d810d1b793b763b6b5709ba
+4336ac82bd98422235462f93669a3dac2ed49f6f refs/tags/rb-platform-adcc-maindev_bl05_release_2025.01.1
+^3396f0c03ec7d65bafefb7f8538d7d59561efd6c
+1e819245be68b3de299347051531738d6a45c344 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.01.2
+^636b48ee4e9105dcd69aa7b3394025eca27f9768
+08952ab7e7406fb337d093f36fa058f0d6564a69 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.01.3
+^c2df241d5cbe872c3a5dd0801e6d654a36b416cb
+eb5e5be09855bc9304ad7063082d07595b463ec6 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.01.4
+^21c1381facf47ba688db9c2eef30f041ccef1eba
+e2537f699f41ff76e81764bbdf8554af104853d3 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.02.1
+^00060c1cfbd7d233ff69233d349d4ed157f82951
+d097bb7f5c0ddc0cc26b16ab8199b0cb3050ceaf refs/tags/rb-platform-adcc-maindev_bl05_release_2025.02.2
+^0e597c1307c68c3c4a60c1ccc3489aec4ac7f4d8
+0d6bafcd2e07794822564c9fcaccb2cad09cdd23 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.02.3
+^ba606f4f74c826f06cb395044ee168e61ce066d9
+e228a0b518ee04659401078023df5363020a2c6d refs/tags/rb-platform-adcc-maindev_bl05_release_2025.02.4
+^cf3cc37c7fb0c49d81fff128a1742f10ab7a83d9
+1148bd7e221c59cf0fca6d42ace29a48b0349de9 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.02.5
+^be9830b6b6b53899a66343c16f9966f84d59abca
+6238486e312e1d173808f694cb288daf378f1f9f refs/tags/rb-platform-adcc-maindev_bl05_release_2025.02.6
+^31d7829a126612b1e1e01e871f9a98506a282d71
+a6e703184b2e90f00801301680b976feba5183f6 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.02.7
+^2355a3c82545ab3af794bf74e2a0931a911e99a7
+d84ed70a7503330c4d474647012aca961cc52cc3 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.03.1
+^1c52a1992168a191a34e904b4523cfaa6c96cb92
+2304b739cd58173b1ef3d46118207b6a116c8a3a refs/tags/rb-platform-adcc-maindev_bl05_release_2025.03.2
+^e7b34a33a8d9a5ac202993ae4d3c4febda865a41
+61eacf2053ebbad2546a29da1ad434e1d8f73651 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.03.3
+^0a715ca453470ef930826e9e9bb5f07b8e5e2bad
+45b8a14d581410258efbd255196fd8f397fd3df5 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.03.4
+^e10b8cbd1da366a597d8c18344cecba267903ab2
+6a082a44639689433b605a17b76be6f957404717 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.03.5
+^018287195c879b2c6938bffb90837dc71e1fce0b
+a4ac78bc5cd0a7241df4918b3635741db3f8f09a refs/tags/rb-platform-adcc-maindev_bl05_release_2025.03.6
+^bb2f566d97e221e900c539ed82bc441c500656ed
+6df7b495f4de9501745f3c3003609e1cc022eb5c refs/tags/rb-platform-adcc-maindev_bl05_release_2025.03.7
+^e4e89745abc25db7ac81786a146f831d7dd3d019
+c765b7fd8278f57723bccb32bab13fdc7df9ec4c refs/tags/rb-platform-adcc-maindev_bl05_release_2025.04.1
+^03bce2b27ef2d7874629ca207afda0f9d50834b8
+ebe4c7e4df8a6a5b974d1d197a9e8b66e7429ca7 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.04.2
+^c8a5ae638e275dea689788452e981bc179a8bb50
+95b0bb0b8d06ac91d75819d58759a15e7c435f40 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.04.3
+^b4b07dd797a58def92e2b725325445094391a1c1
+22976560dabe39024988eeaf26b5eca3808444a7 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.04.4
+^33b2de9db78b3de7629aa3cc2a65c76c1df53718
+12f6b789c4e1c95d16c8014f6673c54f081e6ce2 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.04.5
+^ea75cb01de2a3eed8a9dcd2ef961762bc49a8670
+a7568ea214b278501bba7c75c77c7258dd82a1f1 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.04.6
+^ca5b449b3cdef09805ec1cf3b2d0c25703be7f76
+114f7538f63c630021b99da7aadf99a47b661759 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.04.7
+^4dfd426883db5b39db36c8263d226cb6f8041e00
+1fe5295055c88b791c0e8c200914e2d5e038bad2 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.05.1
+^80d3f051a13ed97c0d049661586e5ed9f1c89beb
+670e434f4a29673af08753582142f88c8035b9f7 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.05.2
+^01144233b69da921f4ac375dfa3b36f209aec14f
+c4c11cc41401679ee84ab92cc09a66158f4ea165 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.05.3
+^33bbf326d462ec150326bd2049af4585de67dd88
+b25e70600f232fd8e2ed309b8e70408b9962b15d refs/tags/rb-platform-adcc-maindev_bl05_release_2025.05.4
+^5bc2d202bcac8af801c8a94ff60ee7ba5f915eec
+16daceab22c604df9ac14354590d8e67a495a035 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.05.5
+^b381ad74413eba0314a7352c055ecf652542affd
+1ac6d845eb688fb69ef4153b9736c9ce44aad81f refs/tags/rb-platform-adcc-maindev_bl05_release_2025.05.6
+^050698053fe6674edec09abdc80442475a2ecb83
+5979c3cb09072ab0bda98250f1233581d49439b8 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.06.1
+^bf4a67b5ed0257c51ff7fa874ea3c346014a6c63
+d45d86edea88deb988daa4c835e420594d515a41 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.06.2
+^893252d31c891beec4b1820e533a88746ddab3e5
+92097d91ec04d065d81ea4e2c7ca722d2b06d659 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.06.3
+^1436cbc4e64b66dae8298ed25d1ab7d86862885d
+6ca10d7698ef3cad2480e15976dba8297f67e2d7 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.06.4
+^a5f0bdeaa22ec5fa88e45539cf0d479607ba30af
+4a04b3b13f748cdfe86f290419ef11fabdf3bf25 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.06.5
+^e9b45cf1dc3a7c643f2e3c42956a2a8e80794aec
+6dc4b1c7873e357b144173b57f84c7fa3d96aa76 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.06.6
+^02f37575489cf815af1f55fa3a5eaa63bd189253
+79242db8f6f1f81c02a7e160d389538d1fdb172a refs/tags/rb-platform-adcc-maindev_bl05_release_2025.06.7
+^9c2d9aab560aeb61e15cdab58252c423e4016c9f
+210e0a568607d836e8266df1f913cac9d0b2fc96 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.07.1
+^cb9fbf21552c482c5b94e69a3f3dabb249a38be5
+af453aea5f11be6bfe26c380e0848b6ce92a97b6 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.07.2
+^8f530df4273e4824f5d3a109015da04dcc0a68e2
+4b9caa1c3c266e04c84620fb6f82309678c55ea8 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.07.3
+^49c668d644edd9ef8317c064bdf0b87e777f4784
+a23819c39106ea24c7e63faffb513a0f4c4ef767 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.07.4
+^56a2e689dcd159050dd58d95fc5545f7aeb14a0c
+629c14ecc3c25c8008fe6307a42c84723ee864c5 refs/tags/rb-platform-adcc-maindev_bl05_release_2025.08.1
+^b5607adc28e2edff0d57bcdc406d5f8c731ec351
+33243a47102b7515c8065442069e0ec6e5270796 refs/tags/rb-platform-adcc-maindev_demo2_release_2024.52.1
+^ce5936fc8b1ada67c018dce1a7de1dcaae958da7
+da04374e1f089ccb91e0e53961bed299ac1ec0e3 refs/tags/rb-platform-adcc-maindev_demo2_release_2025.02.1
+^229ed4573aa022fb227a59415e86d3f4a8bcf1c8
+4e047f0538c58906bcdf6a7157a1564f57cd19dc refs/tags/rb-platform-adcc-maindev_demo2_release_2025.02.2
+^fc4b5d7792cc43787c50dccffdcc6e8c589a1722
+93e9042e4810a77fadbf20948ffa7651588c0b49 refs/tags/rb-platform-adcc-maindev_demo2_release_2025.02.3
+^4b7d3ffdf16535f94f0760652eeb2f8c3d3f96f7
+f2c22acca033a1a785c87e3321935cf42248b29f refs/tags/rb-platform-adcc-maindev_demo2_release_2025.02.4
+^d5093c22adab0de171ded62753c173601ce112bf
+3c11dcd97cc0d7214142224e6bb88a8ae8558e1a refs/tags/rb-platform-adcc-maindev_demo2_release_2025.02.5
+^38e06416500d77715e2d811c432ecdf3a8f8da22
+55c93defe9d15744ef98a315d6faaee9ffc2d5e4 refs/tags/rb-platform-adcc-maindev_demo2_release_2025.03.1
+^1d469d2882d2f3f0cd63b620f7f25bedfadf21e7
+e3d20503c2ed247aaa672efdcd6c255b43399335 refs/tags/rb-platform-adcc-maindev_demo2_release_2025.03.2
+^252da5dc5f807aff27b8456751571fc16ef46323
+3bc9d90127f3345748981724785d5edb745c6952 refs/tags/rb-platform-adcc-maindev_demo2_release_2025.03.3
+^eb604d02e7dd800e62b2673bce21021e16a366d5
+b8bd6b5eee4f3c3b6370c3a078095615e823173e refs/tags/rb-platform-adcc-maindev_demo2_release_2025.03.4
+^9de9db7b5c70fd6a9c38b19f52f4959d1e926db9
+0025e7b1c96caeaa758ea4888f34129f0006f9ae refs/tags/rb-platform-adcc-maindev_demo2_release_2025.03.5
+^0be4342bdd53680d5bdfb39598dec70f7f573126
+ed09699c9b1e67f25ba6301c0cbf80ff5e93540c refs/tags/rb-platform-adcc-maindev_demo2_release_2025.03.6
+^e3ed28c19c4ac39b03d8e64753cee29859598701
+5e99a41e6a92b7942f5a6199b2f17f5206f56b15 refs/tags/rb-platform-adcc-maindev_demo2_release_2025.04.1
+^583f008f5158120d543c33824e716fee6d737181
+9c037f1a6574722bf10eb064390232252aa50470 refs/tags/rb-platform-adcc-maindev_demo2_release_2025.04.2
+^a3552a18777bdbf0c81c4f59abfb42432a035a12
+0a2f7ad47ca49e70cb86a7bc6b02d803208a86cc refs/tags/rb-platform-adcc-maindev_demo2_release_2025.04.3
+^9da2395e2b5e1f02b1b22091bd74829e256d023b
+1c6028fedc8bfeaec1799321c597cf1a0617c21f refs/tags/rb-platform-adcc-maindev_demo2_release_2025.04.4
+^cefc57c72aff1a37af0094b1e152015843809d19
+10a331500a5cc3be3c717fa58af0d69239a7c3ee refs/tags/rb-platform-adcc-maindev_demo2_release_2025.04.5
+^35a8c31135c367e035e951f4f31690116ba598cf
+9ffe60133c8cb4bc9a3f796d76fcbff20e3a2b4e refs/tags/rb-platform-adcc-maindev_demo2_release_2025.05.1
+^f479af90ae137c848a537ba040802c6dd983b4e6
+ab15a243292cea11c62446baa2e3a3733399f2eb refs/tags/rb-platform-adcc-maindev_demo2_release_2025.05.2
+^fdc34494b96d11072b45c2a9dbd9724d1e46d989
+cbdecb10fc8a44764d6ad52e80b76f32ddc49ac5 refs/tags/rb-platform-adcc-maindev_demo2_release_2025.06.1
+^7880cebcff21e9ab64bcdf2b438c110b4613298c
+ce2f329707ae38309b71d4007bbf5be509eb004c refs/tags/rb-platform-adcc-maindev_demo2_release_2025.06.2
+^7912492d02e8ef1fbd12720fd77e08b0b26f442f
+0420285e1c3a9dc4df5848248d5f1a2f7fc33caf refs/tags/rb-platform-adcc-maindev_demo2_release_2025.06.3
+^17c00560106e2fefe5090154c7f0640cc2070367
+302c62b5b5e525b2aa3ebcb05c05ec9ab64349a3 refs/tags/rb-platform-adcc-maindev_demo2_release_2025.06.4
+^a1e59bde7a2027989c3b9d02ea9f273d5feddd8c
+3252b1c39ab0e7939bad44d67845b0c8a3cc3cac refs/tags/rb-platform-adcc-maindev_demo2_release_2025.07.1
+^cd7cbda5719e152696a2467902e12ed82d9522a8
+f60441e2a44b2a8fd7115814deea5290f0f6a08c refs/tags/rb-platform-adcc-maindev_demo2_release_2025.07.2
+^5a926e9bd241ad08438846f49227e6956a889cc7
+6e958571f6d269edbfb6b390ecac984bff49e5d6 refs/tags/rb-platform-adcc-maindev_demo2_release_2025.07.3
+^96051dbf53466fb71a808c3c0ec0cc27dc6e76f4
+276621fe4e5292c1d3fee776f6c95d23c27facd6 refs/tags/rb-platform-adcc-maindev_demo2_release_2025.07.4
+^98bbd44f1f87dceb036f249a8ce86d026f29ed10
+016128d22d4e5db68e2b93b18f95b62a343978e0 refs/tags/rb-platform-adcc-maindev_demo2_release_2025.07.5
+^404be0b9746a24741a7b3ee038592050651e052e
+99180efe3e0ac7518d8145b07a39b4c7d65dd448 refs/tags/rb-platform-adcc-maindev_demo2_release_2025.07.6
+^0c9aa8f5ad8c7497c54461bfb3c39021c772c20e
+434ea43dbacdbfce590f50658f8c2ae2319dbbdd refs/tags/rb-platform-adcc-maindev_demo2_release_2025.07.7
+^2d83faa4fce23bfe9796061cdad4c67339be0242
+a48428f409f2d3d68d1b57fe14296ed29b411db7 refs/tags/rb-platform-adcc-maindev_demo2_release_2025.08.1
+^8fd81ed61b9fcc05505c65b69ff6acbc0636eb6e
+e86708eed84034119cbdaed18b7e79f902733058 refs/tags/rb-platform-adcc-maindev_demo2_release_2025.08.2
+^d22b6dec00c9b158a08c34be8d76ded9ce04a9cc
+dc5955e8bb2506daee8bbbb5aea8b003379c3469 refs/tags/rb-platform-adcc-maindev_demo2_release_2025.08.3
+^21098d8afea001d83a8e5b768d77662f794e5862
+40bb5b4c44831efbb0952ed1ef19202953e15e33 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.43.1
+^eed8447a1faf5690a6f3d304004118c57681f2e3
+6af62cba3e3fe80138520d05980a1051157f8307 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.44.1
+^d52d8cc96576fe3debb46ce9cf31428fca104096
+9a83090814d26ff355756b75613579041a97957e refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.44.2
+^1e0c704d7170528515fe2f4dd4040e5c998bcd54
+7d5fdc47049c3c5c5783969f09c8804c10b83958 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.44.3
+^02baee866c18fe643a5ec2b37f7c81c4b20a8bb7
+25464d15d875e233133211365861e79b478382ed refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.44.4
+^0c938f5352b63722ae9ec0c05f6c59d12e403c76
+13f298d52c88467fece24be5a7da1815609f3437 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.44.5
+^0607ec436d122135b3b24bf0eb36c678eb389ed8
+1d59268992a248bf0341ab2016b70d5c710dfe93 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.44.6
+^b327697db6eac12442d804e84e515849b5a62d8f
+6f5119ac465d154ba24a41ac245d2834c71551b2 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.45.1
+^59b30bd27ff793c4ad26bef30ebb87aa85fb96c5
+43e6b0ee4b2f17e438fd5cbacc9acc37ffb73d8a refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.45.2
+^7a2c44def335fb25ea6421dee074d124e1004dde
+debf1e35f22a76cd6156f4e02b75205698365de8 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.45.3
+^d1383ddb2fe8e4d523c2dd4946b7158e5b00e904
+1d0586c40482989bbfd18a9a49838c937979126e refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.45.4
+^34233cb260ca59172f0f4df1db3d9d75c7727c26
+0da2cc1ef62e47e216caf19699ef6fd9dd45ea74 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.45.5
+^453596f550ad6c115321d950ec7bb076df7c59ee
+cd9b6fa2c08ecbbe4c5e52cfd342141b37bb7a47 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.45.6
+^665eefa43f1804b47a23f06a5ee8f0a037829d42
+6078df926210ea79bcafd4594227c1ab03835582 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.46.1
+^66727a1da9e2abe4480c9fda74367515197f70aa
+176bb966b2c4803fa49fb675f40e6279206db03c refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.46.2
+^7c8a6a57622c5e55676107ad613a2c9cb741d5da
+e9027e9385de88da79601f8e52bd7543aacc931c refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.46.3
+^e2d97d7819d6fa2c6029303107cad1555986cd12
+3e77b9e08fdf3211a9b103f23aeff6fed690500d refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.46.4
+^ceb5270f054a8f2519bc448ec518742deeb5e002
+ea116d603fa72b3a4913dd6a8fca02ed0f381f4d refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.46.5
+^91dad5ce9097000f0440b51ef523cdad1af26df7
+a6660478057940270881c58bc1bb8c4f8d678714 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.46.6
+^8afc44f60476ea56e7482aa58ac210766640ec9d
+f1c66f900cf78c3c020d5f603412c55e921b4653 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.46.7
+^94e3ca4cddc5c0bef7fa9cb86f6f963dc181fa3c
+2a11c1714282991e4ab12b14d813c3dc88de0fd8 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.47.1
+^f7590a799de26471f5903c9a74756b68408c694f
+5e26a8e0d26a5808dd97c81c67d13c31b0d6f8af refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.47.2
+^3080684c3b3702b3785691a5abc0d1f947d7d95f
+48cea6bf98c9064b915efef95841d9571c5d0f81 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.47.3
+^2e6d7565bac374ddb686487aa6027fb2fd7d04de
+8444a97ae8c6735dff0f1711ec89d7d9c000d537 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.47.4
+^bd8969abbab8b4df7d184425d90da94ab2748698
+b74371944c7bf259b390c70b956a373faa81e9c4 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.47.5
+^fdba51458580fc42d2c24e5370d4215e8136519c
+31a106649ceaac3a134367a3b2446b3224d317af refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.47.6
+^579de885f153f874fd49de62cf8ef23f6e9086ad
+d4663d90b0329355e6897ef16dd4eabe5c65cb3f refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.48.1
+^436b03663280b1998bef946abf03d6b758e691ee
+bcebefe7230c6d90d1358feca444e12d415dfdee refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.48.2
+^b39cecce685a9d2f745d31446f1951d5b297764e
+e4f6037f7b345ecb21c85d6e779c806273abcb6c refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.48.3
+^337bf02bb54e7075d6569e44cbc40f73a18e7a67
+15f7fe792124b2eff8fefe5c1f2c05946616a76b refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.48.4
+^d67e3cc0c110f7a4697e79647d235f7893d11788
+697f668c3f978ed31a299282821e3e8003f55696 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.48.5
+^6dd7902861edd39a882814c4e12caad9468c55f6
+b9d650ff5c015a3a9ed84a5330f6c13a1ded445b refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.48.6
+^0d6ea88a69ca07a1e1bc9cdfe4f64420acf839f8
+5b42a40e8c9bd29713ba8d64b0c33d21afc6853a refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.49.1
+^aa40ae849d37919301eaaaa9e5bd0fe925dd1d84
+99b2208406fc6d276899b051c35014ee61b9a970 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.49.2
+^9f04811cd636a70102701f6443ba1fce90958be9
+fafe21f0d35fc996c35cc1853bcec1404f29670b refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.49.3
+^a1fd8b889acb5d149f8b5334019983f537fc7463
+3cf1a665420a919bceb52ae4f676d33090d54985 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.49.4
+^c3d84e41e0dfc2675d72960c4d9e5f7aab9fd4f7
+99237de3732bf3036ca69d4b9a40a540aa3138e9 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.49.5
+^cb8703efb4311b73460e31659b490e0d004dbd8a
+2f292875401ad78bb9cb9f2a6654b7bba85306ae refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.49.6
+^2b12ae4d3913e9041f968efe8018a3efc28438d6
+02f54270f7f03d84c4f69d94b4ca09823b9f04a4 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.49.7
+^64b408fcffba7e3418f97968589a401b31e317a6
+10542efad80bed05650f9bbde3ea2ee1187c660b refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.50.1
+^4711dc474abf2bf0554bc47aaa4ffcf2bf413f4f
+c31ab881ee7b4e09dd521519d7b0f8611f64df41 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.50.2
+^e273ced5aab2368adcd2ad3e669a16d545b6ecfb
+5ffad26639e3392ceb18d4acf85801a7fb02ddbf refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.50.3
+^26cff7db6c826fd91322cd00ba5055c1f70317dd
+6c273bbf25a27b9ff53cad7d5834b436b0b1ff16 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.50.4
+^07b4fb39d130b3c9338abefb15cd6ddc66171bab
+ce80469709cb873156044046f227d6a393e14209 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.50.5
+^170e4b1d8f5d16aa7d194c64ce46f282980760f4
+5eaa4d3deebfaa3c8b213c3b76f794602a929f8b refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.50.6
+^7c70e89ae578e5c49656a4aad86ea2b507b512f1
+f7df88b56d9ab968924e13fab3c78ab48003645a refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.51.1
+^497a19176df827d2c55b747af3f7c1f8b461a6c1
+3209c6613c1e3ba331c41b1a32475cf06f47f186 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.51.2
+^e97c0afbbc5cc7ab74949ecdd01f6d44f5398f34
+2258d3f978832a69c16da4709fe1c2215652b7e0 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.51.3
+^3f40911f99ee16b5ac7cc46cefe319bf86d806f0
+6c71b86c804955b899f1bc50da71d9975da9f97c refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.51.4
+^b7104a652db58b2e8e17b3a79eb4fb45d1da62ce
+e620e321781d30e792c1dafecf5a0cba241b2383 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.51.5
+^8b9bfb306bab9154a73590afdbd4b937adf27888
+66b33f0e22dd9987b622b8f1088c7850c1268072 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.51.6
+^2b535c7f9876b6a2c721809df0eac6cdc51d0d63
+2c5f995b84e1a166c1e670cb572b4893f63d8d75 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.51.7
+^4edd7b6ad324454d40c05628d930d41a9ccbf20a
+6d89fd3a57362910583f8e30aa77d6c8e38521ca refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.52.1
+^9babc54d7fb36b46d553f31518444267d2b84045
+0c013f3e416a07b91107f92afc725c9bd20c827d refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.52.2
+^f0f5f569e93a9e62582ec034a58ef14f0576bfd4
+76090b46c1ec95829aa8f718ae041befa6147c04 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.52.3
+^05bc8417f2f40ddc4c387a75bce8b8754352c937
+f7987d3e671b7e273affd27c3bb42472a05584fc refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.52.4
+^be6171185b53360ebfa2c42a5c438a737793bae2
+44085f8756af33e75c69e2b5e472d5dfc4a55741 refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.52.5
+^1b68abc131ca7d73260d5e0f9dec8232ec8fbbd6
+0d64da23e3367ff805344299cd0db558fcad4b4b refs/tags/rb-platform-adcc-maindev_dv2_validation_2024.52.6
+^4f3d1178b91d394b6c25ec6804a7269c3719bb15
+e874de2989a31bcbc70905b47396db566a50551c refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.01.1
+^ab8f3c44c4cc86ac2089a6067d6b3988c545f604
+fc2d1ccd7d2f931f762851eaab507dc6c10e23c7 refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.01.2
+^96b66bd700a63edcdb3e3f7807cb3059db867e95
+63a17740f34d948e8b618f34db9a4963e0c0dd60 refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.01.3
+^09ea79b2a8c85f1f8fda945f9ed02daad9d120ae
+99c6517e8131bafe5c043368a1b4952c3eca37a8 refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.01.4
+^356da22c034a2db5b8d0335d8bbb8e634a9f6517
+710af8cbd77556167aa0abeaede27702e8f87aeb refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.01.5
+^2598a3d97edf5eca295d3416034f6fcdcd6696d0
+6f1831b703be6a0a7af88a221672d257aa6fa915 refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.02.1
+^3ab3166c22b1545553510ae81a50818c13d469b1
+5f11f23f09ccde3d909a67efc54b678ea9f86c3c refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.02.2
+^37f863211c44e7fd86de21b39f040dfc1884c8ea
+fe615201d80d6f740de0677f1dc861d365a3b06e refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.02.3
+^9c00adae06a4e5955be35181c3887bc9a0af7c35
+cd4ffac8b107d8cf84c8168ef6a39e3b811d7b7d refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.03.1
+^fed3bdf50d383f657d22b003f82cdd2d1d858fa8
+997ee8e826dfc263fa64e6274af3c0b18417f7c6 refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.03.2
+^5bdf84df6a8351038ced94fe5ef19e6135bd933b
+92a7ec6ec021e0afa0d622cc7841833f92e69c9b refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.03.3
+^59be1e1846ffe3ac5bbeb26d9d4ba405e92f3d74
+b710c1ddb0ebbc630dbe0e3115a8b00ce7aa7ca5 refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.03.4
+^a69b212c3b9aed1380e6c60e3e747a64c877e273
+d463548e89f0409a5ded46327fb7ae5b3af080ae refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.03.5
+^ba9c49335f32f2ed84d9dd7c98c36caeba6029c9
+f22eb6e676dbe38ac530f9e34f1809d73254997a refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.03.6
+^5375105a4f70a436438b9f63375c7be54050512a
+937e4153e64660f9dfdca9a977fb25536f080ec5 refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.03.7
+^079e9b730086e7181abfe100d38fbc1108bec614
+be187c5d127dd88978ae47b61ef40855436d4238 refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.04.1
+^e89f39b80d925ad6d3ffc6f95ebb42c32eebaa5f
+63c65658397048d3047886fafc53467daa8858aa refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.04.2
+^17cf3d1f03c38f6de82e242f7b2401c2fdd85ff6
+34b88aff88b0bc69acf09f92ff62c3fe900a537b refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.04.3
+^11e504fe9e737bfc06765c9fba589ddbb55f2526
+f15c7b057f8a84ed0bf1718a5996a81769290443 refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.04.4
+^0c95f3cbb318759fbd6f5c4363736e77649ea96e
+e68d0e378f3834e68df384dc5f163b295c11ebb0 refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.04.5
+^196e6389337bef29c5e3c02965ab58aea56412d7
+f89159bf5a4b2b3f97ba3bdac9ef5d85a612c479 refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.05.1
+^365d6a21697973948ffa7d3c195c8ff3ee64a143
+2c4158a19be5be7b7e846c38beb5897feb488603 refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.06.1
+^dccb050c3707c2d165cfd5f8fbef47b6bab4c673
+eee35a1723d670c034bc01a4a16680cff0e25658 refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.06.2
+^19688f941ee8cbceedd6017eb51280de17ad2c44
+f683845c2b4acd12af809188087090fa3f8e594d refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.06.3
+^1f97b64743f2ad7b3688635d3671f21fbd118bac
+634f81fc60c98dd4e9f22c82563ff2a53b7fd955 refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.06.4
+^952fd5701607e8d7cd33fec449d2398cb69675a4
+5a89f9a656e3f6c08e817a6db14c76b288bea5f8 refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.07.1
+^7f83872f785deaf9e9714bda8db1bdff176f4a44
+e003dde51705e029e9c5d0a1df5e2795208b79da refs/tags/rb-platform-adcc-maindev_dv2_validation_2025.07.2
+^019427bf650f1146814f90f9f0bad976dce390ce
+949f5c52d12c831f543c3e29f208294e668e5bd2 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.36.1
+^a2e3ec04a7fa7bd53abfab2150433b64159d65e0
+17aedf0e19a27d2ca2536fc8295be464c0f01e2d refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.36.2
+^71bef89d6e6f50421b471b0a4161ea125a221786
+b0040943eb8d6b56560a1af5afba8ee8d1a0efdf refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.36.3
+^81dd9c4e3ee91aed032fe6526184dfb0f61ab468
+933ddc1bcc6e5389a4808ae3af2dc98018b16634 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.37.1
+^b85197ec5c0023e17e1f167d5bf0db4c72725127
+cb8afe69123a5283cacf6c5be5ff6c402fc83f79 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.37.2
+^ddbbb3428c2e5da6690b878eb442d4d0bad33927
+8d4b8713616e15e96f6e21457de8eb797f7e0992 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.37.3
+^3d91d4c66078eb75327c813e24cd01a6a65de67a
+3b8e127be9fbbfd078c2a314810d7816ec68bec6 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.37.4
+^303d69149f6763fb72b960bc1804a5872688ed8c
+606df698cc733a5c75ec7ed1d9c8b8b0933d2006 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.37.5
+^34bc4745259f32e3b16de5b4e66d2a7dedd54294
+b24402c281086199235ded4be0d30aec0bcf9453 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.37.6
+^c01104d478e2e4acabf64834e7b3469bc11dfdb7
+0456844e0ecbf3aa11018ce0acdf430c4b247241 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.37.7
+^d55dd3ca14d2cc76b53d2d9f61547a98377dfbee
+0dd02d427af6d6ac43e60f896b3293dc2313467b refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.38.1
+^c67c2ca0010257a5e46f640921710de2ced39a4d
+26c7a3f345b887c58be4ab2c5d8bafe2be465095 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.38.2
+^397bc6106608be64c12d7d09625c39198aaeb7e7
+15533c2778da523750bc496015078995ea17f968 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.38.3
+^3cca981b29acaf18a33da417350d9923d33d5349
+4febf6681d88e543e8a69c6d61632d9b3dda047e refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.38.4
+^ef0dd41610a6e45990c469da1676b4058641cf59
+daf519faa131c571c3086fafd8165322c3a45455 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.38.5
+^19d99d0f541f87226e80c74e3d3a37df499fd7e5
+62f03774aa9e2859651943b9e42f56fdc9b5af37 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.38.6
+^5f4e78ce04a49d0e43a8173ab9220d851250bb5b
+04e4db8b57bdc39e02f92129be9c5418af98b48f refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.38.7
+^efac55c8dc9acf3db3a7ec0d3a2b6c9910b74836
+d2d1c3b7f4f88d5e857ec91e1907d76815c92dbf refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.38.8
+^cb9d04f4231781eadd009228b83f259cef229abc
+faefb50d66727a15467beb9bce86d8c1354cb858 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.39.1
+^a9bdd945845f59f04f4a7c91fc8c5b8ebf4ef7d2
+652171b1f4ee34873f8ae3c3a4969380456add66 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.39.10
+^24acd1df0cd236e6a43ef1764eb2191c25a4947e
+ad26f7809d38e6d6341098f8f2d958728965afd9 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.39.2
+^3ad4e79f46246a37ab3becefea48c49990ed6d4a
+704ff05680f565816ae5b5270b0483b30105ba52 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.39.3
+^86eff400e28347837fed1567ecf8882ef51e756b
+8a3e59b347ef4850a81edf182f1f061b280cbc6b refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.39.4
+^c0816350ef748c8466a003c2bcf69cde3bb277a9
+48be2c7597def432e4a235dd90e4a840d9a8335d refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.39.5
+^98072a5595cfcc91aa8e769d375c373e4c3b0f02
+6d14419391557cf18a667bec59dcc8bba2f4add5 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.39.6
+^750adeba824d8c49544f08f7ec3f58389d310f52
+71fdcb3d9ab9468cf08f175a24137f897fd78290 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.39.7
+^185b1fd96e043fc93ac379c9cf2ecea025fdd21a
+69c9b9361a4c1f8fb97193451a988cd7c53d6168 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.39.8
+^d81917fae05d22d1b8414be32240f276d38ee0ad
+626dd49efe00eb280ec69a1d0d03059d548c0a2d refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.39.9
+^26ed2e4c2f329f4006a6fd01fb71366c47b27b23
+259e7ac20117d66a3b2ccc5ebd833349209029d7 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.40.1
+^c8889ca6a8045fb5d019161277c66d8f7aca3148
+d506317eaf16cae46674c9f2553c4223652fcc87 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.40.2
+^7f6fd1d0f7476320363ac7ecf5ce0042d1841fd4
+b3ba34067cc51aaf1811ea43e86268e6a71b65b3 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.40.3
+^b1a5dd2be681ca62a65bf3f12ced3e328146a8b9
+bf4421b2685aeab52992d26c8cab3eaf89071b5b refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.40.4
+^4bdbac4b47b5b08a6d462544c7454b889be652ba
+8c87669a11532aeae995c941d0ae85da08f7c123 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.40.5
+^1ff3db0945302c25760b99cbc2092708009c8698
+a25a5745830e2b7d2127bd863a6d7eccd39fea52 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.41.1
+^6ae07f3616a8b3ba359787a31405b5037bb3d78c
+28bc24fccef4650583dee5daf807ecab568dcdd5 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.41.2
+^1c2b81f127733c2a16527f674e09a7b8a55f8858
+750205276e24a7b5da292f4f141d604950715a25 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.41.3
+^d938e13be8acb46acc0a9a54e57baaeab9606a1c
+3185fbff5365fd2c05f8bc0e896a5eb8564b1631 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.41.4
+^5c9de2bc25cc74f88830ee3ca1ee0fbc89756aa3
+e9afad3eb56b3f7f042ad43dab19e11259f89301 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.41.5
+^c4191320cd9952adbe003ba9374f46b70cb5989b
+6ef141b58cd2189d808a6ba077bc2ae3098d82a8 refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.41.6
+^7bef3144fc43879667adb44e4cc9947dac846bcd
+ea567884f1e2770daf76f0f8318b5ac2fd83392e refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.41.7
+^e619c7cf499317aa0425404cd6dbe7d033aceba5
+9a67222dc0f01e8b631fcd9871a1ebbcb44854cd refs/tags/rb-platform-adcc-maindev_jetour_d01_bl02_version_2024.42.1
+^40d1729862b6e5af0a3213ce765f99a7ecf4b84f

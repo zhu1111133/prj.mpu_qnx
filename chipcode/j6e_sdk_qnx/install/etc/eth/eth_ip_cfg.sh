@@ -1,5 +1,7 @@
 #!/bin/ksh
-##----jarvis origin
+
+#---for  jetour proj---
+
 io-sock -m fdt -m phy_fdt -d dwceqos  -o bootverbose
 ##io-sock -m fdt -m phy_fdt -d eqos -m switch_phy -o bootverbose
 echo "Initial Network begin .."

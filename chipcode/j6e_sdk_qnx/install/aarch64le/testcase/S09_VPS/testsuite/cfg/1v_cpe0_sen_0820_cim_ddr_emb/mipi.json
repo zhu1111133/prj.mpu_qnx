@@ -1,0 +1,12 @@
+{
+    "host": {
+        "enable": 1,
+	"phy": 1,
+        "_param": {
+            "ipi__16bit": 2,
+            "ipi_16bit": 1,
+            "_ipi_force": 12000000
+        },
+        "datatype": "0x12c"
+    }
+}

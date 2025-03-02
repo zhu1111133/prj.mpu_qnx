@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <remote fetch="ssh://rbcm-gerrit.de.bosch.com:29418/external/horizonrobotics/" name="gerrit" review="rbcm-gerrit.de.bosch.com" />
+    <remote fetch="ssh://rbcm-gerrit.de.bosch.com:29418/components/platform-adcc/" name="qnx" review="rbcm-gerrit.de.bosch.com" />
+    
+
+<!--include name="MCU-PL4.0-V0.8.0_bosch.xml"/-->
+  <project  groups="hobot"  remote="qnx" name="qnx-sdp" path="chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800" revision="rb-platform-adcc-horizonrobotics-v8.0.1-20241130-maindev" />
+  <project  groups="hobot" remote="hobot"    name="bsp-qnx" path="chipcode/j6e_sdk_qnx/hardware/bsp-qnx" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev" />
+  
+  <project  groups="hobot" remote="hobot" name="build/build_tools/hobot_tools" path="chipcode/j6e_sdk_qnx/build_tools/hobot_tools" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev">
+    <linkfile src="core/build.sh" dest="chipcode/j6e_sdk_qnx/build.sh"/>
+    <linkfile src="core/envsetup.sh" dest="chipcode/j6e_sdk_qnx/envsetup.sh"/>
+  </project>
+  <project  groups="hobot" remote="hobot" name="build/build_tools/kbuild_tools" path="chipcode/j6e_sdk_qnx/build_tools/kbuild_tools" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="build/device" path="chipcode/j6e_sdk_qnx/device/horizon/j6" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="build/device_common" path="chipcode/j6e_sdk_qnx/device/common" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="build/hbbin" path="chipcode/j6e_sdk_qnx/hbbin" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="build/mcubin" path="chipcode/j6e_sdk_qnx/hbbin/mcubin" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="ext/android-tools" path="chipcode/j6e_sdk_qnx/build_tools/android_tools" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="ext/cjson" path="chipcode/j6e_sdk_qnx/external/cjson" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="ext/hpatchz" path="chipcode/j6e_sdk_qnx/external/hpatchz" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="ext/minizip" path="chipcode/j6e_sdk_qnx/external/minizip" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="ext/optee_client" path="chipcode/j6e_sdk_qnx/external/optee_client" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="ext/uboot" path="chipcode/j6e_sdk_qnx/uboot" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="ext/zlib" path="chipcode/j6e_sdk_qnx/external/zlib" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="sample/platform_samples" path="chipcode/j6e_sdk_qnx/test/samples/platform_samples" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/driver-inter/bpu" path="chipcode/j6e_sdk_qnx/hardware/bpu" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/driver-inter/kernel-stl/a78" path="chipcode/j6e_sdk_qnx/hardware/basesys-qnx/cpu/stl" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/driver-inter/kernel-stl/bpu" path="chipcode/j6e_sdk_qnx/hardware/bpu/stl" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/driver-inter/kernel-stl/camsys" path="chipcode/j6e_sdk_qnx/hardware/camsys/stl" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/driver-inter/kernel-stl/ide" path="chipcode/j6e_sdk_qnx/hardware/ide/stl" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/driver/camsys" path="chipcode/j6e_sdk_qnx/hardware/camsys" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/driver/ddr_config" path="chipcode/j6e_sdk_qnx/hbbin/ddr" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/driver/fusa" path="chipcode/j6e_sdk_qnx/hardware/fusa" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/driver/ide" path="chipcode/j6e_sdk_qnx/hardware/ide" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/driver/osal" path="chipcode/j6e_sdk_qnx/hardware/osal" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/driver/vdsp" path="chipcode/j6e_sdk_qnx/hardware/vdsp" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/driver/videosys" path="chipcode/j6e_sdk_qnx/hardware/videosys" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/drivers/basesys-common" path="chipcode/j6e_sdk_qnx/hardware/basesys-common" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/drivers/basesys-qnx" path="chipcode/j6e_sdk_qnx/hardware/basesys-qnx" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/drivers/minsys-qnx" path="chipcode/j6e_sdk_qnx/hardware/minsys-qnx" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev">
+    <linkfile src="Makefile.all" dest="chipcode/j6e_sdk_qnx/Makefile"/>
+    <linkfile src="Makefile.hbre" dest="chipcode/j6e_sdk_qnx/hbre/Makefile"/>
+    <linkfile src="Makefile.extern" dest="chipcode/j6e_sdk_qnx/external/Makefile"/>
+    <linkfile src="Makefile.hw" dest="chipcode/j6e_sdk_qnx/hardware/Makefile"/>
+    <linkfile src="Makefile.test" dest="chipcode/j6e_sdk_qnx/test/Makefile"/>
+    <linkfile src="Makefile.recursive" dest="chipcode/j6e_sdk_qnx/test/samples/Makefile"/>
+    <linkfile src="Makefile.tool" dest="chipcode/j6e_sdk_qnx/tools/Makefile"/>
+    <linkfile src="ExternalKconfig" dest="chipcode/j6e_sdk_qnx/external/Kconfig"/>
+    <linkfile src="prebuilt" dest="chipcode/j6e_sdk_qnx/prebuilt"/>
+  </project>
+  <project  groups="hobot" remote="hobot" name="self/hbre-inter/libhbmem" path="chipcode/j6e_sdk_qnx/hbre/libhbmem" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre-inter/secure_storage" path="chipcode/j6e_sdk_qnx/hbre/secure_storage" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/boot-utils" path="chipcode/j6e_sdk_qnx/hbre/boot-utils" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/camsys" path="chipcode/j6e_sdk_qnx/hbre/camsys" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/gpu" path="chipcode/j6e_sdk_qnx/hbre/gpu" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/hbutils" path="chipcode/j6e_sdk_qnx/hbre/hbutils" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/libarmce" path="chipcode/j6e_sdk_qnx/hbre/libarmce" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/libautosense" path="chipcode/j6e_sdk_qnx/hbre/libautosense" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/libdisp" path="chipcode/j6e_sdk_qnx/hbre/libdisp" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/libefuse" path="chipcode/j6e_sdk_qnx/hbre/libefuse" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/libfusa" path="chipcode/j6e_sdk_qnx/hbre/libfusa" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/libhb_crypto" path="chipcode/j6e_sdk_qnx/hbre/libhb_crypto" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/libhost-prov" path="chipcode/j6e_sdk_qnx/hbre/libhost-prov" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/libhsm-prov" path="chipcode/j6e_sdk_qnx/hbre/libhsm-prov" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/libhsm-update" path="chipcode/j6e_sdk_qnx/hbre/libhsm-update" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/libipc" path="chipcode/j6e_sdk_qnx/hbre/libipc" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/liblifecycle" path="chipcode/j6e_sdk_qnx/hbre/liblifecycle" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/libload-hbm" path="chipcode/j6e_sdk_qnx/hbre/libload-hbm" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/liblog" path="chipcode/j6e_sdk_qnx/external/liblog" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/libmm" path="chipcode/j6e_sdk_qnx/hbre/libmm" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/libotfcrc" path="chipcode/j6e_sdk_qnx/hbre/libotfcrc" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/openssl-engine" path="chipcode/j6e_sdk_qnx/hbre/openssl-engine" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/otaupdate" path="chipcode/j6e_sdk_qnx/hbre/otaupdate" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/power-ctl" path="chipcode/j6e_sdk_qnx/hbre/power-ctl" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/sensor_calibration" path="chipcode/j6e_sdk_qnx/hbre/camsys/libcam/res/sensor_calibration" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/timesync" path="chipcode/j6e_sdk_qnx/hbre/timesync" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/vdsp" path="chipcode/j6e_sdk_qnx/hbre/libvdsp" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/hbre/virt_can" path="chipcode/j6e_sdk_qnx/hbre/virt_can" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/tools/viotool" path="chipcode/j6e_sdk_qnx/tools/viotool" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/tools/xmodem-download" path="chipcode/j6e_sdk_qnx/tools/misc_tools" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+  <project  groups="hobot" remote="hobot" name="self/vdsp/vdsp" path="chipcode/j6e_sdk_qnx/vdsp_fw" revision="rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev"/>
+</manifest>

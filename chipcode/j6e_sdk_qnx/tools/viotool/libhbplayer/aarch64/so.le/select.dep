@@ -1,19 +1,19 @@
 select.o: \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/select.c \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/target/build/include/event2/event-config.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/compat/sys/queue.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/event-internal.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/include/event2/event_struct.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/include/event2/util.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/include/event2/keyvalq_struct.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/minheap-internal.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/include/event2/event.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/util-internal.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/log-internal.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/ipv6-internal.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/mm-internal.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/evsignal-internal.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/defer-internal.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/include/event2/thread.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/evthread-internal.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/evmap-internal.h
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/select.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/target/build/include/event2/event-config.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/compat/sys/queue.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/event-internal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/include/event2/event_struct.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/include/event2/util.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/include/event2/keyvalq_struct.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/minheap-internal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/include/event2/event.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/util-internal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/log-internal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/ipv6-internal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/mm-internal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/evsignal-internal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/defer-internal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/include/event2/thread.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/evthread-internal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/tools/viotool/libhbplayer/src/libevent/evmap-internal.h

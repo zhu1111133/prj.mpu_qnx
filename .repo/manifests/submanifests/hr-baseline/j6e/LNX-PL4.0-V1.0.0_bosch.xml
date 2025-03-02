@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  
+  <project  groups="hobot_linux" remote="hobot"  name="build/build_tools/hobot_tools" path="chipcode/j6e_sdk/build_tools/hobot_tools" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev">
+    <linkfile src="core/build.sh" dest="chipcode/j6e_sdk/build.sh"/>
+    <linkfile src="core/envsetup.sh" dest="chipcode/j6e_sdk/envsetup.sh"/>
+  </project>
+  <project  groups="hobot_linux" remote="hobot"  name="build/build_tools/kbuild_tools" path="chipcode/j6e_sdk/build_tools/kbuild_tools" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev">
+    <linkfile src="Makefile" dest="chipcode/j6e_sdk/Makefile"/>
+  </project>
+  <project  groups="hobot_linux" remote="hobot"  name="build/debian" path="chipcode/j6e_sdk/debian" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="build/device" path="chipcode/j6e_sdk/device/horizon/j6" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="build/device_common" path="chipcode/j6e_sdk/device/common" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="build/hbbin" path="chipcode/j6e_sdk/hbbin" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="build/mcubin" path="chipcode/j6e_sdk/hbbin/mcubin" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="build/prebuilts/deb_package" path="chipcode/j6e_sdk/prebuilts/deb_package" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="build/prebuilts/recovery_rootfs" path="chipcode/j6e_sdk/prebuilts/recovery_rootfs" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="build/ubuntu" path="chipcode/j6e_sdk/ubuntu" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="ext/android-tools" path="chipcode/j6e_sdk/build_tools/android_tools" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="ext/glm" path="chipcode/j6e_sdk/external/glm" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="ext/kernel-6.1" path="chipcode/j6e_sdk/kernel" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="ext/libdrm" path="chipcode/j6e_sdk/external/libdrm" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="ext/minizip" path="chipcode/j6e_sdk/external/minizip" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="ext/optee" path="chipcode/j6e_sdk/optee" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="ext/optee_client" path="chipcode/j6e_sdk/external/optee_client" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="ext/uboot" path="chipcode/j6e_sdk/uboot" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="ext/vulkan_loader" path="chipcode/j6e_sdk/external/vulkan_loader" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="ext/wayland" path="chipcode/j6e_sdk/external/wayland" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="release/document" path="chipcode/j6e_sdk/document" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="sample/platform_samples" path="chipcode/j6e_sdk/test/samples/platform_samples" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/driver/bpu" path="chipcode/j6e_sdk/hobot-drivers/bpu" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/driver/kernel-stl/a78" path="chipcode/j6e_sdk/hobot-drivers/cpu/stl" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/driver/kernel-stl/bpu" path="chipcode/j6e_sdk/hobot-drivers/bpu/stl" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/driver/kernel-stl/camsys" path="chipcode/j6e_sdk/hobot-drivers/camsys/stl" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/driver/kernel-stl/dma" path="chipcode/j6e_sdk/hobot-drivers/dma/stl" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/driver/kernel-stl/ide" path="chipcode/j6e_sdk/hobot-drivers/ide/stl" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/driver/kernel-stl/pcie" path="chipcode/j6e_sdk/hobot-drivers/pcie/stl" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/driver/kernel-stl/pinctrl" path="chipcode/j6e_sdk/hobot-drivers/pinctrl/stl" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/driver/basesys" path="chipcode/j6e_sdk/hobot-drivers" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev">
+    <linkfile src="build/Makefile" dest="chipcode/j6e_sdk/hobot-drivers/Makefile"/>
+    <linkfile src="build/Kconfig" dest="chipcode/j6e_sdk/hobot-drivers/Kconfig"/>
+    <linkfile src="kernel-dts" dest="chipcode/j6e_sdk/kernel/arch/arm64/boot/dts/hobot"/>
+  </project>
+  <project  groups="hobot_linux" remote="hobot"  name="self/driver/camsys" path="chipcode/j6e_sdk/hobot-drivers/camsys" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/driver/coordinator" path="chipcode/j6e_sdk/hobot-drivers/coordinator" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/driver/ddr_config" path="chipcode/j6e_sdk/hbbin/ddr" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/driver/gpu" path="chipcode/j6e_sdk/hobot-drivers/gpu" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/driver/ide" path="chipcode/j6e_sdk/hobot-drivers/ide" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/driver/osal" path="chipcode/j6e_sdk/hobot-drivers/osal" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/driver/pcie" path="chipcode/j6e_sdk/hobot-drivers/pcie" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/driver/vdsp" path="chipcode/j6e_sdk/hobot-drivers/vdsp" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/driver/videosys" path="chipcode/j6e_sdk/hobot-drivers/videosys" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/libhbmem" path="chipcode/j6e_sdk/hbre/libhbmem" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/secure_storage" path="chipcode/j6e_sdk/hbre/secure_storage" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/boot-utils" path="chipcode/j6e_sdk/hbre/boot-utils" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/camsys" path="chipcode/j6e_sdk/hbre/camsys" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/cgroup" path="chipcode/j6e_sdk/hbre/cgroup" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/gpu" path="chipcode/j6e_sdk/hbre/gpu" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/hbutils" path="chipcode/j6e_sdk/hbre/hbutils" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/libautosense" path="chipcode/j6e_sdk/hbre/libautosense" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/libdisp" path="chipcode/j6e_sdk/hbre/libdisp" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/libefuse" path="chipcode/j6e_sdk/hbre/libefuse" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/libfusa" path="chipcode/j6e_sdk/hbre/libfusa" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/libhb_crypto" path="chipcode/j6e_sdk/hbre/libhb_crypto" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/libhbpcie" path="chipcode/j6e_sdk/hbre/libhbpcie" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/libhbpciehl" path="chipcode/j6e_sdk/hbre/libhbpciehl" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/libhost-prov" path="chipcode/j6e_sdk/hbre/libhost-prov" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/libhsm-prov" path="chipcode/j6e_sdk/hbre/libhsm-prov" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/libhsm-update" path="chipcode/j6e_sdk/hbre/libhsm-update" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/libipc" path="chipcode/j6e_sdk/hbre/libipc" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/liblifecycle" path="chipcode/j6e_sdk/hbre/liblifecycle" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/libload-hbm" path="chipcode/j6e_sdk/hbre/libload-hbm" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/liblog" path="chipcode/j6e_sdk/external/liblog" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/libmm" path="chipcode/j6e_sdk/hbre/libmm" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/libsystrace" path="chipcode/j6e_sdk/hbre/libsystrace" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/openssl-engine" path="chipcode/j6e_sdk/hbre/openssl-engine" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/otaupdate" path="chipcode/j6e_sdk/hbre/otaupdate" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/perflock" path="chipcode/j6e_sdk/hbre/perflock" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/power-ctl" path="chipcode/j6e_sdk/hbre/power-ctl" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/selinux" path="chipcode/j6e_sdk/external/selinux" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/sensor_calibration" path="chipcode/j6e_sdk/hbre/camsys/libcam/res/sensor_calibration" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/stackdump" path="chipcode/j6e_sdk/hbre/stackdump" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/timesync" path="chipcode/j6e_sdk/hbre/timesync" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/vdsp" path="chipcode/j6e_sdk/hbre/libvdsp" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/hbre/virt_can" path="chipcode/j6e_sdk/hbre/virt_can" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/tools/common/debugger_tools" path="chipcode/j6e_sdk/tools/debugger_tools" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/tools/viotool" path="chipcode/j6e_sdk/tools/viotool" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/tools/xmodem-download" path="chipcode/j6e_sdk/tools/misc_tools" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="self/vdsp/vdsp" path="chipcode/j6e_sdk/vdsp_fw" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+  <project  groups="hobot_linux" remote="hobot"  name="tools/hobot-monitor" path="chipcode/j6e_sdk/tools/hobot-monitor" revision="rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev"/>
+</manifest>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <!-- <remote fetch="ssh://rbcm-gerrit.de.bosch.com:29418/" name="origin" review="https://rbcm-gerrit.de.bosch.com"/>  -->
+
+    <!-- ConvBase autosar -->
+    <project name="projects/taiji/cnconv/config/autosar/build" path="Config/Autosar/build" groups="autosar" remote="root"  revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/tools" path="Config/Autosar/tools" groups="autosar" remote="root"  revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/KDS" path="Config/Autosar/KDS" groups="autosar" remote="root"  revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/DLT" path="Config/Autosar/DLT" groups="autosar" remote="root"  revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/PncHandler" path="Config/Autosar/PncHandler" groups="autosar" remote="root"  revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/Security" path="Config/Autosar/Security" groups="autosar" remote="root"   revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/variant-handling" path="Config/Autosar/variant-handling" groups="autosar" remote="root"  revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/bsp-tc377tp/mcal" path="Config/Autosar/bsp-tc377tp/mcal" groups="autosar" remote="root"  revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/bsp-tc377tp/platform" path="Config/Autosar/bsp-tc377tp/platform" groups="autosar" remote="root"  revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/bsp-tc377tp/startup" path="Config/Autosar/bsp-tc377tp/startup" groups="autosar" remote="root"  revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/diagnostics" path="Config/Autosar/diagnostic-project" groups="autosar" remote="root"  revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/integration-test" path="Config/Autosar/integration-test" groups="autosar" remote="root"  revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/libraries" path="Config/Autosar/libraries" groups="autosar" remote="root"  revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/lifecycle" path="Config/Autosar/lifecycle" groups="autosar" remote="root"  revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/logging" path="Config/Autosar/logging" groups="autosar" remote="root"  revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/mem-services" path="Config/Autosar/mem-services" groups="autosar" remote="root"  revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/SafetyApplications" path="Config/Autosar/SafetyApplications" groups="autosar" remote="root"  revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/tools/laut-tc3xx" path="Config/Autosar/laut-tc3xx" groups="autosar" remote="root"  revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/os-services" path="Config/Autosar/os-services" groups="autosar" remote="root"  revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/sensors/adccontroller" path="Config/Autosar/sensors/adccontroller" groups="autosar" remote="root"  revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/time-services" path="Config/Autosar/time-services" groups="autosar" remote="root"  revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/trace" path="Config/Autosar/trace" groups="autosar" remote="root"  revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/autosar/iohwab" path="Config/Autosar/iohwab" groups="autosar" remote="root" revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/build_id" path="Config/Autosar/build_id" groups="autosar" remote="root" revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/BootManager" path="Config/Autosar/BootManager" groups="autosar" remote="root" revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/Common/protobuf" path="Config/Common/protobuf" groups="autosar" remote="root" revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/hsm/vector" path="hsm/vector" groups="autosar" remote="root" revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/VehicleSignalHdlr" path="Config/Autosar/VehicleSignalHdlr" groups="autosar" remote="root" revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/RFW" path="Config/Autosar/RFW" groups="autosar" remote="root" revision="rb-zeekr-adcc-scc-maindev" />
+    <project name="projects/cnconvbase/autosar/cubas_demo" path="Config/Autosar/stdcore/Cubas" groups="autosar" remote="root" revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/Bootloader/Cubas_Fbl" path="Bootloader/Cubas_Fbl" groups="autosar" remote="root" revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/config/autosar/SccIncRouter" path="Config/Autosar/Einc" groups="autosar" remote="root"  revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/cnconvbase/autosar/cubas_delivery" path="Autosar/CnConvBase/stdcore/Cubas" groups="autosar"  remote="root" revision="rb-zeekr-adcc-scc-maindev"/>
+    <project name="projects/taiji/cnconv/Bootloader/Config/Autosar/CUBAS" path="Bootloader/Config/stdcore/CUBAS" groups="autosar" remote="root" revision="rb-zeekr-adcc-scc-maindev"/>
+<project name="projects/taiji/cnconv/config/bootloader/bootmanager" path="Bootloader/Config/BootManager" groups="autosar" remote="root" revision="rb-zeekr-adcc-scc-maindev"/>
+<project name="projects/taiji/cnconv/config/bootloader/bootloader" path="Bootloader/Config/Bootloader" groups="autosar" remote="root" revision="rb-zeekr-adcc-scc-maindev"/>
+<project name="projects/taiji/cnconv/Bootloader/Services/ComPlatform" path="Bootloader/Services/ComPlatform" groups="autosar" remote="root" revision="rb-zeekr-adcc-scc-maindev"/>
+    
+    
+</manifest>

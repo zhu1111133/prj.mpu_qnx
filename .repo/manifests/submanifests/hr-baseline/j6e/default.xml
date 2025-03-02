@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <remote name="gerrit" fetch="." review="10.9.12.42"/>
+    <default remote="gerrit" revision="Brandy" sync-j="4" sync-c="true"/>
+
+    <include name="default-build.xml"/>
+    <include name="default-hbre.xml"/>
+    <include name="default-hobot-driver.xml"/>
+    <include name="default-external.xml"/>
+
+    <project name="ext/kernel-6.1" path="kernel"/>
+    <project name="ext/uboot" path="uboot"/>
+    <project name="self/vdsp/vdsp" path="vdsp"/>
+
+    <project name="sample/platform_samples" path="test/samples/platform_samples"/>
+
+    <project name="self/tools/viotool" path="tools/viotool"/>
+    <project name="self/tools/xmodem-download" path="tools/misc_tools"/>
+
+    <project name="release/document" path="document"/>
+</manifest>

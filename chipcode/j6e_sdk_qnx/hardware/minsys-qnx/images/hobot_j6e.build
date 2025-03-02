@@ -32,7 +32,7 @@
     PATH=/proc/boot:/bin:/usr/bin:/usr/photon/bin:/opt/bin:/sbin:/usr/sbin:/usr/lib:/tmp:/etc:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin:/app/bin:/system/etc
     # [+raw]
     LD_LIBRARY_PATH=/proc/boot:/lib:/usr/lib:/lib/dll:/opt/lib:/usr/photon/lib:/usr/lib:/tmp:/etc:/system/lib:/system/usr/lib:/system/lib/dll:/lib/dll/pci:/system/etc
-	procnto-smp-instr -v -m~r
+	procnto-smp-instr -v -mr
 }
 
 [+script] .script = {
@@ -484,6 +484,14 @@ root:x:0:root
 sshd:x:6:
 qnxuser:x:1000
 }
+
+################################################################################################
+## recovery related
+################################################################################################
+
+/etc/bosch_secure_flash.pem=../../../install/etc/bosch_secure_flash.pem
+/usr/lib/libRSAPSSVerification.so=../../../install/aarch64le/lib/libRSAPSSVerification.so
+/usr/bin/Recover_tool_verify=../../../install/aarch64le/bin/Recover_tool_verify
 
 ################################################################################################
 ## PAM configurations addon build file

@@ -1,0 +1,110 @@
+{
+  "core.repositoryformatversion": [
+    "1"
+  ],
+  "core.filemode": [
+    "true"
+  ],
+  "filter.lfs.smudge": [
+    "git-lfs smudge --skip -- %f"
+  ],
+  "filter.lfs.process": [
+    "git-lfs filter-process --skip"
+  ],
+  "remote.origin.url": [
+    "cm_gerrit:projects/platform/adcc/manifests"
+  ],
+  "remote.origin.fetch": [
+    "+refs/heads/*:refs/remotes/origin/*"
+  ],
+  "manifest.platform": [
+    "auto"
+  ],
+  "manifest.groups": [
+    "all,-autosar,-zeekr,-bjev,-dongfeng,platform-linux"
+  ],
+  "extensions.preciousobjects": [
+    "true"
+  ],
+  "branch.default.remote": [
+    "origin"
+  ],
+  "branch.default.merge": [
+    "refs/heads/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev"
+  ],
+  "repo.existingprojectcount": [
+    "185"
+  ],
+  "repo.newprojectcount": [
+    "0"
+  ],
+  "repo.syncstate.main.synctime": [
+    "2025-02-21T06:29:17.961386+00:00"
+  ],
+  "repo.syncstate.main.version": [
+    "1"
+  ],
+  "repo.syncstate.sys.argv": [
+    "['/prjdata/qnx_v3/.repo/repo/main.py', '--repo-dir=/prjdata/qnx_v3/.repo', '--wrapper-version=2.50', '--wrapper-path=/home/skc1kor/bin/repo', '--', 'sync', '-c', '-q', '-j20', '--force-sync']"
+  ],
+  "repo.syncstate.options.outputmode": [
+    "false"
+  ],
+  "repo.syncstate.options.jobs": [
+    "20"
+  ],
+  "repo.syncstate.options.outermanifest": [
+    "true"
+  ],
+  "repo.syncstate.options.jobsnetwork": [
+    "20"
+  ],
+  "repo.syncstate.options.jobscheckout": [
+    "20"
+  ],
+  "repo.syncstate.options.forcesync": [
+    "true"
+  ],
+  "repo.syncstate.options.mpupdate": [
+    "true"
+  ],
+  "repo.syncstate.options.currentbranchonly": [
+    "true"
+  ],
+  "repo.syncstate.options.clonebundle": [
+    "true"
+  ],
+  "repo.syncstate.options.retryfetches": [
+    "0"
+  ],
+  "repo.syncstate.options.prune": [
+    "true"
+  ],
+  "repo.syncstate.options.repoverify": [
+    "true"
+  ],
+  "repo.syncstate.options.quiet": [
+    "true"
+  ],
+  "repo.syncstate.options.verbose": [
+    "false"
+  ],
+  "repo.syncstate.remote.origin.url": [
+    "cm_gerrit:projects/platform/adcc/manifests"
+  ],
+  "repo.syncstate.remote.origin.fetch": [
+    "+refs/heads/*:refs/remotes/origin/*"
+  ],
+  "repo.syncstate.branch.default.remote": [
+    "origin"
+  ],
+  "repo.syncstate.branch.default.merge": [
+    "refs/heads/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev"
+  ],
+  "repo.syncstate.repo.existingprojectcount": [
+    "185"
+  ],
+  "repo.syncstate.repo.newprojectcount": [
+    "0"
+  ]
+}

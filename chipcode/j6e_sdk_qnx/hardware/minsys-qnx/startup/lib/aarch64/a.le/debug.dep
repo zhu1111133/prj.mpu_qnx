@@ -1,7 +1,7 @@
 debug.o: \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/minsys-qnx/startup/lib/debug.c \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/minsys-qnx/startup/lib/public/startup.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/minsys-qnx/startup/lib/public/sys/startup.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/minsys-qnx/startup/lib/public/aarch64/cpu_startup.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/minsys-qnx/startup/lib/public/arm/armboth_startup.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/minsys-qnx/startup/lib/public/sys/restore_ifs.h
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/minsys-qnx/startup/lib/debug.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/minsys-qnx/startup/lib/public/startup.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/minsys-qnx/startup/lib/public/sys/startup.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/minsys-qnx/startup/lib/public/aarch64/cpu_startup.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/minsys-qnx/startup/lib/public/arm/armboth_startup.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/minsys-qnx/startup/lib/public/sys/restore_ifs.h

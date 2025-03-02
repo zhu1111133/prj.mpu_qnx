@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <remote name="gerrit" fetch=".." review="10.9.12.42" />
+    <default remote="gerrit" revision="Brandy" sync-j="4" sync-c="true" />
+    <project name="self/hbre/camsys" path="hbre/camsys"/>
+    <project name="self/hbre/sensor_calibration" path="hbre/camsys/libcam/res/sensor_calibration"/>
+    <project name="self/hbre/cgroup" path="hbre/cgroup"/>
+    <project name="self/hbre/gpu" path="hbre/gpu"/>
+    <project name="self/hbre/boot-utils" path="hbre/boot-utils"/>
+    <project name="self/hjl/hbutils" path="hbre/hbutils"/>
+    <project name="self/hbre/libautosense" path="hbre/libautosense"/>
+    <project name="self/hbre/libdisp" path="hbre/libdisp"/>
+    <project name="self/hbre/libfuse" path="hbre/libfuse"/>
+    <project name="self/hbre/libfusa" path="hbre/libfusa"/>
+    <project name="self/hbre/libhb_crypto" path="hbre/libhb_crypto"/>
+    <project name="self/hbre/libhbaudio" path="hbre/libhbaudio"/>
+    <project name="self/hbre/libhbpcie1" path="hbre/libhbpcie1"/>
+    <project name="self/hbre/libhsm-update" path="hbre/libhsm-update"/>
+    <project name="self/hbre/libipc" path="hbre/libipc"/>
+    <project name="self/hbre/liblifecycle" path="hbre/liblifecycle"/>
+    <project name="self/hbre/libload-hbm" path="hbre/libload-hbm"/>
+    <project name="self/hbre/libmm" path="hbre/libmm"/>
+    <project name="self/hbre/libsp1" path="hbre/libsp1"/>
+    <project name="self/hbre/otaupdate" path="hbre/otaupdate"/>
+    <project name="self/hbre/power-ctl" path="hbre/power-ctl"/>
+    <project name="self/hbre/selinux" path="hbre/selinux"/>
+    <project name="self/hbre/timesync" path="hbre/timesync"/>
+    <project name="self/hbre/vdr" path="hbre/vdr"/>
+    <project name="self/hbre/virt_can" path="hbre/virt_can"/>
+    <project name="self/hbre/vdsp" path="hbre/vdsp"/>
+    <project name="self/hbre/perf_lock" path="hbre/perf_lock"/>
+    <project name="self/hbre/libhsm-prov" path="hbre/libhsm-prov"/>
+    <project name="self/hbre/libhsm-prov" path="hbre/libhsm-prov"/>
+    <project name="self/hbre/openss1-engine" path="hbre/openss1-engine"/>
+    <project name="self/hbre/libhbmem" path="hbre/libhbmem"/>
+    <project name="self/hbre/secure_storage" path="hbre/secure_storage"/>
+    <project name="self/hbre/stackdump" path="hbre/stackdump"/>
+    <project name="self/hbre/libsystrace" path="hbre/libsystrace"/>
+</manifest>

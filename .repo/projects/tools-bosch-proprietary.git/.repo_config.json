@@ -1,0 +1,26 @@
+{
+  "core.repositoryformatversion": [
+    "0"
+  ],
+  "core.filemode": [
+    "true"
+  ],
+  "filter.lfs.smudge": [
+    "git-lfs smudge --skip -- %f"
+  ],
+  "filter.lfs.process": [
+    "git-lfs filter-process --skip"
+  ],
+  "remote.root.url": [
+    "ssh://rbcm-gerrit.de.bosch.com:29418/projects/platform/adcc/tools-bosch-proprietary"
+  ],
+  "remote.root.review": [
+    "rbcm-gerrit.de.bosch.com"
+  ],
+  "remote.root.projectname": [
+    "projects/platform/adcc/tools-bosch-proprietary"
+  ],
+  "remote.root.fetch": [
+    "+refs/heads/*:refs/remotes/root/*"
+  ]
+}

@@ -1,0 +1,754 @@
+{
+  "3rdparty/firmware": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "ai-tools": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "autosar_adaptive/vrte_linux": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "autosar_adaptive/vrte_qnx": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "autosar_adaptive/vrte_tool": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "autosar_adaptive/vrte_tool_r2408_qnx8": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "build": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/boschadpter": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/boschadpter": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/build_tools/android_tools": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/build_tools/android_tools": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/build_tools/hobot_tools": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/build_tools/hobot_tools": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/build_tools/kbuild_tools": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/build_tools/kbuild_tools": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/debian": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/device/common": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/device/common": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/device/horizon/j6": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/device/horizon/j6": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/document": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/document": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/external/glm": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/external/libdrm": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/external/liblog": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/external/liblog": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/external/minizip": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/external/minizip": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/external/optee_client": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/external/optee_client": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/external/selinux": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/external/vulkan_loader": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/external/wayland": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/external/weston": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbbin": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbbin": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbbin/ddr": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbbin/ddr": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbbin/mcubin": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbbin/mcubin": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/boot-utils": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/boot-utils": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/camsys": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/camsys": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/camsys/libcam/res/sensor_calibration": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/camsys/libcam/res/sensor_calibration": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/cgroup": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/gpu": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/gpu": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/hbutils": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/hbutils": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/libautosense": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/libautosense": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/libdisp": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/libdisp": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/libefuse": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/libefuse": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/libfusa": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/libfusa": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/libhb_crypto": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/libhb_crypto": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/libhbmem": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/libhbpcie": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/libhbpciehl": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/libhost-prov": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/libhost-prov": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/libhsm-prov": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/libhsm-prov": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/libhsm-update": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/libhsm-update": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/libipc": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/libipc": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/liblifecycle": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/liblifecycle": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/libload-hbm": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/libload-hbm": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/libmm": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/libmm": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/libsystrace": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/libvdsp": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/libvdsp": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/openssl-engine": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/openssl-engine": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/otaupdate": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/otaupdate": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/perflock": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/power-ctl": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/power-ctl": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/secure_storage": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/stackdump": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/timesync": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/timesync": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hbre/virt_can": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/virt_can": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hobot-drivers": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hobot-drivers/bpu": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hobot-drivers/bpu/stl": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hobot-drivers/camsys": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hardware/camsys": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hobot-drivers/camsys/stl": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hobot-drivers/coordinator": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hobot-drivers/cpu/stl": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hobot-drivers/dma/stl": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hobot-drivers/gpu": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hobot-drivers/ide": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hardware/ide": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hobot-drivers/ide/stl": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hobot-drivers/osal": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hardware/osal": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hobot-drivers/pcie": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hobot-drivers/pcie/stl": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hobot-drivers/pinctrl/stl": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hobot-drivers/vdsp": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hardware/vdsp": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/hobot-drivers/videosys": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hardware/videosys": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/kernel": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/optee": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/prebuilts/deb_package": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/prebuilts/recovery_rootfs": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/test/samples/platform_samples": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/test/samples/platform_samples": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/tools/debugger_tools": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/tools/hobot-monitor": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/tools/misc_tools": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/tools/misc_tools": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/tools/viotool": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/tools/viotool": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/uboot": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/uboot": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/ubuntu": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk/vdsp_fw": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/vdsp_fw": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/external/cjson": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/external/hpatchz": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/external/zlib": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hardware/basesys-common": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hardware/basesys-qnx": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hardware/basesys-qnx/cpu/stl": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hardware/bpu": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hardware/bpu/stl": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hardware/bsp-qnx": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hardware/camsys/stl": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hardware/fusa": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hardware/ide/stl": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hardware/minsys-qnx": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/libarmce": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/libhbmem": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/libotfcrc": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/hbre/secure_storage": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "chipcode/j6e_sdk_qnx/test/qualitytest": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "com": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "customers/dongfeng": {
+    "last_fetch": 1740118950.403664
+  },
+  "customers/jetour": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "customers/jetour_qnx": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "debug": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "doc": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "mcubin": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "mcubin_qnx": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "prebuild/fdbus": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "system/camera": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "system/diag/dongfeng": {
+    "last_fetch": 1740118950.403664
+  },
+  "system/diag/jetour": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "system/diag/platform": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "system/dvdiagcmd": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "system/esm": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "system/hw_monitor": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "system/inc": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "system/lcm/dongfeng": {
+    "last_fetch": 1740118950.403664
+  },
+  "system/lcm/jetour": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "system/lcm/platform": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "system/logServer": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "system/prd": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "system/psis": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "system/rb_mt": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "system/rtsp": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "system/security/jetour": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "system/security/platform": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "system/security/platform_qnx": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "system/swupdate": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "system/swupdate/dongfeng": {
+    "last_fetch": 1740118950.403664
+  },
+  "system/thermal": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "system/timesync": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "system/variant-service": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "tools": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "tools-bosch-proprietary": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "tools-bosch-shared": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  },
+  "unittest": {
+    "last_fetch": 1740150477.5573692,
+    "last_checkout": 1740150477.5573692
+  }
+}

@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- This manifest contains the QNX repositories -->
+<manifest>
+
+
+  <!--for display manager .-->
+
+  <!--Bosch BSP Repos-->
+
+  <!--Diag-->
+
+  <project groups="bjev" remote="bjev-adcc" name="system/diag" path="system/diag/bjev" revision="d2a4379d03433b8b7bba6eec515d060f7dbf10f0" upstream="rb-bjev-adcc-diagnostics-maindev" dest-branch="rb-bjev-adcc-diagnostics-maindev"/>
+  
+  <!--security-->
+
+  <project groups="bjev" remote="bjev-adcc" name="system/security" path="system/security/bjev" revision="8db99b1b94f91cdf68fd7a57ac44f003a76b63f8" upstream="rb-bjev-adcc-security-maindev" dest-branch="rb-bjev-adcc-security-maindev"/>
+   <!--lcm-->
+
+  <project groups="bjev" remote="bjev-adcc" name="system/lcm" path="system/lcm/bjev" revision="f8a5e0e8b5437b24cbfbe7f491cb090dadff4082" upstream="rb-bjev-adcc-lcm-maindev" dest-branch="rb-bjev-adcc-lcm-maindev"/>
+   
+   <!--customer related-->  
+    <!--project groups="qnx" remote="bjev-adcc" name="bjev" path="customers/bjev" revision="rb-bjev-adcc-bjev-maindev"/-->
+  <project groups="bjev" remote="bjev-adcc" name="bjev" path="customers/bjev" revision="385b82f4446897206e6d6a53b4b0f08fbbd6d801" upstream="rb-bjev-adcc-common-maindev" dest-branch="rb-bjev-adcc-common-maindev"/>
+  
+  <!--Audio-->
+
+  <!--Tuner-->
+
+  <!--remove-project name="bosch/qcom-adapt/build"/-->
+  
+
+</manifest>

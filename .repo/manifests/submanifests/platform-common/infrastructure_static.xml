@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<manifest>
+
+
+  <!-- Bosch common infrastructure repos  for all adcc project-->
+  <include name="submanifests/platform-common/common_platform/common_static.xml"/>
+  <!-- Bosch common infrastructure repos  for horizonrobotics adcc project -->
+  <include name="submanifests/platform-common/hr_platform/common_static.xml"/>
+
+</manifest>

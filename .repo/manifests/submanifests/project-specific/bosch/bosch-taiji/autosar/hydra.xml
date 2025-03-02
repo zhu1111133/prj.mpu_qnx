@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+	<project groups="autosar" remote="root" name="clusterbase/autosar/integration-test" path="Autosar/clusterbase/integration-test" revision="d331e4825940251bfbbe7d95b4772d7919461cb1"/>
+	<project groups="autosar" remote="root" name="clusterbase/autosar/libraries" path="Autosar/clusterbase/libraries" revision="e86b86ebbe2df02fbee721b3b0b7e98c1ddd2fdc"/>
+	<project groups="autosar" remote="root" name="clusterbase/autosar/logging" path="Autosar/clusterbase/logging" revision="ca7cc9c206c9c2a77cf2f3ba3f44cca34efdcaf6"/>
+	<project groups="autosar" remote="root" name="clusterbase/autosar/mem-services" path="Autosar/clusterbase/mem-services" revision="55797b090ce221963f7ca65030a1eb17e490f9bd"/>
+	<project groups="autosar" remote="root" name="clusterbase/autosar/os-services" path="Autosar/clusterbase/os-services" revision="e566c30e585d8c818e85fc694196cd7116bab0f9"/>
+	<project groups="autosar" remote="root" name="clusterbase/autosar/sensors/adccontroller" path="Autosar/clusterbase/sensors/adccontroller" revision="50ac9ecaa4451352570d9a8e5520bf31aee40fd7"/>
+	<project groups="autosar" remote="root" name="clusterbase/autosar/time-services" path="Autosar/clusterbase/time-services" revision="ef8b55a567e0eac6a8f327d38f2af12b889753f2"/>
+	<project groups="autosar" remote="root" name="clusterbase/build/build-framework" path="Build/Framework" revision="715d76304f00784342d0fd77e5361a0d8fadd716"/>
+	<project groups="autosar" remote="root" name="clusterbase/common/platform-apis" path="Autosar/legacy/platform-apis" revision="4b8b1a12167dcc77d4633852ea27cc96e2bcfe7f"/>
+	<project groups="autosar" remote="root" name="clusterbase/tools/autosar/memmapgenerator" path="Autosar/Tools/MemMapGenerator" revision="b0723b7393b7930895e383d50131e06cd72d2286"/>
+	<project groups="autosar" remote="root" name="clusterbase/tools/autosar/ramrommetrics" path="Autosar/Tools/RamRomMetrics" revision="6f7c3dc23226e26e80f4897fa670258d26e634f1"/>
+	<project groups="autosar" remote="root" name="clusterbase/tools/DevelopmentEnvironmentPlatformTools-legacy" path="Autosar/legacy/DevelopmentEnvironmentPlatformTools" revision="9cf44d62538ee0a0aa39a54325d579c4b2f287c1"/>
+	<project groups="autosar" remote="root" name="clusterbase/tools/unit-test/cppunit-eclipse" path="Autosar/Tools/UnitTest/cppunit-eclipse" revision="4738c53341e70f8b8f291fb212a40a5bd54a379b"/>
+	<project groups="autosar" remote="root" name="clusterbase/tools/unit-test/hippomocks" path="Autosar/Tools/UnitTest/hippomocks" revision="125236cdaac033a521a05d2d9d888ea68f4ed22c"/>
+	<project groups="autosar" remote="root" name="common/tools/ArtifactoryManager" path="Tools/ArtifactoryManager" revision="88cb0b80bb7760e8aede901480cbbebffa242883" upstream="master"/>
+	<!-- <remote fetch="ssh://rbcm-gerrit.de.bosch.com:29418/" name="origin" review="https://rbcm-gerrit.de.bosch.com"/> -->
+</manifest>

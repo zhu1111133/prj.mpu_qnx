@@ -1,0 +1,6 @@
+aes_cbc.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libarmce/src/aes_cbc.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libarmce/include/aes_com_armv8a_ce.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libarmce/src/crypto_accel.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libarmce/include/aes_cbc.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libarmce/include/aes_com_armv8a_ce.h

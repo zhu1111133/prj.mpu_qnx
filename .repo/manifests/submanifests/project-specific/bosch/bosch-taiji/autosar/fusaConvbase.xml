@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <remote fetch="ssh://rbcm-gerrit.de.bosch.com:29418/" name="origin" review="https://rbcm-gerrit.de.bosch.com"/>
+    
+    <!-- cnconbase FuSa Config -->
+    <project remote="root" name="components/convbase/fusa/safe-dlt-logging" path="Autosar/FuSa/SafeDLTLogging" groups="autosar" revision="3ed93d9c22d992188d2f612a2c0a7c4f5b5a1872"/>
+    <project remote="root" name="components/convbase/fusa/ca-dlt" path="Autosar/FuSa/CA_Dlt" groups="autosar" revision="dcae0df66231cc065d8a9f7351c484883f3fa81b"/>
+    <project remote="root" name="components/convbase/fusa/swcdd" path="Autosar/FuSa/SWCDD" groups="autosar" revision="281e73500981514dfd82ca259b398d3cd9a54d31"/>
+    <project remote="root" name="components/convbase/fusa/aurix/AurixSafetyManager" path="Autosar/FuSa/aurix/AurixSafetyManager" groups="autosar" revision="6654aba4809f252834d7034bd4dcd83cf2ddddc5"/>
+    <project remote="root" name="components/convbase/fusa/aurix/InternalVoltageMonitor" path="Autosar/FuSa/aurix/InternalVoltageMonitor" groups="autosar" revision="6af4468a1704c6aa70a922fbd8843fa1fe8f47f1"/>
+    <project remote="root" name="components/convbase/fusa/aurix/Clocksupervision" path="Autosar/FuSa/aurix/Clocksupervision" groups="autosar" revision="a00bd19c1e799c39c61b96871789a0c77aeb2870"/>
+    <project remote="root" name="components/convbase/fusa/aurix/PflashCRCchecker" path="Autosar/FuSa/aurix/PflashCRCchecker" groups="autosar" revision="85b5e0d035ea30af4de8bfe4238b12b546de75ca"/>
+    <project remote="root" name="components/convbase/fusa/AliveSupervisionInterface" path="Autosar/FuSa/AliveSupervisionInterface" groups="autosar" revision="5f5d11fd2c9c75f9eb89a5e232e2ac8b5296486a"/>
+    <project remote="root" name="components/convbase/fusa/aurix/RegisterMonitor" path="Autosar/FuSa/aurix/RegisterMonitor" groups="autosar" revision="d5ecb34d9cce9e819e68cb1249e1a3d21debdf88"/>
+    <project remote="root" name="components/convbase/fusa/aurix/FITManager" path="Autosar/FuSa/aurix/FITManager" groups="autosar" revision="75fb0e4d9282edfe6f35e000ed51bdd2fb68d14d"/>
+    <project remote="root" name="components/convbase/fusa/safe-voltage-monitoring" path="Autosar/FuSa/SafeVoltageMonitor" groups="autosar" revision="68879d6dea4069845d72411788a2bbb28a4dde42"/>
+    <project remote="root" name="components/convbase/fusa/aurix/AurixSafetyStartup" path="Autosar/FuSa/aurix/AurixSafetyStartup" groups="autosar" revision="40c7b793ec6ca142d5de3b77099fc06acf363b51"/>
+    <project remote="root" name="components/convbase/fusa/safe-state-handler" path="Autosar/FuSa/SafeStateHandler" groups="autosar" revision="53133dc469c2fa2e3c02c2fb3334a263d97348b5"/>
+    <project remote="root" name="components/convbase/fusa/SafeADC" path="Autosar/FuSa/SafeADC" groups="autosar" revision="f740ba1b427700f51ff383e4a6b054b09c0da1b4"/>
+    <project remote="root" name="components/convbase/fusa/aurix/PeripheralProtection" path="Autosar/FuSa/Aurix/PeripheralProtection" groups="autosar" revision="7aebb7aabe7e690423e433902582c1c0bc777982"/>
+    <project remote="root" name="components/convbase/fusa/SafeStartup" path="Autosar/FuSa/SafeStartup" groups="autosar" revision="4a94e01347151b66cce0a5b5d5cd97f7ec160205"/>
+
+</manifest>

@@ -1,0 +1,44 @@
+{
+    "inputRes": [
+        1920,
+        1080
+    ],
+    "param": {
+        "fov": 180,
+        "diameter": 1080,
+        "offsetX": 0,
+        "offsetY": 0
+    },
+    "outputRes": [
+        960,
+        540
+    ],
+    "transformations": [
+        {
+            "transformation": "Affine",
+            "position": [
+                0,
+                0,
+                960,
+                540
+            ],
+            "param": {
+                "rotation": 0
+            },
+            "ptz": [
+                0,
+                0,
+                1.03
+            ],
+            "roi": {
+                "x": 0,
+                "y": 0,
+                "w": 960,
+                "h": 540
+            }
+        }
+    ],
+    "mode": "semiplanar420",
+    "eccMode": "eccDisabled",
+    "colourspace": "yuv"
+}

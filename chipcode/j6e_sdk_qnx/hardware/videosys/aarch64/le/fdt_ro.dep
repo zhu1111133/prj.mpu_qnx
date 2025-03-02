@@ -1,7 +1,7 @@
 fdt_ro.o: \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/videosys/../basesys-common/libof/libfdt/fdt_ro.c \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/videosys/../basesys-common/libof/libfdt/libfdt_env.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/videosys/../basesys-common/libof/libfdt/fdt.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/videosys/../basesys-common/libof/libfdt/libfdt.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/videosys/../basesys-common/libof/libfdt/fdt.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/videosys/../basesys-common/libof/libfdt/libfdt_internal.h
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/videosys/../basesys-common/libof/libfdt/fdt_ro.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/videosys/../basesys-common/libof/libfdt/libfdt_env.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/videosys/../basesys-common/libof/libfdt/fdt.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/videosys/../basesys-common/libof/libfdt/libfdt.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/videosys/../basesys-common/libof/libfdt/fdt.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/videosys/../basesys-common/libof/libfdt/libfdt_internal.h

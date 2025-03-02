@@ -1,5 +1,7 @@
 #!/bin/bash
-#jarvis origin
+
+#---for  jetour proj---
+
 dec2hex(){
 	printf "0x%x" $1
 }
@@ -159,7 +161,13 @@ sysctl -w net.inet.ip.maxfrags=0
 sysctl -w net.inet.ip.maxfragpackets=0
 sysctl -w net.inet.ip.maxfragsperpacket=0
 
+##==disable the icmp unreach show when the sockets are for asw applications
+sysctl -w net.inet.icmp.icmplim_output=0
+
+##==add shadow mode route
+route add -net 10.4.0.0/24  192.168.57.1
+##==add tbox as default route
 route add default 192.168.72.1
- 
+
 exit 0
 

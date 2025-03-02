@@ -1,4 +1,4 @@
 psci.o: \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/hb_reboot/libhb_shutdown/psci.c \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/hb_reboot/libhb_shutdown/psci.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/hb_reboot/libhb_shutdown/smccc-call.h
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/hb_reboot/libhb_shutdown/psci.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/hb_reboot/libhb_shutdown/psci.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/hb_reboot/libhb_shutdown/smccc-call.h

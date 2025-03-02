@@ -1,0 +1,1 @@
+system/security/platform_qnx/kms_sign/kms_build.sh

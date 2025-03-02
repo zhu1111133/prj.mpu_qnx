@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<manifest>
+
+  <!-- Bosch Taiji project repositories -->
+  <include name="submanifests/project-specific/zeekr-adcc/zeekr-common/rb-zeekr-adcc-qnx.xml"/>
+  <include name="submanifests/project-specific/zeekr-adcc/zeekr-common/rb-zeekr-adcc-autosar.xml"/> 
+</manifest>

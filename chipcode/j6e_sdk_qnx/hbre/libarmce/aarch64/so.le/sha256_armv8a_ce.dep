@@ -1,0 +1,3 @@
+sha256_armv8a_ce.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libarmce/src/sha256_armv8a_ce.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libarmce/src/crypto_accel.h

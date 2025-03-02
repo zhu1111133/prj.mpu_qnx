@@ -1,0 +1,44 @@
+{
+    "inputRes": [
+        3840,
+        2160
+    ],
+    "param": {
+        "fov": 180,
+        "diameter": 2160,
+        "offsetX": 0,
+        "offsetY": 0
+    },
+    "outputRes": [
+        3840,
+        2160
+    ],
+    "transformations": [
+        {
+            "transformation": "Affine",
+            "position": [
+                0,
+                0,
+                3840,
+                2160
+            ],
+            "param": {
+                "rotation": 0
+            },
+            "ptz": [
+                0,
+                0,
+                1.03
+            ],
+            "roi": {
+                "x": 0,
+                "y": 0,
+                "w": 3840,
+                "h": 2160
+            }
+        }
+    ],
+    "mode": "semiplanar420",
+    "eccMode": "eccDisabled",
+    "colourspace": "yuv"
+}

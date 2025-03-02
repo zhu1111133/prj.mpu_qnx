@@ -1,0 +1,11 @@
+[core]
+	repositoryformatversion = 0
+	filemode = true
+[filter "lfs"]
+	smudge = git-lfs smudge --skip -- %f
+	process = git-lfs filter-process --skip
+[remote "hobot"]
+	url = ssh://rbcm-gerrit.de.bosch.com:29418/external/horizonrobotics/build/prebuilts/deb_package
+	review = rbcm-gerrit.de.bosch.com
+	projectname = build/prebuilts/deb_package
+	fetch = +refs/heads/*:refs/remotes/hobot/*

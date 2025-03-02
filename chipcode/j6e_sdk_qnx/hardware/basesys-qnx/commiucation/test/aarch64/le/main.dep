@@ -1,2 +1,2 @@
 main.o: \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/commiucation/test/main.c
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/commiucation/test/main.c

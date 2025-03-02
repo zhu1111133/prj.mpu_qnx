@@ -1152,7 +1152,23 @@ static int32_t get_mem_ecc_error(sensor_info_t *sensor_info,
 	if(serializerErrorInfo->SerErrIndex[SM26_MEMORY_2BIT_ECC] || serializerErrorInfo->SerErrIndex[SM26_MEMORY_1BIT_ECC])
 	{
 		address = 0x1D14;
-		val = 0x03;
+
+		val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, address);
+		if (val < 0) {
+			vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
+				slave_addr, address);
+			return val;
+		}
+		if(serializerErrorInfo->SerErrIndex[SM26_MEMORY_2BIT_ECC])
+		{
+			val = val | 0x02;
+		}
+		if(serializerErrorInfo->SerErrIndex[SM26_MEMORY_1BIT_ECC])
+		{
+			val = val | 0x01;
+		}
+
+		address = 0x1D14;
 		val = bosch_serial_write_with_crc(bus, slave_addr, REG16_VAL8, address, val);
 		if (val < 0) {
 			vin_err("bus %d@0x%x reg 0x%x write 0x%x fail\n", bus,
@@ -1223,7 +1239,7 @@ static int32_t get_InitPhase_cfg_register_ecc_error(sensor_info_t *sensor_info,
 
 //SM36、SM33
 static int32_t get_decode_idle_error(sensor_info_t *sensor_info,
-						InitPhaseFailureTypeMAX96717F *const SerInitErr)
+						MAX96717FErrorInfo *const serializerErrorInfo)
 {
 	int32_t val = 0;
 	uint8_t slave_addr = sensor_info->serial_addr & SHIFT_8BIT;
@@ -1237,8 +1253,31 @@ static int32_t get_decode_idle_error(sensor_info_t *sensor_info,
 		return val;
 	}
 
-	SerInitErr[SM36_DECODE_ERROR] = ((val & BIT(0))?1:0);
-	SerInitErr[SM36_IDLE_ERROR] = ((val & BIT(2))?1:0);
+	serializerErrorInfo->SerErrIndex[SM36_DECODE_ERROR] = ((val & BIT(0))?1:0);
+	serializerErrorInfo->SerErrIndex[SM36_IDLE_ERROR] = ((val & BIT(2))?1:0);
+
+	if(serializerErrorInfo->SerErrIndex[SM36_DECODE_ERROR])
+	{
+		address = 0x22;
+		val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, address);
+		if (val < 0) {
+			vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
+				slave_addr, address);
+			return val;
+		}
+	}
+
+	if(serializerErrorInfo->SerErrIndex[SM36_IDLE_ERROR])
+	{
+		address = 0x24;
+		val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, address);
+		if (val < 0) {
+			vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
+				slave_addr, address);
+			return val;
+		}
+	}
+
 
 	return HBN_STATUS_SUCESS;
 }
@@ -1332,6 +1371,34 @@ static int32_t get_i2c_crc_error(sensor_info_t *sensor_info,
 	serializerErrorInfo->SerErrIndex[SM21_CRC_ON_I2C_UART_TRANSACTIONS] = ((val & BIT(6))?1:0) ||
 															get_i2c_transaction_crc_error(slave_addr, bus);
 
+	if(serializerErrorInfo->SerErrIndex[SM22_MESSAGE_COUNTER] ||
+		serializerErrorInfo->SerErrIndex[SM21_CRC_ON_I2C_UART_TRANSACTIONS])
+	{
+		address = 0x1D09;
+
+		val = bosch_serial_read_with_crc(bus, slave_addr, REG16_VAL8, address);
+		if (val < 0) {
+			vin_err("bus %d@0x%x reg 0x%x read fail\n", bus,
+				slave_addr, address);
+			return val;
+		}
+
+		if(serializerErrorInfo->SerErrIndex[SM22_MESSAGE_COUNTER])
+		{
+			val = val | 0x02;
+		}
+		if(serializerErrorInfo->SerErrIndex[SM21_CRC_ON_I2C_UART_TRANSACTIONS])
+		{
+			val = val | 0x01;
+		}
+
+		address = 0x1D09;
+		val = bosch_serial_write_with_crc(bus, slave_addr, REG16_VAL8, address, val);
+		if (val < 0) {
+			vin_err("bus %d@0x%x reg 0x%x write 0x%x fail\n", bus,
+				slave_addr, address, val);
+		}
+	}
 	return HBN_STATUS_SUCESS;
 }
 

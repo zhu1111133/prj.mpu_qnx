@@ -1,0 +1,29 @@
+{
+  "core.repositoryformatversion": [
+    "1"
+  ],
+  "core.filemode": [
+    "true"
+  ],
+  "filter.lfs.smudge": [
+    "git-lfs smudge --skip -- %f"
+  ],
+  "filter.lfs.process": [
+    "git-lfs filter-process --skip"
+  ],
+  "remote.platform-adcc.url": [
+    "ssh://rbcm-gerrit.de.bosch.com:29418/components/platform-adcc/mcubin"
+  ],
+  "remote.platform-adcc.review": [
+    "rbcm-gerrit.de.bosch.com"
+  ],
+  "remote.platform-adcc.projectname": [
+    "mcubin"
+  ],
+  "remote.platform-adcc.fetch": [
+    "+refs/heads/*:refs/remotes/platform-adcc/*"
+  ],
+  "extensions.preciousobjects": [
+    "true"
+  ]
+}

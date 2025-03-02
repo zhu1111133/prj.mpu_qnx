@@ -1,0 +1,29 @@
+{
+  "core.repositoryformatversion": [
+    "1"
+  ],
+  "core.filemode": [
+    "true"
+  ],
+  "filter.lfs.smudge": [
+    "git-lfs smudge --skip -- %f"
+  ],
+  "filter.lfs.process": [
+    "git-lfs filter-process --skip"
+  ],
+  "remote.hobot.url": [
+    "ssh://rbcm-gerrit.de.bosch.com:29418/external/horizonrobotics/self/hbre/libipc"
+  ],
+  "remote.hobot.review": [
+    "rbcm-gerrit.de.bosch.com"
+  ],
+  "remote.hobot.projectname": [
+    "self/hbre/libipc"
+  ],
+  "remote.hobot.fetch": [
+    "+refs/heads/*:refs/remotes/hobot/*"
+  ],
+  "extensions.preciousobjects": [
+    "true"
+  ]
+}

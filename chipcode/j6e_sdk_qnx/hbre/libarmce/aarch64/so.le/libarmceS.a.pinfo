@@ -1,0 +1,8 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/lib/
+INSTALLNAME=libarmceS.a
+NAME=libarmceS.a
+USER=skc1kor
+HOST=d730df34634f
+DATE=2025/02/28-03:32:10-CST
+DESCRIPTION= Hobot Armce Library.

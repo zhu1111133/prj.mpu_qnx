@@ -1,0 +1,8 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/lib/
+INSTALLNAME=libhb_cryptoS.a
+NAME=libhb_cryptoS.a
+USER=skc1kor
+HOST=d730df34634f
+DATE=2025/02/28-03:32:15-CST
+DESCRIPTION= Hobot Secure Storage Library.

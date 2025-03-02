@@ -1,0 +1,37 @@
+{
+    "pipeline0": {
+        "bind": [
+            {
+                "source": "vin_node0",
+                "src_out_channel": 0,
+                "destination": "isp_node0",
+                "dst_input_channel": 0
+            }
+        ],
+        "isp_node0": {
+            "hw_id": 0,
+            "slot_id": 4,
+            "sched_mode": 1,
+            "hdr_mode": 1,
+            "width": 3840,
+            "height": 2160,
+            "frame_rate": 30,
+            "input_crop_enable": 0,
+            "input_crop_x": 0,
+            "input_crop_y": 0,
+            "input_crop_width": 0,
+            "input_crop_height": 0,
+            "output_crop_enable": 0,
+            "output_crop_x": 0,
+            "output_crop_y": 0,
+            "output_crop_width": 0,
+            "output_crop_height": 0,
+            "isp_stream_output": 1,
+            "isp_dma_output_format": 12,
+            "calib_mode": 1,
+            "calib_lname": "/system/etc/cam/lib_ar0820RGGB_pwl12_WS_Fov120.so",
+            "isp_algo_state": 1,
+            "buf_num": 3
+        }
+    }
+}

@@ -1,0 +1,25 @@
+# pack-refs with: peeled fully-peeled sorted 
+ea51f1876b0461d02a85c65f856e941e6f265e42 refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-0915-v0.8.0-maindev
+ea51f1876b0461d02a85c65f856e941e6f265e42 refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-0915-v0.8.0-maindev_1130_release
+ea51f1876b0461d02a85c65f856e941e6f265e42 refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-0915-v0.8.0-maindev_bl05_release
+ea51f1876b0461d02a85c65f856e941e6f265e42 refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-0915-v0.8.0-maindev_demo1_release
+ea51f1876b0461d02a85c65f856e941e6f265e42 refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-0915-v0.8.0-maindev_demo2_release
+ea51f1876b0461d02a85c65f856e941e6f265e42 refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-0915-v0.8.0-maindev_dv2_validation
+ea51f1876b0461d02a85c65f856e941e6f265e42 refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-0915-v0.8.0-origin
+ea51f1876b0461d02a85c65f856e941e6f265e42 refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-1031-linux-v0.9.0-maindev
+ea51f1876b0461d02a85c65f856e941e6f265e42 refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-1031-linux-v0.9.0-origin
+f08f45e984426019491e0345e33b6d174aa1a1fd refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-maindev
+f08f45e984426019491e0345e33b6d174aa1a1fd refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-1130-qnx-v0.2.1-origin
+ea51f1876b0461d02a85c65f856e941e6f265e42 refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-1223-linux-v1.0.0-origin
+ea51f1876b0461d02a85c65f856e941e6f265e42 refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-1230-linux-v1.0.0-maindev
+39a67e6052a256e5390df40d64a1205b4a39b6fc refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-1230-qnx-v0.3.0-maindev
+39a67e6052a256e5390df40d64a1205b4a39b6fc refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-1230-qnx-v0.3.0-origin
+ecf9a7912dddad427ad96448cd4bfdb1a17a1560 refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-530-origin
+ecf9a7912dddad427ad96448cd4bfdb1a17a1560 refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-630-origin
+1ef9c53628d69dcd90eaf7723eb228f2992f0fc6 refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-730-0.6.1-origin
+ecf9a7912dddad427ad96448cd4bfdb1a17a1560 refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-v0.5.1-bspbingup-maindev
+ecf9a7912dddad427ad96448cd4bfdb1a17a1560 refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-v0.5.1-maindev
+ecf9a7912dddad427ad96448cd4bfdb1a17a1560 refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-v0.5.1-maindev_asample_version
+ecf9a7912dddad427ad96448cd4bfdb1a17a1560 refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-v0.5.1-maindev_dv_version
+1ef9c53628d69dcd90eaf7723eb228f2992f0fc6 refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-v0.6.1-maindev
+1ef9c53628d69dcd90eaf7723eb228f2992f0fc6 refs/remotes/hobot/rb-platform-adcc-horizonrobotics-j6-v0.6.1-maindev_jetour_d01_bl02_version

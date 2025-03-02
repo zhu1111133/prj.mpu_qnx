@@ -1,2 +1,2 @@
 pixel_consistency.o: \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hardware/camsys/isp/hb_isp/src/pixel_consistency.c
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/camsys/isp/hb_isp/src/pixel_consistency.c

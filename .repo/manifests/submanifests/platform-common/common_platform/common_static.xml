@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This manifest contains the QNX repositories -->
+<manifest>
+	<!-- bosch build -->
+	<!-- bosch doc -->
+	<!-- bosch prd -->
+	<!-- bosch tools -->
+	<project groups="platform" name="3rdparty/firmware" path="3rdparty/firmware" remote="platform-adcc" revision="01af1db55da9a264291e65a44acb66b9e68e3afc" upstream="rb-platform-adcc-common-maindev" dest-branch="rb-platform-adcc-common-maindev"/>
+	<project groups="platform" name="build" path="build" remote="platform-adcc" revision="4117d2c1639b9d0d4f0108cc8ed61687b63828a7" upstream="rb-platform-adcc-architecture-v0.8.0-maindev" dest-branch="rb-platform-adcc-architecture-v0.8.0-maindev">
+		<linkfile dest="build.sh" src="build.sh"/>
+	</project>
+	<project groups="platform" name="debug" path="debug" remote="platform-adcc" revision="ed3926f83d8a157b4324af4021ec0a42a9eaa61a" upstream="rb-platform-adcc-common-maindev" dest-branch="rb-platform-adcc-common-maindev"/>
+	<project groups="platform" name="doc" path="doc" remote="platform-adcc-hr" revision="dc21701b0cadb9d97efed5806974af78981860c1" upstream="rb-platform-adcc-hr-common-maindev" dest-branch="rb-platform-adcc-hr-common-maindev"/>
+	<project groups="platform" name="system/dvdiagcmd" path="system/dvdiagcmd" remote="platform-adcc" revision="9b45da33e79fab6d61cdda95858397da94a40821" upstream="rb-platform-adcc-hw_monitor-maindev" dest-branch="rb-platform-adcc-hw_monitor-maindev"/>
+	<project groups="platform" name="system/prd" path="system/prd" remote="platform-adcc" revision="6162dad76f1d647451f782d7219433f90c4d7eb1" upstream="rb-platform-adcc-prd-maindev" dest-branch="rb-platform-adcc-prd-maindev"/>
+	<project groups="platform" name="system/rb_mt" path="system/rb_mt" remote="platform-adcc" revision="53f3a147a673520e8f5bd3f50ba91231047b65db" upstream="rb-platform-adcc-bsw_middleware-maindev" dest-branch="rb-platform-adcc-bsw_middleware-maindev"/>
+	 <project groups="platform" name="tools" path="tools" remote="platform-adcc" revision="50b038112abb1ec1260d9c5c81bcd1051d29bd39" upstream="rb-platform-adcc-swupdate_tools-qnx-v0.3.0-maindev" dest-branch="rb-platform-adcc-swupdate_tools-qnx-v0.3.0-maindev"/>
+	<project groups="platform-qnx" remote="platform-adcc" name="mcubin" path="mcubin_qnx" revision="cb033d809edfd95405b9a6ce20edabafc0f2e679" upstream="rb-platform-adcc-common-qnx-v0.3.0-maindev" dest-branch="rb-platform-adcc-common-qnx-v0.3.0-maindev"/>
+	<!--project groups="platform-linux" remote="platform-adcc" name="mcubin" path="mcubin" revision="rb-platform-adcc-common-v0.8.0-maindev"/-->
+	 <project groups="platform-linux" remote="platform-adcc" name="mcubin" path="mcubin" revision="cb033d809edfd95405b9a6ce20edabafc0f2e679" upstream="rb-platform-adcc-common-qnx-v0.3.0-maindev" dest-branch="rb-platform-adcc-common-qnx-v0.3.0-maindev"/>
+	<project groups="platform" remote="platform-adcc" name="prebuild/fdbus" path="prebuild/fdbus" revision="58a4331ee7de4efe8f45fb149221f502e2c3f169" upstream="rb-platform-adcc-fdbus-maindev" dest-branch="rb-platform-adcc-fdbus-maindev"/>
+	<project groups="platform" remote="platform-adcc" name="system/rtsp" path="system/rtsp" revision="3f645ddd5a5d4005b91eba6e552dc8ba5f61f70e" upstream="rb-platform-adcc-rtsp-maindev" dest-branch="rb-platform-adcc-rtsp-maindev"/>
+	<project groups="platform" remote="platform-adcc" name="ai-tools" path="ai-tools" revision="1e6a0d6d1817e641cd11cbc4ff0a784bf22fdf65" upstream="rb-platform-adcc-ai" dest-branch="rb-platform-adcc-ai"/>
+	<project groups="hobot_linux,hobot_qnx" remote="hobot" name="ext/weston" path="chipcode/j6e_sdk/external/weston" revision="ff9988211449c67b8e721797c28fb5abf4b5e15a" upstream="rb-platform-adcc-horizonrobotics-j6-v0.5.1-maindev" dest-branch="rb-platform-adcc-horizonrobotics-j6-v0.5.1-maindev"/>
+	<project groups="platform" remote="platform-adcc" name="system/inc" path="system/inc" revision="57e3bda2225612352e1217f3bbe45d104e7340ed" upstream="rb-platform-adcc-inc-maindev" dest-branch="rb-platform-adcc-inc-maindev"/>
+    <!-- bosch logServer -->
+    <project groups="platform" remote="platform-adcc" name="system/logServer" path="system/logServer" revision="50ac282c22891cad8877be11f1d294b39cc9a49b" upstream="rb-platform-adcc-log_server-maindev" dest-branch="rb-platform-adcc-log_server-maindev"/>
+
+<!-- bosch lcm -->
+<project groups="platform" remote="platform-adcc" name="system/lcm" path="system/lcm/platform" revision="58614268550bc6500abd7559f4c80bca5543a6f2" upstream="rb-platform-adcc-lcm-maindev" dest-branch="rb-platform-adcc-lcm-maindev"/>
+
+</manifest>

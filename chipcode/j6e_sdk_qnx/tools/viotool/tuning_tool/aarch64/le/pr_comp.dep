@@ -1,3 +1,3 @@
 pr_comp.o: \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/tuning_tool/src/pr_comp.c \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/tools/viotool/tuning_tool/src/pr_comp.h
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/tools/viotool/tuning_tool/src/pr_comp.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/tools/viotool/tuning_tool/src/pr_comp.h

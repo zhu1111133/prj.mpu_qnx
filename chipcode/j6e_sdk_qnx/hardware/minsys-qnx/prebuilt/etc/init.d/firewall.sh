@@ -1,8 +1,9 @@
-#!/bin/sh
+#!/bin/bash
 
-waitfor /system/etc/pf.conf 3
+waitfor /system/etc/pf_bosch.conf 3
 
-if [ ! -e "/system/etc/pf.conf" ]; then
-    echo "pf.conf are not exists"
+if [ -e "/system/etc/pf_bosch.conf" ]; then
+    pfctl -ef /system/etc/pf_bosch.conf &
+else
+    echo "firewall configuration are not exists"
 fi
-pfctl -ef /system/etc/pf.conf &

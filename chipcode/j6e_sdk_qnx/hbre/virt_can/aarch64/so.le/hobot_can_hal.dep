@@ -1,6 +1,6 @@
 hobot_can_hal.o: \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/virt_can/src/hobot_can_hal.cpp \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/virt_can/include/canhal/can_hal.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/virt_can/include/canhal/canhal/can_hal_type_def.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/virt_can/include/canhal/canhal/msg_type.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/virt_can/include/canhal/hobot_can_hal.h
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/virt_can/src/hobot_can_hal.cpp \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/virt_can/include/canhal/can_hal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/virt_can/include/canhal/canhal/can_hal_type_def.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/virt_can/include/canhal/canhal/msg_type.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/virt_can/include/canhal/hobot_can_hal.h

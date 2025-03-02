@@ -1,0 +1,29 @@
+{
+  "core.repositoryformatversion": [
+    "1"
+  ],
+  "core.filemode": [
+    "true"
+  ],
+  "filter.lfs.smudge": [
+    "git-lfs smudge --skip -- %f"
+  ],
+  "filter.lfs.process": [
+    "git-lfs filter-process --skip"
+  ],
+  "remote.jetour-adcc.url": [
+    "ssh://rbcm-gerrit.de.bosch.com:29418/projects/jetour-adcc/system/security"
+  ],
+  "remote.jetour-adcc.review": [
+    "rbcm-gerrit.de.bosch.com"
+  ],
+  "remote.jetour-adcc.projectname": [
+    "system/security"
+  ],
+  "remote.jetour-adcc.fetch": [
+    "+refs/heads/*:refs/remotes/jetour-adcc/*"
+  ],
+  "extensions.preciousobjects": [
+    "true"
+  ]
+}

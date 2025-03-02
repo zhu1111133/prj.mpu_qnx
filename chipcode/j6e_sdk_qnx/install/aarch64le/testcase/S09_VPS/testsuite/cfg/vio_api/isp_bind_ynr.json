@@ -1,0 +1,49 @@
+{
+    "pipeline0": {
+        "bind": [
+            {
+                "source": "isp_node0",
+                "src_out_channel": 1,
+                "destination": "ynr_node0",
+                "dst_input_channel": 0
+            }
+        ],
+        "isp_node0": {
+            "hw_id": 1,
+            "slot_id": 4,
+            "sched_mode": 0,
+            "hdr_mode": 1,
+            "width": 640,
+            "height": 480,
+            "frame_rate": 30,
+            "input_crop_enable": 0,
+            "input_crop_x": 0,
+            "input_crop_y": 0,
+            "input_crop_width": 0,
+            "input_crop_height": 0,
+            "output_crop_enable": 0,
+            "output_crop_x": 0,
+            "output_crop_y": 0,
+            "output_crop_width": 0,
+            "output_crop_height": 0,
+            "isp_stream_output": 1,
+            "isp_dma_output_format": 0,
+            "isp_algo_state": 1,
+            "buf_num": 0
+        },
+        "ynr_node0": {
+            "config": {
+                "hw_id": 1,
+                "link_mode": 0,
+                "slot_id": 4,
+                "ynr_hbnk_min": 32,
+                "ynr_vbnk_min": 32,
+                "ynr_time_out_cfg": 4294967295,
+                "ch_img_width": 640,
+                "ch_img_height": 480,
+                "ch_nr3d_pix_out_dma_byps": 0,
+                "ch_nr3d_debug_en": 0
+            }
+        }
+    }
+}

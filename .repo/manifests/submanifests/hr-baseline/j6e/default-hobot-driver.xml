@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <remote name="gerrit" fetch=".." review="10.9.12.42"/>
+    <default remote="gerrit" revision="Brandy" sync-j="4" sync-c="true"/>
+
+    <project name="self/driver/basesys" path="hobot-drivers">
+        <linkfile src="build/Makefile" dest="hobot-drivers/Makefile"/>
+        <linkfile src="build/kconfig" dest="hobot-drivers/kconfig"/>
+        <linkfile src="kernel-dts" dest="kernel/arch/arm64/boot/dts/hobot"/>
+    </project>
+
+    <project name="self/driver/camsys" path="hobot-drivers/camsys"/>
+    <project name="self/driver/coordinator" path="hobot-drivers/coordinator"/>
+    <project name="self/driver/gpu" path="hobot-drivers/gpu"/>
+    <project name="self/driver/ide" path="hobot-drivers/ide"/>
+    <project name="self/driver/pcie" path="hobot-drivers/pcie"/>
+    <project name="self/driver/vdsp" path="hobot-drivers/vdsp"/>
+    <project name="self/driver/videosys" path="hobot-drivers/videosys"/>
+    <project name="self/driver/osal" path="hobot-drivers/osal"/>
+    <project name="self/driver/bpu" path="hobot-drivers/bpu"/>
+</manifest>

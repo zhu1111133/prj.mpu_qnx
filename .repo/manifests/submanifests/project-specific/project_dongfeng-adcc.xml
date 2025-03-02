@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<manifest>
+
+  <!-- Bosch Taiji project repositories -->
+  <include name="submanifests/project-specific/dongfeng-adcc/dongfeng-common/rb-dongfeng-adcc-linux.xml"/>
+</manifest>

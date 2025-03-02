@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- This manifest contains the QNX repositories -->
+<manifest>
+
+
+
+<!-- bosch swupdate -->
+
+<project groups="dongfeng" remote="customer-adcc" name="system/swupdate" path="system/swupdate/dongfeng" revision="rb-dongfeng-adcc-swupdate-maindev"/>
+
+  <!--Audio-->
+
+<project groups="dongfeng" remote="customer-adcc" name="system/diag" path="system/diag/dongfeng" revision="rb-dongfeng-adcc-diagnostics-maindev"/> 
+
+<project groups="dongfeng" remote="customer-adcc" name="system/lcm" path="system/lcm/dongfeng" revision="rb-dongfeng-adcc-lcm-maindev"/>
+
+<project groups="dongfeng" remote="customer-adcc" name="customer" path="customers/dongfeng" revision="rb-dongfeng-adcc-common-linux-maindev"/> 
+
+
+</manifest>

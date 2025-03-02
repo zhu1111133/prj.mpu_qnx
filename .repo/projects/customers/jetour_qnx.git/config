@@ -1,0 +1,13 @@
+[core]
+	repositoryFormatVersion = 1
+	filemode = true
+[filter "lfs"]
+	smudge = git-lfs smudge --skip -- %f
+	process = git-lfs filter-process --skip
+[extensions]
+	preciousObjects = true
+[remote "jetour-adcc"]
+	url = ssh://rbcm-gerrit.de.bosch.com:29418/projects/jetour-adcc/jetour
+	review = rbcm-gerrit.de.bosch.com
+	projectname = jetour
+	fetch = +refs/heads/*:refs/remotes/jetour-adcc/*

@@ -1,16 +1,16 @@
 chip_module_interface.o: \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src//vpf/interface/chip_module_interface.c \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src//vpf/utils/vpf_log.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src//vpf/utils/vpf_osal.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src//vpf/gdc/gdc_cfg_gen.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/../include/hb_gdc_data_info.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/../include/hb_gdc_cfg.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src//vpf/utils/vpf_error.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/include/hbn_error.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/include/hbn_vpf_data_info.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/../../libhbmem/inc/hb_mem_mgr.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src//vpf/interface/chip_module_interface.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/include/hbn_vpf_interface.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/include/hbn_error.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src//vpf/vpf_inter_data_info.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/include/hbn_vpf_data_info.h
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src//vpf/interface/chip_module_interface.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src//vpf/utils/vpf_log.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src//vpf/utils/vpf_osal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src//vpf/gdc/gdc_cfg_gen.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/../include/hb_gdc_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/../include/hb_gdc_cfg.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src//vpf/utils/vpf_error.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/include/hbn_error.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/include/hbn_vpf_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/../../libhbmem/inc/hb_mem_mgr.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src//vpf/interface/chip_module_interface.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/include/hbn_vpf_interface.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/include/hbn_error.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src//vpf/vpf_inter_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/include/hbn_vpf_data_info.h
