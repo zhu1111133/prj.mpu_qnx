@@ -1,5 +1,5 @@
 teec_ta_load.o: \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/teec_ta_load.c \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/../public/teec_trace.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/teec_ta_load.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/../public/tee_client_api.h
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/teec_ta_load.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/../public/teec_trace.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/teec_ta_load.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/../public/tee_client_api.h

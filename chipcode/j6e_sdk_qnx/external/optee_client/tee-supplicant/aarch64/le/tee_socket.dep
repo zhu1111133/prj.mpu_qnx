@@ -1,14 +1,14 @@
 tee_socket.o: \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/tee_socket.c \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/optee_msg_supplicant.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/../public/tee_client_api.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/../public/teec_trace.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/tee_socket.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/tee_supplicant.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/handle.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/__tee_isocket_defines.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/__tee_ipsocket.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/__tee_tcpsocket_defines.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/__tee_tcpsocket_defines_extensions.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/__tee_udpsocket_defines.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/../libteec/include/linux/tee.h
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/tee_socket.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/optee_msg_supplicant.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/../public/tee_client_api.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/../public/teec_trace.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/tee_socket.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/tee_supplicant.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/handle.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/__tee_isocket_defines.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/__tee_ipsocket.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/__tee_tcpsocket_defines.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/__tee_tcpsocket_defines_extensions.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/__tee_udpsocket_defines.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/../libteec/include/linux/tee.h

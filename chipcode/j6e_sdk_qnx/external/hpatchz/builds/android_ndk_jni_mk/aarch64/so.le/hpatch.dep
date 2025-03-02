@@ -1,13 +1,13 @@
 hpatch.o: \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/hpatch.c \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/hpatch.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../hpatchz.c \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../libHDiffPatch/HPatch/patch.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../libHDiffPatch/HPatch/patch_types.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../_clock_for_demo.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../_atosize.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../libHDiffPatch/HPatch/patch_types.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../file_for_patch.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../dirDiffPatch/dir_patch/dir_patch_types.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../dirDiffPatch/dir_patch/../../libHDiffPatch/HPatch/patch_types.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../decompress_plugin_demo.h
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/hpatch.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/hpatch.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../hpatchz.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../libHDiffPatch/HPatch/patch.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../libHDiffPatch/HPatch/patch_types.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../_clock_for_demo.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../_atosize.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../libHDiffPatch/HPatch/patch_types.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../file_for_patch.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../dirDiffPatch/dir_patch/dir_patch_types.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../dirDiffPatch/dir_patch/../../libHDiffPatch/HPatch/patch_types.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../decompress_plugin_demo.h

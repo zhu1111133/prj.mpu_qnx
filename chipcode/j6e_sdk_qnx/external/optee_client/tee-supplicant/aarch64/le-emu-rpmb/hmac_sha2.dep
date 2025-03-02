@@ -1,4 +1,4 @@
 hmac_sha2.o: \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/hmac_sha2.c \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/hmac_sha2.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/sha2.h
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/hmac_sha2.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/hmac_sha2.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/sha2.h

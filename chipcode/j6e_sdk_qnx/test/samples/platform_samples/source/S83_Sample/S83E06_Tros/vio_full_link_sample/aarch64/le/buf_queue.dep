@@ -1,11 +1,11 @@
 buf_queue.o: \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/src/utils/buf_queue.c \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/src/include/buf_queue.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/../../../../../../../hbre/camsys/libvio/include/hb_vpm_data_info.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/../../../../../../../hbre/camsys/include/hb_gdc_data_info.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/../../../../../../../hbre/camsys/include/hb_gdc_cfg.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/../../../../../../../hbre/camsys/libvio/include/hb_videostitch_interface.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/src/include/list.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/src/include/utils.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/../../../../../../../hbre/camsys/libvpf/include/hbn_vpf_data_info.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/../../../../../../../hbre/libhbmem/inc/hb_mem_mgr.h
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/src/utils/buf_queue.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/src/include/buf_queue.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/../../../../../../../hbre/camsys/libvio/include/hb_vpm_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/../../../../../../../hbre/camsys/include/hb_gdc_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/../../../../../../../hbre/camsys/include/hb_gdc_cfg.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/../../../../../../../hbre/camsys/libvio/include/hb_videostitch_interface.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/src/include/list.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/src/include/utils.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/../../../../../../../hbre/camsys/libvpf/include/hbn_vpf_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/../../../../../../../hbre/libhbmem/inc/hb_mem_mgr.h

@@ -1,5 +1,5 @@
 libipcfhal_sample.o: \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/ipc_sample/src/libipcfhal_sample.cpp \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/ipc_sample/../../../../../../../hbre/libipc/libipcfhal/include/hb_ipcf_hal.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/ipc_sample/../../../../../../../hbre/libipc/libipcfhal/include/hb_ipcfhal_interface.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/ipc_sample/../../../../../../../hbre/libipc/libipcfhal/include/ipcf_hal_errno.h
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/ipc_sample/src/libipcfhal_sample.cpp \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/ipc_sample/../../../../../../../hbre/libipc/libipcfhal/include/hb_ipcf_hal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/ipc_sample/../../../../../../../hbre/libipc/libipcfhal/include/hb_ipcfhal_interface.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/ipc_sample/../../../../../../../hbre/libipc/libipcfhal/include/ipcf_hal_errno.h

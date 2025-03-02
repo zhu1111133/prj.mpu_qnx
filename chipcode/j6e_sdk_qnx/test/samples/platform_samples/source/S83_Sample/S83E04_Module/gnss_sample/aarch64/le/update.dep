@@ -1,15 +1,15 @@
 update.o: \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/update.c \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/platform.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/types.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/update.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/flash.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/image.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/mergefis.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/yxml.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/version.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/updateCore.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/receiver.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/ubxmsg.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/checksum.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/../../../../../../../install/usr/include/libgpio.h
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/update.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/platform.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/types.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/update.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/flash.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/image.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/mergefis.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/yxml.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/version.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/updateCore.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/receiver.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/ubxmsg.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/checksum.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/../../../../../../../install/usr/include/libgpio.h

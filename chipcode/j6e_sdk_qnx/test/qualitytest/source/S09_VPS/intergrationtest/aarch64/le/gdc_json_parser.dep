@@ -1,0 +1,5 @@
+gdc_json_parser.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/qualitytest/source/S09_VPS/intergrationtest/src/utils/gdc_json_parser.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/qualitytest/source/S09_VPS/intergrationtest/src/include/gdc_json_parser.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/qualitytest/source/S09_VPS/intergrationtest/../../../../../hbre/camsys/include/hb_gdc_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/qualitytest/source/S09_VPS/intergrationtest/../../../../../hbre/camsys/include/hb_gdc_cfg.h

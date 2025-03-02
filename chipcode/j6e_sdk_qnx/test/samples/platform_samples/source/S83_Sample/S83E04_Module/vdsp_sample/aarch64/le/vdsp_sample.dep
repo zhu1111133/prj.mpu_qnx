@@ -1,5 +1,5 @@
 vdsp_sample.o: \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/vdsp_sample/src/vdsp_sample.c \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/vdsp_sample/../../../../../../../install/usr/include/hb_rpmsg_interface.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/vdsp_sample/../../../../../../../install/usr/include/hb_vdsp_mgr.h \
- /prjdata/qnx_v3/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/vdsp_sample/../../../../../../../install/usr/include/hb_mem_mgr.h
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/vdsp_sample/src/vdsp_sample.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/vdsp_sample/../../../../../../../install/usr/include/hb_rpmsg_interface.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/vdsp_sample/../../../../../../../install/usr/include/hb_vdsp_mgr.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/vdsp_sample/../../../../../../../install/usr/include/hb_mem_mgr.h

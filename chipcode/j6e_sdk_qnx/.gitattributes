@@ -1,8 +1,0 @@
-*..hbm filter=lfs diff=lfs merge=lfs -text
-*..yuv filter=lfs diff=lfs merge=lfs -text
-*.hbm filter=lfs diff=lfs merge=lfs -text
-*.zip filter=lfs diff=lfs merge=lfs -text
-*.libmali.so.0.50.0 filter=lfs diff=lfs merge=lfs -text
-chipcode/j6e_sdk_qnx/hbre/gpu/lib/libgpu/libmali.so.0.50. filter=lfs diff=lfs merge=lfs -text
-chipcode/j6e_sdk_qnx/hbre/gpu/lib/libgpu/libmali.so.0.50.0 filter=lfs diff=lfs merge=lfs -text
-.deb filter=lfs diff=lfs merge=lfs -text
