@@ -1,0 +1,39 @@
+{
+    "pipeline0": {
+        "bind": [
+            {
+                "source": "isp_node0",
+                "src_out_channel": 0,
+                "destination": "sth_node0",
+                "dst_input_channel": 0
+            }
+        ],
+        "isp_node0": {
+            "hw_id": 0,
+            "slot_id": 0,
+            "sched_mode": 0,
+            "hdr_mode": 1,
+            "width": 640,
+            "height": 480,
+            "frame_rate": 30,
+            "input_crop_enable": 0,
+            "input_crop_x": 0,
+            "input_crop_y": 0,
+            "input_crop_width": 0,
+            "input_crop_height": 0,
+            "output_crop_enable": 0,
+            "output_crop_x": 0,
+            "output_crop_y": 0,
+            "output_crop_width": 0,
+            "output_crop_height": 0,
+            "isp_stream_output": 1,
+            "isp_dma_output_format": 0,
+            "isp_algo_state": 1,
+            "buf_num": 0
+        },
+        "sth_node0": {
+            "sth_node_id": 0,
+            "cfg_file": "/app/testcase/S09_VPS/testsuite/cfg/hbn_2v_tp_cim_raw_isp0_pym0_gdc_stitch_bind/stitch_config.json"
+        }
+    }
+}

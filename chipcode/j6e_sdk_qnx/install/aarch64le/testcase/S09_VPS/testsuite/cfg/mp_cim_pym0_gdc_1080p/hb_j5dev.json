@@ -1,0 +1,23 @@
+{
+    "config_number": 49,
+    "board_name": "xj3dev",
+    "config_0": {
+        "interface_type": "mipi",
+        "port_number": 1,
+        "port_0": {
+            "bus_type": 0,
+            "bus_num": 5,
+            "sensor_addr": "0x36",
+            "sensor_name": "dummy",
+            "reg_width": 16,
+            "sensor_mode": 0,
+            "fps": 30,
+            "entry_num": 0,
+            "resolution": 1080,
+            "deserial_index": 0,
+            "deserial_port": 0,
+            "config_path": "/system/etc/cam/hb_dummy_%dfps_%dP.json",
+            "data_path": "/app/testcase/S09_VPS/testsuite/cfg/mp_cim_pym0_gdc_1080p/cim_config.json"
+        }
+    }
+}

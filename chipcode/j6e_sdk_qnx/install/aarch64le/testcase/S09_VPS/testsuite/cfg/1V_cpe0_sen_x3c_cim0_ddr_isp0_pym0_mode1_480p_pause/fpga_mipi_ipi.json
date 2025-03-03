@@ -1,0 +1,9 @@
+{
+    "host": {
+        "enable": 1,
+        "param": {
+            "ipi_16bit": 2,
+            "ipi_force": 12000000
+        }
+    }
+}

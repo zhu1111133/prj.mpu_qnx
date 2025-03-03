@@ -1,0 +1,9 @@
+#!/bin/bash
+
+sleep 10
+
+i2ctransfer -y -f 0 w2@0x28 0x01 0x10
+
+sleep 2
+
+i2ctransfer -y -f 0 w2@0x28 0x01 0x1f

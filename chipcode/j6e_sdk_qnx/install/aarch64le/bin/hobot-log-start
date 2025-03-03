@@ -1,0 +1,71 @@
+#!/bin/bash
+#Copyright: Horizon Robotic
+#Function: This scripts is used to start log processes.
+
+function output()
+{
+	echo "hobot-log: $1"
+	echo "hobot-log: $1" > /dev/kmsg
+}
+
+conf_path=/tmp/hb_log.conf
+if [ -f "${conf_path}" ];then
+	. ${conf_path}
+else
+	ROTATESIZE=2048
+	ROTATEGENS_KER=200
+	ROTATEGENS_USR=200
+	ROTATEGENS_REMOTE=200
+	LOG_FILE_NAME=message
+	KER_ORI_LOG_DIR=/log/kernel
+	USR_ORI_LOG_DIR=/log/usr
+	MCU_ORI_LOG_DIR=/log/mcu
+	DSP0_ORI_LOG_DIR=/log/dsp0
+	DSP1_ORI_LOG_DIR=/log/dsp1
+	BPU_ORI_LOG_DIR=/log/bpu
+	BL31_ORI_LOG_DIR=/log/bl31
+	HSM_ORI_LOG_DIR=/log/hsm
+fi
+
+case "$1" in
+mcu)
+	hrut_remoteproc_log -b /sys/class/remoteproc/remoteproc0/log -f ${MCU_ORI_LOG_DIR}/${LOG_FILE_NAME} -r ${ROTATESIZE} -n ${ROTATEGENS_REMOTE}
+	;;
+dsp0)
+	hrut_remoteproc_log -b /sys/class/remoteproc/remoteproc1/log -f ${DSP0_ORI_LOG_DIR}/${LOG_FILE_NAME} -r ${ROTATESIZE} -n ${ROTATEGENS_REMOTE}
+	;;
+dsp1)
+	hrut_remoteproc_log -b dsp1 -f ${DSP1_ORI_LOG_DIR}/${LOG_FILE_NAME} -r ${ROTATESIZE} -n ${ROTATEGENS_REMOTE}
+	;;
+bpu)
+	hrut_remoteproc_log -b /proc/bpu0_msg -f ${BPU_ORI_LOG_DIR}/${LOG_FILE_NAME} -r ${ROTATESIZE} -n ${ROTATEGENS_REMOTE}
+	;;
+bl31)
+	hrut_remoteproc_log -b /dev/bl31_log_dev -f ${BL31_ORI_LOG_DIR}/${LOG_FILE_NAME} -r ${ROTATESIZE} -n ${ROTATEGENS_REMOTE}
+	;;
+hsm)
+	hsm_log -f ${HSM_ORI_LOG_DIR}/${LOG_FILE_NAME} -r ${ROTATESIZE} -n ${ROTATEGENS_REMOTE}
+	;;
+logcat)
+	logcat -v time -f ${USR_ORI_LOG_DIR}/${LOG_FILE_NAME} -r${ROTATESIZE} -n ${ROTATEGENS_USR}
+	;;
+klogd)
+	sleep 1
+	klogd -n
+	;;
+syslogd)
+	syslogd -n -O ${KER_ORI_LOG_DIR}/${LOG_FILE_NAME} -s ${ROTATESIZE} -b ${ROTATEGENS_KER}
+	;;
+qnx)
+	slog2info -w | grep -v "ALOG" > ${KER_ORI_LOG_DIR}/${LOG_FILE_NAME}.1
+	;;
+qnx_app)
+	slog2info -w | grep "ALOG" > ${USR_ORI_LOG_DIR}/${LOG_FILE_NAME}.1
+	;;
+*)
+	echo "Usage: $0 { syslogd | klogd | logcat | mcu | dsp0 | dsp1 | bl31 | hsm | bpu }" >&2
+	exit 1
+	;;
+esac
+
+exit 1

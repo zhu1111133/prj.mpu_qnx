@@ -1,0 +1,7 @@
+#!/bin/bash
+
+system_end=$(cat /log/timestamp/mount.log | awk '{print $4}')
+appinit_end=$(cat /log/timestamp/appinit.log | awk '{print $4}')
+
+echo -en "${GREEN}boottime: ${system_end} s${NC}\n"
+echo -en "${GREEN}boottime to appinit: ${appinit_end} s${NC}\n"

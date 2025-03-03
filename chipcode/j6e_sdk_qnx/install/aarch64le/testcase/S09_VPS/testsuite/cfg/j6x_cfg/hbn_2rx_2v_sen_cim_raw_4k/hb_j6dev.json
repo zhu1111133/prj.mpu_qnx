@@ -1,0 +1,41 @@
+{
+    "comment": "2v raw12 3840x2160 ar0820(sensing) + 1920x1080 ovx3c(sensing) -> max9296 sub-board",
+    "deserial_0": {
+        "deserial_name": "max9296",
+        "deserial_addr": "0x48",
+        "poc": {
+            "poc_addr": "0x28",
+            "poc_map": "0x01"
+        }
+    },
+    "port_0": {
+        "sensor_name": "ar0820std",
+        "calib_lname": "disable",
+        "serial_addr": "0x41",
+        "sensor_addr": "0x11",
+        "eeprom_addr": "0x51",
+        "sensor_mode": 5,
+        "fps": 30,
+        "width": 3840,
+        "height": 2160,
+        "extra_mode": 1,
+        "config_index": 0,
+        "deserial_index": 0,
+        "deserial_port": 0
+    },
+    "port_1": {
+        "sensor_name": "ovx3cstd",
+        "calib_lname": "disable",
+        "serial_addr": "0x42",
+        "sensor_addr": "0x12",
+        "eeprom_addr": "0x52",
+        "sensor_mode": 5,
+        "fps": 30,
+        "width": 1920,
+        "height": 1080,
+        "extra_mode": 0,
+        "config_index": 0,
+        "deserial_index": 0,
+        "deserial_port": 1
+    }
+}

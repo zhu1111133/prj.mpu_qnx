@@ -1,0 +1,68 @@
+{
+    "config_number": 1,
+    "board_name": "j5dev",
+    "config_0": {
+        "interface_type": "mipi",
+        "port_number": 4,
+        "port_0": {
+            "bus_type": 0,
+            "bus_num": 0,
+            "entry_num": 0,
+            "sensor_addr": "0x36",
+            "sensor_name": "dummy",
+            "reg_width": 16,
+            "sensor_mode": 0,
+            "fps": 30,
+            "resolution": 1080,
+            "deserial_index": 0,
+            "deserial_port": 0,
+            "config_path": "/system/etc/cam/hb_dummy_%dfps_%dP.json",
+            "data_path": "/app/testcase/S09_VPS/testsuite/cfg/quad_cim_isp0_pym0_1080p/cim_config.json"
+        },
+        "port_1": {
+            "bus_type": 0,
+            "bus_num": 0,
+            "entry_num": 0,
+            "sensor_addr": "0x36",
+            "sensor_name": "dummy",
+            "reg_width": 16,
+            "sensor_mode": 0,
+            "fps": 30,
+            "resolution": 1080,
+            "deserial_index": 0,
+            "deserial_port": 0,
+            "config_path": "/system/etc/cam/hb_dummy_%dfps_%dP.json",
+            "data_path": "/app/testcase/S09_VPS/testsuite/cfg/quad_cim_isp0_pym0_1080p/cim_config.json"
+        },
+        "port_2": {
+            "bus_type": 0,
+            "bus_num": 0,
+            "entry_num": 0,
+            "sensor_addr": "0x36",
+            "sensor_name": "dummy",
+            "reg_width": 16,
+            "sensor_mode": 0,
+            "fps": 30,
+            "resolution": 1080,
+            "deserial_index": 0,
+            "deserial_port": 0,
+            "config_path": "/system/etc/cam/hb_dummy_%dfps_%dP.json",
+            "data_path": "/app/testcase/S09_VPS/testsuite/cfg/quad_cim_isp0_pym0_1080p/cim_config.json"
+        },
+        "port_3": {
+            "bus_type": 0,
+            "bus_num": 0,
+            "entry_num": 0,
+            "sensor_addr": "0x36",
+            "sensor_name": "dummy",
+            "reg_width": 16,
+            "sensor_mode": 0,
+            "fps": 30,
+            "resolution": 1080,
+            "deserial_index": 0,
+            "deserial_port": 0,
+            "config_path": "/system/etc/cam/hb_dummy_%dfps_%dP.json",
+            "data_path": "/app/testcase/S09_VPS/testsuite/cfg/quad_cim_isp0_pym0_1080p/cim_config.json"
+        }
+    }
+}
