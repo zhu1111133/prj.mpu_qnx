@@ -1,0 +1,169 @@
+import AUTOSAR.StdTypes.double
+import AUTOSAR.StdTypes.float
+import AUTOSAR.StdTypes.int16_t
+import AUTOSAR.StdTypes.int32_t
+import AUTOSAR.StdTypes.int8_t
+import AUTOSAR.StdTypes.string
+import AUTOSAR.StdTypes.uint16_t
+import AUTOSAR.StdTypes.uint32_t
+import AUTOSAR.StdTypes.uint8_t
+import AUTOSAR.StdTypes.uint64_t
+import AUTOSAR.StdTypes.int64_t
+
+import com.bosch.wave3.psis.PsisInterface
+
+package rb.vrte{
+
+	typedef demoVector of uint8_t[]
+
+    interface<PerKeyValueStorage> radioIF {
+
+        minimumSustainedSize = 1024
+        redundancy = REDUNDANT
+        updateStrategy = KEEP_EXISTING
+    }
+    
+    interface<PerKeyValueStorage> sample_if {
+
+        minimumSustainedSize = 1024
+        redundancy = REDUNDANT
+        updateStrategy = DELETE
+        dataElement SAMPLE_INT8_MIN of int8_t = {
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement RESERVED of demoVector = {
+            updateStrategy = OVERWRITE
+        }
+        dataElement checksum__ of uint32_t = {
+            updateStrategy = KEEP_EXISTING
+        }
+    }
+    
+    interface<PerKeyValueStorage> bosch_metadata_if {
+
+        minimumSustainedSize = 1024
+        redundancy = REDUNDANT
+        updateStrategy = DELETE
+        dataElement MD_VERSION_MAJOR of uint16_t = {
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement MD_VERSION_MINOR of uint16_t = {
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement MD_MODIFIED_DATE of demoVector = {
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement RESERVED of demoVector = {
+            updateStrategy = OVERWRITE
+        }
+        dataElement checksum__ of uint32_t = {
+            updateStrategy = KEEP_EXISTING
+        }
+    }
+    
+    interface<PerKeyValueStorage> cus_metadata_if {
+
+        minimumSustainedSize = 1024
+        redundancy = REDUNDANT
+        updateStrategy = DELETE
+        dataElement MD_VERSION_MAJOR of uint16_t = {
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement MD_VERSION_MINOR of uint16_t = {
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement MD_MODIFIED_DATE of demoVector = {
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement RESERVED of demoVector = {
+            updateStrategy = OVERWRITE
+        }
+        dataElement checksum__ of uint32_t = {
+            updateStrategy = KEEP_EXISTING
+        }
+    }
+    
+    interface<PerKeyValueStorage> radioIFType  {
+
+        minimumSustainedSize = 1024
+        redundancy = REDUNDANT
+        updateStrategy = KEEP_EXISTING
+    }
+
+    interface<PerKeyValueStorage> car_cfg_if  {
+
+        minimumSustainedSize = 1024
+        redundancy = REDUNDANT
+        updateStrategy = DELETE
+    }
+
+    interface<PerKeyValueStorage> diag_usr_if  {
+
+        minimumSustainedSize = 1024
+        redundancy = REDUNDANT
+        updateStrategy = DELETE
+    }
+
+    interface<PerFileStorage> IF_FS_01 {
+        fileType = TEXT_FILE
+        maxNumberOfFiles = 3
+        minimumSustainedSize = 1024
+        redundancy = REDUNDANT
+        updateStrategy = DELETE
+        fileElement File_01 = {
+            contentURI = "/opt/app/psisServer/psis_server_file/file_01",
+            fileName = "File_01",
+            updateStrategy = KEEP_EXISTING
+        }
+        fileElement File_02 = {
+            contentURI = "/opt/app/psisServer/psis_server_file/file_02",
+            fileName = "File_02",
+            updateStrategy = KEEP_EXISTING
+            
+        }
+    }
+
+    interface<PerFileStorage> IF_FS_02 {
+        fileType = BINARY_FILE
+        maxNumberOfFiles = 3
+        minimumSustainedSize = 1024
+        redundancy = REDUNDANT
+        updateStrategy = KEEP_EXISTING
+        fileElement File_03 = {
+            contentURI = "/opt/app/psisServer/psis_server_file/file_03",
+            fileName = "File_03",
+            updateStrategy = OVERWRITE
+        }
+        fileElement File_04 = {
+            contentURI = "/opt/psisServer/app/psis_server_file/file_04",  
+            fileName = "File_04",
+            updateStrategy = OVERWRITE   
+            
+        }
+    }
+    
+    
+    component PsisServerSWC{
+        require RADIOPORT for radioIF
+        require sample for sample_if
+        {
+        	RESERVED = [0,0,0,0,0,0,0,0]
+        }
+        require bosch_metadata for bosch_metadata_if
+        {
+        	MD_MODIFIED_DATE = [50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50]
+        	RESERVED = [0,0,0,0,0,0,0,0]
+        }
+        require cus_metadata for cus_metadata_if
+        {
+        	MD_MODIFIED_DATE = [50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50]
+        	RESERVED = [0,0,0,0,0,0,0,0]
+        }
+        require RADIOPORTTYPE for radioIFType
+        require car_cfg for car_cfg_if
+        require diag_usr for diag_usr_if
+        require FileStorage1_R_Port for IF_FS_01
+        require FileStorage2_R_Port for IF_FS_02
+        provide R_Psis_API for PsisInterface
+    }
+}

@@ -1,0 +1,3 @@
+package RB.Pt.Diag.Interfaces {
+    interface <DiagnosticDataIdentifierGenericInterface> Svi_Diag_DID
+}

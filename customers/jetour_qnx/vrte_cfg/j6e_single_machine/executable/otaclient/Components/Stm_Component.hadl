@@ -1,0 +1,14 @@
+import RB.VRTE.StateManagement.TriggerInOut_SysModeRequest
+import RB.VRTE.StateManagement.TriggerOut_EcuStateNotifier
+import RB.VRTE.StateManagement.TriggerIn_Custom_Reset_Request
+
+package ota_app {
+		component Stm_SWC {
+			
+			require RP_TriggerInOut_SysModeRequest for TriggerInOut_SysModeRequest
+			require RP_TriggerOut_EcuStateNotifier for TriggerOut_EcuStateNotifier
+			require RP_TriggerIn_CustomResetRequest for TriggerIn_Custom_Reset_Request
+			
+			}
+		
+}

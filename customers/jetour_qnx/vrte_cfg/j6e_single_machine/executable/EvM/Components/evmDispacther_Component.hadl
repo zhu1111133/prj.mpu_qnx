@@ -1,0 +1,9 @@
+import RB.EincInterfacePackage.EincInterface
+
+package RB.Pt.Diag.Components {
+	
+	component evmDispacther {
+		
+        require RP_EincInterfaceDeploy for EincInterface
+    }	
+}

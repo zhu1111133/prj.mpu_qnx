@@ -1,0 +1,31 @@
+import RB.Pt.Diag.Interfaces.Svi_SocFidData
+import RB.Pt.Diag.Interfaces.Svi_SocEventData
+import RB.Pt.MWGwEvent.Interfaces.eventReport
+import Shadow.Mode.Data.Interfaces.Svi_ShadowModeDataTransfer
+import RB.EincInterfacePackage.EincInterface
+import RB.Gnss.Diag.Interfaces.GnssDiagInfo
+import RB.Pt.MWGw.Interfaces.Calibration
+import RB.Camgw.Diag.Interfaces.CameraDiagInfo
+import sw.update.Interfaces.Swdl_Interface
+package RB.Pt.Diag.Components {
+	component Test {
+		
+		require PP_Svi_SocFidData for Svi_SocFidData
+		
+		require PP_Svi_ShadowModeData for Svi_ShadowModeDataTransfer
+		
+		require PP_Svi_SocEventData for Svi_SocEventData
+
+		provide PP_Svi_AswEventData for eventReport
+		
+		require RP_EincInterfaceDeploy for EincInterface
+		
+		provide PP_GatewayData for GnssDiagInfo
+		
+		provide PP_Calibration for Calibration
+
+		provide PP_CameraDiagInfo for CameraDiagInfo
+		
+		provide PP_Swdl_Interfacee for Swdl_Interface
+	}
+}

@@ -1,0 +1,8 @@
+import RB.LogServer.Interfaces.logServerInterface
+
+package rb.vrte.logServer {
+	
+	component logServerMgrSWC{
+        provide LogManagementInterface for logServerInterface
+    }
+}

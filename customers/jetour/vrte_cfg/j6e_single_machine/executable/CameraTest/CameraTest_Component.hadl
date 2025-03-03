@@ -1,0 +1,8 @@
+import com.bosch.wave3.cameratest.CameraTestItf
+
+package RB.VRTE.CameraTest {
+
+    component CameraTestComponet {
+        provide PP_CameraTest_API for CameraTestItf
+    }
+}

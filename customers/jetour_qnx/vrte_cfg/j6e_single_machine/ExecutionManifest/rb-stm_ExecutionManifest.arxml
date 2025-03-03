@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>FlexibleSafety</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>Executables</SHORT-NAME>
+                  <ELEMENTS>
+                    <EXECUTABLE>
+                      <SHORT-NAME>rb_stm</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="path">/opt/vrte/stm-project/bin/rb-stm</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <REPORTING-BEHAVIOR>REPORTS-EXECUTION-STATE</REPORTING-BEHAVIOR>
+                      <ROOT-SW-COMPONENT-PROTOTYPE>
+                        <SHORT-NAME>RootSwComponentPrototype_stm</SHORT-NAME>
+                        <APPLICATION-TYPE-TREF DEST="COMPOSITION-SW-COMPONENT-TYPE">/RB/VRTE/StateManagement/STM_Composition_Sw_Component</APPLICATION-TYPE-TREF>
+                      </ROOT-SW-COMPONENT-PROTOTYPE>
+                      <VERSION>1.0.0</VERSION>
+                    </EXECUTABLE>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>Processes</SHORT-NAME>
+                  <ELEMENTS>
+                    <PROCESS>
+                      <SHORT-NAME>rb_stm</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="role">SM</SD>
+                            <SDG GID="dependencies">
+                              <SD GID="RUNNING">someip_domain_gateway</SD>
+                              <SD GID="RUNNING">arapipcd</SD>
+                              <SD GID="RUNNING">dlt_daemon</SD>
+                            </SDG>
+                            <SD GID="uid">0</SD>
+                            <SD GID="gid">0</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DESIGN-REF DEST="PROCESS-DESIGN">/ProcessDesigns/rb_stm_PD</DESIGN-REF>
+                      <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/FlexibleSafety/Executables/rb_stm</EXECUTABLE-REF>
+                      <FUNCTION-CLUSTER-AFFILIATION>STATE_MANAGEMENT</FUNCTION-CLUSTER-AFFILIATION>
+                      <STATE-DEPENDENT-STARTUP-CONFIGS>
+                        <STATE-DEPENDENT-STARTUP-CONFIG>
+                          <FUNCTION-GROUP-STATE-IREFS>
+                            <FUNCTION-GROUP-STATE-IREF>
+                              <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                              <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Restart</TARGET-MODE-DECLARATION-REF>
+                            </FUNCTION-GROUP-STATE-IREF>
+                            <FUNCTION-GROUP-STATE-IREF>
+                              <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                              <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/RestartOS</TARGET-MODE-DECLARATION-REF>
+                            </FUNCTION-GROUP-STATE-IREF>
+                            <FUNCTION-GROUP-STATE-IREF>
+                              <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                              <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Shutdown</TARGET-MODE-DECLARATION-REF>
+                            </FUNCTION-GROUP-STATE-IREF>
+                            <FUNCTION-GROUP-STATE-IREF>
+                              <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                              <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/ShutdownOS</TARGET-MODE-DECLARATION-REF>
+                            </FUNCTION-GROUP-STATE-IREF>
+                            <FUNCTION-GROUP-STATE-IREF>
+                              <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                              <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Startup</TARGET-MODE-DECLARATION-REF>
+                            </FUNCTION-GROUP-STATE-IREF>
+                            <FUNCTION-GROUP-STATE-IREF>
+                              <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                              <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Dummy</TARGET-MODE-DECLARATION-REF>
+                            </FUNCTION-GROUP-STATE-IREF>
+                          </FUNCTION-GROUP-STATE-IREFS>
+                          <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/VRTE/FlexibleSafety/StartupConfigSets/rb_stm_StartupConfigSet_rb_stm_StartupConfig</STARTUP-CONFIG-REF>
+                        </STATE-DEPENDENT-STARTUP-CONFIG>
+                      </STATE-DEPENDENT-STARTUP-CONFIGS>
+                    </PROCESS>
+                    <PROCESS-TO-MACHINE-MAPPING-SET>
+                      <SHORT-NAME>rbstm_ExecutionManifest_ProcessToMachineMappingSet</SHORT-NAME>
+                      <PROCESS-TO-MACHINE-MAPPINGS>
+                        <PROCESS-TO-MACHINE-MAPPING>
+                          <SHORT-NAME>rb_stm_FlexibleSafety_Mapping</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/RB/VRTE/Machines/FlexibleSafety</MACHINE-REF>
+                          <PERSISTENCY-CENTRAL-STORAGE-URI>/persist/metadata/</PERSISTENCY-CENTRAL-STORAGE-URI>
+                          <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
+                          <SHALL-RUN-ON-REFS>
+                            <SHALL-RUN-ON-REF DEST="PROCESSOR-CORE">/RB/VRTE/Machines/FlexibleSafety/Processor/ProcessorCore_0</SHALL-RUN-ON-REF>
+                          </SHALL-RUN-ON-REFS>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                      </PROCESS-TO-MACHINE-MAPPINGS>
+                    </PROCESS-TO-MACHINE-MAPPING-SET>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>DltContext_STM_Remote_rb_stm_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_STM_Remote</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel_Remote</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-APPLICATION-TO-PROCESS-MAPPING>
+                      <SHORT-NAME>DltApplication_STMTorb_stmMapping</SHORT-NAME>
+                      <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/RB/VRTE/Machines/FlexibleSafety_FlexibleSafety_LogAndTraceInstantiation_DltEcu/DltApplication_STM</DLT-APPLICATION-REF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
+                    </DLT-APPLICATION-TO-PROCESS-MAPPING>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>StartupConfigSets</SHORT-NAME>
+                  <ELEMENTS>
+                    <STARTUP-CONFIG>
+                      <SHORT-NAME>rb_stm_StartupConfigSet_rb_stm_StartupConfig</SHORT-NAME>
+                      <ENVIRONMENT-VARIABLES>
+                        <TAG-WITH-OPTIONAL-VALUE>
+                          <KEY>PROCESSIDENTIFIER</KEY>
+                          <VALUE>rb_stm</VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE>
+                        <TAG-WITH-OPTIONAL-VALUE>
+                          <KEY>STM_COMPONENTCLIENT_SOCKET_PATH</KEY>
+                          <VALUE>/tmp/ara_sm_componentmanager</VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE>
+                        <TAG-WITH-OPTIONAL-VALUE>
+                          <KEY>LOAD_STM_PLUGINS_PATH</KEY>
+                          <VALUE>/opt/vrte/stm-project/lib</VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE>
+                        <TAG-WITH-OPTIONAL-VALUE>
+                          <KEY>LD_LIBRARY_PATH</KEY>
+                          <VALUE>/opt/vrte/stm-project/lib:/opt/vrte/stm-generic/lib:/opt/vrte/usr/lib:/opt/app/lib:/opt/vrte/lib:/usr/lib:/lib:/proc/boot</VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE>
+                        <TAG-WITH-OPTIONAL-VALUE>
+                          <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
+                          <VALUE>/opt/vrte/stm-project/etc/ecu-cfg</VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE>
+                        <TAG-WITH-OPTIONAL-VALUE>
+                          <KEY>DLT_PIPE_DIR</KEY>
+                          <VALUE>/data/</VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE>
+                      </ENVIRONMENT-VARIABLES>
+                      <SCHEDULING-POLICY>SCHED_RR</SCHEDULING-POLICY>
+                      <SCHEDULING-PRIORITY>20</SCHEDULING-PRIORITY>
+                      <TIMEOUT>
+                        <ENTER-TIMEOUT-VALUE>10.0</ENTER-TIMEOUT-VALUE>
+                        <EXIT-TIMEOUT-VALUE>1.5</EXIT-TIMEOUT-VALUE>
+                      </TIMEOUT>
+                    </STARTUP-CONFIG>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>DltContextToPortPrototypeMappings</SHORT-NAME>
+                  <ELEMENTS>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>DltContext_STM_File_rb_stm_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_STM_File</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel_File</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>StateManagement</SHORT-NAME>
+              <ELEMENTS>
+                <COMPOSITION-SW-COMPONENT-TYPE>
+                  <SHORT-NAME>STM_Composition_Sw_Component</SHORT-NAME>
+                  <COMPONENTS>
+                    <SW-COMPONENT-PROTOTYPE>
+                      <SHORT-NAME>SwComponentPrototype_stm_phm</SHORT-NAME>
+                      <TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/RootSwComponentType_stm/SwComponentType_stm_phm</TYPE-TREF>
+                    </SW-COMPONENT-PROTOTYPE>
+                    <SW-COMPONENT-PROTOTYPE>
+                      <SHORT-NAME>SwComponentPrototype_stm_per</SHORT-NAME>
+                      <TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/RB/VRTE/StateManagement/SwComponentType_stm_per</TYPE-TREF>
+                    </SW-COMPONENT-PROTOTYPE>
+                    <SW-COMPONENT-PROTOTYPE>
+                      <SHORT-NAME>SwComponentPrototype_stm_diag</SHORT-NAME>
+                      <TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/RB/VRTE/StateManagement/SwComponentType_stm_diag</TYPE-TREF>
+                    </SW-COMPONENT-PROTOTYPE>
+                    <SW-COMPONENT-PROTOTYPE>
+                      <SHORT-NAME>SwComponentPrototype_stm_ecureset</SHORT-NAME>
+                      <TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/RB/VRTE/StateManagement/stm_component_ecureset_request</TYPE-TREF>
+                    </SW-COMPONENT-PROTOTYPE>
+                  </COMPONENTS>
+                </COMPOSITION-SW-COMPONENT-TYPE>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>DltContexts</SHORT-NAME>
+              <ELEMENTS>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_STM_Remote</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>DltContext for STM</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>STM</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_STM_File</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>STM File log</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>STM</CONTEXT-ID>
+                </DLT-CONTEXT>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>DltLogSinks</SHORT-NAME>
+              <ELEMENTS>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel_Remote</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="offlineLogstorageOverwriteStrategy">DISCARD_OLD</SD>
+                        <SD GID="logTraceMaxFileSize">0</SD>
+                        <SD GID="maxNoFiles">1</SD>
+                        <SD GID="syncBehavior">ON_MSG</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel_File</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="logTraceMaxFileSize">3000000</SD>
+                        <SD GID="maxNoFiles">20</SD>
+                        <SD GID="syncBehavior">ON_MSG</SD>
+                        <SD GID="offlineLogstorageOverwriteStrategy">DISCARD_OLD</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <DEFAULT-LOG-THRESHOLD>DEBUG</DEFAULT-LOG-THRESHOLD>
+                  <PATH>/tmp</PATH>
+                </DLT-LOG-SINK>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

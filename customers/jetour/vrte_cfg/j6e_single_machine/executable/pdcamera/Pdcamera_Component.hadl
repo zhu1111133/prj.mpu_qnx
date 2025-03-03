@@ -1,0 +1,12 @@
+import com.bosch.wave3.pdcamera.PdCameraItf
+import RB.VRTE.StateManagement.TriggerInOut_VmState
+import RB.EincInterfacePackage.EincInterface
+import com.bosch.wave3.pdcamera.PdCameraInterSocItf
+package RB.VRTE.PdCamera {
+    component PdCameraComponet {
+        require RP_TriggerInOut_VmState for TriggerInOut_VmState
+        require RP_EincInterfaceDeploy for EincInterface
+        provide PP_PdCamera_InterSoc for PdCameraInterSocItf
+        provide PP_PdCamera_API for PdCameraItf
+    }
+}

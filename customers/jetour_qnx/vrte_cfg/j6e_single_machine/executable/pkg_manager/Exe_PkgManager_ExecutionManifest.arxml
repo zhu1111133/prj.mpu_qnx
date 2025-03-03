@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>W3</SHORT-NAME>
+              <ELEMENTS>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_PKG</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>This is Exe_PkgManager context with contextid PKG</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>PKG</CONTEXT-ID>
+                </DLT-CONTEXT>
+              </ELEMENTS>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>Executables</SHORT-NAME>
+                  <ELEMENTS>
+                    <EXECUTABLE>
+                      <SHORT-NAME>Exe_PkgManager</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="path">/opt/app/pkgmanager/bin/Exe_PkgManager</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <REPORTING-BEHAVIOR>REPORTS-EXECUTION-STATE</REPORTING-BEHAVIOR>
+                      <ROOT-SW-COMPONENT-PROTOTYPE>
+                        <SHORT-NAME>Exe_PkgManager_RootSwComponent</SHORT-NAME>
+                        <APPLICATION-TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/ota_app/UCM_app</APPLICATION-TYPE-TREF>
+                      </ROOT-SW-COMPONENT-PROTOTYPE>
+                      <VERSION>1.0.0-0</VERSION>
+                    </EXECUTABLE>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>Processes</SHORT-NAME>
+                  <ELEMENTS>
+                    <PROCESS>
+                      <SHORT-NAME>Proc_Exe_PkgManager</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="uid">0</SD>
+                            <SD GID="gid">0</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/W3/Executables/Exe_PkgManager</EXECUTABLE-REF>
+                    </PROCESS>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>ProcessToMachineMappings</SHORT-NAME>
+                  <ELEMENTS>
+                    <PROCESS-TO-MACHINE-MAPPING-SET>
+                      <SHORT-NAME>Exe_PkgManager_ExecutionManifest_ProcessToMachineMappingSet</SHORT-NAME>
+                      <PROCESS-TO-MACHINE-MAPPINGS>
+                        <PROCESS-TO-MACHINE-MAPPING>
+                          <SHORT-NAME>Proc_Exe_PkgManager_FlexibleSafety_Mapping</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/RB/VRTE/Machines/FlexibleSafety</MACHINE-REF>
+                          <PERSISTENCY-CENTRAL-STORAGE-URI>/persist/metadata</PERSISTENCY-CENTRAL-STORAGE-URI>
+                          <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_PkgManager</PROCESS-REF>
+                          <SHALL-RUN-ON-REFS>
+                            <SHALL-RUN-ON-REF DEST="PROCESSOR-CORE">/RB/VRTE/Machines/FlexibleSafety/Processor/ProcessorCore_0</SHALL-RUN-ON-REF>
+                          </SHALL-RUN-ON-REFS>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                      </PROCESS-TO-MACHINE-MAPPINGS>
+                    </PROCESS-TO-MACHINE-MAPPING-SET>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>StartupConfigs</SHORT-NAME>
+                  <ELEMENTS>
+                    <STARTUP-CONFIG>
+                      <SHORT-NAME>Proc_Exe_PkgManager_StartupConfig</SHORT-NAME>
+                      <ENVIRONMENT-VARIABLES>
+                        <TAG-WITH-OPTIONAL-VALUE>
+                          <KEY>LD_LIBRARY_PATH</KEY>
+                          <VALUE>/opt/vrte/lib:/usr/lib:/lib:/proc/boot:/opt/vrte/usr/lib:/usr/hobot/lib</VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE>
+                        <TAG-WITH-OPTIONAL-VALUE>
+                          <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
+                          <VALUE>/opt/app/pkgmanager/etc/ecu-cfg</VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE>
+                        <TAG-WITH-OPTIONAL-VALUE>
+                          <KEY>MALLOC_LOCK_RETRY</KEY>
+                          <VALUE>0</VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE>
+                        <TAG-WITH-OPTIONAL-VALUE>
+                          <KEY>DLT_PIPE_DIR</KEY>
+                          <VALUE>/data/</VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE>
+                      </ENVIRONMENT-VARIABLES>
+                      <PROCESS-ARGUMENTS>
+                        <PROCESS-ARGUMENT>
+                          <ARGUMENT>-i</ARGUMENT>
+                        </PROCESS-ARGUMENT>
+                        <PROCESS-ARGUMENT>
+                          <ARGUMENT>1</ARGUMENT>
+                        </PROCESS-ARGUMENT>
+                        <PROCESS-ARGUMENT>
+                          <ARGUMENT>-n</ARGUMENT>
+                        </PROCESS-ARGUMENT>
+                        <PROCESS-ARGUMENT>
+                          <ARGUMENT>UCM1</ARGUMENT>
+                        </PROCESS-ARGUMENT>
+                      </PROCESS-ARGUMENTS>
+                      <SCHEDULING-POLICY>SCHED_RR</SCHEDULING-POLICY>
+                      <SCHEDULING-PRIORITY>11</SCHEDULING-PRIORITY>
+                      <TIMEOUT>
+                        <ENTER-TIMEOUT-VALUE>10.0</ENTER-TIMEOUT-VALUE>
+                        <EXIT-TIMEOUT-VALUE>10.0</EXIT-TIMEOUT-VALUE>
+                      </TIMEOUT>
+                    </STARTUP-CONFIG>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>DltLogSinks</SHORT-NAME>
+                  <ELEMENTS>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>Exe_PkgManager_DLTLogChannel_Remote</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>Exe_PkgManager_DLTLogChannel_File</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">20</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                            <SD GID="offlineLogstorageOverwriteStrategy">DISCARD_OLD</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/tmp</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>Exe_PkgManager_DLTLogChannel_Remote_Com</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">0</SD>
+                            <SD GID="maxNoFiles">1</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>Exe_PkgManager_DLTLogChannel_File_Com</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="logTraceMaxFileSize">3000000</SD>
+                            <SD GID="maxNoFiles">20</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
+                            <SD GID="offlineLogstorageOverwriteStrategy">DISCARD_OLD</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                      <PATH>/tmp</PATH>
+                    </DLT-LOG-SINK>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>DltLogSinkToPortPrototypeMappings</SHORT-NAME>
+                  <ELEMENTS>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>Exe_PkgManager_DLTLogChannel_File_Proc_Exe_PkgManager_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_PKG</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/Exe_PkgManager_DLTLogChannel_File</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_PkgManager</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>DltApplicationToProcessMappings</SHORT-NAME>
+      <ELEMENTS>
+        <DLT-APPLICATION-TO-PROCESS-MAPPING>
+          <SHORT-NAME>DltApplication_PKGToExe_PkgManager_Mapping</SHORT-NAME>
+          <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/RB/VRTE/Machines/FlexibleSafety_FlexibleSafety_LogAndTraceInstantiation_DltEcu/DltApplication_PKG</DLT-APPLICATION-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_PkgManager</PROCESS-REF>
+        </DLT-APPLICATION-TO-PROCESS-MAPPING>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

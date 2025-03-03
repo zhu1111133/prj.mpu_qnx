@@ -1,0 +1,49 @@
+import RB.VRTE.StateManagement.TriggerInOut_VmState
+import RB.VRTE.StateManagement.TriggerOut_OsmState
+import com.bosch.wave3.sysinfo.SysInfoInterface
+import RB.EsmInterfacePackage.EsmInterface
+import RB.VRTE.StateManagement.TriggerInOut_SysModeRequest
+import RB.VRTE.StateManagement.TriggerOut_EcuStateNotifier
+import RB.VRTE.StateManagement.TriggerInOut_FastSleepRequest
+import RB.VRTE.StateManagement.TriggerIn_Diag_Active_Request
+import RB.LogServer.Interfaces.logServerInterface
+import com.bosch.wave3.sec_manager.SecManagerInterface
+import RB.Camgw.Diag.Interfaces.CameraDiagInfo
+import com.bosch.wave3.thermal.ThermalInfo
+import com.bosch.wave3.pdcamera.PdCameraItf
+import com.bosch.wave3.dvdiag.DvDiagCmd
+import Hd.Map.Account.Error.Interfaces.Svi_HdMapDataDataTransfer
+import RB.Pt.MWGw.Interfaces.Calibration
+import com.bosch.wave3.calibration.CalibrationInterface
+import RB.VRTE.Diagnostics.TesterPresentEventInterface
+import com.bosch.wave3.cameratest.CameraTestItf
+import RB.Gnss.Diag.Interfaces.GnssDiagInfo
+import com.bosch.wave3.persistency.PersistencyInterface
+import sw.update.Interfaces.Swdl_Interface
+package RB.Pt.Diag.Components {
+	
+	component rbCommon {
+		require RP_TriggerInOut_VmState for TriggerInOut_VmState
+		require RP_TriggerInOut_OsmState for TriggerOut_OsmState
+		require PR_SysInfoInterface for SysInfoInterface
+		require PR_EsmInterface for EsmInterface
+		require RP_TriggerInOut_SysModeRequest for TriggerInOut_SysModeRequest
+		require RP_TriggerOut_EcuStateNotifier for TriggerOut_EcuStateNotifier
+		require RP_TriggerInOut_FastSleepRequest for TriggerInOut_FastSleepRequest
+		require RP_TriggerIn_Diag_Active_Request for TriggerIn_Diag_Active_Request
+		require PR_LogServerInterface for logServerInterface
+		require PR_SecManagerInterface for SecManagerInterface
+		require PR_CameraDiagInfo for CameraDiagInfo
+		require PR_ThermalInterface for ThermalInfo
+		require PR_PdCameraItf for PdCameraItf
+		require PR_CameraTestItf for CameraTestItf
+		require RP_DvDiagCmd for DvDiagCmd
+		require RP_Calibration for Calibration
+		require RP_CalibrationData for CalibrationInterface
+		require RP_Svi_HdMapDataDataTransfer for Svi_HdMapDataDataTransfer
+		require RP_TesterPresentEventInterface for TesterPresentEventInterface
+		require RR_GnssDiagInfo for GnssDiagInfo
+		require RR_PersistencyInterface for PersistencyInterface
+		require RP_Swdl_Interfacee for Swdl_Interface
+	}
+}

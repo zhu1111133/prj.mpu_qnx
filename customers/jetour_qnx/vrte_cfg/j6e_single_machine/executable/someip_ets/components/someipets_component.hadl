@@ -1,0 +1,11 @@
+import RB.SomeipEtsInterfacePackage.Svi_SomeipEts
+import RB.SomeipEtsInterfacePackage.Svi_SomeipEts_ClientService
+
+package RB.SomeipEtsPubComponentPackage {
+	
+	component SomeipEts_Pub {
+		provide PP_SomeipEts for Svi_SomeipEts
+		require RP_SomeipEts_ClientService for Svi_SomeipEts_ClientService
+	}
+}
+

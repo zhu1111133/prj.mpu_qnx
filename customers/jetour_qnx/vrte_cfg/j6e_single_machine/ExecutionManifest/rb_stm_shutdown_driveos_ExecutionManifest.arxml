@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Executables</SHORT-NAME>
+              <ELEMENTS>
+                <EXECUTABLE>
+                  <SHORT-NAME>rb_stm_shutdown_driveos</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="path">/opt/app/rb-stm-shutdown-driveos/bin/rb-stm-shutdown-driveos</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <REPORTING-BEHAVIOR>DOES-NOT-REPORT-EXECUTION-STATE</REPORTING-BEHAVIOR>
+                  <VERSION>1.0.0-0</VERSION>
+                </EXECUTABLE>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>Processes</SHORT-NAME>
+              <ELEMENTS>
+                <PROCESS>
+                  <SHORT-NAME>rb_stm_shutdown_driveos</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="uid">0</SD>
+                        <SD GID="gid">0</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/Executables/rb_stm_shutdown_driveos</EXECUTABLE-REF>
+                  <STATE-DEPENDENT-STARTUP-CONFIGS>
+                    <STATE-DEPENDENT-STARTUP-CONFIG>
+                      <FUNCTION-GROUP-STATE-IREFS>
+                        <FUNCTION-GROUP-STATE-IREF>
+                          <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                          <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/ShutdownOS</TARGET-MODE-DECLARATION-REF>
+                        </FUNCTION-GROUP-STATE-IREF>
+                      </FUNCTION-GROUP-STATE-IREFS>
+                      <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/VRTE/StartupConfigSets/rb_stm_shutdown_driveos_StartupConfigSet_rb_stm_shutdown_driveos_StartupConfig</STARTUP-CONFIG-REF>
+                    </STATE-DEPENDENT-STARTUP-CONFIG>
+                  </STATE-DEPENDENT-STARTUP-CONFIGS>
+                </PROCESS>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ProcessToMachineMappings</SHORT-NAME>
+              <ELEMENTS>
+                <PROCESS-TO-MACHINE-MAPPING-SET>
+                  <SHORT-NAME>rb_stm_shutdown_driveos_ExecutionManifest_ProcessToMachineMappingSet</SHORT-NAME>
+                  <PROCESS-TO-MACHINE-MAPPINGS>
+                    <PROCESS-TO-MACHINE-MAPPING>
+                      <SHORT-NAME>rb_stm_shutdown_driveos_FlexibleSafety_Mapping</SHORT-NAME>
+                      <MACHINE-REF DEST="MACHINE">/RB/VRTE/Machines/FlexibleSafety</MACHINE-REF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/rb_stm_shutdown_driveos</PROCESS-REF>
+                    </PROCESS-TO-MACHINE-MAPPING>
+                  </PROCESS-TO-MACHINE-MAPPINGS>
+                </PROCESS-TO-MACHINE-MAPPING-SET>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>StartupConfigSets</SHORT-NAME>
+              <ELEMENTS>
+                <STARTUP-CONFIG>
+                  <SHORT-NAME>rb_stm_shutdown_driveos_StartupConfigSet_rb_stm_shutdown_driveos_StartupConfig</SHORT-NAME>
+                  <ENVIRONMENT-VARIABLES>
+                    <TAG-WITH-OPTIONAL-VALUE>
+                      <KEY>LD_LIBRARY_PATH</KEY>
+                      <VALUE>/opt/vrte/lib:/usr/lib:/lib:/proc/boot:/opt/vrte/usr/lib:/usr/hobot/lib/sensor:/lib/dll:/system/lib:/system/usr/lib:/system/lib/dll:/lib/dll/pci</VALUE>
+                    </TAG-WITH-OPTIONAL-VALUE>
+                    <TAG-WITH-OPTIONAL-VALUE>
+                      <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
+                      <VALUE>/opt/app/rb-stm-shutdown-driveos/etc/ecu-cfg</VALUE>
+                    </TAG-WITH-OPTIONAL-VALUE>
+                    <TAG-WITH-OPTIONAL-VALUE>
+                      <KEY>DLT_PIPE_DIR</KEY>
+                      <VALUE>/data/</VALUE>
+                    </TAG-WITH-OPTIONAL-VALUE>
+                    <TAG-WITH-OPTIONAL-VALUE>
+                      <KEY>BOARD_SHUTDOWN_DLL</KEY>
+                      <VALUE>/system/lib/libhb_shutdown.so</VALUE>
+                    </TAG-WITH-OPTIONAL-VALUE>
+                  </ENVIRONMENT-VARIABLES>
+                  <SCHEDULING-POLICY>SCHED_RR</SCHEDULING-POLICY>
+                  <TERMINATION-BEHAVIOR>PROCESS-IS-SELF-TERMINATING</TERMINATION-BEHAVIOR>
+                  <TIMEOUT>
+                    <ENTER-TIMEOUT-VALUE>10.0</ENTER-TIMEOUT-VALUE>
+                    <EXIT-TIMEOUT-VALUE>10.0</EXIT-TIMEOUT-VALUE>
+                  </TIMEOUT>
+                </STARTUP-CONFIG>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>DltContexts</SHORT-NAME>
+              <ELEMENTS>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_SDOS_File</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>rb-shutdown-os-file-log</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>SDOS</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_SDOS_Console</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>rb-shutdown-os-console-log</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>SDOS</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContex_SDOS_File</SHORT-NAME>
+                  <CONTEXT-ID>SDOS</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContex_SDOS_Console</SHORT-NAME>
+                  <CONTEXT-ID>SDOS</CONTEXT-ID>
+                </DLT-CONTEXT>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>DltContextToPortPrototypeMappings</SHORT-NAME>
+              <ELEMENTS>
+                <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>DltContex_SDOS_File_rb_stm_shutdown_driveos_dltMapping</SHORT-NAME>
+                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContex_SDOS_File</DLT-CONTEXT-REF>
+                  <DLT-LOG-SINK-REFS>
+                    <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/Exe_rb_stm_shutdown_driveos_file_log</DLT-LOG-SINK-REF>
+                  </DLT-LOG-SINK-REFS>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/rb_stm_shutdown_driveos</PROCESS-REF>
+                </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>DltContex_SDOS_Console_rb_stm_shutdown_driveos_dltMapping</SHORT-NAME>
+                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContex_SDOS_Console</DLT-CONTEXT-REF>
+                  <DLT-LOG-SINK-REFS>
+                    <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/Exe_rb_stm_shutdown_os_Console_log</DLT-LOG-SINK-REF>
+                  </DLT-LOG-SINK-REFS>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/rb_stm_shutdown_driveos</PROCESS-REF>
+                </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>DltApplicationToProcessMappings</SHORT-NAME>
+              <ELEMENTS>
+                <DLT-APPLICATION-TO-PROCESS-MAPPING>
+                  <SHORT-NAME>DltApplicationToProcessMapping_rb_stm_shutdown_driveos</SHORT-NAME>
+                  <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/RB/VRTE/Machines/FlexibleSafety_FlexibleSafety_LogAndTraceInstantiation_DltEcu/DltApplication_SDOS</DLT-APPLICATION-REF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/rb_stm_shutdown_driveos</PROCESS-REF>
+                </DLT-APPLICATION-TO-PROCESS-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>DltLogSinks</SHORT-NAME>
+              <ELEMENTS>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>Exe_rb_stm_shutdown_driveos_file_log</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="logTraceMaxFileSize">3000000</SD>
+                        <SD GID="maxNoFiles">20</SD>
+                        <SD GID="syncBehavior">ON_MSG</SD>
+                        <SD GID="offlineLogstorageOverwriteStrategy">DISCARD_OLD</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                  <PATH>/tmp</PATH>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>Exe_rb_stm_shutdown_os_Console_log</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="logTraceMaxFileSize">0</SD>
+                        <SD GID="maxNoFiles">1</SD>
+                        <SD GID="syncBehavior">ON_MSG</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                </DLT-LOG-SINK>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

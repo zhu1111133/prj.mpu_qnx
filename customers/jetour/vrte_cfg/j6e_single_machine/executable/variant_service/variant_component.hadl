@@ -1,0 +1,234 @@
+import RB.EincInterfacePackage.EincInterface
+import AUTOSAR.StdTypes.string
+import AUTOSAR.StdTypes.uint8_t
+import AUTOSAR.StdTypes.double
+import com.bosch.wave3.sysinfo.SysInfoInterface
+import com.bosch.wave3.calibration.CalibrationInterface
+import com.bosch.wave3.persistency.PersistencyInterface
+
+package rb.vrte{
+
+    typedef uint8_v of uint8_t[]
+    typedef double_v of double[]
+
+    interface<PerKeyValueStorage> vehicleInfo_if {
+        minimumSustainedSize = 1024
+        redundancy = REDUNDANT
+        updateStrategy = KEEP_EXISTING
+        dataElement sparePartNumber of string = {                     //0xF187
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement ecuSerialNumber of string = {                     //0xF18C
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement vinDataIdentifier of string = {                   //0xF190
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement productPartNumber of string = {                   //0xFDF6
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement productSerialNumber of string = {                 //0xFDF7
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement hardwareNumber of string = {                      //0xF089
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement softwarePartNumber of string = {                  //0xF013
+            updateStrategy = KEEP_EXISTING
+        }
+    }
+    interface<PerKeyValueStorage> updateInfo_if {
+        minimumSustainedSize = 1024
+        redundancy = REDUNDANT
+        updateStrategy = KEEP_EXISTING
+        dataElement A_sparePartNumber       of string = {             //0xF187-A
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement A_ecuSerialNumber       of string = {             //0xF18C-A
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement A_softwareVersionNumber of string = {             //0xF189-A
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement A_hardwareNumber        of string = {             //0xF089-A
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement A_supplierIdentifier    of string = {             //0xF18A-A
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement B_sparePartNumber       of string = {             //0xF187-B
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement B_ecuSerialNumber       of string = {             //0xF18C-B
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement B_softwareVersionNumber of string = {             //0xF189-B
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement B_hardwareNumber        of string = {             //0xF089-B
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement B_supplierIdentifier    of string = {             //0xF18A-B
+            updateStrategy = KEEP_EXISTING
+        }
+    }
+
+    interface<PerKeyValueStorage> calibration_if {
+        minimumSustainedSize = 1024
+        redundancy = REDUNDANT
+        updateStrategy = KEEP_EXISTING
+        dataElement sensor_ids             of uint8_v = {
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement eol_calib_statuses     of uint8_v = {
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement eol_calib_errors       of uint8_v = {
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement delta_sensor_extrinsics of double_v = {
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement provisionData          of uint8_v = {
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement sensor_xxtrinsic       of uint8_v = {
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement online_sensor_xxtrinsic of uint8_v = {
+            updateStrategy = KEEP_EXISTING
+        }
+        //imu data
+        dataElement imu_code                   of uint8_t = {
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement  imu_roll                  of double = {
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement  imu_pitch                 of double = {
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement  imu_yaw                   of double = {
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement  imu_calib_errors          of uint8_v = {
+            updateStrategy = KEEP_EXISTING
+        }
+    }
+
+    interface<PerKeyValueStorage> asw_if {
+        minimumSustainedSize = 1024
+        redundancy = REDUNDANT
+        updateStrategy = KEEP_EXISTING
+                dataElement sample                            of string = {
+            updateStrategy = KEEP_EXISTING
+        }
+        //FCT
+                dataElement FSRACruiseSpdMod                  of string = {
+            updateStrategy = KEEP_EXISTING
+        }
+                dataElement FSRACruiseSpdOffsetMod            of string = {
+            updateStrategy = KEEP_EXISTING
+        }
+                dataElement FSRACruiseSpdOffsetSpd            of string = {
+            updateStrategy = KEEP_EXISTING
+        }
+                dataElement FSRACruiseSpdOffsetPercent        of string = {
+            updateStrategy = KEEP_EXISTING
+        }
+                dataElement ICAEnableBtnSts                   of string = {
+            updateStrategy = KEEP_EXISTING
+        }
+                dataElement NOPEnableBtnSts                   of string = {
+            updateStrategy = KEEP_EXISTING
+        }
+                dataElement NOPLaneChangeMod                  of string = {
+            updateStrategy = KEEP_EXISTING
+        }
+                dataElement NOPLaneChangeWarnType             of string = {
+            updateStrategy = KEEP_EXISTING
+        }
+                dataElement ISLIWarnMod                       of string = {
+            updateStrategy = KEEP_EXISTING
+        }
+                dataElement LKSSettingSt                      of string = {
+            updateStrategy = KEEP_EXISTING
+        }
+                dataElement HPASettingSt                      of string = {
+            updateStrategy = KEEP_EXISTING
+        }
+                dataElement APASettingSt                      of string = {
+            updateStrategy = KEEP_EXISTING
+        }
+                dataElement AMAPSettingSt                     of string = {
+            updateStrategy = KEEP_EXISTING
+        }
+                dataElement ELKEnableBtnSts                   of string = {
+            updateStrategy = KEEP_EXISTING
+        }
+    }
+
+    component VariantSWC{
+
+        require vehicleInfo for vehicleInfo_if{
+            sparePartNumber            = "702000381AA"
+            ecuSerialNumber            = "10_702000381AA_11_1ME_12_"
+            vinDataIdentifier          = "0"
+            productPartNumber          = "0000000000"
+            productSerialNumber        = "0000000"
+            hardwareNumber             = "0.0.2"
+            softwarePartNumber         = "S0000003019"
+        }
+        require updateInfo for updateInfo_if{
+            A_sparePartNumber          = "702000381AA"
+            A_ecuSerialNumber          = "10_702000381AA_11_1ME_12_"
+            A_softwareVersionNumber    = "0"
+            A_hardwareNumber           = "0"
+            A_supplierIdentifier       = "1ME"
+
+            B_sparePartNumber          = "702000381AA"
+            B_ecuSerialNumber          = "10_702000381AA_11_1ME_12_"
+            B_softwareVersionNumber    = "0"
+            B_hardwareNumber           = "0"
+            B_supplierIdentifier       = "1ME"
+        }
+        require calibrationInfo for calibration_if{
+            sensor_ids                 = [0,0]                 //16 * uint8_t
+            eol_calib_statuses         = [0,0]                 //16 * uint8_t
+            eol_calib_errors           = [0,0]                 //24 * uint8_t
+            delta_sensor_extrinsics    = [0.0,0.0]             //16 * 6 * double
+            provisionData              = [0,0]                 //900 * uint8_t
+            sensor_xxtrinsic           = [0,0]
+            online_sensor_xxtrinsic    = [0,0]
+            //imu data
+            imu_code                   = 0
+            imu_roll                   = 0.0
+            imu_pitch                  = 0.0
+            imu_yaw                    = 0.0
+            imu_calib_errors           = [0]
+        }
+        require aswInfo for asw_if{
+            sample                       = "0"
+            //FCT
+            FSRACruiseSpdMod             = "0"
+            FSRACruiseSpdOffsetMod       = "0"
+            FSRACruiseSpdOffsetSpd       = "126"
+            FSRACruiseSpdOffsetPercent   = "126"
+            ICAEnableBtnSts              = "2"
+            NOPEnableBtnSts              = "2"
+            NOPLaneChangeMod             = "2"
+            NOPLaneChangeWarnType        = "2"
+            ISLIWarnMod                  = "1"
+            LKSSettingSt                 = "1"
+            HPASettingSt                 = "2"
+            APASettingSt                 = "2"
+            AMAPSettingSt                = "1"
+            ELKEnableBtnSts              = "1"
+        }
+
+        provide R_CALIBRATION_API for CalibrationInterface
+        provide R_SYS_INFO_API for SysInfoInterface
+        provide R_PERSISTENCY_API for PersistencyInterface
+        require RP_EincInterfaceDeploy for EincInterface
+    }
+}

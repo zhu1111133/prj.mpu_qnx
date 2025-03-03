@@ -1,0 +1,8 @@
+import com.bosch.wave3.testinject.SWTestInject
+
+
+package rb.wave3.exe_hwmonitor{
+	component SWTestInject_Client {
+		require RP_SWTestInject_Client for SWTestInject
+	}
+}
