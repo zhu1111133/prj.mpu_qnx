@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<plugin version="1.0" name="%plugin.name" provider-name="%plugin.providername" id="com.qnx.doc.qnxcloud.nav">
+
+    <extension point="org.eclipse.help.toc">		
+        <toc file="toc.xml" primary="true"/>
+    </extension>
+    <extension point="org.eclipse.help.index">
+        <index file="index.xml"/>
+    </extension>
+
+</plugin>

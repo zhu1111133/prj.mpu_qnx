@@ -1,0 +1,280 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.utils.libunwind/1.6.4.00021T202311191746L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "c3pN9maOl7oF9EOuppEaKnugdeOIhFRue3oOpAKbO68u34UgoR8zNuj/24JPcXfJLvUVwsq6YEWnNJKBISj3vQ==",
+      "size": "1606"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.utils.libunwind/1.6.4.00021T202311191746L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "eKqV3JHqpC/zyyW0YAH//o4kYuz3a+8ogoelH23HWboc0V3uXFCXwrHinPWZF0B2u27uAj1O7MOhAQ09B4L+uw==",
+      "size": "1203"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libunwind-aarch64.so.8",
+      "arch": "aarch64le",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "true",
+      "size": "626944",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "GItNT0rybikW5IyKJOuJf6WQm/sA9mfGBXbdTztPHX8lOtTf3Ses4YiVZJvO0Fp8lTYcErinA06h77JJ8xAkJw==",
+      "buildID": "dc61834fdc5c59c8a23e4d5dc8995018"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libunwind-coredump.so.0",
+      "arch": "aarch64le",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "true",
+      "size": "267696",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "NlpICZrAf58nYMZEohUaa/s8+AqEetk/QMOPY+RwKrdT3u/WHz9XgOuEORvNL2Xk5Q18/LQat//Lsg2BVf1PRQ==",
+      "buildID": "c27809d61eb97acfe0c69946b9249ec6"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libunwind-nto.so.0",
+      "arch": "aarch64le",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "true",
+      "size": "199216",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "VPbQC+Hnqgi+Og47ZsMxTXfL9Zm3/MgIXUIXLsbkXG9M98hScbvll2l/UK2oE3mJqoYhkQOLlD2E4XFR2bQZPQ==",
+      "buildID": "4cb93917d96daaf11836a7deb4e22282"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libunwind.so.8",
+      "arch": "aarch64le",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "true",
+      "size": "462464",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "7TjSfBtKjHY5d899WYjaoZO4O37YHV/L4Vrg6Y/nFToXCjAzcWpwAUCEOFbiNDAb+ybO5u33BYoRroJ7MmIxtA==",
+      "buildID": "821d1d78c236c4185d13b7aeab179ece"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libunwind-x86_64.so.8",
+      "arch": "x86_64",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "true",
+      "size": "520912",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "U3eLDlyYM7HFqXjZI2fNWwCmGNydXQOZ4LHVF2flEo/mDQ7a4IE3idw+ddbxAz4K29D0FDR8uMES7XhCleOkxg==",
+      "buildID": "45386cc26d9fd47cc1d752eacbde3e51"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libunwind-coredump.so.0",
+      "arch": "x86_64",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "true",
+      "size": "172928",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "lvgeQ/xzmiaAvbxqZYI4f4JrXzSXJReglpZ1a87wuUzY7mqAYOw4T+s3a9UZmlpdDW7VdVSRoVT4fEF0DFCCVg==",
+      "buildID": "f90b9a44147fcf440f4d86c3ecec30f3"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libunwind-nto.so.0",
+      "arch": "x86_64",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "true",
+      "size": "100664",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "s5Z5eP4Al6n7Ecve24zf8WFmVpcFt29Pe55EIJnm3l6cqVOo0IrVmFVYkYAjNVnYXAKGN1MjelVknn+cNkn0Fg==",
+      "buildID": "1e548a63f4964c95b0a2caf0d61f2328"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libunwind.so.8",
+      "arch": "x86_64",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "true",
+      "size": "443168",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "mdeRyaAyFM/SmFHQLV5X9PvXY2Hzqbt4Jga+3ThpxjCW6PB8dIfOR9VQsfhATUOzofeCFR1jnoqtTpMbuu2c+Q==",
+      "buildID": "57626a18e46d2d19f0fae334c06a8117"
+    },
+    {
+      "name": "target/qnx/usr/include/libunwind-common.h",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "false",
+      "size": "13262",
+      "digestSHA512": "eglfV/DXdre55WaHoe5d8Gmk9wUWmBeoJI2tA1EcADOmFIICUyFBMhZXdWKCgfdtFy/af4FwaWqZZLawXdCoIA=="
+    },
+    {
+      "name": "target/qnx/usr/include/unwind.h",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "false",
+      "size": "6149",
+      "digestSHA512": "2PI6NUmeUNjd6jyUYZOvBBV9VMs8tHXQUFf/R8RgIpuzx5zIXldO2gz95lkghFtNvEpl/lDnoPosyf4sLc3bPg=="
+    },
+    {
+      "name": "target/qnx/usr/include/libunwind-dynamic.h",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "false",
+      "size": "9008",
+      "digestSHA512": "A+BFuh4lVMIsnBKLYBIhkmDzZzFFznHkRFr8mw4qmjIsVBdA/XAU39I0IVhlBdwtgC6Zv3rdkwrplEtkK60hmw=="
+    },
+    {
+      "name": "target/qnx/usr/include/libunwind-coredump.h",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "false",
+      "size": "3155",
+      "digestSHA512": "4gkPYRQuTSEStyM5FPJIbOVNxoPNsiswZUib/quukI/P83CLdpqwORD/PsozuEE8OOfD/o4ltKHmIzm4VgXklw=="
+    },
+    {
+      "name": "target/qnx/usr/include/libunwind-nto.h",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "false",
+      "size": "2605",
+      "digestSHA512": "fGASN5+qGkcK2Egp85Q09TOy8/B4/+UHOMuTL+TlOtwDUre2Wopg/be5y4zedfApQUiCRvP5sfzu5xNfBW6Nvg=="
+    },
+    {
+      "name": "target/qnx/usr/include/libunwind-aarch64.h",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "false",
+      "size": "7352",
+      "digestSHA512": "YmtRVnfbdHmXjbVwPJs4WGwqmOIyQvYiQP4g5rfpPLAovYLHYmeuYowi9PsrjSL+LNfUgTZ0vYNrOWGmAv8sWQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/libunwind.h",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "false",
+      "size": "1114",
+      "digestSHA512": "0szu2ZNpnf+US0A07p1MY9z6fZRSF8AC0DWP4bIN4CCW8C9L08zANhbUuvMcoQpjj7VcYRBiI9qID7bZ/3GOEg=="
+    },
+    {
+      "name": "target/qnx/usr/include/libunwind-x86_64.h",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "false",
+      "size": "3956",
+      "digestSHA512": "42c85Yj8IJw8x96k0XXlZ5Y2S999H/AGxcaVl+VbapF8yNiM/IGka6FmilA5rK7EWAIoeODdfWmSVc0bxZUX4w=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.utils.libunwind/1.6.4.00021T202311191746L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "475",
+      "digestSHA512": "CeuWfVv0G2C8+E+WtTMydGe/tmCp1iB5Lc8kNKko4IQDqrN8YlNffXRMSppdK9pVhC5ZUM9pvnQjs1zF2yc2ow=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libunwind-nto.so",
+      "arch": "aarch64le",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "true",
+      "size": "18",
+      "linkto": "libunwind-nto.so.0",
+      "digestSHA512": "SmESp65Zkw43ytp2Wkmkmow+/HAApnJ9VHi8I7WlW3O5UekPzv1ZjWF/JRV/fQ7w9M8obygaWR271cn1REBqXQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libunwind-coredump.so",
+      "arch": "aarch64le",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "true",
+      "size": "23",
+      "linkto": "libunwind-coredump.so.0",
+      "digestSHA512": "uUgEGx3igt0UY9dP/hjcjWAyJY6U2jVo0AtmciHKwafEsOjLgKdiVyXd9YK/C9uIxlTDn8npDkilroxusY6YPg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libunwind-aarch64.so",
+      "arch": "aarch64le",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "true",
+      "size": "22",
+      "linkto": "libunwind-aarch64.so.8",
+      "digestSHA512": "IkDXe1OxAima2WobTXaazP4bUEzeQTWmOkAeFu/jYt2dWnBgSvKA8M1PGZ8/5dQTlXfNG8n+8L+9g7ra8tSpPg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libunwind-generic.so",
+      "arch": "aarch64le",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "true",
+      "size": "20",
+      "linkto": "libunwind-aarch64.so",
+      "digestSHA512": "e5D6U2/IqXw3RSLmOD/WwjH6NGQUIJfWQFPq0QNPqll/0XNnYI5FqX9GJBs7gpLUaldQXji4xPrDJuxnlJy0Uw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libunwind.so",
+      "arch": "aarch64le",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "true",
+      "size": "14",
+      "linkto": "libunwind.so.8",
+      "digestSHA512": "k8o6RllNrNcYyHwOPgxd0sWWwbsL66mXZoaZT9mz0RMonsIm3envCZGUua4FJIp6FgGdB30szcShbUEbgjx/0Q=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libunwind-x86_64.so",
+      "arch": "x86_64",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "true",
+      "size": "21",
+      "linkto": "libunwind-x86_64.so.8",
+      "digestSHA512": "MNSjXL7hk8eoN9fj+bWCNEBmrJeImUxCM60jOWt60DGfPTo6rsELsBXnjCSe8JBytdehAIWbgjvaAbQAQxZCdg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libunwind-nto.so",
+      "arch": "x86_64",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "true",
+      "size": "18",
+      "linkto": "libunwind-nto.so.0",
+      "digestSHA512": "SmESp65Zkw43ytp2Wkmkmow+/HAApnJ9VHi8I7WlW3O5UekPzv1ZjWF/JRV/fQ7w9M8obygaWR271cn1REBqXQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libunwind-coredump.so",
+      "arch": "x86_64",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "true",
+      "size": "23",
+      "linkto": "libunwind-coredump.so.0",
+      "digestSHA512": "uUgEGx3igt0UY9dP/hjcjWAyJY6U2jVo0AtmciHKwafEsOjLgKdiVyXd9YK/C9uIxlTDn8npDkilroxusY6YPg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libunwind-generic.so",
+      "arch": "x86_64",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "true",
+      "size": "19",
+      "linkto": "libunwind-x86_64.so",
+      "digestSHA512": "Wc+ILXWZQR71B2RsZpxXCDmyvNtngMGqsYZlwk7TEKCZ3xE9Xoo5VsnFPaOIyV4otbOq96b1Z8KKjNABh/L2NA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libunwind.so",
+      "arch": "x86_64",
+      "hasSymbols": "true",
+      "useInfo": "true",
+      "runtime": "true",
+      "size": "14",
+      "linkto": "libunwind.so.8",
+      "digestSHA512": "k8o6RllNrNcYyHwOPgxd0sWWwbsL66mXZoaZT9mz0RMonsIm3envCZGUua4FJIp6FgGdB30szcShbUEbgjx/0Q=="
+    }
+  ]
+}

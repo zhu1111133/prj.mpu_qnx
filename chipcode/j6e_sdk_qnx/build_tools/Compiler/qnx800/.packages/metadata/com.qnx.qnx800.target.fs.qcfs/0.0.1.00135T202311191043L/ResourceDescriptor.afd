@@ -1,0 +1,39 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "component",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.target.fs.qcfs",
+  "name": "QNX® SDP 8.0 Filesystems - QCFS Filesystem and Utilities",
+  "version": "0.0.1.00135T202311191043L",
+  "locale": "en",
+  "properties": {
+    "f.support": "Full",
+    "f.swtype": "I",
+    "f.engage": "A",
+    "f.subsystem": "Core Filesystems",
+    "com.qnx.category": "Filesystems",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 135 - November 19, 2023",
+    "com.qnx.buildTag": "jenkins-QNXOS_800-135",
+    "com.qnx.buildNumber": "135",
+    "com.qnx.buildTimestamp": "202311191043",
+    "product": "QNX Software Development Platform"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "buildversion: com.qnx.qnx800.target.fs.qcfs (8.0.135)",
+    "library: fs_qcfs.so (0.0.1.0135202311191043)",
+    "primary: com.qnx.qnx800.target.fs.qcfs (0.0.1.0135202311191043)"
+  ],
+  "requires": [
+    "protocol: BLKIO_VERSION (=0.0.0)",
+    "eula: qdl (0.4)",
+    "library: libslog2.so.1",
+    "library: libc.so.6",
+    "library: libgcc_s.so.1"
+  ]
+}

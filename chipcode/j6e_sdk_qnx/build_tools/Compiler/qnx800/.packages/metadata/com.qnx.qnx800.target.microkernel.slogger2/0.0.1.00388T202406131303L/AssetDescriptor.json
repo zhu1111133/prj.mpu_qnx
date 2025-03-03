@@ -1,0 +1,338 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.microkernel.slogger2/0.0.1.00388T202406131303L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "zF+AVb2Y0BEc78aKN0F9EjQlzoBwfoYVi+PCV9uMT3bjD//Tqm5aP/UAWomUZ481+giwd36KYrhuC+8wWeEpew==",
+      "size": "1517"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.microkernel.slogger2/0.0.1.00388T202406131303L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "51LmgsZBTzIjPcRMVgYJgDAOmO5QcqQi+dKCndoQpuKkv6w2cLksCdvy71kXAOQCqO1h3adDVlPpYnIs975rlg==",
+      "size": "1437"
+    },
+    {
+      "name": "target/qnx/x86_64/bin/slogger2.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "375416",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "4HLxOyvQlF20Fs+0pcgqYZ/4VNzL7syi7sN4kKGv9TbLr0d8s7YuLuZRawJjfu6y7L577HlL7/M9MA5Bb3KRgw=="
+    },
+    {
+      "name": "target/qnx/x86_64/bin/slogger2",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "85992",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "8SqHg1ivyZqXRYsKownQwTfYU46ijAy0BExRL7tVbdOZ48deZZwgRB8i4Cxqeyr5HGHiAYQ+wreup12Fcrol7w==",
+      "buildID": "8bfcb5500a4834369960dd4fd0e8ddcf",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/bin/slogger2.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "376280",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "TjT92MTpvEn78ki++Mxq3pLLRK7CpL4f66m5iab+2yYflk4wbXrYpIlXM5IFUdoEb7+zFGHXdejhgjOh2DW3Lg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/bin/slogger2",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "88072",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "hfwIVtrr36cYx8oOgwcxLDV7JN2dtIWliJA8pbWxCHN9+jpJDuFFgCLAoWf+jeQJFJpE14cC0QOnJ7W1rNvXKg==",
+      "buildID": "018ff09304ce373a431d149834f63c48",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/bin/slog2info.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "98208",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "XKKTeFMP3x2s4TTc6f6g4c3V4YTRuz8y/JCVSovaVXOnSa3arVSpUPVX4imq8iCS6QHptbOm5R2bFy5iyMG0CQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/bin/slog2info",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "40344",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "e1f08gteEoGsKTaUeFvG8flLrzCs7odkGkLPaefUI18Tm+/nllUgvMD3biLlrT2vtGRr3HJkwJ0V3K9FQLxTGw==",
+      "buildID": "7916cf2954821332e3d855992d6f74e2",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/bin/slog2info.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "99576",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "p91feXNIbJ9OVgT3w2goGG1ju6TWC9fxW3zAjxMJIYfn5qNunpl2xEe5wwNPO89XtNl/4WaNHpxKK2Z63aQBPA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/bin/slog2info",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "41600",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "+t1I1Ocd5qQzFt4sN0IMJxFbrPw8B3L+MTDt7ochZ7tkgCjYphxu0iyb+6GyDcmz8qnZ752B/qrzeXJrTnexRg==",
+      "buildID": "6b8a9ff33893a858384efa3af974a712",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libslog2.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "91640",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "XbHGNqHjgWxNpAtzeF0OP62Yg71ZerOad4LXv6sFGW6sKRqTW4Gtx8lEaDcOUhg5nYkhhYXoj/e51NeX61pNpw=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libslog2.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "26400",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "GCL6p9lhbVE6G8/ZYykToFLfE4ihVq0FvkX4qLzD7msIe1nTaBYJwqAFaSW3xsK7+tMIK5s4emdNwDmy52Z5QQ==",
+      "buildID": "f4f7bbe97a99e39b64c585513fcf0941",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libslog2.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "94456",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "N6GAyWec0+ETJ+JiTKDMqe1VVFfegun8vmPhkRqujh+TgTQ5EPgwd3zAqkoN/9aSwHBmMMCx9uYt9eYGIOi4EQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libslog2.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "28176",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "BaMwtXMn7CUzDA+ak4YeYO9kXTL8yqqzL3vTapyL25AXe5zUVTlTrLDWqucR9iP0k94UAM4sylsYmkLwpnDF1w==",
+      "buildID": "713e6d5c7e40420c4dd7fc826587d72e",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libslog2-extra.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "101824",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "880q4rJcqWpqdvE8S+O3q6wuse+NKc16BjInpMWoLSsMjGjWqtpGWaH0FrrAGyznsPDwwoUP7yokK+wjA9LdsQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libslog2-extra.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "29048",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "gZw4byY7mfgiPfA+WSJ4xfLgQQZW1T28Ne1WkW3ktDr+6hkGz8mBtZuJ8YSf06laLx/WVjJacoAGZFiJm97rpQ==",
+      "buildID": "364f3a5be418ba5e938704b6b7f55fdd",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libslog2-extra.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "96808",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "LvI68KRyOhaZHXyP4rOyx6rQtm1ju2Pq1xsklSm4HIIGDBYlOgEbyzqXz9ocZVooOLINoNZjPJMIrN0IJtYAmQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libslog2-extra.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "30376",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "MGM/jBw4/gtm7rykJAok2/uG+xJjf1IZ9AyJsY9M5Ug9GLHHz1rWrkNMKezYFuWNfQfkMavumTdQqNndCeK04Q==",
+      "buildID": "0ee40b412eb52cfc7599af1222c240a3",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libslog2parse.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "164704",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "uHEpnq9kiui9qQFnUFUxUTiXs3D+VBdgLzaBbZqqFL9B32mse97ubGUR2L2BO1zgU8m1f5zXtOef18cRpWdCPA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libslog2parse.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "44904",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "XozSfY8w2f7zFYeNkT8mrRp75zPEFyt+nWZLROZVachMHm99IYet5u3GPt4V3/z5pQERSP3jZhGocnCHuJA40A==",
+      "buildID": "8e77c86c6de4eea2ffa5ab7249ddd8cc",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libslog2parse.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "166008",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "BiEqsrbiX4txa7KNYarJTZABMm+Lcogosa7G6KURW6/yR5DoCXKSYB0KC7pmhw8qWcZjJjIPUVjE84XQngWU6Q=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libslog2parse.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "46296",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "0sVzcVc/bWMgABuW5qElaXN9Qf3U6gxlmWYDuXob4IIPRzMkVPVxY7J/XHm5Ajb7Ap5eLsbdC2gu2nRSu6Q/gw==",
+      "buildID": "057c7fc9a762b197daee043ee01e6327",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libslog2shim.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "48496",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "fA5TArMV8CAt5mzOG1Ygwd5MWF8P76YrGK8T4ACF8xE9Z01URFIjpgDwGMHkmcmKNrnhsSNEVgT+ptEr7TtRxw=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libslog2shim.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "17336",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Yo/RKam1tCzQ0yHdj4MsoLmTmlyBuufh9J1Pr0CqIz0LWQ2VSu1GG7CF+PehtCSJ+6EEAhubFbJAxMds4fvpAQ==",
+      "buildID": "cd0007199dd728db3e98046acbe67f5c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libslog2shim.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "48160",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "qV8LwLNSJ+fXT0qXuANSE7ThSYE5y3B8MBUUI4WYSdmggVoSfTvbVZnb1hqUBtf8nnOK5gJctILNakF+uRPfeQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libslog2shim.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "18280",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "L/S4phb7zt2ijZf9wsCiih2rYJl++rbROLKbdKuUoKJGnQw9h1Hmdj1DpZALv+0zD6d9Js0PDsc/oE57qM2sSQ==",
+      "buildID": "301ca858a84b5274728cfb3cf0d2aef7",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/usr/include/slog2_parse.h",
+      "size": "9742",
+      "digestSHA512": "wmPnSs3ZCFFWU9rZfNzLLO9kO2Od5kI9Mbp08Tebxw6QSD7fetbJ6kYVT7e5llSU4OQYwSndjKK9otpMZ6xn1Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/slog2.h",
+      "size": "21683",
+      "digestSHA512": "cV2q2JK+8BZgkeQ3Eo30HV/NUFlFP4gKCXqOwdxmeyXSTj1h4Vumzcs5m24QP0JtEY3sNYxA2KWu9RVCabxy0Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/slogcodes.h",
+      "size": "10452",
+      "digestSHA512": "P1EzAr0ZFwOE+maxEwQIIJVgpNLm+BmBJ8l1OoBH9TXOlnVHtN9iegWylB8EovFR/NouJILDITeH4p5CTera8w==",
+      "runtime": "false"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.microkernel.slogger2/0.0.1.00388T202406131303L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6560",
+      "digestSHA512": "KpIBwhPrtCJg//3mz3WgzKwOx9b81nQm5V0XP1BxRkxcaZpCOn6cJPlUvtsKLHcRa+uu+P8Sxf1pU0VT56zzhg=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libslog2.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "13",
+      "linkto": "libslog2.so.1",
+      "digestSHA512": "1U2VE2NlpdWWJfbqOuJzbDiPdBa8Z1tqVwASNTnshzGWIzRqxs4GRFz11KaGk7PnOLjlyO6q5zHwiI11RC7teA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libslog2.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "13",
+      "linkto": "libslog2.so.1",
+      "digestSHA512": "1U2VE2NlpdWWJfbqOuJzbDiPdBa8Z1tqVwASNTnshzGWIzRqxs4GRFz11KaGk7PnOLjlyO6q5zHwiI11RC7teA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libslog2-extra.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "19",
+      "linkto": "libslog2-extra.so.1",
+      "digestSHA512": "kiazXDZgm0yQa42tVivdXCACKcRFCt9+yeq0AFK636srkZf/+piDIM2NIxs9uaFdxUOx1jigJrCTBp/jPPZ1eQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libslog2-extra.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "19",
+      "linkto": "libslog2-extra.so.1",
+      "digestSHA512": "kiazXDZgm0yQa42tVivdXCACKcRFCt9+yeq0AFK636srkZf/+piDIM2NIxs9uaFdxUOx1jigJrCTBp/jPPZ1eQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libslog2parse.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "18",
+      "linkto": "libslog2parse.so.1",
+      "digestSHA512": "hLADMR71H8QgqrQgLeqcev0V8sQPUiA/uSQyw4Q/TQCU9h6FcAuGtLmZZ0QhJNJHwQZzgdGNeevdpk7uFf7jrw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libslog2parse.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "18",
+      "linkto": "libslog2parse.so.1",
+      "digestSHA512": "hLADMR71H8QgqrQgLeqcev0V8sQPUiA/uSQyw4Q/TQCU9h6FcAuGtLmZZ0QhJNJHwQZzgdGNeevdpk7uFf7jrw=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libslog2shim.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "17",
+      "linkto": "libslog2shim.so.1",
+      "digestSHA512": "922C7msA2gdp1dsz+eoEmT6UAIBachhsQQ3TgacdDRAvmpHhteaOP5JTNg7EPz8EaRy7x3LiwJWfebMXwjGMNg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libslog2shim.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "17",
+      "linkto": "libslog2shim.so.1",
+      "digestSHA512": "922C7msA2gdp1dsz+eoEmT6UAIBachhsQQ3TgacdDRAvmpHhteaOP5JTNg7EPz8EaRy7x3LiwJWfebMXwjGMNg=="
+    }
+  ]
+}

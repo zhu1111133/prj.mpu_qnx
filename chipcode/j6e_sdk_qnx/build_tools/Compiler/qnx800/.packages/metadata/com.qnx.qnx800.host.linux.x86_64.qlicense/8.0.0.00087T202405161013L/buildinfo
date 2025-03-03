@@ -1,0 +1,6 @@
+JOB_NAME=800-Tools_qlicense
+BUILD_NUMBER=87
+CODE LOCATION=git@gitlab.rim.net:qnx/tools/qlicense.git
+
+CODE REVISION=61f7bf6641c3ad66261ba5a75201e17971a46020
+

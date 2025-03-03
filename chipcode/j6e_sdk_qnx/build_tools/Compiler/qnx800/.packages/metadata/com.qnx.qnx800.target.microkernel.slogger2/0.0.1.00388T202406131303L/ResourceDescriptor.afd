@@ -1,0 +1,45 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "component",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.target.microkernel.slogger2",
+  "name": "QNX® SDP 8.0 Microkernel - System Logger (slogger2)",
+  "version": "0.0.1.00388T202406131303L",
+  "locale": "en",
+  "properties": {
+    "f.support": "Full",
+    "f.swtype": "I",
+    "f.engage": "A",
+    "com.qnx.category": "Microkernel",
+    "f.subsystem": "Microkernel",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 388 - June 13, 2024",
+    "com.qnx.buildTag": "jenkins-QNXOS_800-388",
+    "com.qnx.buildNumber": "388",
+    "com.qnx.buildTimestamp": "202406131303",
+    "product": "QNX Software Development Platform"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "buildversion: com.qnx.qnx800.target.microkernel.slogger2 (8.0.388)",
+    "library: libslog2.so.1 (0.0.1.0388202406131303)",
+    "library: libslog2_extra.so.1 (0.0.1.0388202406131303)",
+    "library: libslog2parse.so.1 (0.0.1.0388202406131303)",
+    "library: libslog2shim.so.1 (0.0.1.0388202406131303)",
+    "binary: slogger2 (0.0.1.0388202406131303)",
+    "binary: slog2info (0.0.1.0388202406131303)",
+    "primary: com.qnx.qnx800.target.microkernel.slogger2 (0.0.1.0388202406131303)"
+  ],
+  "requires": [
+    "eula: qdl (0.4)",
+    "library: libslog2.so.1",
+    "library: libsecpol.so.1",
+    "library: libc.so.6",
+    "library: libgcc_s.so.1",
+    "library: libslog2parse.so.1"
+  ]
+}

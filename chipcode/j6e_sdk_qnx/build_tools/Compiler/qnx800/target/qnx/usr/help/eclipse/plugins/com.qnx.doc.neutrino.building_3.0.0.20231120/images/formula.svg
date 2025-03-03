@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   version="1.1"
+   id="svg13980"
+   width="253.98666"
+   height="53.514267"
+   viewBox="0 0 253.98666 53.514267"
+   sodipodi:docname="formula.svg"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs13984">
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath13996">
+      <path
+         d="M 0,40.136 H 190.49 V 0 H 0 Z"
+         id="path13994" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath14014">
+      <path
+         d="M 0,40.136 H 190.49 V 0 H 0 Z"
+         id="path14012" />
+    </clipPath>
+  </defs>
+  <sodipodi:namedview
+     id="namedview13982"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="5.7168355"
+     inkscape:cx="127.08079"
+     inkscape:cy="26.850519"
+     inkscape:window-width="1920"
+     inkscape:window-height="1001"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g13988">
+    <inkscape:page
+       x="0"
+       y="0"
+       id="page13986"
+       width="253.98666"
+       height="53.514267" />
+  </sodipodi:namedview>
+  <g
+     id="g13988"
+     inkscape:groupmode="layer"
+     inkscape:label="Page 1"
+     transform="matrix(1.3333333,0,0,-1.3333333,0,53.514267)">
+    <g
+       id="g13990">
+      <g
+         id="g13992"
+         clip-path="url(#clipPath13996)">
+        <text
+           xml:space="preserve"
+           transform="matrix(1,0,0,-1,91.6758,29.7734)"
+           style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:Verdana;-inkscape-font-specification:Verdana;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+           id="text14002"><tspan
+             x="0"
+             y="0"
+             id="tspan13998">1</tspan><tspan
+             x="-9.4799995 -2.3759999 1.848 9.4799995"
+             y="25.559999"
+             sodipodi:role="line"
+             id="tspan14000">x 10</tspan></text>
+      </g>
+    </g>
+    <text
+       xml:space="preserve"
+       transform="matrix(1,0,0,-1,108.9609,12.2139)"
+       style="font-variant:normal;font-weight:bold;font-stretch:normal;font-size:11px;font-family:'Courier New';-inkscape-font-specification:CourierNewPS-BoldMT;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+       id="text14006"><tspan
+         x="0 6.5999999 13.2 19.799999 26.4 33 39.599998 46.200001 52.799999 59.400002 66"
+         y="0"
+         sodipodi:role="line"
+         id="tspan14004">timer_scale</tspan></text>
+    <g
+       id="g14008">
+      <g
+         id="g14010"
+         clip-path="url(#clipPath14014)">
+        <g
+           id="g14016"
+           transform="translate(0,23.5752)">
+          <path
+             d="M 0,0 H 190.49"
+             style="fill:none;stroke:#000000;stroke-width:0.75;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
+             id="path14018" />
+        </g>
+        <text
+           xml:space="preserve"
+           transform="matrix(1,0,0,-1,14.7231,3.6387)"
+           style="font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:Verdana;-inkscape-font-specification:Verdana;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+           id="text14022"><tspan
+             x="0 4.7280002 8.0159998 19.691999 26.844 31.968 39.599998 44.501999 51.714001 56.442001"
+             y="0"
+             sodipodi:role="line"
+             id="tspan14020">timer_rate</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>

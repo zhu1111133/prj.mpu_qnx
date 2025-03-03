@@ -1,0 +1,404 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.video_capture/4.0.1.00106T202312020421L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "pAj/ajR2FlmM8ZRvnRso+jDlunRvOE/LZp58VVIycVMvorSvYlR908uRfSG/X2uEvEye0rtMTpk/E2mBJXbvUg==",
+      "size": "1988"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.video_capture/4.0.1.00106T202312020421L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "OORlHlAvaV/Fqdlrlr3HQBI+DAPZwCuRqcqfDosfNpjU2NzvPutv5LPtPeMqT0i7MMB57vyibAT+QhgrSPK7uA==",
+      "size": "1988"
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/vcap-mgr.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "342584",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "w9sp2TAo3F2P0gWOYPdTGism/FT4mVDkr6kVWR441NEuZq8HBZjhou18JlFyekXqmgRUWbWiknejSXtxmIcGfQ==",
+      "buildID": "0fdec92fc20e3b1fcaac9e9a899c589d",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/vcap-mgr",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "95040",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "giW6+ybFfndz+EFa0x1SU5G94kcpKVoWvNYWQ4zresaViZGUG5GL8bS+iR61KbixA8wcBpZcTSAKs7JAspxNwg==",
+      "buildID": "0fdec92fc20e3b1fcaac9e9a899c589d",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/vcapture-demo.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "159320",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "hGYRKwP2os/lfw8CXXzmqw4qrDl308zU2shOMVs4N1nasyWHkKmMc1QQy+NQIH7o11uF2PBwyPE1SvHZVmr92w==",
+      "buildID": "0e90faa670970e846649c6f9725dbaca",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/vcapture-demo",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "115672",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "zTOLUFW4ae18PKVYfqDrLYh3cPLQBoEG6Enia0IOeD4/5LE5L3C2MEzlF7SMyitaILp9+OFBRRGOCc8NiTwYJw==",
+      "buildID": "0e90faa670970e846649c6f9725dbaca",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libcapture-camera-ov10635.so.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "58320",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "8QN1jSBU6Mbdf6ZtowtHIhUDzppbNfWoQwUSospzSA0cKWTC11MStnnlxgcQTVippQX00RkiYXov9oc1tfoE5A==",
+      "buildID": "df90a82d9587e607ee3c12c957130892",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libcapture-camera-ov10635.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "38856",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "vXsnbLn/Ps/0pFSuzgUhB8aJJtXEYaNnkDp12LLk8zALg9HknezAyInuY7PiY46DuAkz/c/OBlD1Ivre0f14kQ==",
+      "buildID": "df90a82d9587e607ee3c12c957130892",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libcapture-camera-ov5640.so.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "130920",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "RNmUZ8WQA4f7xEDwcKrkj3CD9lefaxAZRuAtfUNTIjUd4YvIS+HBCdrppa4dR5gtia+LdDOhvPjpX+WBp8cxvg==",
+      "buildID": "9cdc8ec43a643e1cd364f3f18064b7f3",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libcapture-camera-ov5640.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "87720",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "yRVp3P72+xptCGTwz6+KZCOyeGC66y8x3XXLcHHVlfPqhv3GkfcsxV/SSrK+zTP9f0XAIsDWu7oBr0DzuR72Bw==",
+      "buildID": "9cdc8ec43a643e1cd364f3f18064b7f3",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libcapture-decoder-adv7180.so.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "82032",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "q4PYpQb2Ax2tEDaRLXGWwtNj0Wuwv07AnvQno7GY0XgTqT/Yl4gDIMs37ebE2guIfrxrXxz80rsrxBdwDN+wvQ==",
+      "buildID": "7666b9a95fa1ddee62c438ece68e4f49",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libcapture-decoder-adv7180.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "42472",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "yx3ROzmBfLx2ydiy7BuK/HPHYHPGJCjQJr5jJWMp9wkwcMr0AbXWIkswLNJSfYSOpTbOfxZF677aXZl6ahOt3w==",
+      "buildID": "7666b9a95fa1ddee62c438ece68e4f49",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libcapture-decoder-adv7482.so.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "67264",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "nmKzYirSf8j1emUg9velzHS/Jt6TZG7ag1xmYG9zvurt4h+xhBCZ++0BcROuf2KlC5f62UXW3NDxND7G8AATHA==",
+      "buildID": "138570abe5ccc8d90d4b03e50a28208e",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libcapture-decoder-adv7482.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "32008",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "TMIv0TfJrmBOpM5Rahn/OhekXV4PVkWL7fQw9lhzMXyraDbrKrRE8rs7gXvzzmhte6FLNTdFFk5NiCWuNhpxGg==",
+      "buildID": "138570abe5ccc8d90d4b03e50a28208e",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libcapture-simulated.so.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "57056",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "R0O7kjzc9SoT6KyUNW5QL8dQJLuzWJzN7exDjaRpUHl9zko1W2MsX4DhSEJSexVDXg8ayxng9fNzmVUDOgyQhg==",
+      "buildID": "87784af3dd0e878597d6370d78b6ee78",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libcapture-simulated.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "25872",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "hzH9Vsmw+Ay/tue8zo47bKtx+67prd47uqz/EevGxX2kB4ICkSW1K1wbZWBUVraZogrUKgn4sBFxGedcO+HOkw==",
+      "buildID": "87784af3dd0e878597d6370d78b6ee78",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libcapture-usb-uvc.so.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "167912",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "jMeZk8yqVxLEBXgmdxe74Ndtu4Lt9zfn/o2P/a7JanfXrx0L4abWL8pOaekiNlpOPdkybBwUVyRxsA4wavajAg==",
+      "buildID": "89116bf53118859b3f1e8bd58d75909c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libcapture-usb-uvc.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "66240",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "7q+rDrsoIT1vB6KECMssuGjT2EUsKpI80WZ9i3uB+g2rsH9SbayPqC4SeQ/zxXj2MMXbiWJH0ZU/szkQBfBklQ==",
+      "buildID": "89116bf53118859b3f1e8bd58d75909c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libcapture-uvc15.so.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "270816",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "BLTmaUge/LsEm7hT8cFZfZGvImDwj1ueM6ICv40mAQounchi9nJvkGpxq+yJlh4qaM+sxaOwkQODq0i87g8Suw==",
+      "buildID": "ab92bacfd752ee77851614c22ba88913",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libcapture-uvc15.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "78680",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "UohFJ7ENsTjry4G5G0JN4xiYtZwSrbbhHVodCxutjpRU+ezCO7fpyld5WCu6zDxTFPpbuQLHOghVFArp6CTTRQ==",
+      "buildID": "ab92bacfd752ee77851614c22ba88913",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libcapture.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "30488",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "mfzqgZjQJW4x0lAicsNketUVIHUitNgBVU6aDQeow5TQ4qHQIbRk/7R9iJt2jpSC4kfKpL3b8i+mtnjRVWDBQw==",
+      "buildID": "51066072f3641d28f40d459954473203",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libcapture.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "20560",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "lvK8uRFFTavZVMSP3q6R1K779EaPmb3EFpeInjN5JnNv0mT3JG8+T3p8cydNC75uWAFSHgYSfUGH7piIUacIVw==",
+      "buildID": "51066072f3641d28f40d459954473203",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/usr/include/vcapture/capture-adv-ext.h",
+      "runtime": "true",
+      "size": "5860",
+      "digestSHA512": "V+N1PFz2bUaLmviweRpd/5Rr9LEStyVUU5wobNyfJwOt1JOznbiVCEuzUrhh3qwh7wy0c0F96w5nmqDpOqs7yA=="
+    },
+    {
+      "name": "target/qnx/usr/include/vcapture/capture.h",
+      "runtime": "true",
+      "size": "59874",
+      "digestSHA512": "4lk8emlOfq+NXByHvjZtWdNTMAfb9bfTdkFSQx9Htb5SIi2JUV6Eq+xhWnZRAJodKiK7JPOJ+x7WVKIdZ4E7Eg=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/vcap-mgr.sym",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "344328",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "8Khn/5ARZ0ZDFwi4X7xsrrHF+PYZ5M5Jv6nB4rLIjhqOWXgrt+nurj2cTulBb8riybdzT4TAVdjLcfn9SDw42w==",
+      "buildID": "05090f79beb1eca2a3ec668d2b940991",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/vcap-mgr",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "97400",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Or83MjOkw+iIOUTxUNxGn/IdIf4m8pzeNwaw2bmVCjJpN6kyg1MsDOfbW752UO7PyyrGe46+Sj9Ccu1C+AN4YA==",
+      "buildID": "05090f79beb1eca2a3ec668d2b940991",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/vcapture-demo.sym",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "163136",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "oULj0ilWj7LaITt0o8A2DoGCvMDIKdyp5sLQ1jOKrJrjxrNCmVP0su+KQxWTCZbcTcS8IAFXk82hY6KnuY6PRQ==",
+      "buildID": "e55ecbfeacb8b1839f20cbd502e3d6fa",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/vcapture-demo",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "114552",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "24wf/qgneGhuIK0sxJrtacasWFEUmCHirXi2AHPO76VCRlgRKfEyyCLegOOovM43CO21rkOTSPBW0Tm+jpmzTw==",
+      "buildID": "e55ecbfeacb8b1839f20cbd502e3d6fa",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libcapture-decoder-adv7481.so.sym",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "67200",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "jqRDVq02BlJRwRapcPdqeFiqykbqjciNWtfMXfEA6emjMCXLufjPvdp24A513sODhNcVwkjhkHoXb8mc6X2F1A==",
+      "buildID": "35fd75622678779ab891dd4a8fe2daa1",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libcapture-decoder-adv7481.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "30856",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "0ZId5+VPU+vyz/ZG8iUdWCVnmVo+0aBIRcQma9vax7Ij9NiB7seoVEWWv1AyjNx3D1VbWB6rNGp2ijoiERh1vQ==",
+      "buildID": "35fd75622678779ab891dd4a8fe2daa1",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libcapture-simulated.so.sym",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "61088",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "UOuUwqgF8/y0avpoD1JrUS+u4TaX0XPMCC/BO16u675HeKtBkzHCjNgqJuCS2En4m2PittluMj6fTOeffjiIpw==",
+      "buildID": "a5951f9f0ec9771a35f1ed184c19d843",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libcapture-simulated.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "29032",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "6dFIPDhZI0TsM7wgYaPMKcc1qr+RUzOp1No3uC+jpu2UWZTR0oGSUHYJoOjQb2CSv7ECIiCafHPj7xTFxEPsug==",
+      "buildID": "a5951f9f0ec9771a35f1ed184c19d843",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libcapture-usb-uvc.so.sym",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "165016",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "fFMfSm8sEOHiqTXqMOSeF3yoDdIpFu442aDvutCPzh6yHZ36g4Uk4esLDhyHWSowPkbsMsZHPn/K21ICug/UFQ==",
+      "buildID": "2b0e73803b66577c4d4864e41e7b349f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libcapture-usb-uvc.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "64480",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "k+DK0PK3rH6tmy2H3gIAWaRROwPzTebylyebzf0tQp5mX/JSG359Uat/rbhKpdr5tBX5VUXhQjYZi4v0grWrYg==",
+      "buildID": "2b0e73803b66577c4d4864e41e7b349f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libcapture-uvc15.so.sym",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "270832",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "9bXmWyMOPyIOlW5vCw3MlOL0o21trmpxA3zmOzNngMqpzzeqmrHey+xnKu8IGBQICZ0dPHmGg+eNkyryAT3EFQ==",
+      "buildID": "43b7f71338ab468d65b3c4c4b8023ef6",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libcapture-uvc15.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "77048",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "hs9d43PlCkwnjMH8d3777FYngV8uaosxcqdEVh4WwdKOLvJtCdv2gke2TqhP0z5ZF6jqXTEAB7gjJeTVavaxNw==",
+      "buildID": "43b7f71338ab468d65b3c4c4b8023ef6",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libcapture.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "30008",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "kXRZt5DLph/0RiK7BbCJbWhmpKkDjFapuWOEKT1niRI6b7nXexVZWfDbkOdO6YE72cm4B6lmA/cPctPD4IPUrw==",
+      "buildID": "244ba50397a3cdc28273d5dfd01a52c6",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libcapture.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "19328",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "n2MwF7U/m/8fZCDSwqFHnWm9odieQebVeRnDCzPlNzUPgW+sPS8P6lnpXUIeSkVa1Gq4cuptO1BaolaOyAj4wg==",
+      "buildID": "244ba50397a3cdc28273d5dfd01a52c6",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.video_capture/4.0.1.00106T202312020421L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "49",
+      "digestSHA512": "CbIEOeGtau75BbA93vc22Mn5emZ+zU/mu54psOCGRe1Xh9UDZBPt3wckpLwuQqrx5hkNv5RLXSHqP8JgTgLNfQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libcapture-decoder-adv7182.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "29",
+      "linkto": "libcapture-decoder-adv7180.so",
+      "digestSHA512": "d8xi2vkUZ6X7E5Xy478Uy4KDj6f1BjOyiUVI6atEsKhBCwz4NMOV/2pFxQqVlkGx3OFj3BYYN1b6Vp5iID2kXg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libcapture.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "15",
+      "linkto": "libcapture.so.1",
+      "digestSHA512": "n0gXZulZbCkbGwyj7635nsJVbjzumrJ2bFJwflkIjZHoMZ47D6977yxaBldCJ/yQl7s6lDHmXkR/jhqd2zWphQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libcapture.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "15",
+      "linkto": "libcapture.so.1",
+      "digestSHA512": "n0gXZulZbCkbGwyj7635nsJVbjzumrJ2bFJwflkIjZHoMZ47D6977yxaBldCJ/yQl7s6lDHmXkR/jhqd2zWphQ=="
+    }
+  ]
+}

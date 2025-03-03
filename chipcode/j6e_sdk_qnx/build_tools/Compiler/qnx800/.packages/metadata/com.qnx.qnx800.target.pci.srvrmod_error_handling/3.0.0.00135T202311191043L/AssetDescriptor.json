@@ -1,0 +1,86 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.pci.srvrmod_error_handling/3.0.0.00135T202311191043L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "IaV3DaKCyKb7eL6NSuVh8K4MHkgu7/d2IZ4/dUTMH0LBLX4+qvAWKCKKU2SrMqgLBbxcPGbVpLjvyE+hJLn+DQ==",
+      "size": "1437"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.pci.srvrmod_error_handling/3.0.0.00135T202311191043L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "QX0AcW6+iylXMWY89rc0RzcDy8YBktk7LZMNBTv5/Fw2+BRO9rk/+NbdTL5jO0HeLg6Lj6hCP8Dy8Z/L53FUfA==",
+      "size": "496"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/pci/pci_server-error_event_handler.so.3.0.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "595008",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "23qV0aZ5mcxn7PCzgeglH315ozy1QXJxJs9lx/IfUPLXXPfyfcZQEqnoG9bQo3C2UMmQ6gWi4Da+r+Oaq80s6A=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/pci/pci_server-error_event_handler.so.3.0",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "117216",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ozeGEROCc+TDsp/Zk7/p6KxqmBoTj5qHNX72fQI+StI/EWtEpKf1Dg2HQYgiOCUM7UzZQoc7ydYmfaDbJ05htw==",
+      "buildID": "b4aec26ae536abd9971c079cc90bc67d",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/pci/pci_server-error_event_handler.so.3.0.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "591416",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Mph/CCv1bwN/KVHrZsGqcLbHnXn1x+BG7zpXJPmQNv7TS5CK0WcO4Hlhkema2pqXGSe8XfnHLRNvXGiqT2IRfg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/pci/pci_server-error_event_handler.so.3.0",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "115608",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ZCYvherBnqmQurVOTck5K8I+Y00lp1+uTTFKenF3Qu2WV5Rmiqu4pHb5fO5cuWgqDfHof6qJLlUnFVyUrQlvUQ==",
+      "buildID": "598d47f93eafea1557a72d7642cf8edb",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/usr/include/pci/pci_error.h",
+      "size": "8910",
+      "digestSHA512": "9oSSRXW8ZiXd4Xt2n2x9EyB/uzkajUY9KHS8eiz1SV/DzFaX5HzUKy68unmUr1ceeyXpiapZI/G6wVZIN1e4Pw==",
+      "runtime": "false"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.pci.srvrmod_error_handling/3.0.0.00135T202311191043L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6444",
+      "digestSHA512": "scrK5lUQDnnlrJq4ZETmYctkp/d27ev6Hhf2AtcoSblz9uZDIVIEXF1+8+fBFXwW7wyefKhnxcem76gq300bVA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/pci/pci_server-error_event_handler.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "37",
+      "linkto": "pci_server-error_event_handler.so.3.0",
+      "digestSHA512": "jq0ZkKPEvy+SAI7iMD7+StULShhJMns12pQCZ+wNWf4MQWVqu6NFiBJxkfETAr9pIdp/2tKf9bBufao6vif9NQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/pci/pci_server-error_event_handler.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "37",
+      "linkto": "pci_server-error_event_handler.so.3.0",
+      "digestSHA512": "jq0ZkKPEvy+SAI7iMD7+StULShhJMns12pQCZ+wNWf4MQWVqu6NFiBJxkfETAr9pIdp/2tKf9bBufao6vif9NQ=="
+    }
+  ]
+}

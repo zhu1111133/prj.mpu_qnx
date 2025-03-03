@@ -1,0 +1,222 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.mkfiles/0.0.1.00135T202311191043L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "5voFCHk3Ehp9bf8k/NfqHdJrE0aT1AehJ7lHjRNVxyV76p7JQ3SCt1wA1S4G4dIeV9JgvstUumKIAqxlOzWkTw==",
+      "size": "996"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.mkfiles/0.0.1.00135T202311191043L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "LqYcgcy0n5djCogS1FPHG/R+cyZz5f1wFrwfzdzI4PGFqr1TVvbLpkzpTNq4OTcXmGGJB9ydCgnGaueQcA0Jiw==",
+      "size": "1267"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/add_svn_info.mk",
+      "size": "2847",
+      "digestSHA512": "DW9J0yh8Xx1naHWtNQVDnmtkIjuLhGa45tdJC+KpHtIl6aBaxEzF97j08cJZ6zZ/XQholQHxdzf0iA37MYEWrw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/qconfig.mk",
+      "size": "24",
+      "digestSHA512": "tcaQfN1RWN4VJM2D0WcJHtegNCCcaWdQgrWp6J+E4I9F2UiPuMS9aeRa64v25rc3P/72I4f0t5LQstUgCB0wsA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/build-cfg",
+      "size": "11762",
+      "digestSHA512": "tW302hmqz+FPQiSqeG8QUDTumbtImdAWNo86wuEEPww9X8z4311aehTJozW/JITnf+hTSzHATiQ6F+qureQj9A==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/buildlist.mk",
+      "size": "1237",
+      "digestSHA512": "bL4Z1E70CswEec3q20Y9Cpg1oIPasYu5clvzwXgNzZpKtA+jckE+a92qOoQnqdAWay/knwYnC58jEAkN4LtD4w==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/flist-unix",
+      "size": "156",
+      "digestSHA512": "76h6ARReEsxW0R3psBWuaGQfI3IiMaxLdjTbaZvrolHYx7u9vyu6VR/DS0OHgj6Fz43hDvdBQtL37LGU4XaWtA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/flist-win64",
+      "size": "188",
+      "digestSHA512": "nicNLlJzXPsi95lmEaCiArmiUODyN4FSZR5HryZRsXlWEtfzGAeGwRVbAbu9wsDuvlk2ebUrKDPL6B3yiMuLqQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/linux_x86_64.mk",
+      "size": "513",
+      "digestSHA512": "6k7uhypf49ToP2wqCOf5oNTkUGQtAifSiZNSTygcIIao8syN58Dbfyy0QLfmwjQPhBTN4T1LcEVfC2IW0cpLoQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/makepriv-nt.bat",
+      "size": "95",
+      "digestSHA512": "KXsX+MzREf7p+ilevIyqvVfbFKwlDSC9+FHMyyPIfX3+OBN3UMom8c0YbXWva2azVyXJTiPuSG8AHSVHFn9uMQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/makepriv-qnx",
+      "size": "460",
+      "digestSHA512": "6n2NMbVbTsBrikfHbltnWDDnGSglNif5FZne4CUtrvazyPTewJYRZrN3NJg/P64YR4cWWFaBtr1CET43cfsDvA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/makepriv-unix",
+      "size": "199",
+      "digestSHA512": "WyuwX8FeHnyE8r+1WoBIHtE5PxsbvoPWOOnXCbAmrOYgS/Wuq2t7uM4L5dsVuKShH36AIu4i4U9Z5eciZpJy8Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/nto_aarch64.mk",
+      "size": "1749",
+      "digestSHA512": "IvzAOW9gk1nq3bKYeAS9JI7+mydkSuGnZzvb0OeAopq9uq6KlvWJJCglj7ZLV0jVHe4hvgJ90hB0NzB8hkK5ag==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/nto_arm.mk",
+      "size": "2682",
+      "digestSHA512": "hmsAr3MavQ/5LBrFnpW/tznnIEG4foZsqTgoIg//69XUUKkMfvY0rIFDTNeEH77zyhqmVcP5c1FZ7fsDyuZEpA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/nto_x86_64.mk",
+      "size": "1436",
+      "digestSHA512": "MFFVzTHRhLChgIdz8Tr4ZnAy7ZqCNTebOheX2wxbWUjUldRxmVpucaoDazMXj4jA+RykBbFrrsH66/9Teq7l/A==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/ntoxdev.mk",
+      "size": "106",
+      "digestSHA512": "npFNT7u59ID6iBZC/0ObvODeMj+yPudlN66pEq1FRF1opW+SsGzrD0U3tAqARjYhs3YcR7ALsGYFe0RQwUFAxg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/os_linux.mk",
+      "size": "706",
+      "digestSHA512": "DYzOAbvVYoIPQyrsrr7O4An3sOI4vKIvnbS4S/08wbCzcW4dpSkCKDe4/yi06RamLWaG1HIi4alRnANELfEgBA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/os_nto.mk",
+      "size": "1026",
+      "digestSHA512": "jbEgXtM+Ffj22QU91XaYRqV2zLoSjCNNhZkUxghhsZ/59+OKC/m894S2yPtC40z+7pHFqVn1Mm3zhHq3LC1aZQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/os_win64.mk",
+      "size": "1651",
+      "digestSHA512": "i4q/DPIM73B84k+Z9mnv9xq2b5IZsbeRH2W6NknuXfW/YPD2CD68e8FDOE9K3J8vD7eWIx6unr8g3X3dNaJnGw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/prod_utils.mk",
+      "size": "152",
+      "digestSHA512": "kEEkOUHB8265KhRs25RuZyMoVIOEm/Me6AWUkxLON8zXVQUNYaHWNKyY+7hcGkIHneJTNU7RctiwzIGk2aor4w==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/qconfig.mk",
+      "size": "175",
+      "digestSHA512": "/zwM4jXWC3z0zseISxKR3rqRPHxCx0GuLT+ZxxKo8/y4QuWgmRcXzqQdGnxsLaQnSJwqkciB+BtHgeVPc3wuwg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/qconf-linux.mk",
+      "size": "12603",
+      "digestSHA512": "6GaMmjLMiHlhPdwBXHy38Ee2n+A7qSlAwt4Kndiaxu9OMC2iib1D0CSdy0cVYnUPlThqty0ipaLXSTLrudHNrw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/qconf-nto.mk",
+      "size": "6965",
+      "digestSHA512": "gZIFz3rp4tqvPm07oxWG4tvy+lkFD7xxCXGOBfgHcwAdFiyqqenhOdL1eZct/ftIR+DbJPLmz/6r1UUC1MgZ9w==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/qconf-win64.mk",
+      "size": "7695",
+      "digestSHA512": "vlyu0c+7tk7h/Qr4GcLmbiOXHv8VxisvmMWs1H3IRk5eCaQVsbrr/Ekl6noqVS3IgNWeHdJUYy7nnX4WlRLBKQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/qdepfile.mk",
+      "size": "272",
+      "digestSHA512": "08UsDhze0m8kwbZC6L+DGt/nzwfC5j19c/4la388c7978qKL/FMNXtxsHWQuQgPS8gCWk8BS+N1IUhqiksxhLQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/qh_makeflags.mk",
+      "size": "19970",
+      "digestSHA512": "qvHBpWvghoDE65e7u1oQUkZsDCAbwf6s2PmfRXY7EyUqrfzJatY8APUQqefALKFqg4of9D+Yh2M87eO5K2hhxA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/qlevel.mk",
+      "size": "943",
+      "digestSHA512": "CIpaTybevhxdzJnme3nx3+exZt63gOo+O6oRiwfOQzZU8VCd8n/nvl8haiHuzfHXgqHcnI4MmVxgU3vvV0W1RA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/qmacros.mk",
+      "size": "21195",
+      "digestSHA512": "6nhBCzuHuyvoO4qP5ygiWAHy/b876AmTIrYMF32uzEAdz0XqacsNBigm34eVxHrw15Xc/gYLKAY0FbFqUKtbPg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/qmake-cfg.mk",
+      "size": "1992",
+      "digestSHA512": "87CCl944FUAfNmUlmpcZu69xrBgCxiF6FKjhTpkoVH3+3cuVc6bbgFGPyhHCN0GWl1vWEo7fyxzjr++tP2Azuw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/qrules.mk",
+      "size": "3930",
+      "digestSHA512": "08olK07fF0F+CWDx95jvtLRbUVkSuvrjkMI4rjCnsPBSrxv9fx28M3iZvt9YQzhoNSha+LKZG/KApCY/D4DP3A==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/qtargets.mk",
+      "size": "2724",
+      "digestSHA512": "ge3HkUe+pqbhnwH1TIdZcaxxaQj3JnYteXgeqA0cv2k4Vms4Xu3E7Ubfhe6P2yCiRsZEH+l/ItsipVijYKiykg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/mk/recurse.mk",
+      "size": "3808",
+      "digestSHA512": "AwyMyA9C+BxTgN0XOZwgO8Ol55SjS5PRBsVQU9gZq1XsOamQpLT+/H2qG/zDiNtx+Q5/J8xI2mgjWBoZwY+Lpg==",
+      "runtime": "false"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.mkfiles/0.0.1.00135T202311191043L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6444",
+      "digestSHA512": "scrK5lUQDnnlrJq4ZETmYctkp/d27ev6Hhf2AtcoSblz9uZDIVIEXF1+8+fBFXwW7wyefKhnxcem76gq300bVA=="
+    },
+    {
+      "name": "target/qnx/usr/include/buildlist.mk",
+      "runtime": "false",
+      "size": "17",
+      "linkto": "./mk/buildlist.mk",
+      "digestSHA512": "qp3OXl5PcepJ6BT3LZXcKMa6KrFHHIWl4lpIeQXR6C2xdHqQHJxPpTRC1F8mLkUJW5TlkY+Abh0/vFpFD3juPw=="
+    },
+    {
+      "name": "target/qnx/usr/include/recurse.mk",
+      "runtime": "false",
+      "size": "15",
+      "linkto": "./mk/recurse.mk",
+      "digestSHA512": "VqCZnp2BywGDSyMzZx7GOOJgDVL4rujtmUURNvFS+BnhHW56NNMAa7hk3BNbnvTmlzTSoB+s3plUKohd912AAA=="
+    }
+  ]
+}

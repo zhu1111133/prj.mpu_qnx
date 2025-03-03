@@ -1,0 +1,64 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.security.crypto.qcrypto.openssl3/0.0.1.00135T202311191043L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "zuQ3SIqOI7kBhOtEtuVduziv/jfYIr8Beyp2VqAZGLbIKkBs8WMDD2d3dgcCvjjTYTqn3BEa+wDqvPgShI1U7Q==",
+      "size": "1260"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.security.crypto.qcrypto.openssl3/0.0.1.00135T202311191043L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "/VJsV5nA2A5HjlCFO5p5Lg+EFTmiv3bjNvW722SBOyomctQ8mANvGQlWUMaIgTwLzQ7740m6LhtmoyNxijBwrw==",
+      "size": "242"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/qcrypto-openssl-3.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "329952",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "1I3Jb9Y/TnFTg3CONPgjGlvKp47DgfG7SXcPosWhrAs7QaJf6mdAuft+rnUEAZfD4fdIuIYC4YdTzMhpoe+D2A=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/qcrypto-openssl-3.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "101792",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "H8TNRYgTz1JNBkNwU6L6UAvta07zAoEwa5zzA2YpFqZ8jOc+yD9K6XubNOuUwREID0uIKCuk1sKQg6o1Qi8dpg==",
+      "buildID": "e9e0bf0158f153843fb4ac8a3d40a9d0",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/qcrypto-openssl-3.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "331976",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "PjGUl5ImawLSpyTM07J7CLSgGZ+DXNKh1haCRS9fvTqTuYoeadKIdQAc+/+dMT0McGGCoTbLBo0WsEV2/BvqcQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/qcrypto-openssl-3.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "104208",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "i5k5yciSj7cIyFlLaUylTARmApWUYEGlWMJiyLTt8EUKYE+cUkxYdcog7CWQzghZTkJamqI68WpFWsMLHaBLAQ==",
+      "buildID": "fd8a4835a0b2efa0a78d7e6f7c84f81f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.security.crypto.qcrypto.openssl3/0.0.1.00135T202311191043L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6444",
+      "digestSHA512": "scrK5lUQDnnlrJq4ZETmYctkp/d27ev6Hhf2AtcoSblz9uZDIVIEXF1+8+fBFXwW7wyefKhnxcem76gq300bVA=="
+    }
+  ]
+}

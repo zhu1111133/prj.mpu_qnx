@@ -1,0 +1,46 @@
+{
+  "assetDescriptorVersion" : "1.1",
+  "createdBy" : "Qnx SW packager 1.4",
+  "packageType" : "component",
+  "assets" : [ {
+    "name" : ".packages/metadata/com.qnx.flexera.tools/11.13.1.00147T202002281244S/ResourceDescriptor.afd",
+    "meta" : "true",
+    "digestSHA512" : "xJSpLiZPECwsO9NKltMy9R5JNCMGpkNXJS/cZMb+GeBt9mwwErg5EiFsPa/ra4O2NcOBGZQK+siPrZmHhPB/aw==",
+    "size" : "922"
+  }, {
+    "name" : ".packages/metadata/com.qnx.flexera.tools/11.13.1.00147T202002281244S/assets.list",
+    "meta" : "true",
+    "digestSHA512" : "/TBo8MBq76H3ac3epVfrPmF0Q+Xyx9L9M6QUFmgmzG3TBtICy+KTZichlihHkvaes24AEfI37Q0OXXt3PXiQLQ==",
+    "size" : "199"
+  }, {
+    "name" : "host/linux/x86_64/usr/bin/lmutil",
+    "runtime" : "false",
+    "size" : "1362080",
+    "mimeType" : "Qnx/Elf",
+    "digestSHA512" : "t6Ns4jAx3eKHrtCIcE/C1xL6It54AaZ4bpRJBFwnZtRxe11yOh/CaaXJ4fxzVjBjEmos1sUO9II81A7F+//2fw=="
+  }, {
+    "name" : "host/win64/x86_64/usr/bin/lmutil.exe",
+    "runtime" : "false",
+    "size" : "1746912",
+    "digestSHA512" : "0Fbr3gyc2MIwUMq7BMeZY2wu2vwfujAHTsPRXW5NfBKvkDtERsvg0mMBgN6mpG8pKknXMGKnD0vKhk9mMzxe+A=="
+  }, {
+    "name" : "host/win64/x86_64/usr/bin/lmtools.exe",
+    "runtime" : "false",
+    "size" : "2004960",
+    "digestSHA512" : "O9KSqf3dHo2h+09nQXgnyOFJOAMi0Mk7SaLlLu4CLBew9bM8cD6cXH4pdVE3uShFhJTPcMuhJleg7SiKhZ70NA=="
+  }, {
+    "name" : "host/darwin/x86_64/usr/bin/lmutil",
+    "runtime" : "false",
+    "size" : "2358560",
+    "digestSHA512" : "yPnALv6pzCVkB8VY++c3bLmgKgR1Ioj9/L7nVGIWRM4wu3C1ljThS7j0WIiNsEQPxMvpeH0A7v0siUZQ1O8P4A=="
+  }, {
+    "name" : "docs/enduser.pdf",
+    "size" : "3162390",
+    "digestSHA512" : "NOZsod+sWayLCqq4+2QTZZP2VRhAqWjG1BU+TVT41AyWU2KDOGAg7oFIzY6p8UCvaPQ1WxLGcZTzEPJ8UakvGQ=="
+  }, {
+    "name" : ".packages/metadata/com.qnx.flexera.tools/11.13.1.00147T202002281244S/buildinfo",
+    "meta" : "true",
+    "size" : "290",
+    "digestSHA512" : "T3Mn7wOEC9vbJZxNHm8hF/XKzaW1qTqKzKHzLQ6Bw+nL+Yb3HxzqSzxbrPmfa04HVub1ZNKgoJInbNzNDxc3VQ=="
+  } ]
+}

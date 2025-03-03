@@ -1,0 +1,128 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.utils.base.b/0.0.1.00135T202311191043L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "HNKrc1/Qp1YPuHfBxsPC3XBuJZyspH/CCnbcSO7D+8b9zVTgUng3hz7U4Mgx0XJEMN+rdmaUqBRnPJYTNEkd7w==",
+      "size": "1367"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.utils.base.b/0.0.1.00135T202311191043L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "lKVZSYDJ41m2egSbBQd94AFNQBBjtlpQWsY/rubJD2FWeOlebR2TisXY8BT75AiFAN90HWthhbbBm2ZwKt4a7g==",
+      "size": "382"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/bc.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "248904",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "T31fXJ+tcTc+tSOm5ahDKVS7T0DSOOPKYjFhcA1w3Creq7tJD6QAurVv1x6VqHs5/CpttCsTlqsRAI5Dvjnnzw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/bc",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "84952",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "HHCF48YqmARvfOy5E5ndswnjxfx2xa2B8K5P4KRzMiAZRmSX3WUKyUo1SsN8cWT3DL67sLuj4E2zwFQOrfeW4w==",
+      "buildID": "96984d2a05bb2eba7efb4852f6eaa339",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/bc.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "241168",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "RqjqjeGtDqEeVNa2G/qwRGEZ7EtC+kDUdcCB/H4E6qPycJP/N1G1XlhNJ8VmD6ySZuMF9jQIeHNSrXKAn0EZPw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/bc",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "82616",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "QaGdvCA2N3d+6uF4nx1mfoOdtY7UkbhgtE7V1RpCzMdII+Qmlp5YBgJOIb1+q9GUcOa8guKCwfQVZJ1YhjjQvA==",
+      "buildID": "2eb6c3b2bbd41f47cac5f837dcdb1f4e",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/usr/lib/bclib.b",
+      "size": "2251",
+      "digestSHA512": "B5E6Fz9ltCQ8at2Cmjf4FBG37VXMDnKI+7mXo7rdyvyrsMT8CzBnYO0GGzNiAASuu21B6xuLtcFD5ZUQvCfKHg==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/bin/bsdtar.sym",
+      "useInfo": "true",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "3531976",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "1ctVeNGtHmugZhjT7jht33XxiNEBnxh/hx1QZaPm+ga/l97+fRYIBHWOQgYAIvf/j7ThiKQp7ovq3/DWyVRFow=="
+    },
+    {
+      "name": "target/qnx/x86_64/bin/bsdtar",
+      "useInfo": "true",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "920120",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "346WVeeJGSgA0IwYKK1uZgnwb88LOYcpWj5AzxqEXw74jJuK9alND+30UX4OCLMlaKfI+TPhAsDNDf1BFgxZfg==",
+      "buildID": "22694c1eed1ad8b34cac51a6e405f2fd",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/bin/bsdtar.sym",
+      "useInfo": "true",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "3513432",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "lUHlDVbrrOYRuuU7Fj1SL6N79YzHB5uXvr0Oc1oqNpuMo0sVxM8gSQKiaFFn2t7YFEtPVStW0cBgrUKnw7DYfw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/bin/bsdtar",
+      "useInfo": "true",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "899520",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "diux+coZGTpwC6C7hYqAqzsIrZXcr7vKJwa4Hbxw7d+wZGBqCeaSH59uT6nPpjAfLjPnIcXfxHbTHJBMWXnNOQ==",
+      "buildID": "5e5ee7d9e60edc9fc4de3bfbf8259b3b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.utils.base.b/0.0.1.00135T202311191043L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6444",
+      "digestSHA512": "scrK5lUQDnnlrJq4ZETmYctkp/d27ev6Hhf2AtcoSblz9uZDIVIEXF1+8+fBFXwW7wyefKhnxcem76gq300bVA=="
+    },
+    {
+      "name": "target/qnx/x86_64/bin/tar",
+      "useInfo": "false",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "6",
+      "linkto": "bsdtar",
+      "digestSHA512": "HNcnPlFx+4nNM7H5UsAXAyCTGj1ldf/yL2WUZcHj4WD/fe9oRGD4cCbYMxUkdoAkEuMhfb4sykrjthviSRl28g=="
+    },
+    {
+      "name": "target/qnx/aarch64le/bin/tar",
+      "useInfo": "false",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "6",
+      "linkto": "bsdtar",
+      "digestSHA512": "HNcnPlFx+4nNM7H5UsAXAyCTGj1ldf/yL2WUZcHj4WD/fe9oRGD4cCbYMxUkdoAkEuMhfb4sykrjthviSRl28g=="
+    }
+  ]
+}

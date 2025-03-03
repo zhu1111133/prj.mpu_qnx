@@ -1,0 +1,205 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.ipl/0.0.1.00443T202311201012L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "9ZfGiAoF9Yxd6AT+1ESgCc9sZjOJk+RsjXS5xfspMpIQtQZamKFwCwdzCa6yq1q+YVNruzYmfSF36lfSrYBtNg==",
+      "size": "1174"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.ipl/0.0.1.00443T202311201012L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "BLY4NNQrdXfW8jdhn9emQ7fTRmFYbXBwWtcZ2YyVi0w8TUYhhbaEMrRhYl/o78zpDbwinIWoutVy17AgVBescw==",
+      "size": "887"
+    },
+    {
+      "name": "target/qnx/x86_64/boot/sys/binary.boot",
+      "arch": "x86_64",
+      "useInfo": "false",
+      "size": "83",
+      "digestSHA512": "WyLn4q1k5u6tFSZtSdsEZAkhd4erF1lIrhzivkVkuxPCtC5dmnnYy3mmvop/SM6l/5jxqwLSsNTeyk90JyGBJg==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/boot/sys/binary.boot",
+      "arch": "aarch64le",
+      "useInfo": "false",
+      "size": "275",
+      "digestSHA512": "0e7rzhBcD1vO09jjYUNkb0OjxFfcPJ9dyb2TYiP4f6q82ebv5MOgZJePvrpwhOcMEYkYmtifhC2n48H0U5BckQ==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/boot/sys/elf.boot",
+      "arch": "x86_64",
+      "useInfo": "false",
+      "size": "116",
+      "digestSHA512": "nwQCyB9pjAZERvhh14o0OeT8nBlkf62zGiEd7Ag0VO4+qVafhWMjuJJRXer/F2kY/63SHO41Ab9K/BuAqyAheg==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/boot/sys/elf.boot",
+      "arch": "aarch64le",
+      "useInfo": "false",
+      "size": "238",
+      "digestSHA512": "DGh78yGnfMQVfEaybvcH03WKiokubM7JOQGqmrkciE7BRGYe84KNGzrpu/xNAOsBHaMe35EVxoVQEtFafMZK6A==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/boot/sys/srec.boot",
+      "arch": "x86_64",
+      "useInfo": "false",
+      "size": "113",
+      "digestSHA512": "8JCf/8FHceDujODdUzhKfGOj3qFnPw3bU6ShWF7fgv/GpLhTWNiu46aP6C5fXY0qOhE4nvMDSxebep0YLuT5JA==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/boot/sys/srec.boot",
+      "arch": "aarch64le",
+      "useInfo": "false",
+      "size": "234",
+      "digestSHA512": "dQUGlKFC4GnITkucAG4ygnQh1bUB5J87Qf1pHxCAbI9GHXmcdfvPCEtsTZOXqLohWkFUpF6MBJ9GxmmO/I2i1g==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/boot/sys/raw.boot",
+      "arch": "aarch64le",
+      "useInfo": "false",
+      "size": "14808",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "cjb8oCvPM218AlrKYAaQWrG6RN7k44LYpCSB/77eOCBo4N4ryhLOjzFo/Ytg1EL+68MvOJQPdzUWmra8Xt3/Hw==",
+      "hasSymbols": "true",
+      "buildID": "9ced9217a3643f86283b155cd0c0f890",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/boot/sys/binary64k.boot",
+      "arch": "aarch64le",
+      "useInfo": "false",
+      "size": "289",
+      "digestSHA512": "8FO38/HR46CyumP1CwVq+fep9QFwzRtX8+00SVB0kXB+ENo7R5uLrDwZFjOo6nk9tIwvj+JQP/iZh1gJPfjUqQ==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/boot/sys/elf64k.boot",
+      "arch": "aarch64le",
+      "useInfo": "false",
+      "size": "252",
+      "digestSHA512": "FobEZiNCz0OEdr8ULctG1HuXPZL626huZNd/nWqQU4ZQ7HqzOo/iNyuHXtG64mm7UXR7ib4ZnoJXIk991OxW1g==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/boot/sys/srec64k.boot",
+      "arch": "aarch64le",
+      "useInfo": "false",
+      "size": "248",
+      "digestSHA512": "5JR+srkfRsjrxAiXwbHMHIGCIQINwJAYONo5N/u4YPHKIFfxkwJi28zkW+AIH1bQThvWAE4O3CRtj0Q++p56Ow==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/boot/sys/raw64k.boot",
+      "arch": "aarch64le",
+      "useInfo": "false",
+      "size": "14824",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "NOn0dTuxa7aKN38gIAdaVizRvWTjuY0K5x+iz7dtwIh/8GLI+WsGU3Prjc6XJm8Ena3u8jYGwTmnf6VnMs033Q==",
+      "hasSymbols": "true",
+      "buildID": "5d09acbbf73e37bef915747c781b0aaa",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/boot/sys/uefi.boot",
+      "arch": "aarch64le",
+      "useInfo": "false",
+      "size": "239",
+      "digestSHA512": "zX5mTNbUdM1LPiP8kJKNf5Gxcb8hTDyfvtJ2v8PoBOlCBeMxNbMEYETt2gCJ0ZyU7z0pwd53Ymgc3tARF8GQYg==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/boot/sys/bios.boot",
+      "arch": "x86_64",
+      "useInfo": "false",
+      "size": "12464",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "V+ewZcwuzxEK0EeDz5la1/Y6HqAFflhFQqBP67tKUOPx8eni5eU/2bKgAFSuN/f+EfsFSyxtATJOCwiZwdkWUA==",
+      "hasSymbols": "true",
+      "buildID": "71916921018a756ce78326a64dfc623e",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/boot/sys/kpi.boot",
+      "arch": "x86_64",
+      "useInfo": "false",
+      "size": "146",
+      "digestSHA512": "BKHD99X8PWQMax3COsArywCCW1wOCVx0vsVa/1HiSLy8P1NEEFy60JY7kibV8CKIcYxDPFw+tYHvpukCZjdyJA==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/boot/sys/multiboot.boot",
+      "arch": "x86_64",
+      "useInfo": "false",
+      "size": "124",
+      "digestSHA512": "Xjo/7uLxHd1CejJk31y3yV3e0XgpdM5aV+nWkuOhnFVQO5jbqQ9Flf56fIvNGEcd+/K52ajnaHjzQpCjDNOHkg==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/boot/sys/uefi.boot",
+      "arch": "x86_64",
+      "useInfo": "false",
+      "size": "117",
+      "digestSHA512": "epYzB9R5IYLDY8C5EBcSieEqOLZA5g3MQKRaZbK4pbLbQYeHxvBlBDTAOqIGe3z695sAkkcduLwcrjiKzsfDFQ==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/boot/sys/ipl-diskpc1",
+      "arch": "x86_64",
+      "useInfo": "false",
+      "size": "435",
+      "digestSHA512": "gWAtEsALQHj2GD+MfnZKWHeoZP7fX2Ej1IeyLc6hJ7/8nF3CBBledqRqNRWyCvUjO94ayba0oCWW2SE9jhZq3Q==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/boot/sys/ipl-diskpc1-nomsg",
+      "arch": "x86_64",
+      "useInfo": "false",
+      "size": "334",
+      "digestSHA512": "usPgDh2bhthAbvnYaJLHqjbk3CcmxdNxAjcdSh0yIpfPLMfOQybotjQRNu/q+peV9RkuGsKM1u4oR15qIKnZWQ==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/boot/sys/ipl-diskpc2",
+      "arch": "x86_64",
+      "useInfo": "false",
+      "size": "469",
+      "digestSHA512": "+KG0hvn+q2oHxuURrnxoq5fahIYM+uP2dlCoIbhLUliY2aNsx1ICBDovXLtV2OC6D+rncBuT2TbhSfonU35Qcg==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/boot/sys/ipl-diskpc2-fsq6",
+      "arch": "x86_64",
+      "useInfo": "false",
+      "size": "2606",
+      "digestSHA512": "ZwTypWLoS5y+JmNvIjh0jbQaVMNJepV1zMLZWNUPpj8KHWA4XZ2NhYF7sGrG2kJvHz+4w3rZcd29r2GOYtP4Nw==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/boot/sys/ipl-diskpc2-ltfs",
+      "arch": "x86_64",
+      "useInfo": "false",
+      "size": "978",
+      "digestSHA512": "UJ9hGcoSigCM7AZ8HbLl8a71YkzM3deM+Rr6if+YNJHCDlygI9ZhCtzUOByX/1Iq2E1ObfQ4WOvFMkdumQI18Q==",
+      "runtime": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.ipl/0.0.1.00443T202311201012L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "137",
+      "digestSHA512": "kep5TRVI0kSgwLdwsGbRs10bj5Q5w3kaSQ3cAv0Rn5WYR+3aBD0TFpiEKcu7uIo3y+N4G16VLrfFRmmupFixWQ=="
+    }
+  ]
+}

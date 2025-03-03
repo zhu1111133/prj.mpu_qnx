@@ -1,0 +1,4786 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.security.tcg/0.0.1.00135T202311191043L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "wsUgANgq6zmxS1thjdSC+16vu/xB36tIjxFstLPlQy4l+Pni8Y0yZhkUPgNb5i1cgxBsTiwuGt28TJT+riaQJQ==",
+      "size": "7752"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.security.tcg/0.0.1.00135T202311191043L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "XyhvhWDPoJWoLFU30MiNtoxM+5DGLQFUpNnYnpLslx39igSbCjAFxKhdYzJRxZkMaDoZbFhvwg66vfA9ot50eQ==",
+      "size": "22906"
+    },
+    {
+      "name": "target/qnx/usr/include/tss2/tss2_common.h",
+      "size": "23037",
+      "digestSHA512": "P45kJG8Fk1eBKJcdXcRAS/AC0mYmAIGoR2r4j1dh5fOs0UBYT6uMrL8Munga6Qf0pHpeJQ1lGYXDZ9MvV3DbgA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/tss2/tss2_esys.h",
+      "size": "71601",
+      "digestSHA512": "iqI3zVsfApfHNAH+kwromM7vnol3zlO5ZOflhzLQ4Zkl4MhMGrxL0cAkRI8v07jx+rKGQRUoa8om8L6fcNTAjg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/tss2/tss2_mu.h",
+      "size": "48497",
+      "digestSHA512": "t9pDkpzW5uZRMDD9IcOTU3J2Ztf1T10DldUeK7P7mqgb5noMUVki73clgjBIypc9okhhA66hstEQuuaN8iZ2gg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/tss2/tss2_rc.h",
+      "size": "612",
+      "digestSHA512": "yvc6n1dr81iAPFOD+02Wu6a3+XIhgwt+B7gvstIxHntLquGUaGMIOawpmUpuGqm9Yu6Dc+WtEEsKfMeoXIPXiQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/tss2/tss2_sys.h",
+      "size": "67708",
+      "digestSHA512": "XF4GZnET7rd4ZEApFeaS3qcdq+HM1oy+H7VrEhh2JtdDhy3cVn6DT5gkKZ87oqc8sq2wSSObXGLLwUsVYPneiw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/tss2/tss2_tcti.h",
+      "size": "9522",
+      "digestSHA512": "dxAFGfXtuSuW/X3BgIkRxUlqwBhSsATyZMFjpev+Tc/JXsmuG5Ki2j6lt/sbhbdXgnjbJ1lre4g+9Os3TNLHpQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/tss2/tss2_tctildr.h",
+      "size": "1021",
+      "digestSHA512": "Hj/OCkIqVOG4m5xtK7N6vzGUqMkxn2zRxJCjE09bGpxMP2PbmX/ehS6xM+K+ifvRKicmlmrRz192Fl0eh3yHMQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/tss2/tss2_tpm2_types.h",
+      "size": "146976",
+      "digestSHA512": "8EeBdZ1jhln3/YSOLfFgwTcspF0ULgRO6Y5bRYYmwJZzTjAZFd9YyFkjgMasI3Pp7J3QmdmZt0AVGm9v3LszUA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-esys.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "2186616",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "8DoN1+HnG0o8u9n5wBopo/kBJM8y44u9x3l4mb9XVl93XE98fu+2ljg26+cRNuYUjMvQ6FMYLB0grxPJ+7HbuA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-esys.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "539432",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "iPh7MNNwchDGrqBicxbSvecOCXjl/2SbWXet1VTVGxAqUSEy2kQVdu4ZskvRPwa3oPrYX0SZ+Je1RP7NO8fVuQ==",
+      "buildID": "9b0d773708df00e7b8505f523a0834b7",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-esys.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "2263032",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "RgzOkcpZjJVb+OvguhSdoYoNr7rgq2QI4+foLAtfDRcJjpJu79y6zurL0fE3d2aaNmHru3aY+5HT4OLk7IYHag=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-esys.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "577880",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "tdT+L5XsYTa8DSOko3I3sQP8D0Nr4pM/oeNkX7e52rorB72kHCYzGldcg+ngMU/Mm3pyDk/RALlEXCV7SPx6WQ==",
+      "buildID": "f73d2a054237d9b973f0cdb1e03e2647",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-esys.a",
+      "arch": "x86_64",
+      "size": "6941736",
+      "digestSHA512": "mBhwqNmQm6bB2V5Wprln/7HrshDQTHS7QvpIQIHcx3VoFp5zn0KGUlECBDPUOKmZnFFyp76HTqSWkaptLUMlkg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-esys.a",
+      "arch": "aarch64le",
+      "size": "7131672",
+      "digestSHA512": "8TtNLy6ljCodR8sltc0r8J8D2aWE+HE5m+bQ73MZSYoE8dG0psQIADVd1LnmK+MBzPqxjZ4u60ONSfDwnvNEyA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-esysS.a",
+      "arch": "x86_64",
+      "size": "6951032",
+      "digestSHA512": "UaD3utmMGHX13T3RRGZAGMmZ3WIiGyL7T3jxqOBFpyV1vG7SWRmDmP5pWGcPkPlwys0yLMFqcJRVUdNIKPQ/5A==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-esysS.a",
+      "arch": "aarch64le",
+      "size": "7146200",
+      "digestSHA512": "iPy8Xycptz8mhc1+gDmzY7uMnbRhiyNfr18ozIo5DuHUI/FTbQhE1MBk91EOZnlz5DdAbWWAp9IT4r7e61OY9A==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-mu.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "643576",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "bDQfcPqS5yvHeXdmx++3AbPQbwM0dhgbOvkTWbQ2WJSStjv7ZSkBMH9Wrj25wp6X1go5ZswD9P9c2OZMyTwIzA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-mu.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "253976",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Ub3sEwENakJMlY4ByBo6FYcsB0BQ9Y84dH3BlsXEBkRubrlAgQr0leyrnBg43CHIeSih27TqBeM108Mn/yYKTw==",
+      "buildID": "c1b69b5d334f4734fe485150a00a6c02",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-mu.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "692232",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "cqeSoyCn0oQ2q4AAh+/xH9rFLXJertiXbfLex6DkbOxQU38J7QRDUha8EuoZI60Qb555CZIwQZfCf5vXpUi+yQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-mu.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "267808",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "W42b8um+0q6v7k50WYzdCgFVisGafY3oWq8GbDXtellJi+G17RH5rlJIhBHV11SzV7x9RzczbasGDEdjs8ZS4g==",
+      "buildID": "4e621fdf2e9a485c6c92f1fab5bc496b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-mu.a",
+      "arch": "x86_64",
+      "size": "1293098",
+      "digestSHA512": "ehip1MVbMtD3NVsaAEGyHNUqL9U4rUsf3Xa24l0NnpJy0ymPxX6WmuJz3hdIg1o5OPLylzI/kLGqk0r6S0FpaA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-mu.a",
+      "arch": "aarch64le",
+      "size": "1409082",
+      "digestSHA512": "hqFpvqStP2f3kjO33fCEFS1Ob8vTIE0gK3JZ39st9XHUwNFwFioWucL94BLDxR5+oF3PEjD79FDZjC0M/MX3Ww==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-muS.a",
+      "arch": "x86_64",
+      "size": "1293698",
+      "digestSHA512": "xx1YjehtLUg8N7Sql5UYjNU7nKmISffEyQ2iDIe6nRhxz14iHseIcb9tI+woOdlhaTDah8TXKd39acgwzNjYpw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-muS.a",
+      "arch": "aarch64le",
+      "size": "1410290",
+      "digestSHA512": "XHmw549mnPqIZe9raq/bfUZ+0y6HVLgXe1yL/MwviEX94LC7KQNmOqjgeSblGoTKvVMEzaOhy66a3UhKhTyKSQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-rc.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "53680",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "FomJh4dtZWxMqnPj9VlHuozMEZBNIC0nP3xDfHPNpHugJAhwT+AosjT5YR0hV6W5heCJjAyt6x8n+tvFdK47zg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-rc.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "29672",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Dv32C4bbEbBgyOmguh2KnQWfD7MfIRIe65efJhvANqLNY/R/p0sFe9vp0kPtlV0jsX+NxLFx2iXcK/pBCPYZfg==",
+      "buildID": "b0feae9b785fd025c50755b3f11218ae",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-rc.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "57760",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "dKxuQj9O9VAILD0rxdghqj4bLPUWiGI6UEHgnZRTaxJaGjsuVsl/KU0Hrv6AABzlghy2p90ouNJAzqYr/HtFLg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-rc.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "34704",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "IsQfWhvIucGIxTiA/Hd+CAy5hOfSYjZiZInunIS02iCkLIWJZWthgrX4ZJrTxzEUDb6VDaytquX5U70yrthkVg==",
+      "buildID": "b755adff2fcd98bc02615d9ed7b711b0",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-rc.a",
+      "arch": "x86_64",
+      "size": "63750",
+      "digestSHA512": "IXwZM8HnRlhDqDy6SVrkgpzncjCe+SzGYZyhoTiOyKSYwfTRYtA3gaN2H4pj0s2jmsS5UsyRnto6jOMHtQ46KQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-rc.a",
+      "arch": "aarch64le",
+      "size": "63806",
+      "digestSHA512": "3ZtI26GzpjaUw+jffYAT4zSbhG/W3jsLPIfR1Ihhaaz0BYcP6qIPoK9NYj9uJ9g6Sa6Ov/FFl2IjifIfbdUCyA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-rcS.a",
+      "arch": "x86_64",
+      "size": "63814",
+      "digestSHA512": "tlK+BBT0SXSfNzktg7dwyQmjS/SoO1gyTYyqM2f7DVakJJkPiofo17yxr2XstHHXaOA0ELd4XycLACxtAehyaw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-rcS.a",
+      "arch": "aarch64le",
+      "size": "63886",
+      "digestSHA512": "/FBY51brwGxGHpiXAWgRgFp67FRcawLD+dIqOjrzrRTX/dIenz8gkmV5MDQULiol6i5oO/fVk8nzlNSvIvxD9A==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-sys.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "884264",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "HNau2fKVWZLhf9rIdi7nG32d+XP1hs3WV6wk0IQYMokh+knxjLpvzGlzn94hAQ0kpqkupzjkk6Q/A5jYxNx/LQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-sys.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "153736",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "w3M8Jq2RDb4cxLoWDsTzIdo9raLH4JdGTFIvkZzMcj6nOQQybDOmwO3B11eHbY0rmmGPbiLlMPZr9S56meXjhQ==",
+      "buildID": "3ef94721e931a90b7c0d6c90421d80b8",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-sys.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "925600",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "AFDIBWXAPHA4w1XQbP1qNI6IZwUp3IGjhkFPFWNmdaTecuQ85ytudqri5olgdAQlM1yJMc/Uf/9Q9UmFoP+Rvg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-sys.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "169336",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "v9GAhTdawJ81pSniNZhTIkOgyo2jYgayqxjzbygCy3SZ0hfOQvymCPAOJ2FTK+Y/yquPgmvvoMz4xHjMPcVcOg==",
+      "buildID": "6efc6eb07ff224df1aee821112a10417",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-sys.a",
+      "arch": "x86_64",
+      "size": "3182856",
+      "digestSHA512": "n90+utFJ2vuOtXGZb7qPnM4zekB0m2DuJA6wKhdsUoxvXveNeZfXtjeMD7x3auZacxT/0GnVkk6HGgQCM+2YOg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-sys.a",
+      "arch": "aarch64le",
+      "size": "3270976",
+      "digestSHA512": "nqKcVvutLQm77/G2Tb1zuuKOoMDqlY+SqFWKPITd96ar8AvMLar+QRLf8Zc76LGzsj2tIxkLuHRg4Jp+l3zEzA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-sysS.a",
+      "arch": "x86_64",
+      "size": "3196096",
+      "digestSHA512": "mm152vFAzDDPRRSAGn/GyBJbspHOvyjHqELz2kZooFtPK2PtbSbW3LP5loyiTYUfPJgPF9x2EiisL7gAenINgw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-sysS.a",
+      "arch": "aarch64le",
+      "size": "3281712",
+      "digestSHA512": "LgLA/RSagowQh3QIqvFdcMsOiLcrfJV/b8hlCAktt1q4TArxWyo0ewSL0v4VdomuDYRpfFzMBuiPzHTLVC/hVw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-tctildr.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "69608",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "5SkRqQyW9jF5ZN3CZ5qkVz8BX55w7jUV1zfZG89dTalfA/A0pAtVksUEr66DhO+h9FLYcrIN6G4s8znnJZk9QQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-tctildr.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "26368",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "UJu9YYZkKYnR3TF5ciZOIRUiDfoRyVB1WZ7Cp9EVGFViVlBfwTq5dBsH78T0Wx5ij0CTQbbay6BWwg/41BU4zg==",
+      "buildID": "274674a1ca7346b8352d5d8da706f1a9",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-tctildr.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "71408",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "2KMxP7R3M0/0jEI3XJTjtPx2h0dBKzqnYiXkjPR4zCUrzuDKmewLiBy5wh5jUKUCXaLerelsIc2vyDTiK8Ut6w=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-tctildr.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "27552",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Y3XLAS1/wVcaTu9XZ2r3oNqae0WVCPWORyK2/6Z3Rn3Lnhx5aiK6nOWDgQESREYueLsWNgQJBMRF465p4ZNW2Q==",
+      "buildID": "4dd4da4fc0131de1661fef6b4303c475",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-tctildr.a",
+      "arch": "x86_64",
+      "size": "126068",
+      "digestSHA512": "eZpZ+oSq30ItOFHdO7tcF23cUgBMg7A6SPW9E4JdEExujperOxuJN9lxqWcJ1p27/8EJoB22tm9BALWcWwRlMw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-tctildr.a",
+      "arch": "aarch64le",
+      "size": "129412",
+      "digestSHA512": "gXcBu9c/D/rNjQkwSjgd+1fAyYzLdkdbVntfXUNQd1VarGAA6heGPTQNLMbkKfJ+v4gbPljLrO2MS8WjvqK8pA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-tctildrS.a",
+      "arch": "x86_64",
+      "size": "126364",
+      "digestSHA512": "0KBLLSKqTL7koQRbrk79WJclkct0Y/lNGttX+lAwKcsFW3wsu336nKOiNMPqFn7d1tHLaIBdpM6JZx62TVrXgg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-tctildrS.a",
+      "arch": "aarch64le",
+      "size": "129932",
+      "digestSHA512": "FG/Sb60h5XWQz/Xja6FaoEqSlBNBBd4wacFlYYFS/TYjRU139QKFrx/LFrwa9I3OM5Rz1AX5V2Qi5BMIz0Zg+g==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/tss2_helper/common.h",
+      "size": "1251",
+      "digestSHA512": "EMZNu5WaTtovX63NsaN77pvfo+fPYWM/ZUln+qzZS22CKjVuQr9sarKtarOqhl07kGYzFRrFDYYCrf7mluGLWA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/tss2_helper/tcti.h",
+      "size": "4910",
+      "digestSHA512": "bDHY4O50HIl/6OgJmSb8rtekKsrYIL1F/m3zZGBO0YdVWmfw6b8YVGBYy07gtQiudK0Ux3bx2Dwo5eHGySfdOQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/tss2_helper/tpm2.h",
+      "size": "9992",
+      "digestSHA512": "68dmL2WP+gkrs8dSLVu7KVYrlJN566cSw5yDUkUyVIWc97HwOeSzjOHRmDRMqu1gzU1qwmWK9RW3ZBFd5pR6pw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libtss2_helper.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "52312",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "wuufbW9K3R00KI8QOrKTGqfdNanbOopQmo8RA2jNCpiqfbB5aCSkRTgk9x0QyANH75H3g4hIPfbfgjTU/fKstw=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libtss2_helper.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "26128",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "1nvG9ZGnJH4rO97PI6yfBzBZPSwGjO56Hqqry21RZ+tey3MylcOTpxbcytItL2WXkuaUeoLDKHz8ATN8kPD8TA==",
+      "buildID": "f1a73bb6b2b2370d08e380050d74d51f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libtss2_helper.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "57112",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "6wZFfySlqjQ7g0mHkGI8j8jmkSLdbnxUdhaAwhWVcmwMB9O5r8Nl3ehpWHafIYEvecOJKsVyoPYKz9VixvpyNQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libtss2_helper.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "31128",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "jgbISFAZsh4Y3Se3E/2EkZOVlExevoqhKLMxZYgrRWwZ2YqZdjuaDmZnEPoid/7MtCzZWhQ2looCBzd5H55lEg==",
+      "buildID": "e4a9e71f3e28e56f1320b45b38ebfd32",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libtss2_helper.a",
+      "arch": "x86_64",
+      "size": "116916",
+      "digestSHA512": "k1KoBlaSdyLakKbqAWbWzUqM0mAdCUIKPayyYrhQuAGGfZ3hAkFDBNIVcOaOgGTfKX2+3ZLcU6kwCQlkhxfOIQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libtss2_helper.a",
+      "arch": "aarch64le",
+      "size": "108892",
+      "digestSHA512": "Cee3UwVnREQ3eeTIaDJfZGimQORic32j02mV/z99F7Wi258eZLVCv4CimSHB5gJjSXAyUmcJXHG6V7Hsl3vo5w==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libtss2_helperS.a",
+      "arch": "x86_64",
+      "size": "117396",
+      "digestSHA512": "W5ix9v/YG3Y/aS3RR6GSdJdOe2oflUhzAQApLISaHxs+1yl6xvw1RAWshbStr/VMSBW7d0Xw+Vsr1dMKZAlcJw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libtss2_helperS.a",
+      "arch": "aarch64le",
+      "size": "109340",
+      "digestSHA512": "8gIWMQIsszjgr9UTDa/j01z71Ua9hFtHbW8xaLgt6KCJH969kK5E/BxHjvb8UPcUdD3t1VoPOxFuZWvkM/UJEQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/tabrm/tabrm_tcti.h",
+      "size": "2243",
+      "digestSHA512": "DpQroE/oAv+FTM6d+wTBd3nkkH4gQ4QDDMU0FMM0buKxwdyhrXxU/P6exUCmUf/cWp+3dFgA0VZxre0s/MK97g==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libtcti_tabrm.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "40312",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "6dkenlDNVd0SyWRtTiwkaYQUCrSlWIuuUKYQVU2RSiASnYdEjFBvoHOm8ijEfd2DsEQkLrgdtFAKepQLyD+6wg=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libtcti_tabrm.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "12120",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "iv9D2ojFkc92B3P8GUWgwJy8s0FK4AmnXSfi8b43oj8M7ZKEYXzjsBHzQGbqlqUow42OjqiYZ+xPuNnQGnM2WA==",
+      "buildID": "fa145f8b115c50ee28a5d72c53fe9e0f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libtcti_tabrm.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "41464",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "dh50QjqmhaWaCVxqv15Vl06pQpPGzrcTWOtvM2SoL2baTBD2b7kQ/Zm+fs2pFxi7Wx0Ea9uKaiMw3oTzPkoRQw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libtcti_tabrm.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "12968",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "QkDMFw3ti9g2uqUSUPIE5PROxz9Jq+IvIRVJ+CfSj7kh+YGRJoRVlr/mHJRa4nuF64/4MNB+NwQEQziurYUQng==",
+      "buildID": "9a26a30d2dc5a6efd8f950b384e45aba",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libtcti_tabrm.a",
+      "arch": "x86_64",
+      "size": "46104",
+      "digestSHA512": "Cfxt0uvf+p/OU5MME4E5D4ZG3sC6t/tUA4/9UFenoMnlQHgzdovxD7m5hESghoskEZYj3F+5E3L7m6cimAvsbA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libtcti_tabrm.a",
+      "arch": "aarch64le",
+      "size": "48736",
+      "digestSHA512": "nN/F44uBVSyu0LcgOuhcU1ctXNdiNpYXvZ0r9Yr5FjHayScMpL2V1Oo4BCdw5Yyt14KWJWMQdC3XkOPSfFWq4w==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libtcti_tabrmS.a",
+      "arch": "x86_64",
+      "size": "46168",
+      "digestSHA512": "XaUBHUZwduUTG5aPbPo2Pfl84WlpykrXMMmCPMygXnB6zw23EkjgdF3om2zFH4+sAgwRj6tJbyyT3s7vC6rGkg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libtcti_tabrmS.a",
+      "arch": "aarch64le",
+      "size": "49000",
+      "digestSHA512": "PhTEyioWEc62dyEyIseWOjF7/BkiELoNUHS7sLyk8IrwEQonzRCQLauw57zuf7ljorRNiurEgr9RikNhjvVZDA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/tabrm.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "176344",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "e0hsHllyCA67UWAGUatYehHLSJJlruehpfUPskcgX9UiyovFsf+Zcm5/R1ElE2qlmPY9f3JEvvWvLI3kIqy4Xw=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/tabrm",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "65408",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "1xWIZ2MSmd5WgNSXTG737yAIEvHxETB688URH9m/xZlIt3Lyv9mIddGtOCg68Wu2x7D6zqMq3x1yQBMCydrdjQ==",
+      "buildID": "e77c7e0d9300a6a48301625c255b4be2",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/tabrm.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "181416",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ZzQR+QAiiqXhoqu4XArQtDDRjbQKmjp16G+ozC3l/pjcuGuFBhIcxCkEezxeFYiF4Tl9jkgXXcxnjLTM939xFA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/tabrm",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "68808",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "eudmMJuY3D2wXLdh1GLcafHfVln6l84eZqXjVajzI/kj10F4RYuwyiJ1aTIaM0TAISJB0hddJbjHGAtohQpkXQ==",
+      "buildID": "f3f3fae5e1945e9ee6454dc6a3258f43",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/etc/sample_tabrm.cfg",
+      "size": "2737",
+      "digestSHA512": "rAxvJyVqgeW3KUiWNcEsHSmPjGVsLeMjhcPYiNoVfTvOv6YCIQtei4GJQFHfWuPF8Ii3veCt9+npq8E+Wbhdwg==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/tabrm_rm_mod_intel.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "287352",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "E8lVmlkb+P4OIm8cZmlJ9uFAJXQKliMt5pdVXTQjaoo/Qjwvr94TD8mNvfaBM2aOCMCpe2ywHALlWkILc8K0tw=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/tabrm_rm_mod_intel.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "109880",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Edppv/T8QcgkP2TN45BWwHVcibXgbe/Eq/ACGrHcpgY8Ts4TzvSRAdPQjHtGKenBiUZ6Sizmq9Jd1GPN4yXweA==",
+      "buildID": "1a1949fa2388cc748f63b3df673d373b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/tabrm_rm_mod_intel.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "290824",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "QKtvSXTyRA8dTBd73LzInFCv+LXhsng1hRk7lv/0qJfOWpefAJvW/2Sn1SehhnRuBBmzb7KYDLMyrT3TasF4lQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/tabrm_rm_mod_intel.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "112248",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "qGtA20JcQWi/I+O8jwt6IANbk1/ByoFNC3ipwk+Lvp3swBRoNybX+0+SGpbrIieP7uJ/eJlf16bTh88L2plznA==",
+      "buildID": "32baee6ac78c529abded90f61097bd58",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/etc/sample_tabrm_rm_module_intel.cfg",
+      "size": "902",
+      "digestSHA512": "nOE8q7BH6agyUjWHOdRE/I7F8KDEVhuue3My61x9rGT8fSXkugjQU0+P12f91QePHM4vPJ8EJe5Cnnar3/7xow==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/tcti_tpm_driver_base.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "132592",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "5jzdIcKvU9UQFzyo7DqXu7omrYHvkCI5RgDdHimtRanmQVhVgQXJrj1Y4RDS2b2myN9Tj+7bsDyEpMrYemXWLA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/tcti_tpm_driver_base.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "45992",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "IfjZIX9wpq8qMN+4Tn8sYXoZ/Xco28E2wxCfRPSot0CrSJdFbYXDjd7wNB0u8rDNVpiaGUbkKeLka0OfH/x8aQ==",
+      "buildID": "53afa1b6af495a7fd84a14bb54a5ae6b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/tcti_tpm_driver_base.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "134344",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "NdDXGJc3cq8m54ssN4KGugP+bSLFwLfHjVHfI9knZ38uSVcBdtpXMSi7uDMqfl+nCoXK3EB4icAsq49bSAwTpQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/tcti_tpm_driver_base.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "46696",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "TDwULkcGdEcHLik7oQpOeUmtWMoZfaoVusHYuBNeNxY1HEnbvQAKzcA4yrb5ItU8RDgBw5c1JVBaAWxY6zi2ZA==",
+      "buildID": "186d8de8e8b9f838c9f52fe9ee265d2b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/etc/sample_tcti_tpm_driver_base.cfg",
+      "size": "1265",
+      "digestSHA512": "2HWMdG6zwCiAjZLPB2ZJNkJdZUZvR69fW3/UWVNJujw92edgSqV9R1cDv/KtJjUkVzkj8a9g0flVagJ+5SbaPA==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_pcrread.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "761648",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "mYR7Bi8aCil3giOZhlK8bnyMjQsa47ejOcSdxQA98R7QxGJnBQ+iNaWVN0kAqY5y67beV+JPOSDEkYegMwEcbA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_setcommandauditstatus.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "775568",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "blneGqr15PDNMrxIL+7FEhGWfBHCfJXTSMIE6J6SCtbpzR5FYf1ePcpJXCJ+C9X/W82KyU1D6JAt2uMMwQkPaA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_setcommandauditstatus",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "231184",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "oYHEO6utQun4Mi03B/g3qQd95QZO9WY8E7Qf82uaWgY8Ow1OPflxJ6S7RZLHpTTS08OT7COvq3Xlp2GMwTpnMQ==",
+      "buildID": "a5b11cb70f5e866aecefb53663079a45",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_hmac.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "775672",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "FtDeAjPr7ryQ400JWERs+FVVQ0MWlh2rJpOLCwcYXudDJ334oQdGR1r0TWw2mLcIKPX+0XoWYj27ZsLOpI5rKw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_gettestresult.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "757008",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "gIBVlXeuBZc66UaEIL4jtcN9K0bsGgFocPEMPlbT3zwMtcS9PrXRQotGaLwR6qIfVxRzyuACJkzFTiVbMSjnEw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_nvsetbits.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "771456",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "AWa5nysYAALFDWQ8nFXXnPfwv0Y5ULJih9UjQC6fieDB7sJ3MVJbHNuI/t0UKxiYWpoyJwsc/iHxibaDHa4A9g=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_nvsetbits",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "226208",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "EQrJQ9unPtmcPP1VqsSELIvWz3uyHKbLQtjZVbqL6Se62Y+tBoPSMvEYNPpu0yKGyw7UOSlD4TcCV6duwaJlNA==",
+      "buildID": "9500bf0dd703ae206632c5cc9dedadb4",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_unseal.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "769824",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Hn454sPwdBDVz3FZBBBwGToduARTG/s4MtQQv8rsR93Il/+nKXpLeBuSNlyKSJ8uplG1nc9Z7VGpAI9m6d5qvw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_createprimary.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "778104",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Dq0DUN9k+vLB3yL1y1fY0So4jzFH7Ww8PiyRJ0yNoiiIAMzCMEC2KAQa4R3r7mbUUlJPVP2DoGQDHYHnHYNryg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_createprimary",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "227592",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "pPkcn3zswGJXDYH+15AAnasbStd3zdHO8bUslJCh2gEJbja0wZ66mEarHr6DnMdp+bYvXK8tg9BYxuN5YUaQ8w==",
+      "buildID": "f5cc214f3341b4fa93bd9b1837c217fa",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_ecdhkeygen.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "762672",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "fsZSX82Lod1J/LEyNd9NM8hA1DSpjiz4A21ZyvrPkDFP5504KyA4h6mdgDvsKivWqHvnPJRik6qZ+iFFywrNFA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_activatecredential.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "772840",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "8zq15ERxdFQGH7DsmDPzCVzxpIumKC0fPRD47HTi6e+WYvwlGG2ETe01Cx4xqxLm0odZWqSkkesvHIp0CxZB5Q=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_rsadecrypt.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "773296",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "S1LMEgrcBqzgU8+Q9D43Vw2fE81YyrbAGvpgzzzRRojEXhzPb35DHj1+rF3XO1lqGpJUAKCsTSk3RJvEH4YNaA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_getcap.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "798408",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "2iTRGIn7q1Q6fGdvT6SLR0LwasuzHsAGz96y4hHCg6N4wntSmd5GfWQWwtt7foPI8f97BA2UYBc01Ew9VgFSCQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_eventlog.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "829560",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "WEPEzSnLXNQfXw9WO92hJHhDY2tADHISNC49WaSXXAybFACUEsvTbtZP+JXaC9iGEiELBE6fC9/sQw/YSl6Z7A=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policytemplate.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "757976",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "9LwHrNW0pqYoahI14q0bafE8s92j35peYnFjOCktmRdZiFcXoFs+lHarnLAiR3sDXZxndBOPjTwEfuuOEhZTxg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policytemplate",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221536",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "DtB0Q4CZzyhzKjh2XwH+ZL62CP+mSi//vZw3XZU/5nQuPQex88RSRdeD0A3E6SQNCeyrms1Bo39ACfjjzNCzqg==",
+      "buildID": "9a64a5a64598fd4fa8426527f176f441",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_commit.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "769464",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "qDeMUssbyX/d3+D9BTRUx2roLHlEDGtI049n4bggnI7NioiKP74Xg/E7FMcGLibl9sg+2HAs9uiDMsMYe7AWhw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_commit",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225904",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "yGhdZP7+WlvDIHVSRD3D5a4Z/dHh9Dl+jxuYdUU8PDezgkx0kwi5dv44KF7JP/T63+2mUOG2agL+0+IAHYlRfw==",
+      "buildID": "fb9ddb6f72fdc5ce4d787def92f8989c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_nvwrite.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "777168",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "cR8wu7ur/SPj3vB4dDD81wky5yPi3Nfgl/wDPW1Mb0nwijNTbKUqcJ6+NWqY92JRBUtApRkmO5WmrKCtlceufw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_nvwrite",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "227968",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "JXTHtLIJGS+vfVuu8h1BlBXrK/wyZCG7BcKvO3MkiiJXdAHF5DxeVDUdS5iu/4cZBBoc68eMZcdSkznooolrqg==",
+      "buildID": "adcfb043fba943d3039f2c665cb45206",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_sessionconfig.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "765408",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "HYOCJ73qHfy9TCYivnNKkSyVw29BZNe2ir2LBdphh0ZgvcBvKE6SaMSficBeM6wKtUVf8ZqHS15ZE7pKb/8lZQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_sessionconfig",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225968",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Jvjz3mBtNwPno3RxeaNIqtyyj0Xr6KXBQftVMGP8Y6RGl+FTsQZCmT3oCcs1QAXhRWdE59sddYxVRK5s+1Eu2w==",
+      "buildID": "37365cfa403f29e2c5e7fa5f05efa9f4",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_rsaencrypt.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "772400",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "L2bGCkqQoo7xgNtJTKcsKzKUYfiBn0ARgpZEHuNkiEf3kzQ40lxfzWbpEQ3qCfxZkrHA0nyehEszksDLL7LZDQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policyrestart.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "756376",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ZMoRRmpshgjufjjfPryNPMsnSN+9cq3xHbjVNkjUNWyo4SR53k2oJeivKQzQBLQ8L1Ng15KDoEMRjaAJF3Vw3w=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policyrestart",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221496",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "iEiWKq5YJOzVX7tRZjDwYu50cTe7Ft8T9gttwL2cHLn09a88XWWsQbohsVGGCP2ILbCWiT4wRUbbvORuya8Ygw==",
+      "buildID": "0b88bf64a2fe840bf1c0d3c76f2fd917",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policycphash.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "757936",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "KW78Hd2Ytlw7vNI1lOTOwdq7ZfNc3FHD++CQrMPGHVlpcGTlggwQ+ishg3Ne9O+AKDL54zAUWuZ9B+hmXVqVpQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_encryptdecrypt.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "843640",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "65JZeVcp+QajnhuNNmTj2LgZqOt1y393pShiCmWHVL62rReaQEecf3YLjii7O+BN46+8BntZ9R1BYeyyKwipBA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_encryptdecrypt",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "291728",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "SrzhEe3ZXlO827NzhLgixlRsdaJLcn1BiEL/eaTLYHJSeTaCbvCYpC+6UJodQx8Giu5VKZtS51G5uDHGeUF5LQ==",
+      "buildID": "517fc99934d04637c250b55b22c3e9b1",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_import.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "784600",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "tSSs3c9jhErtX6O9jk5FY2fYRCL7YyVotD1VOKymQtl/X9Qn5piUVc1akXFRzhPFJ1s8/uQUjpHrwyaYRUlrlQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_import",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "230272",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "F1uZAyjMHYpIbOuSHgPHhL1UirvjLRuWqJG/9/tf2raBd6o906UnC5zMFKeIT3qv2hWRc6PnHpGZGpKZULg/0A==",
+      "buildID": "86b1a92bc52b7ff92764b071d2d57b51",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policyauthvalue.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "757096",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Cd+SFzVQemW8GhcoonRXgvrgj2NyhLij9RkkqYRkHbPKRfrLSNVrX5C0UWLa5CTNY6r7eaJ+CguFnt8Mu3X2Gg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policyauthvalue",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221536",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "lN39GjQNro+Zqu+g6o4vPkKMjspiECxBAi17bZazZgxzT9cFGYVA64JSw0JaDjcWCDyRTy+h6Aar4h6Uq07WNg==",
+      "buildID": "b920b6f3288b29e4f847deb8aa9d18bf",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_startup.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "756024",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "r6ZGB2LPqvU4k3E40vJa+zqDjOv+c5bLwg4T0kJ6hb4NDvPMs4VAi+gBI+kkhnhjJ0AsVRaocJ1UFyIMBkotgg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_verifysignature.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "779000",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "pjneh9K3zr0ue0w9hViQoOlyyVVIkOgM9AYro2uPesSMit/ywYhkeyxKC2ivspYDSC+EwyFPAi+Y8Dpm5dPlHA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_nvreadlock.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "767880",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "EBQVhnLjEKniD2HSA/qjXYSkKMvhawROabfWrVIPlH9OeVKMZ14388ak9RFClXfzB3ysogg5icMV5I32UFRqiA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_nvreadlock",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225768",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ScLliTqbPuIeBZG8k+8+RW1aOfrmUzUK0Hmd2xWMQm890/BAk1Tn+HW5/3kqK/QV0ZJYU1fRERYhuZijUGW3YQ==",
+      "buildID": "bd24eacc7c928612ebb7c748f7357778",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_ecdhzgen.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "767160",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "9cl3K/bQ2hfoHl6m/ynH7nTL60sV4VMOU6AP1EKUvTbOTri/89saOK/AJxoJzlVUT+CkVic5Vegm0efejJ6WHw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policypassword.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "757088",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "7o+94IW98/DQFu6ZBLkiWxalwFFTdXf95Bsd9T+fYBbtrxFOXBf+A0sYxoFN6F1JZj+EB0v6g+/KuEN/j5pLDA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policypassword",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221536",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "utQf533EgL1YYTpl9DZeRBKHJczKyzVz3wLjZlxeYE60a8FtWkT5M2fVoYC7RE9nrBlJUdI4yzT3Lu7ANXOsFw==",
+      "buildID": "a93c9024619e93df9a95668da231938a",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policynamehash.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "757976",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "HZpIDZW3zGENcjOjhcP6UPtLWLZMXFgRRYqnYcOYMfg18P2/8eRmGgZ042zkrOvR+xu5YugycewCGkvMWKIKog=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_ecdhzgen",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225752",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "bhpO+b0Hg00hAKz+31E9C+DgnObFeCSENotYHZ2GTmHzs+J451XCCP/Tk7A62+lbVCTkAsFWzoyc46XVBoOFmw==",
+      "buildID": "4f4a717fe912186d36e6fdaa637213a2",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_ecephemeral.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "760800",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "HNuezWPaLakqlh+I0kTHKc4rBwgqcbLYz7a4tMagTCutr9k7fv24D2ImbfaAcHWEsmt9gGUO3Ejdyqk3V0UQ3A=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_ecephemeral",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221488",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "TN2hsqJUIZHiSPPVTokk7iUW9jmYUYtvjzp9mu7af5Eh1PuopjuDji+c6vPqYqbXAC2Q90A93NAx50xYS0yrFQ==",
+      "buildID": "43bd1e35c4021e19b2f2d68bd7044f61",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_activatecredential",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "226624",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "9lDdVxD+or5fR85ECSDjw7qRagTtRiVWa/HNpvnPJAwhjwzewdN5bhLHC7NTSollOHM47o/Ae17bmbU4WTDf7A==",
+      "buildID": "8b39249b54f524ad359a699c49b147a8",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_stirrandom.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "757136",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "D8nsmw7re+VnQL6cOJRhtyo2564C8gcF7uZcS1d2t7n/bIBF2GFdMzI68HmAuZ6AtyVTEccGlf18kviBqi9LMQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_createpolicy.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "763336",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "BW/Ml1zF+mGqyaLde+BCwo9BydNxepHJHhalKkSgNY+7XJK7p0icQBqVwoUVK9H9AxhmnENDre7aMrOb9MabsA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_clockrateadjust.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "768120",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "s5yiX6miRRsR8skio1Q6LF6J4omZUeHso85a+YZzfPgs00fYyeGMyTmSYVmZU1UMEJem7GvjrviNajTfZlu37A=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_clockrateadjust",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225880",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "2tC3qUO3ViFyflEuW6dRX4Namrpkpx5+G8v616mOWs/DKbwQ2H+9ly3J5y7aPQiLRvUAE6nL0PWBHwu/chb+iw==",
+      "buildID": "b8d3ae19b6bc68f1badd504e6d22acd6",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policyduplicationselect.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "757688",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "TAYCIluWD44ZjkFlXdFrwhkWALGypyIAH9wrjNG5CGx6oDL7OfuAWe2qZ9bhfwwmDO9+ctVS2NYuG3S4tTaR7g=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_pcrreset.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "757192",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "YtlU57AT8UMHFOtD+lQ/9udIvOWTdqneEWBhM0kS1M9IRi2Kxd17XW7dihvo27+p5nKQQ5GcAzHM5RPiB3snLQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_pcrreset",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221312",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "5b4Wn2Jio0CFPBI42IuOCMaRe1dv9JvTiMZoarbRcykyF9kC5cZ0HawEzpRpDxsq956qHhV0JvwcD0bFlFA3wQ==",
+      "buildID": "c39e75c587766b9348d3a163af76dead",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_getekcertificate.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "818752",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "0O2BSU24IjPAVipYmuG/yPZv8v8MT2eoYoCaAxYdsVnFTtiVLF47LugGx9rLqGqw8AcyU4pRL2BT7cOF0/AyjA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_selftest.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "756088",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "spgLNK4f3VjFwLEOTXEmjtu9KoHY1VP1hpfpTcQ2UDzJ3sb6wpy/4DkY/p/eV/2qH7lJ3PQhd80glnABlY7U9A=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policycountertimer.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "764552",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "NonyZS4eQNZXOsxGUJSELtfUOV46UFrsuQbXWsw7z7KyFOhGsbCVCq+BLU9wB00q614iQiJ3Tp3igOIKGHkSXQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policycountertimer",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "226112",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Vvzv+Grkoa5PqTPNP8zr3KYtpjrTZ4wh8qrDEqILus2tJLoophZKkupkpIsDV6fX5xk777hbYUOXlifXmO7Y0Q==",
+      "buildID": "7451c70f4dc0026250d947a52db42601",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_nvcertify.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "775064",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "BLtb3/ZcZsOcb555jCjKeO6yHVLAUVEpCy8qniRmuLFMLKHqrryjxlwaMZKzYTnQUX8q+6Aa3TZP3sEn70rsSQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_create.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "779064",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "YkEPYfLUygWYHkHC4tuhrjogHOGJJLgpygVvnfGQtFTiBiP7KlcSxauItfgiKdHTr9RzwypjeogJFvubqhwvSA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_zgen2phase.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "769024",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ArGNMfu1XCO47uSmNUR9DHg1pbHjlTWqDA28JbNwpeEW0H3OUMhQjuZLYvGQKqekxUOAAaXZ30DjQFICd/lJGA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_zgen2phase",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "226528",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "xQbBL28jMW3lN4SIJgJ7frnFQI8wsOE9+NSKJTX+IJA8LtqaC+rVI6iEQw8cLZOcd7jSuWYtVr+lz32VH45InA==",
+      "buildID": "d6c54b07d433bdf51ad6b7d24bd49219",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_startauthsession.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "770200",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "hN9HQy0DCFJSNW8+dsbFY2WU4NO1L4aQQc57PxDo7YZ8ANgOZb4hwOi/CjbnxwDZ9HvW4hIdsAYMkttDyeyk6A=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_geteccparameters.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "759920",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "/F3rG7/BHZ9YsRCVpSaOcsN/NDxu0yZsOYVT8/LrzpCiClg4NYly0I9lRlMbfBz4CqcRwPR3jDTUuE1V75Ev1g=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_ecdhkeygen",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221632",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "1A4Lh1G/forSq9Q2PuwKVE2sbyx1+6cjY1BnmyVcRxrNX5G2o2oeH8V3r17+tNBthwVtqC8oc8aI+IKKwulTcg==",
+      "buildID": "4497289ddf0760013e579483c85ca38a",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_nvcertify",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225824",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "C6bzN515lSQg1cNH9kI5zfKem2mB4v1nVDS4FGUAzDT8L8mzJB0nZV0MAH5YtV57cyiD15hFOJvUJyhIxndxCQ==",
+      "buildID": "49d046662c0d13953d1caa12e3ce0dd7",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_getsessionauditdigest.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "770824",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "yCp0R8HRYensLBQ+V1wKcaD/J/sThN5I12KGJUw9MU8yGRPd4F2ltOQQhZ1RAq4I22gwQYBROz9En5kNLI9n2w=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_load.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "771752",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "lNB+uKyA+JpUe+Pl6Qet6+kYaZ17+NvWqbjR45nmZr6GUqHmOrZkS2kPZZVAaz14eDEDLHw5uQ1nz6AI9uQPGw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_createpolicy",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225888",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "HTyNc1RVOEj3WxbswMVzTmkP5rw8U7qRoDErQJyNKpEoTVVJ7yRMoFfRsx99eHwaBn7ZR12UNcsEt0UYtgp81w==",
+      "buildID": "c534dea2f4b435dc66d00ef32e37e894",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_getrandom.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "768560",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "+yrUn9MD/BCd8EWBg74k4xrKYMQ9hiXXqIW3EPwFsYw2k+9zNyBGZGp/65g6jaxr80Yy11nXrBA1Rdzw2pnnng=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_getrandom",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225936",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ivSc8RcfnTqFu1xpwMSBHssL4ruBMUVtOeNssOj/uOkKg8So4Ko4cQ66Wk6iegIa3wiGCEfMGgMpYoO/3tUpxg==",
+      "buildID": "4a9a297d592652b21a92bb928da07dfa",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_changeeps.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "759424",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "iK3clEfXuJAI/HBZyyh9T8SKorSFVNJUzkUMnFhalm0A5EGz13FxWiPvSVHp+z6/Oaj+mNMhY+UDxt1iAXavsw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_changeeps",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221776",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "piLy8ywJjclUqWYBKyHAcjN6ybYMIab7dm9vpIED687uh1Ntl3OETCd7T1oebkG5fDy4Kq+7iMkVkdrWJue9pw==",
+      "buildID": "5a7851f8d0f240ca95b7f96466c1e9c1",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_flushcontext.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "764808",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "qZskdMf5cEd6v0dvcaD4Ds7iiKDei2Sv6dfW5MGZvw1oYTdNHihrXxDz2Ks9SjMdxXlZCOkZV6Ryq/VV5fuOiw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policysigned.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "770872",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "oi9XxTjDwS4GltltheBagnl9yayrT+HydeReu+SW/UhUQKu8dyCFYyzMPxWAaRd+EpIOStgcRYqwVoLTmQlk/g=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_nvextend.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "773464",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "YQlBKol75woUlxC9aHmWfNZ2wcC6bKOazDszlrv99TmRNjcWVM8rXfbiSOe6Lkdz+pEmKleClh2yGcPn3MTcJQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_nvextend",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "228256",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "HW0sah8YJWnSe1oJfBy1Rf88yFdvrBbnK/X1wXCfPhTlU41+7WTW3aNdrDYVh8raS5oZaaLahZzLIowaKu64Gw==",
+      "buildID": "4a5bce9584b2f432d9a660660d98c7e9",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policyor.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "758264",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "mVuxSWUskpon3N31ugiE2e2zUVf794q+NX0J0874EHlezfbM24uN2JkRU/YSoCA0YN9lfk49/vvhGNFolAizOw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policyor",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221552",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "qJdrzpnR0yNbgBJ4H4dA1O7WwvjZE2EREZ/iR5o4FcZf8ZFCDyaWzonjpPRw1Hn/Mr1R26ScbMXRIBFkeJ7DLA==",
+      "buildID": "47ee922f86fdcc7f32b56eae6868befb",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_changeauth.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "771888",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "noIHhkWNY9E0+V6gYw/ItBEc3TFmJVK8OoNo5bvea210p9p9RWllb71nG7OKxw2g2HYOEYgKQ6JWd+Sfm2SHXg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policypcr.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "758752",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "mZCVewmtPsUqqPM22FhZgDdBNRi/FXPnZi4+OjQQTOZ55b8KroMbewR7hJlMIHTz6zdRfSdJ1Tj2WpM0TR2hAQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_duplicate.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "777880",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "xliXeWKcRQntZF+THMblwhyzvpHcS4jJjhfs5jenaZTIeWboBl7sx897SE3j4e0bolt4xToWvOSeml/xfDSsKg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_getpolicydigest.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "759760",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "/nXnYIt/HJoLLmVBoyV/nIRbUcN4nE/JlzFVky9PBFVNS5/xe7R6dz0qirGTpguGfqirQ5La9qgnu9tZepy95Q=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_getpolicydigest",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221512",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "HnUuoeo2I8lpW+cWgjQTERzEEalCToG5jSl6SU6E00eWgqChEuP5PfPHEphF5KeHvK27EVBI877AqZJLdugDgg==",
+      "buildID": "6cbe00419859f423f0bcf3fd750526c3",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_incrementalselftest.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "758552",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "dsO5EtDYw4bLinW9ZnugiTbTOdMA3hotZNnEYiRjqfAzU+n1KNHsj/YQ5ifo/K9Flmzd3ZFakyYptCV0YiCfKg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_incrementalselftest",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221344",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "wf7fy+dP047U6e+FVC93y7o3DimmHvU13sDSAsxbKkjqwDh8C200IJJga6pgDUlNb2cAPAxJUxx7K4i2iMvEjA==",
+      "buildID": "531efd126b6940da317cf6ae4149337b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_evictcontrol.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "768944",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "v2lE+sPLYSdNQqBPAl9xss+excJ1LrLevsPjl/R783vJmwa71GBqAB3zgwZwMzKoW1NrrKJ21dpmQLU3IX9/lQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_evictcontrol",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225936",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "NGMSd+5j6Z0YuBERyxtcVheVYLX4ttTPaMVFSpo2Y3tVnrbAOG9BcpT32vT8kwr4MkdOuVEUy90YlHUixs8qLg==",
+      "buildID": "51d010acae8d928a4f0e6281275b6ceb",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_startauthsession",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "226064",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "mZug54RU5cuzx2kUXgf+IJIHGBYDRhzdDzEsiTB/wx1dG3A3SVvQdONOvj+BaZ4wDwa5X8zzMAstH23lORgc5A==",
+      "buildID": "5915c04f9a67a460d885cdb543d924d3",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policyticket.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "757336",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "QkOLlar4XO28KeZyC1uyoF3RzvEmyIOanMt0toNMcyVC+dzN6jYFWRmotiCG4w+boP77sQWHbiMc7r2iRCKHsg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policyticket",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221656",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "l60e6RqpPzTM0/ULTSlrapwLqsPdxIlMf6bRDl686goAz+ENFU5IjjGMbUOwIt6u0oQyGc3Mxp2TEO9ZF+eOJQ==",
+      "buildID": "de88f005f4c35745a4534219eeb0f45b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_flushcontext",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225496",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "m4iiSmu2jrCHpV1xE189Uqvcgg8Tokst/MAk9qxqOtPrIa2GKQlJ3DlyxMfBz297YcUtDLOTn2C30dCG7FX51Q==",
+      "buildID": "a2f7766cd981958aadb5956c8a4ab925",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_certify.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "774880",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "xDxrcjj7Nu01Tz/i6DwjpSfw7aYtPPVgQH0AlREv0h9zxX+L3Sd/yPmUUGsk+HEITU171x+ARhUs7ZpNH78yYw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_certify",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "226272",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "UC6Pk1rKKTcgFZCiTbiVlshlxAt/XVjCSuEHmBeO9uE2o8gcT42IFsFyxp/u0kVznmvUmwKbXbZzNokEhKoi/A==",
+      "buildID": "390603c95c836ea62905ab74b90c87e8",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_dictionarylockout.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "770768",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "AtjIPNsqzpQktQZUhsQE/vKfHrpVEm0Y1hZt0lIW5zPqGJLFwXXffwLvyFWkYnXsRXVS6S75gK7Q3Rjz/7rQiQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_nvdefine.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "778064",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "xgOctkRJy9K2a9gswXHSsPxymAlgjjkN7dvWKyxQEr1pModwSPqh/TpkQM4gjpp3aXlsulh8VV+DjW9R6GiiiQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_nvdefine",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "226400",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "oIhKe0K6gMhMcL/NiApA38YFu9n4U9zek8PI1yAb85SXmiOvHYa5/TFIUnX1L8MK7AXR5HzHn+XtetOr6qvpIg==",
+      "buildID": "ddb935a7f2d6a7ea3608e3605019a493",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_pcrevent.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "767976",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "81w9k9xaFWmXfibZkiFIfaolgfDXMCekOGNxzGBZySSgrqLvzvwOCR99c3x/KgRwgWocpl12IrLUynoZw23P5Q=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_changepps.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "759424",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "8lgZYijQ5RmFaT9B4EklG/X5qWWsagj2fitftjPkcc+EdWv2APMFfEYB3p7QyXheoSv9eRIljljPntTRViJTGA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_changepps",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221776",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ZgpFoap1a2FLvrXMb+PzspLYyRt1x9Ln4eCgXx5Dkx1TWKAIKZPof3GqtjVrJh3EP6H7uFCi3foe26pGpmL03A==",
+      "buildID": "ed6a8ca7c86af3a2f8c770da897601ca",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policyauthorizenv.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "769104",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "24kjHunj6Dhzk02GRy8gfjUApz90ACuV3+33HYakQhKWjLDMMFJGAc/lXLZNnAvCRc9hnJ6Vg4YN1U9egtDXnA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policylocality.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "758280",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ZY5wPOICfH9anPbef4+IFwEd9+PSNSSiJ3l5hWvq8A0+K6csKoQAZ4v6r2g/3UeTN62Emrs8jkjAGUKkSVTUXw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_setprimarypolicy.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "769064",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "xSjaARFcPQBGz6zqxXZRjJwHaNm337wohwWVWT6YUP6HlO5XYwiKiNfRd1e1dNUzGdaZXcyetld+maWRs1dVWg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_setprimarypolicy",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225752",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "OaR3e5q6vyaCOjc4ydWmhQCfnCdiuEi0zXXI8yO4pCWGwQfZqv62GAhhSl+3SQj1hAOCdMFJK8FZZNzx+H3feg==",
+      "buildID": "e7d84085072b81157d862d631cf05d91",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_readpublic.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "771064",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "0H3N931/lMoSOppUEFUAYmwQkyqgF4tsc33pJmktMDbinxHxxQax50Ob3OvyvhZKPNw8P5GD+hC0SB9A3EEfSA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_getsessionauditdigest",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225896",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Spssp2iWyC8Y1d+BCDntZ4CvVmCrLyVJVtQLwOkBNlW3vnb5IlVoObxSCO4KlYeFMse1DpQPdBV/v4khMHbFFw==",
+      "buildID": "ea6846ab7631e4d131d7c2a1aa1a0df6",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_createek.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "798616",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "SIrk7LZYjapcyljqjtVEf9Zl4r+AOfTQE+I0gpbc3nGjgAOc4CvZgeycLdiog+T35265G1drqABr+J4Txo+PuQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_nvincrement.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "767904",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "fDrtQ7rmGcjRgunrildpOPS/2RwO9gCMEB6ZgQ4oeZlllabx1vAKhx/9pmoMczU5RzgeYBVyukJl6eogThBkLg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_shutdown.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "755824",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "hN3qrMbgtsKw5oMyiO4siatTgudCjBzLLRSTz8hS3U8F+g2LFRWxDPiMvHmt+czi8MXre7fjGQ2Db7obQKxYbQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_create",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "227952",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "XkEezw7xPHJ2jhSsjx0+/XfgHDD9cKap1tFz3VdIO77rG9jhaFCeMyKRtVuQVCVDpEHrzchZygCyufjYReW4Hw==",
+      "buildID": "10b9dfe5c62bdf66b2825e1dc54f44bc",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_getcommandauditdigest.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "770480",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "3+8R3VO/9FnC2T29pmIOtqiwlA1PIVUDvEUNkXCTtcmDVjPsWc7dg0vNwC1CFhvQKvc5rid1YOn+5lLANPB8Tg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policynamehash",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221536",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Hw+dF6ZLkZUYG5Jhyxk44xBTyW786s+T8NeJKXWyBVFFcQec2eRSwy5ya1oWK2bXhJy6xtZqL2PbQe8PlDcLdA==",
+      "buildID": "fec74a08f591571e6c59723fad43112d",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_print.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "776592",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "YO8l7pCWrieIu+DQwamCtseMjt7OlSVYFMUQSWs/UtLBxhSwLKOiY8UwVRdt4Qp5L3OeR1qUDiW/YyXrDGcBSg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_print",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225672",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "fWNDmwtyof33rSUOPPKofGaOuCbvNHwhLS4O1UNK0liXdf/dZaYgV34rApGmGXgbH6AOaI5EmaGvdyOxkw6CVA==",
+      "buildID": "34134bfca490dfe48c0e1ec60ea08450",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policyduplicationselect",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221656",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "aZM0YBQERPAFlDnm6wPWuU27moJpzRmnHo3ge/8WcdTw9X9hGIpwjTeycamBIHM+6dDtRoo6VHCG/hyUeQR5Hg==",
+      "buildID": "bc22cc050350128bb461419718bcc248",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_createek",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "231568",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "7KDJCMhoa78svAUM4qGzx8yPJU2+b9Ugyq0JEDlZ0ABUqj7OgtQO+AtS3UHKYf8LQOiOD6psJXb5uFjpOvQegg==",
+      "buildID": "72e0a9916e592c0511d0f4a8c8776a93",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_quote.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "795208",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "oNjpMj8PNAHudh/5wMpmEzvz6iDZCTDm0r/rKbwTzIX3KAuW25LACXPbKDcdjRz4rWLo1kMzjolRuMhATx3/Mw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_quote",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "244096",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "F0apV0JI8y4uwt86IH7akwLFs7pxp53p3kZq3U+mCVY4MuVofo3HFFs2J1D/LL43xMUEsl0H3UPRWbjwkJ08mA==",
+      "buildID": "40cc625aed21f0da525cbd9aa2df093e",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_clearcontrol.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "767784",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "YoxGEDRQ2rdorY8U7bJcF1GofFQcl7wFaOWVcIM0AKsXcvikbYt0jH5zZgSw8W9yReXJWUIaDCpJMcYg3IDbFA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_clearcontrol",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225808",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "HZYc9vPakZ3EkjsrB59FJDu32Dgc1/dZxiZ008a+g/XwAuYOnSfivPP1kKtxRJ/sbv31ZrhSAxDv+NfATxOMVA==",
+      "buildID": "8923bc3a181d49a4b8f1b5ea103faf27",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_hash.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "771120",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Q2ceJdrtPjKa/DukGSiolIz5ZqHiGKRn/zhq+vmzg+mIfMzt2+E7PrcIwjsZGBv7nPEUp/cvAsCZnTXlm6izLg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_hash",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225896",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "hJRxm7SM8e2ss368SXEUuYOFVncySYpeAfYXieepENhGUrcO2EnaWfLyt1gfvNGNIkLfludCuVOEvfImYzgMSw==",
+      "buildID": "eff35d1c00d76349ae143c3d9780f5e2",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_sign.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "780200",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "GNDlZgEdQRsyPWGzkF9K9N+jrNTp4uQLERzvrtx5o754DjIrt/DYZYEGKmJS2BiEHS4j1TEzbj6wnEJABvw4bQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_nvundefine.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "770216",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "yuW3CLW64uZuyaTzLt9/aKSGONIDaaaxcOF9/+9g4/FwhPY7g1Nya1lfrK5V7eTiV2rvB/TsiEr/XTywTNCDHQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_clear.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "767040",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "e7xPPeMppWM/0717w/35kcPHw5WIdFhsEPCOsxSBDMg76atLRAG8eO+1nH+tI7SHoeBzV2qvTEE8vSSJkfH38A=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_nvreadpublic.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "768904",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "kp+8j638ULiS1qzxIgRRYlE6MeI+aTwnzE5NI3VdVBduvWrYeyjheUXVKQFQHqsGRstWuU1y4cScPvQFTEQYWQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_loadexternal.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "768696",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "3hpOsrYw014sBRPbHotwuVEaP/IGF8rPJAHDAwXGufbZZqypf3mjgB/WWSbJGFYEaTO8RVnwsBPn0MhEoW4U5g=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_loadexternal",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225880",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "M+YOYOqcglTZr7vUPnc6Y5uCMp0qKCoKx341T2kff1qjA8FvVMXpLCsns9ih31aCF35xxivfkZocP/pToWnGgg==",
+      "buildID": "d418a43f434ccd3b9e118ca9934d15d7",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policycphash",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221568",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "1Zap8YOXuaym3K7WZdz85hGTzoI2wnmecJ5aAuvNqFkbCXxvYZPtPJxb7ArTNuWKQsHRdE6SFWuzkcw93YOJGw==",
+      "buildID": "a43dba868ca52ca7d7d3a942313ce821",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_testparms.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "763672",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "O3DO1TwPUswivQqjBl23g7e5TW7vGWEDdL0qntj75roS9yD3WPnxupIhkeggEhi1GsVTGCPHAGGK6LhLK0FFEQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_testparms",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225448",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "PCyXp1OJOalDSSyhN9GC25CUeZmVBA5Sqb+yT6LC+QGRzLyg/FpQe3cxpJb+8QvACkOmTcsBjQEuy6iH7KfeMA==",
+      "buildID": "4fde4df30fbd3839493ed3582a99820b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_getcap",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "238360",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "J9+lvCHtAB+uBi+f3P7/BDAQF3gBhJXixnEbYy3EwR8zwbA6p8iMY2Kaylu3HtqI4zGT08ml0svBLNJOQK0Zuw==",
+      "buildID": "10276450ec9b822fdf161bd0463fa684",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_sign",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "226048",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "/xlVNp96HBj6H/71Ie9SA79TL7RRmCh1h28Sp2/G9oYY2Qge/2fasM429+iEdxx82tKS82aPLzewfnLSsyoeGQ==",
+      "buildID": "04ba78af0ddab33711202dd5f51bcb41",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_hierarchycontrol.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "768368",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "NLejfETNOIskmD8wecIAJqIZfOs56fZIuAbQ7TpDbvFdWQ88FC2ZoYx7aHuCscLUMPyL42MpMWip7nsuCubZEg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_certifyX509certutil.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "771032",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "08qqsGlw8rijqRHPu2CX7GaypOaXdQnvnAAHfxi4t8zy9iOq08QLS18ZZAOvhxIJRGSmHByhWJI3qiEqbGLvpw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_certifyX509certutil",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "226888",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "08eUpgls2dSDl1IW7q6J3hg3T6AYPq1ZQ5c+3ROFxNtakt8YXzvU78LRatmq1U+tSRseQ7b59p/8IJe7abgNzQ==",
+      "buildID": "8d61f072355c97e6aead675728afa4ed",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policynvwritten.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "758032",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "DO3OnuN079wB40ETlLjwF1E8LfwEiB2aipDiIhqxUnDFrsTYb38bvpkKhS3ys6IAhm0wC4KVGfSF4wkfogfqnw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policynvwritten",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221568",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "LxrZ2GrEs5ygv5bopsAKZKx622TpuSqQxYyK7Wf7rX1Y4ipOr42aJ0zptbiv2w3FD1LKEaDZsqsWGtpMJp2DdA==",
+      "buildID": "dd08d92db159ea6cf649c9856517f61b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_checkquote.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "805016",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "wbL9vnsGvTPySG8np2M4aTXT5y765B4asz4iis2Pbnp2PJlUSlcAaarV2h55LF0oCv6rGewYfdoqub6kJzS85Q=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_checkquote",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "238184",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "yCPOsJQgsAHBL7ooIGMaJs5P9Uw+vUMcX7SkUc96YiP8yQDQAtIL15ZaUJV835oAHOHeqGUkeT2PYQ+mX9dpDA==",
+      "buildID": "fa8540b4ccc7dc7f7e86ebde19ee6d32",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_pcrextend.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "757832",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "GTsnvROXGF/zAEALlXztnYOUXvcAfcYbqKebiCTkQuJ15o+k8zU443qN/FTv/nI48lZ3v6F7npCAJyVrzAwzYw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_nvread.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "780072",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "2cG8c/0mejNDyC7JD02ohFbA6XRK9fUAN7AJ9Z3LwJ6p9EhWRkgg9AI7xdeMcJmgVt6QwtNVofxYmvSj9N2/Hw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_nvread",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "226296",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "LY11I713T4Sc4qqWtIN9uMFyob3uVW6hJrvRQZRBa57ZDNKYt7XMFOSQxtEE6QA4m0sCvYU5g0ytpUCUIVVBIQ==",
+      "buildID": "ea70402a9737ba4ff36865c0559da735",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_changeauth",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "226184",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "+lnEr5Co0IYHzDU24cqPXgggbCnLJYfcq0vU15WKDeX0OH2PMDhAVOoy2JduHudKbqvtl2HRV4WqX4JARxayFA==",
+      "buildID": "cdd835fe89f7f40aaa0b379540a006b7",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_shutdown",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221416",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "T3aCIYU5x5MsB/JmMQNAgD7UT5lfmR8MU/91NIeF4mZYS05Kikpf9Z+37MoWqUEAgbFBkdWJmnyE4jP4v4e92A==",
+      "buildID": "763bb1a24cd91fba7b416c88f55fcca2",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policylocality",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221568",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ZCxtJykOG0xaR13KRoWCggdAN5jB8fgYSfP7rY6KU/ZZCfau7BSJ83wnzZ+NcQx9+ARWdQ58OF1nF9e779xFkg==",
+      "buildID": "c466f8b3c0c10f02bdb2e452fa504f4a",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_setclock.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "767448",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "rD8WRteozpRmtgliOpDEQo8aaT1yK6Uz34dgAwrYbRAwC1Viu2WVz1qpaKQq3SWhVqjS+Bme1VcpQ/dncswU/w=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policysigned",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "226768",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "LavgD2J1Yftl3l+up6TiKpM/ubG0SDobAevy2IkINw6U1f3bushSLIuvBzxYDco3rCvzLzYHhJxs4xezViYGNg==",
+      "buildID": "f738b8de3952b14f77c48375863933fc",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_readclock.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "755408",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "v/pPfCvcRbvEOBG48LxzVPRJ4S42Hhwh/Pf51NYC56sKSVkJNsgT0Rz1BGRGABcj+leDQUVVT4F2RBMdxgv3FQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_readclock",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221216",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "uXkvM+9z3FCfbqPGm/ceKHwol1oYXqa6/DxgmyWnTodJ+Lp8cHod1ePy/Y/6L8f2a6wZmIDG+8hDXKS1LjlzFQ==",
+      "buildID": "1e3252488617a5f025dd3b091afd7736",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policyauthorize.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "757600",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "+rcNcfKd6qG1nOPBnXzIXA7rOk7Xc4MWMjezP93sGlfMfNTGtjvLTNZ1kYKR6kvOHoJUXppZh2v1mHiuaqqnDA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_pcrallocate.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "766912",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "uwi+IZuWeb8HePWp/hXNYSFE6Q7R7M/nQ8wNbDDz4+imn3k4zxjqty283ba8HeOjdWL4QRg9zfPqXUrTZc0TGA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_pcrallocate",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225832",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Ze8wWYEkCFWQk7GmF4yRHVx/E/h18+jn0xv4w66NrJB6qfL1AefJhCyj0JQQKsdbQWjvH0ra/VskhtquWVm5gA==",
+      "buildID": "026a41a60bdf343fb5dab564fe4175b1",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_rc_decode.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "756952",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "7zUxliuOrBi2OHHxTNdAXSlVikLp3KIpj0TohdiHRwLJMANmAKbf8D21ZL+GhVRTN4/3zfjy8bHPP4vZMQRuUQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_rc_decode",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221384",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "iEhG4uGk1kO6nbF4ys5B+NqY9CjCemCVmHutSGH2CaDbcSZwzTjVIZtTVIUW67uyClerrhpBPvXjQQR8SYmxRg==",
+      "buildID": "cb974f07fd7b352090a6ac39c944b389",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_pcrevent",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225712",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "gb9Wcw4bpyTUVHRNSnLHEpNgcuFtCeWstpX1FJ6lltj0MfF1JY2FN2mcBPDMKZghQTWgF/Nyez60keJhgjUA0g==",
+      "buildID": "512df08fb600eda0b83923446ca07cab",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_gettime.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "772112",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "UeZ/gDexmZ5Kd2X1yU0ZVeGvmIKY+1yv3gFxmDrdsIeRyRzb3RsmLBi5r7FIItTO0Lisb9XebTNbyGcSCEBAuQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_nvwritelock.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "768456",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "a2zynWBda6Vr55S0WQE+zXTPh0vMhyzXmloO1OwpU7X2PDzNmDeQsFnEpdLLftKfqT7H/VoHVSjFCj5Z2e5TLw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policynv.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "771720",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "cps7iAo6Fm8VlvzrpUPg2lT+3rtiOk7v3owYlz0zuf36HIKyFdjZuCcWS1MsahyeT5mWBlungkgRy8qBBJQ6ow=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policynv",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "226016",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "P2RnM9bVaXA8QRTCzU3z01OzBIiX/hFE/GB7GnN+DtvVmeIyVoEV+5wmB53xdRX0cd68pFgrlHNcvCLbCZNwxg==",
+      "buildID": "bf558ca7dd629b2d1317624eddd2beb2",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_makecredential.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "771680",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "EG/7nbok5aZT5FC4s3NP7nzuBh+Dos0Ytf13iMPirc18jRM0mKQ/2q7RQEm7MAUSVwBzcVFyIs82ME1MwsiOnQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_load",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225848",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "xmQqf/6Z9dqs4NRhHYE5h5azNTnOZksBt+1iJ6lVyv/LlkckocRMev1cC0YZyg4pvZvoDuFz+pPDXWGHM4vHbw==",
+      "buildID": "fdd7af1e4d0a71480fa47c3636078e0a",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policycommandcode.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "768376",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "1Yc6vJDQknZD2bddEf2Dlqt4ZxSRgNW8Tcrt0nbbw87m0qJhmFXYuSFfDNov96LCSdZqsGrdbQ1HF6ehq05n/A=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policycommandcode",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "229888",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Ey49B5F19BtcmxaP75Fi0eAtfrTwu59Q7wTUa15gN9xSkxNM3i4Pj1HbKPSfmpNkWHdqAxwXxdKCA33ZjCKqXA==",
+      "buildID": "df132cd9c40f9bc57ea1fc91d7d15db9",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_getcommandauditdigest",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225896",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "3t28UShcjlK/BvJ4/w6u5/AUyCV3vf3xHZPFUNp0jiHDx/mhpNX6G4M6vLg8vqAN0ZQu1Gkbs/nOV1q224CkcQ==",
+      "buildID": "73fa2f21f2c63498f661d0cf1e4d9998",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_gettestresult",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221280",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "dUN/EOuWuvlB52+X2m3i4fc7oVsw2SRlW4k84fNoDkQKyTUwrKlFoYD4uBKqO77CqQnoU/1umyxXXPSc7I01iA==",
+      "buildID": "cdb989e5896e3c9b1db2bdc4e6786a5c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_certifycreation.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "773312",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "7Z/eImIPig6ggJ+iHs0eNJVYlTbuREiwOg59Co6zLVFtdb2RCY3N72JynZjSTVarD3h4UFRIlu16ZyxGGWn6Uw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_makecredential",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225800",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "yzVYhg4QH9vpcPcqnWG1+SJ3w0xuQRIW0DY93Eob2fTBKnQtVMZ+e1Ux6D3uVWoEJX65TNspPEPEWvvyw8BREw==",
+      "buildID": "88a7044291430c62afd7221a79ff03a7",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_nvincrement",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225768",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "5EWvSs04yXclcQqisV/2FbPLmz8uyk8XekyPhEbljtfcv6bl8TC/xFPDg66TDsKnkOvrC0bPGjFbx0PO49MQEQ==",
+      "buildID": "35002f1259168d3c3a158edc4bac2dea",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_unseal",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225936",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "EpawZyhxtYxOBwfvgJvAHOY+569DabeEGY35JB0F6Kmh9wxh0y2kjO18uiuctkpJ93ca820NEcEaxo1QVL56Gw==",
+      "buildID": "6e83cb10982a5c48d432b4a020be5dad",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_pcrextend",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221400",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "sKJN2ePhG6KV2DI875WQPuQdwNhjhNbaWVG78wnvHas2NZOUVTfE7BP+HDmE5zkBzkHLgWm/jpufSi1Sna+i4Q==",
+      "buildID": "cb45da68727637a9e571186e3946fae3",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_send.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "769856",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "kQausOBDVUqnElfyo6KMdwfES1T59Bkx6L9jiRrrsEbVRxVp318MRb1Kw/gBfqN7AiLpYaaHjSQ1iIn0iqqLuQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_send",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225576",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "RlUf0oPgMfq0YiGm+N9KirVVnU0F+uD8WoKkEfF5RU9KBI5ThMwbauGIFb4S4qHipES8uHs6xXETlUFFcMXosw==",
+      "buildID": "6a0165e11bc4c158e4d94d32e4f674de",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policyauthorizenv",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225848",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Be8w3WBSuHZShFrJxmBsB6KPXKsppUY7qTkN4QLrX8lHwgL4Ek2FDORl0DVe21wQI13zsEnALgn8misLjw5LwA==",
+      "buildID": "98477acbe736494c9045a6d7daa59c5c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_geteccparameters",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221472",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ITVXriGR5Ss4nUK4B6lpn14lrx7xKdHBZOg3ipFdGpqc6hdUpXlIDr15gCEMELKk+LHkEK3MlDc6tYITu0oXCg==",
+      "buildID": "3f965e53252a210b51814387e0a95cc8",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_rsadecrypt",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "226568",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "HGtwAjSmmJeD3MxrxgINWKPOUrzW1KbOL5K0k2+84ScxVVAY9QZRSozoMC4SS/cfCDoXItxmpVhvARbjgJ5Chg==",
+      "buildID": "cecdaba06d0a7cb89ad7f08207426b75",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_duplicate",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "226088",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "TdpzYSIJNCsUcai75dAVwj68/meMaSkBWLfqFiNsgI6ZqH7aXkUOZM+7uBWnL+Sk2635TqIIjNKIj4sH1XXYdw==",
+      "buildID": "d10423bb29dcaf96e414907d1b344f3b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_rsaencrypt",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "226304",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "K7gk6LLfc/hqY/0tjLKqz+e+0MP3FUxGozbM3w9/ab4vTCnI71RssKTVCPZgmT3pdYTEbPUjJa13PzPYMb3Ohg==",
+      "buildID": "61ac44ddc0126971af0993aa061014d5",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_readpublic",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225600",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "4JncibmarV652XPVUSfAfei9C000G6EeFr7Vh8mMMieKsWyhzASjwOOkx2B2//hJRc69E67cq9BWhbOgGiqRPQ==",
+      "buildID": "5ce35095bea8b502ce5a9df0d242e9bd",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_createak.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "779320",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "+S6cM+yMZD+MJuHkYuwfhuPsd1O7A1gcQIiKciaDslimvWG31HlRZoZXKtlS+IGX2VdeYERPtR+gtlpvwOOIkQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_getekcertificate",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "235104",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "fRQWmN0t0YzUOhrFscy+zuajwY+68IMbChY/uvddwXz6OXoYC71bl+YweEuGCwkJhQKh+V/rHpaKjIUBsI7Oqw==",
+      "buildID": "8f859d2225b4143c488ecb919b0bc52a",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_nvundefine",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225864",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "SUFyaVMdB40vkHJvCA96BFj7iGA4G2j0bqI5IZX7lK9FZBQpUnxmB1YPVSz/ToEXKkM9rkJ+rXu4sEVmUBVMHw==",
+      "buildID": "97abc893313b3bc4ae98880602b91d3b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_certifycreation",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "226232",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "eeKUtn2iRRRtcD+2XmwuHtG0VluEheqytlSz+WRqgVfsZBeEYt652XMNIeFON2ooxx0FzN64lQrVjpxsTTW2Gw==",
+      "buildID": "1cc22c43d8fb0d492878a21d4fef22db",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_stirrandom",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221616",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "DmgruP25Z+EBEYZdNOfK//Xk144Y+f84u8+gDdiHHgskWdiWMbXZJ7BlRDgEXnTx/hqs0NDru9Xa80BAPtnr4w==",
+      "buildID": "e748f6dce2f3bdaa93bfd95668078389",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_dictionarylockout",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225944",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "jJd0Hh1blxH/vrDFwPrLCpdlmOyA5t96cNKYI9ztgSkDNhQvNK3QwDsQLXZ2wWSlgT4R0qy7RYFA7JUFJktrXw==",
+      "buildID": "06f96391a29b6d1ac98ed16c5b568294",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_startup",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221416",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "1HBqaSRlqXLOAKKhw+JH9CksCBelfzfFhnsAXlVCvY+d33Js0IJ5MK2qJn2m1IZuzwfIxY3pGOR0vAcWEHYcuA==",
+      "buildID": "0db9e952902c56525c02eb160ab559b4",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_hmac",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225928",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "06k0FNfhMytawuSUsDWKFfJgd2TEnJaeX4/h3aFibpl3xiV1+uRPfKcI3RCh+ZlaC420o4/31aNR4eiBu29FCg==",
+      "buildID": "8200ac16775c6a2a38571399be26812b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_eventlog",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "243608",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "IlJLEahe7/gS5OwngGFM58Gu5SE09KxSuYSfL/abQOxW6BoKMgVw0Kd9uY6vjKZxeJ/7HVCLsVcHMxc8R2eL5Q==",
+      "buildID": "7dcc2c7a2783e56744048303ae02acc0",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policysecret.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "size": "769816",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ncw3OIkGev01/Gd1OEssKVisLlZABdRjXLWpKsXUa3PHwl0bMAlY1AMUOXpcIqzqeFnW12BWM/Qnbnra8mRGMQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_setclock",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225824",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "uNTXX8olyPJlgWnHoPru38X8qCKZgOdTWSXZ+d9/cv12YX7UsQgk6wiioCZJtuzr86+yVT8HwspmWLt9srsjSQ==",
+      "buildID": "1dac77c1d7a0eed5aa6f48d75ef62214",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_hierarchycontrol",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225816",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "QgG9mROic9z3hAGVwOAdzslYNKbx7v+GnFI+0pqAdZUuLG88INvgcb2jtZXToQUyY9NQiq1DkKiyF2RE+EX6MQ==",
+      "buildID": "ac6a1a1cdc0f12fda37455e7c3651258",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_clear",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225752",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "EifmXXxY9C7Fb9SI7qSMhoprM47baQR0/95AOYnmMIYI6hFDVIfnMZ7Nt3Trka9+GfvAnpq2qXl6OBjYcCXG8A==",
+      "buildID": "dcfd501f7e3dff587b4dee3fff9952ed",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_createak",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "226456",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "fOAnDT0r0NjF7YhoySOsLqCK1TaF6kU5KsMtQKGtWhtm/jG2+1SAwzs1P/Ih9ZKOaB3XHYCW+9w6slduH4VtcQ==",
+      "buildID": "18cbbf66f29ce4e0c26cbaf81558ea6c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_nvreadpublic",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225424",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "bFVxO6KAxhqP9fAJtZt0Fr8WvfnIn2XILqErufcedyCjPXdOzvgRsuyMSXX6g0PnVPoJy9PqVphGcU8Eqp92Dg==",
+      "buildID": "321dac6b2284cc1d2e05d805b62695c4",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_verifysignature",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "226616",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "OqQfCPdo2dIAZ8v0M4kxxJf8V/COjuyulq1k0PkorFkStJls/6sr8XhepG9oAZ6ABxbZUTkXguhc8vRqg1dcMw==",
+      "buildID": "5d2168fe9c57c9e9ea63b5f98f18d1ef",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_selftest",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221352",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "/SpphdimlrTyA5qCdrejX7+tWqT4O6/3Xyy5Koq0+NVBrxpTPBWN3ZkTS/6dpiNvNVkITKvzO2nA2LElSzjVgA==",
+      "buildID": "2533ba27c0aaffaaf997636b0e0347fd",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policysecret",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "226000",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "lTT8bykTv85FrQ/SNuu5IR/gAWpqscWFY4YjLwEr4mUKPatjryE3uFKd7tAqCRcn1Q3FOwPv5UmGvg1eAMIViA==",
+      "buildID": "4e8fe0f081decb6fe12dfd3eacbfce84",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policyauthorize",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221712",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "UGiRDEaHFsSxsciYweSxKqWIa9uFYTDh9Ux2+rWS8gSnojx8vqXAtEwL/eegcw/oay4u+bf3CjPBGpfTMtTHcw==",
+      "buildID": "9b1d7664b22b996a8bbfb7e192cf77c9",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_policypcr",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221584",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "aQ6XappooQWG51s64ciUn92nLnEOtDgvgUP7lqlqGfVIbiOzIwJNlhc5bzO+ilucflhZU4GLHPsDfw77s1ysuw==",
+      "buildID": "bda02a51b20bfb1b887438d81f542174",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_pcrread",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "221576",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "AY4N9MqboB2LVpSaFsBw9PZ+iCkUe87SUnxI4EDxa0zbhUfubkFRRx1f1Uu1btDCXKKBaQL/mfrHagZ1hKyBdw==",
+      "buildID": "fe895a195f0c6e2eebeb82d4a1984273",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_nvwritelock",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225800",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "dh1juv55St7py3JA0H8GRpRZeJXIk5YGBRPUlSR7FNpxPIAB64TwSZ+KEYnxO/JMhmHq/8nlbJtQE1fLj3VCkw==",
+      "buildID": "a8d20bc9709ff24df7a939f6771e2094",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/tpm2_gettime",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/usr/bin/",
+      "runtime": "true",
+      "size": "225872",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "eY94Ddxvlk/KW4uJt9Mc1CgXnt5mOg5mdbO456hfWr/QqL4JeKlNTZE1xx31sJ4bWq+NG58qABUAx7TR4aL+BA==",
+      "buildID": "c45766f290852f5b944d6c45cb89d7ba",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_pcrread.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "781760",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "6qXiaU/FnHSg1c/66T8uEaVj5yv8SPfiMwrRuwdvvVqUNCw8i8xIEkREWSk1SEGKpq9PFXArD2vYQqLCOCqcvg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_setcommandauditstatus.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "795656",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "isfBGlJwg2UCKgVX2mg/auSAjon8AVdPnVQ3xNiRJwrTOumE2IcruiGYlqv9bnsAQrCHD/aGN5MGUgEg+XUctg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_setcommandauditstatus",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "246000",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "nyh2WH2VLHT/DOqu6fp97HjF42nL302SvW3RVZXo/XLpFpAN2gPUMTfGnoiu/lLqYNJhrUHoVRvkioAaLWFsPg==",
+      "buildID": "cf43235f5bbe6774e33804a5eb21fc0c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_hmac.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "791504",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "P6HYzSKEGKe4PHRAVxkVc8x1zmwoRVo7wxTU0RMQJVfsPRMB9sS/1Zm8qjbBo2+qS3lCL3SfbIwFAKt2G7F8lA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_gettestresult.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "776904",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "FlhABJWLVt5E6V9YniEuyR7fiSofRDc6TiEuSqE+KFDf+jMMhOwfuIuD5oKO4+CQgBGkAVBZIBXHrQliyOaNnA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_nvsetbits.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "787176",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "lQgTQYikwj5ivGpRA3hnupaDiuPNzKjMieaLFdl49N9p6a+mWpTFXqdl5eQy3Q2ONGRp+OcKNjit2FeeDKMIVQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_nvsetbits",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236856",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ZHXoQufGWPGQn5aDw/oURdj5wC0P4TcjZd10GQUsZc667/YoE7ZANNHRpC1uIOEuRLZh+LE7n2/wjgmjhZT21g==",
+      "buildID": "b686b5a143c001d3951fb86460a27205",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_unseal.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "785608",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "yjTSw9pbzUu1scc7OH6YiYyLrIXv8o0zD5RgL07E05rFJ06ITI0m1+ZHeelMJNsb1y1kYASp28Klp3hTnEJ9Ww=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_createprimary.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "798200",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "0DmujsEYtQBc9rSKsLKuetfLnHKu8FVVT9FsiWUlX2j/zqha3IwWMX+4oQJA89iAEGoqmd33CBVlwB5GN72fhw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_createprimary",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "242384",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "iAB7o39+XcZqwaVWv6N//XJ46mJ2VReFV8qSn3kMBc1/hR6/8pdoedY9WdXHhvT4rKmjdDORrADia/e1MxL4uw==",
+      "buildID": "81a0357bf0a4edf2796ddde7670022e1",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_ecdhkeygen.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "782584",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "vyY/XYZq1dNJ02gx7S7CukWYLWmtGJAMrvdYTCiJqisnVGqnNgm0HbPoS7WsOmpOD2c8GNd2H0VBMtg+jMJhrg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_activatecredential.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "788728",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "suTydtXfnymMMsJPw+2JlR1hAlJG50G0iDDPqIFotRE+SQwCrdDOlyGQeG/HDnETpEPh8vsAJvHZ1YrK5js0sw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_rsadecrypt.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "788880",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "FIkQsr3gg8iWJvp4n8OJec9EUnqjWI/mDcELTLd3KWphDSROdgPavppZ/bwo/O8XOpy1BDtNPtLpNBZ08Fsndg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_getcap.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "821408",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "kDCHA5Aq1iN6BJJuK7nFSrzalLmq8mxD6yqMD8T38KNnL5X748OkxHyfxbE9ikLSkkLSGPZQE729xBK+MRoiGw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_eventlog.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "845792",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "SHnzOXsiHViRblL15CweDHQi8G78+3GOySlM+79L6Qdw4DxvkymZz4iFoglhwKFjYeLzVKB3Hi98NoHhCgYGCw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policytemplate.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "777872",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "UmlF0e0rc3bTLexwexn2HceraUCNbplfuIRMnYspRJ2rv+NX1OKm7NUHvSllee8/8Rut8A347+FInobaGR/qpw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policytemplate",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236240",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "fxIA5S/sHp5E5MrBUgs0D4C24u/RMYpNecAlV37mHGjV5sb+kblyqO8MpG0aH5TVqtoDN5fruz5/m3jgzuF6jQ==",
+      "buildID": "56639d52fcb5fc4153de7ef88e00f81d",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_commit.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "785160",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Ax9KN8hIul83NAl06YPRRDhSXLJBRE/9Zhh8b48vaGId2EDImhk+6oI2urfP9MzQer0pd8pHRXyvJEtSQOLpRQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_commit",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236560",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "v4mjrh8SmJYacSNQgCG9/MdYPfzdFp3nOZ3eMPet8hX1mrkTNbUVtrFsWfQpGrABWCfo1Xtbb3dNvrRDkjIb0w==",
+      "buildID": "195d6d980919990f36b8fab2a374622d",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_nvwrite.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "793000",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ZvvCf8Uh1HLoDJDj/DZ/AqjDZS/8yYT9hfc7A8Ah4E8uYRGKmpyLTD5mKfyYIZny4hExB5GQubzKF+TLf2osOw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_nvwrite",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "238608",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "BwBaMjAeJGb9EK7c8RprOB3L32i0WIaLGsKroPHFpTXpUs26FQB7ZnFAdBcWJgdvr+chu+h0O267OUL0c5SU+w==",
+      "buildID": "3b2e26d3dc7d83d2e394900bbc01ff08",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_sessionconfig.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "781280",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "iFzV9ffp+Xe1BsDAvrIK/UsjRPPQUv/iORtDOTyVkaAsVe7SNUDkhGp3Ow0B8DgD3zXf2/x8rXLkwwuUTyGLyA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_sessionconfig",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236600",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "D6m8P8a+O9a5vAX84RYNQ/S7wRBkzyWr0mNiGUqNTIw7lM3dzaESXnyJj3DX5XG3LGTSnzCgERncVGdVxtwR1w==",
+      "buildID": "60dbf6517b8a9f94065dce43af22ebb0",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_rsaencrypt.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "788032",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "jEniy3CbnQEHYsfaw0H5H0IRZ+jfEfqW6tZ0wiVm9XgNti+FA6FFYl3aI+nNf3UIaDUYJNAnpJ0u+DmGo/lfwQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policyrestart.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "776296",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Sj74bg3SWqhuI/n9mlbCymrr0981/vNe5a4Q4I7NYP5Qo2MfQWQHknhHq7Xmr23a2EZYhcS91zOzENJU4OWQ4g=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policyrestart",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236176",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "1f5zvPpsQf0f1S/8QqX6fbOkQLyrHa/NciImz1r4JrSQCJCaCr143U8lxDWlA2DXc7iyCzAb5siEboqT+CCgug==",
+      "buildID": "75142d354604704b443e3c2c246c6417",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policycphash.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "777856",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Hw+L8pkjNZsO/HZrI0/9HkWnWYO1ha+CszYSXIrxyLQH4wiPFUq1m800LNxfsBsmSXalvw7zSFosIl/erY9kEg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_encryptdecrypt.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "863696",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "iDbss4Oo4wUELs/1JM717dxNHl1IdUFqrSoqg01bnPra8RYXYhsyi8bbFqMA8dGUPGE98WvnC3RE7I7mgIlTWw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_encryptdecrypt",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "306480",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "0/ic7N4jUf83eFE4EqrDJPy2zN4/gwP8IOfCNQ2PpoZRI0tK3U4ZcUjFq7SRG5FtrJITXmYA6vf3gqQW6UWz3Q==",
+      "buildID": "a18dea665011f293c00b86f2505b978e",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_import.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "800544",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "amzZf0y4Ae3LnTs9eyj2ub9fPv89KDmCDedEdf1psjcUtuXG8JjdeTcNPaLuTCwiF3xypRPkSEqOPA/Da2FWBA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_import",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "240952",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "7WrIDxXTx2vmTqNiLcr6LOxOM2jb1UClx37ceLPCo9LswMqI8tm47hnXpSdnBRS/WxTB6F1UuvFt8ElBlNMU3Q==",
+      "buildID": "ed6bf182f6496a0bb9f5a9052b64a871",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policyauthvalue.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "777024",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "9VuH/zUTw5MQA/KNd1VGoKyA33w4GYYeEy0j3jR+6ozJ6qE9spS3E0Io+UH5p69mO9V5pxLAsQ6S97d08HT3CQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policyauthvalue",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236216",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "+LyKm3M0c2NjzNjc549VTGfcSt8ZbebIBYGHqjosJroNF7k+fCxqIb8cVvCdOkAl8LS1+yd6tJWd4TloI/9i9g==",
+      "buildID": "f0c0fc4400f950abe127911dc918c118",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_startup.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "775992",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "QvXaTEMq4w24WyKfhD+FRwdMfIVr3uFv2eHEZognOS8egJYkzox3NhOWhLGHVAqXVXUWhx7TT68jKptlgOcL4g=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_verifysignature.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "799384",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "XddW2nBGycGq6uM5E8+tDAVaPpiclc5uYxw0i5s1VvsXgg45gRdpRH3A+WWVT7uOFHPlnwBKLy707UmEykVgmg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_nvreadlock.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "783776",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "pQvjnIfpL6rNUX9jilI/QKS/gvO6bVN1G8yNU5N56IYXJlSZKYErh7tCXGJ69FOMTXRF45XI9aiHETCvoGYjyw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_nvreadlock",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236424",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "DIn5fRExlv/Iyhoaq9PJEA7/V+2dGP6sKEv183xKX4Ai04LS6qj/lnRlsKf1oNuAguZw2jGtTBeTYaxibzePoA==",
+      "buildID": "6bdbb31197f5aab058eb2c9a7032ad81",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_ecdhzgen.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "782936",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "POzhVP+r3JrnT5Zu/6TiHoVN06OXtuoKsgyb0qSVV0yilzJL9OZpBSperB3TBFJg1a7qhfN3hzdWMWZiRKWJVg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policypassword.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "777040",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "lMI1ytY/b8ksIgvGxlLBIPnBVI3YrXeZHDzCMZQ0GMxKiSzaPlQSYWE+JlnFcN8UlNmdkkxAcJqspa/yiNoJcQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policypassword",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236216",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "+Dk0pD7g3t8LmthnXdIAS6krM2ZXO2XFFrHqdn5t2gCD8HGIYtEa8d4f4Zova0mhNtK+iT+1tFwR6x90RM9tYw==",
+      "buildID": "148887edc72b2f4e1f78812f321de9bd",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policynamehash.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "777848",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "e0Fcfl/LyzfgbrO500TqabALOwzQdH76FlsdepHjegwPasN+B3X5gxdNWjfunF3ePeHmabjnwXXlANAyvAorlw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_ecdhzgen",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236408",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ssVFPRgzn0O7UsLDGqMLCbmvDwPYkDUJUlOPUOQfiuesNEZ697bRYeIUm0erUtGh1fsSQjLhOu/nPzhbO2rF+Q==",
+      "buildID": "6c54a820ae6a67b8b944d48da38829e8",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_ecephemeral.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "780848",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "A6wRJ0HCAFFEXyJUAiQTsomYFJE54phpHeYHsi+KFO6Q28talzY0UOWJOmDHDYlzIlS7cBe8inMF8hIdnfUqgg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_ecephemeral",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236192",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "87clnqatHbPJnMD/6dTnXXv0A4GqbN1kcrqzszYF2b9LXXFkaGz6p+H4dVFEdkAZeoM661/KPDcY1HxX9GEfXw==",
+      "buildID": "f1bfc58c5a49f03e3c383f55012e015c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_activatecredential",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "237272",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "B6336Mt+hqeK4I3pSOn5jcZM/0t82yUcC3GIioZiM9e2o1HCw7rB3B3ccCEc9veeCNHpOltOSoj2hcRfu9KfGQ==",
+      "buildID": "7f7c6fe3e5536eba3add080e5f00dc40",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_stirrandom.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "777072",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Mj+LadeSz2O7Is3WM/QOSvf6bb7FdQ8WxGuV6V34DS0ZcoeiepbBZWLMX/PIkcVELYlodXtPPz+qSBxYP/egyA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_createpolicy.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "779016",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "AdtcudNrUO7PpSSM7zX40dAmuuH6lAZ8r5PrdOOyWgqMq7Xd8wDfp+ZfXZ674zZNv3i+qG+zcNpq/3RbMZ32RQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_clockrateadjust.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "783984",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "RZyGA4VzUABKfBLZZtOHfOTHE1VDqq8MrKIYrxM8GzExWK+hv2vJWtjUxUj8Ilm4AzbzuO7OK3ty0gy66710Qg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_clockrateadjust",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236560",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "3ayuhRgMT1k4F1vUQ459JDnvf2I7fN8vTmFOaLym19cnAJnssRbWEjTtYfKkTUpZQZ7yHrzjv9ILyIBJRN8B/Q==",
+      "buildID": "9ebac71c4eeb29180cccb84c3c2950f9",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policyduplicationselect.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "777608",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "RTb2feNg2YoySs4DSBVaPxLgJhxInEVOSWAB2QIhzfLNiFQZ1ySp1sb+tOML5TlkWIhn10N52V0qBFeQOXKLNw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_pcrreset.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "777080",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Oq7pV41dhS4WfQXyWrE7GlFdZwR97k4FyZmacpLmWcsDuPXl3DeqPFwpgjWhSwSJuVzyEGm3NmMGSedZkGPmiQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_pcrreset",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236032",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "XjIhlQbPzTZ6DB/MpH7IxkWH58ToD0hMx8SO2UzE03vHYQD5M9ipOXNXcITVrYzbIJ8Avmi+xxZk6O4NtsU8tg==",
+      "buildID": "ff7d2804db161c1d7fe1d0fd47af86e0",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_getekcertificate.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "834752",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "0nxELq7NyjACiO/caLGyj449HrcV93xbmcP46pU1Qi15x602ShSeZHRaZdiSfwdHsdsr8Or7QxfMOt7BcrLEGQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_selftest.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "776032",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "mt9K4Himy1wz7gR4LbfpZIPQtbexjltU1szv7OJCUfM6ucgFx7R2SyWutDLWkW1g0DrfJz/dqNEVeY+/BdA3YA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policycountertimer.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "780432",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "3hUjZYwKn/A7beh7Ut16rvcc6+J+gkKFOLWdmKQ01mMFiKtjO+5DxilPM3A+6ZizwgKe016BrZbtkF8JMK2vPA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policycountertimer",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236720",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "fjoOeWLxdvYmBlF8eRcEhZaJNPaI6X3uNTo7b7/ethBU89FhtvbKfv7JbryAWjIMsWgVKKN9D2+Qj0w76x3rpg==",
+      "buildID": "c7ad7bf0e9ba25e82736029351a567be",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_nvcertify.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "794552",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "qFl87GLErsqEW0OFNpN6416VNx9e8VwONIQWPFjvYggDgtqrDxi5uS5wtfdkpQ2NlGd5U1FU3/TpZVwjRMfC4w=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_create.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "799240",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "1NetMxNNZVmbp6AW4e/+HC23DXrBHoKyk5usPXitTr6uL/03FlopOpmGSjuw9x2ZbTQLGxDlgsmH63qc5L4mtQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_zgen2phase.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "784712",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "t2rS8QrBq+DLCluLali39IkzNGKJweU9GQ9aJBRDSsAhsghK9ZYvQgKwc3Q5hfo/9Bqej0NTtToVdARh4uFa4A=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_zgen2phase",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "237160",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "NuifWnHOATcZG/CiicyaLt9Bb3dwNROGST3kYohJHyJ+kWsvM6iLmNarPCEqi36N/mFRWhcls7gInxwJpbVxsw==",
+      "buildID": "16cbd831c85bd0f4cb2941401853b655",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_startauthsession.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "785936",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "oSw5T5HNG0muG2LSjiwkfVausOAbyjS8EA4cjvvc/8wNUJkBjzFBCHmqTYQWOLbpI2ZbMEgDrWHQAzf2BRDIlA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_geteccparameters.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "779888",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "37uPCnXNHixgiVysMxs4ysKf7hbUHyaRmPYCqPtA+VEJusBuXsuIFXtEe19d1PVVN88LIp9xSY8JLTRfhx9M2A=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_ecdhkeygen",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236384",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "LMEPgCt4zVUgpVS70VFD1XpNmH0mWX+7Q0pp2gEF0ky0nj28AQC9w7oRlF2QPH6J6UErs0jugpHJc0pfC99Ebw==",
+      "buildID": "43aca78c4c053ec23e634fc9dcab0ad6",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_nvcertify",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "240560",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "rlTiq3qVrhyvP3Sg8A7/TyjXy63dj4HQg4J1e0d24hdOxT1938GzIJEyPzWkov6ZYv8ADpfHN3dw+P+a9zcM2Q==",
+      "buildID": "01ff7c715a4f1490ef4d83474f7b5843",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_getsessionauditdigest.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "786528",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Z81yKLzZ9q6E+bQesAZbHFFcyLdwWwv4X7KBMLuMrSE+uMoezFuwIGVxk2r6T35GCaaZZRenxJRLaWC8Fb3KSQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_load.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "787544",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "NymRvJFjPieSDY+0k6jIUqGFWOLam5lBGHxkRpo6qyaa08C+zDQh7udLbM8Q2/lq//oBwsK857OEw/iEIdI8YA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_createpolicy",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236480",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Sft/E85bAvBjSqzpobLPL1dJtQwtrNGCAf4JuAVJ23mvlT4bccr8czMykNuoyTjWVafQtHukJ+lUv8eGw3gyqQ==",
+      "buildID": "ea36ad22aa1bd868434dc5bae0adfdd9",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_getrandom.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "784448",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "/8+5DNV9ipjhQyC/UP+2fEVWUh1QFt2EcULqNSirdshmf99hdIjcuyj7rEYahhXeL0HxmPXJMhnW7VeLLDfxyg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_getrandom",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236544",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "4672BXzxQf4c9dd3witaJwQiyXVNhzzLLyeJ1gI1sfGh1d7Y7QDF6dHt8ZyvYODF0sTe6GwH6vSBZCBhPdk/Lg==",
+      "buildID": "ac8548a1150b058b99e55385beec71b4",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_changeeps.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "779312",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "FKOVwlFoYMIvUKmOUgDTmwEcoLNsB97BHVoeIZeOk73y3U0/46yJtm1+u3tJ4ROQsU8DNG2+52to01JXAWQKsw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_changeeps",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236472",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ONlOFWW08aiB2B72hyH0JbK/8FRtVMb34OJcG6KuU9rQyKXLsqhGV+c2H1YxJD0Jv9y4ltKY1j0amZNbl/NjfA==",
+      "buildID": "0db90ad5f904f79db3ab8fad0c09fadc",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_flushcontext.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "780760",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "/JQoFX85T+F7jNr/kms4JMyGkMT0lpey1wz2a6rdPzmh0WA7VGwALYNXoYujVX2ADY9DVZQIpgCSJ8Xf5/FxDA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policysigned.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "786480",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "65SbdfAVjS/Q5qWrz8tXMXlAn3Jv+4oursyK2wYvVfrTK4rJCBHfFjvRCuwJx0t/1Z42Fg4wuq3tTn1+rbwgnw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_nvextend.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "789288",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "9V+LHyN3+XnPnboKqQ3j35IBobn7E2RFkTUmKhd6sRdhjACZ9U9UN/pFFBrUwg8yHtYctvpRnurS/e8ISmC5IQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_nvextend",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "238896",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ttQmY7YlDHFYBS1adaqLAj+rPgkVTN4MlHb5UWImexC165GOwFXezKPjUUKtqXXqxD4lnZTUD4bQ1M4gxIgbiA==",
+      "buildID": "53f016802273540d6ce64bf2a102d25d",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policyor.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "778176",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "cPnMD31/QkWlDP+03o7GPOB1UM+LLCs9cZC1qMxdgGPXueSkoE2hl9htVww9HuHxMmWKLdF92ggOfUrXSgpQHA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policyor",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236256",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "EhS0VYH2sXuzM4DyreTKnlpkdMBep86dfQ7Ym00HqPlER/oENsAGSgZuBb/F5PKfAG7lcgnkdNuRtvtTMoxlaQ==",
+      "buildID": "dcc56d806399db8ba25fac6d8db94151",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_changeauth.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "787960",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "lBBepL4hqiiYn6ISPuPhtNIuX6r95XJ50R4mHF31qynBsO9TOSQ4nQsh0EZMxodB3Cq/NchUYE5Zj70tOuzT+g=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policypcr.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "778712",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "APoLUMr7SvGG1s4cRkM1eS+svQbIbdiaVSDSRJwQOlQYWef04Xfzl6ZRAfik3zkW1zIjxfFXPDEEifywqufOEw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_duplicate.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "798288",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "lddg8OScYs2CMFsUhVzqYsYzmDZBrwwadwvhvSZHUuafbyabF9UmX+I7SEOIjPZvSvbMhjS5jLRS1IN9NuDpHg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_getpolicydigest.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "779792",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "x4y585YVwZ64XhPNjjA1ucB2FNCCLK0Gam28wktfqyLtU6uz8+gHio2P157C6vHjXfmurb44H2v1k0qqRWVNJg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_getpolicydigest",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236216",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "a0BM7p4z8XGPeGTcELE3fEg0ujyf3maIEcN6Q7muwBS84/b1EyzXa1qL/eZ6OprQsZkUmRjfLLF4UvU7KOmFDA==",
+      "buildID": "83e6be39cca26fcc4c9aae3656c4527c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_incrementalselftest.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "778472",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "dFYsuHBUh9bXSlP+OyPFNEmMj0PJOl6tqYBXVp5Ic1rZjPPlAiHQVs7CUUjJcKn7LdsChRsWRl8WN/QwTc+lLw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_incrementalselftest",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236064",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ekY4RMXkNKNfdgkZ+X7cNecta7r5REGpQjdORxuTNm5grMTc14JquSJS5OTVWZlAEhOcjZmDuHz1xwjNZdJcLg==",
+      "buildID": "08f1df6eaa38cbb442e273271235b434",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_evictcontrol.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "784800",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Cmv8BSJeOK40gp103SlVba1IzrXQSb5bT3jJWJ4n0uaU2nBMkrc6kGn/rt3XH36tJFg5EmmrJI+IYIzoy0Qnag=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_evictcontrol",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236600",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "8KJU2wDfrZ4bR8dOe1Ch2YOSejel5RI/gGzdiEzbJbSiP5bBVszqg+AGG7ILfOz04yITIpQsmPeCZ3CKN+P+5g==",
+      "buildID": "499d7c1f37b08ba0048cbe956ecbdd6b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_startauthsession",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236720",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "+9yoyedQnDPT2UHwYXHZObQt19UWlb1rxhCNXespRfDSkV6830V0WgZyYoMHr8y4Vvf2+kcY/Ire75MM+Dt50Q==",
+      "buildID": "9519ee452417a28a13f3bb52090ef1dc",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policyticket.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "777256",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "/50UzdoFdlEaLjzBAViUfgMT8vLI/3YUdG+lem0bhrU5I1AkQVm49DAnhZvkAq0TasxdA3tTpglcC9+brnM9Nw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policyticket",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236336",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "x2iieweYwuND9ycD1gjCbA0qegFOgse4tiP2tu0cJT7Kde7TEZjW7Rij2tLJI8xZFdxmFJDzpgitoaunmQc7mg==",
+      "buildID": "43400704955d5d9932fe6281a8257fbf",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_flushcontext",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236112",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "EyzZStN72HJO5xvErxzoXDRAz88T46daQjdehkZ62pBc6kSWHbbZjZks8LbGQxan4WUvhn3Tw/DwTSV5lVpRdQ==",
+      "buildID": "85a62624edc9b888b411472138902dff",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_certify.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "790616",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "2jBm9wzTLJZ2T/jK9RE47aB5WyqLYcc0iJBb6+CNBqTtge5JRBa8UiXsZLda+xhMHdq9p4nixtnnQn+as/DZiQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_certify",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236952",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "hJKrSqbRjvlE/R13IPuis+Ql5aefrj6tIQtbSGPW1wGO0K4DOkSHB9HaSnSJ1olvOrOxgg/rw0HiGTjrJLy9hg==",
+      "buildID": "524d11c3319ddff4b84c3deb4181c9ce",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_dictionarylockout.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "786576",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "XyiFcMefmmSGleRrCDd0XBpK+hF5YXQiOdaGN8hEy5/Hc7Y9zxBr8YbkkLXmD6pA+ISDyGi4MmqvUN+Z3bM4kQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_nvdefine.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "798120",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "+GGXK2cWP17JFwrNLEEnFUlHeF57ZNwQt4MMNBJqvXYgHcl2BZM28qQRzHJmFqc4YQDO1lQan2uyTQSZcV6hdQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_nvdefine",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "241160",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "eKHcaU5xetQubiO+xLmkIFieYBOcHMnvSjgmDPyjjRVaJvf83FCr4Bk3iHzSpcO7k/kQXfMWHuvthO6x3Y1dEw==",
+      "buildID": "bdd96f8a12c263752887d564b635822d",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_pcrevent.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "783888",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "5qpZp12zm5DuFd8Ok/u+KtTHTW8dL6BT+dc0LQBHjTjD+RtQxAzM0V3v7cwdjOhaSTzIEV9nC7z2grfVqWqyBg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_changepps.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "779312",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "hONQaRAhouXiMbdA34p+eHP0m5Yzs9dXr146LnltJvhVtLZgcLXlZGM8cRPotVkP1wAsEdYGIfiZcPgaGkCCyQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_changepps",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236472",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "2gAwcGJxlGiaJBLBRtkGyPcf6CqJn8jn6AKw+yEcJ8wgxQCA3z1HXkNv5/mG59p33q5Jn7KCx8TT3S+Vlyv2Ng==",
+      "buildID": "3ebcbfe175ba7c2dec0570f7bdac8e87",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policyauthorizenv.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "784984",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "B7CeMNd+v0aG6zoQcnfUFvb88naP7DQEQrtBq0GRrTTjIDAMJb/HctfLSkowS94eWOgSd6b7M8ZahjfcjoHEPw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policylocality.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "778208",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "j1jE8EhXvEMKKc3jdnGIP1vgN4VN84kWSApdLHEh8f3MeuvETh13cl2OcWkrLU/EFQrQHEpt36T3YgQ9MD73gQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_setprimarypolicy.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "784712",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "+cy3sdbGiQV6k8Jv8H4IZ25g5Yopd4FGB/27h0GeO7cC0yi9z/W48DooM1PI6/fDRQ4rTLbQOVZoXE6OPgPfJg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_setprimarypolicy",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236384",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "E+VqaMhgbS/Epx9NEBUZkxn5StFwQ3cWx1YQtVEq5Bph8FodqVB8KIMyG0ch5vKCyfmymp6CSPRHxf0KJJey7A==",
+      "buildID": "6ca34fb98b958fde0020da2b2d9b7dc0",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_readpublic.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "786912",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "3JXvUYykYwWvdRviQuzghenM6+qPG0V+XETUehI+b8sFDarFDuM/93EgjKMoBXPZKawqSvUl7Q+4SnSi8Z0PNg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_getsessionauditdigest",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236552",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "7BxL99umPDSClOhZEOMgmNpE7TruoRcGqYT1LxDCUfEw0topXvNTeWXOrvOv5rSSKJlKsRdwif13bfnVAfn10Q==",
+      "buildID": "775cb8658504033a0c54477f769ae417",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_createek.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "814504",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "uFczEubkRru96SWizC1YKSyqJfsuVoDrhPsP8gx48Z+jcFIEHga4A9hCwVbYQbf9v0Hcqhnju/kTUV1O9ej7Ig=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_nvincrement.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "783784",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "z0nlen0tK0HAfG+48e+YPXAV5deO24/zk+5DsH3ggHmA/niECGGHg4mfY2B/s/C15eCVoQebaBox+F0jSc+ydw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_shutdown.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "775800",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "t6NEvGUi80WUcQQJyHmjO68h6LUMbtFTpDAi7OOKDKqAfqOaEdNQPM0OTcDZsIYn53zKyr+qtcwhgWT6K/upng=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_create",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "242712",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "OA+yxOzvrbS6V/slwqwTY6+v5KrqxgNAkhCR2AFtVUY2WCV6fhzHwPMSmOstMHH6BS2IwdhSJK5KMOatmW48IA==",
+      "buildID": "23bdb69feed46c8ac6f136c609350dbb",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_getcommandauditdigest.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "786160",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "PiS3i1nHS837nLN4w1ufISUX+i4kDZYzewQlPKDQ5u2JFBYEeyzncryTNVZD2O4rihVzRVTAOtzuyd51kMrcFQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policynamehash",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236240",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Nvm1DNyYTYX4Ndd13hzwI9tJahkpHJEyOcfEfISEOtUpq+AK0xilob+KAMVfw6tiHmC6FeWENukSoN8zRB8/qg==",
+      "buildID": "e9e6fcc059c93afe94ff4aa64ef7ad0e",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_print.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "796592",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "oHyPTcqIuXn5581TaxK5Dgxt1WFIXs7Y+Mc9flhmsZmBiHsllMYoLiLuVjkIKJJBkYaVLaxb5/xIO4dRmy4eDg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_print",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "240384",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "IAWcSSgvxLXSEoFqftK93FNWeaMfn3YBH3P0xVm/JvPewBwAKgXgr6TICBoOW8aRfLbmtlfXvtRA3XJa57XWkw==",
+      "buildID": "bfa862e77e66a351e5e2f35847f18306",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policyduplicationselect",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236336",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "K1trO1htFAdZNmUiuSpUJ4teGqUa+EiJQ5F5sw9e3SoowlmrIFSY6Zoont9cCfoZXVsGWYCZ+xLEKhaYwL8QMQ==",
+      "buildID": "afdba91fd706c83dbc591d0a4cfdd2dc",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_createek",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "242360",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "8qNRRuv1koibpcK+DzBUGPW1412AdW6WcRBp6TIQ4M/H89IKEH4Yyxs5UKN5QDyoP4/fSTiJKWvuU/okXZMJTQ==",
+      "buildID": "8680e45a5454f194337575057908d288",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_quote.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "815064",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "qzwVCz0VM/yOruaJyiiYNDXszIjwAaQ1hrh7Lu7iK7UrztC5AHZlAmPRwqFqEDV2sYFah3ztqNSEp66qXUsYYw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_quote",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "258848",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "hExRcFQQsv3xIkt3xBCN58Wfw7ycxRr0Vmey8FzPH1U+AcoYw3MLUkOtkrNOct0b43rcbr3eQ8kK/P6SeAVMIg==",
+      "buildID": "ee6dd9fd861907e383da9f5647bdb883",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_clearcontrol.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "783648",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "KvOzAtEHUChu2TtPuMqfJOjjbo/avhUb01n84YXJiNrkU06s3q35rPKjAdiwzZqx2CADot1qS9oWLCJiOQJUQA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_clearcontrol",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236488",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "0gJ9rlf8PgmaAVLt45ILyq4XsdrMKtQ7oB6I051Z7+THTYFKDgcozq8SY67Ljd/3Gp2tfqepOAy9h3jCIm45CQ==",
+      "buildID": "ea622fd838abe72a0defe9599737d51f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_hash.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "787312",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "zaOE16w+9/e2WK/octX9kBwtWY8OgtKiYSjASmxdAYXyOjZq4jJSh6iXcb70FM2noWmn/0a5ydeC47anveelgA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_hash",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236536",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "NEWrDmo/m8tkomrPmsUNrtwUSOhJ7yZarnhUEMptwhmtsKoJuVh8p/v0ASqUW1hxJHsIDK7OV00DILB7p9n0+g==",
+      "buildID": "6c7df291fed9ed89f46290b20744d352",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_sign.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "800328",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "CbSC784wwMpgJU2Ic/1fZSf9ZKeXxfqaZaBhGyDBP+gD/fJ4AaIPyIHrULlHiRcPOvGYeaFaeQcBsotquh3cgw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_nvundefine.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "786112",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "66hNN2RP8cAdg0TXnFHyb6XNwxeIh8D9DcbzQDkq5StL6uEjQKmlAG8f884dH1c9REdOt+szjwE05boHBAq19w=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_clear.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "782848",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "0BxPseUkzUv+2aKzGfDHgPMvbvpUx2qxLQjAcmgS3YJMe8aiPCJRrLrhmbNO+nr1FgdO9yIWQe1TpNuvRTSaYg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_nvreadpublic.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "784776",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "fimocmkZZlJL+gmo4r7Y7jbLF4xj7BQlzfMojSrPZ+mWFqkG1+paSZKkE48JDDlyXjLAgLogYyeSmBp8aOZF0A=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_loadexternal.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "784808",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "wsthOkgF6BVoRfuHu21G6wT/5Kp+SGSHBs5dsZy4TWlRPmkwhoU+nQBQnC5RqUpoJeI4TGRpTEoxOkBw34JYgg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_loadexternal",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236488",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Fxi5+3RK37iQktr4Ca3BJWQxSNnwsHGnNLteHOWhKNO3hq55kf2adbb3/nrG7Xvb4SPAntp9bxrE/swZ30S2MA==",
+      "buildID": "247d0e4bc8cd7e8d2fe6291736bc8d28",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policycphash",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236272",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "BzcAWEkeB7ZFIlOL8uDD7NaJicZQjt3VhPtUPZz20BmE/mlLZXt+3jwBiG4vgk9Sf5h7IvgfsywcYc+yFORsJA==",
+      "buildID": "e3b6418b283336c84abf5eb72ed56fe4",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_testparms.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "779576",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "xWi5njmhObOz2z7zWmVbIArcyj4irongGRTyAN3BXPagumSiPy1oSRr7wCQsNwUWoXj8qQUV18u/zpAjfZKDsA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_testparms",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236088",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "PWyoJKStu0du4x6BsLSunNuC3n4cX9VVB7abWuDqg6x1sbGCX7d5mETgy61UkLjocnBJzUxkcN1u5vHSxIavZQ==",
+      "buildID": "7795ff7f9827319e1d2b62afeb573f8f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_getcap",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "253248",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "0zO2dy7fasFg9PljE2S9fVCtsPmgsBv3q6fMfNG8uFV862t1dVnoIAqa0Hpm74+iErD5PYt6Z6EtSz+fM4eN+w==",
+      "buildID": "87459167930bde15f168991bc86b537f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_sign",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "240856",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Dnj1ztXrCjP5Gqf5wMjguBVFZ0vlsC6zf0NgMLvYrDmNjNvvV1tZTTfUoyRUgbmLRNOhm2oh2dJPJ0SGSaXVYw==",
+      "buildID": "d74a7fe0e440f1ba78ed7c36d954e83d",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_hierarchycontrol.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "784064",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "mBSyvjC4ss3GchGYCt4zmFl8VwNb01pRODYYG+k3cvWMfSttiLzNEShvwD2X1q4cutSMv6fJzuS0/yRbGH+jcg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_certifyX509certutil.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "790920",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "WKLnVX/PB5gpRH5N1Z59idLzvrJ6LYAj4RhiO8miu/ssVaWvfLQIRTms9or6wm6yMeBMVx9+Q3HIIrXg/hLKuA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_certifyX509certutil",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "241592",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Zw9zoRtp4ay4RoyD1mGrZ/PRfs7xE29+YNbxiEmJKEiAfcIcZH1qIGwFrfESNfVINB0BJPco2yxlwQ7eXHp6CA==",
+      "buildID": "34ae363c2f7b278ffd0445cbc09c3451",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policynvwritten.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "777984",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "tt6vXx1NeFcbF6H2amIst7nM0Kbtl97aC0zhpnq0q5vN5oWWtHtPsJlgb4kese3Qe1Qi4cJOKjyRriWe18UgxA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policynvwritten",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236248",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "vds2R9H5Bf8Xevbo7lrcLBH9eHgA906KTEmIk9WCFpZ7QThvuWAF1KwzatxHt3/A345V+REyYiyMo+aySVZeGg==",
+      "buildID": "e32f085444ce41ea35070895be13e6c1",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_checkquote.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "821112",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "arwyTaHBI+1SQ33RT/YlknOL7lVXY5/OTC1LgN6B/pByHnSmHF/xClFHLXJ6nHIv52yrmDkUiRF+uYFhFeMMiw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_checkquote",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "248840",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "mwjjeKpXG869wY4HN2vA0HTOkkdWQc9wduwY1ggZm07rk4o/5z1a7R1mYaVbmm+Ii3eAXpKoH0t0K4l1B9kALw==",
+      "buildID": "08f4c8e7b81d4cff34bf921741ffbe69",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_pcrextend.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "777856",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "yHDjdrZDkNs1bfNP5mQ4c027bHt1gYkR1ms5B2bGXhv4aTX5nUxDh7bfz4anyqVb2DbBPa6Kt4lsmNU5Mo1NKA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_nvread.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "799296",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "QXMB3pOdkw2DNoTHECFCBMdKmQr4ZLihKESzg8PmLJhdV907Eh0BMieLlYYJ2G+aP6fExTBmlNVDh1QYqe6MwA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_nvread",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "241024",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "OgEfaT0aduRCBz9xE1CZF0chvir2xm2rlllRIE5yNkBQvp41sQuCz6qNIrKMZknz/yoZfYuFrFOzEEKYutwxFg==",
+      "buildID": "a0e30f3b6fa573ee211d6c569994818c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_changeauth",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236840",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "DFqBpehQ5KUd31c1gJGQJuVcv9/pGqCVIUh1D4nlKQlFSjiDj9RZJux+BIqINDsQFOIb6mijVuyOZuNy6e27ZA==",
+      "buildID": "f55d5bdc5989c93588dc83e4829624f1",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_shutdown",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236120",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "AU9KUrNm6Sgtvdr0igTaxO+X5fyFgpWIWOx1dKPbWSFJqD34xEdCGq3x2fCBUe0//T+OAy94IC93n85YURoQvA==",
+      "buildID": "0948066bdae632b99d1c4ce6c12a127f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policylocality",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236248",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "1giq71pu6KkvIEM1p5IDbe+Z6bJso8S7Q4rda4YioCeqGxuml//IuCz7k0zOhrOy1+njuwdTOLK8USGCwFx4Hw==",
+      "buildID": "43b4c7cd38e105ee403254dffdbd4a0c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_setclock.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "783296",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "HJfMDFmv5iEE7LtGZtJ1QkfRMCfbvlF6BiKWIgVW4Ppfu5PTMoyRo6pFVbJj/YpW+74F8jIyh/mz+9HHweTz6g=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policysigned",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "237400",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "elwtCljEEvjCApvs9pCrZJlqNfFNaywrO43a2K9MjutfNvCJrp4iF8xUcBrERtfv4wtWM86u4XIqbZTrHYc2ag==",
+      "buildID": "576c38ab47f4ba44c0fd2bfcfa6aa52d",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_readclock.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "775304",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "x9TWwpLEdoQh6mVKCAdLDGxIaLxWo5hioUk0JW24C+tNGN0UGoQJj6hSf18HL3GuFYJs24phZ5hyZpwEs6cVaA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_readclock",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "235904",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "0W99DK2ZuPBNbPpuJWelnlCUXySIwXFd0zcxIq3wKmpbDJF9TLxsCe5I+OSmmym+KGZCOMqjjbtGQv9On1TCbw==",
+      "buildID": "c50a84b574ff69edbce0d340ce69caf7",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policyauthorize.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "777504",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "UPI0EYjlC4Dc3xgcmAXqy3xRBXG4bIYLJVtEfTU/EgqErSNgy7pp7PiudkIfmxjI5BA3ixMyAuxE/vBAm3gtIA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_pcrallocate.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "782832",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "DOw5knRl/DnsFqW4ir8/8MuI65QpxAtg5qezn7ZpgfVN4VmBEZfiHUBdTSpiS21P9yDpEkNhp8EcgcAGjX9bHg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_pcrallocate",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236536",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "+M6CuKMcE0f5gKeI9yIFKiFxo/a2Yva3Jx0xjkweWBb5+9T7PqBPiYRZt8muE616hf/k0SRJg7Fh4yYvsEw6KQ==",
+      "buildID": "aa3c4be935b21ab2a54e497c18ddc621",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_rc_decode.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "776840",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "xo500AoLHyK5q9XuZwbSM33iTR67BhsyRur+ievDoAhvjf3YYP+WBfjuZ94zkf2LjX0iBBBRt24oI6z5UO9oIQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_rc_decode",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236072",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "tz3SjurXky2u8bYx4nFm6Awsxk1Odoi816U/NiXJbt74KT8v1s/ksuxmkPcrf8vofSHnvD5EHV4MmrL5JSAl4w==",
+      "buildID": "7671e7ffd7ce0bab0b5740fc0db7f4dc",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_pcrevent",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236320",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "DZvo0iiOEnMf2zyvff1iayhsLZ8DI7bcIoswzdP+ZxeJj4ugfcejnsRgN/ViVqLwqyO48S8EdF62RwKXK1Rq2A==",
+      "buildID": "ad13807f154a84d32352ab4a1cdf2f19",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_gettime.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "787656",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "0/r/MHsCSk0iy5AvysEpfNWPnGa9oSuLY9WhMHNyVKTcsSnkUt9eq6J2HKUo78cUuj8d97Nbfgy1JaPRnFeG4g=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_nvwritelock.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "784392",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "FYD82exOtHPq0Dyw+JybL316ZXG0ghT17bLltYBKJO2xTSX3xsKPc5Xyvymw/UnotJ58O0XEC+nC1FP0nDNPhg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policynv.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "787536",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "QsLpazLW+5vvgs3OdfuceO1/VGSFaiQ63dFkEm38Tsiub16/BJEsnhEyt3qruyYXMFxwCRb6u0C/cnK5/pornA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policynv",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236672",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "qd+jE2z4WXyg92l2zczbBH5t0AbM0ibWO+3rmW9G9Qdz+Q0k7jOxBMu8BVDyNh4B5ljHeGxuaQ3u07rN30u4zg==",
+      "buildID": "c42e204b5d9c07b879eaeadbf81b32fb",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_makecredential.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "787944",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "veTMssZcrrWKRychddeCrBw7H/1W88rjlBMI+8sexmFGiYf77eky9RyW7RqzDJ6xpC1wexiP2W8TyTRiKWWSOg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_load",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236504",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "drq53dLtCKXneC06P3ZG3hbm7I24z8qaILGixlBOyNuK/uknKN4RaAfv9/wTZeQVUK0ex+yqNmHQQY0RJOxXNg==",
+      "buildID": "b6b2ab9b1575b9c73661c1b2e1c2e1e5",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policycommandcode.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "788464",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "o0AtJ5KQYgTyzqcylElmtN7uFeulnSw3iqloWhUaI1fZwet1VZDvH/Z06a6+EbaZDw0NubkjMFXSSWuaRaEqzw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policycommandcode",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "244640",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Lmt3U+BntbrZJqacr1ABBtPSRYcXvlSGuQ4VDnjb21+gF5dOxDNpoi5ePxUtViGGGH2I58ZC1qprK6tKLduqug==",
+      "buildID": "b2925575bb4a58b2c6208f4e02c050ba",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_getcommandauditdigest",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236528",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "5LbydGhYwz6HDAauumaR7ilcNdl70M//G/mPc2pvnZt1VUXfUEhqRskSNt7KNqLtIVw4b7MweWJ7bCX1gP2yhg==",
+      "buildID": "4806e246c8de90dc8ce7b3e294e75530",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_gettestresult",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "235968",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "BQW9pNxdoJXaPPshhMea5RJ4ou/dTZf/q+hRXSTCp0A9D1LC49PgxrTLjIl3RNW+nbSX/F8T39nLbOxCgrvv7A==",
+      "buildID": "e9dbd9d3cf1d24373d34815f0f236e5b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_certifycreation.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "793016",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "hUlRq912FtFpsCHxWWuJtP8fCkrgxGTQno5ELKNq6UegXidBjCvnnBAe/jSbxbMqYIPm1wHzyrIvOdM6TAKyTg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_makecredential",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236432",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "cdM3d25WQ6uUoF12sx3hJjES2ewHsekj5d2tiDrYzCIQvX4z7YPesFo1GQCjlIc1l+OnriDN7Xh3i0Bc0qBaYA==",
+      "buildID": "46f3969aff9d35546582739a5951378b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_nvincrement",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236424",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "iaGakw5estau/jhYYvcDpJT6Zqxw4h/VU8SvvETR8ENLHR8McchahYG1R559wAccXRB02TV6I4DXPe+GByA/qw==",
+      "buildID": "cc3fe518edfb16e93e54830cea7f8a9d",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_unseal",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236568",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "98P/Yid/pP7RndKePfCWLvLC+YMVa3DXZqs2wrruO862embhDPJZedcRGcCnHIacGOhKV43cfnyuIq0qluiQYQ==",
+      "buildID": "a58e23e0a48cfbb86ebcd8c7833f0911",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_pcrextend",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236112",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "XQ7v4jl5jdc21V9tyCpK7KXn0gqNI3UJEtjUEGHmt+vvhPc9aqjBVVpYxhKeVc29bumtxMECS8Th4WBnSVYPvg==",
+      "buildID": "9842bb63b18612de0c6351b7c9280d04",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_send.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "785392",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "tuIikUZ1Xz/Tu7pRG1/bKEseHNrYM+pCSbiSgdvJuZwaLiajH5ZI63yB0eT2LJIw7ZDyniO9osT3EwS3ucV9aQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_send",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236192",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "hbjLW8sfBF4etUimBZF/0Xmrc1LEpkU80f9TaR5LGypyl+I4DRp32G8N0A25DbkDIShfcw/pS0f+yAUMn1+p/Q==",
+      "buildID": "f7d482a1c04a6b20cefd1bffb048d7b7",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policyauthorizenv",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236504",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "hGMOBzbFEdYsvQh4mok76izv0s/Q388b57fcbb/txH7ycPcHqYBq5sF0s0Pql+ZLbef17AIBRXfukK7CJ7MyDA==",
+      "buildID": "3b384a7ca59d3ab5009bf1e836331161",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_geteccparameters",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236176",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "5Cocv3NxxIgqn88WbJlHzkRm7eHEr/CggHV7alKCai4l1CzIu8EY4gmRsvf7R4X6vu7JiA0EhTu+BRJ1rt2WpQ==",
+      "buildID": "2cd7fbbf830a66df8a8f3868186c1ed4",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_rsadecrypt",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "237216",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "zQnvApYZbuwfiagJEtnfkFF1od2ufP07JJg3otsIfbaJ3mQoJW+S+vD890MkxrBtgOfmT7eNm5mXQr1QNImkUA==",
+      "buildID": "eeea1962926ea298a7849b9f062eb6d1",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_duplicate",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "240864",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "nOni+RcR2i+7IJK+nxKsBKaBZVlT4EmwbgpoVFLpil54UkBMAYEIO51/xw0gadFM97CJ4p7WaVvZTzkBFXi9AQ==",
+      "buildID": "adbeeece5a2697979e2d5bfc0009bd5a",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_rsaencrypt",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236952",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "QewxCSaiXUs4fOBA0psjXPOJ25bK774RGktasaob/8rd9K0gUhTIhf9lqZuiTRos0gka2hlh9W6vuMdn0wtuwg==",
+      "buildID": "c110abbe90b0e704873761245d70ad59",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_readpublic",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236264",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "t1J6NHP3hAv3loFaSgRyM7j++gJgu1xDtC3kOgo1TIBue+GKye5b2XZ+dgjz5Gqcv2b5Jl4gOXKNGdBhzr4hHw==",
+      "buildID": "bd75ca10e3656759e9f2a340f3ad1d7b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_createak.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "799216",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "IGxV9WCDsuqMrX4HmI2TIWnNJq9hDwXYLU5WeIM3GPKEkNO21Iavj8eycG/Fc1cjbV9FOx6yUl8KqascNn0CGg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_getekcertificate",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "245776",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "K+ZZ6qPp1h45c6dA6G8PRNE3goI4o9x//ku1IUL/9nWqaPHMed+8Tj3Bc0Z1lZFm6OgsN5RYY8p9KWqwigXyCA==",
+      "buildID": "4796f7e916d5f97add9d269d7e794a64",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_nvundefine",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236528",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "8csZ61wV0KiIq3Vr40Ud6r7/3+yHvnPg/4qjP3WiNnASQScwsgY8/h3nDlBewZMVCsZEgn1cvVryvEZfrL0xAw==",
+      "buildID": "272e403320cf83a43f579672a76819f9",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_certifycreation",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "241000",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "87uQf1Vj30fXynYuEM74c7E5AtWd9QHcphS82MHNko7oYiadw7WMt2roAXtP5wB/R4PK1RNAUnTN16dR7RDIVg==",
+      "buildID": "6be824a8fef11a0c0399b53c76472cef",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_stirrandom",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236312",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "b/4PZJrfKao6uvKe6+Bqn2dheeWMQfyBeloIltDIv/Vx6yUR0fSHEcVUZ/iOqdpFFH5Xu1xdeKOS0OYuwlhbHA==",
+      "buildID": "77b8ef1cb0823b693cc32691050413d3",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_dictionarylockout",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236608",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "v+ePn9xXRylYd3Y0CBj65Wimbxebbahm7utczGJBJElv6nxOaBKYpJFE5eJWgrp+KtSfHwIm/fubpqlmnqsfIA==",
+      "buildID": "1c047b8c1ddef1c5bdbeedef1f7f09dd",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_startup",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236120",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "nR4wRJwJfIkoXXQ/Ufw1dtYcxJ8bk1DwHNvHwmRYoCTtq8u9XWoF2sQ6YwesH6b+ADbZlGz4xxImBjOGNzD2aQ==",
+      "buildID": "aeb961eb59084e051f46cc78609a5042",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_hmac",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236584",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "4IxEth6QBuPEsh9WrSiPvQf6r2twEhMl4I5tNNYhMpEC7nKjUN1ShR5ptV99oQoJh7+lCblmmWf4hHAjthmdFQ==",
+      "buildID": "8ede635c6f9b0b29db3aeae08429dda0",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_eventlog",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "254368",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ect1CTuMorEAFCR249+4iJ2FSfiGzNEOgXZzRxekL6/Guev3+a196OATiP9ZizVcMTCPQ+zVFH/RjWgUFjYXew==",
+      "buildID": "4c5b10b37fbc9c5a173082f4505557d7",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policysecret.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "size": "785472",
+      "runtime": "false",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "IIk6SaFmGEDPvRGKdrOdLdXCZO+kyzkM21b05evf+ZRrUCd7kbaimZfMBnSbc5ylRid4MrWIpzrXohe1K7roSQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_setclock",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236480",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "sGU9i0B1Phfix+F6TZD6Xl+sHKfrlFTBPL/NvmS0E+vaandghDEkxYTdJon31KT62MtK4u81eQgA3O4V6a5rzQ==",
+      "buildID": "ddea181f977139e79d131204ea1cc786",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_hierarchycontrol",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236496",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "SBXmXrPRs4016lIAGYECgaB62jz0Gcgo4OcOSnaTQ4fRFwKY5VP0Xf8yl8GZ61cWJAwucbDy2aSExMO3uWMK5g==",
+      "buildID": "b04be0f1db6b3bbc65f04d2b4c814349",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_clear",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236424",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "/76EUF3/OF8gDvVlNFs1/G0U/vTnSpeiH4n0h3bWu2RrZ4mOwiPYyKiB/nwEO2oyePFHnJQWMsX7foF6t9GfmQ==",
+      "buildID": "14f2068206f7cd8668b915be75048b02",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_createak",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "241208",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "A5r1y/LfjDuAnabg1TSUh/SpoqTZwwuJ/dPSixnQOtkoE6rwMZf3M2i2NZ/cyPCsKNWRcpWglJtgOr11DSoKFg==",
+      "buildID": "e1ee86c368bc79068a5c7b0c2a61c2d6",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_nvreadpublic",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236048",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "c8R/Z9mtfkLWAVrXxPWu7wzojGc5kfS1LEITJzjRfYQWu1xQEcYZTq6tRwu7B//o2gPfcwSRvUVnYs2s6DsjoQ==",
+      "buildID": "c104cd777a5113d45523c5c0f57d5fec",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_verifysignature",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "241408",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "FMEi/l/L4aacWKPUIY0WYABxqCOHfO8UE/uvg2yuqjPrXcdxeDzaa18qYINO5+FgB9QEdCTjUpVPzIiJ92Y/wQ==",
+      "buildID": "e91e2902394752b4ac9aff09f63dcd77",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_selftest",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236064",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "tecaSSom/MLxSTConXso/3B6yczmGtpf7/Gk/qF/ccGmjhSBeKJ58BDkuhroyONOAZllIJ3qBvOZMUthIMAX5w==",
+      "buildID": "4aa5e877a8da8e46d87d811861223954",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policysecret",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236656",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "FoeBzgnuDT1RdzxAR11TA390y7ppsDiXDiEvg7/NeshSZxSLfRXr1jHUYw81MfSo2ySaiINMNqwMsun72uaCRw==",
+      "buildID": "00172e0561201165ee26d9b704a1b3b3",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policyauthorize",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236392",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "xI3jnaPMlEaupXR9L3+H8fMQ6vHK5HEI1UJMyu73tRNGYxA4dLbFdl5bSRHXIGHlK3z9MzzLPF+42N1/A7lT0A==",
+      "buildID": "8863e3971f3a4881139078c07d87735a",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_policypcr",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236288",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Jza/GRIpqN7yDnDci/XO15PqlXHM3fc5QDyTDwhTkhRlUlQgPs25p2JOBdGlz9qeuTMuZj1eIdXgk0W24jZcJw==",
+      "buildID": "f2e2ce095405c26623dc40ab52566477",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_pcrread",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236288",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "onTkgMq8rZSfD1WuH97TADdU2depCQlr5vAMdKeGG488Ys1dI1Dr3oxAhDIAkFsPpXk5X/eweyeVq8WgLFb40w==",
+      "buildID": "a5a419621e6fb6545d2694e144574253",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_nvwritelock",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236456",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "cmFBz1Wpe7rTkdfvqALLv/D3+EIdO6/BGi3UB1YKUzChGSXVEm1pP9RAPtK7Oh5QuXX71z9SR+m+j5de30432Q==",
+      "buildID": "6e5861ff753eaaece9e360340bed44fb",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/tpm2_gettime",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/usr/bin/",
+      "runtime": "true",
+      "size": "236528",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ZyvZJU753fm8EaCFj8TkK4/fx6J62OOprO3veckmY8EhwHCMBaqsnBM48nACWkqq7CDHw6Qej/TZyC66clihEw==",
+      "buildID": "39de290306f1dc8edc0157a23a69d202",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.security.tcg/0.0.1.00135T202311191043L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6444",
+      "digestSHA512": "scrK5lUQDnnlrJq4ZETmYctkp/d27ev6Hhf2AtcoSblz9uZDIVIEXF1+8+fBFXwW7wyefKhnxcem76gq300bVA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-esys.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "17",
+      "linkto": "libtss2-esys.so.1",
+      "digestSHA512": "HjubIAn24AMZMRkm5NAZNOqwsBheOcv2+YNxAyr4DhbC5AG00m/CuqA2H1VnUgbNTg/CcKthd/dtcaTpd6OePg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-esys.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "17",
+      "linkto": "libtss2-esys.so.1",
+      "digestSHA512": "HjubIAn24AMZMRkm5NAZNOqwsBheOcv2+YNxAyr4DhbC5AG00m/CuqA2H1VnUgbNTg/CcKthd/dtcaTpd6OePg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-mu.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "15",
+      "linkto": "libtss2-mu.so.1",
+      "digestSHA512": "B3A2qiXSpgpzMPNsePmWbRRGIOj6fFy/vrigJpeu4RbazDLUoTfvAChE08nVCS8lLhPYY5b4KaLJoTxUuOExCQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-mu.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "15",
+      "linkto": "libtss2-mu.so.1",
+      "digestSHA512": "B3A2qiXSpgpzMPNsePmWbRRGIOj6fFy/vrigJpeu4RbazDLUoTfvAChE08nVCS8lLhPYY5b4KaLJoTxUuOExCQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-rc.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "15",
+      "linkto": "libtss2-rc.so.1",
+      "digestSHA512": "DNby4SweOvrHu0u4LvvhMlW52UUuA1RD5oKzDJfBbvE+g0qR46M9edhBCSRZVkyU9V9bdV2yXaO8NH6xVeyKsA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-rc.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "15",
+      "linkto": "libtss2-rc.so.1",
+      "digestSHA512": "DNby4SweOvrHu0u4LvvhMlW52UUuA1RD5oKzDJfBbvE+g0qR46M9edhBCSRZVkyU9V9bdV2yXaO8NH6xVeyKsA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-sys.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "16",
+      "linkto": "libtss2-sys.so.1",
+      "digestSHA512": "oc8atugkJymb9kQoXymbFihYpVNwddTiZe2urfWMZcHe6crl74fYAgC/KVRLFLnqM+Wb+L5Qn42ae9HlPyx5mg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-sys.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "16",
+      "linkto": "libtss2-sys.so.1",
+      "digestSHA512": "oc8atugkJymb9kQoXymbFihYpVNwddTiZe2urfWMZcHe6crl74fYAgC/KVRLFLnqM+Wb+L5Qn42ae9HlPyx5mg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtss2-tctildr.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "20",
+      "linkto": "libtss2-tctildr.so.1",
+      "digestSHA512": "r8sBh1b5wnjNPtTaYzsMyuHETsSOtuvo2ZbOOI5MjAZ2uVMR6674cMZPoDj9oppG+KOT2ZnAUDD/jutXlK7VJw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtss2-tctildr.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "20",
+      "linkto": "libtss2-tctildr.so.1",
+      "digestSHA512": "r8sBh1b5wnjNPtTaYzsMyuHETsSOtuvo2ZbOOI5MjAZ2uVMR6674cMZPoDj9oppG+KOT2ZnAUDD/jutXlK7VJw=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libtss2_helper.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "19",
+      "linkto": "libtss2_helper.so.1",
+      "digestSHA512": "5saZE5JO/pVAtU56n8zpTT6pJlXp5Ftm+ZazoA/IR7A3EGfGoRbA0um7HLoWp3nCaE4/EHDcFxRCtyamAqHUwg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libtss2_helper.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "19",
+      "linkto": "libtss2_helper.so.1",
+      "digestSHA512": "5saZE5JO/pVAtU56n8zpTT6pJlXp5Ftm+ZazoA/IR7A3EGfGoRbA0um7HLoWp3nCaE4/EHDcFxRCtyamAqHUwg=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libtcti_tabrm.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "18",
+      "linkto": "libtcti_tabrm.so.1",
+      "digestSHA512": "9R/9noaog7MXthNmm2yY7+g5+E2GN9l+76GnmwbbiImC6uQElDI2b0rQ5LRdpR2p/gV+7DuUAiFJdc6ge6+pLA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libtcti_tabrm.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "18",
+      "linkto": "libtcti_tabrm.so.1",
+      "digestSHA512": "9R/9noaog7MXthNmm2yY7+g5+E2GN9l+76GnmwbbiImC6uQElDI2b0rQ5LRdpR2p/gV+7DuUAiFJdc6ge6+pLA=="
+    }
+  ]
+}

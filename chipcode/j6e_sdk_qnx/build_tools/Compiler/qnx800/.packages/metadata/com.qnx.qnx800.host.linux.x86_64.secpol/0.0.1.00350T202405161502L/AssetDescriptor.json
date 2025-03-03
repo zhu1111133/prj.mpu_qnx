@@ -1,0 +1,36 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "host",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.host.linux.x86_64.secpol/0.0.1.00350T202405161502L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "DAapQl9XXOF+sTwG+hH8Ac7h0+pBMNoC7uHN1bG9w5h1QqghkL2GMLCNDG9+xsyB/KFnYdoDlY+ZoePABYYXUg==",
+      "size": "1051"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.host.linux.x86_64.secpol/0.0.1.00350T202405161502L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "9Qo4NfCOLI3Gaj/B8SgaTm2dIiBTgGWnzNefToda4G+/75wjlhclUV6gm/WzwdIBxBpZpbuzoSTZCFyTJziigw==",
+      "size": "80"
+    },
+    {
+      "name": "host/linux/x86_64/usr/bin/secpolcompile",
+      "runtime": "false",
+      "size": "2049112",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "iagEXrMFgMMhwnj62aBYSDyopiW6ar/u6mIMYGdPSQkj3x3UvMBh9HMxecqE14ZAyeEMuKHjnOotqNGWoKO1Fg==",
+      "arch": "x86_64"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.host.linux.x86_64.secpol/0.0.1.00350T202405161502L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6560",
+      "digestSHA512": "3++BcgtpsKW11aIdA6/PR9rbg5I1+af490NZwXMWtOo6viP18R5VI5XQme+16YhGjOX83lCBbS38CcoJRIfS1A=="
+    }
+  ]
+}

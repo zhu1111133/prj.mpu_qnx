@@ -1,0 +1,68 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.connectivity.io_char/0.0.1.00443T202311201012L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "ERs4qu6l1BHXXgPx7X4kldj9HsHqqxEZmJZJXmfr0qurN7R7ocG38kNHnGyx9xEw5UQ9Mc+1qINV6Lsq8bjnNQ==",
+      "size": "967"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.connectivity.io_char/0.0.1.00443T202311201012L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "VJWQVd98C31CFqoS3WLEIhFkqR+r6B4aVCkqR+tpgbiZ7Sx5HUUrZtkfDod/fq/1aLLGl1Uqxv1xn5+7SJlMqA==",
+      "size": "279"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libio-char.a",
+      "arch": "x86_64",
+      "size": "1586288",
+      "digestSHA512": "dWDjDBS/Jb3wMpsZXtHV5GvoR7BMjdzmHfG8VIgXdVY/Ohs/YMQPtGYehvFV9BI1iVKa7lOzJi9wdAPEGwexoQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libio-char.a",
+      "arch": "aarch64le",
+      "size": "1586696",
+      "digestSHA512": "BJX3BhFVP07lJoyZM9XSPhH1hqQjnK3o6SLyM64gHOYaByopfuw84UXePcw8ldJe8+MelPHN1GkdiooetpqCoA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libio-charS.a",
+      "arch": "x86_64",
+      "size": "1586208",
+      "digestSHA512": "9nlGzb95Ok8l8TSI/1HlDNN+cg5ZA7fL4IGLUe2/ZA9L4roOYkdv3/Z91KcDNA5yzkoNd7VBd4GrGTHoQgl+ZQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libio-charS.a",
+      "arch": "aarch64le",
+      "size": "1585024",
+      "digestSHA512": "BmZHEG8LpZoIPM2gXBJGbQl4uoyEtrT1wjnoLV1+TpAct9XjKCINzcWQwQcGxp5vfNiG8/3B1M2jwqKytxB3eg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/dcmd_chr.h",
+      "size": "16561",
+      "digestSHA512": "Pqyuwo5aDtFIHfCTcXwOW9JNW/JFUYZ+LmwfGs504kq6DZ3gv4B0ouW3miZizoIos0FIbmy9lStd98A+ICugwQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/io-char.h",
+      "size": "12054",
+      "digestSHA512": "AlnZuiQ7JP1GvYyn0bvJPLr0BMI9/t/05tJXO/D7Ip/80fv0a8QgVRuBolAXRvPeUNA0rK+FCo/tkfGmpsChKA==",
+      "runtime": "false"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.connectivity.io_char/0.0.1.00443T202311201012L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "137",
+      "digestSHA512": "kep5TRVI0kSgwLdwsGbRs10bj5Q5w3kaSQ3cAv0Rn5WYR+3aBD0TFpiEKcu7uIo3y+N4G16VLrfFRmmupFixWQ=="
+    }
+  ]
+}

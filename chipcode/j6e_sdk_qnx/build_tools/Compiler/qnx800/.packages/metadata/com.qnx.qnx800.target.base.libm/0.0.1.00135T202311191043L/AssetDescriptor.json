@@ -1,0 +1,190 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.libm/0.0.1.00135T202311191043L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "DcthBoINUAaxh1ukReZ2Wsxb8khRBcLXkW/jZ5fBa52EdtbY1tZrJL3MhanF1B/+ikuDsCcyyN2PmHSKxtMkwg==",
+      "size": "1122"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.libm/0.0.1.00135T202311191043L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "YaTPbEl/vdSvYgnS4dMS6R127Mp3amb23dp0L82quFcXVcWMECQBMkt5HT90bF0hqoeUmm7IfAEhDZr84HHyuQ==",
+      "size": "792"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libm.a",
+      "arch": "x86_64",
+      "size": "3801530",
+      "digestSHA512": "xUCaGIlGh9nwfXFxFrQiOyDYZZIIWcyCe3CXzpmPgDgvcekA0Hq6lb65n0/ulIhwXILQuIEFOjos+nMoobTlgw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libm.a",
+      "arch": "aarch64le",
+      "size": "4124406",
+      "digestSHA512": "jt0wrs+t0fBKYxZkldWsFzcpDxK3z36+nP3inKgsBwdwFhD4secQrQ2e2F54GDmCQWqGeiyRbX+0d5f1S2COYQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libm.so.3.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "1004368",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "BqagU6hfUq4N+uMzEcFhSNWbFb7hBjqmTv1GBcuoN6Nfa2pU4OvEh2fVNLbkfyeoJc8IvR5Go0Q4XW16Cw+1JQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libm.so.3",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "243472",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "FFVwaKRgA2L1Jv9fJ/fKqYOuZC+U+ZhaTT+tPNXcoWNBypwHqctSIi2Tb0uv+HMsSosloHmcYqyDEr3WDh1ilA==",
+      "buildID": "9bd48ac7da0314fe9e4ad61b1a83d0f7",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libm.so.3.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "1075168",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "2/MHL4zKYkOXF8Awamy0fR4ab12pJLZ9MjbNG7In2E4S1+0OIXCdXKw7HiezvFEsNTLViZ1A0Bz81ZunTnUWKg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libm.so.3",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "293008",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "BOifGdlTyGgcjkBmTYig33NVATwi11t297cGDUxKHxelQen9Beel5BtAFEPR38NhYANprbJZjSvTUVeGVo86jQ==",
+      "buildID": "b221af3affb263f349f50d06c84bb1e9",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libmS.a",
+      "arch": "x86_64",
+      "size": "3820002",
+      "digestSHA512": "8ddcxRDrmwfUvezx9JQ1mQPqy0mdmgIZfrUC8RBnhNk6nblJyBofoTY+ZHIXO2PuflXtn8o9uVRborkkNpRXpg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libmS.a",
+      "arch": "aarch64le",
+      "size": "4143302",
+      "digestSHA512": "aL71eHqZzpI9Zy6d/Oxmnjd+lw4S2EvANMEJoBW2QfE3IaMTGnABucBuBnYQL5r3dwacayVVlT94rTq/5AVG/Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libm-sve.a",
+      "arch": "aarch64le",
+      "size": "4135702",
+      "digestSHA512": "du5h2+6flPCxuzig/1V69+eRZtZCKoD+syn4+aExvl9LhSV7ymaGcknNoWAuCavqV+5HRRgKAum8Y5/BsrTQXg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libm-sve.so.3.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "1078352",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "s/b6f4s+s9D5LkpBOxAia1XCHz83bJtHPHLJ5/0eI75U4k6bCWagHYBcVkub69c0c3J+uK6+TncQUKeDBjmhqw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libm-sve.so.3",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "293344",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Eo2Mx88uJhB0TnUQNz1Gfy/cyKTBqvA+dOmuxGHyqRESxDFVZbefF+zV6VZ3FqcPH09s9XLsZHNxhCwdQ/iPiw==",
+      "buildID": "78173a2bb6ccef3f8d0de14fb855354d",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libm-sveS.a",
+      "arch": "aarch64le",
+      "size": "4154734",
+      "digestSHA512": "nRM4Th2SDPG0WjucseBcapPKPmu5kAsIWWxpM6STiMeNknFQ97kq/3H0Plt3Ascrk7loDPvhs4cq8TGz97ykWw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/fenv.h",
+      "size": "1031",
+      "digestSHA512": "WOcWPvxuQPiF47e9cvmfvd4MJUsisAqTLWpTIkwH0+Ln+rlM50oh4EDqBrCaCEN1cdICKAnMjLPLPI7UarUbpQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/aarch64/fenv.h",
+      "size": "8107",
+      "digestSHA512": "1BWk76BM09/j5UuI3aSnBaiQHBlaZ0NKFL531dkWPjxLc4nXKLtMsrQqpItGLzqo+2QAzI2hkaYZlXv4cpnb7g==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/arm/fenv.h",
+      "size": "6732",
+      "digestSHA512": "OZ2gYEvYjWzbFbGwvEXhfABYZMyuB5ktITf4AOsOaQtCrbUSnPnNT9I7JclOo/67Y4H0hglrWx3jdEsU0JNoqA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/x86/fenv.h",
+      "size": "10082",
+      "digestSHA512": "x4jip4QzOskOC9tY1To97Bt4al4xkxMRk6gl5fZNwO0bq1kTcUGQPxZeBLQtsFnOoObOlzq595hRTmosD8fk2w==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/complex.h",
+      "size": "4319",
+      "digestSHA512": "DjrFVB+6liVnH96Vy5mtWjmrtOk5MdVySpR3aFsk5EiHLGsvE+QFKg+0MN3JZDcbrLqyj8o3GP4qk1AQfH5Wyw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/math.h",
+      "size": "11847",
+      "digestSHA512": "1Dv7hn2hv6aE3JL/9oAj2zM9xwbRDdorJ3gVWBeLeXbCHRLaxrRP3EJCn8aRBt7cvMMgyAPy8imn73AQ7HyFVA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/tgmath.h",
+      "size": "9318",
+      "digestSHA512": "Mpykw5pv1bZDYaHyLww6eRJauwQQS6hzNyigiyI/r4bXmIE1UFvdcvX56Vh9eyLPA4THfSYMatuisO8cEj2h9w==",
+      "runtime": "false"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.libm/0.0.1.00135T202311191043L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6444",
+      "digestSHA512": "scrK5lUQDnnlrJq4ZETmYctkp/d27ev6Hhf2AtcoSblz9uZDIVIEXF1+8+fBFXwW7wyefKhnxcem76gq300bVA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libm.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "9",
+      "linkto": "libm.so.3",
+      "digestSHA512": "AvrypwW4OnLcd7OVkNs8GhY4hUL+X66hdfwvSfErjGzVv16tR6rXAnmm/5LlI7oWORCJRppVcpz86626g1TdgA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libm.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "9",
+      "linkto": "libm.so.3",
+      "digestSHA512": "AvrypwW4OnLcd7OVkNs8GhY4hUL+X66hdfwvSfErjGzVv16tR6rXAnmm/5LlI7oWORCJRppVcpz86626g1TdgA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libm-sve.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "13",
+      "linkto": "libm-sve.so.3",
+      "digestSHA512": "spGuakiX7Oa2ieEq/E2BVZ8LRo4oViY9q3cH5VrIU8bXPkULaTw5QtaLmvr5wjIfRtZet61UFDMHpSBv9jds1Q=="
+    }
+  ]
+}

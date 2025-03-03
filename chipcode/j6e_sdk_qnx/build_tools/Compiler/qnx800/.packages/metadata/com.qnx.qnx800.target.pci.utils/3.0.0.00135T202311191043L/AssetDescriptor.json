@@ -1,0 +1,100 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.pci.utils/3.0.0.00135T202311191043L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "ad3KGPdszM1IS4JXQeLAcoxyYP8K+nFlGfrkaT89e195C861iXPta4V4jw3dPwMVwlKX/ytWDrT6M+ihPxB/4A==",
+      "size": "1393"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.pci.utils/3.0.0.00135T202311191043L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "XVFcAOmnOFnn10IpoC+sSbNpQ9mdXbtzhT3PBsMnfvBg7Oo/u8jZkvl4WTveb6Ep1NMTsUE5MMewu31vb6jWFw==",
+      "size": "372"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/pci-tool.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "5259376",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "uZ6A/tptzoTOhTmtFpvbs5oe+R1vHHgU2fgoatd5H7B40rJvUIU6tXxQo/TGKepcbi+PvvlgmaXo2g/vFW3Umw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/pci-tool",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "5046392",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "OSxSCnDnCSWDvlQHnqg76JM3mHGJpu3oj8/ywNYDTFA4QMWyoRQIY7BwBxCuXMeETZnWjWsxcbUi359zg1M8dw==",
+      "buildID": "df16d6854fa089648e591068a3c78b1e",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/pci-tool.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "5226896",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "5v2DAok6bGtSczHXAQgKh2Za0n2I/HgRThViypHm6aMmweOjbI4Gm+mZxzaNiSpgG7YSqE1J6GJaWPNqjx8GxA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/pci-tool",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "5015744",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "aOzzyW2TUzgeBP4tNMCXYgUc6Ep5zmQlUXYUyuA2XsScMcMB/Q5eJ1EwQKNwKPU5akzmTT5ANP1zMDxubKiL2g==",
+      "buildID": "d9bdf63c56f637a1bb13301b9cd5cd61",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/rsrcdb_query.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "37088",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ocCaFnpgYB3MiUMpjzUJOWjS5Lv7pkbJlmzbeAjv0dogMLNoxpamMxDhp7w+MoMEcacunPZN7tPoyWpTWBAVeg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/rsrcdb_query",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "14152",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "nYXO4HKFrPlEUhfQSoQ/bdTG/GgVQEJTM3ST86p1WQ/jgYlRFQQGxz13VlXUxj9MjcKsK0hJQz0NQsztf6aYXA==",
+      "buildID": "33fbbb7da6cf210bc5fc57370afce006",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/rsrcdb_query.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "38080",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "sMoyOBh1JJKw00jRDCAPoniEmeACVa7jDFQqBLlcaGaSniJz8TESy+KKQJUlAL5T6SS2tRwR1LBLSMVQbRd+RQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/rsrcdb_query",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "15280",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "utE4rhx9kvWYIR2b/UKNTqTHLxynjIU1zXHrHDezyXNBNv7kPM21V/aPUJTb2+DcrB3CJ5Eq0q2AHOSaHC3wIg==",
+      "buildID": "5b43c56fe223f301acb0d2329fb87464",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.pci.utils/3.0.0.00135T202311191043L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6444",
+      "digestSHA512": "scrK5lUQDnnlrJq4ZETmYctkp/d27ev6Hhf2AtcoSblz9uZDIVIEXF1+8+fBFXwW7wyefKhnxcem76gq300bVA=="
+    }
+  ]
+}

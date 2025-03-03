@@ -1,0 +1,35 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "host",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.host.linux.x86_64.gcc",
+  "name": "Tools - GCC (Linux 64-bit)",
+  "description": "Contains GCC, related utilities, and files for Linux 64-bit hosts",
+  "version": "12.2.0.00021T202311181403L",
+  "locale": "en",
+  "properties": {
+    "f.subsystem": "Not Runtime",
+    "hasSymbols": "false",
+    "f.swtype": "I",
+    "com.qnx.category": "Tools",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 21 - November 18, 2023",
+    "com.qnx.buildTag": "jenkins-800-Tools_GCC_X.Y.Z-21",
+    "com.qnx.buildNumber": "21",
+    "com.qnx.buildTimestamp": "202311181403",
+    "product": "QNX Software Development Platform",
+    "f.support": "Full"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "buildversion: com.qnx.qnx800.host.linux.x86_64.gcc (8.0.21)",
+    "primary: com.qnx.qnx800.host.linux.x86_64.gcc (12.2.0.021202311181403)"
+  ],
+  "requires": [
+    "eula: qdl (0.4)"
+  ]
+}
