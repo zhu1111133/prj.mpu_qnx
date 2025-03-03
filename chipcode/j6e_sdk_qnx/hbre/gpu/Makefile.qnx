@@ -1,0 +1,54 @@
+.PHONY: build install clean
+
+all:
+
+build:
+
+install:
+	$(Q)mkdir -p ${SRC_INSTALL_DIR}/lib
+	$(Q)mkdir -p ${SRC_INSTALL_DIR}/sbin
+	$(Q)mkdir -p ${SRC_INSTALL_DIR}/lib/dll
+	$(Q)mkdir -p ${SRC_INSTALL_DIR}/usr/lib
+	$(Q)mkdir -p ${SRC_INSTALL_DIR}/usr/bin
+	$(Q)mkdir -p ${SRC_INSTALL_DIR}/usr/lib/graphics/j6e/
+
+	install ${QNX_TARGET}/aarch64le/sbin/screen ${SRC_INSTALL_DIR}/sbin
+
+	install ${QNX_TARGET}/aarch64le/usr/bin/egl-configs ${SRC_INSTALL_DIR}/usr/bin
+	install ${QNX_TARGET}/aarch64le/usr/bin/gles2-gears ${SRC_INSTALL_DIR}/usr/bin
+	install ${QNX_TARGET}/aarch64le/usr/bin/gles2-teapot ${SRC_INSTALL_DIR}/usr/bin
+	install ${QNX_TARGET}/aarch64le/usr/bin/gles2-maze ${SRC_INSTALL_DIR}/usr/bin
+	install ${QNX_TARGET}/aarch64le/usr/bin/gles3-gears ${SRC_INSTALL_DIR}/usr/bin
+
+	cp -rP ${QNX_TARGET}/aarch64le/lib/libhiddi.so* ${SRC_INSTALL_DIR}/lib
+	cp -rP ${QNX_TARGET}/aarch64le/lib/libmemobj.so* ${SRC_INSTALL_DIR}/lib
+	cp -rP ${QNX_TARGET}/aarch64le/lib/libscrmem.so* ${SRC_INSTALL_DIR}/lib
+	rm -f ${SRC_INSTALL_DIR}/lib/libhiddi*.sym \
+	      ${SRC_INSTALL_DIR}/lib/libmemobj*.sym \
+	      ${SRC_INSTALL_DIR}/lib/libscrmem*.sym
+	cp -rP ${QNX_TARGET}/aarch64le/lib/dll/screen-debug.so* ${SRC_INSTALL_DIR}/lib/dll
+	cp -rP ${QNX_TARGET}/aarch64le/lib/dll/screen-gles2blt.so* ${SRC_INSTALL_DIR}/lib/dll
+	cp -rP ${QNX_TARGET}/aarch64le/lib/dll/screen-stdbuf.so* ${SRC_INSTALL_DIR}/lib/dll
+	cp -rP ${QNX_TARGET}/aarch64le/lib/dll/screen-sw.so* ${SRC_INSTALL_DIR}/lib/dll
+	rm -f ${SRC_INSTALL_DIR}/lib/dll/screen-debug*.sym \
+	      ${SRC_INSTALL_DIR}/lib/dll/screen-gles2blt*.sym \
+	      ${SRC_INSTALL_DIR}/lib/dll/screen-stdbuf*.sym \
+	      ${SRC_INSTALL_DIR}/lib/dll/screen-sw*.sym
+
+	cp -rP ${QNX_TARGET}/aarch64le/usr/lib/libEGL.so* ${SRC_INSTALL_DIR}/usr/lib
+	cp -rP ${QNX_TARGET}/aarch64le/usr/lib/libGLESv2.so* ${SRC_INSTALL_DIR}/usr/lib
+	cp -rP ${QNX_TARGET}/aarch64le/usr/lib/libscreen.so* ${SRC_INSTALL_DIR}/usr/lib
+	cp -rP ${QNX_TARGET}/aarch64le/usr/lib/libswblit.so* ${SRC_INSTALL_DIR}/usr/lib
+	cp -rP ${QNX_TARGET}/aarch64le/usr/lib/libWFD.so* ${SRC_INSTALL_DIR}/usr/lib
+	rm -f ${SRC_INSTALL_DIR}/usr/lib/libEGL*.sym \
+	      ${SRC_INSTALL_DIR}/usr/lib/libGLESv2*.sym \
+	      ${SRC_INSTALL_DIR}/usr/lib/libscreen*.sym \
+	      ${SRC_INSTALL_DIR}/usr/lib/libswblit*.sym \
+	      ${SRC_INSTALL_DIR}/usr/lib/libWFD*.sym
+	cp -rP ${QNX_TARGET}/aarch64le/usr/lib/graphics/j6e/libmali-gles.so* ${SRC_INSTALL_DIR}/usr/lib/graphics/j6e/
+	cp -rP ${QNX_TARGET}/aarch64le/usr/lib/graphics/j6e/libmali-kbase-TBAX.so* ${SRC_INSTALL_DIR}/usr/lib/graphics/j6e/
+	rm -f ${SRC_INSTALL_DIR}/usr/lib/graphics/j6e/*.sym
+
+	install graphics.conf ${SRC_INSTALL_DIR}/usr/lib/graphics/j6e/
+
+clean:

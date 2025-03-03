@@ -1,0 +1,17 @@
+{
+    "log_level": 0,
+    "number": 1,
+    "config_0": {
+      "name": "can_config",
+      "spi_dev": 1,
+      "group": 18,
+      "fifo_size": 1000,
+      "num": 10,
+      "service": [
+        {
+          "type": "0x0205",
+          "sub": "0x0001"
+        }
+      ] 
+    }
+}

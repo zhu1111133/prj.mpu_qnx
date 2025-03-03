@@ -1,0 +1,63 @@
+OUT_DIR = ${MODULE_OUT_DIR}/src/ota_apis
+
+.PHONY: build install clean
+
+OTA_LIB_VERSION_MAJOR := 1
+OTA_LIB_VERSION_MINOR := 0
+OTA_LIB_VERSION_PATCH := 1
+
+
+LINKNAME = libupdate.so
+SONAME = $(LINKNAME).$(OTA_LIB_VERSION_MAJOR)
+RELNAME = $(SONAME).$(OTA_LIB_VERSION_MINOR).$(OTA_LIB_VERSION_PATCH)
+LIB_SO = ${OUT_DIR}/$(RELNAME)
+H_FILE = ${SRC_PATH}/include/hobot_ota_hl.h
+
+LDFLAGS := -L${OUT_DIR}/../common -L${SRC_PATH}/src/ ${LDFLAGS}
+INCS := -I${SRC_PATH}/include -I${SRC_PATH}/src/inc ${INCS}
+LIBS := -lota_common -lalog -lpthread ${LIBS}
+CFLAGS += '-DOTA_LIB_VERSION="$(OTA_LIB_VERSION_MAJOR).$(OTA_LIB_VERSION_MINOR).$(OTA_LIB_VERSION_PATCH)"'
+
+SRCS	 = $(wildcard *.c)
+OBJS     = $(addprefix ${OUT_DIR}/, $(patsubst %.c, %.o, ${SRCS}))
+
+build: $(LIB_SO)
+
+$(LIB_SO): $(OBJS)
+	$(Q)mkdir -p $(abspath $(dir $@))
+	$(Q)echo CC $@
+	$(Q)$(CC) $(CFLAGS_DYNAMIC) $(CFLAGS) $(INCS) $^ $(LDFLAGS) $(LIBS) -Wl,-soname,$(SONAME) -o $@
+	ln -rsf $@ ${OUT_DIR}/$(LINKNAME)
+
+${OUT_DIR}/%.o: %.c
+	$(Q)mkdir -p $(abspath $(dir $@))
+	$(Q)echo CC $@
+	$(Q)${CC} $(INCS) $(CFLAGS_DYNAMIC) $(CFLAGS) -c $< -o $@
+
+
+clean:
+	rm -rf ${OUT_DIR}/*.o $(LIB_SO)
+
+install:
+ifeq ($(HB_PKG_OTAUPDATE_RUNTIME_DEB), y)
+	$(Q)install -d ${MODULE_RUNTIME_DIR}/usr/hobot/lib/
+	install $(LIB_SO) -m 644 $${MODULE_RUNTIME_DIR}/usr/hobot/lib/
+	ln -srf ${MODULE_RUNTIME_DIR}/usr/hobot/lib/$(RELNAME) \
+		${MODULE_RUNTIME_DIR}/usr/hobot/lib/$(SONAME)
+endif
+ifeq ($(HB_PKG_OTAUPDATE_DEV_DEB), y)
+	$(Q)install -d ${MODULE_DEV_DIR}/usr/hobot/lib/
+	install $(LIB_SO) -m 644 ${MODULE_DEV_DIR}/usr/hobot/lib/
+	ln -srf ${MODULE_DEV_DIR}/usr/hobot/lib/$(RELNAME) \
+		${MODULE_DEV_DIR}/usr/hobot/lib/$(SONAME)
+	ln -srf ${MODULE_DEV_DIR}/usr/hobot/lib/$(RELNAME) \
+		${MODULE_DEV_DIR}/usr/hobot/lib/$(LINKNAME)
+	$(Q)install -d ${MODULE_DEV_DIR}/usr/hobot/include/
+	install ${H_FILE} ${MODULE_DEV_DIR}/usr/hobot/include/
+endif
+	@if [ -n "${OUTPUT_HBROOTFS_DIR}" ]; then \
+		mkdir -p ${OUTPUT_HBROOTFS_DIR}/usr/lib/; \
+		mkdir -p ${OUTPUT_HBROOTFS_DIR}/include/; \
+		ln -sf ${SRC_PATH}/include/hobot_ota_hl.h ${OUTPUT_HBROOTFS_DIR}/include/hobot_ota_hl.h; \
+		ln -sf ${LIB_SO} ${OUTPUT_HBROOTFS_DIR}/usr/lib/${LINKNAME}; \
+	fi \

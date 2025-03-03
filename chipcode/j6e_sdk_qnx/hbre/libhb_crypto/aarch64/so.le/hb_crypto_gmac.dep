@@ -1,0 +1,13 @@
+hb_crypto_gmac.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhb_crypto/src/hb_crypto_gmac.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhb_crypto/include/crypto_ta.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhb_crypto/include/hb_crypto.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhb_crypto/../../external/optee_client/public/tee_client_api.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhb_crypto/include/hb_crypto_internal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhb_crypto/../../hbre/secure_storage/include/hb_st_key_manager.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhb_crypto/../../external/liblog/include/logging.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhb_crypto/../../external/liblog/include/log.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhb_crypto/../../external/liblog/include/uio.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhb_crypto/../../external/liblog/include/logd.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhb_crypto/../../external/liblog/include/android/log.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhb_crypto/../../external/liblog/include/./ratelimit.h

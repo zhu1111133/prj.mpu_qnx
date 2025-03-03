@@ -1,0 +1,28 @@
+bosch_cam_deserial_lib.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/deserial/bosch_cam_deserial_lib.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/inc/private/bosch_cam_deserial_lib.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/inc/develop/camera_mod_deserial_data.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/inc/develop/camera_mod_common.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/inc/private/cam_module.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/inc/develop/camera_sys.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/../include/hb_camsys_osal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/inc/develop/hobot_deserial_uapi.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/inc/develop/hobot_camera_reg.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/inc/private/cam_config.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/inc/develop/camera_mod_deserial.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/inc/develop/camera_mod_deserial_data.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/inc/develop/camera_deserial_dev.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/inc/develop/bosch_camera_deserial_dev.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/inc/develop/bosch_camera_mod_sensor.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/include/hb_camera_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/include/OmniviIsion_Sensor_CustomData.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/inc/develop/camera_mod_sensor_data.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/inc/develop/hobot_sensor_uapi.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/inc/develop/camera_mod_calib_data.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/inc/develop/camera_sensor_dev.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/include/hb_camera_error.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/../libvpf/include/hbn_error.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/../libvpf/include/hbn_vpf_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/../../libhbmem/inc/hb_mem_mgr.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/../include/hb_gdc_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/../include/hb_gdc_cfg.h

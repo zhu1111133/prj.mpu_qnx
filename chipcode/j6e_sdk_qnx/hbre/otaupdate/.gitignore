@@ -1,0 +1,10 @@
+*.cache
+.clangd
+*.code-workspace
+*.sh
+compile_commands.json
+test
+*.o
+*.dep
+*.so
+*.a

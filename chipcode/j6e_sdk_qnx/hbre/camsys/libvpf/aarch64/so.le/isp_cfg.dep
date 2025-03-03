@@ -1,0 +1,11 @@
+isp_cfg.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src//vpf/isp/isp_cfg.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src//vpf/utils/vpf_log.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src//vpf/utils/vpf_osal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src//vpf/gdc/gdc_cfg_gen.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/../include/hb_gdc_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/../include/hb_gdc_cfg.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src//vpf/isp/isp_cfg.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/../../../install/usr/include/cJSON.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/include/hbn_isp_cfg.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/../include/hb_comm_isp.h

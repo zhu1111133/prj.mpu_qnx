@@ -1,0 +1,7 @@
+mem_qnx_allocator.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhbmem/src/mem_allocator/qnx/mem_qnx_allocator.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhbmem/inc/hb_mem_err.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhbmem/src/mem_allocator/mem_allocator_osal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhbmem/inc/hb_mem_mgr.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhbmem/src/utils/mem_log.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhbmem/inc/ion.h

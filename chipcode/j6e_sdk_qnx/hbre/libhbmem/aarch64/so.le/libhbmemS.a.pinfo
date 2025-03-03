@@ -1,0 +1,8 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/lib/
+INSTALLNAME=libhbmemS.a
+NAME=libhbmemS.a
+USER=skc1kor
+HOST=6dfc307bf402
+DATE=2025/03/03-16:00:07-CST
+DESCRIPTION= Hobot Memory Library.

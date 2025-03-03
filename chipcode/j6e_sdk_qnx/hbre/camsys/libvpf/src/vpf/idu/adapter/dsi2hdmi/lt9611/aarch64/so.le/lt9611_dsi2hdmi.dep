@@ -1,0 +1,12 @@
+lt9611_dsi2hdmi.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src/vpf/idu/adapter/dsi2hdmi/lt9611/lt9611_dsi2hdmi.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src/vpf/idu/adapter/dsi2hdmi/lt9611/inc/lt9611_setting.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src/vpf/idu/adapter/dsi2hdmi/lt9611/../../adapter_base.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src/vpf/idu/adapter/dsi2hdmi/lt9611/../../../../../../include/hbn_idu_cfg.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src/vpf/idu/adapter/dsi2hdmi/lt9611/../../../../../../../libcam/src/tools/host_calibration/json2c/cJSON.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src/vpf/idu/adapter/dsi2hdmi/lt9611/../../utility/ide_utility.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src/vpf/idu/adapter/dsi2hdmi/lt9611/../../../../utils/vpf_log.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src/vpf/idu/adapter/dsi2hdmi/lt9611/../../../../utils/vpf_osal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src/vpf/idu/adapter/dsi2hdmi/lt9611/../../../../gdc/gdc_cfg_gen.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src/vpf/idu/adapter/dsi2hdmi/lt9611/../../../../../../../include/hb_gdc_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src/vpf/idu/adapter/dsi2hdmi/lt9611/../../../../../../../include/hb_gdc_cfg.h

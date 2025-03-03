@@ -1,0 +1,3 @@
+hrut_ddr.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/hbutils/hrut_ddr/hrut_ddr.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/hbutils/hrut_ddr/hrut_ddr.h

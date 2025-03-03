@@ -1,0 +1,37 @@
+gdc.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/src/vio_interface/gdc/gdc.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/src/vio_interface/gdc/j6_gdc.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/src/vio_interface/utils/hb_utils.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../../../install/usr/include/cJSON.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/include/hb_vpm_common.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../../../external/liblog/include/log.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../../../external/liblog/include/uio.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../../../external/liblog/include/logd.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../../../external/liblog/include/android/log.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../../../external/liblog/include/logging.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../../../external/liblog/include/./ratelimit.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/include/hb_vpm_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../include/hb_gdc_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../include/hb_gdc_cfg.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../libvpf/include/hbn_vpf_interface.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../../libhbmem/inc/hb_mem_mgr.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../libvpf/include/hbn_error.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../libvpf/include/hbn_vpf_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../libvpf/src/vpf/utils/vpf_osal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../libvpf/src/vpf/gdc/gdc_cfg_gen.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/src/vio_interface/utils/hb_vpm_buffer_mgr.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/src/vio_interface/hb_vpm_interface.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../include/hb_comm_isp.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../libvpf/src/vpf/vpf_inter_interface.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../libvpf/src/vpf/vpf_inter_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../libvpf/include/hbn_vpf_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../libvpf/src/vpf/interface/chip_module_interface.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../libvpf/src/vpf/vpf_inter_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../libvpf/src/vpf/utils/vpf_cfg_parse.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../libvpf/src/vpf/utils/vpf_osal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/src/vio_interface/utils/list.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/src/vio_interface/utils/hb_utils.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../include/hb_gdc_cfg.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../libvpf/src/vpf/gdc/gdc_cfg.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../libvpf/src/vpf/gdc/gdc_vnode.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvio/../libvpf/src/vpf/gdc/gdc_cfg.h

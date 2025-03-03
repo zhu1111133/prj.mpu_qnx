@@ -1,0 +1,62 @@
+#include <osal.h>
+#include "hobot-uio.h"
+#include "test_libs.h"
+#include <of_fdt.h>
+#include "diag_lib_osal.h"
+
+
+extern struct user_stl_run g_stl_array[USER_STL_MAX];
+int32_t hobot_uio_probe(struct platform_device *pdev)
+{    
+    struct resource *res;
+    struct hobot_uio *hb_uio;
+    const char *name;
+    uint32_t module_id;
+    int32_t ret;
+    void __iomem *access_addr = NULL;
+    int32_t access_size;
+    struct device *dev = &pdev->dev;
+
+    res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+    // ret = of_property_read_string(uio_dev->of_node, "tag", &name);
+    // if (ret) {
+    //     printf(pdev->dev, "[hobot-uio] failed to get tag properity\n");
+    //     return -EIO;
+    // }
+    ret = of_property_read_u32(dev->of_node, "module-id", &module_id);
+    if (ret) {
+        pr_err("[hobot-uio] failed to get module-id properity\n");
+        return -EIO;
+    }
+
+    access_addr = devm_ioremap_resource(&pdev->dev, res);
+    if (IS_ERR(access_addr)) {
+        pr_err("devm_ioremap_resource failed");
+        return -2;
+    }
+    access_size = res->end - res->start;
+
+    for (int32_t i = 0; i < USER_STL_MAX; i++) {
+        if(g_stl_array[i].module_id == module_id) {
+            g_stl_array[i].access_addr = access_addr;
+            g_stl_array[i].access_size = access_size;
+        }
+    }
+
+    return 0;
+
+}
+
+int32_t hobot_uio_init()
+{
+    struct platform_device *pdev;
+    pdev = qnx_drv_register_device(NULL, "hobot-uio", hobot_uio_probe);
+	if (pdev == NULL) {
+		pr_info("hobot uio probe failed\n");
+        return -1;
+	}
+    return 0;
+}
+
+
+

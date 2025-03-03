@@ -1,0 +1,9 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/lib/
+INSTALLNAME=libvio.so.1
+NAME=libvio.so
+USER=skc1kor
+HOST=6dfc307bf402
+DATE=2025/03/03-16:01:06-CST
+SYMLINK=libvio.so
+DESCRIPTION=VIO library for XJ3/J5/J6

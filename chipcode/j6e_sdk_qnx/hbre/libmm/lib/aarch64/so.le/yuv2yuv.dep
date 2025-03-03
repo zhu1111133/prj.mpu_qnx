@@ -1,0 +1,3 @@
+yuv2yuv.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/lib/yuv2yuv/yuv2yuv.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/lib/yuv2yuv/include/yuv2yuv.h

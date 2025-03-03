@@ -1,0 +1,13 @@
+menu "bpu_group_ratio"
+
+config HB_PKG_BPU_GROUP_RATIO
+    depends on HB_COMP_HBRE
+    bool "Build bpu_group_ratio"
+    default y
+
+config HB_PKG_BPU_GROUP_RATIO_PATH
+    depends on HB_PKG_HRUT_REMOTEPROC
+    string "Path to hrut_remoteproc driver"
+    default "hbre/hbutils/bpu_group_ratio"
+
+endmenu

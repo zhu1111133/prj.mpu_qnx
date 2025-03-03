@@ -1,0 +1,20 @@
+camera_reg.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/common/camera_reg.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/include/hb_camera_error.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/../libvpf/include/hbn_error.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/../libvpf/include/hbn_vpf_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/../../libhbmem/inc/hb_mem_mgr.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/../include/hb_gdc_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/../include/hb_gdc_cfg.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/inc/develop/camera_reg.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/inc/develop/camera_i2c.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/inc/private/cam_config.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/inc/develop/camera_log.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/../../../external/liblog/include/logging.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/../../../external/liblog/include/log.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/../../../external/liblog/include/uio.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/../../../external/liblog/include/logd.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/../../../external/liblog/include/android/log.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/../../../external/liblog/include/./ratelimit.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/src/inc/develop/camera_sys.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libcam/../include/hb_camsys_osal.h

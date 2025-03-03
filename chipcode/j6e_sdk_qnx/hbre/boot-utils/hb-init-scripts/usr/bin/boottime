@@ -1,0 +1,45 @@
+#!/bin/bash
+
+GREEN='\033[0;32m'
+NC='\033[0m'
+
+spl_end=$(cat /proc/bootloader_log  | grep board_init_f | awk '{print $1}' | tr -d ',' | awk '{printf $1/1000000}')
+uboot_end=$(cat /proc/bootloader_log  | grep start_kernel | awk '{print $1}' | tr -d ',' | awk '{printf $1/1000000}')
+kernel_end=$(dmesg | grep "Freeing unused kernel memory" | awk '{print $2}' | tr -d ']')
+[ -z "${kernel_end}" ] && kernel_end=$(grep "Freeing unused kernel memory" /log/kernel/message* /log/kernel/archive/J6x_Kernel-*$(cat /log/reset_count.txt)* | awk -F '[' '{print $2}' | awk '{print $1}' | tr -d ']')
+initramfs_end=$(systemd-analyze time | head -n 1 | awk '{print $4}' | tr -d 's')
+appinit_end=$(systemd-analyze critical-chain hobot-appinit.service | awk '/hobot-appinit.service/{print $NF}' | tr -d '@s')
+
+boottime=$(echo "${uboot_end} ${initramfs_end} ${appinit_end}" | awk '{print $1+$2+$3}')
+hsm_sbl_mcu_bist_spl_bl31_optee=${spl_end}
+uboot=$(echo "${uboot_end} ${spl_end}" | awk '{print $1-$2}')
+kernel=${kernel_end}
+initramfs=$(echo "${initramfs_end} ${kernel_end}" | awk '{print $1-$2}')
+systemd_appinit=${appinit_end}
+
+
+echo -en "${GREEN}boottime: ${boottime} s${NC}\n"
+echo "    hsm sbl mcu bist spl bl31 optee: ${hsm_sbl_mcu_bist_spl_bl31_optee} s"
+echo "    uboot: ${uboot} s"
+echo "    kernel: ${kernel} s"
+echo "    initramfs: ${initramfs} s"
+echo "    systemd ~ appinit: ${systemd_appinit} s"
+echo ""
+
+echo -en "${GREEN}systemd service time:${NC}\n"
+systemd-analyze critical-chain hobot-mount.service | grep hobot-mount.service | grep -v @
+systemd-analyze critical-chain hobot-loadko.service | grep hobot-loadko.service | grep -v @
+systemd-analyze critical-chain hobot-defaultip.service | grep hobot-defaultip.service | grep -v @
+systemd-analyze critical-chain hobot-otatool.service | grep hobot-otatool.service | grep -v @
+systemd-analyze critical-chain hobot-appinit.service | grep -e @ -e + | grep -v "The time"
+echo ""
+
+echo -en "${GREEN}uboot bootstage time:${NC}\n"
+cat /proc/bootloader_log | grep "Timer summary in microseconds" -A 100 | grep -v "Starting kernel"
+
+dmesg  | grep initcall | grep -q usecs && \
+echo -en "${GREEN}kernel initcall time:${NC}\n" && \
+dmesg | grep " initcall " | grep -v " calling " | tr '+' ' ' | awk '{print $1$2"   "$(NF-1)" "$NF"\t"$4}' | sort -nrk 2 | head -n 50 | grep -v stl
+
+echo ""
+exit 0

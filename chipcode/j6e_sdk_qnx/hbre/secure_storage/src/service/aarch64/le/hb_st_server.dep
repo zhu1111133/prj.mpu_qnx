@@ -1,0 +1,14 @@
+hb_st_server.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/service/hb_st_server.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/service/../../include/hb_st_key_manager.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/service/../../include/hb_st_persistency.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/service/../../include/hb_persist_list.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/service/../../include/hb_key_manager.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/service/../../../../external/optee_client/public/tee_client_api.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/service/../../include/optee/hb_secure_save_ta.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/service/../../include/hb_st_key_manager.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/service/ham_restart.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/service/../../../../external/liblog/include/log.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/service/../../../../external/liblog/include/uio.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/service/../../../../external/liblog/include/logd.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/service/../../../../external/liblog/include/android/log.h

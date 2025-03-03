@@ -1,0 +1,4 @@
+md5.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/otaupdate/src/common/md5.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/otaupdate/src/common/../inc/md5.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/otaupdate/src/common/../inc/md5_bsd.h

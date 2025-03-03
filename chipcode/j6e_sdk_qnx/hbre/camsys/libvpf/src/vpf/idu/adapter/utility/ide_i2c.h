@@ -1,0 +1,43 @@
+/***
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2019 -2023, Horizon Robotics Co., Ltd.
+ *                   All rights reserved.
+ ***/
+#ifndef IDE_I2C_H
+#define IDE_I2C_H
+#include <stdint.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define IDE_FD_NUMBER 6
+
+int32_t ide_i2c_init(int32_t bus);
+int32_t ide_i2c_deinit(int32_t bus);
+
+int32_t ide_i2c_read_reg16_data16(int32_t fd, uint8_t i2c_addr, uint16_t reg_addr);
+int32_t ide_i2c_read_reg16_data8(int32_t fd, uint8_t i2c_addr, uint16_t reg_addr);
+int32_t ide_i2c_read_reg8_data8(int32_t fd, uint8_t i2c_addr, uint16_t reg_addr);
+int32_t ide_i2c_read_reg8_data16(int32_t fd, uint8_t i2c_addr, uint16_t reg_addr);
+int32_t ide_i2c_write_reg16_data16(int32_t fd, uint8_t i2c_addr,
+		uint16_t reg_addr, uint16_t value);
+int32_t ide_i2c_write_reg16_data8(int32_t fd, uint8_t i2c_addr,
+		uint16_t reg_addr, uint8_t value);
+int32_t ide_i2c_write_reg8_data16(int32_t fd, uint8_t i2c_addr,
+		uint16_t reg_addr, uint16_t value);
+int32_t ide_i2c_write_reg8_data8(int32_t fd, uint8_t i2c_addr,
+		uint16_t reg_addr, uint8_t value);
+int32_t ide_i2c_read_block_reg16(int32_t fd, uint8_t i2c_addr,
+			uint16_t reg_addr, char *buf, uint32_t count);
+int32_t ide_i2c_read_block_reg8(int32_t fd, uint8_t i2c_addr,
+		uint16_t reg_addr, char *buf, uint32_t count);
+int32_t ide_i2c_write_block_reg16(int32_t fd, uint8_t i2c_addr,
+		uint16_t reg_addr, char *buf, uint32_t count);
+int32_t ide_i2c_write_block_reg8(int32_t fd,	uint8_t i2c_addr,
+		uint16_t reg_addr, char *buf, uint32_t count);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

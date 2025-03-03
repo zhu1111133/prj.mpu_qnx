@@ -1,0 +1,6 @@
+hb_host_prov.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhost-prov/src/hb_host_prov.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhost-prov/../../external/optee_client/public/tee_client_api.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhost-prov/src/hb_host_prov_pta.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhost-prov/include/hb_host_prov.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhost-prov/src/logging.h

@@ -1,0 +1,9 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/lib/
+INSTALLNAME=libhbmem.so.1
+NAME=libhbmem.so
+USER=skc1kor
+HOST=6dfc307bf402
+DATE=2025/03/03-16:00:07-CST
+SYMLINK=libhbmem.so
+DESCRIPTION= Hobot Memory Library.

@@ -1,0 +1,13 @@
+hb_vdsp_mgr.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libvdsp/src/hb_vdsp_mgr.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libvdsp/../../external/liblog/include/log.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libvdsp/../../external/liblog/include/uio.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libvdsp/../../external/liblog/include/logd.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libvdsp/../../external/liblog/include/android/log.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libvdsp/inc/hb_vdsp_mgr.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libvdsp/../libhbmem/inc/hb_mem_mgr.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libvdsp/src/vdsp_ioctl.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libvdsp/src/vdsp_internal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libvdsp/src/utils/rb_tree.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libvdsp/src/utils/vdsp_rb_tree_op.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libvdsp/src/utils/rb_tree.h

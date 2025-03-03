@@ -1,0 +1,3 @@
+log.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/power-ctl/src/lib/log.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/power-ctl/src/lib/log.h

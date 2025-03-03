@@ -1,0 +1,9 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/lib/
+INSTALLNAME=libotfcrc.so.1
+NAME=libotfcrc.so
+USER=skc1kor
+HOST=6dfc307bf402
+DATE=2025/03/03-15:59:48-CST
+SYMLINK=libotfcrc.so
+DESCRIPTION= Hobot Otfcrc Library.

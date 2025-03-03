@@ -1,0 +1,4 @@
+mem_pool_tree.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhbmem/src/utils/mem_pool_tree.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhbmem/src/utils/mem_log.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhbmem/src/utils/mem_pool_tree.h

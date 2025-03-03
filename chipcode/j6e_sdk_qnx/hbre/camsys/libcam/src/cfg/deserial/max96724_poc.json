@@ -1,0 +1,11 @@
+{
+	"comment": "deserial max96724 with poc sub board",
+	"deserial_name": "max96724",
+	"deserial_addr": "0x27",
+	"deserial_gpio": {
+		"camerr_pin": [6, 7, 8, 3],
+		"trig_pin": [0]
+	},
+	"poc": "$/poc/max20087_sub96724.json"
+}
+

@@ -1,0 +1,16 @@
+menu "otaupdate"
+
+config HB_PKG_OTAUPDATE
+    depends on HB_COMP_HBRE
+    select HB_PKG_LIBLOG
+    select HB_PKG_EXTERNAL
+    select HB_PKG_BOARDINFO
+    bool "Build package otaupdate"
+    default y
+
+config HB_PKG_OTAUPDATE_PATH
+    depends on HB_PKG_OTAUPDATE
+    string "Path to package otaupdate"
+    default "hbre/otaupdate"
+
+endmenu

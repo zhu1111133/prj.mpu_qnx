@@ -1,0 +1,34 @@
+vpuapifunc.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/vpuapi/wave5/vpuapifunc.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/vpuapi/wave5/vpuapifunc.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/vpuapi/wave5/vpuapi.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/vpuapi/wave5/vpuerror.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/vpuapi/wave5/vpuconfig.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/config.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/vpuapi/vputypes.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/vdi/vdi.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/vpuapi/wave5/vpuconfig.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/vdi/qnx/include/hobot_vpu_user.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/../inc/hb_media_codec.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/../inc/hb_media_basic_types.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/vpuapi/wave5/wave/wave5_regdefine.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/libvpf/src/vpf/vpf_inter_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/libvpf/include/hbn_vpf_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../libhbmem/inc/hb_mem_mgr.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/include/hb_gdc_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/../../camsys/include/hb_gdc_cfg.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/vdi/vdi_osal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/vpuapi/wave5/product.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/vpuapi/wave4/common/common_regdefine.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/vpuapi/wave4/wave/wave4_regdefine.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/vpuapi/wave5/wave/wave5_regdefine.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/utils/misc/debug.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/utils/main_helper.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/vpuapi/wave5/vpuapifunc.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/../inc/hb_media_codec.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/jpuapi/codaj12/jpuapifunc.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/jpuapi/codaj12/jpuapi.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/jpuapi/codaj12/jpuconfig.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/jdi/jdi.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/jpuapi/codaj12/jpuconfig.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/jdi/qnx/include/hobot_jpu_user.h

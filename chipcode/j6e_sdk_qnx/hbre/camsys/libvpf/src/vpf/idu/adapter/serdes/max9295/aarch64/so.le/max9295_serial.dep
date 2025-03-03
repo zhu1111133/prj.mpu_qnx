@@ -1,0 +1,13 @@
+max9295_serial.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src/vpf/idu/adapter/serdes/max9295/max9295_serial.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src/vpf/idu/adapter/serdes/max9295/../../utility/ide_i2c.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src/vpf/idu/adapter/serdes/max9295/../../../../utils/vpf_log.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src/vpf/idu/adapter/serdes/max9295/../../../../utils/vpf_osal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src/vpf/idu/adapter/serdes/max9295/../../../../gdc/gdc_cfg_gen.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src/vpf/idu/adapter/serdes/max9295/../../../../../../../include/hb_gdc_data_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src/vpf/idu/adapter/serdes/max9295/../../../../../../../include/hb_gdc_cfg.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src/vpf/idu/adapter/serdes/max9295/../../adapter_base.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src/vpf/idu/adapter/serdes/max9295/../../../../../../include/hbn_idu_cfg.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src/vpf/idu/adapter/serdes/max9295/../../../../../../../libcam/src/tools/host_calibration/json2c/cJSON.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src/vpf/idu/adapter/serdes/max9295/../../utility/ide_utility.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/camsys/libvpf/src/vpf/idu/adapter/serdes/max9295/max9295_setting.h

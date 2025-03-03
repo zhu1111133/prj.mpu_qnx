@@ -1,0 +1,15 @@
+menu "stl_service"
+
+config HB_PKG_STL_SERVICE
+    depends on HB_COMP_HBRE
+    select HB_PKG_LIBOF
+    select HB_PKG_DIAGLIB
+    bool "Build package stl_service"
+    default y
+
+config HB_PKG_STL_SERVICE_PATH
+    depends on HB_PKG_STL_SERVICE
+    string "Path to package stl_service"
+    default "hbre/libfusa/stl_service"
+
+endmenu

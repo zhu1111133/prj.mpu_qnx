@@ -1,0 +1,8 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/sbin/
+INSTALLNAME=hb_st_server
+NAME=hb_st_server
+USER=skc1kor
+HOST=6dfc307bf402
+DATE=2025/03/03-16:00:12-CST
+DESCRIPTION= Hobot Secure Storage Server.

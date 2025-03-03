@@ -1,0 +1,9 @@
+LIST=CPU
+EXCLUDE_OBJS=watchdog.o stl_service_lnx.o run_stl_service_lnx.o
+ifndef QRECURSE
+QRECURSE=recurse.mk
+ifdef QCONFIG
+QRDIR=$(dir $(QCONFIG))
+endif
+endif
+include $(QRDIR)$(QRECURSE)

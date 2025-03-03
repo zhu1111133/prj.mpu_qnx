@@ -1,0 +1,14 @@
+mem_tree_node.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhbmem/src/utils/mem_tree_node.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhbmem/inc/hb_mem_err.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhbmem/src/hb_mem_manager.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhbmem/src/utils/mem_rb_tree.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhbmem/src/utils/mem_tree_node.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhbmem/src/mem_queue/mem_data_queue.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhbmem/src/mem_pool/mem_pool_allocator.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhbmem/src/mem_allocator/mem_allocator_osal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhbmem/inc/hb_mem_mgr.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhbmem/src/utils/mem_rb_tree.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhbmem/src/utils/mem_pool_tree.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhbmem/src/utils/mem_rb_tree.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libhbmem/src/utils/mem_log.h
