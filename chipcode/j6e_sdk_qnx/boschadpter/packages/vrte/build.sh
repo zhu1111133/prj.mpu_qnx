@@ -1,0 +1,99 @@
+#!/bin/bash
+
+echo "Build VRTE package..."
+
+. core-utils.sh
+
+function install_package()
+{
+    mkdir -p ${TARGET_DEPLOY_DIR}/opt/vrte/etc
+    mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/secm
+    cp ${ROOT_PROJECT_PATH}/buildinfo.txt ${RB_INSTALL_PATH}/opt/
+    mkdir -p ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/ara-timesync ${RB_INSTALL_PATH}/opt/vrte/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/crypto_daemon ${RB_INSTALL_PATH}/opt/vrte/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/bin ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/etc/ecu-cfg ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/etc/dlt_message_filter.conf ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/etc/dlt-qnx-system.conf ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/etc/dlt-slog2ctxt.json ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dia-diagnostic-manager ${RB_INSTALL_PATH}/opt/vrte/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/etc ${RB_INSTALL_PATH}/opt/vrte/.
+    mkdir -p ${RB_INSTALL_PATH}/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/exm-aap-execution-manager/bin                                                  ${RB_INSTALL_PATH}/opt/vrte/exm-aap-execution-manager/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/exm__prp_class1_SWCL_flatcfg.bin         ${RB_INSTALL_PATH}/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/log_rb_exmd__prp_class1_SWCL_flatcfg.bin ${RB_INSTALL_PATH}/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/phm_rb_exmd__prp_class1_SWCL_flatcfg.bin ${RB_INSTALL_PATH}/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/lib ${RB_INSTALL_PATH}/opt/vrte/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/nm-network-manager ${RB_INSTALL_PATH}/opt/vrte/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/prp-os-addons ${RB_INSTALL_PATH}/opt/vrte/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/rb-aptpd2 ${RB_INSTALL_PATH}/opt/vrte/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/rb-com ${RB_INSTALL_PATH}/opt/vrte/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/saf-aap-platform-health-management ${RB_INSTALL_PATH}/opt/vrte/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/share ${RB_INSTALL_PATH}/opt/vrte/.
+    mkdir -p ${RB_INSTALL_PATH}/opt/vrte/stm-project/bin
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/lib ${RB_INSTALL_PATH}/opt/vrte/stm-project/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/etc ${RB_INSTALL_PATH}/opt/vrte/stm-project/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/bin/rb-stm-shutdown-os ${RB_INSTALL_PATH}/opt/vrte/stm-project/bin/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/usr ${RB_INSTALL_PATH}/opt/vrte/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app ${RB_INSTALL_PATH}/opt/
+
+    # copy ecu-cfg files
+    mkdir -p ${RB_INSTALL_PATH}/opt/app/otaclient/etc/ecu-cfg/
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/otaclient/etc/ecu-cfg/* ${RB_INSTALL_PATH}/opt/app/otaclient/etc/ecu-cfg/
+    mkdir -p ${RB_INSTALL_PATH}/opt/app/pkgmanager/etc/ecu-cfg/
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/pkgmanager/etc/ecu-cfg/* ${RB_INSTALL_PATH}/opt/app/pkgmanager/etc/ecu-cfg/
+    mkdir -p ${RB_INSTALL_PATH}/opt/app/vpkgmanager/etc/ecu-cfg/
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/vpkgmanager/etc/ecu-cfg/* ${RB_INSTALL_PATH}/opt/app/vpkgmanager/etc/ecu-cfg/
+    mkdir -p ${RB_INSTALL_PATH}/opt/app/flashadapter/etc/ecu-cfg/
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/flashadapter/etc/ecu-cfg/* ${RB_INSTALL_PATH}/opt/app/flashadapter/etc/ecu-cfg/
+    mkdir -p ${RB_INSTALL_PATH}/opt/app/rb-stm-shutdown-driveos/etc/ecu-cfg/
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/rb-stm-shutdown-driveos/etc/ecu-cfg/* ${RB_INSTALL_PATH}/opt/app/rb-stm-shutdown-driveos/etc/ecu-cfg/
+    # replace /opt/vrte/etc/startup.sh
+    cp -f arch/$TARGET_ARCHITECTURE/startup.sh ${RB_INSTALL_PATH}/opt/vrte/etc/startup.sh
+}
+
+function all()
+{
+    echo "Start building all ..."
+    TARGET_ARCHITECTURE=$RB_TARGET_ARCHITECTURE
+
+    ./do_build.sh
+
+    if [ $? -eq 0 ]; then
+        install_package
+    fi
+}
+
+function clean()
+{
+    echo "Clean the build ..."
+    if [ -d $OUT_DIR ]; then
+        rm -rf $OUT_DIR
+    fi
+    if [ -d ./_log ]; then
+        rm -rf ./_log
+    fi
+}
+
+cd $(dirname $0)
+
+set_out_path
+
+echo "$HR_TOP_DIR/out/tmp_environment_variables.sh"
+
+if [ -e $HR_TOP_DIR/out/tmp_environment_variables.sh ]; then
+	echo "source tmp environment variables ..."
+	source $HR_TOP_DIR/out/tmp_environment_variables.sh
+fi
+
+cmd=$1
+if [ "$cmd" = "clean" ]; then
+	echo "start to clean"
+	clean
+elif [ "$cmd" = "all" ]; then
+	echo "start to vrte"
+	all
+fi
+
+

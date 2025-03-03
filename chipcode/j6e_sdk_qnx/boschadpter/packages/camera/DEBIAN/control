@@ -1,0 +1,6 @@
+Package: PKG_NAME
+Version: PKG_VERSION
+Depends: PKG_DEPEND
+Architecture: PKG_ARCH
+Maintainer: yvan.wan@cn.bosch.com
+Description: Contains camera test application. It is used to test camera feature on DV/PV/EMC

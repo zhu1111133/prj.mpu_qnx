@@ -1,0 +1,26 @@
+menu "lion-app"
+
+config HB_PKG_LION_APP
+    bool "Build package lion-app"
+    default y
+
+config HB_PKG_LION_APP_VERSION
+    depends on HB_PKG_LION_APP
+    string "deb version"
+    default "1.0.0"
+
+config HB_PKG_LION_APP_DEV_DEB
+    depends on HB_PKG_LION_APP
+    bool "dev-deb"
+    default y
+
+config HB_PKG_LION_APP_RUNTIME_DEB
+    depends on HB_PKG_LION_APP
+    bool "runtime-deb"
+    default y
+
+config HB_PKG_LION_APP_PATH
+    string "Path to package Lion APP"
+    default "boschadpter/packages/lion_app"
+
+endmenu

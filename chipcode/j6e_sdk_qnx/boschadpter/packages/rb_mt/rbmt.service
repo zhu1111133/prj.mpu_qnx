@@ -1,0 +1,11 @@
+[Unit]
+Description=Bosch rbmt apps
+After=hobot-defaultip.service
+
+[Service]
+Type=simple
+ExecStart=/opt/rbmt/bin/Exe_rbMT -g
+Restart=no
+
+[Install]
+WantedBy=multi-user.target
