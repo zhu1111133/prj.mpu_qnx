@@ -1,0 +1,21 @@
+@startuml
+skinparam groupInheritance 1
+skinparam linetype polyline
+
+set namespaceSeparator ::
+
+class exm::prd::ProcessDriver  #LightCyan {
+__ Variables __
+__ Methods __
++  ~ProcessDriver( )
++ StdReturnType spawn(const AppInstId app_id, const bool isReporting)
++ StdReturnType terminate(const AppInstId appId, const bool isReporting)
++ StdReturnType terminateForced(const AppInstId appId, const bool isReporting)
++ StdReturnType initResourceGroupOsService()
++ StdReturnType initAllResourceGroups()
+- void init_child_and_exec(spawn_param& spawn_parameters)
+- {static} StdReturnType configureLimits(const utils::ProcessLimits& plimits)
+}
+
+exm::prd::ProcessDriverBase <|-- exm::prd::ProcessDriver
+@enduml

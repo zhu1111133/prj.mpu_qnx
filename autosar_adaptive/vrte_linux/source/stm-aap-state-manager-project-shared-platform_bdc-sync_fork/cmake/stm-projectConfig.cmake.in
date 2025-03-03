@@ -1,0 +1,41 @@
+#==============================================================================
+# C O P Y R I G H T
+#------------------------------------------------------------------------------
+# Copyright (c) 2018-2023 by Robert Bosch GmbH. All rights reserved.
+#
+# This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
+# distribution is an offensive act against international law and may be
+# prosecuted under federal law. Its content is company confidential.
+#==============================================================================
+
+# CMake package configuration for stm-project
+#
+# STM SDK requires following definitions
+#
+# Exported variables are:
+# STM_PROJECT_FOUND          True when stm-project was found
+# STM_PROJECT_INCLUDE_DIR    Include directory of stm-project
+# STM_PROJECT_LIB_DIR        Library directory of stm-poject where plugins are installed
+#
+# Initialize the package
+@PACKAGE_INIT@
+
+# Provide the paths to our DSLs
+set_and_check(${CMAKE_FIND_PACKAGE_NAME}_DSL_DIR "@PACKAGE_DSL_INSTALL_DIR@")
+
+# Public variable for users to generate our configuration
+set(${CMAKE_FIND_PACKAGE_NAME}_DSLS
+    "${${CMAKE_FIND_PACKAGE_NAME}_DSL_DIR}/STM.ecucfgdsl"
+)
+
+# config path
+get_filename_component(STM_PROJECT_CONFIG_DIR   "${CMAKE_CURRENT_LIST_FILE}" PATH)
+
+# include directory
+get_filename_component(STM_PROJECT_INCLUDE_DIR  "${STM_PROJECT_CONFIG_DIR}/../../../stm-project/src/stm-project/include" ABSOLUTE)
+
+# library directory where default plugins are located
+get_filename_component(STM_PROJECT_LIB_DIR  "${STM_PROJECT_CONFIG_DIR}/../../../stm-project/lib" ABSOLUTE)
+
+# extras directory
+get_filename_component(STM_PROJECT_EXTRAS_DIR  "${STM_PROJECT_CONFIG_DIR}/../../../stm-project/src/stm-project/extras" ABSOLUTE)

@@ -1,0 +1,261 @@
+{
+  "type" : "http://www.bosch.com/vrte/ecucfg#//DataNodeModel",
+  "structureName" : "TSYNC",
+  "dataCategory" : "EXTRACTED",
+  "structureMajorVersion" : 1,
+  "structureMinorVersion" : 0,
+  "relatedDataNodeStructureModel" : "TSYNC",
+  "rootDataNode" : {
+    "relatedDataNodeStructure" : 0,
+    "contextKey" : "ROOT",
+    "dataNodeContainers" : [ {
+      "relatedDataNodeContainerStructure" : 7,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 19,
+        "contextKey" : "/ARRoot/GlobalTimeDomain/GlobalTimeEthSlave",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 7,
+          "value" : "CRC_IGNORED"
+        }, {
+          "relatedDataNodeAttributeStructure" : 6,
+          "value" : "2.5"
+        }, {
+          "relatedDataNodeAttributeStructure" : 5,
+          "value" : "3"
+        }, {
+          "relatedDataNodeAttributeStructure" : 4,
+          "value" : "2.5"
+        }, {
+          "relatedDataNodeAttributeStructure" : 2,
+          "value" : "5.0"
+        }, {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "GlobalTimeEthSlave"
+        } ],
+        "dataNodeAssociations" : [ {
+          "relatedDataNodeAssociationStructure" : 1,
+          "targetContextKey" : "/ARRoot/MachineDesign/EthernetCommunicationConnector"
+        } ]
+      } ]
+    }, {
+      "relatedDataNodeContainerStructure" : 6,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 25,
+        "contextKey" : "/ARRoot/MachineDesign/EthernetCommunicationConnector",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 11,
+          "value" : "none"
+        }, {
+          "relatedDataNodeAttributeStructure" : 9,
+          "value" : "0.0"
+        }, {
+          "relatedDataNodeAttributeStructure" : 8,
+          "value" : "false"
+        }, {
+          "relatedDataNodeAttributeStructure" : 6,
+          "value" : "1500"
+        }, {
+          "relatedDataNodeAttributeStructure" : 4,
+          "value" : "false"
+        }, {
+          "relatedDataNodeAttributeStructure" : 3,
+          "value" : "false"
+        }, {
+          "relatedDataNodeAttributeStructure" : 1,
+          "value" : "false"
+        }, {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "EthernetCommunicationConnector"
+        } ]
+      } ]
+    }, {
+      "relatedDataNodeContainerStructure" : 5,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 18,
+        "contextKey" : "/ARRoot/GlobalTimeDomain/GlobalTimeEthMaster",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 5,
+          "value" : "CRC_NOT_SUPPORTED"
+        }, {
+          "relatedDataNodeAttributeStructure" : 4,
+          "value" : "1.0"
+        }, {
+          "relatedDataNodeAttributeStructure" : 3,
+          "value" : "true"
+        }, {
+          "relatedDataNodeAttributeStructure" : 2,
+          "value" : "1.0"
+        }, {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "GlobalTimeEthMaster"
+        } ],
+        "dataNodeAssociations" : [ {
+          "relatedDataNodeAssociationStructure" : 1,
+          "targetContextKey" : "/ARRoot/MachineDesign/EthernetCommunicationConnector"
+        } ]
+      } ]
+    }, {
+      "relatedDataNodeContainerStructure" : 1,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 10,
+        "contextKey" : "/ARRoot/Machine/TimeSyncModuleInstantiation",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "TimeSyncModuleInstantiation"
+        }, {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "SynchronizedTimeBaseProvider"
+        }, {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "SynchronizedTimeBaseConsumer"
+        } ],
+        "dataNodeContainers" : [ {
+          "relatedDataNodeContainerStructure" : 2,
+          "dataNodes" : [ {
+            "relatedDataNodeStructure" : 15,
+            "contextKey" : "/ARRoot/Machine/TimeSyncModuleInstantiation/SynchronizedTimeBaseConsumer",
+            "dataNodeAttributes" : [ {
+              "relatedDataNodeAttributeStructure" : 0,
+              "value" : "SynchronizedTimeBaseConsumer"
+            } ],
+            "dataNodeAssociations" : [ {
+              "relatedDataNodeAssociationStructure" : 1,
+              "targetContextKey" : "/ARRoot/GlobalTimeDomain/GlobalTimeEthSlave"
+            } ]
+          } ]
+        }, {
+          "relatedDataNodeContainerStructure" : 1,
+          "dataNodes" : [ {
+            "relatedDataNodeStructure" : 14,
+            "contextKey" : "/ARRoot/Machine/TimeSyncModuleInstantiation/SynchronizedTimeBaseProvider",
+            "dataNodeAttributes" : [ {
+              "relatedDataNodeAttributeStructure" : 0,
+              "value" : "SynchronizedTimeBaseProvider"
+            } ],
+            "dataNodeAssociations" : [ {
+              "relatedDataNodeAssociationStructure" : 1,
+              "targetContextKey" : "/ARRoot/GlobalTimeDomain/GlobalTimeEthMaster"
+            } ],
+            "dataNodeContainers" : [ {
+              "relatedDataNodeContainerStructure" : 2,
+              "dataNodes" : [ {
+                "relatedDataNodeStructure" : 26,
+                "contextKey" : "/ARRoot/Machine/TimeSyncModuleInstantiation/SynchronizedTimeBaseProvider/@timeSyncCorrection",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 4,
+                  "value" : "30.0"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 3,
+                  "value" : "10"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 2,
+                  "value" : "2.0"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 1,
+                  "value" : "10.0"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "false"
+                } ]
+              } ]
+            } ]
+          } ]
+        } ]
+      } ]
+    }, {
+      "relatedDataNodeContainerStructure" : 0,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 2,
+        "contextKey" : "ENUMS",
+        "dataNodeContainers" : [ {
+          "relatedDataNodeContainerStructure" : 0,
+          "dataNodes" : [ {
+            "relatedDataNodeStructure" : 3,
+            "contextKey" : "CRCValidationEnum",
+            "dataNodeContainers" : [ {
+              "relatedDataNodeContainerStructure" : 0,
+              "dataNodes" : [ {
+                "relatedDataNodeStructure" : 4,
+                "contextKey" : "CRC_IGNORED",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "2"
+                } ]
+              }, {
+                "relatedDataNodeStructure" : 4,
+                "contextKey" : "CRC_NOT_VALIDATED",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "1"
+                } ]
+              }, {
+                "relatedDataNodeStructure" : 4,
+                "contextKey" : "CRC_OPTIONAL",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "3"
+                } ]
+              }, {
+                "relatedDataNodeStructure" : 4,
+                "contextKey" : "CRC_VALIDATED",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "0"
+                } ]
+              } ]
+            } ]
+          }, {
+            "relatedDataNodeStructure" : 3,
+            "contextKey" : "CrcSecurityEnum",
+            "dataNodeContainers" : [ {
+              "relatedDataNodeContainerStructure" : 0,
+              "dataNodes" : [ {
+                "relatedDataNodeStructure" : 4,
+                "contextKey" : "CRC_NOT_SUPPORTED",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "1"
+                } ]
+              }, {
+                "relatedDataNodeStructure" : 4,
+                "contextKey" : "CRC_SUPPORTED",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "0"
+                } ]
+              } ]
+            } ]
+          }, {
+            "relatedDataNodeStructure" : 3,
+            "contextKey" : "PncGatewayTypeEnum",
+            "dataNodeContainers" : [ {
+              "relatedDataNodeContainerStructure" : 0,
+              "dataNodes" : [ {
+                "relatedDataNodeStructure" : 4,
+                "contextKey" : "active",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "1"
+                } ]
+              }, {
+                "relatedDataNodeStructure" : 4,
+                "contextKey" : "none",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "0"
+                } ]
+              }, {
+                "relatedDataNodeStructure" : 4,
+                "contextKey" : "passive",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "2"
+                } ]
+              } ]
+            } ]
+          } ]
+        } ]
+      } ]
+    } ]
+  }
+}

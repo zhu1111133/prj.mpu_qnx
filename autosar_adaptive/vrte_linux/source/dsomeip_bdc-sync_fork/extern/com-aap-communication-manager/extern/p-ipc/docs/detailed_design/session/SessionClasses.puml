@@ -1,0 +1,67 @@
+@startuml ProtocolClasses
+!pragma teoz true
+
+title Session: Classes Overview\n
+
+class ProviderId {
+    uint64_t data[2]
+    uint8_t context
+    string toString()
+    string toString(uint16_t suffix0, uint16_t suffix1)
+}
+
+
+class DefaultLayer {
+}
+
+class ProviderPtmpLayer {
+    ProviderId providerId
+    State state
+}
+
+note as NProviderPtmpLayer
+State mappings:
+    
+    - kValid   : Provider is active (= offering)
+    - kInvalid : Providing has been denied
+    - kIdle    : Provider is inactive (= not offering),
+                 but can be activated
+    - kBusy    : Waiting for reply to registration request
+end note
+
+NProviderPtmpLayer .up. ProviderPtmpLayer
+
+ProviderPtmpLayer --|> DefaultLayer
+
+class ProviderPtpLayer {
+    SessionId sessionId
+}
+
+ProviderPtpLayer --|> DefaultLayer
+
+ProviderPtpLayer -[hidden]right- ProviderPtmpLayer
+
+class UserPtpLayer {
+    ProviderId providerId
+    State state
+}
+
+note as NUserPtpLayer
+State mappings:
+    
+    - kValid   : Active connection
+    - kInvalid : Connection denied or not possible
+    - kIdle    : Connection can be requested
+    - kBusy    : Waiting for reply to connection request
+end note
+
+NUserPtpLayer .up. UserPtpLayer
+
+UserPtpLayer --|> DefaultLayer
+
+ProviderPtmpLayer *-right- ProviderId
+
+UserPtpLayer *-left- ProviderId
+
+
+@enduml

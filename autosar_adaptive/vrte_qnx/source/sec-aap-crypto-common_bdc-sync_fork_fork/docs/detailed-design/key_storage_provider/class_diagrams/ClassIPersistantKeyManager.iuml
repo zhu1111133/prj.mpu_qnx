@@ -1,0 +1,35 @@
+@startuml ClassIPersistantKeyManager
+'set namespaceseparator ::
+interface svc::crypto::ksp::deployment::IPersistantKeyManager{
+    using Sptr = std::shared_ptr<IPersistantKeyManager>
+    + ~IPersistantKeyManager()
+
+    + {abstract}ara::core::Result<void> UpdateKeySlot(ksp::KeySlotId keySlotId, ksp::IRuntimeKeyContainer::Sptr ramKeyContainer,\n\
+                ksp::CryptoObjectHandleType& keyHandle, bool isExportable, std::uint32_t updateCounter = 0)
+
+    + {abstract}ara::core::Result<void> CopyToKeySlot(ksp::KeySlotId keySlotId, ksp::IRuntimeKeyContainer::Sptr ramKeyContainer,\n\
+                ksp::CryptoObjectHandleType& copyHandle, bool isExportable, std::uint32_t updateCounter = 0)
+
+    + {abstract}ara::core::Result<void> ImportKey(ksp::KeySlotId keySlotId, ksp::IRuntimeKeyContainer::Sptr ramKeyContainer,\n\
+                ksp::CryptoObjectHandleType& importHandle, bool isExportable, std::uint32_t updateCounter = 0)
+
+    + {abstract}ara::core::Result<bool> IsKeySlotEmpty(KeySlotId keySlotId) const
+    + {abstract}ara::core::Result<void> Clear(KeySlotId keySlotId)
+
+    + {abstract}ara::core::Result<ksp::IKeyStorageProvider::CryptoMaterialContentPropertiesType> GetContentProps(\n\
+                ksp::KeySlotId keyslotId) const
+
+    + {abstract}ara::core::Result<void> GetCryptoMaterial(ksp::KeySlotId keyslotId, std::uint8_t* buffer,\n\
+                std::size_t bufferSize) const
+
+    + {abstract}ara::core::Result<void> GetPlainTextKey(KeySlotId keySlotId, \n\
+                ksp::IKeyStorageProvider::CryptoObject& plainTextObject) const
+
+    + {abstract}ara::core::Result<void> ExportKey(KeySlotId keySlotId, \n\
+                ksp::IKeyStorageProvider::CryptoObject& exportObject) const
+
+    + {abstract}ara::core::Result<const std::uint32_t> GetUpdateCounter(KeySlotId keySlotId) const
+
+}
+
+@enduml

@@ -1,0 +1,20 @@
+import AUTOSAR.StdTypes.int8_t
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.iKeyValueStorage1
+
+package RB.VRTE.PER.APP_DESIGN.APP_SWC_TYPE{
+	component ASWC1 {
+		require KeyValueStorage1 for iKeyValueStorage1 {
+			Key1_i8 = -127
+		}
+	}
+}
+package RB.VRTE.PER.APP_DESIGN.INTERFACES {
+	interface<PerKeyValueStorage> iKeyValueStorage1 {
+		redundancy = NONE
+		updateStrategy = KEEP_EXISTING
+		dataElement Key1_i8 of int8_t = {
+			updateStrategy = KEEP_EXISTING
+		}
+		dataTypeForSerializationRefs of int8_t
+	}
+}

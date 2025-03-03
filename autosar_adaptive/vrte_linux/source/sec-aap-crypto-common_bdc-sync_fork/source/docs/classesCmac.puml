@@ -1,0 +1,131 @@
+@startuml
+
+'IVerifyPublicCtx <|- ppp
+'Ed25519_SetPublicKey
+'WOLFSSLMACAUTHENTICATIONCODECTX
+package CryptoLibrary <<Rectangle>> {
+  class CryptoContext
+  class MessageAuthnCodeCtx
+  class MessageAuthnCodeCtxImpl
+'  class VerifierPublicCtx
+'  class VerifierPublicCtxImpl
+  class CryptoHandlerIf
+  class CryptoHandlerCommon
+  class MessageAuthnCodeCtxHandler
+}
+
+
+package daemon <<Rectangle>> {
+'  class IVerifyPublicCtx
+'  class WolfsslVerifyPublicCtx
+  class IMacAuthenticationCodeCtx
+  class WolfsslMacAuthenticationCodeCtx
+  class BCryptoServiceStrategy
+'  class VerifierStrategy
+  class MacStrategy
+  class ICryptoProvider
+  class WolfsslCryptoProvider
+}
+'class IVerifyPublicCtx {
+'{abstract} Ed25519_SetPublicKey()
+'{abstract} Ed25519_Verify()
+'}
+
+'class WolfsslVerifyPublicCtx {
+'Ed25519_SetPublicKey()
+'Ed25519_Verify()
+'}
+
+class IMacAuthenticationCodeCtx {
+{abstract} CmacSetKey()
+{abstract} CmacUpdate()
+{abstract} CmacFinish()
+{abstract} CmacDigest()
+}
+
+class WolfsslMacAuthenticationCodeCtx {
+  CmacSetKey()
+  CmacUpdate()
+  CmacFinish()
+  CmacDigest()
+}
+
+'class ICryptoProvider {
+'{abstract} CreateVerifierPublicCtx()
+'{abstract} CreateMessageAuthCodeCtx()
+'}
+
+class WolfsslCryptoProvider {
+'CreateVerifierPublicCtx()
+CreateMessageAuthCodeCtx()
+}
+
+class BCryptoServiceStrategy {
+'        ~BCryptoServiceStrategy()
+
+        PrepareCommon();
+        void WaitForRequest();
+        {abstract}  bool PrepareContext();
+        {abstract}  void ExecuteRequest(ipc::ReqID reqid);
+}
+'class VerifierStrategy {
+'        bool PrepareContext();
+'        void ExecuteRequest(ipc::ReqID reqid);
+'}
+class MacStrategy {
+        bool PrepareContext();
+        void ExecuteRequest(ipc::ReqID reqid);
+}
+
+class CryptoHandlerIf {
+        {abstract} digestCompare();
+}
+
+class CryptoHandlerCommon {
+    bool setKey()
+    bool setSeed()
+    bool openKeySlot()
+    bool signatureGetValue()
+    bool digestCompare();
+}
+class MessageAuthnCodeCtxHandler {
+    bool setIV()
+    bool update()
+    bool getSignature()
+    core::Vector<core::Byte> digest()
+}
+
+class MessageAuthnCodeCtx {
+        {abstract} Start();
+        {abstract}Update();
+        {abstract}Finish();
+        {abstract}GetDigest());
+}
+
+class MessageAuthnCodeCtxImpl {
+        Start();
+        Update();
+        Finish();
+        GetDigest());
+}
+
+'left to right direction
+
+ICryptoProvider <|-- WolfsslCryptoProvider
+
+'IVerifyPublicCtx <|-- WolfsslVerifyPublicCtx
+
+CryptoContext <|-- MessageAuthnCodeCtx
+'CryptoContext <|--VerifierPublicCtx
+'VerifierPublicCtx <|-- VerifierPublicCtxImpl
+MessageAuthnCodeCtx <|-- MessageAuthnCodeCtxImpl
+IMacAuthenticationCodeCtx <|-- WolfsslMacAuthenticationCodeCtx
+MessageAuthnCodeCtxImpl o-- MessageAuthnCodeCtxHandler
+
+'BCryptoServiceStrategy <|-- VerifierStrategy
+BCryptoServiceStrategy <|-- MacStrategy
+
+CryptoHandlerIf <|-- CryptoHandlerCommon
+CryptoHandlerCommon <|-- MessageAuthnCodeCtxHandler
+
+@enduml

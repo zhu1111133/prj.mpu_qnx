@@ -1,0 +1,28 @@
+@startuml Logical Supervision - State Machine
+skinparam legendBackgroundColor #White
+footer File: %filename()
+
+state Deactivated #LightGray : inactive
+
+state " " as Active #White {
+    state Ok #LightGreen : Error free
+    state Expired #Pink : Checkpoint Graph violated
+
+    [*] --> Ok
+    [*] -[#red]-> Expired : Logical Supervision \n data loss
+
+    Ok -[#red]-> Expired : Invalid initial checkpoint \nInvalid Graph transition \nOR data loss
+}
+
+[*] --> Deactivated
+Deactivated -> Active : Supervised __processes<sup>1</sup> [Init|kRunning]__ AND \n__Function Group State__ mapped \nto __active Supervision__
+Active --> Deactivated : __One<sup>1</sup>__ supervised __processes NOT [Init|kRunning]__ OR \n__Function Group State NOT__ mapped \nto __active Supervision__
+
+legend right 
+    <sup>1</sup> Logical Supervisions can be configured across Supervised Entities.
+    In case these Supervised Entities are in different processes, the Logical 
+    Supervision shall only be active if ALL of the contributing processes
+    are initializing|running.
+endlegend
+
+@enduml

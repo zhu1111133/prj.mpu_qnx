@@ -1,0 +1,79 @@
+' \copyright  (c) 2021 Robert Bosch GmbH. All rights reserved.
+'
+@startuml
+
+actor Tester
+participant ServiceHandlerGenericReadFaultMemory
+participant DemEngine
+participant EventMemoryManager
+participant EventMemory
+participant EventRecord
+participant SnapshotDataRecord
+
+Tester -> ServiceHandlerGenericReadFaultMemory++ : <<TP,UDS>> vProcessRequest
+note right
+TP layer is used to deliver a UDS message to the ECU.
+A TP stack is encapsulated within a concrete CommChannel  
+end note
+
+alt queryInterface<IDem>(&pInterface)
+   hnote over ServiceHandlerGenericReadFaultMemory : set listener
+   ServiceHandlerGenericReadFaultMemory -> ServiceHandlerGenericReadFaultMemory : extractUdsMessage
+   alt check for invalid data length
+      hnote over ServiceHandlerGenericReadFaultMemory : unset listener
+      Tester <-- ServiceHandlerGenericReadFaultMemory : vSendNegativeResponse(DIA_E_U8_UDS_INVALID_MESSAGE_LENGTH_OR_INVALID_FORMAT)
+   else
+      hnote over ServiceHandlerGenericReadFaultMemory : get the memID
+      ServiceHandlerGenericReadFaultMemory -> DemEngine++ : getSnapShotIdentification(memID)
+      DemEngine -> DemEngine++ : handleGetSnapShotIdentification(f_MemID)
+      DemEngine -> EventMemoryManager++ : pMemManager = getInstanceOfEventMemoryManager()
+      return
+      alt nullptr != pMemManager
+         DemEngine -> EventMemoryManager++ : retCodeGetSnapshotRecord = processSnapShotIdentification(f_MemID, snapShotDataList)
+         hnote over EventMemoryManager : Get the UID from the MemID
+         alt DIA_SUCCESS == queryPluginByKey( uid, pEventMemory )
+            EventMemoryManager -> EventMemory++ : processGetSnapShotIdList(f_SnapShotIdList)
+            loop for all records
+               alt nullptr != pEventRecord
+                  EventMemory -> EventRecord++ : identificationValue.dtc = getDTC()
+                  return
+                  loop for all Snapshot Data Records
+                     EventMemory -> EventRecord++ : pEventRecord->getSnapshotDataRecords()[index]
+                     return
+                     alt nullptr != pEventRecord->getSnapshotDataRecords()[index]
+                        EventMemory -> SnapshotDataRecord++ : identificationValue.recNo = getSnapshotRecordNumber()
+                        return
+                        EventMemory ->EventMemory : f_SnapShotIdList.push_back( identificationValue )
+                     end
+                  end
+               else
+                  hnote over EventMemory : retCode = DIA_FAILED
+               end
+            end
+            alt !f_SnapShotIdList.empty()
+               hnote over EventMemory : retCode = DIA_SUCCESS
+            end
+            return
+         end
+         return
+         alt check if the listener is available
+            alt DIA_SUCCESS == retCodeGetSnapshotRecord
+               hnote over DemEngine : Inform listener with snapshot identification data
+            else
+               hnote over DemEngine : Inform listener that snapshot identification failed
+            end
+         end
+      end
+      return
+      return
+   alt getSnapShotIdentification(memID) != DIA_SUCCESS
+      hnote over ServiceHandlerGenericReadFaultMemory : unset listener
+      Tester <-- ServiceHandlerGenericReadFaultMemory : vSendNegativeResponse(DIA_E_U8_UDS_CONDITIONS_NOT_CORRECT)
+   end
+   end
+else
+   hnote over ServiceHandlerGenericReadFaultMemory : unset listener
+   Tester <-- ServiceHandlerGenericReadFaultMemory : vSendNegativeResponse(DIA_E_U8_UDS_CONDITIONS_NOT_CORRECT)
+end
+
+@enduml

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>Design_se601</SHORT-NAME>
+      <ELEMENTS>
+        <PHM-SUPERVISED-ENTITY-INTERFACE>
+          <SHORT-NAME>se601</SHORT-NAME>
+          <CHECKPOINTS>
+            <PHM-CHECKPOINT>
+              <SHORT-NAME>SE601_CP_1</SHORT-NAME>
+              <CHECKPOINT-ID>1</CHECKPOINT-ID>
+            </PHM-CHECKPOINT>
+            <PHM-CHECKPOINT>
+              <SHORT-NAME>SE601_CP_2</SHORT-NAME>
+              <CHECKPOINT-ID>2</CHECKPOINT-ID>
+            </PHM-CHECKPOINT>
+            <PHM-CHECKPOINT>
+              <SHORT-NAME>SE601_CP_21</SHORT-NAME>
+              <CHECKPOINT-ID>21</CHECKPOINT-ID>
+            </PHM-CHECKPOINT>
+            <PHM-CHECKPOINT>
+              <SHORT-NAME>SE601_CP_22</SHORT-NAME>
+              <CHECKPOINT-ID>22</CHECKPOINT-ID>
+            </PHM-CHECKPOINT>
+            <PHM-CHECKPOINT>
+              <SHORT-NAME>SE601_CP_23</SHORT-NAME>
+              <CHECKPOINT-ID>23</CHECKPOINT-ID>
+            </PHM-CHECKPOINT>
+          </CHECKPOINTS>
+        </PHM-SUPERVISED-ENTITY-INTERFACE>
+        <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>se601_RPorts</SHORT-NAME>
+          <PORTS>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>se601_port_0</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="PHM-SUPERVISED-ENTITY-INTERFACE">/Design_se601/se601</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+          </PORTS>
+        </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

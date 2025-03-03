@@ -1,0 +1,58 @@
+@startuml Daemon_UnregisterProviderId_Sequence
+!pragma teoz true
+
+title PIPC Daemon: Unregister ProviderId\n
+
+box Process A
+participant "Publisher" as Publisher
+participant "PIPC SD Client" as SdClientA
+end box
+
+box Daemon
+participant "PIPC SD Server" as SdServer
+participant "SdRegistry" as SdRegistry
+participant "Segment" as Segment
+participant "SocketIdToProviderIdRegistry" as SocketToProviderIdMapping
+end box
+
+box Process B
+participant "PIPC SD Client" as SdClientB
+participant "Subscriber" as Subscriber
+end box
+
+group Unregister
+    activate Publisher
+    Publisher -> SdClientA : unregisterProviderId(ProviderId)
+    deactivate Publisher
+    activate SdClientA
+    SdClientA -> SdServer : unregisterProviderId(ProviderId)
+    deactivate SdClientA
+    activate SdServer
+    SdServer -> SdRegistry : get(ProviderId, created)
+    activate SdRegistry
+    return SdEntry*
+    alt SdEntry* != nullptr && SdEntry.state == kAvailable
+        SdServer -> SdServer : Set SdEntry state to kNotAvailable 
+        loop For each ProcEntry* from SdEntry.activeRequesters
+            alt ProcEntry.state == kRunning
+                SdServer -> SdClientB : sendNotification(kFindProviderIdReply, state=kDisconnected, SdEntry.sicId)
+                activate SdClientB
+                loop For each Subscriber with ProviderId and \nwith a different state from kDisconnected
+                    SdClientB -> Subscriber : update subscriber state
+                    activate Subscriber
+                    return
+                end
+                deactivate SdClientB
+            else ProcEntry.state == kTerminated
+                SdServer -> SdServer : SdEntry.activeRequesters.remove(ProcEntry*)
+            end
+        end
+        SdServer -> SdServer : SdEntry.pendingRequesters.merge(SdEntry.activeRequesters)
+        SdServer -> SdServer : clear SdEntry.activeRequesters
+    end
+    SdServer -> SocketToProviderIdMapping: unmap(SocketId, ProviderId)
+    activate SocketToProviderIdMapping
+    return
+end
+
+@enduml

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00049.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>ARPackage_0</SHORT-NAME>
+      <ELEMENTS>
+        <MACHINE>
+          <SHORT-NAME>Machine_0</SHORT-NAME>
+          <MODULE-INSTANTIATIONS>
+            <LOG-AND-TRACE-INSTANTIATION>
+              <SHORT-NAME>Machine_0_LogAndTraceInstantiation</SHORT-NAME>
+              <DLT-LOG-CHANNELS>
+                <DLT-LOG-CHANNEL>
+                  <SHORT-NAME>T_StateClient_DLTLogChannel</SHORT-NAME>
+                  <APPLICATION-ID>SM</APPLICATION-ID>
+                  <LOG-TRACE-DEFAULT-LOG-LEVEL>INFO</LOG-TRACE-DEFAULT-LOG-LEVEL>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                </DLT-LOG-CHANNEL>
+              </DLT-LOG-CHANNELS>
+            </LOG-AND-TRACE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+          <PROCESSORS>
+            <PROCESSOR>
+              <SHORT-NAME>core 1</SHORT-NAME>
+              <CORES>
+                <PROCESSOR-CORE>
+                  <SHORT-NAME>Core A</SHORT-NAME>
+                  <CORE-ID>5</CORE-ID>
+                </PROCESSOR-CORE>
+              </CORES>
+            </PROCESSOR>
+          </PROCESSORS>
+        </MACHINE>
+        <FUNCTION-GROUP-SET>
+          <SHORT-NAME>Machine_0FunctionGroupSet</SHORT-NAME>
+          <FUNCTION-GROUPS>
+            <MODE-DECLARATION-GROUP-PROTOTYPE>
+              <SHORT-NAME>CruiseControlPrototype</SHORT-NAME>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/CruiseControl/CruiseControl</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE>
+              <SHORT-NAME>MachineFGPrototype</SHORT-NAME>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/MachineFG/MachineFG</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+          </FUNCTION-GROUPS>
+        </FUNCTION-GROUP-SET>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

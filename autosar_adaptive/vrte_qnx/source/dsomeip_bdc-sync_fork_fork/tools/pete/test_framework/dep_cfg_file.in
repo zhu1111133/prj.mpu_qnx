@@ -1,0 +1,24 @@
+###### START ######
+@CMAKE_INSTALL_PREFIX@/rb-com/bin/*
+/bin
+@CONAN_COM-SOMEIP_ROOT@/rb-com/bin/*
+/bin
+@CONAN_LIB_DIRS_CORE-TYPES@/*.so
+/lib
+@CONAN_COM-SOMEIP_ROOT@/lib/*.so
+/lib
+@CONAN_LIB_DIRS_ECUCFG-LIB@/*.so
+/lib
+@CONAN_ECUCFG-CONFIGURATION_ROOT@/etc/config/ar-20-11/*
+/etc/config/ar-20-11/
+@CONAN_LIB_DIRS_LOG-FRAMEWORK-IF@/*.so
+/lib
+@CONAN_LIB_DIRS_LOG-FRAMEWORK-CORE@/*.so
+/lib
+@CONAN_LIB_DIRS_LOG-DLT-LIB@/*.so
+/lib
+@CONAN_LIB_DIRS_EXM-EXECUTIONCLIENT-LIB@/*.so
+/lib
+@CONAN_LIB_DIRS_SAFE-JSON-PARSER-LIB@/*.so
+/lib
+###### END ######

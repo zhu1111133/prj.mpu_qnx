@@ -1,0 +1,6 @@
+add_subdirectory(AccessCtrl_BT)
+add_subdirectory(ModuleInst_BT)
+add_subdirectory(LocalAccessDisabled)
+add_subdirectory(NoGrantsLinked_BT)
+add_subdirectory(PartialGrantsLinked_BT)
+add_subdirectory(NoLocalAccessControl_BT)

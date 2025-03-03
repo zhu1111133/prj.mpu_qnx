@@ -1,0 +1,112 @@
+@startuml
+
+hide footbox
+autoactivate on
+
+title Send FindService sequence
+
+participant "main(COM)" as main
+participant "Gateway(COM)" as Gateway
+participant "Runtime(COM)" as Runtime
+participant "runtime_manager" as runtime_manager
+participant "runtime_application" as runtime_application
+participant "application_gateway" as application_gateway
+participant "someip_map_handler" as someip_map_handler
+participant "someip_handler" as someip_handler
+participant "sd_runtime" as sd_runtime
+participant "sd_runtime_impl" as sd_runtime_impl
+participant "local_gateway" as local_gateway
+participant "service_discovery_manager" as service_discovery_manager
+participant "tx_offer_service" as tx_offer_service
+participant "tx_find_service" as tx_find_service
+participant "tx_subscribe" as tx_subscribe
+participant "udp_handler" as udp_handler
+participant "udp_communicator" as udp_communicator
+participant "thread_impl" as thread_impl
+
+Runtime -> runtime_application:register_availability_handler
+note over someip_map_handler #Pink
+Arguments required for mapping in register_availability_handler():
+Service ID,Instance ID,Major Version,Minor Version
+end note
+runtime_application -> application_gateway:register_availability_handler
+alt StaticSD enabled
+  note right application_gateway #Yellow
+  Could not send find_service message when static_sd_enable is activated
+  end note
+  application_gateway -> application_gateway:handler
+  return
+else Send find_service message
+  application_gateway -> application_gateway:find_service
+  application_gateway -> sd_runtime:find_service
+  sd_runtime -> sd_runtime_impl:find_service
+  sd_runtime_impl -> local_gateway:find_service
+  local_gateway -> service_discovery_manager:local_find_service
+    note right service_discovery_manager
+    get config
+    register callback(=on_send_find_service)
+    end note
+  service_discovery_manager -> tx_find_service:start_find_service
+    note right tx_find_service
+    get thread from thread_pool
+    end note
+  tx_find_service -> thread_impl:run
+    note right thread_impl
+    register callback (m_cbk)
+    end note
+  return
+  return
+  return
+  return
+  return
+  return
+  return
+ 
+  note over thread_impl
+  other thread execution
+  end note
+  thread_impl -> tx_find_service:lambda of thread_impl::run(=m_cbk)
+  tx_find_service -> tx_find_service:state_machine
+  tx_find_service -> tx_find_service:<font color=red>initial_wait_phase
+  note right tx_find_service: Start and wait FindService initial wait timer
+  tx_find_service -> service_discovery_manager:lambda of set_send_find_service_cbk(=m_send_find_service_cbk)
+  service_discovery_manager -> service_discovery_manager:on_send_find_service
+  service_discovery_manager -> service_discovery_manager:create_find_message
+  service_discovery_manager -> service_discovery_manager:send_sd_message
+  note right service_discovery_manager:same as send_sd_message in Send OfferService sequence
+  return
+  return
+  return
+  return
+  return
+  tx_find_service -> tx_find_service:<font color=red>repetition_phase
+  loop offer send count < rep_max.value
+    note right tx_find_service: Start and wait FindService repetition timer
+    tx_find_service -> service_discovery_manager:lambda of set_send_find_service_cbk(=m_send_find_service_cbk)
+    note right service_discovery_manager: same as above initial_wait_phase sequence
+    return
+  end
+  return
+  tx_find_service -> tx_find_service:<font color=red>main_phase
+  loop m_stop_state_machine_flag == false
+    note right tx_find_service: Start and wait FindService TTL timer
+    tx_find_service -> service_discovery_manager:lambda of set_find_ttl_expire_cbk(=m_find_ttl_expire_cbk)
+    service_discovery_manager -> service_discovery_manager:on_find_ttl_expire
+    service_discovery_manager -> local_gateway:lambda of set_find_ttl_expiry_cbk(=m_lg_find_ttl_expiry_cbk)
+    local_gateway -> local_gateway:on_ttl_expiry_find_service
+    local_gateway -> application_gateway:lambda of register_availability_handler(=m_sd_availability_cbk)
+    note right application_gateway: same as lambda of register_availability_handler in Receive SD message sequence
+    return
+    return
+    return
+    return
+    return
+  end
+  return
+  return
+  return
+end
+return
+return
+
+@enduml

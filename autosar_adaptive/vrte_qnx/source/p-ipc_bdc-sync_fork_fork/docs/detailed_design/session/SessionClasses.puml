@@ -1,0 +1,80 @@
+@startuml ProtocolClasses
+!pragma teoz true
+
+title Session: Classes Overview\n
+
+note as FixedString_36
+    Fixed string with 36 capacity because this function 
+    will always return this pattern '0123456701234567_0123456701234567_01\0'
+end note
+
+note as FixedString_46
+    Fixed string with 46 capacity because this function 
+    will always return this pattern '0123456701234567_0123456701234567_01_0123_0123\0'
+end note
+
+class ProviderId {
+    uint64_t data[2]
+    uint8_t context
+    FixedString<36> toString()
+    FixedString<46> toString(uint16_t suffix0, uint16_t suffix1)
+}
+
+FixedString_36 .down. ProviderId
+FixedString_46 .up. ProviderId
+
+
+class DefaultLayer {
+}
+
+class ProviderPtmpLayer {
+    ProviderId providerId
+    State state
+}
+
+note as NProviderPtmpLayer
+State mappings:
+    
+    - kValid   : Provider is active (= offering)
+    - kInvalid : Providing has been denied
+    - kIdle    : Provider is inactive (= not offering),
+                 but can be activated
+    - kBusy    : Waiting for reply to registration request
+end note
+
+NProviderPtmpLayer .up. ProviderPtmpLayer
+
+ProviderPtmpLayer --|> DefaultLayer
+
+class ProviderPtpLayer {
+    SessionId sessionId
+}
+
+ProviderPtpLayer --|> DefaultLayer
+
+ProviderPtpLayer -[hidden]right- ProviderPtmpLayer
+
+class UserPtpLayer {
+    ProviderId providerId
+    State state
+}
+
+note as NUserPtpLayer
+State mappings:
+    
+    - kValid   : Active connection
+    - kInvalid : Connection denied or not possible
+    - kIdle    : Connection can be requested
+    - kBusy    : Waiting for reply to connection request
+end note
+
+NUserPtpLayer .up. UserPtpLayer
+
+UserPtpLayer --|> DefaultLayer
+
+ProviderPtmpLayer *-right- ProviderId
+
+UserPtpLayer *-left- ProviderId
+
+
+@enduml

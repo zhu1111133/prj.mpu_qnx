@@ -1,0 +1,40 @@
+@startuml
+title FGM_CT_startup	  
+box StateManagement #LightBlue
+participant FGM_CT
+participant FGM
+participant EH
+end box
+participant "MockIStateClient"
+
+FGM_CT -> EH : register FGM, ExtIf to EH
+FGM_CT -> EH : run()
+FGM_CT -> FGM : run()
+
+FGM_CT ->> EH : EV_SM_GET_INITIAL_MACHINESTATE_TRANSITION_RESULT
+EH ->> FGM : EV_SM_GET_INITIAL_MACHINESTATE_TRANSITION_RESULT
+FGM ->> MockIStateClient : GetInitialMachineStateTransitionResult()
+MockIStateClient -->> FGM : Invoke(setStateClientSuccess)
+
+FGM -->> EH : EV_FGM_INITIAL_MACHINESTATE_TRANSITION_SUCCESS
+EH -->> FGM_CT : EV_FGM_INITIAL_MACHINESTATE_TRANSITION_SUCCESS
+note right of FGM_CT : machine State Startup reached
+
+FGM_CT ->> EH : EV_EH_SET_FG_STATE("PlatformFG; On")
+EH ->> FGM : EV_EH_SET_FG_STATE("PlatformFG; On")
+FGM ->> MockIStateClient : SetState("PlatformFG; On")
+MockIStateClient -->> FGM : Invoke(setStateClientSuccess)
+FGM -->> EH : EV_FGM_SET_FG_STATE_SUCCESS("PlatformFG; On")
+EH -->> FGM_CT : EV_FGM_SET_FG_STATE_SUCCESS("PlatformFG; On")
+note right of FGM_CT : State of PlatformFG; ON
+
+FGM_CT ->> EH : EV_EH_SET_FG_STATE("DefaultFG;On")
+EH ->> FGM : EV_EH_SET_FG_STATE("DefaultFG;On")
+FGM ->> MockIStateClient : SetState("DefaultFG;On")
+MockIStateClient -->> FGM : Invoke(setStateClientSuccess)
+FGM -->> EH : EV_FGM_SET_FG_STATE_SUCCESS("DefaultFG;On")
+EH -->> FGM_CT : EV_FGM_SET_FG_STATE_SUCCESS("DefaultFG;On")
+note right of FGM_CT : State of DefaultFG; ON
+
+
+@enduml

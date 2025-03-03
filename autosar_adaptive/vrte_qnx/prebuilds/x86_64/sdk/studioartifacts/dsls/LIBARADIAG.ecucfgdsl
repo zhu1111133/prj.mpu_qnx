@@ -1,0 +1,431 @@
+/// @copyright 2022-2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+structure(LIBARADIAG, 4.0, "draft", FBS) {
+	container<Session> sessions(3)
+	container<SecurityLevel> securityLevels(4)
+	container<DiagnosticOperationCycle> operationCycles(5)
+	container<DiagnosticMonitor> monitors(6)
+	container<DiagnosticEvent> events(7)
+	container<DtcInformation> dtcInformations(8)
+	container<DiagnosticEnableCondition> conditions(9)
+	container<DiagnosticExternalAuthenticationIdentification> diagnosticExternalAuthenticationIdentification(10)
+	container<Conversation> conversation(11)
+	container<ServiceHandler> serviceHandler(12)
+
+	node Session {
+		string sessionName(0)
+		uint8 sessionId(1)
+	}
+
+	node SecurityLevel {
+		string securityLevelName(0)
+		uint8 securityLevelValue(1)
+	}
+
+	node CounterBasedDebouncing {
+		int16 failedThreshold(0)
+		int16 passedThreshold(1)
+		uint16 failedStepsize(2)
+		uint16 passedStepsize(3)
+		int16 failedJumpValue(4)
+		int16 passedJumpValue(5)
+		bool useJumpToFailed(6)
+		bool useJumpToPassed(7)
+	}
+
+	node DiagnosticOperationCycle {
+		string operationCycleInstanceSpecifier(0)
+		string operationCycleName(1)
+	}
+
+	node DiagnosticMonitor {
+		string monitorInstanceSpecifier(0)
+		string eventName(1)
+		string operationCycleName(2)
+		container<EnableCondition> conditionsMonitor(3)
+		container<CounterBasedDebouncing> counterBasedDebouncing(4)
+	}
+
+	node EnableCondition {
+		string conditionInstanceSpecifier(0)
+		string conditionProcessIdentifier(1)
+		string conditionShortName(2)
+	}
+
+	node DiagnosticEvent {
+		string eventInstanceSpecifier(0)
+		string eventName(1)
+		uint32 udsDtcValue(2)
+		string monitorProcessIdentifier(3)
+		string monitorInstanceSpecifier(4)
+	}
+
+	node DtcInformation {
+		string memoryId(0)
+		string dtcInformationInstanceSpecifier(1)
+	}
+
+	node DiagnosticEnableCondition {
+		string conditionInstanceSpecifier(0)
+		bool conditionState(1)
+	}
+
+	node DiagnosticExternalAuthenticationIdentification {
+		uint16 sourceAddressCode(0)
+		uint16 sourceAddressMask(1)
+	}
+
+	node Conversation {
+		string instanceSpecifier(0)
+	}
+
+	node ServiceHandler {
+		string instanceSpecifier(0)
+	}
+}
+
+transform(LIBARADIAG, 4.0) {
+	var<int16> maxSizeInt16 = 32767
+	var<int16> minSizeInt16 = - 32768
+	var<uint16> maxSizeUint16 = 65535
+	list<string> serviceHandlerInstanceSpecifiers = []
+
+	rootentrypoint SoftwareCluster as swcl {
+		foreach containedProcess file filename(it.parent(), it) {
+			// Clear instance specifier list for each process
+			serviceHandlerInstanceSpecifiers = []
+			on design {
+				referredby DiagnosticOperationCyclePortMapping with process do entrypoint
+				referredby DiagnosticMonitorPortMapping with process do entrypoint
+				referredby DiagnosticEventPortMapping with process do entrypoint
+				referredby DiagnosticMemoryDestinationPortMapping with process do entrypoint
+				referredby DiagnosticEnableConditionPortMapping with process do entrypoint
+				referredby DiagnosticExternalAuthenticationPortMapping with process {
+					on swcl {
+						on diagnosticProps {
+							foreach externalAuthentications {
+								if((sourceAddressCode <= 0xFFFF) &&(sourceAddressMask <= 0xFFFF)) {
+									new diagnosticExternalAuthenticationIdentification {
+										if sourceAddressMask == 0xFFFF {
+											set sourceAddressCode
+											set sourceAddressMask
+										}
+										else {
+											error "Source Address Mask is not 0xFFFF (no support for tester address ranges)"
+										}
+									}
+								}
+								else {
+									error "sourceAddresCode/sourceAddressMask are larger than expected"
+								}
+							}
+						}
+					}
+				}
+
+				referredby DiagnosticDataPortMapping with process do entrypoint
+				referredby DiagnosticServiceGenericMapping with process do entrypoint
+				referredby DiagnosticServiceValidationMapping with process do entrypoint
+				referredby DiagnosticAuthenticationPortMapping with process do entrypoint
+				referredby DiagnosticSecurityLevelPortMapping with process do entrypoint
+
+				serviceHandlerInstanceSpecifiers = sort(serviceHandlerInstanceSpecifiers)
+				if(size(serviceHandlerInstanceSpecifiers)> 0) {
+					new serviceHandler {
+						set instanceSpecifier = replace(serviceHandlerInstanceSpecifiers[0], "(.*/).*", "$1pServiceHandler")
+					}
+
+					new conversation {
+						set instanceSpecifier = replace(serviceHandlerInstanceSpecifiers[0], "(.*/).*", "$1rDiagnosticConversation")
+
+					}
+				}
+
+			}
+			referredby SoftwareCluster with containedProcess {
+				if swcl.shortName == it.shortName {
+					on diagnosticExtract {
+						foreach elements on diagnosticCommonElement {
+							is DiagnosticSession do entrypoint
+							is DiagnosticSecurityLevel do entrypoint
+						}
+					}
+				}
+			}
+		}
+	}
+
+	subentrypoint DoIpInstantiation for Conversation {
+		if(size(serviceHandlerInstanceSpecifiers)> 0) {
+			set instanceSpecifier = replace(serviceHandlerInstanceSpecifiers[0], "(.*/).*", "$1rDiagnosticConversation")
+		}
+	}
+
+	entrypoint DiagnosticEnableConditionPortMapping new conditions {
+		set conditionInstanceSpecifier = createTargetPortContextKey(it.rPortPrototypeInExecutable)
+		on enableCondition {
+			set conditionState = initValue ?: true
+		}
+	}
+
+	entrypoint DiagnosticOperationCyclePortMapping new operationCycles {
+		set operationCycleInstanceSpecifier = createTargetPortContextKey(it.rPortPrototypeInExecutable)
+		on operationCycle set operationCycleName = shortName
+	}
+
+
+	entrypoint DiagnosticSession new sessions {
+		set sessionName = shortName
+		set sessionId = id
+	}
+
+	entrypoint DiagnosticSecurityLevel new securityLevels {
+		set securityLevelName = shortName
+		set securityLevelValue = getSecaValue(it)
+	}
+
+	entrypoint DiagnosticMonitorPortMapping new monitors {
+		set monitorInstanceSpecifier = createTargetPortContextKey(it.rPortPrototypeInExecutable)
+		on diagnosticEvent {
+			set eventName = shortName
+			referredby DiagnosticEventToOperationCycleMapping with diagnosticEvent {
+				on operationCycle {
+					set operationCycleName = shortName
+				}
+			}
+
+			referredby DiagnosticEventToDebounceAlgorithmMapping with diagnosticEvent {
+				on debounceAlgorithm {
+					on debounceAlgorithm {
+						is DiagEventDebounceCounterBased {
+							var<bool> isValidationOK = validateCounterBasedDebounceParams(it)
+							if(isValidationOK) {
+								new counterBasedDebouncing {
+									set failedThreshold = counterFailedThreshold
+									set passedThreshold = counterPassedThreshold
+									set failedStepsize = counterIncrementStepSize
+									set passedStepsize = counterDecrementStepSize
+									var<bool> jumpToFailed = exists(counterJumpUp) ? counterJumpUp : false
+									var<bool> jumpToPassed = exists(counterJumpDown) ? counterJumpDown : false
+									if(jumpToFailed) {
+										set failedJumpValue = counterJumpUpValue
+									}
+									if(jumpToPassed) {
+										set passedJumpValue = counterJumpDownValue
+									}
+									set useJumpToFailed = jumpToFailed
+									set useJumpToPassed = jumpToPassed
+								}
+							}
+							else {
+								error "Debounce Algorithm parameters validation failed: " + shortName
+							}
+						}
+					}
+				}
+			}
+
+			referredby DiagnosticEventToEnableConditionGroupMapping with diagnosticEvent {
+				var<string> enableConditionShortName = null
+				on enableConditionGroup {
+					foreach enableConditions {
+						on diagnosticEnableCondition {
+							enableConditionShortName = shortName
+							referredby DiagnosticEnableConditionPortMapping with enableCondition {
+								new conditionsMonitor {
+									set conditionShortName = enableConditionShortName
+									set conditionInstanceSpecifier = createTargetPortContextKey(it.rPortPrototypeInExecutable)
+									on process {
+										referredby Process with design {
+											set conditionProcessIdentifier = shortName
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	entrypoint DiagnosticEventPortMapping new events {
+		set eventInstanceSpecifier = createTargetPortContextKey(it.rPortPrototypeInExecutable)
+		on diagnosticEvent {
+			set eventName = shortName
+			referredby DiagnosticEventToTroubleCodeUdsMapping with diagnosticEvent {
+				on troubleCodeUds set udsDtcValue = udsDtcValue
+			}
+			referredby DiagnosticMonitorPortMapping with diagnosticEvent {
+				on process {
+					referredby Process with design set monitorProcessIdentifier = shortName
+				}
+				set monitorInstanceSpecifier = createTargetPortContextKey(it.rPortPrototypeInExecutable)
+			}
+		}
+	}
+
+	entrypoint DiagnosticMemoryDestinationPortMapping new dtcInformations {
+		on memoryDestination {
+			set memoryId = shortName
+		}
+		set dtcInformationInstanceSpecifier = createTargetPortContextKey(it.rPortPrototypeInExecutable)
+	}
+
+	entrypoint DiagnosticDataPortMapping {
+		serviceHandlerInstanceSpecifiers += getInstanceSpecifier(it.pPortPrototypeInExecutable)
+	}
+
+	entrypoint DiagnosticServiceGenericMapping {
+		serviceHandlerInstanceSpecifiers += getInstanceSpecifier(it.pPortPrototypeInExecutable)
+	}
+
+	entrypoint DiagnosticServiceValidationMapping {
+		serviceHandlerInstanceSpecifiers += getInstanceSpecifier(it.pPortPrototypeInExecutable)
+	}
+
+	entrypoint DiagnosticAuthenticationPortMapping {
+		serviceHandlerInstanceSpecifiers += getInstanceSpecifier(it.pPortPrototypeInExecutable)
+	}
+
+	entrypoint DiagnosticSecurityLevelPortMapping {
+		serviceHandlerInstanceSpecifiers += getInstanceSpecifier(it.pPortPrototypeInExecutable)
+	}
+
+	///
+	/// @brief : API to checks if parameters from CounterBasedDeboucning are valid
+	/// @params : counterBased : reference to DiagEventDebounceCounterBased instance
+	/// @return : bool value of the passed/failed counterBased parameters
+	///
+	function validateCounterBasedDebounceParams(DiagEventDebounceCounterBased counterBased) : bool {
+		if(exists(counterBased.counterFailedThreshold)) {
+			if((counterBased.counterFailedThreshold <= 0) ||(counterBased.counterFailedThreshold> maxSizeInt16)) {
+				error "counterFailedThreshold cannot exceed (0, maxSizeInt16): " + counterBased.counterFailedThreshold
+				return false
+			}
+		}
+		else {
+			error "counterFailedThreshold is not configured: " + counterBased.counterFailedThreshold
+			return false
+		}
+		if(exists(counterBased.counterPassedThreshold)) {
+			if((counterBased.counterPassedThreshold<minSizeInt16) ||(counterBased.counterPassedThreshold >= 0)) {
+				error "counterPassedThreshold cannot exceed (minSizeInt16, 0): " + counterBased.counterPassedThreshold
+				return false
+			}
+		}
+		else {
+			error "counterPassedThreshold is not configured: " + counterBased.counterPassedThreshold
+			return false
+		}
+		if(exists(counterBased.counterIncrementStepSize)) {
+			if((counterBased.counterIncrementStepSize<1) ||(counterBased.counterIncrementStepSize> maxSizeUint16)) {
+				error "counterIncrementStepSize cannot exceed [1, maxSizeUint16): " + counterBased.counterIncrementStepSize
+				return false
+			}
+		}
+		else {
+			error "counterIncrementStepSize is not configured: " + counterBased.counterIncrementStepSize
+			return false
+		}
+		if(exists(counterBased.counterDecrementStepSize)) {
+			if((counterBased.counterDecrementStepSize<1) ||(counterBased.counterDecrementStepSize> maxSizeUint16)) {
+				error "Invalid counterDecrementStepSize cannot exceed [1, maxSizeUint16): " + counterBased.counterDecrementStepSize
+				return false
+			}
+		}
+		else {
+			error "counterDecrementStepSize is not configured: " + counterBased.counterDecrementStepSize
+			return false
+		}
+
+		var<bool> jumpToFailed = exists(counterBased.counterJumpUp) ? counterBased.counterJumpUp : false
+		var<bool> jumpToPassed = exists(counterBased.counterJumpDown) ? counterBased.counterJumpDown : false
+		if(jumpToFailed) {
+			if(exists(counterBased.counterJumpUpValue)) {
+				if((counterBased.counterJumpUpValue<minSizeInt16) ||(counterBased.counterJumpUpValue> maxSizeInt16)) {
+					error "counterJumpUpValue cannot exceed int16: " + counterBased.counterJumpUpValue
+					return false
+				}
+				if((counterBased.counterJumpUpValue> counterBased.counterFailedThreshold) ||(counterBased.counterJumpUpValue<counterBased.counterPassedThreshold)) {
+					error "counterJumpUpValue has to be between counterFailedThreshold and counterPassedThreshold!"
+					return false
+				}
+			}
+		}
+		if(jumpToPassed) {
+			if(exists(counterBased.counterJumpDownValue)) {
+				if((counterBased.counterJumpDownValue<minSizeInt16) ||(counterBased.counterJumpDownValue> maxSizeInt16)) {
+					error "counterJumpDownValue cannot exceed int16: " + counterBased.counterJumpDownValue
+					return false
+				}
+				if((counterBased.counterJumpDownValue> counterBased.counterFailedThreshold) ||(counterBased.counterJumpDownValue<counterBased.counterPassedThreshold)) {
+					error "counterJumpDownValue has to be between counterFailedThreshold and counterPassedThreshold!"
+					return false
+				}
+			}
+		}
+
+		return true
+	}
+
+	function createTargetPortContextKey(AbstractPortPrototypeInExecutableInstanceRef iref) : string {
+		var<string> r = null
+		on iref {
+			is PPortPrototypeInExecutableInstanceRef {
+				on contextRootSwComponentPrototype on executable r = shortname(it) //+"/"+shortname(it)
+				on contextRootSwComponentPrototype r = r + "/" + shortname(it)
+				foreach contextComponentPrototypes r = r + "/" + shortname(it)
+				on targetPPortPrototype r = r + "/" + shortname(it)
+				do targetPPortPrototype.ondemand()
+			}
+			is RPortPrototypeInExecutableInstanceRef {
+				on contextRootSwComponentPrototype on executable r = shortname(it)
+				on contextRootSwComponentPrototype r = r + "/" + shortname(it)
+				foreach contextComponentPrototypes r = r + "/" + shortname(it)
+				on targetRPortPrototype r = r + "/" + shortname(it)
+				do targetRPortPrototype.ondemand()
+			}
+		}
+		return r
+	}
+
+	function getSecaValue(DiagnosticSecurityLevel level) : uint {
+		on level {
+			referredby DiagnosticSecurityAccess with securityLevel {
+				return((it.requestSeedId + 1) / 2)
+			}
+		}
+	}
+
+	function getInstanceSpecifier(AbstractPortPrototypeInExecutableInstanceRef iref) : string {
+		var<string> r = null
+		on iref {
+			is PPortPrototypeInExecutableInstanceRef {
+				on contextRootSwComponentPrototype on executable r = shortname(it)
+				on contextRootSwComponentPrototype r = r + "/" + shortname(it)
+				foreach contextComponentPrototypes r = r + "/" + shortname(it)
+				on targetPPortPrototype r = r + "/" + shortname(it)
+			}
+			is RPortPrototypeInExecutableInstanceRef {
+				on contextRootSwComponentPrototype on executable r = shortname(it)
+				on contextRootSwComponentPrototype r = r + "/" + shortname(it)
+				foreach contextComponentPrototypes r = r + "/" + shortname(it)
+				on targetRPortPrototype r = r + "/" + shortname(it)
+			}
+		}
+		return r
+	}
+
+	rootentrypoint DiagnosticCommonElement {
+	}
+
+	validate DiagnosticCommonElement with "com.bosch.vrte.diag.commonelementglobal", "com.bosch.vrte.diag.dextvalidation" {
+		do check(it)
+	}
+
+	validate Referrable with "com.bosch.vrte.diag.dextvalidation", "dextcommonvalidation" {
+		isnot DiagnosticCommonElement {
+			do check(it)
+		}
+	}
+}

@@ -1,0 +1,22 @@
+import aubist.com_app.types.RadarObjects
+import AUTOSAR.StdTypes.uint32_t
+import AUTOSAR.StdTypes.uint16_t
+import aubist.com_app.types.Position
+import aubist.com_app.types.calibConfig
+import aubist.com_app.types.FusionVariant
+import AUTOSAR.StdTypes.bool
+
+package aubist.com_app {
+	interface radarSwcInterface namespace aubist.com_app {
+		@size("103000")
+		event brakeEvent of RadarObjects
+		event parkingBrakeEvent of RadarObjects
+		field UpdateRate of uint32_t(get set notify)
+		field FrontObjectDistance of uint16_t(notify)
+		field RearObjectDistance of uint16_t(get notify)
+		field ObjectDetectionLimit of uint16_t(set notify)
+		method FireAndForget (in target_position of Position) fireAndForget
+		method Adjust (in target_position of Position, out success of bool, out effective_position of Position)
+		method Calibrate (in configuration of calibConfig, in variant_data of FusionVariant, out result of bool)
+	}
+}

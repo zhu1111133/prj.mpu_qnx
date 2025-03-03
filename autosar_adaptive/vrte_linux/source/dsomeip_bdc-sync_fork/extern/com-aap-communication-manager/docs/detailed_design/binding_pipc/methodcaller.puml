@@ -1,0 +1,48 @@
+@startuml
+
+'
+
+left to right direction
+
+note as N0
+The ArgumentSerializerCarrier creates a linked 
+list of ISerializer (one per argument). 
+
+Furthermore, it enables iteration over the individual
+argument serializer via template recursion.
+end note
+
+
+class "IProxyMethod" as iproxymethod <<MethodOutput_T,TArgs...>>
+{
+    {abstract} ara::core::Future<MethodOutput_T> operator()(TArgs...)
+}
+class "IProxyMethodFireForget" as iproxymethodff <<TArgs...>>
+{
+    {abstract} void operator()(TArgs...)
+}
+
+
+
+class "MethodClientFireForget" as methodcallerff <<TArgs...>>
+class "MethodClient" as methodcaller <<MethodOutput_T,TArgs...>>
+class "MethodClientFireForgetSerialized" as methodcallerffs <<TArgs...>>
+class "MethodClientSerialized" as methodcallers <<MethodOutput_T,TArgs...>>
+
+class "ArgumentSerializerCarrier" as arguments <<N, Types...>>
+class "ISerializer" as argument <<Type>>
+class "IDeserializer" as outputdes <<MethodOutput_T>>
+
+
+methodcallerff --|> iproxymethodff
+methodcaller --|> iproxymethod
+methodcallerffs --|> iproxymethodff
+methodcallerffs --> "1" arguments
+methodcallers --|> iproxymethod
+methodcallers --> "1" arguments
+methodcallers --> "1" outputdes
+arguments "N" o--  argument
+
+N0 .[hidden]u. arguments
+
+@enduml

@@ -1,0 +1,75 @@
+@startuml
+
+hide footbox
+
+box "EM_AliveSupervision (This diagram describes the sequence of Alive supervision for Execution Manager daemon in case of  PHM daemon terminated unexpectedly.)" #White
+
+box "Execution Management" #White
+participant "timeout_server:TimeoutServer" as timeoutServer
+participant "ses:SesReporter" as sesReporter
+participant "apl:ApplicationLauncher" as apl
+participant "rep:Reporter" as reporter
+participant "prd:ProcessDriver" as prd
+participant "exm:ExecutionClient" as exec
+end box
+
+box "Platform Health Management" #White
+participant "phm:libara-phm" as libphm
+participant "phm:phm Daemon" as phmd
+end box
+
+hnote over timeoutServer , phmd
+    Running Execution Management daemon and PHM daemon
+end note
+
+' timer start
+timeoutServer -> timeoutServer : WaitAndEval() 
+activate timeoutServer #DarkSalmon
+note right timeoutServer
+    Wait for polling period expired or Intrruption called
+end note
+
+
+== PHM daemon terminate unexpedtedly ==
+...
+
+note over phmd  #LightPink
+Exception occured
+end note
+
+' unexpected terminate PHM process
+phmd -> prd : UNEXPECTED TERMINATE
+destroy phmd
+prd -> reporter : Report state(Type:TERMINATED , AppTermState::TERM_FILURE)
+reporter -> apl : Report phm terminated(AppTermState::TERM_FILURE)
+note over apl
+ApplicationInstance state change(RUNNING -> TERMINATED)
+end note
+
+' disable notification
+opt Check Function Cluster Affliation(role): PHM
+    note over apl
+        Check Function Cluster Affliation(role): PHM
+    end note
+    apl -> sesReporter : disableNotification()
+    note over sesReporter
+        set notificationFlg false
+    end note
+end
+
+' Polling Period Expired
+return : Polling Period Expired 
+
+' notificateCheckpoint to sesReporter
+timeoutServer -> sesReporter : notificateCheckpoint()
+opt notificationFlg is false
+    note over sesReporter
+        If Process State of PHM reached to 'TERMINATED' ,
+        value of notificationFlg is changed to false.
+        Therefore ExM does not report checkpoint.
+    end note
+end
+
+end box
+
+@enduml

@@ -1,0 +1,16 @@
+import RB.VRTE.Examples.datatypes.DataPacket
+import AUTOSAR.StdTypes.string 
+
+package RB.AdaptiveDemoManifest{
+	
+	errordomain TT_ED = 1
+	error TextTransfer_error of TT_ED = 1
+	
+	
+	interface TextTransfer namespace com.bosch.vrte.demonstrator {
+		event Text of DataPacket
+		field DemoFieldValue of string(get set notify)
+		method Method_withIOArguments (in m_value_in of string, out m_value_out of string, out m_res_out of string) throws TextTransfer_error
+	}
+	
+}

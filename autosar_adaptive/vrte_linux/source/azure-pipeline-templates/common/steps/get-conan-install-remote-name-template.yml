@@ -1,0 +1,59 @@
+# ********************************************************************************************************************
+# * COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+# * The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+# * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+# * All rights reserved in the event of the grant of a patent, utility model or design.                              *
+# ********************************************************************************************************************
+# This template provides the remote name as pipeline variable based on the organization and will be used by conan install.
+# Additionally, the default remote can be over written by using variable 'conan_install_remote_override'
+# HINT: The remote name must be part of the conan configuration repo remote list, for conan login to happen successfully.
+#
+# Sets following Azure pipeline (non-output) variables:
+# - conan_install_remote_option
+#
+# Sets following Azure pipeline output variables:
+# - conan_install_remote_option
+#
+# ========================================================================
+# In case this template is used in same pipeline multiple times (even if different jobs) then Azure Pipelines
+#     throws an error saying same step name cannot appear multiple times. To avoid that a suffix can be added to
+#     the step name using this parameter. Must be alphanumeric with underscores and not starting with a number.
+parameters:
+  - name: stepNameSuffix
+    type: string
+    default: ""
+
+steps:
+
+  - template: get-cloudia-environment-name-template.yml
+    parameters:
+      stepNameSuffix: "_install_remote${{ parameters.stepNameSuffix }}"
+
+  - script: |
+      set -eou pipefail
+      if [ ! -v CONAN_INSTALL_REMOTE_OVERRIDE ] || [ -z "${CONAN_INSTALL_REMOTE_OVERRIDE}" ]; then
+        if [ "${CLOUDIA_ENVIRONMENT_NAME}" == "cloudia5" ]; then
+          echo "##vso[task.setvariable variable=conan_install_remote_option]-r vrte-rbdn-conan-all-virtual"
+          echo "##vso[task.setvariable variable=conan_install_remote_option;isOutput=true]-r vrte-rbdn-conan-all-virtual"
+          echo "conan_install_remote_option is set to: -r vrte-rbdn-conan-all-virtual"
+        elif [ "${CLOUDIA_ENVIRONMENT_NAME}" == "cloudia4" ]; then
+          echo "##vso[task.setvariable variable=conan_install_remote_option]-r vrte-rb-conan-all-virtual"
+          echo "##vso[task.setvariable variable=conan_install_remote_option;isOutput=true]-r vrte-rb-conan-all-virtual"
+          echo "conan_install_remote_option is set to: -r vrte-rb-conan-all-virtual"
+        elif [ "${CLOUDIA_ENVIRONMENT_NAME}" == "cloudia12" ]; then
+          echo "##vso[task.setvariable variable=conan_install_remote_option]-r arc-conan-all-virtual"
+          echo "##vso[task.setvariable variable=conan_install_remote_option;isOutput=true]-r arc-conan-all-virtual"
+          echo "conan_install_remote_option is set to: -r arc-conan-all-virtual"
+        else
+          echo "Unsupported Cloudia environment name found: ${CLOUDIA_ENVIRONMENT_NAME}! Please contact VRTE system team."
+          echo "##vso[task.complete result=Failed;]"
+          exit 0
+        fi
+      else
+        echo "CONAN_INSTALL_REMOTE_OVERRIDE variable provided during pipeline run. Setting the override variable to conan_install_remote_option !"
+        echo "##vso[task.setvariable variable=conan_install_remote_option]-r ${CONAN_INSTALL_REMOTE_OVERRIDE}"
+        echo "##vso[task.setvariable variable=conan_install_remote_option;isOutput=true]-r ${CONAN_INSTALL_REMOTE_OVERRIDE}"
+        echo "conan_install_remote_option is set to: -r ${CONAN_INSTALL_REMOTE_OVERRIDE}"
+      fi
+    displayName: Get conan install remote name for this Azure organization
+    name: setConanInstallRemote${{ parameters.stepNameSuffix }}

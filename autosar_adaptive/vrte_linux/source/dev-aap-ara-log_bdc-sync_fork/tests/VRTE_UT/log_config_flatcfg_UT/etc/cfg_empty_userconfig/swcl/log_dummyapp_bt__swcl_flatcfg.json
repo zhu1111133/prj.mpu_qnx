@@ -1,0 +1,29 @@
+{
+  "functionCluster" : "LOG",
+  "versionMajor" : 3,
+  "versionMinor" : 0,
+  "dltSinksUser" : [ {
+    "ruleContextKey" : "/Machines/DummyApp_BT_LTI_DummyApp_BT_LC_Console",
+    "category" : 1,
+    "defaultLogLevel" : 4,
+    "nonVerboseMode" : true,
+    "context" : "$.dltContext[0]"
+  }, {
+    "ruleContextKey" : "/Machines/DummyApp_BT_LTI_DummyApp_BT_LC_Network",
+    "category" : 8,
+    "defaultLogLevel" : 4,
+    "nonVerboseMode" : true,
+    "context" : "$.dltContext[0]"
+  } ],
+  "dltContext" : [ {
+    "ruleContextKey" : "/Machines/DltContext_LTOF",
+    "id" : "LTOF",
+    "description" : "DLC_contextDescription"
+  } ],
+  "userConfig" : [],
+  "dltApplication" : [ {
+    "ruleContextKey" : "/Machines/DummyApp_BT_M_DummyApp_BT_LTI_DltEcu/DltApplication_RSBT",
+    "id" : "RSBT",
+    "description" : "RSBT_applicationDescription"
+  } ]
+}

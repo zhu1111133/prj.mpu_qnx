@@ -1,0 +1,127 @@
+' \copyright  (c) 2022 Robert Bosch GmbH. All rights reserved.
+'
+@startuml
+
+title
+   <u> Sequence of Cancellation UDS Request due to Conversation Prioritization </u>
+end title
+
+actor Tester
+
+participant "doip::\nCommChannelDoIP" as CommChannelDoIP
+
+box "UdsEngine-Thread" #LightYellow
+participant "engine::\nEngineUds" as EngineUds
+participant "engine::\nConversationManager" as ConversationManager
+participant "engine::\nConversation" as Conversation
+participant "engine::\nServiceHandler" as ServiceHandler
+endbox
+
+== incoming new request and prioritization decide cancel == 
+
+activate ConversationManager
+ConversationManager -> ConversationManager : vFsmPrioritizeConversation()
+  activate ConversationManager
+note left
+  If incoming tester has higher priority than running,
+  ConversationManager issue <b>Cancel event</b> to Conversation
+end note
+  ConversationManager ->> ConversationManager : postEvent(\n <b>evPrioritizationDone</b>)
+  deactivate ConversationManager
+
+ConversationManager -> ConversationManager : vFsmRequestCancellation()
+  activate ConversationManager
+
+  ConversationManager ->> Conversation : postCancelEvent()
+    activate Conversation
+    Conversation -> Conversation : postEvent(\n <b>evCancelRequest</b>)
+  ConversationManager -> ConversationManager : store the incoming message to wait queue
+deactivate ConversationManager
+
+== handling cancel request(evCancelRequest) ==
+
+Conversation -> Conversation : vFsmSetSuppressResponse()
+  activate Conversation
+  note left : set Cancel flag to Message object.\nif called sendAsync() with Message object that has Cancel flag, suppress response.
+  deactivate Conversation
+
+Conversation -> Conversation : vFsmSendBusyRepeatWithCondition()
+  activate Conversation
+  Conversation -> EngineUds : sendInternalResponse()
+    activate EngineUds
+    EngineUds -> CommChannelDoIP : send response
+    deactivate EngineUds
+
+  activate CommChannelDoIP
+  CommChannelDoIP -> Tester : UDS: NRC21\n(for lower priority)
+  deactivate CommChannelDoIP
+  deactivate Conversation
+
+Conversation -> Conversation : vFsmStopProcessing()
+  activate Conversation
+  Conversation -> EngineUds : cancelDiagnosticRequest()
+    activate EngineUds
+    ref over EngineUds
+      See internal cancellation sequence
+    end ref
+note right
+Execute cancellation asynchronously (fire & forget) 
+Target of cancellation:
+  1) MultiReadFSM
+  2) EngineUdsFSM
+end note
+  EngineUds --> Conversation
+    deactivate EngineUds
+  deactivate Conversation
+
+Conversation -> Conversation : vFsmDeactivated()
+  activate Conversation
+  Conversation -> ConversationManager : postDeactivateConversationEvent()
+    activate ConversationManager
+    ConversationManager ->> ConversationManager : postEvent(\n <b>evDeactivateConversation</b>)
+  ConversationManager -> Conversation
+    deactivate ConversationManager
+  deactivate Conversation
+    deactivate Conversation
+
+ConversationManager -> ConversationManager : vFsmResetToNext()
+  activate ConversationManager
+  ConversationManager -> ConversationManager : restore the incoming message from wait queue
+  ConversationManager ->> ConversationManager : postEvent(\n <b>evConversationCancelled</b>)
+  note right : restart UDS waiting for CANCEL
+  deactivate ConversationManager
+
+== handling incoming request(evConversationCanceled) ==
+
+ConversationManager -> ConversationManager : vFsmProcessRequest()
+  activate ConversationManager
+  ConversationManager ->> Conversation : postReceivedRequestEvent()
+    activate Conversation
+    Conversation ->> Conversation: postEvent(\n <b>evReceivedRequest</b>)
+  deactivate ConversationManager
+
+Conversation -> Conversation : vFsmStartProcessing()
+  activate Conversation
+  Conversation -> EngineUds : startDiagnosticRequest(pMsg)
+    activate EngineUds
+    EngineUds -> EngineUds : vFsmStartConversation()
+      activate EngineUds
+      EngineUds -> Conversation : setActivityStatus(true)
+      deactivate EngineUds
+    EngineUds -> ServiceHandler : ServiceDispatcher::\nprocessRequest(UDS)
+      activate ServiceHandler
+      ServiceHandler ->>  
+note right
+start UDS Processing
+end note
+      ServiceHandler --> EngineUds :
+      deactivate ServiceHandler
+    EngineUds --> Conversation :
+    deactivate EngineUds
+  deactivate Conversation
+  deactivate Conversation
+
+deactivate EngineUds
+deactivate ConversationManager
+
+@enduml

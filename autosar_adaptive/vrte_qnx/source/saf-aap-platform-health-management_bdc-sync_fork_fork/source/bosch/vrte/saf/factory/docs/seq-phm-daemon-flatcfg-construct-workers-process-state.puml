@@ -1,0 +1,145 @@
+@startuml
+'=================================================================================
+' C O P Y R I G H T
+'---------------------------------------------------------------------------------
+' copyright (c) 2023-2024 by Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=================================================================================
+
+!include ../../../../../../docs/architecture/sequence-diagrams/_seq-style-sheet.puml
+
+title Construct Worker - Process States
+
+box "SC: Factory"
+    participant "FlatCfgFactory" as IPhmFactory 
+
+end box
+box "SC: Interface Execution Manager"
+    participant ProcessStateReader 
+    collections ProcessState 
+end box
+box "Package:\nflatbuffers" #LightSteelBlue
+    participant "PublicInterface:\nPHMEcuCfg\n(generated code)" as PHMEcuCfg 
+end box
+box "Package:\nexm-processstate-client-lib" #LightSteelBlue
+    participant "PublicInterface:\nProcessDataBaseClient" as ProcessDataBase #LightCyan
+end box
+
+[-> IPhmFactory ++ : createProcessStates(\n    vector<ProcessState>,\n    ProcessStateReader)
+    group#Gold #White Construct ProcessStates
+
+        IPhmFactory -> IPhmFactory : success = True
+
+        IPhmFactory -> PHMEcuCfg ++ : flatBuffer->Process()->size()
+        return Amount of supervised processes
+
+        IPhmFactory -> IPhmFactory : Reserve memory \nvector<ProcessState>.reserve(amount)
+
+        loop for each Supervised Process
+            IPhmFactory -> IPhmFactory : create process config
+            IPhmFactory -> PHMEcuCfg ++ : shortName()
+            return processName
+            IPhmFactory -> IPhmFactory : Add processName to process config
+
+			IPhmFactory -> PHMEcuCfg ++ : refFunctionGroupStates()
+            return Vector of referenced Function Group States
+
+            loop for each configured Function Group State reference
+                IPhmFactory -> PHMEcuCfg ++ : autosarPath()
+                return Autosar path of Function Group State 
+                IPhmFactory --> IPhmFactory : add Autosar path to vector 'refFunctionGroupStates'
+            end loop
+
+            IPhmFactory -> ProcessDataBase ++ : GetFunctionGroupStateIdsByNames(refFunctionGroupStates)
+            return result of vector of referenced Function Group State IDs 'refFunctionGroupStateIds'
+            
+            alt result is valid
+                IPhmFactory -> IPhmFactory : refFunctionGroupStateIds = result value of function group Ids
+            end alt
+            alt #Pink (result is invalid) or (refFunctionGroupStateIds is invalid(-1))
+                IPhmFactory -> IPhmFactory : success = False
+                IPhmFactory -> IPhmFactory : break loop
+            end alt
+
+            IPhmFactory -> IPhmFactory : Add refFunctionGroupStateIds to process config
+
+			IPhmFactory -> PHMEcuCfg ++ : processExecutionErrors()
+            return Vector of process execution errors
+
+            loop for each configured process execution error
+                IPhmFactory -> PHMEcuCfg ++ : processExecutionError()
+                return process execution error 
+                IPhmFactory --> IPhmFactory : add process execution error to vector 'processExecutionErrors'
+            end loop
+
+            IPhmFactory -> IPhmFactory : Add processExecutionErrors to process config
+
+            IPhmFactory -> PHMEcuCfg ++ : processType()
+            return processType
+
+            alt processType is NOT EXM (Default)               
+                IPhmFactory -> PHMEcuCfg ++ : autosarPath()
+                return autosarPath
+                IPhmFactory -> ProcessDataBase ++ : GetIdByProcess(autosarPath)
+                return result of processId
+                alt result is valid
+                    IPhmFactory -> IPhmFactory : processId = result value of process Id
+                end alt
+                alt #Pink (result is invalid) or (processId is invalid(-1))
+                    IPhmFactory -> IPhmFactory : success = False
+                    IPhmFactory -> IPhmFactory : break loop
+                end alt
+                IPhmFactory -> IPhmFactory : Add processId to process config
+
+                IPhmFactory -> ProcessState ** : vector<ProcessState>.emplace_back(process config)
+                activate ProcessState
+                return
+
+                IPhmFactory -> ProcessStateReader ++ : registerProcessState('created ProcessState', processId)
+                return success
+
+                alt #Pink success == False 
+                IPhmFactory -> IPhmFactory : break loop
+                end alt
+            else processType is EXM
+                IPhmFactory -> IPhmFactory : set processId to -2 (dedicated invalid ID for EXM process)
+
+                IPhmFactory -> IPhmFactory : machineFGStartupId = refFunctionGroupStateIds
+                note right
+                    Tooling ensures that there will only be 
+                    one entry of function group reference for the EXM process.
+                end note
+
+                IPhmFactory -> ProcessState ** : vector<ProcessState>.emplace_back(process config)
+                activate ProcessState
+                return
+
+                IPhmFactory -> ProcessState ++ : setFunctionGroupState(machineFgStartupId)
+                return
+                IPhmFactory -> ProcessStateReader ++ : registerExmProcessState('created ProcessState')
+                return
+            end alt
+        end loop
+
+        alt #Pink success == False or Exception
+            IPhmFactory -> IPhmFactory : success = False
+            loop #Pink for each constructed Process State
+                IPhmFactory -> ProcessState ++ : getProcessId()
+                return processId
+                IPhmFactory -> ProcessStateReader ++ : deregisterProcessState('constructed ProcessState', processId)
+                return
+            end loop
+
+            IPhmFactory -> ProcessState !! : vector<ProcessState>.clear()
+        end alt
+    end group
+return success
+
+footer File: %filename()
+
+@enduml

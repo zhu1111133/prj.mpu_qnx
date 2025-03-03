@@ -1,0 +1,59 @@
+#==============================================================================
+# C O P Y R I G H T
+#------------------------------------------------------------------------------
+# Copyright (c) 2018 by Robert Bosch GmbH. All rights reserved.
+#
+# This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
+# distribution is an offensive act against international law and may be
+# prosecuted under federal law. Its content is company confidential.
+#==============================================================================
+
+
+link_directories (${CMAKE_BINARY_DIR})
+
+add_executable ( gtest_prd_terminate
+                 main.cpp 
+                 T_term.cpp
+                 T_ProcessDriver.cpp
+                 T_ProcessDriver_AppCrash.cpp
+                 testapp.cpp
+                )
+
+add_executable ( testapp_termNormal testapp_term.cpp )
+add_executable ( testapp_termSIGTERM testapp_term.cpp )
+add_executable ( testapp_termSIGKILL testapp_term.cpp )
+add_executable ( testapp_killNormal testapp_term.cpp )
+add_executable ( testapp_killSIGTERM testapp_term.cpp )
+add_executable ( testapp_killSIGKILL testapp_term.cpp )
+
+target_link_libraries(gtest_prd_terminate
+    EXM::PRD
+    ${GTEST_LIBS}
+    EXM::TEST_COMMON
+    EXM::TEST_SUPPORT
+    )
+   
+if (${TARGET} STREQUAL "QNX")
+    target_link_libraries( testapp_termNormal  test_support EXM::UTILS EXM::TEST_COMMON EXM::TEST_SUPPORT)
+    target_link_libraries( testapp_termSIGTERM test_support EXM::UTILS EXM::TEST_COMMON EXM::TEST_SUPPORT)
+    target_link_libraries( testapp_termSIGKILL test_support EXM::UTILS EXM::TEST_COMMON EXM::TEST_SUPPORT)
+    target_link_libraries( testapp_killNormal  test_support EXM::UTILS EXM::TEST_COMMON EXM::TEST_SUPPORT)
+    target_link_libraries( testapp_killSIGTERM test_support EXM::UTILS EXM::TEST_COMMON EXM::TEST_SUPPORT)
+    target_link_libraries( testapp_killSIGKILL test_support EXM::UTILS EXM::TEST_COMMON EXM::TEST_SUPPORT)
+else ()
+    target_link_libraries( gtest_prd_terminate pthread)
+    target_link_libraries( testapp_termNormal  test_support EXM::UTILS EXM::TEST_COMMON EXM::TEST_SUPPORT pthread)
+    target_link_libraries( testapp_termSIGTERM test_support EXM::UTILS EXM::TEST_COMMON EXM::TEST_SUPPORT pthread)
+    target_link_libraries( testapp_termSIGKILL test_support EXM::UTILS EXM::TEST_COMMON EXM::TEST_SUPPORT pthread)
+    target_link_libraries( testapp_killNormal  test_support EXM::UTILS EXM::TEST_COMMON EXM::TEST_SUPPORT pthread)
+    target_link_libraries( testapp_killSIGTERM test_support EXM::UTILS EXM::TEST_COMMON EXM::TEST_SUPPORT pthread)
+    target_link_libraries( testapp_killSIGKILL test_support EXM::UTILS EXM::TEST_COMMON EXM::TEST_SUPPORT pthread)
+endif ()
+
+install (TARGETS gtest_prd_terminate DESTINATION tests/CT/prd_terminate COMPONENT tests PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE)
+install (TARGETS testapp_termNormal DESTINATION tests/CT/prd_terminate COMPONENT tests PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE)
+install (TARGETS testapp_termSIGTERM DESTINATION tests/CT/prd_terminate COMPONENT tests PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE)
+install (TARGETS testapp_termSIGKILL DESTINATION tests/CT/prd_terminate COMPONENT tests PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE)
+install (TARGETS testapp_killNormal DESTINATION tests/CT/prd_terminate COMPONENT tests PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE)
+install (TARGETS testapp_killSIGTERM DESTINATION tests/CT/prd_terminate COMPONENT tests PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE)
+install (TARGETS testapp_killSIGKILL DESTINATION tests/CT/prd_terminate COMPONENT tests PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE)

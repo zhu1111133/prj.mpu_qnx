@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>Machines</SHORT-NAME>
+      <ELEMENTS>
+        <MACHINE>
+          <SHORT-NAME>FlexibleSafety</SHORT-NAME>
+          <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/MachineDesigns/MachineDesigns</MACHINE-DESIGN-REF>
+          <MODULE-INSTANTIATIONS>
+            <LOG-AND-TRACE-INSTANTIATION>
+              <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation</SHORT-NAME>
+              <DLT-ECU-REF DEST="DLT-ECU">/Machines/dltEcu</DLT-ECU-REF>
+              <LOG-SINK-REFS>
+                <LOG-SINK-REF DEST="DLT-LOG-SINK">/Machines/rb_dm_DltLogSink</LOG-SINK-REF>
+                <LOG-SINK-REF DEST="DLT-LOG-SINK">/Machines/rb_nm_DltLogSink_console</LOG-SINK-REF>
+                <LOG-SINK-REF DEST="DLT-LOG-SINK">/Machines/rb_phmd_DltLogSink</LOG-SINK-REF>
+                <LOG-SINK-REF DEST="DLT-LOG-SINK">/Machines/rb_stm_DltLogSink</LOG-SINK-REF>
+                <LOG-SINK-REF DEST="DLT-LOG-SINK">/Machines/someip_domain_gateway_DltLogSink</LOG-SINK-REF>
+              </LOG-SINK-REFS>
+            </LOG-AND-TRACE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+        </MACHINE>
+        <DLT-LOG-SINK>
+          <SHORT-NAME>rb_dm_DltLogSink</SHORT-NAME>
+          <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+          <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+          <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+          <PATH>./</PATH>
+        </DLT-LOG-SINK>
+        <DLT-ECU>
+          <SHORT-NAME>dltEcu</SHORT-NAME>
+          <APPLICATIONS>
+            <DLT-APPLICATION>
+              <SHORT-NAME>rb_dm</SHORT-NAME>
+              <APPLICATION-DESCRIPTION>dia-aap-diagnostic-manager</APPLICATION-DESCRIPTION>
+              <APPLICATION-ID>DIAG</APPLICATION-ID>
+            </DLT-APPLICATION>
+            <DLT-APPLICATION>
+              <SHORT-NAME>rb_nm</SHORT-NAME>
+              <APPLICATION-DESCRIPTION>UdpNm logger</APPLICATION-DESCRIPTION>
+              <APPLICATION-ID>NMAp</APPLICATION-ID>
+            </DLT-APPLICATION>
+            <DLT-APPLICATION>
+              <SHORT-NAME>rb_phmd</SHORT-NAME>
+              <APPLICATION-DESCRIPTION>ara:phm daemon info and error logging</APPLICATION-DESCRIPTION>
+              <APPLICATION-ID>PHM</APPLICATION-ID>
+            </DLT-APPLICATION>
+            <DLT-APPLICATION>
+              <SHORT-NAME>rb_stm</SHORT-NAME>
+              <APPLICATION-DESCRIPTION>State Management</APPLICATION-DESCRIPTION>
+              <APPLICATION-ID>STM</APPLICATION-ID>
+            </DLT-APPLICATION>
+            <DLT-APPLICATION>
+              <SHORT-NAME>sigw</SHORT-NAME>
+              <APPLICATION-DESCRIPTION>DLT Logger for SomeIP Gateway</APPLICATION-DESCRIPTION>
+              <APPLICATION-ID>SIGW</APPLICATION-ID>
+            </DLT-APPLICATION>
+          </APPLICATIONS>
+        </DLT-ECU>
+        <DLT-APPLICATION-TO-PROCESS-MAPPING S="">
+          <SHORT-NAME>rb_dm_app_proc_map</SHORT-NAME>
+          <CATEGORY>LOGCFG_LOG_MODE_REMOTE</CATEGORY>
+          <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/Machines/dltEcu/rb_dm</DLT-APPLICATION-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/rb_dm_process</PROCESS-REF>
+        </DLT-APPLICATION-TO-PROCESS-MAPPING>
+        <DLT-LOG-SINK>
+          <SHORT-NAME>rb_nm_DltLogSink_console</SHORT-NAME>
+          <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+          <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+          <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+          <PATH>./</PATH>
+        </DLT-LOG-SINK>
+        <DLT-LOG-SINK>
+          <SHORT-NAME>rb_phmd_DltLogSink</SHORT-NAME>
+          <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+          <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+          <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+          <PATH>./</PATH>
+        </DLT-LOG-SINK>
+        <DLT-LOG-SINK>
+          <SHORT-NAME>rb_stm_DltLogSink</SHORT-NAME>
+          <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+          <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+          <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+          <PATH>./</PATH>
+        </DLT-LOG-SINK>
+        <DLT-LOG-SINK>
+          <SHORT-NAME>someip_domain_gateway_DltLogSink</SHORT-NAME>
+          <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+          <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+          <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+          <PATH>./</PATH>
+        </DLT-LOG-SINK>
+        <DLT-APPLICATION-TO-PROCESS-MAPPING>
+          <SHORT-NAME>rb_nm_app_proc_map</SHORT-NAME>
+          <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/Machines/dltEcu/rb_nm</DLT-APPLICATION-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/rb_nm_process</PROCESS-REF>
+        </DLT-APPLICATION-TO-PROCESS-MAPPING>
+        <DLT-APPLICATION-TO-PROCESS-MAPPING>
+          <SHORT-NAME>rb_phmd_app_proc_map</SHORT-NAME>
+          <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/Machines/dltEcu/rb_phmd</DLT-APPLICATION-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/rb_phmd_process</PROCESS-REF>
+        </DLT-APPLICATION-TO-PROCESS-MAPPING>
+        <DLT-APPLICATION-TO-PROCESS-MAPPING>
+          <SHORT-NAME>rb_stm_app_proc_map</SHORT-NAME>
+          <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/Machines/dltEcu/rb_stm</DLT-APPLICATION-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/rb_stm_process</PROCESS-REF>
+        </DLT-APPLICATION-TO-PROCESS-MAPPING>
+        <DLT-APPLICATION-TO-PROCESS-MAPPING>
+          <SHORT-NAME>sigw_app_proc_map</SHORT-NAME>
+          <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/Machines/dltEcu/sigw</DLT-APPLICATION-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/sigw_process</PROCESS-REF>
+        </DLT-APPLICATION-TO-PROCESS-MAPPING>
+        <DLT-LOG-SINK S="">
+          <SHORT-NAME>rb_nm_DltLogSink_remote</SHORT-NAME>
+          <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+          <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+          <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+          <PATH>./</PATH>
+        </DLT-LOG-SINK>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

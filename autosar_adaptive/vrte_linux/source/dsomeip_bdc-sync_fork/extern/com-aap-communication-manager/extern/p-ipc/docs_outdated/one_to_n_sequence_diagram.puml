@@ -1,0 +1,69 @@
+@startuml
+
+box "Publisher"
+participant "Business Logic\nPublisher" as BLP
+participant "Publisher\nPort" as pub_port
+end box
+
+box "Subscriber 1"
+participant "Subscriber\nPort" as sub1_port
+participant "Business Logic\nSubscriber 1" as BLS1
+end box
+
+box "Subscriber 2"
+participant "Subscriber\nPort" as sub2_port
+participant "Business Logic\nSubscriber 2" as BLS2
+end box
+
+activate BLP
+activate BLS1
+BLP -> pub_port : loan
+deactivate BLP
+activate pub_port
+note over pub_port : alloc\nmsg
+return msg ref
+
+group poll
+    BLS1 -> sub1_port : read
+    deactivate BLS1
+    activate sub1_port
+    return no data
+    activate BLS1
+end
+
+activate BLP
+note over BLP : fill\nmsg
+BLP -> pub_port : publish
+deactivate BLP
+activate pub_port
+pub_port -> sub1_port : notify
+pub_port -> sub2_port : notify
+return ok
+
+sub2_port -> sub2_port : wake up
+group data trigger
+    activate sub2_port
+    sub2_port -> BLS2
+    deactivate sub2_port
+    activate BLS2
+    BLS2 -> sub2_port : read
+    deactivate BLS2
+    activate sub2_port
+    return msg ref
+    activate BLS2
+    return ok
+end
+
+...
+
+group poll
+    BLS1 -> sub1_port : read
+    deactivate BLS1
+    activate sub1_port
+    return msg ref
+    activate BLS1
+end
+
+
+
+@enduml

@@ -1,0 +1,93 @@
+@startuml ZeroCopy_Message_Sequence
+!pragma teoz true
+
+title Loan/Restitute: Sending & Receiving Zero-Copy messages (1:n)\n
+
+box Process A
+  participant "User (Sender)" as Publisher
+  participant MW_Creditor
+  participant MW_MemPool
+  participant MW_LoanMgmt
+  participant MW_Transport
+end box
+box Process B
+    participant "User (Receiver 1)" as Subscriber_1
+end box
+box Process C
+    participant "User (Receiver 2)" as Subscriber_2
+end box
+
+group Allocate sample & prepare msg
+    Publisher -> MW_Creditor : allocate()
+    activate MW_Creditor
+    MW_Creditor -> MW_MemPool : allocate()
+    activate MW_MemPool
+    return SamplePtr
+    return SamplePtr
+
+    Publisher -> Publisher : Write to sample
+end
+
+group Send loan
+    Publisher -> MW_Creditor : loan(SamplePtr&&, debitorStates)
+    activate MW_Creditor
+    MW_Creditor -> MW_LoanMgmt : createLoan(SamplePtr&&, debitorStates)
+    activate MW_LoanMgmt
+    return LoanId loanBaseId
+    return LoanId loanBaseId
+
+    Publisher -> MW_Transport : send(loanId0)
+    activate MW_Transport
+    MW_Transport ->> Subscriber_1 : send(loanMsg0)
+    return
+    Publisher -> MW_Transport : send(loanId1)
+    activate MW_Transport
+    MW_Transport ->> Subscriber_2 : send(loanMsg1)
+    return
+end
+
+group Receive loans & send restitutes
+    activate Subscriber_1
+    Subscriber_1 ->> Subscriber_1 : receive(loanMsg0)
+    {end} Subscriber_1 -> Subscriber_1 : consume msg
+    Subscriber_1 ->> MW_Transport : send(loanMsg0)
+    deactivate Subscriber_1
+
+    activate Subscriber_2
+    Subscriber_2 ->> Subscriber_2 : receive(loanMsg1)
+    Subscriber_2 -> Subscriber_2 : consume msg
+    Subscriber_2 ->> MW_Transport : send(loanMsg1)
+    deactivate Subscriber_2
+end
+
+group Receive restitutes and free sample
+    activate MW_Transport
+    MW_Transport -> MW_Transport : receive(loanMsg0)
+    MW_Transport -> MW_LoanMgmt : restitute(loanId0)
+    
+    activate MW_LoanMgmt
+    MW_LoanMgmt -> MW_LoanMgmt : clear debitor bit
+    return
+    deactivate MW_Transport
+    
+    MW_Transport -[hidden]> MW_Transport
+    
+    activate MW_Transport
+    MW_Transport -> MW_Transport : receive(loanMsg1)
+    MW_Transport -> MW_LoanMgmt : restitute(loanId1)
+    activate MW_LoanMgmt
+    MW_LoanMgmt -> MW_LoanMgmt : clear debitor bit
+    MW_LoanMgmt -> MW_MemPool : reclaim(sampleId)
+    activate MW_MemPool
+    MW_MemPool -> MW_MemPool : deallocate(sampleId)
+    return
+    return
+
+    deactivate MW_Transport
+
+end
+
+'{start} <-> {end} : some time
+
+
+@enduml

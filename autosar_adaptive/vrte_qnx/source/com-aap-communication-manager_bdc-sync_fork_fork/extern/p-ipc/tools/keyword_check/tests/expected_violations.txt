@@ -1,0 +1,7 @@
+tests/file_with_violations.hpp:32:    std::abort();
+tests/file_with_violations.hpp:34:    std::terminate();
+tests/file_with_violations.hpp:33:    psx::abort();
+tests/file_with_violations.hpp:35:    throw std::runtime_error("Error");
+tests/file_with_violations.hpp:36:    throw int(42);
+tests/file_with_violations.hpp:37:    throw 5;
+tests/file_with_violations.hpp:38:    throw new int(1024);

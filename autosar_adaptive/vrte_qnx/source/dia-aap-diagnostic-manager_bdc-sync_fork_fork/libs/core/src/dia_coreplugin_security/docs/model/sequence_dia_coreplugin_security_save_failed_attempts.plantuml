@@ -1,0 +1,98 @@
+' \copyright  (c) 2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+@startuml
+
+title <u> Sequence of SecurityLevel: save invalid access attempts </u>
+
+skinparam wrapWidth 200
+
+participant "engine::\nDiagSessionUds" as DiagSessionUds
+
+box coreplugin SecurityLevel
+participant "security::\nServiceHandlerGenericSecurityAccess" as handler
+participant "security::\nSecurityLevelFSM" as fsm
+participant "security::\nSecurityLevel" as secLevel
+end box
+
+box "dia::dem"
+participant PersistenceManager as persistManager
+end box
+
+DiagSessionUds -> handler++ : vProcessRequest()
+  handler -> secLevel++ : acceptKey()
+    secLevel -> fsm++ : acceptEvent(evKeyReceived)
+        fsm -> secLevel++: vFsmValidateKey()
+          secLevel -> fsm++ : acceptEvent(evOnKeyValidationDone)
+            alt isKeyInvalid && isNumOfAttemptsReached && isLockTimerValid
+              hnote over fsm: Increase InvalidKeyCounter \nevery time a key is invalid
+              fsm -> secLevel++ : vFsmIncreaseAttemptCounter()
+              return
+
+              fsm -> secLevel++: vFsmSaveKeyCtrlToNvm()
+              note over secLevel: See details below: vFsmSaveKeyCtrlToNvm section
+              return
+
+              fsm -> secLevel++ : vFsmSetErrCode_NumOfAttemptsExceeded()
+              return
+
+              fsm -> secLevel++ : vFsmSendKeyNotAccepted()
+              return
+
+              fsm -> secLevel++ : vFsmInitialize()
+              return
+
+            else isKeyInvalid
+              hnote over fsm: Increase InvalidKeyCounter \nevery time a key is invalid
+              fsm -> secLevel++ : vFsmIncreaseAttemptCounter()
+              return
+
+              fsm -> secLevel++: vFsmSaveKeyCtrlToNvm()
+              note over secLevel: See details: vFsmSaveKeyCtrlToNvm section
+              return
+
+              fsm -> secLevel++ : vFsmSetErrCode_InvalidKey()
+              return
+
+              fsm -> secLevel++ : vFsmSendKeyNotAccepted()
+              return
+
+              fsm -> secLevel++ : vFsmInitialize()
+              return
+
+            else
+              hnote over fsm: if key is valid reset \nInvalidKeyCounter & save it
+              fsm -> secLevel++: vFsmResetAttemptCounter()
+              return
+
+              fsm -> secLevel++: vFsmSaveKeyCtrlToNvm()
+              note over secLevel: See details: vFsmSaveKeyCtrlToNvm section
+              return
+
+              fsm -> secLevel++ : vFsmSendKeyAccepted()
+              return
+
+              fsm -> secLevel++ : vFsmInitialize()
+              return
+              
+            end
+          return
+      return
+    return
+    secLevel --> handler
+    deactivate secLevel
+    handler --> DiagSessionUds
+    deactivate handler
+
+== vFsmSaveKeyCtrlToNvm ==
+
+    secLevel -> secLevel++: vFsmSaveKeyCtrlToNvm()
+      secLevel -> persistManager++: persistManager = dia::persistence::getInstanceOfPersistenceManager()
+      return
+      secLevel -> persistManager++: persistManager->save( shared_from_this(), this->getName(), true ) )
+        persistManager -> secLevel++: save( std::vector<uint8_t>& f_db )
+          secLevel -> secLevel: persistence::IPersistentObject::serialise( f_db, mInvalidKeyCounter )
+        return
+      return
+    return
+
+@enduml

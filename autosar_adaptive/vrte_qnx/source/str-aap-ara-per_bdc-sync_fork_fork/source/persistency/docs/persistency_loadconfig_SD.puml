@@ -1,0 +1,87 @@
+@startuml
+
+title Persistency::loadConfig
+
+actor User
+participant "ara::per" as AraPer
+box persistency component
+participant Persistency #99FF99
+participant PersistencyFileStorage
+participant PersistencyKvsStorage
+participant PersistencyContainer
+endbox
+participant Config
+participant UpdateAndInstall
+
+User->AraPer:OpenFileStorage()
+activate AraPer
+
+AraPer-->Persistency:loadConfig()
+activate Persistency
+
+alt configLoaded == true
+  Persistency-->Persistency:set return value = false
+else configLoaded != true
+  Persistency-->Persistency:initPersistency()
+  activate Persistency
+  
+  Persistency-->Config:getConfigHandle()
+  activate Config
+  return config handle
+  
+  loop iterate through persistencyCfgMap
+    Persistency-->Persistency:create instance of iterator->first
+    Persistency-->Config: iterator->second->getType()
+    activate Config
+    return type
+    alt type == e_FS 
+      Persistency-->PersistencyFileStorage:make_FileStorage()
+      activate PersistencyFileStorage
+      return fs object
+  
+      Persistency->PersistencyContainer:add fs object to persistencyFsMap
+  
+    else type == e_KVS 
+      Persistency-->PersistencyKvsStorage:make_KvsStorage()
+      activate PersistencyKvsStorage
+      return kvs object
+  
+      Persistency->PersistencyContainer:add kvs object to persistencyFsMap
+
+    end
+  end
+  
+  Persistency->UpdateAndInstall:cleanUpPersistencyStorageInfo()
+  activate UpdateAndInstall
+  return success
+  
+  Persistency->UpdateAndInstall:savePersistencyStorageInfo()
+  activate UpdateAndInstall
+  return success
+  
+  return success
+
+  Persistency-->Persistency:initPersistency()
+  activate Persistency
+
+  loop iterate through persistencyKvsMap
+      Persistency-->PersistencyFileStorage:object->update()
+      activate PersistencyFileStorage
+      return update successfull
+  end
+
+  loop iterate through persistencyFsMap
+      Persistency-->PersistencyKvsStorage:object->update()
+      activate PersistencyKvsStorage
+      return update successfull
+  end
+
+  Persistency-->Persistency:set configLoaded = true
+  Persistency-->Persistency:set return value = true
+end
+
+return config loaded
+
+return FileStorage shared handle
+
+@enduml

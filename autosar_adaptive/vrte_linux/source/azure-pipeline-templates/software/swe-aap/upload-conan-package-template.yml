@@ -1,0 +1,185 @@
+#********************************************************************************************************************
+#*                                                                                                                  *
+#* COPYRIGHT RESERVED, Robert Bosch GmbH, 2021. All rights reserved.                                                *
+#* The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+#* others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+#* All rights reserved in the event of the grant of a patent, utility model or design.                              *
+#*                                                                                                                  *
+#********************************************************************************************************************
+
+# ========================================================================
+# Template for exporting and uploading a software package to a snapshots and potentially also a releases repository.
+#
+# This template would also store the revision information of the uploaded sw package as pipeline artifact to a folder "_sw_package_info_$(variant_id)_$(domain)",
+# which could be downloaded in later steps as traceability information to the sw package.
+#
+# For more details on conditions and settings of the upload, refer to this wiki page: https://dev.azure.com/bosch-denso-common/VRTE-Infrastructure/_wiki/wikis/VRTE-Infrastructure.wiki/3940/Ideas-how-to-create-quality-package-also-for-non-green-pipelines?anchor=what-would-the-expected-behavior-be-for-each-of-the-cases%3F
+#
+# Uses template:
+#     None
+#
+# Dependencies to pipeline variables:
+#     softwarePackageChannelNameUpload: Conan channel name to upload the package
+#     swPkgChannelNameBasedOnBranchName: Conan channel name to upload the package according to SemVer
+#     packageName: Name of Conan package to be created
+#     ConanRecipeFile: Conan recipse file name to use
+#     conan_package_user: User to use for created Conan package
+#     VariantDataPackageName: Name of variant data conan package which is also the folder that contains the Conan profile files
+#     domain_profile_swe: Conan profile within folder VariantDataPackageName that contains the settings and options related
+#                         to the non-tool dependencies (= sw dependencies)
+#     build_profile_swe:  Conan profile within folder VariantDataPackageName that contains the pre-defined tool dependencies
+#                         to be used.
+#     conan_upload_remote_snapshots: Name of Conan repository remote for storing snapshot packages
+#     conan_upload_remote_releases: Name of Conan repository remote for storing release packages
+#
+#     Only if one or more of the variables indented below are set to 'true' in addition to a 'true' shallUploadSoftwarePackage var,
+#              then this template would publish software conan package and retrieve revisions info for it.
+#        isMain: Variable for defining whether the build is done for main branch or not. Expects values "true" or "false".
+#        isDeploymentBranch: Variable for defining whether the build is done on a branch that according to gitflow shall lead to a package deployment.
+#                                   Expects values "true" or "false".
+#        IS_RELEASE_BUILD: Variable for defining whether the build is done for a release branch or not. Expects values "true" or "false".
+#        IS_MAINLINE_BUILD: Variable for defining whether the build is done for a mainline branch or not. Expects values "true" or "false".
+#        IS_CROSSCUTTING_VIRTUAL_FEATURE: Variable for defining whether the build is done for a CCVF branch or not. Expects values "true" or "false".
+#        ForceDeployment: Variable for defining whether the ForceDeployment option is enabled or not. Expects values "true" or "false".
+#
+#     shallUploadSoftwarePackage: Expects "true" when upload of the conan package could be done in general, and it will be skipped when other values are set.
+#
+#     shall_create_package: Only if 'true' the conan package is created/exported, whether it is also published depends on other vars like described above
+#
+# Other dependencies:
+#      NA
+#
+# Parameters:
+#     conan_upload_custom_param: Optional cmd line parameter for "conan upload ... <conan_upload_custom_param>"
+#     shall_publish_to_releases_repo: true to also publish to configured releases repository in case a publishing to snapshots was done, false to never publish to releases repository
+#
+# Sets following Azure pipeline variables:
+#     None
+#
+# Sets following Azure pipeline output variables:
+#     None
+#
+
+# ========================================================================
+#                              Parameters
+# ========================================================================
+parameters:
+  - name: conan_upload_custom_param
+    type: string
+    default: ""
+  - name: shall_publish_to_releases_repo
+    type: boolean
+    default: false
+
+# ========================================================================
+#                              Steps
+# ========================================================================
+steps:
+
+  - script: |
+      set -eou pipefail
+      echo 'Publish Steps'
+
+      echo "##[debug] Print git infos:"
+      set -x
+      git remote -v
+      git status
+      set +x
+
+      echo "##[command]Exporting software conan package to local Conan cache so that it can be uploaded!"
+      set -x
+      conan export-pkg ${CONANRECIPEFILE} ${PACKAGENAME}/${SEMVER}@${CONAN_PACKAGE_USER}/${SWPKGCHANNELNAMEBASEDONBRANCHNAME} -pr:b=default -pr:h "${VARIANTDATAPACKAGENAME}/${DOMAIN_PROFILE_SWE}" -pr:h "${VARIANTDATAPACKAGENAME}/${BUILD_PROFILE_SWE}" --force --ignore-dirty
+      set +x
+      PACKAGE_ID=$(conan info ${CONANRECIPEFILE} --only id -pr:b=default -pr:h "${VARIANTDATAPACKAGENAME}/${DOMAIN_PROFILE_SWE}" -pr:h "${VARIANTDATAPACKAGENAME}/${BUILD_PROFILE_SWE}" --package-filter "*.py*" | grep -o "[0-9a-f]\{40\}")
+      echo "PACKAGE_ID:$PACKAGE_ID"
+      echo "##vso[task.setVariable variable=package_id]$PACKAGE_ID"
+
+      # do not upload just run checks and compress the data, if the check fails then the pipeline shall abort
+      echo "##[command]Below conan upload command does a 'dry' upload only!"
+      set -x
+      conan upload ${PACKAGENAME}/${SEMVER}@${CONAN_PACKAGE_USER}/${SWPKGCHANNELNAMEBASEDONBRANCHNAME}:$PACKAGE_ID -r ${CONAN_UPLOAD_REMOTE_SNAPSHOTS} --skip-upload
+      set +x
+    displayName: 'Create/export software Conan package with SemVer'
+    condition: and(succeeded(), eq(variables.shall_create_package, 'true'))
+
+  - script: |
+      set -eou pipefail
+
+      REVISION_ENABLED=$(conan config get general.revisions_enabled)
+      echo "REVISION_ENABLED: $REVISION_ENABLED"
+      if [[ "$REVISION_ENABLED" == 1 ]]; then
+        echo "##[command] conan search ${PACKAGENAME}/${SEMVER}@${CONAN_PACKAGE_USER}/${SWPKGCHANNELNAMEBASEDONBRANCHNAME} --raw --revisions"
+        RECIPE_REVISION_LOCAL=$(conan search ${PACKAGENAME}/${SEMVER}@${CONAN_PACKAGE_USER}/${SWPKGCHANNELNAMEBASEDONBRANCHNAME} --raw --revisions | awk '{print $1}')
+        echo "RECIPE_REVISION_LOCAL:$RECIPE_REVISION_LOCAL"
+
+        echo "##[command] conan search ${PACKAGENAME}/{SEMVER}@${CONAN_PACKAGE_USER}/${SWPKGCHANNELNAMEBASEDONBRANCHNAME}#$RECIPE_REVISION_LOCAL:${PACKAGE_ID} --raw --revisions"
+        PACKAGE_REVISION_LOCAL=$(conan search ${PACKAGENAME}/{SEMVER}@${CONAN_PACKAGE_USER}/${SWPKGCHANNELNAMEBASEDONBRANCHNAME}#$RECIPE_REVISION_LOCAL:${PACKAGE_ID} --raw --revisions | awk '{print $1}')
+        echo "PACKAGE_REVISION_LOCAL:$PACKAGE_REVISION_LOCAL"
+      else
+        RECIPE_REVISION_LOCAL=0
+        echo "RECIPE_REVISION_LOCAL:$RECIPE_REVISION_LOCAL"
+
+        PACKAGE_REVISION_LOCAL=0
+        echo "PACKAGE_REVISION_LOCAL:$PACKAGE_REVISION_LOCAL"
+      fi
+
+      mkdir -p $(System.DefaultWorkingDirectory)/_package_info
+      echo ${PACKAGE_ID} > $(System.DefaultWorkingDirectory)/_package_info/package_id.txt
+      echo $RECIPE_REVISION_LOCAL > $(System.DefaultWorkingDirectory)/_package_info/recipe_revision.txt
+      echo $PACKAGE_REVISION_LOCAL > $(System.DefaultWorkingDirectory)/_package_info/package_revision.txt
+    displayName: 'Get revisions information for exported Conan package'
+    condition: and(succeeded(), eq(variables.shall_create_package, 'true'))
+
+  # Upload package_info of this variant so it can be used as traceability towards the package created/uploaded in this template.
+  - task: PublishPipelineArtifact@1
+    inputs:
+      targetPath: $(System.DefaultWorkingDirectory)/_package_info
+      artifactName: _sw_package_info_$(variant_id)_$(domain)
+      parallel: true
+    displayName: 'Publish package id and revision info'
+    condition: and(succeeded(), eq(variables.shall_create_package, 'true'))
+
+  - script: |
+      set -eou pipefail
+
+      echo "##[command]Uploading software conan package to snapshots Conan repository!"
+      echo "##[command]conan upload ${PACKAGENAME}/${SEMVER}@${CONAN_PACKAGE_USER}/${SWPKGCHANNELNAMEBASEDONBRANCHNAME}:${PACKAGE_ID} -r ${CONAN_UPLOAD_REMOTE_SNAPSHOTS} --parallel --retry 5 --retry-wait 5 ${{ parameters.conan_upload_custom_param }}"
+      conan upload ${PACKAGENAME}/${SEMVER}@${CONAN_PACKAGE_USER}/${SWPKGCHANNELNAMEBASEDONBRANCHNAME}:${PACKAGE_ID} -r ${CONAN_UPLOAD_REMOTE_SNAPSHOTS} --parallel --retry 5 --retry-wait 5 ${{ parameters.conan_upload_custom_param }}
+
+      # If main branch then also upload to releases repo, if forced deployment is set ignore uploading to releases repo since
+      #         an enforced deployment is not to be treated as an official release build even if it is runing on a main branch
+      if [[ ! -v FORCEDEPLOYMENT ]] || [[ ("$FORCEDEPLOYMENT" != "true") ]]; then
+        if [[  "${ISMAIN}" == "true" ]] && [[ "${{ parameters.shall_publish_to_releases_repo }}" == "True" ]] && [[ ${CONAN_UPLOAD_REMOTE_RELEASES} != ${CONAN_UPLOAD_REMOTE_SNAPSHOTS}  ]]; then
+          echo "##[command]Uploading software conan package to releases Conan repository!"
+          echo "##[command]conan upload ${PACKAGENAME}/${SEMVER}@${CONAN_PACKAGE_USER}/${SWPKGCHANNELNAMEBASEDONBRANCHNAME}:${PACKAGE_ID} -r ${CONAN_UPLOAD_REMOTE_RELEASES} --parallel --retry 5 --retry-wait 5 ${{ parameters.conan_upload_custom_param }}"
+          conan upload ${PACKAGENAME}/${SEMVER}@${CONAN_PACKAGE_USER}/${SWPKGCHANNELNAMEBASEDONBRANCHNAME}:${PACKAGE_ID} -r ${CONAN_UPLOAD_REMOTE_RELEASES} --parallel --retry 5 --retry-wait 5 ${{ parameters.conan_upload_custom_param }}
+        fi
+      fi
+    displayName: 'Publish Software Conan package according to semVer and gitflow'
+    condition: and(succeeded(), eq(variables.shallUploadSoftwarePackage, 'true'), or(eq(variables.isDeploymentBranch, 'true'), eq(variables.IS_RELEASE_BUILD, 'true'), eq(variables.IS_MAINLINE_BUILD, 'true'), eq(variables.IS_CROSSCUTTING_VIRTUAL_FEATURE, 'true'), eq(variables.ForceDeployment, 'true')))
+
+  - bash: |
+      set -eou pipefail
+
+      conan search ${PACKAGENAME}/${SEMVER}@${CONAN_PACKAGE_USER}/${SWPKGCHANNELNAMEBASEDONBRANCHNAME} --revisions --raw -r ${CONAN_UPLOAD_REMOTE_SNAPSHOTS} > _recipe_revisions_remote.txt
+      conan search ${PACKAGENAME}/${SEMVER}@${CONAN_PACKAGE_USER}/${SWPKGCHANNELNAMEBASEDONBRANCHNAME} --revisions --raw > _recipe_revision_local.txt
+
+      echo "Package: ${PACKAGENAME}/${SEMVER}@${CONAN_PACKAGE_USER}/${SWPKGCHANNELNAMEBASEDONBRANCHNAME}"
+      echo "Remote recipe revisions on ${CONAN_UPLOAD_REMOTE_SNAPSHOTS}:"
+      cat _recipe_revisions_remote.txt
+      echo "Local recipe revision:"
+      cat _recipe_revision_local.txt
+
+      _recipe_revision_remote_latest=$(cat _recipe_revisions_remote.txt | head -n1)
+      _recipe_revision_local=$(cat _recipe_revision_local.txt | head -n1)
+
+      if [ "${_recipe_revision_remote_latest}" != "${_recipe_revision_local}" ]; then
+        echo "##vso[task.logissue type=warning]Conan packages are not uploaded to the latest recipe revision! \
+        This means dependent packages will not get the packages of this pipeline run. The reason is likely you reverted the conanfile(s) in your repo."
+      fi
+
+    displayName: 'Check Conan recipe revisions'
+    condition: and(succeeded(), eq(variables.shallUploadSoftwarePackage, 'true'), or(eq(variables.isDeploymentBranch, 'true'), eq(variables.IS_RELEASE_BUILD, 'true'), eq(variables.IS_MAINLINE_BUILD, 'true'), eq(variables.IS_CROSSCUTTING_VIRTUAL_FEATURE, 'true'), eq(variables.ForceDeployment, 'true')))
+
+
+

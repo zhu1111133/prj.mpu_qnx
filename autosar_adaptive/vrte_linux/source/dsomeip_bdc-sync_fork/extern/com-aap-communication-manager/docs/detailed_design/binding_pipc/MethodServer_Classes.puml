@@ -1,0 +1,71 @@
+@startuml Sd_Runtime_Classes
+!pragma teoz true
+
+title PIPC binding: Method Server Classes\n
+
+class ISkeletonMethod
+{
+}
+
+class PendingReply<TOutput>
+{
+    +Future<TOutput> future
+    +pipc..::RpcRequest request
+    +void* outputPtr
+}
+
+class MethodServerBase<TOutput>
+{
+    -vector<PendingReply> pendingReplies\n // Contains *still* pending pipc requests & related futures
+    -recursive_mutex pendingRepliesMutex
+    +void invalidatePendingReplies(pipc..::SessionId)
+}
+
+class MethodServerSerialized<TOutput, TArgs...>
+{
+    using Method = Function<Future<TOutput>(TArgs...)> {field}
+    -pipc..::LoanServerBase pipcServer
+    -Method method {field}
+    -MethodQueue& methodQueue
+    -UniquePtr<ArgumentDeserializerCarrier<sizeof...(TArgs), TArgs...>> argDeserializers {field}
+    -UniquePtr<IE2EChecker> argsChecker
+    -ISerializer& outputSerializer
+    -UniquePtr<IE2EProtector> outputProtector
+    -size_t replyMaxSize
+    +MethodServerSerialized(MethodCfgIpc...)
+    +MethodServeRSerialized(MethodCfgSomeIp...)
+    +void RegisterProcessingFunction(Method&&)
+    -static void OnDisconnectCbk(...)
+    -void onDisconnectCbk(pipc..::SessionId)
+    -static void ProcessNextRequest(...)
+    -void processNextRequest()\n  // Get the next item from the pipcMethodServer queue and process it
+    -void processPendingReply()\n // Handles finishing a pending reply
+    -bool writeOputput(...)\n // Helper function to handle serialization etc.
+}
+
+class MethodQueue
+{
+    -UniquePtr<ThreadPool> threadPool
+    -queue<pipc..::Command> methodQueue
+    -mutex queueMutex
+    -MethodCallProcessingMode methodMode
+    -E2EErrorHandler e2eErrorHandler
+    +start(MethodCallProcessingMode mode)
+    +bool ProcessNextMethodCall()
+    +void addMethodInvocation(const pipc..::Command&)
+    +void setE2EErrorHandler(E2EErrorHandler)
+    +void invokeE2EErrorHandler(E2EErrorCode, DataID, MessageCounter)
+}
+
+class ThreadPool
+{
+}
+
+ISkeletonMethod <|-- MethodServerSerialized
+MethodServerBase <|-- MethodServerSerialized
+MethodServerSerialized .right.> MethodQueue
+MethodQueue *-- ThreadPool
+MethodServerBase .right.> PendingReply
+ISkeletonMethod .right[hidden]. MethodServerBase
+
+@enduml

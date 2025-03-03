@@ -1,0 +1,23 @@
+{
+    "PersistentStorageHeaderType": {
+        "mMetadataVersionNumber": 0,
+        "mObjectEncoding": "custom",
+        "mExportAllowed": true
+    },
+    "PersistentStoragePayloadPropertiesType": {
+        "mAlgId": "AES-128",
+        "mContentAllowedUsage": {
+            "kAllowSignature": true,
+            "kAllowVerification": true
+        },
+        "mObjectType": "kSymmetricKey",
+        "mObjectUid": {
+            "mGeneratorUid": {
+                "mQwordLs": 5,
+                "mQwordMs": 6
+            },
+            "mVersionStamp": 0
+        }
+    },
+    "PersistentStoragePayloadData": "2b7e151628aed2a6abf7158809cf4f3c"
+}

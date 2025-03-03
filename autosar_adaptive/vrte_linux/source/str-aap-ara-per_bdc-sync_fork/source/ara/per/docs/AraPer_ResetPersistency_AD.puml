@@ -1,0 +1,24 @@
+@startuml
+title ara::per::ResetPersistency()
+start
+:Initialize ara::per if not yet done;
+note 
+    This can be removed once 
+    ara::core::initialize() is integrated
+end note
+:Lock all KVS;
+:Lock all FS;
+if (not all locks successful) then (true)
+    :Unlock all locked KVS;
+    :Unlock all locked FS;
+    end
+endif
+while(For each KVS)
+:KVS.remove();
+endwhile
+while(For each FS)
+:FS.remove();
+endwhile
+:unload the configuration;
+stop
+@enduml

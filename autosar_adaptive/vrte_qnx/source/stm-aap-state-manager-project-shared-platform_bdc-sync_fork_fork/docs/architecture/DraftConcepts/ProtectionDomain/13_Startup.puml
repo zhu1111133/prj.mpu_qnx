@@ -1,0 +1,63 @@
+@startuml
+'title Startup of FunctionGroups - no Update session ongoing
+
+participant "FileAccess" order 1
+box StateManagement #LightBlue
+    participant FGM order 3
+    participant CM order 4
+    participant SM order 2
+end box
+participant ExM order 5
+participant "ara-diagapp" order 6
+
+"ara-diagapp" -[hidden]> "ara-diagapp"
+note right
+    FG 1 can have many Process and Components. 
+    Here FG 1 has only 1 Process-Component, 
+    represent main of FG
+end note
+group #Pink Not yet implemented; order is currently hardcoded
+    SM -[#Black]> "FileAccess" : ReadStartupConfig()
+    "FileAccess" -[#Black]-> SM : Return_Config(_cfg)
+    note left
+        StartupConfig included info:
+        - List of FGs
+        - List of Executable name in each FG
+        - Sync point definitions
+    end note
+    SM -[#Black]> SM : Parse_Info(_cfg)
+end 
+FGM -[#Black]->> SM : vFGReachedState(MachineFg_STARTUP)
+SM -[#Black]>> FGM : vFGActivate(FG 1, clFGActivateResponse&)
+FGM -[#Black]>> ExM : setState(FG 1,  ON)()
+ExM -[#Black]> "ara-diagapp" : Spawn_FG_Process()
+SM -[#Black]>> FGM : vFGActivate(FG 2, clFGActivateResponse&)
+note left
+    Same sequences 
+    happened to FG2
+end note 
+"ara-diagapp" -[#Black]> ExM : ReportExecutionState(kRunning)
+ExM -[#Black]->> FGM : callback(OK_setState)
+"ara-diagapp" -[#Black]> CM : registerComponent(ExecutableName)
+FGM -[#Black]>> SM : vFGActiveResult(respond_OK)
+CM -[#Black]> "ara-diagapp" : Ok_Registerred()
+SM -[#Black]> SM : FG_ACTIVATED_Reached(FG1)
+CM -[#Black]> SM : AllComponentsOfExecutableRegistered(ExecutableName)
+SM -[#Black]> SM : COMP_FG_REGISTER_Reached(FG1)
+CM -[#Black]> "ara-diagapp" : newStateRequest(newState)
+"ara-diagapp" -[#Black]> CM : reportNewState(newState,  kSuccess)
+CM -[#Black]> SM : AllComponentsOfExecutableReachedFirstState(ExecutableName)
+SM -[#Black]> SM : COMP_FG_FIRST_STATE_Reached(FG1)
+SM -[#Black]> SM : STARTUP_FINISHED_Reached()
+note left
+    At this point All FG1,FG2 ...vv 
+    already reached all 3 sync points
+end note
+SM -[#Black]>> FGM : vStartupFinishedUpdateResponse(pArg)
+note left
+    Registration between CM,FG --> SM 
+    has been done before
+end note
+SM -[#Black]> CM : vStartupFinishedUpdateResponse(pArg)
+
+@enduml

@@ -1,0 +1,51 @@
+' Enable
+' ---------------------
+'
+' The goal of this session is to
+' restart all previously stopped FGs and
+' set them into verify state.
+'
+
+@startuml
+
+title en-/disable RapidShutdown
+
+' RequestReset
+' --------------------
+'
+' Check that STM is ready for an diagnostic reset
+
+@startuml
+
+title EnableRapidShutdown
+
+note across #Red
+    WARNING The EnableRapidShutdown is not yet integrated in the StateMachine approach. The integration is planned for releases newer as r24-04.
+end note
+
+participant DiagnosticManagement as DM
+participant ECURequestResetIF as RR
+participant EH as EH
+participant OSM as OSM
+
+DM ->> RR: EnableRapidShutdown(bool, metaInfo)
+
+RR ->> EH: EV_RR-IF_ENABLE_RAPID_SHUTDOWN(bool)
+EH ->> OSM: EV_RR-IF_ENABLE_RAPID_SHUTDOWN(bool)
+
+group #LightGreen OSM in state allowing ExecuteReset
+OSM ->> OSM: temporary persist(bool)
+note right
+the boolean flag has only to be 
+persisted per current powercycle.
+(PER is not involved). Flag has to be
+considered in shutdown sequence.
+endnote
+    EH <-- OSM: EV_OSM_ENABLE_RAPID_SHUTDOWN_OK
+    RR <<- EH: EV_OSM_ENABLE_RAPID_SHUTDOWN_OK
+else #Pink Failure
+    EH <-- OSM: EV_OSM_ENABLE_RAPID_SHUTDOWN_NOK
+    RR <<- EH: EV_OSM_ENABLE_RAPID_SHUTDOWN_NOK
+    RR ->> DM: kRejected /\nkResetTypeNotSupported
+end
+@enduml

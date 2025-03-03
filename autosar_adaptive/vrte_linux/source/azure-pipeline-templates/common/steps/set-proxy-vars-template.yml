@@ -1,0 +1,56 @@
+#********************************************************************************************************************
+#*                                                                                                                  *
+#* COPYRIGHT RESERVED, Robert Bosch GmbH, 2020. All rights reserved.                                                *
+#* The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+#* others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+#* All rights reserved in the event of the grant of a patent, utility model or design.                              *
+#*                                                                                                                  *
+#********************************************************************************************************************
+# ========================================================================
+# set-proxy-vars-template.yml
+#
+# Template for identifying the local internet proxy url, ip and port and providing it as job internal and "output" variables.
+# Attention: Even for https connection the local url is http based
+# Prerequisite is an externally given env variable AGENT_PROXYURL that has following format: http://<ip>:port
+#              Example: http://127.17.0.1:3128
+#
+# Hint: Every Azure pipeline variable is automatically provided as environment variable to cli based tasks.
+#       The name of the env variables is derived from the variable name by:
+#           - capitalizing every letter
+#           - replacing every . and space with underscore (_)
+#
+# Following azure pipeline variables are provided:
+# - proxyUrl, proxyUrl-outputVar -> http://<ip>:port -> E.g. http://127.17.0.1
+# - proxyIp, proxyIp-outputVar -> E.g. 127.17.0.1
+# - proxyPort, proxyPort-outputVar -> E.g. 3128
+# - HTTP_PROXY -> E.g. http://127.17.0.1
+# - HTTPS_PROXY -> E.g. http://127.17.0.1
+# - http_proxy -> E.g. http://127.17.0.1
+# - https_proxy -> E.g. http://127.17.0.1
+# - ALL_PROXY -> E.g. http://127.17.0.1
+# ========================================================================
+
+steps:
+  - bash: |
+      set -eu -o pipefail
+      echo "##vso[task.setvariable variable=proxyUrl]${AGENT_PROXYURL}"
+      echo "##vso[task.setvariable variable=proxyUrl-outputVar;isOutput=true]${AGENT_PROXYURL}"
+      echo AGENT_PROXYURL = ${AGENT_PROXYURL}
+
+      PROXYIPPORT=$(echo ${AGENT_PROXYURL} | awk -F"//" '{print $2}')
+      PROXYIP=$(echo ${PROXYIPPORT} | awk -F":" '{print $1}')
+      echo "##vso[task.setvariable variable=proxyIp]${PROXYIP}"
+      echo "##vso[task.setvariable variable=proxyIp-outputVar;isOutput=true]${PROXYIP}"
+      echo PROXYIP = ${PROXYIP}
+
+      PROXYPORT=$(echo ${PROXYIPPORT} | awk -F":" '{print $2}')
+      echo "##vso[task.setvariable variable=proxyPort-outputVar;isOutput=true]${PROXYPORT}"
+      echo "##vso[task.setvariable variable=proxyPort]${PROXYPORT}"
+      echo PROXYPORT = ${PROXYPORT}
+
+      echo "##vso[task.setvariable variable=HTTP_PROXY]http://${PROXYIP}:${PROXYPORT}"
+      echo "##vso[task.setvariable variable=http_proxy]http://${PROXYIP}:${PROXYPORT}"
+      echo "##vso[task.setvariable variable=HTTPS_PROXY]http://${PROXYIP}:${PROXYPORT}"
+      echo "##vso[task.setvariable variable=https_proxy]http://${PROXYIP}:${PROXYPORT}"
+      echo "##vso[task.setvariable variable=ALL_PROXY]http://${PROXYIP}:${PROXYPORT}"
+    displayName: Set proxy related variables

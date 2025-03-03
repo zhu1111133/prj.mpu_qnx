@@ -1,0 +1,153 @@
+@startuml
+
+concise "Func_Group_State" as FuncGroupState
+concise "Process_A_State" as ProcAState
+binary "Alive_Indication" as AliveInd
+concise "Alive_Ref_Cycle" as AliveRefCycle
+concise "PHM_Daemon_Cycle" as PHMDaemon
+concise "Alive_Supervision_Status" as AliveStatus
+
+@0
+FuncGroupState is {-} : configured active modes: FG_ModeA, FG_ModeB
+ProcAState is off #LightGray : configured process: Process_A
+AliveInd is low
+AliveRefCycle is {-} : RefCycle: 5ms
+PHMDaemon is {-} : periodicity: 5ms
+AliveStatus is Deactivated #LightGray : indications: 2-3, failedCycTol: 1
+
+@1
+ProcAState is init
+
+@2
+FuncGroupState is FG_ModeA
+ProcAState is running
+AliveRefCycle is "Cycle 1" #LightGreen
+PHMDaemon is {-}
+
+@3
+AliveInd is high
+@3.2
+AliveInd is low
+@4
+AliveInd is high
+@4.2
+AliveInd is low
+
+@5
+PHMDaemon is Analysing
+AliveStatus is Ok #LightGreen
+
+@6.75
+PHMDaemon is {-}
+
+@7
+AliveRefCycle is "Cycle 2" #Yellow
+
+@8
+AliveInd is high
+@8.2
+AliveInd is low
+@9
+AliveInd is high
+@9.2
+AliveInd is low
+@10
+AliveInd is high
+@10.2
+AliveInd is low
+@11
+AliveInd is high
+@11.2
+AliveInd is low
+
+@10
+PHMDaemon is Analysing : Evaluating \nCycle 1
+@11.75
+PHMDaemon is {-}
+
+@12
+AliveRefCycle is "Cycle 3" #Orange
+AliveRefCycle -> AliveStatus@+3
+PHMDaemon is {-}
+
+@13
+AliveInd is high
+@13.2
+AliveInd is low
+
+@15
+PHMDaemon is Analysing : Evaluating \nCycle 2
+AliveStatus is Failed #Yellow : max error
+
+@16.75
+PHMDaemon is {-}
+
+@17
+AliveRefCycle is "Cycle 4" #Orange|LightGray
+AliveRefCycle -> AliveStatus@+3
+
+@18
+AliveInd is high
+@18.2
+AliveInd is low
+
+@19
+FuncGroupState is {-}
+ProcAState is sigterm #LightGray
+
+@20
+PHMDaemon is Analysing : Evaluating \nCycle 3
+AliveStatus is "Expired" #Orange : min error
+@21
+ProcAState is off #LightGray
+@21.75
+PHMDaemon is {-}
+
+@22
+AliveRefCycle is {-}
+
+@23
+ProcAState is init
+
+@24
+FuncGroupState is FG_ModeB
+ProcAState is running
+AliveRefCycle is "Cycle 5" #LightGreen
+
+@25
+PHMDaemon is Analysing : Evaluating \nCycle 4
+AliveStatus is Ok #LightGreen
+
+@25
+AliveInd is high
+@25.2
+AliveInd is low
+@26
+AliveInd is high
+@26.2
+AliveInd is low
+
+@26.75
+PHMDaemon is {-}
+
+@29
+AliveRefCycle is "Cycle 6" #LightGreen
+
+@30
+PHMDaemon is Analysing : Evaluating \nCycle 5
+
+@30
+AliveInd is high
+@30.2
+AliveInd is low
+@31
+AliveInd is high
+@31.2
+AliveInd is low
+
+@31.75
+PHMDaemon is {-}
+
+footer File: %filename()
+
+@enduml

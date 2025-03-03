@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>PhmContribution2_SoftwareClusters0</SHORT-NAME>
+      <ELEMENTS>
+        <PLATFORM-HEALTH-MANAGEMENT-CONTRIBUTION>
+          <SHORT-NAME>PhmContribution2_SwCluster0</SHORT-NAME>
+          <CHECKPOINTS>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_LongProcess_42</SHORT-NAME>
+              <CHECKPOINT-ID>42</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Generic/exe0/RootSwComponentPrototype_exe0</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/Design/CompositionSwComponent_se0/Composition1</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/Design/se0_RPorts/se0_procNameMaxChar</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/Design/se0/SE0_CP_42</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/SoftwareClusters0/Process_Hitchhikers_Guide_says_there_is_an_art_to_flying_The_knack_lies_in_learning_how_to_throw_yourself_at_the_ground_and_miss</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_se0b_port0_1</SHORT-NAME>
+              <CHECKPOINT-ID>1</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Generic/exe0/RootSwComponentPrototype_exe0</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/Design/CompositionSwComponent_se0/Composition1</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/Design/se0_RPorts/se0_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/Design/se0/SE0_CP_1</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_Contribution0/proc_se0b</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_se0b_port0_0</SHORT-NAME>
+              <CHECKPOINT-ID>0</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Generic/exe0/RootSwComponentPrototype_exe0</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/Design/CompositionSwComponent_se0/Composition1</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/Design/se0_RPorts/se0_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/Design/se0/SE0_CP_0</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_Contribution0/proc_se0b</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_se0a_port0_0_Comp1</SHORT-NAME>
+              <CHECKPOINT-ID>0</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Generic/exe0/RootSwComponentPrototype_exe0</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/Design/CompositionSwComponent_se0/Composition1</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/Design/se0_RPorts/se0_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/Design/se0/SE0_CP_0</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_Contribution0/proc_se0a</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_se0a_port0_0_Comp2</SHORT-NAME>
+              <CHECKPOINT-ID>0</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Generic/exe0/RootSwComponentPrototype_exe0</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/Design/CompositionSwComponent_se0/Composition2</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/Design/se0_RPorts/se0_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/Design/se0/SE0_CP_0</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_Contribution0/proc_se0a</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_se0a_port0_1</SHORT-NAME>
+              <CHECKPOINT-ID>1</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Generic/exe0/RootSwComponentPrototype_exe0</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/Design/CompositionSwComponent_se0/Composition1</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/Design/se0_RPorts/se0_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/Design/se0/SE0_CP_1</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_Contribution0/proc_se0a</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_se0a_port1_1</SHORT-NAME>
+              <CHECKPOINT-ID>1</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Generic/exe0/RootSwComponentPrototype_exe0</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/Design/CompositionSwComponent_se0/Composition1</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/Design/se0_RPorts/se0_port_1</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/Design/se0/SE0_CP_1</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_Contribution0/proc_se0a</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_se0a_port1_2</SHORT-NAME>
+              <CHECKPOINT-ID>2</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Generic/exe0/RootSwComponentPrototype_exe0</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/Design/CompositionSwComponent_se0/Composition1</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/Design/se0_RPorts/se0_port_1</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/Design/se0/SE0_CP_2</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_Contribution0/proc_se0a</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+          </CHECKPOINTS>
+          <SUPERVISION-MODE-CONDITIONS>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>SupervisionModeCondition_FG0_State0_and_State1_phmContrib2</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclaration0/FunctionGroupSet/MachineFG_functionGroup0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclaration0/FunctionGroupSet/MachineFG_functionGroup0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>SupervisionModeCondition_FG0_State2_phmContrib2</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclaration0/FunctionGroupSet/MachineFG_functionGroup0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State2</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>SupervisionModeCondition_FG0_State3_phmContrib2</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclaration0/FunctionGroupSet/MachineFG_functionGroup0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State3</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+          </SUPERVISION-MODE-CONDITIONS>
+          <GLOBAL-SUPERVISIONS>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>GlobalSupervision_0_phmContrib2</SHORT-NAME>
+              <DEADLINE-SUPERVISIONS>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>DeadlineSupervision_se0a_port0_CP_0_1</SHORT-NAME>
+                  <MAX-DEADLINE>0.1</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.01</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/GlobalSupervision_0_phmContrib2/Transition_se0a_port0_CP_0_to_1</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>DeadlineSupervision_se0a_port1_CP_1_2_maxDeadlineMax</SHORT-NAME>
+                  <MAX-DEADLINE>600.0</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.01</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/GlobalSupervision_0_phmContrib2/Transition_se0a_port1_CP_1_to_2</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>DeadlineSupervision_se0b_port0_CP_0_1_maxDisabled</SHORT-NAME>
+                  <MAX-DEADLINE>INF</MAX-DEADLINE>
+                  <MIN-DEADLINE>600.0</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/GlobalSupervision_0_phmContrib2/Transition_se0b_port0_CP_0_to_1</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>DeadlineSupervision_se0a_port1_CP_1_2_maxDeadlineMin_minDisabled</SHORT-NAME>
+                  <MAX-DEADLINE>1.0E-9</MAX-DEADLINE>
+                  <MIN-DEADLINE>0.0</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/GlobalSupervision_0_phmContrib2/Transition_se0a_port1_CP_1_to_2</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>DeadlineSupervision_se0a_port1_CP_1_2_minDeadlineMin</SHORT-NAME>
+                  <MAX-DEADLINE>0.01</MAX-DEADLINE>
+                  <MIN-DEADLINE>1.0E-9</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/GlobalSupervision_0_phmContrib2/Transition_se0a_port1_CP_1_to_2</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+              </DEADLINE-SUPERVISIONS>
+              <NO-SUPERVISIONS>
+                <NO-SUPERVISION>
+                  <SHORT-NAME>NoSupervision_se0a</SHORT-NAME>
+                  <PROCESS-REF DEST="PROCESS">/Process_Contribution0/proc_se0a</PROCESS-REF>
+                  <TARGET-PHM-SUPERVISED-ENTITY-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Generic/exe0/RootSwComponentPrototype_exe0</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/Design/se0_RPorts/se0_port_0</TARGET-R-PORT-PROTOTYPE-REF>
+                  </TARGET-PHM-SUPERVISED-ENTITY-IREF>
+                </NO-SUPERVISION>
+                <NO-SUPERVISION>
+                  <SHORT-NAME>NoSupervision_se0b</SHORT-NAME>
+                  <PROCESS-REF DEST="PROCESS">/Process_Contribution0/proc_se0b</PROCESS-REF>
+                  <TARGET-PHM-SUPERVISED-ENTITY-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Generic/exe0/RootSwComponentPrototype_exe0</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/Design/se0_RPorts/se0_port_0</TARGET-R-PORT-PROTOTYPE-REF>
+                  </TARGET-PHM-SUPERVISED-ENTITY-IREF>
+                </NO-SUPERVISION>
+              </NO-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_State0_and_State1</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/GlobalSupervision_0_phmContrib2/DeadlineSupervision_se0a_port0_CP_0_1</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/GlobalSupervision_0_phmContrib2/DeadlineSupervision_se0a_port1_CP_1_2_maxDeadlineMax</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/GlobalSupervision_0_phmContrib2/DeadlineSupervision_se0a_port1_CP_1_2_maxDeadlineMin_minDisabled</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/GlobalSupervision_0_phmContrib2/DeadlineSupervision_se0a_port1_CP_1_2_minDeadlineMin</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/GlobalSupervision_0_phmContrib2/DeadlineSupervision_se0b_port0_CP_0_1_maxDisabled</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.1</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/SupervisionModeCondition_FG0_State0_and_State1_phmContrib2</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_State2</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/GlobalSupervision_0_phmContrib2/DeadlineSupervision_se0a_port0_CP_0_1</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/GlobalSupervision_0_phmContrib2/DeadlineSupervision_se0b_port0_CP_0_1_maxDisabled</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/SupervisionModeCondition_FG0_State2_phmContrib2</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_State3</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="NO-SUPERVISION">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/GlobalSupervision_0_phmContrib2/NoSupervision_se0a</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="NO-SUPERVISION">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/GlobalSupervision_0_phmContrib2/NoSupervision_se0b</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/SupervisionModeCondition_FG0_State3_phmContrib2</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_se0a_port0_CP_0_to_1</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/SupervisionCheckpoint_se0a_port0_0_Comp1</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/SupervisionCheckpoint_se0a_port0_1</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_se0b_port0_CP_0_to_1</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/SupervisionCheckpoint_se0b_port0_0</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/SupervisionCheckpoint_se0b_port0_1</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_se0a_port1_CP_1_to_2</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/SupervisionCheckpoint_se0a_port1_1</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/SupervisionCheckpoint_se0a_port1_2</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+          </GLOBAL-SUPERVISIONS>
+          <HEALTH-CHANNELS>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>HealthChannelSupervision_0</SHORT-NAME>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PhmContribution2_SoftwareClusters0/PhmContribution2_SwCluster0/GlobalSupervision_0_phmContrib2</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+          </HEALTH-CHANNELS>
+        </PLATFORM-HEALTH-MANAGEMENT-CONTRIBUTION>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

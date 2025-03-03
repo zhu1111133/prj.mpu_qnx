@@ -1,0 +1,41 @@
+@startuml
+
+
+participant NM order 7
+participant AraApp order 8
+
+box "StateManagement" #lightblue
+participant StateClient order 2
+participant FGM order 3
+participant NM_STM order 4
+participant NetworkState order 5
+participant TriggerInOut_FG order 6
+end box
+participant EXM order 1
+
+== Fail to get initial machine state trasition information ==
+FGM -> StateClient : GetInitialMachineStateTransitionResult()
+StateClient -> EXM : GetInitialMachineStateTransitionResult()
+EXM -> StateClient : error()
+StateClient --> FGM : error
+== Receive NM network state notification ==
+NM -> NetworkState : NetworkCurrentState(FullComm)
+NetworkState -> NM_STM : EV_NM_NOTIFY_NMH_STATE("FG", "On")
+NM_STM -> FGM : EV_EH_SET_FG_STATE("FG", "On")
+NM_STM -> NetworkState : EV_NM_SET_NMH_STATE("FG", "FullComm")
+NetworkState -> NM : setNetworkState(FullComm)
+FGM -> NM_STM : EV_EH_SET_FG_FAIL("FG", "On")
+NM_STM -> NetworkState : EV_NM_SET_NMH_STATE("FG", "kNoCom")
+note right
+    Assumed reaction 
+    but not implemented yet
+end note
+NetworkState -> NM : setNetworkState(NoComm)
+
+== Receive TriggerInOut state change request ==
+AraApp -> TriggerInOut_FG : Set("On")
+TriggerInOut_FG -> FGM : EV_EH_SET_FG_STATE("FG", "On")
+FGM -> TriggerInOut_FG : EV_EH_SET_FG_FAIL("FG", "On")
+TriggerInOut_FG -> AraApp : Update("On", Failed)
+
+@enduml

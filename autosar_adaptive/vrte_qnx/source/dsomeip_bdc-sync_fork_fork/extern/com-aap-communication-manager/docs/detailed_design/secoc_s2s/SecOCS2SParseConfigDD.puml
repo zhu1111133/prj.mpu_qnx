@@ -1,0 +1,139 @@
+@startuml SecOcParseConfigDD
+!pragma teoz true
+
+title Parse SecOC S2S Configuration Detailed Design\n
+
+box Gateway
+participant "State Management" as StateManagement
+end box
+
+box FlatCfgReader
+participant "FlatCfg Reader" as Reader
+end box
+
+group Parse EcuCfg
+activate StateManagement
+StateManagement -> Reader : prepareServiceInstances()
+activate Reader
+Reader -> Reader : collectConfig()
+return
+StateManagement -> Reader : getServiceInstances()
+activate Reader
+return list of ServiceDefinitions
+deactivate StateManagement
+end
+
+group collectConfig
+    activate Reader
+    note over Reader
+        elementSecureComConfigs = std::map<std::string, ElementSecOcConfig>
+        elementSecureComConfigs will contain incomplete ElementSecOcConfig, which 
+        will be completed by collectSecOCElementConfig() and collectSecOCInstanceConfig()
+    end note
+    Reader -> Reader : collectCryptoKeySlotMapping(ComSecOcToCryptoKeySlotMappings, elementSecureComConfigs)
+    loop For each SomeipServiceInstance
+        Reader -> Reader : collectSecOCElementConfig(serviceInstance->elementSecOcConfigs(), elementSecureComConfigs)
+    end
+    Reader -> Reader : collectSecOCInstanceConfig(SomeipServiceInstanceToMachineMappings)
+    note over Reader
+        triggeringToEvents = std::map<std::string, std::vector<EventDefinition*>>
+        triggeringToEvents contains the mappings between ISignalTriggering rule context key
+        and the EventDefinition from a ServiceDefinition
+        Each flatcfg structure will provide a ruleContextKey() method, which will return the arxml 
+        path of the element - if ARPATH is used in the DSL for that element node. This context key
+        will act as a unique indetifier for elements.
+    end note
+    Reader -> Reader : collectISignalMappings(ServiceInstanceToSignalMappings, triggeringToEvents)
+    Reader -> Reader : collectSecuredIPdus(SecuredIPdus, triggeringToEvents)
+    deactivate Reader
+end
+
+group collectCryptoKeySlotMapping(ComSecOcToCryptoKeySlotMappings, elementSecureComConfigs)
+    activate Reader
+    loop ComSecOcToCryptoKeySlotMappings
+        Reader -> Reader : extract crypto_provider
+        Reader -> Reader : extract key_slot
+        Reader -> Reader : create a incomplete ElementSecOcConfig with the above information
+        Reader -> Reader : extract serviceElementSecureComConfig
+        Reader -> Reader : elementSecureComConfigs[serviceElementSecureComConfig->ruleContextKey] = ElementSecOcConfig
+    end
+    deactivate Reader
+end
+
+group collectSecOCElementConfig(serviceInstance->elementSecOcConfigs(), elementSecureComConfigs)
+    activate Reader
+    loop serviceInstance->elementSecOcConfigs()
+        Reader -> Reader : get ElementSecOcConfig from elementSecureComConfigs using elementSecOcConfig->ruleContextKey
+        Reader -> Reader : extract freshnessValueId
+        Reader -> Reader : extract dataId
+        Reader -> Reader : update ElementSecOcConfig with freshnessValueId and dataId
+        Reader -> Reader : extract event reference
+        loop serviceDefinition eventList
+            alt event id from serviceDefinition == event reference id
+                Reader -> Reader : Add ElementSecOcConfig to the event from serviceDefinition
+            end
+        end
+    end
+    deactivate Reader
+end
+
+group collectSecOCInstanceConfig(SomeipServiceInstanceToMachineMappings)
+    activate Reader
+    loop SomeipServiceInstanceToMachineMappings
+        Reader -> Reader : extract secureTcp & secureUdp
+        Reader -> Reader : extract serviceInstances
+        Reader -> Reader : From secureTcp & secureUdp extract authAlgorithm
+        loop serviceDefinitions
+            alt serviceDefinition == one of the mapped serviceInstances
+                loop serviceDefinition eventList
+                    alt event transportProtocol == TCP
+                        Reader -> Reader : set secureTcp authAlgorithm in ElementSecOcConfig
+                    else event transportProtocol == UDP
+                        Reader -> Reader : set secureUdp authAlgorithm in ElementSecOcConfig
+                    end
+                end
+            end
+        end
+    end
+    deactivate Reader
+end
+
+group collectISignalMappings(ServiceInstanceToSignalMappings, triggeringToEvents)
+    activate Reader
+    loop ServiceInstanceToSignalMappings
+        Reader -> Reader : extract the serviceInstance reference
+        Reader -> Reader : from the serviceDefinitions get the\nserviceDefinition pointed by serviceInstance reference
+        loop ServiceInstanceToSignalMapping->signalBasedMappings
+            Reader -> Reader : extract the iSignalTriggering
+            Reader -> Reader : extract the event interface reference
+            loop serviceDefinition eventList
+                alt event from serviceDefinition is pointing to the same event interface reference
+                    Reader -> Reader : triggeringToEvents[iSignalTriggering->ruleContextKey] = event from serviceDefinition
+                end
+            end
+        end
+    end
+    deactivate Reader
+end
+
+group collectSecuredIPdus(SecuredIPdus, triggeringToEvents)
+    activate Reader
+    loop SecuredIPdus
+        Reader -> Reader : extract authInfoTxLength
+        Reader -> Reader : extract freshnessValueLength
+        Reader -> Reader : extract freshnessValueTxLength
+        Reader -> Reader : extract dataId
+        Reader -> Reader : extract freshnessValueId
+        Reader -> Reader : extract authenticationBuildAttempts
+        Reader -> Reader : extract authenticationRetries
+        Reader -> Reader : extract PduTriggering
+        loop iSignalTriggerings from PduTriggering
+            loop eventList from triggeringToEvents[iSignalTriggerings->ruleContextKey]
+                Reader -> Reader : update event ElementSecOcConfig with above information
+            end
+        end
+    end
+    deactivate Reader
+end
+
+@enduml

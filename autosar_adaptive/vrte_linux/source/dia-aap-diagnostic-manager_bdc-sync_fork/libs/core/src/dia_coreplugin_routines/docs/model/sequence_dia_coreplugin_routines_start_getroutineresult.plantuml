@@ -1,0 +1,46 @@
+' \copyright  (c) 2023 Robert Bosch GmbH. All rights reserved.
+'
+@startuml
+
+title <u> Sequence of Start and GetRoutineResult for Routine Control request </u>
+
+skinparam wrapWidth 200
+
+participant "engine::\nDiagSessionUds" as DiagSessionUds
+
+box coreplugin routines
+participant "routines::\nServiceHandlerGenericRoutineCtrl" as GenericRoutineControl
+participant "routines::\nRoutine" as RoutineControl
+end box
+
+DiagSessionUds-> GenericRoutineControl++ : vProcessRequest()
+  GenericRoutineControl -> GenericRoutineControl++ : startRoutine( *pRoutine )
+  GenericRoutineControl -> RoutineControl++ : start( params, routines::DIA_C_U8_UDS_RTCTRL_TIMER_VALUE_INFINITE )
+    note right:Process Start
+  return
+  alt GenericRoutineControl -> RoutineControl++ : isResultReady()
+      GenericRoutineControl -> RoutineControl++ : requestResult( mResults )
+      return
+      return
+      return
+   else !GenericRoutineControl -> RoutineControl++ : isResultReady()
+      note over GenericRoutineControl : routine was started successfully, but is not yet complete. We have to wait asynchronously.
+      DiagSessionUds-> GenericRoutineControl++ : vProcessRequest()
+      GenericRoutineControl -> GenericRoutineControl++ : getRoutineResult( *pRoutine )
+      note over GenericRoutineControl : fill the parameter vector with data extracted from the UDS message.
+      alt GenericRoutineControl -> RoutineControl++ : routine.isSubfunctionRequestResultSupported() && routine.isResultReady()
+          GenericRoutineControl -> RoutineControl++ : requestResult( mResults )
+          return
+      else
+          GenericRoutineControl -> RoutineControl++ : retCode = requestResultWithOptionRecord( params )
+          return
+          alt retCode == DIA_SUCCESS && isResultReady()
+              GenericRoutineControl -> RoutineControl++ : requestResult( mResults )
+              return  
+  return
+  end
+  end
+  end
+return
+
+@enduml

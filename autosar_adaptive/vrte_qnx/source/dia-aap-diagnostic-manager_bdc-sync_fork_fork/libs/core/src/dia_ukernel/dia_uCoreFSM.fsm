@@ -1,0 +1,193 @@
+FSMName dia_uCoreFSM
+Context dia_uCoreFSMContext
+// todo: NAMESPACES dia ukernel
+Initial TopLevel { }
+Version uCore Application Control State Machine 1.1 10/2022
+Copyright (c) 2019-2022 Robert Bosch GmbH. All rights reserved.
+{
+//----- trigger ------------------ next state ------------------------ guards ------------------- events -------------------- actions ---------------------------------------------------
+    (TopLevel)
+    [
+        Default                    Uninitialized                                                                              {}
+    ]
+    {
+        evThreadContextSwitch      *                                   {}                         {}                          vFsmHandleEvent
+    }
+
+    Uninitialized : TopLevel
+    {
+        evStartInitialization      Operating                           {}                         {}                          vFsmStartInitializing
+    }
+
+    (Operating) : TopLevel
+    [
+        Default                    Initializing                                                                               {}
+        History                    shallow
+    ]
+    {
+        evRequestStateChange       ChangingApplicationState            {}                         {}                          {}
+        evLoadPlugins              LoadingPlugins                      {}                         {}                          {}
+        evError                    ErrorHandling                       {}                         {}                          {}
+        evShutdown                 ShuttingDown                        {}                         {}                          {}
+        evRestart                  Restarting                          {}                         {}                          {}
+        evReset                    Initializing                        {}                         {}                          vFsmStartInitializing
+    }
+
+    Initializing : Operating
+    [
+        defer                      evRequestStateChange
+    ]
+    {
+        evInitialized              Initialized                        {}                          {}                          vFsmInitialized
+    }
+
+    Initialized : Operating
+    {
+        evRunning                  Running                            {}                          {}                          {}
+    }
+
+    Running : Operating
+    {
+        evRunning                  *                                  {}                          {}                          {}
+    }
+
+    ErrorHandling : Operating
+    [
+        entry                                                                                                                 vFsmHandleError
+        defer                      evRequestStateChange
+        defer                      evLoadPlugins
+    ]
+    {
+        evFatalError               ShuttingDown                       {}                          {}                          {}
+    }
+
+    ShuttingDown : TopLevel
+    [
+        entry                                                                                                                 {vFsmStopApplicationStateManager, vFsmDeactivateContextManager, vFsmDeactivatePlugins, vFsmDeinstallContextManager, vFsmDeinstallPlugins, vFsmShutdown}
+    ]
+    {
+        evTerminate                Final                              {}                          {}                          {}
+    }
+
+    Restarting : TopLevel
+    [
+        entry                                                                                                                 {vFsmStopApplicationStateManager, vFsmDeactivateContextManager, vFsmDeactivatePlugins, vFsmDeinstallContextManager, vFsmDeinstallPlugins, vFsmShutdown}
+    ]
+    {
+        evTerminate                Operating                          {}                          evReset                     vFsmPrepareRestart
+    }
+
+    Final : TopLevel
+    [
+        entry                                                                                                                 vFsmTerminate
+    ]
+    {
+    }
+
+    (LoadingPlugins) : TopLevel
+    [
+        Default                    LoadPlugins                                                                                {}
+        defer                      evLoadPlugins
+    ]
+    {
+    }
+
+    LoadPlugins : LoadingPlugins
+    [
+        entry                                                                                                                 vFsmLoadPlugins
+    ]
+    {
+        evPluginsLoaded            ValidatePlugins                    {}                          {}                          {}
+        evPluginLoadingError       Operating                          {}                          evError                     {}
+    }
+
+    ValidatePlugins : LoadingPlugins
+    [
+        entry                                                                                                                 vFsmValidatePlugins
+    ]
+    {
+        evPluginsValidated         ResolvePluginDependencies          {}                          {}                          {}
+        evPluginValidationError    Operating                          {}                          evError                     {}
+    }
+
+    ResolvePluginDependencies : LoadingPlugins
+    [
+        entry                                                                                                                 vFsmResolvePluginDependencies
+    ]
+    {
+        evPluginsDependenciesOk    InstallPlugins                     {}                          {}                          {}
+        evPluginDependencyError    Operating                          {}                          evError                     {}
+    }
+
+    InstallPlugins : LoadingPlugins
+    [
+        entry                                                                                                                 vFsmInstallPlugins
+    ]
+    {
+        evPluginsInstalled         ContextManagerRunInstall           {}                          {}                          {}
+        evPluginInstallationError  Operating                          {}                          evError                     {}
+    }
+
+    ContextManagerRunInstall : LoadingPlugins
+    [
+        entry                                                                                                                 vFsmContextManagerRunInstall
+    ]
+    {
+        evContextManagerRunInstallFinished  ActivatePlugins           {}                          {}                          {}
+        evPluginInstallationError           Operating                 {}                          evError                     {}
+    }
+	
+    ActivatePlugins : LoadingPlugins
+    [
+        entry                                                                                                                 vFsmActivatePlugins
+    ]
+    {
+        evPluginsActivated         ContextManagerRunActivate          {}                          {}                          {}
+        evPluginInstallationError  Operating                          {}                          evError                     {}
+    }
+
+    ContextManagerRunActivate : LoadingPlugins
+    [
+        entry                                                                                                                 vFsmContextManagerRunActivate
+    ]
+    {
+        evContextManagerRunActivateFinished Operating                 {}                          {}                          {}
+        evPluginInstallationError           Operating                 {}                          evError                     {}
+    }
+	
+    (ChangingApplicationState) : TopLevel
+    [
+        Default                    ValidateState                                                                              {}
+        defer                      evLoadPlugins
+        defer                      evRequestStateChange
+    ]
+    {
+    }
+
+    ValidateState : ChangingApplicationState
+    [
+        entry                                                                                                                 vFsmValidateRequestedState
+    ]
+    {
+        evStateValidated           LeaveActiveState                   {}                          {}                          {}
+        evStateValidationError     Operating                          {}                          evError                     {}
+    }
+
+    LeaveActiveState : ChangingApplicationState
+    [
+        entry                                                                                                                 vFsmLeaveActiveState
+    ]
+    {
+        evStateLeft                EnterRequestedState                {}                          {}                          {}
+        evStateLeavingError        Operating                          {}                          evError                     {}
+    }
+
+    EnterRequestedState : ChangingApplicationState
+    [
+        entry                                                                                                                 vFsmEnterRequestedState
+    ]
+    {
+        evRequestedStateEntered    Operating                          {}                          {}                          vFsmRequestedStateEntered
+        evStateEnteringError       Operating                          {}                          evError                     {}
+    }
+}

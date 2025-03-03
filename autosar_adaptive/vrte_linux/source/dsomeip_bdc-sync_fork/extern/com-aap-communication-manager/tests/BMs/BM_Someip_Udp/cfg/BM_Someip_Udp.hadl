@@ -1,0 +1,37 @@
+import AUTOSAR.StdTypes.uint8_t
+
+package com.testing.bm {
+	typedef vectorData of vector<uint8_t>
+	
+	interface TestBMEvent namespace com.testing.bm {
+		@size("1048")
+		event event1Kb of vectorData
+		@size("10264")
+		event event10Kb of vectorData
+		@size("102424")
+		event event100Kb of vectorData
+		@size("1048600")
+		event event1Mb of vectorData
+	}
+	
+	interface TestBMMethod namespace com.testing.bm {
+		@size("1048")
+		method method1Kb(in inArg of vectorData, out outArg of vectorData)
+		@size("10264")
+		method method10Kb(in inArg of vectorData, out outArg of vectorData)
+		@size("102424")
+		method method100Kb(in inArg of vectorData, out outArg of vectorData)
+		@size("1048600")
+		method method1Mb(in inArg of vectorData, out outArg of vectorData)
+	}
+	
+	component app1 {
+		require rp_app1_TestBMEvent id single for TestBMEvent
+		require rp_app1_TestBMMethod id single for TestBMMethod
+	}
+
+	component app2 {
+		provide pp_app2_TestBMEvent id single for TestBMEvent
+		provide pp_app2_TestBMMethod id single for TestBMMethod
+	}
+}

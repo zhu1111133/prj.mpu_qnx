@@ -1,0 +1,334 @@
+namespace ARADIAGDFlatBuffer;
+
+// ARADIAGD version 4.0
+
+file_identifier "BARA";
+file_extension "bin";
+
+enum ResponseOnEventWindowTime : byte {
+  Invalid = 0, // Invalid
+  InfiniteTimeToResponse = 2, // INFINITE-TIME-TO-RESPONSE
+  PowerWindowTime = 6  // POWER-WINDOW-TIME
+}
+
+enum TripCounterAlgorithm : byte {
+  DEM_TRIP_COUNTER_ON_EACH_FAILED = 0, // DEM_TRIP_COUNTER_ON_EACH_FAILED
+  DEM_TRIP_COUNTER_ON_EACH_FAILED_ONCE_A_OPERATION_CYCLE = 1, // DEM_TRIP_COUNTER_ON_EACH_FAILED_ONCE_A_OPERATION_CYCLE
+  DEM_TRIP_COUNTER_ON_EACH_CONFIRMED_FAILED = 2, // DEM_TRIP_COUNTER_ON_EACH_CONFIRMED_FAILED
+  DEM_TRIP_COUNTER_ON_EACH_CONFIRMED_FAILED_ONCE_A_OPERATION_CYCLE = 3  // DEM_TRIP_COUNTER_ON_EACH_CONFIRMED_FAILED_ONCE_A_OPERATION_CYCLE
+}
+
+enum StatusBitHandlingTestFailedSinceLastClear : byte {
+  StatusBitAgingAndDisplacement = 0, // STATUS-BIT-AGING-AND-DISPLACEMENT
+  StatusBitNormal = 1  // STATUS-BIT-NORMAL
+}
+
+enum ValidationType : byte {
+  MANUFACTURER_VALIDATION = 0, // MANUFACTURER_VALIDATION
+  SUPPLIER_VALIDATION = 1  // SUPPLIER_VALIDATION
+}
+
+table ARADIAGDEcuCfg {
+  functionCluster: string (id:0);
+  versionMajor: int (id:1);
+  versionMinor: int (id:2);
+  dia_vrte_rbdm_flatcfg: [DiaVrteRbDmFlatCfg] (id:3);
+  dia_vrteplugin_rbdiag_eventmanagement: [DiaVrtepluginRbdiagEventmanagement] (id:4);
+  dia_vrteplugin_rbdiag_udsservices: [DiaVrtepluginRbdiagUdsservices] (id:5);
+}
+
+table DiaVrteRbDmFlatCfg {
+  dcm: [Dcm] (id:0);
+  dem: [Dem] (id:1);
+}
+
+table DID {
+  id: uint16 (id:0);
+  dataMinimumLength: uint32 (id:1);
+  dataMaximumLength: uint32 (id:2);
+  name: string (id:3);
+}
+
+table Dcm {
+  sessionParams: [SessionParam] (id:0);
+  diagnosticCommonProps: [DiagnosticCommonProps] (id:1);
+  coreEngine: [CoreEngine] (id:2);
+  serviceTables: [ServiceTableItem] (id:3);
+  responseOnEventInstances: [ResponseOnEventInstance] (id:4);
+  allDIDs: [DID] (id:5);
+}
+
+table SessionParam {
+  sessionName: string (id:0);
+  sessionId: uint8 (id:1);
+  p2ServerMax: uint16 (id:2);
+  p2StarServerMax: uint32 (id:3);
+  p2ServerMaxThreshold: uint16 (id:4);
+  p2StarServerMaxThreshold: uint32 (id:5);
+}
+
+table DiagnosticCommonProps {
+  clearDtcLimitation: uint8 (id:0);
+  maxNumberOfResponsePending: uint16 (id:1);
+  responseOnSecondDeclinedRequest: bool (id:2);
+}
+
+table CoreEngine {
+  manufacturerSupplierValidation: [ManufacturerSupplierValidation] (id:0);
+}
+
+table ManufacturerSupplierValidation {
+  manufacturerValidation: bool (id:0);
+  supplierValidation: bool (id:1);
+}
+
+table ServiceTableItem {
+  instances: [ServiceInstance] (id:0);
+}
+
+table ServiceInstance {
+  serviceId: uint8 (id:0);
+  maxDidToRead: uint16 (id:1);
+  subFunctionIds: [SubfunctionInstance] (id:2);
+}
+
+table SubfunctionInstance {
+  subFuncId: uint16 (id:0);
+  runLevel: uint8 (id:1);
+  lengthOfDid: uint16 (id:2);
+  bytesLengthMap: [RequestBytesLengthMap] (id:3);
+  allowedSessions: [AllowedSession] (id:4);
+  reqSecLvls: [RequestSecurityLevel] (id:5);
+}
+
+table RequestBytesLengthMap {
+  subFunctionId: uint16 (id:0);
+  minMessagePayloadLength: uint32 (id:1);
+  maxMessagePayloadLength: uint32 (id:2);
+}
+
+table AllowedSession {
+  accessPermLevelSession: uint8 (id:0);
+}
+
+table RequestSecurityLevel {
+  securityAccessPermissionLevel: string (id:0);
+}
+
+table ResponseOnEventWindow {
+  eventWindowTime: ResponseOnEventWindowTime (id:0);
+}
+
+table ResponseOnEventInstance {
+  roeInstanceName: string (id:0);
+  subFunction: uint8 (id:1);
+  maxNumberOfStoredDtcStatusChangedEvents: uint16 (id:3);
+  maxNumChangeOfDataIdentifierEvents: uint16 (id:4);
+  maxNumComparisonOfValueEvents: uint16 (id:5);
+  maxSupportedDidLength: uint16 (id:6);
+  responseOnEventSchedulerRate: float (id:7);
+  eventWindows: [ResponseOnEventWindow] (id:2);
+}
+
+table Dem {
+  eventMemoryConfigurationData: [EventMemoryConfigurationData] (id:0);
+}
+
+table EventMemoryConfigurationData {
+  generalDemInformationFilename: string (id:0);
+  memories: [Memory] (id:1);
+}
+
+table Memory {
+  memoryId: string (id:0);
+  memoryKind: string (id:1);
+  udsMemoryId: uint8 (id:2);
+  protocolId: uint8 (id:3);
+  statusAvailabilityMask: uint8 (id:4);
+  fileName: string (id:5);
+  eventRecords: [EventRecord] (id:6);
+}
+
+table EventRecord {
+  itc: uint32 (id:0);
+  dtc: uint32 (id:1);
+  dtcName: string (id:2);
+  tripCounterAlgorithm: TripCounterAlgorithm (id:3);
+  tripCounterThreshold: uint8 (id:4);
+  agingAllowed: bool (id:5);
+  agingThreshold: uint8 (id:6);
+  agingCycle: string (id:15);
+  agingRequiresTestedCycle: bool (id:16);
+  statusBitHandlingTestFailedSinceLastClear: StatusBitHandlingTestFailedSinceLastClear (id:17);
+  severity: uint8 (id:7);
+  significance: uint8 (id:8);
+  operationCycle: string (id:9);
+  snapshotDataTypeOfRecordNumeration: uint8 (id:10);
+  snapshotDataMaxNumberOfRecords: uint16 (id:11);
+  snapshotDataFreezeFrameIds: [SnapshotDataFreezeFrameId] (id:12);
+  snapshotDataConfigured: [SnapshotDataConfigured] (id:13);
+  extendedDataRecords: [ExtendedDataRecord] (id:14);
+}
+
+table SnapshotDataFreezeFrameId {
+  snapShotRecordDid: uint16 (id:0);
+}
+
+table SnapshotDataConfigured {
+  snapshotName: string (id:0);
+  recordNumber: uint8 (id:1);
+  update: bool (id:2);
+  trigger: uint8 (id:3);
+}
+
+table ExtendedDataRecord {
+  extendedDataName: string (id:0);
+  recordNumber: uint8 (id:1);
+  update: bool (id:2);
+  trigger: uint8 (id:3);
+  recordElements: [RecordElement] (id:4);
+}
+
+table RecordElement {
+  recordName: string (id:0);
+  bitOffset: uint (id:1);
+  maxNumberOfElements: uint (id:2);
+  baseTypeSize: uint (id:3);
+  arraySizeSemantics: uint (id:4);
+  baseTypeName: string (id:5);
+}
+
+table DiaVrtepluginRbdiagEventmanagement {
+  diagnosticEvents: [DiagnosticEvent] (id:0);
+  operationCycles: [OperationCycle] (id:1);
+  dtcInformations: [DtcInformation] (id:2);
+}
+
+table DiagnosticEvent {
+  eventName: string (id:0);
+  rbdiagProcessIdentifier: string (id:1);
+  rbdiagInstanceSpecifier: string (id:2);
+  itc: uint32 (id:3);
+}
+
+table OperationCycle {
+  operationCycleName: string (id:0);
+}
+
+table DtcInformation {
+  memoryId: string (id:0);
+  memoryKind: string (id:1);
+  udsMemoryId: uint16 (id:2);
+  dtcCodes: [DtcCode] (id:3);
+}
+
+table DtcCode {
+  dtc: uint32 (id:0);
+}
+
+table DiaVrtepluginRbdiagUdsservices {
+  authentications: [Authentication] (id:0);
+  ecuResets: [EcuReset] (id:1);
+  genericServices: [GenericService] (id:2);
+  readDataByElements: [ReadDataByElement] (id:3);
+  readDataByIdentifiers: [ReadDataByIdentifier] (id:4);
+  readExtDataRecordByDataElements: [ReadExtDataRecordByDataElement] (id:5);
+  routines: [Routine] (id:6);
+  securityLevels: [SecurityLevel] (id:7);
+  serviceValidations: [ServiceValidation] (id:8);
+  writeDataByIdentifiers: [WriteDataByIdentifier] (id:9);
+  snapshotDataDids: [SnapshotDataDid] (id:10);
+}
+
+table Authentication {
+  subFunction: uint8 (id:0);
+  rbdiagProcessIdentifier: string (id:1);
+  rbdiagInstanceSpecifier: string (id:2);
+}
+
+table EcuReset {
+  ecuResetName: string (id:0);
+  type: uint8 (id:1);
+  rbdiagProcessIdentifier: string (id:2);
+  rbdiagInstanceSpecifier: string (id:3);
+}
+
+table GenericService {
+  serviceId: uint8 (id:0);
+  hasSubFuncId: bool (id:1);
+  subFuncId: uint8 (id:2);
+  rbdiagProcessIdentifier: string (id:3);
+  rbdiagInstanceSpecifier: string (id:4);
+}
+
+table ReadDataByElement {
+  dataIdentifier: uint16 (id:0);
+  maxResponseLength: uint32 (id:1);
+  dataParameters: [DataParameter] (id:2);
+}
+
+table ReadExtDataRecordByDataElement {
+  recordNumber: uint8 (id:0);
+  maxResponseLength: uint32 (id:1);
+  dataParameters: [DataParameter] (id:2);
+}
+
+table DataParameter {
+  minDataElementLength: uint32 (id:0);
+  byteOffset: uint32 (id:1);
+  rbdiagProcessIdentifier: string (id:2);
+  rbdiagInstanceSpecifier: string (id:3);
+}
+
+table ReadDataByIdentifier {
+  dataIdentifier: uint16 (id:0);
+  minResponseLength: uint32 (id:1);
+  maxResponseLength: uint32 (id:2);
+  rbdiagProcessIdentifier: string (id:3);
+  rbdiagInstanceSpecifier: string (id:4);
+}
+
+table Routine {
+  routineName: string (id:0);
+  rid: uint16 (id:1);
+  rbdiagProcessIdentifier: string (id:2);
+  rbdiagInstanceSpecifier: string (id:3);
+  subfunction: [RoutineSubfunction] (id:4);
+}
+
+table RoutineSubfunction {
+  type: uint8 (id:0);
+  minResponseLength: uint32 (id:1);
+  maxResponseLength: uint32 (id:2);
+}
+
+table SecurityLevel {
+  name: string (id:0);
+  requestSeedId: uint8 (id:1);
+  seedSize: uint16 (id:2);
+  compareKeyId: uint8 (id:3);
+  keySize: uint16 (id:4);
+  numFailedSecurityAccess: uint8 (id:5);
+  securityDelayTime: double (id:6);
+  rbdiagProcessIdentifier: string (id:7);
+  rbdiagInstanceSpecifier: string (id:8);
+}
+
+table ServiceValidation {
+  instanceSpecifier: string (id:0);
+  processIdentifier: string (id:1);
+  validationType: ValidationType (id:2);
+}
+
+table WriteDataByIdentifier {
+  dataIdentifier: uint16 (id:0);
+  rbdiagProcessIdentifier: string (id:1);
+  rbdiagInstanceSpecifier: string (id:2);
+}
+
+table SnapshotDataDid {
+  did: uint16 (id:0);
+  length: uint32 (id:1);
+}
+
+root_type ARADIAGDEcuCfg;

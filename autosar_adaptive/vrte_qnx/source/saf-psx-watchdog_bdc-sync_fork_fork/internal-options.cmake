@@ -1,0 +1,1 @@
+option(BUILD_TESTS "Build test programs [Default: ON]" ON)

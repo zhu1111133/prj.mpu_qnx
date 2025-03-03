@@ -1,0 +1,40 @@
+@startuml
+' scale 350 width
+
+state SM_CORE {
+  [*] --> S_Basic
+  S_Basic --> S_Full : 1000
+  S_Basic --> S_Shutdown : 999
+  S_Full --> S_Shutdown : 999
+  S_Full --> S_Basic : 1000
+
+  S_Basic --> S_Recovery #FF0000 : 23 (phm error)
+  S_Full --> S_Recovery : 23 (phm error)
+  S_Basic --> S_ForceRestart #FF0000 : 56 (phm error)
+  S_Full --> S_ForceRestart : 56 (phm error)
+  S_Recovery --> S_ForceRestart : 56 (phm error)
+  SM_CORE -> S_ForceRestart : ANY (error)
+
+  S_Shutdown --> [*]
+  S_ForceRestart --> [*]
+}
+
+
+state SM_1 {
+  [*] --> S_Off
+  S_Off --> S_On : 2000
+  S_Off --> S_Verify : 2012
+  S_On  --> S_Verify : 2011
+  S_On  --> S_Off : 2001
+  S_Verify --> S_Off : 2010
+
+  SM_1 --> S_Off : ANY (error)
+}
+
+S_Full -[#blue,bold]-> SM_1 : start
+S_Basic -[#red,bold]-> SM_1 : stop
+S_Recovery -[#red,bold]-> SM_1 : stop
+S_Shutdown -[#red,bold]-> SM_1 : stop
+S_ForceRestart -[#red,bold]-> SM_1 : stop
+
+@enduml

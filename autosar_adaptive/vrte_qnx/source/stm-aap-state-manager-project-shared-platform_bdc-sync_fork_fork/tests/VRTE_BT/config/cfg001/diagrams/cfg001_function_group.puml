@@ -1,0 +1,35 @@
+@startuml
+
+rectangle "prp_class1_SWCL\n<<SoftwareCluster>>" as swcl{
+
+    rectangle "Controller\n<<StateMachine>>" as controller {
+        
+        rectangle "MachineFG\n<<FunctionGroup>>" as mfg {
+        }
+
+        rectangle "Agent_01\n<<StateMachine>>" as agent1 {
+
+            rectangle "PlatformFG\n<<FunctionGroup>>" as pfg {
+            }
+
+            rectangle "DefaultFG\n<<FunctionGroup>>" as dfg {
+            }
+
+        }
+
+        rectangle "Agent_02\n<<StateMachine>>" as agent2 {
+            
+            rectangle " FG1\n<<FunctionGroup>>" as FG1 {
+            }
+
+            rectangle " FG2\n<<FunctionGroup>>" as FG2 {
+            }
+
+            rectangle " FG3\n<<FunctionGroup>>" as FG3 {
+            }
+
+        }        
+    }    
+}
+
+@enduml

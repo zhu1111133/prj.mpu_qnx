@@ -1,0 +1,52 @@
+{
+  "functionCluster" : "LIBARADIAG",
+  "versionMajor" : 4,
+  "versionMinor" : 0,
+  "monitors" : [ {
+    "monitorInstanceSpecifier" : "RbdiagSafeExecutionTestApp/RbdiagSafeExecutionTestApp_RootSwComponent/rPortPrototype_monitor_0x112211",
+    "eventName" : "DTC_0x112211_Event",
+    "operationCycleName" : "DEM_POWER",
+    "conditionsMonitor" : [ {
+      "conditionShortName" : "DEM_SL_ECU_LEVEL_1",
+      "conditionInstanceSpecifier" : "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_ECU_LEVEL_1",
+      "conditionProcessIdentifier" : "RbdiagEventmanagementTestApp_Conditions_Process"
+    }, {
+      "conditionShortName" : "DEM_SL_ECU_LEVEL_2",
+      "conditionInstanceSpecifier" : "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_ECU_LEVEL_2",
+      "conditionProcessIdentifier" : "RbdiagEventmanagementTestApp_Conditions_Process"
+    } ]
+  } ],
+  "events" : [ {
+    "eventInstanceSpecifier" : "RbdiagSafeExecutionTestApp/RbdiagSafeExecutionTestApp_RootSwComponent/rPortPrototype_event_0x112211",
+    "eventName" : "DTC_0x112211_Event",
+    "udsDtcValue" : 1122833,
+    "monitorProcessIdentifier" : "RbdiagSafeExecutionTestApp_Process",
+    "monitorInstanceSpecifier" : "RbdiagSafeExecutionTestApp/RbdiagSafeExecutionTestApp_RootSwComponent/rPortPrototype_monitor_0x112211"
+  } ],
+  "securityLevels" : [ {
+    "securityLevelName" : "SECA_LEV_1",
+    "securityLevelValue" : 1
+  }, {
+    "securityLevelName" : "SECA_LEV_2",
+    "securityLevelValue" : 2
+  }, {
+    "securityLevelName" : "SECA_LEV_3",
+    "securityLevelValue" : 3
+  }, {
+    "securityLevelName" : "SECA_LEV_4",
+    "securityLevelValue" : 4
+  } ],
+  "sessions" : [ {
+    "sessionName" : "Default",
+    "sessionId" : 1
+  }, {
+    "sessionName" : "Extended",
+    "sessionId" : 3
+  }, {
+    "sessionName" : "Programming",
+    "sessionId" : 2
+  }, {
+    "sessionName" : "SystemSupplierSpecific",
+    "sessionId" : 96
+  } ]
+}

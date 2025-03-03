@@ -1,0 +1,26 @@
+import AUTOSAR.StdTypes.uint8_t
+import RB.VRTE.StateManagement.NetworkManagementImplementationDataTypes.NetworkStateType
+
+package RB.VRTE.StateManagement.ServiceInterfaces {
+	
+	interface NetworkState namespace ara.nm {
+		
+		// PNC / VLAN / Physical Network is currently active or not
+		field NetworkCurrentState of NetworkStateType(get notify )
+		
+		//Request or Release PNC / VLAN / Physical Network to get active or to release
+		field NetworkRequestedState of NetworkStateType(get notify set )
+
+	}
+
+}
+
+package RB.VRTE.StateManagement.NetworkManagementImplementationDataTypes namespace ara.nm {
+	
+	//NetworkStateType
+	enum  NetworkStateType of uint8_t
+	{
+		kNoCom   = 0, 
+		kFullCom = 1
+	}
+}

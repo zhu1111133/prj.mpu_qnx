@@ -1,0 +1,11 @@
+@startuml
+
+@startwbs
+
+*[#LightBlue] ConstructIpcInterface
+**[#LightGreen] SuccessfulConstruction
+**[#Pink] FailedConstruction
+
+@endwbs
+
+@enduml

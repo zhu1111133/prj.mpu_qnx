@@ -1,0 +1,46 @@
+@startuml
+' 19_06_Shutdown_of_Domain_internal
+'title \n staged shutdown (housekeeping and flexsafety) \n
+
+participant "ExampleApp" order 1
+box "StateManagement" #lightblue
+    participant "EH" order 2
+    participant "OSM" order 4
+    participant "FGM" order 5
+    participant "CM" order 3
+end box
+participant "EXM" order 6
+participant "PdmControllerClient" order 7
+
+"ExampleApp" -[#Black]>> "EH" : Request_Shutdown(Shutdown)
+"EH" -[#Black]>> "FGM" : SetEvent(Shutdown_Request)
+
+note left
+    No Action in FGM as long as CM has not acknowledged that OFF state of all components
+end note
+
+"EH" -[#Black]> "OSM" : SetEvent(Shutdown_Request)
+"OSM" -[#Black]> "OSM" : ChangeState(PREPARE_SHUTDOWN)
+"OSM" -[#Black]> "EH" : SetEvent(OsmState_PrepareShutdown_Entered)
+"EH" -[#Black]> "CM" : SetEvent(OsmState_PrepareShutdown_Entered)
+"CM" -[#Black]> "CM" : Set all components to OFF()
+"CM" -[#Black]> "EH" : SetEvent(AllComponentsReached_Osm_PrepareShutdown)
+"EH" -[#Black]> "PdmControllerClient" : Notify(OSM_STATE,  "PrepareShutdown")
+"EH" -[#Black]> "OSM" : SetEvent(AllComponentsReached_Osm_PrepareShutdown)
+"PdmControllerClient" -[#Red]>> "PdmControllerClient" : WaitFor MasterDomain to trigger final shutdown()
+"PdmControllerClient" -[#Black]> "EH" : SetFinalShutdown_Request()
+"EH" -[#Black]> "OSM" : SetEvent(FinalShutdown_Request)
+"OSM" -[#Black]> "OSM" : ChangeState(SHUTDOWN)
+"OSM" -[#Black]> "EH" : SetEvent(OsmState_Shutdown_Entered)
+"EH" -[#Black]> "OSM" : SetEvent(OsmState_Shutdown_Entered)
+note right "OSM"
+    Before requesting the MachineFG to Shutdown, 
+    the OSM afterrun timer is considered.
+end note
+"OSM" -[#Black]> "OSM" : OSM Afterrun timer
+"OSM" -[#Black]> "FGM" : SetState("MachineFG", "Shutdown")
+"FGM" -[#Black]>> "EXM" : SetState("MachineFG", "Shutdown")
+"EXM" -[#Black]->> "FGM" : SetStateFinished(OK)
+"FGM" -[#Black]->> "EH" : SetEvent(MachineFG_Shutdown_Reached)
+"EH" -[#Black]->> "ExampleApp" : StateChangeNotification("MachineFG",  "Shutdown")
+@enduml

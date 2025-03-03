@@ -1,0 +1,21 @@
+@startuml 
+title ara::per::OpenKeyValueStorage(instanceSpecifier)
+start 
+if (Persistency Initialized?) then (Yes)
+   if (Get KVS from instanceSpecifier) then (successful)
+      if (KVS.open()) then (successful)
+         :return shared handle to KVS;
+         stop
+      else (failed)
+         :return Error;
+         end
+      endif
+   else (failed)
+      :return Error;
+      end
+   endif
+else (No)
+   :ara::core::Abort();
+   end
+endif
+@enduml

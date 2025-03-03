@@ -1,0 +1,7 @@
+@startuml
+' @copyright 2023 ETAS GmbH. All rights reserved.
+
+title Interfaces of dia_vrteplugin_extended_udsservices
+
+[dia_vrteplugin_extended_udsservices] --( ()"ara::dia::extended::udsservices::TesterPresentListener"
+@enduml

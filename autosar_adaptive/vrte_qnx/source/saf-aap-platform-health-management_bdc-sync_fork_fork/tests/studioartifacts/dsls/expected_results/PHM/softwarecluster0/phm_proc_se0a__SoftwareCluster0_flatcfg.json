@@ -1,0 +1,30 @@
+{
+  "functionCluster" : "PHM",
+  "versionMajor" : 6,
+  "versionMinor" : 0,
+  "PhmSupervisedEntityInterface" : [ {
+    "ruleContextKey" : "0",
+    "instanceSpecifier" : "exe0/RootSwComponentPrototype_exe0/Composition1/se0_port_0",
+    "processShortName" : "proc_se0a",
+    "portPrototype" : "se0_port_0",
+    "interfacePath" : "phm_proc_se0a_1f73bb36b40bdb8e",
+    "refProcessIndex" : 1,
+    "permittedUid" : 1
+  }, {
+    "ruleContextKey" : "1",
+    "instanceSpecifier" : "exe0/RootSwComponentPrototype_exe0/Composition2/se0_port_0",
+    "processShortName" : "proc_se0a",
+    "portPrototype" : "se0_port_0",
+    "interfacePath" : "phm_proc_se0a_6fba71d773b48847",
+    "refProcessIndex" : 1,
+    "permittedUid" : 1
+  }, {
+    "ruleContextKey" : "2",
+    "instanceSpecifier" : "exe0/RootSwComponentPrototype_exe0/Composition1/se0_port_1",
+    "processShortName" : "proc_se0a",
+    "portPrototype" : "se0_port_1",
+    "interfacePath" : "phm_proc_se0a_2264d69f790263b1",
+    "refProcessIndex" : 1,
+    "permittedUid" : 1
+  } ]
+}

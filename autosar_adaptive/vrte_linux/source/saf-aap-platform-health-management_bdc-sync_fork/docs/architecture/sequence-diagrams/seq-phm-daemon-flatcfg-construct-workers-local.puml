@@ -1,0 +1,98 @@
+@startuml
+'=============================================================================
+' C O P Y R I G H T
+'-----------------------------------------------------------------------------
+' copyright (c) 2023 by Robert Bosch GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=============================================================================
+
+!include _seq-style-sheet.puml
+
+title Construct Worker - Local Supervisions
+
+box "SC: Daemon"
+    participant SwClusterHandler
+end box
+box "SC: Factory"
+    participant "FlatCfgFactory" as IPhmFactory
+end box
+box "SC: Supervision"
+    collections Alive
+    collections Deadline
+    collections Logical
+    collections Local
+end box
+box "Package:\nflatbuffers" #LightSteelBlue
+    participant "PublicInterface:\nPHMEcuCfg\n(generated code)" as PHMEcuCfg #LightCyan
+end box
+
+SwClusterHandler -> IPhmFactory ++ : createLocalSupervisions(\n   vector<Local>,\n   vector<Alive>,\n   vector<Deadline>,\n   vector<Logical>)
+    group#Gold #White Construct Local Supervisions
+
+        IPhmFactory -> IPhmFactory : success = True
+
+        IPhmFactory -> PHMEcuCfg ++ : flatBuffer->PhmLocalSupervision()->size()
+        return
+
+        loop for each configured Local Supervision
+
+            IPhmFactory -> PHMEcuCfg ++ : ruleContextKey()
+            return name
+
+            IPhmFactory -> IPhmFactory : create local config from:\n - name\n - checkpointEventBufferSize
+            IPhmFactory -> Local ** : Local(local config)
+            activate Local
+            return
+
+            alt Alive Supervision references exists
+                loop for each attached Alive Supervision
+                    IPhmFactory -> PHMEcuCfg ++ : refAliveSupervision().refAliveSupervisionIdx()
+                    return refAliveSupervisionIdx
+                    IPhmFactory -> IPhmFactory : refAlive = vector<Alive>.at(refAliveSupervisionIdx)
+                    IPhmFactory -> Alive ++ : refAlive.attachObserver('last created Local Supervision')
+                    return
+                    IPhmFactory -> Local ++ : registerCheckpointSupervision(refAlive)
+                    return 
+                end loop
+            end alt
+
+            alt Deadline Supervision references exists
+                loop for each attached Deadline Supervision
+                    IPhmFactory -> PHMEcuCfg ++ : refDeadlineSupervision().refDeadlineSupervisionIdx()
+                    return refDeadlineSupervisionIdx
+                    IPhmFactory -> IPhmFactory : refDeadline = vector<Deadline>.at(refDeadlineSupervisionIdx)
+                    IPhmFactory -> Deadline ++ : refDeadline.attachObserver('last created Local Supervision')
+                    return
+                    IPhmFactory -> Local ++ : registerCheckpointSupervision(refDeadline)
+                    return
+                end loop
+            end alt
+
+            group Attach to Logical Supervisions
+                loop for each attached Logical Supervision
+                    IPhmFactory -> PHMEcuCfg ++ : refLogicalSupervision().refLogicalSupervisionIdx()
+                    return refLogicalSupervisionIdx
+                    IPhmFactory -> IPhmFactory : refLogical = vector<Logical>.at(refLogicalSupervisionIdx)
+                    IPhmFactory -> Logical ++ : refLogical.attachObserver('last created Local Supervision')
+                    return
+                    IPhmFactory -> Local ++ : registerCheckpointSupervision(refLogical)
+                    return
+                end loop
+            end group
+        end loop
+
+        alt #Pink Exception
+            IPhmFactory -> IPhmFactory : success = False
+            IPhmFactory -> Local !! : vector<Local>.clear()
+        end alt
+    end group
+return success
+
+footer File: %filename()
+
+@enduml

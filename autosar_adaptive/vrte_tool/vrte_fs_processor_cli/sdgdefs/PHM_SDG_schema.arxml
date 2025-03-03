@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>xAAP</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>PHM</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>SdgDefs</SHORT-NAME>
+              <ELEMENTS>
+                <SDG-DEF>
+                  <SHORT-NAME>xAAP_PHM_SDG</SHORT-NAME>
+                  <SDG-CLASSES>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4Machine</SHORT-NAME>
+                      <GID>xAAP</GID>
+                      <EXTENDS-META-CLASS>Machine</EXTENDS-META-CLASS>
+                      <ATTRIBUTES>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>Watchdogs</SHORT-NAME>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/PHM/SdgDefs/xAAP_PHM_SDG/SDGExtensionWatchdogs</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtensionWatchdogs</SHORT-NAME>
+                      <GID>Watchdogs</GID>
+                      <CAPTION>true</CAPTION>
+                      <ATTRIBUTES>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>Watchdog</SHORT-NAME>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY-INFINITE>true</UPPER-MULTIPLICITY-INFINITE>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/PHM/SdgDefs/xAAP_PHM_SDG/SDGExtensionWatchdog</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtensionWatchdog</SHORT-NAME>
+                      <GID>Watchdog</GID>
+                      <CAPTION>true</CAPTION>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>deviceFilePath</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">PHM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">deviceFilePath</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL" />
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">PHM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Path to watchdog device driver file e.g. "/dev/watchdog".</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>deviceFilePath</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>maxTimeout</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">PHM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">maxTimeout</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL" />
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">PHM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Maximum timeout for watchdog in milliseconds.</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>maxTimeout</GID>
+                          <MAX>30000</MAX>
+                          <MIN>100</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>deactivateOnShutdown</SHORT-NAME>
+                          <CATEGORY>BOOLEAN</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">PHM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">deactivateOnShutdown</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL" />
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">PHM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Deactivate watchdog when PHM daemon is terminating.</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>deactivateOnShutdown</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>requireMagicClose</SHORT-NAME>
+                          <CATEGORY>BOOLEAN</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">PHM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">requireMagicClose</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL" />
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">PHM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Determines if the PHM will write the magic close character 'V' to the watchdog device file during shutdown. Note: This requires the "deactivateOnShutdown" setting to be enabled</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>requireMagicClose</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4GenericModuleInstantiation</SHORT-NAME>
+                      <GID>xAAP</GID>
+                      <EXTENDS-META-CLASS>GenericModuleInstantiation</EXTENDS-META-CLASS>
+                      <ATTRIBUTES>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>PhmConfig</SHORT-NAME>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/PHM/SdgDefs/xAAP_PHM_SDG/SDGExtensionPhmConfig</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtensionPhmConfig</SHORT-NAME>
+                      <GID>PhmConfig</GID>
+                      <CAPTION>true</CAPTION>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>periodicity</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">PHM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">periodicity</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL" />
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">PHM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Periodicity of PHM daemon in milliseconds (influences cycle time in which supervisions are evaluated).</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>periodicity</GID>
+                          <MAX>60000</MAX>
+                          <MIN>10</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>enableTerminationRequest</SHORT-NAME>
+                          <CATEGORY>BOOLEAN</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">PHM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">enableTerminationRequest</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL" />
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">PHM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Enable support for PHM daemon termination request. Note: Without enabling this option, PHM daemon will ignore SIGTERM, SIGINT and other termination signals.</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>enableTerminationRequest</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>bufferSizeSupervisedEntity</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">PHM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">bufferSizeSupervisedEntity</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL" />
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">PHM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">The maximum number of checkpoints that can be received by PHM daemon per SupervisedEntity within a PHM daemon periodicity cycle.</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>bufferSizeSupervisedEntity</GID>
+                          <MAX>65535</MAX>
+                          <MIN>100</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>bufferSizeAliveSupervision</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">PHM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">bufferSizeAliveSupervision</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL" />
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">PHM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">The maximum number of checkpoints that can be handled by PHM daemon per Alive Supervision within a PHM daemon periodicity cycle.</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>bufferSizeAliveSupervision</GID>
+                          <MAX>65535</MAX>
+                          <MIN>10</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>bufferSizeDeadlineSupervision</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">PHM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">bufferSizeDeadlineSupervision</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL" />
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">PHM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">The maximum number of checkpoints that can be handled by PHM daemon per Deadline Supervision within a PHM daemon periodicity cycle.</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>bufferSizeDeadlineSupervision</GID>
+                          <MAX>65535</MAX>
+                          <MIN>10</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>bufferSizeLogicalSupervision</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">PHM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">bufferSizeLogicalSupervision</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL" />
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">PHM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">The maximum number of checkpoints that can be handled by PHM daemon per Logical Supervision within a PHM daemon periodicity cycle.</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>bufferSizeLogicalSupervision</GID>
+                          <MAX>65535</MAX>
+                          <MIN>10</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>bufferSizeLocalSupervision</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">PHM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">bufferSizeLocalSupervision</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL" />
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">PHM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">The maximum number of Elementary Supervision events that can be handled by PHM daemon per Local Supervision within a PHM daemon periodicity cycle.</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>bufferSizeLocalSupervision</GID>
+                          <MAX>65535</MAX>
+                          <MIN>10</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>bufferSizeGlobalSupervision</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">PHM</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">bufferSizeGlobalSupervision</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL" />
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">PHM ECUCFG</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">The maximum number of Local Supervision events that can be handled by PHM daemon per Global Supervision within a PHM daemon periodicity cycle.</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>bufferSizeGlobalSupervision</GID>
+                          <MAX>65535</MAX>
+                          <MIN>10</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                  </SDG-CLASSES>
+                </SDG-DEF>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

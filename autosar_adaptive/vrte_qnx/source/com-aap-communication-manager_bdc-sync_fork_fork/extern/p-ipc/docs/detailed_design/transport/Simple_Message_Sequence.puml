@@ -1,0 +1,46 @@
+@startuml Simple_Message_Sequence
+!pragma teoz true
+
+title Message Transmission: Simplified Send & Receive (1:n)\n
+
+box Process A
+  participant "User (Sender)" as Publisher
+  participant MW_Transport
+end box
+box Process B
+    participant "User (Receiver 1)" as Subscriber_1
+end box
+box Process C
+    participant "User (Receiver 2)" as Subscriber_2
+end box
+
+group Prepare msg
+    Publisher -> Publisher : Write to buffer
+end
+
+group Send
+    Publisher -> MW_Transport : send(buffer)
+    activate MW_Transport
+    MW_Transport ->> Subscriber_1 : send(port0, socket0, buffer)
+    MW_Transport ->> Subscriber_2 : send(port1, socket1, buffer)
+    return
+end
+
+group Receive
+    activate Subscriber_1
+    Subscriber_1 ->> Subscriber_1 : receive(buffer)
+    Subscriber_1 -> Subscriber_1 : consume data
+    deactivate Subscriber_1
+
+    activate Subscriber_2
+    Subscriber_2 ->> Subscriber_2 : receive(buffer)
+    Subscriber_2 -> Subscriber_2 : consume data
+    Subscriber_2 -[hidden]> Subscriber_2
+    deactivate Subscriber_2
+end
+
+
+'{start} <-> {end} : some time
+
+
+@enduml

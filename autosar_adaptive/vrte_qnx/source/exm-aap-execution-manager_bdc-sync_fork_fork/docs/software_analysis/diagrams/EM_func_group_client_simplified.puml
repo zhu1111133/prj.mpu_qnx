@@ -1,0 +1,175 @@
+@startuml
+skinparam groupInheritance 1
+skinparam linetype polyline
+skinparam DefaultFontSize 24
+
+set namespaceSeparator ::
+class exm::FuncGroupClient {
+__ Variables __
+- uint32_t POLLING_TIME
+- Channel channel
+- FuncGroupJob jobContainer
+- utils::TimeoutServer timeoutServer
+- FuncGroupClientRequestHandler requestHandler
+- utils::Thread readThread
+- FuncGroupClientResponseHandler responseHandler
+- bool isInitialized
+- FileDesc fdRead
+- FileDesc fdWrite
+- bool isFdAvailable
+- utils::Mutex initMutex
+__ Methods __
++  FuncGroupClient( )
++  FuncGroupClient(FileDesc fd_read, FileDesc fd_write)
++  ~FuncGroupClient( )
++  FuncGroupClient(const FuncGroupClient&)
++ StateClientResult SetState(char* funcGroup, char* funcGroupState, IStateClientNotificator& notifier)
++ StateClientResult SetState(StateClient::TransitionRequests& request, IStateClientNotificator& notifier)
++ StateClientResult GetState(char* funcGroup, char* funcGroupState, uint32_t funcGroupStateMaxSize, 
+IStateClientNotificator& notifier)
++ StateClientResult GetState(char* funcGroup, char* funcGroupState, uint32_t funcGroupStateMaxSize, 
+IStateClientNotificator& notifier, uint32_t timeout)
++ StateClientResult GetExecutionError(char* funcGroup, char* process, uint32_t processNameMaxSize, 
+IStateClientNotificator& notifier)
+- StdReturnType CheckAndDoInit( )
+- StdReturnType DoInit( )
+- void CancelAndJoinTimeoutServer( )
+- StdReturnType GetFileDescriptorFromEnvVar(char* envVarName, FileDesc* fd)
+- StdReturnType InitializeJobs( )
+__ Operators __
++ FuncGroupClient& = const FuncGroupClient&
+}
+exm::FuncGroupClient o-- exm::Channel
+exm::FuncGroupClient o-- exm::FuncGroupJob
+exm::FuncGroupClient o------ exm::utils::TimeoutServer
+exm::FuncGroupClient o-- exm::FuncGroupClientRequestHandler
+exm::FuncGroupClient o------ exm::utils::Thread
+exm::FuncGroupClient o-- exm::FuncGroupClientResponseHandler
+exm::FuncGroupClient o------ exm::utils::Mutex
+class exm::FuncGroupClientResponseHandler {
+__ Variables __
+- Channel& channel
+- std::atomic cancelLoop
+__ Methods __
++  FuncGroupClientResponseHandler(Channel& channel_, 
+&container)[fgclt::config::maxNrOfParallelJobs] (&container)[fgclt::config::maxNrOfParallelJobs])
++  ~FuncGroupClientResponseHandler( )
++  FuncGroupClientResponseHandler(const FuncGroupClientResponseHandler&)
++ void routine( )
++ void DoShutdown( )
+- void HandleResponse( )
+- void HandleGetStateResponse(FuncGroupMessage& baseMsg)
+- void HandleSetStateResponse(FuncGroupMessage& baseMsg)
+- void HandleGetExecutionErrorResponse(FuncGroupMessage& baseMsg)
+-  FuncGroupJob(&jobContainer &jobContainer)
+__ Operators __
++ FuncGroupClientResponseHandler& = const FuncGroupClientResponseHandler&
+}
+utils::IThread <|-------- exm::FuncGroupClientResponseHandler
+exm::FuncGroupClientResponseHandler o-- exm::Channel
+class exm::FuncGroupJob {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+utils::ITimeoutNotificator <|- exm::FuncGroupJob
+class exm::JobState {
+__ Variables __
+__ Methods __
++  FuncGroupJob( )
++  ~FuncGroupJob( )
++  FuncGroupJob(const FuncGroupJob&)
++ void TimeoutNotification(...)
++ StdReturnType InitJob(...)
++ StdReturnType PrepareSetState(...)
++ StdReturnType PrepareGetState(...)
++ StdReturnType PrepareGetExecutionError(...)
++ void Cancel( )
++ StdReturnType CheckFinishGetState(...)
++ StdReturnType CheckFinishSetState(...)
++ StdReturnType CheckFinishGetExecutionError(...)
+__ Operators __
++ FuncGroupJob& = const FuncGroupJob&
+}
+exm::JobState o-- exm::FuncGroupJob
+class exm::StackDataSetStateFinished {
+__ Variables __
+- bool doCall
+- StateClientResult result_
+- uint32_t nrOfFailedTransitions_
+- IStateClientNotificator* caller_
+}
+exm::StackDataSetStateFinished o--- exm::FuncGroupJob
+exm::StackDataSetStateFinished o-- bosch::vrte::exm::IStateClientNotificator
+class exm::StackDataSetStatePartFinished {
+__ Variables __
+- bool doCall
+- StateClientResult result_
+- char* funcGroup_
+- char* funcGroupState_
+- IStateClientNotificator* caller_
+}
+exm::StackDataSetStatePartFinished o-- exm::FuncGroupJob
+exm::StackDataSetStatePartFinished o- bosch::vrte::exm::IStateClientNotificator
+class exm::StackDataGetStateFinished {
+__ Variables __
+- bool doCall
+- StateClientResult result_
+- char* getStateResponseBuffer_
+- uint32_t getStateResponseMaxSize_
+- IStateClientNotificator* caller_
+}
+exm::StackDataGetStateFinished o--- exm::FuncGroupJob
+exm::StackDataGetStateFinished o-- bosch::vrte::exm::IStateClientNotificator
+class exm::StackDataGetExecutionErrorFinished {
+__ Variables __
+- StateClientResult result_
+- char* getExecutionErrorResponseBuffer_
+- uint32_t getExecutionErrorResponseMaxSize_
+- IStateClientNotificator* caller_
+- JobState jobState
+- uint8_t transactionId
+- char* getStateResponseBuffer
+- uint32_t getStateResponseMaxSize
+- char* getExecutionErrorResponseBuffer
+- uint32_t getExecutionErrorResponseMaxSize
+- utils::ITimeout* ipcTimeout
+- IStateClientNotificator* caller
+- utils::Mutex stateMutex
+- uint32_t pendingResponses
+- uint32_t failedTransitions
+- IChannel* channel
+- utils::Time getStateTimeoutTime
+- bool nextTimeNotifyIsForResend
+- char funcGroupBuffer
+}
+exm::StackDataGetExecutionErrorFinished o---- exm::FuncGroupJob
+exm::StackDataGetExecutionErrorFinished o--- bosch::vrte::exm::IStateClientNotificator
+exm::StackDataGetExecutionErrorFinished o---- exm::JobState
+exm::StackDataGetExecutionErrorFinished o------ exm::utils::ITimeout
+exm::StackDataGetExecutionErrorFinished o------ exm::utils::Mutex
+exm::StackDataGetExecutionErrorFinished o---- exm::IChannel
+exm::StackDataGetExecutionErrorFinished o------ exm::utils::Time
+class exm::FuncGroupClientRequestHandler {
+__ Variables __
+- Channel& channel
+- uint8_t currentTransactionId
+- utils::Mutex transactionIdMutex
+__ Methods __
++  FuncGroupClientRequestHandler(Channel& channel_, 
+&container)[fgclt::config::maxNrOfParallelJobs] (&container)[fgclt::config::maxNrOfParallelJobs])
++  ~FuncGroupClientRequestHandler( )
++  FuncGroupClientRequestHandler(const FuncGroupClientRequestHandler&)
++  StateClientResult SetState(char* funcGroup, char* funcGroupState, IStateClientNotificator& notifier)
++  StateClientResult SetState(StateClient::TransitionRequests& requests, IStateClientNotificator& notifier)
++  StateClientResult GetState(char* funcGroup, char* funcGroupState, uint32_t funcGroupStateMaxSize, 
+IStateClientNotificator& notifier, bool hasTimeout, uint32_t timeout)
++  StateClientResult GetExecutionError(char* funcGroup, char* process, uint32_t processNameMaxSize, 
+IStateClientNotificator& notifier)
+-  FuncGroupJob(&jobContainer &jobContainer)
+__ Operators __
++ FuncGroupClientRequestHandler& = const FuncGroupClientRequestHandler&
+}
+exm::FuncGroupClientRequestHandler o-- exm::Channel
+exm::FuncGroupClientRequestHandler o----- exm::utils::Mutex
+@enduml

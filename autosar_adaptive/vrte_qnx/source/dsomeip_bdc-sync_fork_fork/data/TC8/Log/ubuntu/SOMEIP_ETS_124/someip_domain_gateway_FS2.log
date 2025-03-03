@@ -1,0 +1,3 @@
+2023/09/01 07:25:59.560709  265617256 000 ECU1 COM SOIP log warn V 1 [Couldn't report state kRunning to EXM!]
+2023/09/01 07:26:19.104913  265812698 000 ECU1 COM pSOM log error V 5 [[ SOMEIP ][ threadID:139684072122112 ][ ERROR ][ worker_th7 ] invalid SOMEIP-SD message : Length of Entries Array has an invalid size { entries_length: 36 }]
+2023/09/01 07:26:25.130639  265872955 001 ECU1 COM pSOM log error V 6 [[ SOMEIP ][ threadID:139684038551296 ][ ERROR ][ worker_th11 ] could not accept new clients : Invalid argument { fd: 66 }]

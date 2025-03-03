@@ -1,0 +1,34 @@
+# @copyright 2023 Robert Bosch GmbH. All rights reserved.
+
+# must be defined by the user via the command line
+if(NOT JSON_OUTPUT_PATH)
+    message(FATAL_ERROR "JSON_OUTPUT_PATH not defined (define it using -DJSON_OUTPUT_PATH=<path>)")
+endif()
+
+# get DSL/FTL variables
+set(@package_name@_SKIP_DEPENDENCIES TRUE)
+include("${CMAKE_CURRENT_LIST_DIR}/@package_name@-config.cmake")
+
+
+# create json string to fill with our variables
+set(content "{}")
+
+# save as list of strings (empty list if not defined)
+string(JSON content SET "${content}" "dsls" "[]")
+foreach(dsl IN LISTS @package_name@_DSLS)
+    string(JSON content SET "${content}" "dsls" "999999999" "\"${dsl}\"")
+endforeach()
+
+# save as list of strings (empty list if not defined)
+string(JSON content SET "${content}" "ftls" "[]")
+foreach(ftl IN LISTS @package_name@_FTLS)
+    string(JSON content SET "${content}" "ftls" "999999999" "\"${ftl}\"")
+endforeach()
+
+
+# create file with json contents
+file(
+    WRITE
+    "${JSON_OUTPUT_PATH}"
+    "${content}"
+)

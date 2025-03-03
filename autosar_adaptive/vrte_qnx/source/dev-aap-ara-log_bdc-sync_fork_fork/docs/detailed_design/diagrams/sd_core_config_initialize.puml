@@ -1,0 +1,29 @@
+@startuml
+
+participant "Application" as App
+participant "ara::core" as CORE
+participant "ara::log" as pLOG
+participant "bosch::vrte::log" as LOG
+participant "bosch::vrte::log::LogManager" as LM
+participant "LogConfigDefault" as ConfigDefault
+participant "LogConfigFlatCfg" as Config
+
+App -> CORE : ara::CORE::Initialize
+CORE -> LOG : ara_core_finit
+LOG -> LM : LogManager()
+LM -> ConfigDefault : LogConfigDefaults()
+LM -> Config : LogConfigFlatcfg()
+
+alt IsConfigLoaded() = false
+    LM -> LM : default config is used
+else
+    LM -> LM : flatcfg config is used
+end
+
+LM -> LOG
+LOG -> LM : Initialize()
+LM -> LOG
+LOG -> CORE
+CORE -> App
+
+@enduml

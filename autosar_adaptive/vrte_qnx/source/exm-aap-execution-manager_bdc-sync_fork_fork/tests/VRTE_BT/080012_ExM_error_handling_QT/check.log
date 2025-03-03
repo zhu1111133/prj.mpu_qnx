@@ -1,0 +1,2 @@
+StateNotification::Send - process cannot be set to RUNNING state from any state other than INITIALIZING
+SWS_EM_02547, SWS_EM_02548

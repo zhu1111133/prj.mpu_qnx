@@ -1,0 +1,156 @@
+
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:whc="http://www.oxygenxml.com/webhelp/components" xml:lang="en-us" lang="en-us" whc:version="21.1">
+    <head><link rel="shortcut icon" href="../favicon.ico"><!----></link><link rel="icon" href="../favicon.ico"><!----></link><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" /><meta charset="UTF-8" /><meta name="copyright" content="(C) Copyright 2022" /><meta name="DC.rights.owner" content="(C) Copyright 2022" /><meta name="DC.type" content="concept" /><meta name="description" content="The saving of coverage data can be off-loaded to a separate thread, which wakes up periodically and activates the saving. If the program runs forever or if it crashes, the coverage data up to the last saving point is available." /><meta name="DC.relation" scheme="URI" content="../source/Saving_Counters_WHEN.html" /><meta name="DC.format" content="HTML5" /><meta name="DC.identifier" content="Saving_Counters_WHEN_pragmas" /><meta name="DC.language" content="en-us" />        
+      <title>From a Separate Thread</title><!--  Generated with Oxygen version 21.1, build number 2019112512.  --><meta name="wh-path2root" content="../" /><meta name="wh-toc-id" content="Saving_Counters_WHEN_pragmas-d62e769" /><link rel="stylesheet" type="text/css" href="../oxygen-webhelp/lib/bootstrap/css/bootstrap.min.css" /><link rel="stylesheet" href="../oxygen-webhelp/lib/jquery-ui/jquery-ui.min.css" /><link rel="stylesheet" type="text/css" href="../oxygen-webhelp/app/topic-page.css?buildId=2019112512" /><script type="text/javascript" src="../oxygen-webhelp/lib/jquery/jquery-3.4.1.min.js"><!----></script><script data-main="../oxygen-webhelp/app/topic-page.js" src="../oxygen-webhelp/lib/requirejs/require.js"></script><link rel="stylesheet" type="text/css" href="../oxygen-webhelp/template/oxygen.css?buildId=2019112512" /></head>
+
+    <body id="Saving_Counters_WHEN_pragmas" class="wh_topic_page frmBody">
+        <a href="#wh_topic_body" class="sr-only sr-only-focusable">Jump to main content</a>
+        <!-- EXM-36950 - Expand the args.hdr parameter here -->
+        
+        
+        
+        <header class="navbar navbar-default wh_header" whc:version="21.1">
+    <div class="container-fluid">
+        <div class="wh_header_flex_container navbar-nav navbar-expand-md navbar-dark">
+            <div class="wh_logo_and_publication_title_container">
+                <div class="wh_logo_and_publication_title">
+                    
+                    <!--
+                            This component will be generated when the next parameters are specified in the transformation scenario:
+                            'webhelp.logo.image' and 'webhelp.logo.image.target.url'.
+                            See: http://oxygenxml.com/doc/versions/17.1/ug-editor/#topics/dita_webhelp_output.html.
+                    -->
+                    
+                    <div class=" wh_publication_title "><a href="../index.html"><span class="title">Testwell CTC++ Help</span></a></div>
+                    , <span title="Help Build 2022-03-16">Version 9.1.4</span>
+                </div>
+                
+                <!-- The menu button for mobile devices is copied in the output only when the 'webhelp.show.top.menu' parameter is set to 'yes' -->
+                <button type="button" data-target="#wh_top_menu_and_indexterms_link" id="wh_menu_mobile_button" data-toggle="collapse" class="navbar-toggler collapsed wh_toggle_button" aria-expanded="false" aria-label="Toggle menu" aria-controls="wh_top_menu_and_indexterms_link">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="wh_top_menu_and_indexterms_link collapse navbar-collapse" id="wh_top_menu_and_indexterms_link">
+                
+                <nav class=" wh_top_menu "><ul xmlns:xhtml="http://www.w3.org/1999/xhtml" role="menubar" aria-label="Menu"><li role="menuitem" aria-haspopup="true" aria-expanded="false" class="has-children"><span id="Getting_Started-d62e11-mi" data-tocid="Getting_Started-d62e11" data-state="not-ready" class=" topicref " data-id="Getting_Started"><span class="title"><a href="../source/Getting_Started.html">Getting Started</a></span></span></li><li role="menuitem" aria-haspopup="true" aria-expanded="false" class="has-children"><span id="Tools-d62e188-mi" data-tocid="Tools-d62e188" data-state="not-ready" class=" topicref " data-id="Tools"><span class="title"><a href="../source/Tools.html">Tools</a></span></span></li><li role="menuitem" aria-haspopup="true" aria-expanded="false" class="has-children"><span id="How_To-d62e666-mi" data-tocid="How_To-d62e666" data-state="not-ready" class=" topicref " data-id="How_To"><span class="title"><a href="../source/How_To.html">How To...?</a></span></span></li><li role="menuitem" aria-haspopup="true" aria-expanded="false" class="has-children"><span id="Reference-d62e1172-mi" data-tocid="Reference-d62e1172" data-state="not-ready" class=" topicref " data-id="Reference"><span class="title"><a href="../source/Reference.html">Reference and Details</a></span></span></li></ul></nav>
+                
+                
+            </div>
+        </div>
+    </div>
+</header>
+        
+        <div class=" wh_search_input "><form id="searchForm" method="get" role="search" action="../search.html"><div><input type="search" placeholder="Search " class="wh_search_textfield" id="textToSearch" name="searchQuery" aria-label="Search query" required="required" /><button type="submit" class="wh_search_button" aria-label="Search"><span>Search</span></button></div></form></div>
+        
+        <div class="container-fluid" id="wh_topic_container">
+            <div class="row">
+
+                <nav class="wh_tools d-print-none navbar-expand-md">
+                    <div data-tooltip-position="bottom" class=" wh_breadcrumb "><ol xmlns:html="http://www.w3.org/1999/xhtml" class="d-print-none"><li><span class="home"><a href="../index.html"><span>Home</span></a></span></li><li><span class="topicref" data-id="How_To"><span class="title"><a href="../source/How_To.html">How To...?</a><span class="wh-tooltip">Depending on the customer specific environment, <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> is         used for many different testing scenarios, in several build environments, IDEs and tool         chains. In this section, generic instructions are found as well as specific instructions for         these kind of third party software.</span></span></span></li><li><span class="topicref" data-id="Workflow_with_Testwell_CTC"><span class="title"><a href="../source/Workflow_with_Testwell_CTC.html">Workflows</a><span class="wh-tooltip">Measuring Code Coverage with <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> always works in three         independent steps: instrumentation - testing - report generation. Depending on the         environment, different ways to use the components of <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> are         advantageous. They are described in these chapters.</span></span></span></li><li><span class="topicref" data-id="Test_Runs_Instrumented"><span class="title"><a href="../source/Test_Runs_Instrumented.html">Test Runs with the Instrumented Program</a><span class="wh-tooltip">  			The instrumented program is tested without any change necessary. The coverage data is written out during the execution. 			 			  	</span></span></span></li><li><span class="topicref" data-id="Saving_Counters_WHEN"><span class="title"><a href="../source/Saving_Counters_WHEN.html">Saving of Counters: When</a><span class="wh-tooltip"> The coverage data is written out from main memory by default at the end of the program 		execution. There are several alternatives how to trigger this. </span></span></span></li><li class="active"><span class="topicref" data-id="Saving_Counters_WHEN_pragmas"><span class="title"><a href="../source/Saving_Counters_WHEN_separate_thread.html">From a Separate Thread</a><span class="wh-tooltip"> The saving of coverage data can be off-loaded to a separate thread, which wakes up 		periodically and activates the saving. If the program runs forever or if it crashes, the 		coverage data up to the last saving point is available. </span></span></span></li></ol></div>
+
+                    <div class="wh_right_tools">
+                        <button class="wh_hide_highlight" aria-label="Toggle search highlights" title="Toggle search highlights"></button>
+                        <button class="webhelp_expand_collapse_sections" data-next-state="collapsed" aria-label="Collapse sections" title="Collapse sections"></button>
+                        <div class=" wh_navigation_links "><span id="topic_navigation_links" class="navheader">
+  </span></div>
+                        <div class=" wh_print_link print d-none d-md-inline-block "><button onClick="window.print()" title="Print this page" aria-label="Print this page"></button></div>
+                        
+                        <!-- Expand/Collapse publishing TOC 
+                             The menu button for mobile devices is copied in the output only when the publication TOC is available
+                        -->
+                        <button type="button" data-target="#wh_publication_toc" id="wh_toc_button" data-toggle="collapse" class="custom-toggler navbar-toggler collapsed wh_toggle_button navbar-light" aria-expanded="false" aria-label="Toggle publishing table of content" aria-controls="wh_publication_toc">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="wh_content_area">
+                <div class="row">
+                    
+                        <nav role="navigation" id="wh_publication_toc" class="collapse col-lg-3 col-md-3 col-sm-12 d-md-block">
+                            <div class=" wh_publication_toc " data-tooltip-position="right"><ul role="tree" aria-label="Table of Contents"><span class="expand-button-action-labels"><span id="button-expand-action" aria-label="Expand"></span><span id="button-collapse-action" aria-label="Collapse"></span><span id="button-pending-action" aria-label="Pending"></span></span><li role="treeitem" aria-expanded="true"><span data-tocid="How_To-d62e666" class="topicref" data-id="How_To" data-state="expanded"><span role="button" tabindex="0" aria-labelledby="button-collapse-action How_To-d62e666-link" class="wh-expand-btn"></span><span class="title"><a href="../source/How_To.html" id="How_To-d62e666-link">How To...?</a><span class="wh-tooltip">Depending on the customer specific environment, <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> is         used for many different testing scenarios, in several build environments, IDEs and tool         chains. In this section, generic instructions are found as well as specific instructions for         these kind of third party software.</span></span></span><ul role="group" class="navbar-nav nav-list"><span class="expand-button-action-labels"><span id="button-expand-action" aria-label="Expand"></span><span id="button-collapse-action" aria-label="Collapse"></span><span id="button-pending-action" aria-label="Pending"></span></span><li role="treeitem" aria-expanded="true"><span data-tocid="Workflow_with_Testwell_CTC-d62e680" class="topicref" data-id="Workflow_with_Testwell_CTC" data-state="expanded"><span role="button" tabindex="0" aria-labelledby="button-collapse-action Workflow_with_Testwell_CTC-d62e680-link" class="wh-expand-btn"></span><span class="title"><a href="../source/Workflow_with_Testwell_CTC.html" id="Workflow_with_Testwell_CTC-d62e680-link">Workflows</a><span class="wh-tooltip">Measuring Code Coverage with <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> always works in three         independent steps: instrumentation - testing - report generation. Depending on the         environment, different ways to use the components of <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> are         advantageous. They are described in these chapters.</span></span></span><ul role="group" class="navbar-nav nav-list"><span class="expand-button-action-labels"><span id="button-expand-action" aria-label="Expand"></span><span id="button-collapse-action" aria-label="Collapse"></span><span id="button-pending-action" aria-label="Pending"></span></span><li role="treeitem" aria-expanded="true"><span data-tocid="Test_Runs_Instrumented-d62e697" class="topicref" data-id="Test_Runs_Instrumented" data-state="expanded"><span role="button" tabindex="0" aria-labelledby="button-collapse-action Test_Runs_Instrumented-d62e697-link" class="wh-expand-btn"></span><span class="title"><a href="../source/Test_Runs_Instrumented.html" id="Test_Runs_Instrumented-d62e697-link">Test Runs with the Instrumented Program</a><span class="wh-tooltip">  			The instrumented program is tested without any change necessary. The coverage data is written out during the execution. 			 			  	</span></span></span><ul role="group" class="navbar-nav nav-list"><span class="expand-button-action-labels"><span id="button-expand-action" aria-label="Expand"></span><span id="button-collapse-action" aria-label="Collapse"></span><span id="button-pending-action" aria-label="Pending"></span></span><li role="treeitem" aria-expanded="true"><span data-tocid="Saving_Counters_WHEN-d62e708" class="topicref" data-id="Saving_Counters_WHEN" data-state="expanded"><span role="button" tabindex="0" aria-labelledby="button-collapse-action Saving_Counters_WHEN-d62e708-link" class="wh-expand-btn"></span><span class="title"><a href="../source/Saving_Counters_WHEN.html" id="Saving_Counters_WHEN-d62e708-link">Saving of Counters: When</a><span class="wh-tooltip"> The coverage data is written out from main memory by default at the end of the program 		execution. There are several alternatives how to trigger this. </span></span></span><ul role="group" class="navbar-nav nav-list"><span class="expand-button-action-labels"><span id="button-expand-action" aria-label="Expand"></span><span id="button-collapse-action" aria-label="Collapse"></span><span id="button-pending-action" aria-label="Pending"></span></span><li role="treeitem"><span data-tocid="Saving_Counters_WHEN_default-d62e719" class="topicref" data-id="Saving_Counters_WHEN_default" data-state="leaf"><span role="button" class="wh-expand-btn"></span><span class="title"><a href="../source/Saving_Counters_WHEN_default.html" id="Saving_Counters_WHEN_default-d62e719-link">At the End of the Program Execution</a><span class="wh-tooltip"> When the instrumented program is tested, the coverage data is written out at the end of 		the program execution. This is the default behavior and does not require any action of the 		user. </span></span></span></li><li role="treeitem"><span data-tocid="Saving_Counters_WHEN_embed_function_name-d62e730" class="topicref" data-id="Saving_Counters_WHEN_embed_function_name" data-state="leaf"><span role="button" class="wh-expand-btn"></span><span class="title"><a href="../source/Saving_Counters_WHEN_embed_function_name.html" id="Saving_Counters_WHEN_embed_function_name-d62e730-link">Using Selected Functions</a><span class="wh-tooltip"> With the configuration parameter <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="keyword cmdname">EMBED_FUNCTION_NAME</span>, a list of 		functions can be defined to trigger the saving of coverage data. </span></span></span></li><li role="treeitem"><span data-tocid="Saving_Counters_WHEN_kill_signal-d62e744" class="topicref" data-id="Saving_Counters_WHEN_kill_signal" data-state="leaf"><span role="button" class="wh-expand-btn"></span><span class="title"><a href="../source/Saving_Counters_WHEN_kill_signal.html" id="Saving_Counters_WHEN_kill_signal-d62e744-link">With Kill Signals</a><span class="wh-tooltip">  		For long-running programs, the saving of coverage data can be triggered during the termination of the program by a kill signal like Control-C. 	</span></span></span></li><li role="treeitem"><span data-tocid="Saving_Counters_WHEN_pragmas-d62e755" class="topicref" data-id="Saving_Counters_WHEN_pragmas" data-state="leaf"><span role="button" class="wh-expand-btn"></span><span class="title"><a href="../source/Saving_Counters_WHEN_pragmas.html" id="Saving_Counters_WHEN_pragmas-d62e755-link">With Pragmas</a><span class="wh-tooltip">  		With <code xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph codeph">#pragma CTC APPEND</code>, the saving of coverage data is triggered. 	</span></span></span></li><li role="treeitem" class="active"><span data-tocid="Saving_Counters_WHEN_pragmas-d62e769" class="topicref" data-id="Saving_Counters_WHEN_pragmas" data-state="leaf"><span role="button" class="wh-expand-btn"></span><span class="title"><a href="../source/Saving_Counters_WHEN_separate_thread.html" id="Saving_Counters_WHEN_pragmas-d62e769-link">From a Separate Thread</a><span class="wh-tooltip"> The saving of coverage data can be off-loaded to a separate thread, which wakes up 		periodically and activates the saving. If the program runs forever or if it crashes, the 		coverage data up to the last saving point is available. </span></span></span></li></ul></li><li role="treeitem"><span data-tocid="Saving_Counters_WHERE-d62e780" class="topicref" data-id="Saving_Counters_WHERE" data-state="leaf"><span role="button" class="wh-expand-btn"></span><span class="title"><a href="../source/Saving_Counters_WHERE.html" id="Saving_Counters_WHERE-d62e780-link">Saving of Counters: Where</a><span class="wh-tooltip"> By default, for host programs the coverage data is saved as a data file at the folder 		containing the symbol file. This can be changed by several configuration parameters. </span></span></span></li><li role="treeitem"><span data-tocid="Test_Case_Concept-d62e791" class="topicref" data-id="Test_Case_Concept" data-state="leaf"><span role="button" class="wh-expand-btn"></span><span class="title"><a href="../source/Test_Case_Concept.html" id="Test_Case_Concept-d62e791-link">Test Case Concept</a><span class="wh-tooltip">With test cases made known to <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span>, the counter data can 		be written in separate data files. </span></span></span></li><li role="treeitem"><span data-tocid="Running_Test_Configuration-d62e805" class="topicref" data-id="Running_Test_Configuration" data-state="leaf"><span role="button" class="wh-expand-btn"></span><span class="title"><a href="../source/Running_Test_Configuration.html" id="Running_Test_Configuration-d62e805-link">Configuration File Access During Test</a><span class="wh-tooltip">  		An instrumented program on host uses the configuration in <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph filepath">ctc.ini</span> files. 	</span></span></span></li><li role="treeitem"><span data-tocid="Appending_Coverage_Data-d62e819" class="topicref" data-id="Appending_Coverage_Data" data-state="leaf"><span role="button" class="wh-expand-btn"></span><span class="title"><a href="../source/Appending_Coverage_Data.html" id="Appending_Coverage_Data-d62e819-link">Appending vs. Overriding of Counter Data</a><span class="wh-tooltip">  		When a data file is reused in new tests, the counter data written out is added up to the existing counter data if the source file was not changed. 	</span></span></span></li></ul></li><li role="treeitem" aria-expanded="false"><span data-tocid="HOTA-d62e830" class="topicref" data-id="HOTA" data-state="not-ready"><span role="button" tabindex="0" aria-labelledby="button-expand-action HOTA-d62e830-link" class="wh-expand-btn"></span><span class="title"><a href="../source/HOTA.html" id="HOTA-d62e830-link">Target Testing: The HOTA Workflow</a><span class="wh-tooltip">The Host-Target Add-On called HOTA provides coverage measurement with <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> for (embedded) targets.</span></span></span></li><li role="treeitem" aria-expanded="false"><span data-tocid="BITCOV-d62e880" class="topicref" data-id="BITCOV" data-state="not-ready"><span role="button" tabindex="0" aria-labelledby="button-expand-action BITCOV-d62e880-link" class="wh-expand-btn"></span><span class="title"><a href="../source/BITCOV.html" id="BITCOV-d62e880-link">Target Testing: The BITCOV Workflow</a><span class="wh-tooltip">BITCOV is a further specialized variant of HOTA. It is meant for very small targets         where the HOTA arrangement can not be used, usually because of small memory size. To use         BITCOV, the HOTA add-on has to be installed.</span></span></span></li><li role="treeitem" aria-expanded="false"><span data-tocid="Skipping_Code-d62e933" class="topicref" data-id="Skipping_Code" data-state="not-ready"><span role="button" tabindex="0" aria-labelledby="button-expand-action Skipping_Code-d62e933-link" class="wh-expand-btn"></span><span class="title"><a href="../source/Partial_Instrumentation.html" id="Skipping_Code-d62e933-link">Partial Instrumentation</a><span class="wh-tooltip">In several situations, parts of the source code shall not be instrumented for         coverage measurement, but still be compiled as a part of the project. <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> offers three ways to do that: On source file level, on         function level, or inside the code.</span></span></span></li><li role="treeitem"><span data-tocid="CTC_Reinstrumentation-d62e986" class="topicref" data-id="CTC_Reinstrumentation" data-state="leaf"><span role="button" class="wh-expand-btn"></span><span class="title"><a href="../source/CTC_Reinstrumentation.html" id="CTC_Reinstrumentation-d62e986-link">Reinstrumentation after Changing Some Files</a><span class="wh-tooltip">  		Assume we have an instrumented program, with which we have done some test runs and got some coverage reports. Now we change some files and want to continue the testing. How to handle this in <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span>? 	</span></span></span></li><li role="treeitem"><span data-tocid="CTC_Static_Library-d62e1000" class="topicref" data-id="CTC_Static_Library" data-state="leaf"><span role="button" class="wh-expand-btn"></span><span class="title"><a href="../source/CTC_Static_Library.html" id="CTC_Static_Library-d62e1000-link">Building an Instrumented Static Library</a><span class="wh-tooltip">  		The build target is not necessarily a complete executable, it can also be a (static) library. <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> can be used to instrument source files of a library.  	</span></span></span></li></ul></li><li role="treeitem" aria-expanded="false"><span data-tocid="Integrations-d62e1014" class="topicref" data-id="Integrations" data-state="not-ready"><span role="button" tabindex="0" aria-labelledby="button-expand-action Integrations-d62e1014-link" class="wh-expand-btn"></span><span class="title"><a href="../source/Integrations.html" id="Integrations-d62e1014-link">Integrations</a><span class="wh-tooltip">Descriptions how to integrate <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> with third party         tools can be found here.</span></span></span></li></ul></li></ul></div>
+                        </nav>
+                    
+                    
+                    <div class="col-lg-9 col-md-9 col-sm-12" id="wh_topic_body">
+                        <div class=" wh_topic_content body "><main role="main"><article role="article" aria-labelledby="ariaid-title1">
+
+	<h1 class="title topictitle1" id="ariaid-title1">From a Separate Thread</h1>
+	
+	
+	<div class="body conbody"><p class="shortdesc"> The saving of coverage data can be off-loaded to a separate thread, which wakes up
+		periodically and activates the saving. If the program runs forever or if it crashes, the
+		coverage data up to the last saving point is available. </p>
+		<div class="p">The instrumentation can be done for example like this:
+			<pre class="pre codeblock console"><code>ctcwrap ... -C OPT_ADD_COMPILE+-DCTC_LAUNCH_APPENDER \
+-C LIBRARY+appendtrigger.obj make ...</code></pre>
+		</div>
+		<p class="p">The idea here is that under these settings the instrumented code (once per each instrumented
+			file) calls the function <span class="keyword cmdname">ctc_append_trigger()</span>. You have to provide
+			implementation for it in some library or object file (here
+				<span class="ph filepath">appendtrigger.obj</span>), and <span class="ph Tool">ctc</span> adds
+			it to the linkage of the instrumented executable. The
+				<span class="ph filepath">appendtrigger.c</span> file needs to be compiled as C code (not as C++
+			code). </p>
+		<div class="p"> The <span class="ph filepath">appendtrigger.c</span> file could look as follows:
+			<pre class="pre codeblock language-c"><em class="hl-comment" style="color:#006400">/* Example for appendtrigger.c */</em>
+<span class="hl-directive" style="color:#8b26c9">#include "ctc.h"</span>
+<strong class="hl-keyword" style="color:#7f0055">void</strong> ctc_append_trigger(<strong class="hl-keyword" style="color:#7f0055">void</strong>) { <em class="hl-comment" style="color:#006400">/* must have this name */</em>
+   <strong class="hl-keyword" style="color:#7f0055">static</strong> <strong class="hl-keyword" style="color:#7f0055">int</strong> first_time = <span class="hl-number">1</span>;
+   <strong class="hl-keyword" style="color:#7f0055">if</strong> (first_time == <span class="hl-number">1</span>) {
+      first_time = <span class="hl-number">0</span>;
+      ...launch_a_thread_from_the below_function;
+   }
+   <strong class="hl-keyword" style="color:#7f0055">return</strong>;
+}
+<strong class="hl-keyword" style="color:#7f0055">void</strong> the_thread_function(<strong class="hl-keyword" style="color:#7f0055">void</strong>) { <em class="hl-comment" style="color:#006400">/* the side-thread */</em>
+   <strong class="hl-keyword" style="color:#7f0055">while</strong> (<span class="hl-number">1</span>) {
+      ...sleep_a_while; <em class="hl-comment" style="color:#006400">/* you determine how long */</em>
+      ctc_append_all(); <em class="hl-comment" style="color:#006400">/* activate the saving    */</em>
+   }
+   <strong class="hl-keyword" style="color:#7f0055">return</strong>;
+}</pre>
+		</div>
+		<p class="p">This schematic code shows the idea. You need to implement this in a way appropriate for the
+			operating system you are using. Instead of really activating the coverage data saving at
+			each wake-up round, you can implement some additional logic when and if the saving is
+			really done. </p>
+		<p class="p">In this arrangement no source files need to be modified. </p>
+	</div>
+	
+</article></main></div>
+                        
+                        
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div> 
+        <footer class="navbar navbar-default wh_footer" whc:version="21.1">
+  <div class=" footer-container mx-auto ">
+    <a class="oxyFooter" href="http://www.verifysoft.com/" target="_blank">© Verifysoft Technology GmbH</a>
+  </div>
+</footer>
+        
+        <div id="go2top">
+            <span class="oxy-icon oxy-icon-up"></span>
+        </div>
+        
+        <!-- The modal container for images -->
+        <div id="modal_img_large" class="modal">
+            <span class="close oxy-icon oxy-icon-remove"></span>
+            <!-- Modal Content (The Image) -->
+            <img class="modal-content" id="modal-img" />
+            <!-- Modal Caption (Image Text) -->
+            <div id="caption"></div>
+        </div>
+        
+        
+    </body>
+</html>

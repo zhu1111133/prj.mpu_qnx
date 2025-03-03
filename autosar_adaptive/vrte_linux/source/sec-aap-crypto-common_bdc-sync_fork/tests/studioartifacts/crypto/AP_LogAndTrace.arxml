@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <ADMIN-DATA>
+    <USED-LANGUAGES>
+      <L-10 L="EN" xml:space="preserve">EN</L-10>
+    </USED-LANGUAGES>
+    <DOC-REVISIONS>
+      <DOC-REVISION>
+        <REVISION-LABEL>2.0.0_CAP_AP_Example;AR20-11</REVISION-LABEL>
+        <ISSUED-BY>RB</ISSUED-BY>
+        <DATE>2020-12-16</DATE>
+      </DOC-REVISION>
+    </DOC-REVISIONS>
+  </ADMIN-DATA>
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>bosch</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>QT</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>ECUCFG</SHORT-NAME>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>CheckExtractTool</SHORT-NAME>
+                      <AR-PACKAGES>
+                        <AR-PACKAGE>
+                          <SHORT-NAME>DLT</SHORT-NAME>
+                          <ELEMENTS>
+                            <DLT-MESSAGE-COLLECTION-SET>
+                              <SHORT-NAME>DltMessageCollection1</SHORT-NAME>
+                              <INTRODUCTION>
+                                <P SI="any">
+                                  <L-1 L="EN">ARPath /bosch/VRTE/QT/ECUCFG/CheckExtractTool/DLT/DltMessageCollection1</L-1>
+                                </P>
+                              </INTRODUCTION>
+                              <DLT-MESSAGES>
+                                <DLT-MESSAGE>
+                                  <SHORT-NAME>DltMessage1</SHORT-NAME>
+                                  <INTRODUCTION>
+                                    <P SI="any">
+                                      <L-1 L="EN">ARPath /bosch/VRTE/QT/ECUCFG/CheckExtractTool/DLT/DltMessageCollection1/DltMessage1</L-1>
+                                    </P>
+                                  </INTRODUCTION>
+                                  <DLT-ARGUMENTS>
+                                    <DLT-ARGUMENT>
+                                      <SHORT-NAME>DltArg1</SHORT-NAME>
+                                    </DLT-ARGUMENT>
+                                  </DLT-ARGUMENTS>
+                                  <MESSAGE-ID>1</MESSAGE-ID>
+                                  <MESSAGE-LINE-NUMBER>1</MESSAGE-LINE-NUMBER>
+                                  <MESSAGE-SOURCE-FILE>SourceFile1</MESSAGE-SOURCE-FILE>
+                                  <MESSAGE-TYPE-INFO>Warning</MESSAGE-TYPE-INFO>
+                                </DLT-MESSAGE>
+                              </DLT-MESSAGES>
+                            </DLT-MESSAGE-COLLECTION-SET>
+                          </ELEMENTS>
+                        </AR-PACKAGE>
+                      </AR-PACKAGES>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>M1</SHORT-NAME>
+          <ELEMENTS>
+            <MACHINE>
+              <SHORT-NAME>M1_EcuA</SHORT-NAME>
+              <MODULE-INSTANTIATIONS>
+                <LOG-AND-TRACE-INSTANTIATION>
+                  <SHORT-NAME>DLT_1</SHORT-NAME>
+                  <INTRODUCTION>
+                    <P SI="any">
+                      <L-1 L="EN">ARPath /bosch/M1/M1_EcuA/DLT_1</L-1>
+                    </P>
+                  </INTRODUCTION>
+                  <SESSION-ID-SUPPORT>false</SESSION-ID-SUPPORT>
+                </LOG-AND-TRACE-INSTANTIATION>
+              </MODULE-INSTANTIATIONS>
+            </MACHINE>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

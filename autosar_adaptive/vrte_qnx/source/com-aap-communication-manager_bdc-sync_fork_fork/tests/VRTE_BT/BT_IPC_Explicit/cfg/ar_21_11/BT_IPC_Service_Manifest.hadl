@@ -1,0 +1,89 @@
+import AUTOSAR.StdTypes.uint8_t
+import AUTOSAR.StdTypes.uint32_t
+import AUTOSAR.StdTypes.string
+import com.testing.TestController
+
+package com.testing.bt.ipc {
+	
+	struct DataMessage {
+		data of uint8_t[3846]
+	}
+
+    struct DataMessageLong {
+        startValue of uint32_t
+        data of vector<uint8_t>
+        endValue of uint32_t
+    }
+	
+	struct DataMessageText {
+		data of string
+	}
+	
+	struct TestFieldData {
+		values of uint8_t[1400]
+	}
+	
+	interface TestUint8Notification namespace com.testing.bt.ipc {
+		@size("30765")
+		event testUint8 of DataMessage
+	}
+	
+	interface TestStringNotification namespace com.testing.bt.ipc {
+		@size("2049")
+		event testString of DataMessageText
+	}
+	
+	interface TestMethods namespace com.testing.bt.ipc {
+		method inOut (in inData of DataMessage, out outData of DataMessage)
+		@size("16002")
+		method onlyIn (in inData of DataMessage) fireAndForget
+		method onlyOut (out outData of DataMessage)
+		@size("16000")
+		method inOutVector (in inDataVector of DataMessageLong, out outDataVector of DataMessageLong)
+	}
+		
+    interface TestFields namespace com.testing.bt.ipc {
+		@size("8001")
+		field fieldTest of TestFieldData (get set notify)
+        field fieldNoSet of TestFieldData (get notify)
+        field fieldNoGet of TestFieldData (set notify)
+		@size("8000")
+        field fieldGet of TestFieldData (get)
+		@size("8005")
+		field fieldSet of TestFieldData (set)
+		field fieldGetSet of TestFieldData (set get)
+	}
+	
+	interface TestEmptyInterface namespace com.testing.bt.ipc {
+		
+	}
+	
+	component app1 {
+		require rp_app1_TestController id single for TestController
+		provide pp_app1_TestUint8Notification id single for TestUint8Notification
+		require rp_app1_TestUint8Notification id single for TestUint8Notification
+		provide pp_app1_TestStringNotification id single for TestStringNotification
+		require rp_app1_TestStringNotification id single for TestStringNotification
+		require rp_app1_TestMethods id single for TestMethods		
+		require rp_app1_TestFields single for TestFields
+		provide pp_app1_TestEmptyInterface id single for TestEmptyInterface
+		require rp_app1_TestEmptyInterface id single for TestEmptyInterface
+	}
+	
+	component app2 {
+		provide pp_app2_TestController id single for TestController
+		require rp_app2_TestFields single for TestFields
+	}
+	
+	component app3 {
+		provide pp_app3_TestController id single for TestController
+		provide pp_app3_TestMethods id single for TestMethods
+		provide pp_app3_TestFields single for TestFields
+		provide pp_app3_TestUint8Notification id single for TestUint8Notification
+		require rp_app3_TestUint8Notification id single for TestUint8Notification
+		provide pp_app3_TestStringNotification id single for TestStringNotification
+		require rp_app3_TestStringNotification id single for TestStringNotification
+		provide pp_app3_TestEmptyInterface single for TestEmptyInterface
+		require rp_app3_TestEmptyInterface single for TestEmptyInterface
+	}
+}

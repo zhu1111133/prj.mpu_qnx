@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>bosch</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>vrte</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>log</SHORT-NAME>
+              <ELEMENTS>
+                <MACHINE-DESIGN>
+                  <SHORT-NAME>LogToConsoleExample_MD</SHORT-NAME>
+                </MACHINE-DESIGN>
+                <MACHINE>
+                  <SHORT-NAME>LogToConsoleExample_M</SHORT-NAME>
+                  <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/bosch/vrte/log/LogToConsoleExample_MD</MACHINE-DESIGN-REF>
+                  <MODULE-INSTANTIATIONS>
+                    <LOG-AND-TRACE-INSTANTIATION>
+                      <SHORT-NAME>LogToConsoleExample_LTI</SHORT-NAME>
+                      <DLT-ECU-REF DEST="DLT-ECU">/bosch/vrte/log/LogToConsoleExample_DltEcu</DLT-ECU-REF>
+                      <LOG-SINK-REFS>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/bosch/vrte/log/LogToConsoleExample_LS_Console</LOG-SINK-REF>
+                      </LOG-SINK-REFS>
+                    </LOG-AND-TRACE-INSTANTIATION>
+                    <OS-MODULE-INSTANTIATION>
+                      <SHORT-NAME>Os_module_name</SHORT-NAME>
+                      <RESOURCE-GROUPS>
+                        <RESOURCE-GROUP>
+                          <SHORT-NAME>rg_tmp</SHORT-NAME>
+                        </RESOURCE-GROUP>
+                      </RESOURCE-GROUPS>
+                    </OS-MODULE-INSTANTIATION>
+                  </MODULE-INSTANTIATIONS>
+                  <TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>MONITOR-MODE</TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>
+                </MACHINE>
+                <SOFTWARE-CLUSTER>
+                  <SHORT-NAME>swcl</SHORT-NAME>
+                  <CATEGORY>PLATFORM_CORE</CATEGORY>
+                  <CLAIMED-FUNCTION-GROUP-REFS>
+                    <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/bosch/vrte/log/FlexibleSafetyFunctionGroupSet/DefaultFG</CLAIMED-FUNCTION-GROUP-REF>
+                  </CLAIMED-FUNCTION-GROUP-REFS>
+                  <CONTAINED-AR-ELEMENT-REFS>
+                    <CONTAINED-AR-ELEMENT-REF DEST="DLT-ECU">/bosch/vrte/log/LogToConsoleExample_DltEcu</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="DLT-LOG-SINK">/bosch/vrte/log/LogToConsoleExample_LS_Console</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="DLT-CONTEXT">/bosch/vrte/log/LogToConsoleExample_ctx</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING">/bosch/vrte/log/LogToNetworkExample_PortMap</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="MACHINE">/bosch/vrte/log/LogToConsoleExample_M</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="SOFTWARE-CLUSTER">/bosch/vrte/log/swcl</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="DLT-APPLICATION-TO-PROCESS-MAPPING">/bosch/vrte/log/LogToConsoleExample_AppMap</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="PROCESS">/bosch/vrte/log/LogToConsoleExample</CONTAINED-AR-ELEMENT-REF>
+                  </CONTAINED-AR-ELEMENT-REFS>
+                  <CONTAINED-FIBEX-ELEMENT-REFS>
+                    <CONTAINED-FIBEX-ELEMENT-REF DEST="MACHINE-DESIGN">/bosch/vrte/log/LogToConsoleExample_MD</CONTAINED-FIBEX-ELEMENT-REF>
+                  </CONTAINED-FIBEX-ELEMENT-REFS>
+                  <CONTAINED-PACKAGE-ELEMENT-REFS>
+                    <CONTAINED-PACKAGE-ELEMENT-REF DEST="DLT-LOG-SINK">/bosch/vrte/log/LogToConsoleExample_LS_Console</CONTAINED-PACKAGE-ELEMENT-REF>
+                    <CONTAINED-PACKAGE-ELEMENT-REF DEST="DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING">/bosch/vrte/log/LogToNetworkExample_PortMap</CONTAINED-PACKAGE-ELEMENT-REF>
+                    <CONTAINED-PACKAGE-ELEMENT-REF DEST="DLT-APPLICATION-TO-PROCESS-MAPPING">/bosch/vrte/log/LogToConsoleExample_AppMap</CONTAINED-PACKAGE-ELEMENT-REF>
+                    <CONTAINED-PACKAGE-ELEMENT-REF DEST="PROCESS">/bosch/vrte/log/LogToConsoleExample</CONTAINED-PACKAGE-ELEMENT-REF>
+                  </CONTAINED-PACKAGE-ELEMENT-REFS>
+                  <CONTAINED-PROCESS-REFS>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/bosch/vrte/log/LogToConsoleExample</CONTAINED-PROCESS-REF>
+                  </CONTAINED-PROCESS-REFS>
+                  <MODULE-INSTANTIATION-REFS>
+                    <MODULE-INSTANTIATION-REF DEST="LOG-AND-TRACE-INSTANTIATION">/bosch/vrte/log/LogToConsoleExample_M/LogToConsoleExample_LTI</MODULE-INSTANTIATION-REF>
+                  </MODULE-INSTANTIATION-REFS>
+                  <VENDOR-ID>123</VENDOR-ID>
+                  <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/bosch/vrte/log/Vendor1_Cert</VENDOR-SIGNATURE-REF>
+                  <VERSION>1.2.3</VERSION>
+                </SOFTWARE-CLUSTER>
+                <DLT-ECU>
+                  <SHORT-NAME>LogToConsoleExample_DltEcu</SHORT-NAME>
+                  <APPLICATIONS>
+                    <DLT-APPLICATION>
+                      <SHORT-NAME>LogToConsoleExample_app</SHORT-NAME>
+                      <APPLICATION-DESCRIPTION>LogToConsoleExampleApplication</APPLICATION-DESCRIPTION>
+                      <APPLICATION-ID>EXPL</APPLICATION-ID>
+                    </DLT-APPLICATION>
+                  </APPLICATIONS>
+                </DLT-ECU>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>LogToConsoleExample_ctx</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>Main thread context</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>MAIN</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-APPLICATION-TO-PROCESS-MAPPING>
+                  <SHORT-NAME>LogToConsoleExample_AppMap</SHORT-NAME>
+                  <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/bosch/vrte/log/LogToConsoleExample_DltEcu/LogToConsoleExample_app</DLT-APPLICATION-REF>
+                  <PROCESS-REF DEST="PROCESS">/bosch/vrte/log/LogToConsoleExample</PROCESS-REF>
+                </DLT-APPLICATION-TO-PROCESS-MAPPING>
+                <PROCESS>
+                  <SHORT-NAME>LogToConsoleExample</SHORT-NAME>
+                  <EXECUTABLE-REF DEST="EXECUTABLE">/bosch/vrte/log/LogToConsoleExample_ExA</EXECUTABLE-REF>
+                  <STATE-DEPENDENT-STARTUP-CONFIGS>
+                    <STATE-DEPENDENT-STARTUP-CONFIG>
+                      <FUNCTION-GROUP-STATE-IREFS>
+                        <FUNCTION-GROUP-STATE-IREF>
+                          <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/bosch/vrte/log/FlexibleSafetyFunctionGroupSet/DefaultFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                          <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/bosch/vrte/log/DefaultFG/On</TARGET-MODE-DECLARATION-REF>
+                        </FUNCTION-GROUP-STATE-IREF>
+                      </FUNCTION-GROUP-STATE-IREFS>
+                      <RESOURCE-GROUP-REF DEST="RESOURCE-GROUP">/bosch/vrte/log/LogToConsoleExample_M/Os_module_name/rg_tmp</RESOURCE-GROUP-REF>
+                      <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/bosch/vrte/log/startup_cfg_tmp</STARTUP-CONFIG-REF>
+                    </STATE-DEPENDENT-STARTUP-CONFIG>
+                  </STATE-DEPENDENT-STARTUP-CONFIGS>
+                </PROCESS>
+                <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>LogToNetworkExample_PortMap</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/bosch/vrte/log/LogToConsoleExample_ctx</DLT-CONTEXT-REF>
+                  <DLT-LOG-SINK-REFS>
+                    <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/bosch/vrte/log/LogToConsoleExample_LS_Console</DLT-LOG-SINK-REF>
+                  </DLT-LOG-SINK-REFS>
+                  <DLT-SESSION-ID>123</DLT-SESSION-ID>
+                  <PROCESS-REF DEST="PROCESS">/bosch/vrte/log/LogToConsoleExample</PROCESS-REF>
+                </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>LogToConsoleExample_LS_Console</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                </DLT-LOG-SINK>
+                <EXECUTABLE>
+                  <SHORT-NAME>LogToConsoleExample_ExA</SHORT-NAME>
+                </EXECUTABLE>
+                <CRYPTO-SERVICE-CERTIFICATE>
+                  <SHORT-NAME>Vendor1_Cert</SHORT-NAME>
+                  <CATEGORY />
+                  <ALGORITHM-FAMILY>ECC</ALGORITHM-FAMILY>
+                  <FORMAT>CVC</FORMAT>
+                  <MAXIMUM-LENGTH>1024</MAXIMUM-LENGTH>
+                  <SERVER-NAME-IDENTIFICATION />
+                </CRYPTO-SERVICE-CERTIFICATE>
+                <STARTUP-CONFIG>
+                  <SHORT-NAME>startup_cfg_tmp</SHORT-NAME>
+                </STARTUP-CONFIG>
+                <FUNCTION-GROUP-SET>
+                  <SHORT-NAME>FlexibleSafetyFunctionGroupSet</SHORT-NAME>
+                  <FUNCTION-GROUPS>
+                    <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+                      <SHORT-NAME>DefaultFG</SHORT-NAME>
+                      <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/bosch/vrte/log/DefaultFG</TYPE-TREF>
+                    </MODE-DECLARATION-GROUP-PROTOTYPE>
+                  </FUNCTION-GROUPS>
+                </FUNCTION-GROUP-SET>
+                <MODE-DECLARATION-GROUP>
+                  <SHORT-NAME>DefaultFG</SHORT-NAME>
+                  <INITIAL-MODE-REF DEST="MODE-DECLARATION">/bosch/vrte/log/DefaultFG/On</INITIAL-MODE-REF>
+                  <MODE-DECLARATIONS>
+                    <MODE-DECLARATION>
+                      <SHORT-NAME>On</SHORT-NAME>
+                    </MODE-DECLARATION>
+                  </MODE-DECLARATIONS>
+                </MODE-DECLARATION-GROUP>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

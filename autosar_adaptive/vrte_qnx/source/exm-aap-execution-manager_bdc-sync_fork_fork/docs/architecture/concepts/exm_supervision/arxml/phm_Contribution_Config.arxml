@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>SoftwareClusters</SHORT-NAME>
+      <ELEMENTS>
+        <PLATFORM-HEALTH-MANAGEMENT-CONTRIBUTION>
+          <SHORT-NAME>PhmContribution_AliveSupervision_Exm</SHORT-NAME>
+          <CHECKPOINTS>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_TimeoutServerAliveCheck_0</SHORT-NAME>
+              <CHECKPOINT-ID>0</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/xaap/Executables/exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/Design/aap_se_RPorts/se_alive_sup_exm_RPort</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/Design/se_alive_supervision_exm/TimeoutServerAliveCheck_0</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/xaap/Processes/rb_exmd</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+          </CHECKPOINTS>
+          <SUPERVISION-MODE-CONDITIONS>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>SupervisionModeCondition_MachineFG</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/FunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/FunctionGroups/MachineFG/Startup</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/FunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/FunctionGroups/MachineFG/Restart</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/FunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/FunctionGroups/MachineFG/RestartOS</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/FunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/FunctionGroups/MachineFG/Shutdown</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/FunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/FunctionGroups/MachineFG/ShutdownOS</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/FunctionGroups/FunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/FunctionGroups/MachineFG/Verify</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+          </SUPERVISION-MODE-CONDITIONS>
+          <GLOBAL-SUPERVISIONS>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>GlobalSupervision_core</SHORT-NAME>
+              <ALIVE-SUPERVISIONS>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>AliveSupervision_exm</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>1.0</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/SoftwareClusters/PhmContribution_AliveSupervision_Exm/SupervisionCheckpoint_TimeoutServerAliveCheck_0</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>2</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>0</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>4294967295</MAX-MARGIN>
+                  <MIN-MARGIN>1</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+              </ALIVE-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_MachineFG</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/SoftwareClusters/PhmContribution_AliveSupervision_Exm/GlobalSupervision_core/AliveSupervision_exm</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.0</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/SoftwareClusters/PhmContribution_AliveSupervision_Exm/SupervisionModeCondition_MachineFG</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+            </GLOBAL-SUPERVISION>
+          </GLOBAL-SUPERVISIONS>
+        </PLATFORM-HEALTH-MANAGEMENT-CONTRIBUTION>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

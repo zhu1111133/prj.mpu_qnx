@@ -1,0 +1,35 @@
+'=============================================================================
+' C O P Y R I G H T
+'-----------------------------------------------------------------------------
+' copyright (c) 2023 by Robert Bosch GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=============================================================================
+
+@startuml
+
+!include ../../../../../../docs/architecture/components/_comp-style-sheet.puml
+!include ../../../../../../docs/architecture/components/_comp-default-legend.puml
+
+component Ipc
+
+package "Package:\npipc-sa" {
+    interface "Public Interface:\npipc_sa::pimp::Socket" as Socket #LightCyan
+    interface "Public Interface:\npipc::psx::AccessControlList" as ACL #Gray
+}
+
+
+'Exported Interfaces
+Ipc .. IpcClient : provides
+Ipc .. IpcServer : provides
+
+'Required Interfaces
+Ipc .up.( Socket : uses
+Ipc .[#LightGray]up.( ACL : uses in future
+
+
+@enduml

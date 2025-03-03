@@ -1,0 +1,71 @@
+# ********************************************************************************************************************
+# *                                                                                                                  *
+# * COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+# * The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+# * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+# * All rights reserved in the event of the grant of a patent, utility model or design.                              *
+# *                                                                                                                  *
+# ********************************************************************************************************************
+# publish-code-coverage-results-with-dotnet-template.yml
+#
+# Dotnet is required to generate the HTML code coverage report via PublishCodeCoverageResults task.
+# See https://docs.microsoft.com/en-us/azure/devops/pipelines/tasks/test/publish-code-coverage-results?view=azure-devops#demands
+# 
+# This template installs dotnet via the UseDotNet task
+# See https://docs.microsoft.com/en-us/azure/devops/pipelines/tasks/tool/dotnet-core-tool-installer?view=azure-devops
+#
+# When do you need this template?
+# If you use the PublishCodeCoverageResults task
+#
+# This templates solves
+# 1. the pipeline warning: ##[warning]Please install dotnet core to enable automatic generation of Html report.
+# 2. the Code Coverage tab of a pipeline result (colors the view)
+#
+# Prerequisites:
+#    Requires code coverage results (searches for **/coverage.xml)
+#
+# Uses template:
+#     None
+#
+# Dependencies to pipeline variables:
+#     None
+#
+# Other dependencies:
+#   None
+#
+# Parameters:
+# - DotnetPackageType: Whether to install only runtime or SDK (default: 'sdk')
+# - DotnetVersion: .NET Core SDK or runtime version to install (default: '6.0.101')
+#
+# Sets following Azure pipeline variables: 
+#    None
+#
+# Sets following Azure pipeline output variables:
+#    None
+#
+# ========================================================================
+parameters:
+- name: DotnetPackageType
+  type: string
+  default: 'sdk'
+
+# The .NET Core SDK 6.0.101 is used by the hosted ubuntu:20.04 VM image.
+# See https://github.com/actions/virtual-environments/blob/main/images/linux/Ubuntu2004-Readme.md
+- name: DotnetVersion
+  type: string
+  default: '6.0.101'
+
+steps:
+  - task: UseDotNet@2 
+    displayName: 'Use .NET Core sdk' 
+    condition: succeededOrFailed()
+    inputs: 
+      packageType: ${{ parameters.DotnetPackageType }}
+      version: ${{ parameters.DotnetVersion }}
+      installationPath: $(Agent.ToolsDirectory)/dotnet 
+
+  - task: PublishCodeCoverageResults@1
+    condition: succeededOrFailed()
+    inputs:
+      codeCoverageTool: Cobertura
+      summaryFileLocation: '$(System.DefaultWorkingDirectory)/**/coverage.xml'

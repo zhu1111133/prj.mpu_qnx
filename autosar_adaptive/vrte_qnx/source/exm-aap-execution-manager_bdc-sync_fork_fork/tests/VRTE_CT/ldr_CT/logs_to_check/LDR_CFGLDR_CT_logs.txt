@@ -1,0 +1,13 @@
+CTEST: LDR_CFGLDR_CT.InstanceIf_methods_called_from_ConfigLoader
+Instance::does_dependency_exist returns false
+Instance::add_dependency - dependency successfully added
+Instance::AddToFunctionGroupState - successfully added
+Successfully Instance::setCredentials
+Successfully Instance::set_qnx_secpol_type
+Successfully Instance::pushSupplementaryGroup
+Instance::reportsProcessState successfully executed
+Successfully Instance::setOneShot
+Successfully Instance::setRoleAsPHM
+Instance::IsAssignedMoreThanOneFg successfully executed
+CTEST: LDR_CFGLDR_CT.setRoleAsSM
+Successfully Instance::setRoleAsSM

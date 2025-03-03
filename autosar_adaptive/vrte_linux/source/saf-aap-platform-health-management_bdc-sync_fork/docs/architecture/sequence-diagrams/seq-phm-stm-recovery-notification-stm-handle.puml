@@ -1,0 +1,44 @@
+@startuml
+'=============================================================================
+' C O P Y R I G H T
+'-----------------------------------------------------------------------------
+' copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=============================================================================
+
+!include _seq-style-sheet.puml
+
+entity "PHM Daemon"
+entity "ara::com"
+box "Package:\nphm-recovery-lib" #LightSteelBlue
+    participant "Package:\nvrte_fs_processor_cli\n\nPublic Interface:\nRecoveryActionSkeleton\n(generated code)" as RecoveryActionSkeleton #LightCyan
+    participant RecoveryActionImpl
+    participant "Public Interface:\nRecoveryAction" as RecoveryAction #LightCyan
+end box
+entity "SM Daemon"
+
+== Exemplary order of events (the library and daemon are running asynchronously) ==
+
+activate "PHM Daemon"
+"PHM Daemon" ->> "ara::com" ++
+group Invoke RecoveryHandler service on request from PHM
+    "ara::com" -> RecoveryActionSkeleton ++ : RecoveryHandlerWrapper(processExecutionErrorInfo)
+        RecoveryActionSkeleton -> RecoveryActionImpl ++ :  RecoveryHandlerWrapper(processExecutionErrorInfo)
+            RecoveryActionImpl -> RecoveryAction ++ : RecoveryHandler(executionError)
+                RecoveryAction -> "SM Daemon" ++ : RecoveryHandler(executionError)
+                    "SM Daemon" -> "SM Daemon" : Perform recovery action (e.g.\ntrigger change in FunctionGroup state)
+                return
+            return
+        return futureRecoveryHandlerResult
+    return futureRecoveryHandlerResult
+end group
+"PHM Daemon" <<-- "ara::com" : future
+
+footer File: %filename()
+
+@enduml

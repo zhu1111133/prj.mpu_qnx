@@ -1,0 +1,171 @@
+#@startuml Config parser class diagram
+skinparam ClassAttributeIconSize 0
+
+' ConfigManager -> ConfigReader -> CNmFlatConfigReader
+class CConfigManager {
+}
+class CConfigReader {
+    +loadConfig()
+}
+class CNmFlatConfigReader {
+    +collectNmConfig()
+}
+CConfigManager --> CConfigReader :use
+CConfigReader --> CNmFlatConfigReader :use
+
+' flatcfg package
+package "flatcfg library" {
+    class FlatCfg {
+        +FlatCfg()
+        +getSwClusterList()
+        +load()
+    }
+    struct NMEcuCfg {
+        +MachineDesign()
+        +NmInstantiation()
+        +UdpNmCluster()
+        +System()
+    }
+    struct MachineDesign {
+        +pncPrepareSleepTimer()
+        +pnResetTimer()
+        +pncPrepareSleepTimer_default()
+        +pnResetTimer_default()
+    }
+    struct NmInstantiation {
+        +networkHandle()
+    }
+    struct NmNetworkHandle {
+        +instanceId()
+        +vlan()
+        +partialNetwork()
+    }
+    struct Vlan {
+        +ipv4Address()
+    }
+    struct PartialNetwork {
+        +ident()
+    }
+    struct UdpNmCluster {
+        +nmPncParticipation()
+        +udpPort()
+        +nmCbvPosition()
+        +nmImmediateNmCycleTime()
+        +nmImmediateNmTransmissions()
+        +nmMsgCycleTime()
+        +nmNetworkTimeout()
+        +nmNidPosition()
+        +nmRepeatMessageTime()
+        +nmUserDataLength()
+        +nmUserDataOffset()
+        +nmWaitBusSleepTime()
+        +udpNmNode()
+        +nmPncParticipation_default()
+        +nmCbvPosition_default()
+        +nmImmediateNmCycleTime_default()
+        +nmImmediateNmTransmissions_default()
+        +nmMsgCycleTime_default()
+        +nmNetworkTimeout_default()
+        +nmNidPosition_default()
+        +nmRepeatMessageTime_default()
+        +nmUserDataLength_default()
+        +nmUserDataOffset_default()
+        +nmWaitBusSleepTime_default()
+    }
+    struct UdpNmNode {
+        +nmNodeId()
+        +allNmMessagesKeepAwake()
+        +ipv4Address()
+        +nmMsgCycleOffset()
+        +nmPnHandleMultipleNetworkRequests()
+        +allNmMessagesKeepAwake_default()
+        +nmMsgCycleOffset_default()
+        +nmPnHandleMultipleNetworkRequests_default()
+    }
+    struct System {
+        +pncVectorLength()
+        +pncVectorOffset()
+        +pncMapping()
+        +pncVectorLength_default()
+        +pncVectorOffset_default()
+    }
+    struct PncMapping {
+        +ident()
+        +pncIdentifier()
+        +physicalChannel()
+    }
+    struct PhysicalChannel {
+        +networkEndpoint()
+    }
+    struct NetworkEndpoint {
+        +ipv4Address()
+    }
+    NMEcuCfg --|> Table
+    MachineDesign --|> Table
+    NmInstantiation --|> Table
+    NmNetworkHandle --|> Table
+    Vlan --|> Table
+    PartialNetwork --|> Table
+    UdpNmCluster --|> Table
+    UdpNmNode --|> Table
+    System --|> Table
+    PncMapping --|> Table
+    PhysicalChannel --|> Table
+    NetworkEndpoint --|> Table
+}
+
+' ConfigReader -> flatcfg package
+CConfigReader --> FlatCfg :use
+CConfigReader --> NMEcuCfg :GetNMEcuCfg
+
+' CNmFlatConfigReader -> flatcfg package
+CNmFlatConfigReader --> NMEcuCfg :use
+CNmFlatConfigReader --> MachineDesign :use
+CNmFlatConfigReader --> NmInstantiation :use
+CNmFlatConfigReader --> NmNetworkHandle :use
+CNmFlatConfigReader --> Vlan :use
+CNmFlatConfigReader --> PartialNetwork :use
+CNmFlatConfigReader --> UdpNmCluster :use
+CNmFlatConfigReader --> UdpNmNode :use
+CNmFlatConfigReader --> System :use
+CNmFlatConfigReader --> PncMapping :use
+CNmFlatConfigReader --> PhysicalChannel :use
+CNmFlatConfigReader --> NetworkEndpoint :use
+
+' CNmFlatConfigReader set value
+class CMachineDesignConfig{
+}
+class CNmInstantiationConfig {
+}
+class CUdpNmClusterConfig {
+}
+class CSystemConfig {
+}
+class CPncMappingConfig {
+}
+CMachineDesignConfig <-- CNmFlatConfigReader :set
+CNmInstantiationConfig <-- CNmFlatConfigReader :set
+CUdpNmClusterConfig <-- CNmFlatConfigReader :set
+CSystemConfig <-- CNmFlatConfigReader :set
+CPncMappingConfig <-- CNmFlatConfigReader :set
+
+CConfigManager *-- "1" CMachineDesignConfig
+CConfigManager *-- "1..*" CNmInstantiationConfig
+CConfigManager *-- "1..*" CUdpNmClusterConfig
+CConfigManager *-- "1" CSystemConfig
+CConfigManager *-- "0..*" CPncMappingConfig
+
+' Validator classes
+class CNmConfigValidator {
+    +checkValidation()
+}
+note bottom : Check NM configuration according to Autosar specifications.
+
+class CNmConfigValidatorExt <<OEM specific>> {
+}
+note top : Check NM configuration according to OEM specifications.
+
+CNmFlatConfigReader *-- "1" CNmConfigValidatorExt
+CNmConfigValidatorExt --|> CNmConfigValidator
+
+@enduml

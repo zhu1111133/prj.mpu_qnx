@@ -1,0 +1,169 @@
+FSMName dia_EngineUdsFSM
+Context dia_EngineUdsFSMContext
+NAMESPACES dia engine
+Initial TopLevel { }
+Version Diagnosis State Machine (UDS Engine) 1.0 03/2015
+Copyright (c) 2019-2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+{
+  //-- trigger ---------------- next state ------------------------ guards ------------------- events -------------------- actions ---------------------------------------------------
+    (TopLevel)
+    [
+        Default                 ReadyForReqRx       {}
+    ]
+    {
+        evReqRx                 *                   {}                                               {}                    vFsmIgnoreRequest
+        evIntMsgRx              *                   {}                                               {}                    vFsmDispatchInternalMsg
+    }
+
+    (ReadyForReqRx) : TopLevel
+    [
+        Default                 IdleReadyForReqRx   {}
+        Entry                   {vFsmInitRx}
+        Exit                    vFsmResetRx
+        History                 shallow
+    ]
+    {
+    }
+
+    (IdleReadyForReqRx) : ReadyForReqRx
+    [
+        Default                 Idle                {}
+    ]
+    {
+    }
+
+    Idle : IdleReadyForReqRx
+    {
+        evReqRx                 IdleValidate        {bFsmIsConversationValid}                        evStartValidation     {vFsmAdoptRequest}
+        evReqRx                 *                   {}                                               {}                    {vFsmIgnoreRequest}
+    }
+
+    IdleValidate : IdleReadyForReqRx
+    [
+        exit                    {vFsmStopValidationTimer vFsmFinalizeValidation}
+        defer                   evReqRx
+        defer                   evIdle
+    ]
+    {
+        evStartValidation       *                   {}                                               {}                    {vFsmStartValidationTimer vFsmInitValidation vFsmStartNextValidation}
+        
+        evValidationCheckOk     *                   {bFsmIsCanceled}                                 evReqChecked          {}
+        evValidationCheckOk     *                   {bFsmIsValidationComplete}                       evReqChecked          {vFsmValidationComplete}
+        evValidationCheckOk     *                   {}                                               {}                    {vFsmStartNextValidation}
+        evValidationCheckNok    *                   {}                                               evReqChecked          {vFsmHandleValidationFailure}
+        evCancel                *                   {}                                               {}                    {vFsmCancelValidation}
+        evCancellationConfirmed *                   {}                                               evReqChecked          {vFsmNopAction}
+        evTimeout               *                   {bFsmIsCanceled}                                 evReqChecked          {}
+        evTimeout               *                   {}                                               evReqChecked          {vFsmValidationTimeout}
+
+        evReqChecked            *                   {bFsmIsCanceled}                                 evReset               {}
+        evReqChecked            Busy                {bFsmIsServiceAccepted bFsmIsServiceInternal}    {}                    {}
+        evReqChecked            ActiveValidate      bFsmIsServiceAccepted                            evReqRxOk             {vFsmSetDiagActive vFsmStartTests}
+        evReqChecked            WaitConfTxAndQuit   {}                                               {}                    {vFsmStartProcessing vFsmCleanupProcessing}
+        evReset                 ReadyForReqRx       {}                                               {}                    {}
+    }
+
+    (ActiveReadyForReqRx) : ReadyForReqRx
+    [
+        Default                 Active              {}
+    ]
+    {
+        evReqRxOk               Busy                {}                                               {}              {}
+        evIdle                  IdleReadyForReqRx   {}                                               {}              vFsmSetDiagInactive
+    }
+
+    Active : ActiveReadyForReqRx
+    {
+        evReqRx                 ActiveValidate      {bFsmIsConversationValid}                        evStartValidation     {vFsmAdoptRequest}
+        evReqRx                 *                   {}                                               {}                    {vFsmIgnoreRequest}
+    }
+
+    ActiveValidate : ActiveReadyForReqRx
+    [
+        exit                    {vFsmStopValidationTimer vFsmFinalizeValidation}
+        defer                   evReqRx
+        defer                   evIdle
+    ]
+    {
+        evStartValidation       *                   {}                                               {}                    {vFsmStartValidationTimer vFsmInitValidation vFsmStartNextValidation}
+        
+        evValidationCheckOk     *                   {bFsmIsCanceled}                                 evReqChecked          {}
+        evValidationCheckOk     *                   {bFsmIsValidationComplete}                       evReqChecked          {vFsmValidationComplete}
+        evValidationCheckOk     *                   {}                                               {}                    {vFsmStartNextValidation}
+        evValidationCheckNok    *                   {}                                               evReqChecked          {vFsmHandleValidationFailure}
+        evCancel                *                   {}                                               {}                    {vFsmCancelValidation}
+        evCancellationConfirmed *                   {}                                               evReqChecked          {vFsmNopAction}
+        evTimeout               *                   {bFsmIsCanceled}                                 evReqChecked          {}
+        evTimeout               *                   {}                                               evReqChecked          {vFsmValidationTimeout}
+
+        evReqChecked            *                   {bFsmIsCanceled}                                 evReset         {}
+        evReqChecked            Busy                bFsmIsServiceAccepted                            {}              {}
+        evReqChecked            WaitConfTxAndQuit   {}                                               {}              {vFsmStartProcessing vFsmCleanupProcessing}
+        evReset                 ReadyForReqRx       {}                                               {}              {}
+    }
+
+    (Busy) : TopLevel
+    [
+        Default                 Processing          {}
+        Entry                   vFsmPrepareProcessing
+        Exit                    vFsmCleanupProcessing
+        defer                   evReqRx
+        defer                   evIdle
+    ]
+    {
+    }
+
+    Processing : Busy
+    [
+        entry                   {vFsmStartProcessingTimer vFsmStartProcessing}
+        exit                    vFsmStopProcessingTimer
+    ]
+    {
+        evResReady              ReadyForReqRx       {bFsmIsCanceled}                                 {}              {}
+        evResReady              WaitConfTx          {}                                               {}              {}
+        evResReadyAndQuit       ReadyForReqRx       {bFsmIsCanceled}                                 {}              {}
+        evResReadyAndQuit       WaitConfTxAndQuit   {}                                               {}              {}
+        evCancel                *                   {}                                               {}              vFsmCancelProcessing
+        evCancellationConfirmed ReadyForReqRx       {}                                               {}              {}
+        evTimeout               ReadyForReqRx       {bFsmIsCanceled}                                 {}              {}
+        evTimeout               *                   {}                                               {}              vFsmProcessingTimeout
+    }
+
+    WaitConfTx : Busy
+    [
+        entry                   {vFsmStartConfirmationTimer vFsmSendResponse}
+        exit                    vFsmStopConfirmationTimer
+        defer                   evReqRx
+        defer                   evIdle
+        defer                   evIntMsgRx
+    ]
+    {
+        evTimeout               *                   {}                                               {}              vFsmConfirmationTimeout
+        evConfTxOk              PostProcessing      {}                                               {}              vFsmConfirmationReceived
+        evConfTxNotOk           ReadyForReqRx       {}                                               {}              vFsmConfirmationFailed
+    }
+
+    PostProcessing : Busy
+    [
+        entry                   {vFsmStartPostProcessingTimer vFsmStartPostProcessing}
+        exit                    vFsmStopPostProcessingTimer
+    ]
+    {
+        evTimeout               *                   {}                                               {}              vFsmPostProcessingTimeout
+        evResReadyAndQuit       ReadyForReqRx       {}                                               {}              {}
+    }
+
+    WaitConfTxAndQuit : TopLevel
+    [
+        entry                   {vFsmStartConfirmationTimer vFsmSendResponse}
+        exit                    vFsmStopConfirmationTimer
+        defer                   evReqRx
+        defer                   evIdle
+        defer                   evIntMsgRx
+    ]
+    {
+        evTimeout               *                   {}                                               {}              vFsmConfirmationTimeout
+        evConfTxOk              ReadyForReqRx       {}                                               {}              vFsmConfirmationReceived
+        evConfTxNotOk           ReadyForReqRx       {}                                               {}              vFsmConfirmationFailed
+    }
+}

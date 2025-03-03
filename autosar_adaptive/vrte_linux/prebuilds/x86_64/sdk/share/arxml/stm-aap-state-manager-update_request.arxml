@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>StateManagement</SHORT-NAME>
+              <ELEMENTS>
+                <SERVICE-INTERFACE>
+                  <SHORT-NAME>UpdateRequest</SHORT-NAME>
+                  <NAMESPACES>
+                    <SYMBOL-PROPS>
+                      <SHORT-NAME>ara_1</SHORT-NAME>
+                      <SYMBOL>ara</SYMBOL>
+                    </SYMBOL-PROPS>
+                    <SYMBOL-PROPS>
+                      <SHORT-NAME>sm_2</SHORT-NAME>
+                      <SYMBOL>sm</SYMBOL>
+                    </SYMBOL-PROPS>
+                    <SYMBOL-PROPS>
+                      <SHORT-NAME>update_request_3</SHORT-NAME>
+                      <SYMBOL>update_request</SYMBOL>
+                    </SYMBOL-PROPS>
+                  </NAMESPACES>
+                  <METHODS>
+                    <CLIENT-SERVER-OPERATION>
+                      <SHORT-NAME>ResetMachine</SHORT-NAME>
+                      <ARGUMENTS>
+                        <ARGUMENT-DATA-PROTOTYPE>
+                          <SHORT-NAME>stmerror</SHORT-NAME>
+                          <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/StateManagementTypes/stmStateManagementErrorType</TYPE-TREF>
+                          <DIRECTION>OUT</DIRECTION>
+                        </ARGUMENT-DATA-PROTOTYPE>
+                      </ARGUMENTS>
+                      <POSSIBLE-AP-ERROR-REFS>
+                        <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/RB/VRTE/StateManagementTypes/kRejected</POSSIBLE-AP-ERROR-REF>
+                      </POSSIBLE-AP-ERROR-REFS>
+                    </CLIENT-SERVER-OPERATION>
+                    <CLIENT-SERVER-OPERATION>
+                      <SHORT-NAME>StopUpdateSession</SHORT-NAME>
+                      <ARGUMENTS>
+                        <ARGUMENT-DATA-PROTOTYPE>
+                          <SHORT-NAME>stmerror</SHORT-NAME>
+                          <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/StateManagementTypes/stmStateManagementErrorType</TYPE-TREF>
+                          <DIRECTION>OUT</DIRECTION>
+                        </ARGUMENT-DATA-PROTOTYPE>
+                      </ARGUMENTS>
+                      <POSSIBLE-AP-ERROR-REFS>
+                        <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/RB/VRTE/StateManagementTypes/kRejected</POSSIBLE-AP-ERROR-REF>
+                      </POSSIBLE-AP-ERROR-REFS>
+                    </CLIENT-SERVER-OPERATION>
+                    <CLIENT-SERVER-OPERATION>
+                      <SHORT-NAME>RequestUpdateSession</SHORT-NAME>
+                      <ARGUMENTS>
+                        <ARGUMENT-DATA-PROTOTYPE>
+                          <SHORT-NAME>stmerror</SHORT-NAME>
+                          <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/StateManagementTypes/stmStateManagementErrorType</TYPE-TREF>
+                          <DIRECTION>OUT</DIRECTION>
+                        </ARGUMENT-DATA-PROTOTYPE>
+                      </ARGUMENTS>
+                      <POSSIBLE-AP-ERROR-REFS>
+                        <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/RB/VRTE/StateManagementTypes/kRejected</POSSIBLE-AP-ERROR-REF>
+                        <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/RB/VRTE/StateManagementTypes/kNotAllowedMultipleUpdateSessions</POSSIBLE-AP-ERROR-REF>
+                      </POSSIBLE-AP-ERROR-REFS>
+                    </CLIENT-SERVER-OPERATION>
+                    <CLIENT-SERVER-OPERATION>
+                      <SHORT-NAME>PrepareUpdate</SHORT-NAME>
+                      <ARGUMENTS>
+                        <ARGUMENT-DATA-PROTOTYPE>
+                          <SHORT-NAME>FunctionGroupList</SHORT-NAME>
+                          <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/StateManagementTypes/FunctionGroupList</TYPE-TREF>
+                          <DIRECTION>IN</DIRECTION>
+                        </ARGUMENT-DATA-PROTOTYPE>
+                        <ARGUMENT-DATA-PROTOTYPE>
+                          <SHORT-NAME>stmerror</SHORT-NAME>
+                          <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/StateManagementTypes/stmStateManagementErrorType</TYPE-TREF>
+                          <DIRECTION>OUT</DIRECTION>
+                        </ARGUMENT-DATA-PROTOTYPE>
+                      </ARGUMENTS>
+                      <POSSIBLE-AP-ERROR-REFS>
+                        <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/RB/VRTE/StateManagementTypes/kRejected</POSSIBLE-AP-ERROR-REF>
+                        <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/RB/VRTE/StateManagementTypes/kPrepareFailed</POSSIBLE-AP-ERROR-REF>
+                      </POSSIBLE-AP-ERROR-REFS>
+                    </CLIENT-SERVER-OPERATION>
+                    <CLIENT-SERVER-OPERATION>
+                      <SHORT-NAME>VerifyUpdate</SHORT-NAME>
+                      <ARGUMENTS>
+                        <ARGUMENT-DATA-PROTOTYPE>
+                          <SHORT-NAME>FunctionGroupList</SHORT-NAME>
+                          <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/StateManagementTypes/FunctionGroupList</TYPE-TREF>
+                          <DIRECTION>IN</DIRECTION>
+                        </ARGUMENT-DATA-PROTOTYPE>
+                        <ARGUMENT-DATA-PROTOTYPE>
+                          <SHORT-NAME>stmerror</SHORT-NAME>
+                          <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/StateManagementTypes/stmStateManagementErrorType</TYPE-TREF>
+                          <DIRECTION>OUT</DIRECTION>
+                        </ARGUMENT-DATA-PROTOTYPE>
+                      </ARGUMENTS>
+                      <POSSIBLE-AP-ERROR-REFS>
+                        <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/RB/VRTE/StateManagementTypes/kRejected</POSSIBLE-AP-ERROR-REF>
+                        <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/RB/VRTE/StateManagementTypes/kVerifyFailed</POSSIBLE-AP-ERROR-REF>
+                      </POSSIBLE-AP-ERROR-REFS>
+                    </CLIENT-SERVER-OPERATION>
+                    <CLIENT-SERVER-OPERATION>
+                      <SHORT-NAME>PrepareRollback</SHORT-NAME>
+                      <ARGUMENTS>
+                        <ARGUMENT-DATA-PROTOTYPE>
+                          <SHORT-NAME>FunctionGroupList</SHORT-NAME>
+                          <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/StateManagementTypes/FunctionGroupList</TYPE-TREF>
+                          <DIRECTION>IN</DIRECTION>
+                        </ARGUMENT-DATA-PROTOTYPE>
+                        <ARGUMENT-DATA-PROTOTYPE>
+                          <SHORT-NAME>stmerror</SHORT-NAME>
+                          <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/StateManagementTypes/stmStateManagementErrorType</TYPE-TREF>
+                          <DIRECTION>OUT</DIRECTION>
+                        </ARGUMENT-DATA-PROTOTYPE>
+                      </ARGUMENTS>
+                      <POSSIBLE-AP-ERROR-REFS>
+                        <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/RB/VRTE/StateManagementTypes/kRejected</POSSIBLE-AP-ERROR-REF>
+                        <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/RB/VRTE/StateManagementTypes/kRollbackFailed</POSSIBLE-AP-ERROR-REF>
+                      </POSSIBLE-AP-ERROR-REFS>
+                    </CLIENT-SERVER-OPERATION>
+                  </METHODS>
+                </SERVICE-INTERFACE>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

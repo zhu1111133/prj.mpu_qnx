@@ -1,0 +1,219 @@
+@startuml
+
+title "Start update session"
+
+actor "UCMS" as ucm
+box "StateManagement" #LightBlue
+    participant "<<ServiceInterface>>\nUpdateRequest" as ucm_if
+    participant SMM as smm
+    participant "Persistency Handler" as ph
+    participant "<<ServiceInterface>>\nUpdateAllowedService" as updallow_if
+    participant "<<ServiceInterface>>\nStateMachineService\nController" as controller_if
+end box
+actor "<<AdaptiveApp>>\nSmControlApplication" as app
+
+note across : Diagram is simplified and shows only the relevant interactions in the scope UCM-STM-SwControllApplication
+
+activate ucm 
+activate app 
+activate ucm_if
+activate updallow_if
+activate smm
+activate controller_if
+
+== Check persistency access ==
+
+ucm_if -> ph : Check if KVS initialization success
+activate ph 
+ph --> ucm_if : Result of KVS initialization
+deactivate ph 
+alt KVS initialization success
+  ucm_if ->> ucm: ara::com::Offer() : Offer UpdateRequest interface to UCMS
+end
+
+== SmControlApplication-STM-UCM ara::com phase ==
+
+updallow_if -> updallow_if : Field UpdateAllowed\n kUpdateNotAllowed
+note over of updallow_if
+    We need to assume, that as long as 
+    no SmControlApplication is taking 
+    controll of the rights to grant an 
+    update session, the default value 
+    should be kUpdateNotAllowed.
+
+    See also 
+    DD_PLUGIN_INTERFACE_UPDATE_ALLOWED_DEFAULT_VALUE
+end note
+
+ucm ->> ucm_if : connect to UpdateRequest
+ucm <<-- ucm_if
+note over ucm, ucm_if #FFFF00: SWS_SM_CONSTR_00020, SWS_SM_00629, SWS_SM_91017
+
+updallow_if <<- app : connect to\n UpdateAllowedService
+updallow_if -->> app
+note over updallow_if, app #FFFF00: SWS_SM_91025
+
+note left of updallow_if
+    Multiplicity should be 1
+    Active ticket AR-122202
+end note
+
+updallow_if <<- app : setUpdateAllowed(\n  kUpdateNotAllowed)
+note over updallow_if, app 
+    The default value which is set by the 
+    SmControllApplcication is no longer under the
+    control of the STM.
+
+    The assumption in this diagram, is that 
+    the project (OEM) specific logic of the SmControllApplication 
+    could set "kUpdateNotAllowed" per default at initialization.
+    
+    Later on, this field will be updated to "kUpdateAllowed" 
+    by the SmControllApplication again,once it receives 
+    the information that an update session at vehicle
+    level started.
+end note 
+
+== UCM requests update session - during Startup phase ==
+
+note across #LightGreen
+    The UCMM starts the update campaign at vehicle level, which may impact several Adaptive Machines.
+
+    At some point in time, the local UCMS and SmControlApplication will get the request to start
+    the update session in this Adaptive Machine.
+end note 
+
+note right of ucm 
+    It may happen, that the UCM is ready and wants to start an update session, but
+    as long as the STM did not finalize the Startup-Phase (including MachineFG::Startup) no
+    update session is allowed.
+end note 
+
+?-> ucm : start\nUpdate\nsession
+ucm ->> ucm_if : RequestUpdateSession()
+note left of ucm_if #FFFF00 : SWS_SM_00203
+
+group #Pink rejected 
+    ucm_if -> ucm_if : Startup-phase\n not (yet) reached
+    ucm <<-- ucm_if : kRejected
+    note left ucm_if #FFFF00: SWS_SM_00209
+
+    note across #FF0000 : UCMS logic will decide, if after some time the RequestUpdateSession() shall be requested again.
+end
+
+== Adaptive machine running ==
+
+ucm_if <- smm : EV_SMM_SM_STARTUP_FINISHED
+
+note across
+    Assumption:
+    - The MachineFG::Startup was reached.
+    - The Controller and its interfaces are ready.
+end note
+
+== UCM requests update session - after Startup phase ==
+
+ucm ->> ucm_if : RequestUpdateSession()
+note left of ucm_if #FFFF00 : SWS_SM_00203
+
+group #Pink rejected 
+    ucm_if -> ucm_if : UpdateSession ongoing
+    ucm <<-- ucm_if : kNotAllowedMultipleUpdateSessions
+    note left ucm_if #FFFF00: SWS_SM_00209
+
+    note across #FF0000 : The sequence stops here.
+end
+
+group #Pink updateNotAllowed
+    
+    ucm_if ->> updallow_if : EV_EH_START_UPDATE
+    updallow_if -> updallow_if : Field UpdateAllowed\n kUpdateNotAllowed
+
+    ucm_if <<-- updallow_if : EV_EH_START_UPDATE_NOK
+    ucm <<-- ucm_if : kRejected
+    note left of ucm_if #FFFF00: SWS_SM_00630
+
+    note across #FF0000 : UCMS logic will decide, if after some time the RequestUpdateSession() shall be requested again.
+end
+
+== Update session internally granted ==
+
+' SmControllApplication gets notified about update session
+app <-? : retrieves \nupdate campaign\n information
+updallow_if <<- app : setUpdateAllowed(\n  kUpdateAllowed)
+updallow_if -> updallow_if : Field UpdateAllowed\n kUpdateAllowed
+
+' update session is now allowed
+ucm ->> ucm_if : RequestUpdateSession()
+note right of ucm : trying again
+
+ucm_if ->> updallow_if : EV_EH_START_UPDATE
+updallow_if -> updallow_if : Field UpdateAllowed\n kUpdateAllowed
+ucm_if <<- updallow_if : EV_EH_START_UPDATE_OK
+
+== Preparing STM in update state ==
+ucm_if ->> smm : EV_EH_NOTIFY_UPDATE_SESSION_GRANTED
+
+smm -> smm : active blocking\n Shutdown and Restart\n requests
+
+note over smm 
+    From now on, and until the Update Session is done, the Controller
+    shall reject any request for Shutdown or Restart, which is not 
+    explicity coming from the UpdateRequest::ResetMachine.
+    See PUB_ARA_STM_RESETMACHINE and 
+    DD_SMM_BLOCK_SHUTDOWN_AND_RESTART_DURING_UPDATE_SESSION.
+
+    Blocking completly the Controller RequestState will come later
+    during the PrepareUpdate, VerifyUpdate and PrepareRollback calls.
+end note 
+
+note right of smm #FF0000
+    SWS_SM_00646 not implemented since xAAP implements 
+    a deviation. The needed deviation is documented in 
+    the StopUpdateSession section and SWS_SM_EXT_00646.
+end note
+
+ucm_if <<- smm : EV_SMM_NOTIFY_UPDATE_SESSION_GRANTED_OK
+
+note left of smm 
+    This acknowledge is important since:
+    - the SMM is running in a separated thread
+    - the UpdateRequest needs to wait for the OK event, in order to answer to the UCM.
+end note 
+
+== Persisting update session ==
+
+ucm_if -> ph : setUpdateSessionActive
+note right of ucm_if #FFFF00: SWS_SM_00204
+activate ph 
+ph -> ph : update session = true
+group #Pink persistency error  
+    ucm_if <-- ph : error
+    ucm <<-- ucm_if : kRejected
+    note left of ucm_if #FFFF00: SWS_SM_91017
+end 
+ucm_if <-- ph : OK 
+deactivate ph
+
+ucm <<-- ucm_if : success
+note left of ucm_if #FFFF00: SWS_SM_00631
+
+== Partially blocking Controller ==
+
+group #Pink shutdown/restart rejected 
+    controller_if <<- app : RequestState(1001)
+    smm <<- controller_if : EV_EH_SET_SM_STATE;Controller;1001
+    smm -> smm : transition for \nShutdown or Restart
+    smm -->> controller_if : EV_EH_SET_SM_UPDATE_IN_PROGRESS;Controller;1001
+    controller_if -->> app : kUpdateInProgress
+    note right of controller_if #FFFF00 : SWS_SM_91022
+else #LightGreen
+    controller_if <<- app : RequestState(50)
+    smm <<- controller_if : EV_EH_SET_SM_STATE;Controller;50
+    smm -> smm : transition from SX to SY
+    smm -->> controller_if : EV_EH_SET_SM_STATE_SUCCESS;Controller;50
+    controller_if -->> app : OK
+    note left of controller_if #FFFF00 : DD_SMM_BLOCK_SHUTDOWN_AND_RESTART_DURING_UPDATE_SESSION
+end 
+
+@enduml

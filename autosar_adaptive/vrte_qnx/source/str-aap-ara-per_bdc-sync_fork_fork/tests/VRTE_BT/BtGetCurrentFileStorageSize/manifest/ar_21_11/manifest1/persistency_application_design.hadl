@@ -1,0 +1,121 @@
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.iFileStorage1
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.iFileStorage2
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.iFileStorage3
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.iFileStorage4
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.iFileStorage5
+
+package RB.VRTE.PER.APP_DESIGN.APP_SWC_TYPE{
+	component ASWC1 {
+		require FileStorage1 for iFileStorage1
+		bidirectional FileStorage2 for iFileStorage2
+		bidirectional FileStorage3 for iFileStorage3
+		bidirectional FileStorage4 for iFileStorage4
+		bidirectional FileStorage5 for iFileStorage5
+	}
+}
+package RB.VRTE.PER.APP_DESIGN.INTERFACES {
+	interface<PerFileStorage> iFileStorage1 {
+		fileType = TEXT_FILE
+		encoding = "encodingText"
+		minimumSustainedSize = 0
+		redundancy = NONE
+		updateStrategy = KEEP_EXISTING
+	}
+}
+
+package RB.VRTE.PER.APP_DESIGN.INTERFACES {
+	interface<PerFileStorage> iFileStorage2 {
+		fileType = TEXT_FILE
+		encoding = "encodingText"
+		minimumSustainedSize = 0
+		redundancy = NONE
+		updateStrategy = KEEP_EXISTING
+		fileElement File1 = {
+			contentURI = "/opt/vrte/apps/BtGetCurrentFileStorageSize/per/initFiles/init1",
+			fileName = "File1",
+			updateStrategy = KEEP_EXISTING
+		}
+		fileElement File2 = {
+			contentURI = "/opt/vrte/apps/BtGetCurrentFileStorageSize/per/initFiles/init2",
+			fileName = "File2",
+			updateStrategy = KEEP_EXISTING
+		}
+		fileElement File3 = {
+			contentURI = "/opt/vrte/apps/BtGetCurrentFileStorageSize/per/initFiles/init3",
+			fileName = "File3",
+			updateStrategy = KEEP_EXISTING
+		}
+	}
+}
+package RB.VRTE.PER.APP_DESIGN.INTERFACES {
+	interface<PerFileStorage> iFileStorage3 {
+		fileType = TEXT_FILE
+		encoding = "encodingText"
+		minimumSustainedSize = 0
+		redundancy = REDUNDANT
+		updateStrategy = KEEP_EXISTING
+		fileElement File1 = {
+			contentURI = "/opt/vrte/apps/BtGetCurrentFileStorageSize/per/initFiles/init1",
+			fileName = "File1",
+			updateStrategy = KEEP_EXISTING
+		}
+		fileElement File2 = {
+			contentURI = "/opt/vrte/apps/BtGetCurrentFileStorageSize/per/initFiles/init2",
+			fileName = "File2",
+			updateStrategy = KEEP_EXISTING
+		}
+		fileElement File3 = {
+			contentURI = "/opt/vrte/apps/BtGetCurrentFileStorageSize/per/initFiles/init3",
+			fileName = "File3",
+			updateStrategy = KEEP_EXISTING
+		}
+	}
+}
+package RB.VRTE.PER.APP_DESIGN.INTERFACES {
+	interface<PerFileStorage> iFileStorage4 {
+		fileType = TEXT_FILE
+		encoding = "encodingText"
+		minimumSustainedSize = 0
+		redundancy = REDUNDANT
+		updateStrategy = KEEP_EXISTING
+		fileElement File1 = {
+			contentURI = "/opt/vrte/apps/BtGetCurrentFileStorageSize/per/initFiles/init1",
+			fileName = "File1",
+			updateStrategy = KEEP_EXISTING
+		}
+		fileElement File2 = {
+			contentURI = "/opt/vrte/apps/BtGetCurrentFileStorageSize/per/initFiles/init2",
+			fileName = "File2",
+			updateStrategy = KEEP_EXISTING
+		}
+		fileElement File3 = {
+			contentURI = "/opt/vrte/apps/BtGetCurrentFileStorageSize/per/initFiles/init3",
+			fileName = "File3",
+			updateStrategy = KEEP_EXISTING
+		}
+	}
+}
+package RB.VRTE.PER.APP_DESIGN.INTERFACES {
+	interface<PerFileStorage> iFileStorage5 {
+		fileType = TEXT_FILE
+		encoding = "encodingText"
+		minimumSustainedSize = 0
+		redundancy = REDUNDANT
+		updateStrategy = KEEP_EXISTING
+		fileElement File1 = {
+			contentURI = "/opt/vrte/apps/BtGetCurrentFileStorageSize/per/initFiles/init1",
+			fileName = "File1",
+			updateStrategy = KEEP_EXISTING
+		}
+		fileElement File2 = {
+			contentURI = "/opt/vrte/apps/BtGetCurrentFileStorageSize/per/initFiles/init2",
+			fileName = "File2",
+			updateStrategy = KEEP_EXISTING
+		}
+		fileElement File3 = {
+			contentURI = "/opt/vrte/apps/BtGetCurrentFileStorageSize/per/initFiles/init3",
+			fileName = "File3",
+			updateStrategy = KEEP_EXISTING
+		}
+	}
+}

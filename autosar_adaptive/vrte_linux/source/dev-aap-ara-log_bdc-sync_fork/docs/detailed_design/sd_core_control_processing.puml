@@ -1,0 +1,30 @@
+@startuml
+
+participant ReceiverThread
+participant ControlMessageDispatcher
+participant IMessageHandler
+participant FifoTransport
+participant libc
+
+loop
+    ReceiverThread -> FifoTransport: ReadAndDiscardUntil("DUH\x01")
+    loop Until pattern matches
+        FifoTransport -> libc: read()
+    end
+    ReceiverThread <-- libc
+
+    ReceiverThread -> FifoTransport: Read<uint32_t>() Message ID
+    FifoTransport -> libc: read()
+    ReceiverThread <-- libc
+
+    ReceiverThread -> ControlMessageDispatcher : Dispatch(MessageID, FifoTransport)
+    ControlMessageDispatcher -> IMessageHandler : Handler(FifoTransport)
+
+    IMessageHandler -> FifoTransport : Read<PayloadStruct>()
+    FifoTransport -> libc: read()
+    IMessageHandler <-- libc
+    IMessageHandler -> IMessageHandler : Process()
+    ReceiverThread <-- IMessageHandler
+end
+
+@enduml

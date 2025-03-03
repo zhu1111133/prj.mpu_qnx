@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Diagnostics</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>rb_dm</SHORT-NAME>
+                  <ELEMENTS>
+                    <EXECUTABLE>
+                      <SHORT-NAME>rb_dm</SHORT-NAME>
+                      <CATEGORY>PLATFORM_LEVEL</CATEGORY>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="path">/opt/vrte/share/test/stm-app-example-apps/bin/ara-diagmonapp</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <LOGGING-BEHAVIOR>USES-LOGGING</LOGGING-BEHAVIOR>
+                      <REPORTING-BEHAVIOR>REPORTS-EXECUTION-STATE</REPORTING-BEHAVIOR>
+                      <ROOT-SW-COMPONENT-PROTOTYPE>
+                        <SHORT-NAME>rb_dm_RootSwComponent</SHORT-NAME>
+                        <APPLICATION-TYPE-TREF DEST="COMPOSITION-SW-COMPONENT-TYPE">/RB/VRTE/Diagnostics/rb_dm/rb_dm_Composition</APPLICATION-TYPE-TREF>
+                      </ROOT-SW-COMPONENT-PROTOTYPE>
+                      <VERSION>1.0.0</VERSION>
+                    </EXECUTABLE>
+                    <COMPOSITION-SW-COMPONENT-TYPE>
+                      <SHORT-NAME>rb_dm_Composition</SHORT-NAME>
+                      <COMPONENTS>
+                        <SW-COMPONENT-PROTOTYPE>
+                          <SHORT-NAME>dia_vrteplugin_dcm</SHORT-NAME>
+                          <TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/RB/VRTE/Diagnostics/rb_dm/dia_vrteplugin_dcm</TYPE-TREF>
+                        </SW-COMPONENT-PROTOTYPE>
+                        <SW-COMPONENT-PROTOTYPE>
+                          <SHORT-NAME>dia_vrteplugin_dem</SHORT-NAME>
+                          <!-- <TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/RB/VRTE/Diagnostics/rb_dm/dia_vrteplugin_dem</TYPE-TREF> -->
+                        </SW-COMPONENT-PROTOTYPE>
+                        <SW-COMPONENT-PROTOTYPE>
+                          <SHORT-NAME>dia_vrteplugin_rbdiag_eventmanagement</SHORT-NAME>
+                          <TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/RB/VRTE/Diagnostics/rb_dm/dia_vrteplugin_rbdiag_eventmanagement</TYPE-TREF>
+                        </SW-COMPONENT-PROTOTYPE>
+                        <SW-COMPONENT-PROTOTYPE>
+                          <SHORT-NAME>dia_vrteplugin_rbdiag_udsservices</SHORT-NAME>
+                          <TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/RB/VRTE/Diagnostics/rb_dm/dia_vrteplugin_rbdiag_udsservices</TYPE-TREF>
+                        </SW-COMPONENT-PROTOTYPE>
+                      </COMPONENTS>
+                    </COMPOSITION-SW-COMPONENT-TYPE>
+                    <PROCESS-DESIGN>
+                      <SHORT-NAME>rb_dm_ProcessDesign</SHORT-NAME>
+                      <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/Diagnostics/rb_dm/rb_dm</EXECUTABLE-REF>
+                    </PROCESS-DESIGN>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                    <SHORT-NAME>Processes</SHORT-NAME>
+                    <ELEMENTS>
+                        <PROCESS>
+                            <SHORT-NAME>rb_dm</SHORT-NAME>
+                            <ADMIN-DATA>
+                                <SDGS>
+                                    <SDG GID="VRTE">
+                                        <SD GID="uid">0</SD>
+                                        <SD GID="gid">0</SD>
+                                    </SDG>
+                                </SDGS>
+                            </ADMIN-DATA>
+                            <DESIGN-REF DEST="PROCESS-DESIGN">/RB/VRTE/Diagnostics/rb_dm/rb_dm_ProcessDesign</DESIGN-REF>
+                            <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/Diagnostics/rb_dm/rb_dm</EXECUTABLE-REF>
+                            <STATE-DEPENDENT-STARTUP-CONFIGS>
+                                <STATE-DEPENDENT-STARTUP-CONFIG>
+                                    <FUNCTION-GROUP-STATE-IREFS>
+                                        <FUNCTION-GROUP-STATE-IREF>
+                                            <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                                            <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Verify</TARGET-MODE-DECLARATION-REF>
+                                        </FUNCTION-GROUP-STATE-IREF>
+                                    </FUNCTION-GROUP-STATE-IREFS>
+                                    <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/VRTE/Diagnostics/StartupConfigSet/rb_dm_startupconfig</STARTUP-CONFIG-REF>
+                                </STATE-DEPENDENT-STARTUP-CONFIG>
+                            </STATE-DEPENDENT-STARTUP-CONFIGS>
+                        </PROCESS>
+                        <PROCESS-TO-MACHINE-MAPPING-SET>
+                            <SHORT-NAME>rb_dm_mapping_set</SHORT-NAME>
+                            <PROCESS-TO-MACHINE-MAPPINGS>
+                                <PROCESS-TO-MACHINE-MAPPING>
+                                    <SHORT-NAME>rb_dm_process_mapping</SHORT-NAME>
+                                    <MACHINE-REF DEST="MACHINE">/RB/VRTE/Machines/FlexibleSafety</MACHINE-REF>
+                                    <PROCESS-REF DEST="PROCESS">/RB/VRTE/Diagnostics/Processes/rb_dm</PROCESS-REF>
+                                </PROCESS-TO-MACHINE-MAPPING>
+                            </PROCESS-TO-MACHINE-MAPPINGS>
+                        </PROCESS-TO-MACHINE-MAPPING-SET>
+                    </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                    <SHORT-NAME>StartupConfigSet</SHORT-NAME>
+                    <ELEMENTS>
+                        <STARTUP-CONFIG>
+                            <SHORT-NAME>rb_dm_startupconfig</SHORT-NAME>
+                            <ENVIRONMENT-VARIABLES>
+                                <TAG-WITH-OPTIONAL-VALUE>
+                                    <KEY>LD_LIBRARY_PATH</KEY>
+                                    <VALUE>$LD_LIBRARY_PATH:/opt/vrte/usr/lib:/opt/vrte/lib</VALUE>
+                                </TAG-WITH-OPTIONAL-VALUE>
+                                <TAG-WITH-OPTIONAL-VALUE>
+                                    <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
+                                    <VALUE>/opt/vrte/share/test/stm-app-example-apps/etc/ecu-cfg/ara-diagmonapp/cfg001</VALUE>
+                                </TAG-WITH-OPTIONAL-VALUE>
+                                <TAG-WITH-OPTIONAL-VALUE>
+                                    <KEY>PROCESSIDENTIFIER</KEY>
+                                    <VALUE>rb_dm</VALUE>
+                                </TAG-WITH-OPTIONAL-VALUE>
+                            </ENVIRONMENT-VARIABLES>
+                            <TERMINATION-BEHAVIOR>PROCESS-IS-SELF-TERMINATING</TERMINATION-BEHAVIOR>
+                            <TIMEOUT>
+                              <ENTER-TIMEOUT-VALUE>10.0</ENTER-TIMEOUT-VALUE>
+                              <EXIT-TIMEOUT-VALUE>10.0</EXIT-TIMEOUT-VALUE>
+                            </TIMEOUT>
+                        </STARTUP-CONFIG>
+                    </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

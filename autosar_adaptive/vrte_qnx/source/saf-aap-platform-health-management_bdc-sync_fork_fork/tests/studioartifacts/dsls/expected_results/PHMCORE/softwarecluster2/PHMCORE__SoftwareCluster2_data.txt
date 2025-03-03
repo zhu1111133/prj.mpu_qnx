@@ -1,0 +1,65 @@
+file = {
+  name = null
+  refId = null
+  contextKey = null
+  fileName = softwarecluster2/PHMCORE__SoftwareCluster2
+  structureNode = PHMCORE null: 2.0
+  containers = {
+    container = {
+      name = watchdogs
+      contextKey = []
+      many = true
+      structureContainer = watchdogs [1] : Watchdog [3] : NONE
+      datanodes = {
+        node = {
+          name = Watchdog
+          refId = /Machine2/Machine2/@adminData/@sdgs.-1/@sdgContentsType/@sdgs.0/@sdgContentsType/@sdgs.0
+          contextKey = null
+          structureNode = Watchdog [3] : NONE
+          attributes = {
+            attribute = {
+              name = shortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = shortName [0] : string
+              values = [Watchdog_0]
+            }
+            attribute = {
+              name = deviceFilePath
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = deviceFilePath [1] : string
+              values = [/my/device]
+            }
+            attribute = {
+              name = maxTimeout
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = maxTimeout [2] : uint32
+              values = [100]
+            }
+            attribute = {
+              name = hasValueDeactivateOnShutdown
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = hasValueDeactivateOnShutdown [4] : bool
+              values = [0]
+            }
+            attribute = {
+              name = hasValueRequireMagicClose
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = hasValueRequireMagicClose [6] : bool
+              values = [0]
+            }
+          }
+        }
+      }
+    }
+  }
+}

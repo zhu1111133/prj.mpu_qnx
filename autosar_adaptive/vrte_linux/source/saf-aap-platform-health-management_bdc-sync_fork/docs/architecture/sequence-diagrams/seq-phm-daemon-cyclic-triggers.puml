@@ -1,0 +1,171 @@
+@startuml
+'=============================================================================
+' C O P Y R I G H T
+'-----------------------------------------------------------------------------
+' copyright (c) 2023 by Robert Bosch GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=============================================================================
+
+!include _seq-style-sheet.puml
+
+box "Package: exm-executionclient-lib" #LightSteelBlue
+    participant "Public Interface:\nExecutionClient" as ExecutionClient #LightCyan
+end box
+box "SC: Daemon"
+    participant PhmDaemon
+    participant SwClusterHandler
+end box
+box "SC: Timers"
+    participant CycleTimer
+    participant OsClock
+end box
+box "SC: Interface Execution Manager"
+    participant ProcessStateReader 
+end box
+box "SC: Interface Application"
+    collections SupervisedEntityIfDaemon
+end box
+box "SC: Supervision"
+    collections ICheckpointSupervision
+    collections Local
+    collections Global
+end box
+box "SC: Recovery"
+    collections Notification
+end box
+box "SC: Watchdog"
+    participant IWatchdogIf 
+end box
+
+group#Gold cyclic() execution of PhmDaemon
+
+activate PhmDaemon
+PhmDaemon -> ExecutionClient : reportExecutionState(kRunning)
+activate ExecutionClient
+return
+== kRunning ==
+
+PhmDaemon -> CycleTimer ++ : start()
+alt Getting initial timestamp successful
+CycleTimer --> PhmDaemon : true
+else #Pink clockError
+CycleTimer --> PhmDaemon: false
+PhmDaemon -> PhmDaemon : exit cyclic() method
+end alt
+
+loop #White while no termination signal received
+    == Cyclic execution phase ==
+    PhmDaemon -> OsClock ++ : getMonotonicSystemClock()
+    return syncTimestamp
+
+    alt #Pink clockError (syncTimestamp == 0)
+        PhmDaemon -> PhmDaemon : set syncTimestamp to max value\n(get all available data)
+    end alt
+
+    PhmDaemon -> ProcessStateReader ++ : distributeChanges(syncTimestamp)
+        group #Gold ref[Distribute Process State Information]
+            ProcessStateReader -[hidden]-> ProcessStateReader
+            ProcessStateReader -[hidden]-> Global
+        end group
+    return success
+
+    alt #Pink distribution failed
+        PhmDaemon -> PhmDaemon : set criticalFailure
+    else #White distribution success
+        loop for each SwClusterHandler
+
+            PhmDaemon -> SwClusterHandler ++ : performCyclicTriggers(syncTimestamp)
+
+            group#Gold Read all Supervised Entity Daemon Interfaces
+                loop for each SupervisedEntityIfDaemon
+                    SwClusterHandler -> SupervisedEntityIfDaemon ++ : checkForNewData(syncTimestamp)
+                        group #Gold ref[Read Supervised Entity Interface]
+                            SupervisedEntityIfDaemon -[hidden]-> ICheckpointSupervision
+                        end group
+                    return
+                end loop
+            end group
+
+            group#Gold Evaluate all Checkpoint based Supervisions
+                loop for each ICheckpointSupervision
+                    SwClusterHandler -> ICheckpointSupervision ++ : evaluate(syncTimestamp)
+                        group #Gold ref[Evaluate Checkpoint based Supervision]
+                            ICheckpointSupervision -[hidden]-> Global
+                        end group
+                    return
+                end loop
+            end group
+
+            group#Gold Evaluate all Local Supervisions
+                loop for each Local Supervision
+                    SwClusterHandler -> Local ++ : evaluate(syncTimestamp)
+                        group #Gold ref[Evaluate Local Supervision]
+                            Local -[hidden]-> Global
+                        end group
+                    return
+                end loop
+            end group
+
+            group#Gold Evaluate all Global Supervisions
+                loop for each Global Supervision
+                    SwClusterHandler -> Global ++ : evaluate(syncTimestamp)
+                        group #Gold ref[Evaluate Global Supervision]
+                            Global -[hidden]-> Notification
+                        end group
+                    return
+                end loop
+            end group
+
+            loop for each Notification
+                SwClusterHandler -> Notification ++ : cyclicTrigger()
+                    alt #Pink notification must be send/resend
+                        Notification -> : invoke Recovery Handler
+                    end alt
+                return
+
+                SwClusterHandler -> Notification ++ : isFinalTimeoutStateReached()
+                return isFinalTimeout
+
+                alt #Pink isFinalTimeout == true
+                    SwClusterHandler -> SwClusterHandler : set criticalFailure
+                end alt
+            end loop
+
+            return criticalFailure /' performCyclicTriggers() '/
+
+            PhmDaemon -> PhmDaemon : Retain critical failure\nif one SwCluster reported it\n(Logical OR)
+        end loop
+    end alt
+
+    alt #Pink criticalFailure == true
+        PhmDaemon -> IWatchdogIf ++ : fireWatchdogReaction()
+            IWatchdogIf ->
+        return
+    else #White criticalFailure == false
+        PhmDaemon -> IWatchdogIf ++ : serviceWatchdog()
+            IWatchdogIf ->
+        return
+    end alt
+
+    PhmDaemon -> CycleTimer ++ : calcNextShot()
+    return
+
+    PhmDaemon -> CycleTimer ++ : sleep(exitFlag, nsOverDeadline)
+    alt Sleep Interrupted by termination signal
+        PhmDaemon -> PhmDaemon : exit cyclic loop
+    end alt
+    return
+end loop /' cyclic loop '/
+
+deactivate PhmDaemon /' cyclic call returns '/
+
+end group /' cyclic '/
+
+footer File: %filename()
+
+@enduml

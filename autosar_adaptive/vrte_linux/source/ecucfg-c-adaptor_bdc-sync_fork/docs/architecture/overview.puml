@@ -1,0 +1,13 @@
+@startuml
+
+component "ECUCFG Adaptor module" as ECUCFG
+component "FLATCFG Adaptor module" as FLATCFG
+component "ecucfg-aap-ecu-configuration" as CFG_20
+component "flatbuffers" as BUFFER
+component "flatcfg" as CFG_21
+
+ECUCFG ..> CFG_20
+FLATCFG ..> CFG_21
+CFG_21 ..> BUFFER
+
+@enduml

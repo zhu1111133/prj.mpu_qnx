@@ -1,0 +1,66 @@
+# @copyright 2023 Robert Bosch GmbH. All rights reserved.
+
+# header files (in CMake 3.23+ we can use FILE_SET for this)
+target_sources(
+    ara-per-test
+    PRIVATE
+    mock_VersionNumber.h
+    mock_ara_core_global.h
+    mock_ara_per_global.h
+    mock_backupFileInfo.h
+    mock_blk2io.h
+    mock_cblockdriver.h
+    mock_ccrc_factory.h
+    mock_chrono_measurement.h
+    mock_config_config.h
+    mock_config_data_element.h
+    mock_config_file_element.h
+    mock_config_file_storage.h
+    mock_config_key_value_storage.h
+    mock_config_redundancy.h
+    mock_crc.h
+    mock_crc_funcs.h
+    mock_crcfactory.h
+    mock_deserializer.h
+    mock_driver.h
+    mock_executionclient.h
+    mock_executionclient_ext.h
+    mock_exit.h
+    mock_file_lock.h
+    mock_file_state_info.h
+    mock_file_storage_impl.h
+    mock_file_system_helper.h
+    mock_fstream.h
+    mock_ipipe_mediator.h
+    mock_iversion_persistency.h
+    mock_keyvalue_storage.h
+    mock_kvs_impl.h
+    mock_lock_guard.h
+    mock_logging.h
+    mock_persistency.h
+    mock_persistency_callback.h
+    mock_persistency_container.h
+    mock_persistency_elmnt_helper.h
+    mock_persistency_file_storage.h
+    mock_persistency_helper.h
+    mock_persistency_keyvalue_storage.h
+    mock_persistency_storage_info.h
+    mock_pipe.h
+    mock_pipe_factory.h
+    mock_posix.h
+    mock_posix_filehandler.h
+    mock_read_accessor_impl.h
+    mock_read_write_accessor_impl.h
+    mock_redundancy.h
+    mock_serializer.h
+    mock_size_observer.h
+    mock_streambuff.h
+    mock_streambuffer.h
+    mock_update_strategy_interface.h
+    mock_update_strategy_storage.h
+    mock_version_checker.h
+    mock_version_persistency.h
+    mock_work_transaction.h
+    unmock_exit.h
+    unmock_posix.h
+)

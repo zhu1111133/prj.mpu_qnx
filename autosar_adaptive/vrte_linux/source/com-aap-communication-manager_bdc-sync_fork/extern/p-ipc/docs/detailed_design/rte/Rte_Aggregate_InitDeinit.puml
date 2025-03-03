@@ -1,0 +1,27 @@
+@startuml Rte_Aggregate_InitDeinit
+!pragma teoz true
+
+title Aggregate Initialization & Deinitialization\n
+
+participant "Aggregate" as Aggregate
+participant "PIPC App" as PipcApp
+
+group Constructor
+    activate Aggregate
+    Aggregate -> Aggregate : initialize members
+    Aggregate -> PipcApp : doRegistration()
+    activate PipcApp
+    return
+    deactivate Aggregate
+end
+
+group Destructor
+    activate Aggregate
+    Aggregate -> PipcApp : doUnregistration()
+    return
+    Aggregate -> Aggregate : deinitialize members
+    activate PipcApp
+    deactivate Aggregate
+end
+
+@enduml

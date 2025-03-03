@@ -1,0 +1,18 @@
+@startuml safe-resource-activity
+
+title New delete memory resource - Activity diagram
+
+:Construct polymorphic_allocator instance without specifying memory resource;
+if (User has previously called create_default_resource()?) equals (true) then
+    :Use user-defined default memory resource;
+else (false)
+    if (new_delete_memory_resource has already been constructed?) equals (true) then
+    else (false)
+        :Construct new_delete_memory_resource singleton;
+
+    endif
+    :Use new_delete_memory_resource;
+endif
+:Point to memory resource;
+:Return polymorphic_allocator instance;
+@enduml

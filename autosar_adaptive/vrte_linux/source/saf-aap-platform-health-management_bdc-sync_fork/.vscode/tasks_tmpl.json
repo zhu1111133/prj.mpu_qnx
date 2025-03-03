@@ -1,0 +1,46 @@
+{
+    "version": "2.0.0",
+    "options": {
+        "env": {
+            "BINARY_FULLPATH_TARGET": "${config:BINARY_FULLPATH_TARGET}",
+            "CFG_TARGET": "${config:CFG_TARGET}",
+            "PROC_ID_TARGET": "${config:PROC_ID_TARGET}"
+        }
+    },
+    "tasks": [
+        {
+            "label": "T1: Prepare gdbserver in Remote Target (Yocto Linux)",
+            "type": "shell",
+            "command": "chmod +x ./tools/debug/scripts/run_linux_prepare_gdbserver.sh && ./tools/debug/scripts/run_linux_prepare_gdbserver.sh",
+        },
+        {
+            "label": "T2: Run test binary with gdbserver in Remote Target (Yocto Linux)",
+            "type": "shell",
+            "command": "chmod +x ./tools/debug/scripts/run_linux_test_binary.sh && ./tools/debug/scripts/run_linux_test_binary.sh",
+            "isBackground": true,
+            "problemMatcher": [
+                {
+                    // This background task ends when test binary execution is finished.
+                    // Default pattern is updated here.  Precise problem matcher is not required.
+                    "pattern": [
+                        {
+                            "regexp": ".",
+                            "file": 1,
+                            "location": 2,
+                            "message": 3
+                        }
+                    ],
+                    "background": {
+                        "activeOnStart": true,
+                        "beginsPattern": ".",
+                        "endsPattern": ".",
+                    }
+                }
+            ],
+            // T1 is executed in first step. T2 is executed in second step.
+            "dependsOn": [
+                "T1: Prepare gdbserver in Remote Target (Yocto Linux)"
+            ]
+        }
+    ]
+}

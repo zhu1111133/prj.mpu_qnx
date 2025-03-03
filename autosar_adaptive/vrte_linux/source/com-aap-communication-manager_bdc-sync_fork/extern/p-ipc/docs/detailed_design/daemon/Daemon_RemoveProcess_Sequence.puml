@@ -1,0 +1,40 @@
+@startuml Daemon_RemoveProcess_Sequence
+!pragma teoz true
+
+title PIPC Daemon: Remove Process\n
+
+box Daemon
+participant "PIPC SD Server" as SdServer
+participant "SocketIdToProviderIdRegistry" as SocketToProviderIdMapping
+end box
+
+activate SdServer
+SdServer -> SdServer : ProcEntry.listener.stop()
+loop For each ProcSocketEntry* in ProcSocketRegistry
+    alt If any proc from ProcSocketEntry.procs == ProcEntry
+        SdServer -> SdServer : set p0ConnectionState or p1ConnectionState to kNotConnected
+    end
+end
+SdServer -> SocketToProviderIdMapping : getProviderIds(ProcEntry.socketId)
+activate SocketToProviderIdMapping
+return set of ProviderIds
+loop For each ProviderId
+    alt Pipc ProviderId
+        SdServer -> SdServer : unregisterProviderId(ProviderId)
+        note right
+            See Daemon_UnregisterProviderId_Sequence.puml
+        end note
+    else Ara ProviderId
+        SdServer -> SdServer : stopOfferService(ProviderId)
+        note right
+            See Daemon_AraStopOfferService_Sequence.puml
+        end note
+    end
+end
+SdServer -> SocketToProviderIdMapping : removeProviderIds(ProcEntry.socketId)
+activate SocketToProviderIdMapping
+return
+SdServer -> SdServer : set ProcEntry.state to kTerminated
+deactivate SdServer
+
+@enduml

@@ -1,0 +1,9 @@
+----------
+Interfaces
+----------
+
+.. toctree::
+    :maxdepth: 1
+
+    librb-sm-plugin-if-compstate-request_so.rst
+    librb-sm-plugin-if-compstate-status_so.rst

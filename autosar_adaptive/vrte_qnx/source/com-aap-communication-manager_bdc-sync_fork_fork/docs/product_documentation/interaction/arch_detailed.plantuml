@@ -1,0 +1,63 @@
+@startuml com_arch_detailed
+
+frame "Binary: COM-using app1" as user_app_1 {
+    [Lib: ipc] as cltipc
+    [proxy config file] as clconf
+    [ara::com (proxy)] as cltara
+    cltara --> cltipc : uses
+    cltara --> clconf : reads
+}
+
+frame "Binary: COM-using app2" as user_app_2 {
+    [Lib: ipc] as srvipc
+    [skeleton config file] as svconf
+    [ara::com (skeleton)] as srvara
+    srvara --> srvipc : uses
+    srvara --> svconf : reads
+}
+
+frame "Binary: someip_domain_gateway" as gw {
+    [Lib: ipc] as gwipc
+    [gw logic] as gwlogic
+    [gw configuration file] as gwconf
+    frame "SOMEIP Library" as someip_lib{
+        [Lib: someip-interface] as someipif
+        [someip data] as datasomeip
+        [someip sd] as sdsomeip
+        someipif --> datasomeip: someip msgs
+        someipif --> sdsomeip: sd msgs
+    }
+    gwlogic -->gwconf: reads
+    gwlogic --> gwipc: uses
+    gwlogic --> someipif: uses
+    datasomeip <--> netstack: UDP/TCP
+}
+
+frame "Binary: arapipcd" as arapipcd {
+    [ipc daemon] as ipc_daemon
+}
+
+frame "SHM-files" as shm {
+    [app1 - gw] as app1gw
+    [app2 - gw] as app2gw
+}
+
+cltipc <--> app1gw : r/w
+gwipc <--> app1gw : r/w
+srvipc <--> app2gw : r/w
+gwipc <--> app2gw : r/w
+ipc_daemon <--> app1gw : create
+ipc_daemon <--> app2gw : create
+
+frame "Network stack" as netstack {
+    [UDP] as netudp
+    [TCP] as nettcp
+}
+
+sdsomeip <--> netudp: UDP
+
+gwipc <--> ipc_daemon: sd/reg
+cltipc <--> ipc_daemon: sd/reg
+srvipc <--> ipc_daemon: sd/reg
+
+@enduml

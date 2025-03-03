@@ -1,0 +1,29 @@
+{
+    "qemu": {
+        "ram_size": 8192,
+        "cpu_count": 6,
+        "enable_kvm": true,
+        "kernel_rootfs_folder": "./",
+        "disk_image": "qemu-disk-ut-tmp.qcow2",
+        "startup_timeout": 90,
+        "logfile": "logs/qemu.log",
+        "host_qemu_network": {
+            "subnet_address": "192.168.115",
+            "machine_address": ".20",
+            "mac_address": "52:54:00:12:34:10",
+            "port_forwarding": [
+                {
+                "descripton": "SSH",
+                "host_port": 2210,
+                "target_port": 22
+                },
+                {
+                "descripton": "QCONN",
+                "host_port": 8010,
+                "target_port": 8000
+                }
+            ]
+        },
+        "qemu_network": {}
+    }
+}

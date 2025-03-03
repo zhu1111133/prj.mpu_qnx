@@ -1,0 +1,6 @@
+State transition request to /FunctionGroups/DefaultFG/On
+SWS_EM_EXT_100113
+UcmTriggerReceiver::ReportUnrecoverableStateToPHM is reporting unrecoverable state kNoExmConfiguration  ...
+SWS_EM_EXT_100113
+Successful state transition request to /FunctionGroups/DefaultFG/Off
+SWS_EM_EXT_100113

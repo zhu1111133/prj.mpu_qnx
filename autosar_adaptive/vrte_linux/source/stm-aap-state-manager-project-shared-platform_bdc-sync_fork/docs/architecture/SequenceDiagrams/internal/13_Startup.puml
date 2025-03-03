@@ -1,0 +1,41 @@
+@startuml
+'01_CM_PluginHandling
+'title ComponentManager plugin handling
+
+participant PER order 1
+box StateManagement #LightBlue
+participant FGM order 4
+participant SM order 2
+participant EH order 3
+participant MachineFG order 6
+participant FG order 5
+end box
+participant ExM order 8
+
+MachineFG -[#Black]> ExM: GetInitialMachineStateTransitionResult
+SM -[#Black]> PER : receivedPerData = readFromFile(PER_KEY_UPDATE_SESSION)
+SM -[#Black]> SM : addToFGDatabase("PlatformFG", "On")
+group #Lightgreen receivedPerData=false(No update ongoing)
+    SM -[#Black]> SM : addToFGDatabase("DefaultFG", "On")
+end
+MachineFG <[#Black]- ExM: return GetInitialMachineStateTransitionResult::NoError
+MachineFG -[#Black]> FGM: EV_FGM_INITIAL_MACHINESTATE_TRANSITION_SUCCESS
+FGM -[#Black]> EH:EV_FGM_INITIAL_MACHINESTATE_TRANSITION_SUCCESS
+EH -[#Black]> SM : EV_FGM_INITIAL_MACHINESTATE_TRANSITION_SUCCESS
+
+loop foreach FunctionGroup,FunctionGroupState in [FGDatabase]
+SM -[#Black]> EH : EV_EH_SET_FG_STATE+FunctionGroup+FunctionGroupState
+EH -[#Black]> FGM : EV_EH_SET_FG_STATE+FunctionGroup+FunctionGroupState
+FGM -[#Black]> FG : EV_EH_SET_FG_STATE+FunctionGroupState
+FG -[#Black]> ExM : setState(FunctionGroup,  FunctionGroupState)()
+ExM -[#Black]> FG : callback(OK_setState)
+FG -[#Black]> FGM : EV_EH_SET_FG_STATE_SUCCESS
+FGM -[#Black]> EH : EV_EH_SET_FG_STATE_SUCCESS
+EH -[#Black]> SM : EV_EH_SET_FG_STATE_SUCCESS
+end
+
+SM -[#Black]> EH : SM_STARTUP_FINISHED
+note right
+event will be used in UpdateRequest interface
+end note 
+@enduml

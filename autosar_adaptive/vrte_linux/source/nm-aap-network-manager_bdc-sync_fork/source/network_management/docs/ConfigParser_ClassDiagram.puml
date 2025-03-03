@@ -1,0 +1,108 @@
+#@startuml Config parser class diagram
+skinparam ClassAttributeIconSize 0
+
+package "safe-json library" {
+    class JsonParserInterface {
+        +create_parser()
+        +{virtual} parse()
+        +{virtual} get_error_position()
+        +get_error_text()
+        +{virtual} JsonParserItem* create()
+        +{virtual} add_extra_char()
+        +{virtual} set_old_memory()
+        +{virtual} get_json_storer()
+        +{virtual} get_first_char_after_whiterspace()
+        +{virtual} increment_caller_deepness()
+        +{virtual} decrement_caller_deepness()
+    }
+
+    class JsonStorerInterface {
+        +{virtual} CreateAndEnterSubnodeArrayToObject()
+        +{virtual} CreateAndEnterSubnodeArrayToArray()
+        +{virtual} CreateAndEnterSubnodeObjectToObject()
+        +{virtual} CreateAndEnterSubnodeObjectToArray()
+        +{virtual} AddStringToArray()
+        +{virtual} AddBoolToArray()
+        +{virtual} AddDoubleToArray()
+        +{virtual} AddInt32ToArray()
+        +{virtual} AddNullToArray()
+        +{virtual} AddStringToObject()
+        +{virtual} AddBoolToObject()
+        +{virtual} AddDoubleToObject()
+        +{virtual} AddInt32ToObject()
+        +{virtual} AddNullToObject()
+        +{virtual} CloseArrayAndLeaveSubnode()
+        +{virtual} CloseObjectAndLeaveSubnode()
+    }
+
+    class JsonInputInterface {
+        +{virtual} getc_implementation()
+    }
+
+    class JsonInputIStream {
+    }
+
+    JsonParserInterface --> JsonInputInterface : get json text
+    JsonInputIStream -d-|> JsonInputInterface
+    JsonParserInterface --> JsonStorerInterface : call handler
+}
+
+together {
+class CConfigManager {
+}
+
+class CConfigReader {
+}
+
+class CNmJsonStorerImp {
+}
+
+package "parsed configuration" {
+    class CMachineDesignConfig{
+    }
+    class CNmInstantiationConfig {
+    }
+    class CUdpNmClusterConfig {
+    }
+    class CSystemConfig {
+    }
+    class CPncMappingConfig {
+    }
+    CMachineDesignConfig -l- CNmInstantiationConfig #White
+    CNmInstantiationConfig -l- CUdpNmClusterConfig #White
+    CUdpNmClusterConfig -l- CSystemConfig #White
+    CSystemConfig -l- CPncMappingConfig #White
+}
+
+class CNmConfigValidator {
+    +checkValidation()
+}
+note top : Check NM configuration according to Autosar specifications.
+
+class CNmConfigValidatorExt <<OEM specific>> {
+}
+note top : Check NM configuration according to OEM specifications.
+
+class CNmConfigDefaultValueProvider {
+    +getDefaultValue()
+}
+note right : Provide common default values.
+
+class CNmConfigDefaultValueProviderExt <<OEM specific>> {
+}
+}
+note right : Provide customized default values for OEM.
+
+CNmJsonStorerImp -u-|> JsonStorerInterface
+CNmConfigValidatorExt -u-|> CNmConfigValidator
+CNmConfigDefaultValueProviderExt -u-|> CNmConfigDefaultValueProvider
+CConfigManager -d-> CConfigReader : use
+CNmJsonStorerImp -d-> "parsed configuration" : "set value"
+
+CConfigReader --> JsonParserInterface : create_parser
+CConfigReader *- CNmJsonStorerImp
+CConfigReader *- JsonInputIStream
+CNmJsonStorerImp -> CNmConfigValidatorExt : use
+CNmJsonStorerImp -> CNmConfigDefaultValueProviderExt : use
+
+@enduml

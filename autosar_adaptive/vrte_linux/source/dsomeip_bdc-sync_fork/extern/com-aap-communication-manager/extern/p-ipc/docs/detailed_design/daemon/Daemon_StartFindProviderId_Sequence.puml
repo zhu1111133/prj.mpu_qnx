@@ -1,0 +1,56 @@
+@startuml Daemon_StartFindProviderId_Sequence
+!pragma teoz true
+
+title PIPC Daemon: Start Find ProviderId\n
+
+box Process
+participant "Subscriber" as Subscriber
+participant "PIPC SD Client" as SdClient
+end box
+
+box Daemon
+participant "PIPC SD Server" as SdServer
+participant "SdRegistry" as SdRegistry
+end box
+
+group Find
+    Subscriber -> SdClient : startFindProviderId(Subscriber*)
+    activate Subscriber
+    activate SdClient
+        alt If set of subscribers doesn't contain Subscriber*
+        SdClient -> SdServer : startFindProviderId(Subscriber.getProviderId())
+        activate SdServer
+        SdClient -> SdClient : block on socket rx
+        SdServer -> SdServer : do IAM check
+        alt IAM pass
+            SdServer --> SdClient : ackStartFindProviderId(status=kOk, ProviderId)
+            SdClient -> SdClient : add Subscriber* to the \nset of subscribers
+            SdClient -> SdClient : increment counter for Subscribers\nwith the same ProviderId
+        else IAM fail
+            SdServer --> SdClient : ackStartFindProviderId(status=kIAMGrantDenied, ProviderId)
+            SdServer -> SdServer : stop startFindProviderId
+        end
+        SdClient --> Subscriber : ackStartFindProviderId(status)
+        deactivate SdClient
+        alt If status != kOk
+            Subscriber -> Subscriber : disable subscribe()
+        end
+        deactivate Subscriber
+        SdServer -> SdRegistry : get(ProviderId, created)
+        activate SdRegistry
+        return SdEntry*
+        alt SdEntry* != nullptr
+            SdServer -> SdServer : SdEntry.pendingRequesters.insert(ProcEntry*)
+            alt SdEntry.state == kFree
+                SdServer -> SdServer : Set SdEntry state to kNotAvailable 
+            else SdEntry.state == kAvailable
+                SdServer -> SdServer : resolve pending requests
+                note right 
+                    See Daemon_PipcProcessPendingRequests_Sequence.puml
+                end note
+            end
+        end
+    end
+end
+
+@enduml

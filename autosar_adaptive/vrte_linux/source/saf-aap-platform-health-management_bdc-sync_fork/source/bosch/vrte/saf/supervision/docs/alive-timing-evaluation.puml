@@ -1,0 +1,68 @@
+@startuml
+
+concise "EXM-Daemon" as EXM
+concise "Process A" as ProcA
+concise " " as EmptySpace1
+concise "PHM-Daemon Cycle" as PHM
+concise " " as EmptySpace2
+concise "Alive Supervision Status - Process A" as Alive
+
+@0
+EXM is running
+ProcA is {-}
+PHM is Analysing
+Alive is Deactivated #LightGray
+
+EXM -> PHM : Process A init \n\n
+
+@2
+PHM is {-}
+
+@3
+ProcA is "Alive Reference Cycle 1" #LightGreen
+ProcA -> EXM : running (timestamp)
+EXM -> PHM : Proc A running (timestamp) \n
+
+@10
+PHM is Analysing
+Alive is Ok #LightGreen
+PHM -> Alive : Reference Cycle 1 started\nReference Cycle 1 not yet finished \n\n
+
+@12
+PHM is {-}
+
+@13
+ProcA is "Alive Reference Cycle 2" #Yellow
+
+@20
+PHM is Analysing
+PHM -> Alive : Reference Cycle 1 was OK\nReference Cycle 2 not yet finished \n
+
+@22
+PHM is {-}
+
+@23
+ProcA is "Alive Reference Cycle 3" #LightGrey
+
+@24
+EXM -> PHM : Process A sigterm
+EXM -> ProcA : sigterm
+
+@30
+PHM is Analysing
+Alive is Failed #Yellow
+PHM -> Alive : Reference Cycle 2 was FAILED\nReference Cycle 3 got aborted via SigTerm \n\n
+
+@31.5
+Alive is Deactivated #LightGray
+
+@32
+ProcA is "Terminating" #LightGray
+PHM is {-}
+
+@35
+ProcA is "Off" #LightGray
+
+footer File: %filename()
+
+@enduml

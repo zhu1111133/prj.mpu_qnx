@@ -1,0 +1,27 @@
+@startuml
+skinparam componentStyle rectangle
+'left to right direction
+
+frame ECU {
+    component "        **APP**\n**[**QM or ASIL**]**" as APP
+    component "\n\n\n\n\n\n  **StM**\n**[**ASIL**]**\n\n\n\n\n\n" as StM 
+    component "\n\n\n\n\n\n  **NM**\n**[**QM**]**\n\n\n\n\n\n" as NM #LightBlue
+    component "Ether A\n  **[**QM**]**" as EtherA 
+    component "Ether B\n  **[**QM**]**" as EtherB
+}
+
+frame "ECU X" as ECU_X
+frame "ECU Y" as ECU_Y
+
+APP <-down-> StM : Interface between\nStM and APP
+APP .down.> EtherA : (Assumed)\nStart or stop HW (Ether)\nto reduce power consumption
+APP .down.> EtherB
+StM <-right-> NM : Interface between\nStM and NM
+NM <-right-> EtherA : Interface between\nEthernet and NM
+NM <-right-> EtherB : Interface between\nEthernet and NM 
+EtherA =right= ECU_X : "           Send and receive\n          NM Messages"
+EtherB =right= ECU_Y : "           Send and receive\n          NM Messages"
+EtherA -[hidden]down- EtherB
+ECU_X -[hidden]down- ECU_Y
+
+@enduml

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>Machines</SHORT-NAME>
+      <ELEMENTS>
+        <MACHINE>
+          <SHORT-NAME>LogCfgAdaptorLoadMultipleClusters_M</SHORT-NAME>
+          <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/MachineDesigns/LogCfgAdaptorLoadMultipleClusters_MD</MACHINE-DESIGN-REF>
+          <MODULE-INSTANTIATIONS>
+            <LOG-AND-TRACE-INSTANTIATION>
+              <SHORT-NAME>LogCfgAdaptorLoadMultipleClusters_LTI</SHORT-NAME>
+              <DLT-ECU-REF DEST="DLT-ECU">/Machines/LogCfgAdaptorLoadMultipleClusters_ECU</DLT-ECU-REF>
+              <LOG-SINK-REFS>
+                <LOG-SINK-REF DEST="DLT-LOG-SINK">/Machines/LogCfgAdaptorLoadMultipleClusters_A_LS0</LOG-SINK-REF>
+                <LOG-SINK-REF DEST="DLT-LOG-SINK">/Machines/LogCfgAdaptorLoadMultipleClusters_A_LS1</LOG-SINK-REF>
+              </LOG-SINK-REFS>
+            </LOG-AND-TRACE-INSTANTIATION>
+            <OS-MODULE-INSTANTIATION>
+              <SHORT-NAME>OsMName</SHORT-NAME>
+              <RESOURCE-GROUPS>
+                <RESOURCE-GROUP>
+                  <SHORT-NAME>rg_1</SHORT-NAME>
+                </RESOURCE-GROUP>
+              </RESOURCE-GROUPS>
+            </OS-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+          <PROCESSORS>
+            <PROCESSOR UUID="">
+              <SHORT-NAME>intela</SHORT-NAME>
+              <CORES>
+                <PROCESSOR-CORE>
+                  <SHORT-NAME>i10_plus</SHORT-NAME>
+                  <CORE-ID>1234</CORE-ID>
+                </PROCESSOR-CORE>
+              </CORES>
+            </PROCESSOR>
+          </PROCESSORS>
+          <TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>NO-TRUSTED-PLATFORM-SUPPORT</TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>
+        </MACHINE>
+        <DLT-APPLICATION-TO-PROCESS-MAPPING>
+          <SHORT-NAME>DltAppAToProcA_APM</SHORT-NAME>
+          <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/Machines/LogCfgAdaptorLoadMultipleClusters_ECU/LogCfgAdaptorLoadMultipleClusters_DA_A</DLT-APPLICATION-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/LogCfgAdaptorLoadMultipleClusters_ProcA</PROCESS-REF>
+        </DLT-APPLICATION-TO-PROCESS-MAPPING>
+        <DLT-CONTEXT>
+          <SHORT-NAME>LogCfgAdaptorLoadMultipleClusters_CTX_A</SHORT-NAME>
+          <CONTEXT-DESCRIPTION>Context description for App_A</CONTEXT-DESCRIPTION>
+          <CONTEXT-ID>TACI</CONTEXT-ID>
+        </DLT-CONTEXT>
+        <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+          <SHORT-NAME>LogCfgAdaptorLoadMultipleClusters_A_LSPM</SHORT-NAME>
+          <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/Machines/LogCfgAdaptorLoadMultipleClusters_CTX_A</DLT-CONTEXT-REF>
+          <DLT-LOG-SINK-REFS>
+            <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/Machines/LogCfgAdaptorLoadMultipleClusters_A_LS0</DLT-LOG-SINK-REF>
+            <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/Machines/LogCfgAdaptorLoadMultipleClusters_A_LS1</DLT-LOG-SINK-REF>
+          </DLT-LOG-SINK-REFS>
+          <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/LogCfgAdaptorLoadMultipleClusters_ProcA</PROCESS-REF>
+        </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+        <DLT-ECU>
+          <SHORT-NAME>LogCfgAdaptorLoadMultipleClusters_ECU</SHORT-NAME>
+          <APPLICATIONS>
+            <DLT-APPLICATION>
+              <SHORT-NAME>LogCfgAdaptorLoadMultipleClusters_DA_A</SHORT-NAME>
+              <APPLICATION-DESCRIPTION>DltApp_A for LogCfgAdaptorLoadMultipleClusters_BT</APPLICATION-DESCRIPTION>
+              <APPLICATION-ID>LMCA</APPLICATION-ID>
+            </DLT-APPLICATION>
+            <DLT-APPLICATION>
+              <SHORT-NAME>LogCfgAdaptorLoadMultipleClusters_DA_B</SHORT-NAME>
+              <APPLICATION-DESCRIPTION>DltApp_B for LogCfgAdaptorLoadMultipleClusters_BT</APPLICATION-DESCRIPTION>
+              <APPLICATION-ID>LMCB</APPLICATION-ID>
+            </DLT-APPLICATION>
+          </APPLICATIONS>
+          <ECU-ID>TECU</ECU-ID>
+        </DLT-ECU>
+        <DLT-LOG-SINK>
+          <SHORT-NAME>LogCfgAdaptorLoadMultipleClusters_A_LS0</SHORT-NAME>
+          <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+          <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+          <LOG-CHANNEL-ID />
+          <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+          <PATH>PATH_A</PATH>
+          <QUEUE-SIZE>60000</QUEUE-SIZE>
+        </DLT-LOG-SINK>
+        <DLT-APPLICATION-TO-PROCESS-MAPPING>
+          <SHORT-NAME>DltAppBToProcB_APM</SHORT-NAME>
+          <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/Machines/LogCfgAdaptorLoadMultipleClusters_ECU/LogCfgAdaptorLoadMultipleClusters_DA_B</DLT-APPLICATION-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/LogCfgAdaptorLoadMultipleClusters_ProcB</PROCESS-REF>
+        </DLT-APPLICATION-TO-PROCESS-MAPPING>
+        <DLT-CONTEXT>
+          <SHORT-NAME>LogCfgAdaptorLoadMultipleClusters_CTX_B</SHORT-NAME>
+          <CONTEXT-DESCRIPTION>Context description for App_B</CONTEXT-DESCRIPTION>
+          <CONTEXT-ID>TBCI</CONTEXT-ID>
+        </DLT-CONTEXT>
+        <DLT-LOG-SINK>
+          <SHORT-NAME>LogCfgAdaptorLoadMultipleClusters_A_LS1</SHORT-NAME>
+          <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+          <DEFAULT-LOG-THRESHOLD>WARN</DEFAULT-LOG-THRESHOLD>
+          <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+          <PATH>PATH_A</PATH>
+          <QUEUE-SIZE>50000</QUEUE-SIZE>
+        </DLT-LOG-SINK>
+        <DLT-LOG-SINK>
+          <SHORT-NAME>LogCfgAdaptorLoadMultipleClusters_B_LS0</SHORT-NAME>
+          <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+          <DEFAULT-LOG-THRESHOLD>ERROR</DEFAULT-LOG-THRESHOLD>
+          <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+          <PATH>PATH_B</PATH>
+          <QUEUE-SIZE>100000</QUEUE-SIZE>
+        </DLT-LOG-SINK>
+        <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+          <SHORT-NAME>LogCfgAdaptorLoadMultipleClusters_B_LSPM</SHORT-NAME>
+          <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/Machines/LogCfgAdaptorLoadMultipleClusters_CTX_B</DLT-CONTEXT-REF>
+          <DLT-LOG-SINK-REFS>
+            <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/Machines/LogCfgAdaptorLoadMultipleClusters_B_LS0</DLT-LOG-SINK-REF>
+          </DLT-LOG-SINK-REFS>
+          <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/LogCfgAdaptorLoadMultipleClusters_ProcB</PROCESS-REF>
+        </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+        <FUNCTION-GROUP-SET>
+          <SHORT-NAME>FlexibleSafetyFunctionGroupSet</SHORT-NAME>
+          <FUNCTION-GROUPS>
+            <MODE-DECLARATION-GROUP-PROTOTYPE>
+              <SHORT-NAME>MachineFG</SHORT-NAME>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+          </FUNCTION-GROUPS>
+        </FUNCTION-GROUP-SET>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

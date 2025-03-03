@@ -1,0 +1,44 @@
+#********************************************************************************************************************
+#*                                                                                                                  *
+#* COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+#* The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+#* others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+#* All rights reserved in the event of the grant of a patent, utility model or design.                              *
+#*                                                                                                                  *
+#********************************************************************************************************************
+#
+# Template step to set up a matrix build variable.
+#
+# Parameters: 
+# - name: matrix_file_path # The azure matrix json file
+#   type: string
+#
+#
+# Sets following Azure pipeline variables: 
+#    $getVariantConfig.azure_matrix
+#
+# Sets following Azure pipeline output variables:
+#    $getVariantConfig.azure_matrix
+# 
+# ========================================================================
+
+parameters:
+- name: matrix_file_path # The azure matrix json file
+  type: string
+
+steps:
+  - script: |
+      set -eou pipefail
+      azure_matrix=$(cat "${{ parameters.matrix_file_path }}" | tr -d '\n')
+      echo Pipeline Matrix json = "$azure_matrix"
+
+      if [ "$azure_matrix" == "{}" ]; then
+        echo "##vso[task.logissue type=error]The Azure Matrix JSON file '${{parameters.matrix_file_path}}' is empty, thus aborting pipeline."
+        echo "##vso[task.complete result=Failed;]"
+        exit 0
+      fi
+
+      echo "##vso[task.setVariable variable=azure_matrix;isOutput=true]$azure_matrix"
+      echo "##vso[task.setVariable variable=azure_matrix]$azure_matrix"
+    name: getVariantConfig
+    displayName: 'Provide pipeline matrix as variable'

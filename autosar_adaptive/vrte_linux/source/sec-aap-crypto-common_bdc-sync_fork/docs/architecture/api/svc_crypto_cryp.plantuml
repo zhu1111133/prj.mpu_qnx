@@ -1,0 +1,16 @@
+@startuml Code Generation Sketch
+
+'Ipc component
+component SC_IPC as Ipc
+interface Connection as Conn
+Ipc -- Conn : provides
+
+'Cryp component
+component SC_CRYPTO_CRYP as Cryp
+interface CryptoProvider as Cp
+Cryp -- Cp : provides
+
+'Use interface
+Conn ).. Cryp
+
+@enduml

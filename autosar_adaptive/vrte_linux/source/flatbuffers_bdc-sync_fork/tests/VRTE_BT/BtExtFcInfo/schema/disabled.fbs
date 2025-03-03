@@ -1,0 +1,5 @@
+// DISABLED version 2.3
+
+table Disabled {}
+
+root_type Disabled;

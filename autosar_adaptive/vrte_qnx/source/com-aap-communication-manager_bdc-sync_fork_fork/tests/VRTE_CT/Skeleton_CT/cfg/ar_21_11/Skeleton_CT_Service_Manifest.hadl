@@ -1,0 +1,169 @@
+import AUTOSAR.StdTypes.uint8_t
+import AUTOSAR.StdTypes.int16_t
+import AUTOSAR.StdTypes.uint32_t
+
+package com.testing.ct.skeleton.ipc {
+	
+	interface TestInferfaceIpc namespace com.testing.ct.skeleton.ipc {
+		event defaultEvent of uint8_t
+		field defaultField of uint8_t(set get notify)
+		method defaultMethod(in Arg1 of uint8_t, out Arg2 of int16_t)
+		method defaultFFMethod(in Arg1 of uint8_t) fireAndForget
+
+		@maxslotsperpublisher("15")
+		@maxslotspersubscriber("16")
+		event customEvent of uint8_t
+
+		@maxslotspersubscriber("17")
+		@maxslotsperpublisher("18")
+		@maxslots("14")
+		field customField of uint8_t(set get notify)
+
+		@maxslots("16")
+	    method customMethod(in Arg1 of uint8_t, out Arg2 of int16_t)
+		@maxslots("17")
+		method customFFMethod(in Arg1 of uint8_t) fireAndForget
+
+		@maxslotsperpublisher("1337228")
+		@maxslotspersubscriber("9999999")
+		event customEventBig of uint8_t
+
+		@maxslotspersubscriber("12222222")
+		@maxslotsperpublisher("23333333")
+		@maxslots("112233")
+		field customFieldBig of uint8_t(set get notify)
+
+		@maxslots("123456")
+	    method customMethodBig(in Arg1 of uint8_t, out Arg2 of int16_t)
+		@maxslots("123456")
+		method customFFMethodBig(in Arg1 of uint8_t) fireAndForget
+	}
+}
+
+package com.testing.ct.skeleton.someip {
+
+	interface TestInferfaceSomeip namespace com.testing.ct.skeleton.someip {
+		event defaultEvent of uint8_t
+		field defaultField of uint8_t(set get notify)
+		method defaultMethod(in Arg1 of uint8_t, out Arg2 of int16_t)
+		method defaultFFMethod(in Arg1 of uint8_t) fireAndForget
+
+		@maxslotsperpublisher("11")
+		@maxslotspersubscriber("12")
+		event customEvent of uint8_t
+
+		@maxslotspersubscriber("13")
+		@maxslotsperpublisher("14")
+		@maxslots("15")
+		field customField of uint8_t(set get notify)
+
+		@maxslots("14")
+	    method customMethod(in Arg1 of uint8_t, out Arg2 of int16_t)
+		@maxslots("15")
+		method customFFMethod(in Arg1 of uint8_t) fireAndForget
+
+		@maxslotsperpublisher("1337228")
+		@maxslotspersubscriber("9999999")
+		event customEventBig of uint8_t
+
+		@maxslotspersubscriber("12222222")
+		@maxslotsperpublisher("23333333")
+		@maxslots("444444")
+		field customFieldBig of uint8_t(set get notify)
+
+		@maxslots("123456")
+	    method customMethodBig(in Arg1 of uint8_t, out Arg2 of int16_t)
+		@maxslots("123456")
+		method customFFMethodBig(in Arg1 of uint8_t) fireAndForget
+	}	
+}
+
+package com.testing.ct.skeleton {
+
+	errordomain App namespace com.testing.bt.app_error = 42
+	error kErrorBad of App = 101
+	error kErrorWorse of App = 102
+	
+	errordomain AppExt namespace com.testing.bt.app_error2 = 205
+	error kErrorExtBad of AppExt = 201
+	error kErrorExtWorse of AppExt = 202
+	
+	errorset multiErrors(kErrorBad, kErrorExtWorse)
+
+	interface IField namespace com.testing.ct.skeleton {
+		field FieldFull of uint32_t (set get notify)
+	}
+	
+	interface IpcField namespace com.testing.ct.skeleton {
+		field FieldFull of uint32_t (set get notify)
+	}
+		
+	interface IFieldNoNotifier namespace com.testing.ct.skeleton {
+		field FieldNoNotifier of uint32_t (set get)
+	}
+	
+	interface IFieldJustGetter namespace com.testing.ct.skeleton {
+		field FieldJustGetter of uint32_t (get)
+	}
+	
+	interface IFieldJustSetter namespace com.testing.ct.skeleton {
+		field FieldJustSetter of uint32_t (set)
+	}
+	
+	interface IFieldJustNotifier namespace com.testing.ct.skeleton {
+		field FieldJustNotifier of uint32_t (notify)
+	}
+	
+	interface IFieldMixed namespace com.testing.ct.skeleton {
+		field FieldFull of uint32_t (set get notify)
+		field FieldJustNotifier of uint32_t (notify)
+	}
+	
+	interface IMethods namespace com.testing.ct.skeleton {
+		method Method1() fireAndForget
+		method Method2(in Arg1 of uint32_t, in Arg2 of int16_t) fireAndForget
+	}
+	
+	interface ISimpleService namespace com.testing.ct.skeleton {
+		event Uint32 of uint32_t
+		method TestMethod(in Arg1 of uint32_t) fireAndForget
+	}
+	
+	interface IpcSimpleService namespace com.testing.ct.skeleton {
+		event simpleEvent of uint32_t
+		method simpleMethod(in Arg1 of uint32_t) fireAndForget
+	}
+
+	interface TestAppErrors namespace com.testing.ct.skeleton {
+		method SingleErrorDomainSomeip (in input of uint32_t, out output of uint32_t) throws kErrorBad, kErrorWorse
+		method MultiErrorDomainSomeip (in input of uint32_t, out output of uint32_t) throws multiErrors	
+	}
+
+	component app1 {
+		provide pp_app1_IMethods id single for IMethods
+		provide pp_app1_ISimpleService id single for ISimpleService
+		provide pp_app1_IField id single for IField
+		provide pp_app1_IFieldNoNotifier id single for IFieldNoNotifier
+		provide pp_app1_IFieldJustGetter id single for IFieldJustGetter
+		provide pp_app1_IFieldJustSetter id single for IFieldJustSetter
+		provide pp_app1_IFieldJustNotifier id single for IFieldJustNotifier
+		provide pp_app1_IFieldMixed id single for IFieldMixed
+		provide pp_app1_IpcSimpleService id single for IpcSimpleService
+		provide pp_app1_IpcField id single for IpcField
+		provide pp_app1_TestAppErrors id single for TestAppErrors
+	}
+	
+	component app2 {
+		require rp_app2_TestInferfaceSomeip id single for com.testing.ct.skeleton.someip.TestInferfaceSomeip
+		require rp_app2_TestInferfaceIpc id single for com.testing.ct.skeleton.ipc.TestInferfaceIpc
+	}
+	
+	component app3 {
+		provide pp_app3_IMethods id single for IMethods
+		provide pp_app3_ISimpleService id single for ISimpleService
+	}
+	
+	component app4 {
+		provide pp_app4_IMethods id single for IMethods
+	}
+}

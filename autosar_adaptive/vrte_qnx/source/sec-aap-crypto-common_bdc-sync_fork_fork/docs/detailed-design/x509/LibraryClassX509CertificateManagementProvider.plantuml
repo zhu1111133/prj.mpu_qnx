@@ -1,0 +1,179 @@
+@startuml
+set namespaceSeparator ::
+
+namespace ara::crypto::x509{
+  class BasicCertInfo
+  {
+    GetConstraints()
+    GetPathLimit()
+    IsCa()
+    SubjectDn()
+    SubjectPubKey()
+  }
+  class ara::crypto::x509::BasicCertInfo::KeyConstraints 
+  BasicCertInfo +-- ara::crypto::x509::BasicCertInfo::KeyConstraints
+  ara::crypto::x509::BasicCertInfo::KeyConstraints *-- std::uint32_t : type alias
+
+  class Certificate
+  {
+    AuthorityKeyId()
+    EndTime()
+    GetFingerprint()
+    GetStatus()
+    IsRoot()
+    IssuerDn()
+    SerialNumber()
+    StartTime()
+    SubjectKeyId()
+    VerifyMe()
+    X509Version()
+
+  }
+
+  class ara::crypto::x509::Certificate::Status
+  Certificate +-- ara::crypto::x509::Certificate::Status
+  ara::crypto::x509::Certificate::Status *-- std::uint32_t : enum
+
+  class ara::crypto::x509::Certificate::Uptr
+  Certificate +-- ara::crypto::x509::Certificate::Uptr
+  ara::crypto::x509::Certificate::Uptr *-- std::unique_ptr : type alias
+
+  class CertSignRequest
+  {
+    Verify()
+    ExportASN1CertSignRequest()
+    GetSignature()
+    Version()
+  }
+
+  class ara::crypto::x509::CertSignRequest::Uptr
+  CertSignRequest +-- ara::crypto::x509::CertSignRequest::Uptr
+  ara::crypto::x509::CertSignRequest::Uptr *-- std::unique_ptr : type alias
+
+
+  class OcspRequest
+  {
+    Version()
+  }
+
+  class ara::crypto::x509::OcspRequest::Uptr
+  OcspRequest +-- ara::crypto::x509::OcspRequest::Uptr
+  ara::crypto::x509::OcspRequest::Uptr *-- std::unique_ptr : type alias
+
+  class OcspResponse
+  {
+    Version()
+  }
+
+  class ara::crypto::x509::OcspResponse::Uptr
+  OcspResponse +-- ara::crypto::x509::OcspResponse::Uptr
+  ara::crypto::x509::OcspResponse::Uptr *-- std::unique_ptr : type alias
+
+  class X509PublicKeyInfo
+  {
+    GetPublicKey()
+    GetRequiredHashAlgId()
+    GetRequiredHashSize()
+    GetSignatureSize()
+    GetAlgorithmId()
+    IsSameKey()
+  }
+
+  class ara::crypto::x509::X509PublicKeyInfo::Uptrc
+  X509PublicKeyInfo +-- ara::crypto::x509::X509PublicKeyInfo::Uptrc
+  ara::crypto::x509::X509PublicKeyInfo::Uptrc *-- std::unique_ptr : type alias
+
+  class X509DN
+  {
+    GetAttribute() <i>2x
+    GetDnString()
+    operator==()
+    operator!=()
+    SetAttribute() <i>2x
+    SetDn()
+  }
+
+  class ara::crypto::x509::X509DN::AttributeId
+  X509DN +-- ara::crypto::x509::X509DN::AttributeId
+  ara::crypto::x509::X509DN::AttributeId *-- std::uint32_t : enum
+
+  class ara::crypto::x509::X509DN::Uptr
+  X509DN +-- ara::crypto::x509::X509DN::Uptr
+  ara::crypto::x509::X509DN::Uptr *-- std::unique_ptr : type alias
+
+  class X509Extensions
+  {
+    Count()
+
+  }
+
+  class ara::crypto::x509::X509Extensions::Uptr
+  X509Extensions +-- ara::crypto::x509::X509Extensions::Uptr
+  ara::crypto::x509::X509Extensions::Uptr *-- std::unique_ptr : type alias
+
+  class X509Object
+  {
+    MyProvider()
+  }
+  
+  class X509Provider 
+  {
+    BuildDn()
+    CheckCertStatus() <i>2x
+    CheckCertStatusOnline()
+    CleanupVolatileStorage()
+    CreateCertSignRequest()
+    CountCertsInChain()
+    CreateEmptyDn()
+    CreateEmptyExtensions()
+    CreateOcspRequest() <i>2x
+    DecodeDn()
+    FindCertByDn()
+    FindCertByKeyIds()
+    FindCertBySn()
+    ParseCertSignRequest()
+    ImportCrl() <i>2x
+    Import() <i>2x
+    LoadCertificate()
+    ParseCertChain() <i>2x
+    ParseCert()
+    ParseOcspResponse()
+    Remove()
+    SetAsRootOfTrust()
+    SetPendingStatus()
+    VerifyCert()
+    VerifyCertChain()
+    \~X509Provider()
+  }
+
+  class ara::crypto::x509::X509Provider::Uptr
+  X509Provider +-- ara::crypto::x509::X509Provider::Uptr
+  ara::crypto::x509::X509Provider::Uptr *-- std::unique_ptr : type alias
+
+  class ara::crypto::x509::X509Provider::StorageIndex
+  X509Provider +-- ara::crypto::x509::X509Provider::StorageIndex
+  ara::crypto::x509::X509Provider::StorageIndex *-- std::size_t : type alias
+
+  class OcspCertStatus
+  OcspCertStatus *-- std::uint32_t : enum
+
+  class OcspResponseStatus
+  OcspResponseStatus *-- std::uint32_t : enum
+
+  X509Object <|-d- BasicCertInfo 
+  BasicCertInfo <|-d- Certificate
+  BasicCertInfo <|-d- CertSignRequest
+  X509Object <|-d- OcspRequest 
+  X509Object <|-d- OcspResponse 
+  ara::crypto::Serializable <|-d- X509PublicKeyInfo 
+  X509Object <|-d- X509DN 
+  X509Object <|-d- X509Extensions 
+  ara::crypto::Serializable <|-d- X509Object 
+}
+
+namespace ara::crypto{
+  interface LoadX509Provider
+  LoadX509Provider -[dashed]-> ara::crypto::x509::X509Provider : create
+}
+
+@enduml

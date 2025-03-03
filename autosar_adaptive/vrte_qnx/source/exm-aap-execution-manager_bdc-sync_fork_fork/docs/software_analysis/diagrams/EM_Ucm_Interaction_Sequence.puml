@@ -1,0 +1,321 @@
+@startuml
+
+!pragma teoz true
+
+skinparam DefaultFontSize 24
+
+'hide footbox
+'hide unlinked
+
+box "Overview UCM-EXM-PHM interactions\n" #white
+
+== Initialization ==
+...
+opt __UCM_TRIGGER__ is set
+ExecutionManagerFull -> UcmTriggerReceiver: create EM_UcmTriggerReceiver thread
+participant "<font color=green>EM_UcmTriggerReceiver" as ucm_trigger_thr <<thread>>
+create ucm_trigger_thr
+UcmTriggerReceiver -> ucm_trigger_thr:
+ucm_trigger_thr -> ucm_trigger_thr: listen()
+    note over ucm_trigger_thr
+    permanently listens on the 
+    UCMS_IPC_EXM_SOCKET  
+    and calls the callback function
+    when a UCM trigger arrives.
+
+    When it happens: callback triggers
+    the configuration reparsing:
+    end note
+
+ucm_trigger_thr -> ConfigLoader: Configure()
+...
+note over ucm_trigger_thr
+    The new configuration is in the flat buffer
+
+    The old configuration is in the manifest front end
+    end note
+
+ConfigLoader -> ProcessDataBaseProvider: CleanProcessDataBase()
+    note over ProcessDataBaseProvider
+    This removes all elements
+    from the previos ProcessDatabase:
+    Both mapping tables
+    m_ProcessToIdMappings and
+    m_FunctionGroupStateToIdMappings
+    are reset
+    end note
+
+== Configure Function Groups ==
+
+ConfigLoader -> FlatCfgUtils: Retrieve the function group short\nnames list from the flat buffer
+ConfigLoader -> ManifestFrontEnd: Retrieve the list of function group\nids from the MFE
+...
+'ConfigLoader ->?: ""->?""
+'ConfigLoader -> ConfigLoader: iterate over the ids list from the MFE
+loop iterate over the ids list from the MFE
+
+    note over ConfigLoader 
+        for each function group ID retrieve 
+        the corresponding function group name
+    end note
+...    
+    loop iterate over the funcgroup state short names list from the flat buffer 
+        note over ConfigLoader
+            Search for the same name in both lists
+        end note
+    ...
+    end
+    ...   
+    opt Function group name not found
+        note right of ConfigLoader
+            For each name not found in the flat buffer funcgroup state short names list, 
+            invalidate this function group in the MFE list
+        end note
+        ConfigLoader -> FuncGroupData: ResetAllFields()
+        ...
+    end
+...
+end
+
+loop iterate over the funcggroup short names list from the flat buffer 
+    note right of ConfigLoader
+        For each element in the flat buffer list
+        ConfigureFuncGroup:
+    end note
+
+    ConfigLoader -> ManifestFrontEnd: FuncGroup_GetOrCreate()
+    ConfigLoader -> FlatCfgUtils: Get the container of the mode declarations\nof a mode group from the model
+    ...
+    loop iterate over the container of the mode declarations
+        note right of ConfigLoader
+            For each element in the container:
+            ConfigureFuncGroupState
+        end note
+        ConfigLoader -> ManifestFrontEnd: FuncGroupState_GetOrCreate() -\nGet the FG state ID matching the FG name from the flat buffer
+        ConfigLoader -> ManifestFrontEnd: GetFuncGroup() -\nRetrieve from the MFE the FG name matching this FG ID
+        ConfigLoader -> FlatCfgUtils: Get the ar path of a mode group from the model in the flat buffer
+        ConfigLoader -> ProcessDataBaseProvider: Insert the Function Group State with ID into\nthe m_FunctionGroupStateToIdMappings\nmapping table in the ProcessDatabase
+    end
+    ...
+end
+ConfigLoader -> ConfigLoader: RemoveSurplusStates() - Removed function group states that are no longer in the configuration
+ConfigLoader -> ManifestFrontEnd: GetListOfFuncGroupIds() - get the funcgroup ids list from the MFE
+...
+loop **iterate over the the funcgroup IDs list from the MFE**
+    ConfigLoader -> ManifestFrontEnd: GetListOfFuncGroupStateIds - get the funcgroup state IDs list from the MFE
+        loop iterate over the funcgroup state IDs list
+            ConfigLoader -> ManifestFrontEnd: - GetFuncGroupState: Get the funcgroup state name matching state ID
+            ConfigLoader -> ConfigLoader: IsStateNameInConfigurationFuncGroup()\nCheck to see if state name is in the configuration
+            ...
+            loop iterate over the funcgroup state short names list from the flat buffer 
+                note over ConfigLoader
+                    Search for the same name in both lists: MFE and the flat buffer list
+                end note
+                ...
+            opt Function group state name from MFE not found in the flat buffer list
+                ConfigLoader -> ManifestFrontEnd: UnlinkApplicationsFromState()
+                note left of ManifestFrontEnd
+                    Remove references of an application 
+                    instaces from the funcgroup state
+                end note
+                ConfigLoader -> ManifestFrontEnd: FuncGroupState_Remove()
+                note left of ManifestFrontEnd
+                    Remove an already existing 
+                    function group state from
+                    an existing function group  
+                end note 
+                ... 
+            end
+            ...
+        end
+        ...
+    end
+    ...
+end    
+...
+end
+...
+
+== Configure Processes ==
+
+ConfigLoader -> FlatCfgUtils: getProcessShortnames()\nRetrieve the process short names list from the flat buffer
+ConfigLoader -> ManifestFrontEnd: GetFullListOfApps()\nRetrieve the full list of configured applications from the MFE
+loop iterate over the MFE's list of configured applications
+    ConfigLoader -> ManifestFrontEnd: GetAppInstanceById()
+    ...
+    loop iterate over the process short names list from the flat buffer
+        note right of ConfigLoader
+            Search for the same name in both lists: MFE and the flat buffer list
+        end note
+        ...
+    end
+    opt Process name from MFE not found in the flat buffer list
+        ConfigLoader -> ManifestFrontEnd: unregisterInstance() - unregister the application
+        ...
+    end
+    ...
+end
+loop iterate over the process short names list from the flat buffer 
+    note right of ConfigLoader
+        For each element in the flat buffer list
+        CreateProcess:
+    end note
+
+    ConfigLoader -> ManifestFrontEnd: GetAppInstanceByName()
+    opt The process already exists in MFE
+        note right of ConfigLoader
+            If the instance already exists in MFE: check for new state
+            We are just going to reconfigure the state
+            if there is a new state the app is registered in
+        end note
+        ConfigLoader -> FlatCfgUtils: getProcessConfig()
+        ConfigLoader -> FlatCfgUtils: getStartupConfigShortnamesOfProcess()
+        ConfigLoader -> FlatCfgUtils: getStartupConfigTerminationBehavior()
+        ConfigLoader -> ManifestFrontEnd: reloadregisterInstance()
+        note right of ConfigLoader
+            With this information: configure for the existing process:
+            - Credentials
+            - SupplementaryGroupID
+            - Security policy
+            - CPU mask
+            - oneShot and reportsProcessState bits
+            - the role of the process: PHM, STM or other
+            - For reporting and not oneShot processes:
+                Adds a new mapping Modelled-Process with ID to the ProcessDatabase
+        end note
+        opt Reporting and not oneShot process
+            ConfigLoader -> ProcessDataBaseProvider: AppendProcessWithId()
+            ...
+        end
+        ...
+    end
+    note right of ConfigLoader
+        The process doesn't exist yet
+    end note
+    ConfigLoader -> FlatCfgUtils: getProcessConfig()
+    ConfigLoader -> FlatCfgUtils: getStartupConfigShortnamesOfProcess()
+    ConfigLoader -> FlatCfgUtils: getStartupConfigTerminationBehavior()
+    ConfigLoader -> ManifestFrontEnd: getNewInstance() - create new process instance
+    note right of ConfigLoader
+        Configure for the new process:
+        - Credentials
+        - SupplementaryGroupID
+        - Security policy
+        - CPU mask
+        - oneShot and reportsProcessState bits
+        - the role of the process: PHM, STM or other
+        - For reporting and not oneShot processes:
+            Adds a new mapping Modelled-Process with ID to the ProcessDatabase
+    end note
+    opt Reporting and not oneShot process
+        ConfigLoader -> ProcessDataBaseProvider: AppendProcessWithId()
+        ...
+    end
+    ConfigLoader -> ConfigLoader: Set current startup configuration to STARTUP_CONFIGURATION_NONE
+    ...
+end
+loop iterate over the process short names list from the flat buffer 
+    ...
+    opt Process needs to be configured
+        note right of ConfigLoader
+            For each process in the flat buffer list that needs to be configured:
+            ConfigureProcessStartup():
+        end note
+        ConfigLoader -> ManifestFrontEnd: GetAppInstanceByName()
+        ConfigLoader -> FlatCfgUtils: getStartupConfigShortnamesOfProcess()\n - returns the container of the startup config shortnames in the model
+        loop Iterate over the container of the short names from the flat buffer
+            ConfigLoader -> FlatCfgUtils: getStartupConfigModeDependencies()
+            loop Iterate over the containder of the dependancies
+                note over ConfigLoader: append new states in configuration
+                ...
+            end
+            ConfigLoader -> ConfigLoader: AddStartupConfiguration() - add a startup configuration to the configuration list
+        end
+        ConfigLoader -> ConfigLoader: SetNumberOfRestartAttempts()
+        note right of ConfigLoader
+            Configures the startup of a process:
+            - configure timeouts
+            - configure arguments
+            - configure dependencies
+            - configure scheduling
+            - configure limits
+            - configure executionError
+        end note
+        loop Iterate over the container of the short names from the flat buffer
+            note right of ConfigLoader
+                ConfigureProcessStates()
+                Configures the function group states of a process
+            end note
+            ConfigLoader -> FlatCfgUtils: getStartupConfigModeDependencies()
+            ...
+            loop Iterate over the containder of the dependancies. For each function group:
+                ConfigLoader -> ManifestFrontEnd: GetFuncGroupId()
+                ConfigLoader -> ManifestFrontEnd: GetFuncGroupStateId()
+                ConfigLoader -> ConfigLoader: AddToFunctionGroupState() - Register this element for a certain FG state
+            end
+            ...
+        end
+        ConfigLoader -> ManifestFrontEnd: registerInstance()
+        opt Is the instance assigned to more than one function group?\nIsAssignedMoreThanOneFg()
+            note right of ConfigLoader
+                Configure function group states of a process to loader/MFE directly
+                AddFuncGroupStatesToLoader()
+            end note
+            ...
+            loop Iterate over the container of the short names from the flat buffer
+                ConfigLoader -> FlatCfgUtils: getStartupConfigModeDependencies()    
+                loop Iterate over the containder of the dependancies. For each function group:
+                    ConfigLoader -> ManifestFrontEnd: GetFuncGroupId()
+                    ConfigLoader -> ManifestFrontEnd: GetFuncGroupStateId()
+                    ConfigLoader -> ManifestFrontEnd: AddFuncGroupState() - add function group state
+                    ...
+                end
+                ...
+            end
+            ...
+        end
+        ...
+    end 
+end
+
+== Write ProcessDatabase ==
+
+ConfigLoader -> ProcessDataBaseProvider: WriteProcessDataBase()
+note right of ConfigLoader
+    Stores in one call the complete
+    ProcessDatabase into the shared memory
+end note
+note over ProcessDataBaseProvider
+    Create an empy procArray and stateArray
+end note
+...
+loop Iterate over the ProcessName to ProcessId\nmapping table in the ProcessDatabase
+    note over ProcessDataBaseProvider
+        For each pair in m_ProcessToIdMappings:
+        - copy ProcessName to an ARPathStruct.arpath
+        - copy ProcessId to ARPathStruct.id
+        - copy ARPathStruct to procArray
+    end note
+    ...
+end
+note over ProcessDataBaseProvider
+    - copy procArray to the associated shared memory segment m_ProcessDatabaseMap
+    - reset
+end note
+...
+loop Iterate over the FuncGroupStateName to FuncGroupStateId\nmapping table in the ProcessDatabase
+    note over ProcessDataBaseProvider
+        For each pair in m_FunctionGroupStateToIdMappings:
+        - copy FuncGroupStateName to an ARPathStruct.arpath
+        - copy FuncGroupStateId to ARPathStruct.id
+        - copy ARPathStruct to procArray
+    end note
+    ...
+end
+note over ProcessDataBaseProvider
+    - copy procArray to the associated shared memory segment m_ProcessDatabaseMap
+    - reset
+end note
+...
+@enduml
+

@@ -1,0 +1,59 @@
+@startuml
+
+title SoftwareCluster SWCL_ExM_QT
+
+' MachineFG
+state "FunctionGroup: MachineFG" as MachineFG {
+    state "Off" as off_machinefg
+
+    [*] --> off_machinefg
+    off_machinefg --> Startup
+    Startup : stm_daemon_mock
+    Startup -d-> Shutdown
+
+
+    Shutdown --> [*]
+    Startup -> DefaultFG:Off
+    DefaultFG:Off -> [*]
+}
+
+
+' DefaultFG
+state "FunctionGroup: DefaultFG" as DefaultFG {
+    state "/FunctionGroups/DefaultFG/Off" as off_defaultfg
+    state "/FunctionGroups/DefaultFG/On" as on_defaultfg
+    [*] --> off_defaultfg
+    off_defaultfg --> on_defaultfg
+
+    on_defaultfg : process_A
+    on_defaultfg --> off_defaultfg
+
+    Verify : process_A
+    on_defaultfg -[dotted]-> Verify
+    Verify -[dotted]-> off_defaultfg
+}
+
+
+' DefaultFG2
+state "FunctionGroup: DefaultFG2" as DefaultFG2 {
+    state "DefaultFG2::Off" as off_defaultfg2
+    state "DefaultFG2::On" as on_defaultfg2
+    [*] --> off_defaultfg2
+    off_defaultfg2 --> on_defaultfg2
+
+    on_defaultfg2 : process_B
+    on_defaultfg2 --> off_defaultfg2
+}
+
+
+' DefaultFG3
+state "FunctionGroup: DefaultFG3" as DefaultFG3 {
+    state "DefaultFG3::Off" as off_defaultfg3
+    state "DefaultFG3::On" as on_defaultfg3
+    [*] --> off_defaultfg3
+    off_defaultfg3 --> on_defaultfg3
+
+    on_defaultfg3 : process_C
+    on_defaultfg3 --> off_defaultfg3
+}
+@enduml

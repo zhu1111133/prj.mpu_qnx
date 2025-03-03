@@ -1,0 +1,7 @@
+
+exclude_file_duplicate: [
+  ['/example', 'future/main.cpp', ''],
+  ['/example', 'string/main.cpp', ''],
+]
+
+custom_include_path : ["/include/ar-20-11", "/src/ara/core"]

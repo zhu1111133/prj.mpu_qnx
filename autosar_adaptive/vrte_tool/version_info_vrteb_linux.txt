@@ -1,0 +1,3 @@
+vrteb=r23-06
+cmake=3.20.2-x86_64
+java_jre=11.0.12

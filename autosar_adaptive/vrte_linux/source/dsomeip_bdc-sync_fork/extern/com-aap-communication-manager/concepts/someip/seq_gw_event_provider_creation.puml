@@ -1,0 +1,60 @@
+@startuml
+
+hide footbox
+
+
+box UserProcss
+actor UserCode
+participant ServiceSkeleton
+participant EventPublisherSomeIp
+database ServiceConfig
+participant RuntimeSomeIp
+participant "pipc::publisher" as event_pub
+end box
+
+participant "pipc-daemon" as daemon
+
+box "SOME/IP Gateway"
+participant SDGateway
+' participant "pipc::subscriber" as event_sub
+' participant EventPublisherDelegate
+' participant dsomeip
+end box
+
+
+'Initial offer, create and register all elements on publisher side
+SDGateway -> daemon : offer(sipServiceDiscoveryID)
+UserCode -> ServiceSkeleton : create(instanceId)
+ServiceSkeleton -> ServiceConfig : getConfig
+note over ServiceConfig : generated?
+ServiceSkeleton <-- ServiceConfig : config(SOME/IP)
+
+create RuntimeSomeIp
+ServiceSkeleton -> RuntimeSomeIp : create / configure
+RuntimeSomeIp ->> daemon : daemon-port = find(sipServiceDiscoveryID)
+
+note over daemon : Searching GW port (instead of hard-coded)\nallows IAM check
+create EventPublisherSomeIp
+ServiceSkeleton -> EventPublisherSomeIp : create(config)
+EventPublisherSomeIp -> EventPublisherSomeIp : size = calculateMaxSOMEIpPacketSize()
+create event_pub
+EventPublisherSomeIp -> event_pub : create(phi(SOME/IP, service, event, instance), size)
+
+event_pub ->> daemon : OfferSICIDRequest(sicid, port, size)
+event_pub -> event_pub : wait()
+event_pub <<-- daemon : OfferSICIDResponse()
+note over event_pub : Optimization: Don't wait for response in ctor, but later?
+EventPublisherSomeIp <-- event_pub :
+
+
+ServiceSkeleton <-- EventPublisherSomeIp : 
+
+loop repeat for other components 
+end
+
+UserCode <-- ServiceSkeleton :
+
+note over UserCode : Need to make sure that events return\nkServiceNotOffered if called in that state.
+
+
+@enduml

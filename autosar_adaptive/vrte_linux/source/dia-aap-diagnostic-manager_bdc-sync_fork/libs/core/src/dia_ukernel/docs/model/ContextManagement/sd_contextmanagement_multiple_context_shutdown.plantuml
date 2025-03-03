@@ -1,0 +1,65 @@
+' \copyright  (c) 2023 Robert Bosch GmbH. All rights reserved.
+'
+@startuml
+
+title
+   Shutdown of Multiple Contexts (<u>Simplyfied</u> ContextManagement Sequence Diagram)
+end title
+
+participant uCore
+participant ContextManager
+participant "Plugin" as plugin <<place_holder>> #lightgrey
+
+uCore -> ContextManager : deactivate()
+loop over all known contexts
+loop over all registered factory methods to deactivate instances of the given context
+ContextManager -> plugin : factoryMethodDeactivate(contextID)
+plugin -> plugin : deactivate objects
+note right
+Deactivate the previously activated objects associated 
+with the given context, e.g. unregister and stop offering
+their interfaces
+end note
+ContextManager <-- plugin
+end
+end
+uCore <-- ContextManager
+
+loop deactivate all plugins
+uCore -> plugin : deactivate()
+plugin -> plugin : deactivateInfrastructure
+note right
+Unregister and stop offering interfaces of the
+infrastructure
+end note
+uCore <-- plugin
+end
+
+uCore -> ContextManager : deinstall()
+loop over all known contexts
+loop over all registered factory methods to remove all context specific instances for the given context
+ContextManager -> plugin : factoryMethodDeinstall(contextID)
+plugin -> plugin : remove objects
+note right
+Remove objects associated with the given context,
+e.g. the UDS server engine
+end note
+ContextManager <-- plugin
+end
+end
+uCore <-- ContextManager
+
+loop deinstall all plugins
+uCore -> plugin : deinstall()
+plugin -> plugin : removeInfrastructure
+note right
+Infrastructure here denotes all objects 
+not related to any context, e.g. singletons
+like the EngineManager
+end note
+plugin -> ContextManager : unregisterFactoryMethods for install, deinstall, activate, deactivate
+plugin <-- ContextManager
+uCore <-- plugin
+end
+
+@enduml

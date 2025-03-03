@@ -1,0 +1,42 @@
+@startuml
+
+title NetworState service interface offering 1 InstanceId for NetworkHandle A (develop-vrte)
+
+skinparam componentStyle uml2
+skinparam interface {
+  backgroundColor #00ffff
+  borderColor black
+}
+
+component "STM\n" as stm {
+   component "<<service interface NetworkState>>\n<<proxy>>\n\nfor 'NetworkHandle A::InstanceID 60000'" as service_nha_proxy #00ffff
+}
+
+component NM {
+   component "<<service interface NetworkState>>\n<<skeleton>>\n\nfor 'NetworkHandle A::InstanceID 60000'" as service_nha_skeleton #00ffff
+   
+   component "NM Instance for \nNetwork X\n" as nm_instance #f0f0f0 {
+       component "NM State Machine\n for Network X" as nm_sm #f0f0f0
+   }
+
+   component "<<NetworkHandle A>>\n\nlogical Network Handle\n for Network X" as nmhandle_a
+}
+
+note bottom of nmhandle_a
+    The NetworkHandle maps the "Network X"
+    with the specific InstanceID 60000
+    offered within the Skeleton service interface
+    "NetworkState".
+end note
+
+component "logical Network X" as ethNM #f0f0f0
+
+
+service_nha_proxy ..> () NetworkState : use
+NetworkState -- service_nha_skeleton
+
+service_nha_skeleton <-> nmhandle_a
+nmhandle_a <-> nm_sm
+nm_sm <-> ethNM
+
+@enduml

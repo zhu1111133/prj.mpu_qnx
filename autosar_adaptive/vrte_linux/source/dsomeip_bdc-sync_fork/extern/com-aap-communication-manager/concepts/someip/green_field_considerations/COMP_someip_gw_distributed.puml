@@ -1,0 +1,72 @@
+@startuml
+Title "SOME/IP Component Diagram - Target Picture Distributed Gateways"
+
+
+
+
+note "Warning: This diagram is work in progress!" as N1
+
+
+node "server application" {
+    frame "MyServiceSkeleton" as skeleton {
+      frame ProvidedSomeIpService {
+        [MethodServerSomeIp]
+        frame EventGroupPublisher {
+          [EventPublisherSomeIp] as pub_server
+        }
+        [protocol_handler_factory]
+        [udp_handler] as s_udp
+        [tcp_handler] as s_tcp
+        protocol_handler_factory -> s_udp : create
+        protocol_handler_factory -> s_tcp : create
+      }
+    }
+}
+
+
+
+node "service discovery manager (server side)" as s_gw {
+  [service_discovery_manager] as s_sd
+  [udp_handler (SD)] as s_sd_port
+}
+
+cloud network
+
+ProvidedSomeIpService <--> s_gw : IPC
+s_sd_port --> network : IP
+s_udp <--> network : IP
+s_tcp <--> network : IP
+
+note bottom of ProviderEventGroupRouting: Needs to know assigned events
+node "service discovery manager (client side)" as c_gw {
+  [service_discovery_manager] as c_sd
+  [udp_handler (SD)] as c_sd_port
+
+}
+network <--> c_sd_port
+
+node "client application" {
+  interface "ara::com" as c_ara_com
+  frame MyServiceProxy as client_lib {
+    frame "binding::someip" as c_someip {
+      frame RequiredSomeIpService {
+        frame EventGroupSubscriber as rs_eventgroup{
+          [EventSubscriberSomeIp] as rs_event
+        }
+        [MethodClientSomeIp] as rs_method
+        [protocol_handler_factory] as c_port_factory
+        [udp_handler] as c_udp
+        [tcp_handler] as c_tcp
+        c_port_factory -> c_udp : create
+        c_tcp <- c_port_factory  : create
+      }
+    }
+  }
+  client_lib - c_ara_com
+}
+network <-- c_gw : IP
+c_gw <--> RequiredSomeIpService  : IPC
+network <--> c_udp : IP
+network <--> c_tcp : IP
+
+@enduml

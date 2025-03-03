@@ -1,0 +1,12 @@
+@startuml
+component "dlt-daemon" as dltd
+component "librb-aralog-core.so" as aralog
+component "liblog-cfg-adaptor.a" as adaptor
+component "libflatcfg.so" as cfg
+interface "LOG_Model" as model
+
+aralog .. model : uses
+adaptor . model : uses
+dltd . adaptor : uses
+model - cfg
+@enduml

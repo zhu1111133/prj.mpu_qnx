@@ -1,0 +1,54 @@
+@startuml Channel Statemachine
+hide empty description
+
+state "Bus-Sleep Mode" as busSleep{
+    busSleep --> repeatState : FullCom Requested from SM or\nNMMessage Received
+}
+busSleep : do/Return kNoCom, if SM requests current state.
+
+state "Prepare Bus-Sleep Mode" as preBusSleep{
+    preBusSleep -left-> busSleep : Wait Bus-Sleep Timer expired
+    preBusSleep --> repeatState : FullCom Requested from SM or\nNMMessage Received
+}
+preBusSleep : entry/Start Wait-Bus Sleep Timer.
+preBusSleep : do/Wait for Wait-Bus Sleep Timer to expire, and stop.
+preBusSleep : do/Return kFullCom, if SM requests current state.
+
+[*] --> busSleep : Wakeup NM/\nInitialize
+state "Network Mode" as fullCom {
+    state isRequested <<choice>>
+    state "Repeat Message State" as repeatState{
+        repeatState -left-> isRequested : Repeat Message Timer expired
+    }
+    repeatState : entry/Start Repeat Message Timer.
+    repeatState : entry/Execute sending immediate NM message.
+    repeatState : exit/Abort sending immediate NM message if immediate NM message is been sent.
+    repeatState : do/Start MsgCycle Timer when immediate NM message has been sent.
+    repeatState : do/Keep sending NMMessage until Repeat Message Timer expires.
+
+    state "Normal Operation State" as normalState{
+        normalState -right-> readyState : NoCom Requested from SM
+    }
+    'normalState : entry/Start MsgCycle Timer if MsgCycle Timer is stopped.
+    normalState : do/Start MsgCycle Timer when immediate NM message has been sent.
+    normalState : do/Keep sending NMMessage until SM requests NoCom.
+
+    state "Ready Sleep State" as readyState{
+        readyState -left-> normalState : FullCom Requested from SM\n[nmPnHandleMultipleNetworkRequests is false] / Start MsgCycle Timer
+        readyState -left-> preBusSleep : NM-Timeout\nTimer expired
+    }
+    readyState : entry/stop MsgCycle Timer.
+    readyState : do/Wait for NM-Timout Timer to expire,and stop.
+    
+    isRequested --> normalState : [FullCom Requested from SM]
+    isRequested --> readyState : [NoCom Requested from SM]
+
+    repeatState --> repeatState : the requested state of the channel/VLAN or an associated PNC changes\n[nmPnHandleMultipleNetworkRequests is true] / Stop MsgCycle Timer if nmImmediateNmTransmissions > 0
+    normalState -u-> repeatState : the requested state of an associated PNC changes\n[nmPnHandleMultipleNetworkRequests is true] / Stop MsgCycle Timer
+    readyState -u-> repeatState : the requested state of the channel/VLAN or an associated PNC changes\n[nmPnHandleMultipleNetworkRequests is true]
+}
+fullCom : entry/Start NM-Timeout Timer.
+fullCom : do/Start or restart NM-Timeout Timer, when sending or receiving NMMessage.
+fullCom : do/Restqart NM-Timeout Timer, when the timer expires except for Ready Sleep State.
+fullCom : do/Return kFullCom, if SM requests current state.
+@enduml

@@ -1,0 +1,63 @@
+# template date 2019/02/28 13:50
+#
+# Connecting Applications to sec-aap-iam config
+#
+# Exported variables are:
+# SEC_AAP_IAM_FOUND           True when sec-aap-iam was found
+# SEC_AAP_IAM_INCLUDE_DIRS    Include directories of sec-aap-iam and its dependencies
+# SEC_AAP_IAM_LIBRARY_DIRS    Library directories of sec-aap-iam and its dependencies
+# SEC_AAP_IAM_LIBRARIES       All required libraries of sec-aap-iam and its dependencies
+# SEC_AAP_IAM_VERSION         sec-aap-iam version
+#
+# ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION !
+# !                                                                                               !
+# ! DO NOT SET SEC_AAP_IAM_EXPORTS OR SEC_AAP_IAM_LINKER_EXPORTS        !
+# ! BECAUSE THEY MAY BE PASSED TO THE WHOLE PROJECT                                               !
+# !                                                                                               !
+# ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION !
+ 
+# set version of the offered libs
+set(SEC_AAP_IAM_VERSION 19.03)
+# alternatively you can have the version replaced by the template engine automatically
+# example:
+# @SEC_AAP_IAM_VERSION@ is replaced by a CMake global variable (set e.g. in root CMakeLists file)
+# that is called SEC_AAP_IAM_VERSION
+# set(SEC_AAP_IAM_VERSION @SEC_AAP_IAM_VERSION@)
+ 
+# libraries need to come with absolute directories
+# (see link_directories-docu: https://cmake.org/cmake/help/v3.9/command/link_directories.html?highlight=link_directories:
+#  "[..]Note that this command is rarely necessary. Library locations returned by find_package() and find_library() are absolute paths[..]")
+ 
+# build the current directory path
+get_filename_component(SEC_AAP_IAM_CONFIG_DIR   "${CMAKE_CURRENT_LIST_FILE}" PATH)
+# build include directory path
+get_filename_component(SEC_AAP_IAM_INCLUDE_DIR  "${SEC_AAP_IAM_CONFIG_DIR}/../../../include/sec-aap-iam" ABSOLUTE)
+# build lib directory path
+get_filename_component(SEC_AAP_IAM_LIBRARY_DIRS "${SEC_AAP_IAM_CONFIG_DIR}/../../" ABSOLUTE)
+ 
+# find the rb-pdp.so, rb-pep.so library, usage of find_library to ensure the library is really existing in the file system
+# (get_filename_component only generates a path without testing for existance)
+# the name of the library has to be given without lib and file extension (e.g. libara_exec.so is becoming ara_exec)
+#find_library(SEC_AAP_IAM_LIBRARY NAMES sec-aap-iam PATHS ${SEC_AAP_IAM_LIBRARY_DIRS})
+
+find_library(SEC_AAP_IAM_LIBRARY_RB_PDP NAMES rb-pdp PATHS ${SEC_AAP_IAM_LIBRARY_DIRS})
+
+# find further libraries (optional)
+# find_library(SEC_AAP_IAM_2_LIBRARY NAMES sec-aap-iam2 PATHS ${SEC_AAP_IAM_LIBRARY_DIRS})
+# find_library(SEC_AAP_IAM_3_LIBRARY NAMES sec-aap-iam3 PATHS ${SEC_AAP_IAM_LIBRARY_DIRS})
+ 
+# build list of all libraries
+#set(SEC_AAP_IAM_LIBRARIES ${SEC_AAP_IAM_LIBRARY})
+# if you have multiple libraries (optional)
+set(SEC_AAP_IAM_LIBRARIES ${SEC_AAP_IAM_LIBRARY_RB_PDP})
+ 
+# build path of all include directories
+set(SEC_AAP_IAM_INCLUDE_DIRS ${SEC_AAP_IAM_INCLUDE_DIR})
+#list(APPEND SEC_AAP_IAM_INCLUDE_DIRS "${SEC_AAP_IAM_INCLUDE_DIR}/Client")
+
+# handle the QUIETLY and REQUIRED arguments and set SEC_AAP_IAM_FOUND to TRUE
+# if all listed variables are TRUE
+include(FindPackageHandleStandardArgs)
+find_package_handle_standard_args(SEC_AAP_IAM DEFAULT_MSG SEC_AAP_IAM_LIBRARIES SEC_AAP_IAM_INCLUDE_DIR)
+# set the SEC_AAP_IAM_INCLUDE_DIR SEC_AAP_IAM_LIBRARY variables as advanced
+mark_as_advanced(SEC_AAP_IAM_INCLUDE_DIR SEC_AAP_IAM_LIBRARY)

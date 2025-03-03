@@ -1,0 +1,8 @@
+import RB.VRTE.Diagnostics.DiagnosticConversation
+
+package RB.VRTE.Diagnostics.rb_dm {
+    component dia_vrteplugin_dcm {
+        // Ports for generic Dcm interfaces
+        provide DiagnosticConversation_rbdiag multiple id for DiagnosticConversation
+    }
+}

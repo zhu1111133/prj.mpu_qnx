@@ -1,0 +1,142 @@
+@startuml RuntimeDeployment
+set namespaceseparator ::
+!include ../../common/CustomSkin.iuml
+!include ClassIRuntimeObject.iuml
+
+'hide @unlinked
+
+class svc::crypto::ksp::deployment::HardwareEphemeralObject
+{
+    # ara::core::Result<IRuntimeObject::RuntimeData> GetFormattedDataFromRuntimeHandle(\n\
+        ksp::IKeyStorageProvider::CryptoObjectContainerProps targetFormat) const 
+    # template<typename T> ara::core::Result<void> \n\
+    updateContainer(ksp::IKeyStorageProvider::CryptoObject updateData, T updateFunc)
+
+    - std::size_t mContainerCapacity
+    - ksp::IKeyStorageProvider::CryptoObjectContainerProps mContainerInfo
+    - std::size_t mContentSize
+    - ksp::IKeyStorageProvider::CryptoObjectContainerProps mContentInfo
+    - bool mIsContentImportData
+    - IRuntimeObject::RuntimeHandle mContent
+    - HardwareEphemeralObjectManager::HardwareHandle mAuxiliaryDataHandle
+}
+
+class svc::crypto::ksp::deployment::HardwareEphemeralObjectManager
+{
+    using HardwareHandle = std::uint32_t
+    using RuntimeHandlerSptr = std::shared_ptr<providers::EphemeralKeyStorage>
+    using ObjectProps = ksp::IKeyStorageProvider::CryptoObjectContainerProps
+    - ara::core::Map<HardwareHandle, RuntimeHardwareData> mEphemeralObjectCollection
+
+    + static HardwareEphemeralObjectManager& GetInstance()
+
+    + ara::core::Result<void> DecrementReferenceCount(HardwareHandle handle)
+    + ara::core::Result<void> IncrementReferenceCount(HardwareHandle handle)
+    + ara::core::Result<void> ClearHardwareHandle(HardwareHandle handle)
+
+    + ara::core::Result<RuntimeHandlerSptr> GetDataHandler(HardwareHandle handle) const
+    + ara::core::Result<IRuntimeObject::RuntimeData> GetData(HardwareHandle handle) const
+    + ara::core::Result<ObjectProps> GetDataInfo(HardwareHandle handle) const
+    + ara::core::Result<RuntimeHandlerSptr>\n\
+    GetEphemeralKeyManager(ara::crypto::ipc::crypto_providers::CryptoProviderId provider) const
+
+    + ara::core::Result<HardwareHandle> InsertRuntimeHardwareData(\n\
+        IRuntimeObject::RuntimeData ephemeralData,\n\
+        ksp::IKeyStorageProvider::CryptoObjectContainerProps ephemeralDataInfo,\n\
+        RuntimeHandlerSptr ephemeralDataHandler)
+    
+    
+}
+
+class svc::crypto::ksp::deployment::RuntimeHardwareData $spotType
+{
+    std::uint32_t referenceCount
+    IRuntimeObject::RuntimeData data
+    ksp::IKeyStorageProvider::CryptoObjectContainerProps props
+    RuntimeHandlerSptr handler
+}
+
+Interface svc::crypto::providers::EphemeralKeyStorage
+{
+    using Uptr = std::unique_ptr<EphemeralKeyStorage>
+
+    + ~EphemeralKeyStorage() = default
+
+    + {abstract} ara::core::Result<ksp::IKeyStorageProvider::CryptoObject> \n\
+    CreateEphemeralSlot(const ksp::IKeyStorageProvider::CryptoObject& iSlotData, \n\
+    const ksp::IKeyStorageProvider::CryptoObject& iSlotInputData, std::uint32_t iUpdateCounter = 0) 
+
+    + {abstract} ara::core::Result<ksp::IKeyStorageProvider::CryptoObject> \n\
+    CopyToEphemeralSlot(const ksp::IKeyStorageProvider::CryptoObject& iDestinationSlotData, \n\
+    const ksp::IKeyStorageProvider::CryptoObject& iSourceSlotData,\n\
+    std::uint32_t iUpdateCounter = 0) 
+
+    + {abstract} ara::core::Result<ksp::IKeyStorageProvider::CryptoObject> \n\
+    DuplicateEphemeralSlot(const ksp::IKeyStorageProvider::CryptoObject& iSourceSlotData) 
+
+    + {abstract} ara::core::Result<ksp::IKeyStorageProvider::CryptoObject> \n\
+    ImportToEphemeralSlot(const ksp::IKeyStorageProvider::CryptoObject& iSlotData,\n\
+    const ksp::IKeyStorageProvider::CryptoObject& iImportData, std::uint32_t iUpdateCounter = 0) 
+
+    + {abstract} ara::core::Result<void> Clear(const ksp::IKeyStorageProvider::CryptoObject& iSlotData) 
+
+    + {abstract} ara::core::Result<ksp::IKeyStorageProvider::CryptoObject> \n\
+    GetPlainTextKey(const ksp::IKeyStorageProvider::CryptoObject& iSlotData) const 
+
+    + {abstract} ara::core::Result<ksp::IKeyStorageProvider::CryptoObject> \n\
+    ExportKey(const ksp::IKeyStorageProvider::CryptoObject& iSlotData) const  
+}
+
+class svc::crypto::providers::CryptoProviderRegistryFactory
+{
+    + static CryptoProviderRegistry& GetInstance()
+}
+
+class svc::crypto::providers::CryptoProviderRegistry
+{
+    + const Factory* GetFactory(ara::crypto::ipc::crypto_providers::CryptoProviderId provider)
+    + bool Init(const std::string& providersLibPath)
+    + void Deinit()
+}
+
+class svc::crypto::providers::Factory
+{
+    + PersistentKeyStorage::Uptr CreatePersistentKeyStorage() const
+    + EphemeralKeyStorage::Uptr CreateEphemeralKeyStorage() const
+    ..
+    + otherCryptoPrimitveCtxs
+}
+
+svc::crypto::ksp::deployment::IRuntimeObject <|-- svc::crypto::ksp::deployment::HardwareEphemeralObject
+
+
+package svc::crypto::ksp::deployment
+{
+    note left of HardwareEphemeralObject
+    RuntimeKeyStore handler which is used
+    in case of RT_HARDWARE deployment of
+    keys. This is a runtime only deployment
+    where the key data is stored inside the
+    hardware. The handler holds in heap only
+    the keymetadata to identify or retrieve 
+    the key for crypto operation. All calls
+    of key handling are routed to the underlying
+    EphemeralKeyStorage interface of the
+    respective provider
+    end note
+
+    
+}
+
+svc::crypto::ksp::deployment::RuntimeHardwareData -o svc::crypto::ksp::deployment::HardwareEphemeralObjectManager
+
+svc::crypto::ksp::deployment::HardwareEphemeralObject o-- svc::crypto::ksp::deployment::HardwareEphemeralObjectManager
+svc::crypto::ksp::deployment::HardwareEphemeralObjectManager --> svc::crypto::providers::CryptoProviderRegistryFactory
+svc::crypto::providers::CryptoProviderRegistryFactory --> svc::crypto::providers::CryptoProviderRegistry
+svc::crypto::providers::CryptoProviderRegistry *-- svc::crypto::providers::Factory
+svc::crypto::providers::Factory --> svc::crypto::providers::hardware::EphemeralKeyStorageProvider
+svc::crypto::providers::EphemeralKeyStorage <|-- svc::crypto::providers::hardware::EphemeralKeyStorageProvider
+svc::crypto::ksp::deployment::HardwareEphemeralObjectManager "1" *-- "*" svc::crypto::providers::EphemeralKeyStorage : uses >
+
+
+@enduml

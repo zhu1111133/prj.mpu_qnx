@@ -1,0 +1,19 @@
+@startuml ClassIDeploymentManager
+'set namespaceseparator ::
+interface svc::crypto::ksp::IDeploymentManager{
+    using Sptr = std::shared_ptr<IDeploymentManager>
+
+    + ~IDeploymentManager()
+
+    + {abstract}ara::core::Result<ara::crypto::ksp::deployment::IPersistantKeyManager::Sptr> getPersistantKeyDeploymentManager(\n\
+                KeySlotId keyslotId) const 
+                
+    + {abstract}ara::core::Result<ara::crypto::ksp::deployment::IRuntimeObject::Sptr> getRuntimeKeyDeploymentManager(\n\
+                const ksp::IKeyStorageProvider::CryptoObjectContainerProps& materialProps) const 
+
+    + {abstract}ara::core::Result<bool> checkCryptoDeploymentCompatibility(KeySlotId fromKeyslotId, CryptoObjectContainerProps toProps) const
+    + {abstract}ara::core::Result<bool> checkCryptoDeploymentCompatibility(CryptoObjectContainerProps fromProps, KeySlotId toKeyslotId) const
+    + {abstract}ara::core::Result<bool> checkCryptoDeploymentCompatibility(CryptoObjectContainerProps fromProps, CryptoObjectContainerProps toProps) const
+}
+
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+
+hide footbox
+
+box "FG Notification of process unexpected termination outisde a state transition" #white
+
+participant ":ApplicationLauncher" as apl
+participant ":FGM" as fgm
+participant ":FGCTRL" as fgctrl
+participant ":StateClient lib" as stateclientlib
+
+apl -> apl: Notifiers::Call(accessor)
+
+activate apl
+activate fgm
+
+apl -> fgm: AppInstStatusChanged(&appInstId, &appInstStatus)
+
+activate fgctrl
+
+fgm -> fgctrl: HandleAppInstStatusChange(&appInstId, &appInstStatus)
+
+deactivate fgm
+
+
+group Handle process unexpected termination
+    fgctrl -> fgctrl: Log process unexpected termination during state
+    fgctrl -> fgctrl: Set function group state to undefined state
+    fgctrl -> fgctrl: Report the configured executionError
+    fgctrl -> stateclientlib: undefinedStateCallback()
+end
+
+deactivate fgctrl
+deactivate apl
+
+end box
+
+@enduml

@@ -1,0 +1,77 @@
+@startuml
+skinparam groupInheritance 1
+skinparam linetype polyline
+skinparam DefaultFontSize 24
+
+set namespaceSeparator ::
+class exm::pdbp::ProcessDataBaseProvider {
+__ Variables __
+- ara::core::Map m_ProcessToIdMappings
+- ara::core::Map m_FunctionGroupStateToIdMappings
+- pipc_sa::shmem::MappedPtr m_ProcessDatabaseMap;
+__ Methods __
++  ProcessDataBaseProvider( )
++  ProcessDataBaseProvider(ProcessDataBaseProvider const&)
++  ProcessDataBaseProvider(ProcessDataBaseProvider&& ProcessDataBaseProvider&&)
++  ~ProcessDataBaseProvider( )
++ ara::core::Result Init( )
++ ara::core::Result WriteProcessDataBase( )
++ ara::core::Result CleanProcessDataBase( )
++ bool AppendProcessWithId(ara::core::String& f_processArPath, exm::AppInstId f_processId)
++ bool AppendFuncGroupStateWithId(ara::core::String& f_funcGroupStateArPath, int16_t f_funcGroupStateId)
+__ Operators __
++ ProcessDataBaseProvider& = ProcessDataBaseProvider& other
++ ProcessDataBaseProvider& = ProcessDataBaseProvider&& other
+}
+exm::pdbp::IProcessDataBaseProvider <|-- exm::pdbp::ProcessDataBaseProvider
+
+/'
+class exm::psn::IProcessStateNotifier {
+__ Variables __
+__ Methods __
++  IProcessStateNotifier( )
++  IProcessStateNotifier(IProcessStateNotifier const&)
++  IProcessStateNotifier(IProcessStateNotifier&& IProcessStateNotifier&&)
++  ~IProcessStateNotifier( )
++ ara::core::Result Init( )
++ ara::core::Result QueuePosixProcess(exm::psc::PosixProcess& f_posixProcess)
+__ Operators __
++ IProcessStateNotifier& = IProcessStateNotifier& other
++ IProcessStateNotifier& = IProcessStateNotifier&& other
+}
+'/
+class exm::pdbp::IProcessDataBaseProvider {
+__ Variables __
+__ Methods __
++  IProcessDataBaseProvider( )
++  IProcessDataBaseProvider(IProcessDataBaseProvider const&)
++  IProcessDataBaseProvider(IProcessDataBaseProvider&& IProcessDataBaseProvider&&)
++  ~IProcessDataBaseProvider( )
++ ara::core::Result Init( )
++ ara::core::Result WriteProcessDataBase( )
++ ara::core::Result CleanProcessDataBase( )
++  AppendProcessWithId(ara::core::String& f_processArPath, exm::AppInstId f_processId)
++  AppendFuncGroupStateWithId(ara::core::String& f_funcGroupStateArPath, int16_t f_funcGroupStateId)
+__ Operators __
++ IProcessDataBaseProvider& = IProcessDataBaseProvider& other
++ IProcessDataBaseProvider& =  IProcessDataBaseProvider &&other
+} 
+class exm::psn::ProcessStateNotifier {
+__ Variables __
+- pipc_sa::pimp::Socket m_EXM_PHM_socket
+- ara::core::String m_socket_name
+__ Methods __
++  ProcessStateNotifier( )
++  ProcessStateNotifier(ProcessStateNotifier const&)
++  ProcessStateNotifier(ProcessStateNotifier&& ProcessStateNotifier&&)
++  ~ProcessStateNotifier( )
++ ara::core::Result Init( )
++ ara::core::Result QueuePosixProcess(exm::psc::PosixProcess& f_posixProcess)
++ ara::core::String getSocketName( )
++ void setSocketName(ara::core::String& name)
+__ Operators __
++ ProcessStateNotifier& = ProcessStateNotifier& other
++ ProcessStateNotifier& = ProcessStateNotifier&& other
+}
+exm::psn::ProcessStateNotifier o-- pipc_sa::pimp::Socket
+@enduml

@@ -1,0 +1,59 @@
+import AUTOSAR.StdTypes.int16_t
+import AUTOSAR.StdTypes.int8_t
+import AUTOSAR.StdTypes.string
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.IF_FS_01
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.IF_FS_02
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.IF_KVS_01
+
+package RB.VRTE.PER.APP_DESIGN.APP_SWC_TYPE{
+	component update_backup_operations {
+		require KVS_01 for IF_KVS_01{
+			Key1_i8 = -128
+			Key2_i16 = -32767
+			Key3_string = "Prenom Nom"
+		}
+		require FS_01 for IF_FS_01
+		require FS_02 for IF_FS_02
+	}
+}
+package RB.VRTE.PER.APP_DESIGN.INTERFACES {
+	interface<PerKeyValueStorage> IF_KVS_01 {
+		minimumSustainedSize = 1024
+		redundancy = NONE	
+		updateStrategy = KEEP_EXISTING
+		dataElement Key1_i8 of int8_t = {
+			updateStrategy = KEEP_EXISTING
+		}
+		dataElement Key2_i16 of int16_t = {
+			updateStrategy = KEEP_EXISTING
+		}
+		dataElement Key3_string of string = {
+		}
+		dataTypeForSerializationRefs of int8_t
+	}
+	interface<PerFileStorage> IF_FS_01 {
+		fileType = TEXT_FILE
+		maxNumberOfFiles = 3
+		minimumSustainedSize = 1024
+		redundancy = NONE
+		updateStrategy = KEEP_EXISTING
+		fileElement File_01 = {
+			contentURI = "/opt/vrte/apps/update_backup_operations/var/initial/fs_01/file_01",
+			fileName = "File_01",
+			updateStrategy = KEEP_EXISTING
+		}	
+	}
+
+	interface<PerFileStorage> IF_FS_02 {
+		fileType = TEXT_FILE
+		maxNumberOfFiles = 3
+		minimumSustainedSize = 1024
+		redundancy = NONE
+		updateStrategy = KEEP_EXISTING
+		fileElement File_01 = {
+			contentURI = "/opt/vrte/apps/update_backup_operations/var/initial/fs_02/file_01",
+			fileName = "File_01",
+			updateStrategy = KEEP_EXISTING
+		}	
+	}
+}

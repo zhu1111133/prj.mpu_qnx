@@ -1,0 +1,9 @@
+{
+ "options": [],
+ "root": {
+  "name": "xc-eco-prj10-src-r24-08",
+  "version": "17.1.2_qnx8",
+  "user": "vrte-ci-prj10",
+  "channel": "tools"
+ }
+}

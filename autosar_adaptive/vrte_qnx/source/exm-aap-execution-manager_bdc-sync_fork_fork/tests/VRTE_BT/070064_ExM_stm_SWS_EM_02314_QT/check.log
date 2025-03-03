@@ -1,0 +1,18 @@
+Successful state transition request to /FunctionGroups/DefaultFG/On
+SWS_EM_02314
+terminated() - unexpected termination of app Process process_A
+SWS_EM_02314
+Successful state transition request to /FunctionGroups/DefaultFG/Verify
+SWS_EM_02314
+process_C RUNNING
+SWS_EM_02314
+Successful state transition request to 'Undefined Function Group State'
+SWS_EM_02314
+terminated() - unexpected termination of app Process process_C
+SWS_EM_02314
+Successful state transition request to 'Undefined Function Group State'
+SWS_EM_02314
+terminated() - unexpected termination of app Process process_E
+SWS_EM_02314
+Successful state transition request to /FunctionGroups/DefaultFG/Off
+SWS_EM_02314

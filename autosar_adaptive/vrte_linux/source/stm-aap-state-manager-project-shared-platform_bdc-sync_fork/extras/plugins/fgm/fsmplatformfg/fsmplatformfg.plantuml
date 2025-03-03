@@ -1,0 +1,51 @@
+@startuml
+' generated file
+' command:
+'     ./scripts/fsm_parser/fsm_parser.py -p -i extras/plugins/fgm/fsmplatformfg/fsmplatformfg.fsm
+' version:
+'     2.4
+' datetime:
+'     2022-06-24 15:02:28.747258
+state TOPLEVEL {
+   state ErrorState {
+      ErrorState : evSetPlatformFgOn
+      ErrorState --> On : evSetStateSuccessOn
+      ErrorState : evSetPlatformFgOff
+      ErrorState --> Off : evSetStateSuccessOff
+   }
+
+   state Off {
+      Off : evSetPlatformFgOn
+      Off --> On : evSetStateSuccessOn
+      Off --> ErrorState : evSetStateFailedOn
+      Off : evSetPlatformFgVerify
+      Off --> Verify : evSetStateSuccessVerify
+      Off --> ErrorState : evSetStateFailedVerify
+   }
+
+   state On {
+      On : evSetPlatformFgOff
+      On --> Off : evSetStateSuccessOff
+      On --> ErrorState : evSetStateFailedOff
+      On : evSetPlatformFgVerify
+      On --> Verify : evSetStateSuccessVerify
+      On --> ErrorState : evSetStateFailedVerify
+   }
+
+   state Verify {
+      Verify : evSetPlatformFgOff
+      Verify --> Off : evSetStateSuccessOff
+      Verify --> ErrorState : evSetStateFailedOff
+      Verify : evSetPlatformFgOn
+      Verify --> On : evSetStateSuccessOn
+      Verify --> ErrorState : evSetStateFailedOn
+      Verify : evSetPlatformFgVerify
+      Verify --> Verify : evSetStateSuccessVerify
+      Verify --> ErrorState : evSetStateFailedVerify
+   }
+
+   [*] --> Off
+   TOPLEVEL --> ErrorState : evSetStateFailed
+}
+
+@enduml

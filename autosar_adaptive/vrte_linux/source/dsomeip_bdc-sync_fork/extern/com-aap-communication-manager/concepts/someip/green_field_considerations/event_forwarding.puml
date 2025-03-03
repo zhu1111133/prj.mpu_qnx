@@ -1,0 +1,22 @@
+@startuml event_forwarding
+skinparam handwritten true
+
+
+participant ServerApplication
+
+ServerApplication -> EventPublisherSomeIp: mySample = Allocate()
+EventPublisherSomeIp -> EventPublisherSomeIp: allocateOnInternalBuffer
+ServerApplication -> EventPublisherSomeIp: result = Send (mySample)
+EventPublisherSomeIp -> EventPublisherSomeIp: myEventPacket = createSomeIpPacket()
+EventPublisherSomeIp -> Server_IPC : chunk = allocate(myEventPacket.getBinarySize())
+EventPublisherSomeIp ->> server_gateway: send(myEventPacket)
+server_gateway -> server_gateway: lookup subscriber IP addresses, send
+server_gateway ->> client_gateway: myEventPacket
+client_gateway -> client_gateway: FindServiceOfEvent()
+client_gateway -> client_gateway: FindEGSubscribers()
+client_gateway -> Client_IPC : chunk = allocate(myEventPacket.getBinarySize())
+client_gateway ->> ClientApplication1: send(myEventPacket)
+client_gateway ->> ClientApplication2: send(myEventPacket)
+
+
+@enduml

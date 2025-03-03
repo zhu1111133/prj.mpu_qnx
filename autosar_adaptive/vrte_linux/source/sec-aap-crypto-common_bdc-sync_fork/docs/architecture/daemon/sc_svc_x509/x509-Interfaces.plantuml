@@ -1,0 +1,29 @@
+@startuml InterfaceDaemonx509
+
+set namespaceSeparator ::
+
+class svc::crypto::handlers::X509Provider {
+    +X509Provider(certstore::ICertificateContainer& container, ara::crypto::ipc::CryptoDataType* shmObj) = default
+    +ara::crypto::ipc::IPCReturnCode handleClientRequest(const ara::crypto::ipc::IPCRequest& req) override
+    '-certstore::ICertificateContainer& mCertContainerRef
+    '-ara::crypto::ipc::IPCReturnCode handleX509ParseCertificate()
+    '-ara::crypto::ipc::IPCReturnCode handleX509ProviderImport()
+    '-ara::crypto::ipc::IPCReturnCode handleX509ProviderImportVolatile()
+    '-ara::crypto::ipc::IPCReturnCode handleX509ProviderLoadCertificate()
+    '-ara::crypto::ipc::IPCReturnCode handleX509ProviderCleanupVolatileStorage()
+    '-ara::crypto::ipc::IPCReturnCode handleX509ProviderRemove()
+    '-ara::crypto::ipc::IPCReturnCode handleX509FindCertBySN()
+    '-ara::crypto::ipc::IPCReturnCode handleX509VerifyCert()
+}
+
+abstract class svc::crypto::handlers::Handler {
+    +Handler(ara::crypto::ipc::crypto_providers::CryptoProviderId serviceProvider, ara::crypto::ipc::CryptoDataType* shmObj)
+    +{abstract}ara::crypto::ipc::IPCReturnCode handleClientRequest(const ara::crypto::ipc::IPCRequest& req)=0
+    +{abstract}~Handler()=default
+    #ara::crypto::ipc::crypto_providers::CryptoProviderId mServiceProvider
+    #ara::crypto::ipc::CryptoDataType* mShmObj
+}
+
+svc::crypto::handlers::Handler <|-- svc::crypto::handlers::X509Provider
+
+@enduml

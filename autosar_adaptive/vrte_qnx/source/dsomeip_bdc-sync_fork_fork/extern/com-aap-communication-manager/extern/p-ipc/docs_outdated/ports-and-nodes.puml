@@ -1,0 +1,22 @@
+@startuml
+
+cloud {
+    component Port [
+    **Port**
+    ]
+
+    component Node [
+    **Node**
+    Build with a combination
+    of a pulse and a shmem.
+    ]
+
+    node "node's shared mem" as node_shm #Yellow {
+        database rx_queue
+    }
+
+    Port "*" -- "1" Node
+    Port "1" -- "1" rx_queue
+}
+
+@enduml

@@ -1,0 +1,11 @@
+prefix=
+exec_prefix=
+libdir=/lib
+includedir=/include
+
+Name: 
+Description: 
+Version: 0.1.0
+Libs: -L${libdir} -lcom-someip -lcom-someip-sd
+Cflags: -I${includedir}
+

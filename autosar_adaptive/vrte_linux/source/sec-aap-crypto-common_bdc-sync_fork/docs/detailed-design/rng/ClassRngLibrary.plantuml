@@ -1,0 +1,41 @@
+@startuml
+
+!include ../common/ClassCommonLibrary.plantuml
+
+class ara::crypto::cryp::RandomGeneratorCtxHandler{
+    +bool rngInit()
+    +bool rngFree()
+    +core::Vector<core::Byte> rngGenerate()
+}
+
+interface ara::crypto::cryp::RandomGeneratorCtx {
+    +{abstract}ExtensionService::Uptr GetExtensionService()
+    +{abstract}bool Seed()(2 overload)
+    +{abstract}bool SetKey()
+    +{abstract}bool AddEntropy()
+    +{abstract}ara::core::Result<ara::core::Vector<ara::core::Byte>> Generate()        
+}
+
+class ara::crypto::cryp::RandomGeneratorCtxImpl {
+    +ExtensionService::Uptr GetExtensionService()
+    +bool Seed()(2 overload)
+    +bool SetKey()
+    +bool AddEntropy()
+    +ara::core::Result<ara::core::Vector<ara::core::Byte>> Generate()
+    +bool IsInitialized()
+    +CryptoProvider& MyProvider()
+
+    -bool m_IsKeySet;
+    -std::unique_ptr<RandomGeneratorCtxHandler> m_handler;
+    -std::unique_ptr<ExtensionServiceImpl> m_ExtensionService;
+    -std::unique_ptr<CryptoPrimitiveIdImpl> m_PrimitiveId;
+    -CryptoProvider* m_Provider;
+}
+
+ara::crypto::cryp::CryptoContext <|-- ara::crypto::cryp::RandomGeneratorCtx
+ara::crypto::cryp::RandomGeneratorCtx <|-- ara::crypto::cryp::RandomGeneratorCtxImpl
+ara::crypto::cryp::RandomGeneratorCtxImpl *-- ara::crypto::cryp::RandomGeneratorCtxHandler
+
+ara::crypto::cryp::CryptoHandlerCommon <|-- ara::crypto::cryp::RandomGeneratorCtxHandler
+
+@enduml

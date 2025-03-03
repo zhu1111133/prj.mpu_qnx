@@ -1,0 +1,9 @@
+@startuml
+'Copyright (c) 2021 Robert Bosch GmbH. All rights reserved.
+
+title Interfaces of dia_vrte_flatcfg
+
+[dia_vrte_flatcfg] -- () "dia::ukernel::ConfigurationParser" 
+
+[dia_vrte_flatcfg] --( ()"flatcfg::Flatcfg"
+@enduml

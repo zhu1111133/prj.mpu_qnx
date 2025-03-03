@@ -1,0 +1,25 @@
+@startuml
+
+
+class  "GenericModuleInstantiation" as stminst {
+    actionListTimeout : 300
+}
+
+class "ActionList1" as alist1
+class "ActionList2" as alist2 {
+    actionListTimeout : 60
+}
+class "ActionList3" as alist3
+class "ActionList4" as alist4 {
+    actionListTimeout : 600
+}
+
+alist1 -u-o stminst
+alist2 -u-o stminst
+alist3 -u-o stminst
+alist4 -u-o stminst
+
+alist2 .. stminst : overrides
+alist4 .. stminst : overrides
+
+@enduml

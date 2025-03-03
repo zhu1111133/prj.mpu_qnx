@@ -1,0 +1,7 @@
+###### START ######
+app="arapipcd"
+waitstr=Starting.
+
+app=someip_domain_gateway
+waitstr=Starting SD Runtime
+###### END ######

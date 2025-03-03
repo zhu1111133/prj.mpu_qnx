@@ -1,0 +1,2 @@
+2023/09/01 06:45:25.749981  241279149 000 ECU1 COM SOIP log warn V 1 [Couldn't report state kRunning to EXM!]
+2023/09/01 06:46:29.485522  241916504 000 ECU1 COM pSOM log error V 6 [[ SOMEIP ][ threadID:140392146138880 ][ ERROR ][ worker_th11 ] could not accept new clients : Invalid argument { fd: 66 }]

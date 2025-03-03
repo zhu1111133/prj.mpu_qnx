@@ -1,0 +1,12 @@
+@startuml Publisher_States
+
+title Publisher States\n
+
+state "Offering" as kOffering : Immediate acknowledge of subscription requests
+state "Not Offering" as kNotOffering : Desired subscriptions set to subscription pending
+
+[*] -up-> kOffering
+kOffering -right-> kNotOffering : Stop offer subscription
+kNotOffering -left-> kOffering : Start offer subscription
+
+@enduml

@@ -1,0 +1,11 @@
+@startuml
+package secoc {
+    [SecOCAuthenticate]
+    [SecOCVerify]
+    [SecOCMac]
+}
+
+package fvmDummy {
+    [FVMImpl]
+}
+@enduml

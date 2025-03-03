@@ -1,0 +1,30 @@
+State transition request to /FunctionGroups/DefaultFG/On
+SWS_EM_EXT_090000
+Initiate a start request for Process process_A with id=1
+SWS_EM_EXT_100005
+Successful state transition request to /FunctionGroups/DefaultFG/Verify
+SWS_EM_EXT_090000
+Initiate a start request for Process process_B with id=3
+SWS_EM_EXT_100005
+Initiate a start request for Process process_C with id=4
+SWS_EM_EXT_100005
+Successful state transition request to /FunctionGroups/DefaultFG/Off
+SWS_EM_EXT_090000
+Removing process process_C
+SWS_EM_EXT_100001, SWS_EM_EXT_181216
+UCM IPC event arrived in callback.
+SWS_EM_EXT_100001, SWS_EM_EXT_181216
+ExM message swc : 'ucm-swc', action: 'install'
+SWS_EM_EXT_100001, SWS_EM_EXT_181216
+State transition request to /FunctionGroups/DefaultFG/On
+SWS_EM_EXT_090000
+Initiate a start request for Process process_A with id=1
+SWS_EM_EXT_100005
+Initiate a start request for Process process_B with id=3
+SWS_EM_EXT_100005
+Successful state transition request to /FunctionGroups/DefaultFG/Verify
+SWS_EM_EXT_090000, SWS_EM_EXT_100003
+Initiate a start request for Process process_D with id=5
+SWS_EM_EXT_100005
+Successful state transition request to /FunctionGroups/DefaultFG/Off
+SWS_EM_EXT_090000

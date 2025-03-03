@@ -1,0 +1,49 @@
+# \copyright  (c) $$DIAG_FILE_YEAR$$ Robert Bosch GmbH. All rights reserved.
+#
+
+cmake_minimum_required (VERSION $$DIAG_CMAKE_VERSION$$)
+
+# Name of the project and version number
+project ($$DIAG_CMAKE_PROJECT_NAME$$ $$DIAG_CMAKE_PROJECT_VERSION$$)
+
+
+###################################################################################################
+# add some default settings
+###################################################################################################
+include (${PROJECT_SOURCE_DIR}/../CMakeModules/default.cmake)
+include (${PROJECT_SOURCE_DIR}/../CMakeModules/doxygen.cmake)
+include (${PROJECT_SOURCE_DIR}/../CMakeModules/helpers.cmake)
+
+###################################################################################################
+# Header Files
+###################################################################################################
+set (
+   SOURCE_H
+$$DIAG_CMAKE_SOURCE_HEADER$$
+)
+
+set (
+   SOURCE_H_PRIVATE
+
+)
+
+###################################################################################################
+#  Source Files
+###################################################################################################
+set (
+   SOURCE_CPP
+$$DIAG_CMAKE_SOURCE_CPP$$
+)
+
+# ######################################################################################################################
+# Set Information
+# ######################################################################################################################
+DIAG_Plugin_Declare_V2 (
+   MAPNAME                 "$$DIAG_CMAKE_GEN_MAPNAME$$"
+   NAMESPACE               "$$DIAG_CMAKE_GEN_NAMESPACE$$"
+   TYPE                    "$$DIAG_CMAKE_GEN_TYPE$$"
+   ENTRY_CLASS_FILE_NAME   "$$DIAG_CMAKE_GEN_ENTRY_CLASS_FILE_NAME$$"
+   ENTRY_OBJECT_CLASS_NAME "$$DIAG_CMAKE_GEN_ENTRY_OBJECT_CLASS_NAME$$"
+   RUNTIME_DEPENDENCIES    $$DIAG_CMAKE_GEN_RUNTIME_DEPENDENCIES$$
+   INCLUDE_DEPENDENCIES    $$DIAG_CMAKE_GEN_INCLUDE_DEPENDENCIES$$
+)

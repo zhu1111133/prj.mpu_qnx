@@ -1,0 +1,41 @@
+@startuml
+
+cloud Network
+node "Adaptive Platform" {
+node "Sending Application" {
+  frame MySkeleton {
+    [S2SEventPublisherIoXSerialized]
+  }
+  note right of S2SEventPublisherIoXSerialized : ara_api, transformers, icx_if
+}
+
+node "Receiving Application" {
+  frame MyProxy {
+    [S2SEventSubscriberIoxSerialized]
+  }
+}
+
+node "SOMEIP gateway" {
+  [GenericEventGatewayPOSH2SOMEIP]
+  [GenericEventGatewaySOMEIP2POSH]
+  [SOMEIP]
+}
+
+
+
+[S2SEventPublisherIoXSerialized]-->[GenericEventGatewayPOSH2SOMEIP] : icx::|PDU|
+[S2SEventSubscriberIoxSerialized]<--[GenericEventGatewaySOMEIP2POSH] : icx::|PDU|
+[GenericEventGatewayPOSH2SOMEIP]->[SOMEIP]
+[GenericEventGatewaySOMEIP2POSH]<-[SOMEIP]
+[SOMEIP]->[Network] : IP::|H|PDU|
+[SOMEIP]<-[Network] : IP::|H|PDU|
+
+
+}
+
+node "Classic Platform"
+
+[Network]->[Classic Platform]
+[Network]<-[Classic Platform]
+
+@enduml

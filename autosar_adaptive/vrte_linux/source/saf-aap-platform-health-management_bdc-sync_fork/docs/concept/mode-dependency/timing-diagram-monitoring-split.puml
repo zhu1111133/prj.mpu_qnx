@@ -1,0 +1,38 @@
+@startuml
+
+concise "Function Group 1" as FG1
+robust "Process A" as A
+
+@0
+FG1 is OFF
+A is Idle
+
+@4
+FG1 is {-}
+A is Initializing
+
+
+@6
+A is Running
+
+@7
+FG1 is Running
+
+@14
+FG1 is {-}
+A is Terminating
+
+@16
+A is Terminated
+
+@16.1
+A is Idle
+
+
+highlight 4 to 6 #LightCyan : EXM and PHM are monitoring Process 'A'
+A@4 <-> @6 : Timeout check
+highlight 6 to 14 #LightCyan : \nPHM is monitoring Process 'A'
+A@4 <-> @14 : PHM Supervisions (Alive (kRun), Deadline, Logical)
+highlight 14 to 16 #LightBlue : EXM is monitoring Process 'A'
+A@14 <-> @16 : Timeout check
+@enduml

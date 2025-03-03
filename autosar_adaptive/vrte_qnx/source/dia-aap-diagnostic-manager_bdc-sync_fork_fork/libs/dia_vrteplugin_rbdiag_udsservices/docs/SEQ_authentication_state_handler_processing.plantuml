@@ -1,0 +1,84 @@
+@startuml authenticationStateHandler
+' @copyright 2023-2024 ETAS GmbH. All rights reserved.
+
+participant "dia::vrteplugin::rbdiag::udsservices::authentication::\nAuthenticationStateHandler" as stateHandler
+participant "dia::vrteplugin::rbdiag::udsservices::authentication::\nAuthenticationManager" as authenticationManager
+
+== Authenticate and set tester roles ==
+[->> stateHandler++: ara::com authenticate( clientAddress, roles )
+   stateHandler -> authenticationManager++: m_authenticationManager->assignRolesToClient( clientAddress, roles )
+   ref over authenticationManager
+      See sequence AuthenticationManager processing :: Assign roles to client
+   end ref
+   return
+return
+
+== Get tester authentication state  ==
+
+[->> stateHandler++: ara::com getState( clientAddress )
+   stateHandler -> authenticationManager++: m_authenticationManager->getState( clientAddress, authState )
+   ref over authenticationManager
+      See sequence AuthenticationManager processing :: Get authentication state of client
+   end ref
+   return
+   stateHandler -> stateHandler: promise = ara::core::Promise<DiagnosticAuthState>();
+   stateHandler -> stateHandler: promise.set_value( authState )
+return promise.get_future()
+
+== Revoke  ==
+
+[->> stateHandler++: ara::com revoke( clientAddress )
+   stateHandler -> authenticationManager++: m_authenticationManager->revoke( clientAddress )
+   ref over authenticationManager
+      See sequence AuthenticationManager processing :: Revoke roles of client
+   end ref
+   return
+return
+
+== Refresh  ==
+
+[->> stateHandler++: ara::com refresh( clientAddress )
+   stateHandler -> authenticationManager++: m_authenticationManager->refresh( clientAddress )
+   ref over authenticationManager
+      See sequence AuthenticationManager processing :: Refresh authentication timers
+   end ref
+   return
+return
+
+== Notify tester authentication state change ==
+ref over authenticationManager
+   See sequence AuthenticationManager processing :: Deauthenticate client
+end ref
+authenticationManager -> authenticationManager++: notifyState()
+   authenticationManager-> stateHandler++: onAuthenticationStateChange( clientAddress, authState )
+   stateHandler -> stateHandler++: m_authenticationStateNotifier.Send( authState )
+      stateHandler ->>[: send event update to ara::com
+      return
+   return
+return
+
+== Override default role ==
+[->> stateHandler++: ara::com OverrideDefaultRoles( clientAddress, roles, timeout )
+   stateHandler -> authenticationManager++: m_authenticationManager->assignOverrideDefaultRolesToClient( clientAddress, roles, timeout )
+   ref over authenticationManager
+      See sequence AuthenticationManager processing :: override default roles of client
+   end ref
+   return
+   stateHandler -> stateHandler: promise.set_value( outputOverrideDefaultRoles )
+return promise.get_future()
+
+== Set Dynamic Access List ==
+[->> stateHandler++: ara::com SetDynamicAccessList( f_clientAddress, f_dynamicAccessList )
+   stateHandler-> stateHandler: outputSetDynamicAccessList.result = ara_com::authentication::AuthenticationResult::kFailed;
+   stateHandler -> authenticationManager++: m_authenticationManager->assignDynamicAccessListToClient( f_clientAddress, f_dynamicAccessList )
+   ref over authenticationManager
+      See sequence AuthenticationManager processing :: update dynamic access list.
+   end ref
+   return
+   alt retVal == DIA_SUCCESS
+      stateHandler -> stateHandler:outputSetDynamicAccessList.result = ara_com::authentication::AuthenticationResult::kSuccess;
+   end
+   stateHandler -> stateHandler: promise.set_value( outputSetDynamicAccessList )
+return promise.get_future()
+
+@enduml

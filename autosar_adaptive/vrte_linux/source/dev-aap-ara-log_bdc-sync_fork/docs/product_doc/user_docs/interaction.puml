@@ -1,0 +1,41 @@
+@startuml
+
+
+package "Log Framework" {
+component "Log Framework Interface" as LFIC
+component "Log Framework Core" as  LFC
+component "COVESA DLT backend" as GDD
+}
+
+interface "Log Framework Interface" as LFI
+
+LFI -- LFIC
+
+actor  "Adaptive Platform Services\ne.g. Execution Management " as SER
+
+rectangle "Log Client" as LC
+rectangle "Console" as C
+rectangle "Persistent Storage" as PS
+
+actor "Adaptive Application" as AA1
+actor "Adaptive Application" as AAN
+
+
+AA1 ..> LFI : "<<flow>>\nLogs"
+AAN ..> LFI : "<<flow>>\nLogs"
+SER ..> LFI : "<<flow>>\nLogs"
+
+LFIC -> LFC
+LFC -> GDD
+
+GDD ..> LC :"<<flow>>\nLogs"
+GDD ..> PS : "<<flow>>\nLogs"
+LFC ..> C : "<<flow>>\nLogs"
+
+
+actor "Adaptive Application" as AAX
+note right of AAX
+A not logging application
+end note
+
+@enduml

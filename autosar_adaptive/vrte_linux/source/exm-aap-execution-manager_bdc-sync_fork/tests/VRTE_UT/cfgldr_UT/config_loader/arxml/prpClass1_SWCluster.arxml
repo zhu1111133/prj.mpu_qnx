@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00049.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="bf5ca17f-40ab-4121-9693-1e7779cd76c5">
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>SoftwareClusters</SHORT-NAME>
+              <ELEMENTS>
+                <SOFTWARE-CLUSTER>
+                  <SHORT-NAME>prp_class1_SWCL</SHORT-NAME>
+                  <CONTAINED-PROCESS-REFS>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/Process_1_A</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/Process_1_B</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/Process_1_C</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Process_1_D</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/Process_2</CONTAINED-PROCESS-REF>
+                  </CONTAINED-PROCESS-REFS>
+                </SOFTWARE-CLUSTER>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

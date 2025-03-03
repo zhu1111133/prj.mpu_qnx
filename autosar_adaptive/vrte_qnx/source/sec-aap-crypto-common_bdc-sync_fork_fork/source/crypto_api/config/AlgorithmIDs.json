@@ -1,0 +1,200 @@
+{
+  "algorithms_for_keys": [
+    {
+      "name": "AES-128",
+      "value": 1
+    },
+    {
+      "name": "AES-192",
+      "value": 2
+    },
+    {
+      "name": "AES-256",
+      "value": 3
+    },
+    {
+      "name": "RSA-2048",
+      "value": 4
+    },
+    {
+      "name": "RSA-3072",
+      "value": 5
+    },
+    {
+      "name": "RSA-4096",
+      "value": 6
+    },
+    {
+      "name": "ED25519",
+      "value": 7
+    },
+    {
+      "name": "SECP256R1",
+      "value": 8
+    },
+    {
+      "name": "CURVE25519",
+      "value": 9
+    }
+  ],
+  "algorithms_for_contexts": [
+    {
+      "category": "BlockCipher",
+      "primitives": [
+        "ECB/AES-128/PKCS7",
+        "ECB/AES-192/PKCS7",
+        "ECB/AES-256/PKCS7"
+      ]
+    },
+    {
+      "category": "StreamCipher",
+      "primitives": [
+        "CBC/AES-128/PKCS7",
+        "CBC/AES-192/PKCS7",
+        "CBC/AES-256/PKCS7",
+        "CTR/AES-128",
+        "CTR/AES-192",
+        "CTR/AES-256"
+      ]
+    },
+    {
+      "category": "MessageAuthenticationCode",
+      "primitives": [
+        "GMAC/AES-128",
+        "GMAC/AES-192",
+        "GMAC/AES-256",
+        "CMAC/AES-128",
+        "CMAC/AES-192",
+        "CMAC/AES-256",
+
+        "HMAC/SHA-1",
+        "HMAC/SHA-256",
+        "HMAC/SHA-384",
+        "HMAC/SHA-512"
+      ]
+    },
+    {
+      "category": "AuthCipher",
+      "primitives": [
+        "GCM/AES-128",
+        "GCM/AES-192",
+        "GCM/AES-256"
+      ]
+    },
+    {
+      "category": "DigitalSignature",
+      "primitives": [
+        "RSASSA/PSS,RSA-2048",
+        "RSASSA/PSS,SHA-1,RSA-2048",
+        "RSASSA/PSS,SHA-224,RSA-2048",
+        "RSASSA/PSS,SHA-256,RSA-2048",
+        "RSASSA/PSS,SHA-384,RSA-2048",
+        "RSASSA/PSS,SHA-512,RSA-2048",
+        "RSASSA/PKCS1-v1_5,RSA-2048",
+        "RSASSA/PKCS1-v1_5,SHA-1,RSA-2048",
+        "RSASSA/PKCS1-v1_5,SHA-224,RSA-2048",
+        "RSASSA/PKCS1-v1_5,SHA-256,RSA-2048",
+        "RSASSA/PKCS1-v1_5,SHA-384,RSA-2048",
+        "RSASSA/PKCS1-v1_5,SHA-512,RSA-2048",
+        "RSASSA/PSS,SHA-256,RSA-3072",
+        "RSASSA/PKCS1-v1_5,SHA-256,RSA-3072",
+        "RSASSA/PSS,SHA-256,RSA-4096",
+        "RSASSA/PKCS1-v1_5,SHA-256,RSA-4096",
+        "EDDSA/ED25519",
+        "ECDSA/SECP256R1/SHA-256"
+      ]
+    },
+    {
+      "category": "RandomNumberGenerator",
+      "primitives": [
+        "RNG/LOCAL",
+        "RNG/GLOBAL"
+      ]
+    },
+    {
+      "category": "Hashing",
+      "primitives": [
+        "SHA-1",
+        "SHA-224",
+        "SHA-256",
+        "SHA-384",
+        "SHA-512"
+      ]
+    },
+    {
+      "category": "KeyDerivationFunction",
+      "primitives": [
+        "PBKDF2",
+        "PBKDF2,SHA-1",
+        "PBKDF2,SHA-224",
+        "PBKDF2,SHA-256",
+        "PBKDF2,SHA-384",
+        "PBKDF2,SHA-512",
+        "PBKDF2,MD5",
+        "AES-MP",
+        "HKDF,SHA-1",
+        "HKDF,SHA-224",
+        "HKDF,SHA-256",
+        "HKDF,SHA-384",
+        "HKDF,SHA-512",
+        "HKDF,SHA3-224",
+        "HKDF,SHA3-256",
+        "HKDF,SHA3-384",
+        "HKDF,SHA3-512"
+      ]
+    },
+    {
+      "category": "KeyWrapping",
+      "primitives": [
+        "KEYWRAP/AES-128",
+        "KEYWRAP/AES-192",
+        "KEYWRAP/AES-256",
+        "SHE/LOAD-KEY"
+      ]
+    },
+    {
+      "category": "KeyAgreement",
+      "primitives": [
+        "ECDH-256"
+      ]
+    },
+    {
+      "category": "KeyEncapsulationMechanism",
+      "primitives": [
+        "KEM/RSA-2048",
+        "KEM/RSA-3072",
+        "KEM/RSA-4096",
+        "KEM/RSA-2048,AES-128",
+        "KEM/RSA-2048,AES-192",
+        "KEM/RSA-2048,AES-256",
+        "KEM/RSA-2048,AES-128,KDF2,SHA-256",
+        "KEM/RSA-2048,AES-192,KDF2,SHA-256",
+        "KEM/RSA-2048,AES-256,KDF2,SHA-256"
+      ]
+    },
+    {
+      "category": "SignatureEncoding",
+      "primitives": [
+      ]
+    },
+    {
+      "category": "MessageRecovery",
+      "primitives": [
+      ]
+    },
+    {
+      "category": "AsymmetricEncryption",
+      "primitives": [
+        "ENC/RSA-2048",
+        "ENC/RSA-2048/PKCS1-v1_5"
+      ]
+    },
+    {
+      "category": "AsymmetricDecryption",
+      "primitives": [
+        "DEC/RSA-2048",
+        "DEC/RSA-2048/PKCS1-v1_5"
+      ]
+    }
+  ]
+}

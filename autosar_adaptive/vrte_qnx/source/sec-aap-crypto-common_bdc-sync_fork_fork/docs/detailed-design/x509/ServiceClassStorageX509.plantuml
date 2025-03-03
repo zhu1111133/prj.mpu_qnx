@@ -1,0 +1,36 @@
+@startuml ServiceClassStorageX509
+
+namespace certstore {
+   interface IMemoryManager
+}
+
+namespace config {
+   class ConfigFactory
+   interface ICertManagerConfig
+   ICertManagerConfig --o ConfigFactory
+
+}
+
+package certificates {
+
+   package certstore {
+    class CertSlotManager
+    interface IRamCertContainer
+  }
+
+
+   X509Provider --> CertificateContainer
+
+   CertificateContainer --> CertificateIOIHandleId
+
+
+   CertificateContainer o-- IRamCertContainer : volatile
+   CertificateContainer o-- CertSlotManager : persistent
+
+   CertSlotManager --> config.ConfigFactory
+
+
+   IRamCertContainer o--  certstore.IMemoryManager
+
+}
+@enduml

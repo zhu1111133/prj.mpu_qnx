@@ -1,0 +1,86 @@
+import AUTOSAR.StdTypes.bool
+import AUTOSAR.StdTypes.uint8_t
+import AUTOSAR.StdTypes.uint16_t
+import AUTOSAR.StdTypes.uint64_t
+package com.testing.ct.e2e {
+
+	struct Group1 {
+		a of uint8_t
+	}
+
+	struct Group2 {
+		a of uint8_t
+		b of uint16_t
+	}
+
+	struct Group3 {
+		a of bool
+	}
+
+	struct Group4 {
+		a of uint64_t
+	}
+
+	struct Group5 {
+		a of uint8_t
+	}
+
+	struct GroupNoProfile {
+		a of uint8_t
+	}
+
+	struct StructS2S {
+		group1 of Group1
+		group2 of Group2
+		group3 of Group3
+		group4 of Group4
+		group5 of Group5
+        groupNoProfile of GroupNoProfile
+	}
+
+	interface TestConfigInterface namespace com.testing.ct.e2e {
+		event Event_Profile4  of uint8_t
+		event Event_Profile5  of uint8_t
+		event Event_Profile6  of uint8_t
+		event Event_Profile7  of uint8_t
+		event Event_Profile11 of uint8_t
+		event Event_NoProfile of uint8_t
+		event eventS2S of StructS2S
+		field Field_Profile4 of uint8_t(notify)
+		field Field_Profile5 of uint8_t(notify)
+		field Field_Profile6 of uint8_t(notify)
+		field Field_Profile7 of uint8_t(notify)
+		field Field_Profile11 of uint8_t(notify)
+		field Field_Profile4m of uint8_t(get set)
+		field Field_NoProfile of uint8_t(get notify set)
+	}
+
+	interface TestConfigInterface2 namespace com.testing.ct.e2e {
+		method MethodInOut_Profile4m(in in1 of uint8_t, out out1 of uint8_t)
+		method MethodOnlyOut_Profile4m(out out1 of uint8_t)
+		method MethodOnlyIn_Profile4m(in in1 of uint8_t) fireAndForget
+		method Method_Profile4m() fireAndForget
+		method Method_NoProfile(in in1 of uint8_t, out out1 of uint8_t)
+	}
+	
+	interface TestInterface namespace com.testing.ct.e2e {
+		method TestMethod(in testIn of uint8_t, out testOut of uint8_t)
+	}
+	
+	interface TestConfigNoMethodsInterface namespace com.testing.ct.e2e {
+		event EventNoMethods_Profile4  of uint8_t
+	}
+	
+	component app1 {
+		provide pp_TestConfigInterface id single for TestConfigInterface
+		require rp_TestConfigInterface id single for TestConfigInterface
+		provide pp_TestInterface id single for TestInterface
+		provide pp_TestConfigInterface2 id single for TestConfigInterface2
+		require rp_TestConfigInterface2 id single for TestConfigInterface2
+		provide pp_TestConfigNoMethodsInterface id single for TestConfigNoMethodsInterface
+	}
+	
+	component app2 {
+		provide pp_app2_TestInterface id single for TestInterface
+	}
+}

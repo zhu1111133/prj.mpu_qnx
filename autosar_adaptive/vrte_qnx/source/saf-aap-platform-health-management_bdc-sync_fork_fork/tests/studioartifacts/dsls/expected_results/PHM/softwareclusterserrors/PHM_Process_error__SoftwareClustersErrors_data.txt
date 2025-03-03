@@ -1,0 +1,73 @@
+file = {
+  name = null
+  refId = null
+  contextKey = null
+  fileName = softwareclusterserrors/PHM_Process_error__SoftwareClustersErrors
+  structureNode = PHM null: 6.0
+  containers = {
+    container = {
+      name = PhmSupervisedEntityInterface
+      contextKey = []
+      many = true
+      structureContainer = PhmSupervisedEntityInterface [2] : PhmSupervisedEntityInterface [13] : INDEX
+      datanodes = {
+        node = {
+          name = PhmSupervisedEntityInterface
+          refId = 0
+          contextKey = 0
+          structureNode = PhmSupervisedEntityInterface [13] : INDEX
+          attributes = {
+            attribute = {
+              name = instanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = instanceSpecifier [0] : string
+              values = [Executable_Error/RootSwComponentPrototype/se_error_port_0]
+            }
+            attribute = {
+              name = processShortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = processShortName [1] : string
+              values = [Process_error]
+            }
+            attribute = {
+              name = portPrototype
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = portPrototype [3] : string
+              values = [se_error_port_0]
+            }
+            attribute = {
+              name = interfacePath
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = interfacePath [4] : string
+              values = [phm_Process_error_381dc1514899e515]
+            }
+            attribute = {
+              name = refProcessIndex
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = refProcessIndex [5] : uint32
+              values = [0]
+            }
+            attribute = {
+              name = permittedUid
+              datatype = int32
+              enumtype = null
+              many = false
+              structureAttribute = permittedUid [6] : int32
+              values = [65534]
+            }
+          }
+        }
+      }
+    }
+  }
+}

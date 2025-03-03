@@ -1,0 +1,3 @@
+#!/bin/sh
+echo "Placeholder service_discovery_manager"
+sleep 30

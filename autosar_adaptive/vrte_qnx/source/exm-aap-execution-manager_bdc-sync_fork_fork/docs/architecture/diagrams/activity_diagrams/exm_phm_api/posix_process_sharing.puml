@@ -1,0 +1,72 @@
+@startuml
+|ProcessState\nProcess_A|
+start
+:STARTING;
+|ProcessState\nProcess_B|
+|ProcessStateNotifier|
+:prepare PosixProcess struct;
+|#AntiqueWhite|SharedMemory|
+:Store Process_A PosixProcess
+ID = 1
+FunctionGroupStateID = 10
+ProcessState = STARTING
+timestamp = xxxxxx;
+|ProcessState\nProcess_B|
+:STARTING;
+|ProcessStateNotifier|
+:prepare PosixProcess struct;
+|#AntiqueWhite|SharedMemory|
+:Store Process_B PosixProcess
+ID = 2
+FunctionGroupStateID = 10
+ProcessState = STARTING
+timestamp = xxxxxx;
+|ProcessStateClient|
+:polling routing
+from PHM;
+#lightblue:Reading phase starts
+**max 2 PosixProcess are available to be parsed by PHM!**;
+floating note right
+    at this point in time
+    only 2 PosixProcesses were stored
+end note
+:Get first PosixProcess stored;
+|#AntiqueWhite|SharedMemory|
+:Process_A PosixProcess
+ID = 1
+FunctionGroupStateID = 10
+ProcessState = STARTING
+timestamp = xxxxxx;
+|ProcessState\nProcess_A|
+:RUNNING;
+|ProcessStateNotifier|
+:prepare PosixProcess struct;
+|#AntiqueWhite|SharedMemory|
+#red:Process_A PosixProcess
+ID = 1
+FunctionGroupStateID = 10
+ProcessState = RUNNING
+timestamp = xxxxxx;
+floating note right
+    Not part of current
+    read routine
+    from PHM!!
+end note
+|ProcessStateClient|
+:Get next PosixProcess stored;
+floating note right
+    PHM can decide to continue
+    parsing the next available
+    PosixProcess or leave it to
+    the next polling call.
+end note
+|#AntiqueWhite|SharedMemory|
+:Process_B PosixProcess
+ID = 2
+FunctionGroupStateID = 10
+ProcessState = STARTING
+timestamp = xxxxxx;
+|ProcessStateClient|
+#lightblue:stop polling call;
+stop
+@enduml

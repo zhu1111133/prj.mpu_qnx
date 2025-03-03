@@ -1,0 +1,18 @@
+@startuml
+
+node "IPC Component" {
+    component conimpl as "ara::crypto::ipc::udsshm::ConnectionImpl"
+    component conclient as "ara::crypto::ipc::udsshm::ConnectionClient"
+    component conserver as "ara::crypto::ipc::udsshm::ConnectionServer"
+    component listenerimpl as "ara::crypto::ipc::udsshm::ListenerImpl"
+    component acceptHandler as "ara::crypto::ipc::udsshm::AcceptHandler"
+    interface Connection
+
+    listenerimpl *-- acceptHandler
+    Listener --() listenerimpl
+    Connection --() conimpl
+    conimpl <|-- conclient
+    conimpl <|-- conserver
+}
+
+@enduml

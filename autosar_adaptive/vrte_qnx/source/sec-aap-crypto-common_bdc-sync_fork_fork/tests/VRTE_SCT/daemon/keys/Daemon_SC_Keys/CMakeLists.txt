@@ -1,0 +1,3 @@
+add_subdirectory(SCTDaemonKeySlotHandler)
+add_subdirectory(SCTDaemonKeyStorageProvider)
+add_subdirectory(SCTDaemonKSPHandler)

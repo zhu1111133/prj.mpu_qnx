@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <ADMIN-DATA>
+    <USED-LANGUAGES>
+      <L-10 L="EN" xml:space="preserve">EN</L-10>
+    </USED-LANGUAGES>
+    <DOC-REVISIONS>
+      <DOC-REVISION>
+        <REVISION-LABEL>2.0.0_CAP_AP_Example;AR20-11</REVISION-LABEL>
+        <ISSUED-BY>RB</ISSUED-BY>
+        <DATE>2020-12-16</DATE>
+      </DOC-REVISION>
+    </DOC-REVISIONS>
+  </ADMIN-DATA>
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>bosch</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>C1</SHORT-NAME>
+          <ELEMENTS>
+            <PHM-HEALTH-CHANNEL-INTERFACE>
+              <SHORT-NAME>IXHealthChannel</SHORT-NAME>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">Example interface for a health channel - ARPath /bosch/C1/IXHealthChannelARPath /bosch/C1/IXHealthChannel</L-1>
+                </P>
+              </INTRODUCTION>
+              <IS-SERVICE>false</IS-SERVICE>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>com</SHORT-NAME>
+                  <SYMBOL>com</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>bosch</SHORT-NAME>
+                  <SYMBOL>bosch</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>examples</SHORT-NAME>
+                  <SYMBOL>examples</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>example2</SHORT-NAME>
+                  <SYMBOL>example2</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+              <STATUSS>
+                <PHM-HEALTH-CHANNEL-STATUS>
+                  <SHORT-NAME>HealthChannel1</SHORT-NAME>
+                  <INTRODUCTION>
+                    <P SI="any">
+                      <L-1 L="EN">ARPath /bosch/C1/IXHealthChannel/HealthChannel1</L-1>
+                    </P>
+                  </INTRODUCTION>
+                  <STATUS-ID>1</STATUS-ID>
+                </PHM-HEALTH-CHANNEL-STATUS>
+                <PHM-HEALTH-CHANNEL-STATUS>
+                  <SHORT-NAME>HealthChannel2</SHORT-NAME>
+                  <INTRODUCTION>
+                    <P SI="any">
+                      <L-1 L="EN">ARPath /bosch/C1/IXHealthChannel/HealthChannel2</L-1>
+                    </P>
+                  </INTRODUCTION>
+                  <STATUS-ID>2</STATUS-ID>
+                </PHM-HEALTH-CHANNEL-STATUS>
+              </STATUSS>
+            </PHM-HEALTH-CHANNEL-INTERFACE>
+            <PHM-RECOVERY-ACTION-INTERFACE>
+              <SHORT-NAME>IXRecovery</SHORT-NAME>
+              <IS-SERVICE>false</IS-SERVICE>
+              <RECOVERY>
+                <SHORT-NAME>recoveryOperation</SHORT-NAME>
+                <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+              </RECOVERY>
+            </PHM-RECOVERY-ACTION-INTERFACE>
+            <PHM-SUPERVISED-ENTITY-INTERFACE>
+              <SHORT-NAME>IXSupervisedEntity</SHORT-NAME>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">Example interface for supervised entities - ARPath /bosch/C1/IXSupervisedEntity</L-1>
+                </P>
+              </INTRODUCTION>
+              <IS-SERVICE>false</IS-SERVICE>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>com</SHORT-NAME>
+                  <SYMBOL>com</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>bosch</SHORT-NAME>
+                  <SYMBOL>bosch</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>examples</SHORT-NAME>
+                  <SYMBOL>examples</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>example2</SHORT-NAME>
+                  <SYMBOL>example2</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+              <CHECKPOINTS>
+                <PHM-CHECKPOINT>
+                  <SHORT-NAME>Checkpoint1</SHORT-NAME>
+                  <INTRODUCTION>
+                    <P SI="any">
+                      <L-1 L="EN">ARPath /bosch/C1/IXSupervisedEntity/Checkpoint1</L-1>
+                    </P>
+                  </INTRODUCTION>
+                  <CHECKPOINT-ID>1</CHECKPOINT-ID>
+                </PHM-CHECKPOINT>
+                <PHM-CHECKPOINT>
+                  <SHORT-NAME>Checkpoint2</SHORT-NAME>
+                  <INTRODUCTION>
+                    <P SI="any">
+                      <L-1 L="EN">ARPath /bosch/C1/IXSupervisedEntity/Checkpoint2</L-1>
+                    </P>
+                  </INTRODUCTION>
+                  <CHECKPOINT-ID>2</CHECKPOINT-ID>
+                </PHM-CHECKPOINT>
+                <PHM-CHECKPOINT>
+                  <SHORT-NAME>Checkpoint3</SHORT-NAME>
+                  <INTRODUCTION>
+                    <P SI="any">
+                      <L-1 L="EN">ARPath /bosch/C1/IXSupervisedEntity/Checkpoint3</L-1>
+                    </P>
+                  </INTRODUCTION>
+                  <CHECKPOINT-ID>3</CHECKPOINT-ID>
+                </PHM-CHECKPOINT>
+              </CHECKPOINTS>
+            </PHM-SUPERVISED-ENTITY-INTERFACE>
+          </ELEMENTS>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>P1</SHORT-NAME>
+          <ELEMENTS>
+            <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+              <SHORT-NAME>Checker</SHORT-NAME>
+              <PORTS>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>ppRecovery</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="PHM-RECOVERY-ACTION-INTERFACE">/bosch/C1/IXRecovery</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>rpHealthChannel1</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="PHM-HEALTH-CHANNEL-INTERFACE">/bosch/C1/IXHealthChannel</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>rpHealthChannel2</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="PHM-HEALTH-CHANNEL-INTERFACE">/bosch/C1/IXHealthChannel</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>rpSupervisedEntity1</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="PHM-SUPERVISED-ENTITY-INTERFACE">/bosch/C1/IXSupervisedEntity</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>rpSupervisedEntity2</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="PHM-SUPERVISED-ENTITY-INTERFACE">/bosch/C1/IXSupervisedEntity</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+              </PORTS>
+            </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+            <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+              <SHORT-NAME>Sender</SHORT-NAME>
+              <PORTS>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>rpHealthChannel1</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="PHM-HEALTH-CHANNEL-INTERFACE">/bosch/C1/IXHealthChannel</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>rpHealthChannel2</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="PHM-HEALTH-CHANNEL-INTERFACE">/bosch/C1/IXHealthChannel</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>rpSupervisedEntity1</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="PHM-SUPERVISED-ENTITY-INTERFACE">/bosch/C1/IXSupervisedEntity</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>rpSupervisedEntity2</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="PHM-SUPERVISED-ENTITY-INTERFACE">/bosch/C1/IXSupervisedEntity</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+              </PORTS>
+            </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+          </ELEMENTS>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>PHM</SHORT-NAME>
+          <ELEMENTS>
+            <PLATFORM-HEALTH-MANAGEMENT-CONTRIBUTION>
+              <SHORT-NAME>PHMContribution1</SHORT-NAME>
+              <INTRODUCTION>
+                <P SI="any">
+                  <L-1 L="EN">Example PHM contribution - ARPath /bosch/PHM/PHMContribution1</L-1>
+                </P>
+              </INTRODUCTION>
+              <CHECKPOINTS>
+                <SUPERVISION-CHECKPOINT>
+                  <SHORT-NAME>SupervisionCheckpoint1</SHORT-NAME>
+                  <INTRODUCTION>
+                    <P SI="any">
+                      <L-1 L="EN">ARPath /bosch/PHM/PHMContribution1/SupervisionCheckpoint1</L-1>
+                    </P>
+                  </INTRODUCTION>
+                  <CHECKPOINT-ID>1</CHECKPOINT-ID>
+                  <PHM-CHECKPOINT-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/bosch/P1/E1/E1ASW</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/bosch/P1/CompositionA/cptSender</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                    <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/bosch/P1/Sender/rpSupervisedEntity1</CONTEXT-R-PORT-PROTOTYPE-REF>
+                    <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/bosch/C1/IXSupervisedEntity/Checkpoint1</TARGET-PHM-CHECKPOINT-REF>
+                  </PHM-CHECKPOINT-IREF>
+                  <PROCESS-REF DEST="PROCESS">/bosch/P1/P1</PROCESS-REF>
+                </SUPERVISION-CHECKPOINT>
+              </CHECKPOINTS>
+              <GLOBAL-SUPERVISIONS>
+                <GLOBAL-SUPERVISION>
+                  <SHORT-NAME>GlobalSupervision1</SHORT-NAME>
+                  <INTRODUCTION>
+                    <P SI="any">
+                      <L-1 L="EN">ARPath /bosch/PHM/PHMContribution1/GlobalSupervision1</L-1>
+                    </P>
+                  </INTRODUCTION>
+                  <ALIVE-SUPERVISIONS>
+                    <ALIVE-SUPERVISION>
+                      <SHORT-NAME>AliveSupervision11</SHORT-NAME>
+                      <INTRODUCTION>
+                        <P SI="any">
+                          <L-1 L="EN">ARPath /bosch/PHM/PHMContribution1/LocalSupervision1/AliveSupervision11</L-1>
+                        </P>
+                      </INTRODUCTION>
+                      <ALIVE-REFERENCE-CYCLE>7.7E-6</ALIVE-REFERENCE-CYCLE>
+                      <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/bosch/PHM/PHMContribution1/SupervisionCheckpoint1</CHECKPOINT-REF>
+                      <EXPECTED-ALIVE-INDICATIONS>0x1c</EXPECTED-ALIVE-INDICATIONS>
+                      <FAILED-REFERENCE-CYCLES-TOLERANCE>2</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                      <MAX-MARGIN>0x1f</MAX-MARGIN>
+                      <MIN-MARGIN>0x1a</MIN-MARGIN>
+                    </ALIVE-SUPERVISION>
+                  </ALIVE-SUPERVISIONS>
+                  <DEADLINE-SUPERVISIONS>
+                    <DEADLINE-SUPERVISION>
+                      <SHORT-NAME>DeadlineSupervision11</SHORT-NAME>
+                      <INTRODUCTION>
+                        <P SI="any">
+                          <L-1 L="EN">ARPath /bosch/PHM/PHMContribution1/LocalSupervision1/DeadlineSupervision11</L-1>
+                        </P>
+                      </INTRODUCTION>
+                      <MAX-DEADLINE>INF</MAX-DEADLINE>
+                      <MIN-DEADLINE>0.7</MIN-DEADLINE>
+                      <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/bosch/PHM/PHMContribution1/GlobalSupervision1/CheckpointTransition11</TRANSITION-REF>
+                    </DEADLINE-SUPERVISION>
+                  </DEADLINE-SUPERVISIONS>
+                  <LOGICAL-SUPERVISIONS>
+                    <LOGICAL-SUPERVISION>
+                      <SHORT-NAME>LogicalSupervision11</SHORT-NAME>
+                      <INTRODUCTION>
+                        <P SI="any">
+                          <L-1 L="EN">ARPath /bosch/PHM/PHMContribution1/LocalSupervision1/LogicalSupervision11</L-1>
+                        </P>
+                      </INTRODUCTION>
+                      <INITIAL-CHECKPOINT-REFS>
+                        <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/bosch/PHM/PHMContribution1/SupervisionCheckpoint1</INITIAL-CHECKPOINT-REF>
+                      </INITIAL-CHECKPOINT-REFS>
+                      <FINAL-CHECKPOINT-REFS>
+                        <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/bosch/PHM/PHMContribution1/SupervisionCheckpoint1</FINAL-CHECKPOINT-REF>
+                      </FINAL-CHECKPOINT-REFS>
+                      <TRANSITION-REFS>
+                        <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/bosch/PHM/PHMContribution1/GlobalSupervision1/CheckpointTransition11</TRANSITION-REF>
+                      </TRANSITION-REFS>
+                    </LOGICAL-SUPERVISION>
+                  </LOGICAL-SUPERVISIONS>
+                  <SUPERVISION-MODES>
+                    <SUPERVISION-MODE>
+                      <SHORT-NAME>GlobalSupervision1Mode</SHORT-NAME>
+                      <ACTIVE-SUPERVISION-REFS>
+                        <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/bosch/PHM/PHMContribution1/GlobalSupervision1/AliveSupervision11</ACTIVE-SUPERVISION-REF>
+                        <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/bosch/PHM/PHMContribution1/GlobalSupervision1/DeadlineSupervision11</ACTIVE-SUPERVISION-REF>
+                        <ACTIVE-SUPERVISION-REF DEST="LOGICAL-SUPERVISION">/bosch/PHM/PHMContribution1/GlobalSupervision1/LogicalSupervision11</ACTIVE-SUPERVISION-REF>
+                      </ACTIVE-SUPERVISION-REFS>
+                      <EXPIRED-SUPERVISION-TOLERANCE>7.0</EXPIRED-SUPERVISION-TOLERANCE>
+                    </SUPERVISION-MODE>
+                  </SUPERVISION-MODES>
+                  <TRANSITIONS>
+                    <CHECKPOINT-TRANSITION>
+                      <SHORT-NAME>CheckpointTransition11</SHORT-NAME>
+                      <INTRODUCTION>
+                        <P SI="any">
+                          <L-1 L="EN">ARPath /bosch/PHM/PHMContribution1/LocalSupervision1/CheckpointTransition11</L-1>
+                        </P>
+                      </INTRODUCTION>
+                      <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/bosch/PHM/PHMContribution1/SupervisionCheckpoint1</SOURCE-REF>
+                      <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/bosch/PHM/PHMContribution1/SupervisionCheckpoint1</TARGET-REF>
+                    </CHECKPOINT-TRANSITION>
+                  </TRANSITIONS>
+                </GLOBAL-SUPERVISION>
+              </GLOBAL-SUPERVISIONS>
+              <HEALTH-CHANNELS>
+                <HEALTH-CHANNEL-SUPERVISION>
+                  <SHORT-NAME>HealthChannelSupervision1</SHORT-NAME>
+                  <INTRODUCTION>
+                    <P SI="any">
+                      <L-1 L="EN">ARPath /bosch/PHM/PHMContribution1/HealthChannelSupervision1</L-1>
+                    </P>
+                  </INTRODUCTION>
+                  <RECOVERY-NOTIFICATION>
+                    <SHORT-NAME>Notification1</SHORT-NAME>
+                    <INTRODUCTION>
+                      <P SI="any">
+                        <L-1 L="EN">ARPath /bosch/PHM/PHMContribution1/HealthChannelSupervision1/Notification1</L-1>
+                      </P>
+                    </INTRODUCTION>
+                    <RECOVERY-NOTIFICATION-TIMEOUT>1.1</RECOVERY-NOTIFICATION-TIMEOUT>
+                  </RECOVERY-NOTIFICATION>
+                  <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/bosch/PHM/PHMContribution1/GlobalSupervision1</SUPERVISION-REF>
+                </HEALTH-CHANNEL-SUPERVISION>
+              </HEALTH-CHANNELS>
+            </PLATFORM-HEALTH-MANAGEMENT-CONTRIBUTION>
+            <PHM-CONTRIBUTION-TO-MACHINE-MAPPING>
+              <SHORT-NAME>PHMContributionsOnMachine1</SHORT-NAME>
+              <MACHINE-REF DEST="MACHINE">/bosch/M1/M1_EcuA</MACHINE-REF>
+              <PHM-CONTRIBUTION-REFS>
+                <PHM-CONTRIBUTION-REF DEST="PLATFORM-HEALTH-MANAGEMENT-CONTRIBUTION">/bosch/PHM/PHMContribution1</PHM-CONTRIBUTION-REF>
+              </PHM-CONTRIBUTION-REFS>
+            </PHM-CONTRIBUTION-TO-MACHINE-MAPPING>
+            <RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+              <SHORT-NAME>RecoveryMapping1</SHORT-NAME>
+              <PROCESS-REF DEST="PROCESS">/bosch/P1/P1</PROCESS-REF>
+              <RECOVERY-ACTION-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/bosch/P1/E1/E1ASW</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/bosch/P1/CompositionA/cptChecker</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/bosch/P1/Checker/ppRecovery</TARGET-P-PORT-PROTOTYPE-REF>
+              </RECOVERY-ACTION-IREF>
+              <RECOVERY-NOTIFICATION-REF DEST="RECOVERY-NOTIFICATION">/bosch/PHM/PHMContribution1/HealthChannelSupervision1/Notification1</RECOVERY-NOTIFICATION-REF>
+            </RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

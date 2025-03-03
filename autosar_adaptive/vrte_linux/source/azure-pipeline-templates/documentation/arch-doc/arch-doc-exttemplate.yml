@@ -1,0 +1,315 @@
+# ********************************************************************************************************************
+# * COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+# * The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+# * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+# * All rights reserved in the event of the grant of a patent, utility model or design.                              *
+# ********************************************************************************************************************
+#  Generates html architecture documentation from the various supported input file formats and uploads it as a static
+#      web site to the defined static web site server.
+
+# ========================================================================
+#                              Parameters
+# ========================================================================
+---
+parameters:
+  - name: agent_pool
+    type: string
+    default: "vrte-system-team-agent-pool"
+
+  # picture file type that shall be generated from mermaid files, supported are png, svg
+  - name: mermaidgenpicfiletype
+    displayName: File type of mermaid generated files
+    type: string
+    default: png
+    values:
+      - png
+      - svg
+
+  - name: structurizrExportFormat
+    displayName: Export format from structurizr cli
+    type: string
+    default: plantuml/c4plantuml
+    values:
+      - plantuml/structurizr
+      - plantuml/c4plantuml
+      - plantuml/basic
+
+  - name: archrootpath
+    displayName: Relative path to architecture root folder, leave empty if doc, model, ... folders are in Git repo root. If given must end with a trailing slash!
+    type: string
+    default: ""
+
+  - name: serviceConnection
+    displayName: Service connection name for pulling docker images from the docker registry
+    type: string
+    default: "azure-customer-acr-service-connection-pull"
+
+  - name: docHubServiceConnection
+    type: string
+    default: cloudiadocasweb-azure-storage-account-service-connection
+
+  - name: shallPublishStaticWebsite
+    displayName: Shall publish generated doc to static web site
+    type: boolean
+    default: true
+
+  # Web server path for uploaded documentation: <branch_type>/AzureDEvOpsProject/<documentationName>/<sem_ver>
+
+  # By default the semantic version and the branch type (=maturity of srcs) is computed on the fly using some
+  # tooling that processes the src git repository. If that tooling cannot be used or the manual definition of the version
+  # and path part is preferred the following two params must be given a non empty value.
+  - name: branch_type
+    type: string # any alphanumeric string without spaces
+    default: ""
+  - name: sem_ver
+    type: string # should be a semver according to semver 2.0 definition but can be any alphanumeric string without spaces.
+    default: ""
+  - name: documentationName
+    displayName: Name of document, used for static website URL definition
+    type: string
+    default: $(Build.Repository.Name)
+
+  - name: preC4ModelProcessingSteps
+    type: stepList
+    default: []
+
+  - name: postC4ModelProcessingSteps
+    type: stepList
+    default: []
+
+  - name: preMermaidFilesProcessingSteps
+    type: stepList
+    default: []
+
+  - name: preSphinxBuildSteps
+    type: stepList
+    default: []
+
+  - name: skipStructurizrExport
+    displayName: Skip gen of plantuml from structurizr dsl?
+    type: boolean
+    default: false
+
+  # Is only used when sphinx_build_commands is no path to a script
+  - name: parallelDocsBuild
+    displayName: Runs sphinx-build with option to distribute build over auto number of CPUs
+    type: boolean
+    default: false
+  - name: shall_download_work_items
+    type: boolean
+    default: true
+  - name: exported_work_items_project_name
+    type: string
+    default: "VRTE-Infrastructure"
+  - name: exported_work_items_pipeline_id
+    type: number
+    default: 80
+  - name: sphinx_build_commands
+    displayName: Commands that shall be executed with `docker run <sphinx-image>`. Can be also a script
+    type: string
+    default: "sphinx-build -b html . build"
+  - name: publish_target_path
+    type: string
+    default: "build"
+  - name: html_folder_path_for_publishing
+    displayName: Output folder that is going to be deployed to static website. Default is 'publish_target_path'
+    type: string
+    default: "build"
+  - name: publish_artifact_name
+    type: string
+    default: "docs"
+
+  # Conan Package that contains process bundle for VRTE (e.g. vrte-docs-conf, docs_as_code_theme) that is installed into
+  # git repo root before the sphinx build is started.
+  # HINT: If empty string then nothing is done.
+  - name: vrte_process_bundle_package
+    displayName: Conan package containing VRTE process bundle
+    type: string
+    default: "vrte-process-bundle/2.0.0@vrte-ci/stable"
+
+  - name: validate_templates_repository
+    displayName: "Execute 'get-azure-pipeline-templates-reference-template.yml'"
+    type: boolean
+    default: true
+
+  # Docker run command options that are given (additional to the default ones) to the docker run cli command that executes
+  # the sphinx docker image to generate the documentation.
+  # These options are put to the call before the <sphinx_build_commands> and even before specifying the Docker image to execute.
+  # Typically this is used to specify Docker volume mounts.
+  - name: sphinx_docker_run_opts
+    type: string
+    default: ""
+
+# ========================================================================
+#                              Variables
+# ========================================================================
+variables:
+  - name: structurizrExportFormat
+    value: ${{ parameters.structurizrExportFormat }}
+
+  - name: archrootpath
+    value: ${{ parameters.archrootpath }}
+
+  - name: serviceEndpoint
+    value: ${{ parameters.serviceConnection }}
+
+  - name: dockerImgMermaid
+    value: vrte-base-images/minlag/mermaid-cli:8.13.4
+
+  - name: dockerImgStructurizrCli
+    value: vrte-build-images/structurizr_cli:1.20.1
+
+  - name: buildImageName
+    value: ubuntu2004-extended
+
+  - name: buildImageFolder
+    value: vrte-build-images
+
+  - name: buildImageTag
+    value: 2.0.5
+
+  - name: sphinxImageName
+    value: sphinxneeds
+
+  - name: sphinxImageFolder
+    value: vrte-build-images
+
+  - name: sphinxImageTag
+    value: 2.1.0
+
+  # Required by setup-conan-template.yml
+  - name: ForceUploadOption
+    value: ""
+
+  - template: /common/variables/branch-variables-template.yml
+
+# ========================================================================
+#                              Resources
+# ========================================================================
+resources:
+  containers:
+    - container: ${{ variables.buildImageName }}
+      image: ${{ variables.buildImageFolder }}/${{ variables.buildImageName }}:${{ variables.buildImageTag }}
+      endpoint: ${{ variables.serviceEndpoint }}
+      options: --hostname $(Agent.Name) -v /var/hostcache/:/host:rshared
+
+jobs:
+  ##################
+  #      JOB       #
+  ##################
+  - job: Generate_plantuml_from_structurizr_model
+    workspace:
+      clean: all  # clean up workspace: https://docs.microsoft.com/en-us/azure/devops/pipelines/process/phases?view=azure-devops&tabs=yaml#workspace
+    pool:
+      name: ${{ parameters.agent_pool }}
+    steps:
+      - checkout: self
+        clean: true
+        persistCredentials: true
+        path: s  # Multiple repositories changes folder structure on agents, therefore path: s
+        submodules: recursive
+
+      - template: /common/steps/get-docker-registry-name-template.yml
+      - template: /common/steps/get-doc-hub-account-name-template.yml
+
+      - task: Docker@2
+        inputs:
+          containerRegistry: $(serviceEndpoint)
+          command: "login"
+        displayName: "Login to docker registry"
+
+      - ${{ if ne(length(parameters.preC4ModelProcessingSteps), '0') }}:
+          - ${{ each step in parameters.preC4ModelProcessingSteps }}:
+              - ${{ step }}
+
+      - script: |
+          set -eu -o pipefail
+          cd $(Build.SourcesDirectory)/$(archrootpath)model
+          shopt -s nullglob
+          for f in *.dsl ; do docker run --rm -v "$(Build.SourcesDirectory)/$(archrootpath)model":/root/data $(dockerRegistryName)/$(dockerImgStructurizrCli) export --workspace /root/data/$f --format $(structurizrExportFormat) ; done
+          echo Replace absolute reference to c4 base puml files by local reference to avoid internet access
+          for f in *.puml ; do sed -i -e 's/include https:\/\/raw\.githubusercontent\.com\/plantuml-stdlib\/C4-PlantUML\/master\/C4/include C4/g' $(Build.SourcesDirectory)/$(archrootpath)model/$f ; done
+          mv -f *.puml $(Build.SourcesDirectory)/$(archrootpath)doc/puml/
+        displayName: "Export plantuml diagrams from architecture model"
+        condition: eq('${{ parameters.skipStructurizrExport }}', 'false')
+
+      - ${{ if ne(length(parameters.postC4ModelProcessingSteps), '0') }}:
+          - ${{ each step in parameters.postC4ModelProcessingSteps }}:
+              - ${{ step }}
+
+
+      - task: PublishPipelineArtifact@1
+        displayName: "Publish all PlantUML files"
+        inputs:
+          targetPath: "./$(archrootpath)doc/puml"
+          artifactName: "PlantUML-Diagram-Files"
+          parallel: true
+          accountName: $(docHubAccountName)
+          serviceConnection: ${{ parameters.docHubServiceConnection }}
+
+  ##########################
+  #       Prepare Job      #
+  ##########################
+  - template: /common/jobs/prepare-doc-job-template.yml
+    parameters:
+      vrte_process_bundle_package: ${{ parameters.vrte_process_bundle_package }}
+      validate_templates_repository: ${{ parameters.validate_templates_repository }}
+      compute_branch_type: ${{ eq(parameters.branch_type, '') }}
+      compute_sem_ver: ${{ eq(parameters.sem_ver, '') }}
+      Pool: ${{ parameters.agent_pool }}
+
+
+  ##########################
+  #       Doc Build Job    #
+  ##########################
+  - template: /common/jobs/doc-build-template.yml
+    parameters:
+      doc_build_pool: ${{ parameters.agent_pool }}
+      depends_on_jobs:
+        - Generate_plantuml_from_structurizr_model
+        - Prepare_Doc_Generation
+      condition: eq(dependencies.Prepare_Doc_Generation.result, 'Succeeded')
+      documentation_name: ${{ parameters.documentationName }}
+      parallel_docs_build: ${{ parameters.parallelDocsBuild }}
+      shall_download_work_items: ${{ parameters.shall_download_work_items }}
+      exported_work_items_project_name: ${{ parameters.exported_work_items_project_name }}
+      exported_work_items_pipeline_id: ${{ parameters.exported_work_items_pipeline_id }}
+      sphinx_build_commands: ${{ parameters.sphinx_build_commands }}
+      publish_target_path: ${{ parameters.publish_target_path }}
+      html_folder_path_for_publishing: ${{ parameters.html_folder_path_for_publishing }}
+      publish_artifact_name: ${{ parameters.publish_artifact_name }}
+      service_connection_publish_target: ${{ parameters.docHubServiceConnection}}
+      computed_branch_type: ${{ parameters.branch_type }}
+      sem_ver: ${{ parameters.sem_ver }}
+      shall_use_vrte_process_bundle: ${{ ne(parameters.vrte_process_bundle_package, '') }}
+      sphinx_docker_run_opts: ${{ parameters.sphinx_docker_run_opts }}
+
+      pre_sphinx_build_steps:
+
+        - task: DownloadPipelineArtifact@2
+          displayName: "_Download generated PlantUML files"
+          inputs:
+            source: "current"
+            artifact: "PlantUML-Diagram-Files"
+            path: "./$(archrootpath)doc/puml"
+            patterns: "structurizr*.puml"
+          condition: and(succeeded(), eq('${{ parameters.skipStructurizrExport }}', 'false'))
+
+        - ${{ if ne(length(parameters.preMermaidFilesProcessingSteps), '0') }}:
+          - ${{ each step in parameters.preMermaidFilesProcessingSteps }}:
+              - ${{ step }}
+
+        - script: |
+            set -eu -o pipefail
+            shopt -s nullglob
+            cd $(archrootpath)doc/mermaid
+            for f in *.mmd ; do docker run --rm -v $(Build.SourcesDirectory)/$(archrootpath)doc/mermaid:/work $(dockerRegistryName)/$(dockerImgMermaid) -i /work/$(basename -- "$f") -o /work/$(basename -- "$f").${{ parameters.mermaidgenpicfiletype }}; done
+            mv -f $(Build.SourcesDirectory)/$(archrootpath)doc/mermaid/*.${{ parameters.mermaidgenpicfiletype }} $(Build.SourcesDirectory)/$(archrootpath)doc/images || true
+          displayName: Generate pictures from mermaid files
+
+        - task: PublishPipelineArtifact@1
+          displayName: "Publish image files as pipeline artifact"
+          inputs:
+            targetPath: "./$(archrootpath)doc/images"
+            artifactName: "Image-Files"
+            parallel: true

@@ -1,0 +1,4 @@
+pytatoo == 0.6.*
+junit2html >= 30.1.3
+pytest-rerunfailures == 10.2
+junitparser == 3.0.*

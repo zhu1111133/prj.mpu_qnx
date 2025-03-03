@@ -1,0 +1,73 @@
+@startuml
+
+!include ../common/ClassCommonLibrary.plantuml
+
+package CryptoLibrary <<Rectangle>> {
+  interface VerifierPublicCtx
+  class VerifierPublicCtxImpl
+  class VerifierPublicCtxHandler
+  class ErrorHandlerVerifierPublicCtx
+}
+
+class VerifierPublicCtxHandler{
+    +VerifierPublicCtxHandler(ipc::Connection::Uptr conn)
+    +core::Result<bool> verify(ipc::ReqID reqId, ReadOnlyMemRegion signature, std::uint64_t hashFuncId, CryptoAlgId shaAlg);
+    +core::Result<bool> verifyWithValues(ipc::ReqID reqId, ReadOnlyMemRegion signature, ReadOnlyMemRegion value, CryptoAlgId shaAlg);
+}
+
+interface VerifierPublicCtx {
+    +{abstract}SignatureService::Uptr GetSignatureService()
+    +{abstract}ara::core::Result<bool> VerifyPrehashed(const HashFunctionCtx& hashFn, const Signature& signature, ReadOnlyMemRegion context = ReadOnlyMemRegion())
+    +{abstract}ara::core::Result<bool> Verify(ReadOnlyMemRegion value, ReadOnlyMemRegion signature, ReadOnlyMemRegion context = ReadOnlyMemRegion())
+    +{abstract}ara::core::Result<bool> VerifyPrehashed(CryptoAlgId hashAlgId, ReadOnlyMemRegion hashValue, const Signature& signature, ReadOnlyMemRegion context = ReadOnlyMemRegion())
+    +{abstract}ara::core::Result<bool> VerifyPrehashed(const HashFunctionCtx& hashFn, ReadOnlyMemRegion signature, ReadOnlyMemRegion context = ReadOnlyMemRegion())
+    +{abstract}ara::core::Result<void> SetKey(const PublicKey& key)
+
+}
+
+class VerifierPublicCtxImpl {
+    +VerifierPublicCtxImpl(AlgId iAlgId, CryptoProvider* cryptoProvider, ipc::Connection::Uptr conn)
+    +VerifierPublicCtxImpl(VerifierPublicCtxImpl&&) = default;
+    +VerifierPublicCtxImpl& operator=(VerifierPublicCtxImpl&&) = default;
+    +bool IsInitialized()
+    +SignatureService::Uptr GetSignatureService()
+    +CryptoPrimitiveId::Uptr GetCryptoPrimitiveId()
+    +core::Result<bool> Verify(ReadOnlyMemRegion value, ReadOnlyMemRegion signature, ReadOnlyMemRegion context = ReadOnlyMemRegion())
+    +core::Result<bool> VerifyPrehashed(const HashFunctionCtx& hashFn, const Signature& signature, ReadOnlyMemRegion context = ReadOnlyMemRegion())
+    +core::Result<bool> VerifyPrehashed(CryptoAlgId hashAlgId, ReadOnlyMemRegion hashValue, const Signature& signature, ReadOnlyMemRegion context = ReadOnlyMemRegion())
+    +core::Result<bool> VerifyPrehashed(const HashFunctionCtx& hashFn, ReadOnlyMemRegion signature, ReadOnlyMemRegion context = ReadOnlyMemRegion())
+    +core::Result<void> SetKey(const PublicKey& key)
+    +core::Result<void> Reset()
+    +CryptoProvider& MyProvider()
+
+    -core::Result<bool> verify(ReadOnlyMemRegion value, ReadOnlyMemRegion signature, ReadOnlyMemRegion context, core::Optional<std::uint64_t> hashFuncId)
+
+    -AlgId m_AlgId;
+    -bool m_IsKeySet;
+    -std::unique_ptr<SignatureServiceImpl> m_SignatureService;
+    -std::unique_ptr<CryptoPrimitiveIdImpl> m_PrimitiveId;
+    -std::unique_ptr<VerifierPublicCtxHandler> m_handler;
+    -std::unique_ptr<ErrorHandlerVerifierPublicCtx> m_ErrorHandler;
+    -CryptoProvider* m_Provider;
+
+}
+
+class ErrorHandlerVerifierPublicCtx{
+    +ErrorHandlerVerifierPublicCtx(std::uint32_t algId);
+    +core::Result<void> ValidateVerify(bool isInitialized);
+    +core::Result<void> ValidateVerifyPreHashed(bool hashFinished, std::uint64_t hashId);
+    +core::Result<void> ValidateVerifyPreHashedValue(std::uint64_t hashId,
+                                                    std::uint64_t signatureId);
+    +core::Result<void> ValidateSetKey(bool isKeySet);
+}
+
+
+ErrorHandlerCommon <|-- ErrorHandlerVerifierPublicCtx
+CryptoContext <|-- VerifierPublicCtx
+VerifierPublicCtx <|-- VerifierPublicCtxImpl
+VerifierPublicCtxImpl o-- VerifierPublicCtxHandler
+VerifierPublicCtxImpl *-- ErrorHandlerVerifierPublicCtx
+
+CryptoHandlerCommon <|-- VerifierPublicCtxHandler
+
+@enduml

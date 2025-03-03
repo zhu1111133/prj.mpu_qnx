@@ -1,0 +1,725 @@
+##############################################
+Component Tests for SC_Crypto_X509 in Lib Side
+##############################################
+
+****
+X509
+****
+
+.. test_spec:: X509Certificate
+   :id: TS_SCT_LIB_CRYPTO_X509_CERTIFIACTE
+   :status: accepted
+   :links: TS_BT_X509Certificate
+   :tests: SC_CRYPTO_X509, SC_X509_CERTIFICATEIMPL, SC_X509_CERTIFICATES
+
+   The X509 component on the API side realizes the public X509 interfaces as defined by AUTOSAR.
+   These interfaces are already tested as part of the X509 binary tests, which are linked in the test spec.
+   Thus a component test would be a duplication of the already existing binary tests.
+   Instead of creating these duplicates, we re-use the existing binary tests.
+
+.. test_spec:: X509DN
+   :id: TS_SCT_LIB_CRYPTO_X509_DN
+   :status: accepted
+   :links: TS_BT_X509DN
+   :tests: SC_CRYPTO_X509, SC_X509_X509DNIMPL, SC_X509_CERTIFICATES
+
+   The X509 component on the API side realizes the public X509 interfaces as defined by AUTOSAR.
+   These interfaces are already tested as part of the X509 binary tests, which are linked in the test spec.
+   Thus a component test would be a duplication of the already existing binary tests.
+   Instead of creating these duplicates, we re-use the existing binary tests.
+
+.. test_spec:: X509DnAPIs
+   :id: TS_SCT_LIB_CRYPTO_X509_DN_API
+   :status: accepted
+   :links: TS_BT_X509DnAPIs
+   :tests: SC_CRYPTO_X509, SC_X509_X509PROVIDERIMPL, SC_X509_CERTIFICATES
+
+   The X509 component on the API side realizes the public X509 interfaces as defined by AUTOSAR.
+   These interfaces are already tested as part of the X509 binary tests, which are linked in the test spec.
+   Thus a component test would be a duplication of the already existing binary tests.
+   Instead of creating these duplicates, we re-use the existing binary tests.
+
+.. test_spec:: X509ImportFindAPIs
+   :id: TS_SCT_LIB_CRYPTO_X509_IMPORT
+   :status: accepted
+   :links: TS_BT_X509ImportFindAPIs
+   :tests: SC_CRYPTO_X509, SC_X509_X509PROVIDERIMPL, SC_X509_CERTIFICATES
+
+   The X509 component on the API side realizes the public X509 interfaces as defined by AUTOSAR.
+   These interfaces are already tested as part of the X509 binary tests, which are linked in the test spec.
+   Thus a component test would be a duplication of the already existing binary tests.
+   Instead of creating these duplicates, we re-use the existing binary tests.
+
+.. test_spec:: X509LoadAPIs
+   :id: TS_SCT_LIB_CRYPTO_X509_LOAD
+   :status: accepted
+   :links: TS_BT_X509LoadAPIs
+   :tests: SC_CRYPTO_X509, SC_X509_X509PROVIDERIMPL, SC_X509_CERTIFICATES
+
+   The X509 component on the API side realizes the public X509 interfaces as defined by AUTOSAR.
+   These interfaces are already tested as part of the X509 binary tests, which are linked in the test spec.
+   Thus a component test would be a duplication of the already existing binary tests.
+   Instead of creating these duplicates, we re-use the existing binary tests.
+
+.. test_spec:: X509Parse
+   :id: TS_SCT_LIB_CRYPTO_X509_PARSE
+   :status: accepted
+   :links: TS_BT_X509Parse
+   :tests: SC_CRYPTO_X509, SC_X509_X509PROVIDERIMPL, SC_X509_CERTIFICATES
+
+   The X509 component on the API side realizes the public X509 interfaces as defined by AUTOSAR.
+   These interfaces are already tested as part of the X509 binary tests, which are linked in the test spec.
+   Thus a component test would be a duplication of the already existing binary tests.
+   Instead of creating these duplicates, we re-use the existing binary tests.
+
+.. test_spec:: X509Verify
+   :id: TS_SCT_LIB_CRYPTO_X509_VERIFY
+   :status: accepted
+   :links: TS_BT_X509Verify
+   :tests: SC_CRYPTO_X509, SC_X509_X509PROVIDERIMPL, SC_X509_CERTIFICATES
+
+   The X509 component on the API side realizes the public X509 interfaces as defined by AUTOSAR.
+   These interfaces are already tested as part of the X509 binary tests, which are linked in the test spec.
+   Thus a component test would be a duplication of the already existing binary tests.
+   Instead of creating these duplicates, we re-use the existing binary tests.
+
+.. test_spec:: X509PublicKeyInfo
+   :id: TS_SCT_LIB_CRYPTO_X509_PUBLICKEYINFO
+   :status: accepted
+   :links: TS_BT_X509PublicKeyInfo
+   :tests: SC_CRYPTO_X509, SC_X509_X509PUBLICKEYINFOIMPL, SC_X509_CERTIFICATES
+
+   The X509 component on the API side realizes the public X509 interfaces as defined by AUTOSAR.
+   These interfaces are already tested as part of the X509 binary tests, which are linked in the test spec.
+   Thus a component test would be a duplication of the already existing binary tests.
+   Instead of creating these duplicates, we re-use the existing binary tests.
+
+
+.. test_spec:: TestCertificateImpl
+   :id: TS_SCT_LIB_CRYPTO_X509_TestCertificateImpl
+   :status: accepted
+   :links: CertificateImpl_UT_report
+   :tests: SC_CRYPTO_X509,SC_X509_CERTIFICATES
+
+   While the positive cases and the AUTOSAR errors are handled in the BTs, a set of negative, internal errors cannot be tested via the BTs. 
+   Thus, such errors need to be tested additionally.
+   On the API side, we follow a pattern where each AUTOSAR API is implemented using two classes. 
+   A *Impl class and a *Handler class. Both classes together form a unit as neither shall be used independently and are thus together tested in the UTs. 
+   The SC_CRYPTO_X509 component bundles hereby all of these units.
+   An SCT to test test internal errors (e.g. by the IPC) would thus be a duplication of the corresponding UT. 
+   In order to avoid such duplication, a brief test spec is created describing the UT and the corresponding elements of the UTs are reused here.
+
+**<CertificateHandler_ReleaseCertInterface_GetTargetMem_Failure>**
+
+| **<Objective>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns a nullptr instead of valid memory. 
+| The expected behavior is that the system should detect this condition, handle it appropriately.
+
+| **<Summary>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns a nullptr instead of valid memory. 
+| The expected behavior is that the system should detect this condition, handle it appropriately.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 5 25 25
+   :stub-columns: 1
+
+   *  -  Test Step
+      -  Description
+      -  Pass Criteria
+   *  -  [TS1]
+      -  Create a mocked instance of the IPC class and set it up to return a nullptr in case of a call to GetTargetMem. 
+      -
+   *  -  [TS2]
+      -  Create an Instance of CertificateImpl by injecting the mocked IPC object from TS1 and setup the class sufficiently to allow calls to the IPC.
+      -
+   *  -  [TS3]
+      -  ReleaseCertInterface is sent in the destructor of the certificate.
+      -  Nothing to be asserted the error is observable through logs.
+
+
+
+**<CertificateHandler_ReleaseCertInterface_Send_Send_Failure>**
+
+| **<Objective>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns false in a send() request. 
+| The expected behavior is that the system should detect this condition, handle it appropriately.
+
+| **<Summary>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns false in a send() request. 
+| The expected behavior is that the system should detect this condition, handle it appropriately.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 5 25 25
+   :stub-columns: 1
+
+   *  -  Test Step
+      -  Description
+      -  Pass Criteria
+   *  -  [TS1]
+      -  Create a mocked instance of the IPC class and set it up to return false in case of a call to Send. 
+      -
+   *  -  [TS2]
+      -  Create an Instance of CertificateImpl by injecting the mocked IPC object from TS1 and setup the class sufficiently to allow calls to the IPC.
+      -
+   *  -  [TS3]
+      -  ReleaseCertInterface is sent in the destructor of the certificate.
+      -  Nothing to be asserted the error is observable through logs.
+
+
+
+**<CertificateHandler_ReleaseCertInterface_Send_Recv_Failure>**
+
+| **<Objective>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns false in response reception. 
+| The expected behavior is that the system should detect this condition, handle it appropriately.
+
+| **<Summary>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns false in response reception.  
+| The expected behavior is that the system should detect this condition, handle it appropriately.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 5 25 25
+   :stub-columns: 1
+
+   *  -  Test Step
+      -  Description
+      -  Pass Criteria
+   *  -  [TS1]
+      -  Create a mocked instance of the IPC class and set it up to return false in case of a call to Recv. 
+      -
+   *  -  [TS2]
+      -  Create an Instance of CertificateImpl by injecting the mocked IPC object from TS1 and setup the class sufficiently to allow calls to the IPC.
+      -
+   *  -  [TS3]
+      -  ReleaseCertInterface is sent in the destructor of the certificate.
+      -  Nothing to be asserted the error is observable through logs.
+
+
+
+
+.. test_spec:: TestX509ProviderImpl
+   :id: TS_SCT_LIB_CRYPTO_X509_TestX509ProviderImpl
+   :status: accepted
+   :links: X509Provider_UT_report
+   :tests: SC_CRYPTO_X509,SC_X509_X509PROVIDERIMPL
+
+   While the positive cases and the AUTOSAR errors are handled in the BTs, a set of negative, internal errors cannot be tested via the BTs. 
+   Thus, such errors need to be tested additionally.
+   On the API side, we follow a pattern where each AUTOSAR API is implemented using two classes. 
+   A *Impl class and a *Handler class. Both classes together form a unit as neither shall be used independently and are thus together tested in the UTs. 
+   The SC_CRYPTO_X509 component bundles hereby all of these units.
+   An SCT to test test internal errors (e.g. by the IPC) would thus be a duplication of the corresponding UT. 
+   In order to avoid such duplication, a brief test spec is created describing the UT and the corresponding elements of the UTs are reused here.
+
+
+
+**<ParseCert_GetTargetMemFails>**
+
+| **<Objective>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns a nullptr instead of valid memory. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return kRuntimeFault as an error.
+
+| **<Summary>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns a nullptr instead of valid memory. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return kRuntimeFault as an error.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 5 25 25
+   :stub-columns: 1
+
+   *  -  Test Step
+      -  Description
+      -  Pass Criteria
+   *  -  [TS1]
+      -  Create a mocked instance of the IPC class and set it up to return a nullptr in case of a call to GetTargetMem.
+      -  
+   *  -  [TS2]
+      -  Create an Instance of X509ProviderImpl by injecting the mocked IPC object from TS1 and setup the class sufficiently to allow calls to the IPC.
+      -
+   *  -  [TS3]
+      -  Call ParseCert on the X509ProviderImpl instance.
+      -  ParseCert shall return Errc::kRuntimeFault.
+
+
+**<ParseCert_IPCFail_RecvFails>**
+
+| **<Objective>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns false in response reception. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return kRuntimeFault as an error.
+
+| **<Summary>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns false in response reception. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return kRuntimeFault as an error.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 5 25 25
+   :stub-columns: 1
+
+   *  -  Test Step
+      -  Description
+      -  Pass Criteria
+   *  -  [TS1]
+      -  Create a mocked instance of the IPC class and set it up to return false in case of a call to Recv.
+      -  
+   *  -  [TS2]
+      -  Create an Instance of X509ProviderImpl by injecting the mocked IPC object from TS1 and setup the class sufficiently to allow calls to the IPC.
+      -
+   *  -  [TS3]
+      -  Call ParseCert on the X509ProviderImpl instance.
+      -  ParseCert shall return Errc::kRuntimeFault.
+
+
+**<ParseCert_IPCFail_SendFails>**
+
+| **<Objective>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns false in a send() request. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return kRuntimeFault as an error.
+
+| **<Summary>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns false in a send() request. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return kRuntimeFault as an error.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 5 25 25
+   :stub-columns: 1
+
+   *  -  Test Step
+      -  Description
+      -  Pass Criteria
+   *  -  [TS1]
+      -  Create a mocked instance of the IPC class and set it up to return false in case of a call to Send.
+      -  
+   *  -  [TS2]
+      -  Create an Instance of X509ProviderImpl by injecting the mocked IPC object from TS1 and setup the class sufficiently to allow calls to the IPC.
+      -
+   *  -  [TS3]
+      -  Call ParseCert on the X509ProviderImpl instance.
+      -  ParseCert shall return Errc::kRuntimeFault.
+
+
+
+**<VerifyCert_MakingIpcCallSendFailure>**
+
+| **<Objective>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns false in a send() request. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return Certificate::Status::kUnknown as an error.
+
+| **<Summary>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns false in a send() request. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return Certificate::Status::kUnknown as an error.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 5 25 25
+   :stub-columns: 1
+
+   *  -  Test Step
+      -  Description
+      -  Pass Criteria
+   *  -  [TS1]
+      -  Create a mocked instance of the IPC class and set it up to return false in case of a call to Send.
+      -  
+   *  -  [TS2]
+      -  Create an Instance of X509ProviderImpl by injecting the mocked IPC object from TS1 and setup the class sufficiently to allow calls to the IPC.
+      -
+   *  -  [TS3]
+      -  Call VerifyCert on the X509ProviderImpl instance.
+      -  VerifyCert shall return Certificate::Status::kUnknown.
+
+
+
+
+
+**<VerifyCert_GetTargetMemFails>**
+
+| **<Objective>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns a nullptr instead of valid memory. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return Certificate::Status::kUnknown as an error.
+
+| **<Summary>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns a nullptr instead of valid memory. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return Certificate::Status::kUnknown as an error.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 5 25 25
+   :stub-columns: 1
+
+   *  -  Test Step
+      -  Description
+      -  Pass Criteria
+   *  -  [TS1]
+      -  Create a mocked instance of the IPC class and set it up to return a nullptr in case of a call to GetTargetMem.
+      -  
+   *  -  [TS2]
+      -  Create an Instance of X509ProviderImpl by injecting the mocked IPC object from TS1 and setup the class sufficiently to allow calls to the IPC.
+      -
+   *  -  [TS3]
+      -  Call VerifyCert on the X509ProviderImpl instance.
+      -  VerifyCert shall return Certificate::Status::kUnknown.
+
+
+**<VerifyCertChain_SendError>**
+
+| **<Objective>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns false in a send() request. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return Certificate::Status::kUnknown as an error.
+
+| **<Summary>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns false in a send() request. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return Certificate::Status::kUnknown as an error.
+.. list-table::
+   :header-rows: 1
+   :widths: 5 25 25
+   :stub-columns: 1
+
+   *  -  Test Step
+      -  Description
+      -  Pass Criteria
+   *  -  [TS1]
+      -  Create a mocked instance of the IPC class and set it up to return false in case of a call to Send.
+      -  
+   *  -  [TS2]
+      -  Create an Instance of X509ProviderImpl by injecting the mocked IPC object from TS1 and setup the class sufficiently to allow calls to the IPC.
+      -
+   *  -  [TS3]
+      -  Call VerifyCertChain on the X509ProviderImpl instance.
+      -  VerifyCertChain shall return Certificate::Status::kUnknown.
+
+
+
+**<VerifyCertChain_GetTargetMemFails>**
+
+| **<Objective>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns a nullptr instead of valid memory. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return Certificate::Status::kUnknown as an error.
+
+| **<Summary>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns a nullptr instead of valid memory. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return Certificate::Status::kUnknown as an error.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 5 25 25
+   :stub-columns: 1
+
+   *  -  Test Step
+      -  Description
+      -  Pass Criteria
+   *  -  [TS1]
+      -  Create a mocked instance of the IPC class and set it up to return a nullptr in case of a call to GetTargetMem.
+      -  
+   *  -  [TS2]
+      -  Create an Instance of X509ProviderImpl by injecting the mocked IPC object from TS1 and setup the class sufficiently to allow calls to the IPC.
+      -
+   *  -  [TS3]
+      -  Call VerifyCertChain on the X509ProviderImpl instance.
+      -  VerifyCertChain shall return Certificate::Status::kUnknown.
+
+
+
+**<CleanupVolatileStorage_SendFailed>**
+
+| **<Objective>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns false in a send() request. 
+| The expected behavior is that the system should detect this condition, handle it appropriately.
+
+| **<Summary>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns false in a send() request. 
+| The expected behavior is that the system should detect this condition, handle it appropriately.
+.. list-table::
+   :header-rows: 1
+   :widths: 5 25 25
+   :stub-columns: 1
+
+   *  -  Test Step
+      -  Description
+      -  Pass Criteria
+   *  -  [TS1]
+      -  Create a mocked instance of the IPC class and set it up to return false in case of a call to Send.
+      -  
+   *  -  [TS2]
+      -  Create an Instance of X509ProviderImpl by injecting the mocked IPC object from TS1 and setup the class sufficiently to allow calls to the IPC.
+      -
+   *  -  [TS3]
+      -  Call CleanupVolatileStorage on the X509ProviderImpl instance.  
+      -  Nothing to be asserted the error is observable through logs.
+
+
+
+**<CleanupVolatileStorage_GetTargetMemFails>**
+
+| **<Objective>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns a nullptr instead of valid memory. 
+| The expected behavior is that the system should detect this condition, handle it appropriately.
+
+| **<Summary>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns a nullptr instead of valid memory. 
+| The expected behavior is that the system should detect this condition, handle it appropriately.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 5 25 25
+   :stub-columns: 1
+
+   *  -  Test Step
+      -  Description
+      -  Pass Criteria
+   *  -  [TS1]
+      -  Create a mocked instance of the IPC class and set it up to return a nullptr in case of a call to GetTargetMem.
+      -  
+   *  -  [TS2]
+      -  Create an Instance of X509ProviderImpl by injecting the mocked IPC object from TS1 and setup the class sufficiently to allow calls to the IPC.
+      -
+   *  -  [TS3]
+      -  Call CleanupVolatileStorage on the X509ProviderImpl instance.  
+      -  Nothing to be asserted the error is observable through logs.
+   
+
+
+**<Remove_SendFailed>**
+
+| **<Objective>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns false in a send() request. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return false as a result.
+
+| **<Summary>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns false in a send() request. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return false as a result.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 5 25 25
+   :stub-columns: 1
+
+   *  -  Test Step
+      -  Description
+      -  Pass Criteria
+   *  -  [TS1]
+      -  Create a mocked instance of the IPC class and set it up to return false in case of a call to Send.
+      -  
+   *  -  [TS2]
+      -  Create an Instance of X509ProviderImpl by injecting the mocked IPC object from TS1 and setup the class sufficiently to allow calls to the IPC.
+      -
+   *  -  [TS3]
+      -  Call Remove on the X509ProviderImpl instance.  
+      -  Remove shall return false.
+
+
+
+**<Remove_GetTargetMemFails>**
+
+| **<Objective>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns a nullptr instead of valid memory. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return false as a result.
+
+| **<Summary>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns a nullptr instead of valid memory. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return false as a result.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 5 25 25
+   :stub-columns: 1
+
+   *  -  Test Step
+      -  Description
+      -  Pass Criteria
+   *  -  [TS1]
+      -  Create a mocked instance of the IPC class and set it up to return a nullptr in case of a call to GetTargetMem.
+      -  
+   *  -  [TS2]
+      -  Create an Instance of X509ProviderImpl by injecting the mocked IPC object from TS1 and setup the class sufficiently to allow calls to the IPC.
+      -
+   *  -  [TS3]
+      -  Call Remove on the X509ProviderImpl instance.  
+      -  Remove shall return false.
+
+
+
+
+**<Import_SendFailed>**
+
+| **<Objective>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns false in a send() request. 
+| The expected behavior is that the system should detect this condition, handle it appropriately and return kRuntimeFault as an error.
+
+| **<Summary>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns false in a send() request. 
+| The expected behavior is that the system should detect this condition, handle it appropriately and return kRuntimeFault as an error.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 5 25 25
+   :stub-columns: 1
+
+   *  -  Test Step
+      -  Description
+      -  Pass Criteria
+   *  -  [TS1]
+      -  Create a mocked instance of the IPC class and set it up to return false in case of a call to Send.
+      -  
+   *  -  [TS2]
+      -  Create an Instance of X509ProviderImpl by injecting the mocked IPC object from TS1 and setup the class sufficiently to allow calls to the IPC.
+      -
+   *  -  [TS3]
+      -  Call Import on the X509ProviderImpl instance.
+      -  Import shall return CryptoErrorDomain::Errc::kRuntimeFault
+
+
+
+
+**<Import_GetTargetMemFails>**
+
+| **<Objective>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns a nullptr instead of valid memory. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return kRuntimeFault as an error.
+
+| **<Summary>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns a nullptr instead of valid memory. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return kRuntimeFault as an error.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 5 25 25
+   :stub-columns: 1
+
+   *  -  Test Step
+      -  Description
+      -  Pass Criteria
+   *  -  [TS1]
+      -  Create a mocked instance of the IPC class and set it up to return a nullptr in case of a call to GetTargetMem.
+      -  
+   *  -  [TS2]
+      -  Create an Instance of X509ProviderImpl by injecting the mocked IPC object from TS1 and setup the class sufficiently to allow calls to the IPC.
+      -
+   *  -  [TS3]
+      -  Call Import on the X509ProviderImpl instance.
+      -  Import shall return CryptoErrorDomain::Errc::kRuntimeFault
+
+
+
+
+**<LoadCertificate_SendFailed>**
+
+| **<Objective>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns false in a send() request. 
+| The expected behavior is that the system should detect this condition, handle it appropriately and return kRuntimeFault as an error.
+
+| **<Summary>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns false in a send() request. 
+| The expected behavior is that the system should detect this condition, handle it appropriately and return kRuntimeFault as an error.
+
+
+.. list-table::
+   :header-rows: 1
+   :widths: 5 25 25
+   :stub-columns: 1
+
+   *  -  Test Step
+      -  Description
+      -  Pass Criteria
+   *  -  [TS1]
+      -  Create a mocked instance of the IPC class and set it up to return false in case of a call to Send.
+      -  
+   *  -  [TS2]
+      -  Create an Instance of X509ProviderImpl by injecting the mocked IPC object from TS1 and setup the class sufficiently to allow calls to the IPC.
+      -
+   *  -  [TS3]
+      -  Call LoadCertificate on the X509ProviderImpl instance.
+      -  LoadCertificate shall return CryptoErrorDomain::Errc::kRuntimeFault
+
+
+
+
+
+**<LoadCertificate_GetTargetMemFails>**
+
+| **<Objective>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns a nullptr instead of valid memory. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return kRuntimeFault as an error.
+
+| **<Summary>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns a nullptr instead of valid memory. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return kRuntimeFault as an error.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 5 25 25
+   :stub-columns: 1
+
+   *  -  Test Step
+      -  Description
+      -  Pass Criteria
+   *  -  [TS1]
+      -  Create a mocked instance of the IPC class and set it up to return a nullptr in case of a call to GetTargetMem.
+      -  
+   *  -  [TS2]
+      -  Create an Instance of X509ProviderImpl by injecting the mocked IPC object from TS1 and setup the class sufficiently to allow calls to the IPC.
+      -
+   *  -  [TS3]
+      -  Call LoadCertificate on the X509ProviderImpl instance.
+      -  LoadCertificate shall return CryptoErrorDomain::Errc::kRuntimeFault
+
+
+**<FindCertBySn_SendFailed>**
+
+| **<Objective>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns false in a send() request. 
+| The expected behavior is that the system should detect this condition, handle it appropriately and return kRuntimeFault as an error.
+
+| **<Summary>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns false in a send() request. 
+| The expected behavior is that the system should detect this condition, handle it appropriately and return kRuntimeFault as an error.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 5 25 25
+   :stub-columns: 1
+
+   *  -  Test Step
+      -  Description
+      -  Pass Criteria
+   *  -  [TS1]
+      -  Create a mocked instance of the IPC class and set it up to return false in case of a call to Send.
+      -                                            
+   *  -  [TS2]
+      -  Create an Instance of X509ProviderImpl by injecting the mocked IPC object from TS1 and setup the class sufficiently to allow calls to the IPC.
+      -
+   *  -  [TS3]
+      -  Call FindCertBySn on the X509ProviderImpl instance.
+      -  FindCertBySn shall return CryptoErrorDomain::Errc::kRuntimeFault
+
+**<FindCertBySn_GetTargetMemFails>**
+
+| **<Objective>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns a nullptr instead of valid memory. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return kRuntimeFault as an error.
+
+| **<Summary>**
+| Verify that the X.509 component handles the failure case gracefully when the underlying IPC returns a nullptr instead of valid memory. 
+| The expected behavior is that the system should detect this condition, handle it appropriately, and return kRuntimeFault as an error.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 5 25 25
+   :stub-columns: 1
+
+   *  -  Test Step
+      -  Description
+      -  Pass Criteria
+   *  -  [TS1]
+      -  Create a mocked instance of the IPC class and set it up to return a nullptr in case of a call to GetTargetMem.
+      -                                            
+   *  -  [TS2]
+      -  Create an Instance of X509ProviderImpl by injecting the mocked IPC object from TS1 and setup the class sufficiently to allow calls to the IPC.
+      -
+   *  -  [TS3]
+      -  Call FindCertBySn on the X509ProviderImpl instance.
+      -  FindCertBySn shall return CryptoErrorDomain::Errc::kRuntimeFault

@@ -1,0 +1,246 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInterfaceDeployments</SHORT-NAME>
+              <ELEMENTS>
+                <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>AppErrorDeployment</SHORT-NAME>
+                  <METHOD-DEPLOYMENTS>
+                    <SOMEIP-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>SingleErrorDomainSomeip</SHORT-NAME>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/testing/bt/app_error/TestMethodsSomeip/SingleErrorDomainSomeip</METHOD-REF>
+                      <METHOD-ID>1</METHOD-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-METHOD-DEPLOYMENT>
+                    <SOMEIP-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>MultiErrorDomainSomeip</SHORT-NAME>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/testing/bt/app_error/TestMethodsSomeip/MultiErrorDomainSomeip</METHOD-REF>
+                      <METHOD-ID>2</METHOD-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-METHOD-DEPLOYMENT>
+                    <SOMEIP-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>MethodE2E</SHORT-NAME>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/testing/bt/app_error/TestMethodsSomeip/MethodE2E</METHOD-REF>
+                      <METHOD-ID>3</METHOD-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-METHOD-DEPLOYMENT>
+                  </METHOD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/app_error/TestMethodsSomeip</SERVICE-INTERFACE-REF>
+                  <SERVICE-INTERFACE-ID>10</SERVICE-INTERFACE-ID>
+                  <SERVICE-INTERFACE-VERSION>
+                    <MAJOR-VERSION>1</MAJOR-VERSION>
+                    <MINOR-VERSION>0</MINOR-VERSION>
+                  </SERVICE-INTERFACE-VERSION>
+                </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInstances</SHORT-NAME>
+              <ELEMENTS>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>MachineDesign_FS1_RSSI_1</SHORT-NAME>
+                  <E-2-E-METHOD-PROTECTION-PROPSS>
+                    <END-2-END-METHOD-PROTECTION-PROPS>
+                      <SHORT-NAME>requiredMethodE2E</SHORT-NAME>
+                      <DATA-IDS>
+                        <DATA-ID>2120</DATA-ID>
+                      </DATA-IDS>
+                      <E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/RB/VRTE/E2EProfileConfigurationSets/Deployment_E2EProfileConfigurationSet/methodProfile</E-2-E-PROFILE-CONFIGURATION-REF>
+                      <MAX-DATA-LENGTH>32728</MAX-DATA-LENGTH>
+                      <METHOD-REF DEST="SOMEIP-METHOD-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/AppErrorDeployment/MethodE2E</METHOD-REF>
+                      <MIN-DATA-LENGTH>128</MIN-DATA-LENGTH>
+                      <SOURCE-ID>201</SOURCE-ID>
+                    </END-2-END-METHOD-PROTECTION-PROPS>
+                  </E-2-E-METHOD-PROTECTION-PROPSS>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/AppErrorDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <REQUIRED-MINOR-VERSION>0</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>20</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/RB/VRTE/SomeipSdTimingConfigs/MachineDesign_FS1_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>MINIMUM-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>MachineDesign_FS1_PSSI</SHORT-NAME>
+                  <E-2-E-METHOD-PROTECTION-PROPSS>
+                    <END-2-END-METHOD-PROTECTION-PROPS>
+                      <SHORT-NAME>providedMethodE2E</SHORT-NAME>
+                      <DATA-IDS>
+                        <DATA-ID>2120</DATA-ID>
+                      </DATA-IDS>
+                      <E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/RB/VRTE/E2EProfileConfigurationSets/Deployment_E2EProfileConfigurationSet/methodProfile</E-2-E-PROFILE-CONFIGURATION-REF>
+                      <MAX-DATA-LENGTH>32728</MAX-DATA-LENGTH>
+                      <METHOD-REF DEST="SOMEIP-METHOD-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/AppErrorDeployment/MethodE2E</METHOD-REF>
+                      <MIN-DATA-LENGTH>128</MIN-DATA-LENGTH>
+                      <SOURCE-ID>201</SOURCE-ID>
+                    </END-2-END-METHOD-PROTECTION-PROPS>
+                  </E-2-E-METHOD-PROTECTION-PROPSS>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/AppErrorDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <SD-SERVER-CONFIG-REF DEST="SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG">/RB/VRTE/SomeipSdTimingConfigs/MachineDesign_FS1_SSDSSIC</SD-SERVER-CONFIG-REF>
+                  <SERVICE-INSTANCE-ID>19</SERVICE-INSTANCE-ID>
+                </PROVIDED-SOMEIP-SERVICE-INSTANCE>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>SomeipSdTimingConfigs</SHORT-NAME>
+              <ELEMENTS>
+                <SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG>
+                  <SHORT-NAME>MachineDesign_FS1_SSDCSIC</SHORT-NAME>
+                  <INITIAL-FIND-BEHAVIOR>
+                    <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+                    <INITIAL-DELAY-MIN-VALUE>0.01</INITIAL-DELAY-MIN-VALUE>
+                  </INITIAL-FIND-BEHAVIOR>
+                  <SERVICE-FIND-TIME-TO-LIVE>10</SERVICE-FIND-TIME-TO-LIVE>
+                </SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG>
+                <SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+                  <SHORT-NAME>MachineDesign_FS1_SSDSSIC</SHORT-NAME>
+                  <INITIAL-OFFER-BEHAVIOR>
+                    <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+                    <INITIAL-DELAY-MIN-VALUE>0.01</INITIAL-DELAY-MIN-VALUE>
+                  </INITIAL-OFFER-BEHAVIOR>
+                  <OFFER-CYCLIC-DELAY>2.0</OFFER-CYCLIC-DELAY>
+                  <REQUEST-RESPONSE-DELAY>
+                    <MAX-VALUE>1.5</MAX-VALUE>
+                    <MIN-VALUE>1.5</MIN-VALUE>
+                  </REQUEST-RESPONSE-DELAY>
+                  <SERVICE-OFFER-TIME-TO-LIVE>10</SERVICE-OFFER-TIME-TO-LIVE>
+                </SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInstanceToMachineMappings</SHORT-NAME>
+              <ELEMENTS>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>MachineDesign_FS1_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/MachineDesign_FS1_RSSI_1</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC/MachineDesign_FS1_SSITMM_udpPort_5001</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>MachineDesign_FS1_SSITMM_1</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/MachineDesign_FS1_PSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC/MachineDesign_FS1_SSITMM_1_udpPort_5000</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>Executables</SHORT-NAME>
+              <ELEMENTS>
+                <EXECUTABLE>
+                  <SHORT-NAME>app1</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="path">/opt/app/app1</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <REPORTING-BEHAVIOR>REPORTS-EXECUTION-STATE</REPORTING-BEHAVIOR>
+                  <ROOT-SW-COMPONENT-PROTOTYPE>
+                    <SHORT-NAME>app1RootSwComponent</SHORT-NAME>
+                    <APPLICATION-TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/com/testing/bt/app_error/app1</APPLICATION-TYPE-TREF>
+                  </ROOT-SW-COMPONENT-PROTOTYPE>
+                </EXECUTABLE>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>Processes</SHORT-NAME>
+              <ELEMENTS>
+                <PROCESS>
+                  <SHORT-NAME>bt_app_error_scapy_gtest</SHORT-NAME>
+                  <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/Executables/app1</EXECUTABLE-REF>
+                  <STATE-DEPENDENT-STARTUP-CONFIGS>
+                    <STATE-DEPENDENT-STARTUP-CONFIG>
+                      <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/com/testing/common/StartupConfig_0</STARTUP-CONFIG-REF>
+                    <FUNCTION-GROUP-STATE-IREFS><FUNCTION-GROUP-STATE-IREF><CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/com/testing/common/FGS/FC1</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF><TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/com/testing/common/ModeDeclarationGroup_0/State1</TARGET-MODE-DECLARATION-REF></FUNCTION-GROUP-STATE-IREF></FUNCTION-GROUP-STATE-IREFS><RESOURCE-GROUP-REF DEST="RESOURCE-GROUP">/com/testing/common/Machine_common/OsModuleInstalation_0/ResourceGroup_0</RESOURCE-GROUP-REF></STATE-DEPENDENT-STARTUP-CONFIG>
+                  </STATE-DEPENDENT-STARTUP-CONFIGS>
+                <ADMIN-DATA><SDGS><SDG GID="VRTE"><SDG GID="dependencies" /></SDG></SDGS></ADMIN-DATA></PROCESS>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>StartupConfigs</SHORT-NAME>
+              <ELEMENTS>
+                <STARTUP-CONFIG>
+                  <SHORT-NAME>app1_StartupConfig</SHORT-NAME>
+                  <TIMEOUT>
+                    <ENTER-TIMEOUT-VALUE>1000.0</ENTER-TIMEOUT-VALUE>
+                    <EXIT-TIMEOUT-VALUE>1000.0</EXIT-TIMEOUT-VALUE>
+                  </TIMEOUT>
+                  <ENVIRONMENT-VARIABLES>
+                    <TAG-WITH-OPTIONAL-VALUE>
+                      <KEY>LD_LIBRARY_PATH</KEY>
+                      <VALUE>/lib:/usr/lib:/opt/vrte/lib</VALUE>
+                    </TAG-WITH-OPTIONAL-VALUE>
+                  </ENVIRONMENT-VARIABLES>
+                </STARTUP-CONFIG>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ProcessToMachineMappings</SHORT-NAME>
+              <ELEMENTS>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInstanceToPortPrototypeMappings</SHORT-NAME>
+              <ELEMENTS>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>MachineDesign_FS1_RSSI_1_rp_app1_TestMethodsSomeip</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app1/app1RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/app_error/app1/rp_app1_TestMethodsSomeip</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_app_error_scapy_gtest</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/MachineDesign_FS1_RSSI_1</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>MachineDesign_FS1_PSSI_pp_app1_TestMethodsSomeip</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app1/app1RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/app_error/app1/pp_app1_TestMethodsSomeip</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_app_error_scapy_gtest</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/MachineDesign_FS1_PSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>E2EProfileConfigurationSets</SHORT-NAME>
+              <ELEMENTS>
+                <E-2-E-PROFILE-CONFIGURATION-SET>
+                  <SHORT-NAME>Deployment_E2EProfileConfigurationSet</SHORT-NAME>
+                  <E-2-E-PROFILE-CONFIGURATIONS>
+                    <E-2-E-PROFILE-CONFIGURATION>
+                      <SHORT-NAME>methodProfile</SHORT-NAME>
+                      <CLEAR-FROM-VALID-TO-INVALID>true</CLEAR-FROM-VALID-TO-INVALID>
+                      <MAX-DELTA-COUNTER>1</MAX-DELTA-COUNTER>
+                      <MAX-ERROR-STATE-INIT>3</MAX-ERROR-STATE-INIT>
+                      <MAX-ERROR-STATE-INVALID>3</MAX-ERROR-STATE-INVALID>
+                      <MAX-ERROR-STATE-VALID>3</MAX-ERROR-STATE-VALID>
+                      <MIN-OK-STATE-INIT>5</MIN-OK-STATE-INIT>
+                      <MIN-OK-STATE-INVALID>5</MIN-OK-STATE-INVALID>
+                      <MIN-OK-STATE-VALID>5</MIN-OK-STATE-VALID>
+                      <PROFILE-NAME>PROFILE_04m</PROFILE-NAME>
+                      <WINDOW-SIZE-INIT>30</WINDOW-SIZE-INIT>
+                      <WINDOW-SIZE-INVALID>30</WINDOW-SIZE-INVALID>
+                      <WINDOW-SIZE-VALID>30</WINDOW-SIZE-VALID>
+                    </E-2-E-PROFILE-CONFIGURATION>
+                  </E-2-E-PROFILE-CONFIGURATIONS>
+                </E-2-E-PROFILE-CONFIGURATION-SET>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

@@ -1,0 +1,59 @@
+@startuml
+Title "SOME/IP - Use Cases"
+    
+node "Many SOME/IP peers" as machine1 {
+    [app_x]
+    [app_y]
+    [app_z]
+    [ServiceDiscovery]
+}
+cloud network
+app_x <--> network : someip
+app_y <--> network : someip
+app_z <--> network : someip
+ServiceDiscovery <--> network : someip_sd
+
+node "Few SOME/IP peers and ipc" as machine2 {
+    [app_a]
+    [app_b]
+    [app_c]
+    [ServiceDiscovery] as sd_2
+}
+network <--> app_a : someip
+app_a <--> app_b : ipc
+app_a <--> app_c : ipc
+app_b <-> app_c: ipc
+network <--> sd_2 : someip_sd
+
+@enduml
+
+
+@startuml
+Title "SOME/IP - Individual Ports"
+
+    interface port_x
+    interface port_z
+    interface port_SD
+node "Machine" as machine {
+    frame app_x {
+        [libsocket]
+    }
+    [app_z]
+    frame app_z_gw {
+        [libsocket] as libsocket2
+    }
+    [ServiceDiscovery]
+    ServiceDiscovery -- port_SD
+    libsocket -- port_x
+    app_z <-> app_z_gw : ipc_impl
+    libsocket2 -- port_z
+    note top of app_x : saftey concern:\n libsocket separte from ASIL app\nsolved for app_z with dedicated "gateway app"
+    ServiceDiscovery <--> app_x: ipc
+    ServiceDiscovery <--> app_z: ipc
+}
+cloud network
+port_x <--> network
+port_z <--> network
+port_SD <--> network
+
+@enduml

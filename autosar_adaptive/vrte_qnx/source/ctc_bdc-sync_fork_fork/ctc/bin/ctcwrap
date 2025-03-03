@@ -1,0 +1,823 @@
+#!/usr/bin/perl
+##########################################################################
+# CTC++ Wrapper for Unix/macOS/Cygwin. Handling of ctcwrap command.
+# Copyright (c) Verifysoft Technology GmbH
+##########################################################################
+
+$version="v9.1.4.1";
+
+$help =<<END;
+
+ctcwrap - CTC++ Wrapper for Unix ($version)
+
+Usage:
+  ctcwrap [ctc-options] command [arguments]
+  ctcwrap -h
+
+This utility executes the given command with its possible arguments.
+If the command execution causes any C/C++ compile or link subcommand
+executions, they are prepended with "ctc ctc-options" making the
+subcommands as "ctc-compile" or "ctc-link".
+
+examples:
+  ctcwrap -v make
+  ctcwrap -i m -C "EXCLUDE+*/dir2/*" -v make -f mymakefile.mak
+  ctcwrap ./mybuildscript.sh
+
+END
+
+##########################################################################
+# execution starts here !
+##########################################################################
+
+*INPUT = *STDIN;
+@ctcopts = ();
+$ctcopts = "";
+$addnext = 0;    # 1, if next ctc-arg to be associated to previous
+$for = 0;        # 1, if no more ctc-args
+@cmd = ();
+$home = dirname(which("ctc"));
+$ctcwrap=basename($0);
+
+$i;
+
+# If help is asked, give it and exit...
+if (@ARGV == 0) {
+   print $help;
+   exit(0);
+}
+if (@ARGV == 1 and $ARGV[0] eq "-h") {
+   print $help;
+   exit(0);
+}
+if (@ARGV >= 1 and $ARGV[0] eq "-hard") {
+    if (@ARGV == 1) {
+	die "*** $ctcwrap error: Mode on/off option required.\n" .
+	    "    See $home/doc/ctcwrap-hard.txt.\n";
+    } elsif ($ARGV[1] ne "-modeon" and $ARGV[1] ne "-modeoff") {
+	die "*** $ctcwrap error: Invalid mode on/off option.\n" .
+	    "    See %home/doc/ctcwrap-hard.txt.\n";
+    } elsif (@ARGV == 2) {
+	die "*** $ctcwrap error: Too few options.\n" .
+	    "    See $home/doc/ctcwrap-hard.txt.\n";
+    }
+}
+
+if ($ARGV[0] eq "-hard" and ($ARGV[1] eq "-modeon" or $ARGV[1] eq "-modeoff")) {
+    set_onoff_hard_cmdl();
+    exit(0);
+}
+
+# One sanity check about the environment...
+foreach $i (split (':', $ENV{'PATH'})) {
+   if (-x "$i/ctcagent") {
+      die "*** ctcwrap error: Found $i/ctcagent in \$PATH.\n" .
+          "    Most likely, this wouldn't work.\n";
+   }
+}
+
+# Parse the ctc-options, the command, and the command arguments...
+foreach $i (@ARGV) {
+   # do we have an argument to a ctc-option...
+   if ($addnext == 1 ) {
+      push(@ctcopts, '"' . $i . '"');
+      $addnext = 0;
+   }
+   elsif ( $for == 0 ) {
+      # do we have an argumentless ctc-option...
+      if ( $i eq '-no-templates' ||
+           $i eq '-V' ||
+           $i eq '-v' ||
+           $i eq '-k' ||
+	       $i eq '-nolib' ||
+           $i eq '-2comp' ||
+           $i eq '-no-comp' ||
+           $i eq '-no-warnings' ||
+           $i eq '-dump-config' ||
+           substr($i, 0, 1) eq '@' ) {
+         push(@ctcopts, $i);
+      }
+      # if we have -h here, give help and forget the rest...
+      elsif ($i eq '-h') {
+         print $help;
+         exit(0);
+      }
+      # do we have a ctc-option that has one argument...
+      elsif ( $i eq '-c' ||
+              $i eq '-C' ||
+              $i eq '-n' ||
+              $i eq '-i' ) {
+         push(@ctcopts, $i);
+         $addnext = 1;
+      }
+      # no more ctc-options, start collecting command...
+      else {
+         push @cmd, $i;
+         $for = 1;
+      }
+   }
+   # these are command arguments, collect...
+   else {
+      push @cmd, $i;
+   }
+}
+
+# there must have been some command...
+if ( $cmd[0] eq "" ) {
+   die "*** ctcwrap error: No command to be applied on.\n" .
+       "    Type 'ctcwrap -h' for help.\n";
+}
+
+# stringize the ctc-options and set to CTCOPTS env variable...
+foreach $i (@ctcopts) {
+   $ctcopts = $ctcopts . " $i";
+}
+if (!defined $ENV{'CTCOPTS'}) {
+    $ENV{'CTCOPTS'} = "$ctcopts";
+} else {
+    $ENV{'CTCOPTS'} .= " $ctcopts";
+}
+
+# run the command with its arguments under a modified PATH...
+$ENV{'CTCWRAPDIR'} = "/usr/local/lib/ctc/wrap"; # inst. makefile sets...
+if ($^O eq "cygwin") {
+    $ENV{'CTCWRAPDIR'} = Cygwin::win_to_posix_path($ENV{CTCHOME}."/wrap");
+} elsif ($^O eq "msys") {
+    my $home = qx#dirname `which ctc`#;
+    $home =~ s/\015?\012$//;
+    $ENV{'CTCWRAPDIR'} = $home . "/wrap";
+}
+# sanity check: file $CTCWRAPDIR/ctcagent must exist...
+if (not -e $ENV{'CTCWRAPDIR'} . "/ctcagent") {
+   die "*** ctcwrap error: Cannot find $ENV{'CTCWRAPDIR'}/ctcagent.\n";
+}
+$ENV{'PATH'} = $ENV{'CTCWRAPDIR'} . ':' . $ENV{'PATH'};
+exec (@cmd) or die "*** ctcwrap error: Could not execute '$cmd[0]'.\n";
+
+# execution ends here...
+1;
+
+##########################################################################
+# SUBROUTINE: parse_command_line
+# PURPOSE   : Parses the arguments after 'ctcwrap'.
+#             - Extracts ctc-options to @ctcopts.
+#             - Extracts the command and its options to @cmd.
+##########################################################################
+sub parse_command_line
+{
+   my $i;
+   my $addnext = 0;
+   my $parse_ctc_args = 1;
+
+   foreach $i (@ARGV) {
+
+      if ($addnext == 1) {
+         # we have an argument to a ctc-option... One sanity check...
+         if ($i =~ /^-/) {
+            # a ctc option argument may not start with '-'. Here we pick
+            # away stupid user error like "...-i -C EXCLUDE..."
+            die "*** $ctcwrap error: ctc-option argument may not start with '-'.\n" .
+                "    Type 'ctcwrap -h' for help.\n";
+         }
+	 #         push(@ctcopts, safeguarded_argument($i));
+	 push(@ctcopts, $i);
+         $addnext = 0;
+
+      } elsif ($parse_ctc_args == 1) {
+         if ($i eq '-no-templates' ||
+            $i eq '-V' ||
+            $i eq '-v' ||
+            $i eq '-k' ||
+	    $i eq '-2comp' ||
+	    $i eq '-nolib' ||
+            $i eq '-no-comp' ||
+            $i eq '-no-warnings' ||
+            $i eq '-dump-config'
+            ) {
+            # we have an argumentless ctc-option...
+            push(@ctcopts, $i);
+
+         } elsif (substr($i, 0, 1) eq '@') {
+            # @ctc-responsefile..., also argumentless
+            push(@ctcopts, $i);
+
+         } elsif ($i eq '-h') {
+            # if we have -h here, give help and stop the run...
+            print $help;
+            exit(0);
+
+         } elsif ($i eq '-c' ||
+            $i eq '-C' ||
+            $i eq '-n' ||
+            $i eq '-i' ) {
+           # we have a ctc-option that has one argument...
+            push(@ctcopts, $i);
+            $addnext = 1;
+         }
+
+         # no more ctc-option,
+         # start collecting command...
+         else {
+            # first command argument is handled here, collect...
+            push(@cmd, $i);
+            $parse_ctc_args = 0;
+         }
+      }
+      # these are rest of the command arguments, collect...
+      else {
+         push(@cmd, $i);
+      }
+   }
+
+   # there must have been some command...
+   if ($cmd[0] eq "") {
+      die "*** $ctcwrap error: No command to be applied on.\n" .
+          "    Type 'ctcwrap -h' for help.\n";
+   }
+}
+
+
+
+##########################################################################
+# SUBROUTINE: set_onoff_hard_cmdl
+# PURPOSE   : at ctcwrap -hard -modeon <ctc_options> <compiler_list>
+#             at ctcwrap -hard -modeoff [-v] <compiler_list>
+#             - parses <ctc_options>  (-v only meaningful when -modeoff)
+#             - parses <compiler_list> with their abs paths
+#             - call to copy or delete absagents 
+########################################################################## 
+sub set_onoff_hard_cmdl
+{
+   my $hard = shift @ARGV;
+   my $onoff = shift @ARGV;
+   my $arg;
+   my $black;
+
+   # Sanity check to not conflict occasionally 
+   foreach $arg (@ARGV) {
+       # an old relic of some Symbian usage check..., perhaps could be removed?
+       foreach $black ("abld", "abld.bat", "sbs", "sbs.bat") {
+           if (lc($arg) eq $black) {
+               die "*** $ctcwrap error: Don't use $arg with $ctcwrap -hard ...\n";
+           }
+       }
+   }
+
+   # parse ctc_options, compiler_list 
+   parse_command_line();
+
+   # Check for verbose (side-effect: some screen logging in this script) 
+   foreach (@ctcopts) {
+      if ($_ eq '-v') {
+         $verbose++;
+      }
+   }
+
+   set_absagents($onoff, 0); # 0=started from cmdl, 1=started from IDE
+
+}
+
+##########################################################################
+# SUBROUTINE: set_absagents
+# PURPOSE   : at ctcwrap -hard -modeon <ctc_options> <compiler_list>
+#             - on each compiler directory
+#               -- (over)writes ctcopts.rsp having the <ctc_options> if started from cmdl
+#               -- if needed copies copies compiler --> compiler-orig
+#               -- copies absagent.ex_ --> compiler
+#               -- (over)writes ctcmodeon.txt
+#             at ctcwrap -hard -modeoff [-v] <compiler_list>
+#             - on each compiler directory
+#               -- copies (with some precautions) compiler-orig --> compiler
+#               -- if exists, deletes ctcmodeon.txt
+##########################################################################
+sub set_absagents
+{
+   my ($onoff, $ide) = @_; # 0=started from cmdl, 1=started from IDE (unused)
+
+   # Check that all the -hard wrappable compilers and linkers are found etc.
+   foreach (@cmd) {
+       my $tmp = qx#which $_#;
+       chomp $tmp;
+       undef $tmp unless length $tmp;
+       
+       if (!defined $tmp && -f $_) {
+	   if (/pom.xml$/) {
+	       # maven
+	       if ($onoff eq '-modeon') {
+		   set_pom($_);
+	       } else {
+		   del_pom($_);
+	       }
+	   } elsif (/build.gradle$/) {
+	       # gradle
+	       if ($onoff eq '-modeon') {
+		   set_gradle($_);
+	       } else {
+		   del_gradle($_);
+	       }
+	   }
+       } else {
+	   if ($tmp =~ /-orig$/) {
+	       die "*** $ctcwrap error: Use the original name, not -orig.\n";
+	   }
+	   push @compilers, $tmp if defined $tmp;
+       }
+   }
+ 
+   # Now do the what is needed
+   if ($onoff eq "-modeon") {
+      if ($ide == 0) {
+         copy_absagents(0);
+      } else {
+         copy_absagents(1);
+      }
+   } else { # -modeoff
+      delete_absagents();
+   }
+}
+
+
+##########################################################################
+# SUBROUTINE: copy_absagents
+# PURPOSE   : To each compiler in its directory
+#             - renames COMP.EXE to COMP-orig.EXE (preserves casing as it
+#               was in the file system, not how it was given at cmd line),
+#               if not yet done
+#             - copies the absagent under name COMP.EXE (inherits casing)
+#             - writes ctcopts.rsp if started from cmdl
+#             - writes ctcmodeon.txt
+##########################################################################
+sub copy_absagents
+{
+   my ($ide) = @_; # 0=started from cmdl, 1=started from IDE
+   my $index = 0;
+   my $orig;
+   my $compiler_dir;
+   my $modeon_info_hard;
+   my $comp = ""; # compiler
+   my $realcomp = ""; # compname as in file system
+   my $suffix = ""; # .exe / .dll
+
+   # done to each compiler directory...
+   while ($index < @compilers) {
+      # handle compiler...
+      $comp = $compilers[$index]; # .\armcc.EXE
+      $comp =~ /(.*[\/\\])(.*)/; # get compiler directory
+      $compiler_dir = $1;
+
+      if (! -f $comp) {
+         die "*** $ctcwrap error: compiler '$comp' does not exist";
+      }
+
+      $orig = $comp; # .\armcc.EXe
+      $realcomp = $orig . "-orig" ; # .\armcc-orig.EXe
+ 
+      if (! -f $realcomp) {
+          # only "rename" if not exists (never overwritten by CTC++!!)
+          print STDERR "$ctcwrap: mv $orig $realcomp\n" if $verbose;
+          if (!rename($orig, $realcomp)) {
+              my $dir = dirname($orig);
+              $dir = '.' if $dir eq '';
+              my $detail = "    We need modification permissions on compiler directory:\n";
+              $detail .= "    $dir\n";
+              $detail .= "    Please re-invoke with sudo prefixed or as root\n";
+              die "*** $ctcwrap error: Can't rename $orig to $realcomp.\n" . $detail;
+          }
+      }
+      open COMP, ">$comp";
+      print COMP "#!/bin/sh\n";
+      print COMP "exec ctc " . join(" ", @ctcopts). " $realcomp \"\$\@\"\n";
+      close COMP;
+      chmod(0755, $comp);
+      $index++;
+   }
+}
+
+
+##########################################################################
+# SUBROUTINE: delete_absagents
+# PURPOSE   : To each compiler directory
+#             - delete the absagents, copy -orig back (inherits casing)
+#             - delete ctcmodeon.txt
+# NOTE      : We positively don't delete -orig
+##########################################################################
+sub delete_absagents
+{
+   my $index = 0;
+   my $agent;
+   my $size;
+   my $compiler_dir;
+   my $comp = ""; # compiler
+   my $realcomp = ""; # compname as in file system
+   my $suffix = "";  # .exe or .dll
+
+   while ($index < @compilers) {
+      # handle compiler...
+      $comp = $compilers[$index++]; # .\armcc.EXE
+      $comp =~ /(.*[\/\\])(.*)/; # get compiler directory
+      $compiler_dir = $1;
+   
+      if (! -f $comp) {
+         die "*** $ctcwrap error: compiler '$comp' does not exist";
+      }
+
+      $realcomp = $comp. "-orig" ; # .\armcc-orig.EXE
+      if (-f $realcomp) {
+	  # only "rename" if not exists (never overwritten by CTC++!!)
+          print STDERR "$ctcwrap: mv $realcomp $comp\n" if $verbose;
+          if (!rename($realcomp, $comp)) {
+              my $dir = dirname($comp);
+              $dir = '.' if $dir eq '';
+              my $detail = "    We need modification permissions on compiler directory:\n";
+              $detail .= "    $dir\n";
+              $detail .= "    Please re-invoke with sudo prefixed or as root\n";
+              die "*** $ctcwrap error: Can't rename $realcomp to $comp.\n" . $detail;
+          }
+
+      }
+      
+      $index++;
+   }
+}
+
+##########################################################################
+# SUBROUTINE: set_pom
+# PARAMETER : $file - pom.xml to patch
+# PURPOSE   : injects needed settings in file
+##########################################################################
+sub set_pom
+{
+    my ($file) = @_;
+    my $plug = 0;
+    $dirty = 0;
+    $content='';
+    $jarfound = 0;
+    
+
+    $ctcjar = dirname(dirname(which("ctc")))."/lib/ctc.jar";
+    
+    foreach(split(/:/,$ENV{CLASSPATH})) {
+	if (/\bctc.jar$/) {
+	    $ctcjar = $_;
+	}
+    }
+    
+    open IN, $file or die;
+    while (<IN>) {
+	if (/(.*)<\/\s*dependencies\s*>/) {
+	$i1 = $1 . "\t";
+	$i2 = $i1 . "\t";
+	$content .=<<"EOM";
+$i1<dependency>
+$i2<groupId>jdk.tools</groupId>
+$i2<artifactId>jdk.tools</artifactId>
+$i2<version>1.7</version>
+$i2<scope>system</scope>
+$i2<systemPath>$ctcjar</systemPath>
+$i1</dependency>
+EOM
+	$content.=$_;
+	#	$dirty++; we don't write that, if later no compiler plugin found
+	} elsif (/artifactId.*maven-compiler-plugin\b/) {
+	    my $found = 0;
+	    my $nocfg = 0;
+	    $plug++;
+	    $content.=$_;
+	    while (!$found) {
+		$trail = <IN>;
+		if ($trail=~/(.*)<\/(configuration|plugin)>/) {
+		    $i = $1;
+		    $i1 = $i . "\t";
+		    $i2 = $i1 . "\t";
+		    $found++
+		}
+		$content.=$trail unless $found;
+	    }
+	    $nocfg++ if $trail=~/plugin/;
+	    $content .="$i1<configuration>\n" if $nocfg;
+	    $exe = wrapit("mvnctc", "javactc", "javac");
+	    $content .=<<"EOM";
+$i1<fork>true</fork>
+$i1<executable>$exe</executable>
+EOM
+	    $content .="$i1</configuration>\n" if $nocfg;
+	    $content .=$trail;
+	    $dirty++;
+	} elsif (!$plug && /<\/plugins>/)  {
+	    $content.=<<"EOM";
+		<plugin>
+                   <groupId>org.apache.maven.plugins</groupId>
+                   <artifactId>maven-compiler-plugin</artifactId>
+                   <configuration>
+                   	<fork>true</fork>
+                   	<executable>mvnctc</executable>
+                   </configuration>
+               </plugin>
+EOM
+	    $content.=$_;
+	    $dirty++;
+    } else {
+	$content.=$_;
+	}
+    }
+    close IN;
+
+    if ($dirty) {
+	open OUT, ">$file" or die;
+	print OUT $content;
+	close OUT;
+    } else {
+	print STDERR "Nothing found, nothing done!\n";
+    }
+    
+}
+
+##########################################################################
+# SUBROUTINE: del_pom
+# PARAMETER : $file - pom.xml to un-patch
+# PURPOSE   : removes needed settings in file
+##########################################################################
+
+sub del_pom
+{
+    my ($file) = @_;
+    my $content = "";
+    my $dirty = 0;
+
+    open IN, $file or die;
+    while (<IN>) {
+	if (/<\s*dependency\s*>/) {
+	    my $snip = $_;
+	    my $found = 0;
+	    $_ = <IN>;
+	    while (!/<\/\s*dependency\s*>/) {
+		$found++ if /\bctc.jar/;
+		$snip.=$_;
+		$_=<IN>;
+	    }
+	    $snip.=$_;
+	    $content.=$snip unless $found;
+	    $dirty++ if $found;
+	} elsif (/artifactId.*maven-compiler-plugin\b/) {
+	    while (! /<\/\s*configuration\s*>/) {
+		if (/<\s*fork\s*>\s*true/) {
+		    my $snip = $_;
+		    $_ = <IN>;
+		    if (/executable.+mvnctc/) {
+			$dirty++;
+		    } else {
+			$content.=$snip;
+			$content.=$_;
+		    }
+		} else {
+		    $content .= $_;
+		}
+		$_ = <IN>;
+	    }
+	    $content.=$_;
+	} else {
+	    $content.=$_;
+	}
+    }
+
+    if ($dirty) {
+	open OUT, ">$file";
+	print OUT $content;
+	close OUT;
+    }
+}
+
+##########################################################################
+# SUBROUTINE: set_gradle
+# PARAMETER : $file - build.gradle to patch
+# PURPOSE   : injects needed settings in file
+##########################################################################
+sub set_gradle
+{
+    my ($file) = @_;
+    my $content = "";
+    my $dirty = 0;
+    my $virgin = 1;
+    my $kind = 0;
+    my $fork = "\toptions.fork=true\n";
+    my $forkopt = "";
+
+    $exe = wrapit("gradlectc", "javactc", "javac");
+    $forkopt = "\toptions.forkOptions.executable=\"".$exe."\"\n";
+    
+    open IN, $file or die;
+    while (<IN>) {
+	if (/apply.*plugin.*android/) {
+	    $kind = 1;
+	} elsif (/apply.*plugin.*java/) {
+	    $kind = 2;
+	}
+	unless ($kind) {
+	    $kind = 1 if /\bandroid\b/;
+	}
+	if (/tasks\s*.\s*withType\s*\(\s*JavaCompile\s*\).*{/) {
+#	    $content .= $_;
+	    my $fork = "\toptions.fork=true\n";
+	    my $forkopt = "\toptions.forkOptions.executable=\"".$exe."\"\n";
+	    while (!/}/) {
+		$fork = "" if /options.fork=true/;
+		$forkopt = "" if /options.forkOptions.executable/;
+		$content .= $_;
+		$_ =<IN>;
+	    }
+	    $content .= $fork;
+	    $content .= $forkopt;
+	    $content.=$_;
+	    $dirty++ if length($fork.$forkopt);
+	    $virgin=0;
+	} elsif (/\bcompileJava\s*{/) {
+	    my $fork = "\toptions.fork=true\n";
+	    my $forkopt = "\toptions.forkOptions.executable=\"".$exe."\"\n";
+	    while (!/}/) {
+		$fork = "" if /options.fork=true/;
+		$forkopt = "" if /options.forkOptions.executable/;
+		$content .= $_;
+		$_ =<IN>;
+	    }
+	    $content .= $fork;
+	    $content .= $forkopt;
+	    $content .= $_;
+	    $dirty++ if length($fork.$forkopt);
+	    $virgin=0;	    
+	} else {
+	    $content .= $_;
+	}
+    }
+    close IN;
+    if ($virgin) {
+	$kind = 2 unless $kind;
+	$content.="tasks.withType(JavaCompile) {\n" if $kind==1;
+	$content.="compileJava {\n" unless $kind==1;
+	$content.=$fork;
+	$content.=$forkopt;
+	$content.="}\n";
+	$dirty++;
+    }
+    if ($dirty) {
+	open OUT, ">$file";
+	print OUT $content;
+	close OUT;
+    }
+
+}
+
+##########################################################################
+# SUBROUTINE: del_gradle
+# PARAMETER : $file - build.gradle to un-patch
+# PURPOSE   : removes needed settings in file
+##########################################################################
+sub del_gradle
+{
+    my ($file) = @_;
+    my $content = '';
+    my $kind = 0;
+    my $dirty = 0;
+
+    open IN, $file or die;
+    while (<IN>) {
+	if (/apply.*plugin.*android/) {
+	    $kind = 1;
+	} elsif (/apply.*plugin.*android/) {
+	    $kind = 2;
+	}
+	if (/tasks\s*.\s*withType\s*\(\s*JavaCompile\s*\).*{/ or
+	    /\bcompileJava\s*{/) {
+	    my @snip = ();
+	    while (!/}/) {
+		if (/options.*fork=true/) {
+		    my $f = $_;
+		    $_=<IN>;
+		    if (/options.forkOptions.executable.*ctc/) {
+			$dirty++;
+		    } else {
+			push (@snip, $f);
+			push (@snip, $_);
+		    }
+		} else {
+		    push @snip, $_;
+		}
+		$_=<IN>;
+	    }
+	    push @snip, $_;
+	    unless (eof && $#snip==1) {
+		foreach (@snip) {
+		    $content.=$_;
+		}
+	    }
+	} else {
+	    $content .= $_;
+	}
+    }
+    close IN;
+    
+    if ($dirty) {
+	open OUT, ">$file";
+	print OUT $content;
+	close OUT;
+	unlink("gradlectc");
+    }
+
+}
+
+##########################################################################
+# SUBROUTINE: wrapit
+# PARAMETER : $exe - executable script
+#             $ctc - ctc  / javactc 
+# RETURNS   : wrapping name (to be put somewhere)
+# PURPOSE   : removes needed settings in file
+##########################################################################
+sub wrapit
+{
+    my ($exe, $ctc, $realcomp) = @_;
+    my $dir;
+
+    $dir = dirname($exe);
+    $dir = "." unless length $dir;
+    
+    $comp = "$dir/$exe";
+    open COMP, ">$comp";
+    print COMP "#!/bin/sh\n";
+    print COMP "exec $ctc " . join(" ", @ctcopts). " $realcomp \"\$\@\"\n";
+    close COMP;
+    chmod(0755, $comp);
+
+    return $comp;
+}
+
+##########################################################################
+# SUBROUTINE: dirname
+# PURPOSE   : Returns the directory part of a filename
+##########################################################################
+sub dirname
+{
+    my ($filename) = @_;
+    my $dir = "";
+    my $end;
+
+    $end = rindex $filename, '\\';
+    if ((rindex $filename, '/') > $end) {
+        $end = rindex $filename, '/';
+    }
+    if ($end > 0) {
+        $dir = substr $filename, 0, $end;
+    } elsif ($end == 0) {
+        $dir = substr $filename, 0, 1;
+    }
+    return $dir;
+}
+
+##########################################################################
+# SUBROUTINE: basename
+# PURPOSE   : Strip directory from a filename
+##########################################################################
+sub basename 
+{
+    my ($filename) = @_;
+    my $base = $filename;
+    my $end;
+
+    $end = rindex $filename, '\\';
+    if ((rindex $filename, '/') > $end) {
+        $end = rindex $filename, '/';
+    }
+    if ($end >= 0) {
+        $base = substr $filename, $end + 1;
+    }
+    return $base;
+}
+
+##########################################################################
+# SUBROUTINE: which 
+# PURPOSE   : Determines fullpath of an executable in $PATH
+# ARGUMENTS : - Name of executable
+# RETURNS   : Fullpath to executable
+# NOTE      : Windows may not work, but unneeded here 
+#             Not work, in sense of missing extension
+##########################################################################
+sub which {
+    my ($exe) = @_;
+    my $tmp;
+    my $wraptest=0;
+    my @result = ();
+
+    foreach (split ":", $ENV{PATH}) {
+	$tmp = $_ . "/" . $exe;
+	unless (-d $tmp) {
+	    if(!$wraptest && defined $ENV{CTCWRAPDIR}) {
+		$wraptest++;
+		unless (dirname($tmp) eq $ENV{CTCWRAPDIR}){
+		    push @result, $tmp if -x $tmp or -x $tmp.".exe";
+		}
+	    } else {
+		push @result, $tmp if -x $tmp or -x $tmp.".exe";
+	    }
+	}
+    }
+
+    return wantarray ? @result : $result[0];
+}

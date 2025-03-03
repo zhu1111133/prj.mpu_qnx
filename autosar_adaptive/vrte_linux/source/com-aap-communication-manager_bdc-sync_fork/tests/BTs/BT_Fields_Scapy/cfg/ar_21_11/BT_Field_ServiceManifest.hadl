@@ -1,0 +1,16 @@
+import AUTOSAR.StdTypes.uint16_t
+
+package com.testing.bt.fields {
+
+    interface IField namespace com.testing.bt.fields {
+        field Field of uint16_t (get set notify)
+    }
+    
+    component app1 {
+        provide rp_app1_IFieldTestDefault id single for IField
+    }
+    
+    component app3 {
+        require pp_app3_IFieldTestDefault id single for IField
+    }
+}

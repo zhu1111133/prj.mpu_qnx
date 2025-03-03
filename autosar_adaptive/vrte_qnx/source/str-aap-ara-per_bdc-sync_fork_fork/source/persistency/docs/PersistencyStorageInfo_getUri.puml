@@ -1,0 +1,11 @@
+@startuml PersistencyStorageInfo_getUri
+
+start
+    if(instanceSpecifier) then (present in storageInfoMap);
+        :return uriPath;
+    else (not present storageInfoMap)
+        :return error;
+    endif
+stop
+
+@enduml

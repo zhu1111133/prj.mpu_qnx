@@ -1,0 +1,21 @@
+@startuml
+
+'
+
+
+class "SkeletonField" as field <<MyFieldType, HasGetter, HasSetter, HasNotify>>
+
+class "ISkeletonEvent" as ievent
+class "ISkeletonField" as ifield
+class "ISkeletonMethod" as imethod
+ifield --|> ievent
+field --> ifield
+
+class "FieldPublisher" as field_impl
+
+ifield <|-- field_impl
+field_impl "0..2" *--> imethod
+field_impl "0..1" *--> ievent
+note right of field_impl : Fully generic, not binding specific.
+
+@enduml

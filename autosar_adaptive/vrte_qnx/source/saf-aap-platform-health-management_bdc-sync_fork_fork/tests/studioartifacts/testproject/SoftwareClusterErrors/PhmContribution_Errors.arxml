@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>SoftwareClustersErrors</SHORT-NAME>
+      <ELEMENTS>
+        <PLATFORM-HEALTH-MANAGEMENT-CONTRIBUTION>
+          <SHORT-NAME>ContributionErrors</SHORT-NAME>
+          <CHECKPOINTS>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupCheck_error_cp0</SHORT-NAME>
+              <CHECKPOINT-ID>0</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/SoftwareClustersErrors/Executable_Error/RootSwComponentPrototype</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/SoftwareClustersErrors/se_error_RPorts/se_error_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/SoftwareClustersErrors/se_error/PhmCheckpoint_0</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/SoftwareClustersErrors/Process_error</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupCheck_error_cp1</SHORT-NAME>
+              <CHECKPOINT-ID>1</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/SoftwareClustersErrors/Executable_Error/RootSwComponentPrototype</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/SoftwareClustersErrors/se_error_RPorts/se_error_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/SoftwareClustersErrors/se_error/PhmCheckpoint_1</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/SoftwareClustersErrors/Process_error</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupCheck_error_cp2</SHORT-NAME>
+              <CHECKPOINT-ID>2</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/SoftwareClustersErrors/Executable_Error/RootSwComponentPrototype</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/SoftwareClustersErrors/se_error_RPorts/se_error_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/SoftwareClustersErrors/se_error/PhmCheckpoint_2</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/SoftwareClustersErrors/Process_error</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupCheck_error_cp3</SHORT-NAME>
+              <CHECKPOINT-ID>3</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/SoftwareClustersErrors/Executable_Error/RootSwComponentPrototype</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/SoftwareClustersErrors/se_error_RPorts/se_error_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/SoftwareClustersErrors/se_error/PhmCheckpoint_42</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/SoftwareClustersErrors/Process_exm_error</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+          </CHECKPOINTS>
+          <SUPERVISION-MODE-CONDITIONS>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>SupervisionModeCondition_Errors_State_AB</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/SoftwareClustersErrors/FunctionGroup_Errors/FunctionGroup_Errors_0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/SoftwareClustersErrors/FunctionGroup_Errors_States/FunctionGroup_Errors_State_A</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/SoftwareClustersErrors/FunctionGroup_Errors/FunctionGroup_Errors_0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/SoftwareClustersErrors/FunctionGroup_Errors_States/FunctionGroup_Errors_State_B</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>SupervisionModeCondition_Errors_State_C</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/SoftwareClustersErrors/FunctionGroup_Errors/FunctionGroup_Errors_0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/SoftwareClustersErrors/FunctionGroup_Errors_States/FunctionGroup_Errors_State_C</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+          </SUPERVISION-MODE-CONDITIONS>
+          <GLOBAL-SUPERVISIONS>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>GlobalSupervision_Errors</SHORT-NAME>
+              <ALIVE-SUPERVISIONS>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>AliveSupervision_RefCycleTooLow</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>1.0E-10</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/SoftwareClustersErrors/ContributionErrors/SupCheck_error_cp1</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>2</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>0</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>1</MAX-MARGIN>
+                  <MIN-MARGIN>1</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>AliveSupervision_RefCycleTooHigh</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>600.0001</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/SoftwareClustersErrors/ContributionErrors/SupCheck_error_cp0</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>2</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>0</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>1</MAX-MARGIN>
+                  <MIN-MARGIN>1</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>AliveSupervision_MinMaxMargin_TooHigh</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>1.0</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/SoftwareClustersErrors/ContributionErrors/SupCheck_error_cp2</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>10</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>4294967295</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>4294967294</MAX-MARGIN>
+                  <MIN-MARGIN>10</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+              </ALIVE-SUPERVISIONS>
+              <DEADLINE-SUPERVISIONS>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>DeadlineSupervision_MinMaxTooHigh</SHORT-NAME>
+                  <MAX-DEADLINE>600.00011</MAX-DEADLINE>
+                  <MIN-DEADLINE>600.0001</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/SoftwareClustersErrors/ContributionErrors/GlobalSupervision_Errors/Transition_error_cp0_cp1</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>DeadlineSupervision_MinMaxTooLow</SHORT-NAME>
+                  <MAX-DEADLINE>1.0E-10</MAX-DEADLINE>
+                  <MIN-DEADLINE>-1.0E-9</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/SoftwareClustersErrors/ContributionErrors/GlobalSupervision_Errors/Transition_error_cp0_cp1</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+              </DEADLINE-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_Errors_State_AB</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/SoftwareClustersErrors/ContributionErrors/GlobalSupervision_Errors/AliveSupervision_RefCycleTooLow</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/SoftwareClustersErrors/ContributionErrors/GlobalSupervision_Errors/AliveSupervision_RefCycleTooHigh</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>-1.0E-9</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/SoftwareClustersErrors/ContributionErrors/SupervisionModeCondition_Errors_State_AB</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_Errors_State_C</SHORT-NAME>
+                  <EXPIRED-SUPERVISION-TOLERANCE>600.000001001</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/SoftwareClustersErrors/ContributionErrors/SupervisionModeCondition_Errors_State_C</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_error_cp0_cp1</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/SoftwareClustersErrors/ContributionErrors/SupCheck_error_cp0</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/SoftwareClustersErrors/ContributionErrors/SupCheck_error_cp1</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+          </GLOBAL-SUPERVISIONS>
+          <HEALTH-CHANNELS>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>HC_Recovery_TimeoutTooLow</SHORT-NAME>
+              <RECOVERY-NOTIFICATION>
+                <SHORT-NAME>RecoveryNotification_TimeoutTooLow</SHORT-NAME>
+                <RECOVERY-NOTIFICATION-TIMEOUT>0.0</RECOVERY-NOTIFICATION-TIMEOUT>
+              </RECOVERY-NOTIFICATION>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/SoftwareClustersErrors/ContributionErrors/GlobalSupervision_Errors</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>HC_Recovery_TimeoutTooHigh</SHORT-NAME>
+              <RECOVERY-NOTIFICATION>
+                <SHORT-NAME>RecoveryNotification_TimeoutTooHigh</SHORT-NAME>
+                <RECOVERY-NOTIFICATION-TIMEOUT>60.000000001</RECOVERY-NOTIFICATION-TIMEOUT>
+              </RECOVERY-NOTIFICATION>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/SoftwareClustersErrors/ContributionErrors/GlobalSupervision_Errors</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+          </HEALTH-CHANNELS>
+        </PLATFORM-HEALTH-MANAGEMENT-CONTRIBUTION>
+        <RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+          <SHORT-NAME>Mapping_ProcessSTM_RecoveryTooLow</SHORT-NAME>
+          <PROCESS-REF DEST="PROCESS">/SoftwareClustersErrors/Process_STM</PROCESS-REF>
+          <RECOVERY-ACTION-IREF>
+            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/SoftwareClustersErrors/exe_STM/RootSwComponentPrototype_stm_recovery0</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+            <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/SoftwareClustersErrors/recovery_error_PPorts/umjrzbComVU8MpyHrGXnefgpujXbfSsXEbPEBZ2x2U3MH1d7F</TARGET-P-PORT-PROTOTYPE-REF>
+          </RECOVERY-ACTION-IREF>
+          <RECOVERY-NOTIFICATION-REF DEST="RECOVERY-NOTIFICATION">/SoftwareClustersErrors/ContributionErrors/HC_Recovery_TimeoutTooLow/RecoveryNotification_TimeoutTooLow</RECOVERY-NOTIFICATION-REF>
+        </RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+        <RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+          <SHORT-NAME>Mapping_ProcessSTM_RecoveryTooHigh</SHORT-NAME>
+          <PROCESS-REF DEST="PROCESS">/SoftwareClustersErrors/Process_STM</PROCESS-REF>
+          <RECOVERY-ACTION-IREF>
+            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/SoftwareClustersErrors/exe_STM/RootSwComponentPrototype_stm_recovery0</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+            <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/SoftwareClustersErrors/recovery_error_PPorts/recovery0_port0</TARGET-P-PORT-PROTOTYPE-REF>
+          </RECOVERY-ACTION-IREF>
+          <RECOVERY-NOTIFICATION-REF DEST="RECOVERY-NOTIFICATION">/SoftwareClustersErrors/ContributionErrors/HC_Recovery_TimeoutTooHigh/RecoveryNotification_TimeoutTooHigh</RECOVERY-NOTIFICATION-REF>
+        </RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

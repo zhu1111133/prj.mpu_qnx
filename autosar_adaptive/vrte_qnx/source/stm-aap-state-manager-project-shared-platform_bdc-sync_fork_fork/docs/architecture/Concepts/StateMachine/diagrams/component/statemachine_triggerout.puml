@@ -1,0 +1,47 @@
+@startuml
+
+package "Provided by the user" {
+    actor "user" as user 
+
+    package "stm_client_app" {
+        component "TriggerOut_StateMachine" as triggout_sm1_proxy <<Service Interface\nProxy>>
+    }
+
+    file "SM1" as sm_sm1 <<ARXML\nState Machine>>
+
+    file "TriggerOut_StateMachine\n deployment for SM1" as pservinst_sm1 <<ARXML\nProvidedSomeipServiceInstance>>
+    note top
+        InstanceID : 12345
+    end note
+
+    file "InstanceID-to-StateMachine" as id2sm_map <<ARXML\nAdminData>>
+    note top
+        InstanceID : StateMachine
+        12345      : SM1
+    end note 
+}
+
+package STM-IF {
+    file "TriggerOut_StateMachine" as serv_sm <<ARXML\nservice interface>>
+}
+
+user .r.> stm_client_app : creates
+user .d.> id2sm_map : creates
+user .d.> sm_sm1 : creates
+user .d.> pservinst_sm1 : creates
+
+serv_sm .[hidden]l. id2sm_map
+id2sm_map .[hidden]l. sm_sm1
+
+package STM {
+    component "TriggerOut_StateMachine" as triggout_sm1_skeleton <<Service Interface\nSkeleton>>
+    component SMM
+    component "SM1" as sm1 <<StateMachine>>
+}
+
+triggout_sm1_proxy <-l-> triggout_sm1_skeleton : Instance 12345\n provided/registered
+
+sm1 <-l-> SMM 
+SMM <-l-> triggout_sm1_skeleton
+
+@enduml

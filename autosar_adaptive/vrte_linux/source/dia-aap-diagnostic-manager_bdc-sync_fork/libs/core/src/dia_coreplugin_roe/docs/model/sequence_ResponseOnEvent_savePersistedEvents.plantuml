@@ -1,0 +1,55 @@
+' \copyright (c) 2022 Robert Bosch GmbH. All rights reserved.
+'
+@startuml
+
+title Response On Event Save Persisted Events
+
+box "dia::roe" #AliceBlue
+   participant ResponseOnEventManager as manager
+   participant ResponseOnEventDIDScheduler as scheduler
+   participant ChangeOfDataIdentifierEvent as event
+end box
+
+box "dia::dem" #AliceBlue
+   participant PersistenceManager as pManager
+end box
+
+manager -> manager++: tearDownSchedulers()
+
+   manager -> pManager++: persistManager = dia::dem::getInstanceOfPersistenceManager()
+   return
+
+   manager -> pManager++: persistManager->save( m_schedulerDID_sp, DEFAULT_ROE_FILENAME )
+      pManager -> scheduler++: save( std::vector<uint8_t>& f_db )
+
+         scheduler -> scheduler: roeManager_sp { getInstanceOfResponseOnEventManager() }
+         scheduler -> scheduler: currentNumberOfConfiguredEvent { getNumberOfConfiguredEvents() }
+
+         alt ( 0U < currentNumberOfConfiguredEvent ) && ( roeManager_sp->getStorageState() ) &&\n( EventWindowType::infiniteTimeToResponse == roeManager_sp->getWindowTime() )
+
+            hnote over scheduler: Serialize the header
+            scheduler -> scheduler: IPersistentObject::serialise<TesterSA>( f_db, roeManager_sp->getLastStartedByTesterSA() )
+            scheduler -> scheduler: IPersistentObject::serialise<TesterPriority>( f_db, roeManager_sp->getLastStartedByTesterPriority() )
+            scheduler -> scheduler: IPersistentObject::serialise<uint32_t>( f_db, currentNumberOfConfiguredEvent )
+
+            hnote over scheduler: Serialize all events
+            loop for( auto& it_event : m_changeOfDataIdentifierEventsRepo )
+               scheduler -> event++ : it_event->save( f_db )
+                  event -> event: IPersistentObject::serialise( f_db, m_did )
+                  event -> event: IPersistentObject::serialise( f_db, m_serviceToRespondToRecord.getSID() )
+                  event -> event: IPersistentObject::serialise( f_db, m_serviceToRespondToRecord.getParameters() )
+               return
+            end
+         else
+            hnote over scheduler: Serialize empty header
+            scheduler -> scheduler: IPersistentObject::serialise<TesterSA>( f_db, 0U );
+            scheduler -> scheduler: IPersistentObject::serialise<TesterPriority>( f_db, 0U );
+            scheduler -> scheduler: IPersistentObject::serialise<uint32_t>( f_db, 0U );
+         end
+      
+      return tDiaResult
+   
+   return result: tDiaResult
+
+return 
+@enduml

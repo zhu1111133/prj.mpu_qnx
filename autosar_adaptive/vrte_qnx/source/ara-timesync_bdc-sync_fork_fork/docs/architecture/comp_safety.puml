@@ -1,0 +1,36 @@
+@startuml
+
+skinparam cloud {
+  backgroundColor<<other>> LightGray
+  backgroundColor<<QM>> Yellow
+  backgroundColor<<ASIL-B>> LightGreen
+}
+
+
+cloud "Unknown" <<other>> {
+[TSync Client]
+}
+
+cloud QM <<QM>> {
+[tsync-daemon]
+}
+
+cloud "ASIL-B" <<ASIL-B>> {
+[tsync-lib]
+[tsync-ptp-lib]
+}
+cloud "Testing" <<other>> {
+[tsync-ptp-daemon]
+}
+
+TSyncIF -- [tsync-lib]
+TsyncPtpLibIF -- [tsync-ptp-lib]
+
+[tsync-lib] -down-> TsyncPtpLibIF
+[tsync-ptp-daemon] -up-> TsyncPtpLibIF
+[TSync Client] -down-> TSyncIF
+[tsync-daemon] -down-> TSyncIF
+[tsync-daemon] -down-> TsyncPtpLibIF
+
+
+@enduml

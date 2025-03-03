@@ -1,0 +1,9 @@
+FGM::FuncGroup::SetState(group=1, state=2)
+SWS_EM_EXT_090001
+UCM IPC event arrived in callback.
+SWS_EM_EXT_090001
+ExM message swc : 'ucm-swc', action: 'install'
+SWS_EM_EXT_090001
+FGM::FuncGroup::SetState(group=1, state=2)
+SWS_EM_EXT_090001
+FGM::FuncGroup::SetState(group=3, state=0)

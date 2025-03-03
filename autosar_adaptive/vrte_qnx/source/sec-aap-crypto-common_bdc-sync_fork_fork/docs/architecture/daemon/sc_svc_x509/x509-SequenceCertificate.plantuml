@@ -1,0 +1,68 @@
+@startuml SequenceCertificate
+
+box "sc_svc_x509"
+
+participant "//svc::crypto::handlers//\n**Certificate**" as certificate
+participant "//svc::crypto::certstore//\n**CertificateContainer**" as CertContainer
+participant "//svc::crypto::certstore//\n**CertSlotManager**" as CertManager
+participant "//svc::crypto::certstore//\n**RamCertContainer**" as RamCertContainer
+participant "//svc::crypto::certstore//\n**CertificateIOIHandleIdUtils**" as CertUtils
+
+end box
+
+==  X509CloseCertInterface Start ==
+
+-> certificate : handleClientRequest(ReqID::X509CloseCertInterface)
+activate certificate
+    certificate -> certificate :  closeCertInterface()
+    activate certificate #LightSalmon
+        certificate -> CertUtils : CertificateHandleIsVolatile(interfaceId)
+        activate CertUtils
+            CertUtils --> certificate : BooleanValue
+        deactivate CertUtils
+        alt #lightblue BooleanValue True
+            certificate -> CertUtils : CertificateHandleResetMSB(interfaceId)
+            activate CertUtils
+                CertUtils --> certificate : CertificateIOIHandleId
+            deactivate CertUtils  
+            certificate -> CertContainer : ReleaseCertVolatile(ramCertId)
+            activate CertContainer
+                CertContainer -> RamCertContainer : DecrementRefCount(ramCertId)
+                activate RamCertContainer
+                    RamCertContainer -> RamCertContainer : DecrementRefCountIterator(ramCertId, nullptr)
+                    alt #LightPink failed certificate 
+                        RamCertContainer --> CertContainer : CryptoErrc::kUnreservedResource : Unable to find entry in CertificateTable     
+                        CertContainer --> certificate : CryptoErrc::kUnreservedResource
+                        <-- certificate : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kUnreservedResource
+                    else #PaleGreen succeeded certificate 
+                        RamCertContainer --> CertContainer : Result<void> : Deleting entry from table
+                        CertContainer --> certificate : Result<void> 
+                        <-- certificate : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kNoError
+                    end 
+                deactivate RamCertContainer
+            deactivate CertContainer
+        else BooleanValue False
+            certificate -> CertContainer : ReleaseCertSlot(certSlotId)
+            activate CertContainer
+                CertContainer -> CertManager : decrementRefCount(certSlotHandle)
+                activate CertManager
+                    alt #LightPink No entry found 
+                        CertManager --> CertContainer : CryptoErrc::kRuntimeFault : No entry found for certslot     
+                        CertContainer --> certificate : CryptoErrc::kRuntimeFault
+                        <-- certificate : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kRuntimeFault
+                    end
+                    CertManager -> RamCertContainer : DecrementRefCount(foundEntry->second.cachedRHandle)
+                    activate RamCertContainer
+                        RamCertContainer -> RamCertContainer : DecrementRefCountIterator(ramCertId, nullptr)
+                        RamCertContainer --> CertManager : Result<void> Deleting entry from ram table  
+                    deactivate RamCertContainer
+                    CertManager --> CertContainer : Result<void>
+                deactivate CertManager
+                CertContainer --> certificate : Result<void>
+            deactivate CertContainer
+        end
+    deactivate certificate
+    <-- certificate : NO_ERROR and mShmObj->ErrorCode with CryptoErrc::kNoError 
+deactivate certificate
+            
+@enduml

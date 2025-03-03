@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>PersistencyKeyValueDatabases</SHORT-NAME>
+              <ELEMENTS>
+                <PERSISTENCY-KEY-VALUE-STORAGE>
+                  <SHORT-NAME>ASWC1_KeyValueStorage1_PKVDB</SHORT-NAME>
+                  <REDUNDANCY-HANDLINGS>
+                    <PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                      <M>2</M>
+                      <N>3</N>
+                    </PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                    <PERSISTENCY-REDUNDANCY-CRC>
+                      <ALGORITHM-FAMILY>CRC_ETHERNET</ALGORITHM-FAMILY>
+                      <LENGTH>32</LENGTH>
+                    </PERSISTENCY-REDUNDANCY-CRC>
+                  </REDUNDANCY-HANDLINGS>
+                  <MINIMUM-SUSTAINED-SIZE>1024</MINIMUM-SUSTAINED-SIZE>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <URI>/opt/vrte/apps/BtRecoverKeyValueStorage/var/kvs1</URI>
+                  <VERSION>1.0.0-0</VERSION>
+                </PERSISTENCY-KEY-VALUE-STORAGE>
+                <PERSISTENCY-KEY-VALUE-STORAGE>
+                  <SHORT-NAME>ASWC1_KeyValueStorage2_PKVDB</SHORT-NAME>
+                  <REDUNDANCY-HANDLINGS>
+                    <PERSISTENCY-REDUNDANCY-CRC>
+                      <ALGORITHM-FAMILY>CRC_ETHERNET</ALGORITHM-FAMILY>
+                      <LENGTH>32</LENGTH>
+                    </PERSISTENCY-REDUNDANCY-CRC>
+                  </REDUNDANCY-HANDLINGS>
+                  <MINIMUM-SUSTAINED-SIZE>1024</MINIMUM-SUSTAINED-SIZE>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <URI>/opt/vrte/apps/BtRecoverKeyValueStorage/var/kvs2</URI>
+                  <VERSION>1.0.0-0</VERSION>
+                </PERSISTENCY-KEY-VALUE-STORAGE>
+                <PERSISTENCY-KEY-VALUE-STORAGE>
+                  <SHORT-NAME>ASWC1_KeyValueStorage3_PKVDB</SHORT-NAME>
+                  <REDUNDANCY-HANDLINGS>
+                    <PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                      <M>2</M>
+                      <N>3</N>
+                    </PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
+                    <PERSISTENCY-REDUNDANCY-CRC>
+                      <ALGORITHM-FAMILY>CRC_ETHERNET</ALGORITHM-FAMILY>
+                      <LENGTH>32</LENGTH>
+                    </PERSISTENCY-REDUNDANCY-CRC>
+                  </REDUNDANCY-HANDLINGS>
+                  <MINIMUM-SUSTAINED-SIZE>1024</MINIMUM-SUSTAINED-SIZE>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <URI>/opt/vrte/apps/BtRecoverKeyValueStorage/var/kvs3</URI>
+                  <VERSION>1.0.0-0</VERSION>
+                </PERSISTENCY-KEY-VALUE-STORAGE>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>PersistencyPortPrototypeToKeyValueDatabaseMappings</SHORT-NAME>
+              <ELEMENTS>
+                <PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                  <SHORT-NAME>ASWC1_KVS_R_Port_MAPPING1</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/PER/EXECUTABLES/Executables/BtRecoverKeyValueStorage/BtRecoverKeyValueStorage_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/PER/APP_DESIGN/APP_SWC_TYPE/ASWC1/KeyValueStorage1</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/PER/PROCESS/Processes/BtRecoverKeyValueStorage</PROCESS-REF>
+                  <KEY-VALUE-STORAGE-REF DEST="PERSISTENCY-KEY-VALUE-STORAGE">/RB/VRTE/PersistencyKeyValueDatabases/ASWC1_KeyValueStorage1_PKVDB</KEY-VALUE-STORAGE-REF>
+                </PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                <PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                  <SHORT-NAME>ASWC1_KVS_R_Port_MAPPING2</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/PER/EXECUTABLES/Executables/BtRecoverKeyValueStorage/BtRecoverKeyValueStorage_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/PER/APP_DESIGN/APP_SWC_TYPE/ASWC1/KeyValueStorage2</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/PER/PROCESS/Processes/BtRecoverKeyValueStorage</PROCESS-REF>
+                  <KEY-VALUE-STORAGE-REF DEST="PERSISTENCY-KEY-VALUE-STORAGE">/RB/VRTE/PersistencyKeyValueDatabases/ASWC1_KeyValueStorage2_PKVDB</KEY-VALUE-STORAGE-REF>
+                </PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                <PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                  <SHORT-NAME>ASWC1_KVS_R_Port_MAPPING3</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/PER/EXECUTABLES/Executables/BtRecoverKeyValueStorage/BtRecoverKeyValueStorage_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/PER/APP_DESIGN/APP_SWC_TYPE/ASWC1/KeyValueStorage3</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/PER/PROCESS/Processes/BtRecoverKeyValueStorage</PROCESS-REF>
+                  <KEY-VALUE-STORAGE-REF DEST="PERSISTENCY-KEY-VALUE-STORAGE">/RB/VRTE/PersistencyKeyValueDatabases/ASWC1_KeyValueStorage3_PKVDB</KEY-VALUE-STORAGE-REF>
+                </PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

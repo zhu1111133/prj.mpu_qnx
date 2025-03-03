@@ -1,0 +1,127 @@
+// \copyright  (c) 2022 Robert Bosch GmbH. All rights reserved.
+
+@startuml
+
+title Sequence of SecurityAccess: request seed for SecurityLevel_01 - request seed for SecurityLevel_02 - send key for SecurityLevel_01\nExpect NRC 0x24 as result on the send key message
+
+skinparam wrapWidth 200
+
+participant "engine::\nDiagSessionUds" as DiagSessionUds
+
+box coreplugin security
+participant "security::\nServiceHandlerGenericSecurityAccess" as GenericSecurityAccess
+participant "security::\nSecurityManager" as SecurityManager
+participant "security::\nSecurityLevel_01" as SecurityLevel_01
+participant "security::\nSecurityLevel_02" as SecurityLevel_02
+end box
+
+...
+
+== SecurityAccess (SA) request seed (RSD) for SecurityLevel_01 ==
+
+DiagSessionUds-> GenericSecurityAccess : vProcessRequest(SA RSD <SecurityLevel_01>)
+activate GenericSecurityAccess
+  GenericSecurityAccess -> SecurityManager : getSeed(SecurityLevel_01)
+  activate SecurityManager
+    SecurityManager -> SecurityLevel_01 : getSeed(SecurityLevel_01)
+    activate SecurityLevel_01
+      SecurityLevel_01 ->> SecurityLevel_01 : acceptEvent(evSeedRequested)
+      SecurityLevel_01 -> SecurityLevel_01 : vFsmCalculateSeed
+        activate SecurityLevel_01
+          note right:Process Start; SecurityLevel_01 goes in State: 'WaitingForKey'
+        deactivate SecurityLevel_01
+    SecurityLevel_01 --> SecurityManager
+    deactivate SecurityLevel_01
+    
+    loop over all SecurityLevel instances
+      SecurityManager -> SecurityLevel_01 : onSeedKeyPolicyStarted(SecurityLevel_01)
+        activate SecurityLevel_01
+          SecurityLevel_01 -> SecurityLevel_01
+          note right: Skip because the instance itself is SecurityLevel_01
+          SecurityLevel_01 --> SecurityManager
+        deactivate SecurityLevel_01
+      SecurityManager -> SecurityLevel_02 : onSeedKeyPolicyStarted(SecurityLevel_01)
+        activate SecurityLevel_02
+          SecurityLevel_02 -> SecurityLevel_02 : acceptEvent(evOtherSeedKeyPolicyStarted)
+          note right: No effect because SecurityLevel_02 is not running yet
+          SecurityLevel_02 --> SecurityManager
+        deactivate SecurityLevel_02
+    end
+    SecurityManager --> GenericSecurityAccess
+  deactivate SecurityManager
+GenericSecurityAccess --> DiagSessionUds
+deactivate GenericSecurityAccess
+
+== SecurityAccess (SA) request seed (RSD) for SecurityLevel_02 (SecurityLevel_01 is now in state 'WaitingForKey' and SecurityLevel_02 is still in state 'NotActive') ==
+
+DiagSessionUds-> GenericSecurityAccess : vProcessRequest(SA RSD <SecurityLevel_02>)
+activate GenericSecurityAccess
+  GenericSecurityAccess -> SecurityManager : getSeed(SecurityLevel_02)
+  activate SecurityManager
+    SecurityManager -> SecurityLevel_02 : getSeed(SecurityLevel_02)
+    activate SecurityLevel_02
+      SecurityLevel_02 ->> SecurityLevel_02 : acceptEvent(evSeedRequested)
+      SecurityLevel_02 -> SecurityLevel_02 : vFsmCalculateSeed
+        activate SecurityLevel_02
+          note right: Process Start; SecurityLevel_02 goes into state: 'WaitingForKey'
+        deactivate SecurityLevel_02
+    SecurityLevel_02 --> SecurityManager
+    deactivate SecurityLevel_02
+    
+    loop over all SecurityLevel instances
+      SecurityManager -> SecurityLevel_01 : onSeedKeyPolicyStarted(SecurityLevel_02)
+        activate SecurityLevel_01
+          SecurityLevel_01 -> SecurityLevel_01 : acceptEvent(evOtherSeedKeyPolicyStarted)
+          note right: SecurityLevel_01 goes back into state 'NotActive' 
+          SecurityLevel_01 --> SecurityManager
+        deactivate SecurityLevel_01
+      SecurityManager -> SecurityLevel_02 : onSeedKeyPolicyStarted(SecurityLevel_02)
+        activate SecurityLevel_02
+          SecurityLevel_02 -> SecurityLevel_02 : acceptEvent(evOtherSeedKeyPolicyStarted)
+          note right: Skip because the instance itself is SecurityLevel_02
+          SecurityLevel_02 --> SecurityManager
+        deactivate SecurityLevel_02
+    end
+    SecurityManager --> GenericSecurityAccess
+  deactivate SecurityManager
+GenericSecurityAccess --> DiagSessionUds
+deactivate GenericSecurityAccess
+
+== SecurityAccess (SA) send key (SK) for SecurityLevel_01 (SecurityLevel_01 is back in state 'NotActive' and SecurityLevel_02 is in state 'WaitingForKey') == 
+
+DiagSessionUds-> GenericSecurityAccess : vProcessRequest(SA SK (SecurityLevel_01)>)
+activate GenericSecurityAccess
+  GenericSecurityAccess -> SecurityManager : acceptKey(SecurityLevel_01)
+  activate SecurityManager
+    loop over all SecurityLevel instances
+      SecurityManager -> SecurityLevel_01: onKeyReceived(SecurityLevel_01, keyValue)
+      activate SecurityLevel_01
+        note right: Skip because the instance itself is SecurityLevel_01
+        SecurityLevel_01 --> SecurityManager
+      deactivate SecurityLevel_01
+      SecurityManager -> SecurityLevel_02: onKeyReceived(SecurityLevel_01, keyValue)
+      activate SecurityLevel_02
+       SecurityLevel_02 -> SecurityLevel_02: acceptEvent(evOtherKeyReceived)
+       note right: SecurityLevel_02 goes back into state 'NotActive'
+       SecurityLevel_02 --> SecurityManager
+      deactivate SecurityLevel_02
+    end
+    
+    SecurityManager -> SecurityLevel_01: acceptKey(SecurityLevel_01)
+    activate SecurityLevel_01
+      SecurityLevel_01 -> SecurityLevel_01: acceptEvent(evKeyReceived)
+      SecurityLevel_01 -> SecurityLevel_01: vFsmSetErrCode_RequestSequence()
+      note right 
+        SecurityLevel_01 is still in state 'NotActive', therefore receiving a key 
+        leads to RequestSequence-Error (NRC 0x24) and the state machine stays in state 'NotActive'
+      end note
+      SecurityLevel_01 --> SecurityManager
+    deactivate SecurityLevel_01
+    SecurityManager --> GenericSecurityAccess
+  deactivate SecurityManager
+GenericSecurityAccess --> DiagSessionUds
+deactivate GenericSecurityAccess
+
+...
+
+@enduml

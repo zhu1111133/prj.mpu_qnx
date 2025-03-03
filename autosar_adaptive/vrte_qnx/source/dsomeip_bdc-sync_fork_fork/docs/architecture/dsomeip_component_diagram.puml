@@ -1,0 +1,16 @@
+@startuml
+
+component COM #Green
+
+package "SOMEIP" {
+    component [dsomeip_lib] #BUSINESS
+    component [service_discovery_lib] #BUSINESS
+    component [configuration_manager] #BUSINESS
+}
+
+COM ..> SOMEIP : use
+dsomeip_lib --> configuration_manager
+service_discovery_lib --> configuration_manager
+dsomeip_lib .> service_discovery_lib
+
+@enduml

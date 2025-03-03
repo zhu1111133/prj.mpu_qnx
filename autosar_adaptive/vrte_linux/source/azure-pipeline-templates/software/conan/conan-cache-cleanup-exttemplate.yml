@@ -1,0 +1,101 @@
+#********************************************************************************************************************
+#*                                                                                                                  *
+#* COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+#* The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+#* others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+#* All rights reserved in the event of the grant of a patent, utility model or design.                              *
+#*                                                                                                                  *
+#********************************************************************************************************************
+# This is an extends template to cleanup conan download cache on a weekly basis
+# See for explanation of an extends template: 
+# https://docs.microsoft.com/en-us/azure/devops/pipelines/process/templates?view=azure-devops#extend-from-a-template
+#
+# Uses template:
+#     setup-conan-template.yml
+#
+# Other dependencies:
+#    none
+#
+# Sets following Azure pipeline variables: 
+#    none
+# 
+# Sets following Azure pipeline output variables:
+#    none
+#
+# ========================================================================
+
+# ========================================================================
+#                          Parameters
+# ========================================================================
+parameters:
+
+- name: Pool
+  type: string
+  default: 'vrte-system-team-agent-pool'
+
+- name: TimeoutInMinutes # How long to run the job before automatically cancelling. Applicable for all jobs.
+  type: number
+  default: 90
+
+- name: FileRetentionTimeInDays
+  type: number
+  default: 90 
+
+# ========================================================================
+#                          Variables
+# ========================================================================
+variables:
+  ServiceEndpoint: 'azure-customer-acr-service-connection-pull'
+
+  VrteAapBuildImageName: 'ubuntu2004-extended'
+  VrteAapBuildImageFolder: 'vrte-build-images'
+  VrteAapBuildImageTag: '2.0.5'
+
+
+# ========================================================================
+#                              Resources
+# ========================================================================
+resources:
+  containers:
+    - container: ${{ variables.VrteAapBuildImageName }}
+      image: ${{ variables.VrteAapBuildImageFolder }}/${{ variables.VrteAapBuildImageName }}:${{ variables.VrteAapBuildImageTag }}
+      endpoint: ${{ variables.ServiceEndpoint }}
+      options: --hostname $(Agent.Name) -v /var/hostcache/:/host:rshared
+
+
+# ========================================================================
+#                              Stages
+# ========================================================================
+stages:
+
+- stage: VRTE_CONAN_DOWNLOAD_CACHE_CLEANUP
+
+  jobs:
+
+  # ======================================================================================================================
+  - job: VRTE_CONAN_DOWNLOAD_CACHE_CLEANUP
+  # ======================================================================================================================
+    timeoutInMinutes: ${{ parameters.TimeoutInMinutes }}
+    workspace:
+      clean: all
+    pool:
+      name: ${{ parameters.Pool }}
+    container: ${{ variables.VrteAapBuildImageName }}
+
+    steps:
+      - template: ../../common/steps/setup-conan-template.yml
+        parameters:
+          download_cache_activation_strategy: "always"
+
+      - script: |
+          download_cache_path=$(conan config get storage.download_cache)
+          echo "Download Cache: '$(download_cache_path)'"
+          echo "Download Cache Size before cleanup:"
+          du -sh '$(download_cache_path)'
+          echo "Conan download cache cleanup in progress ..."
+          find '$(download_cache_path)' -type f -atime +${{ parameters.FileRetentionTimeInDays }} -printf "%p %TY-%Tm-%Td %TH:%TM:%TS\n" -exec rm {} \;
+          echo "Conan download cache cleaned up successfully"
+          echo "Download Cache Size after cleanup:"
+          du -sh '$(download_cache_path)'
+        displayName: "Clean up Conan Download Cache"
+

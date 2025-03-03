@@ -1,0 +1,195 @@
+@startuml Daemon_SegRegistry
+!pragma teoz true
+allow_mixing
+skinparam nodesep 20
+skinparam ranksep 10
+
+title Daemon: Registry Overview\n
+
+
+package "Daemon Registries" as registry {
+    note as NoteDaemon
+        The registries form a
+        set of relational tables,
+        referencing each other
+        via indices.
+    end note
+    note as NoteDaemon2
+        Readers and writers
+        are managed via ACL.
+    end note
+    
+    rectangle ProcRegistry [
+        **Proc Registry:**
+        List of all Processes.
+
+        |= Idx |= Name |= UID |= State |= Socket |
+        | 0 | A | 1 | Running | pimp_sd/0 |
+        | 1 | B | 2 | Running | pimp_sd/1 |
+        | 2 | C | 3 | Terminated | pimp_sd/2 |
+    ]
+    rectangle SocketRegistry [
+        **Proc Socket Registry:**
+        List of all Proc Sockets.
+
+        |= Idx |= ProcIdx 0 |= ProcIdx 1 |= Proc0 Connection |= Proc1 Connection |= Path |
+        | 0 | 0 | 1 | Connected | Connected | pimp_proc/0 |
+        | 1 | 1 | 2 | Connected | Disconnected | pimp_proc/1 |
+        | 2 | 0 | 2 | Connected | Disconnected | pimp_proc/2 |
+    ]
+    rectangle SdRegistry [
+        **SD Registry:**
+        List of available & requested services with related segments,
+        used for Service Discovery.
+
+        |= ProviderId |= Ports |= ProcIdx\n (Provider) |= SegIdx |= ProcIdx\n (Requester) |= State |
+        | 100 | 10, 11 | 1 | 0 | 0 | Available |
+        | 200 | 12, - | 0 | - | - | Available |
+        | 250 | -, - | 2 | - | 0, 1 | Not available |
+    ]
+    rectangle ExchangeRegistry [
+        **Client Registry:**
+        List of all clients' allocated RpcClient segments.
+
+        |= ProviderId |= ProcIdx |= SegIdx |= Suffix |
+        | 200 | 1 | 1 | 0 |
+        | 200 | 2 | 2 | 1 |
+        | 250 | 1 | 3 | 0 |
+        | 250 | 2 | 4 | 1 |
+    ]
+    ' rectangle SdSocketRegistry [
+    '     **SD Socket Registry:**
+    '     List of all SD sockets.
+
+    '     |= Idx |= ProcIdx |= Path |
+    '     | 0 | 0 | pimp_sd/0 |
+    '     | 1 | 1 | pimp_sd/1 |
+    '     | 2 | 2 | pimp_sd/2 |
+    ' ]
+    rectangle SegRegistry [
+        **Segment Registry:**
+        List of all ShMem segments allocated for IPC services & clients.
+
+        |= Idx |= Size [kB] |= Owner |= Writers |= Readers |= Path |
+        | 0 | 64 | 2 | 2 | 0, 1 | seg/100 |
+        | 1 | 32 | 1 | 0, 1 | - | seg/200_0 |
+        | 2 | 32 | 2 | 0, 2 | - | seg/200_1 |
+        | 3 | 4 | 1 | 1 | - | seg/250_0 |
+        | 4| 4 | 2 | 2 | - | seg/250_1 |
+    ]
+
+    NoteDaemon .left[hidden]. ProcRegistry
+    NoteDaemon2 .left[hidden]. SegRegistry
+    ProcRegistry .[hidden]. SocketRegistry
+    SocketRegistry .[hidden]. SdRegistry
+    SdRegistry .[hidden]. ExchangeRegistry
+    ' ExchangeRegistry .[hidden]. SdSocketRegistry
+    ' SdSocketRegistry .right[hidden]. SocketRegistry
+    'ExchangeRegistry .[hidden]. SocketRegistry
+
+    ExchangeRegistry .[hidden]. SegRegistry
+}
+
+package "Process Open Files" as proc_c {
+  rectangle "Process A, UID1" as proc_a_shmem #Ivory {
+      database proc_a_shmem_rpc_a #Aqua [
+          Context\t: RpcServer
+          Path \t: seg/200_0
+      ]
+      database proc_a_shmem_rpc_b #Aqua [
+          Context\t: RpcServer
+          Path \t: seg/200_1
+      ]
+      database proc_a_shmem_pub_a #GreenYellow [
+          Context\t: Subscriber
+          Path \t: seg/100
+      ]
+      database proc_a_sdsocket #Yellow [
+          Context\t: SD Socket
+          Path \t: pimp_sd/0
+      ]
+      database proc_a_procsocket_0 #Yellow [
+          Context\t: Proc Socket
+          Path \t: pimp_proc/0
+      ]
+      database proc_a_procsocket_1 #Yellow [
+          Context\t: Proc Socket
+          Path \t: pimp_proc/2
+      ]
+
+      proc_a_shmem_pub_a .right[hidden]. proc_a_shmem_rpc_a
+      proc_a_shmem_rpc_a .right[hidden]. proc_a_shmem_rpc_b
+      proc_a_shmem_pub_a .[hidden]. proc_a_sdsocket
+      proc_a_sdsocket .right[hidden]. proc_a_procsocket_0
+      proc_a_procsocket_0 .right[hidden]. proc_a_procsocket_1
+  }
+  rectangle "Process B, UID2" as proc_b_shmem #Ivory {
+      database proc_b_shmem_rpc_a #Aqua [
+          Context\t: RpcClient
+          Path \t: seg/200_0
+      ]
+      database proc_b_shmem_rpc_x #AliceBlue [
+          Context\t: RpcClient
+          Path \t: seg/250_0
+      ]
+      database proc_b_shmem_pub_a #GreenYellow [
+          Context\t: Subscriber
+          Path \t: seg/100
+      ]
+      database proc_b_sdsocket #Yellow [
+          Context\t: SD Socket
+          Path \t: pimp_sd/1
+      ]
+      database proc_b_procsocket_0 #Yellow [
+          Context\t: Proc Socket
+          Path \t: pimp_proc/0
+      ]
+      database proc_b_procsocket_1 #Yellow [
+          Context\t: Proc Socket
+          Path \t: pimp_proc/1
+      ]
+
+      proc_b_shmem_pub_a .right[hidden]. proc_b_shmem_rpc_a
+      proc_b_shmem_rpc_a .right[hidden]. proc_b_shmem_rpc_x
+      proc_b_shmem_pub_a .[hidden]. proc_b_sdsocket
+      proc_b_sdsocket .right[hidden]. proc_b_procsocket_0
+      proc_b_procsocket_0 .right[hidden]. proc_b_procsocket_1
+  }
+  rectangle "Process C, UID3" as proc_c_shmem #Ivory {
+      database proc_c_shmem_rpc_a #Aqua [
+          Context\t: RpcClient
+          Path \t: seg/200_1
+      ]
+      database proc_c_shmem_rpc_x #AliceBlue [
+          Context\t: RpcClient
+          Path \t: seg/250_1
+      ]
+      database proc_c_shmem_pub_a #GreenYellow [
+          Context\t: Publisher
+          Path \t: seg/100
+      ]
+      database proc_c_sdsocket #Yellow [
+          Context\t: SD Socket
+          Path \t: pimp_sd/2
+      ]
+      database proc_c_procsocket_0 #Yellow [
+          Context\t: Proc Socket
+          Path \t: pimp_proc/1
+      ]
+      database proc_c_procsocket_1 #Yellow [
+          Context\t: Proc Socket
+          Path \t: pimp_proc/2
+      ]
+
+      proc_c_shmem_pub_a .right[hidden]. proc_c_shmem_rpc_a
+      proc_c_shmem_rpc_a .right[hidden]. proc_c_shmem_rpc_x
+      proc_c_shmem_pub_a .[hidden]. proc_c_sdsocket
+      proc_c_sdsocket .right[hidden]. proc_c_procsocket_0
+      proc_c_procsocket_0 .right[hidden]. proc_c_procsocket_1
+  }
+}
+
+proc_a_sdsocket .[hidden]. proc_b_shmem_pub_a
+proc_b_sdsocket .[hidden]. proc_c_shmem_pub_a
+
+@enduml

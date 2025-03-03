@@ -1,0 +1,98 @@
+' \copyright  (c) 2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+@startuml
+
+title "UDS 0x19 SubFunction 0x14: reportDTCFaultDetectionCounter"
+
+actor Tester
+participant ServiceHandlerGenericReadFaultMemory <<IDemListener>>
+participant DemEngine
+participant EventMemoryManager
+participant EventMemory
+participant EventRecord
+
+Tester -> ServiceHandlerGenericReadFaultMemory++ : <<TP,UDS>> vProcessRequest
+note right
+TP layer is used to deliver a UDS message to the ECU.
+A TP stack is encapsulated within a concrete CommChannel
+end note
+
+alt queryInterface<IDem>( &pInterface )
+   hnote over ServiceHandlerGenericReadFaultMemory : Set listener
+   hnote over ServiceHandlerGenericReadFaultMemory : Extract subfunction id from current UDS message
+   hnote over ServiceHandlerGenericReadFaultMemory : UDS_REPORT_DTC_FAULT_DETECTION_COUNTER ( 0x14U )
+   alt check for invalid data length
+      hnote over ServiceHandlerGenericReadFaultMemory : unset listener
+      Tester <-- ServiceHandlerGenericReadFaultMemory : vSendNegativeResponse( DIA_E_U8_UDS_INVALID_MESSAGE_LENGTH_OR_INVALID_FORMAT )
+   else
+      hnote over ServiceHandlerGenericReadFaultMemory : get the memID
+      ServiceHandlerGenericReadFaultMemory -> DemEngine++ : retCode = postReadDTCFaultDetectionCounter( memID )
+      return
+      alt retCode != DIA_SUCCESS
+         hnote over ServiceHandlerGenericReadFaultMemory : unset listener
+         Tester <-- ServiceHandlerGenericReadFaultMemory : vSendNegativeResponse( DIA_E_U8_UDS_CONDITIONS_NOT_CORRECT )
+      else
+         ...
+         DemEngine -> DemEngine++ : handleReadDTCFaultDetectionCounter( memID )
+            DemEngine -> EventMemoryManager++ : memManager_p = getInstanceOfEventMemoryManager()
+            return
+            alt nullptr != memManager_p
+               DemEngine -> EventMemoryManager++ : retCode = processReadDTCFaultDetectionCounter( memID, resultList )
+                  hnote over EventMemoryManager : Get the UID from the MemID
+                  alt DIA_SUCCESS == queryPluginByKey( uid, eventMemory_sp )
+                     EventMemoryManager -> EventMemory++ : eventMemory_sp->processReadDTCFaultDetectionCounter( resultList )
+                        loop for all records
+                           EventMemory -> EventRecord++ : dtc = getDTC()
+                           return
+                           EventMemory -> EventRecord++ : itc = getITC()
+                           return
+                           alt 0xFFFFFFU != dtc
+                              EventMemory -> EventRecord++ : fdcValue = eventRecord_sp->getCurrentFaultDetectionCounter()
+                                 ref over EventRecord
+                                    See dia_vrteplugin_rbdiag_eventmanagement: Monitor GetFaultDetectionCounter
+                                 end ref
+                              return
+                              alt ( 0 < fdcValue ) && ( 127 > fdcValue )
+                                 hnote over EventMemory : Same DTC could be part of two different ITCs, check if we already have it in the result list
+                                 EventMemory -> EventMemory : resultRecord_it = std::find_if( resultList.begin(), resultList.end(), isDTCAlreadyInResultList( dtc ) )
+                                 alt resultRecord_it != resultList.end()
+                                    alt fdcValue > resultRecord_it->m_FDC
+                                       hnote over EventMemory : Overwrite the FDC value with the greater one
+                                       EventMemory -> EventMemory : resultRecord_it->m_FDC = fdcValue
+                                    else
+                                    hnote over EventMemory : Nothing to be done, the existing DTC already has the greatest FDC value so far
+                                    end
+                                 else
+                                    hnote over EventMemory : Add DTC, ITC and FDC value as ReadResult to resultList
+                                 end
+                              end
+                           end
+                        end
+                        hnote over EventMemory : retCode = DIA_SUCCESS
+                     return
+                  else
+                     hnote over EventMemoryManager : queryPluginByKey failed, retCode = DIA_FAILED
+                  end
+               return
+               alt DIA_SUCCESS == retCode
+                  hnote over DemEngine : Read DTCFaultDetectionCounter succeeded, provide the result to listener
+                  DemEngine -> ServiceHandlerGenericReadFaultMemory++ : vOnReadDTCFaultDetectionCounterResult( resultList )
+                  ServiceHandlerGenericReadFaultMemory --> Tester : vSendPositiveResponse( UDS_REPORT_DTC_FAULT_DETECTION_COUNTER )
+                  ServiceHandlerGenericReadFaultMemory--
+               else
+                  hnote over DemEngine : Read DTCFaultDetectionCounter failed, inform listener
+                  DemEngine -> ServiceHandlerGenericReadFaultMemory++ : vOnError()
+                     ServiceHandlerGenericReadFaultMemory --> Tester : vSendNegativeResponse( DIA_E_U8_UDS_OUT_OF_RANGE )
+                  ServiceHandlerGenericReadFaultMemory--
+               end
+            end
+         return
+         ...
+      end
+   end
+else
+   hnote over ServiceHandlerGenericReadFaultMemory : unset listener
+   Tester <-- ServiceHandlerGenericReadFaultMemory : vSendNegativeResponse( DIA_E_U8_UDS_CONDITIONS_NOT_CORRECT )
+end
+
+@enduml

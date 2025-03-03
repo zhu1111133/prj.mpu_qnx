@@ -1,0 +1,24 @@
+' \copyright  (c) 2021 Robert Bosch GmbH. All rights reserved.
+'
+@startuml
+
+abstract "ukernel::ApplicationStateManagementAdapter" <<abstract>> #application {
+   + {method} virtual std::unique_ptr<std::map<UID, std::shared_ptr<ApplicationState>>> makeApplicationStates( ) = 0
+   + {method} virtual void start( )  = 0
+   + {method} virtual void stop( ) = 0
+}
+hide "ukernel::ApplicationStateManagementAdapter" fields
+hide "ukernel::ApplicationStateManagementAdapter" methods
+hide "ukernel::ApplicationStateManagementAdapter" circle
+
+class ApplicationStateManagementAdapterDefault {
+   + {method} std::unique_ptr<std::map<UID, std::shared_ptr<ApplicationState>>> makeApplicationStates( ) override
+   + {method} void start( ) override
+   + {method} void stop( ) override
+}
+hide ApplicationStateManagementAdapterDefault circle
+
+"ukernel::ApplicationStateManagementAdapter" <|-- ApplicationStateManagementAdapterDefault
+
+
+@enduml

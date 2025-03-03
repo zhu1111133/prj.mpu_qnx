@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>phm_se4Timeout_SEInterface</SHORT-NAME>
+      <ELEMENTS>
+        <PHM-SUPERVISED-ENTITY-INTERFACE>
+          <SHORT-NAME>se4</SHORT-NAME>
+          <CHECKPOINTS>
+            <PHM-CHECKPOINT>
+              <SHORT-NAME>SE4_CP_Final</SHORT-NAME>
+              <CHECKPOINT-ID>1</CHECKPOINT-ID>
+            </PHM-CHECKPOINT>
+            <PHM-CHECKPOINT>
+              <SHORT-NAME>SE4_CP_Initial</SHORT-NAME>
+              <CHECKPOINT-ID>0</CHECKPOINT-ID>
+            </PHM-CHECKPOINT>
+          </CHECKPOINTS>
+        </PHM-SUPERVISED-ENTITY-INTERFACE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>RootSwComponentPrototype_se4_Timeout</SHORT-NAME>
+      <ELEMENTS>
+        <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>SwComponentType_se4_Timeout</SHORT-NAME>
+          <PORTS>
+            <R-PORT-PROTOTYPE>
+              <SHORT-NAME>Prototype0</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="PHM-SUPERVISED-ENTITY-INTERFACE">/phm_se4Timeout_SEInterface/se4</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+          </PORTS>
+        </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

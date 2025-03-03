@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>phmTestSystem</SHORT-NAME>
+      <ELEMENTS>
+        <RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+          <SHORT-NAME>testframework_recoveryNotificationToPPortPrototypeMapping</SHORT-NAME>
+          <PROCESS-REF DEST="PROCESS">/stm_fake/stm_fake_process</PROCESS-REF>
+          <RECOVERY-ACTION-IREF>
+            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/stm_fake/stm_fake_executable/stm_fake_rootSwCompProto</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+            <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/stm_fake/swcomptype_stm_0/pp_RecoveryHandler</TARGET-P-PORT-PROTOTYPE-REF>
+          </RECOVERY-ACTION-IREF>
+          <RECOVERY-NOTIFICATION-REF DEST="RECOVERY-NOTIFICATION">/PhmContributionPkg/PhmContribution/hcsv_1/rcn_1</RECOVERY-NOTIFICATION-REF>
+        </RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+        <RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+          <SHORT-NAME>testframework_recoveryNotificationToPPortPrototypeMapping_multiple_rcns_1</SHORT-NAME>
+          <PROCESS-REF DEST="PROCESS">/stm_fake/stm_fake_process</PROCESS-REF>
+          <RECOVERY-ACTION-IREF>
+            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/stm_fake/stm_fake_executable/stm_fake_rootSwCompProto</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+            <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/stm_fake/swcomptype_stm_0/pp_RecoveryHandler</TARGET-P-PORT-PROTOTYPE-REF>
+          </RECOVERY-ACTION-IREF>
+          <RECOVERY-NOTIFICATION-REF DEST="RECOVERY-NOTIFICATION">/PhmContributionPkg/PhmContribution/hcsv_gsv_4_multiple_rcns_1/rcn_gsv_4_multiple_rcns_1</RECOVERY-NOTIFICATION-REF>
+        </RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+        <RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+          <SHORT-NAME>testframework_recoveryNotificationToPPortPrototypeMapping_multiple_rcns_2</SHORT-NAME>
+          <PROCESS-REF DEST="PROCESS">/stm_fake/stm_fake_process</PROCESS-REF>
+          <RECOVERY-ACTION-IREF>
+            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/stm_fake/stm_fake_executable/stm_fake_rootSwCompProto</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+            <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/stm_fake/swcomptype_stm_0/pp_RecoveryHandler</TARGET-P-PORT-PROTOTYPE-REF>
+          </RECOVERY-ACTION-IREF>
+          <RECOVERY-NOTIFICATION-REF DEST="RECOVERY-NOTIFICATION">/PhmContributionPkg/PhmContribution/hcsv_gsv_4_multiple_rcns_2/rcn_gsv_4_multiple_rcns_2</RECOVERY-NOTIFICATION-REF>
+        </RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+        <RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+          <SHORT-NAME>testframework_recoveryNotificationToPPortPrototypeMapping_multiple_rcns_3</SHORT-NAME>
+          <PROCESS-REF DEST="PROCESS">/stm_fake/stm_fake_process</PROCESS-REF>
+          <RECOVERY-ACTION-IREF>
+            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/stm_fake/stm_fake_executable/stm_fake_rootSwCompProto</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+            <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/stm_fake/swcomptype_stm_0/pp_RecoveryHandler</TARGET-P-PORT-PROTOTYPE-REF>
+          </RECOVERY-ACTION-IREF>
+          <RECOVERY-NOTIFICATION-REF DEST="RECOVERY-NOTIFICATION">/PhmContributionPkg/PhmContribution/hcsv_gsv_4_multiple_rcns_3/rcn_gsv_4_multiple_rcns_3</RECOVERY-NOTIFICATION-REF>
+        </RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+        <RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+          <SHORT-NAME>testframework_recoveryNotificationToPPortPrototypeMapping_multiple_rcns_4</SHORT-NAME>
+          <PROCESS-REF DEST="PROCESS">/stm_fake/stm_fake_process</PROCESS-REF>
+          <RECOVERY-ACTION-IREF>
+            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/stm_fake/stm_fake_executable/stm_fake_rootSwCompProto</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+            <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/stm_fake/swcomptype_stm_0/pp_RecoveryHandler</TARGET-P-PORT-PROTOTYPE-REF>
+          </RECOVERY-ACTION-IREF>
+          <RECOVERY-NOTIFICATION-REF DEST="RECOVERY-NOTIFICATION">/PhmContributionPkg/PhmContribution/hcsv_gsv_4_multiple_rcns_4/rcn_gsv_4_multiple_rcns_4</RECOVERY-NOTIFICATION-REF>
+        </RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+        <RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+          <SHORT-NAME>testframework_recoveryNotificationToPPortPrototypeMapping_multiple_rcns_5</SHORT-NAME>
+          <PROCESS-REF DEST="PROCESS">/stm_fake/stm_fake_process</PROCESS-REF>
+          <RECOVERY-ACTION-IREF>
+            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/stm_fake/stm_fake_executable/stm_fake_rootSwCompProto</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+            <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/stm_fake/swcomptype_stm_0/pp_RecoveryHandler</TARGET-P-PORT-PROTOTYPE-REF>
+          </RECOVERY-ACTION-IREF>
+          <RECOVERY-NOTIFICATION-REF DEST="RECOVERY-NOTIFICATION">/PhmContributionPkg/PhmContribution/hcsv_gsv_4_multiple_rcns_5/rcn_gsv_4_multiple_rcns_5</RECOVERY-NOTIFICATION-REF>
+        </RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+        <RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+          <SHORT-NAME>testframework_recoveryNotificationToPPortPrototypeMapping_multiple_rcns_6</SHORT-NAME>
+          <PROCESS-REF DEST="PROCESS">/stm_fake/stm_fake_process</PROCESS-REF>
+          <RECOVERY-ACTION-IREF>
+            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/stm_fake/stm_fake_executable/stm_fake_rootSwCompProto</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+            <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/stm_fake/swcomptype_stm_0/pp_RecoveryHandler</TARGET-P-PORT-PROTOTYPE-REF>
+          </RECOVERY-ACTION-IREF>
+          <RECOVERY-NOTIFICATION-REF DEST="RECOVERY-NOTIFICATION">/PhmContributionPkg/PhmContribution/hcsv_gsv_4_multiple_rcns_6/rcn_gsv_4_multiple_rcns_6</RECOVERY-NOTIFICATION-REF>
+        </RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+        <RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+          <SHORT-NAME>testframework_recoveryNotificationToPPortPrototypeMapping_multiple_rcns_7</SHORT-NAME>
+          <PROCESS-REF DEST="PROCESS">/stm_fake/stm_fake_process</PROCESS-REF>
+          <RECOVERY-ACTION-IREF>
+            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/stm_fake/stm_fake_executable/stm_fake_rootSwCompProto</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+            <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/stm_fake/swcomptype_stm_0/pp_RecoveryHandler</TARGET-P-PORT-PROTOTYPE-REF>
+          </RECOVERY-ACTION-IREF>
+          <RECOVERY-NOTIFICATION-REF DEST="RECOVERY-NOTIFICATION">/PhmContributionPkg/PhmContribution/hcsv_gsv_4_multiple_rcns_7/rcn_gsv_4_multiple_rcns_7</RECOVERY-NOTIFICATION-REF>
+        </RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+        <RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+          <SHORT-NAME>testframework_recoveryNotificationToPPortPrototypeMapping_multiple_rcns_8</SHORT-NAME>
+          <PROCESS-REF DEST="PROCESS">/stm_fake/stm_fake_process</PROCESS-REF>
+          <RECOVERY-ACTION-IREF>
+            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/stm_fake/stm_fake_executable/stm_fake_rootSwCompProto</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+            <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/stm_fake/swcomptype_stm_0/pp_RecoveryHandler</TARGET-P-PORT-PROTOTYPE-REF>
+          </RECOVERY-ACTION-IREF>
+          <RECOVERY-NOTIFICATION-REF DEST="RECOVERY-NOTIFICATION">/PhmContributionPkg/PhmContribution/hcsv_gsv_4_multiple_rcns_8/rcn_gsv_4_multiple_rcns_8</RECOVERY-NOTIFICATION-REF>
+        </RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+        <RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+          <SHORT-NAME>testframework_recoveryNotificationToPPortPrototypeMapping_multiple_rcns_9</SHORT-NAME>
+          <PROCESS-REF DEST="PROCESS">/stm_fake/stm_fake_process</PROCESS-REF>
+          <RECOVERY-ACTION-IREF>
+            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/stm_fake/stm_fake_executable/stm_fake_rootSwCompProto</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+            <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/stm_fake/swcomptype_stm_0/pp_RecoveryHandler</TARGET-P-PORT-PROTOTYPE-REF>
+          </RECOVERY-ACTION-IREF>
+          <RECOVERY-NOTIFICATION-REF DEST="RECOVERY-NOTIFICATION">/PhmContributionPkg/PhmContribution/hcsv_gsv_4_multiple_rcns_9/rcn_gsv_4_multiple_rcns_9</RECOVERY-NOTIFICATION-REF>
+        </RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+        <RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+          <SHORT-NAME>testframework_recoveryNotificationToPPortPrototypeMapping_multiple_rcns_10</SHORT-NAME>
+          <PROCESS-REF DEST="PROCESS">/stm_fake/stm_fake_process</PROCESS-REF>
+          <RECOVERY-ACTION-IREF>
+            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/stm_fake/stm_fake_executable/stm_fake_rootSwCompProto</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+            <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/stm_fake/swcomptype_stm_0/pp_RecoveryHandler</TARGET-P-PORT-PROTOTYPE-REF>
+          </RECOVERY-ACTION-IREF>
+          <RECOVERY-NOTIFICATION-REF DEST="RECOVERY-NOTIFICATION">/PhmContributionPkg/PhmContribution/hcsv_gsv_4_multiple_rcns_10/rcn_gsv_4_multiple_rcns_10</RECOVERY-NOTIFICATION-REF>
+        </RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+        <RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+          <SHORT-NAME>testframework_recoveryNotificationToPPortPrototypeMapping_rcn_2</SHORT-NAME>
+          <PROCESS-REF DEST="PROCESS">/stm_fake/stm_fake_process</PROCESS-REF>
+          <RECOVERY-ACTION-IREF>
+            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/stm_fake/stm_fake_executable/stm_fake_rootSwCompProto</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+            <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/stm_fake/swcomptype_stm_0/pp_RecoveryHandler</TARGET-P-PORT-PROTOTYPE-REF>
+          </RECOVERY-ACTION-IREF>
+          <RECOVERY-NOTIFICATION-REF DEST="RECOVERY-NOTIFICATION">/PhmContributionPkg/PhmContribution/hcsv_2/rcn_2</RECOVERY-NOTIFICATION-REF>
+        </RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+        <RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+          <SHORT-NAME>testframework_recoveryNotificationToPPortPrototypeMapping_rcn_5</SHORT-NAME>
+          <PROCESS-REF DEST="PROCESS">/stm_fake/stm_fake_process</PROCESS-REF>
+          <RECOVERY-ACTION-IREF>
+            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/stm_fake/stm_fake_executable/stm_fake_rootSwCompProto</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+            <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/stm_fake/swcomptype_stm_0/pp_RecoveryHandler</TARGET-P-PORT-PROTOTYPE-REF>
+          </RECOVERY-ACTION-IREF>
+          <RECOVERY-NOTIFICATION-REF DEST="RECOVERY-NOTIFICATION">/PhmContributionPkg/PhmContribution/hcsv_5/rcn_5</RECOVERY-NOTIFICATION-REF>
+        </RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

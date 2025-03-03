@@ -1,0 +1,148 @@
+@startuml
+
+hide footbox
+autoactivate on
+
+legend top left
+* Since the sequence on the proxy side is almost the same as the sequence on the skeleton side,
+replace the following on the proxy side
+** Skeleton -> Proxy
+** Server -> Client
+** MethodExecuter -> MethodCaller
+*MethodQueue, methodMode and E2EErrorHandler are only used on the skeleton side
+end legend
+
+title E2E creation(skeleton side)
+
+participant "Publisher Application" as sender
+participant "Runtime" as runtime
+participant "<MyService>Skeleton" as skeleton
+participant "Skeleton" as Skeleton
+participant "MethodQueue" as MethodQueue
+participant "SkeletonFactory" as SkeletonFactory
+participant "MethodExecuteTransportBinding" as MethodExecuteTransportBinding
+participant "MethodExecuterBindingSerialized" as methodImpl
+participant "<MyService>E2EConfig" as E2EConfig
+participant "E2EFactory" as E2EFactory
+participant "profileXm::Checker" as mchecker
+participant "profileXm::Protector" as mprotector
+participant "StateMachine" as statemachine
+
+note over runtime
+    <b>processName = '/' + process.shortname(defined in arxml)</b>
+end note
+sender -> runtime:GetInstance(processName)
+runtime -> runtime:Ctor(processName)
+return
+return
+
+create skeleton
+sender -> skeleton:Ctor(instanceId, methodMode)
+create Skeleton
+skeleton -> Skeleton:Ctor()
+return
+
+skeleton -> skeleton:initialize_members()
+
+opt methodMode == kEvent
+    skeleton -> runtime:processName = GetInstanceName()
+    return
+    note over skeleton
+        remove the first '/' from processName
+    end note
+    skeleton -> E2EConfig:hasE2EMethods(instanceId,processName)
+    return
+    note over skeleton
+        <b>If methodMode is kEvent and Skeleton uses E2E protected methods,</b>
+        <b>throws ComException(kWrongMethodCallProcessingMode)</b>
+    end note
+end
+|||
+create MethodQueue
+skeleton -> MethodQueue:Ctor(methodMode)
+return
+skeleton -> MethodQueue:registerE2EErrorHandler(<MyService>Skeleton::E2EErrorHandler)
+return
+|||
+skeleton -> Skeleton:createSkeleton(instanceIdContainer, serviceConfig, \n method, methodName, deserializer, serializer, methodQueue,\n getMethodChecker, getMethodProtector,..)
+create SkeletonFactory
+Skeleton -> SkeletonFactory:Ctor(serviceConfig)
+return
+
+Skeleton -> SkeletonFactory:createObject(method, methodName,\n deserializer, serializer, methodQueue,\n getMethodChecker, getMethodProtector,..)
+
+SkeletonFactory -> runtime:processName = GetInstanceName()
+return
+note over SkeletonFactory
+    remove the first '/' from processName
+end note
+
+note over SkeletonFactory
+    context = serviceConfig.getDeploymentContext()
+    instanceId = context.instanceId
+    methodConfig = serviceConfig.getMethodConfig(methodName)
+end note
+
+SkeletonFactory -> E2EConfig:checker = getMethodChecker(\n instanceId,methodName,processName)
+note over E2EConfig
+   When the argument processName and
+   the name of process which mapped to the ServiceInstance are the same,
+   End2EndMethodProtectionProps of that ServiceInstance is used
+end note
+E2EConfig -> E2EFactory:getE2EChecker(profileConfig)
+note over E2EFactory
+    check if config is valid
+end note
+create mchecker
+E2EFactory -> mchecker:Ctor(profileConfig)
+create statemachine
+mchecker -> statemachine:Ctor(smConfig, dataId)
+return
+return
+return IE2EChecker*
+return IE2EChecker*
+
+SkeletonFactory -> E2EConfig:protector = getMethodProtector(\n instanceId,methodName,processName)
+note over E2EConfig
+   use End2EndMethodProtectionProps
+   in the same way as getMethodChecker()
+end note
+E2EConfig -> E2EFactory:getE2EProtector(profileConfig)
+note over E2EFactory
+    check if config is valid
+end note
+create mprotector
+E2EFactory -> mprotector:Ctor(profileConfig)
+return
+return IE2EProtector*
+return IE2EProtector*
+
+create methodImpl
+SkeletonFactory -> methodImpl:Ctor(methodConfig, context,\n deserializer, serializer, methodQueue,\n protector, checker)
+create MethodExecuteTransportBinding
+methodImpl -> MethodExecuteTransportBinding:Ctor(methodConfig, context, methodQueue)
+return
+methodImpl -> MethodExecuteTransportBinding:RegisterMessageHandler(\n std::bind(&MethodExecuterBindingSerialized::On_MethodCall, this, std::placeholders::_1))
+note over MethodExecuteTransportBinding
+    register message handler to BindMethodToIPc
+end note
+MethodExecuteTransportBinding -> MethodQueue:registerMethodExecuteHandler(m_service, m_instance, m_method,\n m_sIpService, m_sIpInstance, m_sIpMethod,\n handler)
+return
+return
+
+note over SkeletonFactory
+    call createObjects for events and methods recursively
+end note
+SkeletonFactory -> SkeletonFactory:createObject(..)
+return
+return
+return
+
+note over skeleton
+    register processing functions for methods
+end note
+return
+
+return
+
+@enduml

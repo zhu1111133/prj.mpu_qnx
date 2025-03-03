@@ -1,0 +1,10 @@
+@startuml WorkTransaction - Commit
+start
+if (transactionActive) then (true)
+    :synchToDisk();
+    :atomicDeletePath(backupPath);
+    :transactionActive = false;
+else (false)
+endif
+stop
+@enduml

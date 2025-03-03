@@ -1,0 +1,41 @@
+@startuml Snapshot/Extended DataCollectionStrategy Static view
+'@copyright 2023-2024 ETAS GmbH. All rights reserved.
+
+title Snapshot/Extended DataCollectionStrategy Static view
+
+skinparam wrapWidth 500
+set namespaceSeparator ::
+
+namespace dia {
+   namespace dem {
+      interface SnapshotDataCollectionStrategy
+      {
+         +SnapshotDataCollectionStrategy(f_Name: std::string)
+         {abstract} +tDiaResult collectSnapshotData(f_rEventRecord: dia::dem::EventRecord const&, f_pRecords: std::list<std::shared_ptr<dia::dem::SnapshotDataRecord>>&)
+      }
+
+      interface ExtendedDataCollectionStrategy
+      {
+         +ExtendedDataCollectionStrategy(f_Name: std::string)
+         {abstract} +tDiaResult collectExtendedData(f_rEventRecord: dia::dem::EventRecord const&, f_pRecords: std::list<std::shared_ptr<dia::dem::ExtendedDataRecord>>&)
+      }
+
+      class SnapshotDataCollectionStrategyVrte <<Singleton>> implements SnapshotDataCollectionStrategy
+      {
+         +SnapshotDataCollectionStrategyVrte( f_diaVrtepluginDem: const ARADIAGDFlatBuffer::DiaVrtepluginDem& )
+         +tDiaResult collectSnapshotData(f_rEventRecord: dia::dem::EventRecord const&, f_pRecords: std::list<std::shared_ptr<dia::dem::SnapshotDataRecord>>&) @override
+         {static} +std::shared_ptr<SnapshotDataCollectionStrategyVrte> createInstance(f_diaVrtepluginDem: const ARADIAGDFlatBuffer::DiaVrtepluginDem&)
+         {static} +std::shared_ptr<SnapshotDataCollectionStrategyVrte> getInstance()
+      }
+
+      class ExtendedDataCollectionStrategyVrte <<Singleton>> implements ExtendedDataCollectionStrategy
+      {
+         +ExtendedDataCollectionStrategyVrte( f_diaVrtepluginDem: const ARADIAGDFlatBuffer::DiaVrtepluginDem& )
+         +tDiaResult collectExtendedData(f_rEventRecord: dia::dem::EventRecord const&, f_pRecords: std::list<std::shared_ptr<dia::dem::ExtendedDataRecord>>&) @override
+         {static} +std::shared_ptr<ExtendedDataCollectionStrategyVrte> createInstance(f_diaVrtepluginDem: const ARADIAGDFlatBuffer::DiaVrtepluginDem&)
+         {static} +std::shared_ptr<ExtendedDataCollectionStrategyVrte> getInstance()
+      }
+   }
+}
+
+@enduml

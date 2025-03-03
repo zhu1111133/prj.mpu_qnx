@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="">
+      <SHORT-NAME>Design1</SHORT-NAME>
+      <CATEGORY>MyCategory1</CATEGORY>
+      <AR-PACKAGES>
+        <AR-PACKAGE UUID="">
+          <SHORT-NAME>Design2</SHORT-NAME>
+          <CATEGORY>MyCategory2</CATEGORY>
+          <AR-PACKAGES>
+            <AR-PACKAGE UUID="">
+              <SHORT-NAME>Design3</SHORT-NAME>
+              <CATEGORY>MyCategory3</CATEGORY>
+              <ELEMENTS>
+                <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                  <SHORT-NAME>stm_app</SHORT-NAME>
+                  <PORTS>
+                    <P-PORT-PROTOTYPE>
+                      <SHORT-NAME>RecoveryAction</SHORT-NAME>
+                      <PROVIDED-INTERFACE-TREF DEST="PHM-SUPERVISION-RECOVERY-NOTIFICATION-INTERFACE">/Design1/Design2/Design3/Design4/Design5/Design6/RecoveryActionInterface</PROVIDED-INTERFACE-TREF>
+                    </P-PORT-PROTOTYPE>
+                  </PORTS>
+                </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+              </ELEMENTS>
+              <AR-PACKAGES>
+                <AR-PACKAGE UUID="">
+                  <SHORT-NAME>Design4</SHORT-NAME>
+                  <CATEGORY>MyCategory4</CATEGORY>
+                  <ELEMENTS>
+                    <EXECUTABLE>
+                      <SHORT-NAME>stm_exe</SHORT-NAME>
+                      <REPORTING-BEHAVIOR>REPORTS-EXECUTION-STATE</REPORTING-BEHAVIOR>
+                      <ROOT-SW-COMPONENT-PROTOTYPE>
+                        <SHORT-NAME>RootSwCompType</SHORT-NAME>
+                        <APPLICATION-TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/Design1/Design2/Design3/stm_app</APPLICATION-TYPE-TREF>
+                      </ROOT-SW-COMPONENT-PROTOTYPE>
+                    </EXECUTABLE>
+                  </ELEMENTS>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE UUID="">
+                      <SHORT-NAME>Design5</SHORT-NAME>
+                      <CATEGORY>MyCategory5</CATEGORY>
+                      <SHORT-NAME-PATTERN>PatternX</SHORT-NAME-PATTERN>
+                      <AR-PACKAGES>
+                        <AR-PACKAGE UUID="">
+                          <SHORT-NAME>Design6</SHORT-NAME>
+                          <CATEGORY>MyCategory6</CATEGORY>
+                          <SHORT-NAME-PATTERN>PatternY</SHORT-NAME-PATTERN>
+                          <ELEMENTS>
+                            <PHM-SUPERVISION-RECOVERY-NOTIFICATION-INTERFACE>
+                              <SHORT-NAME>RecoveryActionInterface</SHORT-NAME>
+                            </PHM-SUPERVISION-RECOVERY-NOTIFICATION-INTERFACE>
+                          </ELEMENTS>
+                        </AR-PACKAGE>
+                      </AR-PACKAGES>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

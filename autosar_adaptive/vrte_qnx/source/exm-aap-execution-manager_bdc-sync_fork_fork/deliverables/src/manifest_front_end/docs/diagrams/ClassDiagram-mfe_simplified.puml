@@ -1,0 +1,38 @@
+@startuml
+skinparam groupInheritance 1
+'skinparam linetype polyline
+
+set namespaceSeparator ::
+
+class exm::mfe::ManifestFrontEnd #lightyellow
+
+exm::fga::IFuncGroupStaticDataAccessor <|----- exm::mfe::ManifestFrontEnd
+exm::fga::IFuncGroupUniqueIdTranslator <|--- exm::mfe::ManifestFrontEnd
+exm::apl::IAppInstPropertiesAccessor <|--- exm::mfe::ManifestFrontEnd
+exm::IFuncGroupData <|-- exm::mfe::ManifestFrontEnd
+exm::IResourceGroupData <|---- exm::mfe::ManifestFrontEnd
+exm::prd::IExecInstanceStaticDataAccessor <|--- exm::mfe::ManifestFrontEnd
+exm::prd::IResourceGroupStaticDataAccessor <|----- exm::mfe::ManifestFrontEnd
+exm::ldr::ILoaderRegistrar <|-- exm::mfe::ManifestFrontEnd
+exm::em::IEarlyAppAccessor <|----- exm::mfe::ManifestFrontEnd
+exm::fga::IShutdownAccessor <|--- exm::mfe::ManifestFrontEnd
+exm::log::ILogStaticDataAccessor <|--- exm::mfe::ManifestFrontEnd
+exm::cfgldr::IFunctionDependencies <|-- exm::mfe::ManifestFrontEnd
+exm::mfe::ManifestFrontEnd *-- exm::mfe::Database
+exm::mfe::ManifestFrontEnd *-- exm::mfe::FuncGroupData
+exm::mfe::ManifestFrontEnd *-- exm::mfe::ResourceGroupData
+exm::mfe::ManifestFrontEnd *-- exm::mfe::DependencyVerifier
+exm::mfe::ManifestFrontEnd *-- exm::utils::IMutex
+exm::mfe::ManifestFrontEnd *-- exm::pdbp::ProcessDataBaseProvider
+exm::mfe::ManifestFrontEnd *-- exm::cfgldr::FlatCfgUtils
+exm::mfe::ManifestFrontEnd *-- exm::cfgldr::ConfigGetter
+
+'exm::IResourceGroupData <|-- exm::mfe::ResourceGroupData
+exm::IConfigGetter <|--- exm::cfgldr::ConfigGetter
+'exm::fga::IFuncGroupUniqueIdTranslator <|-- exm::mfe::FuncGroupData
+exm::ldr::IAppInstanceFuncGroupRegistration <|-- exm::mfe::FuncGroupData
+exm::mfe::FuncGroupData o-- exm::mfe::FuncGroupDefinition
+exm::mfe::FuncGroupDefinition *-- exm::mfe::FuncGroupStateDefinition
+
+@enduml
+

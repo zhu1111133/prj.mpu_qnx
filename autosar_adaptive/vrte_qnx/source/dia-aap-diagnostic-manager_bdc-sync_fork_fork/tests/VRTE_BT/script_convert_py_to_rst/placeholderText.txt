@@ -1,0 +1,41 @@
+| **###############################################################################################**
+| **## PROCESS DEBT - Missing Test Design**
+| **###############################################################################################**
+| **Please create a "Test Design" documentation in:**
+|     **{}::{}**
+| **with the following content:**
+| **- Describe the goal of the test.**
+| **- Describe how this goal is reached in principle. Do not repeat the test steps.**
+| **- Describe how it is proven, that the goal is reached.**
+|
+| **Example:**
+
+.. code-block:: rst
+
+    '''
+
+    Test Design
+    -----------
+
+    Goal
+    ~~~~
+
+    Validate that rb-dm returns correct values for data elements retrieved with the UDS service ReadDataByIdentifier.
+    Validate that the data elements for one data identifier can be returned from different applications.
+
+    Procedure
+    ~~~~~~~~~
+
+    DID under test consists of various data elements.
+    These data elements are provided by different application processes.
+    The applications return different values for the data elements.
+
+    Verification
+    ~~~~~~~~~~~~
+
+    The test validates that the content of the retrieved DID is correct and in the correct order.
+    The originating application is correct since different values are provided per application.
+
+    '''
+
+| **###############################################################################################**

@@ -1,0 +1,25 @@
+import AUTOSAR.StdTypes.int8_t
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.IF_FS_01
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.IF_KVS_01
+
+package RB.VRTE.PER.APP_DESIGN.APP_SWC_TYPE{
+	component speed_measurement {
+		bidirectional KVS_01 for IF_KVS_01
+		bidirectional FS_01 for IF_FS_01
+	}
+}
+package RB.VRTE.PER.APP_DESIGN.INTERFACES {
+	interface<PerKeyValueStorage> IF_KVS_01 {
+		minimumSustainedSize = 1024
+		redundancy = REDUNDANT
+		updateStrategy = DELETE
+		dataTypeForSerializationRefs of int8_t
+	}
+	interface<PerFileStorage> IF_FS_01 {
+		fileType = TEXT_FILE
+		maxNumberOfFiles = 3
+		minimumSustainedSize = 1024
+		redundancy = REDUNDANT
+		updateStrategy = DELETE
+	}
+}

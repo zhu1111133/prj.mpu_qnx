@@ -1,0 +1,43 @@
+@startuml
+
+title "Allowed permisions and interactions\n\nAny other connection is not allowed"
+
+rectangle " " as rA {
+    component "Process A\n\nUID=1000\nGID=1000" as pA
+    file "filaA\n\n-rw-rw----" as fA
+}
+
+rectangle " " as rB {
+    component "Process B\n\nUID=2000\nGID=2000" as pB
+    file "filaB\n\n-rw-rw----" as fB
+}
+
+rectangle " " as rC {
+    component "Process C\n\nUID=3000\nGID=3000\nSGID=1000\nSGID=2000" as pC
+    file "filaC\n\n-rw-rw----" as fC
+}
+
+rectangle " " as rD {
+    component "Process D\n\nUID=4000\nGID=4000" as pD
+    file "filaD\n\n-rw-rw----" as fD
+}
+
+rC -[hidden]down-> rD
+
+' allowed permisions and interactions
+pA --> fA #blue;line.dotted;text:blue : creates
+pA --> fA #green;line.dashed;text:green : can read and write
+
+pB --> fB #blue;line.dotted;text:blue : creates
+pB --> fB #green;line.dashed;text:green : can read and write
+
+pC --> fC #blue;line.dotted;text:blue : creates
+pC --> fC #green;line.dashed;text:green : can read and write
+pC -l-> fA #green;line.dashed;text:green : can read and write
+pC -r-> fB #green;line.dashed;text:green : can read and write
+
+pD --> fD #blue;line.dotted;text:blue : creates
+pD --> fD #green;line.dashed;text:green : can read and write
+
+
+@enduml

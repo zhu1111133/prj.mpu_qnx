@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>UCMS</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>Deployment</SHORT-NAME>
+                  <ELEMENTS>
+                    <USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                      <SHORT-NAME>UserDefinedServiceInterfaceDeployment</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="Service-Id">65312</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <FIELD-DEPLOYMENTS>
+                        <USER-DEFINED-FIELD-DEPLOYMENT>
+                          <SHORT-NAME>UserDefinedFieldDeployment</SHORT-NAME>
+                          <FIELD-REF DEST="FIELD">/RB/VRTE/UCM/PackageManagement/CurrentStatus</FIELD-REF>
+                          <GET>
+                            <SHORT-NAME>FieldGetter</SHORT-NAME>
+                            <ADMIN-DATA>
+                              <SDGS>
+                                <SDG GID="VRTE">
+                                  <SD GID="Method-Id">400</SD>
+                                </SDG>
+                              </SDGS>
+                            </ADMIN-DATA>
+                          </GET>
+                          <NOTIFIER>
+                            <SHORT-NAME>FieldNotifier</SHORT-NAME>
+                            <ADMIN-DATA>
+                              <SDGS>
+                                <SDG GID="VRTE">
+                                  <SD GID="Event-Id">401</SD>
+                                </SDG>
+                              </SDGS>
+                            </ADMIN-DATA>
+                          </NOTIFIER>
+                        </USER-DEFINED-FIELD-DEPLOYMENT>
+                      </FIELD-DEPLOYMENTS>
+                      <METHOD-DEPLOYMENTS>
+                        <USER-DEFINED-METHOD-DEPLOYMENT>
+                          <SHORT-NAME>UserDefinedMethodDeploymentActivate</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Method-Id">100</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/UCM/PackageManagement/Activate</METHOD-REF>
+                        </USER-DEFINED-METHOD-DEPLOYMENT>
+                        <USER-DEFINED-METHOD-DEPLOYMENT>
+                          <SHORT-NAME>UserDefinedMethodDeploymentCancel</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Method-Id">101</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/UCM/PackageManagement/Cancel</METHOD-REF>
+                        </USER-DEFINED-METHOD-DEPLOYMENT>
+                        <USER-DEFINED-METHOD-DEPLOYMENT>
+                          <SHORT-NAME>UserDefinedMethodDeploymentDeleteTransfer</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Method-Id">102</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/UCM/PackageManagement/DeleteTransfer</METHOD-REF>
+                        </USER-DEFINED-METHOD-DEPLOYMENT>
+                        <USER-DEFINED-METHOD-DEPLOYMENT>
+                          <SHORT-NAME>UserDefinedMethodDeploymentFinish</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Method-Id">103</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/UCM/PackageManagement/Finish</METHOD-REF>
+                        </USER-DEFINED-METHOD-DEPLOYMENT>
+                        <USER-DEFINED-METHOD-DEPLOYMENT>
+                          <SHORT-NAME>UserDefinedMethodDeploymentGetHistory</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Method-Id">104</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/UCM/PackageManagement/GetHistory</METHOD-REF>
+                        </USER-DEFINED-METHOD-DEPLOYMENT>
+                        <USER-DEFINED-METHOD-DEPLOYMENT>
+                          <SHORT-NAME>UserDefinedMethodDeploymentGetId</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Method-Id">105</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/UCM/PackageManagement/GetId</METHOD-REF>
+                        </USER-DEFINED-METHOD-DEPLOYMENT>
+                        <USER-DEFINED-METHOD-DEPLOYMENT>
+                          <SHORT-NAME>UserDefinedMethodDeploymentGetSwClusterChangeInfo</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Method-Id">106</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/UCM/PackageManagement/GetSwClusterChangeInfo</METHOD-REF>
+                        </USER-DEFINED-METHOD-DEPLOYMENT>
+                        <USER-DEFINED-METHOD-DEPLOYMENT>
+                          <SHORT-NAME>UserDefinedMethodDeploymentGetSwClusterDescription</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Method-Id">107</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/UCM/PackageManagement/GetSwClusterDescription</METHOD-REF>
+                        </USER-DEFINED-METHOD-DEPLOYMENT>
+                        <USER-DEFINED-METHOD-DEPLOYMENT>
+                          <SHORT-NAME>UserDefinedMethodDeploymentGetSwClusterInfo</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Method-Id">108</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/UCM/PackageManagement/GetSwClusterInfo</METHOD-REF>
+                        </USER-DEFINED-METHOD-DEPLOYMENT>
+                        <USER-DEFINED-METHOD-DEPLOYMENT>
+                          <SHORT-NAME>UserDefinedMethodDeploymentGetSwPackages</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Method-Id">109</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/UCM/PackageManagement/GetSwPackages</METHOD-REF>
+                        </USER-DEFINED-METHOD-DEPLOYMENT>
+                        <USER-DEFINED-METHOD-DEPLOYMENT>
+                          <SHORT-NAME>UserDefinedMethodDeploymentetSwProcessProgress</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Method-Id">110</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/UCM/PackageManagement/GetSwProcessProgress</METHOD-REF>
+                        </USER-DEFINED-METHOD-DEPLOYMENT>
+                        <USER-DEFINED-METHOD-DEPLOYMENT>
+                          <SHORT-NAME>UserDefinedMethodDeploymentProcessSwPackage</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Method-Id">111</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/UCM/PackageManagement/ProcessSwPackage</METHOD-REF>
+                        </USER-DEFINED-METHOD-DEPLOYMENT>
+                        <USER-DEFINED-METHOD-DEPLOYMENT>
+                          <SHORT-NAME>UserDefinedMethodDeploymentRevertProcessedSwPackages</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Method-Id">112</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/UCM/PackageManagement/RevertProcessedSwPackages</METHOD-REF>
+                        </USER-DEFINED-METHOD-DEPLOYMENT>
+                        <USER-DEFINED-METHOD-DEPLOYMENT>
+                          <SHORT-NAME>UserDefinedMethodDeploymentRollback</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Method-Id">113</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/UCM/PackageManagement/Rollback</METHOD-REF>
+                        </USER-DEFINED-METHOD-DEPLOYMENT>
+                        <USER-DEFINED-METHOD-DEPLOYMENT>
+                          <SHORT-NAME>UserDefinedMethodDeploymentTransferData</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Method-Id">114</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/UCM/PackageManagement/TransferData</METHOD-REF>
+                        </USER-DEFINED-METHOD-DEPLOYMENT>
+                        <USER-DEFINED-METHOD-DEPLOYMENT>
+                          <SHORT-NAME>UserDefinedMethodDeploymentTransferExit</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Method-Id">115</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/UCM/PackageManagement/TransferExit</METHOD-REF>
+                        </USER-DEFINED-METHOD-DEPLOYMENT>
+                        <USER-DEFINED-METHOD-DEPLOYMENT>
+                          <SHORT-NAME>UserDefinedMethodDeploymentTransferStart</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Method-Id">116</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/UCM/PackageManagement/TransferStart</METHOD-REF>
+                        </USER-DEFINED-METHOD-DEPLOYMENT>
+                      </METHOD-DEPLOYMENTS>
+                      <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/RB/VRTE/UCM/PackageManagement</SERVICE-INTERFACE-REF>
+                    </USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

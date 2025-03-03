@@ -1,0 +1,35 @@
+@startuml
+
+!include ../common/ClassCommonService.plantuml
+
+interface svc::crypto::providers::DecryptorPrivate {
+        +{abstract}bool SetKey(std::uint32_t id)
+        +{abstract}bool ProcessBlock(const std::uint8_t* in, size_t inSize, std::uint8_t* out, size_t& outSize)
+}
+
+class svc::crypto::providers::wolfssl::DecryptorPrivateImpl {
+        +DecryptorPrivateImpl()
+        +bool SetKey(std::uint32_t keyId)
+        +bool ProcessBlock(const std::uint8_t* in, size_t inSize, std::uint8_t* out, size_t& outSize)
+
+        -std::uint32_t mKeyId
+}
+
+class svc::crypto::providers::Factory {
+        +DecryptorPrivate::Uptr CreateDecryptorPrivate(ara::crypto::ipc::crypto_providers::CryptoProviderId provider)
+}
+
+class svc::crypto::handlers::DecryptorPrivate {
+        +DecryptorPrivate(ara::crypto::ipc::CryptoDataType* shmObj, providers::DecryptorPrivate::Uptr svc)
+        +ara::crypto::ipc::IPCReturnCode handleClientRequest(const ara::crypto::ipc::IPCRequest& req)
+
+        -ara::crypto::ipc::CryptoDataType* mShmObj
+        -providers::DecryptorPrivate::Uptr mSvc
+}
+
+svc::crypto::providers::DecryptorPrivate <|-- svc::crypto::providers::wolfssl::DecryptorPrivateImpl
+svc::crypto::providers::Factory ..> svc::crypto::providers::wolfssl::DecryptorPrivateImpl
+svc::crypto::handlers::Handler <|-- svc::crypto::handlers::DecryptorPrivate
+svc::crypto::handlers::DecryptorPrivate *-- svc::crypto::providers::DecryptorPrivate
+
+@enduml

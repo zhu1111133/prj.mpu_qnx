@@ -1,0 +1,86 @@
+import AUTOSAR.StdTypes.uint8_t
+
+ 
+package ara.com.testing {
+	
+	struct S2
+	{
+		Data1 of uint8_t
+		Data2 of uint8_t
+	}
+	
+	struct S1
+	{
+		Data1 of S2
+		Data2 of S2
+	}
+	
+	interface Test_DefaultSerializationSize namespace ara.com.testing {
+		event DefaultEvent of uint8_t
+		field DefaultField of uint8_t(get set notify)
+		method DefaultMethod(in valueIn of uint8_t, out valueOut of uint8_t)
+	}
+	
+	interface Test_CustomSerializationSize namespace ara.com.testing {
+		@size("112233")
+		@maxslotsperpublisher("1337228")
+		@maxslotspersubscriber("777777")
+		event CustomEvent of uint8_t
+
+		@maxslotsperpublisher("999998")
+		@maxslotspersubscriber("1231231")
+		@size("1122")
+		@maxslots("12345")
+		field CustomField of uint8_t(get set notify)
+		@size("1000000")
+		@maxslots("54321")
+		method CustomMethod(in valueIn of uint8_t, out valueOut of uint8_t)
+		@size("1000000")
+		method CustomMethodFF(in valueIn of uint8_t) fireAndForget
+	}
+	
+	interface Test_Field namespace ara.com.testing {
+		field FieldOnlyNotify of uint8_t(notify)
+		field FieldOnlySet of uint8_t(set)
+		field FieldOnlyGet of uint8_t(get)
+		field FieldGetSet of uint8_t(get set)
+		field FieldGetSetNotify of uint8_t(get set notify)
+	}
+	
+	interface Test_Method namespace ara.com.testing {
+		method MethodFF_NoIn() fireAndForget
+		method MethodFF_In(in valueIn of uint8_t) fireAndForget
+		method MethodRR_OnlyOut(out valueOut of uint8_t)
+		method MethodRR_OnlyIn(in valueIn of uint8_t)
+		method MethodRR_InAndOut(in valueIn of uint8_t, out valueOut of uint8_t)
+		method MethodRR_NoInNoOut()
+	}
+	
+	interface Test_SomeipSecOC namespace ara.com.testing {
+		event SecOCEventTCP of uint8_t
+		event SecOCEventUDP of uint8_t
+	}
+	
+	interface Test_S2SSecOC namespace ara.com.testing {
+		event S2SPrimitiveEvent of uint8_t
+		event S2SStructEvent of S1
+	}
+	
+	component app1 {
+		provide pp_app1_Test_DefaultSerializationSize id single for Test_DefaultSerializationSize
+		provide pp_app1_Test_CustomSerializationSize id single for Test_CustomSerializationSize
+		provide pp_app1_Test_Field id single for Test_Field
+		provide pp_app1_Test_Method id single for Test_Method
+		provide pp_app1_Test_SomeipSecOC id single for Test_SomeipSecOC
+		provide pp_app1_Test_S2SSecOC id single for Test_S2SSecOC
+	}
+	
+	component app2 {
+		require rp_app2_Test_DefaultSerializationSize id single for Test_DefaultSerializationSize
+		require rp_app2_Test_CustomSerializationSize id single for Test_CustomSerializationSize
+		require rp_app2_Test_Field id single for Test_Field
+		require rp_app2_Test_Method id single for Test_Method
+		require rp_app2_Test_SomeipSecOC id single for Test_SomeipSecOC
+		require rp_app2_Test_S2SSecOC id single for Test_S2SSecOC
+	}
+}

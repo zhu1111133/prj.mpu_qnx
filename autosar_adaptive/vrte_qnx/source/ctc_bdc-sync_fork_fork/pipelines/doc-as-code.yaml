@@ -1,0 +1,28 @@
+---
+# The name of the concrete pipeline run as it is shown in the web ui
+# https://docs.microsoft.com/en-us/azure/devops/pipelines/process/run-number?view=azure-devops&tabs=yaml
+name: $(Build.DefinitionName).$(SourceBranchName).$(Date:yyyyMMdd)$(Rev:.rr)
+
+# ========================================================================
+#                              Parameters
+# ========================================================================
+# NA
+
+# https://docs.microsoft.com/en-us/azure/devops/pipelines/process/resources?view=azure-devops&tabs=schema
+resources:
+  repositories:
+    - repository: templates  # id for reuse in below script code
+      type: git  # use 'git' for Azure git repository
+      name: VRTE-Infrastructure/azure-pipeline-templates  # repository name
+      ref: refs/tags/software/conan/4.1.0
+
+
+extends:
+  template: documentation/arch-doc/arch-doc-exttemplate.yml@templates  # Template reference
+  parameters:
+    # picture file type that shall be generated from mermaid files, supported are png, svg
+    mermaidgenpicfiletype: png
+    # Relative path to architecture root folder, leave empty if doc, model, ... folders are in Git repo root. If given must end with a trailing slash!
+    archrootpath: ""
+    structurizrExportFormat: plantuml/c4plantuml
+    documentationName: $(Build.Repository.Name)

@@ -1,0 +1,11 @@
+@startuml
+
+legend right
+    --( requires
+    --- provides
+
+    Usage of common ara::core::
+    elements e.g. vector is not shown
+end legend
+
+@enduml

@@ -1,0 +1,43 @@
+blacklist_data: ['_ut_tools',
+'tests',
+'test_framework',
+'exmconfig_for_daemon',
+'_build',
+
+'*/deliverables/src/log_cout/*',
+'*/deliverables/src/log_printf/*', #reason -> these are unsopported loggers that we are not using in release versions of 
+'*/deliverables/src/log_slog/*',   #of our packages
+
+'*/deliverables/src/prd_linux/*', #reason -> it doesn't get compile on QNX and because we do the code coverage on QNX 
+                                 #this will be never be taken into account
+
+
+'*/deliverables/src/legacy_exm_config_empty/*', 
+
+            "*/deliverables/src/app_launcher/inc/*",
+            "*/deliverables/src/fds/inc/*",
+            "*/deliverables/inc/bosch/*",
+            "*/deliverables/src/process_state_notifier/inc/*",
+            "*/deliverables/src/app_worker/inc/*",
+            "*/deliverables/src/exm_config_manual/inc/*",
+            "*/deliverables/src/ldr/inc/*",
+            "*/deliverables/src/process_state_client/inc/*",
+            "*/deliverables/src/manifest_front_end/inc/*",
+            "*/deliverables/src/prd_qnx/inc/*",
+            "*/deliverables/src/execution_manager_full/inc/*",
+            "*/deliverables/src/config_loader/inc/*",               #reason - > these are header directories whith headers
+            "*/deliverables/src/rep/inc/*",                         #which are not containing implementations
+            "*/deliverables/src/machine_state_manager/inc/*",
+            "*/deliverables/src/function_group_client/inc/*",
+            "*/deliverables/src/exclt/inc/*",
+            "*/deliverables/src/function_group_controller/inc/*",
+            "*/deliverables/src/function_group_manager/inc/*",
+            "*/deliverables/src/ara_exec_state_client/inc/*",
+            "*/deliverables/src/prd_base/inc/*",
+            "*/deliverables/src/log/inc/*",
+            "*/deliverables/src/execution_manager_base/inc/*",
+            "*/deliverables/src/function_group_channel/inc/*",
+            "*/deliverables/src/function_group_accessor/inc/*",
+            "*/deliverables/src/state_client/inc/*",
+            "*/deliverables/src/exm_config_ecucfg/inc/*"
+]

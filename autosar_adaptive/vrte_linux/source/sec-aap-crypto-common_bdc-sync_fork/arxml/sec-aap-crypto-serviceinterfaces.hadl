@@ -1,0 +1,27 @@
+import AUTOSAR.StdTypes.uint16_t
+import AUTOSAR.StdTypes.uint32_t
+import AUTOSAR.StdTypes.uint64_t
+import bosch.vrte.sec.crypto.guidstruct
+import bosch.vrte.sec.crypto.InOutStruct
+
+package bosch.vrte.sec.crypto {
+	interface SecCryptoService namespace bosch.vrte.sec.crypto {
+
+		method processRequest(in reqID of uint16_t, in clientId of uint32_t, in data of InOutStruct, out
+		returnCode of uint16_t, out ret of InOutStruct)
+
+		method cryptoHandshake(in request of uint16_t, in provider of uint16_t, out returnCode of uint16_t, out
+		clientID of uint64_t)
+
+		method setKey(in requestID of uint16_t, in clientId of uint32_t, in guidStruct of guidstruct)
+
+	}
+
+
+component SecCryptoComponent_Daemon {
+		provide PP_SecCryptoService for SecCryptoService
+	}
+	component SecCryptoComponent_Library {
+		require RP_SecCryptoService for SecCryptoService
+	}
+}

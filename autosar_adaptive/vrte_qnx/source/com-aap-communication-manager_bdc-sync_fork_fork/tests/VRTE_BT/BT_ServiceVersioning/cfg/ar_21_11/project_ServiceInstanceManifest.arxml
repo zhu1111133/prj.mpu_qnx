@@ -1,0 +1,2125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>com</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>testing</SHORT-NAME>
+          <ELEMENTS>
+            <I-SIGNAL>
+              <SHORT-NAME>FindBehaviorExactOKSignal</SHORT-NAME>
+              <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+              <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+              <LENGTH>32</LENGTH>
+            </I-SIGNAL>
+            <I-SIGNAL>
+              <SHORT-NAME>FindBehaviorMinOKSignal</SHORT-NAME>
+              <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+              <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+              <LENGTH>32</LENGTH>
+            </I-SIGNAL>
+            <I-SIGNAL>
+              <SHORT-NAME>MinorAllOKSignal</SHORT-NAME>
+              <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+              <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+              <LENGTH>32</LENGTH>
+            </I-SIGNAL>
+            <I-SIGNAL>
+              <SHORT-NAME>InstanceAllOKSignal</SHORT-NAME>
+              <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+              <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+              <LENGTH>32</LENGTH>
+            </I-SIGNAL>
+            <I-SIGNAL-I-PDU>
+              <SHORT-NAME>FindBehaviorExactOKPdu</SHORT-NAME>
+              <LENGTH>4</LENGTH>
+              <I-SIGNAL-TO-PDU-MAPPINGS>
+                <I-SIGNAL-TO-I-PDU-MAPPING>
+                  <SHORT-NAME>FindBehaviorExactOKPduMapping</SHORT-NAME>
+                  <I-SIGNAL-REF DEST="I-SIGNAL">/com/testing/FindBehaviorExactOKSignal</I-SIGNAL-REF>
+                  <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                  <START-POSITION>0</START-POSITION>
+                </I-SIGNAL-TO-I-PDU-MAPPING>
+              </I-SIGNAL-TO-PDU-MAPPINGS>
+              <UNUSED-BIT-PATTERN>1</UNUSED-BIT-PATTERN>
+            </I-SIGNAL-I-PDU>
+            <I-SIGNAL-I-PDU>
+              <SHORT-NAME>FindBehaviorMinOKPdu</SHORT-NAME>
+              <LENGTH>4</LENGTH>
+              <I-SIGNAL-TO-PDU-MAPPINGS>
+                <I-SIGNAL-TO-I-PDU-MAPPING>
+                  <SHORT-NAME>FindBehaviorMinOKPduMapping</SHORT-NAME>
+                  <I-SIGNAL-REF DEST="I-SIGNAL">/com/testing/FindBehaviorMinOKSignal</I-SIGNAL-REF>
+                  <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                  <START-POSITION>0</START-POSITION>
+                </I-SIGNAL-TO-I-PDU-MAPPING>
+              </I-SIGNAL-TO-PDU-MAPPINGS>
+              <UNUSED-BIT-PATTERN>1</UNUSED-BIT-PATTERN>
+            </I-SIGNAL-I-PDU>
+            <I-SIGNAL-I-PDU>
+              <SHORT-NAME>MinorAllOKPdu</SHORT-NAME>
+              <LENGTH>4</LENGTH>
+              <I-SIGNAL-TO-PDU-MAPPINGS>
+                <I-SIGNAL-TO-I-PDU-MAPPING>
+                  <SHORT-NAME>MinorAllOKPduMapping</SHORT-NAME>
+                  <I-SIGNAL-REF DEST="I-SIGNAL">/com/testing/MinorAllOKSignal</I-SIGNAL-REF>
+                  <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                  <START-POSITION>0</START-POSITION>
+                </I-SIGNAL-TO-I-PDU-MAPPING>
+              </I-SIGNAL-TO-PDU-MAPPINGS>
+              <UNUSED-BIT-PATTERN>1</UNUSED-BIT-PATTERN>
+            </I-SIGNAL-I-PDU>
+            <I-SIGNAL-I-PDU>
+              <SHORT-NAME>InstanceAllOKPdu</SHORT-NAME>
+              <LENGTH>4</LENGTH>
+              <I-SIGNAL-TO-PDU-MAPPINGS>
+                <I-SIGNAL-TO-I-PDU-MAPPING>
+                  <SHORT-NAME>InstanceAllOKPduMapping</SHORT-NAME>
+                  <I-SIGNAL-REF DEST="I-SIGNAL">/com/testing/InstanceAllOKSignal</I-SIGNAL-REF>
+                  <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                  <START-POSITION>0</START-POSITION>
+                </I-SIGNAL-TO-I-PDU-MAPPING>
+              </I-SIGNAL-TO-PDU-MAPPINGS>
+              <UNUSED-BIT-PATTERN>1</UNUSED-BIT-PATTERN>
+            </I-SIGNAL-I-PDU>
+            <SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+              <SHORT-NAME>FS2_Server_FindBehaviorExactOK_SITSM</SHORT-NAME>
+              <EVENT-ELEMENT-MAPPINGS>
+                <SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+                  <SHORT-NAME>FS2_Server_FindBehaviorExactOKSignalMapping</SHORT-NAME>
+                  <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                    <DATA-PROTOTYPE-IREF>
+                      <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/service_versioning/FindBehaviorExactOK/S2SEvent</TARGET-DATA-PROTOTYPE-REF>
+                    </DATA-PROTOTYPE-IREF>
+                  </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/com/testing/CommunicationClusters/Machine_FS2_EthernetCluster/Machine_FS2_PhysicalChannel/FS2_Server_FindBehaviorExactOK_SignalTrigger</I-SIGNAL-TRIGGERING-REF>
+                </SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+              </EVENT-ELEMENT-MAPPINGS>
+              <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Server_FindBehaviorExactOK_PSSI</SERVICE-INSTANCE-REF>
+            </SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+            <SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+              <SHORT-NAME>FS2_Server_FindBehaviorMinOK_SITSM</SHORT-NAME>
+              <EVENT-ELEMENT-MAPPINGS>
+                <SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+                  <SHORT-NAME>FS2_Server_FindBehaviorMinOKSignalMapping</SHORT-NAME>
+                  <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                    <DATA-PROTOTYPE-IREF>
+                      <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/service_versioning/FindBehaviorMinOK/S2SEvent</TARGET-DATA-PROTOTYPE-REF>
+                    </DATA-PROTOTYPE-IREF>
+                  </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/com/testing/CommunicationClusters/Machine_FS2_EthernetCluster/Machine_FS2_PhysicalChannel/FS2_Server_FindBehaviorMinOK_SignalTrigger</I-SIGNAL-TRIGGERING-REF>
+                </SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+              </EVENT-ELEMENT-MAPPINGS>
+              <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Server_FindBehaviorMinOK_PSSI</SERVICE-INSTANCE-REF>
+            </SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+            <SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+              <SHORT-NAME>FS2_Server_MinorAllOK_SITSM</SHORT-NAME>
+              <EVENT-ELEMENT-MAPPINGS>
+                <SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+                  <SHORT-NAME>FS2_Server_MinorAllOKSignalMapping</SHORT-NAME>
+                  <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                    <DATA-PROTOTYPE-IREF>
+                      <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/service_versioning/MinorAllOK/S2SEvent</TARGET-DATA-PROTOTYPE-REF>
+                    </DATA-PROTOTYPE-IREF>
+                  </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/com/testing/CommunicationClusters/Machine_FS2_EthernetCluster/Machine_FS2_PhysicalChannel/FS2_Server_MinorAllOK_SignalTrigger</I-SIGNAL-TRIGGERING-REF>
+                </SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+              </EVENT-ELEMENT-MAPPINGS>
+              <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Server_MinorAllOK_PSSI</SERVICE-INSTANCE-REF>
+            </SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+            <SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+              <SHORT-NAME>FS2_Server_InstanceAllOK_SITSM</SHORT-NAME>
+              <EVENT-ELEMENT-MAPPINGS>
+                <SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+                  <SHORT-NAME>FS2_Server_InstanceAllOKSignalMapping</SHORT-NAME>
+                  <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                    <DATA-PROTOTYPE-IREF>
+                      <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/service_versioning/InstanceAllOK/S2SEvent</TARGET-DATA-PROTOTYPE-REF>
+                    </DATA-PROTOTYPE-IREF>
+                  </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/com/testing/CommunicationClusters/Machine_FS2_EthernetCluster/Machine_FS2_PhysicalChannel/FS2_Server_InstanceAllOK_SignalTrigger</I-SIGNAL-TRIGGERING-REF>
+                </SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+              </EVENT-ELEMENT-MAPPINGS>
+              <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Server_InstanceAllOK_PSSI</SERVICE-INSTANCE-REF>
+            </SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+            <SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+              <SHORT-NAME>FS2_Client_FindBehaviorExactOK_SITSM</SHORT-NAME>
+              <EVENT-ELEMENT-MAPPINGS>
+                <SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+                  <SHORT-NAME>FS2_Client_FindBehaviorExactOKSignalMapping</SHORT-NAME>
+                  <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                    <DATA-PROTOTYPE-IREF>
+                      <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/service_versioning/FindBehaviorExactOK/S2SEvent</TARGET-DATA-PROTOTYPE-REF>
+                    </DATA-PROTOTYPE-IREF>
+                  </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/com/testing/CommunicationClusters/Machine_FS2_EthernetCluster/Machine_FS2_PhysicalChannel/FS2_Client_FindBehaviorExactOK_SignalTrigger</I-SIGNAL-TRIGGERING-REF>
+                </SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+              </EVENT-ELEMENT-MAPPINGS>
+              <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_FindBehaviorExactOK_RSSI</SERVICE-INSTANCE-REF>
+            </SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+            <SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+              <SHORT-NAME>FS2_Client_FindBehaviorMinOK_SITSM</SHORT-NAME>
+              <EVENT-ELEMENT-MAPPINGS>
+                <SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+                  <SHORT-NAME>FS2_Client_FindBehaviorMinOKSignalMapping</SHORT-NAME>
+                  <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                    <DATA-PROTOTYPE-IREF>
+                      <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/service_versioning/FindBehaviorMinOK/S2SEvent</TARGET-DATA-PROTOTYPE-REF>
+                    </DATA-PROTOTYPE-IREF>
+                  </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/com/testing/CommunicationClusters/Machine_FS2_EthernetCluster/Machine_FS2_PhysicalChannel/FS2_Client_FindBehaviorMinOK_SignalTrigger</I-SIGNAL-TRIGGERING-REF>
+                </SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+              </EVENT-ELEMENT-MAPPINGS>
+              <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_FindBehaviorMinOK_RSSI</SERVICE-INSTANCE-REF>
+            </SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+            <SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+              <SHORT-NAME>FS2_Client_FindBehaviorOtherMinOK_SITSM</SHORT-NAME>
+              <EVENT-ELEMENT-MAPPINGS>
+                <SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+                  <SHORT-NAME>FS2_Client_FindBehaviorOtherMinOKSignalMapping</SHORT-NAME>
+                  <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                    <DATA-PROTOTYPE-IREF>
+                      <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/service_versioning/FindBehaviorOtherMinOK/S2SEvent</TARGET-DATA-PROTOTYPE-REF>
+                    </DATA-PROTOTYPE-IREF>
+                  </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/com/testing/CommunicationClusters/Machine_FS2_EthernetCluster/Machine_FS2_PhysicalChannel/FS2_Client_FindBehaviorMinOK_SignalTrigger</I-SIGNAL-TRIGGERING-REF>
+                </SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+              </EVENT-ELEMENT-MAPPINGS>
+              <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_FindBehaviorOtherMinOK_RSSI</SERVICE-INSTANCE-REF>
+            </SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+            <SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+              <SHORT-NAME>FS2_Client_MinorAllOK_SITSM</SHORT-NAME>
+              <EVENT-ELEMENT-MAPPINGS>
+                <SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+                  <SHORT-NAME>FS2_Client_MinorAllOKSignalMapping</SHORT-NAME>
+                  <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                    <DATA-PROTOTYPE-IREF>
+                      <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/service_versioning/MinorAllOK/S2SEvent</TARGET-DATA-PROTOTYPE-REF>
+                    </DATA-PROTOTYPE-IREF>
+                  </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/com/testing/CommunicationClusters/Machine_FS2_EthernetCluster/Machine_FS2_PhysicalChannel/FS2_Client_MinorAllOK_SignalTrigger</I-SIGNAL-TRIGGERING-REF>
+                </SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+              </EVENT-ELEMENT-MAPPINGS>
+              <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_MinorAllOK_RSSI</SERVICE-INSTANCE-REF>
+            </SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+            <SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+              <SHORT-NAME>FS2_Client_InstanceAllOK_SITSM</SHORT-NAME>
+              <EVENT-ELEMENT-MAPPINGS>
+                <SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+                  <SHORT-NAME>FS2_Client_InstanceAllOKSignalMapping</SHORT-NAME>
+                  <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                    <DATA-PROTOTYPE-IREF>
+                      <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/service_versioning/InstanceAllOK/S2SEvent</TARGET-DATA-PROTOTYPE-REF>
+                    </DATA-PROTOTYPE-IREF>
+                  </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/com/testing/CommunicationClusters/Machine_FS2_EthernetCluster/Machine_FS2_PhysicalChannel/FS2_Client_InstanceAllOK_SignalTrigger</I-SIGNAL-TRIGGERING-REF>
+                </SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+              </EVENT-ELEMENT-MAPPINGS>
+              <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_InstanceAllOK_RSSI</SERVICE-INSTANCE-REF>
+            </SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+            <SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+              <SHORT-NAME>FS2_Client_InstanceAllOK_ALL_SITSM</SHORT-NAME>
+              <EVENT-ELEMENT-MAPPINGS>
+                <SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+                  <SHORT-NAME>FS2_Client_InstanceAllOKSignalMapping</SHORT-NAME>
+                  <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                    <DATA-PROTOTYPE-IREF>
+                      <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/service_versioning/InstanceAllOK/S2SEvent</TARGET-DATA-PROTOTYPE-REF>
+                    </DATA-PROTOTYPE-IREF>
+                  </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/com/testing/CommunicationClusters/Machine_FS2_EthernetCluster/Machine_FS2_PhysicalChannel/FS2_Client_InstanceAllOK_SignalTrigger</I-SIGNAL-TRIGGERING-REF>
+                </SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+              </EVENT-ELEMENT-MAPPINGS>
+              <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_InstanceAllOK_ALL_RSSI</SERVICE-INSTANCE-REF>
+            </SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+            <SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+              <SHORT-NAME>FS1_Client_FindBehaviorExactOK_SITSM</SHORT-NAME>
+              <EVENT-ELEMENT-MAPPINGS>
+                <SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+                  <SHORT-NAME>FS1_Client_FindBehaviorExactOKSignalMapping</SHORT-NAME>
+                  <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                    <DATA-PROTOTYPE-IREF>
+                      <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/service_versioning/FindBehaviorExactOK/S2SEvent</TARGET-DATA-PROTOTYPE-REF>
+                    </DATA-PROTOTYPE-IREF>
+                  </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/com/testing/CommunicationClusters/Machine_FS1_EthernetCluster/Machine_FS1_PhysicalChannel/FS1_Client_FindBehaviorExactOK_SignalTrigger</I-SIGNAL-TRIGGERING-REF>
+                </SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+              </EVENT-ELEMENT-MAPPINGS>
+              <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_FindBehaviorExactOK_RSSI</SERVICE-INSTANCE-REF>
+            </SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+            <SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+              <SHORT-NAME>FS1_Client_FindBehaviorMinOK_SITSM</SHORT-NAME>
+              <EVENT-ELEMENT-MAPPINGS>
+                <SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+                  <SHORT-NAME>FS1_Client_FindBehaviorMinOKSignalMapping</SHORT-NAME>
+                  <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                    <DATA-PROTOTYPE-IREF>
+                      <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/service_versioning/FindBehaviorMinOK/S2SEvent</TARGET-DATA-PROTOTYPE-REF>
+                    </DATA-PROTOTYPE-IREF>
+                  </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/com/testing/CommunicationClusters/Machine_FS1_EthernetCluster/Machine_FS1_PhysicalChannel/FS1_Client_FindBehaviorMinOK_SignalTrigger</I-SIGNAL-TRIGGERING-REF>
+                </SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+              </EVENT-ELEMENT-MAPPINGS>
+              <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_FindBehaviorMinOK_RSSI</SERVICE-INSTANCE-REF>
+            </SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+            <SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+              <SHORT-NAME>FS1_Client_FindBehaviorOtherMinOK_SITSM</SHORT-NAME>
+              <EVENT-ELEMENT-MAPPINGS>
+                <SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+                  <SHORT-NAME>FS1_Client_FindBehaviorOtherMinOKSignalMapping</SHORT-NAME>
+                  <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                    <DATA-PROTOTYPE-IREF>
+                      <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/service_versioning/FindBehaviorOtherMinOK/S2SEvent</TARGET-DATA-PROTOTYPE-REF>
+                    </DATA-PROTOTYPE-IREF>
+                  </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/com/testing/CommunicationClusters/Machine_FS1_EthernetCluster/Machine_FS1_PhysicalChannel/FS1_Client_FindBehaviorMinOK_SignalTrigger</I-SIGNAL-TRIGGERING-REF>
+                </SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+              </EVENT-ELEMENT-MAPPINGS>
+              <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_FindBehaviorOtherMinOK_RSSI</SERVICE-INSTANCE-REF>
+            </SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+            <SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+              <SHORT-NAME>FS1_Client_MinorAllOK_SITSM</SHORT-NAME>
+              <EVENT-ELEMENT-MAPPINGS>
+                <SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+                  <SHORT-NAME>FS1_Client_MinorAllOKSignalMapping</SHORT-NAME>
+                  <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                    <DATA-PROTOTYPE-IREF>
+                      <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/service_versioning/MinorAllOK/S2SEvent</TARGET-DATA-PROTOTYPE-REF>
+                    </DATA-PROTOTYPE-IREF>
+                  </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/com/testing/CommunicationClusters/Machine_FS1_EthernetCluster/Machine_FS1_PhysicalChannel/FS1_Client_MinorAllOK_SignalTrigger</I-SIGNAL-TRIGGERING-REF>
+                </SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+              </EVENT-ELEMENT-MAPPINGS>
+              <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_MinorAllOK_RSSI</SERVICE-INSTANCE-REF>
+            </SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+            <SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+              <SHORT-NAME>FS1_Client_InstanceAllOK_SITSM</SHORT-NAME>
+              <EVENT-ELEMENT-MAPPINGS>
+                <SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+                  <SHORT-NAME>FS1_Client_InstanceAllOKSignalMapping</SHORT-NAME>
+                  <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                    <DATA-PROTOTYPE-IREF>
+                      <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/service_versioning/InstanceAllOK/S2SEvent</TARGET-DATA-PROTOTYPE-REF>
+                    </DATA-PROTOTYPE-IREF>
+                  </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/com/testing/CommunicationClusters/Machine_FS1_EthernetCluster/Machine_FS1_PhysicalChannel/FS1_Client_InstanceAllOK_SignalTrigger</I-SIGNAL-TRIGGERING-REF>
+                </SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+              </EVENT-ELEMENT-MAPPINGS>
+              <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_InstanceAllOK_RSSI</SERVICE-INSTANCE-REF>
+            </SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+            <SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+              <SHORT-NAME>FS1_Client_InstanceAllOK_ALL_SITSM</SHORT-NAME>
+              <EVENT-ELEMENT-MAPPINGS>
+                <SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+                  <SHORT-NAME>FS1_Client_InstanceAllOKSignalMapping</SHORT-NAME>
+                  <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                    <DATA-PROTOTYPE-IREF>
+                      <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/service_versioning/InstanceAllOK/S2SEvent</TARGET-DATA-PROTOTYPE-REF>
+                    </DATA-PROTOTYPE-IREF>
+                  </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/com/testing/CommunicationClusters/Machine_FS1_EthernetCluster/Machine_FS1_PhysicalChannel/FS1_Client_InstanceAllOK_SignalTrigger</I-SIGNAL-TRIGGERING-REF>
+                </SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+              </EVENT-ELEMENT-MAPPINGS>
+              <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_InstanceAllOK_ALL_RSSI</SERVICE-INSTANCE-REF>
+            </SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+            <SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG>
+              <SHORT-NAME>SomeipSdClientEventGroupTimingConfig</SHORT-NAME>
+              <REQUEST-RESPONSE-DELAY>
+                <MAX-VALUE>0.41</MAX-VALUE>
+                <MIN-VALUE>0.4</MIN-VALUE>
+              </REQUEST-RESPONSE-DELAY>
+              <TIME-TO-LIVE>255</TIME-TO-LIVE>
+            </SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG>
+          </ELEMENTS>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInstanceToMachineMappings</SHORT-NAME>
+              <ELEMENTS>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Server_FindBehaviorExactOK_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Server_FindBehaviorExactOK_PSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC/Machine_FS2_Server_FindBehaviorExactOK_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Client_FindBehaviorExactOK_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_FindBehaviorExactOK_RSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC/Machine_FS2_Client_FindBehaviorExactOK_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS1_Client_FindBehaviorExactOK_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_FindBehaviorExactOK_RSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC/Machine_FS1_Client_FindBehaviorExactOK_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Server_FindBehaviorMinOK_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Server_FindBehaviorMinOK_PSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC/Machine_FS2_Server_FindBehaviorMinOK_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Client_FindBehaviorMinOK_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_FindBehaviorMinOK_RSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC/Machine_FS2_Client_FindBehaviorMinOK_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Client_FindBehaviorOtherMinOK_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_FindBehaviorOtherMinOK_RSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC/Machine_FS2_Client_FindBehaviorOtherMinOK_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS1_Client_FindBehaviorMinOK_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_FindBehaviorMinOK_RSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC/Machine_FS1_Client_FindBehaviorMinOK_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS1_Client_FindBehaviorOtherMinOK_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_FindBehaviorOtherMinOK_RSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC/Machine_FS1_Client_FindBehaviorOtherMinOK_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Server_MinorAllOK_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Server_MinorAllOK_PSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC/Machine_FS2_Server_MinorAllOK_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Client_MinorAllOK_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_MinorAllOK_RSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC/Machine_FS2_Client_MinorAllOK_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS1_Client_MinorAllOK_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_MinorAllOK_RSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC/Machine_FS1_Client_MinorAllOK_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Server_InstanceAllOK_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Server_InstanceAllOK_PSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC/Machine_FS2_Server_InstanceAllOK_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Client_InstanceAllOK_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_InstanceAllOK_RSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC/Machine_FS2_Client_InstanceAllOK_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS1_Client_InstanceAllOK_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_InstanceAllOK_RSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC/Machine_FS1_Client_InstanceAllOK_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_InstanceAllOK_ALL_RSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC/Machine_FS2_SSITMM_udpPort_6003</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS1_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_InstanceAllOK_ALL_RSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC/Machine_FS1_SSITMM_udpPort_5003</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Server_MajorDiffNG_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Server_MajorDiffNG_PSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC/Machine_FS2_Server_MajorDiffNG_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Client_MajorDiffNG_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_MajorDiffNG_RSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC/Machine_FS2_Client_MajorDiffNG_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS1_Client_MajorDiffNG_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_MajorDiffNG_RSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC/Machine_FS1_Client_MajorDiffNG_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Server_FindBehaviorExactNG_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Server_FindBehaviorExactNG_PSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC/Machine_FS2_Server_FindBehaviorExactNG_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Client_FindBehaviorExactNG_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_FindBehaviorExactNG_RSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC/Machine_FS2_Client_FindBehaviorExactNG_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS1_Client_FindBehaviorExactNG_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_FindBehaviorExactNG_RSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC/Machine_FS1_Client_FindBehaviorExactNG_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Server_FindBehaviorMinNG_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Server_FindBehaviorMinNG_PSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC/Machine_FS2_Server_FindBehaviorMinNG_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Client_FindBehaviorMinNG_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_FindBehaviorMinNG_RSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC/Machine_FS2_Client_FindBehaviorMinNG_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS1_Client_FindBehaviorMinNG_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_FindBehaviorMinNG_RSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC/Machine_FS1_Client_FindBehaviorMinNG_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Server_BlacklistNG_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Server_BlacklistNG_PSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC/Machine_FS2_Server_BlacklistNG_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Client_BlacklistNG_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_BlacklistNG_RSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC/Machine_FS2_Client_BlacklistNG_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS1_Client_BlacklistNG_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_BlacklistNG_RSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC/Machine_FS1_Client_BlacklistNG_udpPort</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Server_EmptyFindServiceConfig_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Server_EmptyFindServiceConfig_PSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC/Machine_FS2_SSITMM_udpPort_5010</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS1_Client_EmptyFindServiceConfig_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_EmptyFindServiceConfig_RSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC/Machine_FS1_SSITMM_udpPort_5010</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Client_EmptyFindServiceConfig_SSITMM</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_EmptyFindServiceConfig_RSSI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC/Machine_FS2_SSITMM_udpPort_5011</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInstances</SHORT-NAME>
+              <ELEMENTS>
+                <PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS2_Server_FindBehaviorExactOK_PSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorExactOK_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <PROVIDED-EVENT-GROUPS>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipProvidedEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorExactOK_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <EVENT-MULTICAST-UDP-PORT>0</EVENT-MULTICAST-UDP-PORT>
+                      <MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipProvidedEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorExactOK_SSID/SomeipEventGroup6</EVENT-GROUP-REF>
+                      <EVENT-MULTICAST-UDP-PORT>0</EVENT-MULTICAST-UDP-PORT>
+                      <MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                  </PROVIDED-EVENT-GROUPS>
+                  <SD-SERVER-CONFIG-REF DEST="SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDSSIC</SD-SERVER-CONFIG-REF>
+                  <SERVICE-INSTANCE-ID>65532</SERVICE-INSTANCE-ID>
+                </PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS2_Client_FindBehaviorExactOK_RSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorExactOK_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <BLACKLISTED-VERSIONS>
+                    <SOMEIP-SERVICE-VERSION>
+                      <MAJOR-VERSION>254</MAJOR-VERSION>
+                      <MINOR-VERSION>2</MINOR-VERSION>
+                    </SOMEIP-SERVICE-VERSION>
+                  </BLACKLISTED-VERSIONS>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorExactOK_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorExactOK_SSID/SomeipEventGroup6</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-MINOR-VERSION>4294967294</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>65532</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>EXACT-OR-ANY-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS1_Client_FindBehaviorExactOK_RSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorExactOK_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <BLACKLISTED-VERSIONS>
+                    <SOMEIP-SERVICE-VERSION>
+                      <MAJOR-VERSION>254</MAJOR-VERSION>
+                      <MINOR-VERSION>2</MINOR-VERSION>
+                    </SOMEIP-SERVICE-VERSION>
+                  </BLACKLISTED-VERSIONS>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorExactOK_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorExactOK_SSID/SomeipEventGroup6</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-MINOR-VERSION>4294967294</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>65532</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>EXACT-OR-ANY-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS2_Server_FindBehaviorMinOK_PSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorMinOK_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <PROVIDED-EVENT-GROUPS>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipProvidedEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorMinOK_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <EVENT-MULTICAST-UDP-PORT>0</EVENT-MULTICAST-UDP-PORT>
+                      <MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipProvidedEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorMinOK_SSID/SomeipEventGroup6</EVENT-GROUP-REF>
+                      <EVENT-MULTICAST-UDP-PORT>0</EVENT-MULTICAST-UDP-PORT>
+                      <MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                  </PROVIDED-EVENT-GROUPS>
+                  <SD-SERVER-CONFIG-REF DEST="SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDSSIC</SD-SERVER-CONFIG-REF>
+                  <SERVICE-INSTANCE-ID>65533</SERVICE-INSTANCE-ID>
+                </PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS2_Client_FindBehaviorMinOK_RSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorMinOK_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorMinOK_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorMinOK_SSID/SomeipEventGroup6</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-MINOR-VERSION>1</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>65533</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>MINIMUM-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS2_Client_FindBehaviorOtherMinOK_RSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorOtherMinOK_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <BLACKLISTED-VERSIONS>
+                    <SOMEIP-SERVICE-VERSION>
+                      <MAJOR-VERSION>253</MAJOR-VERSION>
+                      <MINOR-VERSION>0</MINOR-VERSION>
+                    </SOMEIP-SERVICE-VERSION>
+                  </BLACKLISTED-VERSIONS>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorOtherMinOK_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorOtherMinOK_SSID/SomeipEventGroup6</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-MINOR-VERSION>0</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>65533</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>MINIMUM-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS1_Client_FindBehaviorMinOK_RSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorMinOK_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorMinOK_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorMinOK_SSID/SomeipEventGroup6</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-MINOR-VERSION>1</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>65533</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>MINIMUM-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS1_Client_FindBehaviorOtherMinOK_RSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorOtherMinOK_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <BLACKLISTED-VERSIONS>
+                    <SOMEIP-SERVICE-VERSION>
+                      <MAJOR-VERSION>253</MAJOR-VERSION>
+                      <MINOR-VERSION>0</MINOR-VERSION>
+                    </SOMEIP-SERVICE-VERSION>
+                  </BLACKLISTED-VERSIONS>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorOtherMinOK_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorOtherMinOK_SSID/SomeipEventGroup6</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-MINOR-VERSION>0</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>65533</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>MINIMUM-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS2_Server_MinorAllOK_PSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_MinorAllOK_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <PROVIDED-EVENT-GROUPS>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipProvidedEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_MinorAllOK_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <EVENT-MULTICAST-UDP-PORT>0</EVENT-MULTICAST-UDP-PORT>
+                      <MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipProvidedEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_MinorAllOK_SSID/SomeipEventGroup6</EVENT-GROUP-REF>
+                      <EVENT-MULTICAST-UDP-PORT>0</EVENT-MULTICAST-UDP-PORT>
+                      <MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                  </PROVIDED-EVENT-GROUPS>
+                  <SD-SERVER-CONFIG-REF DEST="SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDSSIC</SD-SERVER-CONFIG-REF>
+                  <SERVICE-INSTANCE-ID>65534</SERVICE-INSTANCE-ID>
+                </PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS2_Client_MinorAllOK_RSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_MinorAllOK_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <BLACKLISTED-VERSIONS>
+                    <SOMEIP-SERVICE-VERSION>
+                      <MAJOR-VERSION>254</MAJOR-VERSION>
+                      <MINOR-VERSION>0</MINOR-VERSION>
+                    </SOMEIP-SERVICE-VERSION>
+                  </BLACKLISTED-VERSIONS>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_MinorAllOK_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_MinorAllOK_SSID/SomeipEventGroup6</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-MINOR-VERSION>ANY</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>65534</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>EXACT-OR-ANY-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS1_Client_MinorAllOK_RSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_MinorAllOK_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <BLACKLISTED-VERSIONS>
+                    <SOMEIP-SERVICE-VERSION>
+                      <MAJOR-VERSION>254</MAJOR-VERSION>
+                      <MINOR-VERSION>0</MINOR-VERSION>
+                    </SOMEIP-SERVICE-VERSION>
+                  </BLACKLISTED-VERSIONS>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_MinorAllOK_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_MinorAllOK_SSID/SomeipEventGroup6</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-MINOR-VERSION>ANY</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>65534</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>EXACT-OR-ANY-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS2_Server_InstanceAllOK_PSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_InstanceAllOK_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <PROVIDED-EVENT-GROUPS>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipProvidedEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_InstanceAllOK_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <EVENT-MULTICAST-UDP-PORT>0</EVENT-MULTICAST-UDP-PORT>
+                      <MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipProvidedEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_InstanceAllOK_SSID/SomeipEventGroup6</EVENT-GROUP-REF>
+                      <EVENT-MULTICAST-UDP-PORT>0</EVENT-MULTICAST-UDP-PORT>
+                      <MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                  </PROVIDED-EVENT-GROUPS>
+                  <SD-SERVER-CONFIG-REF DEST="SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDSSIC</SD-SERVER-CONFIG-REF>
+                  <SERVICE-INSTANCE-ID>32768</SERVICE-INSTANCE-ID>
+                </PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS2_Client_InstanceAllOK_RSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_InstanceAllOK_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <BLACKLISTED-VERSIONS>
+                    <SOMEIP-SERVICE-VERSION>
+                      <MAJOR-VERSION>253</MAJOR-VERSION>
+                      <MINOR-VERSION>1</MINOR-VERSION>
+                    </SOMEIP-SERVICE-VERSION>
+                    <SOMEIP-SERVICE-VERSION>
+                      <MAJOR-VERSION>253</MAJOR-VERSION>
+                      <MINOR-VERSION>2</MINOR-VERSION>
+                    </SOMEIP-SERVICE-VERSION>
+                  </BLACKLISTED-VERSIONS>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_InstanceAllOK_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_InstanceAllOK_SSID/SomeipEventGroup6</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-MINOR-VERSION>1</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>32768</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>MINIMUM-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS2_Client_InstanceAllOK_ALL_RSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_InstanceAllOK_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <BLACKLISTED-VERSIONS>
+                    <SOMEIP-SERVICE-VERSION>
+                      <MAJOR-VERSION>253</MAJOR-VERSION>
+                      <MINOR-VERSION>0</MINOR-VERSION>
+                    </SOMEIP-SERVICE-VERSION>
+                    <SOMEIP-SERVICE-VERSION>
+                      <MAJOR-VERSION>253</MAJOR-VERSION>
+                      <MINOR-VERSION>2</MINOR-VERSION>
+                    </SOMEIP-SERVICE-VERSION>
+                  </BLACKLISTED-VERSIONS>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>Machine_FS2_Client_InstanceAllOK_ALL_RSSI_SomeipEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_InstanceAllOK_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>Machine_FS2_Client_InstanceAllOK_ALL_RSSI_SomeipEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_InstanceAllOK_SSID/SomeipEventGroup6</EVENT-GROUP-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-MINOR-VERSION>1</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>ALL</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_FS2_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>MINIMUM-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS1_Client_InstanceAllOK_RSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_InstanceAllOK_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <BLACKLISTED-VERSIONS>
+                    <SOMEIP-SERVICE-VERSION>
+                      <MAJOR-VERSION>253</MAJOR-VERSION>
+                      <MINOR-VERSION>1</MINOR-VERSION>
+                    </SOMEIP-SERVICE-VERSION>
+                    <SOMEIP-SERVICE-VERSION>
+                      <MAJOR-VERSION>253</MAJOR-VERSION>
+                      <MINOR-VERSION>2</MINOR-VERSION>
+                    </SOMEIP-SERVICE-VERSION>
+                  </BLACKLISTED-VERSIONS>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_InstanceAllOK_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_InstanceAllOK_SSID/SomeipEventGroup6</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-MINOR-VERSION>1</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>32768</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>MINIMUM-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS1_Client_InstanceAllOK_ALL_RSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_InstanceAllOK_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <BLACKLISTED-VERSIONS>
+                    <SOMEIP-SERVICE-VERSION>
+                      <MAJOR-VERSION>253</MAJOR-VERSION>
+                      <MINOR-VERSION>0</MINOR-VERSION>
+                    </SOMEIP-SERVICE-VERSION>
+                    <SOMEIP-SERVICE-VERSION>
+                      <MAJOR-VERSION>253</MAJOR-VERSION>
+                      <MINOR-VERSION>2</MINOR-VERSION>
+                    </SOMEIP-SERVICE-VERSION>
+                  </BLACKLISTED-VERSIONS>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>Machine_FS1_Client_InstanceAllOK_ALL_RSSI_SomeipEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_InstanceAllOK_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>Machine_FS1_Client_InstanceAllOK_ALL_RSSI_SomeipEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_InstanceAllOK_SSID/SomeipEventGroup6</EVENT-GROUP-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-MINOR-VERSION>1</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>ANY</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_FS1_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>MINIMUM-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS2_Server_MajorDiffNG_PSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_MajorDiffNG_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <PROVIDED-EVENT-GROUPS>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipProvidedEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_MajorDiffNG_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <EVENT-MULTICAST-UDP-PORT>0</EVENT-MULTICAST-UDP-PORT>
+                      <MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                  </PROVIDED-EVENT-GROUPS>
+                  <SD-SERVER-CONFIG-REF DEST="SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDSSIC</SD-SERVER-CONFIG-REF>
+                  <SERVICE-INSTANCE-ID>1</SERVICE-INSTANCE-ID>
+                </PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS2_Client_MajorDiffNG_RSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_OtherMajorDiffNG_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_OtherMajorDiffNG_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-MINOR-VERSION>1</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>1</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>MINIMUM-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS1_Client_MajorDiffNG_RSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_OtherMajorDiffNG_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_OtherMajorDiffNG_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-MINOR-VERSION>1</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>1</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>MINIMUM-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS2_Server_FindBehaviorExactNG_PSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorExactNG_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <PROVIDED-EVENT-GROUPS>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipProvidedEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorExactNG_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <EVENT-MULTICAST-UDP-PORT>0</EVENT-MULTICAST-UDP-PORT>
+                      <MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                  </PROVIDED-EVENT-GROUPS>
+                  <SD-SERVER-CONFIG-REF DEST="SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDSSIC</SD-SERVER-CONFIG-REF>
+                  <SERVICE-INSTANCE-ID>2</SERVICE-INSTANCE-ID>
+                </PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS2_Client_FindBehaviorExactNG_RSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorExactNG_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorExactNG_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-MINOR-VERSION>0</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>2</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>EXACT-OR-ANY-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS1_Client_FindBehaviorExactNG_RSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorExactNG_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorExactNG_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-MINOR-VERSION>0</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>2</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>EXACT-OR-ANY-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS2_Server_FindBehaviorMinNG_PSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorMinNG_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <PROVIDED-EVENT-GROUPS>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipProvidedEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorMinNG_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <EVENT-MULTICAST-UDP-PORT>0</EVENT-MULTICAST-UDP-PORT>
+                      <MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                  </PROVIDED-EVENT-GROUPS>
+                  <SD-SERVER-CONFIG-REF DEST="SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDSSIC</SD-SERVER-CONFIG-REF>
+                  <SERVICE-INSTANCE-ID>3</SERVICE-INSTANCE-ID>
+                </PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS2_Client_FindBehaviorMinNG_RSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorMinNG_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorMinNG_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-MINOR-VERSION>2</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>3</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>MINIMUM-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS1_Client_FindBehaviorMinNG_RSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorMinNG_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorMinNG_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-MINOR-VERSION>2</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>3</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>MINIMUM-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS2_Server_BlacklistNG_PSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_BlacklistNG_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <PROVIDED-EVENT-GROUPS>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipProvidedEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_BlacklistNG_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <EVENT-MULTICAST-UDP-PORT>0</EVENT-MULTICAST-UDP-PORT>
+                      <MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                  </PROVIDED-EVENT-GROUPS>
+                  <SD-SERVER-CONFIG-REF DEST="SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDSSIC</SD-SERVER-CONFIG-REF>
+                  <SERVICE-INSTANCE-ID>4</SERVICE-INSTANCE-ID>
+                </PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS2_Client_BlacklistNG_RSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_BlacklistNG_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <BLACKLISTED-VERSIONS>
+                    <SOMEIP-SERVICE-VERSION>
+                      <MAJOR-VERSION>253</MAJOR-VERSION>
+                      <MINOR-VERSION>0</MINOR-VERSION>
+                    </SOMEIP-SERVICE-VERSION>
+                    <SOMEIP-SERVICE-VERSION>
+                      <MAJOR-VERSION>253</MAJOR-VERSION>
+                      <MINOR-VERSION>1</MINOR-VERSION>
+                    </SOMEIP-SERVICE-VERSION>
+                    <SOMEIP-SERVICE-VERSION>
+                      <MAJOR-VERSION>253</MAJOR-VERSION>
+                      <MINOR-VERSION>2</MINOR-VERSION>
+                    </SOMEIP-SERVICE-VERSION>
+                  </BLACKLISTED-VERSIONS>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_BlacklistNG_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-MINOR-VERSION>0</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>4</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>MINIMUM-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS1_Client_BlacklistNG_RSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_BlacklistNG_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <BLACKLISTED-VERSIONS>
+                    <SOMEIP-SERVICE-VERSION>
+                      <MAJOR-VERSION>253</MAJOR-VERSION>
+                      <MINOR-VERSION>2</MINOR-VERSION>
+                    </SOMEIP-SERVICE-VERSION>
+                    <SOMEIP-SERVICE-VERSION>
+                      <MAJOR-VERSION>253</MAJOR-VERSION>
+                      <MINOR-VERSION>1</MINOR-VERSION>
+                    </SOMEIP-SERVICE-VERSION>
+                    <SOMEIP-SERVICE-VERSION>
+                      <MAJOR-VERSION>253</MAJOR-VERSION>
+                      <MINOR-VERSION>0</MINOR-VERSION>
+                    </SOMEIP-SERVICE-VERSION>
+                  </BLACKLISTED-VERSIONS>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_BlacklistNG_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-MINOR-VERSION>0</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>4</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>MINIMUM-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS2_Server_EmptyFindServiceConfig_PSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_EmptyFindServiceConfig_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <PROVIDED-EVENT-GROUPS>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipProvidedEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_EmptyFindServiceConfig_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <EVENT-MULTICAST-UDP-PORT>0</EVENT-MULTICAST-UDP-PORT>
+                      <MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                  </PROVIDED-EVENT-GROUPS>
+                  <SD-SERVER-CONFIG-REF DEST="SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDSSIC</SD-SERVER-CONFIG-REF>
+                  <SERVICE-INSTANCE-ID>62</SERVICE-INSTANCE-ID>
+                </PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS1_Client_EmptyFindServiceConfig_RSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_EmptyFindServiceConfig_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_EmptyFindServiceConfig_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-SERVICE-INSTANCE-ID>62</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>Machine_FS2_Client_EmptyFindServiceConfig_RSSI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_EmptyFindServiceConfig_SSID</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/ServiceInterfaceDeployments/Machine_BlacklistNG_SSID/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-SERVICE-INSTANCE-ID>62</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/com/testing/SomeipSdTimingConfigs/Machine_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInterfaceDeployments</SHORT-NAME>
+              <ELEMENTS>
+                <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>Machine_FindBehaviorExactOK_SSID</SHORT-NAME>
+                  <EVENT-DEPLOYMENTS>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>S2SEvent</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/service_versioning/FindBehaviorExactOK/S2SEvent</EVENT-REF>
+                      <EVENT-ID>1</EVENT-ID>
+                      <MAXIMUM-SEGMENT-LENGTH>1392</MAXIMUM-SEGMENT-LENGTH>
+                      <SEPARATION-TIME>0.0</SEPARATION-TIME>
+                      <SERIALIZER>SIGNAL-BASED</SERIALIZER>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                  </EVENT-DEPLOYMENTS>
+                  <FIELD-DEPLOYMENTS>
+                    <SOMEIP-FIELD-DEPLOYMENT>
+                      <SHORT-NAME>FieldTest</SHORT-NAME>
+                      <FIELD-REF DEST="FIELD">/com/testing/bt/service_versioning/FindBehaviorExactOK/FindBehaviorExactOKField</FIELD-REF>
+                      <GET>
+                        <SHORT-NAME>FieldTest_getter</SHORT-NAME>
+                        <METHOD-ID>131</METHOD-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </GET>
+                      <NOTIFIER>
+                        <SHORT-NAME>FieldTest_event</SHORT-NAME>
+                        <EVENT-ID>13</EVENT-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </NOTIFIER>
+                      <SET>
+                        <SHORT-NAME>FieldTest_setter</SHORT-NAME>
+                        <METHOD-ID>132</METHOD-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </SET>
+                    </SOMEIP-FIELD-DEPLOYMENT>
+                  </FIELD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/service_versioning/FindBehaviorExactOK</SERVICE-INTERFACE-REF>
+                  <EVENT-GROUPS>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>SomeipEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-ID>5</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorExactOK_SSID/FieldTest/FieldTest_event</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>SomeipEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-ID>6</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorExactOK_SSID/S2SEvent</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                  </EVENT-GROUPS>
+                  <SERVICE-INTERFACE-ID>65533</SERVICE-INTERFACE-ID>
+                  <SERVICE-INTERFACE-VERSION>
+                    <MAJOR-VERSION>254</MAJOR-VERSION>
+                    <MINOR-VERSION>4294967294</MINOR-VERSION>
+                  </SERVICE-INTERFACE-VERSION>
+                </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>Machine_FindBehaviorMinOK_SSID</SHORT-NAME>
+                  <EVENT-DEPLOYMENTS>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>S2SEvent</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/service_versioning/FindBehaviorMinOK/S2SEvent</EVENT-REF>
+                      <EVENT-ID>1</EVENT-ID>
+                      <MAXIMUM-SEGMENT-LENGTH>1392</MAXIMUM-SEGMENT-LENGTH>
+                      <SEPARATION-TIME>0.0</SEPARATION-TIME>
+                      <SERIALIZER>SIGNAL-BASED</SERIALIZER>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                  </EVENT-DEPLOYMENTS>
+                  <FIELD-DEPLOYMENTS>
+                    <SOMEIP-FIELD-DEPLOYMENT>
+                      <SHORT-NAME>FieldTest</SHORT-NAME>
+                      <FIELD-REF DEST="FIELD">/com/testing/bt/service_versioning/FindBehaviorMinOK/FindBehaviorMinOKField</FIELD-REF>
+                      <GET>
+                        <SHORT-NAME>FieldTest_getter</SHORT-NAME>
+                        <METHOD-ID>131</METHOD-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </GET>
+                      <NOTIFIER>
+                        <SHORT-NAME>FieldTest_event</SHORT-NAME>
+                        <EVENT-ID>13</EVENT-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </NOTIFIER>
+                      <SET>
+                        <SHORT-NAME>FieldTest_setter</SHORT-NAME>
+                        <METHOD-ID>132</METHOD-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </SET>
+                    </SOMEIP-FIELD-DEPLOYMENT>
+                  </FIELD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/service_versioning/FindBehaviorMinOK</SERVICE-INTERFACE-REF>
+                  <EVENT-GROUPS>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>SomeipEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-ID>5</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorMinOK_SSID/FieldTest/FieldTest_event</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>SomeipEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-ID>6</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorMinOK_SSID/S2SEvent</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                  </EVENT-GROUPS>
+                  <SERVICE-INTERFACE-ID>65533</SERVICE-INTERFACE-ID>
+                  <SERVICE-INTERFACE-VERSION>
+                    <MAJOR-VERSION>254</MAJOR-VERSION>
+                    <MINOR-VERSION>1</MINOR-VERSION>
+                  </SERVICE-INTERFACE-VERSION>
+                </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>Machine_FindBehaviorOtherMinOK_SSID</SHORT-NAME>
+                  <EVENT-DEPLOYMENTS>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>S2SEvent</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/service_versioning/FindBehaviorOtherMinOK/S2SEvent</EVENT-REF>
+                      <EVENT-ID>1</EVENT-ID>
+                      <MAXIMUM-SEGMENT-LENGTH>1392</MAXIMUM-SEGMENT-LENGTH>
+                      <SEPARATION-TIME>0.0</SEPARATION-TIME>
+                      <SERIALIZER>SIGNAL-BASED</SERIALIZER>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                  </EVENT-DEPLOYMENTS>
+                  <FIELD-DEPLOYMENTS>
+                    <SOMEIP-FIELD-DEPLOYMENT>
+                      <SHORT-NAME>FieldTest</SHORT-NAME>
+                      <FIELD-REF DEST="FIELD">/com/testing/bt/service_versioning/FindBehaviorOtherMinOK/FindBehaviorOtherMinOKField</FIELD-REF>
+                      <GET>
+                        <SHORT-NAME>FieldTest_getter</SHORT-NAME>
+                        <METHOD-ID>131</METHOD-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </GET>
+                      <NOTIFIER>
+                        <SHORT-NAME>FieldTest_event</SHORT-NAME>
+                        <EVENT-ID>13</EVENT-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </NOTIFIER>
+                      <SET>
+                        <SHORT-NAME>FieldTest_setter</SHORT-NAME>
+                        <METHOD-ID>132</METHOD-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </SET>
+                    </SOMEIP-FIELD-DEPLOYMENT>
+                  </FIELD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/service_versioning/FindBehaviorOtherMinOK</SERVICE-INTERFACE-REF>
+                  <EVENT-GROUPS>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>SomeipEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-ID>5</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorOtherMinOK_SSID/FieldTest/FieldTest_event</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>SomeipEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-ID>6</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorOtherMinOK_SSID/S2SEvent</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                  </EVENT-GROUPS>
+                  <SERVICE-INTERFACE-ID>65533</SERVICE-INTERFACE-ID>
+                  <SERVICE-INTERFACE-VERSION>
+                    <MAJOR-VERSION>254</MAJOR-VERSION>
+                    <MINOR-VERSION>0</MINOR-VERSION>
+                  </SERVICE-INTERFACE-VERSION>
+                </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>Machine_MinorAllOK_SSID</SHORT-NAME>
+                  <EVENT-DEPLOYMENTS>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>S2SEvent</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/service_versioning/MinorAllOK/S2SEvent</EVENT-REF>
+                      <EVENT-ID>1</EVENT-ID>
+                      <MAXIMUM-SEGMENT-LENGTH>1392</MAXIMUM-SEGMENT-LENGTH>
+                      <SEPARATION-TIME>0.0</SEPARATION-TIME>
+                      <SERIALIZER>SIGNAL-BASED</SERIALIZER>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                  </EVENT-DEPLOYMENTS>
+                  <FIELD-DEPLOYMENTS>
+                    <SOMEIP-FIELD-DEPLOYMENT>
+                      <SHORT-NAME>FieldTest</SHORT-NAME>
+                      <FIELD-REF DEST="FIELD">/com/testing/bt/service_versioning/MinorAllOK/MinorAllOKField</FIELD-REF>
+                      <GET>
+                        <SHORT-NAME>FieldTest_getter</SHORT-NAME>
+                        <METHOD-ID>131</METHOD-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </GET>
+                      <NOTIFIER>
+                        <SHORT-NAME>FieldTest_event</SHORT-NAME>
+                        <EVENT-ID>13</EVENT-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </NOTIFIER>
+                      <SET>
+                        <SHORT-NAME>FieldTest_setter</SHORT-NAME>
+                        <METHOD-ID>132</METHOD-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </SET>
+                    </SOMEIP-FIELD-DEPLOYMENT>
+                  </FIELD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/service_versioning/MinorAllOK</SERVICE-INTERFACE-REF>
+                  <EVENT-GROUPS>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>SomeipEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-ID>5</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_MinorAllOK_SSID/FieldTest/FieldTest_event</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>SomeipEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-ID>6</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_MinorAllOK_SSID/S2SEvent</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                  </EVENT-GROUPS>
+                  <SERVICE-INTERFACE-ID>65532</SERVICE-INTERFACE-ID>
+                  <SERVICE-INTERFACE-VERSION>
+                    <MAJOR-VERSION>254</MAJOR-VERSION>
+                    <MINOR-VERSION>1</MINOR-VERSION>
+                  </SERVICE-INTERFACE-VERSION>
+                </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>Machine_InstanceAllOK_SSID</SHORT-NAME>
+                  <EVENT-DEPLOYMENTS>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>S2SEvent</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/service_versioning/InstanceAllOK/S2SEvent</EVENT-REF>
+                      <EVENT-ID>1</EVENT-ID>
+                      <MAXIMUM-SEGMENT-LENGTH>1392</MAXIMUM-SEGMENT-LENGTH>
+                      <SEPARATION-TIME>0.0</SEPARATION-TIME>
+                      <SERIALIZER>SIGNAL-BASED</SERIALIZER>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                  </EVENT-DEPLOYMENTS>
+                  <FIELD-DEPLOYMENTS>
+                    <SOMEIP-FIELD-DEPLOYMENT>
+                      <SHORT-NAME>FieldTest</SHORT-NAME>
+                      <FIELD-REF DEST="FIELD">/com/testing/bt/service_versioning/InstanceAllOK/InstanceAllOKField</FIELD-REF>
+                      <GET>
+                        <SHORT-NAME>FieldTest_getter</SHORT-NAME>
+                        <METHOD-ID>131</METHOD-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </GET>
+                      <NOTIFIER>
+                        <SHORT-NAME>FieldTest_event</SHORT-NAME>
+                        <EVENT-ID>13</EVENT-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </NOTIFIER>
+                      <SET>
+                        <SHORT-NAME>FieldTest_setter</SHORT-NAME>
+                        <METHOD-ID>132</METHOD-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </SET>
+                    </SOMEIP-FIELD-DEPLOYMENT>
+                  </FIELD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/service_versioning/InstanceAllOK</SERVICE-INTERFACE-REF>
+                  <EVENT-GROUPS>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>SomeipEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-ID>5</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_InstanceAllOK_SSID/FieldTest/FieldTest_event</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>SomeipEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-ID>6</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_InstanceAllOK_SSID/S2SEvent</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                  </EVENT-GROUPS>
+                  <SERVICE-INTERFACE-ID>11</SERVICE-INTERFACE-ID>
+                  <SERVICE-INTERFACE-VERSION>
+                    <MAJOR-VERSION>253</MAJOR-VERSION>
+                    <MINOR-VERSION>1</MINOR-VERSION>
+                  </SERVICE-INTERFACE-VERSION>
+                </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>Machine_MajorDiffNG_SSID</SHORT-NAME>
+                  <FIELD-DEPLOYMENTS>
+                    <SOMEIP-FIELD-DEPLOYMENT>
+                      <SHORT-NAME>FieldTest</SHORT-NAME>
+                      <FIELD-REF DEST="FIELD">/com/testing/bt/service_versioning/MajorDiffNG/MajorDiffNGField</FIELD-REF>
+                      <GET>
+                        <SHORT-NAME>FieldTest_getter</SHORT-NAME>
+                        <METHOD-ID>131</METHOD-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </GET>
+                      <NOTIFIER>
+                        <SHORT-NAME>FieldTest_event</SHORT-NAME>
+                        <EVENT-ID>13</EVENT-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </NOTIFIER>
+                      <SET>
+                        <SHORT-NAME>FieldTest_setter</SHORT-NAME>
+                        <METHOD-ID>132</METHOD-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </SET>
+                    </SOMEIP-FIELD-DEPLOYMENT>
+                  </FIELD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/service_versioning/MajorDiffNG</SERVICE-INTERFACE-REF>
+                  <EVENT-GROUPS>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>SomeipEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-ID>5</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_MajorDiffNG_SSID/FieldTest/FieldTest_event</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                  </EVENT-GROUPS>
+                  <SERVICE-INTERFACE-ID>10</SERVICE-INTERFACE-ID>
+                  <SERVICE-INTERFACE-VERSION>
+                    <MAJOR-VERSION>2</MAJOR-VERSION>
+                    <MINOR-VERSION>1</MINOR-VERSION>
+                  </SERVICE-INTERFACE-VERSION>
+                </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>Machine_OtherMajorDiffNG_SSID</SHORT-NAME>
+                  <FIELD-DEPLOYMENTS>
+                    <SOMEIP-FIELD-DEPLOYMENT>
+                      <SHORT-NAME>FieldTest</SHORT-NAME>
+                      <FIELD-REF DEST="FIELD">/com/testing/bt/service_versioning/OtherMajorDiffNG/OtherMajorDiffNGField</FIELD-REF>
+                      <GET>
+                        <SHORT-NAME>FieldTest_getter</SHORT-NAME>
+                        <METHOD-ID>131</METHOD-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </GET>
+                      <NOTIFIER>
+                        <SHORT-NAME>FieldTest_event</SHORT-NAME>
+                        <EVENT-ID>13</EVENT-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </NOTIFIER>
+                      <SET>
+                        <SHORT-NAME>FieldTest_setter</SHORT-NAME>
+                        <METHOD-ID>132</METHOD-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </SET>
+                    </SOMEIP-FIELD-DEPLOYMENT>
+                  </FIELD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/service_versioning/OtherMajorDiffNG</SERVICE-INTERFACE-REF>
+                  <EVENT-GROUPS>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>SomeipEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-ID>5</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_OtherMajorDiffNG_SSID/FieldTest/FieldTest_event</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                  </EVENT-GROUPS>
+                  <SERVICE-INTERFACE-ID>10</SERVICE-INTERFACE-ID>
+                  <SERVICE-INTERFACE-VERSION>
+                    <MAJOR-VERSION>1</MAJOR-VERSION>
+                    <MINOR-VERSION>1</MINOR-VERSION>
+                  </SERVICE-INTERFACE-VERSION>
+                </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>Machine_FindBehaviorExactNG_SSID</SHORT-NAME>
+                  <FIELD-DEPLOYMENTS>
+                    <SOMEIP-FIELD-DEPLOYMENT>
+                      <SHORT-NAME>FieldTest</SHORT-NAME>
+                      <FIELD-REF DEST="FIELD">/com/testing/bt/service_versioning/FindBehaviorExactNG/FindBehaviorExactNGField</FIELD-REF>
+                      <GET>
+                        <SHORT-NAME>FieldTest_getter</SHORT-NAME>
+                        <METHOD-ID>131</METHOD-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </GET>
+                      <NOTIFIER>
+                        <SHORT-NAME>FieldTest_event</SHORT-NAME>
+                        <EVENT-ID>13</EVENT-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </NOTIFIER>
+                      <SET>
+                        <SHORT-NAME>FieldTest_setter</SHORT-NAME>
+                        <METHOD-ID>132</METHOD-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </SET>
+                    </SOMEIP-FIELD-DEPLOYMENT>
+                  </FIELD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/service_versioning/FindBehaviorExactNG</SERVICE-INTERFACE-REF>
+                  <EVENT-GROUPS>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>SomeipEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-ID>5</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorExactNG_SSID/FieldTest/FieldTest_event</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                  </EVENT-GROUPS>
+                  <SERVICE-INTERFACE-ID>2</SERVICE-INTERFACE-ID>
+                  <SERVICE-INTERFACE-VERSION>
+                    <MAJOR-VERSION>254</MAJOR-VERSION>
+                    <MINOR-VERSION>1</MINOR-VERSION>
+                  </SERVICE-INTERFACE-VERSION>
+                </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>Machine_FindBehaviorMinNG_SSID</SHORT-NAME>
+                  <FIELD-DEPLOYMENTS>
+                    <SOMEIP-FIELD-DEPLOYMENT>
+                      <SHORT-NAME>FieldTest</SHORT-NAME>
+                      <FIELD-REF DEST="FIELD">/com/testing/bt/service_versioning/FindBehaviorMinNG/FindBehaviorMinNGField</FIELD-REF>
+                      <GET>
+                        <SHORT-NAME>FieldTest_getter</SHORT-NAME>
+                        <METHOD-ID>131</METHOD-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </GET>
+                      <NOTIFIER>
+                        <SHORT-NAME>FieldTest_event</SHORT-NAME>
+                        <EVENT-ID>13</EVENT-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </NOTIFIER>
+                      <SET>
+                        <SHORT-NAME>FieldTest_setter</SHORT-NAME>
+                        <METHOD-ID>132</METHOD-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </SET>
+                    </SOMEIP-FIELD-DEPLOYMENT>
+                  </FIELD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/service_versioning/FindBehaviorMinNG</SERVICE-INTERFACE-REF>
+                  <EVENT-GROUPS>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>SomeipEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-ID>5</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_FindBehaviorMinNG_SSID/FieldTest/FieldTest_event</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                  </EVENT-GROUPS>
+                  <SERVICE-INTERFACE-ID>3</SERVICE-INTERFACE-ID>
+                  <SERVICE-INTERFACE-VERSION>
+                    <MAJOR-VERSION>254</MAJOR-VERSION>
+                    <MINOR-VERSION>1</MINOR-VERSION>
+                  </SERVICE-INTERFACE-VERSION>
+                </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>Machine_BlacklistNG_SSID</SHORT-NAME>
+                  <FIELD-DEPLOYMENTS>
+                    <SOMEIP-FIELD-DEPLOYMENT>
+                      <SHORT-NAME>FieldTest</SHORT-NAME>
+                      <FIELD-REF DEST="FIELD">/com/testing/bt/service_versioning/BlacklistNG/BlacklistNGField</FIELD-REF>
+                      <GET>
+                        <SHORT-NAME>FieldTest_getter</SHORT-NAME>
+                        <METHOD-ID>131</METHOD-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </GET>
+                      <NOTIFIER>
+                        <SHORT-NAME>FieldTest_event</SHORT-NAME>
+                        <EVENT-ID>13</EVENT-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </NOTIFIER>
+                      <SET>
+                        <SHORT-NAME>FieldTest_setter</SHORT-NAME>
+                        <METHOD-ID>132</METHOD-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </SET>
+                    </SOMEIP-FIELD-DEPLOYMENT>
+                  </FIELD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/service_versioning/BlacklistNG</SERVICE-INTERFACE-REF>
+                  <EVENT-GROUPS>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>SomeipEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-ID>5</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_BlacklistNG_SSID/FieldTest/FieldTest_event</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                  </EVENT-GROUPS>
+                  <SERVICE-INTERFACE-ID>4</SERVICE-INTERFACE-ID>
+                  <SERVICE-INTERFACE-VERSION>
+                    <MAJOR-VERSION>253</MAJOR-VERSION>
+                    <MINOR-VERSION>1</MINOR-VERSION>
+                  </SERVICE-INTERFACE-VERSION>
+                </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>Machine_EmptyFindServiceConfig_SSID</SHORT-NAME>
+                  <FIELD-DEPLOYMENTS>
+                    <SOMEIP-FIELD-DEPLOYMENT>
+                      <SHORT-NAME>FieldTest</SHORT-NAME>
+                      <FIELD-REF DEST="FIELD">/com/testing/bt/service_versioning/EmptyFindServiceConfig/EmptyFindServiceConfigField</FIELD-REF>
+                      <GET>
+                        <SHORT-NAME>FieldTest_getter</SHORT-NAME>
+                        <METHOD-ID>131</METHOD-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </GET>
+                      <NOTIFIER>
+                        <SHORT-NAME>FieldTest_event</SHORT-NAME>
+                        <EVENT-ID>13</EVENT-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </NOTIFIER>
+                      <SET>
+                        <SHORT-NAME>FieldTest_setter</SHORT-NAME>
+                        <METHOD-ID>132</METHOD-ID>
+                        <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                      </SET>
+                    </SOMEIP-FIELD-DEPLOYMENT>
+                  </FIELD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/service_versioning/EmptyFindServiceConfig</SERVICE-INTERFACE-REF>
+                  <EVENT-GROUPS>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>SomeipEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-ID>5</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/com/testing/ServiceInterfaceDeployments/Machine_EmptyFindServiceConfig_SSID/FieldTest/FieldTest_event</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                  </EVENT-GROUPS>
+                  <SERVICE-INTERFACE-ID>62</SERVICE-INTERFACE-ID>
+                  <SERVICE-INTERFACE-VERSION>
+                    <MAJOR-VERSION>253</MAJOR-VERSION>
+                    <MINOR-VERSION>1</MINOR-VERSION>
+                  </SERVICE-INTERFACE-VERSION>
+                </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>SomeipSdTimingConfigs</SHORT-NAME>
+              <ELEMENTS>
+                <SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+                  <SHORT-NAME>Machine_SSDSSIC</SHORT-NAME>
+                  <INITIAL-OFFER-BEHAVIOR>
+                    <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+                    <INITIAL-DELAY-MIN-VALUE>0.01</INITIAL-DELAY-MIN-VALUE>
+                  </INITIAL-OFFER-BEHAVIOR>
+                  <OFFER-CYCLIC-DELAY>2.0</OFFER-CYCLIC-DELAY>
+                  <REQUEST-RESPONSE-DELAY>
+                    <MAX-VALUE>1.5</MAX-VALUE>
+                    <MIN-VALUE>1.5</MIN-VALUE>
+                  </REQUEST-RESPONSE-DELAY>
+                  <SERVICE-OFFER-TIME-TO-LIVE>255</SERVICE-OFFER-TIME-TO-LIVE>
+                </SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+                <SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG>
+                  <SHORT-NAME>Machine_SSDCSIC</SHORT-NAME>
+                  <INITIAL-FIND-BEHAVIOR>
+                    <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+                    <INITIAL-DELAY-MIN-VALUE>0.01</INITIAL-DELAY-MIN-VALUE>
+                    <INITIAL-REPETITIONS-MAX>60</INITIAL-REPETITIONS-MAX>
+                  </INITIAL-FIND-BEHAVIOR>
+                  <SERVICE-FIND-TIME-TO-LIVE>255</SERVICE-FIND-TIME-TO-LIVE>
+                </SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG>
+                <SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG>
+                  <SHORT-NAME>Machine_FS2_SSDCSIC</SHORT-NAME>
+                  <INITIAL-FIND-BEHAVIOR>
+                    <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+                    <INITIAL-DELAY-MIN-VALUE>0.01</INITIAL-DELAY-MIN-VALUE>
+                    <INITIAL-REPETITIONS-MAX>60</INITIAL-REPETITIONS-MAX>
+                  </INITIAL-FIND-BEHAVIOR>
+                  <SERVICE-FIND-TIME-TO-LIVE>255</SERVICE-FIND-TIME-TO-LIVE>
+                </SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG>
+                <SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG>
+                  <SHORT-NAME>Machine_FS1_SSDCSIC</SHORT-NAME>
+                  <INITIAL-FIND-BEHAVIOR>
+                    <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+                    <INITIAL-DELAY-MIN-VALUE>0.01</INITIAL-DELAY-MIN-VALUE>
+                    <INITIAL-REPETITIONS-MAX>60</INITIAL-REPETITIONS-MAX>
+                  </INITIAL-FIND-BEHAVIOR>
+                  <SERVICE-FIND-TIME-TO-LIVE>255</SERVICE-FIND-TIME-TO-LIVE>
+                </SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInstanceToPortPrototypeMappings</SHORT-NAME>
+              <ELEMENTS>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Server_FindBehaviorExactOK_PSSI_pp_app1_FindBehaviorExactOK</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app1/app1_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app1/pp_app1_FindBehaviorExactOK</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_app1</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Server_FindBehaviorExactOK_PSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Server_FindBehaviorMinOK_PSSI_pp_app1_FindBehaviorMinOK</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app1/app1_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app1/pp_app1_FindBehaviorMinOK</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_app1</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Server_FindBehaviorMinOK_PSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Server_MinorAllOK_PSSI_pp_app1_MinorAllOK</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app1/app1_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app1/pp_app1_MinorAllOK</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_app1</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Server_MinorAllOK_PSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Server_InstanceAllOK_PSSI_pp_app1_InstanceAllOK</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app1/app1_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app1/pp_app1_InstanceAllOK</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_app1</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Server_InstanceAllOK_PSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Server_MajorDiffNG_PSSI_pp_app1_MajorDiffNG</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app1/app1_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app1/pp_app1_MajorDiffNG</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_app1</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Server_MajorDiffNG_PSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Server_FindBehaviorExactNG_PSSI_pp_app1_FindBehaviorExactNG</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app1/app1_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app1/pp_app1_FindBehaviorExactNG</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_app1</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Server_FindBehaviorExactNG_PSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Server_FindBehaviorMinNG_PSSI_pp_app1_FindBehaviorMinNG</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app1/app1_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app1/pp_app1_FindBehaviorMinNG</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_app1</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Server_FindBehaviorMinNG_PSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Server_BlacklistNG_PSSI_pp_app1_BlacklistNG</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app1/app1_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app1/pp_app1_BlacklistNG</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_app1</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Server_BlacklistNG_PSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Client_FindBehaviorExactOK_RSSI_rp_app2_FindBehaviorExactOK</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app2/app2_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app2/rp_app2_FindBehaviorExactOK</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app2</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_FindBehaviorExactOK_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Client_FindBehaviorMinOK_RSSI_rp_app2_FindBehaviorMinOK</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app2/app2_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app2/rp_app2_FindBehaviorMinOK</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app2</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_FindBehaviorMinOK_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Client_FindBehaviorOtherMinOK_RSSI_rp_app2_FindBehaviorOtherMinOK</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app2/app2_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app2/rp_app2_FindBehaviorOtherMinOK</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app2</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_FindBehaviorOtherMinOK_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Client_MinorAllOK_RSSI_rp_app2_MinorAllOK</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app2/app2_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app2/rp_app2_MinorAllOK</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app2</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_MinorAllOK_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Client_InstanceAllOK_RSSI_rp_app2_InstanceAllOK</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app2/app2_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app2/rp_app2_InstanceAllOK</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app2</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_InstanceAllOK_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Client_InstanceAllOK_ALL_RSSI_rp_app2_InstanceAllOK</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app2/app2_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app2/rp_app2_InstanceAllOK</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app2</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_InstanceAllOK_ALL_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Client_MajorDiffNG_RSSI_rp_app2_MajorDiffNG</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app2/app2_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app2/rp_app2_MajorDiffNG</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app2</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_MajorDiffNG_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Client_FindBehaviorExactNG_RSSI_rp_app2_FindBehaviorExactNG</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app2/app2_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app2/rp_app2_FindBehaviorExactNG</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app2</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_FindBehaviorExactNG_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Client_FindBehaviorMinNG_RSSI_rp_app2_FindBehaviorMinNG</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app2/app2_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app2/rp_app2_FindBehaviorMinNG</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app2</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_FindBehaviorMinNG_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Client_BlacklistNG_RSSI_rp_app2_BlacklistNG</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app2/app2_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app2/rp_app2_BlacklistNG</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app2</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_BlacklistNG_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS1_Client_FindBehaviorExactOK_RSSI_rp_app3_FindBehaviorExactOK</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app3/app3_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app3/rp_app3_FindBehaviorExactOK</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app3</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_FindBehaviorExactOK_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS1_Client_FindBehaviorMinOK_RSSI_rp_app3_FindBehaviorMinOK</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app3/app3_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app3/rp_app3_FindBehaviorMinOK</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app3</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_FindBehaviorMinOK_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS1_Client_FindBehaviorOtherMinOK_RSSI_rp_app3_FindBehaviorOtherMinOK</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app3/app3_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app3/rp_app3_FindBehaviorOtherMinOK</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app3</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_FindBehaviorOtherMinOK_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS1_Client_MinorAllOK_RSSI_rp_app3_MinorAllOK</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app3/app3_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app3/rp_app3_MinorAllOK</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app3</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_MinorAllOK_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS1_Client_InstanceAllOK_RSSI_rp_app3_InstanceAllOK</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app3/app3_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app3/rp_app3_InstanceAllOK</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app3</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_InstanceAllOK_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS1_Client_InstanceAllOK_ALL_RSSI_rp_app3_InstanceAllOK</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app3/app3_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app3/rp_app3_InstanceAllOK</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app3</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_InstanceAllOK_ALL_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS1_Client_MajorDiffNG_RSSI_rp_app3_MajorDiffNG</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app3/app3_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app3/rp_app3_MajorDiffNG</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app3</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_MajorDiffNG_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS1_Client_FindBehaviorExactNG_RSSI_rp_app3_FindBehaviorExactNG</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app3/app3_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app3/rp_app3_FindBehaviorExactNG</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app3</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_FindBehaviorExactNG_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS1_Client_FindBehaviorMinNG_RSSI_rp_app3_FindBehaviorMinNG</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app3/app3_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app3/rp_app3_FindBehaviorMinNG</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app3</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_FindBehaviorMinNG_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS1_Client_BlacklistNG_RSSI_rp_app3_BlacklistNG</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app3/app3_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app3/rp_app3_BlacklistNG</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app3</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_BlacklistNG_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>TestController_PSSI_pp_app1_TestController</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app1/app1_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app1/pp_app1_TestController</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_app1</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/TestController_PSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>TestController_RSSI_rp_app3_TestController</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app3/app3_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app3/rp_app3_TestController</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app3</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/TestController_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>TestController_RSSI_rp_app2_TestController</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app2/app2_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app2/rp_app2_TestController</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app2</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/TestController_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Server_EmptyFindServiceConfig_PSSI_pp_app1_EmptyFindServiceConfig</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app1/app1_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app2/rp_app2_EmptyFindServiceConfig</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_app1</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Server_EmptyFindServiceConfig_PSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS2_Client_EmptyFindServiceConfig_RSSI_rp_app2_EmptyFindServiceConfig</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app2/app2_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app2/rp_app2_EmptyFindServiceConfig</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app2</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS2_Client_EmptyFindServiceConfig_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Machine_FS1_Client_EmptyFindServiceConfig_RSSI_rp_app3_EmptyFindServiceConfig</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/app3/app3_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/service_versioning/app3/rp_app3_EmptyFindServiceConfig</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/bt_serviceversioning_gtest_app3</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/com/testing/ServiceInstances/Machine_FS1_Client_EmptyFindServiceConfig_RSSI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

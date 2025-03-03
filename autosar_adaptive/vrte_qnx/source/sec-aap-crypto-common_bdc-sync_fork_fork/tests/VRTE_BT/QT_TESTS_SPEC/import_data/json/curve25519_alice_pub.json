@@ -1,0 +1,13 @@
+{
+    "metadataVersionNumber": 0,
+    "mObjectUidQwordMs": 4349343275537744000,
+    "mObjectUidQwordLs": 2447950689948753000,
+    "mObjectUidVersionStamp": 0,
+    "mObjectSize": 32,
+    "mObjectType": "kPublicKey",
+    "mAlgId": "CURVE25519",
+    "mContentAllowedUsage": 16,
+    "mObjectEncoding": "raw",
+    "mSessionFlag": false,
+    "mObject": "8520f0098930a754748b7ddcb43ef75a0dbf3a0d26381af4eba4a98eaa9b4e6a"
+  }

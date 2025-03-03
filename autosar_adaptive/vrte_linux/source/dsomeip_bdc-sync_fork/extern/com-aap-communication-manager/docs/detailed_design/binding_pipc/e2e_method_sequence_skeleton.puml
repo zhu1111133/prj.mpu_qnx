@@ -1,0 +1,142 @@
+
+@startuml
+
+hide footbox
+autoactivate on
+
+title "E2E protect,check(skeleton side)"
+
+participant "Publisher Application" as sender
+participant "MethodExecuterBindingSerialized" as methodexe
+participant "profile4m::Checker" as mchecker_
+participant "profile4m::Protector" as mprotector_
+participant "StateMachine" as statemachine_
+participant "MethodQueue" as methodqueue_
+
+== receive request ==
+note over methodqueue_
+    receive request
+end note
+note over methodqueue_
+    If MethodCallProcessingMode is set to kPoll,
+    MethodQueue::ProcessNextMethodCall is called from the Skeleton::ProcessNextMethodCall.
+    Otherwise the function is called by the MethodThreadPool
+end note
+]-> methodqueue_:ProcessNextMethodCall()
+alt MethodQueue is empty
+    opt MethodCallProcessingMode is set to kPoll
+        methodqueue_ -> sender:<MyService>Skeleton::E2EErrorHandler(kNotAvailable,0,0)
+        return
+        |||
+    end
+    |||
+else
+
+    methodqueue_ -> methodexe:On_MethodCall(data)
+    note over methodexe
+        The given data does not contain SOMEIP header
+    end note
+    methodexe -> mchecker_:getE2EHeaderLength()
+    return
+
+    methodexe -> mchecker_:e2eResult = check(\n messageType = STD_MESSAGETYPE_REQUEST(0),\n messageResult = STD_MESSAGERESULT_OK(0),\n &dataID, &sourceID, &counter, data, length)
+    note over mchecker_
+        this check() does not take dataID
+        as input argument
+    end note
+    mchecker_ -> mchecker_:check parameters
+    return
+    mchecker_ -> mchecker_:read length, dataID, counter, CRC,\n messageType, messageResult, sourceID
+    note over mchecker_
+        get dataID value from the member variable of checker
+    end note
+    return
+    mchecker_ -> mchecker_:compute CRC
+    return
+    mchecker_ -> mchecker_:check read data
+    note over mchecker_
+        read sourceID is not checked.
+        read counter is not checked, so maxDeltaCounter is not used.
+        see [constr_6300]
+    end note
+    return
+    mchecker_ -> mchecker_:sourceID = read sourceID,\ncounter = read counter
+    return
+    mchecker_ -> statemachine_:check(checkStatus)
+    statemachine_ -> statemachine_:update E2E state machine
+    return
+    return
+    return ara::com::e2e::Result
+
+    alt e2eResult.checkStatus is kOk or kCheckDisabled
+        note over methodexe
+            remove E2E header
+            deserialize
+        end note
+        methodexe -> sender:<MyService>Skeleton::<MyMethod>(arg)
+        return
+    else
+        methodexe -> methodqueue_: invokeE2EErrorHandler(e2eResult.checkStatus,dataID,counter)
+        methodqueue_ -> sender:<MyService>Skeleton::E2EErrorHandler(errorCode = checkStatus,dataID,counter)
+        return
+        return
+        note over methodexe
+            <b>TODO:</b>
+            Application error response is not supported,
+            so E2E error respose is not sent.
+        end note
+    end
+    == send response==
+    methodexe -> mprotector_:getE2EHeaderLength()
+    return
+
+    note over methodexe
+        The data here does not contain SOMEIP header
+    end note
+
+    note over methodexe
+        serialize
+        add E2E header
+    end note
+
+    note over methodexe
+        <b>TODO:</b>
+        For error response, STD_MESSAGERESULT_ERROR(1) shall be
+        passed as argument messageResult to protect()
+    end note
+
+    methodexe -> mprotector_:e2eProtectStatus = protect(\n messageType = STD_MESSAGETYPE_RESPONSE(1),\n messageResult = STD_MESSAGERESULT_OK(0),\n sourceID, counter, data, length)
+    note over mprotector_
+        this protect() does not take dataID
+        as argument
+    end note
+    mprotector_ -> mprotector_:check parameters
+    return
+    mprotector_ -> mprotector_:write length, dataID, counter,\n messageType, messageResult, sourceID
+    note over mprotector_
+        get dataId value from the member variable of protector
+    end note
+    return
+    mprotector_ -> mprotector_:calcurate CRC
+    return
+    mprotector_ -> mprotector_:write CRC
+    return
+    return com::e2e::ProtectStatus
+
+    alt e2eProtectStatus is kOk or kProtectDisabled
+        return
+        note over methodqueue_
+            send response
+        end note
+    else
+        note over methodexe
+            the fail of protect() can not be notified
+            to client and server applications.
+        end note
+    end
+
+
+end
+return
+
+@enduml

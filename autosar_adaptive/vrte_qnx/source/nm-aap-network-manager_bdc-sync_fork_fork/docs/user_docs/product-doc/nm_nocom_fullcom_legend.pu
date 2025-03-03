@@ -1,0 +1,11 @@
+@startuml
+frame "ECU" as active #LightYellow
+note left #LightYellow {
+active node
+}
+frame "ECU" as sleep #LightGray
+note right #LightGray {
+sleep node
+}
+active -[hidden]r- sleep
+@enduml

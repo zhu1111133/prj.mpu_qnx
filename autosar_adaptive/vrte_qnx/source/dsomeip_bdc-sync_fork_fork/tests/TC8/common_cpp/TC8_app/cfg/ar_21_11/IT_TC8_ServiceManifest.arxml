@@ -1,0 +1,1986 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>com</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>bosch</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>vrte</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>com</SHORT-NAME>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>it</SHORT-NAME>
+                      <AR-PACKAGES>
+                        <AR-PACKAGE>
+                          <SHORT-NAME>tc8</SHORT-NAME>
+                          <ELEMENTS>
+                            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                              <SHORT-NAME>StructTestUint8</SHORT-NAME>
+                              <CATEGORY>STRUCTURE</CATEGORY>
+                              <SUB-ELEMENTS>
+                                <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                                  <SHORT-NAME>resVal_uint8</SHORT-NAME>
+                                  <TYPE-REFERENCE>
+                                    <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-REFERENCE-REF>
+                                  </TYPE-REFERENCE>
+                                </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                                <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                                  <SHORT-NAME>dummy</SHORT-NAME>
+                                  <TYPE-REFERENCE>
+                                    <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-REFERENCE-REF>
+                                  </TYPE-REFERENCE>
+                                </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                              </SUB-ELEMENTS>
+                              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                              <SHORT-NAME>enum16</SHORT-NAME>
+                              <CATEGORY>VALUE</CATEGORY>
+                              <SW-DATA-DEF-PROPS>
+                                <SW-DATA-DEF-PROPS-VARIANTS>
+                                  <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                    <COMPU-METHOD-REF DEST="COMPU-METHOD">/com/bosch/vrte/com/it/tc8/CM_enum16</COMPU-METHOD-REF>
+                                  </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                </SW-DATA-DEF-PROPS-VARIANTS>
+                              </SW-DATA-DEF-PROPS>
+                              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                              <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-REFERENCE-REF>
+                            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                            <COMPU-METHOD>
+                              <SHORT-NAME>CM_enum16</SHORT-NAME>
+                              <CATEGORY>TEXTTABLE</CATEGORY>
+                              <COMPU-INTERNAL-TO-PHYS>
+                                <COMPU-SCALES>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_NUM_ZERO</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_NUM_ZERO</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x0</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x0</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_NUM_ZERO</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_NUM_ONE</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_NUM_ONE</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x1</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x1</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_NUM_ONE</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_NUM_TWO</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_NUM_TWO</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x2</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x2</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_NUM_TWO</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_NUM_THREE</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_NUM_THREE</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x3</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x3</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_NUM_THREE</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                </COMPU-SCALES>
+                              </COMPU-INTERNAL-TO-PHYS>
+                            </COMPU-METHOD>
+                            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                              <SHORT-NAME>Bf32</SHORT-NAME>
+                              <CATEGORY>VALUE</CATEGORY>
+                              <SW-DATA-DEF-PROPS>
+                                <SW-DATA-DEF-PROPS-VARIANTS>
+                                  <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                    <COMPU-METHOD-REF DEST="COMPU-METHOD">/com/bosch/vrte/com/it/tc8/CM_Bf32</COMPU-METHOD-REF>
+                                  </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                </SW-DATA-DEF-PROPS-VARIANTS>
+                              </SW-DATA-DEF-PROPS>
+                              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                              <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint32_t</TYPE-REFERENCE-REF>
+                            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                            <COMPU-METHOD>
+                              <SHORT-NAME>CM_Bf32</SHORT-NAME>
+                              <CATEGORY>TEXTTABLE</CATEGORY>
+                              <COMPU-INTERNAL-TO-PHYS>
+                                <COMPU-SCALES>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_0</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_0</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x1</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x1</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_0</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_1</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_1</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x2</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x2</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_1</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_2</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_2</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x4</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x4</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_2</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_3</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_3</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x8</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x8</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_3</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_4</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_4</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x10</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x10</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_4</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_5</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_5</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x20</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x20</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_5</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_6</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_6</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x40</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x40</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_6</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_7</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_7</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x80</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x80</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_7</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_8</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_8</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x100</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x100</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_8</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_9</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_9</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x200</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x200</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_9</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_10</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_10</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x400</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x400</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_10</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_11</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_11</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x800</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x800</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_11</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_12</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_12</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x1000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x1000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_12</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_13</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_13</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x2000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x2000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_13</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_14</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_14</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x4000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x4000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_14</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_15</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_15</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x8000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x8000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_15</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_16</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_16</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x10000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x10000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_16</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_17</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_17</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x20000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x20000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_17</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_18</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_18</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x40000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x40000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_18</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_19</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_19</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x80000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x80000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_19</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_20</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_20</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x100000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x100000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_20</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_21</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_21</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x200000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x200000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_21</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_22</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_22</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x400000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x400000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_22</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_23</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_23</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x800000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x800000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_23</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_24</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_24</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x1000000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x1000000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_24</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_25</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_25</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x2000000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x2000000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_25</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_26</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_26</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x4000000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x4000000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_26</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_27</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_27</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x8000000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x8000000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_27</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_28</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_28</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x10000000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x10000000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_28</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_29</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_29</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x20000000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x20000000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_29</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_30</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_30</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x40000000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x40000000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_30</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF32_31</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF32_31</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x80000000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x80000000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF32_31</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                </COMPU-SCALES>
+                              </COMPU-INTERNAL-TO-PHYS>
+                            </COMPU-METHOD>
+                            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                              <SHORT-NAME>Bf16</SHORT-NAME>
+                              <CATEGORY>VALUE</CATEGORY>
+                              <SW-DATA-DEF-PROPS>
+                                <SW-DATA-DEF-PROPS-VARIANTS>
+                                  <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                    <COMPU-METHOD-REF DEST="COMPU-METHOD">/com/bosch/vrte/com/it/tc8/CM_Bf16</COMPU-METHOD-REF>
+                                  </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                </SW-DATA-DEF-PROPS-VARIANTS>
+                              </SW-DATA-DEF-PROPS>
+                              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                              <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-REFERENCE-REF>
+                            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                            <COMPU-METHOD>
+                              <SHORT-NAME>CM_Bf16</SHORT-NAME>
+                              <CATEGORY>TEXTTABLE</CATEGORY>
+                              <COMPU-INTERNAL-TO-PHYS>
+                                <COMPU-SCALES>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF16_0</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF16_0</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x1</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x1</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF16_0</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF16_1</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF16_1</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x2</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x2</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF16_1</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF16_2</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF16_2</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x4</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x4</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF16_2</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF16_3</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF16_3</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x8</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x8</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF16_3</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF16_4</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF16_4</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x10</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x10</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF16_4</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF16_5</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF16_5</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x20</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x20</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF16_5</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF16_6</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF16_6</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x40</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x40</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF16_6</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF16_7</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF16_7</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x80</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x80</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF16_7</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF16_8</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF16_8</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x100</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x100</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF16_8</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF16_9</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF16_9</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x200</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x200</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF16_9</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF16_10</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF16_10</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x400</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x400</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF16_10</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF16_11</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF16_11</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x800</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x800</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF16_11</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF16_12</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF16_12</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x1000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x1000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF16_12</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF16_13</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF16_13</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x2000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x2000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF16_13</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF16_14</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF16_14</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x4000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x4000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF16_14</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF16_15</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF16_15</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x8000</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x8000</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF16_15</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                </COMPU-SCALES>
+                              </COMPU-INTERNAL-TO-PHYS>
+                            </COMPU-METHOD>
+                            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                              <SHORT-NAME>Bf8</SHORT-NAME>
+                              <CATEGORY>VALUE</CATEGORY>
+                              <SW-DATA-DEF-PROPS>
+                                <SW-DATA-DEF-PROPS-VARIANTS>
+                                  <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                    <COMPU-METHOD-REF DEST="COMPU-METHOD">/com/bosch/vrte/com/it/tc8/CM_Bf8</COMPU-METHOD-REF>
+                                  </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                </SW-DATA-DEF-PROPS-VARIANTS>
+                              </SW-DATA-DEF-PROPS>
+                              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                              <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-REFERENCE-REF>
+                            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                            <COMPU-METHOD>
+                              <SHORT-NAME>CM_Bf8</SHORT-NAME>
+                              <CATEGORY>TEXTTABLE</CATEGORY>
+                              <COMPU-INTERNAL-TO-PHYS>
+                                <COMPU-SCALES>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF8_0</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF8_0</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x1</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x1</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF8_0</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF8_1</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF8_1</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x2</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x2</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF8_1</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF8_2</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF8_2</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x4</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x4</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF8_2</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF8_3</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF8_3</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x8</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x8</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF8_3</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF8_4</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF8_4</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x10</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x10</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF8_4</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF8_5</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF8_5</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x20</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x20</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF8_5</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF8_6</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF8_6</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x40</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x40</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF8_6</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                  <COMPU-SCALE>
+                                    <SHORT-LABEL>UT_TEST_BF8_7</SHORT-LABEL>
+                                    <SYMBOL>UT_TEST_BF8_7</SYMBOL>
+                                    <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0x80</LOWER-LIMIT>
+                                    <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0x80</UPPER-LIMIT>
+                                    <COMPU-CONST>
+                                      <VT>UT_TEST_BF8_7</VT>
+                                    </COMPU-CONST>
+                                  </COMPU-SCALE>
+                                </COMPU-SCALES>
+                              </COMPU-INTERNAL-TO-PHYS>
+                            </COMPU-METHOD>
+                            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                              <SHORT-NAME>u16typeid1</SHORT-NAME>
+                              <CATEGORY>STRUCTURE</CATEGORY>
+                              <SUB-ELEMENTS>
+                                <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                                  <SHORT-NAME>utf8String</SHORT-NAME>
+                                  <TYPE-REFERENCE>
+                                    <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/string</TYPE-REFERENCE-REF>
+                                  </TYPE-REFERENCE>
+                                </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                                <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                                  <SHORT-NAME>utf16String</SHORT-NAME>
+                                  <TYPE-REFERENCE>
+                                    <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/string</TYPE-REFERENCE-REF>
+                                  </TYPE-REFERENCE>
+                                </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                              </SUB-ELEMENTS>
+                              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                              <SHORT-NAME>u16typeid2</SHORT-NAME>
+                              <CATEGORY>STRUCTURE</CATEGORY>
+                              <SUB-ELEMENTS>
+                                <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                                  <SHORT-NAME>utf8string</SHORT-NAME>
+                                  <TYPE-REFERENCE>
+                                    <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/string</TYPE-REFERENCE-REF>
+                                  </TYPE-REFERENCE>
+                                </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                                <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                                  <SHORT-NAME>uint16val</SHORT-NAME>
+                                  <TYPE-REFERENCE>
+                                    <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Union16u16</TYPE-REFERENCE-REF>
+                                  </TYPE-REFERENCE>
+                                </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                              </SUB-ELEMENTS>
+                              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                              <SHORT-NAME>Uint8Array</SHORT-NAME>
+                              <CATEGORY>VECTOR</CATEGORY>
+                              <TEMPLATE-ARGUMENTS>
+                                <CPP-TEMPLATE-ARGUMENT>
+                                  <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TEMPLATE-TYPE-REF>
+                                </CPP-TEMPLATE-ARGUMENT>
+                              </TEMPLATE-ARGUMENTS>
+                              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                              <SHORT-NAME>Uint8Array8Bit</SHORT-NAME>
+                              <CATEGORY>VECTOR</CATEGORY>
+                              <TEMPLATE-ARGUMENTS>
+                                <CPP-TEMPLATE-ARGUMENT>
+                                  <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TEMPLATE-TYPE-REF>
+                                </CPP-TEMPLATE-ARGUMENT>
+                              </TEMPLATE-ARGUMENTS>
+                              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                              <SHORT-NAME>Uint8Array16Bit</SHORT-NAME>
+                              <CATEGORY>VECTOR</CATEGORY>
+                              <TEMPLATE-ARGUMENTS>
+                                <CPP-TEMPLATE-ARGUMENT>
+                                  <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TEMPLATE-TYPE-REF>
+                                </CPP-TEMPLATE-ARGUMENT>
+                              </TEMPLATE-ARGUMENTS>
+                              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                              <SHORT-NAME>Uint8ArrayReliable</SHORT-NAME>
+                              <CATEGORY>VECTOR</CATEGORY>
+                              <TEMPLATE-ARGUMENTS>
+                                <CPP-TEMPLATE-ARGUMENT>
+                                  <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TEMPLATE-TYPE-REF>
+                                </CPP-TEMPLATE-ARGUMENT>
+                              </TEMPLATE-ARGUMENTS>
+                              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                              <SHORT-NAME>Union16</SHORT-NAME>
+                              <CATEGORY>VARIANT</CATEGORY>
+                              <TEMPLATE-ARGUMENTS>
+                                <CPP-TEMPLATE-ARGUMENT>
+                                  <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/u16typeid1</TEMPLATE-TYPE-REF>
+                                </CPP-TEMPLATE-ARGUMENT>
+                                <CPP-TEMPLATE-ARGUMENT>
+                                  <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/u16typeid2</TEMPLATE-TYPE-REF>
+                                </CPP-TEMPLATE-ARGUMENT>
+                              </TEMPLATE-ARGUMENTS>
+                              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                              <SHORT-NAME>utf8string</SHORT-NAME>
+                              <CATEGORY>TYPE_REFERENCE</CATEGORY>
+                              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                              <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/string</TYPE-REFERENCE-REF>
+                            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                              <SHORT-NAME>utf16string</SHORT-NAME>
+                              <CATEGORY>TYPE_REFERENCE</CATEGORY>
+                              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                              <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/string</TYPE-REFERENCE-REF>
+                            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                              <SHORT-NAME>Union16u16</SHORT-NAME>
+                              <CATEGORY>VARIANT</CATEGORY>
+                              <TEMPLATE-ARGUMENTS>
+                                <CPP-TEMPLATE-ARGUMENT>
+                                  <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TEMPLATE-TYPE-REF>
+                                </CPP-TEMPLATE-ARGUMENT>
+                              </TEMPLATE-ARGUMENTS>
+                              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                              <SHORT-NAME>Array</SHORT-NAME>
+                              <CATEGORY>ARRAY</CATEGORY>
+                              <ARRAY-SIZE>2</ARRAY-SIZE>
+                              <TEMPLATE-ARGUMENTS>
+                                <CPP-TEMPLATE-ARGUMENT>
+                                  <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TEMPLATE-TYPE-REF>
+                                </CPP-TEMPLATE-ARGUMENT>
+                              </TEMPLATE-ARGUMENTS>
+                              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                              <SHORT-NAME>ApplType</SHORT-NAME>
+                              <CATEGORY>TYPE_REFERENCE</CATEGORY>
+                              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                              <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-REFERENCE-REF>
+                            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                              <SHORT-NAME>Array3</SHORT-NAME>
+                              <CATEGORY>ARRAY</CATEGORY>
+                              <ARRAY-SIZE>3</ARRAY-SIZE>
+                              <TEMPLATE-ARGUMENTS>
+                                <CPP-TEMPLATE-ARGUMENT>
+                                  <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TEMPLATE-TYPE-REF>
+                                </CPP-TEMPLATE-ARGUMENT>
+                              </TEMPLATE-ARGUMENTS>
+                              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                              <SHORT-NAME>Array4</SHORT-NAME>
+                              <CATEGORY>ARRAY</CATEGORY>
+                              <ARRAY-SIZE>4</ARRAY-SIZE>
+                              <TEMPLATE-ARGUMENTS>
+                                <CPP-TEMPLATE-ARGUMENT>
+                                  <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TEMPLATE-TYPE-REF>
+                                </CPP-TEMPLATE-ARGUMENT>
+                              </TEMPLATE-ARGUMENTS>
+                              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                              <SHORT-NAME>Uint8MultiArray</SHORT-NAME>
+                              <CATEGORY>VECTOR</CATEGORY>
+                              <TEMPLATE-ARGUMENTS>
+                                <CPP-TEMPLATE-ARGUMENT>
+                                  <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Array4</TEMPLATE-TYPE-REF>
+                                </CPP-TEMPLATE-ARGUMENT>
+                              </TEMPLATE-ARGUMENTS>
+                              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                              <SHORT-NAME>ArrayMinSize</SHORT-NAME>
+                              <CATEGORY>VECTOR</CATEGORY>
+                              <TEMPLATE-ARGUMENTS>
+                                <CPP-TEMPLATE-ARGUMENT>
+                                  <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Array3</TEMPLATE-TYPE-REF>
+                                </CPP-TEMPLATE-ARGUMENT>
+                              </TEMPLATE-ARGUMENTS>
+                              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                              <SHORT-NAME>Union32</SHORT-NAME>
+                              <CATEGORY>VARIANT</CATEGORY>
+                              <TEMPLATE-ARGUMENTS>
+                                <CPP-TEMPLATE-ARGUMENT>
+                                  <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TEMPLATE-TYPE-REF>
+                                </CPP-TEMPLATE-ARGUMENT>
+                              </TEMPLATE-ARGUMENTS>
+                              <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                            <SERVICE-INTERFACE>
+                              <SHORT-NAME>dutserverFF00</SHORT-NAME>
+                              <NAMESPACES>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>com_1</SHORT-NAME>
+                                  <SYMBOL>com</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>bosch_2</SHORT-NAME>
+                                  <SYMBOL>bosch</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>vrte_3</SHORT-NAME>
+                                  <SYMBOL>vrte</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>com_4</SHORT-NAME>
+                                  <SYMBOL>com</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>it_5</SHORT-NAME>
+                                  <SYMBOL>it</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>tc8_6</SHORT-NAME>
+                                  <SYMBOL>tc8</SYMBOL>
+                                </SYMBOL-PROPS>
+                              </NAMESPACES>
+                              <EVENTS>
+                                <VARIABLE-DATA-PROTOTYPE>
+                                  <SHORT-NAME>TestEventUINT8</SHORT-NAME>
+                                  <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                </VARIABLE-DATA-PROTOTYPE>
+                                <VARIABLE-DATA-PROTOTYPE>
+                                  <SHORT-NAME>TestEventUINT8Array</SHORT-NAME>
+                                  <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Uint8Array</TYPE-TREF>
+                                </VARIABLE-DATA-PROTOTYPE>
+                                <VARIABLE-DATA-PROTOTYPE>
+                                  <SHORT-NAME>TestEventUINT8E2E</SHORT-NAME>
+                                  <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                </VARIABLE-DATA-PROTOTYPE>
+                                <VARIABLE-DATA-PROTOTYPE>
+                                  <SHORT-NAME>TestEventUINT8Reliable</SHORT-NAME>
+                                  <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                </VARIABLE-DATA-PROTOTYPE>
+                                <VARIABLE-DATA-PROTOTYPE>
+                                  <SHORT-NAME>TestEventUINT8Multicast</SHORT-NAME>
+                                  <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                </VARIABLE-DATA-PROTOTYPE>
+                              </EVENTS>
+                              <FIELDS>
+                                <FIELD>
+                                  <SHORT-NAME>InterfaceVersion</SHORT-NAME>
+                                  <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                  <HAS-GETTER>true</HAS-GETTER>
+                                  <HAS-NOTIFIER>true</HAS-NOTIFIER>
+                                  <HAS-SETTER>false</HAS-SETTER>
+                                </FIELD>
+                                <FIELD>
+                                  <SHORT-NAME>TestFieldUINT8</SHORT-NAME>
+                                  <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/StructTestUint8</TYPE-TREF>
+                                  <HAS-GETTER>true</HAS-GETTER>
+                                  <HAS-NOTIFIER>true</HAS-NOTIFIER>
+                                  <HAS-SETTER>true</HAS-SETTER>
+                                </FIELD>
+                                <FIELD>
+                                  <SHORT-NAME>TestFieldUINT8Array</SHORT-NAME>
+                                  <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Uint8Array</TYPE-TREF>
+                                  <HAS-GETTER>true</HAS-GETTER>
+                                  <HAS-NOTIFIER>true</HAS-NOTIFIER>
+                                  <HAS-SETTER>true</HAS-SETTER>
+                                </FIELD>
+                                <FIELD>
+                                  <SHORT-NAME>TestFieldUINT8Reliable</SHORT-NAME>
+                                  <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                  <HAS-GETTER>true</HAS-GETTER>
+                                  <HAS-NOTIFIER>true</HAS-NOTIFIER>
+                                  <HAS-SETTER>true</HAS-SETTER>
+                                </FIELD>
+                              </FIELDS>
+                              <METHODS>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>checkByteOrder</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>Val_Uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>Val_Uint16</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>dummy</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>Val_Uint32</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint32_t</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>clientServiceActivate</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>start</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                  <FIRE-AND-FORGET>true</FIRE-AND-FORGET>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>clientServiceDeactivate</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>start</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                  <FIRE-AND-FORGET>true</FIRE-AND-FORGET>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>clientServiceSubscribeEventgroup</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>start</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>duration</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>egid</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                  <FIRE-AND-FORGET>true</FIRE-AND-FORGET>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>echoCommonDatatypes</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_Bool</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/bool</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_Uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_Uint16</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_Uint32</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint32_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_Int8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int8_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_Int16</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_Int32</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_Float32</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/float</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_Float64</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/double</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>dummy</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reaVal_Float64</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/double</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_Float32</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/float</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_Int32</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int32_t</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_Int16</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int16_t</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_Int8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int8_t</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_Uint32</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint32_t</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_Uint16</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_Uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_Bool</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/bool</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>echoENUM</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_Enum</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/enum16</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_Enum</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/enum16</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>echoExtendedDatatypes16BitLengthAndTypeField</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_union16</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Union16</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_union16</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Union16</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>echoExtendedDatatypes8BitLengthAndTypeField</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_union16</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Union16</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_union16</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Union16</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>echoFLOAT64</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_Float64</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/double</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_Float64</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/double</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>echoINT8</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_Int8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int8_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>dummy</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_Int8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int8_t</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>echoStaticUINT8Array</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqValStaticArray_Uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Array</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resValStaticArray_Uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Array</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>echoTYPEDEF</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_Appl</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/ApplType</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_Appl</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/ApplType</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>echoUINT8</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_Uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>dummy</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_Uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>echoUINT8Array</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqValArray_Uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Uint8Array</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resValArray_Uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Uint8Array</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>echoUINT8Array8BitLength</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal8BitArray_Uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Uint8Array8Bit</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal8BitArray_Uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Uint8Array8Bit</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>echoUINT8Array16BitLength</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal16BitArray_Uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Uint8Array16Bit</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal16BitArray_Uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Uint8Array16Bit</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>echoUINT8Array2Dim</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal2DimArray_Uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Uint8MultiArray</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal2DimArray_Uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Uint8MultiArray</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>echoUINT8ArrayMinSize</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqValMinArray_Uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/ArrayMinSize</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>dummy</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resValMinArray_Uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/ArrayMinSize</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>echoUINT8E2E</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_Uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>dummy</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_Uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>echoUINT8RELIABLE</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_Uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_Uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>echoUNION</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_Union</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Union32</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_Union</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Union32</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>echoUTF8DYNAMIC</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_UTF8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/string</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_UTF8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/string</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>echoUTF8FIXED</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_UTF8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/string</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_UTF8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/string</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>resetInterface</SHORT-NAME>
+                                  <FIRE-AND-FORGET>true</FIRE-AND-FORGET>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>suspendInterface</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>start</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>duration</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                  <FIRE-AND-FORGET>true</FIRE-AND-FORGET>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>triggerEventUINT8</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>start</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>duration</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>debounceTime</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                  <FIRE-AND-FORGET>true</FIRE-AND-FORGET>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>triggerEventUINT8Array</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>start</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>duration</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>debounceTime</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                  <FIRE-AND-FORGET>true</FIRE-AND-FORGET>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>triggerEventUINT8E2E</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>start</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>duration</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>debounceTime</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                  <FIRE-AND-FORGET>true</FIRE-AND-FORGET>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>triggerEventUINT8Reliable</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>start</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>duration</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>debounceTime</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                  <FIRE-AND-FORGET>true</FIRE-AND-FORGET>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>triggerEventUINT8Multicast</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>start</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>duration</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>debounceTime</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                  <FIRE-AND-FORGET>true</FIRE-AND-FORGET>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>clientServiceGetLastValueOfEventTCP</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>clientServiceGetLastValueOfEventUDPUnicast</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>clientServiceGetLastValueOfEventUDPMulticast</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>echoBitfields</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_Bf32</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Bf32</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_Bf16</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Bf16</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqVal_Bf8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Bf8</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>dummy</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_Bf32</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Bf32</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_Bf16</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Bf16</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resVal_Bf8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Bf8</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>echoUINT8ArrayReliable</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>reqValReliableArray_Uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Uint8ArrayReliable</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>resValReliableArray_Uint8</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/Uint8ArrayReliable</TYPE-TREF>
+                                      <DIRECTION>OUT</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                </CLIENT-SERVER-OPERATION>
+                              </METHODS>
+                            </SERVICE-INTERFACE>
+                            <SERVICE-INTERFACE>
+                              <SHORT-NAME>dutserverFF01</SHORT-NAME>
+                              <NAMESPACES>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>com_1</SHORT-NAME>
+                                  <SYMBOL>com</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>bosch_2</SHORT-NAME>
+                                  <SYMBOL>bosch</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>vrte_3</SHORT-NAME>
+                                  <SYMBOL>vrte</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>com_4</SHORT-NAME>
+                                  <SYMBOL>com</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>it_5</SHORT-NAME>
+                                  <SYMBOL>it</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>tc8_6</SHORT-NAME>
+                                  <SYMBOL>tc8</SYMBOL>
+                                </SYMBOL-PROPS>
+                              </NAMESPACES>
+                              <EVENTS>
+                                <VARIABLE-DATA-PROTOTYPE>
+                                  <SHORT-NAME>TestEventUINT8</SHORT-NAME>
+                                  <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                </VARIABLE-DATA-PROTOTYPE>
+                                <VARIABLE-DATA-PROTOTYPE>
+                                  <SHORT-NAME>TestEventUINT8Multicast</SHORT-NAME>
+                                  <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                </VARIABLE-DATA-PROTOTYPE>
+                              </EVENTS>
+                              <FIELDS>
+                                <FIELD>
+                                  <SHORT-NAME>TestFieldUINT8</SHORT-NAME>
+                                  <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/StructTestUint8</TYPE-TREF>
+                                  <HAS-GETTER>true</HAS-GETTER>
+                                  <HAS-NOTIFIER>true</HAS-NOTIFIER>
+                                  <HAS-SETTER>true</HAS-SETTER>
+                                </FIELD>
+                              </FIELDS>
+                              <METHODS>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>triggerEventUINT8</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>start</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>duration</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>debounceTime</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                  <FIRE-AND-FORGET>true</FIRE-AND-FORGET>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>triggerEventUINT8Multicast</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>start</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>duration</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>debounceTime</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                  <FIRE-AND-FORGET>true</FIRE-AND-FORGET>
+                                </CLIENT-SERVER-OPERATION>
+                              </METHODS>
+                            </SERVICE-INTERFACE>
+                            <SERVICE-INTERFACE>
+                              <SHORT-NAME>dutserverFF02</SHORT-NAME>
+                              <NAMESPACES>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>com_1</SHORT-NAME>
+                                  <SYMBOL>com</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>bosch_2</SHORT-NAME>
+                                  <SYMBOL>bosch</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>vrte_3</SHORT-NAME>
+                                  <SYMBOL>vrte</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>com_4</SHORT-NAME>
+                                  <SYMBOL>com</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>it_5</SHORT-NAME>
+                                  <SYMBOL>it</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>tc8_6</SHORT-NAME>
+                                  <SYMBOL>tc8</SYMBOL>
+                                </SYMBOL-PROPS>
+                              </NAMESPACES>
+                              <EVENTS>
+                                <VARIABLE-DATA-PROTOTYPE>
+                                  <SHORT-NAME>TestEventUINT8Reliable</SHORT-NAME>
+                                  <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                </VARIABLE-DATA-PROTOTYPE>
+                              </EVENTS>
+                              <FIELDS>
+                                <FIELD>
+                                  <SHORT-NAME>TestFieldUINT8Reliable</SHORT-NAME>
+                                  <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                  <HAS-GETTER>true</HAS-GETTER>
+                                  <HAS-NOTIFIER>true</HAS-NOTIFIER>
+                                  <HAS-SETTER>true</HAS-SETTER>
+                                </FIELD>
+                              </FIELDS>
+                              <METHODS>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>triggerEventUINT8Reliable</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>start</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>duration</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>debounceTime</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                  <FIRE-AND-FORGET>true</FIRE-AND-FORGET>
+                                </CLIENT-SERVER-OPERATION>
+                              </METHODS>
+                            </SERVICE-INTERFACE>
+                            <SERVICE-INTERFACE>
+                              <SHORT-NAME>dutserverFFF0</SHORT-NAME>
+                              <NAMESPACES>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>com_1</SHORT-NAME>
+                                  <SYMBOL>com</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>bosch_2</SHORT-NAME>
+                                  <SYMBOL>bosch</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>vrte_3</SHORT-NAME>
+                                  <SYMBOL>vrte</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>com_4</SHORT-NAME>
+                                  <SYMBOL>com</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>it_5</SHORT-NAME>
+                                  <SYMBOL>it</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>tc8_6</SHORT-NAME>
+                                  <SYMBOL>tc8</SYMBOL>
+                                </SYMBOL-PROPS>
+                              </NAMESPACES>
+                              <METHODS>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>ServerServiceActive</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>ServiceId</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>InstanceId</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>start</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                  <FIRE-AND-FORGET>true</FIRE-AND-FORGET>
+                                </CLIENT-SERVER-OPERATION>
+                                <CLIENT-SERVER-OPERATION>
+                                  <SHORT-NAME>ServerServiceDeactive</SHORT-NAME>
+                                  <ARGUMENTS>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>ServiceId</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>InstanceId</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                    <ARGUMENT-DATA-PROTOTYPE>
+                                      <SHORT-NAME>start</SHORT-NAME>
+                                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint16_t</TYPE-TREF>
+                                      <DIRECTION>IN</DIRECTION>
+                                    </ARGUMENT-DATA-PROTOTYPE>
+                                  </ARGUMENTS>
+                                  <FIRE-AND-FORGET>true</FIRE-AND-FORGET>
+                                </CLIENT-SERVER-OPERATION>
+                              </METHODS>
+                            </SERVICE-INTERFACE>
+                            <SERVICE-INTERFACE>
+                              <SHORT-NAME>dutclient</SHORT-NAME>
+                              <NAMESPACES>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>com_1</SHORT-NAME>
+                                  <SYMBOL>com</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>bosch_2</SHORT-NAME>
+                                  <SYMBOL>bosch</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>vrte_3</SHORT-NAME>
+                                  <SYMBOL>vrte</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>com_4</SHORT-NAME>
+                                  <SYMBOL>com</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>it_5</SHORT-NAME>
+                                  <SYMBOL>it</SYMBOL>
+                                </SYMBOL-PROPS>
+                                <SYMBOL-PROPS>
+                                  <SHORT-NAME>tc8_6</SHORT-NAME>
+                                  <SYMBOL>tc8</SYMBOL>
+                                </SYMBOL-PROPS>
+                              </NAMESPACES>
+                              <EVENTS>
+                                <VARIABLE-DATA-PROTOTYPE>
+                                  <SHORT-NAME>TestEventUINT8</SHORT-NAME>
+                                  <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/StructTestUint8</TYPE-TREF>
+                                </VARIABLE-DATA-PROTOTYPE>
+                                <VARIABLE-DATA-PROTOTYPE>
+                                  <SHORT-NAME>TestEventUINT8Reliable</SHORT-NAME>
+                                  <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                                </VARIABLE-DATA-PROTOTYPE>
+                                <VARIABLE-DATA-PROTOTYPE>
+                                  <SHORT-NAME>TestEventUINT8Multicast</SHORT-NAME>
+                                  <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/com/bosch/vrte/com/it/tc8/StructTestUint8</TYPE-TREF>
+                                </VARIABLE-DATA-PROTOTYPE>
+                              </EVENTS>
+                            </SERVICE-INTERFACE>
+                            <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                              <SHORT-NAME>app1</SHORT-NAME>
+                              <PORTS>
+                                <P-PORT-PROTOTYPE>
+                                  <SHORT-NAME>pp_dutclient</SHORT-NAME>
+                                  <PORT-PROTOTYPE-PROPS>
+                                    <R-PORT-PROTOTYPE-PROPS>
+                                      <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                                    </R-PORT-PROTOTYPE-PROPS>
+                                  </PORT-PROTOTYPE-PROPS>
+                                  <PROVIDED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/com/bosch/vrte/com/it/tc8/dutclient</PROVIDED-INTERFACE-TREF>
+                                </P-PORT-PROTOTYPE>
+                                <R-PORT-PROTOTYPE>
+                                  <SHORT-NAME>rp_dutserverFF00</SHORT-NAME>
+                                  <PORT-PROTOTYPE-PROPS>
+                                    <R-PORT-PROTOTYPE-PROPS>
+                                      <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                                    </R-PORT-PROTOTYPE-PROPS>
+                                  </PORT-PROTOTYPE-PROPS>
+                                  <REQUIRED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/com/bosch/vrte/com/it/tc8/dutserverFF00</REQUIRED-INTERFACE-TREF>
+                                </R-PORT-PROTOTYPE>
+                                <R-PORT-PROTOTYPE>
+                                  <SHORT-NAME>rp_dutserverFF01</SHORT-NAME>
+                                  <PORT-PROTOTYPE-PROPS>
+                                    <R-PORT-PROTOTYPE-PROPS>
+                                      <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                                    </R-PORT-PROTOTYPE-PROPS>
+                                  </PORT-PROTOTYPE-PROPS>
+                                  <REQUIRED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/com/bosch/vrte/com/it/tc8/dutserverFF01</REQUIRED-INTERFACE-TREF>
+                                </R-PORT-PROTOTYPE>
+                                <R-PORT-PROTOTYPE>
+                                  <SHORT-NAME>rp_dutserverFF02</SHORT-NAME>
+                                  <PORT-PROTOTYPE-PROPS>
+                                    <R-PORT-PROTOTYPE-PROPS>
+                                      <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                                    </R-PORT-PROTOTYPE-PROPS>
+                                  </PORT-PROTOTYPE-PROPS>
+                                  <REQUIRED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/com/bosch/vrte/com/it/tc8/dutserverFF02</REQUIRED-INTERFACE-TREF>
+                                </R-PORT-PROTOTYPE>
+                                <R-PORT-PROTOTYPE>
+                                  <SHORT-NAME>rp_dutserverFFF0</SHORT-NAME>
+                                  <PORT-PROTOTYPE-PROPS>
+                                    <R-PORT-PROTOTYPE-PROPS>
+                                      <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                                    </R-PORT-PROTOTYPE-PROPS>
+                                  </PORT-PROTOTYPE-PROPS>
+                                  <REQUIRED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/com/bosch/vrte/com/it/tc8/dutserverFFF0</REQUIRED-INTERFACE-TREF>
+                                </R-PORT-PROTOTYPE>
+                              </PORTS>
+                            </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                            <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                              <SHORT-NAME>app2</SHORT-NAME>
+                              <PORTS>
+                                <R-PORT-PROTOTYPE>
+                                  <SHORT-NAME>rp_dutclient</SHORT-NAME>
+                                  <PORT-PROTOTYPE-PROPS>
+                                    <R-PORT-PROTOTYPE-PROPS>
+                                      <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                                    </R-PORT-PROTOTYPE-PROPS>
+                                  </PORT-PROTOTYPE-PROPS>
+                                  <REQUIRED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/com/bosch/vrte/com/it/tc8/dutclient</REQUIRED-INTERFACE-TREF>
+                                </R-PORT-PROTOTYPE>
+                                <P-PORT-PROTOTYPE>
+                                  <SHORT-NAME>pp_dutserverFF00</SHORT-NAME>
+                                  <PORT-PROTOTYPE-PROPS>
+                                    <R-PORT-PROTOTYPE-PROPS>
+                                      <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                                    </R-PORT-PROTOTYPE-PROPS>
+                                  </PORT-PROTOTYPE-PROPS>
+                                  <PROVIDED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/com/bosch/vrte/com/it/tc8/dutserverFF00</PROVIDED-INTERFACE-TREF>
+                                </P-PORT-PROTOTYPE>
+                                <P-PORT-PROTOTYPE>
+                                  <SHORT-NAME>pp_dutserverFF01</SHORT-NAME>
+                                  <PORT-PROTOTYPE-PROPS>
+                                    <R-PORT-PROTOTYPE-PROPS>
+                                      <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                                    </R-PORT-PROTOTYPE-PROPS>
+                                  </PORT-PROTOTYPE-PROPS>
+                                  <PROVIDED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/com/bosch/vrte/com/it/tc8/dutserverFF01</PROVIDED-INTERFACE-TREF>
+                                </P-PORT-PROTOTYPE>
+                                <P-PORT-PROTOTYPE>
+                                  <SHORT-NAME>pp_dutserverFF02</SHORT-NAME>
+                                  <PORT-PROTOTYPE-PROPS>
+                                    <R-PORT-PROTOTYPE-PROPS>
+                                      <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                                    </R-PORT-PROTOTYPE-PROPS>
+                                  </PORT-PROTOTYPE-PROPS>
+                                  <PROVIDED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/com/bosch/vrte/com/it/tc8/dutserverFF02</PROVIDED-INTERFACE-TREF>
+                                </P-PORT-PROTOTYPE>
+                                <P-PORT-PROTOTYPE>
+                                  <SHORT-NAME>pp_dutserverFFF0</SHORT-NAME>
+                                  <PORT-PROTOTYPE-PROPS>
+                                    <R-PORT-PROTOTYPE-PROPS>
+                                      <SEARCH-INTENTION>SEARCH-FOR-SPECIFIC-INSTANCE</SEARCH-INTENTION>
+                                    </R-PORT-PROTOTYPE-PROPS>
+                                  </PORT-PROTOTYPE-PROPS>
+                                  <PROVIDED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/com/bosch/vrte/com/it/tc8/dutserverFFF0</PROVIDED-INTERFACE-TREF>
+                                </P-PORT-PROTOTYPE>
+                              </PORTS>
+                            </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                          </ELEMENTS>
+                        </AR-PACKAGE>
+                      </AR-PACKAGES>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

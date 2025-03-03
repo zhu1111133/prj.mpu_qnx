@@ -1,0 +1,10 @@
+import RB.VRTE.StateManagement.TriggerInOut_StateUpdateFg
+
+package RB.VRTE.StateManagementProvidedPorts namespace ara.sm
+{
+    // Port for TriggerInOut_StateUpdateFG interface
+    component STM_TriggerInOut_UpdateFg
+    {
+        provide PP_FunctionGroupState_StateUpdateFg for TriggerInOut_StateUpdateFg
+    }
+}

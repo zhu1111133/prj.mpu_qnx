@@ -1,0 +1,13 @@
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.iFileStorage1
+
+package RB.VRTE.PER.APP_DESIGN.APP_SWC_TYPE{
+	component ASWC1 {
+		require FileStorage1 for iFileStorage1
+	}
+}
+
+package RB.VRTE.PER.APP_DESIGN.INTERFACES {
+	interface<PerFileStorage> iFileStorage1 {
+		fileType = TEXT_FILE
+	}
+}

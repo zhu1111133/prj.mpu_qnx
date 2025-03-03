@@ -1,0 +1,138 @@
+// \copyright  (c) 2022 Robert Bosch GmbH. All rights reserved.
+
+@startuml
+title SecurityLevel FSM
+
+[*] --> TopLevelState
+
+state TopLevelState {
+
+   [*] --> IdleState : default / vFsmInitializeSecurityLevel
+
+   TopLevelState : evSessionChaned
+
+   state IdleState {
+
+      IdleState : entry / {vFsmEvaluateOperationMode vFsmActivateAtStartup}
+      IdleState : evSessionChanged
+   }
+
+   IdleState --> SecurityAccessDisabledState : evOperationModeUpdate [isSimulationEnabled]
+   IdleState --> SecurityAccessEnabledState  : evOperationModeUpdate [!isSimulationEnabled] ^ evCheckKeyCtrl
+
+   state SecurityAccessDisabledState {
+
+      SecurityAccessDisabledState : entry / vFsmActivate
+
+      SecurityAccessDisabledState : evSeedRequested / {vFsmSimulateCalcSeed vFsmSimulateSeedResponse}
+      SecurityAccessDisabledState : evKeyReceived [wasSeedRequested] / vFsmSimulateKeyAccepted
+      SecurityAccessDisabledState : evKeyReceived [else] / vFsmSetErrCode_RequestSequence
+   }
+
+   state SecurityAccessEnabledState {
+
+      [*] --> SecLevelInitializeState : default / {vFsmCopyKeyCtrlFromNvm vFsmDeactivate}
+
+      state SecLevelInitializeState {
+
+         SecLevelInitializeState : evReset
+      }
+
+      SecLevelInitializeState -down-> SecLevelLockedState  : evCheckKeyCtrl [isLockOnBootTimerValid] {vFsmSetRemainingLockTimeOnBoot}
+      SecLevelInitializeState ->      SecLevelRunningState : evCheckKeyCtrl [!isLockOnBootTimerValid] {vFsmInitialize}
+
+      state SecLevelLockedState {
+
+         SecLevelLockedState : entry / {vFsmLock}
+         SecLevelLockedState : exit / {vFsmResetAttemptCounter vFsmSaveKeyCtrlToNvm vFsmUnlock}
+         SecLevelLockedState : evKeyReceived / vFsmSetErrCode_RequestSequence
+         SecLevelLockedState : evSeedRequested / vFsmSetErrCode_RequiredTimeDelayNotExpired
+      }
+
+      SecLevelLockedState -right-> SecLevelRunningState    : evLockTimeExpired {vFsmInitialize}
+      SecLevelLockedState -up->    SecLevelInitializeState : evReset
+
+      state SecLevelRunningState {
+
+         [H*] --> SecLevelNotActiveState
+         SecLevelRunningState : evActivationConfirmed / vFsmHandleActivation
+         SecLevelRunningState : evActivationFailed / vFsmHandleFailedActivation
+
+         state SecLevelNotActiveState {
+
+            SecLevelNotActiveState : evKeyReceived / vFsmSetErrCode_RequestSequence
+         }
+
+         SecLevelNotActiveState --> RunningSeedAndKeyPolicyState           : evSeedRequested
+         SecLevelNotActiveState --> SecLevelActiveNoRestrictionState       : evActivate [!isSessionControlled] / vFsmActivate
+         SecLevelNotActiveState --> SecLevelActiveRestrictedToSessionState : evActivate [isSessionControlled] / vFsmActivate
+
+         state SecLevelActiveState {
+
+            SecLevelActiveState : evSeedRequested [!needToRunSeedKeyPolicy] /vFsmSendSeedWhenActive
+            SecLevelActiveState : evActivate
+            SecLevelActiveState : evKeyReceived / vFsmSetErrCode_RequestSequence
+
+            state SecLevelActiveNoRestrictionState {
+
+            }
+            state SecLevelActiveRestrictedToSessionState {
+
+            }
+
+            'snip SecLevelActiveRestrictedToSessionState --> SecLevelNotActiveState : evSessionChanged / vFsmDeactivate
+          }
+
+          SecLevelActiveState --> RunningSeedAndKeyPolicyState : evSeedRequested [needToRunSeedKeyPolicy]
+          SecLevelActiveState --> SecLevelNotActiveState       : evDeactivate / vFsmDeactivate
+          SecLevelActiveState --> SecLevelNotActiveState       : evOtherLevelActivated / vFsmDeactivate
+      }
+
+      SecLevelRunningState -left-> SecLevelLockedState     : evNumOfAttemptsExceeded {vFsmSetRemainingLockTime}
+      SecLevelRunningState -up->   SecLevelInitializeState : evReset
+
+      state RunningSeedAndKeyPolicyState {
+
+         [*] --> GeneratingSeedState
+
+         RunningSeedAndKeyPolicyState : entry / vFsmInitializeSeedAndKeyPolicy
+
+         state GeneratingSeedState {
+
+            GeneratingSeedState : entry / vFsmCalculateSeed
+            GeneratingSeedState : evKeyReceived / vFsmSetErrCode_RequestSequence
+            GeneratingSeedState : evCancel / vFsmCancelProcessing
+         }
+
+         GeneratingSeedState -->      WaitingForKeyState   : evOnSeedAvailable [!isCanceled] / vFsmSendSeed
+         GeneratingSeedState -left--> SecLevelRunningState : evCancellationConfirmed / vFsmCancelConfirmed\nevOnSeedAvailable [isCanceled] / vFsmCancelConfirmed vFsmInitialize
+
+         state WaitingForKeyState {
+
+            WaitingForKeyState : entry / vFsmStartKeyTimer
+            WaitingForKeyState : exit / vFsmStopKeyTimer
+            WaitingForKeyState : evKeyReceived [isLevelInvalid] / vFsmSetErrCode_InvalidLevel
+         }
+
+         WaitingForKeyState -left-> SecLevelRunningState  : evSeedRequested [isRequestInvalid] / vFsmInitialize
+         WaitingForKeyState --> GeneratingSeedState  : evSeedRequested
+         WaitingForKeyState --> EvaluatingKeyState   : evKeyReceived [!isLevelInvalid]
+         WaitingForKeyState --> SecLevelRunningState : evKeyTimeout\nevSessionChanged / vFsmInitialize
+         WaitingForKeyState -left-> SecLevelRunningState : evOtherKeyReceived / vFsmInitialize
+
+         state EvaluatingKeyState {
+
+            EvaluatingKeyState : entry / vFsmValidateKey
+         }
+
+         EvaluatingKeyState : evCancel / vFsmCancelProcessing
+         EvaluatingKeyState --> WaitingForKeyState : evCancellationConfirmed / vFsmCancelConfirmed
+         'snip EvaluatingKeyState --> SecLevelRunningState : evOnKeyValidationDone [isKeyInvalid isNumOfAttemptsReached] / {vFsmSaveKeyCtrlToNvm vFsmSetErrCode_NbofAttemptsExceeded vFsmSendKeyNotAccepted vFsmInitialize} ^ evNumOfAttemptsExceeded\nevOnKeyValidationDone [isKeyInvalid] / {vFsmIncreaseAttemptCounter vFsmSaveKeyCtrlToNvm vFsmSetErrCode_InvalidKey vFsmSendKeyNotAccepted vFsmInitialize} ^ evActivationFailed\nevOnKeyValidationDone [else] / {vFsmResetAttemptCounter vFsmSaveKeyCtrlToNvm vFsmSendKeyAccepted vFsmInitialize} ^ evActivationConfirmed
+         EvaluatingKeyState --> WaitingForKeyState : evOnKeyValidationDone [isCanceled] / vFsmCancelConfirmed
+
+      }
+
+      RunningSeedAndKeyPolicyState -left-> SecLevelRunningState : evOtherSeedAndKeyPolicyStarted / vFsmInitialize
+   }
+}
+@enduml

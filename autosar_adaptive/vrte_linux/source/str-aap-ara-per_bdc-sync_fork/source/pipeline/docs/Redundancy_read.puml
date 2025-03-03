@@ -1,0 +1,28 @@
+@startuml
+title Redundancy::read(block, blockId)
+
+start 
+if(ReadBlock) then (not valid)
+:Return Error;
+else(valid)
+   if(init) then (failed)
+     :Return Error;
+   else(success)
+      if(Next Pipe) then (available)
+        :Read from next pipe;
+      elseif(Block Driver) then (available)
+        :Read from block driver;
+      else 
+        :Return Error;
+        end
+      endif
+    if (Crc or Moon) then (configured)
+      :implicitRecovery();
+    else (not configured)
+    endif
+    endif
+endif
+stop
+
+
+@enduml

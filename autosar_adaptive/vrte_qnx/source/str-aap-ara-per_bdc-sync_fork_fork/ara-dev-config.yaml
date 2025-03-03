@@ -1,0 +1,45 @@
+meta:
+  schema:
+    version: 1
+
+packages:
+  - name: per-lib
+    software-binaries:
+      conanfile:
+        filename: conanfile.py
+      build-path: _build
+      bin-path: _bin
+    software-tests:
+      unit:
+        conanfile:
+          filename: conanfile_ut.py
+        build-test-environment-command: ${PYTHON} tests/VRTE_UT/scripts/ut_setup.py all -p ${VARIANT_PATH} -v ${VARIANT} -d ${DOMAIN}
+        run-tests-command:
+          command: ${PYTHON} ut_run.py -s variant-store.tar.gz
+          working-directory: _ut
+        result-path: _ut/_test_reports
+        runtime-dependencies-descriptor: tests/VRTE_UT/scripts/ut_setup.py:ut_runtime_dependencies
+      binary:
+        conanfile:
+          filename: conanfile_bt.py
+        build-test-environment-command: ${PYTHON} tests/VRTE_BT/scripts/bt_setup.py all -p ${VARIANT_PATH} -v ${VARIANT} -d ${DOMAIN}
+        run-tests-command:
+          command: ${PYTHON} bt_run.py -s variant-store.tar.gz
+          working-directory: _bt
+        result-path: _bt/_test_reports
+        runtime-dependencies-descriptor: tests/VRTE_BT/scripts/bt_setup.py:bt_runtime_dependencies
+      component:
+        conanfile:
+          filename: conanfile_ct.py
+        build-test-environment-command: ${PYTHON} tests/VRTE_CT/scripts/ct_setup.py all -p ${VARIANT_PATH} -v ${VARIANT} -d ${DOMAIN}
+        run-tests-command:
+          command: ${PYTHON} ct_run.py -s variant-store.tar.gz
+          working-directory: _ct
+        result-path: _ct/_test_reports
+        runtime-dependencies-descriptor: tests/VRTE_CT/scripts/ct_setup.py:ct_runtime_dependencies
+    sca:
+      exclude-file-patterns:
+        - "*/tests/*"
+    code-coverage:
+      exclude-file-patterns:
+        - "*/tests/*"

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="8" failures="0" disabled="0" errors="0" timestamp="2021-11-25T12:44:49" time="0.107" name="AllTests">
+  <testsuite name="SecOCAuthenticateFixture" tests="8" failures="0" disabled="0" errors="0" time="0.094">
+    <testcase name="Constructor_Success" status="run" time="0.032" classname="SecOCAuthenticateFixture" />
+    <testcase name="CreateSecuredMsg_Succcess" status="run" time="0.02" classname="SecOCAuthenticateFixture" />
+    <testcase name="SecOCGetAuthenticationLen_Succcess" status="run" time="0.005" classname="SecOCAuthenticateFixture" />
+    <testcase name="SecOCAuthenticateMessage_InvalidBufferPassed" status="run" time="0.002" classname="SecOCAuthenticateFixture" />
+    <testcase name="SecOCAuthenticateMessage_NonRecoverable_Error" status="run" time="0.008" classname="SecOCAuthenticateFixture" />
+    <testcase name="SecOCAuthenticateMessage_DataID_Error" status="run" time="0.002" classname="SecOCAuthenticateFixture" />
+    <testcase name="SecOCAuthenticateMessage_Recoverable_Error" status="run" time="0.006" classname="SecOCAuthenticateFixture" />
+    <testcase name="SecOCAuthenticateMessage_GenerateMac_Success" status="run" time="0.011" classname="SecOCAuthenticateFixture" />
+  </testsuite>
+</testsuites>

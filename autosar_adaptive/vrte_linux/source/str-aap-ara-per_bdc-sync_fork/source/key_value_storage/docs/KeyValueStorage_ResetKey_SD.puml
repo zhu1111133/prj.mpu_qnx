@@ -1,0 +1,95 @@
+@startuml
+title KvsImpl::ResetKey(ara::core::StringView key)
+
+actor User
+
+box KeyValueStorage
+participant KvsImpl
+endbox
+box utils
+participant Serializer
+participant Deserializer
+endbox
+
+User->KvsImpl++:ResetKey()
+KvsImpl->KvsImpl++:call getType()
+return
+KvsImpl->KvsImpl++:call ConvertDataConfigToKvsValue()
+ group  ConvertDataConfigToKvsValue()
+ alt configtype == "uint8_t"
+    note over KvsImpl : convert string configValue to integer
+    KvsImpl->Serializer++:convertDataTypeToByteArray(val_u8, VecByteArray)
+    return VecByteArray
+    note over KvsImpl : set usrKvsType
+ else configtype == "uint16_t"
+    note over KvsImpl : extracts formatted data
+    KvsImpl->Serializer++:convertDataTypeToByteArray(val_u16, VecByteArray)
+    return VecByteArray
+    note over KvsImpl : set usrKvsType
+ else configtype == "uint32_t"
+    note over KvsImpl : extracts formatted data
+    KvsImpl->Serializer++:convertDataTypeToByteArray(val_u32, VecByteArray)
+    return VecByteArray
+    note over KvsImpl : set usrKvsType
+ else configtype == "uint64_t"
+    note over KvsImpl : extracts formatted data
+    KvsImpl->Serializer++:convertDataTypeToByteArray(val_u64, VecByteArray)
+    return VecByteArray
+    note over KvsImpl : set usrKvsType
+ else configtype == "int8_t"
+    note over KvsImpl : convert string configValue to integer
+    KvsImpl->Serializer++:convertDataTypeToByteArray(val_i8, VecByteArray)
+    return VecByteArray
+    note over KvsImpl : set usrKvsType
+ else configtype == "int16_t"
+    note over KvsImpl : extracts formatted data
+    KvsImpl->Serializer++:convertDataTypeToByteArray(val_i16, VecByteArray)
+    return VecByteArray
+    note over KvsImpl : set usrKvsType
+ else configtype == "int32_t"
+    note over KvsImpl : extracts formatted data
+    KvsImpl->Serializer++:convertDataTypeToByteArray(val_i32, VecByteArray)
+    return VecByteArray
+    note over KvsImpl : set usrKvsType
+ else configtype == "int64_t"
+    note over KvsImpl : extracts formatted data
+    KvsImpl->Serializer++:convertDataTypeToByteArray(val_i64, VecByteArray)
+    return VecByteArray
+    note over KvsImpl : set usrKvsType
+ else configtype == "bool"
+    note over KvsImpl : extracts formatted data
+    KvsImpl->Serializer++:convertDataTypeToByteArray(val_b, VecByteArray)
+    return VecByteArray
+    note over KvsImpl : set usrKvsType
+ else configtype == "float"
+    note over KvsImpl : extracts formatted data
+    KvsImpl->Serializer++:convertDataTypeToByteArray(val_f, VecByteArray)
+    return VecByteArray
+    note over KvsImpl : set usrKvsType
+ else configtype == "double"
+    note over KvsImpl : extracts formatted data
+    KvsImpl->Serializer++:convertDataTypeToByteArray(val_d, VecByteArray)
+    return VecByteArray
+    note over KvsImpl : set usrKvsType
+ else configtype == "string"
+    KvsImpl->Serializer++:convertDataTypeToByteArray(configValue, VecByteArray)
+    return VecByteArray
+    note over KvsImpl : set usrKvsType
+ else
+    note over KvsImpl : check if it is an array value
+    alt value is array
+    KvsImpl->Deserializer ++:splitString(configValue, ':')
+    return splited array value
+    note over KvsImpl :convert string value to uint8_t
+    note over KvsImpl : set value to kvs
+    note over KvsImpl : set usrKvsType
+    end
+    note over KvsImpl: set usrKvsType to KeyValue type
+    note over KvsImpl: set VecByteArray to KeyValue value
+ end
+return
+end
+note over KvsImpl : m_kvsRamDb[key.data()] = kvsValue
+return
+
+@enduml

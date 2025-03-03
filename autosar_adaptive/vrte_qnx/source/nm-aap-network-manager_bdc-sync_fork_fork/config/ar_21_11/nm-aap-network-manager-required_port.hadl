@@ -1,0 +1,8 @@
+import ara.nm.NetworkState
+
+package ara.nm {
+
+    component STM_NetworkState {
+        require RP_NetworkState for NetworkState
+    }
+}

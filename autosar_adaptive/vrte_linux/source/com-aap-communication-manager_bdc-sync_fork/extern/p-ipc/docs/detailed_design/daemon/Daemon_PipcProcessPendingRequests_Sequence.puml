@@ -1,0 +1,93 @@
+@startuml Daemon_PipcProcessPendingRequests_Sequence
+!pragma teoz true
+
+title PIPC Daemon: Pipc Process Pending Requests\n
+
+box Process A
+participant "PIPC SD Client" as SdClientA
+end box
+
+box Daemon
+participant "PIPC SD Server" as SdServer
+participant "ProcSocketRegistry" as ProcSocketRegistry
+participant "Segment" as Segment
+end box
+
+box Process B
+participant "PIPC SD Client" as SdClientB
+participant "Subscriber" as Subscriber
+end box
+
+activate SdServer
+alt SdEntry.state == kAvailable
+    loop For each ProcEntry* in SdEntry.pendingRequesters
+        alt ProcEntry.state == kRunning
+            SdServer -> ProcSocketRegistry : get(ProcEntryPair{Process A, Process B}, created)
+            activate ProcSocketRegistry
+            return ProcSocketEntry*
+            alt ProcSocketEntry != nullptr
+                alt If ProcSocketEntry.procs.p0ConnectionState == kNotConnected
+                    SdServer -> SdClientA : sendNotification(\n\tkConnectSocketNotification, \n\tProcSocketEntry.socketId, \n\tcrossover=true)
+                    activate SdClientA
+                    SdClientA -> SdClientA : connect(ProcSocketEntry.socketId, crossover)
+                    deactivate SdClientA
+                    alt notification send successful
+                        SdServer -> SdServer : set ProcSocketEntry.procs.p0ConnectionState \nto kConnected
+                    else notification fail
+                        SdServer -> SdServer : stop processing pending request
+                        note right
+                            No extra error handling. Proc A will be removed at 
+                            some point with the keep alive mechanism
+                        end note
+                    end
+                end
+                alt If ProcSocketEntry.procs.p1ConnectionState == kNotConnected
+                    SdServer -> SdClientB : sendNotification(kConnectSocketNotification, ProcSocketEntry.socketId, crossover=false)
+                    activate SdClientB
+                    SdClientB -> SdClientB : connect(ProcSocketEntry.socketId, crossover)
+                    deactivate SdClientB
+                    alt notification send successful
+                        SdServer -> SdServer : set ProcSocketEntry.procs.p1ConnectionState \nto kConnected
+                    else notification fail
+                        SdServer -> SdServer : continue to the next ProcEntry*
+                        note right
+                            No extra error handling. Proc B will be removed at 
+                            some point with the keep alive mechanism
+                        end note
+                    end
+                end
+
+                alt SdEntry.segment.hasValue()
+                    SdServer -> Segment : SdEntry.segment.addPermissionEntry(ProcEntry.uid, kRead | kWrite)
+                    activate Segment
+                    Segment -> Segment : add proc uid ACL permission
+                    return true / false
+                    alt If failed to set permission
+                    SdServer -> SdServer : continue to the next ProcEntry*
+                    end
+                end
+                SdServer -> SdClientB : sendNotification(kFindProviderIdReply, state=kConnected, SdEntry.sicId, SdEntry.portPair, ProcSocketEntry.socketId)
+                activate SdClientB
+                loop For each Subscriber with ProviderId and \nwith a different state from kConnected
+                    SdClientB -> Subscriber : update subscriber state
+                end
+                deactivate SdClientB
+                alt notification send successful
+                    SdServer -> SdServer : SdEntry.activeRequesters.insert(ProcEntry*)
+                else notification fail
+                    SdServer -> SdServer : continue to the next ProcEntry*
+                    note right
+                        No extra error handling. Proc B will be removed at 
+                        some point with the keep alive mechanism
+                    end note
+                end
+            end
+        else ProcEntry.state == kTerminated
+            SdServer -> SdServer : SdEntry.activeRequesters.remove(ProcEntry*)
+        end
+    end
+    SdServer -> SdServer : clear SdEntry.pendingRequesters
+    deactivate SdServer
+end
+
+@enduml

@@ -1,0 +1,21 @@
+@startuml 
+title ara::per::ResetAllFiles(instanceSpecifier)
+start 
+if (Persistency Initialized?) then (Yes)
+   if (Get FS from instanceSpecifier) then (successful)
+      if (FS.reset()) then (successful)
+         :return Success;
+         stop
+      else (failed)
+         :return Error;
+         end
+      endif
+   else (failed)
+      :return Error;
+      end
+   endif
+else 
+   :ara::core::Abort();
+   end
+endif
+@enduml

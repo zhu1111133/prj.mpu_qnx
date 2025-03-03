@@ -1,0 +1,24 @@
+//=====================================================================================
+// C O P Y R I G H T
+//-------------------------------------------------------------------------------------
+// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+//
+// The reproduction, distribution and utilization of this file as
+// well as the communication of its contents to others without express
+// authorization is prohibited. Offenders will be held liable for the
+// payment of damages. All rights reserved in the event of the grant
+// of a patent, utility model or design.
+//=====================================================================================
+
+#include "SharedBarrier.hpp"
+#include "pipc/Config.hpp"
+#include "pipc/sd/App.hpp"
+#include "pipc/sd/Runtime.hpp"
+#include "pipc/session/ProviderId.hpp"
+#include "pipc/transport/Port.hpp"
+
+using namespace pipc;
+
+static SharedBarrier Barrier{"barrier_3_procs", 3};
+static session::ProviderId NegotiationProviderId{1, 2, 3};
+static const transport::Port ServerPort = PIPC_MAX_STATIC_PORTS;

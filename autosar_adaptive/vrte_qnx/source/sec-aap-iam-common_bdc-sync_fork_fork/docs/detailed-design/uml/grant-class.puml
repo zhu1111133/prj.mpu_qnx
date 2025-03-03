@@ -1,0 +1,40 @@
+@startuml
+
+class Grant<T1, T2> {  
+  - subjectObjectPair: std::pair<T1, T2>  
+  + Grant(subject: T1, object: T2)  
+  + ~Grant()  
+  + getSubject(void): T1  
+  + getObject(void): T2  
+} 
+
+class GrantReqCOMObject<T1, T2, T3> {  
+  - ServiceId: T1  
+  - InstanceId: T2  
+  - OperationId: T3  
+  - Operation: Operations  
+  + GrantReqCOMObject(ServiceId: T1, InstanceId: T2, OperationId: T3, Operation: Operations)  
+  + operator==(lhs: GrantReqCOMObject<T1, T2, T3>): bool  
+  + ~GrantReqCOMObject()
+  + getServiceId(): T1  
+  + getInstanceId(): T2  
+  + getOperationId(): T3  
+} 
+
+class GrantPIPC {  
+  - m_grantPIPC: Grant<uint64_t, GrantReqCOMObject<uint64_t, uint64_t, uint64_t>>  
+  + GrantPIPC(subject: const uint64_t&, ServiceId: uint64_t, InstanceId: uint64_t, OperationId: uint64_t, operation: Operations)  
+  + getGrant(): Grant<uint64_t, GrantReqCOMObject<uint64_t, uint64_t, uint64_t>>&  
+  + ~GrantPIPC()
+  + operator==(rhs: const GrantPIPC): bool  
+} 
+
+class GrantSomeIP {  
+  - m_grantSomeIP: Grant<std::string, GrantReqCOMObject<uint64_t, uint64_t, uint64_t>>  
+  + GrantSomeIP(subject: std::string, ServiceId: uint64_t, InstanceId: uint64_t, OperationId: uint64_t, operation: Operations)  
+  + getGrant(): Grant<std::string, GrantReqCOMObject<uint64_t, uint64_t, uint64_t>>&  
+  + operator==(rhs: const GrantSomeIP): bool
+  + ~GrantSomeIP()  
+}
+
+@enduml

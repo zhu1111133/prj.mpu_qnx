@@ -1,0 +1,259 @@
+\@startuml SequenceLoadKeySlot
+
+box "sc_svc_keys" 
+        participant "//svc::crypto::handlers//\n**KeyStorageProvider**" as Handler
+        participant "//svc::crypto::keystore//\n**KeyStorageProvider**" as KSP
+        participant "//svc::crypto::keystore//\n**KeySlotManager**" as KSManager
+        participant "//svc::crypto::keystore//\n**RamKeyContainer**" as RamKeyContainer
+        participant "//svc::crypto::config//\n**IKeyManagerConfig**" as KsConfig
+
+end box
+
+note left of Handler
+request ReqID::KeySlotLoad coming to main.cpp which is later passed to handaler.
+endnote
+== LoadKeySlot ==
+->Handler:handleClientRequest(ReqID::KeySlotLoad)
+activate Handler
+        note right of Handler
+        Proper values for instance specifier has to be filled by the client/user into the shm object during KeyStorageProvider instansiation.
+        endnote
+        Handler->KsConfig:getkeySlotId(iSpec)
+        note right of KsConfig
+        checks if the instance spec/ key slot is valid and configured in the cofiguration
+        endnote
+        activate KsConfig
+                activate Handler
+                        KsConfig-->Handler:validHandle
+        deactivate KsConfig
+                        Handler ->Handler:kspInstatiation
+                deactivate Handler
+        Handler->KSP:LoadKeySlot(iSpec, mPeerUid)
+        activate Handler
+        activate KSP               
+                KSP->KSManager:loadKeySlot(iSpecify, peerUid)
+                activate KSManager
+                        KSManager -> KsConfig : getKeySlotId(iSpecify)
+                        activate KsConfig
+                                note left of KsConfig
+                                It will look for keyslotid in keySlotConfiguration map by using instancespecifier passed.
+                                endnote
+
+                        alt#Gold #PaleGreen Successful case
+                        KSManager <-- KsConfig : keySlotId
+                        
+                        else #LightPink Wrong Instance Specifier returning error
+                        note right of Handler
+                        CryptoErrc::kUnreservedResource incorrect instancespecifier (if the instancespecifier is not correct -deviation from Autosar)
+                        endnote
+                        KSManager<--KsConfig:CryptoErrc::kUnreservedResource
+                        deactivate KsConfig
+                        KSP<--KSManager:CryptoErrc::kUnreservedResource
+                        deactivate KSManager
+                        Handler<--KSP:CryptoErrc::kUnreservedResource
+                        <--Handler:CryptoErrc::kUnreservedResource
+                        end  
+          
+        KSManager->KSManager:loadKeySlot(keySlotId)
+        activate KSManager
+                note right of KSManager
+                insert the keyslot and it's cerrosponding detail into keySlotTable if it new entry otherwise increment it's reference count
+                endnote
+                note right of KSManager
+                it will check whether keySlot is empty
+                endnote
+                KSManager ->KsConfig:isKeySlotEmpty()
+                note right of KsConfig
+                To retrieve deployment for given keyslotId which is key-value pair .i.e
+                ("SWKeyFile", "/opt/vrte/crypto_daemon/per/type2/customkeyslot1.bin")
+                endnote
+                activate KsConfig
+                        KsConfig->KsConfig:getDeployment
+                        activate KsConfig
+                        note right of KsConfig
+                       To check the above file for "SWKeyFile"pair
+                endnote
+                deactivate KsConfig
+                KsConfig->KsConfig:isFileEmpty
+                activate KsConfig
+                deactivate KsConfig
+                KsConfig-->KSManager:FileEmptyBooleanValue
+                deactivate KsConfig
+                activate KSManager 
+                        KSManager->KSManager:loadKeyMaterialToRam(keySlotId)
+                        activate KSManager 
+                                KSManager -> KsConfig:getContentProps(keySlotId)
+                                activate KSManager      
+                                        activate KsConfig
+                                         alt#Gold #PaleGreen Successful case
+                                                KSManager <-- KsConfig :ContentProps
+                                        deactivate KsConfig
+                                deactivate KSManager                               
+                                else #LightPink ContentPropsnotAvailableforKeySlot
+                                note right of KSManager
+                                If contentprops has no value for keyslotId
+                                endnote
+                                KSManager -> KsConfig:CryptoErrc::kUsageViolation
+                                KSP<--KSManager:CryptoErrc::kUsageViolation
+                                Handler<--KSP:CryptoErrc::kUsageViolation
+                                <--Handler:CryptoErrc::kUsageViolation
+                                end
+                              
+                                        activate KSManager
+                                                KSManager ->RamKeyContainer:AllocateElement(ContentProps.Value)
+                                                activate KSManager
+                                                        activate RamKeyContainer
+                                                                RamKeyContainer ->RamKeyContainer:getNextFreeHandle()
+                                                                note right of RamKeyContainer
+                                                                call to allocate memory() of MemoryManagerHeap to get dynamic memory
+                                                                endnote
+                                                                RamKeyContainer ->RamKeyContainer:update map having resourceid and \n ResourceTablerowtype by \n inserting new handle and rowdata
+                                                                KSManager<--RamKeyContainer:targetResourceContainer
+                                                        deactivate RamKeyContainer
+                                                deactivate KSManager                                                
+                                                note right of RamKeyContainer
+                                                updating session and contentProps
+                                                endnote
+                                                KSManager->RamKeyContainer:PopulateFromKeySlot(targetResourceContainer.Value(),keySlotId,ContentPropsVal)
+                                                activate KSManager
+                                                activate RamKeyContainer                                                
+                                                RamKeyContainer->KsConfig:getKeyMaterial
+                                                activate KsConfig                                                
+                                                RamKeyContainer<--KsConfig:
+                                                deactivate KsConfig
+                                                alt#Gold #PaleGreen Successful case
+                                                KSManager<--RamKeyContainer:Content Populated In Ram
+                                                deactivate RamKeyContainer                                                
+                                                deactivate KSManager
+                                                else  #Pink when content not Populated returning error
+                                                KSManager->RamKeyContainer
+                                                note right of KSManager
+                                                        decrement ref count done so to avoid memory leak as 
+                                                        targetResourceContainer(Handler for ramkeyContainer) no longer needed 
+                                                endnote
+                                                note right of KSManager
+                                                error is returned So value set with kLogicfault
+                                                endnote
+                                                KSP<--KSManager:CryptoErrc::kLogicfault
+                                                Handler<--KSP:CryptoErrc::kLogicfault
+                                                <--Handler:CryptoErrc::kLogicfault
+                                              end
+                                                KSManager->RamKeyContainer:MarkElementReadOnly
+                                                activate RamKeyContainer
+                                                alt#Gold #PaleGreen Successful
+                                                        KSManager<--RamKeyContainer:Element Marked
+                                                        deactivate RamKeyContainer
+                                                        else #Pink when keyslot could not be marked
+                                                note right of KSManager
+                                                        decrement ref count done so to avoid memory leak as 
+                                                        targetResourceContainer(Handler for ramkeyContainer) no longer needed 
+                                                endnote
+                                                        KSManager->RamKeyContainer:DecrementRefCount
+                                                        activate RamKeyContainer
+                                                        KSManager<--RamKeyContainer
+                                                        deactivate RamKeyContainer
+                                                        note right of KSManager
+                                                        error is returned so value is set with kLogicfault
+                                                        endnote
+                                                        KSP<--KSManager:CryptoErrc::kLogicfault
+                                                        Handler<--KSP:CryptoErrc::kLogicfault
+                                                        <--Handler:CryptoErrc::kLogicfault
+                                                        end
+                                                       
+                                                   
+                                                        KSManager<-- KSManager:loadedCryptoMaterialHandle
+                                                        KSManager -> KsConfig:getUpdateCounter
+                                                        activate KSManager
+                                                        activate KsConfig
+                                                        KsConfig->KsConfig:ProcessKeyFileData
+                                                        activate KsConfig
+                                                        deactivate KsConfig
+                                                        KsConfig->KsConfig:getDeployment
+                                                        activate KsConfig
+                                                        deactivate KsConfig
+                                                        note right of KsConfig
+                                                        To retrieve the deploymenttype file
+                                                        endnote
+                                                        KsConfig->KsConfig:doesFileExist(filepath)
+                                                        activate KsConfig
+                                                        deactivate KsConfig
+                                                        note right of KsConfig
+                                                        this api will later read file in buffer \n check if it's metadataversion== m_META_DATA_VERSION && objectencoding==ObjectEncoding::raw if is then it will get payloadProperties,persistentStoragePayloadProperties\n later cryptomaterialcontent properties are updated which is later returned.
+                                                        endnote
+                                                        KSManager<--KsConfig:updateCounterReturnValue
+                                                        deactivate KsConfig
+                                                        deactivate KSManager
+                                                        note right of KSManager
+                                                        keySlot table is updated for positive returnCounter
+                                                        endnote                                                                                                                               
+                                                              
+                                                               
+                        deactivate KSManager
+                        KSP<--KSManager:keySlotId
+                deactivate KSManager
+                KSP->KSManager:getRuntimeVersionOfKeySlot
+                activate KSManager
+                KSP<--KSManager:version
+                deactivate KSManager
+                note right of KSP
+                if version has value Popluate KeySlotHandleType with id and runtimeversion that gives keySlotHandle
+                endnote
+                Handler <-- KSP:keySlotHandle
+                deactivate Handler
+                Handler -> KSP:GetAssociatedProviderHandle(keyslotId)
+                activate Handler
+                        activate KSP
+                                KSP ->KsConfig:GetAssociatedProviderHandle(keyslotId)
+                                activate KsConfig
+                                        note right of KSP
+                                        Will look into configuration table and return provider
+                                        endnote
+                                        alt#Gold #PaleGreen Successful
+                                                KsConfig-->KSP:Provider
+                                                Handler<--KSP:Provider
+                                        
+                                        else #Pink when Id not in Configuration Table returning error
+                                                KsConfig-->KSP:CryptoErrc::kUnreservedResource
+                                                deactivate KsConfig
+                                                Handler<--KSP:CryptoErrc::kUnreservedResource
+                                                <--Handler:CryptoErrc::kUnreservedResource
+                                        end                               
+                        deactivate KSP
+                        Handler<--KSP:Provider
+                deactivate Handler
+                Handler -> KSP:GetKeySlotPrototypeProps
+                activate Handler
+                                KSP->KsConfig:getPrototypeProps
+                                activate KsConfig
+                                        KSP<--KsConfig:getPrototypeProps
+                                deactivate KsConfig
+                                Handler <-- KSP:PrototypeProps
+                deactivate Handler
+                Handler -> KSP:IsKeySlotEmpty
+                activate Handler
+                        activate KSP                
+                                KSP->KsConfig:isKeySlotEmpty(keyslotId)
+                                activate KsConfig
+                                        KSP<--KsConfig:boolean
+                                deactivate KsConfig
+                                Handler <-- KSP:boolean
+                        deactivate KSP
+                deactivate Handler
+                Handler -> KSP:GetKeySlotContentProps
+                activate Handler
+                        activate KSP
+                        KSP->RamKeyContainer:GetContentProps
+                        activate RamKeyContainer
+                                KSP<--RamKeyContainer:ContentProps
+                        deactivate RamKeyContainer
+                        Handler <-- KSP:ContentProps
+                        deactivate KSP                            
+                deactivate Handler
+        deactivate KSP
+        note left of Handler
+        update shared memory variable with Id,RuntimeVersion, associatedProviderHandle,protoProps,contentProps
+        endnote
+        <--Handler:NO_ERROR
+deactivate Handler
+
+@enduml

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <ELEMENTS>
+        <EXECUTABLE>
+          <SHORT-NAME>OneShotExecWoCodeGen</SHORT-NAME>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="VRTE">
+                <SD GID="path">./OneShotExecWoCodeGen</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+          <REPORTING-BEHAVIOR>REPORTS-EXECUTION-STATE</REPORTING-BEHAVIOR>
+        </EXECUTABLE>
+        <PROCESS-TO-MACHINE-MAPPING-SET>
+          <SHORT-NAME>OneShotExecutable</SHORT-NAME>
+          <PROCESS-TO-MACHINE-MAPPINGS>
+            <PROCESS-TO-MACHINE-MAPPING>
+              <SHORT-NAME>OneShotProc_Machine_0_Mapping</SHORT-NAME>
+              <MACHINE-REF DEST="MACHINE">/ARPackage_0/Machine_0</MACHINE-REF>
+              <PROCESS-REF DEST="PROCESS">/RB/OneShotProc</PROCESS-REF>
+            </PROCESS-TO-MACHINE-MAPPING>
+          </PROCESS-TO-MACHINE-MAPPINGS>
+        </PROCESS-TO-MACHINE-MAPPING-SET>
+        <PROCESS>
+          <SHORT-NAME>OneShotProc</SHORT-NAME>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="VRTE">
+                <SD GID="uid">0</SD>
+                <SD GID="gid">0</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+          <EXECUTABLE-REF DEST="EXECUTABLE">/RB/OneShotExecWoCodeGen</EXECUTABLE-REF>
+          <STATE-DEPENDENT-STARTUP-CONFIGS>
+            <STATE-DEPENDENT-STARTUP-CONFIG>
+              <FUNCTION-GROUP-STATE-IREFS>
+                <FUNCTION-GROUP-STATE-IREF>
+                  <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ARPackage_0/Machine_0FunctionGroupSet/CruiseControlPrototype</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                  <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/CruiseControl/CruiseControl/City</TARGET-MODE-DECLARATION-REF>
+                </FUNCTION-GROUP-STATE-IREF>
+              </FUNCTION-GROUP-STATE-IREFS>
+              <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/OneShotProc_StartupConfigSet_OneShotProc_StartupConfig</STARTUP-CONFIG-REF>
+            </STATE-DEPENDENT-STARTUP-CONFIG>
+          </STATE-DEPENDENT-STARTUP-CONFIGS>
+        </PROCESS>
+        <STARTUP-CONFIG>
+          <SHORT-NAME>OneShotProc_StartupConfigSet_OneShotProc_StartupConfig</SHORT-NAME>
+          <ENVIRONMENT-VARIABLES>
+            <TAG-WITH-OPTIONAL-VALUE>
+              <KEY>VAR1</KEY>
+              <VALUE>a</VALUE>
+            </TAG-WITH-OPTIONAL-VALUE>
+            <TAG-WITH-OPTIONAL-VALUE>
+              <KEY>VAR2</KEY>
+              <VALUE>b</VALUE>
+            </TAG-WITH-OPTIONAL-VALUE>
+          </ENVIRONMENT-VARIABLES>
+          <PROCESS-ARGUMENTS>
+            <PROCESS-ARGUMENT>
+              <ARGUMENT>arg1</ARGUMENT>
+            </PROCESS-ARGUMENT>
+            <PROCESS-ARGUMENT>
+              <ARGUMENT>arg2</ARGUMENT>
+            </PROCESS-ARGUMENT>
+            <PROCESS-ARGUMENT>
+              <ARGUMENT>arg3</ARGUMENT>
+            </PROCESS-ARGUMENT>
+            <PROCESS-ARGUMENT>
+              <ARGUMENT>arg4</ARGUMENT>
+            </PROCESS-ARGUMENT>
+            <PROCESS-ARGUMENT>
+              <ARGUMENT>arg5</ARGUMENT>
+            </PROCESS-ARGUMENT>
+          </PROCESS-ARGUMENTS>
+          <SCHEDULING-POLICY>SCHED_FIFO</SCHEDULING-POLICY>
+          <SCHEDULING-PRIORITY>20</SCHEDULING-PRIORITY>
+          <TERMINATION-BEHAVIOR>PROCESS-IS-SELF-TERMINATING</TERMINATION-BEHAVIOR>
+          <TIMEOUT>
+            <ENTER-TIMEOUT-VALUE>4.0</ENTER-TIMEOUT-VALUE>
+            <EXIT-TIMEOUT-VALUE>4.0</EXIT-TIMEOUT-VALUE>
+          </TIMEOUT>
+        </STARTUP-CONFIG>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

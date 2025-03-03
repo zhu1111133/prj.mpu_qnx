@@ -1,0 +1,33 @@
+@startuml
+'=============================================================================
+' C O P Y R I G H T
+'-----------------------------------------------------------------------------
+' Copyright (c) 2021-2024 by Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=============================================================================
+
+!include ../../../../../../docs/architecture/components/_comp-style-sheet.puml
+!include ../../../../../../docs/architecture/components/_comp-default-legend.puml
+
+component Common
+component Timers
+
+Timers .left. OsClock
+
+'Required Interfaces
+TimeSortingBuffer .down.( OsClock
+
+'Exported Interfaces
+Common .. FixedSizeVector : provides
+Common .. LockedVector : provides
+Common .. Observer : provides
+Common .. Observable : provides
+Common .. PhmSignalHandler : provides
+Common .. TimeSortingBuffer : provides
+
+@enduml

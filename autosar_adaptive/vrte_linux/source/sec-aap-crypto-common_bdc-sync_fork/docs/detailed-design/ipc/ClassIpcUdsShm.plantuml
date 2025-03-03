@@ -1,0 +1,101 @@
+@startuml
+
+set namespaceSeparator ::
+    
+interface ara::crypto::ipc::Connection{
+    +CryptoDataType* GetTargetMem()
+    +ReqID GetCtxId()
+    +crypto_providers::CryptoProviderId GetServiceProvider()
+    +std::uint64_t GetConnectionID()
+    +bool Send()
+    +bool Recv()
+}
+
+class ara::crypto::ipc::Factory{
+    Connection::Uptr Connect()
+    Listener::Uptr Listen()
+}
+
+interface ara::crypto::ipc::Listener{
+    +void Start(ConnectionHandler handler)
+    +void Stop()
+}
+    
+abstract class ara::crypto::ipc::ConnectionImpl{
+    +CryptoDataType* GetTargetMem()
+    +ReqID GetCtxId()
+    +crypto_providers::CryptoProviderId GetServiceProvider()
+    +std::uint64_t GetConnectionID()
+    +bool Send()
+    +bool Recv()
+    +{abstract}bool Init()
+    +{abstract}bool Deinit()
+    #bool initShm()
+    #bool deinitShm()
+    #{abstract}bool waitForIOEvent()
+    
+    #int m_connectionFd
+    #std::uint64_t m_ConnectionId
+    #ReqID m_CtxId
+    #crypto_providers::CryptoProviderId m_ServiceProvider    
+    #bool m_isSharedInit    
+    -CryptoDataType* m_SharedData
+    -std::string m_ShmName
+}
+
+class ara::crypto::ipc::ConnectionClient{
+    +bool Init()
+    +bool Deinit()
+    #bool waitForIOEvent()
+    -bool createSocket()
+    -bool performHandshake()
+}
+
+class ara::crypto::ipc::ConnectionServer{
+    +bool Init()
+    +bool Deinit()
+    #bool waitForIOEvent()
+    -bool performHandshake()
+
+    -int m_ExitFd
+}
+
+class ara::crypto::ipc::ListenerImpl{
+    +void Start(
+    +void Stop()
+    +bool Init()
+    +bool Deinit()
+    -bool createSocket()
+    
+    -int mSocket
+    -int mAcceptThreadPipeWrite
+    -int mAcceptThreadPipeRead
+    -std::thread mAcceptThread
+    -AcceptHandler mAcceptHandler
+}
+
+class ara::crypto::ipc::AcceptHandler{
+    +void run()
+    -int handleConnection()
+    -void handleExit()
+    -void stopHandler()
+
+    -int mListenFd
+    -int mExitFd
+    -EventList mEvents
+    -std::unordered_map<int, std::thread> mHandlers
+    -ConnectionHandler mConnHandler
+    -ConnectionId mConnectionId
+}
+
+ara::crypto::ipc::Listener <|-- ara::crypto::ipc::ListenerImpl
+ara::crypto::ipc::Connection <|-- ara::crypto::ipc::ConnectionImpl
+ara::crypto::ipc::ConnectionImpl <|-- ara::crypto::ipc::ConnectionClient
+ara::crypto::ipc::ConnectionImpl <|-- ara::crypto::ipc::ConnectionServer
+ara::crypto::ipc::ListenerImpl *-- ara::crypto::ipc::AcceptHandler
+ara::crypto::ipc::Factory ..> ara::crypto::ipc::Connection
+ara::crypto::ipc::Factory ..> ara::crypto::ipc::Listener
+
+
+
+@enduml

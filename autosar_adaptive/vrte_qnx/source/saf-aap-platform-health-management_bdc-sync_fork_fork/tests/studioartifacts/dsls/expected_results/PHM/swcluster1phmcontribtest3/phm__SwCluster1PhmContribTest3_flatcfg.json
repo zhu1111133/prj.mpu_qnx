@@ -1,0 +1,110 @@
+{
+  "functionCluster" : "PHM",
+  "versionMajor" : 6,
+  "versionMinor" : 0,
+  "Process" : [ {
+    "ruleContextKey" : "/proc_se301/proc_se301",
+    "index" : 0,
+    "shortName" : "proc_se301",
+    "executableName" : "exe301",
+    "autosarPath" : "/proc_se301/proc_se301",
+    "processType" : "STM_PROCESS",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    } ],
+    "processExecutionErrors" : [ {
+      "ruleContextKey" : "0",
+      "processExecutionError" : 0
+    }, {
+      "ruleContextKey" : "1",
+      "processExecutionError" : 0
+    } ]
+  } ],
+  "PhmSupervisedEntityInterface" : [ {
+    "ruleContextKey" : "0",
+    "instanceSpecifier" : "exe301/RootSwComponentPrototype_se301/se301_port_0",
+    "processShortName" : "proc_se301",
+    "portPrototype" : "se301_port_0",
+    "interfacePath" : "phm_proc_se301_c1e4811eaa2b0483",
+    "refProcessIndex" : 0,
+    "permittedUid" : 10
+  } ],
+  "PhmSupervisionCheckpoint" : [ {
+    "ruleContextKey" : "/PhmContribTest3/PhmContrib1Test3/svcp1_se301_phmcontrib1_test3",
+    "shortName" : "svcp1_se301_phmcontrib1_test3",
+    "checkpointId" : 1,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/PhmContribTest3/PhmContrib1Test3/svcp2_se301_phmcontrib1_test3",
+    "shortName" : "svcp2_se301_phmcontrib1_test3",
+    "checkpointId" : 2,
+    "refInterfaceIndex" : 0
+  } ],
+  "PhmCheckpointTransition" : [ {
+    "ruleContextKey" : "Transition_se301_1_2_phmcontrib1_test3",
+    "refSourceCPIndex" : 0,
+    "refTargetCPIndex" : 1,
+    "infoSource" : "$.PhmSupervisionCheckpoint[0]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[1]"
+  } ],
+  "PhmDeadlineSupervision" : [ {
+    "ruleContextKey" : "dsv_se301_1_2_phmcontrib1_test3",
+    "maxDeadline" : 100.0,
+    "minDeadline" : 10.0,
+    "checkpointTransition" : "$.PhmCheckpointTransition[0]",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 0
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1"
+    } ]
+  } ],
+  "PhmLocalSupervision" : [ {
+    "ruleContextKey" : "LocalSupervision_of_phm_proc_se301_c1e4811eaa2b0483",
+    "infoRefInterfacePath" : "phm_proc_se301_c1e4811eaa2b0483",
+    "PhmRefDeadlineSupervision" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/PhmContribTest3/PhmContrib1Test3/gsv0_phmcontrib1_test3/dsv_se301_1_2_phmcontrib1_test3",
+      "refDeadlineSupervisionIdx" : 0,
+      "refPhmDeadlineSupervision" : "$.PhmDeadlineSupervision[0]"
+    } ]
+  } ],
+  "PhmGlobalSupervision" : [ {
+    "ruleContextKey" : "gsv0_phmcontrib1_test3",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 0
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0",
+      "expiredSupervisionTolerance" : 100.0
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1",
+      "expiredSupervisionTolerance" : 100.0
+    } ],
+    "localSupervision" : [ {
+      "ruleContextKey" : "0",
+      "refLocalSupervisionIndex" : 0
+    } ]
+  } ],
+  "PhmRecoveryNotification" : [ {
+    "ruleContextKey" : "",
+    "shortName" : "DummyNotification",
+    "recoveryNotificationTimeout" : 1.0,
+    "functionGroupMetaModelIdentifier" : "",
+    "refGlobalSupervisionIndex" : 0,
+    "instanceSpecifier" : "",
+    "shouldFireWatchdog" : true
+  } ]
+}

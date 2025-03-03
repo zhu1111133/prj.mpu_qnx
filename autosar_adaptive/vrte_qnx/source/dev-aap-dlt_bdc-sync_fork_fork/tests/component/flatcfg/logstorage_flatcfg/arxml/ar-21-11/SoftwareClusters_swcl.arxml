@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>SoftwareClusters</SHORT-NAME>
+              <ELEMENTS>
+                <SOFTWARE-CLUSTER>
+                  <SHORT-NAME>swcl</SHORT-NAME>
+                  <CONTAINED-AR-ELEMENT-REFS>
+                    <CONTAINED-AR-ELEMENT-REF DEST="DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING">/RB/VRTE/Machines/flsz_logSink_pp_map</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="MACHINE">/RB/VRTE/Machines/FlexibleSafety</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="PROCESS">/RB/VRTE/Processes/logstorage_flatcfg</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="DLT-APPLICATION-TO-PROCESS-MAPPING">/RB/VRTE/Machines/app_pro_map</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="DLT-CONTEXT">/RB/VRTE/Machines/flsz_ctx</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/ECUC_EXIT_DLTLogSink_file</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/ECUC_FLSZ_DLTLogSink_file</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING">/RB/VRTE/Machines/exit_logSink_pp_map</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="DLT-ECU">/RB/VRTE/Machines/ECU</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="DLT-CONTEXT">/RB/VRTE/Machines/exit_ctx</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/ECUC_DMND_DLTLogSink_file</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="DLT-CONTEXT">/RB/VRTE/Machines/spsz_ctx</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING">/RB/VRTE/Machines/msg_logSink_pp_map</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/ECUC_MSG_DLTLogSink_file</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/ECUC_SPSZ_DLTLogSink_file</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING">/RB/VRTE/Machines/spsz_logSink_pp_map</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING">/RB/VRTE/Machines/dmnd_logSink_pp_map</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="PROCESS-TO-MACHINE-MAPPING-SET">/RB/VRTE/ProcessToMachineMappings/ex_ExecutionManifest_ProcessToMachineMappingSet</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="EXECUTABLE">/RB/VRTE/Executables/ex</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="SOFTWARE-CLUSTER">/RB/VRTE/SoftwareClusters/swcl</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="DLT-CONTEXT">/RB/VRTE/Machines/dmnd_ctx</CONTAINED-AR-ELEMENT-REF>
+                    <CONTAINED-AR-ELEMENT-REF DEST="DLT-CONTEXT">/RB/VRTE/Machines/msg_ctx</CONTAINED-AR-ELEMENT-REF>
+                  </CONTAINED-AR-ELEMENT-REFS>
+                  <CONTAINED-PROCESS-REFS>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/logstorage_flatcfg</CONTAINED-PROCESS-REF>
+                  </CONTAINED-PROCESS-REFS>
+                  <MODULE-INSTANTIATION-REFS>
+                    <MODULE-INSTANTIATION-REF DEST="LOG-AND-TRACE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/FlexibleSafety_LogAndTraceInstantiation</MODULE-INSTANTIATION-REF>
+                  </MODULE-INSTANTIATION-REFS>
+                </SOFTWARE-CLUSTER>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

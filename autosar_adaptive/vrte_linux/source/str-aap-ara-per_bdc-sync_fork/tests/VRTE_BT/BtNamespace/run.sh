@@ -1,0 +1,49 @@
+#!/bin/sh
+# @copyright 2022 Robert Bosch GmbH. All rights reserved.
+
+# ====================
+# Global definitions
+TEST_NAME="BtNamespace"
+
+# ====================
+# Include the common functions
+TEST_COMMON="./test_common.sh.inc"
+if test -f ${TEST_COMMON} ; then
+    . "${TEST_COMMON}"
+else
+    echo "The file ${TEST_COMMON} is missing - tests can not be executed"
+
+    {
+        echo "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+        echo "<testsuites>"
+        echo "    <testsuite name=\"${TEST_NAME}\" failures=\"1\" tests=\"1\" timestamp=\"$(date '+%Y-%M-%dT%H:%M:%S')\">"
+        echo "        <testcase name=\"Test_Execution\" classname=\"${TEST_NAME}\">"
+        echo "            <failure message=\"Environment problem: ${TEST_COMMON} is missing\" type=\"failure\"/>"
+        echo "        </testcase>"
+        echo "    </testsuite>"
+        echo "</testsuites>"
+    } > "./${TEST_NAME}.xml"
+
+    exit 1
+fi
+
+# ====================
+# Infrastructure setup
+
+JUNIT_REPORT_FILE="${JUNIT_PATH}/${TEST_NAME}.xml"
+LOG_STDERR_FILE="${LOG_PATH}/${TEST_NAME}_stderr.log"
+LOG_STDOUT_FILE="${LOG_PATH}/${TEST_NAME}_stdout.log"
+
+# Remove possibly existing JUNIT and log files
+rm -f ${JUNIT_REPORT_FILE} ${LOG_STDERR_FILE} ${LOG_STDOUT_FILE}
+
+# ====================
+# Test setup
+export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:/opt/vrte/lib"
+
+# ====================
+# Test execution
+
+./${TEST_NAME} --gtest_output="xml:${JUNIT_REPORT_FILE}" $* > ${LOG_STDOUT_FILE} 2> ${LOG_STDERR_FILE}
+
+checkExecutionResult ${JUNIT_REPORT_FILE} ${TEST_NAME} "*" ${LOG_STDOUT_FILE} ${LOG_STDERR_FILE}

@@ -1,0 +1,6 @@
+{
+    "files":
+    [
+        {"srcPath": "dummy_common.txt", "tgtPath": "/opt/vrte"}
+    ]
+}

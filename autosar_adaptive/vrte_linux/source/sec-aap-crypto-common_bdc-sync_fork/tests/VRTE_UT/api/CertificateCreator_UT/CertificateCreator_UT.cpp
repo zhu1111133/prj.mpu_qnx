@@ -1,0 +1,81 @@
+//*********************************************************************************************************************
+//
+//   _   _____  __________        (C) All rights reserved by ROBERT BOSCH GMBH, STUTTGART
+//  | | / / _ \/_  __/ __/
+//  | |/ / , _/ / / / _/          The reproduction, distribution and utilization of this document as
+//  | | /   \   /  /  /_                  well as the
+//  |___/_/|_| /_/ /___/          communication of its contents to others without explicit
+//  authorization is prohibited.
+//                                Offenders will be held liable for the payment of damages.
+//                                All rights reserved in the event of the grant of a patent, utility
+//                                model or design.
+//
+//*********************************************************************************************************************
+/// @file
+/// @brief     Unit test for CertificateCreator class
+/// @author    VRTE security team
+/// @copyright 2022
+
+#include "AlgId.hpp"
+#include "IpcHelper.hpp"
+#include "mem_region.h"
+#include "x509/CertificateCreator.hpp"
+#include "x509/X509ProviderHandler.hpp"
+#include "x509/X509ProviderImpl.hpp"
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include <iostream>
+#include <memory>
+#include <utility>
+#include <vector>
+
+namespace ara
+{
+namespace crypto
+{
+namespace x509
+{
+namespace ut
+{
+using ::testing::NiceMock;
+using ::testing::NotNull;
+using ::testing::Pointee;
+
+#define DEFAULT_BYTE_ARRAY ("1234567890")
+#define ALTERNATIVE_BYTE_ARRAY ("24680")
+
+ara::crypto::ipc::certificateAttributes decodedCert{ara::crypto::Serializable::kFormatDerEncoded,
+                                                    0,
+                                                    std::numeric_limits<time_t>::min(),
+                                                    std::numeric_limits<time_t>::min(),
+                                                    sizeof(DEFAULT_BYTE_ARRAY),
+                                                    sizeof(DEFAULT_BYTE_ARRAY),
+                                                    sizeof(DEFAULT_BYTE_ARRAY),
+                                                    sizeof(DEFAULT_BYTE_ARRAY),
+                                                    sizeof(DEFAULT_BYTE_ARRAY),
+                                                    sizeof(DEFAULT_BYTE_ARRAY),
+                                                    DEFAULT_BYTE_ARRAY,
+                                                    DEFAULT_BYTE_ARRAY,
+                                                    DEFAULT_BYTE_ARRAY,
+                                                    DEFAULT_BYTE_ARRAY,
+                                                    DEFAULT_BYTE_ARRAY,
+                                                    DEFAULT_BYTE_ARRAY,
+                                                    CtxAlgId::REC_RSA_4096,
+                                                    CtxAlgId::SHA_512,
+                                                    CtxAlgId::RSASSA_PKCS1_v1_5_SHA_256_RSA_4096,
+                                                    0,
+                                                    std::numeric_limits<size_t>::min(),
+                                                    0};
+
+TEST(CertificateCreator, ParseCert)
+{
+    const auto dummyCertHandleId = 123;
+    CertificateCreator certCreator{};
+    X509Provider* provider = nullptr;
+    auto cert = certCreator.CreateCertificate(*provider, dummyCertHandleId, decodedCert);
+}
+
+} // namespace ut
+} // namespace x509
+} // namespace crypto
+} // namespace ara

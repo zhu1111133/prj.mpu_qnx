@@ -1,0 +1,188 @@
+# ********************************************************************************************************************
+# *                                                                                                                  *
+# * COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+# * The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+# * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+# * All rights reserved in the event of the grant of a patent, utility model or design.                              *
+# *                                                                                                                  *
+# ********************************************************************************************************************
+
+# ========================================================================
+# Template for uploading the documentation packages.
+#
+# This template would also store the revision information of the uploaded docs package as pipeline artifact to a folder
+# "_doc_package_info_$(variant_id)_$(domain)", which could be downloaded in later steps as traceability information to the doc package.
+#
+# Uses Template:
+#     None
+#
+# Dependencies to pipeline variables:
+#     docPackageChannelNameUpload: Channel name to upload the package
+#     DOC_PKG_CHANNEL_NAME_BASED_ON_BRANCH_NAME: Channel name to upload the package accoring to SemVer
+#     packageName: Name of Conan package to be created
+#     ConanRecipeFile: Conan recipe file of sw package for which to create and upload the docs package for
+#     conan_package_user: User to use for created Conan package
+#     VariantDataPackageName: Name of variant data conan package which is also the folder that contains the Conan profile files
+#     domain_profile_swe: Conan profile within folder VariantDataPackageName that contains the settings and options related
+#                         to the non-tool dependencies (= sw dependencies)
+#     build_profile_swe:  Conan profile within folder VariantDataPackageName that contains the pre-defined tool dependencies
+#                         to be used.
+#     conan_upload_remote_snapshots: Name of Conan repository remote for storing snapshot packages
+#     conan_upload_remote_releases: Name of Conan repository remote for storing release packages
+#
+#     Only if one or more of the variables indented below are set to 'true', in addition to a 'true' SHALL_UPLOAD_DOCS_PACKAGE var,
+#              then this template would publish software conan package and retrieve revisions info for it.
+#        isMain: Variable for defining whether the build is done for main branch or not. Expects values "true" or "false".
+#        isDeploymentBranch: Variable for defining whether the build is done on a branch that according to gitflow shall lead to a package deployment.
+#                                   Expects values "true" or "false".
+#        IS_RELEASE_BUILD: Variable for defining whether the build is done for a release branch or not. Expects values "true" or "false".
+#        IS_MAINLINE_BUILD: Variable for defining whether the build is done for a mainline branch or not. Expects values "true" or "false".
+#        IS_CROSSCUTTING_VIRTUAL_FEATURE: Variable for defining whether the build is done for a CCVF branch or not. Expects values "true" or "false".
+#        ForceDeployment: Variable for defining whether the forceDeployment option is enabled or not. Expects values "true" or "false".
+#
+#     SHALL_UPLOAD_DOCS_PACKAGE: Expects "true" when upload of the conan package could be done in general, and it will be skipped when other values are set.
+#
+# Other dependencies:
+#     The package is created from the content stored in folder $(System.DefaultWorkingDirectory)/_doc that must be filled
+#          before this template is called.
+#
+# Parameters:
+#     conan_upload_custom_param: Optional cmd line parameter for "conan upload ... <conan_upload_custom_param>"
+#
+# Sets following Azure pipeline variables:
+#     None
+#
+# Sets following Azure pipeline output variables:
+#     None
+#
+
+# ========================================================================
+#                              Parameters
+# ========================================================================
+parameters:
+  - name: conan_upload_custom_param
+    type: string
+    default: ""
+
+# ========================================================================
+#                              Steps
+# ========================================================================
+steps:
+  - task: DownloadPipelineArtifact@2
+    inputs:
+      source: 'current'
+      artifact: '_sw_package_info_$(variant_id)_$(domain)'
+      path: $(System.DefaultWorkingDirectory)/_package_info
+    displayName: 'Download revision info'
+    condition: and(succeeded(), eq(variables.build_job_status_succeeded, 'true'))
+    # Only if build job was green then a SW Conan package is created at all for which the package info is provided.
+
+  - script: |
+      set -e
+      echo 'Publish Steps'
+
+      PACKAGE_VERSION=$(conan inspect $(ConanRecipeFile) --raw=version)
+
+      #####
+      # Docs recipe generation
+
+      docs_recipe=$(cat <<EOF
+      from conans import ConanFile
+
+
+      class DocsPackage(ConanFile):
+          name = "$(packageName).doc"
+          description = "Docs package for $(packageName)"
+          options = {
+              "sw_pkg_packageid": "ANY"
+          }
+          scm = {
+              "type": "git",
+              "url": "auto",
+              "revision": "auto",
+              "submodule": "recursive"
+          }
+
+      EOF
+      )
+
+      echo "$docs_recipe" > conanfile-docs.py
+      #####
+
+      echo "##[command]Get Conan package id from current sw package using profiles!"
+      PACKAGE_ID=$(conan info $(ConanRecipeFile) --only id -pr:b=default -pr:h "$(VariantDataPackageName)/$(domain_profile_swe)" \
+        -pr:h "$(VariantDataPackageName)/$(build_profile_swe)" --package-filter "*.py*" | grep -o "[0-9a-f]\{40\}")
+      echo "PACKAGE_ID:$PACKAGE_ID"
+
+      echo "Uploading the package according to SemVer ..."
+      # Export docs package with variant option pointing to package id
+      conan export-pkg conanfile-docs.py $(packageName).doc/$(SemVer)@$(conan_package_user)/$(DOC_PKG_CHANNEL_NAME_BASED_ON_BRANCH_NAME) \
+        -pr:b=default -pr:h "$(VariantDataPackageName)/$(domain_profile_swe)" -pr:h "$(VariantDataPackageName)/$(build_profile_swe)" \
+        -o sw_pkg_packageid="$PACKAGE_ID" --package-folder=$(System.DefaultWorkingDirectory)/_vrte_aap_doc --force --ignore-dirty
+
+      PACKAGE_ID_DOCS=$(conan info conanfile-docs.py --only id -pr:b=default -pr:h "$(VariantDataPackageName)/$(domain_profile_swe)" \
+        -pr:h "$(VariantDataPackageName)/$(build_profile_swe)" -o sw_pkg_packageid="$PACKAGE_ID" --package-filter "*.py*" | grep -o "[0-9a-f]\{40\}")
+      echo "PACKAGE_ID_DOCS:$PACKAGE_ID_DOCS"
+
+      echo "Get revisions information for exported Conan package"
+      REVISION_ENABLED=$(conan config get general.revisions_enabled)
+      echo "REVISION_ENABLED: $REVISION_ENABLED"
+      if [[ "$REVISION_ENABLED" == 1 ]]; then
+        echo "##[command] conan search $(packageName).doc/$(SemVer)@$(conan_package_user)/$(DOC_PKG_CHANNEL_NAME_BASED_ON_BRANCH_NAME) --raw --revisions"
+        RECIPE_REVISION_LOCAL=$(conan search $(packageName).doc/$(SemVer)@$(conan_package_user)/$(DOC_PKG_CHANNEL_NAME_BASED_ON_BRANCH_NAME) \
+          --raw --revisions | awk '{print $1}')
+        echo "RECIPE_REVISION_LOCAL:$RECIPE_REVISION_LOCAL"
+
+        echo "##[command] \
+        $(packageName).doc/$(SemVer)@$(conan_package_user)/$(DOC_PKG_CHANNEL_NAME_BASED_ON_BRANCH_NAME)#$RECIPE_REVISION_LOCAL:${PACKAGE_ID_DOCS} \
+        --raw --revisions"
+
+        PACKAGE_REVISION_LOCAL=$(conan search \
+        $(packageName).doc/$(SemVer)@$(conan_package_user)/$(DOC_PKG_CHANNEL_NAME_BASED_ON_BRANCH_NAME)#$RECIPE_REVISION_LOCAL:${PACKAGE_ID_DOCS} \
+        --raw --revisions | awk '{print $1}')
+        echo "PACKAGE_REVISION_LOCAL:$PACKAGE_REVISION_LOCAL"
+      else
+        RECIPE_REVISION_LOCAL=0
+        echo "RECIPE_REVISION_LOCAL:$RECIPE_REVISION_LOCAL"
+
+        PACKAGE_REVISION_LOCAL=0
+        echo "PACKAGE_REVISION_LOCAL:$PACKAGE_REVISION_LOCAL"
+      fi
+
+      mkdir -p $(System.DefaultWorkingDirectory)/_doc_package_info
+      echo ${PACKAGE_ID_DOCS} > $(System.DefaultWorkingDirectory)/_doc_package_info/package_id.txt
+      echo $RECIPE_REVISION_LOCAL > $(System.DefaultWorkingDirectory)/_doc_package_info/recipe_revision.txt
+      echo $PACKAGE_REVISION_LOCAL > $(System.DefaultWorkingDirectory)/_doc_package_info/package_revision.txt
+
+      echo "##[command]Uploading docs conan package to snapshots Conan repository!"
+      echo "##[command]conan upload $(packageName).doc/$(SemVer)@$(conan_package_user)/$(DOC_PKG_CHANNEL_NAME_BASED_ON_BRANCH_NAME):$PACKAGE_ID_DOCS \
+      -r $(conan_upload_remote_snapshots) --parallel --retry 5 --retry-wait 5 ${{ parameters.conan_upload_custom_param }}"
+      conan upload $(packageName).doc/$(SemVer)@$(conan_package_user)/$(DOC_PKG_CHANNEL_NAME_BASED_ON_BRANCH_NAME):$PACKAGE_ID_DOCS \
+        -r $(conan_upload_remote_snapshots) --parallel --retry 5 --retry-wait 5 ${{ parameters.conan_upload_custom_param }}
+
+      # If main branch then also upload to releases repo, if forced deployment is set ignore uploading to releases repo since
+      #         an enforced deployment is not to be treated as an official release build even if it is runing on a main branch
+      if [[ ("$FORCEDEPLOYMENT" != "true") ]]; then
+        if [[  "$(isMain)" == "true" ]] && [[ $(conan_upload_remote_releases) != $(conan_upload_remote_snapshots)  ]]; then
+          echo "##[command]Uploading docs conan package to releases Conan repository!"
+          echo "##[command]conan upload $(packageName).doc/$(SemVer)@$(conan_package_user)/$(DOC_PKG_CHANNEL_NAME_BASED_ON_BRANCH_NAME):$PACKAGE_ID_DOCS \
+          -r $(conan_upload_remote_releases) --parallel --retry 5 --retry-wait 5 ${{ parameters.conan_upload_custom_param }}"
+          conan upload $(packageName).doc/$(SemVer)@$(conan_package_user)/$(DOC_PKG_CHANNEL_NAME_BASED_ON_BRANCH_NAME):$PACKAGE_ID_DOCS \
+          -r $(conan_upload_remote_releases) --parallel --retry 5 --retry-wait 5 ${{ parameters.conan_upload_custom_param }}
+        fi
+      fi
+    displayName: 'Publish Docs Conan package'
+    condition: and(succeeded(),
+               eq(variables.SHALL_UPLOAD_DOCS_PACKAGE, 'true'),
+               or (eq(variables.isDeploymentBranch, 'true'), eq(variables.ForceDeployment, 'true')))
+
+  # Upload _doc_package_info of this variant so it can be used as traceability towards the package created/uploaded in this template.
+  - task: PublishPipelineArtifact@1
+    inputs:
+      targetPath: $(System.DefaultWorkingDirectory)/_doc_package_info
+      artifactName: _doc_package_info_$(variant_id)_$(domain)
+      parallel: true
+    displayName: 'Publish Docs package id and revision info'
+    condition: and(succeeded(),
+               eq(variables.SHALL_UPLOAD_DOCS_PACKAGE, 'true'),
+               or (eq(variables.isDeploymentBranch, 'true'), eq(variables.ForceDeployment, 'true')))

@@ -1,0 +1,33 @@
+{
+    "component": "dev-aap-ara-log",
+    "ut_path": [
+        "_bin", "share", "test", "VRTE_UT"
+    ],
+    "ct_path": [
+        "_bin", "share", "test", "VRTE_CT"
+    ],
+    "bt_path": [
+        "_bin", "share", "test", "VRTE_BT"
+    ],
+    "conan_runtime_dependencies":
+    [
+        "core-types/4.1.6@vrte-ci-prj10/stable",
+        "safe-json-parser-lib/2.4.4@vrte-ci-prj10/stable",
+        "exm-executionclient-lib/8.2.2@vrte-ci-prj10/stable",
+        "log-dlt-lib/5.0.20@vrte-ci-prj10/stable",
+        "log-dlt-daemon/5.0.20@vrte-ci-prj10/stable",
+        "log-dlt-utils/5.0.20@vrte-ci-prj10/stable",
+        "flatcfg-lib/5.3.1@vrte-ci-prj10/stable",
+        "googletest-vrte/1.12.8@vrte-ci-prj10/stable",
+        "ctc/1.0.4@vrte-ci-prj10/stable"
+    ],
+    "qnx_specific_dependencies":
+    [
+        "log-dlt-qnxsystem/5.0.20@vrte-ci-prj10/stable"
+    ],
+    "linux_specific_dependencies":
+    [
+        "log-dlt-system/5.0.20@vrte-ci-prj10/stable"
+    ],
+    "gtest_package_name": "googletest-vrte/1.12.8/vrte-ci-prj10/stable"
+}

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00049.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <ELEMENTS>
+        <STARTUP-CONFIG-SET>
+          <SHORT-NAME>InstanceSM_StartupConfigSet</SHORT-NAME>
+          <STARTUP-CONFIGS>
+            <STARTUP-CONFIG>
+              <SHORT-NAME>InstanceSM_StartupConfig</SHORT-NAME>
+              <ENVIRONMENT-VARIABLES>
+                <TAG-WITH-OPTIONAL-VALUE>
+                  <KEY>LD_LIBRARY_PATH</KEY>
+                  <VALUE>/_test_bin_qnx_x86_64/integration/ExM_state_client_r2011_QT:/proc/boot:/lib:/usr/lib:/lib/dll/pci:/opt/vrte/usr/lib</VALUE>
+                </TAG-WITH-OPTIONAL-VALUE>
+                <TAG-WITH-OPTIONAL-VALUE>
+                  <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
+                  <VALUE>/_test_bin_qnx_x86_64/integration/ExM_state_client_r2011_QT/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/</VALUE>
+                </TAG-WITH-OPTIONAL-VALUE>
+                <TAG-WITH-OPTIONAL-VALUE>
+                  <KEY>PROCESSIDENTIFIER</KEY>
+                  <VALUE>exm-aap-execution-manager</VALUE>
+                </TAG-WITH-OPTIONAL-VALUE>
+              </ENVIRONMENT-VARIABLES>
+              <TIMEOUT>
+                <ENTER-TIMEOUT-VALUE>10.0</ENTER-TIMEOUT-VALUE>
+                <EXIT-TIMEOUT-VALUE>10.0</EXIT-TIMEOUT-VALUE>
+              </TIMEOUT>
+            </STARTUP-CONFIG>
+          </STARTUP-CONFIGS>
+        </STARTUP-CONFIG-SET>
+        <PROCESS>
+          <SHORT-NAME>T_STATECLT_StateManager</SHORT-NAME>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="VRTE">
+                <SD GID="uid">0</SD>
+                <SD GID="gid">0</SD>
+                <SD GID="sgid">4,11,14,23,76,500,20648,5006467</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+          <EXECUTABLE-REF DEST="EXECUTABLE">/RB/T_STATECLT_StateManager</EXECUTABLE-REF>
+          <FUNCTION-CLUSTER-AFFILIATION>STATE_MANAGEMENT</FUNCTION-CLUSTER-AFFILIATION>
+          <STATE-DEPENDENT-STARTUP-CONFIGS>
+            <STATE-DEPENDENT-STARTUP-CONFIG>
+              <FUNCTION-GROUP-STATE-IREFS>
+                <FUNCTION-GROUP-STATE-IREF>
+                  <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ARPackage_0/Machine_0FunctionGroupSet/MachineFGPrototype</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                  <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/MachineFG/MachineFG/Startup</TARGET-MODE-DECLARATION-REF>
+                </FUNCTION-GROUP-STATE-IREF>
+              </FUNCTION-GROUP-STATE-IREFS>
+              <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/InstanceSM_StartupConfigSet/InstanceSM_StartupConfig</STARTUP-CONFIG-REF>
+            </STATE-DEPENDENT-STARTUP-CONFIG>
+          </STATE-DEPENDENT-STARTUP-CONFIGS>
+        </PROCESS>
+        <EXECUTABLE>
+          <SHORT-NAME>T_STATECLT_StateManager</SHORT-NAME>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="VRTE">
+                <SD GID="path">./T_STATECLT_StateManager</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+        </EXECUTABLE>
+        <PROCESS-TO-MACHINE-MAPPING-SET>
+          <SHORT-NAME>sm_ecucfg_int_test_exec</SHORT-NAME>
+          <PROCESS-TO-MACHINE-MAPPINGS>
+            <PROCESS-TO-MACHINE-MAPPING>
+              <SHORT-NAME>InstanceSM_Machine_0_Mapping</SHORT-NAME>
+              <MACHINE-REF DEST="MACHINE">/ARPackage_0/Machine_0</MACHINE-REF>
+              <PROCESS-REF DEST="PROCESS">/RB/T_STATECLT_StateManager</PROCESS-REF>
+              <SHALL-RUN-ON-REFS>
+                <SHALL-RUN-ON-REF DEST="PROCESSOR-CORE">/ARPackage_0/Machine_0/core 1/Core A</SHALL-RUN-ON-REF>
+              </SHALL-RUN-ON-REFS>
+            </PROCESS-TO-MACHINE-MAPPING>
+          </PROCESS-TO-MACHINE-MAPPINGS>
+        </PROCESS-TO-MACHINE-MAPPING-SET>
+        <DLT-LOG-CHANNEL-TO-PROCESS-MAPPING>
+          <SHORT-NAME>T_StateClient_LogChannelMapping</SHORT-NAME>
+          <DLT-LOG-CHANNEL-REF DEST="DLT-LOG-CHANNEL">/ARPackage_0/Machine_0/Machine_0_LogAndTraceInstantiation/T_StateClient_DLTLogChannel</DLT-LOG-CHANNEL-REF>
+          <PROCESS-REF DEST="PROCESS">/RB/T_STATECLT_StateManager</PROCESS-REF>
+        </DLT-LOG-CHANNEL-TO-PROCESS-MAPPING>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

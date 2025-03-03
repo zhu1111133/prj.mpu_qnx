@@ -1,0 +1,63 @@
+// Base settings for a 2020.1 ruleset 1.6 analysis
+{
+    "SYNC_TYPE": "MONITOR",
+    "SYNC_BUILD_LOG_FILE": "buildNMake/compile_commands.json.fixed.json",
+    "SYNC_JSON_FILE_PATTERN_WHITELIST": "*",
+    "QAC_BIN_PATH": "C:/TCC/Tools/helix_qac/2020.1_WIN64/common/bin",
+    "QAC_CONFIG_PATH": "test_framework/sca_tools_package/sca_tools/cfg",
+    "RCF_FILE": "helix2020.1_1.6_ccda_cpp.rcf",
+    "ACF_FILE": "helix2020.1_1.6_ccda_cpp_local.acf",
+    "VCF_FILE": "prqa_ccda_config_git_1.0.xml",
+    "NCF_FILE": "prqa_ccda_config_cpp_naming_1.5.2.ncf",
+    "USER_MESSAGES": "helix2020.1_1.6_messages_cpp_4helper.xml",
+    "CUSTOM_HELP_PATH": "",
+    "HELPER_LOGS_PATH": "test_framework/sca_tools_package/project/logs",
+    "SKIP_EXIT_ON_BUILD_RETURN_CODES": [0],
+    "SKIP_EXIT_ON_ANALYSIS_RETURN_CODES": [0, 1, 2],
+    "COMPILER_LIST": [
+        "GNU_GCC-qcc_5.4.0-x86_64-pc-nto-qnx7.0.0-C++-c++11.cct"
+    ],
+    "ANALYZE_PARAMS": "--file-based-analysis --force-complete --inter-tu-dataflow --show-timings",
+    "QAC_SYNC_PATH_BLACKLIST": [
+        "_dep_QNX_x86_64",
+        "_build_qnx_x86_64",
+        "_sca_helix__x86_64",
+        "_tools"
+    ],
+    "QAC_MODULES": [
+        "qacpp-4.5.0"
+    ],
+    "QAC_ANALYSIS_PATH_BLACKLIST": ["_dep_QNX_x86_64"],
+    "LOCAL_BASELINE_PATH": "",
+    "USE_VSCODE_INTEGRATION": "yes",
+// Presets defined from here
+    "Helix20.1_Cr1.6_Standalone_Monitor": {
+        "QAC_PROJECT_PATH": "_sca_helix__x86_64\\qnx700_GNU_MONITOR",
+        "SYNC_BUILD_COMMAND": ".\\test_framework\\perform_clean_build_for_SCA-Standalone.bat"
+    },
+    "Helix20.1_Cr1.6_Platform_Monitor": {
+        "QAC_PROJECT_PATH": "_sca_helix__x86_64\\qnx700_GNU_MONITOR",
+        "SYNC_BUILD_COMMAND": ".\\test_framework\\perform_clean_build_for_SCA-Platform.bat"
+    },
+    "Helix20.1_Cr1.6_Json": {
+        "QAC_PROJECT_PATH": "_sca_helix__x86_64\\qnx700_GNU_MONITOR",
+        "SYNC_TYPE": "JSON",
+        "SYNC_BUILD_LOG_FILE": "_build_qnx_x86_64/compile_commands.json"
+    },
+    "Helix20.1_Cr1.6_Standalone_Monitor_Linux": {
+        "QAC_BIN_PATH": "/opt/Perforce/Helix-QAC-2020.1/common/bin",
+        "QAC_PROJECT_PATH": "_sca_helix__x86_64/qnx700_GNU_MONITOR",
+        "SYNC_BUILD_COMMAND": "./test_framework/perform_clean_build_for_SCA-Standalone.sh"
+    },
+    "Helix20.1_Cr1.6_Platform_Monitor_Linux": {
+        "QAC_BIN_PATH": "/opt/Perforce/Helix-QAC-2020.1/common/bin",
+        "QAC_PROJECT_PATH": "_sca_helix__x86_64/qnx700_GNU_MONITOR",
+        "SYNC_BUILD_COMMAND": "./test_framework/perform_clean_build_for_SCA-Platform.sh"
+    },
+    "Helix20.1_Cr1.6_Json_Linux": {
+        "QAC_BIN_PATH": "/opt/Perforce/Helix-QAC-2020.1/common/bin",
+        "QAC_PROJECT_PATH": "_sca_helix__x86_64/qnx700_GNU_MONITOR",
+        "SYNC_TYPE": "JSON",
+        "SYNC_BUILD_LOG_FILE": "_build_qnx_x86_64/compile_commands.json"
+    }    
+}

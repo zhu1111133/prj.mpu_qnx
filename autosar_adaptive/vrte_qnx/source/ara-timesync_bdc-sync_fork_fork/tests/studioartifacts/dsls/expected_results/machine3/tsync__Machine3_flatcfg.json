@@ -1,0 +1,63 @@
+{
+  "functionCluster" : "TSYNC",
+  "versionMajor" : 3,
+  "versionMinor" : 0,
+  "globalTimeDomain" : [ {
+    "shortName" : "GlobalTimeDomain3",
+    "domainId" : 1,
+    "syncLossTimeout" : 2.5,
+    "debounceTime" : 5.0,
+    "globalTimeEthMaster" : [ {
+      "shortName" : "GlobalTimeEthMaster3",
+      "immediateResumeTime" : 1.0,
+      "crcSecured" : "CrcNotSupported",
+      "subTlvConfig" : [ {
+        "statusSubTlv" : false,
+        "timeSubTlv" : false,
+        "userDataSubTlv" : false
+      } ]
+    } ],
+    "globalTimeEthSlave" : [ {
+      "shortName" : "GlobalTimeEthSlave3",
+      "followUpTimeoutValue" : 5.0,
+      "timeLeapFutureThreshold" : 2.5,
+      "timeLeapHealingCounter" : 3,
+      "timeLeapPastThreshold" : 2.5,
+      "crcValidated" : "CrcIgnored",
+      "subTlvConfig" : [ {
+        "statusSubTlv" : false,
+        "timeSubTlv" : true,
+        "userDataSubTlv" : false
+      } ]
+    } ],
+    "synchronizedTimeBaseProviders" : [ {
+      "shortName" : "SynchronizedTimeBaseProvider",
+      "networkTimeProvider" : "$.globalTimeDomain[0].globalTimeEthMaster[0]",
+      "timeSyncCorrection" : [ {
+        "allowProviderRateCorrection" : false,
+        "offsetCorrectionAdaptionInterval" : 10.0,
+        "offsetCorrectionJumpThreshold" : 2.0,
+        "rateCorrectionsPerMeasurementDuration" : 10,
+        "rateDeviationMeasurementDuration" : 30.0
+      } ]
+    } ],
+    "synchronizedTimeBaseConsumers" : [ {
+      "shortName" : "SynchronizedTimeBaseConsumer",
+      "networkTimeConsumer" : "$.globalTimeDomain[0].globalTimeEthSlave[0]"
+    } ],
+    "ethGlobalTimeDomainProps" : [ {
+      "destinationPhysicalAddress" : "FF:FF:FF:FF:FF:10",
+      "fupDataIdList" : [ 1, 2, 3 ],
+      "messageCompliance" : "IEEE802_1AS_AUTOSAR",
+      "vlanPriority" : 2,
+      "crcFlags" : [ {
+        "crcCorrectionField" : true,
+        "crcDomainNumber" : true,
+        "crcMessageLength" : true,
+        "crcPreciseOriginTimestamp" : true,
+        "crcSequenceId" : true,
+        "crcSourcePortIdentity" : true
+      } ]
+    } ]
+  } ]
+}

@@ -1,0 +1,63 @@
+@startuml
+
+
+participant PER order 1
+box StateManagement #LightBlue
+participant FGM order 4
+participant SM order 2
+participant EH order 3
+participant MachineFG order 6
+participant FG order 5
+participant OSM order 7
+participant CM order 8
+participant SH order 9
+participant UpdateRequestIF order 10
+end box
+participant ExM order 11
+participant PHM order 12
+
+activate SM
+SM --> ExM : reportExecutionState(kRunning)reportExecutionState(kRunning)
+SH-[#red]> PHM : SupervisedEntity::reportCheckpoint(alive)
+SM -[#Black]> PER : receivedPerData = readFromFile(PER_KEY_UPDATE_SESSION)
+SM -[#Black]> SM : addToFGDatabase("PlatformFG", "On")
+group #Lightgreen receivedPerData=false(No update ongoing)
+    SM -[#Black]> SM : addToFGDatabase("DefaultFG", "On")
+end
+SM --> FGM: EV_SM_GET_INITIAL_MACHINESTATE_TRANSITION_RESULT
+FGM -[#Black]> ExM: GetInitialMachineStateTransitionResult
+FGM <[#Black]- ExM: return GetInitialMachineStateTransitionResult::NoError
+
+
+FGM --> SM: EV_FGM_INITIAL_MACHINESTATE_TRANSITION_SUCCESS
+SM --> SM: machineStateStartupReached
+SM --> SM: processRemainingFGs
+loop foreach FunctionGroup,FunctionGroupState in [FGDatabase]
+SM -[#Black]> EH : EV_EH_SET_FG_STATE+FunctionGroup+FunctionGroupState
+EH -[#Black]> FGM : EV_EH_SET_FG_STATE+FunctionGroup+FunctionGroupState
+FGM -[#Black]> FG : EV_EH_SET_FG_STATE+FunctionGroupState
+FG -[#Black]> ExM : setState(FunctionGroup,  FunctionGroupState)()
+ExM -[#Black]> FG : callback(OK_setState)
+FG -[#Black]> FGM : EV_EH_SET_FG_STATE_SUCCESS
+FGM -[#Black]> EH : EV_EH_SET_FG_STATE_SUCCESS
+EH -[#Black]> SM : EV_EH_SET_FG_STATE_SUCCESS
+end
+SM -[#Black]> UpdateRequestIF : SM_STARTUP_FINISHED
+UpdateRequestIF --> UpdateRequestIF: UpdateRunning?
+note right
+When an update is ongoing(persisted flag),
+we have to enter OSM state Update.
+this szenario can only happen if we had 
+a reset during update(either intended or unintended)
+end note
+FGM --> OSM: EV_FGM_INITIAL_MACHINESTATE_TRANSITION_SUCCESS
+OSM --> OSM: EV_FGM_INITIAL_MACHINESTATE_TRANSITION_SUCCESS => smcosmvrte::FsmEvent::evMachineStateStartup
+OSM --> OSM: state(init) => state(run)
+OSM --> CM: EV_OSM_RUN_ENTERED 
+loop foreach Component in [RegisteredComponents]
+CM --> ExampleApp: ComponentStateRequest(kOn)
+ExampleApp --> CM : ComponentStateStatus(kSuccess)
+end
+CM -->EH : EV_CM_ALL_COMP_OSM_RUN
+
+@enduml

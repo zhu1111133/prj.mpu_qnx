@@ -1,0 +1,73 @@
+' \copyright  (c) 2021 Robert Bosch GmbH. All rights reserved.
+'
+@startuml
+
+abstract class ObjectWithUID {
+}
+hide ObjectWithUID methods 
+hide ObjectWithUID fields
+
+interface IDriver {
+   + {abstract} {method} tDiaResult connect( UID, std::function<tDiaResult(std::shared_ptr<ukernel::Message>)>, std::function<tDiaResult(const eNotification)> )
+   + {abstract} {method} tDiaResult sendAsync( UID, std::shared_ptr<ukernel::Message>, std::function<tDiaResult(const std::shared_ptr<ukernel::Message>,tDiaResult)> )
+}
+hide IDriver fields
+
+enum eNotification {
+  UNKNOWN = 0,
+  CONNECTION_TIMED_OUT,
+  CONNECTION_CLOSED,
+  CLIENT_DISCONNECTED,
+  CANCEL,
+  COUNT
+}
+hide eNotification methods
+
+class CommChannel {
+}
+hide CommChannel methods 
+hide CommChannel fields
+
+class ConcreteCommChannel <<placeHolder>> #pink {
+}
+hide ConcreteCommChannel fields
+hide ConcreteCommChannel methods
+
+note right
+Concrete communication channel implementation encapsulating the knowledge how
+diagnostic messages are received and how diagnostic responses are sent back to
+a connected diagnostic tester. 
+
+Typically concrete communication channel implementations will be delivered as
+separate plugins. This way they can easily be added to a diagnostic solution
+or removed from it as per the project needs. 
+
+Examples are communication channels for transport layers like DoIP or an INC 
+(inter-node) communication between uC and uP when the transport layer is 
+implemented on the uC side (e.g. as part of a classic AUTOSAR stack). 
+
+The concrete communication channel creates a Message object for storing the UDS
+request and delivers it to a connected engine via a callback method. Also in 
+case of situations like closing the channel from tester side a notification might
+be delivered to the connected engine via a callback method. The engine will 
+process the UDS request and will call sendAsync() to pass the diagnostic response
+message back the engine along with a callback to be used to confirm the result 
+of the response transmission.
+
+The callback methods are provided by the engine when it establishes the connection 
+to the communication channel by calling the method connect().
+end note
+
+class Message {
+}
+hide Message methods 
+hide Message fields
+
+IDriver <|-down- CommChannel
+IDriver -right- eNotification
+CommChannel -left-|> ObjectWithUID
+CommChannel <|.down. ConcreteCommChannel
+CommChannel -right- Message
+ConcreteCommChannel .up.> Message : <<creates>>
+
+@enduml

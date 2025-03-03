@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd" S="65D8E8F72E2EEE007AF7ACC3B276F248A5B88AC8">
+	<AR-PACKAGES>
+		<!-- /com -->
+		<AR-PACKAGE>
+			<SHORT-NAME>com</SHORT-NAME>
+			<AR-PACKAGES>
+				<!-- /com/testing -->
+				<AR-PACKAGE>
+					<SHORT-NAME>testing</SHORT-NAME>
+					<AR-PACKAGES>
+						<!-- /com/testing/bt -->
+						<AR-PACKAGE>
+							<SHORT-NAME>bt</SHORT-NAME>
+							<AR-PACKAGES>
+								<!-- /com/testing/bt/MachineManifest -->
+								<AR-PACKAGE T="2023-03-23T13:38:38+01:00" UUID="34C10C81A7CF4D709418720EB6907A5E">
+									<SHORT-NAME>MachineManifest</SHORT-NAME>
+									<ELEMENTS>
+										<!-- /com/testing/bt/MachineManifest/Machine_01_EthernetCluster -->
+										<ETHERNET-CLUSTER UUID="82AE6EC9BAAB491984C137F8F4F67B6A" T="2023-03-24T09:53:53+01:00">
+											<SHORT-NAME>Machine_01_EthernetCluster</SHORT-NAME>
+											<ETHERNET-CLUSTER-VARIANTS>
+												<ETHERNET-CLUSTER-CONDITIONAL>
+													<PHYSICAL-CHANNELS>
+														<!-- /com/testing/bt/MachineManifest/Machine_01_EthernetCluster/Machine_01_PhysicalChannel -->
+														<ETHERNET-PHYSICAL-CHANNEL UUID="3D6E1AF9D2744847800469A8924498CA" T="2023-03-24T09:54:21+01:00">
+															<SHORT-NAME>Machine_01_PhysicalChannel</SHORT-NAME>
+															<NETWORK-ENDPOINTS>
+																<!-- /com/testing/bt/MachineManifest/Machine_01_EthernetCluster/Machine_01_PhysicalChannel/MulticastEndpoint_Machine_01 -->
+																<NETWORK-ENDPOINT T="2023-03-24T09:54:43+01:00" UUID="3928CC6B87CD4724A4A68112E353C55D">
+																	<SHORT-NAME>MulticastEndpoint_Machine_01</SHORT-NAME>
+																	<NETWORK-ENDPOINT-ADDRESSES>
+																		<IPV-4-CONFIGURATION>
+																			<IPV-4-ADDRESS>224.244.224.245</IPV-4-ADDRESS>
+																			<IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
+																		</IPV-4-CONFIGURATION>
+																	</NETWORK-ENDPOINT-ADDRESSES>
+																</NETWORK-ENDPOINT>
+																<!-- /com/testing/bt/MachineManifest/Machine_01_EthernetCluster/Machine_01_PhysicalChannel/UnicastEndpoint_Machine_01 -->
+																<NETWORK-ENDPOINT UUID="E3FAE9B6FD274557806EBCEF06311BEC" T="2023-03-24T09:55:24+01:00">
+																	<SHORT-NAME>UnicastEndpoint_Machine_01</SHORT-NAME>
+																	<NETWORK-ENDPOINT-ADDRESSES>
+																		<IPV-4-CONFIGURATION>
+																			<IPV-4-ADDRESS>192.168.111.10</IPV-4-ADDRESS>
+																			<IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
+																		</IPV-4-CONFIGURATION>
+																	</NETWORK-ENDPOINT-ADDRESSES>
+																</NETWORK-ENDPOINT>
+															</NETWORK-ENDPOINTS>
+														</ETHERNET-PHYSICAL-CHANNEL>
+													</PHYSICAL-CHANNELS>
+												</ETHERNET-CLUSTER-CONDITIONAL>
+											</ETHERNET-CLUSTER-VARIANTS>
+										</ETHERNET-CLUSTER>
+										<!-- /com/testing/bt/MachineManifest/Machine_01 -->
+										<MACHINE UUID="BD4605851E3E465FB11A6D0D8CDC70C9" T="2023-03-23T13:39:21+01:00">
+											<SHORT-NAME>Machine_01</SHORT-NAME>
+											<MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/com/testing/bt/MachineManifest/Machine_01_Design</MACHINE-DESIGN-REF>
+											<PROCESSORS>
+												<!-- /com/testing/bt/MachineManifest/Machine_01/CPU1 -->
+												<PROCESSOR T="2023-03-24T09:49:54+01:00" UUID="45E29E34FB8149D6AFFF89A944B868C3">
+													<SHORT-NAME>CPU1</SHORT-NAME>
+													<CORES>
+														<!-- /com/testing/bt/MachineManifest/Machine_01/CPU1/Core1 -->
+														<PROCESSOR-CORE UUID="FC7D2F17D3084B6FA3E7EBCACABE6FE1" T="2023-03-24T09:50:09+01:00">
+															<SHORT-NAME>Core1</SHORT-NAME>
+														</PROCESSOR-CORE>
+													</CORES>
+												</PROCESSOR>
+											</PROCESSORS>
+										</MACHINE>
+										<!-- /com/testing/bt/MachineManifest/Machine_01_Design -->
+										<MACHINE-DESIGN T="2023-03-23T15:17:13+01:00" UUID="D678E1D40EEF4925A0FA2258538FC771">
+											<SHORT-NAME>Machine_01_Design</SHORT-NAME>
+											<COMMUNICATION-CONNECTORS>
+												<!-- /com/testing/bt/MachineManifest/Machine_01_Design/ethernet_com_connector -->
+												<ETHERNET-COMMUNICATION-CONNECTOR T="2023-03-24T09:47:40+01:00" UUID="0DDAA8D1DD2744EEAD6631F468BA13B2">
+													<SHORT-NAME>ethernet_com_connector</SHORT-NAME>
+													<AP-APPLICATION-ENDPOINTS>
+														<!-- /com/testing/bt/MachineManifest/Machine_01_Design/ethernet_com_connector/Machine_01_interface_someip_5001 -->
+														<AP-APPLICATION-ENDPOINT UUID="5013C319255942AAA5CD786AB7A349FF" T="2023-03-24T09:52:27+01:00">
+															<SHORT-NAME>Machine_01_interface_someip_5001</SHORT-NAME>
+															<TP-CONFIGURATION>
+																<UDP-TP>
+																	<UDP-TP-PORT>
+																		<PORT-NUMBER>5001</PORT-NUMBER>
+																	</UDP-TP-PORT>
+																</UDP-TP>
+															</TP-CONFIGURATION>
+														</AP-APPLICATION-ENDPOINT>
+														<!-- /com/testing/bt/MachineManifest/Machine_01_Design/ethernet_com_connector/Machine_01_interface_someip_5002 -->
+														<AP-APPLICATION-ENDPOINT UUID="00E2F6FF116D4142A50829D5404D339D" T="2023-03-24T11:03:57+01:00">
+															<SHORT-NAME>Machine_01_interface_someip_5002</SHORT-NAME>
+															<TP-CONFIGURATION>
+																<UDP-TP>
+																	<UDP-TP-PORT>
+																		<PORT-NUMBER>5002</PORT-NUMBER>
+																	</UDP-TP-PORT>
+																</UDP-TP>
+															</TP-CONFIGURATION>
+														</AP-APPLICATION-ENDPOINT>
+													</AP-APPLICATION-ENDPOINTS>
+													<UNICAST-NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/com/testing/bt/MachineManifest/Machine_01_EthernetCluster/Machine_01_PhysicalChannel/UnicastEndpoint_Machine_01</UNICAST-NETWORK-ENDPOINT-REF>
+												</ETHERNET-COMMUNICATION-CONNECTOR>
+											</COMMUNICATION-CONNECTORS>
+											<SERVICE-DISCOVERY-CONFIGS>
+												<SOMEIP-SERVICE-DISCOVERY>
+													<MULTICAST-SD-IP-ADDRESS-REF DEST="NETWORK-ENDPOINT">/com/testing/bt/MachineManifest/Machine_01_EthernetCluster/Machine_01_PhysicalChannel/MulticastEndpoint_Machine_01</MULTICAST-SD-IP-ADDRESS-REF>
+													<SOMEIP-SERVICE-DISCOVERY-PORT>30490</SOMEIP-SERVICE-DISCOVERY-PORT>
+												</SOMEIP-SERVICE-DISCOVERY>
+											</SERVICE-DISCOVERY-CONFIGS>
+										</MACHINE-DESIGN>
+									</ELEMENTS>
+								</AR-PACKAGE>
+								<!-- /com/testing/bt/ApplicationDesign -->
+								<AR-PACKAGE UUID="A2F67B43BA894483BE6952A85D0092D6" T="2023-03-23T13:45:29+01:00">
+									<SHORT-NAME>ApplicationDesign</SHORT-NAME>
+									<ELEMENTS>
+										<!-- /com/testing/bt/ApplicationDesign/app1 -->
+										<ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE UUID="D43FB1C6134E4A5F81CA32112BE4C57C" T="2023-03-23T13:46:25+01:00">
+											<SHORT-NAME>app1</SHORT-NAME>
+											<PORTS>
+												<!-- /com/testing/bt/ApplicationDesign/app1/pp_app1_event_someip -->
+												<P-PORT-PROTOTYPE T="2023-03-24T09:44:46+01:00" UUID="F1D4588BE22345179E73D04AA4BC0984">
+													<SHORT-NAME>pp_app1_event_someip</SHORT-NAME>
+													<PROVIDED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/com/testing/bt/ApplicationDesign/interface_someip</PROVIDED-INTERFACE-TREF>
+												</P-PORT-PROTOTYPE>
+											</PORTS>
+										</ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+										<!-- /com/testing/bt/ApplicationDesign/app2 -->
+										<ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE UUID="79201C3193FD4D96A9C9370E5008BD80" T="2023-03-23T14:07:08+01:00">
+											<SHORT-NAME>app2</SHORT-NAME>
+											<PORTS>
+												<!-- /com/testing/bt/ApplicationDesign/app2/rp_app2_event_someip -->
+												<R-PORT-PROTOTYPE UUID="C3FF26AF4DD146A7A3821250E1806EA8" T="2023-03-24T09:45:54+01:00">
+													<SHORT-NAME>rp_app2_event_someip</SHORT-NAME>
+													<REQUIRED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/com/testing/bt/ApplicationDesign/interface_someip</REQUIRED-INTERFACE-TREF>
+												</R-PORT-PROTOTYPE>
+											</PORTS>
+										</ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+										<!-- /com/testing/bt/ApplicationDesign/app1Exec -->
+										<EXECUTABLE T="2023-03-23T14:08:46+01:00" UUID="3D890749DB68455E9A2474F27E57B6B7">
+											<SHORT-NAME>app1Exec</SHORT-NAME>
+											<BUILD-TYPE>BUILD-TYPE-DEBUG</BUILD-TYPE>
+											<REPORTING-BEHAVIOR>DOES-NOT-REPORT-EXECUTION-STATE</REPORTING-BEHAVIOR>
+											<!-- /com/testing/bt/ApplicationDesign/app1Exec/app1 -->
+											<ROOT-SW-COMPONENT-PROTOTYPE UUID="35B14353F4764750AEF08ACE4AE84348" T="2023-03-23T14:08:56+01:00">
+												<SHORT-NAME>app1</SHORT-NAME>
+												<APPLICATION-TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/com/testing/bt/ApplicationDesign/app1</APPLICATION-TYPE-TREF>
+											</ROOT-SW-COMPONENT-PROTOTYPE>
+											<VERSION>1.0.0</VERSION>
+										</EXECUTABLE>
+										<!-- /com/testing/bt/ApplicationDesign/app2Exec -->
+										<EXECUTABLE T="2023-03-23T14:10:36+01:00" UUID="971CF88DDA5A4330810913588D7DB92F">
+											<SHORT-NAME>app2Exec</SHORT-NAME>
+											<BUILD-TYPE>BUILD-TYPE-DEBUG</BUILD-TYPE>
+											<REPORTING-BEHAVIOR>DOES-NOT-REPORT-EXECUTION-STATE</REPORTING-BEHAVIOR>
+											<!-- /com/testing/bt/ApplicationDesign/app2Exec/app2 -->
+											<ROOT-SW-COMPONENT-PROTOTYPE UUID="2D3D1D7B74BC4A62A869B60101199910" T="2023-03-23T14:10:43+01:00">
+												<SHORT-NAME>app2</SHORT-NAME>
+												<APPLICATION-TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/com/testing/bt/ApplicationDesign/app2</APPLICATION-TYPE-TREF>
+											</ROOT-SW-COMPONENT-PROTOTYPE>
+											<VERSION>1.0.0</VERSION>
+										</EXECUTABLE>
+										<!-- /com/testing/bt/ApplicationDesign/interface_someip -->
+										<SERVICE-INTERFACE UUID="49033D78E19F4CE78C7C550357A09153" T="2023-03-24T09:41:37+01:00">
+											<SHORT-NAME>interface_someip</SHORT-NAME>
+											<NAMESPACES>
+												<!-- /com/testing/bt/ApplicationDesign/interface_someip/com -->
+												<SYMBOL-PROPS>
+													<SHORT-NAME>com</SHORT-NAME>
+													<SYMBOL>com</SYMBOL>
+												</SYMBOL-PROPS>
+												<!-- /com/testing/bt/ApplicationDesign/interface_someip/testing -->
+												<SYMBOL-PROPS>
+													<SHORT-NAME>testing</SHORT-NAME>
+													<SYMBOL>testing</SYMBOL>
+												</SYMBOL-PROPS>
+											</NAMESPACES>
+											<EVENTS>
+												<!-- /com/testing/bt/ApplicationDesign/interface_someip/event_someip -->
+												<VARIABLE-DATA-PROTOTYPE UUID="A3EF3902D51F4EE5B855E9B76569CC68" T="2023-03-24T09:41:50+01:00">
+													<SHORT-NAME>event_someip</SHORT-NAME>
+													<TYPE-TREF DEST="ABSTRACT-IMPLEMENTATION-DATA-TYPE">/autosar/stdtypes/uint8_t</TYPE-TREF>
+												</VARIABLE-DATA-PROTOTYPE>
+											</EVENTS>
+										</SERVICE-INTERFACE>
+									</ELEMENTS>
+								</AR-PACKAGE>
+								<!-- /com/testing/bt/ExecutionManifest -->
+								<AR-PACKAGE UUID="380E9BF7B2914FB2BA8E47C68C206664" T="2023-03-23T14:08:13+01:00">
+									<SHORT-NAME>ExecutionManifest</SHORT-NAME>
+									<ELEMENTS>
+										<!-- /com/testing/bt/ExecutionManifest/app1 -->
+										<PROCESS UUID="3B2FBEA61F2E472BA203EFF55D520267" T="2023-03-23T14:12:44+01:00">
+											<SHORT-NAME>app1</SHORT-NAME>
+											<EXECUTABLE-REF DEST="EXECUTABLE">/com/testing/bt/ApplicationDesign/app1Exec</EXECUTABLE-REF>
+										</PROCESS>
+										<!-- /com/testing/bt/ExecutionManifest/app2 -->
+										<PROCESS UUID="2BC4476CA6CD40F790CAE4834AAFD257" T="2023-03-23T14:35:18+01:00">
+											<SHORT-NAME>app2</SHORT-NAME>
+											<EXECUTABLE-REF DEST="EXECUTABLE">/com/testing/bt/ApplicationDesign/app2Exec</EXECUTABLE-REF>
+										</PROCESS>
+									</ELEMENTS>
+								</AR-PACKAGE>
+								<!-- /com/testing/bt/ServiceInstanceManifest -->
+								<AR-PACKAGE UUID="11C79FE0421147A3BAD402AC5F5C6D1E" T="2023-03-23T15:08:14+01:00">
+									<SHORT-NAME>ServiceInstanceManifest</SHORT-NAME>
+									<AR-PACKAGES>
+										<!-- /com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment -->
+										<AR-PACKAGE T="2023-03-24T10:40:40+01:00" UUID="396D743EB4EB460CA2CD7689750ED7B9">
+											<SHORT-NAME>SOMEIP_Deployment</SHORT-NAME>
+											<AR-PACKAGES>
+												<!-- /com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/provided -->
+												<AR-PACKAGE UUID="87BF54CE065F4D2BBE9B5C68E110A738" T="2023-03-24T09:47:03+01:00">
+													<SHORT-NAME>provided</SHORT-NAME>
+													<ELEMENTS>
+														<!-- /com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/provided/interface_someip_provided_instance -->
+														<PROVIDED-SOMEIP-SERVICE-INSTANCE T="2023-03-24T10:18:29+01:00" UUID="FA7DCC216B3B4D7696643D20D327BD90">
+															<SHORT-NAME>interface_someip_provided_instance</SHORT-NAME>
+															<SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/interface_someip</SERVICE-INTERFACE-DEPLOYMENT-REF>
+															<PROVIDED-EVENT-GROUPS>
+																<!-- /com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/provided/interface_someip_provided_instance/ProvidedEventGroup -->
+																<SOMEIP-PROVIDED-EVENT-GROUP UUID="68A47E5CC9414A7A98199DEAE07AFE8A" T="2023-03-24T10:19:49+01:00">
+																	<SHORT-NAME>ProvidedEventGroup</SHORT-NAME>
+																	<EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/interface_someip/SomeipEventGroup</EVENT-GROUP-REF>
+																	<MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+																</SOMEIP-PROVIDED-EVENT-GROUP>
+															</PROVIDED-EVENT-GROUPS>
+															<SD-SERVER-CONFIG-REF DEST="SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG">/com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/SdConfigServer</SD-SERVER-CONFIG-REF>
+															<SERVICE-INSTANCE-ID>1</SERVICE-INSTANCE-ID>
+														</PROVIDED-SOMEIP-SERVICE-INSTANCE>
+														<!-- /com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/provided/interface_someip_to_pp_app1_interface_event -->
+														<SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING T="2023-03-24T10:38:03+01:00" UUID="26543A549E33462185175B046B02A6AA">
+															<SHORT-NAME>interface_someip_to_pp_app1_interface_event</SHORT-NAME>
+															<PORT-PROTOTYPE-IREF>
+																<TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/ApplicationDesign/app1Exec/pp_app1_event_someip</TARGET-PORT-PROTOTYPE-REF>
+															</PORT-PROTOTYPE-IREF>
+															<PROCESS-REF DEST="PROCESS">/com/testing/bt/ExecutionManifest/app1</PROCESS-REF>
+															<SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/provided/interface_someip_provided_instance</SERVICE-INSTANCE-REF>
+														</SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+														<!-- /com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/provided/SdConfigServer -->
+														<SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG UUID="B8D5F9BB3DA44C37B3C98603F8AB5BD7" T="2023-03-24T10:21:34+01:00">
+															<SHORT-NAME>SdConfigServer</SHORT-NAME>
+															<INITIAL-OFFER-BEHAVIOR>
+																<INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+																<INITIAL-DELAY-MIN-VALUE>0.01</INITIAL-DELAY-MIN-VALUE>
+															</INITIAL-OFFER-BEHAVIOR>
+															<OFFER-CYCLIC-DELAY>2.0</OFFER-CYCLIC-DELAY>
+															<REQUEST-RESPONSE-DELAY>
+																<MAX-VALUE>1.5</MAX-VALUE>
+																<MIN-VALUE>1.5</MIN-VALUE>
+															</REQUEST-RESPONSE-DELAY>
+															<SERVICE-OFFER-TIME-TO-LIVE>10</SERVICE-OFFER-TIME-TO-LIVE>
+														</SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+														<!-- /com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/provided/interface_someip_to_machine_01 -->
+														<SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING T="2023-03-24T10:28:41+01:00" UUID="15A782620AE943D9AA020DFDDC28EE7D">
+															<SHORT-NAME>interface_someip_to_machine_01</SHORT-NAME>
+															<COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/bt/MachineManifest/Machine_01_Design/ethernet_com_connector</COMMUNICATION-CONNECTOR-REF>
+															<SERVICE-INSTANCE-REFS>
+																<SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/provided/interface_someip_provided_instance</SERVICE-INSTANCE-REF>
+															</SERVICE-INSTANCE-REFS>
+															<UDP-COLLECTION-BUFFER-SIZE-THRESHOLD>0</UDP-COLLECTION-BUFFER-SIZE-THRESHOLD>
+															<UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/bt/MachineManifest/Machine_01_Design/ethernet_com_connector/Machine_01_interface_someip_5001</UDP-PORT-REF>
+														</SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+													</ELEMENTS>
+												</AR-PACKAGE>
+												<!-- /com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/required -->
+												<AR-PACKAGE UUID="210DDDDCF2D64FACA8B378AB98DDAF37" T="2023-03-24T10:48:18+01:00">
+													<SHORT-NAME>required</SHORT-NAME>
+													<ELEMENTS>
+														<!-- /com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/required/interface_someip_required_instance -->
+														<REQUIRED-SOMEIP-SERVICE-INSTANCE T="2023-03-24T10:49:38+01:00" UUID="AE18B157C0A14478A49DE90FEB56FB30">
+															<SHORT-NAME>interface_someip_required_instance</SHORT-NAME>
+															<SERVICE-INTERFACE-DEPLOYMENT-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/provided/interface_someip_provided_instance</SERVICE-INTERFACE-DEPLOYMENT-REF>
+															<REQUIRED-EVENT-GROUPS>
+																<!-- /com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/required/interface_someip_required_instance/EventGroupRequirement -->
+																<SOMEIP-REQUIRED-EVENT-GROUP>
+																	<SHORT-NAME>EventGroupRequirement</SHORT-NAME>
+																	<EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/provided/interface_someip_provided_instance/SomeipEventGroup</EVENT-GROUP-REF>
+																	<SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/required/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+																</SOMEIP-REQUIRED-EVENT-GROUP>
+															</REQUIRED-EVENT-GROUPS>
+															<REQUIRED-MINOR-VERSION>0</REQUIRED-MINOR-VERSION>
+															<REQUIRED-SERVICE-INSTANCE-ID>1</REQUIRED-SERVICE-INSTANCE-ID>
+														</REQUIRED-SOMEIP-SERVICE-INSTANCE>
+														<!-- /com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/required/interface_someip_to_rp_app2_interface_event -->
+														<SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING T="2023-03-24T11:06:03+01:00" UUID="3BB7E0F9396244E8A7FF8D2B0796DB19">
+															<SHORT-NAME>interface_someip_to_rp_app2_interface_event</SHORT-NAME>
+															<PORT-PROTOTYPE-IREF>
+																<TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/ApplicationDesign/app2Exec/rp_app2_event_someip</TARGET-PORT-PROTOTYPE-REF>
+															</PORT-PROTOTYPE-IREF>
+															<PROCESS-REF DEST="PROCESS">/com/testing/bt/ExecutionManifest/app2</PROCESS-REF>
+															<SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/provided/interface_someip_provided_instance</SERVICE-INSTANCE-REF>
+														</SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+														<!-- /com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/required/SomeipSdClientEventGroupTimingConfig -->
+														<SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG UUID="E19E85BAB0054230A525A7BE44CC793A" T="2023-03-24T10:55:36+01:00">
+															<SHORT-NAME>SomeipSdClientEventGroupTimingConfig</SHORT-NAME>
+															<REQUEST-RESPONSE-DELAY>
+																<MAX-VALUE>0.41</MAX-VALUE>
+																<MIN-VALUE>0.4</MIN-VALUE>
+															</REQUEST-RESPONSE-DELAY>
+															<TIME-TO-LIVE>10</TIME-TO-LIVE>
+														</SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG>
+														<!-- /com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/required/SdConfigClient -->
+														<SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG UUID="921142C101B74EC99653352325493715" T="2023-03-24T10:50:34+01:00">
+															<SHORT-NAME>SdConfigClient</SHORT-NAME>
+															<INITIAL-FIND-BEHAVIOR>
+																<INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+																<INITIAL-DELAY-MIN-VALUE>0.01</INITIAL-DELAY-MIN-VALUE>
+																<INITIAL-REPETITIONS-BASE-DELAY>0.1</INITIAL-REPETITIONS-BASE-DELAY>
+																<INITIAL-REPETITIONS-MAX>3</INITIAL-REPETITIONS-MAX>
+															</INITIAL-FIND-BEHAVIOR>
+															<SERVICE-FIND-TIME-TO-LIVE>10</SERVICE-FIND-TIME-TO-LIVE>
+														</SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG>
+														<!-- /com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/required/interface_someip_to_machine_01 -->
+														<SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING T="2023-03-24T11:01:58+01:00" UUID="D3A331A8169B463CA1DE14BCDFDD4267">
+															<SHORT-NAME>interface_someip_to_machine_01</SHORT-NAME>
+															<COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/bt/MachineManifest/Machine_01_Design/ethernet_com_connector</COMMUNICATION-CONNECTOR-REF>
+															<SERVICE-INSTANCE-REFS>
+																<SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/provided/interface_someip_provided_instance</SERVICE-INSTANCE-REF>
+															</SERVICE-INSTANCE-REFS>
+															<UDP-COLLECTION-BUFFER-SIZE-THRESHOLD>0</UDP-COLLECTION-BUFFER-SIZE-THRESHOLD>
+															<UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/bt/MachineManifest/Machine_01_Design/ethernet_com_connector/Machine_01_interface_someip_5002</UDP-PORT-REF>
+														</SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+													</ELEMENTS>
+												</AR-PACKAGE>
+												<!-- /com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/ServiceInterfaceDeployment -->
+												<AR-PACKAGE UUID="FB0EB89EAE534C6190C38B9F80BEE993" T="2023-03-24T11:35:30+01:00">
+													<SHORT-NAME>ServiceInterfaceDeployment</SHORT-NAME>
+													<ELEMENTS>
+														<!-- /com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/ServiceInterfaceDeployment/interface_someip_deployment -->
+														<SOMEIP-SERVICE-INTERFACE-DEPLOYMENT T="2023-03-24T10:07:30+01:00" UUID="1718FC03B71B4E7F9D61A8C3E68E16D8">
+															<SHORT-NAME>interface_someip_deployment</SHORT-NAME>
+															<EVENT-DEPLOYMENTS>
+																<!-- /com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/ServiceInterfaceDeployment/interface_someip_deployment/event_someip -->
+																<SOMEIP-EVENT-DEPLOYMENT UUID="74D539698E214E41B133B0FCCB43C6B9" T="2023-03-24T10:08:15+01:00">
+																	<SHORT-NAME>event_someip</SHORT-NAME>
+																	<EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/ApplicationDesign/interface_someip/event_someip</EVENT-REF>
+																	<EVENT-ID>1</EVENT-ID>
+																</SOMEIP-EVENT-DEPLOYMENT>
+															</EVENT-DEPLOYMENTS>
+															<SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/ApplicationDesign/interface_someip</SERVICE-INTERFACE-REF>
+															<EVENT-GROUPS>
+																<!-- /com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/ServiceInterfaceDeployment/interface_someip_deployment/SomeipEventGroup -->
+																<SOMEIP-EVENT-GROUP UUID="8639F92BACE54C5FA051E14CA31A7391" T="2023-03-24T10:16:31+01:00">
+																	<SHORT-NAME>SomeipEventGroup</SHORT-NAME>
+																	<EVENT-GROUP-ID>1</EVENT-GROUP-ID>
+																	<EVENT-REFS>
+																		<EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/com/testing/bt/ServiceInstanceManifest/SOMEIP_Deployment/ServiceInterfaceDeployment/interface_someip_deployment/event_someip</EVENT-REF>
+																	</EVENT-REFS>
+																</SOMEIP-EVENT-GROUP>
+															</EVENT-GROUPS>
+															<SERVICE-INTERFACE-ID>1</SERVICE-INTERFACE-ID>
+															<SERVICE-INTERFACE-VERSION>
+																<MAJOR-VERSION>1</MAJOR-VERSION>
+																<MINOR-VERSION>0</MINOR-VERSION>
+															</SERVICE-INTERFACE-VERSION>
+														</SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+													</ELEMENTS>
+												</AR-PACKAGE>
+											</AR-PACKAGES>
+										</AR-PACKAGE>
+									</AR-PACKAGES>
+								</AR-PACKAGE>
+							</AR-PACKAGES>
+						</AR-PACKAGE>
+					</AR-PACKAGES>
+				</AR-PACKAGE>
+			</AR-PACKAGES>
+		</AR-PACKAGE>
+	</AR-PACKAGES>
+</AUTOSAR>

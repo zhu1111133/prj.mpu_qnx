@@ -1,0 +1,57 @@
+@startuml
+
+actor "UCM" as ucm
+box "StateManagement" #LightBlue
+    participant UpdateRequest as ucm_if
+    participant EH as eh
+    participant SMM as smm #FF0000
+    participant OSM as osm
+    participant "Persistency Handler" as ph
+end box
+participant EXM as exm
+
+== Startup and normal run ==
+
+smm -> osm : set(S_INIT)
+
+eh <-? : EV_FGM_STARTUP_SUCCESS
+
+eh -> smm : EV_FGM_STARTUP_SUCCESS
+
+smm -> smm : get match Trigger\n vs CurrentState
+note right smm
+    This is based in the 
+    Look-up table from 
+    the OSM StateMachine
+end note
+
+smm -> osm : set(S_RUN)
+
+== Update Session starts ==
+
+ucm -> ucm_if : RequestUpdateSession()
+
+ucm_if -> eh: EV_EH_START_UPDATE
+eh -> smm : EV_EH_START_UPDATE
+
+smm -> smm : get match Trigger\n vs CurrentState
+note right smm
+    This is based in the 
+    Look-up table from 
+    the OSM StateMachine
+end note
+
+group #LightGreen OSM allowing an update
+    smm -> osm : set(S_UPDATE)
+    eh <- smm : EV_OSM_START_UPDATE_OK
+    ucm_if <- eh : EV_OSM_START_UPDATE_OK
+    ucm_if -> ph : clear SM_list_VerifyUpdate
+    ucm_if -> ph : update_session=true
+    ucm_if --> ucm : RequestUpdateSession() :: OK
+else #Pink no match in Look-up table
+    eh <- smm : EV_OSM_START_UPDATE_NOK
+    ucm_if <- eh : EV_OSM_START_UPDATE_NOK
+    ucm <- ucm_if: kRejected (errorCode=5) 
+end
+
+@enduml

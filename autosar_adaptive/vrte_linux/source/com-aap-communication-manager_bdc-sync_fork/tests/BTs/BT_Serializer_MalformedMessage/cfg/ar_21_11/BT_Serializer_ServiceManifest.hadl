@@ -1,0 +1,32 @@
+import AUTOSAR.StdTypes.int8_t
+import AUTOSAR.StdTypes.int16_t
+import AUTOSAR.StdTypes.int32_t
+import AUTOSAR.StdTypes.uint8_t
+import AUTOSAR.StdTypes.string
+
+package com.testing.bt.serializer_malformed {
+
+    struct DataStruct {
+        DataInt8  of int8_t
+        DataInt16 of int16_t
+        DataInt32 of int32_t
+    }
+
+    typedef U8Array of array<uint8_t,10>
+    typedef TestVariant of variant<DataStruct, string, U8Array>
+
+    interface IAppMalformedMessage namespace com.testing.bt.serializer_malformed {
+        event DataApp_Struct of DataStruct
+        event DataApp_String of string
+        event DataApp_Array of U8Array
+        event DataApp_Variant of TestVariant
+    }
+
+    component app1 {
+        require rp_app1_IAppMalformedMessage id single for IAppMalformedMessage
+    }
+
+    component app2 {
+        provide rp_app2_IAppMalformedMessage id single for IAppMalformedMessage
+    }
+}

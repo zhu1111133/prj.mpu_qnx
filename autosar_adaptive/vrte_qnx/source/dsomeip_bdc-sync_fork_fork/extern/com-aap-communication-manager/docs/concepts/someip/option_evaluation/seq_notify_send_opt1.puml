@@ -1,0 +1,31 @@
+@startuml send_notify_opt1
+title Send notify on option 1
+hide footbox
+
+'Define participants
+box
+actor user_code
+participant "MyEventA :\nEventProviderSomeIp" as eventA
+end box
+box
+participant IpcGateway
+participant dsomeip
+end box
+boundary network
+
+user_code -> eventA : Allocate(data)
+user_code -> eventA : Send(data)
+eventA -> eventA : message = create_dsomeip_message(ids, data)
+note over eventA : session?
+eventA ->> IpcGateway : IPC[message]
+eventA --> user_code
+IpcGateway -> dsomeip : send_message(message)
+alt unicast
+    dsomeip ->> network : subsriber1Dest[event message]
+    dsomeip ->> network : subsriber2Dest[event message]
+else multicast
+    dsomeip ->> network : multicastDest[event message]
+end
+
+
+@enduml

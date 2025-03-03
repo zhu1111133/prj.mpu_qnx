@@ -1,0 +1,43 @@
+@startuml Global Supervision - State Machine
+footer File: %filename()
+
+state kDeactivated #LightGray : Inactive
+
+state " " as Active #White {
+    state kOk #LightGreen : Error free
+    state kFailed #Yellow : Error in debouncing
+    state kExpired #Pink : Error debounced
+    state kStopped #Red : Send notification
+
+    [*] --> kOk
+    [*] -[#red]-> kStopped : Global Supervision \n data loss
+
+    kOk -[#orange]-> kFailed : [toFailed]
+    kOk -[#red]-> kExpired : [toExpired]
+    kOk -[#red]-> kStopped : [toStopped]
+
+    kFailed -[#green]-> kOk : [toOk]
+    kFailed -[#red]-> kExpired : [toExpired]
+    kFailed -[#red]-> kStopped : [toStopped]
+    
+    kExpired -[#green]-> kOk : [toOk]
+    kExpired -[#orange]-> kFailed : [toFailed]
+    kExpired -[#red]-> kStopped : [toStopped]
+
+    kStopped -[#green]-> kOk : [toOk]
+    kStopped -[#orange]-> kFailed : [toFailed]
+}
+
+[*] --> kDeactivated
+
+kDeactivated --> Active : __At least ONE__ Local Supervision __[Ok|Failed|Expired]__
+Active --> kDeactivated : __ALL__ Local Supervisions __Deactivated__
+
+legend right
+    [toOk] __At least ONE__ Local Supervision __Ok__ AND __NO__ Local Supervision __[Failed|Expired]__
+    [toFailed] __At least ONE__ Local Supervision __Failed__ AND __NO__ Local Supervision __Expired__
+    [toExpired] __At least ONE__ Local Supervision __Expired__ AND expired supervision __tolerance in debouncing__
+    [toStopped] (__At least ONE__ Local Supervision __Expired__ AND expired supervision __tolerance lapsed__) OR Data loss
+endlegend
+
+@enduml

@@ -1,0 +1,3115 @@
+file = {
+  name = null
+  refId = null
+  contextKey = null
+  fileName = SOMEIP_ma1
+  structureNode = SOMEIP null: 4.2
+  containers = {
+    container = {
+      name = received_tp
+      contextKey = []
+      many = true
+      structureContainer = received_tp [8] : ReceivedTP [null] : NONE
+      datanodes = {
+        node = {
+          name = ReceivedTP
+          refId = /aubist/ma1_pkg/MachineDesign_MA1
+          contextKey = null
+          structureNode = ReceivedTP [null] : NONE
+          attributes = {
+            attribute = {
+              name = udp_maximum_receive_buffer_size
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = udp_maximum_receive_buffer_size [0] : uint
+              values = [3]
+            }
+            attribute = {
+              name = udp_cancel_overlapped_data
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = udp_cancel_overlapped_data [1] : bool
+              values = [0]
+            }
+            attribute = {
+              name = wait_timer_for_segmented_data
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = wait_timer_for_segmented_data [2] : uint
+              values = [4200]
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = machine_settings
+      contextKey = []
+      many = true
+      structureContainer = machine_settings [9] : MachineSettings [null] : NONE
+      datanodes = {
+        node = {
+          name = MachineSettings
+          refId = /aubist/ma1_pkg/MachineDesign_MA1
+          contextKey = null
+          structureNode = MachineSettings [null] : NONE
+          attributes = {
+            attribute = {
+              name = sd_collection_timeout
+              datatype = double
+              enumtype = null
+              many = false
+              structureAttribute = sd_collection_timeout [1] : double
+              values = [0.1]
+            }
+            attribute = {
+              name = max_tx_buffer_size_for_someip_msg
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = max_tx_buffer_size_for_someip_msg [0] : uint
+              values = [99]
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = thread_config
+      contextKey = []
+      many = true
+      structureContainer = thread_config [6] : ThreadConfig [null] : NONE
+      datanodes = {
+        node = {
+          name = ThreadConfig
+          refId = 
+          contextKey = null
+          structureNode = ThreadConfig [null] : NONE
+          attributes = {
+            attribute = {
+              name = is_aa
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = is_aa [0] : bool
+              values = [1]
+            }
+            attribute = {
+              name = max_threads
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = max_threads [1] : int
+              values = [42]
+            }
+            attribute = {
+              name = max_timers
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = max_timers [2] : int
+              values = [43]
+            }
+            attribute = {
+              name = max_dispatchers
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = max_dispatchers [3] : int
+              values = [44]
+            }
+            attribute = {
+              name = dispatch_queue_limit
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = dispatch_queue_limit [4] : int
+              values = [45]
+            }
+          }
+        }
+        node = {
+          name = ThreadConfig
+          refId = 
+          contextKey = null
+          structureNode = ThreadConfig [null] : NONE
+          attributes = {
+            attribute = {
+              name = is_aa
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = is_aa [0] : bool
+              values = [0]
+            }
+            attribute = {
+              name = max_threads
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = max_threads [1] : int
+              values = [255]
+            }
+            attribute = {
+              name = max_timers
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = max_timers [2] : int
+              values = [255]
+            }
+            attribute = {
+              name = max_dispatchers
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = max_dispatchers [3] : int
+              values = [255]
+            }
+            attribute = {
+              name = dispatch_queue_limit
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = dispatch_queue_limit [4] : int
+              values = [100]
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = applications
+      contextKey = []
+      many = true
+      structureContainer = applications [7] : Application [null] : NONE
+      datanodes = {
+        node = {
+          name = Application
+          refId = 
+          contextKey = null
+          structureNode = Application [null] : NONE
+          attributes = {
+            attribute = {
+              name = name
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = name [0] : string
+              values = [/COMSIPGATEWAY]
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = services
+      contextKey = []
+      many = true
+      structureContainer = services [3] : Service [null] : NONE
+      datanodes = {
+        node = {
+          name = Service
+          refId = 
+          contextKey = null
+          structureNode = Service [null] : NONE
+          attributes = {
+            attribute = {
+              name = service_id
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = service_id [0] : int
+              values = [99]
+            }
+            attribute = {
+              name = instance_id
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = instance_id [1] : int
+              values = [19]
+            }
+            attribute = {
+              name = major
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = major [3] : int
+              values = [1]
+            }
+            attribute = {
+              name = minor
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = minor [4] : int
+              values = [0]
+            }
+            attribute = {
+              name = cyclic_offer
+              datatype = double
+              enumtype = null
+              many = false
+              structureAttribute = cyclic_offer [11] : double
+              values = [2.0]
+            }
+            attribute = {
+              name = offer_ttl
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = offer_ttl [13] : int
+              values = [10]
+            }
+            attribute = {
+              name = static_sd_enable
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = static_sd_enable [6] : bool
+              values = [1]
+            }
+          }
+          containers = {
+            container = {
+              name = vlans
+              contextKey = []
+              many = true
+              structureContainer = vlans [5] : VLAN [null] : NONE
+              datanodes = {
+                node = {
+                  name = VLAN
+                  refId = 
+                  contextKey = null
+                  structureNode = VLAN [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = src_ipv4_address
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = src_ipv4_address [0] : string
+                      values = [192.168.111.10]
+                    }
+                    attribute = {
+                      name = udp_collection_buffer_size_threshold
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_buffer_size_threshold [6] : int
+                      values = [129]
+                    }
+                  }
+                  containers = {
+                    container = {
+                      name = src_port
+                      contextKey = []
+                      many = true
+                      structureContainer = src_port [3] : SrcPort [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = SrcPort
+                          refId = 
+                          contextKey = null
+                          structureNode = SrcPort [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = src_unreliable_port
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = src_unreliable_port [0] : int
+                              values = [33111]
+                            }
+                            attribute = {
+                              name = src_unreliable_port_priority
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = src_unreliable_port_priority [1] : int
+                              values = [7]
+                            }
+                          }
+                        }
+                      }
+                    }
+                    container = {
+                      name = service_discovery
+                      contextKey = []
+                      many = true
+                      structureContainer = service_discovery [4] : ServiceDiscovery [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = ServiceDiscovery
+                          refId = 
+                          contextKey = null
+                          structureNode = ServiceDiscovery [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = sd_dst_ipv4_multicast_address
+                              datatype = string
+                              enumtype = null
+                              many = false
+                              structureAttribute = sd_dst_ipv4_multicast_address [0] : string
+                              values = [224.244.224.245]
+                            }
+                            attribute = {
+                              name = sd_port
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = sd_port [1] : int
+                              values = [30491]
+                            }
+                            attribute = {
+                              name = network_mask
+                              datatype = string
+                              enumtype = null
+                              many = false
+                              structureAttribute = network_mask [3] : string
+                              values = [255.255.255.0]
+                            }
+                          }
+                        }
+                      }
+                    }
+                    container = {
+                      name = keep_alive
+                      contextKey = []
+                      many = true
+                      structureContainer = keep_alive [5] : KeepAlive [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = KeepAlive
+                          refId = 
+                          contextKey = null
+                          structureNode = KeepAlive [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = enable
+                              datatype = bool
+                              enumtype = null
+                              many = false
+                              structureAttribute = enable [3] : bool
+                              values = [0]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+                node = {
+                  name = VLAN
+                  refId = 
+                  contextKey = null
+                  structureNode = VLAN [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = src_ipv4_address
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = src_ipv4_address [0] : string
+                      values = [192.168.111.12]
+                    }
+                    attribute = {
+                      name = udp_collection_buffer_size_threshold
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_buffer_size_threshold [6] : int
+                      values = [129]
+                    }
+                  }
+                  containers = {
+                    container = {
+                      name = src_port
+                      contextKey = []
+                      many = true
+                      structureContainer = src_port [3] : SrcPort [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = SrcPort
+                          refId = 
+                          contextKey = null
+                          structureNode = SrcPort [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = src_unreliable_port
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = src_unreliable_port [0] : int
+                              values = [33115]
+                            }
+                          }
+                        }
+                      }
+                    }
+                    container = {
+                      name = service_discovery
+                      contextKey = []
+                      many = true
+                      structureContainer = service_discovery [4] : ServiceDiscovery [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = ServiceDiscovery
+                          refId = 
+                          contextKey = null
+                          structureNode = ServiceDiscovery [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = sd_dst_ipv4_multicast_address
+                              datatype = string
+                              enumtype = null
+                              many = false
+                              structureAttribute = sd_dst_ipv4_multicast_address [0] : string
+                              values = [224.244.224.245]
+                            }
+                            attribute = {
+                              name = sd_port
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = sd_port [1] : int
+                              values = [30491]
+                            }
+                            attribute = {
+                              name = network_mask
+                              datatype = string
+                              enumtype = null
+                              many = false
+                              structureAttribute = network_mask [3] : string
+                              values = [255.255.255.0]
+                            }
+                          }
+                        }
+                      }
+                    }
+                    container = {
+                      name = keep_alive
+                      contextKey = []
+                      many = true
+                      structureContainer = keep_alive [5] : KeepAlive [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = KeepAlive
+                          refId = 
+                          contextKey = null
+                          structureNode = KeepAlive [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = enable
+                              datatype = bool
+                              enumtype = null
+                              many = false
+                              structureAttribute = enable [3] : bool
+                              values = [0]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            container = {
+              name = initial_offer
+              contextKey = []
+              many = true
+              structureContainer = initial_offer [9] : InitialSdDelayConfig [null] : NONE
+              datanodes = {
+                node = {
+                  name = InitialSdDelayConfig
+                  refId = 
+                  contextKey = null
+                  structureNode = InitialSdDelayConfig [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = minimum
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = minimum [0] : double
+                      values = [0.01]
+                    }
+                    attribute = {
+                      name = maximum
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = maximum [1] : double
+                      values = [0.1]
+                    }
+                    attribute = {
+                      name = repetition_base
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = repetition_base [2] : double
+                      values = [0.2]
+                    }
+                    attribute = {
+                      name = repetition_max
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = repetition_max [3] : uint
+                      values = [255]
+                    }
+                  }
+                }
+              }
+            }
+            container = {
+              name = request_response
+              contextKey = []
+              many = true
+              structureContainer = request_response [12] : RequestResponse [null] : NONE
+              datanodes = {
+                node = {
+                  name = RequestResponse
+                  refId = 
+                  contextKey = null
+                  structureNode = RequestResponse [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = minimum
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = minimum [0] : double
+                      values = [1.5]
+                    }
+                    attribute = {
+                      name = maximum
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = maximum [1] : double
+                      values = [1.5]
+                    }
+                  }
+                }
+              }
+            }
+            container = {
+              name = events
+              contextKey = []
+              many = true
+              structureContainer = events [15] : Event [null] : NONE
+              datanodes = {
+                node = {
+                  name = Event
+                  refId = 
+                  contextKey = null
+                  structureNode = Event [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = event_id
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_id [0] : int
+                      values = [32769]
+                    }
+                    attribute = {
+                      name = is_field
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_field [1] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = is_reliable
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_reliable [2] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = event_burstSize
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_burstSize [3] : int
+                      values = [10]
+                    }
+                    attribute = {
+                      name = event_maximum_segment_length
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_maximum_segment_length [4] : int
+                      values = [1392]
+                    }
+                    attribute = {
+                      name = event_separation_time
+                      datatype = float
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_separation_time [5] : float
+                      values = [0.0]
+                    }
+                    attribute = {
+                      name = session_handling
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = session_handling [6] : string
+                      values = [SESSION-HANDLING-ACTIVE]
+                    }
+                    attribute = {
+                      name = udp_collection_trigger
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_trigger [7] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = udp_collection_buffer_timeout
+                      datatype = float
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_buffer_timeout [8] : float
+                      values = [3.0]
+                    }
+                    attribute = {
+                      name = serializer
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializer [9] : string
+                      values = [someip]
+                    }
+                  }
+                }
+                node = {
+                  name = Event
+                  refId = 
+                  contextKey = null
+                  structureNode = Event [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = event_id
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_id [0] : int
+                      values = [32770]
+                    }
+                    attribute = {
+                      name = is_field
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_field [1] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = is_reliable
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_reliable [2] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = event_burstSize
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_burstSize [3] : int
+                      values = [11]
+                    }
+                    attribute = {
+                      name = event_maximum_segment_length
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_maximum_segment_length [4] : int
+                      values = [1392]
+                    }
+                    attribute = {
+                      name = event_separation_time
+                      datatype = float
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_separation_time [5] : float
+                      values = [0.0]
+                    }
+                    attribute = {
+                      name = session_handling
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = session_handling [6] : string
+                      values = [SESSION-HANDLING-ACTIVE]
+                    }
+                    attribute = {
+                      name = udp_collection_trigger
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_trigger [7] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = udp_collection_buffer_timeout
+                      datatype = float
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_buffer_timeout [8] : float
+                      values = [3.0]
+                    }
+                    attribute = {
+                      name = serializer
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializer [9] : string
+                      values = [someip]
+                    }
+                  }
+                }
+                node = {
+                  name = Event
+                  refId = 
+                  contextKey = null
+                  structureNode = Event [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = event_id
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_id [0] : int
+                      values = [35768]
+                    }
+                    attribute = {
+                      name = is_field
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_field [1] : bool
+                      values = [1]
+                    }
+                    attribute = {
+                      name = is_reliable
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_reliable [2] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = event_burstSize
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_burstSize [3] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = event_maximum_segment_length
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_maximum_segment_length [4] : int
+                      values = [1392]
+                    }
+                    attribute = {
+                      name = event_separation_time
+                      datatype = float
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_separation_time [5] : float
+                      values = [0.0]
+                    }
+                    attribute = {
+                      name = session_handling
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = session_handling [6] : string
+                      values = [SESSION-HANDLING-ACTIVE]
+                    }
+                    attribute = {
+                      name = udp_collection_trigger
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_trigger [7] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = udp_collection_buffer_timeout
+                      datatype = float
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_buffer_timeout [8] : float
+                      values = [3.0]
+                    }
+                    attribute = {
+                      name = serializer
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializer [9] : string
+                      values = [someip]
+                    }
+                  }
+                }
+                node = {
+                  name = Event
+                  refId = 
+                  contextKey = null
+                  structureNode = Event [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = event_id
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_id [0] : int
+                      values = [35772]
+                    }
+                    attribute = {
+                      name = is_field
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_field [1] : bool
+                      values = [1]
+                    }
+                    attribute = {
+                      name = is_reliable
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_reliable [2] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = event_burstSize
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_burstSize [3] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = event_maximum_segment_length
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_maximum_segment_length [4] : int
+                      values = [1392]
+                    }
+                    attribute = {
+                      name = event_separation_time
+                      datatype = float
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_separation_time [5] : float
+                      values = [0.0]
+                    }
+                    attribute = {
+                      name = session_handling
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = session_handling [6] : string
+                      values = [SESSION-HANDLING-ACTIVE]
+                    }
+                    attribute = {
+                      name = udp_collection_trigger
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_trigger [7] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = udp_collection_buffer_timeout
+                      datatype = float
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_buffer_timeout [8] : float
+                      values = [3.0]
+                    }
+                    attribute = {
+                      name = serializer
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializer [9] : string
+                      values = [someip]
+                    }
+                  }
+                }
+                node = {
+                  name = Event
+                  refId = 
+                  contextKey = null
+                  structureNode = Event [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = event_id
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_id [0] : int
+                      values = [35775]
+                    }
+                    attribute = {
+                      name = is_field
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_field [1] : bool
+                      values = [1]
+                    }
+                    attribute = {
+                      name = is_reliable
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_reliable [2] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = event_burstSize
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_burstSize [3] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = event_maximum_segment_length
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_maximum_segment_length [4] : int
+                      values = [1392]
+                    }
+                    attribute = {
+                      name = event_separation_time
+                      datatype = float
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_separation_time [5] : float
+                      values = [0.0]
+                    }
+                    attribute = {
+                      name = session_handling
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = session_handling [6] : string
+                      values = [SESSION-HANDLING-ACTIVE]
+                    }
+                    attribute = {
+                      name = udp_collection_trigger
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_trigger [7] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = udp_collection_buffer_timeout
+                      datatype = float
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_buffer_timeout [8] : float
+                      values = [3.0]
+                    }
+                    attribute = {
+                      name = serializer
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializer [9] : string
+                      values = [someip]
+                    }
+                  }
+                }
+                node = {
+                  name = Event
+                  refId = 
+                  contextKey = null
+                  structureNode = Event [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = event_id
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_id [0] : int
+                      values = [35778]
+                    }
+                    attribute = {
+                      name = is_field
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_field [1] : bool
+                      values = [1]
+                    }
+                    attribute = {
+                      name = is_reliable
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_reliable [2] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = event_burstSize
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_burstSize [3] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = event_maximum_segment_length
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_maximum_segment_length [4] : int
+                      values = [1392]
+                    }
+                    attribute = {
+                      name = event_separation_time
+                      datatype = float
+                      enumtype = null
+                      many = false
+                      structureAttribute = event_separation_time [5] : float
+                      values = [0.0]
+                    }
+                    attribute = {
+                      name = session_handling
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = session_handling [6] : string
+                      values = [SESSION-HANDLING-ACTIVE]
+                    }
+                    attribute = {
+                      name = udp_collection_trigger
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_trigger [7] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = udp_collection_buffer_timeout
+                      datatype = float
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_buffer_timeout [8] : float
+                      values = [3.0]
+                    }
+                    attribute = {
+                      name = serializer
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializer [9] : string
+                      values = [someip]
+                    }
+                  }
+                }
+              }
+            }
+            container = {
+              name = methods
+              contextKey = []
+              many = true
+              structureContainer = methods [16] : Method [null] : NONE
+              datanodes = {
+                node = {
+                  name = Method
+                  refId = 
+                  contextKey = null
+                  structureNode = Method [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = method_id
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_id [0] : int
+                      values = [3001]
+                    }
+                    attribute = {
+                      name = is_field
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_field [1] : bool
+                      values = [1]
+                    }
+                    attribute = {
+                      name = is_reliable
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_reliable [2] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = method_burstSize_response
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_burstSize_response [3] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = method_maximum_segment_length_response
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_maximum_segment_length_response [5] : int
+                      values = [1392]
+                    }
+                    attribute = {
+                      name = method_separation_time_response
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_separation_time_response [7] : double
+                      values = [0.0]
+                    }
+                    attribute = {
+                      name = udp_collection_trigger
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_trigger [9] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = udp_collection_buffer_timeout
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_buffer_timeout [10] : double
+                      values = [3.0]
+                    }
+                  }
+                }
+                node = {
+                  name = Method
+                  refId = 
+                  contextKey = null
+                  structureNode = Method [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = method_id
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_id [0] : int
+                      values = [3002]
+                    }
+                    attribute = {
+                      name = is_field
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_field [1] : bool
+                      values = [1]
+                    }
+                    attribute = {
+                      name = is_reliable
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_reliable [2] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = method_burstSize_response
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_burstSize_response [3] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = method_maximum_segment_length_response
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_maximum_segment_length_response [5] : int
+                      values = [1392]
+                    }
+                    attribute = {
+                      name = method_separation_time_response
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_separation_time_response [7] : double
+                      values = [0.0]
+                    }
+                    attribute = {
+                      name = udp_collection_trigger
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_trigger [9] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = udp_collection_buffer_timeout
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_buffer_timeout [10] : double
+                      values = [3.0]
+                    }
+                  }
+                }
+                node = {
+                  name = Method
+                  refId = 
+                  contextKey = null
+                  structureNode = Method [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = method_id
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_id [0] : int
+                      values = [3006]
+                    }
+                    attribute = {
+                      name = is_field
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_field [1] : bool
+                      values = [1]
+                    }
+                    attribute = {
+                      name = is_reliable
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_reliable [2] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = method_burstSize_response
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_burstSize_response [3] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = method_maximum_segment_length_response
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_maximum_segment_length_response [5] : int
+                      values = [1392]
+                    }
+                    attribute = {
+                      name = method_separation_time_response
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_separation_time_response [7] : double
+                      values = [0.0]
+                    }
+                    attribute = {
+                      name = udp_collection_trigger
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_trigger [9] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = udp_collection_buffer_timeout
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_buffer_timeout [10] : double
+                      values = [3.0]
+                    }
+                  }
+                }
+                node = {
+                  name = Method
+                  refId = 
+                  contextKey = null
+                  structureNode = Method [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = method_id
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_id [0] : int
+                      values = [3011]
+                    }
+                    attribute = {
+                      name = is_field
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_field [1] : bool
+                      values = [1]
+                    }
+                    attribute = {
+                      name = is_reliable
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_reliable [2] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = method_burstSize_response
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_burstSize_response [3] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = method_maximum_segment_length_response
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_maximum_segment_length_response [5] : int
+                      values = [1392]
+                    }
+                    attribute = {
+                      name = method_separation_time_response
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_separation_time_response [7] : double
+                      values = [0.0]
+                    }
+                    attribute = {
+                      name = udp_collection_trigger
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_trigger [9] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = udp_collection_buffer_timeout
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_buffer_timeout [10] : double
+                      values = [3.0]
+                    }
+                  }
+                }
+                node = {
+                  name = Method
+                  refId = 
+                  contextKey = null
+                  structureNode = Method [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = method_id
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_id [0] : int
+                      values = [3090]
+                    }
+                    attribute = {
+                      name = is_field
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_field [1] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = is_reliable
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_reliable [2] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = method_burstSize_response
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_burstSize_response [3] : int
+                      values = [13]
+                    }
+                    attribute = {
+                      name = method_maximum_segment_length_response
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_maximum_segment_length_response [5] : int
+                      values = [1392]
+                    }
+                    attribute = {
+                      name = method_separation_time_response
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_separation_time_response [7] : double
+                      values = [0.0]
+                    }
+                    attribute = {
+                      name = udp_collection_trigger
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_trigger [9] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = udp_collection_buffer_timeout
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_buffer_timeout [10] : double
+                      values = [3.0]
+                    }
+                  }
+                }
+                node = {
+                  name = Method
+                  refId = 
+                  contextKey = null
+                  structureNode = Method [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = method_id
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_id [0] : int
+                      values = [4000]
+                    }
+                    attribute = {
+                      name = is_field
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_field [1] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = is_reliable
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_reliable [2] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = method_burstSize_response
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_burstSize_response [3] : int
+                      values = [11]
+                    }
+                    attribute = {
+                      name = method_maximum_segment_length_response
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_maximum_segment_length_response [5] : int
+                      values = [1392]
+                    }
+                    attribute = {
+                      name = method_separation_time_response
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_separation_time_response [7] : double
+                      values = [0.0]
+                    }
+                    attribute = {
+                      name = udp_collection_trigger
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_trigger [9] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = udp_collection_buffer_timeout
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_buffer_timeout [10] : double
+                      values = [3.0]
+                    }
+                  }
+                }
+                node = {
+                  name = Method
+                  refId = 
+                  contextKey = null
+                  structureNode = Method [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = method_id
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_id [0] : int
+                      values = [4010]
+                    }
+                    attribute = {
+                      name = is_field
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_field [1] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = is_reliable
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_reliable [2] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = method_burstSize_response
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_burstSize_response [3] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = method_maximum_segment_length_response
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_maximum_segment_length_response [5] : int
+                      values = [1392]
+                    }
+                    attribute = {
+                      name = method_separation_time_response
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_separation_time_response [7] : double
+                      values = [0.0]
+                    }
+                    attribute = {
+                      name = udp_collection_trigger
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_trigger [9] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = udp_collection_buffer_timeout
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_buffer_timeout [10] : double
+                      values = [3.0]
+                    }
+                  }
+                }
+              }
+            }
+            container = {
+              name = eventgroups
+              contextKey = []
+              many = true
+              structureContainer = eventgroups [17] : EventGroup [null] : NONE
+              datanodes = {
+                node = {
+                  name = EventGroup
+                  refId = 
+                  contextKey = null
+                  structureNode = EventGroup [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = eventgroup_id
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = eventgroup_id [0] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = multicast_threshold
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = multicast_threshold [1] : int
+                      values = [0]
+                    }
+                  }
+                  containers = {
+                    container = {
+                      name = multicast
+                      contextKey = []
+                      many = true
+                      structureContainer = multicast [2] : Multicast [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = Multicast
+                          refId = 
+                          contextKey = null
+                          structureNode = Multicast [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = dst_port
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = dst_port [1] : int
+                              values = [0]
+                            }
+                          }
+                        }
+                      }
+                    }
+                    container = {
+                      name = events
+                      contextKey = []
+                      many = true
+                      structureContainer = events [3] : EventID [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = EventID
+                          refId = 
+                          contextKey = null
+                          structureNode = EventID [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = event_id
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = event_id [0] : int
+                              values = [32769]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+                node = {
+                  name = EventGroup
+                  refId = 
+                  contextKey = null
+                  structureNode = EventGroup [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = eventgroup_id
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = eventgroup_id [0] : int
+                      values = [2]
+                    }
+                    attribute = {
+                      name = multicast_threshold
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = multicast_threshold [1] : int
+                      values = [0]
+                    }
+                  }
+                  containers = {
+                    container = {
+                      name = multicast
+                      contextKey = []
+                      many = true
+                      structureContainer = multicast [2] : Multicast [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = Multicast
+                          refId = 
+                          contextKey = null
+                          structureNode = Multicast [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = dst_port
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = dst_port [1] : int
+                              values = [0]
+                            }
+                          }
+                        }
+                      }
+                    }
+                    container = {
+                      name = events
+                      contextKey = []
+                      many = true
+                      structureContainer = events [3] : EventID [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = EventID
+                          refId = 
+                          contextKey = null
+                          structureNode = EventID [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = event_id
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = event_id [0] : int
+                              values = [32770]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+                node = {
+                  name = EventGroup
+                  refId = 
+                  contextKey = null
+                  structureNode = EventGroup [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = eventgroup_id
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = eventgroup_id [0] : int
+                      values = [3]
+                    }
+                    attribute = {
+                      name = multicast_threshold
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = multicast_threshold [1] : int
+                      values = [0]
+                    }
+                  }
+                  containers = {
+                    container = {
+                      name = multicast
+                      contextKey = []
+                      many = true
+                      structureContainer = multicast [2] : Multicast [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = Multicast
+                          refId = 
+                          contextKey = null
+                          structureNode = Multicast [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = dst_port
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = dst_port [1] : int
+                              values = [0]
+                            }
+                          }
+                        }
+                      }
+                    }
+                    container = {
+                      name = events
+                      contextKey = []
+                      many = true
+                      structureContainer = events [3] : EventID [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = EventID
+                          refId = 
+                          contextKey = null
+                          structureNode = EventID [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = event_id
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = event_id [0] : int
+                              values = [35768]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+                node = {
+                  name = EventGroup
+                  refId = 
+                  contextKey = null
+                  structureNode = EventGroup [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = eventgroup_id
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = eventgroup_id [0] : int
+                      values = [4]
+                    }
+                    attribute = {
+                      name = multicast_threshold
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = multicast_threshold [1] : int
+                      values = [0]
+                    }
+                  }
+                  containers = {
+                    container = {
+                      name = multicast
+                      contextKey = []
+                      many = true
+                      structureContainer = multicast [2] : Multicast [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = Multicast
+                          refId = 
+                          contextKey = null
+                          structureNode = Multicast [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = dst_port
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = dst_port [1] : int
+                              values = [0]
+                            }
+                          }
+                        }
+                      }
+                    }
+                    container = {
+                      name = events
+                      contextKey = []
+                      many = true
+                      structureContainer = events [3] : EventID [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = EventID
+                          refId = 
+                          contextKey = null
+                          structureNode = EventID [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = event_id
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = event_id [0] : int
+                              values = [35772]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+                node = {
+                  name = EventGroup
+                  refId = 
+                  contextKey = null
+                  structureNode = EventGroup [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = eventgroup_id
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = eventgroup_id [0] : int
+                      values = [5]
+                    }
+                    attribute = {
+                      name = multicast_threshold
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = multicast_threshold [1] : int
+                      values = [0]
+                    }
+                  }
+                  containers = {
+                    container = {
+                      name = multicast
+                      contextKey = []
+                      many = true
+                      structureContainer = multicast [2] : Multicast [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = Multicast
+                          refId = 
+                          contextKey = null
+                          structureNode = Multicast [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = dst_port
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = dst_port [1] : int
+                              values = [0]
+                            }
+                          }
+                        }
+                      }
+                    }
+                    container = {
+                      name = events
+                      contextKey = []
+                      many = true
+                      structureContainer = events [3] : EventID [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = EventID
+                          refId = 
+                          contextKey = null
+                          structureNode = EventID [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = event_id
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = event_id [0] : int
+                              values = [35775]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+                node = {
+                  name = EventGroup
+                  refId = 
+                  contextKey = null
+                  structureNode = EventGroup [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = eventgroup_id
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = eventgroup_id [0] : int
+                      values = [6]
+                    }
+                    attribute = {
+                      name = multicast_threshold
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = multicast_threshold [1] : int
+                      values = [0]
+                    }
+                  }
+                  containers = {
+                    container = {
+                      name = multicast
+                      contextKey = []
+                      many = true
+                      structureContainer = multicast [2] : Multicast [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = Multicast
+                          refId = 
+                          contextKey = null
+                          structureNode = Multicast [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = dst_port
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = dst_port [1] : int
+                              values = [0]
+                            }
+                          }
+                        }
+                      }
+                    }
+                    container = {
+                      name = events
+                      contextKey = []
+                      many = true
+                      structureContainer = events [3] : EventID [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = EventID
+                          refId = 
+                          contextKey = null
+                          structureNode = EventID [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = event_id
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = event_id [0] : int
+                              values = [35778]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            container = {
+              name = static_sd_config
+              contextKey = []
+              many = true
+              structureContainer = static_sd_config [7] : StaticSdConfig [null] : NONE
+              datanodes = {
+                node = {
+                  name = StaticSdConfig
+                  refId = 
+                  contextKey = null
+                  structureNode = StaticSdConfig [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = static_sd_src_ipv4_address
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = static_sd_src_ipv4_address [0] : string
+                      values = [192.168.6.1]
+                    }
+                    attribute = {
+                      name = static_sd_src_ipv4_address_priority
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = static_sd_src_ipv4_address_priority [1] : int
+                      values = [1]
+                    }
+                  }
+                  containers = {
+                    container = {
+                      name = static_sd_src_port
+                      contextKey = []
+                      many = true
+                      structureContainer = static_sd_src_port [2] : StaticSdSrcPort [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = StaticSdSrcPort
+                          refId = 
+                          contextKey = null
+                          structureNode = StaticSdSrcPort [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = static_sd_src_unreliable_port
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = static_sd_src_unreliable_port [0] : int
+                              values = [1241]
+                            }
+                            attribute = {
+                              name = static_sd_src_unreliable_port_priority
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = static_sd_src_unreliable_port_priority [1] : int
+                              values = [1]
+                            }
+                            attribute = {
+                              name = static_sd_src_reliable_port
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = static_sd_src_reliable_port [2] : int
+                              values = [1240]
+                            }
+                            attribute = {
+                              name = static_sd_src_reliable_port_priority
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = static_sd_src_reliable_port_priority [3] : int
+                              values = [6]
+                            }
+                          }
+                        }
+                      }
+                    }
+                    container = {
+                      name = static_sd_destination_lists
+                      contextKey = []
+                      many = true
+                      structureContainer = static_sd_destination_lists [7] : StaticSdDestinationList [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = StaticSdDestinationList
+                          refId = 
+                          contextKey = null
+                          structureNode = StaticSdDestinationList [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = static_sd_dst_ipv4_address
+                              datatype = string
+                              enumtype = null
+                              many = false
+                              structureAttribute = static_sd_dst_ipv4_address [0] : string
+                              values = [192.168.6.0]
+                            }
+                          }
+                          containers = {
+                            container = {
+                              name = static_sd_dst_port
+                              contextKey = []
+                              many = true
+                              structureContainer = static_sd_dst_port [1] : StaticSdDstPort [null] : NONE
+                              datanodes = {
+                                node = {
+                                  name = StaticSdDstPort
+                                  refId = 
+                                  contextKey = null
+                                  structureNode = StaticSdDstPort [null] : NONE
+                                  attributes = {
+                                    attribute = {
+                                      name = static_sd_dst_unreliable_port
+                                      datatype = int
+                                      enumtype = null
+                                      many = false
+                                      structureAttribute = static_sd_dst_unreliable_port [0] : int
+                                      values = [1240]
+                                    }
+                                    attribute = {
+                                      name = static_sd_dst_reliable_port
+                                      datatype = int
+                                      enumtype = null
+                                      many = false
+                                      structureAttribute = static_sd_dst_reliable_port [1] : int
+                                      values = [1241]
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                        node = {
+                          name = StaticSdDestinationList
+                          refId = 
+                          contextKey = null
+                          structureNode = StaticSdDestinationList [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = static_sd_dst_ipv4_address
+                              datatype = string
+                              enumtype = null
+                              many = false
+                              structureAttribute = static_sd_dst_ipv4_address [0] : string
+                              values = [192.168.111.11]
+                            }
+                          }
+                          containers = {
+                            container = {
+                              name = static_sd_dst_port
+                              contextKey = []
+                              many = true
+                              structureContainer = static_sd_dst_port [1] : StaticSdDstPort [null] : NONE
+                              datanodes = {
+                                node = {
+                                  name = StaticSdDstPort
+                                  refId = 
+                                  contextKey = null
+                                  structureNode = StaticSdDstPort [null] : NONE
+                                  attributes = {
+                                    attribute = {
+                                      name = static_sd_dst_unreliable_port
+                                      datatype = int
+                                      enumtype = null
+                                      many = false
+                                      structureAttribute = static_sd_dst_unreliable_port [0] : int
+                                      values = [5000]
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                        node = {
+                          name = StaticSdDestinationList
+                          refId = 
+                          contextKey = null
+                          structureNode = StaticSdDestinationList [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = static_sd_dst_ipv4_address
+                              datatype = string
+                              enumtype = null
+                              many = false
+                              structureAttribute = static_sd_dst_ipv4_address [0] : string
+                              values = [192.168.111.12]
+                            }
+                          }
+                          containers = {
+                            container = {
+                              name = static_sd_dst_port
+                              contextKey = []
+                              many = true
+                              structureContainer = static_sd_dst_port [1] : StaticSdDstPort [null] : NONE
+                              datanodes = {
+                                node = {
+                                  name = StaticSdDstPort
+                                  refId = 
+                                  contextKey = null
+                                  structureNode = StaticSdDstPort [null] : NONE
+                                  attributes = {
+                                    attribute = {
+                                      name = static_sd_dst_unreliable_port
+                                      datatype = int
+                                      enumtype = null
+                                      many = false
+                                      structureAttribute = static_sd_dst_unreliable_port [0] : int
+                                      values = [7000]
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            container = {
+              name = so_rcv_buf
+              contextKey = []
+              many = true
+              structureContainer = so_rcv_buf [8] : SoRcvBuf [null] : NONE
+              datanodes = {
+                node = {
+                  name = SoRcvBuf
+                  refId = 
+                  contextKey = null
+                  structureNode = SoRcvBuf [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = so_rcv_buf_for_unreliable_port
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = so_rcv_buf_for_unreliable_port [0] : int
+                      values = [4444]
+                    }
+                    attribute = {
+                      name = so_rcv_buf_for_reliable_port
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = so_rcv_buf_for_reliable_port [1] : int
+                      values = [5555]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = Service
+          refId = 
+          contextKey = null
+          structureNode = Service [null] : NONE
+          attributes = {
+            attribute = {
+              name = service_id
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = service_id [0] : int
+              values = [98]
+            }
+            attribute = {
+              name = instance_id
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = instance_id [1] : int
+              values = [18]
+            }
+            attribute = {
+              name = major
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = major [3] : int
+              values = [1]
+            }
+            attribute = {
+              name = minor
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = minor [4] : int
+              values = [0]
+            }
+            attribute = {
+              name = cyclic_offer
+              datatype = double
+              enumtype = null
+              many = false
+              structureAttribute = cyclic_offer [11] : double
+              values = [4.0]
+            }
+            attribute = {
+              name = offer_ttl
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = offer_ttl [13] : int
+              values = [11]
+            }
+            attribute = {
+              name = static_sd_enable
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = static_sd_enable [6] : bool
+              values = [1]
+            }
+          }
+          containers = {
+            container = {
+              name = vlans
+              contextKey = []
+              many = true
+              structureContainer = vlans [5] : VLAN [null] : NONE
+              datanodes = {
+                node = {
+                  name = VLAN
+                  refId = 
+                  contextKey = null
+                  structureNode = VLAN [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = src_ipv4_address
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = src_ipv4_address [0] : string
+                      values = [192.168.111.17]
+                    }
+                    attribute = {
+                      name = udp_collection_buffer_size_threshold
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_buffer_size_threshold [6] : int
+                      values = [1400]
+                    }
+                  }
+                  containers = {
+                    container = {
+                      name = src_port
+                      contextKey = []
+                      many = true
+                      structureContainer = src_port [3] : SrcPort [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = SrcPort
+                          refId = 
+                          contextKey = null
+                          structureNode = SrcPort [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = src_unreliable_port
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = src_unreliable_port [0] : int
+                              values = [33117]
+                            }
+                            attribute = {
+                              name = src_reliable_port
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = src_reliable_port [2] : int
+                              values = [33118]
+                            }
+                          }
+                        }
+                      }
+                    }
+                    container = {
+                      name = service_discovery
+                      contextKey = []
+                      many = true
+                      structureContainer = service_discovery [4] : ServiceDiscovery [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = ServiceDiscovery
+                          refId = 
+                          contextKey = null
+                          structureNode = ServiceDiscovery [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = sd_dst_ipv4_multicast_address
+                              datatype = string
+                              enumtype = null
+                              many = false
+                              structureAttribute = sd_dst_ipv4_multicast_address [0] : string
+                              values = [224.244.224.248]
+                            }
+                            attribute = {
+                              name = sd_port
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = sd_port [1] : int
+                              values = [30491]
+                            }
+                            attribute = {
+                              name = network_mask
+                              datatype = string
+                              enumtype = null
+                              many = false
+                              structureAttribute = network_mask [3] : string
+                              values = [255.255.255.0]
+                            }
+                          }
+                        }
+                      }
+                    }
+                    container = {
+                      name = keep_alive
+                      contextKey = []
+                      many = true
+                      structureContainer = keep_alive [5] : KeepAlive [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = KeepAlive
+                          refId = 
+                          contextKey = null
+                          structureNode = KeepAlive [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = interval
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = interval [0] : int
+                              values = [7]
+                            }
+                            attribute = {
+                              name = probes_max
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = probes_max [1] : int
+                              values = [2]
+                            }
+                            attribute = {
+                              name = enable
+                              datatype = bool
+                              enumtype = null
+                              many = false
+                              structureAttribute = enable [3] : bool
+                              values = [1]
+                            }
+                            attribute = {
+                              name = time
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = time [2] : int
+                              values = [8]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            container = {
+              name = initial_offer
+              contextKey = []
+              many = true
+              structureContainer = initial_offer [9] : InitialSdDelayConfig [null] : NONE
+              datanodes = {
+                node = {
+                  name = InitialSdDelayConfig
+                  refId = 
+                  contextKey = null
+                  structureNode = InitialSdDelayConfig [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = minimum
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = minimum [0] : double
+                      values = [0.02]
+                    }
+                    attribute = {
+                      name = maximum
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = maximum [1] : double
+                      values = [0.2]
+                    }
+                    attribute = {
+                      name = repetition_base
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = repetition_base [2] : double
+                      values = [0.4]
+                    }
+                    attribute = {
+                      name = repetition_max
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = repetition_max [3] : uint
+                      values = [255]
+                    }
+                  }
+                }
+              }
+            }
+            container = {
+              name = request_response
+              contextKey = []
+              many = true
+              structureContainer = request_response [12] : RequestResponse [null] : NONE
+              datanodes = {
+                node = {
+                  name = RequestResponse
+                  refId = 
+                  contextKey = null
+                  structureNode = RequestResponse [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = minimum
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = minimum [0] : double
+                      values = [1.2]
+                    }
+                    attribute = {
+                      name = maximum
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = maximum [1] : double
+                      values = [1.6]
+                    }
+                  }
+                }
+              }
+            }
+            container = {
+              name = methods
+              contextKey = []
+              many = true
+              structureContainer = methods [16] : Method [null] : NONE
+              datanodes = {
+                node = {
+                  name = Method
+                  refId = 
+                  contextKey = null
+                  structureNode = Method [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = method_id
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_id [0] : int
+                      values = [3001]
+                    }
+                    attribute = {
+                      name = is_field
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_field [1] : bool
+                      values = [1]
+                    }
+                    attribute = {
+                      name = is_reliable
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_reliable [2] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = method_burstSize_response
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_burstSize_response [3] : int
+                      values = [13]
+                    }
+                    attribute = {
+                      name = method_maximum_segment_length_response
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_maximum_segment_length_response [5] : int
+                      values = [1392]
+                    }
+                    attribute = {
+                      name = method_separation_time_response
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_separation_time_response [7] : double
+                      values = [0.0]
+                    }
+                    attribute = {
+                      name = udp_collection_trigger
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_trigger [9] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = udp_collection_buffer_timeout
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_buffer_timeout [10] : double
+                      values = [5.0]
+                    }
+                  }
+                }
+                node = {
+                  name = Method
+                  refId = 
+                  contextKey = null
+                  structureNode = Method [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = method_id
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_id [0] : int
+                      values = [3002]
+                    }
+                    attribute = {
+                      name = is_field
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_field [1] : bool
+                      values = [1]
+                    }
+                    attribute = {
+                      name = is_reliable
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_reliable [2] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = method_burstSize_response
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_burstSize_response [3] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = method_maximum_segment_length_response
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_maximum_segment_length_response [5] : int
+                      values = [1392]
+                    }
+                    attribute = {
+                      name = method_separation_time_response
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_separation_time_response [7] : double
+                      values = [0.0]
+                    }
+                    attribute = {
+                      name = udp_collection_trigger
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_trigger [9] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = udp_collection_buffer_timeout
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_buffer_timeout [10] : double
+                      values = [3.0]
+                    }
+                  }
+                }
+                node = {
+                  name = Method
+                  refId = 
+                  contextKey = null
+                  structureNode = Method [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = method_id
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_id [0] : int
+                      values = [3090]
+                    }
+                    attribute = {
+                      name = is_field
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_field [1] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = is_reliable
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_reliable [2] : bool
+                      values = [1]
+                    }
+                    attribute = {
+                      name = method_burstSize_response
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_burstSize_response [3] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = method_maximum_segment_length_response
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_maximum_segment_length_response [5] : int
+                      values = [1391]
+                    }
+                    attribute = {
+                      name = method_separation_time_response
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_separation_time_response [7] : double
+                      values = [0.2]
+                    }
+                    attribute = {
+                      name = udp_collection_trigger
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_trigger [9] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = udp_collection_buffer_timeout
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_buffer_timeout [10] : double
+                      values = [4.0]
+                    }
+                  }
+                }
+                node = {
+                  name = Method
+                  refId = 
+                  contextKey = null
+                  structureNode = Method [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = method_id
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_id [0] : int
+                      values = [4000]
+                    }
+                    attribute = {
+                      name = is_field
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_field [1] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = is_reliable
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = is_reliable [2] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = method_burstSize_response
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_burstSize_response [3] : int
+                      values = [13]
+                    }
+                    attribute = {
+                      name = method_maximum_segment_length_response
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_maximum_segment_length_response [5] : int
+                      values = [1392]
+                    }
+                    attribute = {
+                      name = method_separation_time_response
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = method_separation_time_response [7] : double
+                      values = [0.4]
+                    }
+                    attribute = {
+                      name = udp_collection_trigger
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_trigger [9] : int
+                      values = [1]
+                    }
+                    attribute = {
+                      name = udp_collection_buffer_timeout
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = udp_collection_buffer_timeout [10] : double
+                      values = [1.0]
+                    }
+                  }
+                }
+              }
+            }
+            container = {
+              name = static_sd_config
+              contextKey = []
+              many = true
+              structureContainer = static_sd_config [7] : StaticSdConfig [null] : NONE
+              datanodes = {
+                node = {
+                  name = StaticSdConfig
+                  refId = 
+                  contextKey = null
+                  structureNode = StaticSdConfig [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = static_sd_src_ipv4_address
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = static_sd_src_ipv4_address [0] : string
+                      values = [192.168.6.3]
+                    }
+                    attribute = {
+                      name = static_sd_src_ipv4_address_priority
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = static_sd_src_ipv4_address_priority [1] : int
+                      values = [3]
+                    }
+                  }
+                  containers = {
+                    container = {
+                      name = static_sd_src_port
+                      contextKey = []
+                      many = true
+                      structureContainer = static_sd_src_port [2] : StaticSdSrcPort [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = StaticSdSrcPort
+                          refId = 
+                          contextKey = null
+                          structureNode = StaticSdSrcPort [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = static_sd_src_unreliable_port
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = static_sd_src_unreliable_port [0] : int
+                              values = [1240]
+                            }
+                            attribute = {
+                              name = static_sd_src_reliable_port
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = static_sd_src_reliable_port [2] : int
+                              values = [33118]
+                            }
+                            attribute = {
+                              name = static_sd_src_reliable_port_priority
+                              datatype = int
+                              enumtype = null
+                              many = false
+                              structureAttribute = static_sd_src_reliable_port_priority [3] : int
+                              values = [7]
+                            }
+                          }
+                        }
+                      }
+                    }
+                    container = {
+                      name = static_sd_destination_lists
+                      contextKey = []
+                      many = true
+                      structureContainer = static_sd_destination_lists [7] : StaticSdDestinationList [null] : NONE
+                      datanodes = {
+                        node = {
+                          name = StaticSdDestinationList
+                          refId = 
+                          contextKey = null
+                          structureNode = StaticSdDestinationList [null] : NONE
+                          attributes = {
+                            attribute = {
+                              name = static_sd_dst_ipv4_address
+                              datatype = string
+                              enumtype = null
+                              many = false
+                              structureAttribute = static_sd_dst_ipv4_address [0] : string
+                              values = [192.168.6.4]
+                            }
+                          }
+                          containers = {
+                            container = {
+                              name = static_sd_dst_port
+                              contextKey = []
+                              many = true
+                              structureContainer = static_sd_dst_port [1] : StaticSdDstPort [null] : NONE
+                              datanodes = {
+                                node = {
+                                  name = StaticSdDstPort
+                                  refId = 
+                                  contextKey = null
+                                  structureNode = StaticSdDstPort [null] : NONE
+                                  attributes = {
+                                    attribute = {
+                                      name = static_sd_dst_unreliable_port
+                                      datatype = int
+                                      enumtype = null
+                                      many = false
+                                      structureAttribute = static_sd_dst_unreliable_port [0] : int
+                                      values = [1242]
+                                    }
+                                    attribute = {
+                                      name = static_sd_dst_reliable_port
+                                      datatype = int
+                                      enumtype = null
+                                      many = false
+                                      structureAttribute = static_sd_dst_reliable_port [1] : int
+                                      values = [1243]
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            container = {
+              name = so_rcv_buf
+              contextKey = []
+              many = true
+              structureContainer = so_rcv_buf [8] : SoRcvBuf [null] : NONE
+              datanodes = {
+                node = {
+                  name = SoRcvBuf
+                  refId = 
+                  contextKey = null
+                  structureNode = SoRcvBuf [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = so_rcv_buf_for_reliable_port
+                      datatype = int
+                      enumtype = null
+                      many = false
+                      structureAttribute = so_rcv_buf_for_reliable_port [1] : int
+                      values = [2222]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,120 @@
+# ********************************************************************************************************************
+# * COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+# * The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+# * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+# * All rights reserved in the event of the grant of a patent, utility model or design.                              *
+#********************************************************************************************************************
+# Extension type template that mirrors a conan package from one artifactory to another artifactory
+#
+# ========================================================================
+
+# ========================================================================
+#                              Parameters
+# ========================================================================
+parameters:
+  - name: Pool
+    type: string
+    default: ""
+
+  - name: PackageName
+    displayName: Name of the conan package
+    type: string
+    default: ""
+
+  - name: ConanRemoteMirrorSrc
+    type: string
+    default: ""
+
+  - name: ConanRemoteMirrorTarget
+    type: string
+    default: ""
+
+  - name: PackageVersion
+    displayName: Version of conan package
+    type: string
+    default: ""
+
+  - name: ConanPackageUser
+    type: string
+    default: "vrte-ci"
+
+  - name: ConanPackageChannel
+    type: string
+    default: ""
+
+    # ---- Parameter that defines Conan Package Revision to be used for download ----
+    # The below table lists the possible values that could be passed for downloading the packages
+    # RREV means recipe revision.
+    # PREV means package revision.
+    # PACKAGE_ID means package variant identified in Conan via the package id information.
+    #
+    #
+    # Reference                                   Meaning/What to Download for lib/1.0@conan/stable          ConanPackageRevision
+    # ---------                                   -------------------------------------------------          --------------------
+    # lib/1.0@conan/stable                        Latest RREV -> All PACKAGE_ID's -> Latest PREV             <Empty>/AllPackageVariants_LatestRevision [ default ]
+    # lib/1.0@conan/stable:PACKAGE_ID             Latest RREV -> Specified PACKAGE_ID -> Latest PREV         :PACKAGE_ID
+    # lib/1.0@conan/stable#RREV                   Specified RREV -> All PACKAGE_ID's -> Latest PREV          #RREV
+    # lib/1.0@conan/stable#RREV:PACKAGE_ID        Specified RREV -> Specified PACKAGE_ID -> Latest PREV      #RREV:PACKAGE_ID
+    # lib/1.0@conan/stable#RREV:PACKAGE_ID#PREV   Specified RREV -> Specified PACKAGE_ID -> Specified PREV   #RREV:PACKAGE_ID#PREV
+    #
+    # For detailed info please refer - https://docs.conan.io/en/latest/versioning/revisions.html
+  - name: ConanRevisionString
+    type: string
+    default: "AllPackageVariants_LatestRevision"
+
+# ========================================================================
+#                              Variables
+# ========================================================================
+variables:
+  imageName: 'ubuntu2004-extended'
+  imageFolder: 'vrte-build-images'
+  imageTag: '2.0.5'
+  serviceEndpoint: 'azure-customer-acr-service-connection-pull'
+
+  releaseRemoteRBDevCloud: "vrte-conan-releases-local"
+  releaseRemoteRBDN: "vrte-rbdn-conan-releases-local"
+  snapshotsRemoteRBDevCloud: "vrte-conan-snapshots-local"
+  snapshotsRemoteRBDN: "vrte-rbdn-conan-snapshots-local"
+
+
+resources:
+  containers:
+    - container: ${{ variables.imageName }}
+      image: ${{ variables.imageFolder }}/${{ variables.imageName }}:${{ variables.imageTag }}
+      endpoint: ${{ variables.serviceEndpoint }}
+      options: --hostname $(Agent.Name) -v /var/hostcache/:/host:rshared
+
+# ========================================================================
+#                              Jobs
+# ========================================================================
+jobs:
+  - job: Mirror_Conan_Package
+    displayName: Mirror Conan Package
+    pool:
+      name: ${{ parameters.Pool }}
+    container: ${{ variables.imageName }}
+
+    steps:
+      - script: |
+          RegexLogin="${{ parameters.ConanRemoteMirrorSrc }}|${{ parameters.ConanRemoteMirrorTarget }}"
+          echo "##vso[task.setvariable variable=conan_remotes_to_login_regex]${RegexLogin}"
+        displayName: 'Set Regex for login'
+
+      - template: ../../common/steps/setup-conan-template.yml
+
+      - script: |
+          if [[ "${{ parameters.ConanRevisionString }}" == "AllPackageVariants_LatestRevision" ]]; then
+            echo "##vso[task.setvariable variable=ConanPackageRevision]"
+          else
+            ConanPackageRevision=$(echo "${{ parameters.ConanRevisionString }}")
+            echo "##vso[task.setvariable variable=ConanPackageRevision]${ConanPackageRevision}"
+          fi
+        displayName: 'Set Conan Package Revision'
+
+      - script: |
+          conan download ${{ parameters.PackageName }}/${{ parameters.PackageVersion }}@${{ parameters.ConanPackageUser }}/${{ parameters.ConanPackageChannel }}$(ConanPackageRevision) -r ${{ parameters.ConanRemoteMirrorSrc }}
+        displayName: 'Download conan package'
+
+      - script: |
+          conan upload ${{ parameters.PackageName }}/${{ parameters.PackageVersion }}@${{ parameters.ConanPackageUser }}/${{ parameters.ConanPackageChannel }} -r ${{ parameters.ConanRemoteMirrorTarget }} --all --confirm --parallel
+        displayName: 'Upload conan package'

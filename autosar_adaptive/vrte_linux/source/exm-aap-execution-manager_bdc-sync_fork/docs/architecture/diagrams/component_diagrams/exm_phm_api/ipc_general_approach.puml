@@ -1,0 +1,29 @@
+@startuml
+
+rectangle EXM as exm{
+    component  [Process State Notifier] as PSN
+    component  [Process State Client] as PSC
+
+    PSN ..[hidden]right. PSC
+}
+
+note bottom of PSN : writes using pIPC
+note bottom of PSC : reads using pIPC
+
+database "shared memory" as shm
+
+PSN .down..> shm : writes\n on demand
+PSC .down..> shm : reads\n within polling\n <routine\n from PHM>
+
+component  [PHM] as PHM
+
+interface "IProcessDataBaseClient" as PDBCLT
+interface "IProcessStateClient" as PSCLT
+
+PSC -up-- PSCLT
+PSC -up-- PDBCLT
+PSCLT <.up. PHM  : use
+PDBCLT <.up. PHM  : use
+
+
+@enduml

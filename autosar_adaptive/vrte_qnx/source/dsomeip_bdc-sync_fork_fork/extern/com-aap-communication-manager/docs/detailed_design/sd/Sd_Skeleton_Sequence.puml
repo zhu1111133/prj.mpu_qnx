@@ -1,0 +1,70 @@
+@startuml Daemon_AraOfferService_Sequence
+!pragma teoz true
+
+title SD: Skeleton Scenarios\n
+
+box Process
+participant "User Code" as User
+participant "Skeleton" as Skeleton
+participant "Runtime (ARA SD Client)" as SdClient
+end box
+
+box Daemon / Gateway
+participant "ARA SD Server" as SdServer
+end box
+
+group Construction
+    User -> Skeleton : construct
+    activate Skeleton
+    Skeleton -> SdClient : registerSkeleton(VersionedServiceId, VersionedInstanceIdentifier)
+    activate SdClient
+    SdClient --> SdServer : RegisterServiceRequest
+    activate SdServer
+    SdClient -> SdClient : block on socket rx
+    SdServer -> SdServer : check OfferService grant 
+    alt OfferService granted
+        SdServer -> SdServer : add entry to\nServiceInfo/instances
+        SdServer --> SdClient : RegisterServiceReply
+        SdClient --> Skeleton: OK
+        Skeleton -> Skeleton : construct Methods, Events, Fields
+        Skeleton -> User
+    else OfferService not granted
+        SdServer --> SdClient : RegisterServiceReply
+        deactivate SdServer
+        return kGrantEnforcementError
+    return throw ComException(kGrantEnforcementError)
+    end
+end
+
+group Offer Service
+    User -> Skeleton : OfferService()
+    activate Skeleton
+    Skeleton -> SdClient : offerService(VersionedServiceId, VersionedInstanceIdentifier)
+    activate SdClient
+    SdClient --> SdServer : OfferServiceNotification
+    activate SdServer
+    SdServer -> SdServer : set InstanceInfo's isOffered to true
+    SdServer -> SdServer : send update to service requesters
+    deactivate SdServer
+    return
+    return
+end
+
+group Deconstruction
+    User -> Skeleton : deconstruct
+    activate Skeleton
+    Skeleton -> SdClient : unregisterSkeleton(VersionedServiceId, VersionedInstanceIdentifier)
+    activate SdClient
+    SdClient --> SdServer : UnregisterServiceNotification
+    activate SdServer
+    SdServer -> SdServer : remove InstanceInfo from ServiceInfo
+    alt Service was offered
+        SdServer -> SdServer : send update to service requesters
+    end
+    deactivate SdServer
+    return
+    return
+end
+
+
+@enduml

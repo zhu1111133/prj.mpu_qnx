@@ -1,0 +1,90 @@
+# ********************************************************************************************************************
+# *                                                                                                                  *
+# * COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+# * The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+# * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+# * All rights reserved in the event of the grant of a patent, utility model or design.                              *
+# *                                                                                                                  *
+# ********************************************************************************************************************
+#
+# A step template that scans a defined Docker image using the WhiteSource tool. If policy violations are found
+# an error is created. The Whitesource scan report is always uploaded as pipeline artefact. The Whitesource inventory
+# for the image is only updated if the scan did not find any policy violations and the var shallUpdateWhitesourceInventory
+# is set to "true".
+#
+# Required Variables:
+#      - tagSuffix: String added as suffix to the docker image related Git repo tag (can be used for making clear a feature branch commit was tagged)
+#      - fullDockerImageReference: reference to Docker image that can be found via this name in local docker image cache:
+#                                  <full image name with optionally used custom docker registry>:<image tag>
+#      - disableGitTagging: "True" to disable all steps in this template, anything else to enable it
+#
+
+parameters:
+  - name: imageFolder
+    type: string
+    values:
+      - vrte-build-images
+      - vrte-base-images
+    displayName: Folder of image where it should be stored in docker registry
+
+  - name: imageName
+    type: string
+    displayName: Name of image
+
+  - name: imageTag
+    type: string
+    displayName: Name of image
+
+  - name: repoPath
+    displayName: Path to checkout repo
+    type: string
+    default: 'dockerfiles'
+
+steps:
+  - script: |
+      # In order for successful tagging (e.g. multiple repos are checked out, building Docker Image from other
+      # org), we need to change to the repo's directory in order to detect the correct remote / repo for tagging.
+      if [ -d "${{ parameters.repoPath }}" ]; then
+        cd ${{ parameters.repoPath }}
+      fi
+      remotes=$(git remote -v)
+      echo "##[debug] Remotes: ${remotes}"
+
+      git config user.email "noreply@automated-ci.bosch.com"
+      git config user.name "Azure Devops Pipeline"
+    displayName: Prepare git settings for tagging
+    condition: and (succeeded(), eq(variables.disableGitTagging, 'False'))
+
+  - bash: |
+      if [ -d "${{ parameters.repoPath }}" ]; then
+        cd ${{ parameters.repoPath }}
+      fi
+      echo "##[debug] Get digest from image $(fullDockerImageReference). Will fail in case image is not yet pushed to registry."
+      # As there can be multiple repo digests for the same image tag in local docker image cache the newest
+      # (=correct) one at index 0 is taken
+
+      inspect=$(docker inspect --format='{{index .RepoDigests 0}}' $(fullDockerImageReference))
+      echo "##[debug] docker inspect command result is: $inspect"
+      regex='(.*sha256:)(.*)'
+      if [[ $inspect =~ $regex ]]
+      then
+        digest=${BASH_REMATCH[2]}
+        echo "Image created with digest: $digest"
+        # Generate git tag based on image complete image name, version and digest
+        git_tag=${{ parameters.imageFolder }}/${{ parameters.imageName }}/${{ parameters.imageTag }}$(tagSuffix)-$digest
+        echo "Set git tag: $git_tag"
+        # Set git tag and push it
+        git tag $git_tag
+        # Only push the created tag and not all
+        git push origin $git_tag
+        echo "##vso[task.setvariable variable=imageDigest;isOutput=True]$digest"
+        echo "##vso[task.setvariable variable=gitTag]$git_tag"
+        echo "##vso[task.setvariable variable=gitTag;isOutput=True]$git_tag"
+      else
+        echo "##vso[task.logissue type=error]Digest hash could not be extracted from docker image!"
+        echo "##vso[task.complete result=Failed;]Make step fail"
+        exit 0
+      fi
+    displayName: "Create git tag for Docker image"
+    name: tagGitRepo
+    condition: and (succeeded(), eq(variables.disableGitTagging, 'False'))

@@ -1,0 +1,68 @@
+@startuml Detailed_Message_Sequence
+!pragma teoz true
+
+title Publisher & Subscriber API: Detailed Send & Receive (non zero copy)
+
+box Process A
+  participant "User (Sender)" as UserCodePub
+  participant Publisher
+end box
+
+    participant Socket
+
+box Process B
+    participant Listener
+    participant MsgDispatcher
+    participant Subscriber
+    participant "User (Receiver)" as UserCodeSub
+end box
+
+group Register event receive callback
+    activate UserCodeSub
+    UserCodeSub -> Subscriber : registerEventReceivedCbk(eventHandler)
+    activate Subscriber
+    return
+    deactivate UserCodeSub
+end
+
+
+group Send
+    activate UserCodePub
+    UserCodePub -> UserCodePub : Write data to buffer
+    UserCodePub -> Publisher : send(T buffer)
+    activate Publisher
+
+    Publisher -> Socket : send(msg)
+    activate Socket
+    Socket ---> Listener
+    return
+    return
+    deactivate UserCodePub
+end
+
+group Receive
+    activate Listener
+    Listener -> Socket : receive(msg)
+    activate Socket
+    return msg
+    Listener -> MsgDispatcher : dispatch(msg)
+    activate MsgDispatcher
+    MsgDispatcher -> Subscriber : receiveValue(msg) \n(callback)
+    activate Subscriber
+    Subscriber -> Subscriber : Put message \ninto mailbox
+    Subscriber -> UserCodeSub : eventHandler()
+    activate UserCodeSub
+    UserCodeSub -> Subscriber : tryReceive(T& buffer)
+    Subscriber --> UserCodeSub: data
+    UserCodeSub -> UserCodeSub : process \ndata
+    return
+    return
+    return
+    deactivate Listener
+end
+
+
+'{start} <-> {end} : some time
+
+
+@enduml

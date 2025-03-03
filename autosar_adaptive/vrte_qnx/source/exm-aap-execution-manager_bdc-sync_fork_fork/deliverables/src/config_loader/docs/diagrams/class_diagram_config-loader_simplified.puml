@@ -1,0 +1,13 @@
+@startuml ConfigLoader Driver
+
+class ConfigLoader
+class FlatBufferUtils
+class FlatBufferParser
+
+interface IConfigLoaderDriver
+
+ConfigLoader *-- IConfigLoaderDriver
+IConfigLoaderDriver <|-- FlatBufferUtils
+FlatBufferUtils --> FlatBufferParser
+
+@enduml

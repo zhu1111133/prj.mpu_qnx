@@ -1,0 +1,62 @@
+@startuml
+
+node "com-communication-manager" {
+
+    frame "generated code" {
+        [generated_service_interfaces] as gen_service_ifs
+        [generated_mapping] as gen_config_mapping
+        note right of gen_config_mapping : Hard coded\nservice deployment
+
+    }
+
+    frame "user library" as user_lib {
+        [ara_com]
+        [binding]
+        [binding_pipc]
+        [e2e]
+        [com_s2s]
+        [service_deployment]
+        [conf]
+        ara_com <|- binding :  implements (generic parts)
+        ara_com <|- binding_pipc :  implements
+        binding <.. binding_pipc: uses
+        e2e <.. binding_pipc: uses
+        com_s2s <.. binding_pipc: uses
+        service_deployment .> binding_pipc : uses
+
+    }
+
+    gen_config_mapping <.. conf : uses for implicit IPC
+    conf <.. service_deployment : uses
+    gen_service_ifs o--> ara_com : contains
+
+    frame "pipc" <<external>> {
+        [pipc_lib]
+    }
+    binding_pipc .> pipc_lib : uses
+
+    frame "someip gateway" as someip {
+        [sipgw_config_reader]
+        [gateway]
+        sipgw_config_reader <- gateway : uses
+    }
+    gateway --> user_lib : uses
+
+    frame "ipc daemon" as daemon {
+        [com_sd]
+        [arapipcd]
+        com_sd <- arapipcd : uses
+    }
+    daemon --> user_lib : uses
+}
+node "dsomeip" {
+    [dsomeip_library]
+}
+
+node "COMCLIENT Flatbuffer" {
+    [COMCLIENT_Flatbuffer]
+}
+
+dsomeip_library <-- gateway : uses
+COMCLIENT_Flatbuffer <.. conf : uses for explicit IPC and SOMEIP
+@enduml

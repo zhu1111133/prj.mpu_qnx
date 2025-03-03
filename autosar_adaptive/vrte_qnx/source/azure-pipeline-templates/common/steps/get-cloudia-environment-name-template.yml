@@ -1,0 +1,63 @@
+#********************************************************************************************************************
+#*                                                                                                                  *
+#* COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+#* The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+#* others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+#* All rights reserved in the event of the grant of a patent, utility model or design.                              *
+#*                                                                                                                  *
+#********************************************************************************************************************
+# This template allows to get the name of the cloudia environment where this template is currently running as part
+# of an Azure pipeline. This template is required since the name of the cloudia environment varies between the different
+# supported Azure organisation where this template can be executed.
+#
+# Uses template:
+#     None
+#
+# Dependencies to pipeline variables:
+#     System.CollectionUri provides the URL of the Azure organisation where this template is being executed.
+#
+# Other dependencies:
+#     None
+#
+# Parameters:
+#     None
+#
+# Sets following Azure pipeline variables:
+#     CLOUDIA_ENVIRONMENT_NAME
+#
+# Sets following Azure pipeline output variables:
+#     CLOUDIA_ENVIRONMENT_NAME
+#
+# ========================================================================
+
+# In case this template is used in same pipeline multiple times (even if different jobs) then Azure Pipelines
+#     throws an error saying same step name cannot appear multiple times. To avoid that a suffix can be added to
+#     the step name using this parameter. Must be alphanumeric with underscores and not starting with a number.
+parameters:
+- name: stepNameSuffix
+  type: string
+  default: ""
+
+steps:
+# Create a variable
+- bash: |
+    set -eou pipefail
+    if [ "$(System.CollectionUri)" == "https://dev.azure.com/bosch-denso-common/" ]; then
+      echo "##vso[task.setvariable variable=CLOUDIA_ENVIRONMENT_NAME]cloudia5"
+      echo "##vso[task.setvariable variable=CLOUDIA_ENVIRONMENT_NAME;isOutput=true]cloudia5"
+      echo "CLOUDIA_ENVIRONMENT_NAME is set to: cloudia5"
+    elif [ "$(System.CollectionUri)" == "https://dev.azure.com/bosch-cap/" ]; then
+      echo "##vso[task.setvariable variable=CLOUDIA_ENVIRONMENT_NAME]cloudia4"
+      echo "##vso[task.setvariable variable=CLOUDIA_ENVIRONMENT_NAME;isOutput=true]cloudia4"
+      echo "CLOUDIA_ENVIRONMENT_NAME is set to: cloudia4"
+    elif [ "$(System.CollectionUri)" == "https://dev.azure.com/etas-arc/" ]; then
+      echo "##vso[task.setvariable variable=CLOUDIA_ENVIRONMENT_NAME]cloudia12"
+      echo "##vso[task.setvariable variable=CLOUDIA_ENVIRONMENT_NAME;isOutput=true]cloudia12"
+      echo "CLOUDIA_ENVIRONMENT_NAME is set to: cloudia12"
+    else
+      echo "Unsupported Azure organization identified: $(System.CollectionUri)! Please contact VRTE system team."
+      echo "##vso[task.complete result=Failed;]"
+      exit 0
+    fi
+  displayName: Get cloudia environment name for this Azure organization
+  name: get_cloudia_environment_name${{ parameters.stepNameSuffix }}

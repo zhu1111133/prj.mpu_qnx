@@ -1,0 +1,169 @@
+#********************************************************************************************************************
+#*                                                                                                                  *
+#* COPYRIGHT RESERVED, Robert Bosch GmbH, 2020. All rights reserved.                                                *
+#* The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+#* others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+#* All rights reserved in the event of the grant of a patent, utility model or design.                              *
+#*                                                                                                                  *
+#********************************************************************************************************************
+name: '[$(Date:yyyyMMdd).$(Rev:r)][$(Build.SourceBranchName)]'
+
+# ========================================================================
+#                          Parameters
+# ========================================================================
+parameters:
+  - name: useNewestDeps
+    displayName: Use the latest Conan packages
+    type: boolean
+    default: false
+
+  - name: enableSCA
+    type: boolean
+    default: true
+    displayName: Enable Code Quality Monitor scripts to post CCov/SCA PR comment
+
+  - name: run_sca
+    displayName: Execute SCA Astree & Coverity on feature branch
+    type: boolean
+    default: true
+
+  - name: skip_unit_tests
+    displayName: Skip unit testing
+    type: boolean
+    default: false
+
+  - name: skip_component_tests
+    displayName: Skip component testing
+    type: boolean
+    default: false
+
+  - name: skip_binary_tests
+    displayName: Skip binary testing
+    type: boolean
+    default: false
+
+  - name: reuse_cmake_install_folder_from_prev_build
+    displayName: Reuse the cmake install from the previous build
+    type: boolean
+    default: false
+
+  - name: reuse_cmake_build_folder_from_prev_build
+    displayName: Reuse the cmake build from the previous build
+    type: boolean
+    default: false
+
+# ========================================================================
+#                          Pipeline Triggers
+# ========================================================================
+trigger:
+  batch: true # Batch changes and don't build for each push
+  branches:
+    include:
+    - develop-vrte
+    - feature/F_* # Cross-cutting feature branches
+    - main
+    - release/*
+  paths:
+    exclude:
+    - '*.md'
+
+pr:
+  autoCancel: true # Cancel old builds when new changes are pushed
+
+# ========================================================================
+#                          Template resource
+# ========================================================================
+resources:
+  repositories:
+  - repository: templates # id for reuse in below script code
+    type: git
+    name: VRTE-Infrastructure/azure-pipeline-templates
+    ref: refs/tags/software/swe-aap/11.3.0
+
+# ========================================================================
+#                          Template reference
+# ========================================================================
+extends:
+  template: software/swe-aap/swe-aap-exttemplate.yml@templates # Template reference
+  parameters:
+    # Parameters required to specify the package name in a multi package per repo context
+    # ATTENTION: Do NOT USE these parameters if the repository is only resulting in a single package since the "Comp..." parameters are also an
+    # implicit activation switch for special dependency resolution related behaviour that will fail in a single package per repo context
+    # PackageName=CompClusterName-CompPackageName
+    CompClusterName: exm
+    CompPackageName: daemon
+    VariantDataPackageVersion: "2.19.37"
+    VariantDataPackageChannel: "stable"
+    #shallEnableVrtebPrePostCommands: false
+    conan_remotes_to_login_regex: ".*(vrte-sol-conan-snapshots-local|vrte-sol-conan-releases-local)"
+    conan_package_user: vrte-ci-prj10
+    shall_download_work_items: false
+    override_conan_dependency_requirements: true
+    VrtebPrePostCommandsCustomParam: '-Dvrte.output.parser.filter=/tests/,/googletest-vrte/,/codecoverage/ -Dvrte.header.validation.exclude=/ecucfg-headers/,/config_loader/gen,/exm-stateclient-lib/,/exm-executionclient-lib/'
+    deployment_config_ruleset: './integration/deployment-ruleset-exm-daemon.yaml'
+    ara_dev_config: './ara-dev-config.yml'
+    docsBuildForPR: true
+
+    #increase timeout of the pipeline (to be reverted)
+    timeoutInMinutes: 300
+    #Use the newest dependency when explicitly enabled
+    use_newest_deps: ${{ parameters.useNewestDeps }}
+
+    #Run Coverity and Astree on feature branch
+    run_sca: ${{parameters.run_sca}}
+
+    # Skip testing UT/CT/BT
+    skip_unit_tests: ${{ parameters.skip_unit_tests }}
+    skip_component_tests: ${{ parameters.skip_component_tests }}
+    skip_binary_tests: ${{ parameters.skip_binary_tests }}
+
+    # Whether ccache shall be enabled in general or not at all
+    enable_ccache: true
+
+    # ATTENTION: Only enable for those build jobs that also use vrte fs processor
+    #            as restoring the cached files also take some time (few secs)
+    enable_vrte_fs_cache_for_sw_binary_build: true
+    enable_vrte_fs_cache_for_unit_test_build: false
+    enable_vrte_fs_cache_for_component_test_build: false
+    enable_vrte_fs_cache_for_binary_test_build: true
+
+    # Parameter indicates that test folders generated from the respective test setup(test environment setup) are sufficient
+    # for the test execution and no additional files from the _build folder (created while building the UTs, CTs, BTs) is required.
+    test_env_is_self_sufficient: true
+
+    # If value is 'true' might improve runtime of test build by reusing the cmake install(_bin) folder created from the previous build binaries steps of the same job
+    reuse_cmake_install_folder_from_prev_build: ${{ parameters.reuse_cmake_install_folder_from_prev_build }}
+    # If value is 'true' might improve runtime(as some sources already be there in _build folder) of test build by reusing the cmake build folder created from the previous build steps of the same job
+    reuse_cmake_build_folder_from_prev_build: ${{ parameters.reuse_cmake_build_folder_from_prev_build }}
+
+    # Daemons and libs are built due to the cMake dependencies anyway
+    run_sw_bin_build_before_ut_build: true
+    run_sw_bin_build_before_ct_build: false
+    run_sw_bin_build_before_bt_build: true
+
+    ut_test_environment_folders:
+      - _logs
+      - _ut
+    ct_test_environment_folders:
+      - _logs
+      - _ct
+    bt_test_environment_folders:
+      - _logs
+      - _bt
+      - _bt_fs_extra
+
+    shall_use_pytatoo_result_paths_for_doc_job: true
+    #customPostProcessingSteps:
+      # # Publish Heap Allocation results
+      # - task: PublishPipelineArtifact@1
+      #   inputs:
+      #     targetPath: '$(System.DefaultWorkingDirectory)/_bt/090070_EXM_limit_max_processes_QT.out'
+      #     artifactName: HeapAllocation_Report_exmdaemon
+      # - task: PublishPipelineArtifact@1
+      #   inputs:
+      #     targetPath: '$(System.DefaultWorkingDirectory)/_bt/070068_ExM_state_management_parallel_set_state_QT_val.out'
+      #     artifactName: HeapAllocation_Report_stateclient
+      # - task: PublishPipelineArtifact@1
+      #   inputs:
+      #     targetPath: '$(System.DefaultWorkingDirectory)/_bt/090001_ExM_PHM_API_QT_val.out'
+      #     artifactName: HeapAllocation_Report_psc

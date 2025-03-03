@@ -1,0 +1,46 @@
+@startuml
+
+note across #Red
+    IMPORTANT: The ComponentManagement is disabled without specific date to be enabled again!
+end note
+
+
+participant "ExampleApp"
+participant "DiagnosticEventManagement" order 8
+box "StateManagement" #lightblue
+    participant "DiagnosticMonitor" order 7
+    participant " TriggerOut_ComponentStateRequest" order 6
+    participant " TriggerOut_ComponentStateStatus" order 5
+end box
+
+== ComponentStateChange failed ==
+"ExampleApp" -[#Black]> " TriggerOut_ComponentStateRequest" : registerComponentStateRequest()
+note right
+    Only failed component state change requests 
+    will lead to notification of DiagnosticMonitor.
+    This is never reset, even if component state is
+    successfully set in next request.
+end note
+" TriggerOut_ComponentStateStatus" -[#Black]> "ExampleApp" : registerComponentStateStatus()
+" TriggerOut_ComponentStateRequest" -[#Black]> "DiagnosticMonitor" : event_DiagMonitorActive(ComponentState, Init)
+"DiagnosticMonitor" -[#Black]> "DiagnosticEventManagement" : DiagMonitorActive(ComponentState, kPassed)
+
+note right
+    this is only required as 
+    initialisation
+end note
+
+loop while number of retries &lt; M
+    " TriggerOut_ComponentStateRequest" -[#Black]> "ExampleApp" : TriggerOut_ComponentStateRequest(On)
+    "ExampleApp" -[#Black]> " TriggerOut_ComponentStateStatus" : TriggerOut_ComponentStateStatus(kFailed)
+    " TriggerOut_ComponentStateStatus" -[#Black]> " TriggerOut_ComponentStateStatus" : ComponentState_Timeout(10s)
+end
+note left
+    M - Number of retrials of ComponentStateChange Requests
+end note 
+" TriggerOut_ComponentStateStatus" -[#Black]->? : event\n(Specific_COMPONENT_FAILED)
+?-[#black]-> "DiagnosticMonitor" : event\n(Specific_COMPONENT_FAILED)
+"DiagnosticMonitor" -[#Black]> "DiagnosticEventManagement" : DiagMonitorAction(ComponentState, kFailed)
+
+
+@enduml

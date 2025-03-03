@@ -1,0 +1,30 @@
+repos:
+- repo: https://dev.azure.com/bosch-denso-common/VRTE-Infrastructure/_git/cscanner/
+  rev: 2.5.1
+  hooks:
+  - id: cscanner
+
+# C++ linter
+- repo: https://github.com/pocc/pre-commit-hooks
+  rev: v1.3.5
+  hooks:
+  - id: clang-format
+    name: clang-format-12
+    args: ["-i", "--style=file"]
+    entry: clang-format-12
+    files: \.(cpp|h|hpp)$
+
+- repo: local
+  hooks:
+  - id: cppcheck
+    name: cppcheck
+    entry: ./run_cppcheck.sh
+    language: system
+    files: source(.*\.cpp|.*\.h|.*\.hpp)
+
+# Python linter
+- repo: https://github.com/astral-sh/ruff-pre-commit
+  rev: v0.1.8
+  hooks:
+    - id: ruff
+      args: [--config, pyproject.toml, --fix]

@@ -1,0 +1,40 @@
+@startuml CAraComProxyFactory
+'Copyright (c) 2021-2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+
+title CAraComProxyFactory
+
+skinparam wrapWidth 200
+
+actor "myAraComUser" as myAraComUser
+
+participant CAraComProxyFactory
+
+boundary "::com" as com
+
+...
+
+myAraComUser -> CAraComProxyFactory++ : getProxyHandle(f_instanceIdentifier)
+  CAraComProxyFactory -> com++ : handle = ServiceHandle(::ara::com::NetworkBindingEnum::IMPLICIT, f_instanceIdentifier.getInstanceId(), SERVICE_ID_DUMMY, SERVICE_MINOR_VERSION_DUMMY)
+    return
+  return handle
+
+myAraComUser -> CAraComProxyFactory++ : getProxyHandles(f_instanceSpecifier)
+  CAraComProxyFactory -> com++ : instanceIds = ara::com::runtime::ResolveInstanceIDs(f_instanceSpecifier)
+    return
+
+  note over CAraComProxyFactory, com : Multi-Binding allows a service to be accessed through multiple types of connections or communication methods, due to the different needs or capabilities of the service instances or the specific requirements of the deployment.
+  loop for each instanceId in instanceIds
+    CAraComProxyFactory -> com++ : handle = ServiceHandle(instanceId.getDeploymentType(), instanceId.getInstanceId(), instanceId.getServiceId(), SERVICE_MINOR_VERSION_DUMMY)
+      return
+    CAraComProxyFactory -> CAraComProxyFactory : returnValue.push_back( handle )
+  end
+  return returnValue
+
+myAraComUser -> CAraComProxyFactory++ : getSingleProxyHandle(f_instanceSpecifier)
+  CAraComProxyFactory -> CAraComProxyFactory: auto serviceHandles { getProxyHandles( f_instanceSpecifier ) }
+  note over CAraComProxyFactory, com : use the first instance ID (log a warning if there are more than instance IDs).
+  CAraComProxyFactory -> CAraComProxyFactory : return serviceHandles[0]
+    return
+  return handle
+
+@enduml

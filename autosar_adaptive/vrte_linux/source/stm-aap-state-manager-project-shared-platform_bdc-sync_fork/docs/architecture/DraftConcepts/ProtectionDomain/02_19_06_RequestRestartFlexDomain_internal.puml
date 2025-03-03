@@ -1,0 +1,33 @@
+@startuml
+' 19_06_RequestRestartFlexDomain_internal
+'title \n external request to restart flexdomain \n
+
+participant "ExampleApp" order 1
+box "StateManagement" #lightblue
+participant "EH" order 2
+participant "CM" order 3
+participant "FGM" order 4
+end box
+participant "EXM" order 5
+participant "PdmControllerClient" order 6
+participant "ENV" order 7 #red
+participant "PdmClient" order 8
+
+
+"ExampleApp" -[#Black]> "EH" : RequestFGState_DomainControl(off)
+"EH" -[#Black]> "FGM" : StateChangeEvent("DomainControlFG", "off")
+"FGM" -[#Black]> "EH" : Event(FlexDomain1,  req_off)
+"EH" -[#Black]> "CM" : Event(DomainControl,  req_off)
+"CM" -[#Black]> "PdmControllerClient" : StateUpdateHandler(OFF)
+"PdmControllerClient" -[#Black]> "PdmClient" : TriggerDomainShutdown()
+"PdmClient" -[#Black]> "PdmClient" : DoSomething(Persist)
+"PdmClient" -[#Black]> "PdmControllerClient" : State_Off_Reached()
+"PdmControllerClient" -[#Black]> "CM" : confirmState(Off)
+"CM" -[#Black]> "EH" : Event(DomainControl,  ack_off)
+"EH" -[#Black]> "FGM" : Event(DomainControl,  ack_off)
+"FGM" -[#Black]> "EXM" : SetState("FGState_DomainControl", "off")
+"EXM" -[#Black]> "PdmControllerClient" : SIGTERM()
+destroy "PdmClient"
+destroy "PdmControllerClient"
+"EXM" -[#Black]> "FGM" : SetStateFinished(OK)
+@enduml

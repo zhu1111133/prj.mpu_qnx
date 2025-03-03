@@ -1,0 +1,11 @@
+@startuml
+
+@startwbs
+
+*[#LightBlue] FactoryInitialization
+**[#LightGreen] SuccessfulInitialization
+**[#Pink] FailedInitialization
+
+@endwbs
+
+@enduml

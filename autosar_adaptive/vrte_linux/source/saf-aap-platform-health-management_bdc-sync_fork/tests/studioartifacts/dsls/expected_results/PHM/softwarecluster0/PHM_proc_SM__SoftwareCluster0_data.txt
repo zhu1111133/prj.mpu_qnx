@@ -1,0 +1,73 @@
+file = {
+  name = null
+  refId = null
+  contextKey = null
+  fileName = softwarecluster0/PHM_proc_SM__SoftwareCluster0
+  structureNode = PHM null: 4.6
+  containers = {
+    container = {
+      name = PhmSupervisedEntityInterface
+      contextKey = []
+      many = true
+      structureContainer = PhmSupervisedEntityInterface [2] : PhmSupervisedEntityInterface [13] : INDEX
+      datanodes = {
+        node = {
+          name = PhmSupervisedEntityInterface
+          refId = 0
+          contextKey = 0
+          structureNode = PhmSupervisedEntityInterface [13] : INDEX
+          attributes = {
+            attribute = {
+              name = instanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = instanceSpecifier [0] : string
+              values = [exe_SM/RootSwComponentPrototype_sm/se1_port_0]
+            }
+            attribute = {
+              name = processShortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = processShortName [1] : string
+              values = [proc_SM]
+            }
+            attribute = {
+              name = supervisedEntityId
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = supervisedEntityId [2] : uint
+              values = [1297346129]
+            }
+            attribute = {
+              name = portPrototype
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = portPrototype [3] : string
+              values = [se1_port_0]
+            }
+            attribute = {
+              name = interfacePath
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = interfacePath [4] : string
+              values = [phm_proc_SM_1297346129_se1_port_0]
+            }
+            attribute = {
+              name = refProcessIndex
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = refProcessIndex [5] : uint
+              values = [1]
+            }
+          }
+        }
+      }
+    }
+  }
+}

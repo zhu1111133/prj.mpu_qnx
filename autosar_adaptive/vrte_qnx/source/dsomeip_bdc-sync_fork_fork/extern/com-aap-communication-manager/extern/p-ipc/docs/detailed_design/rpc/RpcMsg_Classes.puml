@@ -1,0 +1,77 @@
+@startuml Rpc_OtherClasses
+!pragma teoz true
+
+title RPC Messages\n
+
+
+class "RequestMsg<TReq>" as RequestMsg
+{
+    SessionId sessionId
+    RequestId requestId
+    TReq data
+}
+
+class RequestMsgVoidInput as "RequestMsg<TReq==void>"
+{
+    SessionId sessionId
+    RequestId requestId
+}
+
+class ReplyMsg<TRep> {
+    RequestId requestId
+    Optional<TRep> data
+}
+
+class Datagram<T> {
+    DataHeader header // -> dstPort
+    T payload
+}
+
+Datagram *.down. RequestMsg
+Datagram *.down. RequestMsgVoidInput
+Datagram *.down. ReplyMsg
+ReplyMsg .[hidden]right. RequestMsg
+RequestMsgVoidInput .[hidden]left. RequestMsg
+
+
+note as NReplyMsg
+Self-contained:
+ - TReq/TRep = Method's input/output data
+Zero-copy:
+ - TReq/TRep = LoanId
+
+In case of zero-copy messaging, requestId
+must be equal to the loan's sequence counter!
+We can use this relationship for additional reply
+plausibilization and to restitute error replies.
+end note
+
+NReplyMsg .[hidden]. ReplyMsg
+NReplyMsg .[hidden]. RequestMsg
+
+
+
+class "Sample<TRep, TReq>" as Sample
+{
+    TReq request
+    TRep reply
+}
+
+class "Sample<TRep, TReq==void>" as SampleVoidInput
+{
+    TRep reply
+}
+
+class "Sample<TRep==void, TReq>" as SampleVoidOutput
+{
+    TReq request
+}
+
+LoanId .down.> Sample : via loan API
+LoanId .down.> SampleVoidInput : via loan API
+LoanId .down.> SampleVoidOutput : via loan API
+LoanId .[hidden]up. RequestMsg
+
+
+
+@enduml

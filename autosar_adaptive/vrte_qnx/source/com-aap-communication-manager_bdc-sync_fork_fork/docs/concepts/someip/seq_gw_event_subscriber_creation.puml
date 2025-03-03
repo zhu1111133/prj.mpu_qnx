@@ -1,0 +1,91 @@
+@startuml
+
+hide footbox
+
+
+box UserProcss
+actor UserCode
+participant ServiceProxy
+database ServiceConfig
+participant EventSubscriberSomeIp
+participant RuntimeSomeIp
+participant "pipc::subscriber" as event_sub
+end box
+
+participant "pipc-daemon" as daemon
+
+box "SOME/IP Gateway"
+participant SDGateway
+participant ServiceRegistry
+participant "pipc::publisher" as event_pub
+participant EventPublisherDelegate
+participant dsomeip
+end box
+
+note over UserCode : FindService complete
+
+'Initial offer, create and register all elements on publisher side
+
+create ServiceProxy
+UserCode -> ServiceProxy : create(instanceId)
+ServiceProxy -> ServiceConfig : getConfig
+note over ServiceConfig : generated?
+ServiceProxy <-- ServiceConfig : config(SOME/IP)
+
+alt Option 1: Individual calls per service component
+    create EventSubscriberSomeIp
+    ServiceProxy -> EventSubscriberSomeIp : create(serviceConfig, eventConfig, refToRuntime)
+    EventSubscriberSomeIp -> EventSubscriberSomeIp : size = calculateMaxSOMEIpPacketSize()
+    EventSubscriberSomeIp ->> RuntimeSomeIp : requestServiceComponent(...)
+    RuntimeSomeIp ->> SDGateway : requestServiceComponent(serviceConfig, eventConfig, size)
+    EventSubscriberSomeIp <-- RuntimeSomeIp :
+    SDGateway -> ServiceRegistry : componentExists(serviceConfig, eventConfig)
+    alt does not exist
+        create EventPublisherDelegate
+        SDGateway -> EventPublisherDelegate : Create(sourceEndpoint, config, ..., size)
+        'note over EventSubBridge : what about eventgroups?\nRequired in sub_state handler registration
+
+        create event_pub
+        EventPublisherDelegate -> event_pub: create(phi(SOME/IP, service, event, instance, size))
+        event_pub ->> daemon : OfferSicIdRequest(sicid, port)
+        event_pub <<-- daemon : OfferSicIdResponse(sicid)
+        event_pub --> EventPublisherDelegate :
+        EventPublisherDelegate -> dsomeip : register_message_handler(ids..., callback)
+        note over dsomeip : is message handler registration possible before find?
+        SDGateway <-- EventPublisherDelegate :
+    end
+    RuntimeSomeIp <<-- SDGateway : requestServiceComponentAck
+
+
+    create event_sub
+    EventSubscriberSomeIp -> event_sub : create(phi(config), size)
+    event_sub ->> daemon : findSICIDRequest(sicid)
+    note over event_sub: eventually return immediately
+    event_sub <<-- daemon : findSICIDrResponse(sicid, port, size)
+
+    event_sub --> EventSubscriberSomeIp :
+    ServiceProxy <-- EventSubscriberSomeIp :
+
+
+    loop 
+        ServiceProxy -> ServiceProxy : repeat for other components
+    end
+
+    loop all components ready?
+        ServiceProxy -> EventSubscriberSomeIp : checkReady()
+    end
+
+else Option 2: Combined request
+    note over ServiceProxy : Analogous to offerService, but including local element creation.
+    ServiceProxy -> ServiceProxy : Create combined message
+    ServiceProxy -> RuntimeSomeIp : SendFullMessage()
+    RuntimeSomeIp ->> SDGateway : FullMessage
+    ServiceProxy <-- RuntimeSomeIp :
+    SDGateway -> SDGateway : Interpret message, create all Delegates
+    ServiceProxy -> ServiceProxy : Create all service components
+    ServiceProxy -> ServiceProxy : checkAllReady()
+end
+
+
+
+@enduml

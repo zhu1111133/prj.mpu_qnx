@@ -1,0 +1,41 @@
+{
+  "functionCluster" : "LIBARADIAG",
+  "versionMajor" : 4,
+  "versionMinor" : 0,
+  "conditions" : [ {
+    "conditionInstanceSpecifier" : "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_ECU_LEVEL_2",
+    "conditionState" : true
+  }, {
+    "conditionInstanceSpecifier" : "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_ECU_LEVEL_1",
+    "conditionState" : true
+  }, {
+    "conditionInstanceSpecifier" : "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_NETWORK_COMM_NO_CLAMP15",
+    "conditionState" : true
+  } ],
+  "securityLevels" : [ {
+    "securityLevelName" : "SECA_LEV_1",
+    "securityLevelValue" : 1
+  }, {
+    "securityLevelName" : "SECA_LEV_2",
+    "securityLevelValue" : 2
+  }, {
+    "securityLevelName" : "SECA_LEV_3",
+    "securityLevelValue" : 3
+  }, {
+    "securityLevelName" : "SECA_LEV_4",
+    "securityLevelValue" : 4
+  } ],
+  "sessions" : [ {
+    "sessionName" : "Default",
+    "sessionId" : 1
+  }, {
+    "sessionName" : "Extended",
+    "sessionId" : 3
+  }, {
+    "sessionName" : "Programming",
+    "sessionId" : 2
+  }, {
+    "sessionName" : "SystemSupplierSpecific",
+    "sessionId" : 96
+  } ]
+}

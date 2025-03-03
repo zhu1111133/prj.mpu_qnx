@@ -1,0 +1,18 @@
+@startuml Subscriber_States
+
+title Subscriber Public States\n
+
+
+kSubscribed : Receiving messages
+kUnsubscribed : Not receiving messages
+kSubscriptionPending : Waiting for subscription acknowledge
+
+[*] -up-> kUnsubscribed
+kUnsubscribed -up-> kSubscriptionPending : subscribe()
+kSubscriptionPending -left-> kSubscribed : subscription acknowledged
+kSubscriptionPending -down-> kUnsubscribed : unsubscribe()
+kSubscribed -down-> kUnsubscribed : unsubscribe()
+kSubscribed -right-> kSubscriptionPending : Publisher shutdown\nor stops offering subscription
+
+
+@enduml

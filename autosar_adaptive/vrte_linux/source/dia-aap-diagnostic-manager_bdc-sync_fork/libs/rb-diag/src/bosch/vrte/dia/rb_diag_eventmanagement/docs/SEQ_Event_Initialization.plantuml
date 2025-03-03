@@ -1,0 +1,44 @@
+@startuml EventInitialization
+'Copyright (c) 2021 Robert Bosch GmbH. All rights reserved.
+
+title Event Initialization
+
+skinparam wrapWidth 200
+
+actor "myEvent\n:ASW" as myEvent
+
+participant "m_event\n:ara::diag::Event" as m_event
+participant "impl\n:ara::diag::internal::EventImpl" as impl
+boundary "m_eventProxy\nCRbDiagEventProxy" as m_eventProxy
+participant "CAraComProxyFactory" as CAraComProxyFactory
+
+myEvent -> myEvent++ : myEvent(context)
+  create m_event
+  myEvent -> m_event++ : Event(ara::core::InstanceSpecifier(\ncontext + "/RPort_myEvent"))
+    create impl
+    m_event -> impl++ : impl = std::make_unique<EventImpl>(\n specifier, getFlatCfg() )
+      impl -> impl : : m_eventCfg( getEventPtrFromFlatbuffer( f_flatBufferPtr, f_instanceSpecifier ) )
+
+      impl -> impl++ : : m_eventProxy( getEventProxyHandle( m_eventCfg ) )
+        break nullptr == m_eventCfg or\n nullptr == m_eventCfg->monitorProcessIdentifier() or\n nullptr == m_eventCfg->monitorInstanceSpecifier()
+          impl -> impl : Log configuration mismatch error and return
+        end
+
+        impl -> impl: monitor_instance_identifier_string = m_eventCfg->monitorProcessIdentifier()->str() + "$" + m_eventCfg->monitorInstanceSpecifier()->str()
+
+        impl -> impl: monitorInstanceIdentifier = ara::com::InstanceIdentifier( StringHasher::hash( monitor_instance_identifier_string ) )
+
+        impl -> CAraComProxyFactory++ : proxyHandle = CAraComProxyFactory::getProxyHandle( monitorInstanceIdentifier );
+          ref over CAraComProxyFactory
+            see CAraComProxyFactory detailed design
+          end ref
+          return
+
+        create m_eventProxy
+        impl -> m_eventProxy++ : m_eventProxy( proxyHandle )
+
+        return
+      return
+    return
+
+@enduml

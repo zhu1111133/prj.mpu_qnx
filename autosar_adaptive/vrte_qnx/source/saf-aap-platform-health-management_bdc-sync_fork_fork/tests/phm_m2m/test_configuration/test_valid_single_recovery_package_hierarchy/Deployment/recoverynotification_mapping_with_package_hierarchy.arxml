@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="5cdf1e70-04c1-45f4-b003-ca5e965767eb">
+      <SHORT-NAME>Deployment</SHORT-NAME>
+      <ELEMENTS>
+        <RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+          <SHORT-NAME>RecoveryNotificationPPortMapping</SHORT-NAME>
+          <PROCESS-REF DEST="PROCESS">/Deployment/stm_process</PROCESS-REF>
+          <RECOVERY-ACTION-IREF>
+            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Design1/Design2/Design3/Design4/stm_exe/RootSwCompType</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+            <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/Design1/Design2/Design3/stm_app/RecoveryAction</TARGET-P-PORT-PROTOTYPE-REF>
+          </RECOVERY-ACTION-IREF>
+          <RECOVERY-NOTIFICATION-REF DEST="RECOVERY-NOTIFICATION">/Deployment/Contribution/HealthChannelSupervision1/RecoveryNotification1</RECOVERY-NOTIFICATION-REF>
+        </RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

@@ -1,0 +1,62 @@
+@startuml SequenceDeploymentHeapRuntimeObject
+
+actor User
+
+box "SVC" 
+participant "//svc::crypto::ksp::deployment//\n**HeapRuntimeObject**" as HeapRtObj
+
+end box
+
+== AllocateRuntimeHandle ==
+
+User -> HeapRtObj : AllocateRuntimeHandle(ContainerProps, requireSize)
+note right of HeapRtObj
+    It allocates the memory and set the capacity of the 
+    object and as well stores the container info
+end note
+User <- HeapRtObj
+
+==  ImportToRuntimeHandle  ==
+User -> HeapRtObj: ImportToRuntimeHandle(ImportData)
+
+activate HeapRtObj
+    note right of HeapRtObj
+        For Heap runtime object, it deals mainly with plain text data.
+        Hence import is equivalent to SetDataInRuntimeHandle
+    end note
+    HeapRtObj -> HeapRtObj : SetDataInRuntimeHandle(ImportData)
+
+    alt #LightPink Data.size > ContainerCapacity
+        User <- HeapRtObj : crypto::CryptoErrc::kInsufficientCapacity
+    end
+
+    alt#Gold #PaleGreen if the data is having matching deployment, provider and matching encoding format of the container or container accepts undefined format
+        note right of HeapRtObj
+            Replaces the existing data in the object
+        end note
+    else #LightPink
+        User <- HeapRtObj : crypto::CryptoErrc::kIncompatibleObject
+    end
+    HeapRtObj <- HeapRtObj : setDataResult
+deactivate HeapRtObj
+
+alt setData is successful
+    HeapRtObj -> HeapRtObj : Mark Content as importData
+end
+User <- HeapRtObj
+
+
+==  GetExportDataFromRuntimeHandle  ==
+
+User -> HeapRtObj : GetExportDataFromRuntimeHandle(exportData)
+
+alt #LightPink if contentSize == 0
+    User <- HeapRtObj : CryptoErrc::kEmptyContainer
+end
+
+alt#Gold #PaleGreen If the existing content is having matching deployment, provider and matching encoding format of the container or container accepts undefined format
+    User <- HeapRtObj : return the content stored
+else #LightPink
+    User <- HeapRtObj : CryptoErrc::kIncompatibleObject
+end
+@endumls

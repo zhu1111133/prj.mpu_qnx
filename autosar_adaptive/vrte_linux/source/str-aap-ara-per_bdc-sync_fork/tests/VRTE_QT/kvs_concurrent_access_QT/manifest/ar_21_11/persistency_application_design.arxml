@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>PER</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>APP_DESIGN</SHORT-NAME>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>APP_SWC_TYPE</SHORT-NAME>
+                      <ELEMENTS>
+                        <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                          <SHORT-NAME>ASWC1</SHORT-NAME>
+                          <PORTS>
+                            <R-PORT-PROTOTYPE>
+                              <SHORT-NAME>DB1_R_PORT</SHORT-NAME>
+                              <REQUIRED-INTERFACE-TREF DEST="PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE">/RB/VRTE/PER/APP_DESIGN/INTERFACES/KVSIF1</REQUIRED-INTERFACE-TREF>
+                            </R-PORT-PROTOTYPE>
+                          </PORTS>
+                        </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>INTERFACES</SHORT-NAME>
+                      <ELEMENTS>
+                        <PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                          <SHORT-NAME>KVSIF1</SHORT-NAME>
+                          <REDUNDANCY>NONE</REDUNDANCY>
+                          <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                          <DATA-TYPE-FOR-SERIALIZATION-REFS>
+                            <DATA-TYPE-FOR-SERIALIZATION-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/int8_t</DATA-TYPE-FOR-SERIALIZATION-REF>
+                          </DATA-TYPE-FOR-SERIALIZATION-REFS>
+                        </PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

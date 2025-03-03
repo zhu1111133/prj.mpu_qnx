@@ -1,0 +1,10 @@
+---
+meta:
+  schema:
+    version: 1
+
+packages:
+  - name: vrte-watchdog
+    software-binaries:
+      conanfile:
+        filename: conanfile-watchdog.py

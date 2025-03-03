@@ -1,0 +1,81 @@
+# @copyright 2021 Robert Bosch GmbH. All rights reserved.
+
+data_vrte_generate_flatcfg(
+    OUTDIR
+        "${CMAKE_CURRENT_BINARY_DIR}/gen/collection_init"
+    TARGET
+        installation_update_collection_init_ecucfg_qt
+    ARXML 
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_collection_init/${ARA_VERSION_FOLDER}/software_cluster.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_collection_init/${ARA_VERSION_FOLDER}/machine_manifest.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_collection_init/${ARA_VERSION_FOLDER}/execution_manifest.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_collection_init/${ARA_VERSION_FOLDER}/persistency_application_design.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_collection_init/${ARA_VERSION_FOLDER}/persistency_deployment.arxml
+    PROCESS_NAME
+        persistency_demo
+    SWCL_NAME
+        SWCL_1
+)
+
+data_vrte_generate_flatcfg(
+    OUTDIR
+        "${CMAKE_CURRENT_BINARY_DIR}/gen/collection_test"
+    TARGET
+        installation_update_collection_test_ecucfg_qt
+    ARXML 
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_collection_test/${ARA_VERSION_FOLDER}/software_cluster.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_collection_test/${ARA_VERSION_FOLDER}/machine_manifest.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_collection_test/${ARA_VERSION_FOLDER}/execution_manifest.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_collection_test/${ARA_VERSION_FOLDER}/persistency_application_design.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_collection_test/${ARA_VERSION_FOLDER}/persistency_deployment.arxml
+    PROCESS_NAME
+        persistency_demo
+    SWCL_NAME
+        SWCL_1
+)
+
+data_vrte_generate_flatcfg(
+    OUTDIR
+        "${CMAKE_CURRENT_BINARY_DIR}/gen/element_init"
+    TARGET
+        installation_update_element_init_ecucfg_qt
+    ARXML 
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_element_init/${ARA_VERSION_FOLDER}/software_cluster.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_element_init/${ARA_VERSION_FOLDER}/machine_manifest.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_element_init/${ARA_VERSION_FOLDER}/execution_manifest.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_element_init/${ARA_VERSION_FOLDER}/persistency_application_design.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_element_init/${ARA_VERSION_FOLDER}/persistency_deployment.arxml
+    PROCESS_NAME
+        persistency_demo
+    SWCL_NAME
+        SWCL_1
+)
+
+data_vrte_generate_flatcfg(
+    OUTDIR
+        "${CMAKE_CURRENT_BINARY_DIR}/gen/element_test"
+    TARGET
+        installation_update_element_test_ecucfg_qt
+    ARXML 
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_element_test/${ARA_VERSION_FOLDER}/software_cluster.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_element_test/${ARA_VERSION_FOLDER}/machine_manifest.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_element_test/${ARA_VERSION_FOLDER}/execution_manifest.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_element_test/${ARA_VERSION_FOLDER}/persistency_application_design.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_element_test/${ARA_VERSION_FOLDER}/persistency_deployment.arxml
+    PROCESS_NAME
+        persistency_demo
+    SWCL_NAME
+        SWCL_1
+)
+
+data_vrte_bt(
+    NAME 
+        installation_update_QT
+    SRC
+        installation_update_QT.cpp
+    LINKS
+        installation_update_collection_init_ecucfg_qt
+        installation_update_collection_test_ecucfg_qt
+        installation_update_element_init_ecucfg_qt
+        installation_update_element_test_ecucfg_qt
+)

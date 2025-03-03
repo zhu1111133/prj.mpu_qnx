@@ -1,0 +1,72 @@
+@startuml ClassKeyM-RB
+
+title Class Diagram representing all elements of KeyM w.r.t loadKeySlot()
+
+!include ../../common/CustomSkin.iuml
+!include ../../common/ClassListKeyM-RB.iuml
+
+hide @unlinked
+
+circle daemon
+daemon -> KeyStorageProvider
+mapKSP <.up. KeyStorageProvider::m_keyStorageProviders
+
+class WolfsslKeyStorageProvider implements IKeyStorageProvider
+KeyStorageProvider::m_keyStorageProviders .right.> IKeyStorageProvider
+WolfsslKeyStorageProvider::m_pKeySlotManager ..> WolfsslKeySlotManager
+
+mapKST <.right. WolfsslKeySlotManager::m_keySlotTable
+KeySlotTableDynamicContentType <.right. mapKST::KeySlotTableDynamicContentType
+
+WolfsslKeySlotManager::loadKeyMaterialToRam .right.> WolfsslKeyFileManager
+
+WolfsslKeyFileManager::m_pContainer .down.> WolfsslCryptoMaterialContainer
+circle "std::ifstream" as ifstream
+WolfsslKeyFileManager .right.> ifstream : read
+WolfsslKeyFileManager .up.> PersistentStorageHeaderType
+WolfsslKeyFileManager .right.> PersistentStoragePayloadPropertiesType
+
+note as noteBin
+    These properties are present in the bin file of key
+end note
+PersistentStorageHeaderType .right. noteBin
+PersistentStoragePayloadPropertiesType .up. noteBin
+
+note as noteKFM
+    1. Create a temporary resource table entry
+    2. Inside its data pointer, 
+        store the entire contents of bin file
+    3. Fetch the header and payload properties from the bin file
+    4. Create a new Resource container (aka Resource Table Row)
+    5. Copy the data and properties from the temp container
+        (here the format of properties are different)
+    6. Delete the temp container 
+        (decrement ref count)
+end note
+WolfsslKeyFileManager .up. noteKFM
+
+WolfsslCryptoMaterialContainer::m_pContainer .left.> ResourceContainer
+ResourceContainer::m_pResourceTable .left.> ResourceTableRowType
+ResourceContainer::m_pMemoryManager .down.> MemoryManagerHeap
+class MemoryManagerHeap implements IMemoryManager
+
+note bottom of ResourceTableRowType 
+    This table resides on RAM.
+    The underlying "data" element may reside elsewhere,
+    depending on the used Memory Manager.
+end note
+
+note bottom of WolfsslCryptoMaterialContainer
+    allocateRawContainer() creates a new entry in Resource Table.
+    getRawContainer() retrieves the data pointer in a Resource Table entry.
+    allocateResource() internally calls allocateRawContainer() 
+        with (objectSize + sizeof(CryptoMaterialPropertiesType)).
+end note
+
+WolfsslCryptoMaterialContainer *-right- CryptoMaterialRuntimeType
+CryptoMaterialRuntimeType *-- CryptoMaterialPropertiesType
+class CryptoMaterialPropertiesType extends KeySlotContentProps
+KeySlotContentProps -left[hidden]-CryptoMaterialRuntimeType
+note bottom of CryptoMaterialRuntimeType : This is the final type used inside Resource Table
+
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+
+' left to right direction
+' skinparam nodesep 5
+
+file "<<arxml>> \nState Machine model \nfor Function Group X" as arxml_fgm
+file "<<arxml>> \nState Machine model \nfor Component Manager Y" as arxml_cm
+file "<<arxml>> \nState Machine model \nfor Operational State Manager Z" as arxml_osm
+
+collections "flatbuffer binaries" as flatcfg
+
+rectangle "State Manager daemon" as stmd {
+    component "Config Manager" as cfg_mgn
+
+    component "Generic code" as generic
+    note right
+        Business logic from the State Management daemon
+        based on parsed configuration
+    end note
+}
+
+arxml_fgm -down-> flatcfg
+arxml_cm -down-> flatcfg
+arxml_osm -down-> flatcfg
+
+flatcfg -down-> cfg_mgn
+
+cfg_mgn -> generic
+
+@enduml

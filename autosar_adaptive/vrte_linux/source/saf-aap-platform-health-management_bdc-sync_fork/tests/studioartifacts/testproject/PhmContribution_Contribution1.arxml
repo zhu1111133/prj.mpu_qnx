@@ -1,0 +1,914 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>PlatformHealthManagementContribution1</SHORT-NAME>
+      <ELEMENTS>
+        <PLATFORM-HEALTH-MANAGEMENT-CONTRIBUTION>
+          <SHORT-NAME>Contribution1</SHORT-NAME>
+          <CHECKPOINTS>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_se1a_port_0_CP_2</SHORT-NAME>
+              <CHECKPOINT-ID>1</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Contribution1/exe1/RootSwComponentPrototype_se1</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/SE1_CP_2</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_Contribution1/proc_se1a</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_se1a_port_0_CP_0</SHORT-NAME>
+              <CHECKPOINT-ID>2</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Contribution1/exe1/RootSwComponentPrototype_se1</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/SE1_CP_0</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_Contribution1/proc_se1a</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_se1a_port_0_CP_1</SHORT-NAME>
+              <CHECKPOINT-ID>3</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Contribution1/exe1/RootSwComponentPrototype_se1</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/SE1_CP_1</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_Contribution1/proc_se1a</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_exm_port_0_CP_2</SHORT-NAME>
+              <CHECKPOINT-ID>1</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/SE1_CP_2</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_exm_port_0_CP_0</SHORT-NAME>
+              <CHECKPOINT-ID>2</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/SE1_CP_0</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_exm_port_0_CP_1</SHORT-NAME>
+              <CHECKPOINT-ID>3</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/SE1_CP_1</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT UUID="">
+              <SHORT-NAME>SupervisionCheckpoint_sm_port_0_CP_1</SHORT-NAME>
+              <CHECKPOINT-ID>3</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_SM/exe_SM/RootSwComponentPrototype_sm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/SE1_CP_1</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionSM/proc_SM</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT UUID="">
+              <SHORT-NAME>SupervisionCheckpoint_sm_port_0_CP_2</SHORT-NAME>
+              <CHECKPOINT-ID>3</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_SM/exe_SM/RootSwComponentPrototype_sm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/SE1_CP_2</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionSM/proc_SM</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_0</SHORT-NAME>
+              <CHECKPOINT-ID>0</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_0</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_1</SHORT-NAME>
+              <CHECKPOINT-ID>1</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_1</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_2</SHORT-NAME>
+              <CHECKPOINT-ID>2</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_2</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_3</SHORT-NAME>
+              <CHECKPOINT-ID>3</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_3</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_4</SHORT-NAME>
+              <CHECKPOINT-ID>4</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_4</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_5</SHORT-NAME>
+              <CHECKPOINT-ID>5</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_5</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_6</SHORT-NAME>
+              <CHECKPOINT-ID>6</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_6</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_7</SHORT-NAME>
+              <CHECKPOINT-ID>7</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_7</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_8</SHORT-NAME>
+              <CHECKPOINT-ID>8</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_8</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_9</SHORT-NAME>
+              <CHECKPOINT-ID>9</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_9</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_10</SHORT-NAME>
+              <CHECKPOINT-ID>10</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_10</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_11</SHORT-NAME>
+              <CHECKPOINT-ID>11</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_11</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_12</SHORT-NAME>
+              <CHECKPOINT-ID>12</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_12</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_13</SHORT-NAME>
+              <CHECKPOINT-ID>13</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_13</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_14</SHORT-NAME>
+              <CHECKPOINT-ID>14</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_14</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_15</SHORT-NAME>
+              <CHECKPOINT-ID>15</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_15</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_16</SHORT-NAME>
+              <CHECKPOINT-ID>16</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_16</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_18</SHORT-NAME>
+              <CHECKPOINT-ID>18</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_18</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_17</SHORT-NAME>
+              <CHECKPOINT-ID>17</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_17</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_19</SHORT-NAME>
+              <CHECKPOINT-ID>19</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_19</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_20</SHORT-NAME>
+              <CHECKPOINT-ID>20</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_20</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_21</SHORT-NAME>
+              <CHECKPOINT-ID>21</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_21</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_22</SHORT-NAME>
+              <CHECKPOINT-ID>22</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_22</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+            <SUPERVISION-CHECKPOINT>
+              <SHORT-NAME>SupervisionCheckpoint_23</SHORT-NAME>
+              <CHECKPOINT-ID>23</CHECKPOINT-ID>
+              <PHM-CHECKPOINT-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/Executable_Exm/exe_Exm/RootSwComponentPrototype_exm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/InterfaceSupervisedEntity_Contribution1/se1_RPorts/se1_port_0</CONTEXT-R-PORT-PROTOTYPE-REF>
+                <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/InterfaceSupervisedEntity_Contribution1/se1/PhmCheckpoint_23</TARGET-PHM-CHECKPOINT-REF>
+              </PHM-CHECKPOINT-IREF>
+              <PROCESS-REF DEST="PROCESS">/Process_ContributionExm/proc_Exm</PROCESS-REF>
+            </SUPERVISION-CHECKPOINT>
+          </CHECKPOINTS>
+          <SUPERVISION-MODE-CONDITIONS>
+            <SUPERVISION-MODE-CONDITION>
+              <SHORT-NAME>SupervisionModeCondition_FG0_State0_and_State1</SHORT-NAME>
+              <STATE-REFERENCES>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclaration0/FunctionGroupSet/MachineFG_functionGroup0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State0</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                  <FUNCTION-GROUP-STATE-IREF>
+                    <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclaration0/FunctionGroupSet/MachineFG_functionGroup0</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                    <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/ModeDeclaration0/MachineFG_functionGroup0/MachineFG_FG0_State1</TARGET-MODE-DECLARATION-REF>
+                  </FUNCTION-GROUP-STATE-IREF>
+                </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+              </STATE-REFERENCES>
+            </SUPERVISION-MODE-CONDITION>
+          </SUPERVISION-MODE-CONDITIONS>
+          <GLOBAL-SUPERVISIONS>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>GlobalSupervision_1</SHORT-NAME>
+              <ALIVE-SUPERVISIONS>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>AliveSupervision_se1a_port0_CP_0</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>0.01</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_se1a_port_0_CP_0</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>10</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>5</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>3</MAX-MARGIN>
+                  <MIN-MARGIN>1</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>AliveSupervision_se1a_por0_CP_1_min_disabled</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>0.1</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_se1a_port_0_CP_1</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>10</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>2</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>5</MAX-MARGIN>
+                  <MIN-MARGIN>0</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>AliveSupervision_se1a_por0_CP_1_max_disabled</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>0.2</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_se1a_port_0_CP_1</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>10</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>2</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>4294967295</MAX-MARGIN>
+                  <MIN-MARGIN>3</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+              </ALIVE-SUPERVISIONS>
+              <DEADLINE-SUPERVISIONS>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>DeadlineSupervision_se1a_port0_CP_0_1</SHORT-NAME>
+                  <MAX-DEADLINE>0.02</MAX-DEADLINE>
+                  <MIN-DEADLINE>8.0E-4</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_1/Transition_se1a_port0_CP_0_to_1</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+              </DEADLINE-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_State0_and_State1</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_1/AliveSupervision_se1a_port0_CP_0</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_1/AliveSupervision_se1a_por0_CP_1_min_disabled</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_1/AliveSupervision_se1a_por0_CP_1_max_disabled</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_1/DeadlineSupervision_se1a_port0_CP_0_1</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.1</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PlatformHealthManagementContribution1/Contribution1/SupervisionModeCondition_FG0_State0_and_State1</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_se1a_port0_CP_0_to_1</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_se1a_port_0_CP_0</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_se1a_port_0_CP_1</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>GlobalSupervision_2</SHORT-NAME>
+              <DEADLINE-SUPERVISIONS>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>DeadlineSupervision_se1a_port0_CP_0_1</SHORT-NAME>
+                  <MAX-DEADLINE>0.02</MAX-DEADLINE>
+                  <MIN-DEADLINE>8.0E-4</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_1/Transition_se1a_port0_CP_0_to_1</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+              </DEADLINE-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_State0_and_State1</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_2/DeadlineSupervision_se1a_port0_CP_0_1</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.2</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PlatformHealthManagementContribution1/Contribution1/SupervisionModeCondition_FG0_State0_and_State1</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_se1a_port0_CP_0_to_1</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_se1a_port_0_CP_0</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_se1a_port_0_CP_1</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>GlobalSupervision_3</SHORT-NAME>
+              <DEADLINE-SUPERVISIONS>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>DeadlineSupervision_se1a_port0_CP_0_1</SHORT-NAME>
+                  <MAX-DEADLINE>0.02</MAX-DEADLINE>
+                  <MIN-DEADLINE>8.0E-4</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_1/Transition_se1a_port0_CP_0_to_1</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+              </DEADLINE-SUPERVISIONS>
+              <LOGICAL-SUPERVISIONS>
+                <LOGICAL-SUPERVISION>
+                  <SHORT-NAME>LogicalSupervision_se1a_port0_CP_0_1_2</SHORT-NAME>
+                  <INITIAL-CHECKPOINT-REFS>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_se1a_port_0_CP_0</INITIAL-CHECKPOINT-REF>
+                  </INITIAL-CHECKPOINT-REFS>
+                  <FINAL-CHECKPOINT-REFS>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_se1a_port_0_CP_2</FINAL-CHECKPOINT-REF>
+                  </FINAL-CHECKPOINT-REFS>
+                  <TRANSITION-REFS>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_3/Transition_se1a_port0_CP_0_to_1</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_3/Transition_se1a_port0_CP_1_to_2</TRANSITION-REF>
+                  </TRANSITION-REFS>
+                </LOGICAL-SUPERVISION>
+              </LOGICAL-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_State0_and_State1</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_3/DeadlineSupervision_se1a_port0_CP_0_1</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="LOGICAL-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_3/LogicalSupervision_se1a_port0_CP_0_1_2</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.3</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PlatformHealthManagementContribution1/Contribution1/SupervisionModeCondition_FG0_State0_and_State1</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_se1a_port0_CP_0_to_1</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_se1a_port_0_CP_0</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_se1a_port_0_CP_1</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_se1a_port0_CP_1_to_2</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_se1a_port_0_CP_1</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_se1a_port_0_CP_2</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>GlobalSupervision_4_exm</SHORT-NAME>
+              <DEADLINE-SUPERVISIONS>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>DeadlineSupervision_exm_port0_CP_0_1</SHORT-NAME>
+                  <MAX-DEADLINE>0.02</MAX-DEADLINE>
+                  <MIN-DEADLINE>8.0E-4</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_exm_port0_CP_0_to_1</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+              </DEADLINE-SUPERVISIONS>
+              <LOGICAL-SUPERVISIONS>
+                <LOGICAL-SUPERVISION>
+                  <SHORT-NAME>LogicalSupervision_exm_port0_CP_0_1_2</SHORT-NAME>
+                  <INITIAL-CHECKPOINT-REFS>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_exm_port_0_CP_0</INITIAL-CHECKPOINT-REF>
+                  </INITIAL-CHECKPOINT-REFS>
+                  <FINAL-CHECKPOINT-REFS>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_exm_port_0_CP_2</FINAL-CHECKPOINT-REF>
+                  </FINAL-CHECKPOINT-REFS>
+                  <TRANSITION-REFS>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_exm_port0_CP_0_to_1</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_exm_port0_CP_1_to_2</TRANSITION-REF>
+                  </TRANSITION-REFS>
+                </LOGICAL-SUPERVISION>
+                <LOGICAL-SUPERVISION>
+                  <SHORT-NAME>LogicalSupervision_0</SHORT-NAME>
+                  <INITIAL-CHECKPOINT-REFS>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_4</INITIAL-CHECKPOINT-REF>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_5</INITIAL-CHECKPOINT-REF>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_10</INITIAL-CHECKPOINT-REF>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_13</INITIAL-CHECKPOINT-REF>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_16</INITIAL-CHECKPOINT-REF>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_19</INITIAL-CHECKPOINT-REF>
+                  </INITIAL-CHECKPOINT-REFS>
+                  <FINAL-CHECKPOINT-REFS>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_10</FINAL-CHECKPOINT-REF>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_11</FINAL-CHECKPOINT-REF>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_14</FINAL-CHECKPOINT-REF>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_15</FINAL-CHECKPOINT-REF>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_0</FINAL-CHECKPOINT-REF>
+                  </FINAL-CHECKPOINT-REFS>
+                  <TRANSITION-REFS>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_12_0</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_5_9</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_6_8</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_8_6</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_6_7</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_4_6</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_2_3</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_1_2</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_3_2</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_8_10</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_9_11</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_8_12</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_12_6</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_11_10</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_1_no_target</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_no_source_3</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_12_12</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_16_6</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_9_17</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_17_18</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_18_5</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_20_21</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_19_20</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_21_19</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_19_22</TRANSITION-REF>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/Transition_7_23</TRANSITION-REF>
+                  </TRANSITION-REFS>
+                </LOGICAL-SUPERVISION>
+              </LOGICAL-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_State0_and_State1</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/DeadlineSupervision_exm_port0_CP_0_1</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="LOGICAL-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/LogicalSupervision_exm_port0_CP_0_1_2</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="LOGICAL-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm/LogicalSupervision_0</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.3</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PlatformHealthManagementContribution1/Contribution1/SupervisionModeCondition_FG0_State0_and_State1</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_exm_port0_CP_0_to_1</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_exm_port_0_CP_0</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_exm_port_0_CP_1</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_exm_port0_CP_1_to_2</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_exm_port_0_CP_1</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_exm_port_0_CP_2</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_1_2</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_1</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_2</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_2_3</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_2</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_3</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_3_2</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_3</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_2</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_4_6</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_4</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_6</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_6_7</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_6</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_7</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_6_8</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_6</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_8</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_8_6</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_8</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_6</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_8_12</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_8</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_12</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_8_10</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_8</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_10</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_12_0</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_12</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_0</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_5_9</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_5</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_9</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_9_11</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_9</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_11</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_12_6</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_12</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_6</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_11_10</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_11</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_10</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_1_no_target</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_1</SOURCE-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_no_source_3</SHORT-NAME>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_3</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_12_12</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_12</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_12</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_16_6</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_16</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_6</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_9_17</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_9</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_17</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_17_18</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_17</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_18</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_18_5</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_18</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_5</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_19_20</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_19</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_20</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_20_21</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_20</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_21</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_21_19</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_21</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_19</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_19_22</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_19</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_22</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_7_23</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_7</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_23</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>GlobalSupervision_5_exm</SHORT-NAME>
+              <DEADLINE-SUPERVISIONS>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>DeadlineSupervision_exm_port0_CP_0_1</SHORT-NAME>
+                  <MAX-DEADLINE>0.02</MAX-DEADLINE>
+                  <MIN-DEADLINE>8.0E-4</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_5_exm/Transition_exm_port0_CP_0_to_1</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+              </DEADLINE-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_State0_and_State1</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_5_exm/DeadlineSupervision_exm_port0_CP_0_1</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.3</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PlatformHealthManagementContribution1/Contribution1/SupervisionModeCondition_FG0_State0_and_State1</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_exm_port0_CP_0_to_1</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_exm_port_0_CP_0</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_exm_port_0_CP_1</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_exm_port0_CP_1_to_2</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_exm_port_0_CP_1</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_exm_port_0_CP_2</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>GlobalSupervision_6_exm</SHORT-NAME>
+              <ALIVE-SUPERVISIONS>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>AliveSupervision_exm_port0_CP_0</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>10.0</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_exm_port_0_CP_0</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>5</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>2</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>1</MAX-MARGIN>
+                  <MIN-MARGIN>1</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+              </ALIVE-SUPERVISIONS>
+              <DEADLINE-SUPERVISIONS>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>DeadlineSupervision_exm_port0_CP_0_1_tobedeleted</SHORT-NAME>
+                  <MAX-DEADLINE>0.02</MAX-DEADLINE>
+                  <MIN-DEADLINE>8.0E-4</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_6_exm/Transition_exm_port0_CP_0_to_1</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+              </DEADLINE-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_State0_and_State1</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_6_exm/AliveSupervision_exm_port0_CP_0</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_6_exm/DeadlineSupervision_exm_port0_CP_0_1_tobedeleted</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.3</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PlatformHealthManagementContribution1/Contribution1/SupervisionModeCondition_FG0_State0_and_State1</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_exm_port0_CP_0_to_1</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_exm_port_0_CP_0</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_exm_port_0_CP_1</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>GlobalSupervision_7_sm</SHORT-NAME>
+              <ALIVE-SUPERVISIONS>
+                <ALIVE-SUPERVISION>
+                  <SHORT-NAME>AliveSupervision_sm_port0_CP_0</SHORT-NAME>
+                  <ALIVE-REFERENCE-CYCLE>10.0</ALIVE-REFERENCE-CYCLE>
+                  <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_sm_port_0_CP_1</CHECKPOINT-REF>
+                  <EXPECTED-ALIVE-INDICATIONS>5</EXPECTED-ALIVE-INDICATIONS>
+                  <FAILED-REFERENCE-CYCLES-TOLERANCE>2</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                  <MAX-MARGIN>1</MAX-MARGIN>
+                  <MIN-MARGIN>1</MIN-MARGIN>
+                </ALIVE-SUPERVISION>
+              </ALIVE-SUPERVISIONS>
+              <DEADLINE-SUPERVISIONS>
+                <DEADLINE-SUPERVISION>
+                  <SHORT-NAME>DeadlineSupervision_sm_port0_CP_1_1_tobedeleted</SHORT-NAME>
+                  <MAX-DEADLINE>0.02</MAX-DEADLINE>
+                  <MIN-DEADLINE>8.0E-4</MIN-DEADLINE>
+                  <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_7_sm/Transition_sm_port0_CP_0_to_1</TRANSITION-REF>
+                </DEADLINE-SUPERVISION>
+              </DEADLINE-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_State0_and_State1</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_7_sm/AliveSupervision_sm_port0_CP_0</ACTIVE-SUPERVISION-REF>
+                    <ACTIVE-SUPERVISION-REF DEST="DEADLINE-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_7_sm/DeadlineSupervision_sm_port0_CP_1_1_tobedeleted</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.3</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PlatformHealthManagementContribution1/Contribution1/SupervisionModeCondition_FG0_State0_and_State1</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_sm_port0_CP_0_to_1</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_sm_port_0_CP_1</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_sm_port_0_CP_2</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+            <GLOBAL-SUPERVISION>
+              <SHORT-NAME>GlobalSupervision_8_sm</SHORT-NAME>
+              <LOGICAL-SUPERVISIONS>
+                <LOGICAL-SUPERVISION>
+                  <SHORT-NAME>logical_supervision_CP_1_2</SHORT-NAME>
+                  <INITIAL-CHECKPOINT-REFS>
+                    <INITIAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_sm_port_0_CP_1</INITIAL-CHECKPOINT-REF>
+                  </INITIAL-CHECKPOINT-REFS>
+                  <FINAL-CHECKPOINT-REFS>
+                    <FINAL-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_sm_port_0_CP_2</FINAL-CHECKPOINT-REF>
+                  </FINAL-CHECKPOINT-REFS>
+                  <TRANSITION-REFS>
+                    <TRANSITION-REF DEST="CHECKPOINT-TRANSITION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_8_sm/Transition_sm_port0_CP_1_to_2</TRANSITION-REF>
+                  </TRANSITION-REFS>
+                </LOGICAL-SUPERVISION>
+              </LOGICAL-SUPERVISIONS>
+              <SUPERVISION-MODES>
+                <SUPERVISION-MODE>
+                  <SHORT-NAME>SupervisionMode_FG0_State0_and_State1</SHORT-NAME>
+                  <ACTIVE-SUPERVISION-REFS>
+                    <ACTIVE-SUPERVISION-REF DEST="LOGICAL-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_8_sm/logical_supervision_CP_1_2</ACTIVE-SUPERVISION-REF>
+                  </ACTIVE-SUPERVISION-REFS>
+                  <EXPIRED-SUPERVISION-TOLERANCE>0.3</EXPIRED-SUPERVISION-TOLERANCE>
+                  <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/PlatformHealthManagementContribution1/Contribution1/SupervisionModeCondition_FG0_State0_and_State1</MODE-CONDITION-REF>
+                </SUPERVISION-MODE>
+              </SUPERVISION-MODES>
+              <TRANSITIONS>
+                <CHECKPOINT-TRANSITION>
+                  <SHORT-NAME>Transition_sm_port0_CP_1_to_2</SHORT-NAME>
+                  <SOURCE-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_sm_port_0_CP_1</SOURCE-REF>
+                  <TARGET-REF DEST="SUPERVISION-CHECKPOINT">/PlatformHealthManagementContribution1/Contribution1/SupervisionCheckpoint_sm_port_0_CP_2</TARGET-REF>
+                </CHECKPOINT-TRANSITION>
+              </TRANSITIONS>
+            </GLOBAL-SUPERVISION>
+          </GLOBAL-SUPERVISIONS>
+          <HEALTH-CHANNELS>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>HealthChannelSupervision0_GlobalSupervision_1</SHORT-NAME>
+              <RECOVERY-NOTIFICATION>
+                <SHORT-NAME>RecoveryNotification_0</SHORT-NAME>
+                <RECOVERY-NOTIFICATION-TIMEOUT>100.0</RECOVERY-NOTIFICATION-TIMEOUT>
+              </RECOVERY-NOTIFICATION>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_1</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>HealthChannelSupervision1_GlobalSupervision_1</SHORT-NAME>
+              <RECOVERY-NOTIFICATION>
+                <SHORT-NAME>RecoveryNotification_1</SHORT-NAME>
+                <RECOVERY-NOTIFICATION-TIMEOUT>42.0</RECOVERY-NOTIFICATION-TIMEOUT>
+              </RECOVERY-NOTIFICATION>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_1</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>HealthChannelSupervision2_GlobalSupervision_2</SHORT-NAME>
+              <RECOVERY-NOTIFICATION>
+                <SHORT-NAME>RecoveryNotification_2</SHORT-NAME>
+                <RECOVERY-NOTIFICATION-TIMEOUT>44.0</RECOVERY-NOTIFICATION-TIMEOUT>
+              </RECOVERY-NOTIFICATION>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_2</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>HealthChannelSupervision3_GlobalSupervision_3</SHORT-NAME>
+              <RECOVERY-NOTIFICATION>
+                <SHORT-NAME>RecoveryNotification_3</SHORT-NAME>
+                <RECOVERY-NOTIFICATION-TIMEOUT>45.0</RECOVERY-NOTIFICATION-TIMEOUT>
+              </RECOVERY-NOTIFICATION>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_3</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>HealthChannelSupervision4_GlobalSupervision_4_exm</SHORT-NAME>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_4_exm</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>HealthChannelSupervision5_GlobalSupervision_5_exm</SHORT-NAME>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_5_exm</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>HealthChannelSupervision6_GlobalSupervision_6_exm</SHORT-NAME>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_6_exm</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+            <HEALTH-CHANNEL-SUPERVISION>
+              <SHORT-NAME>HealthChannelSupervision6_GlobalSupervision_7_sm</SHORT-NAME>
+              <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/PlatformHealthManagementContribution1/Contribution1/GlobalSupervision_7_sm</SUPERVISION-REF>
+            </HEALTH-CHANNEL-SUPERVISION>
+          </HEALTH-CHANNELS>
+        </PLATFORM-HEALTH-MANAGEMENT-CONTRIBUTION>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

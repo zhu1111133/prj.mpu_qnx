@@ -1,0 +1,70 @@
+@startuml
+set namespaceSeparator ::
+
+class ara::crypto::cryp::SymmetricBlockCipherCtxHandler{
+        + core::Vector<core::Byte> SymmetricBlockCipherCtxHandler::encryptDecrypt()
+}
+
+interface ara::crypto::cryp::SymmetricBlockCipherCtx{
+        +{abstract} CryptoService::Uptr GetCryptoService()
+        +{abstract} ara::core::Result<void> SetKey()
+        +{abstract} ara::core::Result<CryptoTransform> GetTransformation()
+        +{abstract} ara::core::Result<void> Reset()
+        +{abstract} ara::core::Result<ara::core::Vector<ara::core::Byte>> ProcessBlocks()
+        +{abstract} ara::core::Result<ara::core::Vector<ara::core::Byte>> ProcessBlocks()
+        + ara::core::Result<ByteVector<Alloc>> ProcessBlock()
+        + ara::core::Result<bool> IsMaxInputOnly()
+        + ara::core::Result<bool> IsMaxOutputOnly()
+}
+
+class ara::crypto::cryp::SymmetricBlockCipherCtxImpl{
+        + bool IsInitialized()
+        + CryptoPrimitiveId::Uptr GetCryptoPrimitiveId()
+        + core::Result<void> SetKey()
+        + core::Result<CryptoTransform> GetTransformation()
+        + core::Result<void> Reset()
+        + core::Result<core::Vector<core::Byte>> ProcessBlocks()
+        + core::Result<core::Vector<core::Byte>> ProcessBlock()
+        + std::size_t getSizeWithoutPadding()
+        + CryptoProvider& MyProvider()
+
+        - AlgId m_AlgId;
+
+        - CryptoProvider* m_Provider;
+        - CryptoTransform m_DirectTransform;
+        - bool m_IsKeySet;
+        - std::unique_ptr<CryptoServiceImpl> m_CryptoService;
+        - std::unique_ptr<CryptoPrimitiveIdImpl> m_PrimitiveId;
+        - std::unique_ptr<SymmetricBlockCipherCtxHandler> m_handler;
+}
+
+set namespaceSeparator ::
+
+interface ara::crypto::cryp::CryptoHandlerIf {
+        +{abstract} bool digestCompare()
+}
+
+class ara::crypto::cryp::CryptoHandlerCommon {
+        +bool setKey()
+        +bool setSeed()
+        +bool openKeySlot()
+        +bool signatureGetValue()
+        +bool digestCompare()
+        #bool send()
+}
+
+interface ara::crypto::cryp::CryptoContext {
+        +{abstract}CryptoPrimitiveId::Uptr GetCryptoPrimitiveId()
+        +{abstract}bool IsInitialized()
+        +{abstract}CryptoProvider& MyProvider()
+}
+
+
+
+ara::crypto::cryp::CryptoContext <|-- ara::crypto::cryp::SymmetricBlockCipherCtx
+ara::crypto::cryp::SymmetricBlockCipherCtx<|-- ara::crypto::cryp::SymmetricBlockCipherCtxImpl
+ara::crypto::cryp::SymmetricBlockCipherCtxImpl*-- ara::crypto::cryp::SymmetricBlockCipherCtxHandler
+ara::crypto::cryp::CryptoHandlerIf <|-- ara::crypto::cryp::CryptoHandlerCommon
+
+ara::crypto::cryp::CryptoHandlerCommon <|-- ara::crypto::cryp::SymmetricBlockCipherCtxHandler
+@enduml

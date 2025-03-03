@@ -1,0 +1,18 @@
+@startuml
+
+start
+:Call RecoverFile(file);
+  :Attempt to recover the file;
+  if (file recovery succeeded) then (yes)
+    :Return result;
+  else (no)
+    :Call ResetFile(file);
+  endif
+
+  if (file recovery or reset succeeded) then (yes)
+    :Update FileStateInfo.csv;
+  else (no)
+  endif
+stop
+
+@enduml

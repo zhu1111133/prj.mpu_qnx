@@ -1,0 +1,15 @@
+@startuml
+
+actor "Trusted App" as User
+participant "API with LCP" as Api
+participant "Remote SVC" as Svc
+
+User -> Api: LoadKeySlot()
+Api -> Svc: get_key_data(keyslotInstanceSpecifier)
+Svc --> Api: key data
+Api -> Api: insert received data in RAM keystore
+Api --> User
+
+note over User: Now the user can open the key slot, import the key and use the key
+
+@enduml

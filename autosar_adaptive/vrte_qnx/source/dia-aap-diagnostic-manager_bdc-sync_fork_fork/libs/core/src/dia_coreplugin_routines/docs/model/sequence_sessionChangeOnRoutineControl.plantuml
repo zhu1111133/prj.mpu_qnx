@@ -1,0 +1,38 @@
+' \copyright (c) 2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+@startuml
+
+title Handling of Event onSessionChanged in RoutineControlManager
+
+box "dia::engine" #AliceBlue
+    participant Engine as engine
+end box
+
+box "dia::routines" #AliceBlue
+    participant RoutineControlManager as manager
+    participant RoutineControlManagerFSM as managerFsm    
+end box
+
+
+engine -> manager++: vOnSessionChanged( f_newSessionId, f_oldSessionId )
+    manager -> managerFsm++: acceptEvent( dia_RoutineCtrlManagerFSM::evTerminateAllRoutines, nullptr )
+    return
+    note over manager
+        Collect all Routines which have been started
+        && where the routine supports the subfunction stop
+        && where
+        \t ( ( engine::defsUds::DIA_C_U8_UDS_SESSION_DEFAULT == m_newSessionId ) 
+        \t || !newSessionIsSupportingStop 
+        \t || isSecurityAccessConfigured )
+    end note
+    manager -> manager:vFsmCollectRoutines
+    loop activeRoutines
+        note over manager
+            Call acceptEvent( dia_RoutineCtrlManagerFSM::evRoutineDeactivated, nullptr )
+            and remove routine from activeRoutines
+        end note
+        manager -> manager: vFsmStopNextRoutine
+    end
+engine <- manager:
+
+@enduml

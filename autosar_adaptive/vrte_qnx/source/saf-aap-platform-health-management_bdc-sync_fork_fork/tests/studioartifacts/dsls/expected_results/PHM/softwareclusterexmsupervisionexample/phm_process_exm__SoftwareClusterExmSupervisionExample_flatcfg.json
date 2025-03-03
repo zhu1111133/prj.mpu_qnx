@@ -1,0 +1,14 @@
+{
+  "functionCluster" : "PHM",
+  "versionMajor" : 6,
+  "versionMinor" : 0,
+  "PhmSupervisedEntityInterface" : [ {
+    "ruleContextKey" : "0",
+    "instanceSpecifier" : "exe_Exm/RootSwComponentPrototype_exm/se_exm_RPort0",
+    "processShortName" : "Process_exm",
+    "portPrototype" : "se_exm_RPort0",
+    "interfacePath" : "phm_Process_exm_cbbcc39568e59743",
+    "refProcessIndex" : 0,
+    "permittedUid" : -1
+  } ]
+}

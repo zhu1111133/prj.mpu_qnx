@@ -1,0 +1,833 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>xAAP</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>SOMEIP</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>SdgDefs</SHORT-NAME>
+              <ELEMENTS>
+                <SDG-DEF>
+                  <SHORT-NAME>xAAP_SOMEIP_SDG</SHORT-NAME>
+                  <SDG-CLASSES>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4MachineDesign</SHORT-NAME>
+                      <GID>DSOMEIP-CONFIG</GID>
+                      <EXTENDS-META-CLASS>MachineDesign</EXTENDS-META-CLASS>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>udp_maximum_receive_buffer_size</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">udp_maximum_receive_buffer_size</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Maximum size of Rx buffer in MB (megabyte) for received TP messages</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>udp_maximum_receive_buffer_size</GID>
+                          <MAX>4294967295</MAX>
+                          <MIN>1</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE S="">
+                          <SHORT-NAME>udp_cancel_overlapped_data</SHORT-NAME>
+                          <CATEGORY>BOOLEAN</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">udp_cancel_overlapped_data</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">This parameter is used to determine whether to discard the overlapped data</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>udp_cancel_overlapped_data</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>wait_timer_for_segmented_data</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">wait_timer_for_segmented_data</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Maximum time in milliseconds SOME/IP will wait for the reception of each segmented data</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>wait_timer_for_segmented_data</GID>
+                          <MAX>4294967295</MAX>
+                          <MIN>0</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>max_tx_buffer_size_for_someip_msg</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">max_tx_buffer_size_for_someip_msg</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Maximum size of Tx buffer in KB (kilobyte) for SOME/IP messages</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>max_tx_buffer_size_for_someip_msg</GID>
+                          <MAX>4294967295</MAX>
+                          <MIN>1</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>sd_collection_timeout</SHORT-NAME>
+                          <CATEGORY>FLOAT</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">sd_collection_timeout</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">The cycle in seconds for packing entries and sending ServiceDiscovery Message</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>sd_collection_timeout</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>method_response_timeout</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">method_response_timeout</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">SOMEIP method response timeout in seconds</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>method_response_timeout</GID>
+                          <MAX>4294967295</MAX>
+                          <MIN>1</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>socket_polling_aa</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregates socket polling info SOMEIP side</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>socket_polling_aa</GID>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/SOMEIP/SdgDefs/xAAP_SOMEIP_SDG/SDGExtension4socket_polling_aa</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>socket_polling_sd</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregates socket polling info SD side</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>socket_polling_sd</GID>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/SOMEIP/SdgDefs/xAAP_SOMEIP_SDG/SDGExtension4socket_polling_sd</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4socket_polling_aa</SHORT-NAME>
+                      <GID>socket_polling_aa</GID>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>socket_polling_timeout_aa</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">socket_polling_timeout_aa</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">SOMEIP socket polling timeout in milliseconds</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>socket_polling_timeout_aa</GID>
+                          <MAX>4294967295</MAX>
+                          <MIN>0</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>socket_polling_period_aa</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">socket_polling_period_aa</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">SOMEIP socket polling period in milliseconds</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>socket_polling_period_aa</GID>
+                          <MAX>4294967295</MAX>
+                          <MIN>0</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4socket_polling_sd</SHORT-NAME>
+                      <GID>socket_polling_sd</GID>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>socket_polling_timeout_sd</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">socket_polling_timeout_sd</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">SD socket polling timeout in milliseconds</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>socket_polling_timeout_sd</GID>
+                          <MAX>4294967295</MAX>
+                          <MIN>0</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>socket_polling_period_sd</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">socket_polling_period_sd</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">SD socket polling period in milliseconds</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>socket_polling_period_sd</GID>
+                          <MAX>4294967295</MAX>
+                          <MIN>0</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4ProvidedSomeipServiceInstance</SHORT-NAME>
+                      <GID>DSOMEIP-CONFIG</GID>
+                      <EXTENDS-META-CLASS>ProvidedSomeipServiceInstance</EXTENDS-META-CLASS>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>static_sd_enable</SHORT-NAME>
+                          <CATEGORY>BOOLEAN</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">static_sd_enable</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">This parameter is used to determine whether to use static SD or not</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>static_sd_enable</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>so_rcv_buf_for_unreliable_port</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">so_rcv_buf_for_unreliable_port</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">socket option Parameter to use as SO_RCV_BUF (byte) for Unreliable Port</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>so_rcv_buf_for_unreliable_port</GID>
+                          <MAX>4294967295</MAX>
+                          <MIN>0</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>so_rcv_buf_for_reliable_port</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">so_rcv_buf_for_reliable_port</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">socket option Parameter to use as SO_RCV_BUF (byte) for Reliable Port</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>so_rcv_buf_for_reliable_port</GID>
+                          <MAX>4294967295</MAX>
+                          <MIN>0</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>static_sd_destination_lists</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Sdg which aggregate static sd destination groups</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>static_sd_destination_lists</GID>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/SOMEIP/SdgDefs/xAAP_SOMEIP_SDG/SDGExtension4static_sd_destination_lists</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4static_sd_destination_lists</SHORT-NAME>
+                      <GID>static_sd_destination_lists</GID>
+                      <ATTRIBUTES>
+                        <SDG-AGGREGATION-WITH-VARIATION>
+                          <SHORT-NAME>static_sd_destination_group</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL"/>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">SDG Aggregation for static sd</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY-INFINITE>true</UPPER-MULTIPLICITY-INFINITE>
+                          <GID>static_sd_destination_group</GID>
+                          <SUB-SDG-REF DEST="SDG-CLASS">/xAAP/SOMEIP/SdgDefs/xAAP_SOMEIP_SDG/SDGExtension4static_sd_destination_group</SUB-SDG-REF>
+                        </SDG-AGGREGATION-WITH-VARIATION>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4static_sd_destination_group</SHORT-NAME>
+                      <GID>static_sd_destination_group</GID>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>static_sd_dst_ipv4_address</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">static_sd_dst_ipv4_address</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Destination IPv4 address for sending Request(The value range must be in the range 0.0.0.0 to 233.255.255.255)</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>static_sd_dst_ipv4_address</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>static_sd_dst_unreliable_port</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">static_sd_dst_unreliable_port</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Static Sd destination Unreliable Port(The value range must be in the range 0 to 65535)</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>static_sd_dst_unreliable_port</GID>
+                          <MAX>65535</MAX>
+                          <MIN>0</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>static_sd_dst_reliable_port</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">static_sd_dst_reliable_port</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Static Sd destination Reliable Port(The value range must be in the range 0 to 65535)</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>static_sd_dst_reliable_port</GID>
+                          <MAX>65535</MAX>
+                          <MIN>0</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                    <SDG-CLASS>
+                      <SHORT-NAME>SDGExtension4RequiredSomeipServiceInstance</SHORT-NAME>
+                      <GID>DSOMEIP-CONFIG</GID>
+                      <EXTENDS-META-CLASS>RequiredSomeipServiceInstance</EXTENDS-META-CLASS>
+                      <ATTRIBUTES>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>static_sd_dst_ipv4_address</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">static_sd_dst_ipv4_address</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Destination IPv4 address for sending Notifications(The value range must be in the range 0.0.0.0 to 233.255.255.255)</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>static_sd_dst_ipv4_address</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>static_sd_enable</SHORT-NAME>
+                          <CATEGORY>BOOLEAN</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">static_sd_enable</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">This parameter is used to determine whether to use static SD or not</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>static_sd_enable</GID>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>so_rcv_buf_for_unreliable_port</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">so_rcv_buf_for_unreliable_port</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">socket option Parameter to use as SO_RCV_BUF (byte) for Unreliable Port</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>so_rcv_buf_for_unreliable_port</GID>
+                          <MAX>4294967295</MAX>
+                          <MIN>0</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>so_rcv_buf_for_reliable_port</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">so_rcv_buf_for_reliable_port</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">socket option Parameter to use as SO_RCV_BUF (byte) for Reliable Port</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>so_rcv_buf_for_reliable_port</GID>
+                          <MAX>4294967295</MAX>
+                          <MIN>0</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>static_sd_dst_unreliable_port</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">static_sd_dst_unreliable_port</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Static Sd destination Unreliable Port(The value range must be in the range 0 to 65535)</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>static_sd_dst_unreliable_port</GID>
+                          <MAX>65535</MAX>
+                          <MIN>0</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>static_sd_dst_reliable_port</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">static_sd_dst_reliable_port</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Static Sd destination Reliable Port(The value range must be in the range 0 to 65535)</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>static_sd_dst_reliable_port</GID>
+                          <MAX>65535</MAX>
+                          <MIN>0</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                        <SDG-PRIMITIVE-ATTRIBUTE>
+                          <SHORT-NAME>client_id</SHORT-NAME>
+                          <CATEGORY>INTEGER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="FC DOMAIN">
+                              <L-1 L="FOR-ALL">SOMEIP</L-1>
+                            </P>
+                            <P SI="ECUCFG Name">
+                              <L-1 L="FOR-ALL">client_id</L-1>
+                            </P>
+                            <P SI="Editor">
+                              <L-1 L="FOR-ALL">xAAP Editor</L-1>
+                            </P>
+                            <P SI="Accessed on">
+                              <L-1 L="FOR-ALL">SOMEIP JSON</L-1>
+                            </P>
+                            <P SI="Description">
+                              <L-1 L="FOR-ALL">Unique identifier of the client which calls the Client Server Operation(The value range must be in the range 0 to 65535 and Unique value)</L-1>
+                            </P>
+                            <P SI="Status">
+                              <L-1 L="FOR-ALL">Active</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+                          <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                          <GID>client_id</GID>
+                          <MAX>65535</MAX>
+                          <MIN>0</MIN>
+                        </SDG-PRIMITIVE-ATTRIBUTE>
+                      </ATTRIBUTES>
+                    </SDG-CLASS>
+                  </SDG-CLASSES>
+                </SDG-DEF>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

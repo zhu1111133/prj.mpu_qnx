@@ -1,0 +1,125 @@
+# ========================================================================
+# publish-workspace-template.yml
+#
+# Template for publishing the Azure Pipelines workspace for debugging.
+#
+# Depending on the PublishWorkspace build variable and the state of the current job
+# the template publishes the workspace $(Build.SourcesDirectory) or a directory listing.
+# If .artifactignore file is present in the workspace, it will be used for filtering the files.
+# See: https://docs.microsoft.com/en-us/azure/devops/artifacts/reference/artifactignore
+#
+# The template uses the below explained build variable "PublishWorkspace"
+# If the build variable is not set, then the default value is used.
+#
+# PublishWorkspace (string) ... determines when and what should be published, can have following values:
+#    PublishAlways ... will always publish the workspace including a directory listing
+#    PublishListingAlways ... will always publish a directory listing
+#    PublishOnFailure ... will only publish the workspace when the current job failed
+#    PublishListingOnFailure ... will only publish a directory listing when the current job failed
+#                                (default setting if not specified otherwise)
+#    PublishNever ... will never publish the workspace
+#
+# Sets following Azure pipeline variables: 
+#   None
+#
+# Sets following Azure pipeline output variables:
+#   NA
+# ========================================================================
+
+parameters:
+# Name under which the workspace should be published in the Pipeline Artifacts
+- name: publishName
+  type: string
+  default: "Workspace"
+
+steps:
+- bash: |
+    set -eou pipefail
+    # Check the PublishWorkspace build variable and use default value if not set
+    if [[ ! -v PUBLISHWORKSPACE ]]; then
+      echo "Build variable PublishWorkspace is not set -> using default value PublishListingOnFailure"
+      PUBLISHWORKSPACE=PublishListingOnFailure
+      echo "##vso[task.setvariable variable=PublishWorkspace]PublishListingOnFailure"
+    fi
+    
+    # Determine what to publish: listing and/or workspace dump
+    if [[ ${PUBLISHWORKSPACE} == "PublishAlways" ]]; then
+      echo "PublishWorkspace is set to PublishAlways -> publish listing and workspace"
+      PublishWorkspaceListing=true
+      PublishWorkspaceDump=true
+    elif [[ ${PUBLISHWORKSPACE} == "PublishListingAlways" ]]; then
+      echo "PublishWorkspace is set to PublishListingAlways -> publish listing"
+      PublishWorkspaceListing=true
+      PublishWorkspaceDump=false
+    elif [[ ${PUBLISHWORKSPACE} == "PublishOnFailure" ]]; then
+      if [[ ${AGENT_JOBSTATUS} == "Failed" ]]; then
+        echo "PublishWorkspace is set to PublishOnFailure and job has failed -> publish listing and workspace"
+        PublishWorkspaceListing=true
+        PublishWorkspaceDump=true
+      else
+        echo "PublishWorkspace is set to PublishOnFailure and job has not failed -> don't publish workspace"
+        PublishWorkspaceListing=false
+        PublishWorkspaceDump=false
+      fi
+    elif [[ ${PUBLISHWORKSPACE} == "PublishListingOnFailure" ]]; then
+      if [[ ${AGENT_JOBSTATUS} == "Failed" ]]; then
+        echo "PublishWorkspace is set to PublishListingOnFailure and job has failed -> publish listing"
+        PublishWorkspaceListing=true
+        PublishWorkspaceDump=false
+      else
+        echo "PublishWorkspace is set to PublishListingOnFailure and job has not failed -> don't publish workspace"
+        PublishWorkspaceListing=false
+        PublishWorkspaceDump=false
+      fi
+    elif [[ ${PUBLISHWORKSPACE} == "PublishNever" ]]; then
+      echo "PublishWorkspace is set to PublishNever -> don't publish workspace"
+      PublishWorkspaceListing=false
+      PublishWorkspaceDump=false
+    else
+      echo "##vso[task.logissue type=warning]Build variable PublishWorkspace is set to an unknown value \"${PUBLISHWORKSPACE}\""
+    fi
+    
+    echo "##vso[task.setvariable variable=PublishWorkspaceListing]${PublishWorkspaceListing}"
+    echo "##vso[task.setvariable variable=PublishWorkspaceDump]${PublishWorkspaceDump}"
+  displayName: Check workspace publish settings
+  condition: succeededOrFailed()
+  continueOnError: true
+
+- bash: |
+    set -eou pipefail
+    
+    # check whether symlinked dir _misc or _tools present in the workspace directory
+    for dir in */; do
+        if [[ "$dir" == "_misc/" || "$dir" == "_tools/" ]]
+        then
+            echo "$dir" >> $(Build.SourcesDirectory)/.artifactignore
+            echo "The symlink workspace directory $dir is ignored to upload to artifact"
+        fi
+    done
+    
+    ls -laR > $(Build.SourcesDirectory)/.filelist.txt
+    echo "Files/directories in $(Build.SourcesDirectory)"
+    cat $(Build.SourcesDirectory)/.filelist.txt
+  displayName: List files in workspace
+  condition: eq(variables.PublishWorkspaceListing, true)
+  continueOnError: true
+
+- task: PublishPipelineArtifact@1
+  displayName: 'Publish workspace listing'
+  inputs:
+    targetPath: '$(Build.SourcesDirectory)/.filelist.txt'
+    artifactName: ${{ parameters.publishName }}
+    artifactType: 'pipeline'
+    parallel: true
+  condition: and( eq(variables.PublishWorkspaceListing, true), not( eq(variables.PublishWorkspaceDump, true) ) )
+  continueOnError: true
+
+- task: PublishPipelineArtifact@1
+  displayName: 'Publish workspace'
+  inputs:
+    targetPath: '$(Build.SourcesDirectory)'
+    artifactName: ${{ parameters.publishName }}
+    artifactType: 'pipeline'
+    parallel: true
+  condition: eq(variables.PublishWorkspaceDump, true)
+  continueOnError: true

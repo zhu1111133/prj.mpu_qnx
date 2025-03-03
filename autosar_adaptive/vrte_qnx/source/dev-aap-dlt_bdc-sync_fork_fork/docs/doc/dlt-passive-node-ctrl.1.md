@@ -1,0 +1,1 @@
+../../doc/dlt-passive-node-ctrl.1.md

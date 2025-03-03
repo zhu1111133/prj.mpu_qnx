@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00049.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <ELEMENTS>
+        <EXECUTABLE>
+          <SHORT-NAME>DummyExec</SHORT-NAME>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="VRTE">
+                <SD GID="path">./DummyExec</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+          <REPORTING-BEHAVIOR>REPORTS-EXECUTION-STATE</REPORTING-BEHAVIOR>
+        </EXECUTABLE>
+        <PROCESS-TO-MACHINE-MAPPING-SET>
+          <SHORT-NAME>DummyExec_MachineMappings</SHORT-NAME>
+          <PROCESS-TO-MACHINE-MAPPINGS>
+            <PROCESS-TO-MACHINE-MAPPING>
+              <SHORT-NAME>DummyProcWithoutStartup_Machine_0_Mapping</SHORT-NAME>
+              <MACHINE-REF DEST="MACHINE">/ARPackage_0/Machine_0</MACHINE-REF>
+              <PROCESS-REF DEST="PROCESS">/RB/DummyProcWithoutStartup</PROCESS-REF>
+            </PROCESS-TO-MACHINE-MAPPING>
+          </PROCESS-TO-MACHINE-MAPPINGS>
+        </PROCESS-TO-MACHINE-MAPPING-SET>
+        <PROCESS>
+          <SHORT-NAME>DummyProcWithoutStartup</SHORT-NAME>
+          <EXECUTABLE-REF DEST="EXECUTABLE">/RB/DummyExec</EXECUTABLE-REF>
+        </PROCESS>
+        <STARTUP-CONFIG-SET>
+          <SHORT-NAME>DummyProc_StartupConfigs</SHORT-NAME>
+          <STARTUP-CONFIGS>
+            <STARTUP-CONFIG>
+              <SHORT-NAME>StartupConfig_0</SHORT-NAME>
+            </STARTUP-CONFIG>
+          </STARTUP-CONFIGS>
+        </STARTUP-CONFIG-SET>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

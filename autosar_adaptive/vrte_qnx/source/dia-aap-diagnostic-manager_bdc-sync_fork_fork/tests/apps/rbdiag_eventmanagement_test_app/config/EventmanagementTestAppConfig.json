@@ -1,0 +1,93 @@
+{
+  "port_number": 13040,
+  "operation_cycles": [
+    {
+      "test_app_id": 14,
+      "instance_id": "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/operationCycle1"
+    },
+    {
+      "test_app_id": 18,
+      "instance_id": "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/operationCycle2"
+    }
+  ],
+  "monitors": [
+    {
+      "instance_id": "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/monitor_123456"
+    },
+    {
+      "instance_id": "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/monitor_abcdef"
+    },
+    {
+      "instance_id": "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/monitor_bcdefa"
+    },
+    {
+      "instance_id": "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/monitor_cdefab"
+    },
+    {
+      "instance_id": "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/monitor_321654"
+    },
+    {
+      "instance_id": "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/monitor_efabcd"
+    },
+    {
+      "instance_id": "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/monitor_ccddbb"
+    },
+    {
+      "instance_id": "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/monitor_654321"
+    },
+    {
+      "instance_id": "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/monitor_112233"
+    },
+    {
+      "instance_id": "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/monitor_bbccdd"
+    },
+    {
+      "instance_id": "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/monitor_fabcde"
+    },
+    {
+      "instance_id": "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/monitor_121212"
+    }
+  ],
+  "counter_based_monitors": [
+    {
+      "instance_id": "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/monitor_2288EE",
+      "counter_based_debouncing": {
+        "failedThreshold": 6,
+        "passedThreshold":-6,
+        "failedStepsize":  3,
+        "passedStepsize":  8,
+        "failedJumpValue": 0,
+        "passedJumpValue": 0,
+        "useJumpToFailed": false,
+        "useJumpToPassed": false
+      }
+    },
+    {
+      "instance_id": "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/monitor_2288FF",
+      "counter_based_debouncing": {
+        "failedThreshold": 4,
+        "passedThreshold":-3,
+        "failedStepsize":  3,
+        "passedStepsize":  2,
+        "failedJumpValue": -2,
+        "passedJumpValue": 0,
+        "useJumpToFailed": true,
+        "useJumpToPassed": false
+      }
+    }
+  ],
+  "dtc_informations": [
+    {
+      "test_app_id": 17,
+      "instance_id": "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/DTCInformation_Primary"
+    },
+    {
+      "test_app_id": 19,
+      "instance_id": "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/DTCInformation_UserDefined000"
+    },
+    {
+      "test_app_id": 20,
+      "instance_id": "RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/DTCInformation_UserDefined255"
+    }
+  ]
+}

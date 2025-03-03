@@ -1,0 +1,140 @@
+@startuml
+
+hide footbox
+autoactivate on
+
+title Receive SOMEIP message sequence
+
+participant "main(COM)" as main
+participant "Gateway(COM)" as Gateway
+participant "Runtime(COM)" as Runtime
+participant "runtime_manager" as runtime_manager
+participant "runtime_application" as runtime_application
+participant "application_gateway" as application_gateway
+participant "someip_map_handler" as someip_map_handler
+participant "someip_handler" as someip_handler
+participant "sd_runtime" as sd_runtime
+participant "sd_runtime_impl" as sd_runtime_impl
+participant "local_gateway" as local_gateway
+participant "service_discovery_manager" as service_discovery_manager
+participant "tx_offer_service" as tx_offer_service
+participant "tx_find_service" as tx_find_service
+participant "tx_subscribe" as tx_subscribe
+participant "udp_handler" as udp_handler
+participant "udp_communicator" as udp_communicator
+participant "tcp_handler" as tcp_handler
+participant "tcp_communicator" as tcp_communicator
+participant "accumulation_handler" as accumulation_handler
+participant "thread_impl" as thread_impl
+
+alt UDP
+  udp_handler -> udp_handler:receive_cbk
+  udp_handler -> udp_communicator:receive_message
+  note right udp_communicator:recvfrom (POSIX SOCKET)
+  return
+  udp_handler -> udp_handler:notify_poll_cbk
+  note left udp_handler
+  store receive data to msg_queue
+  end note
+  return
+  return
+
+  udp_handler -> udp_handler:process_rx_msg
+  note left udp_handler
+  get receive data from msg_queue
+  end note
+  udp_handler -> udp_handler:notify_someip_handler
+  udp_handler -> someip_handler:lambda of set_msg_handler(=m_msg_handler)
+  someip_handler -> someip_handler:process_rx_msg
+  someip_handler -> someip_handler:forward_rx_msg
+  alt receive Event
+    someip_handler -> someip_handler:process_rx_notification
+    someip_handler -> application_gateway:lambda of set_message_handler(=m_msg_handler)
+    application_gateway -> application_gateway:on_message
+    application_gateway -> application_gateway:enqueue_message
+    application_gateway ->> application_gateway:notify_one
+    note right
+    wakeup thread for
+    message handler dispatch
+    end note
+    return
+    return
+    return
+    return
+    application_gateway -> application_gateway:dequeue_message
+    note left
+    woken up by notify_one
+    end note
+    application_gateway -> application_gateway:invoke_msg_handler
+    note over application_gateway
+    call COM handler
+    end note
+    return
+    return
+    return
+  else receive Method(Request or Fire & Forget)
+    someip_handler -> someip_handler:process_rx_request
+    someip_handler -> someip_map_handler:get_rx_request_route
+    return
+    alt receive Method(Request)
+      someip_handler -> someip_map_handler:add_rx_request
+      return
+    end
+    someip_handler -> someip_handler:m_msg_handler
+    someip_handler -> application_gateway:lambda of set_message_handler(=m_msg_handler)
+    note right application_gateway
+    same as above receive Event sequence
+    end note
+    return
+    return
+    return
+  else receive Method(Response)
+    someip_handler -> someip_handler:process_rx_response
+    someip_handler -> someip_map_handler:get_tx_request
+    return
+    someip_handler -> someip_map_handler:del_tx_session
+    return
+    someip_handler -> someip_map_handler:del_tx_request
+    return
+    someip_handler -> someip_handler:m_msg_handler
+    someip_handler -> application_gateway:lambda of set_message_handler(=m_msg_handler)
+    note right application_gateway
+    same as above receive Event sequence
+    end note
+    return
+    return
+    return
+  end
+
+  return
+  return
+  return
+  return
+  return
+else TCP
+  tcp_handler -> tcp_handler:receive_cbk
+  tcp_handler -> tcp_communicator:receive_message
+  note right tcp_communicator:recvfrom (POSIX SOCKET)
+  return
+  tcp_handler -> tcp_handler:notify_poll_cbk
+  note left tcp_handler
+  store receive data to msg_queue
+  end note
+  return
+  return
+
+  tcp_handler -> tcp_handler:process_rx_msg
+  note left tcp_handler
+  get receive data from msg_queue
+  end note
+  tcp_handler -> tcp_handler:notify_someip_handler
+  tcp_handler -> someip_handler:lambda of set_msg_handler(=m_msg_handler)
+  note right someip_handler
+  same as above UDP sequence
+  end note
+  return
+  return
+  return
+end
+
+@enduml

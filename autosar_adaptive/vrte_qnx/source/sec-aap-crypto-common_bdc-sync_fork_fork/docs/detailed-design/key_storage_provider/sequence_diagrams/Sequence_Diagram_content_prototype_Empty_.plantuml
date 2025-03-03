@@ -1,0 +1,174 @@
+@startuml Sequencekeyslot
+
+
+box "sc_svc_keys"
+        participant "//svc::crypto::handlers//\n**KeySlot**" as Handler
+        participant "//svc::crypto::ksp//\n**KeyStorageProvider**" as KSP
+        participant "//svc::crypto::ksp//\n**KeyStorageProviderFactory**" as KspFactory
+        participant "//svc::crypto::ksp//\n**KeySlotManager**" as KSManager  
+        participant "//svc::crypto::ksp//\n**RuntimeKeyContainer**" as RuntimeKeyContainer 
+        participant "//svc::crypto::config//\n**IKeyManagerConfig**" as KsConfig
+        participant "//svc::crypto::ksp::deployment//\n**IPersistentKeyManager**" as PerKeyMgr
+end box
+
+
+'*********************content props start***************************
+==  keySlotContentProps  ==
+->Handler:handleClientRequest(ReqID::KeySlotContentProps)
+activate Handler
+        note right of Handler
+                Populate keyslotId and Runtime Version
+        endnote
+        Handler->KspFactory : fetching ksp instance
+        Handler <-- KspFactory : Keystorage provider  
+        Handler->KSP:GetKeySlotContentProps(targetKeySlot)
+
+        activate KSP
+                KSP->KSManager:getResourceId 
+                alt#Gold #PaleGreen Successful case
+                        note right of Handler
+                                this should fetch resource id from 
+                                keyslotTable
+                        endnote
+                        KSP<--KSManager:ResourceId
+
+                else #Pink Failure case ResourceIdNotAvailable returning erro
+                        note right of Handler
+                                Resource  Id is not available
+                        endnote
+                        KSP<--KSManager:CryptoErrc::kResourceFault
+                        deactivate KSManager
+                        Handler <--KSP:CryptoErrc::kUnreservedResource
+                        <--Handler:CryptoErrc::kUnreservedResource
+                end
+                note right of Handler
+                        this will look for assigned contentprops
+                        for given resourceId 
+                endnote
+                
+                KSP->RuntimeKeyContainer:GetContentProps
+                activate RuntimeKeyContainer
+                        alt #PaleGreen
+                                note right of RuntimeKeyContainer
+                                        The contentProps for the resourceId
+                                        is updated with the containerProps
+                                        of the data stored in the runtime
+                                        key handler of the resourceId
+                                end note
+                                KSP<--RuntimeKeyContainer:ContentProps                            
+                        else #Pink Failure ContentProps not available returning error
+                                note right of Handler
+                                        contentProps not available for specified 
+                                        resource
+                                endnote                    
+                                KSP<--RuntimeKeyContainer:CryptoErrc::kUnreservedResource
+                                KSP-->Handler:CryptoErrc::kUnreservedResource
+                                <--Handler:CryptoErrc::kUnreservedResource
+                        end     
+                deactivate                              
+                KSP-->Handler:ContentProps
+        deactivate KSP
+                
+        note right of Handler
+        update shared memory for contentProps
+        endnote
+
+        note left of Handler
+                ContentProps on  shared memory will be 
+                updated with contentProps fetched.
+        endnote
+        <--Handler:NO_ERROR 
+deactivate Handler
+
+'****************content props end*****************************
+
+'*********************Prototype props end***************************
+==  keySlotPrototypeProps  ==
+->Handler:handleClientRequest(ReqID::KeySlotPrototypeProps)
+activate Handler
+        note right of Handler
+        Populate keyslotId and Runtime Version
+        endnote
+        Handler->KspFactory : fetching ksp instance
+        Handler <-- KspFactory : Keystorage provider  
+
+        Handler->KSP:GetKeySlotProtypeProps(targetKeySlot)
+        activate KSP
+                note over KsConfig
+                        It should look for keySlotId in 
+                        configuration table and retrieve 
+                        its prototypeProps
+                endnote   
+                                        
+                KSP->KsConfig:getPrototypeProps(keyslot.id)
+                activate KsConfig
+                        alt #PaleGreen #Successful
+                                KSP<--KsConfig:PrototypeProps                     
+                        else #Pink Prototype not available for Id returning error
+                                note right of KsConfig
+                                        PrototypeProps not available for specified id
+                                endnote
+                                KSP<--KsConfig:CryptoErrc::kUnreservedResource
+                                
+                                Handler <-- KSP:CryptoErrc::kUnreservedResource     
+                                <--Handler:CryptoErrc::kUnreservedResource
+                        end                             
+                deactivate KsConfig               
+                Handler <-- KSP:PrototypeProps                         
+        deactivate KSP
+        note left of Handler
+                PrototypeProps on  shared memory will be 
+                updated with PrototypeProps fetched.
+        endnote
+        <--Handler:NO_ERROR
+deactivate Handler
+
+
+'*********************IsEmpty**************************************
+==  keySlotEmpty  ==
+->Handler:handleClientRequest(ReqID::KeySlotEmpty)
+activate Handler
+        note right of Handler
+                Populate keyslotId and Runtime Version
+        endnote
+        Handler->KspFactory : fetching ksp instance
+        Handler <-- KspFactory : Keystorage provider  
+      
+        note right of Handler
+                update KeySlotHandleType id,runtimeVersion from shm 
+        endnote
+        Handler->KSP:IsKeySlotEmpty(keyslot)
+        activate KSP
+                KSP->KSManager:getRuntimeVersionOfKeySlot(keySlot.Id)
+                activate KSP
+                        activate KSManager
+                        KSP<--KSManager:RuntimeVersion
+                        deactivate KSManager
+                deactivate KSP
+                KSP->KSP:getRuntimeVersionOfKeySlot(keySlot.Id) \n      == keySlot.RuntimeVersion
+                alt#Gold #PaleGreen Successful case  
+                        KSP-->KSP:Runtime version is same
+                else #Pink Failure RuntimeVersion different than keySlotTable
+                        KSP<--KSManager:CryptoErrc::kModifiedResource
+                        Handler<--KSP:CryptoErrc::kModifiedResource
+                        <--Handler:CryptoErrc::kModifiedResource
+                end 
+                KSP->KSManager:isKeySlotEmpty(sourceIoi.Id)
+                activate KSManager
+                        KSManager->PerKeyMgr : IsKeySlotEmpty (keyslotId)
+                        KSManager <- PerKeyMgr : EmptyStatus
+                        KSP <- KSManager : EmptyStatus
+                deactivate
+                KSP-->Handler:EmptyStatus
+        deactivate KSP
+        Handler-->Handler:NO_ERROR
+        note left of Handler
+        IsEmpty on shared memory will be updated 
+        with IsEmpty fetched.
+        endnote
+deactivate Handler
+<--Handler:NO_ERROR
+
+'*********************IsEmptyEnd**************************
+
+@endumls

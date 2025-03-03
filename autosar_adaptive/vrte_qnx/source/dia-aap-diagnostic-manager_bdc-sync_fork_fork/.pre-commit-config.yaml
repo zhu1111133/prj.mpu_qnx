@@ -1,0 +1,14 @@
+repos:
+- repo: https://dev.azure.com/bosch-denso-common/VRTE-Infrastructure/_git/cscanner/
+  rev: 2.5.1
+  hooks:
+  - id: cscanner
+
+- repo: local
+  hooks:
+  - id: uncrustify
+    name: uncrustify
+    language: system
+    entry: uncrustify -c ./libs/core/src/uncrustify.cfg -l CPP --replace --no-backup
+    files: \.(cpp|h|hpp)$
+    exclude: src-gen

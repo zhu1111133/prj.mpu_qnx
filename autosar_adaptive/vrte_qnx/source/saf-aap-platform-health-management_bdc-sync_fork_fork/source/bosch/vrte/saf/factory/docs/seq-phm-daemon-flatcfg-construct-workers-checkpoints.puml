@@ -1,0 +1,68 @@
+@startuml
+'=================================================================================
+' C O P Y R I G H T
+'---------------------------------------------------------------------------------
+' copyright (c) 2023-2024 by Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=================================================================================
+
+!include ../../../../../../docs/architecture/sequence-diagrams/_seq-style-sheet.puml
+
+title Construct Worker - Supervision Checkpoints
+
+box "SC: Factory"
+    participant "FlatCfgFactory" as IPhmFactory
+end box
+box "SC: Interface Application"
+    collections SupervisedEntityIfDaemon
+    collections CheckpointObserver
+end box
+box "Package:\nflatbuffers" #LightSteelBlue
+    participant "PublicInterface:\nPHMEcuCfg\n(generated code)" as PHMEcuCfg #LightCyan
+end box
+
+[-> IPhmFactory ++ : createSupervisionCheckpoints(\n    vector<CheckpointObserver>\n    vector<SupervisedEntityIfDaemon>,\n   vector<ProcessState>)
+    group#Gold Construct Supervision Checkpoints
+
+        IPhmFactory -> IPhmFactory : success = True
+
+        IPhmFactory -> PHMEcuCfg ++ : flatBuffer->PhmSupervisionCheckpoint()->size()
+        return
+
+        loop for each configured Supervision Checkpoint
+
+            IPhmFactory -> PHMEcuCfg ++ : shortName()
+            return processShortName
+            IPhmFactory -> PHMEcuCfg ++ : checkpointId()
+            return checkpointId
+            IPhmFactory -> PHMEcuCfg ++ : refInterfaceIndex()
+            return refInterfaceIndex
+            IPhmFactory -> PHMEcuCfg ++ : PhmSupervisedEntityInterface()->Get(refInterfaceIndex)->refProcessIndex()
+            return refProcessIndex
+            IPhmFactory -> IPhmFactory : process = f_processStates_r.at(refProcessIndex)
+            
+            IPhmFactory -> CheckpointObserver ** : vector<CheckpointObserver>.emplace_back(checkpointName, checkpointId, process)
+            activate CheckpointObserver
+            return
+
+            IPhmFactory -> IPhmFactory : supervisedEntityInterface =\n vector<SupervisedEntityIfDaemon>.at(refInterfaceIndex)
+            IPhmFactory -> SupervisedEntityIfDaemon ++ : supervisedEntityInterface.attachCheckpoint('created CheckpointObserver')
+            return
+
+        end loop
+
+        alt #Pink Exception
+            IPhmFactory -> IPhmFactory : success = False
+            IPhmFactory -> CheckpointObserver !! : vector<CheckpointObserver>.clear()
+        end alt
+    end group
+return success
+
+footer File: %filename()
+
+@enduml

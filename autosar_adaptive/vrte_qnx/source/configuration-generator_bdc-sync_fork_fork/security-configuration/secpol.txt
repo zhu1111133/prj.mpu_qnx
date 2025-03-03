@@ -1,0 +1,345 @@
+# Declare new policy types only at the end of the file
+# This policy will append additional types to existing policy pushed by BSP
+# This VRTE policy will not overwrite the security types defined by BSP.
+
+# declare all the types
+type allpower_t;
+type default_rules;
+type nopower_t;
+type rb_exmd_t;
+
+# declare dynamic abilities
+ability vfs/mount-blk;
+ability vfs/pregrow;
+ability vfs/relearn;
+ability vfs/stats-clear;
+ability vfs/fs-control;
+ability vfs/hookcontrol;
+ability network/interface/getpriv;
+ability network/interface/setpriv;
+ability network/route/set;
+ability network/socket/rawsock;
+ability network/bind/privport;
+ability network/reuseport;
+ability network/admin;
+ability iofunc/chown;
+ability iofunc/dup;
+ability iofunc/exec;
+ability iofunc/read;
+ability io-gpio/all;
+
+
+# default rules for all types
+allow default_rules self : ability {
+	nonroot
+    MAP_FIXED
+    PROT_EXEC
+    PROT_WRITE_AND_EXEC
+    XTHREAD_THREADCTL
+};
+ 
+# disclaimer: "This type shall not be used for production".
+allow allpower_t self : ability {
+    nonroot
+    root_priv
+    nonroot_priv
+    vfs/mount-blk
+    vfs/pregrow
+    vfs/relearn
+    vfs/stats-clear
+    vfs/fs-control
+    vfs/hookcontrol
+    network/interface/getpriv
+    network/interface/setpriv
+    network/route/set
+    network/socket/rawsock
+    network/bind/privport
+    network/reuseport
+    network/admin
+    iofunc/chown
+    io-gpio/all
+};
+
+# derive type for sshd
+derive_type allpower_t privsep allpower_t;
+
+# type with no abilities
+allow nopower_t self : ability {
+};
+
+# allow allpower_t type to attach to anything
+allow_attach allpower_t /...;
+
+# allow allpower_t type to link to any pathspace
+allow_link allpower_t /...;
+
+# allow allpower_t type to attach to any channel
+allow {allpower_t} {} : channel connect;
+
+
+#==========================================
+#COM
+type arapipcd_t;
+type someip_domain_gateway_t;
+
+allow_attach arapipcd_t {
+    /dev/name/local/pipc_sd_daemon
+};
+allow arapipcd_t self:ability {
+    nonroot
+    rlimit:5
+    mem_lock
+    public_channel
+    pgrp
+    channel_connect:rb_exmd_t
+};
+
+allow someip_domain_gateway_t self:ability {
+    nonroot
+    mem_lock
+    xthread_threadctl:11
+    channel_connect:arapipcd_t
+    pgrp
+    channel_connect:rb_exmd_t
+};
+#==========================================
+
+#==========================================
+#DIA
+type rb_dm_t;
+
+allow rb_dm_t self:ability {
+	nonroot
+    mem_lock
+    xthread_threadctl:11
+    channel_connect:rb_exmd_t # To be changed to exmd_t
+    channel_connect:arapipcd_t
+    sigev_thread
+	pgrp #required because of starting thorugh ExM
+	priority
+};
+#==========================================
+
+#==========================================
+# Crypto
+type crypto_t;
+
+allow crypto_t self:ability {
+    nonroot
+	mem_lock
+    prot_exec
+    map_fixed
+    public_channel
+    pgrp # Required because of starting thorugh ExM
+    channel_connect:rb_exmd_t # To be changed to exmd_t
+};
+
+allow_attach crypto_t {
+   /dev/name/local/crypto_daemon
+};
+#==========================================
+
+
+#==========================================
+#SAF
+type rb_phmd_t;
+type rb_watchdog_t;
+allow rb_phmd_t self:ability {
+    nonroot
+    mem_lock
+    prot_exec
+    map_fixed
+    pgrp
+    channel_connect:rb_exmd_t,arapipcd_t,rb_watchdog_t
+	iofunc/chown
+};
+allow_attach rb_watchdog_t {
+    /dev/watchdog
+    /dev/watchdog1
+    /dev/watchdog2
+};
+allow rb_watchdog_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    io:0
+    pgrp
+    map_fixed
+    public_channel
+};
+#==========================================
+
+#==========================================
+# LOG
+type dltd_t;
+type dltqnx_t;
+
+allow dltd_t self:ability {
+    nonroot
+    pgrp
+    channel_connect:rb_exmd_t 
+    mem_lock
+};
+
+allow dltqnx_t self:ability {
+    nonroot
+    pgrp
+    channel_connect:rb_exmd_t 
+};
+#==========================================
+
+#==========================================
+#IDSM
+type idsm_t;
+
+allow idsm_t self:ability {
+	nonroot
+    mem_lock
+    channel_connect:arapipcd_t
+    channel_connect:rb_exmd_t  
+	pgrp #required because of starting thorugh ExM
+};
+#==========================================
+
+#==========================================
+#UCMM
+type ucm_vpkgmanager_t;
+
+allow ucm_vpkgmanager_t self:ability {
+    nonroot
+    mem_lock
+    channel_connect:crypto_t, arapipcd_t
+    pgrp #required because of starting thorugh ExM
+    channel_connect:rb_exmd_t # To be changed to exmd_t
+    iofunc/chown #added based on secpolmonitor
+};
+#==========================================
+
+#==========================================
+#STM
+type stm_t;
+type stmshutdown_t;
+
+allow stm_t self:ability {
+    nonroot
+    mem_lock
+    pgrp
+    xthread_threadctl:11
+    channel_connect:rb_exmd_t
+    channel_connect:arapipcd_t
+};
+
+# disclaimer: "This type shall not be used for production".
+allow stmshutdown_t self:ability {
+    nonroot
+    mem_lock
+    spawn
+    fork
+    prot_exec
+    pgrp
+    map_fixed
+    channel_connect:rb_exmd_t
+    signal
+    reboot
+    priority
+    xprocess_query
+};
+#==========================================
+
+#==========================================
+#UCMS
+type ucm_pkgmanager_t;
+
+allow ucm_pkgmanager_t self:ability {
+    nonroot
+    mem_lock
+    prot_exec
+    map_fixed
+    channel_connect:arapipcd_t,crypto_t,rb_exmd_t
+    pgrp
+};
+#==========================================
+
+#==========================================
+# Test application type
+type ara_apps_t;
+
+allow ara_apps_t self:ability {
+    nonroot
+    mem_lock
+    prot_exec
+    map_fixed
+    pgrp
+    xthread_threadctl:11
+    channel_connect:rb_exmd_t,crypto_t,arapipcd_t
+};
+#==========================================
+
+#==========================================
+#TSYNC
+
+type tsyncd_t;
+type ptpd_slave_t;
+type ptpd_master_t;
+
+allow tsyncd_t self:ability {
+    nonroot
+    prot_exec
+    map_fixed
+    pgrp
+    channel_connect:rb_exmd_t
+};
+
+allow ptpd_master_t self:ability {
+    nonroot
+    prot_exec
+    # ptpd_master process requires privileged abilities such as interrupt and io for Ethernet communication
+    interrupt:2
+    io:0
+    map_fixed
+    pgrp
+    channel_connect:rb_exmd_t
+};
+
+allow ptpd_slave_t self:ability {
+    nonroot
+    prot_exec
+    # ptpd_slave process requires privileged abilities such as clockset, interrupt and io for Ethernet communication and system clock handling
+    clockset:0
+    interrupt:2
+    io:0
+    map_fixed
+    pgrp
+    channel_connect:rb_exmd_t
+};
+
+#==========================================
+
+#==========================================
+#EXM
+
+
+allow rb_exmd_t self:ability {
+    nonroot
+    spawn_setuid:2000-65535
+    spawn_setgid
+    setgid
+    mem_lock
+    spawn
+    channel_connect:rb_exmd_t,arapipcd_t,rb_watchdog_t,crypto_t
+    public_channel
+    priority
+    pgrp
+    iofunc/chown
+    rlimit
+    sigev_thread
+    signal
+    # extra abilities (xprocess_query,fork,reboo) have been added for stmshutdown_t
+    gain_priv:pathspace,io,xprocess_query,fork,reboot
+    # Extra abilities (clockset,interrupt,io) have been added for ptpd_master_t and ptpd_slave_t
+    gain_priv:clockset,interrupt
+    settypeid:someip_domain_gateway_t,arapipcd_t,rb_dm_t,crypto_t,rb_phmd_t,rb_watchdog_t,dltd_t,dltqnx_t,idsm_t,ucm_vpkgmanager_t,stm_t,stmshutdown_t,ucm_pkgmanager_t,ara_apps_t,tsyncd_t,ptpd_slave_t,ptpd_master_t
+};
+#==========================================
+
+

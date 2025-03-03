@@ -1,0 +1,13 @@
+@startuml Sd_Runtime_ProviderOfflineNotif
+!pragma teoz true
+
+title SD Provider Availability\n
+
+state "Provider Offline" as kOffline
+state "Provider Online" as kOnline
+
+[*] -down-> kOffline
+kOffline -down-> kOnline : Provider online
+kOnline -up-> kOffline : Provider offline ||\n Communication link offline
+
+@enduml

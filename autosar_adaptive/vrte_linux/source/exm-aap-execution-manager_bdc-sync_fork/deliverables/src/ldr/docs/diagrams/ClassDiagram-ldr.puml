@@ -1,0 +1,247 @@
+@startuml
+skinparam groupInheritance 1
+skinparam linetype polyline
+
+set namespaceSeparator ::
+class exm::ldr::InstanceState {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+uint8_t <|-- exm::ldr::InstanceState
+class exm::ldr::ErrorCodeInstance {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+uint8_t <|-- exm::ldr::ErrorCodeInstance
+class exm::ldr::Dependency {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+class exm::ldr::Type {
+__ Variables __
+- id_t id
+- Type type
+__ Methods __
++  Dependency( )
++  ~Dependency( )
++  Dependency(const Dependency&)
++ int8_t init(id_t id_, Dependency::Type type_)
++ Type get_type( )
++ id_t get_id( )
+__ Operators __
++ Dependency& = const Dependency&
+}
+uint8_t <|-- exm::ldr::Type
+Type o-- Dependency
+exm::ldr::Type o-- exm::prd::Type
+class exm::ldr::InstanceIf {
+__ Variables __
++ Arguments arguments
++ EnvVars envars
++ utils::ExecInstanceAttr instattr
+__ Methods __
++  InstanceIf( )
++  ~InstanceIf( )
++  InstanceIf(const InstanceIf&)
++  init(char* name_, char* path_)
++  reportsProcessState(bool isReportingFlag)
++  setTimeout(uint32_t startTimeout, uint32_t stopTimeout)
++  setOneShot( )
++  setRoleAsEarlyProcess( )
++  setRoleAsSM( )
++  setRoleAsPHM( )
++  setRoleAsECUCFG( )
++  add_dependency(InstanceIf* instance, Dependency::Type type)
++  AddToFunctionGroupState(FuncGroupId fgId, FuncGroupStateId stateId)
++  RemoveFromFunctionGroupState(FuncGroupId fgId, FuncGroupStateId stateId)
++  SetResourceGroup(ResourceGroupId resGrpId)
++  GetResourceGroupId( )
++  setCredentials(uid_t uid, gid_t gid)
++  pushSupplementaryGroup(gid_t gid)
++  set_qnx_secpol_type(char* secpol_type_name_)
++  setCredentialsByName(char* p_user_name, char* p_group_name)
++  SetProcessLimit(utils::ProcessLimit& plimit)
++  does_dependency_exist(InstanceIf* inst)
++  get_dependency_cnt( )
++  get_dependency(uint32_t deps_idx)
++  isInstalled( )
++  SetProcessExecutionError(uint32_t& executionError)
+__ Operators __
++ InstanceIf& = InstanceIf& InstanceIf&
+}
+exm::ldr::InstanceIf o-- exm::ldr::Arguments
+exm::ldr::InstanceIf o-- exm::ldr::EnvVars
+exm::ldr::InstanceIf o-- exm::utils::ExecInstanceAttr
+class exm::ldr::Arguments {
+__ Variables __
+- uint16_t EFF_ARG_STR_MAX
+- ldr::StringTable arg_table
+__ Methods __
++  Arguments( )
++  ~Arguments( )
++  Arguments(const Arguments&)
++ char** get_argv( )
++ uint32_t get_argc( )
++ char* get_arg(uint32_t index)
+__ Operators __
++ Arguments& = const Arguments&
+}
+exm::ldr::Arguments o-- exm::ldr::StringTable
+class exm::ldr::StateMachine {
+__ Variables __
+- InstanceState state
+- ErrorCodeInstance error_code
+__ Methods __
++  StateMachine(const StateMachine&)
++ InstanceState get_state( )
++ int8_t set_state(InstanceState state_)
++ ErrorCodeInstance get_error_code( )
+__ Operators __
++ StateMachine& = const StateMachine&
+}
+exm::ldr::StateMachine o-- exm::ldr::InstanceState
+exm::ldr::StateMachine o-- exm::ldr::ErrorCodeInstance
+class exm::ldr::Instance {
+__ Variables __
++ utils::ApplicationInfo appInfo
++ utils::AppRole approle
++ ldr::StateMachine state_machine
+- id_t dbid
+- char instance_name
+- Dependency dependency_array
+- Dependency::Type resolver_types
+- id_t resolvers
+- uint32_t dependencies_cnt
+- uint32_t resolver_cnt
+- FuncGroupId registeredFuncGroup
+- FuncGroupStateId registeredStates
+- uint32_t registeredStatesCount
+- FuncGroupStateId currentState
+- cfgldr::IConfigLoaderDriver::ShortName currentStartupConfigurationName
+- cfgldr::IConfigLoaderDriver::PStartupConfigurations startupConfigurations
+- uint32_t NAME_SIZE
+__ Methods __
++  Instance( )
++  ~Instance( )
++  Instance(const Instance&)
++ id_t get_dbid( )
++ void set_dbid(id_t id)
++ int32_t init(char* name_, char* path_)
++ char* get_path( )
++ char* get_instance_name( )
++ void setTimeout(uint32_t startTimeout, uint32_t stopTimeout)
++ void setOneShot( )
++ bool does_dependency_exist(InstanceIf* instance)
++ Dependency& get_dependency(uint32_t deps_idx)
++ void resetAllFields( )
++ int8_t add_dependency(InstanceIf* instance, Dependency::Type type)
++ uint32_t get_dependency_cnt( )
++ uint32_t get_resolver_cnt( )
++ int8_t get_resolver_type(uint32_t idx, Dependency::Type& type)
++ id_t get_resolver_id(uint32_t idx)
++ char* get_current_startupconfigname( )
++ int32_t AddToFunctionGroupState(FuncGroupId fgId, FuncGroupStateId stateId)
++ int32_t RemoveFromFunctionGroupState(FuncGroupId fgId, FuncGroupStateId stateId)
++ int32_t RegisterFgStates(IAppInstanceFuncGroupRegistration* fgRegister)
++ int32_t UnregisterFgStates(IAppInstanceFuncGroupRegistration* fgRegister)
++ FuncGroupId GetRegisteredFuncGroup( )
++ void setCredentials(uid_t uid, gid_t gid)
++ StdReturnType set_qnx_secpol_type(char* secpol_type_name_)
++ StdReturnType SetResourceGroup(ResourceGroupId resGrpId)
++ ResourceGroupId GetResourceGroupId( )
++ int32_t setCredentialsByName(char* p_user_name, char* p_group_name)
++ StdReturnType pushSupplementaryGroup(gid_t gid)
++ StdReturnType SetProcessLimit(utils::ProcessLimit& plimit)
++ StdReturnType SetCurrentStartupConfiguration(cfgldr::IConfigLoaderDriver::ShortName configurations)
++ StdReturnType SetCurrentState(FuncGroupStateId state)
++ FuncGroupStateId GetStateId( )
++ StdReturnType AddStartupConfiguration(cfgldr::IConfigLoaderDriver::PStartupConfiguration& configuration)
++ StdReturnType GetStartupConfigurationNameFromState(cfgldr::IConfigLoaderDriver::ShortName state, cfgldr::IConfigLoaderDriver::ShortName& configurationName)
++ uint32_t GetNumberOfRestartAttempts( )
++ void SetNumberOfRestartAttempts(uint32_t value)
++ bool isInstalled( )
++ StdReturnType SetProcessExecutionError(uint32_t& executionError)
+- int8_t add_resolver(id_t ins_id, Dependency::Type type)
+- bool IsFgStateRegistered(FuncGroupStateId stateId, int32_t* index)
+- StdReturnType addEnVar(char* key, char* value)
+- StdReturnType stdSetCredentials(char* p_user_name, char* p_group_name)
+-  translateUserName(utils::String &, uid_t& uid)
+-  translateGroupName(utils::String &, gid_t& gid)
+-  stdGetGroupList(utils::String &, gid_t& gid, gid_t* groupList, Integer& ngroups)
+__ Operators __
++ Instance& = const Instance&
+}
+exm::ldr::InstanceIf <|-- exm::ldr::Instance
+exm::ldr::Instance o-- exm::utils::ApplicationInfo
+exm::ldr::Instance o-- exm::utils::AppRole
+exm::ldr::Instance o-- exm::ldr::StateMachine
+exm::ldr::Instance o-- exm::ldr::Dependency
+exm::ldr::Instance o-- exm::prd::Type
+exm::ldr::Instance o-- exm::FuncGroupId
+exm::ldr::Instance o-- exm::FuncGroupStateId
+class exm::ldr::IAppInstanceFuncGroupRegistration {
+__ Variables __
+__ Methods __
++  ~IAppInstanceFuncGroupRegistration( )
++  AddApplicationToState(FuncGroupId fgId, FuncGroupStateId state, AppInstId application)
++  RemoveApplicationFromState(FuncGroupId fgId, FuncGroupStateId state, AppInstId application)
+__ Operators __
+}
+class exm::ldr::ILoaderControl {
+__ Variables __
+__ Methods __
++  ~ILoaderControl( )
++  start(ILoaderRegistrar& reg)
++  join( )
++  cancel( )
++  get_em_sched(Integer& sch_policy, sched_param& sch_param)
++ utils::ISecurityPolicy* getISecurityPolicy( )
+__ Operators __
+}
+class exm::ldr::StringTable {
+__ Variables __
+- char table
+- char* ptrtable
+- uint32_t count
+__ Methods __
+__ Operators __
+}
+class exm::ldr::EnvVars {
+__ Variables __
+- ldr::StringTable envvar_table
+__ Methods __
++  EnvVars( )
++  ~EnvVars( )
++  EnvVars(const EnvVars&)
++ char** get_envp( )
++ uint32_t get_envcount( )
++ char* get_env(uint32_t index)
+__ Operators __
++ EnvVars& = const EnvVars&
+}
+exm::ldr::EnvVars o-- exm::ldr::StringTable
+class exm::ldr::ILoaderRegistrar {
+__ Variables __
+__ Methods __
++  ~ILoaderRegistrar( )
++  FuncGroup_GetOrCreate(char* FG_name)
++  FuncGroup_Remove(char* FG_name)
++  FuncGroupState_GetOrCreate(char* FGState_name, FuncGroupId fgid)
++  GetFuncGroupId(char* functionGroup)
++  GetFuncGroupStateId(FuncGroupId funcGroupId, char* funcGroupState)
++  ResourceGroup_GetOrCreate(char* ResGrp_name)
++  ResourceGroup_SetBudget(ResourceGroupId rgid, uint8_t min_guarantee, uint8_t max_budget)
++  ResourceGroup_SetWindowSize(uint16_t windowSize)
++  getNewInstance( )
++  getNewInstance(char* name_, char* path_)
++  registerInstance(ldr::InstanceIf *inst)
++  unregisterInstance(ldr::InstanceIf *inst)
++ utils::IMutex& getFdGuard( )
++ ldr::InstanceIf* GetAppInstanceByName(char* name)
++ ldr::InstanceIf* GetAppInstanceById(ldr::id_t id)
+__ Operators __
+}
+@enduml

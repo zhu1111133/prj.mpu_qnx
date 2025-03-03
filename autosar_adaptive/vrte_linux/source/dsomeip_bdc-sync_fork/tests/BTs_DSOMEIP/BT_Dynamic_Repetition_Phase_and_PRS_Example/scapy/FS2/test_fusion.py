@@ -1,0 +1,164 @@
+﻿# =============================================================================
+#  C O P Y R I G H T
+# -----------------------------------------------------------------------------
+#  Copyright (c) 2021-2022 by DENSO CORPORATION. All rights reserved.
+
+#  This file is property of DENSO CORPORATION. Any unauthorized copy, use or
+#  distribution is an offensive act against international law and may be
+#  prosecuted under federal law. Its content is company confidential.
+# =============================================================================
+
+"""
+TestServer
+"""
+
+# This acts in a similar way to radar, interacting with the fusion C++ application.
+
+import os
+import sys
+import socket
+import struct
+import pytest
+import time
+
+# Common network settings for radar/fusion
+sys.path.append(os.path.dirname(os.path.dirname(__file__)))
+import network_settings
+
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(__file__)))))
+from lib.marks import rqm_id, tests
+from utils import utils
+from utils import sockets
+
+from scapy.all import *
+load_contrib('automotive.someip')
+
+# Defines
+order = pytest.mark.order
+
+# Just a metadata class for name used in .rst
+class someip_dynamic_Repetition_Phase_and_PRS_Example_Client():
+    pass
+
+class settings:
+    """
+    Settings class.
+    """
+    # Set direction of messages send
+    msg_source = utils.source.RADAR
+
+    """
+    IP Identification fields
+    """
+    next_sd_id = 1
+    next_someip_id = 0xa000
+
+    """
+    SOMEIP session id
+    """
+    session_id = 1
+ 
+    """
+    Time definition according to the model
+    """
+    repetition_base_delay = 0.1  # value from model when the offer should come if SOMEIP_Sd enter in Repetition Phase
+    initial_delay = 10 # value set acording to the model 
+    sleep_in_init = 5 # both init and deinit have 5 seconds sleep in their implementation
+    error_margin = 0.2
+
+
+@pytest.fixture(name="multicast_sd_sock", scope="module")
+def fixture_multicast_sd_sock():
+    sock = sockets.sd_socket_class(network_settings.sd_multicast_address, network_settings.MULTICAST_GROUP)
+    yield sock.socket
+    del sock
+
+@pytest.fixture(name="unicast_udp_radar_sock", scope="module")
+def fixture_unicast_udp_radar_sock():
+    sock = sockets.udp_socket_class(network_settings.udp_radar_address)
+    yield sock.socket
+    del sock
+
+#------------------------------------------------------------------------------
+#                                 Tests
+#------------------------------------------------------------------------------
+
+
+@order(1)
+@tests("SC_DSOMEIP_CFG_MNGR_LIB,SC_DSOMEIP_SD_LIB,PRS_SOMEIPSD_00416,PRS_SOMEIPSD_00500,SWS_CM_00209")
+def test_receive_offerservice_and_test_initial_wait_phase(multicast_sd_sock):
+    '''
+    Test Design
+    -----------
+
+    Wait for the arival of the offer service from radar.
+    '''
+    print('\nwaiting to receive offer service message')
+    start = time.monotonic()
+    test_step = 'Receive StopOffer Service'
+    data = utils.get_sd(multicast_sd_sock)
+    test_step = 'Skip Offer Services until TTL != 0'
+    sd = SD(data[len(SOMEIP()):len(data)])
+    while (sd.entry_array[0].ttl == 0) :
+        data = utils.get_sd(multicast_sd_sock)
+        sd = SD(data[len(SOMEIP()):len(data)])
+    test_step = 'Verify StopOffer Service'
+    utils.verify_find(data)
+    end = time.monotonic()
+    test_step = 'Test if the application wait acording to the configuration in initial phase'
+    assert settings.initial_delay < end - start + settings.error_margin   # checks PRS_SOMEIPSD_00416
+
+@order(2)
+@tests("SC_DSOMEIP_CFG_MNGR_LIB,SC_DSOMEIP_SD_LIB,PRS_SOMEIPSD_00416,PRS_SOMEIPSD_00404,PRS_SOMEIPSD_00405,PRS_SOMEIPSD_00406,PRS_SOMEIPSD_00407,SWS_CM_00209")
+def test_receive_offerservice_and_check_repetition_phase(multicast_sd_sock):
+    '''
+    Test Design
+    -----------
+
+    Repeatedly wait for the arrival of the offer service from radar, send find service according to the PRS_SOMEIPSD_500 and verify timing.
+    '''
+    for i in range(2):
+        test_step = 'Start a monotonous clock to test if the time between two offers corresponds to the one set in the model for Repetition Phase'
+        start = time.monotonic()
+        print('\nwaiting to receive offer service message')
+        test_step = 'Receive Offer Service'
+        data = utils.get_sd(multicast_sd_sock)   # checks PRS_SOMEIPSD_00404
+        test_step = 'Verify Offer Service message'
+        utils.verify_find(data)
+        end = time.monotonic()
+        test_step = 'Verify if the delay in repetition phase is doubled at every step '
+        if i > 0 :
+            assert delay * 2 + settings.error_margin > end - start  # extra check for PRS_SOMEIPSD_00406
+            assert delay * 2 - settings.error_margin < end - start  # extra check for PRS_SOMEIPSD_00406
+        test_step = 'Test if the actual phase is repetition'
+        assert   float(2 ** i) * settings.repetition_base_delay < end - start + settings.error_margin   # checks PRS_SOMEIPSD_00416, PRS_SOMEIPSD_00405, PRS_SOMEIPSD_00406, PRS_SOMEIPSD_00407
+        delay = end - start
+
+@order(3)
+@tests("SC_DSOMEIP_CFG_MNGR_LIB,SC_DSOMEIP_SD_LIB,PRS_SOMEIPSD_00416,PRS_SOMEIPSD_00407,PRS_SOMEIPSD_00415")
+def test_method_call_arrives_and_enter_main_phase(multicast_sd_sock, unicast_udp_radar_sock):
+    '''
+    Test Design
+    -----------
+
+    This proves that the client has discovered the service.
+    '''
+    test_step = 'Receive Request message (Adjust Method Call). If method come, it is main phase'
+    utils.send_offerservice(utils.protocol_type.UDP, settings, multicast_sd_sock)
+    m_id = 0x0fa0 # Adjust Method Call
+    # client_id in COM is based on end byte of IP address and a counter (192.168.111.[11], client 0 = 0x0b 0x00)
+    # See: WI #9896
+    c_id = 0xb00
+    test_step = 'Listen for the next message and check if it is the method request, not the find or find eventgroup cyclic'
+    r = utils.get_message(unicast_udp_radar_sock, utils.protocol_type.UDP)
+    test_step = 'Construct the payload and verify the message request'
+    payload = bytearray([0x00, 0x00, 0x00, 0x10,                                
+                        0x10, 0x20, 0x30, 0x40,
+                        0x11, 0x21, 0x31, 0x41,
+                        0x12, 0x22, 0x32, 0x42,
+                        0x00, 0x00, 0x00, 0x00])
+    utils.verify_message(r, utils.someip_msg_info(m_id, c_id, settings.session_id, 0x00, payload))   # checks PRS_SOMEIPSD_00416, PRS_SOMEIPSD_00407, PRS_SOMEIPSD_00415
+    payload = bytearray([0x01]) + payload
+    test_step = 'Send Response message back'
+    data = utils.create_message(utils.someip_msg_info(m_id, c_id, settings.session_id, "RESPONSE", payload))
+    utils.send_message(data, utils.protocol_type.UDP, settings, unicast_udp_radar_sock)

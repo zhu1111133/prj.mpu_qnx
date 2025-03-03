@@ -1,0 +1,77 @@
+@startuml
+
+== Insert Element, Use it ==
+
+ContainerUser -> IRamKeyContainer : Insert(const data&=data, readOnly=true)
+ContainerUser <-- IRamKeyContainer : handle=123
+
+ContainerUser -> IRamKeyContainer : Find(handle=123)
+alt elementNotFound
+    ContainerUser <-- IRamKeyContainer : SecurityErrorDomain::Errc::kUnknownIdentifier
+else !elementReadOnly
+    ContainerUser <-- IRamKeyContainer : SecurityErrorDomain::Errc::kBusyResource
+else elementReadOnly
+    ContainerUser <-- IRamKeyContainer : const dataPtr
+
+    ContainerUser -> ContainerUser : Use dataPtr
+
+    ContainerUser -> IRamKeyContainer : DecrementRefCount(handle=123)
+
+    alt RefCount == 0
+        IRamKeyContainer -> IRamKeyContainer : RemoveElement
+    end
+
+    ContainerUser <-- IRamKeyContainer : void
+end
+
+== AllocateMemory, ModifyElement, Use it ==
+
+ContainerUser -> IRamKeyContainer : AllocateElement(size=1024)
+note right
+    Element explicitly readOnly=false
+end note
+alt falied memoryReservation
+    ContainerUser <-- IRamKeyContainer : SecurityErrorDomain::Errc::kInsufficientResource
+else 
+    ContainerUser <-- IRamKeyContainer : handle=456
+end
+
+ContainerUser -> IRamKeyContainer : SetValue(handle=456, data=keyData, len=keyLength)
+alt elementNotFound
+    ContainerUser <-- IRamKeyContainer : SecurityErrorDomain::Errc::kUnknownIdentifier
+else elementReadOnly
+    ContainerUser <-- IRamKeyContainer : SecurityErrorDomain::Errc::kBusyResource
+else !elementReadOnly
+    ContainerUser <-- IRamKeyContainer : void
+    note right
+        Element content is modified
+    end note
+end
+
+ContainerUser -> IRamKeyContainer : MarkElementReadOnly(handle=456)
+alt elementNotFound
+    ContainerUser <-- IRamKeyContainer : SecurityErrorDomain::Errc::kUnknownIdentifier
+else
+    ContainerUser <-- IRamKeyContainer : void
+end
+
+ContainerUser -> IRamKeyContainer : Find(handle=456)
+alt elementNotFound
+    ContainerUser <-- IRamKeyContainer : SecurityErrorDomain::Errc::kUnknownIdentifier
+else !elementReadOnly
+    ContainerUser <-- IRamKeyContainer : SecurityErrorDomain::Errc::kBusyResource
+else elementReadOnly
+    ContainerUser <-- IRamKeyContainer : const dataPtr
+
+    ContainerUser -> ContainerUser : Use dataPtr
+
+    ContainerUser -> IRamKeyContainer : DecrementRefCount(handle=456)
+
+    alt RefCount == 0
+        IRamKeyContainer -> IRamKeyContainer : RemoveElement
+    end
+
+    ContainerUser <-- IRamKeyContainer : void
+end
+
+@enduml

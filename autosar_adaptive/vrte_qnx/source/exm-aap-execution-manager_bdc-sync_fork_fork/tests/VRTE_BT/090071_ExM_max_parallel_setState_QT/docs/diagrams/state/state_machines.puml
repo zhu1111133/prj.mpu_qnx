@@ -1,0 +1,51 @@
+@startuml
+
+title SoftwareCluster SWCL_ExM_QT
+
+' MachineFG
+state "FunctionGroup: MachineFG" as MachineFG {
+    state "Off" as off_machinefg
+    state "On" as on_machinefg
+
+    [*] --> off_machinefg
+    off_machinefg --> Startup
+    Startup : stm_daemon_mock
+    Startup -d-> Shutdown
+
+    on_machinefg: stm_daemon_mock\nprocess_40
+    Startup -d-> on_machinefg
+    on_machinefg -d-> Shutdown
+
+    Shutdown --> [*]
+    Startup -> DefaultFG:Off
+    DefaultFG:Off -> [*]
+}
+
+
+' DefaultFG_1_3
+state "FunctionGroup: DefaultFG[1-3]" as DefaultFG_1_3 {
+    state "/FunctionGroups/DefaultFG[1-3]/Off" as off_defaultfg_1_3
+    state "/FunctionGroups/DefaultFG[1-3]/On" as on_defaultfg_1_3
+    state "/FunctionGroups/DefaultFG[1-3]/Verify" as verify_defaultfg_1_3
+    [*] --> off_defaultfg_1_3
+    off_defaultfg_1_3 --> on_defaultfg_1_3
+
+    on_defaultfg_1_3: process_[1-3]
+    on_defaultfg_1_3 --> off_defaultfg_1_3
+
+    verify_defaultfg_1_3: process_[A-C]
+    on_defaultfg_1_3 -[dotted]-> verify_defaultfg_1_3
+    verify_defaultfg_1_3 -[dotted]-> off_defaultfg_1_3
+}
+
+' DefaultFG_4_39
+state "FunctionGroup: DefaultFG[4-39]" as DefaultFG_4_39 {
+    state "/FunctionGroups/DefaultFG[4-39]/Off" as off_defaultfg_4_39
+    state "/FunctionGroups/DefaultFG[4-39]/On" as on_defaultfg_4_39
+    [*] --> off_defaultfg_4_39
+    off_defaultfg_4_39 --> on_defaultfg_4_39
+
+    on_defaultfg_4_39 : process_[4-39]
+    on_defaultfg_4_39 --> off_defaultfg_4_39
+}
+@enduml

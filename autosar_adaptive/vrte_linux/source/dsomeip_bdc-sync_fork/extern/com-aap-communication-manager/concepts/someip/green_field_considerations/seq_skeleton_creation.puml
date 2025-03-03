@@ -1,0 +1,21 @@
+@startuml CreateSkeleton
+title Create Skeleton
+hide footbox
+
+actor user_code
+create "MyServiceSkeleton" as skeleton
+user_code -> skeleton: create
+skeleton -> skeleton : config = readConfiguration()
+note over skeleton: Config contains entire SOME/IP config\n(ids, timings, ports, ..)
+create "MethodServerSomeIp" as method
+skeleton -> method : create(config)
+create "MyEventA :\nEventProviderSomeIp" as eventA
+skeleton -> eventA : create(config)
+create "MyEventB :\nEventProviderSomeIp" as eventB
+skeleton -> eventB : create(config)
+create "EventGroupProviderSomeIp" as eventgroup
+skeleton -> eventgroup : create(config)
+skeleton -> eventgroup : addEvent(eventA)
+skeleton -> eventgroup : addEvent(eventB)
+note over skeleton: port creation at offer?\n may make sense, even if not opened/bound
+@enduml

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <ADMIN-DATA>
+    <USED-LANGUAGES>
+      <L-10 L="EN" xml:space="preserve">EN</L-10>
+    </USED-LANGUAGES>
+    <DOC-REVISIONS>
+      <DOC-REVISION>
+        <REVISION-LABEL>2.0.0_XCECO_AP_Example;AR20-11</REVISION-LABEL>
+        <ISSUED-BY>RB</ISSUED-BY>
+        <DATE>2021-01-13</DATE>
+      </DOC-REVISION>
+    </DOC-REVISIONS>
+  </ADMIN-DATA>
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>QT</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>ECUCFG</SHORT-NAME>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>CheckExtractTool</SHORT-NAME>
+                      <AR-PACKAGES>
+                        <AR-PACKAGE>
+                          <SHORT-NAME>DLT</SHORT-NAME>
+                          <AR-PACKAGES>
+                            <AR-PACKAGE>
+                              <SHORT-NAME>DltMessageCollectionSets</SHORT-NAME>
+                              <ELEMENTS>
+                                <DLT-MESSAGE-COLLECTION-SET>
+                                  <SHORT-NAME>DltMessageCollection1</SHORT-NAME>
+                                  <INTRODUCTION>
+                                    <P SI="any">
+                                      <L-1 L="EN">ARPath /RB/VRTE/QT/ECUCFG/CheckExtractTool/DLT/DltMessageCollectionSets/DltMessageCollection1</L-1>
+                                    </P>
+                                  </INTRODUCTION>
+                                  <DLT-MESSAGES>
+                                    <DLT-MESSAGE>
+                                      <SHORT-NAME>DltMessage11</SHORT-NAME>
+                                      <INTRODUCTION>
+                                        <P SI="any">
+                                          <L-1 L="EN">ARPath /RB/VRTE/QT/ECUCFG/CheckExtractTool/DLT/DltMessageCollectionSets/DltMessageCollection1/DltMessage11</L-1>
+                                        </P>
+                                      </INTRODUCTION>
+                                      <MESSAGE-ID>11</MESSAGE-ID>
+                                      <MESSAGE-LINE-NUMBER>1</MESSAGE-LINE-NUMBER>
+                                      <MESSAGE-SOURCE-FILE>hugo11.txt</MESSAGE-SOURCE-FILE>
+                                      <MESSAGE-TYPE-INFO>HUGO</MESSAGE-TYPE-INFO>
+                                    </DLT-MESSAGE>
+                                    <DLT-MESSAGE>
+                                      <SHORT-NAME>DltMessage12</SHORT-NAME>
+                                      <INTRODUCTION>
+                                        <P SI="any">
+                                          <L-1 L="EN">ARPath /RB/VRTE/QT/ECUCFG/CheckExtractTool/DLT/DltMessageCollectionSets/DltMessageCollection1/DltMessage12</L-1>
+                                        </P>
+                                      </INTRODUCTION>
+                                      <MESSAGE-ID>12</MESSAGE-ID>
+                                      <MESSAGE-LINE-NUMBER>2</MESSAGE-LINE-NUMBER>
+                                      <MESSAGE-SOURCE-FILE>hugo12.txt</MESSAGE-SOURCE-FILE>
+                                      <MESSAGE-TYPE-INFO>HUGO</MESSAGE-TYPE-INFO>
+                                    </DLT-MESSAGE>
+                                  </DLT-MESSAGES>
+                                </DLT-MESSAGE-COLLECTION-SET>
+                              </ELEMENTS>
+                            </AR-PACKAGE>
+                          </AR-PACKAGES>
+                        </AR-PACKAGE>
+                        <AR-PACKAGE>
+                          <SHORT-NAME>MachineManifest</SHORT-NAME>
+                          <AR-PACKAGES>
+                            <AR-PACKAGE>
+                              <SHORT-NAME>Machines</SHORT-NAME>
+                              <ELEMENTS>
+                                <MACHINE>
+                                  <SHORT-NAME>Machine1_EcuA</SHORT-NAME>
+                                  <INTRODUCTION>
+                                    <P SI="any">
+                                      <L-1 L="EN">ARPath /RB/VRTE/QT/ECUCFG/CheckExtractTool/MachineManifest/Machines/Machine1_EcuA</L-1>
+                                    </P>
+                                  </INTRODUCTION>
+                                  <MODULE-INSTANTIATIONS>
+                                    <LOG-AND-TRACE-INSTANTIATION>
+                                      <SHORT-NAME>DLT_1</SHORT-NAME>
+                                      <INTRODUCTION>
+                                        <P SI="any">
+                                          <L-1 L="EN">ARPath /bosch/M1/M1_EcuA/DLT_1</L-1>
+                                        </P>
+                                      </INTRODUCTION>
+                                      <SESSION-ID-SUPPORT>false</SESSION-ID-SUPPORT>
+                                    </LOG-AND-TRACE-INSTANTIATION>
+                                  </MODULE-INSTANTIATIONS>
+                                </MACHINE>
+                              </ELEMENTS>
+                            </AR-PACKAGE>
+                          </AR-PACKAGES>
+                        </AR-PACKAGE>
+                      </AR-PACKAGES>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

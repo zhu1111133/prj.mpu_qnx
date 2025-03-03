@@ -1,0 +1,81 @@
+#####################################################################################################
+##                                                                                                 ##
+##                        Copyright (c) 2023 ETAS GmbH. All rights reserved.                       ##
+## The reproduction, distribution and utilization of this document as well as the communication    ##
+## of its contents to others without explicit authorization is prohibited. Offenders will be held  ##
+## liable for the payment of damages. All rights reserved in the event of the grant of a patent,   ##
+## utility model or design.                                                                        ##
+#####################################################################################################
+
+set(CMAKE_SYSTEM_NAME Linux)
+
+set(arch x86_64)
+set(VRTEB_CURRENT_COMPILER_ARCH ${arch} CACHE STRING "" FORCE)
+
+if(NOT DEFINED ENV{VRTEB_SDK_COMPILER_HOME})
+    set(ENV{VRTEB_SDK_COMPILER_HOME} "/usr/bin")
+endif()
+
+set(CMAKE_C_COMPILER $ENV{VRTEB_SDK_COMPILER_HOME}/gcc)
+set(CMAKE_C_COMPILER_TARGET ${arch}) # For cross compiler
+
+set(CMAKE_CXX_COMPILER $ENV{VRTEB_SDK_COMPILER_HOME}/g++)
+set(CMAKE_CXX_COMPILER_TARGET ${arch}) # For cross compiler
+
+set(CMAKE_ASM_COMPILER $ENV{VRTEB_SDK_COMPILER_HOME}/gcc)
+set(CMAKE_ASM_TARGET ${arch}) # For cross compiler
+
+set(CMAKE_AR $ENV{VRTEB_SDK_COMPILER_HOME}/ar CACHE STRING "ar program" FORCE)
+set(CMAKE_LINKER $ENV{VRTEB_SDK_COMPILER_HOME}/ld CACHE STRING "linker program" FORCE)
+set(CMAKE_RANLIB $ENV{VRTEB_SDK_COMPILER_HOME}/ranlib CACHE STRING "ranlib program" FORCE)
+set(CMAKE_OBJCOPY $ENV{VRTEB_SDK_COMPILER_HOME}/objcopy CACHE STRING "objcopy program" FORCE)
+
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
+
+# Conan way of adding dependencies to search path
+if(EXISTS ${CMAKE_SOURCE_DIR}/conanbuildinfo.cmake)
+    # Not set yet, set to avoid warning when including the cmake file
+    cmake_policy(SET CMP0011 NEW) 
+    cmake_policy(SET CMP0054 NEW)
+    include(${CMAKE_SOURCE_DIR}/conanbuildinfo.cmake)
+    set(CMAKE_FIND_ROOT_PATH ${CONAN_CMAKE_MODULE_PATH} ${CMAKE_FIND_ROOT_PATH})
+    if(DEFINED CONAN_INCLUDE_DIRS AND (NOT DISABLE_CONAN_INCLUDES))
+        include_directories("${CONAN_INCLUDE_DIRS}")
+    endif()
+endif()
+
+set(CMAKE_C_FLAGS "$ENV{VRTEB_C_FLAGS}" CACHE STRING "" FORCE)
+set(CMAKE_CXX_FLAGS "$ENV{VRTEB_CXX_FLAGS}" CACHE STRING "" FORCE)
+set(CMAKE_ASM_FLAGS "$ENV{VRTEB_ASM_FLAGS}" CACHE STRING "" FORCE)
+set(CMAKE_EXE_LINKER_FLAGS "$ENV{VRTEB_LINKER_FLAGS}" CACHE STRING "" FORCE)
+set(CMAKE_SHARED_LINKER_FLAGS "$ENV{VRTEB_LINKER_FLAGS}" CACHE STRING "" FORCE)
+set(CMAKE_STATIC_LINKER_FLAGS "$ENV{VRTEB_LINKER_FLAGS}" CACHE STRING "" FORCE)
+set(CMAKE_MODULE_LINKER_FLAGS "$ENV{VRTEB_LINKER_FLAGS}" CACHE STRING "" FORCE)
+
+#avoid default compiler flags from cmake
+set(CMAKE_C_FLAGS_RELEASE "" CACHE STRING "" FORCE)
+set(CMAKE_CXX_FLAGS_RELEASE "" CACHE STRING "" FORCE)
+
+#avoid installation under "Program Files" on Windows or "/usr/local" on Linux hosts
+set(CMAKE_INSTALL_PREFIX "" CACHE STRING "" FORCE)
+
+#conan specific
+set(CMAKE_INSTALL_PREFIX "${CMAKE_SOURCE_DIR}/_bin")
+list(APPEND CMAKE_MODULE_PATH "$ENV{VRTEB_CMAKE_MODULE_PATH}")
+
+# For position independent code
+if(NOT ${CMAKE_TOOLCHAIN_FILE} STREQUAL "")
+    cmake_path(GET CMAKE_TOOLCHAIN_FILE PARENT_PATH CMAKE_TOOLCHAIN_DIR)
+    set(CMAKE_PROJECT_INCLUDE "${CMAKE_TOOLCHAIN_DIR}/toolchain-include.cmake" CACHE STRING "" FORCE)
+endif()
+
+# include variant specific values
+if(EXISTS "${CMAKE_SOURCE_DIR}/variant-options.cmake")
+    # Not set yet, set to avoid warning when including the cmake file
+    cmake_policy(SET CMP0011 NEW) 
+    cmake_policy(SET CMP0054 NEW)
+    include("${CMAKE_SOURCE_DIR}/variant-options.cmake")
+endif()

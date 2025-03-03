@@ -1,0 +1,288 @@
+@startuml
+skinparam groupInheritance 1
+skinparam linetype polyline
+
+set namespaceSeparator ::
+class exm::cfgldr::ConfigGetter {
+__ Variables __
+- cfgldr::IConfigLoaderDriver& m_cfgDriver
+__ Methods __
++  ConfigGetter(cfgldr::IConfigLoaderDriver& cfgDrv)
++  ConfigGetter( )
++  ~ConfigGetter( )
++  ConfigGetter(const ConfigGetter&)
++ StdReturnType GetAppDependencies(IConfigLoaderDriver::ShortName& process_name, cfgldr::DependenciesWithShortName& dependencies, IConfigLoaderDriver::ShortName& startupConfigName)
++ StdReturnType GetAppResolvers(cfgldr::IConfigLoaderDriver::ShortName& process_name, cfgldr::ResolversWithShortName& resolvers, cfgldr::IConfigLoaderDriver::ShortName& fggroup, cfgldr::IConfigLoaderDriver::ShortName& fgstate)
++ StdReturnType GetAppInfo(cfgldr::IConfigLoaderDriver::ShortName& process_name, utils::ApplicationInfo& appInfo, IConfigLoaderDriver::ShortName& startupConfigName)
++ StdReturnType GetStaticAttr(cfgldr::IConfigLoaderDriver::ShortName& process_name, utils::ProcessStaticAttributes& attributes, IConfigLoaderDriver::ShortName& startupConfigName)
+__ Operators __
++ ConfigGetter& = const ConfigGetter&
+}
+exm::IConfigGetter <|-- exm::cfgldr::ConfigGetter
+exm::cfgldr::ConfigGetter o-- exm::cfgldr::IConfigLoaderDriver
+class exm::cfgldr::ProcessConfig {
+__ Variables __
++ uint32_t coreMask
++ utils::String exeArPath
++ utils::String exeName
++ utils::String exeVersion
++ utils::String ArPath
++ utils::String secPolTypeName
++ utils::String processFCAffiliation
++ uid_t uid
++ gid_t gid
++ utils::vector sgids
++ bool reportsProcessState
++ bool isOneShot
+__ Methods __
+__ Operators __
+}
+exm::cfgldr::ProcessConfig o-- exm::utils::String
+exm::cfgldr::ProcessConfig o-- exm::utils::vector
+class exm::cfgldr::FuncGroupChecker {
+__ Variables __
+- cfgldr::IConfigLoaderDriver& cfgDrv
+__ Methods __
++  FuncGroupChecker(cfgldr::IConfigLoaderDriver& cfgDrv)
++  ~FuncGroupChecker( )
++  FuncGroupChecker(const FuncGroupChecker&)
++ StdReturnType TryExtractFgNameIfExists(char* fg_path, IConfigLoaderDriver::ShortName& short_name)
++ StdReturnType TryValidateFGStateForGrp(char* metaModelIdStr, IConfigLoaderDriver::ShortName& state_name, char* fgName)
+- StdReturnType TryExtractNameFromPath(char* fg_path, IConfigLoaderDriver::ShortName& short_name)
+- StdReturnType TrySearchInShortNames(IConfigLoaderDriver::ShortName& short_name, IConfigLoaderDriver::ShortNames& short_names)
+__ Operators __
++ FuncGroupChecker& = const FuncGroupChecker&
+}
+exm::cfgldr::FuncGroupChecker o-- exm::cfgldr::IConfigLoaderDriver
+class exm::cfgldr::ConfigLoader {
+__ Variables __
+- IFunctionDependencies& loader
+- cfgldr::IConfigLoaderDriver& cfgDriver
+- pdbp::IProcessDataBaseProvider& provider
+__ Methods __
++  ConfigLoader(cfgldr::IFunctionDependencies& mfe_, cfgldr::IConfigLoaderDriver& cfgDrv, pdbp::IProcessDataBaseProvider& provider_)
++  ~ConfigLoader( )
++  ConfigLoader(const ConfigLoader&)
++ StdReturnType Configure( )
+- StdReturnType ConfigureFuncGroups( )
+- StdReturnType ConfigureFuncGroup(IConfigLoaderDriver::ShortName& fgName)
+- StdReturnType ConfigureFuncGroupState(FuncGroupId funcGroupId, IConfigLoaderDriver::ShortName& fgStateName)
+- StdReturnType ConfigureProcesses( )
+- StdReturnType CreateProcess(IConfigLoaderDriver::ShortName& pName, bool& needsToBeConfigured)
+- StdReturnType ConfigureProcess(ldr::InstanceIf& instance, ProcessConfig& pConfig)
+- StdReturnType ConfigureProcessFCAffiliation(ldr::InstanceIf& instance, ProcessConfig& pConfig)
+- StdReturnType ConfigureProcessStartup(IConfigLoaderDriver::ShortName& pName)
+- StdReturnType ConfigureProcessStartup(ldr::InstanceIf& instance, IConfigLoaderDriver::ShortName& pName, IConfigLoaderDriver::ShortName& sName)
+- StdReturnType ConfigureProcessEnvVars(ldr::InstanceIf& instance, IConfigLoaderDriver::ShortName& pName, IConfigLoaderDriver::ShortName& sName)
+- StdReturnType ConfigureProcessArguments(ldr::InstanceIf& instance, IConfigLoaderDriver::ShortName& pName, IConfigLoaderDriver::ShortName& sName)
+- StdReturnType ConfigureProcessDependencies(ldr::InstanceIf& instance, IConfigLoaderDriver::ShortName& pName, IConfigLoaderDriver::ShortName& sName)
+- StdReturnType ConfigureProcessStates(ldr::InstanceIf& instance, IConfigLoaderDriver::ShortName& pName, IConfigLoaderDriver::ShortName& sName)
+- StdReturnType ConfigureProcessScheduling(ldr::InstanceIf& instance, IConfigLoaderDriver::ShortName& pName, IConfigLoaderDriver::ShortName& sName)
+- StdReturnType ConfigureProcessLimits(ldr::InstanceIf& instance, IConfigLoaderDriver::ShortName& pName, IConfigLoaderDriver::ShortName& sName)
+- StdReturnType ConfigureProcessTimeouts(ldr::InstanceIf& instance, IConfigLoaderDriver::ShortName& pName, IConfigLoaderDriver::ShortName& sName)
+- StdReturnType IsStateNameInConfigurationFuncGroup(IConfigLoaderDriver::ShortName& funcGroupStateName, IConfigLoaderDriver::ShortName& funcGroup, bool* found)
+- StdReturnType RemoveSurplusStates( )
+- StdReturnType ConfigureProcessExecutionError(ldr::InstanceIf& instance, IConfigLoaderDriver::ShortName& pName, IConfigLoaderDriver::ShortName& sName)
+__ Operators __
++ ConfigLoader& = const ConfigLoader&
+}
+exm::cfgldr::ConfigLoader o-- exm::cfgldr::IFunctionDependencies
+exm::cfgldr::ConfigLoader o-- exm::cfgldr::IConfigLoaderDriver
+exm::cfgldr::ConfigLoader o-- exm::pdbp::IProcessDataBaseProvider
+class exm::cfgldr::EcuCfgUtils {
+__ Variables __
++ uint32_t ATTR_INT_LIST_MAX_LENGTH
+- bosch::vrte::ecucfg::IDataNodeModelProxyFactory* modelFactory
+- bosch::vrte::ecucfg::IDataNodeModel* dataModel
+- bosch::vrte::ecucfg::IDataNode* rootNode
+- EnvVars globalEnvironment
+__ Methods __
++  LoadConfiguration( )
++  UnLoadConfiguration( )
++  EcuCfgUtils( )
++  EcuCfgUtils(EcuCfgUtils& other)
++  ~EcuCfgUtils( )
++ StdReturnType getModeDeclarationsOfModeGroup(ShortName& modeGroupShortname, ShortNames& modeDeclarations)
++ StdReturnType getModeDeclarationArPath(ShortName& modeGroupShortname, ShortName& modeGroupDeclarationShortname, ShortName& modeDeclarationsArPath)
++ StdReturnType getModeGroupShortnames(ShortNames& modeGroupShortnames)
++ StdReturnType getProcessConfig(ShortName& processShortname, ProcessConfig& processConfig)
++ StdReturnType getProcessShortnames(ShortNames& processShortnames)
++ StdReturnType getStartupConfigEnvVars(char* processShortname, char* startupConfigShortname, EnvVars& envVars)
++ StdReturnType getGlobalEnvVars(EnvVars& envVars)
++ StdReturnType buildStartupConfigEnvVars(EnvVars& envVars)
++ StdReturnType getStartupConfigExecutionDependencies(char* processShortname, char* startupConfigShortname, Dependencies& deps)
++ StdReturnType getStartupConfigLimits(ShortName& processShortname, ShortName& startupConfigShortname, Limits& limits)
++ StdReturnType getStartupConfigModeDependencies(char* processShortname, char* startupConfigShortname, FGDependencies& deps)
++ StdReturnType getStartupConfigOptions(char* processShortname, char* startupConfigShortname, Options& options)
++ StdReturnType getStartupConfigScheduling(ShortName& processShortname, ShortName& startupConfigShortname, Scheduling& scheduling)
++ StdReturnType getStartupConfigTerminationBehavior(ShortName& processShortname, ShortName& startupConfigShortname, ProcessConfig& processConfigTerminationBhvr)
++ StdReturnType getStartupConfigShortnamesOfProcess(ShortName& processShortname, ShortNames& startupConfigShortnames)
++ StdReturnType getStartupConfigExecutionError(ShortName& processShortname, ShortName& startupConfigShortname, uint32_t& executionError)
++ StdReturnType getStartupConfigTimeouts(ShortName& processShortname, ShortName& startupConfigShortname, Timeout& timeouts)
++ StdReturnType getNumberOfRestartAttempts(ShortName& processShortname, uint32_t& numberOfRestartAttempts)
++ bool isOperational( )
++ StdReturnType parseAndSplitArguments(char* input, Options& output)
++  getProcessArPath(ShortName& processShortname, ShortName& processArPath)
+- void init( )
+- StdReturnType assertion( )
+- bosch::vrte::ecucfg::IDataNode* getModeGroupNodeFromShortname(ShortName& shortname)
+-  getProcessConfigExecClientInfo(bosch::vrte::ecucfg::IDataNode& processNode, ProcessConfig& processConfig)
+-  getProcessConfigExecInfo(bosch::vrte::ecucfg::IDataNode& processNode, ProcessConfig& processConfig)
+-  getProcessConfigSecurity(bosch::vrte::ecucfg::IDataNode& processNode, ProcessConfig& processConfig)
+-  getProcessConfigSecurityGroups(bosch::vrte::ecucfg::IDataNode& processNode, ProcessConfig& processConfig)
+-  getProcessNodeFromShortname(ShortName& shortname, bosch::vrte::ecucfg::IDataNode*& processNode)
+-  getStartupConfigNodeFromShortnames(ShortName& processShortname, ShortName& startupConfigShortname, bosch::vrte::ecucfg::IDataNode*& startupConfig)
+- StdReturnType getStartupConfigNodeFromStrings(char* processShortname, char* startupConfigShortname, bosch::vrte::ecucfg::IDataNode*& startupConfig)
+- StdReturnType StringToInts(char* str, char separator, utils::vector &)
+- StdReturnType StringToInts(char* str, char separator, utils::vector &)
+- StdReturnType TryPushShortNameAttr(bosch::vrte::ecucfg::IDataNodeAttribute* nodeAttr, ShortNames& shortnames)
+- StdReturnType TryPushEnvVarAttr(bosch::vrte::ecucfg::IDataNodeAttribute* nodeAttrKey, bosch::vrte::ecucfg::IDataNodeAttribute* nodeAttrVal, EnvVars& envVars)
+- StdReturnType TryPushFgDepNode(bosch::vrte::ecucfg::IDataNode* modeGroup, bosch::vrte::ecucfg::IDataNode* modeDeclaration, FGDependencies& fgDeps)
+- StdReturnType TryPushExecDepAttr(bosch::vrte::ecucfg::IDataNode* depNode, Dependencies& execDeps)
+- bool ShortNameEqualsAttrValue(ShortName& shortname, bosch::vrte::ecucfg::IDataNodeAttribute* const)
+-  GetEnumSubString(ShortName& enumString)
+__ Operators __
++ EcuCfgUtils& = EcuCfgUtils& other
+}
+exm::cfgldr::IConfigLoaderDriver <|-- exm::cfgldr::EcuCfgUtils
+exm::cfgldr::EcuCfgUtils o-- exm::ldr::EnvVars
+class exm::cfgldr::IConfigLoaderDriver {
+__ Variables __
++ utils::String ShortName
++ utils::vector ShortNames
++ utils::String EnvVar
++ utils::vector EnvVars
++ utils::String Option
++ utils::vector Options
++ utils::vector FGDependencies
++ utils::vector PStartupConfigurations
++ utils::vector Dependencies
+__ Methods __
++  ~IConfigLoaderDriver( )
++  MAX(ldr::INSTANCE_NAME_SIZE ldr::INSTANCE_NAME_SIZE, utils::MAXSIZE_FUNC_GROUP_OR_STATE_NAME utils::MAXSIZE_FUNC_GROUP_OR_STATE_NAME)
++  MAX(utils::PROCESS_MAX MAX(utils::PROCESS_MAX, utils::MAX_FUNC_GROUP_STATE_PER_FG) utils::MAX_FUNC_GROUP_STATE_PER_FG), utils::MAX_FUNC_GROUP utils::MAX_FUNC_GROUP)
++  LoadConfiguration( )
++  UnLoadConfiguration( )
++  getModeDeclarationsOfModeGroup(ShortName& modeGroupShortname, ShortNames& modeDeclarations)
++  getModeDeclarationArPath(ShortName& modeGroupShortname, ShortName& modeGroupDeclarationShortname, ShortName& modeDeclarationsArPath)
++  getModeGroupShortnames(ShortNames& modeGroupShortnames)
++  getProcessConfig(ShortName& processShortname, ProcessConfig& processConfig)
++  getProcessShortnames(ShortNames& processShortnames)
++  getStartupConfigEnvVars(char* processShortname, char* startupConfigShortname, EnvVars& envVars)
++  getStartupConfigExecutionDependencies(char* processShortname, char* startupConfigShortname, Dependencies& deps)
++  getStartupConfigLimits(ShortName& processShortname, ShortName& startupConfigShortname, Limits& limits)
++  getStartupConfigModeDependencies(char* processShortname, char* startupConfigShortname, FGDependencies& deps)
++  getStartupConfigOptions(char* processShortname, char* startupConfigShortname, Options& options)
++  getStartupConfigScheduling(ShortName& processShortname, ShortName& startupConfigShortname, Scheduling& scheduling)
++  getStartupConfigTerminationBehavior(ShortName& processShortname, ShortName& startupConfigShortname, ProcessConfig& processConfigTerminationBhvr)
++  getStartupConfigShortnamesOfProcess(ShortName& processShortname, ShortNames& startupConfigShortnames)
++  getStartupConfigTimeouts(ShortName& processShortname, ShortName& startupConfigShortname, Timeout& timeouts)
++  getNumberOfRestartAttempts(ShortName& processShortname, uint32_t& numberOfRestartAttempts)
++  getStartupConfigExecutionError(ShortName& processShortname, ShortName& startupConfigShortname, uint32_t& executionError)
++  isOperational( )
++  parseAndSplitArguments(char* input, Options& output)
++  getProcessArPath(ShortName& processShortname, ShortName& processArPath)
+__ Operators __
+}
+exm::cfgldr::IConfigLoaderDriver o-- exm::utils::String
+exm::cfgldr::IConfigLoaderDriver o-- exm::utils::vector
+class exm::cfgldr::FlatCfgUtils {
+__ Variables __
++ EnvVars globalEnvironment
+- FlatBufferParser flatBufferParser
+__ Methods __
++  FlatCfgUtils( )
++  FlatCfgUtils(FlatCfgUtils& other)
++  ~FlatCfgUtils( )
++ void LoadConfiguration( )
++ void UnLoadConfiguration( )
++ StdReturnType getModeGroupShortnames(ShortNames& modeGroupShortnames)
++ StdReturnType getModeDeclarationsOfModeGroup(ShortName& modeGroupShortname, ShortNames& modeDeclarations)
++ StdReturnType getModeDeclarationArPath(ShortName& modeGroupShortname, ShortName& modeGroupDeclarationShortname, ShortName& modeDeclarationsArPath)
++ StdReturnType getProcessShortnames(ShortNames& processShortnames)
++ StdReturnType getProcessConfig(ShortName& processShortname, ProcessConfig& processConfig)
++ StdReturnType getStartupConfigEnvVars(char* processShortname, char* startupConfigShortname, EnvVars& envVars)
++ StdReturnType getStartupConfigNodeFromStrings(char* processShortname, char* startupConfigShortname, EXMFlatBuffer::ProcessStartupConfig*& startupConfig)
++ StdReturnType getStartupConfigExecutionDependencies(char* processShortname, char* startupConfigShortname, Dependencies& deps)
++ StdReturnType getStartupConfigLimits(ShortName& processShortname, ShortName& startupConfigShortname, Limits& limits)
++ StdReturnType getStartupConfigModeDependencies(char* processShortname, char* startupConfigShortname, FGDependencies& deps)
++ StdReturnType getStartupConfigOptions(char* processShortname, char* startupConfigShortname, Options& options)
++ StdReturnType getStartupConfigScheduling(ShortName& processShortname, ShortName& startupConfigShortname, Scheduling& scheduling)
++ StdReturnType getStartupConfigTerminationBehavior(ShortName& processShortname, ShortName& startupConfigShortname, ProcessConfig& processConfigTerminationBhvr)
++ StdReturnType getStartupConfigShortnamesOfProcess(ShortName& processShortname, ShortNames& startupConfigShortnames)
++ StdReturnType getStartupConfigTimeouts(ShortName& processShortname, ShortName& startupConfigShortname, Timeout& timeouts)
++ StdReturnType getNumberOfRestartAttempts(ShortName& processShortname, uint32_t& numberOfRestartAttempts)
++ StdReturnType getStartupConfigExecutionError(ShortName& processShortname, ShortName& startupConfigShortname, uint32_t& executionError)
++ bool isOperational( )
++ StdReturnType parseAndSplitArguments(char* input, Options& output)
++ StdReturnType getProcessArPath(ShortName& processShortname, ShortName& processArPath)
+- StdReturnType assertion( )
+- StdReturnType getGlobalEnvVars(EnvVars& envVars)
+- StdReturnType buildStartupConfigEnvVars(EnvVars& envVars)
+- StdReturnType TryPushEnvVarAttr(flatbuffers::String* nodeAttrKey, flatbuffers::String* nodeAttrVal, EnvVars& envVars)
+- StdReturnType getProcessConfigExecInfo(EXMFlatBuffer::Process* processNode, ProcessConfig& processConfig)
+- StdReturnType getProcessConfigExecClientInfo(EXMFlatBuffer::Process* processNode, ProcessConfig& processConfig)
+- StdReturnType getProcessConfigSecurity(EXMFlatBuffer::Process* processNode, ProcessConfig& processConfig)
+- StdReturnType getProcessConfigSecurityGroups(EXMFlatBuffer::Process* processNode, ProcessConfig& processConfig)
+- StdReturnType getStartupConfigNodeFromShortnames(ShortName& processShortname, ShortName& startupConfigShortname, EXMFlatBuffer::ProcessStartupConfig*& startupConfig)
+- StdReturnType TryPushExecDepAttr(EXMFlatBuffer::ProcessExecutionDependency* depNode, Dependencies& execDeps)
+- StdReturnType TryPushFgDepNode(EXMFlatBuffer::ModeGroup* modeGroup, EXMFlatBuffer::ModeDeclaration* modeDeclaration, FGDependencies& fgDeps)
+- StdReturnType TryPushShortNameAttr(flatbuffers::String* stringAttribute, ShortNames& shortnames)
+__ Operators __
++ FlatCfgUtils& = FlatCfgUtils& other
+}
+exm::cfgldr::IConfigLoaderDriver <|-- exm::cfgldr::FlatCfgUtils
+exm::cfgldr::FlatCfgUtils o-- exm::ldr::EnvVars
+exm::cfgldr::FlatCfgUtils o-- exm::cfgldr::FlatBufferParser
+class exm::cfgldr::IFunctionDependencies {
+__ Variables __
+__ Methods __
++  ~IFunctionDependencies( )
++  GetListOfFuncGroupIds(FuncGroupId* f_pFuncGroupIdList, uint32_t* f_pFuncGroupIdListSize, uint32_t f_funcGroupIdListMaxSize)
++  GetFuncGroupId(char* functionGroup)
++  GetFuncGroup(FuncGroupId funcGroupId, fga::FuncGroupName& funcGroupName)
++  GetFuncGroupStateId(FuncGroupId funcGroupId, char* funcGroupState)
++  GetFuncGroupState(FuncGroupId funcGroupId, FuncGroupStateId funcGroupStateId, fga::FuncGroupStateName& funcGroupState)
++  GetListOfFuncGroupStateIds(FuncGroupId f_funcGroupId, FuncGroupStateId* f_pFuncGroupStateIdList, uint32_t* f_funcGroupStateIdListSize, uint32_t f_funcGroupStateIdListMaxSize)
++  UnlinkApplicationsFromState(FuncGroupId funcgroupId, FuncGroupStateId funcGroupStateId)
++  FuncGroup_Remove(char* FG_name)
++  FuncGroup_GetOrCreate(char* FG_name)
++  FuncGroupState_GetOrCreate(char* FGState_name, FuncGroupId foundId)
++  FuncGroupState_Remove(char* FGState_name, FuncGroupId fgid)
++  GetFullListOfApps(AppInstIds& appInstIds)
++  registerInstance(ldr::InstanceIf *inst)
++  unregisterInstance(ldr::InstanceIf* instance)
++ ldr::InstanceIf* GetAppInstanceByName(char* name)
++  GetAppIDByName(char* name)
++ ldr::InstanceIf* GetAppInstanceById(ldr::id_t id)
++ ldr::InstanceIf* getNewInstance(char* name_, char* path_)
++ pdbp::ProcessDataBaseProvider& GetProcessDataBaseProvider( )
+__ Operators __
+}
+class exm::cfgldr::FlatBufferParser {
+__ Variables __
+- EXMFlatBuffer::EXMEcuCfg* rootNode
+- std::unique_ptr flatCfg
+- ara::core::Vector swClusters
+- std::map clusterMap
+- std::map processMap
+- std::map modeGroupMap
+- unsigned loadedCluster
+__ Methods __
++  FlatBufferParser( )
++  ~FlatBufferParser( )
++ EXMFlatBuffer::Machine* getMachineNode( )
++ EXMFlatBuffer::Process* getProcessNode(IConfigLoaderDriver::ShortName& processName)
++ EXMFlatBuffer::ModeGroup* getModeGroupNode(IConfigLoaderDriver::ShortName& groupName)
++ StdReturnType getProcessShortNames(IConfigLoaderDriver::ShortNames& container)
++ StdReturnType getModeGroupShortNames(IConfigLoaderDriver::ShortNames& container)
++ StdReturnType isOperational( )
++ StdReturnType reloadConfiguration( )
+- StdReturnType loadConfiguration(unsigned index)
+- StdReturnType loadSWClusters( )
+- StdReturnType buildClusterMap( )
+- StdReturnType buildProcessMap( )
+- StdReturnType buildModeGroupMap( )
+__ Operators __
+}
+@enduml

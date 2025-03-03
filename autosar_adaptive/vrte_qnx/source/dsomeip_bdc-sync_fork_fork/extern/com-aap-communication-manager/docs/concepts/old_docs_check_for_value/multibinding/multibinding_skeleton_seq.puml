@@ -1,0 +1,259 @@
+@startuml
+
+hide footbox
+autoactivate on
+
+legend top left
+It is a sequence diagram examined to implement multibinding on COM with P-IPC.
+The part to be changed is in blue.
+end legend
+
+title skeleton creation
+
+participant "Publisher Application" as sender
+participant "<MyService>Skeleton" as skeleton
+participant "<MyService>serializer" as serializer
+participant "com::sd::Runtime" as runtime
+participant "Skeleton" as Skeleton
+participant "SkeletonMethod" as method
+participant "SkeletonEvent" as event
+participant "SkeletonField" as field
+participant "MethodQueue" as MethodQueue
+participant "SkeletonFactory" as SkeletonFactory
+participant "ServiceIntfCfgBaseStatic" as baseCfg
+participant "MethodServerSerialized" as methodImpl
+participant "EventPublisherSerialized" as eventImpl
+participant "FieldPublisherSerialized" as fieldImpl
+
+create skeleton
+sender -> skeleton:Ctor(instanceIdContainer, methodMode)
+create Skeleton
+skeleton -> Skeleton:Ctor()
+return
+create method
+skeleton -> method:Ctor()
+return
+create event
+skeleton -> event:Ctor()
+return
+create field
+skeleton -> field:Ctor()
+return
+
+skeleton -> skeleton:initialize_members()
+
+note over skeleton #LightSkyBlue
+    Process the number of Instance Ids
+end note
+loop instanceIdContainer size
+    skeleton->runtime:registerSkeleton(serviceId, instanceIdentifier)
+    return
+    |||
+end
+
+create MethodQueue
+skeleton -> MethodQueue:Ctor(methodMode)
+return
+|||
+
+skeleton -> Skeleton:createSkeleton(instanceIdContainer, serviceConfig, ...)
+
+note over Skeleton #LightSkyBlue
+    Process the number of Instance Ids
+end note
+loop instanceIdContainer size
+    create baseCfg
+    Skeleton -> baseCfg:config = Ctor(instanceId, serviceConfig)
+    baseCfg -> baseCfg:findInstance(instanceId, serviceConfig)
+    note over baseCfg #LightSkyBlue
+        Search for ServiceInstMapping corresponding to instanceId from serviceConfig
+    end note
+    return ServiceInstMapping
+    return
+    create SkeletonFactory
+    Skeleton -> SkeletonFactory:Ctor(config)
+    return
+
+    Skeleton -> SkeletonFactory:createObject(method, methodName, ..)
+
+    note over serializer #LightSkyBlue
+        Use functions to create UniquePtr of serializer/deserializer
+    end note
+
+    SkeletonFactory->serializer:getDeserializer_<MyMethod>()
+    return UniquePtr<ArgumentDeserializerCarrier<sizeofargs,args>>
+    SkeletonFactory->serializer:getSerializer_<MyMethod>()
+    return UniquePtr<ISerializer<type>>
+
+    create methodImpl
+    SkeletonFactory -> methodImpl:Ctor(methodConfig, context,...)
+    return
+    SkeletonFactory -> method:add methodImpl
+    note over method #LightSkyBlue
+        SkeletonMethod holds multipule impl obejects
+    end note
+    return
+
+    SkeletonFactory -> SkeletonFactory:createObject(event, eventName, ..)
+
+    note over serializer #LightSkyBlue
+        Use functions to create UniquePtr of serializer/deserializer
+    end note
+    SkeletonFactory->serializer:getSerializer_<MyEvent>()
+    return UniquePtr<ISerializer<type>>
+
+    create eventImpl
+    SkeletonFactory -> eventImpl:Ctor(context, eventConfig,...)
+    return
+    SkeletonFactory -> event:add eventImpl
+    note over event #LightSkyBlue
+        SkeletonEvent holds multipule impl obejects
+    end note
+    return
+
+    SkeletonFactory -> SkeletonFactory:createObject(field, fieldName, ..)
+
+    note over serializer #LightSkyBlue
+        Use functions to create UniquePtr of serializer/deserializer
+    end note
+    SkeletonFactory->serializer:getSerializer_<MyField>()
+    return UniquePtr<ISerializer<type>>
+    SkeletonFactory->serializer:getDeserializer_<MyField>()
+    return UniquePtr<IDeserializer<type>>
+
+    note over SkeletonFactory #LightSkyBlue
+        create UniquePtr<ArgumentDeserializerCarrier<1,type>>
+    end note
+
+    create fieldImpl
+    SkeletonFactory -> fieldImpl:Ctor(context, fieldConfig,...)
+    return
+    SkeletonFactory -> field:add fieldImpl
+    note over field #LightSkyBlue
+        SkeletonField holds multipule impl obejects
+    end note
+    return
+
+    note over SkeletonFactory
+        call createObjects for events, methods and fields recursively
+    end note
+
+    return
+    return
+    return
+    |||
+end
+return
+
+note over skeleton
+    call register processing functions for methods
+end note
+skeleton -> method:RegisterProcessingFunction(func)
+note over method #LightSkyBlue
+    Process the number of Instance Ids
+end note
+loop impls size
+    method -> methodImpl:RegisterProcessingFunction(func)
+    return
+    |||
+end
+return
+
+return
+
+return
+
+sender -> field:RegisterGetHandler(func)
+note over field #LightSkyBlue
+    Process the number of Instance Ids
+end note
+loop impls size
+    field -> fieldImpl:RegisterGetHandler(func)
+    return
+    |||
+end
+return
+
+sender -> field:RegisterSetHandler(func)
+note over field #LightSkyBlue
+    Process the number of Instance Ids
+end note
+loop impls size
+    field -> fieldImpl:RegisterSetHandler(func)
+    return
+    |||
+end
+return
+
+sender -> skeleton:OfferService()
+note over skeleton #LightSkyBlue
+    Process the number of Instance Ids
+end note
+loop instanceIdContainer size
+    skeleton -> runtime:OfferService(serviceID, instanceID)
+    return
+    |||
+end
+note over skeleton
+    call offer functions for events
+end note
+skeleton -> event:Offer()
+note over event #LightSkyBlue
+    Process the number of Instance Ids
+end note
+loop impls size
+    event -> eventImpl:Offer()
+    return
+    |||
+end
+return
+note over skeleton
+    call offer functions for fields
+end note
+skeleton -> field:Offer()
+note over field #LightSkyBlue
+    Process the number of Instance Ids
+end note
+loop impls size
+    field -> fieldImpl:Offer()
+    return
+    |||
+end
+return
+
+return
+
+sender -> event:SampleAllocateePtr = Allocate()
+note over event #LightSkyBlue
+    call only first entry's Allocate()
+end note
+event -> eventImpl:Allocate()
+return
+return
+
+sender -> event:Send(SampleAllocateePtr)
+note over event #LightSkyBlue
+    Process the number of Instance Ids
+end note
+loop impls size
+note over event #LightSkyBlue
+    SampleAllocateePtr cannot be passed as a parameter
+end note
+    event -> eventImpl:Send(*SampleAllocateePtr.get())
+    return
+    |||
+end
+return
+
+sender -> field:Update(data)
+note over field #LightSkyBlue
+    Process the number of Instance Ids
+end note
+loop impls size
+    field -> fieldImpl:Update(data)
+    return
+    |||
+end
+return
+
+@enduml

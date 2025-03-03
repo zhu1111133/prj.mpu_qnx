@@ -1,0 +1,35 @@
+= Concept for the SOME/IP Gateway overhaul
+:sectnums:
+:toc:
+:toclevels: 4
+:toc-title: Content
+                                                                    
+:description: com design document
+:keywords: AsciiDoc
+:imagesdir: ./
+
+== Use Cases
+
+Relevant usage question:
+
+1. Many (random) SOME/IP Apps whose configuration (IPC <-> SOME/IP) may change at any point in time.
+2. Rather few SOME/IP-Apps which distribute external data internally.
+
+(see UC diagram part one)
+
+Each SOME/IP deployment faces similar challenges:
+
+* Safety concern: No libsocket in ASIL-process (FFI)
+* Security concerns: Every process launching an application would need networking rights and is a potential threat.
+* Adaptability: Dynamic addition / removal / change of offered and required services
+
+For safety applications, due to the above considerations, it is not possible to directly open sockets within the same process.
+To resolve this, the networking part of SOME/IP must run in a dedicated process, so essentially a "network" gateway.
+
+(see UC diagram part two)
+
+If use case 1 is more relevant than use case 2 , a central gateway would make more sense, as creating individual "app gateways" may be inefficient due to the amount of individual processes.
+
+If use case 2 is more relevant, individual gateways may be more reasonable, as the design is slightly simpler (less routing in the gateway) and there is less risk of a security issue.
+
+Each variant has its own pros and cons in the design, which need to be addressed in an architectural analysis.

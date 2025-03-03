@@ -1,0 +1,3 @@
+CTEST: LDR_APL_CT.InstanceIf_Interface_Methods
+Instance::init successfully executed
+Instance::IsAssignedMoreThanOneFg successfully executed

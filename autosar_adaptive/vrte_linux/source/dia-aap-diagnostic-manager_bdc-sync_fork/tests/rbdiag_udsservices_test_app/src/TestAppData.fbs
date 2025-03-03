@@ -1,0 +1,43 @@
+namespace dia.testappdata;
+
+table Message {
+  msg:[ubyte] (id:0);
+}
+
+table ElementData {
+  sid:string (id:0);
+  messages:[Message] (id:1);
+}
+
+table ROEConfigDIDEntry {
+  DID:ushort (id:0);
+  Data:[ubyte] (id:1);
+}
+
+table ROETargetDIDEntry {
+  target_DID:ushort (id:0);
+}
+
+table ROETickDIDEntry {
+  tickOneDIDPerCycle:bool=false (id:0);
+  tickCount:uint=0 (id:1);
+  delay_s:ushort (id:2);
+  interval_ms:uint (id:3);
+  target_DIDs:[ROETargetDIDEntry] (id:4);
+}
+
+table ROEConfig {
+  enable:bool=false (id:0);
+  DIDs:[ROEConfigDIDEntry] (id:1);
+  tick_DIDs:ROETickDIDEntry (id:2);
+}
+
+table TestAppData {
+  app_result_sequence:[ubyte] (id:0);
+  time_out:uint (id:1);
+  repetition:uint (id:2);
+  element_data_map:[ElementData] (id:3);
+  roe_config:ROEConfig (id:4);
+}
+
+root_type TestAppData;

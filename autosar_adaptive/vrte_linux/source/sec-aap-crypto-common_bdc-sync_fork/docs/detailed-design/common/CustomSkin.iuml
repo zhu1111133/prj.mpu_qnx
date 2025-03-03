@@ -1,0 +1,15 @@
+@startuml CustomSkin
+
+skinparam note {
+    BackgroundColor aqua
+}
+
+skinparam groupInterface 4
+skinparam classAttributeIconSize 0
+
+!$spotMap = "<<(M,#FF7700) map>>"
+!$spotType = "<<(T,#77FF00) typedef>>"
+!$spotSingleton = "<<(S,#FF00FF) singleton>>"
+!$spotUser = "<<(U,#398a1d) user>>"
+
+@enduml

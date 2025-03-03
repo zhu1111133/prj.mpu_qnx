@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+
+__author__ = "VRTE STM team"
+__copyright__ = "Robert Bosch GmbH, 2023"
+
+from pathlib import Path
+import pytest
+import sys
+
+sys.path.append(str(Path(__file__).resolve().parent.parent.parent))
+from stm_test_tools import binary_test
+
+class STM_Trigger_OSM_StateChanges_via_External_Event_BT_PRP(binary_test.TestCase):
+    @pytest.mark.skip(reason="OSM does not exist anymore")
+    def test_adaptive_application_requests_osm_state_change_and_gets_notification(self):
+        '''
+        Adaptive application request OSM state changes and get notifications
+        '''
+
+        self.assert_trace('Broadcasting <EV_SMM_SM_STARTUP_FINISHED>')
+        self.start_app(binary_test.ExampleApp.EXAMPLE_APP)
+
+        # Trigger state Diagnostic to OSM
+        self.assert_execute(f'echo "Diagnostic" > {self.np_base}/osm_state')
+        self.assert_trace('Received OSM state request and created event : <EV_EH_OSM_REQUEST_STATE_DIAGNOSTIC>')
+        self.assert_trace('Exit RUN state')
+        self.assert_trace('Enter DIAGNOSTIC state')
+        self.assert_trace('OSM DIAGNOSTIC state entry')
+        self.assert_trace('Notifying clients on OSM state change : <EV_OSM_STATE_DIAGNOSTIC_REACHED>')
+        # Trace log of example app
+        self.assert_trace('Setting OSM state to "Diagnostic"', start_index = 0)
+        self.assert_trace('Notifier received (OsmStateType: "OsmDiagnosticReached"', start_index = 0)
+
+        # Trigger state Run to OSM
+        self.assert_execute(f'echo "Run" > {self.np_base}/osm_state')
+        self.assert_trace('Received OSM state request and created event : <EV_EH_OSM_REQUEST_STATE_RUN>')
+        self.assert_trace('Exit DIAGNOSTIC state')
+        self.assert_trace('OSM RUN state entry')
+        self.assert_trace('Notifying clients on OSM state change : <EV_OSM_RUN_REACHED>')
+        # Trace log of example app
+        self.assert_trace('Setting OSM state to "Run"', start_index = 0)
+        self.assert_trace('Notifier received (OsmStateType: "OsmRunReached"', start_index = 0)
+
+        # Trigger state Calibrate to OSM
+        self.assert_execute(f'echo "Calibrate" > {self.np_base}/osm_state')
+        self.assert_trace('Received OSM state request and created event : <EV_EH_OSM_REQUEST_STATE_CALIBRATE>')
+        self.assert_trace('Exit RUN state')
+        self.assert_trace('Enter CALIBRATE state')
+        self.assert_trace('OSM CALIBRATE state entry')
+        self.assert_trace('Notifying clients on OSM state change : <EV_OSM_STATE_CALIBRATE_REACHED>')
+        # Trace log of example app
+        self.assert_trace('Setting OSM state to "Calibrate"', start_index = 0)
+        self.assert_trace('Notifier received (OsmStateType: "OsmCalibrateReached"', start_index = 0)
+
+        # Trigger state Run to OSM
+        self.assert_execute(f'echo "Run" > {self.np_base}/osm_state')
+        self.assert_trace('Received OSM state request and created event : <EV_EH_OSM_REQUEST_STATE_RUN>')
+        self.assert_trace('Exit CALIBRATE state')
+        self.assert_trace('OSM RUN state entry')
+        self.assert_trace('Notifying clients on OSM state change : <EV_OSM_RUN_REACHED>')
+        # Trace log of example app
+        self.assert_trace('Setting OSM state to "Run"', start_index = 0)
+        self.assert_trace('Notifier received (OsmStateType: "OsmRunReached"', start_index = 0)
+
+if __name__ == "__main__":
+    binary_test.run()

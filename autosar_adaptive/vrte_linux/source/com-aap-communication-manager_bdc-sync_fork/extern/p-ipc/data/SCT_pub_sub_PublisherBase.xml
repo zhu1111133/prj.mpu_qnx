@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="3" failures="0" disabled="0" errors="0" time="0.005" timestamp="2022-03-10T09:17:42.843" name="AllTests">
+  <testsuite name="PublisherBase_CT" tests="3" failures="0" disabled="0" skipped="0" errors="0" time="0" timestamp="2022-03-10T09:17:42.845">
+    <testcase name="Offer" status="run" result="completed" time="0" timestamp="2022-03-10T09:17:42.845" classname="PublisherBase_CT" />
+    <testcase name="Subscription" status="run" result="completed" time="0" timestamp="2022-03-10T09:17:42.845" classname="PublisherBase_CT" />
+    <testcase name="OnSocketOffline" status="run" result="completed" time="0" timestamp="2022-03-10T09:17:42.845" classname="PublisherBase_CT" />
+  </testsuite>
+</testsuites>

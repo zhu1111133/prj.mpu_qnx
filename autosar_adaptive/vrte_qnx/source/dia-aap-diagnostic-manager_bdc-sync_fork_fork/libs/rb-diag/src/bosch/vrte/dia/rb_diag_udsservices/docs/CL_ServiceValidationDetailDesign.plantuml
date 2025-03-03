@@ -1,0 +1,79 @@
+@startuml
+'Copyright (c) 2021 Robert Bosch GmbH. All rights reserved.
+
+title Structure rb-diag: ara::diag::ServiceValidation Static View
+
+set namespaceSeparator ::
+skinparam wrapWidth 200
+
+namespace bosch::vrte::dia::rb_diag_udsservices {
+    interface IUdsServiceHandler
+    interface IUdsServiceSkeleton
+}
+
+namespace ara::diag {
+    note "Namespace for ARA API" as N5
+
+    abstract ServiceValidation <<noncopyable>> {
+        +ServiceValidation(const ara::core::InstanceSpecifier&)
+        +~ServiceValidation()
+        +Offer(): ara::core::Result<void>
+        +StopOffer()
+        {abstract}
+        +Validate(ara::core::Span<std::uint8_t> requestData, const MetaInfo& metaInfo): ara::core::Future<void>
+        +Confirmation(ConfirmationStatusType status,, const MetaInfo& metaInfo): ara::core::Future<void>
+    }
+
+    namespace internal {
+        note "Namespace for implementation" as N5
+
+        abstract AraUdsServiceHandler implements bosch::vrte::dia::rb_diag_udsservices::IUdsServiceHandler {
+            +AraUdsServiceHandler( f_ara_diag_instance_specifier )
+            +registerHandler( f_handler )
+            +offer() @final
+            +stopOffer() @final
+            +process(request_id, request_type, request_data, meta_info): ara::core::Future<ServiceResponse> @final
+            +cancel(request_id) @final
+            +initRequestId() @final
+            {abstract} #implRegisterHandler( std::shared_ptr<bosch::vrte::dia::rb_diag_udsservices::IUdsServiceHandler> f_handler)
+        }
+    }
+
+    class ServiceValidation__Impl extends ara::diag::internal::AraUdsServiceHandler {
+        +ServiceValidation__Impl(ara_diag_instance_specifier, interface_obj)
+        #implOffer() @override
+        #implStopOffer() @override
+        #implProcess(request_type, request_data, meta_info, cancellation_handler): ara::core::Future<response_data> @override
+        #implRegisterHandler( std::shared_ptr<bosch::vrte::dia::rb_diag_udsservices::IUdsServiceHandler> ) @override
+    }
+
+    ServiceValidation "interfaceObj" *-- "m_impl" ara::diag::ServiceValidation__Impl
+    note on link
+        Separates the public API from the implementation details, so that applications do not have to be recompiled whenever there is a change in the implementation except for API changes.
+        The header file for ServiceValidation__Impl shall not be #included in the service_validation.h and a forward declaration for ""class ServiceValidation__Impl;"" shall be used instead.
+        Constructors & destructors have to take care that the life-time of the objects is coupled (e.g. ~ServiceValidation__Impl() shall set the interfaceObj = null_ptr).
+    end note
+
+    ara::diag::ServiceValidation__Impl --> "serviceValidationValidateSkeleton" bosch::vrte::dia::rb_diag_udsservices::IUdsServiceSkeleton
+    ara::diag::ServiceValidation__Impl --> "serviceValidationConfirmationSkeleton" bosch::vrte::dia::rb_diag_udsservices::IUdsServiceSkeleton
+}
+
+namespace bosch::vrte::dia::rb_diag_udsservices {
+    enum UdsServiceRequestType {
+       Validate     = 11U,
+       Confirmation = 12U
+    }
+}
+
+namespace Swc1 #DDDDDD {
+    note "Namespace contains placeholders for an exemplary application software component" as N1
+
+    class ServiceValidationUser extends ara::diag::ServiceValidation {
+        +ServiceValidationUser(ara::core::String context)
+        +Validate( ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo ) ara::core::Future<void> @override
+        +Confirmation( ara::diag::ConfirmationStatusType status, const ara::diag::MetaInfo& metaInfo ) ara::core::Future<void> @override;
+    }
+    note bottom of ServiceValidationUser: Example for ServiceValidation handler which handles the ServiceValidation case
+}
+
+@enduml

@@ -1,0 +1,11 @@
+import RB.VRTE.Diagnostics.ServiceHandler.ServiceHandler
+import RB.VRTE.Diagnostics.ServiceHandler.EcuResetHandler
+import RB.VRTE.Diagnostics.Authentication.Authentication
+
+package RB.VRTE.Diagnostics.rb_dm {
+    component dia_vrteplugin_rbdiag_udsservices {
+        require ServiceHandler_rbdiag multiple id for ServiceHandler
+        require EcuResetHandler_rbdiag multiple id for EcuResetHandler
+        provide Authentication_rbdiag multiple id for Authentication
+    }
+}

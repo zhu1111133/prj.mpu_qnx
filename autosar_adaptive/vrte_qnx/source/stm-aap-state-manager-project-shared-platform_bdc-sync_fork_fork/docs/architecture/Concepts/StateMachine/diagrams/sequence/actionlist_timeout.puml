@@ -1,0 +1,115 @@
+@startuml
+
+title ActionList timeout concept
+
+actor "requester" as req
+actor "listener" as listener
+box "StateManagement" #LightBlue
+    participant "Agent_01_IF" as sms <<StateMachineService>>
+    participant "TriggerOut_Agent01" as triggif <<Service Interface>>
+    participant StateMachineManager as smm
+    participant "Agent_01" as agent1 <<StateMachine>>
+end box
+
+activate req 
+activate listener
+activate sms
+activate triggif
+activate smm 
+activate agent1
+
+note across : The diagram is strongly simplified and shows only the relevant interactions for the timeout concept
+
+smm <-? : retrieve global\n actionListTimeout
+
+req ->> sms : RequestState(100)
+sms ->> smm : EV_EH_SET_SM_STATE;Agent_01;100
+
+note over smm : Assumption: transition is allowed
+
+smm -> agent1 : transit to StateX
+agent1 ->> triggif : EV_EH_SM_STATE_NOTIFICATION;Agent_01;InTransition
+triggif ->> listener : inTransition
+
+agent1 -> agent1 : retrieve ActionList for nextState
+agent1 -> agent1 : if local actionListTimeout\n configured for nextState,\nthen override
+agent1 -> agent1 : start actionListTimeout
+activate agent1 #FF0000
+
+agent1 -> agent1 : process ActionList
+
+group #LightGreen ActionList OK
+    agent1 -> agent1 : ActionList processed
+    smm <- agent1 : done
+
+    agent1 -> agent1 : stop actionListTimeout
+    deactivate agent1 
+
+    agent1 -->> sms : EV_EH_SET_SM_STATE_SUCCESS;Agent_01;100
+    sms -->> req : RequestState(100) OK
+    agent1 ->> triggif : EV_EH_SM_STATE_NOTIFICATION;Agent_01;StateX
+    triggif ->> listener : StateX
+
+else #Pink ActionList NOK 
+    agent1 -> agent1 : actionListTimeout continues
+    activate agent1 #FF0000
+
+    agent1 -> agent1 : error in ActionList
+    smm <- agent1 : done with error
+
+    agent1 -> agent1 : stop actionListTimeout
+    deactivate agent1 
+
+    agent1 -->> sms : EV_EH_SET_SM_STATE_TRANSITION_FAILED;Agent_01;100
+    sms -->> req : RequestState(100) kFailed
+
+    note over smm, agent 
+        Since something went wrong and the ActionList processing
+        was stopped, a recovery action from EXM or PHM will be 
+        started.
+        Unless the problem came from the SetNetworkHandle ActionItem.
+        See also AR-122883
+    end note 
+
+else #Pink ActionList Timeout 
+    agent1 -> agent1 : actionListTimeout continues
+    activate agent1 #FF0000
+
+    agent1 -> agent1 : actionListTimeout elapsed
+    deactivate agent1 
+
+    agent1 -> agent1 : stop ActionList processing
+
+    smm <- agent1 : stopped due to timeout
+
+    agent1 -->> sms : EV_EH_SET_SM_STATE_TRANSITION_FAILED;Agent_01;100
+    sms -->> req : RequestState(100) kTransitionFailed
+
+    note over smm, agent 
+        In this case, if the timeout reason is a process taking too long
+        to report kRunning or terminate, then at some point the EXM will
+        report the ExecutionError and an error recovery will be started.
+
+        But if no error occured so far, and the timeout elapsed leaving the
+        ActionList "in the middle" no recovery will be triggered neither 
+        by EXM nor PHM.
+
+        Therefore an internal recovery needs to be triggered.
+        See also AR-122883
+    end note 
+
+    group #LightGreen internal recovery 
+        agent1 -> agent1 : retrieve ErrorRecoveryTable
+        agent1 -> agent1 : retrieve nextState from\n row ANY
+
+        note over agent1 
+            From here on a new transition and ActionList will 
+            be processed. Please refer to the upper part of this 
+            diagram.
+        end note 
+
+    end 
+
+end 
+
+@enduml

@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <ADMIN-DATA>
+    <LANGUAGE>EN</LANGUAGE>
+    <USED-LANGUAGES>
+      <L-10 L="EN" xml:space="preserve">English</L-10>
+    </USED-LANGUAGES>
+    <DOC-REVISIONS>
+      <DOC-REVISION>
+        <REVISION-LABEL>2.0.0_CAP_AP_Example;AR20-11</REVISION-LABEL>
+        <ISSUED-BY>RB</ISSUED-BY>
+        <DATE>2020-12-16</DATE>
+      </DOC-REVISION>
+    </DOC-REVISIONS>
+  </ADMIN-DATA>
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>RBA</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Common</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>CentralElements</SHORT-NAME>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>ApplicationDataTypes</SHORT-NAME>
+                    </AR-PACKAGE>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>CompuMethods</SHORT-NAME>
+                      <ELEMENTS>
+                        <COMPU-METHOD>
+                          <SHORT-NAME>One_To_One</SHORT-NAME>
+                          <CATEGORY>LINEAR</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="any">
+                              <L-1 L="EN">dummy 1-1 computation method</L-1>
+                              <L-1 L="EN">ARPath /RB/RBA/Common/CentralElements/CompuMethods/One_To_One</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <UNIT-REF DEST="UNIT">/RB/RBA/Common/CentralElements/Units/NoUnit</UNIT-REF>
+                          <COMPU-PHYS-TO-INTERNAL>
+                            <COMPU-SCALES>
+                              <COMPU-SCALE>
+                                <COMPU-RATIONAL-COEFFS>
+                                  <COMPU-NUMERATOR>
+                                    <V>0</V>
+                                    <V>1</V>
+                                  </COMPU-NUMERATOR>
+                                  <COMPU-DENOMINATOR>
+                                    <V>1</V>
+                                    <V>0</V>
+                                  </COMPU-DENOMINATOR>
+                                </COMPU-RATIONAL-COEFFS>
+                              </COMPU-SCALE>
+                            </COMPU-SCALES>
+                          </COMPU-PHYS-TO-INTERNAL>
+                        </COMPU-METHOD>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>ConstantSpecificationMappingSets</SHORT-NAME>
+                      <ELEMENTS>
+                        <CONSTANT-SPECIFICATION-MAPPING-SET>
+                          <SHORT-NAME>ConstantSpecificationMappingSet</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="any">
+                              <L-1 L="EN">dummy ConstantSpecificationMappingSet</L-1>
+                              <L-1 L="EN">ARPath /RB/RBA/Common/CentralElements/ConstantSpecificationMappingSets/ConstantSpecificationMappingSet</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <MAPPINGS>
+                            <CONSTANT-SPECIFICATION-MAPPING>
+                              <APPL-CONSTANT-REF DEST="CONSTANT-SPECIFICATION">/RB/RBA/Common/CentralElements/ConstantSpecifications/Value_1_noUnit</APPL-CONSTANT-REF>
+                              <IMPL-CONSTANT-REF DEST="CONSTANT-SPECIFICATION">/RB/RBA/Common/CentralElements/ConstantSpecifications/Value_1_impl</IMPL-CONSTANT-REF>
+                            </CONSTANT-SPECIFICATION-MAPPING>
+                          </MAPPINGS>
+                        </CONSTANT-SPECIFICATION-MAPPING-SET>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>ConstantSpecifications</SHORT-NAME>
+                      <INTRODUCTION>
+                        <P SI="any">
+                          <L-1 L="EN">dummy ConstantSpecifications</L-1>
+                          <L-1 L="EN">ARPath /RB/RBA/Common/CentralElements/ConstantSpecifications</L-1>
+                        </P>
+                      </INTRODUCTION>
+                      <ELEMENTS>
+                        <CONSTANT-SPECIFICATION>
+                          <SHORT-NAME>Value_1_impl</SHORT-NAME>
+                          <VALUE-SPEC>
+                            <NUMERICAL-VALUE-SPECIFICATION>
+                              <SHORT-LABEL>Value_1</SHORT-LABEL>
+                              <VALUE>1</VALUE>
+                            </NUMERICAL-VALUE-SPECIFICATION>
+                          </VALUE-SPEC>
+                        </CONSTANT-SPECIFICATION>
+                        <CONSTANT-SPECIFICATION>
+                          <SHORT-NAME>Value_1_noUnit</SHORT-NAME>
+                          <VALUE-SPEC>
+                            <APPLICATION-VALUE-SPECIFICATION>
+                              <SHORT-LABEL>Value_1_noUnit</SHORT-LABEL>
+                              <CATEGORY>VALUE</CATEGORY>
+                              <SW-VALUE-CONT>
+                                <UNIT-REF DEST="UNIT">/RB/RBA/Common/CentralElements/Units/NoUnit</UNIT-REF>
+                                <SW-VALUES-PHYS>
+                                  <V>1</V>
+                                </SW-VALUES-PHYS>
+                              </SW-VALUE-CONT>
+                            </APPLICATION-VALUE-SPECIFICATION>
+                          </VALUE-SPEC>
+                        </CONSTANT-SPECIFICATION>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>ModeDeclarationGroups</SHORT-NAME>
+                      <ELEMENTS>
+                        <MODE-DECLARATION-GROUP>
+                          <SHORT-NAME>MDG</SHORT-NAME>
+                          <CATEGORY>ALPHABETIC_ORDER</CATEGORY>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SDF GID="FGStateInterfaceAvailable">
+                                  <VALUE>1</VALUE>
+                                </SDF>
+                                <SDF GID="maxRetries">
+                                  <VALUE>12</VALUE>
+                                </SDF>
+                                <SDF GID="timeout">
+                                  <VALUE>123</VALUE>
+                                </SDF>
+                                <SDG GID="recoveryActions">
+                                  <SD GID="errCodeToState">0,Off</SD>
+                                  <SD GID="errCodeToState">1,Off</SD>
+                                  <SD GID="errCodeToState">2,Off</SD>
+                                </SDG>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <INTRODUCTION>
+                            <P SI="any">
+                              <L-1 L="EN">ARPath /RB/RBA/Common/CentralElements/ModeDeclarationGroups/MDG</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/RB/RBA/Common/CentralElements/ModeDeclarationGroups/MDG/Off</INITIAL-MODE-REF>
+                          <MODE-DECLARATIONS>
+                            <MODE-DECLARATION>
+                              <SHORT-NAME>Off</SHORT-NAME>
+                              <VALUE>1</VALUE>
+                            </MODE-DECLARATION>
+                            <MODE-DECLARATION>
+                              <SHORT-NAME>SHUTDOWN</SHORT-NAME>
+                              <VALUE>4</VALUE>
+                            </MODE-DECLARATION>
+                            <MODE-DECLARATION>
+                              <SHORT-NAME>STARTUP</SHORT-NAME>
+                              <VALUE>2</VALUE>
+                            </MODE-DECLARATION>
+                            <MODE-DECLARATION>
+                              <SHORT-NAME>UP</SHORT-NAME>
+                              <VALUE>3</VALUE>
+                            </MODE-DECLARATION>
+                            <MODE-DECLARATION>
+                              <SHORT-NAME>Verify</SHORT-NAME>
+                              <VALUE>666</VALUE>
+                            </MODE-DECLARATION>
+                          </MODE-DECLARATIONS>
+                          <MODE-TRANSITIONS>
+                            <MODE-TRANSITION>
+                              <SHORT-NAME>DOWN2STARTUP</SHORT-NAME>
+                              <ENTERED-MODE-REF DEST="MODE-DECLARATION">/RB/RBA/Common/CentralElements/ModeDeclarationGroups/MDG/STARTUP</ENTERED-MODE-REF>
+                              <EXITED-MODE-REF DEST="MODE-DECLARATION">/RB/RBA/Common/CentralElements/ModeDeclarationGroups/MDG/Off</EXITED-MODE-REF>
+                            </MODE-TRANSITION>
+                            <MODE-TRANSITION>
+                              <SHORT-NAME>SHUTDOWN2DOWN</SHORT-NAME>
+                              <ENTERED-MODE-REF DEST="MODE-DECLARATION">/RB/RBA/Common/CentralElements/ModeDeclarationGroups/MDG/Off</ENTERED-MODE-REF>
+                              <EXITED-MODE-REF DEST="MODE-DECLARATION">/RB/RBA/Common/CentralElements/ModeDeclarationGroups/MDG/SHUTDOWN</EXITED-MODE-REF>
+                            </MODE-TRANSITION>
+                            <MODE-TRANSITION>
+                              <SHORT-NAME>STARTUP2UP</SHORT-NAME>
+                              <ENTERED-MODE-REF DEST="MODE-DECLARATION">/RB/RBA/Common/CentralElements/ModeDeclarationGroups/MDG/UP</ENTERED-MODE-REF>
+                              <EXITED-MODE-REF DEST="MODE-DECLARATION">/RB/RBA/Common/CentralElements/ModeDeclarationGroups/MDG/STARTUP</EXITED-MODE-REF>
+                            </MODE-TRANSITION>
+                            <MODE-TRANSITION>
+                              <SHORT-NAME>UP2SHUTDOWN</SHORT-NAME>
+                              <ENTERED-MODE-REF DEST="MODE-DECLARATION">/RB/RBA/Common/CentralElements/ModeDeclarationGroups/MDG/SHUTDOWN</ENTERED-MODE-REF>
+                              <EXITED-MODE-REF DEST="MODE-DECLARATION">/RB/RBA/Common/CentralElements/ModeDeclarationGroups/MDG/UP</EXITED-MODE-REF>
+                            </MODE-TRANSITION>
+                          </MODE-TRANSITIONS>
+                          <ON-TRANSITION-VALUE>0</ON-TRANSITION-VALUE>
+                        </MODE-DECLARATION-GROUP>
+                        <MODE-DECLARATION-GROUP>
+                          <SHORT-NAME>MachineFG</SHORT-NAME>
+                          <CATEGORY>ALPHABETIC_ORDER</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="any">
+                              <L-1 L="EN">ARPath /RB/RBA/Common/CentralElements/ModeDeclarationGroups/MachineFG</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/RB/RBA/Common/CentralElements/ModeDeclarationGroups/MachineFG/Off</INITIAL-MODE-REF>
+                          <MODE-DECLARATIONS>
+                            <MODE-DECLARATION>
+                              <SHORT-NAME>Off</SHORT-NAME>
+                              <VALUE>1</VALUE>
+                            </MODE-DECLARATION>
+                            <MODE-DECLARATION>
+                              <SHORT-NAME>Startup</SHORT-NAME>
+                              <VALUE>2</VALUE>
+                            </MODE-DECLARATION>
+                            <MODE-DECLARATION>
+                              <SHORT-NAME>Shutdown</SHORT-NAME>
+                              <VALUE>3</VALUE>
+                            </MODE-DECLARATION>
+                            <MODE-DECLARATION>
+                              <SHORT-NAME>Restart</SHORT-NAME>
+                              <VALUE>4</VALUE>
+                            </MODE-DECLARATION>
+                            <MODE-DECLARATION>
+                              <SHORT-NAME>Verify</SHORT-NAME>
+                              <VALUE>666</VALUE>
+                            </MODE-DECLARATION>
+                          </MODE-DECLARATIONS>
+                          <ON-TRANSITION-VALUE>0</ON-TRANSITION-VALUE>
+                        </MODE-DECLARATION-GROUP>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>SwSystemconsts</SHORT-NAME>
+                      <INTRODUCTION>
+                        <P SI="any">
+                          <L-1 L="EN">System constants for various use cases</L-1>
+                          <L-1 L="EN">ARPath /RB/RBA/Common/CentralElements/SwSystemconsts</L-1>
+                        </P>
+                      </INTRODUCTION>
+                      <ELEMENTS>
+                        <SW-SYSTEMCONST>
+                          <SHORT-NAME>CP_usesCAN</SHORT-NAME>
+                          <CATEGORY>VALUE</CATEGORY>
+                        </SW-SYSTEMCONST>
+                        <SW-SYSTEMCONST>
+                          <SHORT-NAME>CP_usesETH</SHORT-NAME>
+                          <CATEGORY>VALUE</CATEGORY>
+                        </SW-SYSTEMCONST>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>TransformationPropsSets</SHORT-NAME>
+                      <ELEMENTS>
+                        <TRANSFORMATION-PROPS-SET>
+                          <SHORT-NAME>TPS_TransformationPropsSet1</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="any">
+                              <L-1 L="EN">Transformation property set-up for various use cases</L-1>
+                              <L-1 L="EN">ARPath /RB/RBA/Common/CentralElements/TransformationPropsSets/TPS_TransformationPropsSet1</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <TRANSFORMATION-PROPSS>
+                            <AP-SOMEIP-TRANSFORMATION-PROPS>
+                              <SHORT-NAME>STP_UseCase1</SHORT-NAME>
+                              <ALIGNMENT>64</ALIGNMENT>
+                              <BYTE-ORDER>MOST-SIGNIFICANT-BYTE-FIRST</BYTE-ORDER>
+                              <IMPLEMENTS-LEGACY-STRING-SERIALIZATION>false</IMPLEMENTS-LEGACY-STRING-SERIALIZATION>
+                              <SESSION-HANDLING>SESSION-HANDLING-ACTIVE</SESSION-HANDLING>
+                              <SIZE-OF-ARRAY-LENGTH-FIELD>2</SIZE-OF-ARRAY-LENGTH-FIELD>
+                              <SIZE-OF-STRUCT-LENGTH-FIELD>2</SIZE-OF-STRUCT-LENGTH-FIELD>
+                            </AP-SOMEIP-TRANSFORMATION-PROPS>
+                            <AP-SOMEIP-TRANSFORMATION-PROPS>
+                              <SHORT-NAME>STP_UseCase2</SHORT-NAME>
+                              <ALIGNMENT>64</ALIGNMENT>
+                              <BYTE-ORDER>MOST-SIGNIFICANT-BYTE-FIRST</BYTE-ORDER>
+                              <IMPLEMENTS-LEGACY-STRING-SERIALIZATION>false</IMPLEMENTS-LEGACY-STRING-SERIALIZATION>
+                              <SESSION-HANDLING>SESSION-HANDLING-INACTIVE</SESSION-HANDLING>
+                              <SIZE-OF-ARRAY-LENGTH-FIELD>4</SIZE-OF-ARRAY-LENGTH-FIELD>
+                              <SIZE-OF-STRUCT-LENGTH-FIELD>2</SIZE-OF-STRUCT-LENGTH-FIELD>
+                            </AP-SOMEIP-TRANSFORMATION-PROPS>
+                            <AP-SOMEIP-TRANSFORMATION-PROPS>
+                              <SHORT-NAME>STP_UseCase3</SHORT-NAME>
+                              <ALIGNMENT>64</ALIGNMENT>
+                              <BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</BYTE-ORDER>
+                              <IMPLEMENTS-LEGACY-STRING-SERIALIZATION>false</IMPLEMENTS-LEGACY-STRING-SERIALIZATION>
+                              <SESSION-HANDLING>SESSION-HANDLING-INACTIVE</SESSION-HANDLING>
+                              <SIZE-OF-ARRAY-LENGTH-FIELD>4</SIZE-OF-ARRAY-LENGTH-FIELD>
+                              <SIZE-OF-STRUCT-LENGTH-FIELD>4</SIZE-OF-STRUCT-LENGTH-FIELD>
+                            </AP-SOMEIP-TRANSFORMATION-PROPS>
+                            <USER-DEFINED-TRANSFORMATION-PROPS>
+                              <SHORT-NAME>UTP_UseCase1</SHORT-NAME>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="transformationProps">
+                                    <SD GID="alignment">64</SD>
+                                    <SD GID="byteOrder">MOST-SIGNIFICANT-BYTE-FIRST</SD>
+                                    <SD GID="sessionHandling">ACTIVE</SD>
+                                    <SD GID="sizeOfArrayLengthField">2</SD>
+                                    <SD GID="sizeOfStructLengthField">2</SD>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                            </USER-DEFINED-TRANSFORMATION-PROPS>
+                            <USER-DEFINED-TRANSFORMATION-PROPS>
+                              <SHORT-NAME>UTP_UseCase2</SHORT-NAME>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="transformationProps">
+                                    <SD GID="alignment">64</SD>
+                                    <SD GID="byteOrder">MOST-SIGNIFICANT-BYTE-FIRST</SD>
+                                    <SD GID="sessionHandling">INACTIVE</SD>
+                                    <SD GID="sizeOfArrayLengthField">4</SD>
+                                    <SD GID="sizeOfStructLengthField">2</SD>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                            </USER-DEFINED-TRANSFORMATION-PROPS>
+                            <USER-DEFINED-TRANSFORMATION-PROPS>
+                              <SHORT-NAME>UTP_UseCase3</SHORT-NAME>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="transformationProps">
+                                    <SD GID="alignment">64</SD>
+                                    <SD GID="byteOrder">MOST-SIGNIFICANT-BYTE-LAST</SD>
+                                    <SD GID="sessionHandling">INACTIVE</SD>
+                                    <SD GID="sizeOfArrayLengthField">4</SD>
+                                    <SD GID="sizeOfStructLengthField">4</SD>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                            </USER-DEFINED-TRANSFORMATION-PROPS>
+                          </TRANSFORMATION-PROPSS>
+                        </TRANSFORMATION-PROPS-SET>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>Units</SHORT-NAME>
+                      <ELEMENTS>
+                        <UNIT>
+                          <SHORT-NAME>NoUnit</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="any">
+                              <L-1 L="EN">dummy physical unit</L-1>
+                              <L-1 L="EN">ARPath /RB/RBA/Common/CentralElements/Units/NoUnit</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <FACTOR-SI-TO-UNIT>1.0</FACTOR-SI-TO-UNIT>
+                          <OFFSET-SI-TO-UNIT>0.0</OFFSET-SI-TO-UNIT>
+                        </UNIT>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

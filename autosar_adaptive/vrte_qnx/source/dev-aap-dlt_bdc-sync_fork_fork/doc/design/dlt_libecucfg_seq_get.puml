@@ -1,0 +1,27 @@
+@startuml
+title "libecucfg-c-adaptor: getter sequence"
+
+actor DltDaemon
+actor "libecucfg-c-adaptor" as DltCfgLib
+
+box "libecufg"
+actor IDataNodeModel
+actor DataNodeRoot
+actor DataNodeLogAndTraceInstantiation
+end box
+...dlt_cfg_open...
+
+DltDaemon -> DltCfgLib : dlt_cfg_get_instantiation_parameters(DltCfgHandle,\n DltCfgLogAndTraceInstantiation*)
+DltCfgLib -> DltCfgLib : convert opaque handle to\ninternal struct
+DltCfgLib -> IDataNodeModel : getRootDataNode()
+DltCfgLib <- IDataNodeModel : returns DataNodeRoot
+DltCfgLib -> DataNodeRoot : getContainerChildNode(C_ROOT_LogAndTraceInstantiation, 0)
+DltCfgLib <- DataNodeRoot : returns DataNodeLogAndTraceInstantiation
+DltCfgLib -> DataNodeLogAndTraceInstantiation : getAttributeValue(A_DltLogAndTraceInstantiation_DLC_queueSize)
+DltCfgLib <- DataNodeLogAndTraceInstantiation : returns queueSize
+...read remaining attributes...
+DltDaemon <- DltCfgLib : returns config values
+...dlt_cfg_close...
+
+
+@enduml

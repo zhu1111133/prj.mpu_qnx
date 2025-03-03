@@ -1,0 +1,5 @@
+exclude_file_duplicate: [
+  ['/examples', 'LogExample/LogExample.cpp', ''],
+]
+
+custom_include_path : []

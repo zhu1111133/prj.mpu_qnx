@@ -1,0 +1,16 @@
+
+@startuml
+
+actor User_Application
+participant Socket
+
+User_Application -> Socket ++ : Call tryPeek method checking if a Segment is available
+Socket -> User_Application -- : Return the pointer to the last Segment
+
+alt#Gold #LightGreen Pointer is not nullptr
+    User_Application -> User_Application: Do something with the Segment
+    User_Application -> Socket: Call tryPop method removing the last Segment
+else #LightPink No Message available
+end
+
+@enduml

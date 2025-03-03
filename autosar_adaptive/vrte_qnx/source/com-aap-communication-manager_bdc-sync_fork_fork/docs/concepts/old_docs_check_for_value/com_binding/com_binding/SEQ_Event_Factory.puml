@@ -1,0 +1,33 @@
+@startuml seq_factory
+
+title Skeleton generation
+skinparam handwritten true
+hide footbox
+participant "Publisher Application" as sender
+note over sender: This diagram is outdated!
+create "<MyService>Skeleton" as skeleton
+sender -> skeleton: new or on stack
+note over skeleton: Has Event<MyType> myEvent 
+
+create "<MyService>ConfigContainer" as my_config
+skeleton -> my_config : myConfig = Ctor()
+participant "Skeleton"
+skeleton -> Skeleton: createSkeleton(instanceId, myConfig, myEvent, myEventName, ..)
+activate Skeleton
+Skeleton -> my_config : binding = getNetworkBinding()
+alt binding == SOME_IP
+    Skeleton -> my_config : sip_config = getSomeIpConfig()
+    create "SkeletonFactory<SOME/IP>" as sip_factory
+    Skeleton -> sip_factory : sipFactory = Ctor(sip_config)
+    Skeleton -> sip_factory : createObjects(Args..)
+else
+    Skeleton -> my_config : ipc_config = getIpcConfig()
+    create "SkeletonFactory<IPC>" as ipc_factory
+    Skeleton -> ipc_factory : ipcFactory = Ctor(ipc_config)
+    Skeleton -> ipc_factory : createObjects(Args..)
+end
+deactivate Skeleton
+Skeleton --> skeleton
+skeleton --> sender
+
+@enduml

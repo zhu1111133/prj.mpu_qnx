@@ -1,0 +1,222 @@
+{
+  "functionCluster" : "PHM",
+  "versionMajor" : 6,
+  "versionMinor" : 0,
+  "Process" : [ {
+    "ruleContextKey" : "/SoftwareClustersErrors/Process_error",
+    "index" : 0,
+    "shortName" : "Process_error",
+    "executableName" : "Executable_Error",
+    "autosarPath" : "/SoftwareClustersErrors/Process_error",
+    "processType" : "REGULAR_PROCESS",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/SoftwareClustersErrors/FunctionGroup_Errors_States/FunctionGroup_Errors_State_A"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/SoftwareClustersErrors/FunctionGroup_Errors_States/FunctionGroup_Errors_State_B"
+    }, {
+      "ruleContextKey" : "2",
+      "autosarPath" : "/SoftwareClustersErrors/FunctionGroup_Errors_States/FunctionGroup_Errors_State_C"
+    } ],
+    "processExecutionErrors" : [ {
+      "ruleContextKey" : "0",
+      "processExecutionError" : 0
+    }, {
+      "ruleContextKey" : "1",
+      "processExecutionError" : 0
+    }, {
+      "ruleContextKey" : "2",
+      "processExecutionError" : 0
+    } ]
+  }, {
+    "ruleContextKey" : "/SoftwareClustersErrors/Process_exm_error",
+    "index" : 1,
+    "shortName" : "Process_exm_error",
+    "executableName" : "Executable_Error",
+    "autosarPath" : "/SoftwareClustersErrors/Process_exm_error",
+    "processType" : "EXM_PROCESS",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : ""
+    } ],
+    "processExecutionErrors" : [ {
+      "ruleContextKey" : "0",
+      "processExecutionError" : 0
+    } ]
+  } ],
+  "PhmSupervisedEntityInterface" : [ {
+    "ruleContextKey" : "0",
+    "instanceSpecifier" : "Executable_Error/RootSwComponentPrototype/se_error_port_0",
+    "processShortName" : "Process_error",
+    "portPrototype" : "se_error_port_0",
+    "interfacePath" : "phm_Process_error_381dc1514899e515",
+    "refProcessIndex" : 0,
+    "permittedUid" : 65534
+  }, {
+    "ruleContextKey" : "1",
+    "instanceSpecifier" : "Executable_Error/RootSwComponentPrototype/se_error_port_0",
+    "processShortName" : "Process_exm_error",
+    "portPrototype" : "se_error_port_0",
+    "interfacePath" : "phm_Process_exm_error_381dc1514899e515",
+    "refProcessIndex" : 1,
+    "permittedUid" : -1
+  } ],
+  "PhmSupervisionCheckpoint" : [ {
+    "ruleContextKey" : "/SoftwareClustersErrors/ContributionErrors/SupCheck_error_cp0",
+    "shortName" : "SupCheck_error_cp0",
+    "checkpointId" : 0,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/SoftwareClustersErrors/ContributionErrors/SupCheck_error_cp1",
+    "shortName" : "SupCheck_error_cp1",
+    "checkpointId" : 1,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/SoftwareClustersErrors/ContributionErrors/SupCheck_error_cp2",
+    "shortName" : "SupCheck_error_cp2",
+    "checkpointId" : 2,
+    "refInterfaceIndex" : 0
+  }, {
+    "ruleContextKey" : "/SoftwareClustersErrors/ContributionErrors/SupCheck_error_cp3",
+    "shortName" : "SupCheck_error_cp3",
+    "checkpointId" : 42,
+    "refInterfaceIndex" : 1
+  } ],
+  "PhmCheckpointTransition" : [ {
+    "ruleContextKey" : "Transition_error_cp0_cp1",
+    "refSourceCPIndex" : 0,
+    "refTargetCPIndex" : 1,
+    "infoSource" : "$.PhmSupervisionCheckpoint[0]",
+    "infoTarget" : "$.PhmSupervisionCheckpoint[1]"
+  } ],
+  "PhmAliveSupervision" : [ {
+    "ruleContextKey" : "AliveSupervision_RefCycleTooLow",
+    "refCheckPointIndex" : 1,
+    "minAliveIndications" : 1,
+    "maxAliveIndications" : 3,
+    "isMinCheckDisabled" : false,
+    "isMaxCheckDisabled" : false,
+    "failedSupervisionCyclesTolerance" : 0,
+    "refProcessIndex" : 0,
+    "infoCheckpoint" : "$.PhmSupervisionCheckpoint[1]",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/SoftwareClustersErrors/FunctionGroup_Errors_States/FunctionGroup_Errors_State_A"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/SoftwareClustersErrors/FunctionGroup_Errors_States/FunctionGroup_Errors_State_B"
+    } ]
+  }, {
+    "ruleContextKey" : "AliveSupervision_RefCycleTooHigh",
+    "refCheckPointIndex" : 0,
+    "minAliveIndications" : 1,
+    "maxAliveIndications" : 3,
+    "isMinCheckDisabled" : false,
+    "isMaxCheckDisabled" : false,
+    "failedSupervisionCyclesTolerance" : 0,
+    "refProcessIndex" : 0,
+    "infoCheckpoint" : "$.PhmSupervisionCheckpoint[0]",
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/SoftwareClustersErrors/FunctionGroup_Errors_States/FunctionGroup_Errors_State_A"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/SoftwareClustersErrors/FunctionGroup_Errors_States/FunctionGroup_Errors_State_B"
+    } ]
+  }, {
+    "ruleContextKey" : "AliveSupervision_MinMaxMargin_TooHigh",
+    "refCheckPointIndex" : 2,
+    "aliveReferenceCycle" : 1000.0,
+    "isMinCheckDisabled" : false,
+    "isMaxCheckDisabled" : false,
+    "failedSupervisionCyclesTolerance" : 4294967295,
+    "refProcessIndex" : 0,
+    "infoCheckpoint" : "$.PhmSupervisionCheckpoint[2]"
+  } ],
+  "PhmDeadlineSupervision" : [ {
+    "ruleContextKey" : "DeadlineSupervision_MinMaxTooHigh",
+    "checkpointTransition" : "$.PhmCheckpointTransition[0]",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 0
+    } ]
+  }, {
+    "ruleContextKey" : "DeadlineSupervision_MinMaxTooLow",
+    "checkpointTransition" : "$.PhmCheckpointTransition[0]",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 0
+    } ]
+  } ],
+  "PhmLocalSupervision" : [ {
+    "ruleContextKey" : "LocalSupervision_of_phm_Process_error_381dc1514899e515",
+    "infoRefInterfacePath" : "phm_Process_error_381dc1514899e515",
+    "PhmRefAliveSupervision" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/SoftwareClustersErrors/ContributionErrors/GlobalSupervision_Errors/AliveSupervision_RefCycleTooHigh",
+      "refAliveSupervisionIdx" : 1,
+      "refPhmAliveSupervision" : "$.PhmAliveSupervision[1]"
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/SoftwareClustersErrors/ContributionErrors/GlobalSupervision_Errors/AliveSupervision_RefCycleTooLow",
+      "refAliveSupervisionIdx" : 0,
+      "refPhmAliveSupervision" : "$.PhmAliveSupervision[0]"
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/SoftwareClustersErrors/ContributionErrors/GlobalSupervision_Errors/AliveSupervision_MinMaxMargin_TooHigh",
+      "refAliveSupervisionIdx" : 2,
+      "refPhmAliveSupervision" : "$.PhmAliveSupervision[2]"
+    } ],
+    "PhmRefDeadlineSupervision" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/SoftwareClustersErrors/ContributionErrors/GlobalSupervision_Errors/DeadlineSupervision_MinMaxTooHigh",
+      "refDeadlineSupervisionIdx" : 0,
+      "refPhmDeadlineSupervision" : "$.PhmDeadlineSupervision[0]"
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/SoftwareClustersErrors/ContributionErrors/GlobalSupervision_Errors/DeadlineSupervision_MinMaxTooLow",
+      "refDeadlineSupervisionIdx" : 1,
+      "refPhmDeadlineSupervision" : "$.PhmDeadlineSupervision[1]"
+    } ]
+  }, {
+    "ruleContextKey" : "LocalSupervision_of_phm_Process_exm_error_381dc1514899e515",
+    "infoRefInterfacePath" : "phm_Process_exm_error_381dc1514899e515"
+  } ],
+  "PhmGlobalSupervision" : [ {
+    "ruleContextKey" : "GlobalSupervision_Errors",
+    "refProcesses" : [ {
+      "ruleContextKey" : "0",
+      "index" : 0
+    } ],
+    "refFunctionGroupStates" : [ {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/SoftwareClustersErrors/FunctionGroup_Errors_States/FunctionGroup_Errors_State_A"
+    }, {
+      "ruleContextKey" : "1",
+      "autosarPath" : "/SoftwareClustersErrors/FunctionGroup_Errors_States/FunctionGroup_Errors_State_B"
+    }, {
+      "ruleContextKey" : "0",
+      "autosarPath" : "/SoftwareClustersErrors/FunctionGroup_Errors_States/FunctionGroup_Errors_State_C"
+    } ],
+    "localSupervision" : [ {
+      "ruleContextKey" : "0",
+      "refLocalSupervisionIndex" : 0
+    } ]
+  } ],
+  "PhmRecoveryNotification" : [ {
+    "ruleContextKey" : "/SoftwareClustersErrors/ContributionErrors/HC_Recovery_TimeoutTooLow/RecoveryNotification_TimeoutTooLow",
+    "shortName" : "RecoveryNotification_TimeoutTooLow",
+    "functionGroupMetaModelIdentifier" : "/SoftwareClustersErrors/FunctionGroup_Errors_States",
+    "refGlobalSupervisionIndex" : 0,
+    "instanceSpecifier" : "rb_phmd/Phm_RootSWC/umjrzbComVU8MpyHrGXnefgpujXbfSsXEbPEBZ2x2U3MH1d7F_COM_2035601722",
+    "shouldFireWatchdog" : false
+  }, {
+    "ruleContextKey" : "/SoftwareClustersErrors/ContributionErrors/HC_Recovery_TimeoutTooHigh/RecoveryNotification_TimeoutTooHigh",
+    "shortName" : "RecoveryNotification_TimeoutTooHigh",
+    "functionGroupMetaModelIdentifier" : "/SoftwareClustersErrors/FunctionGroup_Errors_States",
+    "refGlobalSupervisionIndex" : 0,
+    "instanceSpecifier" : "rb_phmd/Phm_RootSWC/recovery0_port0_COM_2188447222",
+    "shouldFireWatchdog" : false
+  } ]
+}

@@ -1,0 +1,26 @@
+@startuml
+
+actor "adaptive app" as AA
+entity "LogStream" as STREAM
+entity "LogManager" as LM
+queue "Ring Buffer" as RB
+
+AA -> STREAM ++ : LogStream::Flush() or Destructor
+STREAM -> LM ++ : lm->enqueueLogMessage()
+
+alt isOnSync > 0
+    LM -> LM : syncOrder = isOnSync
+    LM -> LM : isOnSync + 1
+    LM -> LM : syncCond.wait(isOnSync == (afterSync-1) + syncOrder)
+    LM -> LM : afterSync - 1
+
+    alt afterSync == 0
+        LM -> LM : isOnSync = 0
+    end
+end
+
+LM -> RB : Enqueue log message \n (bosch::vrte::log::EnqueueLogMessage())
+LM --> STREAM --
+STREAM --> AA --
+
+@enduml

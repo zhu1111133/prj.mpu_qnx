@@ -1,0 +1,52 @@
+@startuml
+title "log-cfg-adaptor: Open Sequence for Daemon use-case"
+
+actor "DLT Daemon" as LogDaemon
+actor "log-cfg-adaptor" as LogCfgLib
+actor "core::LogCfgAdaptorFlatcfg" as ConfigAdaptor
+
+box "librb-flatcfg"
+actor FlatCfg
+end box
+
+LogDaemon -> LogCfgLib : log_cfg_load(void)
+
+== Initialization ==
+LogCfgLib -> ConfigAdaptor : LogCfgAdaptorFlatcfg::LoadFlatBuffer(void)
+
+== Load flatbuffer for machine ==
+ConfigAdaptor -> FlatCfg : FlatCfg::FlatCfg("dltd")
+
+== Get list of available machines ==
+ConfigAdaptor -> FlatCfg : FlatCfg::getSwClusterList(void)
+ConfigAdaptor <- FlatCfg : returns Result<Vector<String>>
+ConfigAdaptor -> ConfigAdaptor : Check returned Result to\nfind machine
+
+group Load the first machine
+    ConfigAdaptor -> FlatCfg : FlatCfg::load(String machineToLoad)
+    FlatCfg -> FlatCfg : allocate memory
+    FlatCfg --> FileSystem
+    ConfigAdaptor <- FlatCfg : returns Result<std::shared_ptr<void>>
+    ConfigAdaptor -> ConfigAdaptor : casted shared_ptr<DLTDFlatBuffer::DLTDEcuCfg*> stored internally
+end
+
+== Load flatbuffer for software clusters ==
+ConfigAdaptor -> FlatCfg : FlatCfg::FlatCfg("log")
+
+== Get list of available SW Clusters ==
+ConfigAdaptor -> FlatCfg : FlatCfg::getSwClusterList(void)
+ConfigAdaptor <- FlatCfg : returns Result<Vector<String>>
+ConfigAdaptor -> ConfigAdaptor : Check returned Result to\nfind log cluster
+
+group Load flatbuffer of multiple software clusters, if available
+    ConfigAdaptor -> FlatCfg : FlatCfg::load(String swClusterToLoad)
+    FlatCfg -> FlatCfg : allocate memory
+    FlatCfg --> FileSystem
+    ConfigAdaptor <- FlatCfg : returns Result<std::shared_ptr<void>>
+    ConfigAdaptor -> ConfigAdaptor : vector of casted shared_ptr<LOGFlatBuffer::LOGEcuCfg*>\nto swcl flatbuffer stored internally
+end
+
+LogCfgLib <- ConfigAdaptor : returns Result<void>
+LogDaemon <- LogCfgLib : returns LogCfgResult
+
+@enduml

@@ -1,0 +1,121 @@
+' \copyright  (c) 2019 Robert Bosch GmbH. All rights reserved.
+'
+@startuml
+
+' Class definition
+
+class EventRecord
+{
+   -mpEventRecordConfiguration : std::shared_ptr<EventRecordConfiguration> 
+}
+
+class EventRecordConfiguration
+{
+   -mpData : EventRecordData const*
+}
+
+class EventRecordData
+{
+   -m_DebounceStrategy : std::unique_ptr<DebounceStrategy> const
+}
+
+abstract class DebounceStrategy
+{
+   +{abstract} bool fail()
+   +{abstract} bool prefail()
+   +{abstract} bool pass()
+   +{abstract} bool prepass()
+
+   +{abstract} bool freeze()
+   +{abstract} bool reset()
+   +{abstract} bool saveToNVM()
+
+   +{abstract} int8_t getFaultDetectionCounter( ) const
+}
+
+abstract class DebounceStrategy_CounterBased
+{
+   #m_Counter : int32_t;
+   #m_CounterFailedThreshold : int16_t const
+   #m_CounterIncrementStepSize : uint8_t const
+   #m_CounterPassedThreshold : int16_t const
+   #m_CounterDecrementStepSize : uint8_t const
+   #m_CounterJumpDown : bool const
+   #m_CounterJumpDownValue : int16_t const
+   #m_CounterJumpUp : bool const 
+   #m_CounterJumpUpValue : int16_t const
+}
+
+abstract class DebounceStrategy_TimerBased
+{
+}
+
+abstract class DebounceStrategy_Default
+{
+}
+
+abstract class DebounceStrategy_Future << placeholder >>
+
+' Class definition Implementations
+
+class DebounceStrategy_CounterBased_Default
+{
+   +bool fail()
+   +bool prefail()
+   +bool pass()
+   +bool prepass()
+
+   +bool freeze()
+   +bool reset()
+   +bool saveToNVM()
+
+   +int8_t getFaultDetectionCounter( ) const
+
+   -int8_t const m_UDSTestThresholdPreFailed
+   -int8_t const m_UDSTestThresholdPrePassed
+   -int32_t const m_UDSTestThresholdRange
+}
+
+class DebounceStrategy_CounterBased_FUTURE
+{
+}
+
+
+class DebounceStrategy_TimerBased_FUTURE
+{
+}
+
+class DebounceStrategy_TimerBased_Default
+{
+}
+
+note "Provided by project." as NoteTODOByProject
+
+class DebounceStrategy_Default_Impl
+{
+}
+
+' Class Dependencies
+
+DebounceStrategy_CounterBased_FUTURE .. NoteTODOByProject
+DebounceStrategy_TimerBased_FUTURE .. NoteTODOByProject
+
+EventRecord "1" o-- "1" EventRecordConfiguration : delegate >
+EventRecordConfiguration "1" o-- "1" EventRecordData : delegate >
+EventRecordData "1" o-- "1" DebounceStrategy : delegate >
+
+DebounceStrategy ^-- DebounceStrategy_Default
+DebounceStrategy ^-- DebounceStrategy_CounterBased
+DebounceStrategy ^-- DebounceStrategy_TimerBased
+DebounceStrategy ^-- DebounceStrategy_Future
+
+DebounceStrategy_CounterBased <|-- DebounceStrategy_CounterBased_Default
+DebounceStrategy_CounterBased <|-- DebounceStrategy_CounterBased_FUTURE
+
+DebounceStrategy_TimerBased <|-- DebounceStrategy_TimerBased_FUTURE
+DebounceStrategy_TimerBased <|-- DebounceStrategy_TimerBased_Default
+
+DebounceStrategy_Default <|-- DebounceStrategy_Default_Impl
+
+
+@enduml 

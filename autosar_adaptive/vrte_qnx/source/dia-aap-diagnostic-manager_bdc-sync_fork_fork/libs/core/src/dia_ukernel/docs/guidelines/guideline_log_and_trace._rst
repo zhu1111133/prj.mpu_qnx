@@ -1,0 +1,318 @@
+.. 
+   (c) 2022 Robert Bosch GmbH. All rights reserved.
+   (c) 2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+   ============== -- H1
+   -------------- -- H2
+   ~~~~~~~~~~~~~~ -- H3
+   ^^^^^^^^^^^^^^ -- H4
+
+Guideline Log & Trace
+---------------------
+
+**Scope: Implementation**
+
+**Status: Draft**
+
+**Motivation**
+
+- Reduce amount of traces in system logs to improve performance and to better focus on important information 
+- Allow fine granularity in usage of available logging levels
+- Facilitate fault analysis
+- Usage of trace contexts to mitigate the impact of trace output onto the run-time performance
+- Reduce library sizes by making trace statement optional (enable/disable at compile time)
+
+**Design Overview**
+
+.. uml:: ../model/LogAndTrace/cd_log_and_trace.plantuml
+  :caption: Figure: Static structure log and trace framework
+
+Here is an overview about the central aspects of the "Log & Trace" framework:
+
+- The central logger class is no singleton but exposes mainly static class methods (no object needs to be created or checked for existence)
+- Logging can be enabled or disabled
+- Different severity levels are supported
+   - Severity levels are used to control the amount of generated trace output and can be selected
+   - Severity level settings can be loaded at startup time and can be adjusted at run-time 
+   - 14 severity levels are supported
+      - FATAL
+         - Fatal error. Not recoverable
+      - ERROR
+         - Error with impact on correct functionality
+      - WARNING
+         - Warning that correct behavior cannot be ensured
+      - MIN
+         - Minimal information is logged (reception/transmission of information, reached application states, central events like startup,
+           shutdown events, event/message processing result, ...).
+      - INFO
+         - Informational traces for high level understanding or detailed information for programmers (debugging and defect analysis)
+         - Granularity and amount of produced trace output can be adjusted via sublevels
+         - 5 sublevels to adjust the granularity (1-4 reserved for optimization, 5 for general use)
+      - VERBOSE
+         - Extended information for detailed debugging and defect analysis
+         - Granularity and amount of produced trace output can be adjusted via sublevels
+         - 5 sublevels to adjust the granularity (1-4 reserved for optimization, 5 for general use)
+- Support of logging contexts
+   - A context is associated with a certain area of source code (e.g. source code of a plugin)
+- Trace messages can be made optional via compiler setting (e.g. DIA_DBG_TR_INF) to reduce footprint
+
+**Guidelines (for implementation and review):**
+
+**Trace Guideline "Use of plugin specific trace context"**
+
+For every plugin a plugin specific trace context is generated (matches the plugin namespace). It is not required 
+to specify the context within trace statements as the namespace name is used as context implicitly.
+
+.. code-block:: c++
+   :caption: Example of using traces for plugin specific source code
+   :name: code-logging-example-trace-statements
+   :linenos:
+
+   // file MyPlugin.h
+   
+   namespace my_namespace {
+
+   class MyPlugin : public ukernel::Plugin
+   { ... };
+   
+   } // end of namespace my_namespace
+
+   // file MyClass.cpp; implementation of class MyClass which is part of the plugin
+
+   namespace my_namespace {
+
+   void MyClass::someMethod () 
+   {
+      // trace macro for logging enter and leave traces for the function scope
+      DIA_TR_SCOPE();
+      ...
+      // the following trace is only logged in case the context "my_namespace" was activated before
+      DIA_TR_INF("Everything is working fine!");
+      ...
+   }
+      
+   } // end of namespace my_namespace
+
+**Trace Guideline "Log a trace message on global and context level"**
+
+If a plugin wants to log a trace message on global and/or plugin context level, the normal (not the
+context specific) trace macro can be used. In case the global severity level is not matched, but the
+context is activated and the context specific level matches, the trace will be logged. It is not required
+to provide two trace statements (one for the global level and one for the context specific level).
+
+In the following example it is assumed that global severity level is set to error and the context
+specific severity level is set to info. Tracing on global and context level is activated.
+
+Instead of writing
+
+.. code-block:: c++
+   :caption: Logging a trace on global as well as on context specific level
+   :name: code-logging-example-global-and-context-specific-trace-001
+   :linenos:
+
+   void MyClass::someMethod () 
+   {
+      ...
+      DIA_TR_INF("Everything is working fine!");      // trace not logged. global level is error
+      DIA_TR_CTXT_INF("Everything is working fine!"); // trace logged
+      ...
+   }
+
+the following statement is sufficient
+
+.. code-block:: c++
+   :caption: Logging a trace on global as well as on context specific level
+   :name: code-logging-example-global-and-context-specific-trace-002
+   :linenos:
+
+   void MyClass::someMethod () 
+   {
+      ...
+      DIA_TR_INF("Everything is working fine!");      // trace logged
+      ...
+   }
+
+Please keep in mind that in the first example shown above the trace is logged twice in case that 
+the global as well as the context specific severity level is set to INFO.
+
+**Trace Guideline "Use of severity level MINIMAL for minimal trace output"**
+
+To reduce the amount of generated trace output for long running tests or to reduce the impact on the run-time behavior as much as possible 
+a trace severity level MINIMAL (MIN) was introduced. On MIN level only very important information shall be logged for analysis. The following
+trace macro DIA_TR_MIN(fmt) can be used for logging traces on MIN severity level: 
+
+.. code-block:: c++
+   :caption: Example of using traces on MIN severity level
+   :name: code-logging-example-minimal-level
+   :linenos:
+
+   // file MyClass.cpp; implementation of class MyClass which is part of the plugin
+
+   namespace my_namespace {
+
+   void MyClass::someMethod () 
+   {
+      ...
+      // To log the following trace severity level MIN must be enabled on global level or must have
+      // been enabled for the context "my_namespace".
+      DIA_TR_MIN("Everything is working fine!");
+      ...
+   }
+      
+   } // end of namespace my_namespace
+
+**Trace Guideline "Use of severity levels INFO and VERBOSE for informational and debugging traces"**
+
+The INFO as well as the VERBOSE severity levels are supporting 5 sublevels each for trace output optimization. 
+
+.. code-block:: c++
+   :caption: Example of trace macro calls for INFO and VERBOSE severity levels
+   :name: code-logging-example-info-and-verbose-level
+   :linenos:
+
+   // INFO traces
+   DIA_TR_INF1("Some trace message"); 
+   DIA_TR_INF2("Some trace message");
+   DIA_TR_INF3("Some trace message");
+   DIA_TR_INF4("Some trace message");
+   DIA_TR_INF5("Some trace message"); // same as DIA_TR_INF, for completeness
+   DIA_TR_INF ("Some trace message"); // same as DIA_TR_INF5
+
+   // VERBOSE traces
+   DIA_TR_VRB1("Some trace message"); 
+   DIA_TR_VRB2("Some trace message");
+   DIA_TR_VRB3("Some trace message");
+   DIA_TR_VRB4("Some trace message");
+   DIA_TR_VRB5("Some trace message"); // same as DIA_TR_VRB, for completeness
+   DIA_TR_VRB ("Some trace message"); // same as DIA_TR_VRB5
+
+In general it is recommended to use the macros DIA_TR_INF and DIA_TR_VRB per default during implementation. The sublevel 
+specific trace macros are intended to be used for trace output optimization. 
+
+.. code-block:: c++
+   :caption: Example of using sublevel of INFO and VERBOSE severity level for scoped traces
+   :name: code-logging-example-scoped-traces
+   :linenos:
+
+   void moreImportantFunction ()
+   {
+      DIA_TR_SCOPE_VRB1();
+      ...
+   }
+   
+   void lessImportantFunction ()
+   {
+      DIA_TR_SCOPE(); // uses VRB/VRB5 sublevel
+      ...
+   }
+   
+Scoped traces are typically logged on verbose level, but by using the sublevels of severity level VRB a better granularity 
+can be achieved (not all or nothing).
+
+**Trace Guideline "Anonymous trace statements"**
+
+Most of the available trace macros are adding the name of the function to the trace message. This does not work for anonymous 
+functions (lambda expressions). Therefore a special variant of the trace macros has to be used instead (containing the token
+"LAMBDA").
+ 
+.. code-block:: c++
+   :caption: Example of anonymous and non anonymous traces
+   :name: code-logging-example-anonymous-function-traces
+   :linenos:
+
+   void funcA ()
+   {
+      ...
+      DIA_TR_VRB("My message"); // non anonymous, will add "funcA:" to the trace message
+      ...
+      DIA_TR_LAMBDA_VRB("My message"); // anonymous, will not add "funcA:" to the trace message
+      ...
+   }
+
+ToDo: Might be better to use a more generic name than "LAMBDA"
+ 
+**Trace Guideline "Documentation of used severity levels"**
+
+In the user documentation of a plugin the trace levels used within the plugin's implementation shall be documented. This way
+it is facilitated to retrieve the information which trace levels should be enabled to see a certain piece of information.
+   
+**Trace Guideline "Avoid block traces"**
+
+To reduce the amount of generated trace output for long running tests or to reduce the impact on the run-time behavior as much as possible unnecessary
+traces shall be avoided wherever possible. Block traces might facilitate debugging for the developer by finding interesting sections easier in huge 
+log files but they are reducing the bandwidth on the logging interface without providing additional information. Tools like Notepad++ have good 
+analysis and filter options and can be used instead.
+
+.. code-block:: c++
+   :caption: Example of block traces
+   :name: code-logging-example-block-traces
+   :linenos:
+
+   void MyClass::someMethod () 
+   {
+      ...
+      // don't use block traces as shown below
+      DIA_TR_MIN("###############################################################################");
+      DIA_TR_MIN("#");
+      DIA_TR_MIN("#  The state was switched successfully !!");
+      DIA_TR_MIN("#");
+      DIA_TR_MIN("###############################################################################");
+      
+      ...
+      // Just use a simple trace without loosing information
+      DIA_TR_MIN("The state was switched successfully !!");
+      ...
+   }
+
+**Trace Guideline "Avoid tracing out list elements of lists with unknown size"**
+
+To reduce the amount of generated trace output for long running tests or to reduce the impact on the run-time behavior as much as possible unnecessary
+traces shall be avoided wherever possible. Tracing out values of list elements may end up in a huge amount of traces for huge lists, although only some
+of the elements are of interest.
+
+.. code-block:: c++
+   :caption: Example of list traces
+   :name: code-logging-example-list-traces
+   :linenos:
+
+   void MyClass::someMethod ( const std::list<int>& myList ) 
+   {
+      ...
+      // we don't know the size of the list. For large or huge lists we get a huge amount of traces 
+      for ( auto item : myList )
+      {
+      	DIA_TR_INF("Value of list item: %d", item)");
+      }
+      ...
+   }
+
+Instead of iterating over the whole list it is better to limit the trace output by tracing important items only or by only tracing out the first n items 
+of the list and stopping the iteration afterwards.
+
+**Trace Guideline "Scope Tracing"**
+
+Special macros exist for creating a trace when entering or leaving a scope. A context independent and a context dependent version is available. 
+Usage of the context specific scope trace macro is recommended. Scope traces are associated with the VRB logging level.
+
+.. code-block:: c++
+   :caption: Example of scope traces
+   :name: code-logging-example-scoped-traces-002
+   :linenos:
+
+   void func1 () 
+   {
+      // scope trace
+      DIA_TR_SCOPE();
+      ...
+   }
+   
+   namespace my_namespace {
+
+   void func2 () 
+   {
+      // context specific scope trace logged when VRB level was activated for context "my_namespace" 
+      DIA_TR_CTXT_SCOPE();
+      ...
+   }
+   
+   } // end of namespace my_namespace
+

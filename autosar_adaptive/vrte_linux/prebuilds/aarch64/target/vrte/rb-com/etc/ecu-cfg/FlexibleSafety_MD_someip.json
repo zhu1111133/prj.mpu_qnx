@@ -1,0 +1,41 @@
+{
+"/COMSIPGATEWAY": {
+  "applications": [
+    {
+      "name": "/COMSIPGATEWAY",
+      "client_definitions": []
+    }
+  ],
+  "services": [],
+  "required_services": [],
+  "received_tp": {
+    "udp_maximum_receive_buffer_size": "",
+    "udp_cancel_overlapped_data": "",
+    "wait_timer_for_segmented_data": ""
+  },
+  "max_tx_buffer_size_for_someip_msg": "",
+  "thread_config": {
+    "max_threads": "",
+    "max_timers": "",
+    "max_dispatchers": "",
+    "dispatch_queue_limit": ""
+  }
+},
+"service_discovery_manager": {
+  "applications": [
+    {
+      "name": "/COMSIPGATEWAY"
+    },
+    {
+      "name": "service_discovery_manager"
+    }
+  ],
+  "services": [],
+  "required_services": [],
+  "sd_collection_timeout": "",
+  "thread_config": {
+    "max_threads": "",
+    "max_timers": ""
+  }
+}
+}

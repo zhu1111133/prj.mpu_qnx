@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00049.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <ELEMENTS>
+            <CRYPTO-PROVIDER-TO-PORT-PROTOTYPE-MAPPING>
+              <SHORT-NAME>CPMap_CryptoProviderToPortPrototypeQT</SHORT-NAME>
+              <CRYPTO-PROVIDER-REF DEST="CRYPTO-PROVIDER">/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER</CRYPTO-PROVIDER-REF>
+              <PORT-PROTOTYPE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/FlexibleSafety/Executables/SecOC_QTExecutable/RSCP_SecOC_QTUser</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/SWC_SecOC_QTApp/RP_SecOC_QTApp_CP</TARGET-PORT-PROTOTYPE-REF>
+              </PORT-PROTOTYPE-IREF>
+              <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processs/SecOC_QTProcess</PROCESS-REF>
+            </CRYPTO-PROVIDER-TO-PORT-PROTOTYPE-MAPPING>
+            <CRYPTO-KEY-SLOT-TO-PORT-PROTOTYPE-MAPPING>
+              <SHORT-NAME>KSMAP_secoc_qtkeyToPortPrototype</SHORT-NAME>
+              <KEY-SLOT-REF DEST="CRYPTO-KEY-SLOT">/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/secoc_qtkey</KEY-SLOT-REF>
+              <PORT-PROTOTYPE-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/FlexibleSafety/Executables/SecOC_QTExecutable/RSCP_SecOC_QTUser</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/SWC_SecOC_QTApp/RP_SecOC_QTKeySlot</TARGET-PORT-PROTOTYPE-REF>
+              </PORT-PROTOTYPE-IREF>
+              <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processs/SecOC_QTProcess</PROCESS-REF>
+            </CRYPTO-KEY-SLOT-TO-PORT-PROTOTYPE-MAPPING>
+            <COM-SEC-OC-TO-CRYPTO-KEY-SLOT-MAPPING>
+              <SHORT-NAME>KSMAP_secoc_machineKeySlot</SHORT-NAME>
+              <CRYPTO-KEY-SLOT-REF DEST="CRYPTO-KEY-SLOT">/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1/WOLFCRYPT_PROVIDER/secoc_machine_key</CRYPTO-KEY-SLOT-REF>
+              <SERVICE-ELEMENT-SECURE-COM-CONFIG-REF DEST="SERVICE-INTERFACE-ELEMENT-SECURE-COM-CONFIG">/RB/VRTE/ServiceInstances/MachineDesign_PSSI/ServiceInterfaceElementSecureComConfig</SERVICE-ELEMENT-SECURE-COM-CONFIG-REF>
+            </COM-SEC-OC-TO-CRYPTO-KEY-SLOT-MAPPING>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

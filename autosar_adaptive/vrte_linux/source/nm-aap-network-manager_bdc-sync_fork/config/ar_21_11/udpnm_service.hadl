@@ -1,0 +1,23 @@
+import AUTOSAR.StdTypes.uint8_t
+
+
+package ara.nm {
+	
+	enum NetworkStateType of uint8_t {
+		kNoCom
+		kFullCom
+	}	
+	
+	interface NetworkState namespace ara.nm {
+		field NetworkCurrentState of NetworkStateType(get notify)
+		field NetworkRequestedState of NetworkStateType(get set notify)
+	}
+	
+	component app1 {
+		provide pp_app1_NetworkState id single for NetworkState
+	}
+	
+	component app2 {
+		require rp_app2_NetworkState single for NetworkState
+	}	
+}

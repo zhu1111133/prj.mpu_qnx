@@ -1,0 +1,5 @@
+package aubist.com_app.types {
+
+	struct EmptyStruct namespace aubist.com_app.types {
+	}
+}

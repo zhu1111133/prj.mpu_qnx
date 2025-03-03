@@ -1,0 +1,10 @@
+---
+meta:
+  schema:
+    version: 1
+
+packages:
+  - name: stm-test-prp-apps
+    software-binaries:
+      conanfile:
+        filename: conanfile-apps.py    

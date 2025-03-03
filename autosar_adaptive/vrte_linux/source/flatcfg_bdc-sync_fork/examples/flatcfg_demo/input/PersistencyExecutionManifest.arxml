@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00049.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>PER</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>EXECUTABLES</SHORT-NAME>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>Executables</SHORT-NAME>
+                      <ELEMENTS>
+                        <EXECUTABLE>
+                          <SHORT-NAME>persistency_demo</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="path"/>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <REPORTING-BEHAVIOR>REPORTS-EXECUTION-STATE</REPORTING-BEHAVIOR>
+                          <ROOT-SW-COMPONENT-PROTOTYPE>
+                            <SHORT-NAME>persistency_demo_RootSwComponent</SHORT-NAME>
+                            <APPLICATION-TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/RB/VRTE/PER/APP_DESIGN/APP_SWC_TYPE/ASWC1</APPLICATION-TYPE-TREF>
+                          </ROOT-SW-COMPONENT-PROTOTYPE>
+                        </EXECUTABLE>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>PROCESS</SHORT-NAME>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>Processes</SHORT-NAME>
+                      <ELEMENTS>
+                        <PROCESS>
+                          <SHORT-NAME>persistency_demo</SHORT-NAME>
+                          <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/PER/EXECUTABLES/Executables/persistency_demo</EXECUTABLE-REF>
+                        </PROCESS>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>PROCESSTOMACHINEMAPPINGS</SHORT-NAME>
+                  <ELEMENTS>
+                    <PROCESS-TO-MACHINE-MAPPING-SET>
+                      <SHORT-NAME>persistency_demo_ExecutionManifest_ProcessToMachineMappingSet</SHORT-NAME>
+                      <PROCESS-TO-MACHINE-MAPPINGS>
+                        <PROCESS-TO-MACHINE-MAPPING>
+                          <SHORT-NAME>persistency_demo_M1_EcuA_Mapping</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/RB/VRTE/Machines/FlexibleSafety</MACHINE-REF>
+                          <PROCESS-REF DEST="PROCESS">/RB/VRTE/PER/PROCESS/Processes/persistency_demo</PROCESS-REF>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                      </PROCESS-TO-MACHINE-MAPPINGS>
+                    </PROCESS-TO-MACHINE-MAPPING-SET>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

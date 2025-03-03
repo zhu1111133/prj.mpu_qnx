@@ -1,0 +1,24 @@
+import AUTOSAR.StdTypes.bool
+import AUTOSAR.StdTypes.uint8_t
+import AUTOSAR.StdTypes.int32_t
+import AUTOSAR.StdTypes.string
+import AUTOSAR.StdTypes.uint32_t
+
+package aubist.com_app.types {
+    typedef vectorImage namespace aubist.com_app.types of vector <uint8_t>
+    typedef ByteArray namespace aubist.com_app.types of vector <uint8_t>
+
+    struct RadarObjects namespace aubist.com_app.types {
+        active of bool
+        objectVector of ByteArray
+    }
+    struct Position namespace aubist.com_app.types {
+        x of int32_t
+        y of int32_t
+        z of int32_t
+        objectVectorMethod of ByteArray
+    }
+    typedef FusionVariant namespace aubist.com_app.types of uint8_t
+    typedef calibConfig namespace aubist.com_app.types of string
+    typedef ArrayData of array<uint32_t,10>
+}

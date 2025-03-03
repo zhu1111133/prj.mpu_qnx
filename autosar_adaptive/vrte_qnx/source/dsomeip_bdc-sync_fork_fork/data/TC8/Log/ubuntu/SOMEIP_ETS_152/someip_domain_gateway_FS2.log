@@ -1,0 +1,3 @@
+2023/09/01 02:45:18.889587   97210545 000 ECU1 COM SOIP log warn V 1 [Couldn't report state kRunning to EXM!]
+2023/09/01 05:23:45.705246  192278702 000 ECU1 COM pSOM log error V 8 [[ SOMEIP ][ threadID:140491425294080 ][ ERROR ][ worker_th13 ] discarding method : invalid session id { service: 0x0000 method:  0x0001 session: 0x0000 }]
+2023/09/01 05:23:47.102007  192292669 001 ECU1 COM pSOM log error V 6 [[ SOMEIP ][ threadID:140491442079488 ][ ERROR ][ worker_th11 ] could not accept new clients : Invalid argument { fd: 71 }]

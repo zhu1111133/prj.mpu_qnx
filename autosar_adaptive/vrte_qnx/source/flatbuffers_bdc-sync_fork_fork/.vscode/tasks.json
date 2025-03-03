@@ -1,0 +1,180 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Variant-Config/Conan get variants",
+            "type": "shell",
+            "linux": {
+                "command": "conan install \"system_variant_profiles/2.18.0-develop.5@vrte-ci/develop\" -u"
+            }
+        },
+        {
+            "label": "Variant-Config/Conan install",
+            "type": "shell",
+            "dependsOn": [
+                "Variant-Config/Conan get variants"
+            ],
+            "linux": {
+                "command": "conan install ${workspaceFolder} -u -pr:b=default -pr:h ${workspaceFolder}/_sys_variants/azure_tool_build_linux_Linux"
+            },
+            "args": []
+        },
+        {
+            "label": "Build",
+            "type": "shell",
+            "linux": {
+                "command": "conan build ${workspaceFolder}/conanfile.py",
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Clean",
+            "type": "shell",
+            "linux": {
+                "command": "rm",
+                "args": [
+                    "-rf",
+                    "${workspaceFolder}/_build"
+                ]
+            },
+            "args": [],
+            "problemMatcher": []
+        },
+        {
+            "label": "Clean All",
+            "type": "shell",
+            "linux": {
+                "command": "git",
+                "args": [
+                    "clean",
+                    "-xdf"
+                ]
+            },
+            "args": [],
+            "problemMatcher": [],
+            "dependsOn": [
+                "Clean"
+            ]
+        },
+        {
+            "label": "DocAsCode/!Prepare Environment (needed only once)",
+            "type": "shell",
+            "command": "conan install -u \"vrte-process-bundle/[^5.0.0]@vrte-ci/stable\""
+        },
+        {
+            "label": "DocAsCode/Generate HTML",
+            "type": "shell",
+            "command": "docker",
+            "args": [
+                "run",
+                "-it",
+                "--rm",
+                "-v",
+                "${workspaceRoot}:/sphinxneeds",
+                "-v",
+                "${workspaceRoot}/_tools/process/docs-conf:/conf",
+                "cloudia5customerdtr.azurecr.io/vrte-build-images/sphinxneeds:2.1.0",
+                "/sphinxneeds/build_doc.sh"
+            ],
+        },
+        {
+            "label": "DocAsCode/Generate HTML (no doxygen)",
+            "type": "shell",
+            "command": "docker",
+            "args": [
+                "run",
+                "-it",
+                "--rm",
+                "-v",
+                "${workspaceRoot}:/sphinxneeds",
+                "-v",
+                "${workspaceRoot}/_tools/process/docs-conf:/conf",
+                "cloudia5customerdtr.azurecr.io/vrte-build-images/sphinxneeds:2.1.0",
+                "/sphinxneeds/build_doc.sh",
+                "--skip-doxygen"
+            ],
+        },
+        {
+            "label": "Test/0 Create virtual env (needed only once)",
+            "type": "shell",
+            "command": "python3 -m venv ${workspaceRoot}/env"
+        },
+        {
+            "label": "Test/1 Install virtual env",
+            "type": "shell",
+            "command": "source ${workspaceRoot}/env/bin/activate; pip3 install -r ${workspaceRoot}/requirements-dev.txt"
+        },
+        {
+            "label": "Test/BT/1 Setup BTs",
+            "type": "shell",
+            "command": "source ${workspaceFolder}/env/bin/activate; python3 ${workspaceFolder}/tests/scripts/setup.py -t bt -V -V -V",
+        },
+        {
+            "label": "Test/BT/2 Run BTs",
+            "type": "shell",
+            "command": [
+                "source ${workspaceFolder}/env/bin/activate; python3 run.py -t bt -V -V -V",
+                "&&",
+                "../devtools/check_test_results.sh bt"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/_bt"
+            },
+        },
+        {
+            "label": "Test/SCT/1 Setup SCTs",
+            "type": "shell",
+            "command": "source ${workspaceFolder}/env/bin/activate; python3 ${workspaceFolder}/tests/scripts/setup.py -t sct",
+        },
+        {
+            "label": "Test/SCT/2 Run SCTs",
+            "type": "shell",
+            "command": [
+                "source ${workspaceFolder}/env/bin/activate; python3 run.py -t sct -V -V -V",
+                "&&",
+                "../devtools/check_test_results.sh ct"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/_ct"
+            },
+        },
+        {
+            "label": "Test/UT/1 Setup UTs",
+            "type": "shell",
+            "command": "source ${workspaceFolder}/env/bin/activate; python3 ${workspaceFolder}/tests/scripts/setup.py -t ut",
+        },
+        {
+            "label": "Test/UT/2 Run UTs",
+            "type": "shell",
+            "command": [
+                "source ${workspaceFolder}/env/bin/activate; python3 run.py -t ut -V -V -V",
+                "&&",
+                "../devtools/check_test_results.sh ut"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/_ut"
+            },
+        },
+        {
+            "label": "Test/UT/3 Create Coverage reports",
+            "type": "shell",
+            "command": [
+                ". ${workspaceRoot}/activate.sh;",
+                "ctc2dat -i MON.txt -o MON.dat -s",
+                "&&",
+                "ctcpost -fd ${workspaceRoot}/_build/ALL.sym MON.dat -nf \"*/VRTE_UT/*\" -p - | ctc2html -t 80",
+                "&&",
+                "echo Output written to: _test_reports/_ut_reports/CTCHTML/"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/_test_reports/_ut_reports"
+            },
+        }
+    ]
+}

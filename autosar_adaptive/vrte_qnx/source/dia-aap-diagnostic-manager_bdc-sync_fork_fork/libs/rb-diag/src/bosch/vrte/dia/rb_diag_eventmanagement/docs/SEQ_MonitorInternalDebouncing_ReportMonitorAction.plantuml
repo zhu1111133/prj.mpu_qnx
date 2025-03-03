@@ -1,0 +1,97 @@
+@startuml
+' @copyright 2021-2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+
+title MonitorInternalDebouncing ReportMonitorAction
+
+skinparam wrapWidth 200
+
+actor "myEventMonitor\n:ASW" as myEventMonitor
+participant "m_monitor\n:ara::diag::Monitor" as m_monitor
+participant "m_monitor->impl\n:CMonitorInternalDebouncing" as CMonitorInternalDebouncing
+boundary "monitorSkeleton\n:CAraComRbDiagMonitorSkeleton" as monitorSkeleton
+
+activate myEventMonitor
+myEventMonitor -> m_monitor++ : ReportMonitorAction(action)
+  alt action == kPassed
+    m_monitor -> CMonitorInternalDebouncing++ : retval=reportPassed()
+      break m_isDisabled
+        CMonitorInternalDebouncing -> CMonitorInternalDebouncing : retval = kReportIgnored
+      end
+      CMonitorInternalDebouncing -> CMonitorInternalDebouncing: newStatus = m_eventStatus
+      CMonitorInternalDebouncing -> CMonitorInternalDebouncing: newStatus clear kTestFailed
+      CMonitorInternalDebouncing -> CMonitorInternalDebouncing: newStatus clear kTestNotCompletedThisOperationCycle
+      opt newStatus != m_eventStatus
+        CMonitorInternalDebouncing -> CMonitorInternalDebouncing: m_eventStatus = newStatus
+        CMonitorInternalDebouncing -> monitorSkeleton++ : updateEventStatus(m_eventStatus)
+          monitorSkeleton -> monitorSkeleton++: EventStatus.Update(f_newStatus)
+            monitorSkeleton ->>]: Publish new EventStatus value
+            return
+          return
+      end
+      CMonitorInternalDebouncing -> monitorSkeleton++ : retval=reportMonitorAction(kPassed)
+        monitorSkeleton -> monitorSkeleton++ : m_monitorAction.Send(f_action)
+          monitorSkeleton ->>] : Send ara::com event
+          return
+        return kNoError
+      return retval
+  else action == kFailed
+    m_monitor -> CMonitorInternalDebouncing++ : retval=reportFailed()
+      break m_isDisabled
+        CMonitorInternalDebouncing -> CMonitorInternalDebouncing : retval = kReportIgnored
+      end
+      CMonitorInternalDebouncing -> CMonitorInternalDebouncing: newStatus = kTestFailed
+      CMonitorInternalDebouncing -> CMonitorInternalDebouncing: newStatus set kTestFailedThisOperationCycle
+      CMonitorInternalDebouncing -> CMonitorInternalDebouncing: newStatus clear kTestNotCompletedThisOperationCycle
+      opt newStatus != m_eventStatus
+        CMonitorInternalDebouncing -> CMonitorInternalDebouncing: m_eventStatus = newStatus
+        CMonitorInternalDebouncing -> monitorSkeleton++ : updateEventStatus(m_eventStatus)
+          monitorSkeleton -> monitorSkeleton++: EventStatus.Update(f_newStatus)
+            monitorSkeleton ->>]: Publish new EventStatus value
+            return
+          return
+      end
+      CMonitorInternalDebouncing -> monitorSkeleton++ : retval=reportMonitorAction(kFailed)
+        monitorSkeleton -> monitorSkeleton++ : m_monitorAction.Send(f_action)
+          monitorSkeleton ->>] : Send ara::com event
+          return
+        return kNoError
+      return retval
+  else action == kFdcThresholdReached
+    m_monitor -> CMonitorInternalDebouncing++ : retval=reportFdcThresholdReached()
+      break m_isDisabled
+        CMonitorInternalDebouncing -> CMonitorInternalDebouncing : retval = kReportIgnored
+      end
+      CMonitorInternalDebouncing -> monitorSkeleton++ : retval=reportMonitorAction(kFdcThresholdReached)
+        monitorSkeleton -> monitorSkeleton++ : m_monitorAction.Send(f_action)
+          monitorSkeleton ->>] : Send ara::com event
+          return
+        return kNoError
+      return retval
+  else action == kResetTestFailed
+    m_monitor -> CMonitorInternalDebouncing++ : retval=resetTestFailed()
+      break m_isDisabled
+        CMonitorInternalDebouncing -> CMonitorInternalDebouncing : retval = kReportIgnored
+      end
+      CMonitorInternalDebouncing -> CMonitorInternalDebouncing: newStatus = m_eventStatus
+      CMonitorInternalDebouncing -> CMonitorInternalDebouncing: newStatus clear kTestFailed
+      opt newStatus != m_eventStatus
+        CMonitorInternalDebouncing -> CMonitorInternalDebouncing: m_eventStatus = newStatus
+        CMonitorInternalDebouncing -> monitorSkeleton++ : updateEventStatus(m_eventStatus)
+          monitorSkeleton -> monitorSkeleton++: EventStatus.Update(f_newStatus)
+            monitorSkeleton ->>]: Publish new EventStatus value
+            return
+          return
+      end
+      CMonitorInternalDebouncing -> monitorSkeleton++ : retval=reportMonitorAction(kResetTestFailed)
+        monitorSkeleton -> monitorSkeleton++ : m_monitorAction.Send(f_action)
+          monitorSkeleton ->>] : Send ara::com event
+          return
+        return kNoError
+      return retval
+  else else
+    m_monitor -> m_monitor : retval=kInvalidArgument
+    note right: In the first implementation we will not support the other enum values at all. Once debouncing gets added we will call the corresponding method of the CMonitor class which will then return kInvalidArgument (instead of setting that value directly with a literal in the switch statement).
+  end
+  return
+
+@enduml

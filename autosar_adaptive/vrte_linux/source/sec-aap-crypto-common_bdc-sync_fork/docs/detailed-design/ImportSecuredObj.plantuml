@@ -1,0 +1,75 @@
+@startuml
+
+actor User
+participant "//ara::crypto::cryp:://\n**CryptoProvider**" as cryptoProvider
+
+participant "//ara::crypto::keys:://\n**KeyStorageProvider**" as keyStorageProvider
+participant "//ara::crypto::keys:://\n**KeySlot **" as keySlot 
+participant "//ara::crypto:://\n**IOInterface**" as ioi
+
+participant "//ara::crypto::cryp:://\n**SymmetricKeyWrapperCtx**" as symmetricKeyWrapperCtx
+
+participant "//ara::crypto::daemon:://\n**CryptoServiceCallback**" as CryptoServiceCallback
+participant "//ara::crypto::daemon:://\n**SymKeyWrapperCtxStrategy**" as symKeyWrapperCtxStrategy
+participant "//ara::crypto::daemon:://\n**WolfsslCryptoProvider**" as WolfsslCryptoProvider
+participant "//ara::crypto::daemon:://\n**WolfsslSymKeyWrapperCtx**" as WolfsslSymKeyWrapperCtx
+
+'CryptoProvider
+User -> cryptoProvider: LoadCryptoProvider(api::utils::kWolfsslInstanceSpecifier)
+cryptoProvider --> User 
+User -> cryptoProvider: ConvertToAlgId("KEYWRAP/AES-128")
+cryptoProvider --> User 
+User -> cryptoProvider: CreateSymmetricKeyWrapperCtx(algId);
+cryptoProvider -> symmetricKeyWrapperCtx
+activate symmetricKeyWrapperCtx
+symmetricKeyWrapperCtx -> CryptoServiceCallback : send()
+CryptoServiceCallback -> symKeyWrapperCtxStrategy : new()
+symKeyWrapperCtxStrategy -> WolfsslCryptoProvider : LoadCryptoProvider()
+WolfsslCryptoProvider -> WolfsslSymKeyWrapperCtx : CreateSymKeyWrapperCtx()
+WolfsslSymKeyWrapperCtx --> CryptoServiceCallback
+CryptoServiceCallback --> symmetricKeyWrapperCtx
+symmetricKeyWrapperCtx --> User 
+deactivate symmetricKeyWrapperCtx
+
+'KeyStorageProvider
+User -> keyStorageProvider: LoadKeyStorageProvider()
+User -> keyStorageProvider: LoadKeySlot(kAes128KekInstanceSpecifier)
+keySlot --> User
+User -> keySlot: Open();
+ioi --> User
+
+User -> cryptoProvider: LoadSymmetricKey( ioInterface )
+cryptoProvider --> User
+
+User -> symmetricKeyWrapperCtx: CalculateWrappedKeySize(keyToWrap.size)
+activate symmetricKeyWrapperCtx
+symmetricKeyWrapperCtx -> symmetricKeyWrapperCtx
+symmetricKeyWrapperCtx --> User 
+deactivate symmetricKeyWrapperCtx
+
+
+User -> symmetricKeyWrapperCtx: SetKey(symKeyKek, CryptoTransform::kWrap)
+activate symmetricKeyWrapperCtx
+symmetricKeyWrapperCtx -> CryptoServiceCallback : send()
+CryptoServiceCallback -> symKeyWrapperCtxStrategy : ExecuteRequest()
+symKeyWrapperCtxStrategy -> WolfsslSymKeyWrapperCtx : SetKey()
+activate WolfsslSymKeyWrapperCtx
+WolfsslSymKeyWrapperCtx -> WolfsslSymKeyWrapperCtx :: m_keyHandle
+WolfsslSymKeyWrapperCtx --> CryptoServiceCallback
+deactivate WolfsslSymKeyWrapperCtx
+CryptoServiceCallback --> symmetricKeyWrapperCtx
+symmetricKeyWrapperCtx --> User 
+deactivate symmetricKeyWrapperCtx
+
+User -> cryptoProvider:ImportSecuredObject(container, SerializedKey,SymmetricKeyWrapperCtx)
+cryptoProvider -> symmetricKeyWrapperCtx
+activate symmetricKeyWrapperCtx
+symmetricKeyWrapperCtx-> symmetricKeyWrapperCtx: importObject(ImportObjectToTrusted)
+symmetricKeyWrapperCtx -> WolfsslSymKeyWrapperCtx : send()
+activate WolfsslSymKeyWrapperCtx
+WolfsslSymKeyWrapperCtx -> WolfsslSymKeyWrapperCtx :: wc_AesKeyUnWrap(m_keyHandle,wrappedKey,out)
+WolfsslSymKeyWrapperCtx --> symmetricKeyWrapperCtx
+deactivate WolfsslSymKeyWrapperCtx
+symmetricKeyWrapperCtx --> User 
+deactivate symmetricKeyWrapperCtx
+@enduml

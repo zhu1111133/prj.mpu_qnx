@@ -1,0 +1,5 @@
+To create a self-signed certificate for testing purposes you can use the openssl command-line tool:
+
+   openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365 -nodes -subj "/CN=localhost"
+
+This command generates a new RSA key and a self-signed certificate. The -nodes option means "no DES", which makes openssl not encrypt the output key. The -subj "/CN=localhost" option sets the common name in the certificate to "localhost".

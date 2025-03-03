@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <ELEMENTS>
+            <CRYPTO-KEY-SLOT-INTERFACE>
+              <SHORT-NAME>CKI_PersistencyMachineKeyslotTestIF</SHORT-NAME>
+              <ALLOCATE-SHADOW-COPY>false</ALLOCATE-SHADOW-COPY>
+              <CRYPTO-ALG-ID>0</CRYPTO-ALG-ID>
+              <CRYPTO-OBJECT-TYPE>SYMMETRIC-KEY</CRYPTO-OBJECT-TYPE>
+              <SLOT-CAPACITY>100</SLOT-CAPACITY>
+              <SLOT-TYPE>MACHINE</SLOT-TYPE>
+            </CRYPTO-KEY-SLOT-INTERFACE>
+            <CRYPTO-PROVIDER-INTERFACE>
+              <SHORT-NAME>CPI_PerTestProvIF</SHORT-NAME>
+            </CRYPTO-PROVIDER-INTERFACE>
+            <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+              <SHORT-NAME>SWC_PersistencyMachineKeyslotTest</SHORT-NAME>
+              <PORTS>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_PersistencyMachineKeyslotTest</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-KEY-SLOT-INTERFACE">/RB/VRTE/CKI_PersistencyMachineKeyslotTestIF</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>RP_PersistencyMachineKeyslotTestProvider</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="CRYPTO-PROVIDER-INTERFACE">/RB/VRTE/CPI_PerTestProvIF</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+              </PORTS>
+            </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

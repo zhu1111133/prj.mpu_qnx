@@ -1,0 +1,7 @@
+file = {
+  name = null
+  refId = null
+  contextKey = null
+  fileName = swcl_2/STR_P2x__SWCL_2
+  structureNode = STR draft: 8.0
+}

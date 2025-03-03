@@ -1,0 +1,10 @@
+package RB.VRTE.Diagnostics.RbdiagSafeExecutionTestApp {
+	interface<DiagnosticEventInterface> DiagnosticEventInterface
+	interface<DiagnosticMonitorInterface> DiagnosticMonitorInterface
+	
+	component RbdiagSafeExecutionTestApp
+	{
+		require rPortPrototype_monitor_0x112211 for DiagnosticMonitorInterface
+		require rPortPrototype_event_0x112211 for DiagnosticEventInterface
+	}
+}

@@ -1,0 +1,52 @@
+@startuml
+
+skinparam nodesep 40
+skinparam ranksep 10
+
+Component "Operating \nSystem" as os
+
+rectangle "Adaptive Platform" {
+
+    ' Interfaces
+    () "StateClient" as stcl
+    () "UcmTrigger" as ucmtr
+    () "ExecutionClient" as excl
+    () "ProcessStateClient" as prstcl
+    () "SupervisedEntity" as se
+
+    ' Components
+
+    Component "Execution Management" as exm #Yellow
+    Component "State Management" as stm
+    Component "Update and \nConfiguration Management" as ucm
+    Component "Platform \nHealth Management" as phm
+}
+
+Component "AUTOSAR \nAdaptive Application" as app
+
+' Interactions
+stm ..> () stcl : use
+stcl -down- exm
+
+exm ..> () ucmtr : use
+ucmtr -right- ucm
+
+exm ..> () se : use
+se -down- phm
+
+phm ..> () prstcl : use
+prstcl -down- exm
+
+app ..> () excl : use
+excl -left- exm
+
+exm -left-> os : APIs
+
+' hidden arrows for better display
+' phm -right-> stm
+
+' phm -down-> exm
+' stm -down-> exm
+' exm -down-> ucm
+
+@enduml

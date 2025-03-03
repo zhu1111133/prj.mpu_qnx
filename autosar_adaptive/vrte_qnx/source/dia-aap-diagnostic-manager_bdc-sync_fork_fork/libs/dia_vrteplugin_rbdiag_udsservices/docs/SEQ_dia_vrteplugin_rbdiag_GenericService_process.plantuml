@@ -1,0 +1,73 @@
+@startuml
+' @copyright 2022-2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+
+title Execution of ara::diag GenericService based on ara::com
+skinparam wrapWidth 200
+
+participant Tester
+box DM
+participant dia_vrte_flatcfg
+participant "dia::vrteplugin::rbdiag::udsservices::\nGenericService"                                        as service_handler
+participant "dia::vrte::rbdiag::diagnosticservices::\nAraComUdsServiceHandlerWrapper"                       as proxy_wrapper
+participant "bosch::vrte::dia::rb_diag_udsservices::\nara_com::servicehandler::proxy::\nServiceHandlerProxy"  as proxy
+end box
+
+== Runtime ==
+
+    hnote over service_handler
+        Here the uds_sid can be one of the generic service SIDs:
+        DIA_C_U8_UDS_SID_REQUEST_DATA_DOWNLOAD
+        DIA_C_U8_UDS_SID_TRANSFER_DATA
+        DIA_C_U8_UDS_SID_TRANSFER_EXIT
+        DIA_C_U8_UDS_SID_COMMUNICATION_CONTROL
+    end note
+
+    Tester->>service_handler: GenericService: uds_sid
+
+    service_handler->service_handler++: vProcessRequest
+
+    service_handler->proxy_wrapper++: process(inListener: this, araDiagInstanceSpecifier,\n              UdsServiceRequest(UdsServiceRequestType::GenericService,\n              ara::core::Span<const uint8_t>(request_data),\n              oDiagMsgBuffer().getMessage()))
+        proxy_wrapper->proxy_wrapper: this->listener = inListener
+        ref over  proxy_wrapper, proxy
+            See UDS Service Processing: Runtime
+        end ref
+        break serviceHandlerProxy not valid
+            proxy_wrapper->service_handler++: listener->onServiceResponse({.response_code = kGeneralReject})
+            service_handler ->> Tester: vSendNegativeResponse(serviceResponse.response_code)
+            return
+        end
+        proxy_wrapper->proxy++: process(araDiagInstanceSpecifier, request_id,\n              UdsServiceRequestType::GenericService,\n              ara::core::Vector<const uint8_t>(request_data), MetaInfoType)
+        proxy->>skeleton: ara::com method call
+    return
+
+    ref over service_handler, proxy_wrapper
+        See UDS Service Processing: Runtime
+    end ref
+
+    service_handler-->>Tester: NRC_ResponsePending
+
+    ...
+
+    skeleton->>proxy: ara::com method return
+    ref over service_handler, proxy_wrapper, proxy
+        See UDS Service Processing: Runtime
+    end ref
+    service_handler->service_handler++: onServiceResponse(serviceResponse)
+        alt outputProcess.response_code == kPositiveResponse
+            hnote over service_handler: GenericService::onServiceResponse: Positive response received
+            service_handler->service_handler: oDiagMsgBuffer().vSetPosResp()
+            service_handler->service_handler: oDiagMsgBuffer().vSetDataLength(\n                DIA_C_U8_DATA_START + finalResponse.size())
+            service_handler->service_handler: (void)oDiagMsgBuffer().setDataArray(\n                DIA_C_U8_DATA_START,\n                finalResponse(), TotalResponse.begin())
+            service_handler->service_handler: vResReadyAndQuit()
+        else
+            service_handler ->> Tester: vSendNegativeResponse(serviceResponse.response_code)
+        end
+    return
+    service_handler-->>Tester: Positive Response
+
+== Cancellation ==
+    service_handler->service_handler++: vOnCancel
+    ref over service_handler, proxy_wrapper, proxy
+        See UDS Service Processing: Cancel UDS Request
+    end ref
+@enduml

@@ -1,0 +1,242 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Variant-Config/Conan get variants",
+            "type": "shell",
+            "linux": {
+                "command": "conan install \"system_variant_profiles/[^2.0.0,include_prerelease=True]@vrte-ci/stable\" -u"
+            }
+        },
+        {
+            "label": "Variant-Config/Conan install (QNX, Quality, Qemu)",
+            "type": "shell",
+            "dependsOn": [
+                "Variant-Config/Conan get variants"
+            ],
+            "linux": {
+                "command": "conan install ${workspaceFolder} -u -pr:b=default -pr:h ${workspaceFolder}/_sys_variants/prp_class1_qnx_qemu_x86_VRTEonQNX.quality"
+            },
+            "args": []
+        },
+        {
+            "label": "Build",
+            "type": "shell",
+            "linux": {
+                "command": "conan build ${workspaceFolder}/conanfile.py",
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Clean",
+            "type": "shell",
+            "linux": {
+                "command": "rm -rf ${workspaceFolder}/_build",
+            },
+            "args": [],
+            "problemMatcher": []
+        },
+        {
+            "label": "Clean All",
+            "type": "shell",
+            "linux": {
+                "command": "git clean -xdf"
+            },
+            "args": [],
+            "problemMatcher": []
+        },
+        {
+            "label": "DocAsCode/!Prepare Environment (needed only once)",
+            "type": "shell",
+            "command": "conan install -u \"vrte-process-bundle/[^1.0.0]@vrte-ci/stable\""
+        },
+        {
+            "label": "DocAsCode/Generate HTML",
+            "type": "shell",
+            "command": "docker",
+            "args": [
+                "run",
+                "-it",
+                "--rm",
+                "-v",
+                "${workspaceRoot}:/sphinxneeds",
+                "-v",
+                "${workspaceRoot}/_tools/process/docs-conf:/conf",
+                "cloudia5customerdtr.azurecr.io/vrte-build-images/sphinxneeds:2.1.0",
+                "/sphinxneeds/build_doc.sh"
+            ],
+        },
+        {
+            "label": "DocAsCode/Generate HTML (no doxygen)",
+            "type": "shell",
+            "command": "docker",
+            "args": [
+                "run",
+                "-it",
+                "--rm",
+                "-v",
+                "${workspaceRoot}:/sphinxneeds",
+                "-v",
+                "${workspaceRoot}/_tools/process/docs-conf:/conf",
+                "cloudia5customerdtr.azurecr.io/vrte-build-images/sphinxneeds:2.1.0",
+                "/sphinxneeds/build_doc.sh",
+                "--skip_doxygen"
+            ],
+        },
+        {
+            "label": "Test/0 Create virtual env (needed only once)",
+            "type": "shell",
+            "command": "python3 -m venv ${workspaceRoot}/env"
+        },
+        {
+            "label": "Test/1 Install virtual env",
+            "type": "shell",
+            "command": "source ${workspaceRoot}/env/bin/activate; pip3 install -r ${workspaceRoot}/requirements-dev.txt"
+        },
+        {
+            "label": "Test/BT/1 Setup BT test image",
+            "type": "shell",
+            "command": "source ${workspaceRoot}/env/bin/activate; python3 ${workspaceRoot}/tests/scripts/setup.py -p _sys_variants -d VRTEonQNX -v prp_class1_qnx_qemu_x86 -t bt",
+        },
+        {
+            "label": "Test/BT/2 Run BTs",
+            "type": "shell",
+            "command": "source ${workspaceRoot}/env/bin/activate; python3 run.py --wait",
+            "options": {
+                "cwd": "${workspaceFolder}/_bt"
+            },
+        },
+        {
+            "label": "Test/BT/3 Start BT test image w/o running the tests",
+            "type": "shell",
+            "command": "source ${workspaceRoot}/env/bin/activate; python3 run.py --dry-run",
+            "options": {
+                "cwd": "${workspaceFolder}/_bt"
+            },
+        },
+        // No SCT in this project for now
+        // {
+        //     "label": "Test/SCT/1 Setup SCT test image",
+        //     "type": "shell",
+        //     "command": "source ${workspaceRoot}/env/bin/activate; python3 ${workspaceRoot}/tests/scripts/setup.py -p _sys_variants -d VRTEonQNX -v prp_class1_qnx_qemu_x86 -t sct",
+        // },
+        // {
+        //     "label": "Test/SCT/2 Run SCTs",
+        //     "type": "shell",
+        //     "command": "source ${workspaceRoot}/env/bin/activate; python3 run.py --wait",
+        //     "options": {
+        //         "cwd": "${workspaceFolder}/_ct"
+        //     },
+        // },
+        // {
+        //     "label": "Test/SCT/3 Start SCT test image w/o running the tests",
+        //     "type": "shell",
+        //     "command": "source ${workspaceRoot}/env/bin/activate; python3 run.py --dry-run",
+        //     "options": {
+        //         "cwd": "${workspaceFolder}/_ct"
+        //     },
+        // },
+        {
+            "label": "Test/UT/1 Setup UT test image",
+            "type": "shell",
+            "command": "source ${workspaceRoot}/env/bin/activate; python3 ${workspaceRoot}/tests/scripts/setup.py -p _sys_variants -d VRTEonQNX -v prp_class1_qnx_qemu_x86 -t ut",
+        },
+        {
+            "label": "Test/UT/2 Run UTs",
+            "type": "shell",
+            "command": "source ${workspaceRoot}/env/bin/activate; python3 run.py --wait",
+            "options": {
+                "cwd": "${workspaceFolder}/_ut"
+            },
+        },
+        {
+            "label": "Test/UT/3 Start UT test image w/o running the tests",
+            "type": "shell",
+            "command": "source ${workspaceRoot}/env/bin/activate; python3 run.py --dry-run",
+            "options": {
+                "cwd": "${workspaceFolder}/_ut"
+            },
+        },
+        {
+            "label": "Test/UT/4 Create Coverage reports",
+            "type": "shell",
+            "command": [
+                ". ${workspaceRoot}/activate.sh;",
+                "ctc2dat -i MON.txt -o MON.dat -s",
+                "&&",
+                "ctcpost -fd ${workspaceRoot}/_build/ALL.sym MON.dat -nf \"*/VRTE_UT/*\" -p - | ctc2html -t 80",
+                "&&",
+                "echo Output written to: _test_reports/_ut_reports/CTCHTML/"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/_test_reports/_ut_reports"
+            },
+        },
+        {
+            "label": "SCA/1 Configure basic ruleset",
+            "type": "shell",
+            "command": "source ./activate.sh && sca-wrapper --basic --configure-only",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": {
+                "base": "$gcc",
+                "source": "astree"
+            }
+        },
+        {
+            "label": "SCA/1 Configure extended ruleset",
+            "type": "shell",
+            "command": "source ./activate.sh && sca-wrapper --configure-only",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": {
+                "base": "$gcc",
+                "source": "astree"
+            }
+        },
+        {
+            "label": "SCA/2 Analyse",
+            "type": "shell",
+            "command": "source ./activate.sh && sca-wrapper",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": {
+                "base": "$gcc",
+                "source": "astree"
+            }
+        },
+        {
+            "label": "SCA/2 Analyse current file",
+            "type": "shell",
+            "command": "source ./activate.sh && sca-wrapper ${file}",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": {
+                "base": "$gcc",
+                "source": "astree"
+            },
+            "presentation": {
+                "reveal": "never"
+            }
+        },
+        {
+            "label": "SCA/3 Clean",
+            "type": "shell",
+            "command": "source ./activate.sh && sca-wrapper --clean",
+            "problemMatcher": {
+                "base": "$gcc",
+                "source": "astree"
+            }
+        }
+    ]
+}

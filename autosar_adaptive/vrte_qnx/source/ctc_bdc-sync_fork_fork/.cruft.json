@@ -1,0 +1,27 @@
+{
+  "template": "https://dev.azure.com/bosch-denso-common/VRTE-Infrastructure/_git/cookiecutter-xaap-python",
+  "commit": "63d85f5920e54d94b99412c8424c8fe92f7793ce",
+  "checkout": null,
+  "context": {
+    "cookiecutter": {
+      "project_name": "ctc",
+      "project_slug": "ctc",
+      "package_name": "ctc",
+      "friendly_name": "ctc",
+      "description": "commercial code coverage tool",
+      "author": "Chris Langhans",
+      "email": "chris.langhans@de.bosch.com",
+      "version": "0.0.0",
+      "copyright_year": "2022",
+      "azure_project": "VRTE-Infrastructure",
+      "azure_repo": "ctc",
+      "repo_url": "https://bosch-denso-common@dev.azure.com/bosch-denso-common/VRTE-Infrastructure/_git/ctc",
+      "project_type": "project",
+      "package_is_cli_tool": "no",
+      "dependency_manager": "pip",
+      "documentation_url": "https://docs.platform.ara.bosch-cloudia.com/develop-vrte/VRTE-Infrastructure/ctc/",
+      "_template": "https://dev.azure.com/bosch-denso-common/VRTE-Infrastructure/_git/cookiecutter-xaap-python"
+    }
+  },
+  "directory": null
+}

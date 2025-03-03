@@ -1,0 +1,118 @@
+'=============================================================================
+' C O P Y R I G H T
+'-----------------------------------------------------------------------------
+' copyright (c) 2023 by Robert Bosch GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=============================================================================
+@startuml "Construct and connect IPC channel"
+
+!include ../../../../../../docs/architecture/sequence-diagrams/_seq-style-sheet.puml
+
+box "SC: Ipc"
+    participant IpcServer as server
+    participant IpcClient as client
+end box
+box "Package:\npipc-sa" #LightSteelBlue
+    participant "Public Interface:\nSocket" as socket #LightCyan
+    participant "Public Interface:\nAccessControlList" as ACL #LightCyan
+end box
+box "POSIX OS" #LightSteelBlue
+    participant "Shared Memory:\n/dev/(shm|shmem)/phm_<process_name>_\n<instance_specifier_hash>" as shmem #LightCyan
+end box
+
+group #White Construction
+    note over server
+    By using default constructor and template argument, ipc classes use pipc_sa::Socket.
+    Dependency injection of a different Socket type is only used for testing.
+
+    Note: IpcServer and IpcClient each have their own instance of a Socket.
+    end note
+    ' The // are just to move the message name
+    ' a few pixel to the right so the first letter
+    ' is not hidden
+    [-> server ++: // // IpcServer()
+        server -> socket ++ : Socket()
+        return
+    return
+    [-> client ++ : // // IpcClient()
+        client -> socket ++ : Socket()
+        return
+    return
+end group
+
+group #White Creation of shared memory
+    [-> server ++: init(ipcName, mode)
+    server -> server : check if shmem file already exists
+    alt #Pink Shmem file already exists
+        [<-- server : false
+    end alt
+    server -> socket++ : create(ipcName, mode)
+        socket -> shmem ++ : create shared memory
+        return
+    return pipc return code
+    alt Socket creation successful
+        [<-- server : true
+    else #Pink Socket creation failure
+        return false
+    end alt
+end group
+
+group #LightGray Restrict access rights of shared memory (future functionality)
+    [-> server ++: setAccessRights(uid)
+        server -> server : acquire file descriptor (fd) of shared memory
+        server -> ACL ** : AccessControlList(fd)
+        server -> ACL ++ : addPermissionEntry() (multiple calls) \n - owner: rw-\n - group: ---\n - other:  ---\n - user:uid: rw-
+        return success
+        alt #LightGray Add permission failure
+            [<-- server : false
+        end alt
+        server -> ACL ++ : writePermissionsToFile()
+        return success
+        alt #LightGray Write permission successful
+            return true
+        else #LightGray
+            [<-- server : false
+        end alt
+end group
+
+group #White Client connecting to shared memory
+    [-> client ++: init(ipcName)
+    client -> socket++ : connect(ipcName)
+    socket -> shmem ++: open shared memory
+    return
+    return pipc return code
+    alt Socket connection successful
+        [<-- client : true
+    else #Pink Socket connection failure
+        return false
+    end alt
+end group
+
+...**send and receive data**...
+
+group #White Destruction
+[-> client ++: ~IpcClient()
+    client -> socket ++ : close()
+        socket -> shmem ++: close()
+        return
+    return
+return
+destroy client
+
+[-> server ++: ~IpcServer()
+    server -> socket ++ : close()
+        socket -> shmem ++: close()
+        destroy shmem
+        return
+    return
+return
+destroy server
+end group
+
+
+@enduml

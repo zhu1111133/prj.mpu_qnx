@@ -1,0 +1,20 @@
+// =============================================================================
+//  C O P Y R I G H T
+// -----------------------------------------------------------------------------
+//  Copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+//
+//  This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
+//  distribution is an offensive act against international law and may be
+//  prosecuted under federal law. Its content is company confidential.
+// =============================================================================
+
+#ifndef LOG_CFG_DSL_VERSION_H_
+#define LOG_CFG_DSL_VERSION_H_
+
+#define VERSIONMAJOR_MACHINE_DSL @MACHINE_DSL_VERSION_MAJOR@
+#define VERSIONMINOR_MACHINE_DSL @MACHINE_DSL_VERSION_MINOR@
+
+#define VERSIONMAJOR_SWCL_DSL @SWCL_DSL_VERSION_MAJOR@
+#define VERSIONMINOR_SWCL_DSL @SWCL_DSL_VERSION_MINOR@
+
+#endif  // LOG_CFG_DSL_VERSION_H_

@@ -1,0 +1,35 @@
+@startuml
+
+component "posix process" as AAAP
+
+rectangle EXM as exm{
+    component  [Execution Client] as EXECCLT
+    component  [Application Launcher] as APL
+    component  [Utils] as UTILS
+    component  [Process State Notifier] as PSN
+    component  [Process State Client] as PSC
+
+    EXECCLT -down- APL
+    APL -down.> PSN : Modelled Process ID
+    UTILS -down.> PSN : FunctionGroupState ID\nProcess-State ID
+
+    APL -[hidden]left- UTILS
+}
+
+database "shared memory" as shm
+
+PSN .right..> shm : write()\n[pIPC]
+PSC .right..> shm : read()\n[pIPC]
+
+component  [PHM] as PHM
+
+interface "ExecutionClient" as EXCLT
+interface "ProcessStateClient" as PSCLT
+
+AAAP .> EXCLT : use [IPC]
+EXCLT -- EXECCLT
+PSC -right- PSCLT
+PSCLT <. PHM  : use
+
+
+@enduml

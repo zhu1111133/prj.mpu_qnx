@@ -1,0 +1,29 @@
+@startuml
+title Verify_FgStateChangeRequestIsRejected_whenInitialMachineStateNotReached
+box StateManagement #LightBlue
+participant FGM_FMEA_CT
+participant FGM
+participant EH
+end box
+participant "MockIStateClient"
+
+FGM_FMEA_CT ->> EH : run()
+FGM_FMEA_CT ->> FGM : run()
+FGM_FMEA_CT ->> EH : EV_SM_GET_INITIAL_MACHINESTATE_TRANSITION_RESULT
+EH ->> FGM : EV_SM_GET_INITIAL_MACHINESTATE_TRANSITION_RESULT
+FGM ->> MockIStateClient : GetInitialMachineStateTransitionResult()
+
+group Test execution
+MockIStateClient -->> FGM : Invoke(setStateClientFail)
+FGM -->> EH : EV_FGM_INITIAL_MACHINESTATE_TRANSITION_FAIL
+EH -->> FGM_FMEA_CT : EV_FGM_INITIAL_MACHINESTATE_TRANSITION_FAIL
+
+FGM_FMEA_CT ->> EH : EV_EH_SET_FG_STATE("DefaultFG;On")
+EH ->> FGM : EV_EH_SET_FG_STATE("DefaultFG;On")
+note right of FGM: Expectation: FGM will not attempt to call setState()
+FGM -->> EH : EV_FGM_SET_FG_STATE_FAIL("DefaultFG;On")
+EH -->> FGM_FMEA_CT : EV_FGM_SET_FG_STATE_FAIL("DefaultFG;On")
+note right of FGM: Expected event: EV_FGM_SET_FG_STATE_FAIL("DefaultFG;On")
+
+end group
+@enduml

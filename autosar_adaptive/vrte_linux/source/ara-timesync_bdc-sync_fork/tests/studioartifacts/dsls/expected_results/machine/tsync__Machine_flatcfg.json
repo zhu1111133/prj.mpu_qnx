@@ -1,0 +1,57 @@
+{
+  "functionCluster" : "TSYNC",
+  "versionMajor" : 1,
+  "versionMinor" : 0,
+  "TimeSyncModuleInstantiation" : [ {
+    "ruleContextKey" : "/ARRoot/Machine/TimeSyncModuleInstantiation",
+    "shortName" : "TimeSyncModuleInstantiation",
+    "synchronizedTimeBaseProvider" : [ {
+      "ruleContextKey" : "/ARRoot/Machine/TimeSyncModuleInstantiation/SynchronizedTimeBaseProvider",
+      "shortName" : "SynchronizedTimeBaseProvider",
+      "networkTimeProvider" : "$.globalTimeEthMaster[0]",
+      "timeSyncCorrection" : [ {
+        "ruleContextKey" : "/ARRoot/Machine/TimeSyncModuleInstantiation/SynchronizedTimeBaseProvider/@timeSyncCorrection",
+        "allowProviderRateCorrection" : false,
+        "offsetCorrectionAdaptionInterval" : 10.0,
+        "offsetCorrectionJumpThreshold" : 2.0,
+        "rateCorrectionsPerMeasurementDuration" : 10,
+        "rateDeviationMeasurementDuration" : 30.0
+      } ]
+    } ],
+    "synchronizedTimeBaseConsumer" : [ {
+      "ruleContextKey" : "/ARRoot/Machine/TimeSyncModuleInstantiation/SynchronizedTimeBaseConsumer",
+      "shortName" : "SynchronizedTimeBaseConsumer",
+      "networkTimeConsumer" : "$.globalTimeEthSlave[0]"
+    } ]
+  } ],
+  "globalTimeEthMaster" : [ {
+    "ruleContextKey" : "/ARRoot/GlobalTimeDomain/GlobalTimeEthMaster",
+    "shortName" : "GlobalTimeEthMaster",
+    "immediateResumeTime" : 1.0,
+    "isSystemWideGlobalTimeMaster" : true,
+    "syncPeriod" : 1.0,
+    "crcSecured" : "CRC_NOT_SUPPORTED",
+    "communicationConnector" : "$.ethernetCommunicationConnector[0]"
+  } ],
+  "ethernetCommunicationConnector" : [ {
+    "ruleContextKey" : "/ARRoot/MachineDesign/EthernetCommunicationConnector",
+    "shortName" : "EthernetCommunicationConnector",
+    "createEcuWakeupSource" : false,
+    "dynamicPncToChannelMappingEnabled" : false,
+    "ipV6PathMtuEnabled" : false,
+    "maximumTransmissionUnit" : 1500,
+    "pathMtuEnabled" : false,
+    "pathMtuTimeout" : 0.0,
+    "pncGatewayType" : "None"
+  } ],
+  "globalTimeEthSlave" : [ {
+    "ruleContextKey" : "/ARRoot/GlobalTimeDomain/GlobalTimeEthSlave",
+    "shortName" : "GlobalTimeEthSlave",
+    "followUpTimeoutValue" : 5.0,
+    "timeLeapFutureThreshold" : 2.5,
+    "timeLeapHealingCounter" : 3,
+    "timeLeapPastThreshold" : 2.5,
+    "crcValidated" : "CRC_IGNORED",
+    "communicationConnector" : "$.ethernetCommunicationConnector[0]"
+  } ]
+}

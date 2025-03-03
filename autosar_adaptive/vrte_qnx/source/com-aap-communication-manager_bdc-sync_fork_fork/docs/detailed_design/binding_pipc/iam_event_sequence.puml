@@ -1,0 +1,42 @@
+@startuml
+
+hide footbox
+autoactivate on
+
+title "IAM event call"
+
+participant "Subscriber Application" as receiver
+participant "ProxyEvent<xxx>" as proxyEvent
+participant "EventReceiver" as eventReceiver
+participant "pipc::rte::IApp" as IApp
+
+== send request ==
+
+receiver -> proxyEvent:ara::com::api(...)
+note over receiver
+The API calls can be one of the following:
+- Subscribe(...)
+- Unsubscribe()
+- GetSubscriptionState()
+- SetReceiveHandler(...)
+- UnsetReceiveHandler()
+- GetNewSamples(...)
+- GetFreeSampleCount()
+end note
+proxyEvent -> eventReceiver:ara::com::api(...)
+eventReceiver -> IApp:pipcSubscriber_.isGrantDenied()
+return grantDenied
+
+alt grantDenied == true
+    note over eventReceiver
+        Log IAM error / ara::core::Result<...>::FromError(ComErrc::kGrantEnforcementError)
+    end note
+else
+    note over eventReceiver
+        Proceed with other checks / api call
+    end note
+end
+return ara::core::Result<...>
+return ara::core::Result<...>
+
+@enduml

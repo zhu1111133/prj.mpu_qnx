@@ -1,0 +1,180 @@
+@startuml
+scale 0.6
+
+class ara::com::skeleton #LightSalmon
+class COM #LightSalmon
+class ara::com::proxy #LightSalmon
+class SM #LightSalmon
+class LOG #LightSalmon
+class EXEC #LightSalmon
+class CORE #LightSalmon
+class json::JsonStoreInterface #LightSalmon
+class json::JsonParserInterface #LightSalmon
+class json::JsonInputStream #LightSalmon
+class json::JsonInputInterface #LightSalmon
+
+package "network manager" <<Rectangle>> {
+    together {
+        package nm_message <<Rectangle>> {
+            class CNmMessage
+            class CNmMessageConfig
+            class CNmMessageParser
+            class CNmMessageFilter
+            class CNmMessageReceivedHandler
+            class CNmMessageSentHandler
+            class TNmMessageHandlerContainer
+        }
+        package logging <<Rectangle>> {
+            class CLogManager
+        }
+        package main <<Rectangle>> {
+            class NetworkManager
+        }
+    }
+    package udp <<Rectangle>> {
+        class CUdpClient
+        class CUdpInterface
+        class CUdpServer
+    }
+    package network_management <<Rectangle>> {
+        together {
+            together {
+                class CNmJsonStorerImp
+                class CNmConfigValidator
+                class CNmConfigDefaultValueProvider
+                class CNmConfigValidatorExt
+                class CConfigReader
+                class CConfigManager
+                class CModeFsm
+            }
+            class CNmStateMachine
+            class CNmChannel
+            class CNmPnStateMachine
+            class CNmConfig
+            class CNmMachineCfg
+            class CNmSkeletonImp
+            class CNmMain
+            class CNmNetworkHandleStateProvider
+        }
+        package states <<Rectangle>> {
+            class CNmTimer
+            together {
+                class CState
+                class CNetworkModeState
+                class CPrepareSleepModeState
+                class CSleepModeState
+            }
+            together {
+                class CSubState
+                class CNormalSubState
+                class CRepeatMsgSubState
+                class CReadyToSleepSubState
+                class CImmediateNmMessageSender
+            }
+        }
+    }
+}
+
+CNmSkeletonImp --|> ara::com::skeleton
+COM <..> ara::com::skeleton
+ara::com::proxy <..> COM
+SM <..> ara::com::proxy
+
+CLogManager ..d.> LOG
+NetworkManager ..d.> EXEC
+
+'for layout:
+EXEC -[hidden]r- CORE
+CORE -[hidden]r- LOG
+json::JsonParserInterface -[hidden]r- json::JsonStoreInterface
+CConfigManager -[hidden]d- json::JsonInputStream
+json::JsonStoreInterface -[hidden]r- EXEC
+
+NetworkManager - CConfigManager
+NetworkManager - CNmSkeletonImp
+NetworkManager - CNmTimer
+
+CNmJsonStorerImp <.. CConfigReader
+CNmJsonStorerImp - CNmConfigValidatorExt
+CConfigManager - CConfigReader
+json::JsonInputStream - CConfigReader
+CConfigReader ..> json::JsonParserInterface
+CNmJsonStorerImp -d-|> json::JsonStoreInterface
+json::JsonInputInterface <|-u- json::JsonInputStream
+CNmConfigValidator <|-- CNmConfigValidatorExt
+
+CNmStateMachine <|-- CNmChannel
+CNmStateMachine <|-- CNmPnStateMachine
+
+CModeFsm - CState
+CNmChannel - CModeFsm
+CNmChannel - CNetworkModeState
+CNmChannel - CPrepareSleepModeState
+CNmChannel - CSleepModeState
+CNmChannel - CNmMessageReceivedHandler
+CNmChannel - CNmMessageSentHandler
+CNmChannel -- CNmMessage
+
+CNmConfig - CNmMessage
+
+CNmMain - CNmConfig
+CNmMain - CNmSkeletonImp
+CNmMain - CNmTimer
+CNmMain - CNmPnStateMachine
+CNmMain - CNmStateMachine
+
+CNmMachineCfg - CConfigManager
+
+CNmSkeletonImp - CNmMessage
+CNmSkeletonImp - CNmNetworkHandleStateProvider
+
+CNmNetworkHandleStateProvider - CNmStateMachine
+
+CNetworkModeState - CNmMessage
+CNetworkModeState - CReadyToSleepSubState
+CNetworkModeState - CNormalSubState
+CNetworkModeState - CRepeatMsgSubState
+
+CPrepareSleepModeState - CNmTimer
+
+
+CNmPnStateMachine - CNmMessage
+CNmPnStateMachine - CNmMessageReceivedHandler
+CNmPnStateMachine - CNmMessageSentHandler
+
+CState <|-- CNetworkModeState
+CState <|-- CSleepModeState
+CState <|-- CPrepareSleepModeState
+
+CNormalSubState - CNmMessage
+
+CRepeatMsgSubState - CNmMessage
+
+CSubState - CNmTimer
+
+CSubState <|-- CNormalSubState
+CSubState <|-- CReadyToSleepSubState
+CSubState <|-- CRepeatMsgSubState
+CRepeatMsgSubState -d- CImmediateNmMessageSender
+
+CNmMessage - CNmMessageConfig
+CNmMessage - CNmMessageParser
+CNmMessage - CNmMessageFilter
+CNmMessage - CNmMessageReceivedHandler
+CNmMessage - CNmMessageSentHandler
+CNmMessage - TNmMessageHandlerContainer
+
+CNmMessageParser - CNmMessageConfig
+CNmMessageFilter - CNmMessageConfig
+
+CUdpClient -d-- CNmMessage
+CUdpServer -d-- CNmMessage
+
+CUdpInterface <|-d- CUdpServer
+CUdpInterface <|-d- CUdpClient
+
+hide empty members
+skinparam groupInheritance 2
+
+skinparam linetype ortho
+@enduml

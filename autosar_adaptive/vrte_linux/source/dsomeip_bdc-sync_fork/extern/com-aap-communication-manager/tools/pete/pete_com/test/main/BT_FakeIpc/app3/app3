@@ -1,0 +1,8 @@
+#!/bin/sh
+VRTE_ROOT=/opt/vrte
+# app3 shall have env var ECU_CFG provided by pete
+# ECU_CFG=opt/pete_demo
+echo "Placeholder app3"
+cat "$VRTE_ROOT"/dummy_common.txt
+cat "$ECU_CFG"/dummy_dep0.txt
+cat "$ECU_CFG"/dummy_dep3.txt

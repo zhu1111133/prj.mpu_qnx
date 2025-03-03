@@ -1,0 +1,23 @@
+@startuml
+
+component  [Application Launcher] as AL
+
+interface "IAppInstanceLauncher" as IAIL
+interface "IAppInstanceLauncherNotificator" as IAILN
+
+interface "IAppInstPropertiesAccessor" as IAIPA
+interface "IProcess" as IP
+interface "IExecutor" as IE
+
+
+' -------------- Application Launcher ----------------
+
+IAILN <-- AL : uses
+IAIL -- AL : provides
+
+IAIPA <- AL : uses
+
+AL --> IE : uses
+AL -- IP : provides
+
+@enduml

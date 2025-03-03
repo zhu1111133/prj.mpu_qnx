@@ -1,0 +1,68 @@
+
+@startuml
+
+
+
+package "TED core" as ted {
+
+abstract PluginAPI {
+    virtual int execCmd(const std::vector<std::string> &f_cmdArgs_r, \nstd::string &f_cmdResultDetails_r, CommandQueue& q) = 0;
+}
+
+interface ICommand {
+    + void execute() = 0
+    + string getName() = 0
+}
+
+class DelayCmd implements ICommand {
+    - uint delayInMs
+    + void execute()
+}
+
+class CommandQueue {
+    + void startExecution()
+    + void push(ICommand* cmd)
+    - std::queue<unique_ptr<ICommand>> queue
+    - std::thread thread
+}
+
+CommandQueue "1" *-> "*" ICommand
+}
+
+
+
+package "COM Plugin" as com {
+
+    class PhmComPlugin extends PluginAPI {
+
+    }
+
+    PhmComPlugin ..> CheckpointCmd : creates
+
+    class CheckpointCmd implements ICommand {
+        - SupervisedEntity* entity
+        + void execute()
+    }
+}
+
+package "Exm Plugin" as exm {
+    class PhmExmPlugin extends PluginAPI {
+
+    }
+
+    PhmExmPlugin .down.> PosixProcessCmd : creates
+    PhmExmPlugin .down.> PosixQueueOverloadCmd : creates
+
+
+    class PosixProcessCmd implements ICommand {
+        - ProcessStateServer* server
+        - PosixProcess process
+        + void execute()
+    }
+    class PosixQueueOverloadCmd implements ICommand {
+        - ProcessStateServer* server
+        + void execute()
+    }
+}
+
+@enduml

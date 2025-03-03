@@ -1,0 +1,10 @@
+// ABC version 1.2
+// DEF version 3.4
+
+table _ {
+    functionCluster: string;
+    versionMajor: int;
+    versionMinor: int;
+}
+
+root_type _;

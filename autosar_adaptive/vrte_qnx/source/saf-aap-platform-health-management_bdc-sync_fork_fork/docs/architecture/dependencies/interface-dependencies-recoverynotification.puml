@@ -1,0 +1,28 @@
+@startuml
+
+package com-communication-manager {
+    interface "Generated Skeleton for RecoveryAction" as Skeleton
+}
+
+package core-types {
+    interface "ara::core" as core
+}
+
+package exm-stateclient-lib {
+    interface FunctionGroup
+    interface ExecutionErrorEvent
+}
+
+package log-framework-if {
+    interface Logger
+}
+
+artifact "librb-phm-recovery-notification.so" as RecoveryLib #LightBlue
+
+RecoveryLib ..( Skeleton : uses
+RecoveryLib ..( core : uses
+RecoveryLib ..( FunctionGroup: uses
+RecoveryLib ..( ExecutionErrorEvent : uses
+RecoveryLib ..( Logger : uses
+
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+
+package CryptoLibrary <<Rectangle>> {
+  class CryptoObjectAllocator
+}
+
+class ara::crypto::cryp::CryptoObjectAllocator{
+        +static void* operator new()
+        +static void operator delete()
+}
+
+@enduml

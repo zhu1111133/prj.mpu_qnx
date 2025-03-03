@@ -1,0 +1,168 @@
+import AUTOSAR.StdTypes.int32_t
+
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.KVS1
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.KVS2
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.KVS3
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.KVS4
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.KVS5
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.KVS6
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.KVS7
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.KVS8
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.KVS9
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.KVS10
+
+
+package RB.VRTE.PER.APP_DESIGN.APP_SWC_TYPE{
+	component ASWC1 {
+		require KVS_R_Port1 for KVS1   
+		{
+				Key1 = 1
+				Key2 = 2
+				Key3 = 3
+				Key4 = 4
+		}
+		require KVS_R_Port2 for KVS2
+		{
+				Key1 = 5
+				Key2 = 6
+				Key3 = 7
+				Key4 = 8
+		}
+		require KVS_R_Port3 for KVS3
+		{
+				Key1 = 9
+				Key2 = 10
+				Key3 = 11
+				Key4 = 12
+		}		
+		require KVS_R_Port4 for KVS4  
+		{
+				Key1 = 13
+				Key2 = 14
+				Key3 = 15
+				Key4 = 16
+		}		
+		require KVS_R_Port5 for KVS5
+		{
+				Key1 = 17
+				Key2 = 18
+				Key3 = 19
+				Key4 = 20
+		}		
+		require KVS_R_Port6 for KVS6
+		{
+				Key1 = 21
+				Key2 = 22
+				Key3 = 23
+				Key4 = 24
+		}		
+		require KVS_R_Port7 for KVS7
+		{
+				Key1 = 25
+		}		
+		require KVS_R_Port8 for KVS8
+		{
+				Key1 = 26
+		}
+		require KVS_R_Port9 for KVS9
+		{
+				Key1 = 27
+		}
+		require KVS_R_Port10 for KVS10
+		{
+				Key1 = 28
+		}
+	}
+}
+
+
+package RB.VRTE.PER.APP_DESIGN.INTERFACES {
+	interface<PerKeyValueStorage> KVS1 {
+		minimumSustainedSize = 100
+		redundancy = NONE	
+		updateStrategy = KEEP_EXISTING
+		dataElement Key1 of int32_t = { updateStrategy = OVERWRITE }
+		dataElement Key2 of int32_t = { updateStrategy = OVERWRITE }
+		dataElement Key3 of int32_t = { updateStrategy = OVERWRITE }
+		dataElement Key4 of int32_t = { updateStrategy = OVERWRITE }
+		dataTypeForSerializationRefs of int32_t
+	}
+	interface<PerKeyValueStorage> KVS2 {
+		minimumSustainedSize = 100
+		redundancy = NONE	
+		updateStrategy = KEEP_EXISTING
+		dataElement Key1 of int32_t = { updateStrategy = OVERWRITE }
+		dataElement Key2 of int32_t = { updateStrategy = OVERWRITE }
+		dataElement Key3 of int32_t = { updateStrategy = OVERWRITE }
+		dataElement Key4 of int32_t = { updateStrategy = OVERWRITE }
+		dataTypeForSerializationRefs of int32_t
+	}
+	interface<PerKeyValueStorage> KVS3 {
+		minimumSustainedSize = 100
+		redundancy = NONE	
+		updateStrategy = KEEP_EXISTING
+		dataElement Key1 of int32_t = { updateStrategy = OVERWRITE }
+		dataElement Key2 of int32_t = { updateStrategy = OVERWRITE }
+		dataElement Key3 of int32_t = { updateStrategy = OVERWRITE }
+		dataElement Key4 of int32_t = { updateStrategy = OVERWRITE }
+		dataTypeForSerializationRefs of int32_t
+	}
+	interface<PerKeyValueStorage> KVS4 {
+		minimumSustainedSize = 100
+		redundancy = NONE	
+		updateStrategy = KEEP_EXISTING
+		dataElement Key1 of int32_t = { updateStrategy = OVERWRITE }
+		dataElement Key2 of int32_t = { updateStrategy = OVERWRITE }
+		dataElement Key3 of int32_t = { updateStrategy = OVERWRITE }
+		dataElement Key4 of int32_t = { updateStrategy = OVERWRITE }		
+		dataTypeForSerializationRefs of int32_t
+	}	
+	interface<PerKeyValueStorage> KVS5 {
+		minimumSustainedSize = 100
+		redundancy = NONE
+		updateStrategy = KEEP_EXISTING
+		dataElement Key1 of int32_t = { updateStrategy = OVERWRITE }
+		dataElement Key2 of int32_t = { updateStrategy = OVERWRITE }
+		dataElement Key3 of int32_t = { updateStrategy = OVERWRITE }
+		dataElement Key4 of int32_t = { updateStrategy = OVERWRITE }		
+		dataTypeForSerializationRefs of int32_t
+	}
+	interface<PerKeyValueStorage> KVS6 {
+		minimumSustainedSize = 100
+		redundancy = NONE	
+		updateStrategy = KEEP_EXISTING
+		dataElement Key1 of int32_t = { updateStrategy = OVERWRITE }
+		dataElement Key2 of int32_t = { updateStrategy = OVERWRITE }
+		dataElement Key3 of int32_t = { updateStrategy = OVERWRITE }
+		dataElement Key4 of int32_t = { updateStrategy = OVERWRITE }		
+		dataTypeForSerializationRefs of int32_t
+	}
+	interface<PerKeyValueStorage> KVS7 {
+		minimumSustainedSize = 100
+		redundancy = NONE	
+		updateStrategy = KEEP_EXISTING
+		dataElement Key1 of int32_t = { updateStrategy = OVERWRITE }
+		dataTypeForSerializationRefs of int32_t
+	}
+	interface<PerKeyValueStorage> KVS8 {
+		minimumSustainedSize = 100
+		redundancy = NONE	
+		updateStrategy = KEEP_EXISTING
+		dataElement Key1 of int32_t = { updateStrategy = OVERWRITE }
+		dataTypeForSerializationRefs of int32_t
+	}
+	interface<PerKeyValueStorage> KVS9 {
+		minimumSustainedSize = 100
+		redundancy = NONE	
+		updateStrategy = KEEP_EXISTING
+		dataElement Key1 of int32_t = { updateStrategy = OVERWRITE }
+		dataTypeForSerializationRefs of int32_t
+	}
+	interface<PerKeyValueStorage> KVS10 {
+		minimumSustainedSize = 100
+		redundancy = NONE	
+		updateStrategy = KEEP_EXISTING
+		dataElement Key1 of int32_t = { updateStrategy = OVERWRITE }
+		dataTypeForSerializationRefs of int32_t
+	}		
+}

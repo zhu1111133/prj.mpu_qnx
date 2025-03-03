@@ -1,0 +1,27 @@
+{
+  "bt_path": [
+    "_bin",
+    "share",
+    "test",
+    "VRTE_BT"
+  ],
+  "component": "log-cfg-adaptor",
+  "conan_runtime_dependencies": [
+    "core-types/1.4.6@vrte-ci-prj4/stable",
+    "flatbuffers/4.0.3@vrte-ci-prj4/stable",
+    "flatcfg-lib/4.0.4@vrte-ci-prj4/stable"
+  ],
+  "ct_path": [
+    "_bin",
+    "share",
+    "test",
+    "VRTE_SCT"
+  ],
+  "gtest_package_name": "googletest-vrte/1.12.2/vrte-ci-prj4/stable",
+  "ut_path": [
+    "_bin",
+    "share",
+    "test",
+    "VRTE_UT"
+  ]
+}

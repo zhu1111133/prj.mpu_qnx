@@ -1,0 +1,45 @@
+@startuml
+
+!include ../common/ClassCommonService.plantuml
+
+interface svc::crypto::providers::Signer{
+        +{abstract} bool SetKey()
+        +{abstract} bool Sign()
+        +{abstract} bool SignPreHashed()
+        +{abstract} bool SignPreHashedWithValue()
+}
+
+class svc::crypto::providers::wolfssl::SignerImpl{
+        +bool SetKey()
+        +bool Sign()
+        +bool SignPreHashed()
+        +bool SignPreHashedWithValue()
+
+        -void createSignature()
+
+        -bool signRsaPss()
+        -bool signRsaPkcs1v15()
+        -bool signEd25519()
+        -bool signEcc()
+        -bool signEcdsaP256()
+
+        -std::uint32_t mKeyId
+}
+
+class svc::crypto::providers::Factory{
+        Signer::Uptr CreateSigner(ara::crypto::ipc::crypto_providers::CryptoProviderId provider)
+}
+
+class svc::crypto::handlers::Signer{
+        +Signer(ara::crypto::ipc::CryptoDataType* shmObj, providers::Signer::Uptr svc)
+        +ara::crypto::ipc::IPCReturnCode handleClientRequest()
+        -ara::crypto::ipc::CryptoDataType* mShmObj;
+        -providers::Signer::Uptr mSvc;
+}
+
+svc::crypto::providers::Signer <|-- svc::crypto::providers::wolfssl::SignerImpl
+svc::crypto::providers::Factory ..> svc::crypto::providers::wolfssl::SignerImpl
+svc::crypto::handlers::Handler <|-- svc::crypto::handlers::Signer
+svc::crypto::handlers::Signer *-- svc::crypto::providers::Signer
+
+@enduml

@@ -1,0 +1,37 @@
+@startuml "tsyncd init"
+
+box "daemon" #LightGreen
+actor main
+control TsyncWorker
+entity AraHousKeeping
+entity HouseKeeping
+entity DaemonImpl
+entity ITimeBaseWriter
+end box
+box "other" #LightSalmon
+database EcuCfg
+entity Exm
+end box
+
+main -> TsyncWorker : Init
+activate TsyncWorker
+TsyncWorker -> AraHousKeeping : InitCore
+TsyncWorker -> TsyncWorker : InitDaemon
+TsyncWorker -> DaemonImpl : Fork
+TsyncWorker -> DaemonImpl : Umask
+TsyncWorker -> DaemonImpl : SetSid
+TsyncWorker -> DaemonImpl : ChDir
+TsyncWorker -> DaemonImpl : CloseStdStreams
+TsyncWorker -> HouseKeeping : InitSignals
+TsyncWorker -> EcuCfg : ReadTimeBaseConfig
+TsyncWorker -> TsyncWorker : InitTimeBaseWriters
+loop
+TsyncWorker -> ITimeBaseWriter : Create
+TsyncWorker <- ITimeBaseWriter
+end loop
+
+TsyncWorker -> Exm : ReportExecutionState
+
+main <- TsyncWorker
+
+@enduml

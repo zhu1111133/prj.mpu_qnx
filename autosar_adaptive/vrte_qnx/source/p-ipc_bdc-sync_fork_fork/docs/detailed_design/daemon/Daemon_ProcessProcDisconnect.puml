@@ -1,0 +1,83 @@
+@startuml Daemon_ProcessProcDisconnect
+!pragma teoz true
+
+title PIPC Daemon: Process Process Disconnect\n
+
+box Daemon
+participant "PIPC SD Server" as SdServer
+participant "ProcSocketRegistry" as ProcSocketRegistry
+participant "SegmentContainer" as SegmentContainer
+end box
+
+box Process B
+participant "PIPC SD Runtime" as SdRuntimeB
+end box
+
+activate SdServer
+
+SdServer -> SdServer : Create SocketOfflineNotification
+SdServer -> SdServer : disconnectedProc->state = kTerminated
+SdServer -> SdServer : disconnectedProc->pid = -1
+
+loop Foreach SdEntry* in SdRegistry
+    note over SdServer: Set all SdEntries in the correct state
+    alt SdEntry->provider.proc == disconnectedProc && sdEntry->state == SdEntry::State::kRegistered
+        loop Foreach User in SdEntry->userProcs
+            alt User->isRegistered == true
+                SdServer -> SdServer : User->isPending = true
+            end
+        end 
+        SdServer -> SdServer : SdEntry->provider.isOffering = false
+        SdServer -> SdServer : SdEntry->state = SdEntry::State::kReserved
+        alt SdEntry->provider.segmentIdx != InvalidSegmentIdx
+            SdServer -> SegmentContainer : free(SdEntry->provider.segmentIdx)
+            activate SegmentContainer
+            return
+        end
+    end
+    loop Foreach User in SdEntry->userProcs
+        alt User->proc == disconnectedProc
+            SdServer -> SdServer : User->isRegistered = false
+            SdServer -> SdServer : User->isPending = false
+        end
+    end
+    loop Foreach UserSegment in SdEntry->userSegments
+        alt UserSegment->proc == disconnectedProc && UserSegment->segment.segmentIdx != InvalidSegmentIdx
+            SdServer -> SegmentContainer : free(UserSegment->segment.segmentIdx)
+            activate SegmentContainer
+            return
+        end
+    end
+end
+
+loop Foreach ProcEntry* in ProcRegistry
+    note over SdServer: Notify other connected processes about the disconnectedProc
+    SdServer -> ProcSocketRegistry : find(pair{ProcEntry, disconnectedProc})
+    activate ProcSocketRegistry
+    return ProcSocketPair*
+    alt ProcSocketPair != nullptr
+        alt ProcSocketPair->procs.p0 == disconnectedProc
+            SdServer -> SdServer : ProcSocketPair->procs.p0ConnectionState = kNotConnected
+            SdServer -> SdServer : ProcSocketPair->socket.setTxDirtyFlag(true);
+        end
+        alt ProcSocketPair->procs.p1 == disconnectedProc
+            SdServer -> SdServer : ProcSocketPair->procs.p1ConnectionState = kNotConnected
+            SdServer -> SdServer : ProcSocketPair->socket.setRxDirtyFlag(true);
+        end
+        alt ProcEntry->state != kTerminated
+            SdServer -> SdServer : Update SocketOfflineNotification.socketId with ProcSocketEntry->socketId
+            SdServer -> SdRuntimeB : send(SocketOfflineNotification msg)
+            SdServer -> SdServer : ProcSocketPair->socket.setTxDirtyFlag(true);
+            SdServer -> SdServer : ProcSocketPair->socket.setRxDirtyFlag(true);
+            loop Foreach &context in ContextContainer
+            alt !context.isFree && context.procSocketEntry == ProcSocketPair
+                SdServer -> SdServer : context.isFree = true
+            end
+end
+        end
+    end
+end
+
+deactivate SdServer
+
+@enduml

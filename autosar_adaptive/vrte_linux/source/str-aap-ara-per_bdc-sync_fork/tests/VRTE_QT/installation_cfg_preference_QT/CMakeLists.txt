@@ -1,0 +1,81 @@
+# @copyright 2021 Robert Bosch GmbH. All rights reserved.
+
+data_vrte_generate_flatcfg(
+    OUTDIR
+        "${CMAKE_CURRENT_BINARY_DIR}/gen/fs_init"
+    TARGET
+        installation_cfg_preference_fs_init_ecucfg_qt
+    ARXML 
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_fs_init/${ARA_VERSION_FOLDER}/software_cluster.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_fs_init/${ARA_VERSION_FOLDER}/machine_manifest.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_fs_init/${ARA_VERSION_FOLDER}/execution_manifest.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_fs_init/${ARA_VERSION_FOLDER}/persistency_application_design.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_fs_init/${ARA_VERSION_FOLDER}/persistency_deployment.arxml
+    PROCESS_NAME
+        persistency_demo
+    SWCL_NAME
+        SWCL_1
+)
+
+data_vrte_generate_flatcfg(
+    OUTDIR
+        "${CMAKE_CURRENT_BINARY_DIR}/gen/fs_test"
+    TARGET
+        installation_cfg_preference_fs_test_ecucfg_qt
+    ARXML 
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_fs_test/${ARA_VERSION_FOLDER}/software_cluster.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_fs_test/${ARA_VERSION_FOLDER}/machine_manifest.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_fs_test/${ARA_VERSION_FOLDER}/execution_manifest.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_fs_test/${ARA_VERSION_FOLDER}/persistency_application_design.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_fs_test/${ARA_VERSION_FOLDER}/persistency_deployment.arxml
+    PROCESS_NAME
+        persistency_demo
+    SWCL_NAME
+        SWCL_1
+)
+
+data_vrte_generate_flatcfg(
+    OUTDIR
+        "${CMAKE_CURRENT_BINARY_DIR}/gen/kvs_init"
+    TARGET
+        installation_cfg_preference_kvs_init_ecucfg_qt
+    ARXML 
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_kvs_init/${ARA_VERSION_FOLDER}/software_cluster.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_kvs_init/${ARA_VERSION_FOLDER}/machine_manifest.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_kvs_init/${ARA_VERSION_FOLDER}/execution_manifest.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_kvs_init/${ARA_VERSION_FOLDER}/persistency_application_design.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_kvs_init/${ARA_VERSION_FOLDER}/persistency_deployment.arxml
+    PROCESS_NAME
+        persistency_demo
+    SWCL_NAME
+        SWCL_1
+)
+
+data_vrte_generate_flatcfg(
+    OUTDIR
+        "${CMAKE_CURRENT_BINARY_DIR}/gen/kvs_test"
+    TARGET
+        installation_cfg_preference_kvs_test_ecucfg_qt
+    ARXML 
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_kvs_test/${ARA_VERSION_FOLDER}/software_cluster.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_kvs_test/${ARA_VERSION_FOLDER}/machine_manifest.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_kvs_test/${ARA_VERSION_FOLDER}/execution_manifest.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_kvs_test/${ARA_VERSION_FOLDER}/persistency_application_design.arxml
+        ${CMAKE_CURRENT_SOURCE_DIR}/manifest_kvs_test/${ARA_VERSION_FOLDER}/persistency_deployment.arxml
+    PROCESS_NAME
+        persistency_demo
+    SWCL_NAME
+        SWCL_1
+)
+
+data_vrte_bt(
+    NAME
+        installation_cfg_preference_QT
+    SRC
+        installation_cfg_preference_QT.cpp
+    LINKS
+        installation_cfg_preference_fs_init_ecucfg_qt
+        installation_cfg_preference_fs_test_ecucfg_qt
+        installation_cfg_preference_kvs_init_ecucfg_qt
+        installation_cfg_preference_kvs_test_ecucfg_qt
+)

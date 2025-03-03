@@ -1,0 +1,152 @@
+'=================================================================================
+' C O P Y R I G H T
+'---------------------------------------------------------------------------------
+' copyright (c) 2023-2024 by Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=================================================================================
+
+@startuml
+box "Host Machine / Python " #LightBlue
+    participant binary_test.py as bt
+    participant TedFacade as facade
+    participant TedCom as tedcom
+    participant TedExmPlugin as exm
+    participant TedComPhmPlugin as com
+end box
+box "Target / C++ Binary (Test Framework)" #LightGreen
+    participant "Tester Daemon (TED)" as ted
+    participant "phmtest plugin" as phmtestplugin
+    participant "exm plugin" as exmplugin
+    participant "mock process-state-client lib" as exmlib
+end box
+box "Target / C++ Binary (Production)" #LightGreen
+    participant phmlib
+    participant phmd
+end box
+
+ted -> ted: create Command Queue
+activate ted
+deactivate ted
+
+=== Event Flow Definition ==
+
+bt -> facade ++: setup(event_flow)
+loop event in event_flow
+    alt event == CheckpointReport
+        facade -> tedcom ++ : enter_plugin_mode("phm")
+        return
+            facade -> com ++ : add_checkpoint_to_cmd_queue(checkpointid)
+            com -> ted ++ : socket: phm.fdq cp <checkpointid>
+                ted -> phmtestplugin ++ : execCmd(..)
+                return queue.push(new CheckpointCmd(...))
+            return
+        return
+        facade -> tedcom ++ : exit_plugin_mode("phm")
+        return
+    else event == CheckpointReportInLoop
+        facade -> tedcom ++ : enter_plugin_mode("phm")
+        return
+        loop number of checkpoints
+            facade -> com ++ : add_checkpoint_to_cmd_queue(checkpointid)
+                com -> ted ++ : socket: phm.fdq cp <checkpointid>
+                    ted -> phmtestplugin ++ : execCmd(..)
+                    return queue.push(new CheckpointCmd(...))
+                return
+            return
+            alt Use busy wait
+                facade -> com ++ : add_busy_wait_to_cmd_queue(waitTime)
+                    com -> ted ++: socket: phm.fdq busywait <waitTime>
+                        ted -> phmtestplugin ++: execCmd(..)
+                        return queue.push(new BusyWaitCmd(delay))
+                    return
+                return
+            else use delay
+                facade -> com ++ : add_delay_to_cmd_queue(delay)
+                    com -> ted ++: socket: phm.fdq dly <delay>
+                        ted -> phmtestplugin ++: execCmd(..)
+                        return queue.push(new DelayCmd(delay))
+                    return
+                return
+            end alt
+        end loop
+        facade -> tedcom ++ : exit_plugin_mode("phm")
+        return
+    else event == Delay
+        facade -> tedcom ++: enter_plugin_mode("phm")
+        return
+        facade -> com ++: add_delay_to_cmd_queue(delay)
+            com -> ted ++: socket: phm.fdq dly <delay>
+                ted -> phmtestplugin ++: execCmd(..)
+                return queue.push(new DelayCmd(delay))
+            return
+        return
+        facade -> tedcom ++ : exit_plugin_mode("phm")
+        return
+    else event == BusyWait
+        facade -> tedcom ++: enter_plugin_mode("phm")
+        return
+        facade -> com ++: add_busy_wait_to_cmd_queue(waitTime)
+            com -> ted ++: socket: phm.fdq busywait <waitTime>
+                ted -> phmtestplugin ++: execCmd(..)
+                return queue.push(new BusyWaitCmd(waitTime))
+            return
+        return
+        facade -> tedcom ++ : exit_plugin_mode("phm")
+        return
+    else event == ProcessEvents
+        facade -> tedcom ++ : enter_plugin_mode("exm")
+        return
+        loop for each process event
+            facade -> exm ++ : add_posix_process(processEvent)
+                exm -> ted ++: socket: exm.pp <asrPath> <stateid> <fgstatePath> 
+                    ted -> exmplugin ++ : execCmd(...)
+                    return queue.push(new PosixProcessCmd(...))
+                return
+            return
+        end loop
+        facade -> tedcom ++ : exit_plugin_mode("exm")
+        return
+    end alt
+end loop
+return
+
+=== Event Flow Execution ==
+
+bt -> facade ++: start_flow()
+    facade -> tedcom ++: start_cmd_queue_execution
+        tedcom -> ted ++: socket: 13
+
+        loop cmd in Command queue
+            ted -> ted: cmd->execute
+
+            note over ted
+            Commands are executed in the order they were inserted (FIFO).
+            Timestamps are taken during each command execution.
+            end note
+
+            alt cmd == CheckpointCmd
+                ted -> phmlib ++: ReportCheckpoint(id)
+                    phmlib -> phmd ++
+                    return
+                return
+            else cmd == PosixProcessCmd
+                ted -> exmlib ++: shmem.write(posixProcess)
+                return
+            end alt
+        end loop
+
+        return
+    return
+return
+
+... ... ...
+
+phmd -> exmlib ++: GetNextChangedPosixProcess()
+return PosixProcess
+
+@enduml

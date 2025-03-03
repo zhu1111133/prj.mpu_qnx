@@ -1,0 +1,23 @@
+@startuml
+start
+
+:Client initiates deserialization;
+
+:Call deserialize on RootDeserializer;
+note right: Handling Root Object
+
+while (Nested Members?) is (yes)
+  :Call deserialize on NestedDeserializer;
+  :Check if member is primitive;
+
+  if (Primitive Type) then (yes)
+    :Deserialize primitive value;
+  else (no)
+    :Return to check for nested members;
+  endif
+endwhile
+
+:Complete deserialization of Root Object;
+
+stop
+@enduml

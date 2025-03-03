@@ -1,0 +1,82 @@
+@startuml State update in NetworkMode of CN Sequence
+title "State update in NetworkMode of CN Sequence"
+
+skinparam backgroundcolor transparent
+skinparam Shadowing false
+participant CNmChannel
+participant CModeFsm
+participant CNetworkModeState
+participant CRepeatMsgSubState
+participant CNormalSubState
+participant CReadyToSleepSubState
+participant CNmTimer
+
+CNmChannel -> CModeFsm : process(isRequested, isMessageCame)
+CModeFsm -> CNetworkModeState : process(isRequested, isMessageCame)
+
+alt nmPnHandleMultipleNetworkRequests is true
+    alt request changed from NoCom to FullCom
+        alt current state is Repeat Message State
+            note over CNetworkModeState
+                Retransition to Repeat Message State
+            end note
+
+            CNetworkModeState -> CRepeatMsgSubState : OnEntry()
+
+            CRepeatMsgSubState -> CNmTimer : isValidId()
+            alt isValidId() == false
+                CRepeatMsgSubState -> CNmTimer : registerTimer()
+                CRepeatMsgSubState -> CNmTimer : startTimer()
+            else
+                CRepeatMsgSubState -> CNmTimer : isRunning()
+                alt isRunning() == false
+                    CRepeatMsgSubState -> CNmTimer : startTimer()
+                else
+                    CRepeatMsgSubState -> CNmTimer : restartTimer()
+                    note over CNmTimer
+                        Restart Repeat Message Timer
+                    end note
+                end
+            end
+
+            note over CNetworkModeState, CReadyToSleepSubState
+                Start sending NM messages (including immediate)
+            end note
+        else current state is Ready Sleep State
+            note over CNetworkModeState
+                Transition from Ready Sleep State to Repeat Message State
+            end note
+
+            CNetworkModeState -> CRepeatMsgSubState : OnEntry()
+
+            CRepeatMsgSubState -> CNmTimer : isValidId()
+            alt isValidId() == false
+                CRepeatMsgSubState -> CNmTimer : registerTimer()
+                CRepeatMsgSubState -> CNmTimer : startTimer()
+                note over CNmTimer
+                    Start Repeat Message Timer
+                end note
+            else
+                CRepeatMsgSubState -> CNmTimer : isRunning()
+                alt isRunning() == false
+                    CRepeatMsgSubState -> CNmTimer : startTimer()
+                    note over CNmTimer
+                        Start Repeat Message Timer
+                    end note
+                else
+                    CRepeatMsgSubState -> CNmTimer : restartTimer()
+                end
+            end
+
+            note over CNetworkModeState, CReadyToSleepSubState
+                Start sending NM messages (including immediate)
+            end note
+        end
+    end
+end
+
+note over CNmChannel, CNmTimer
+    No change thereafter
+end note
+
+@enduml

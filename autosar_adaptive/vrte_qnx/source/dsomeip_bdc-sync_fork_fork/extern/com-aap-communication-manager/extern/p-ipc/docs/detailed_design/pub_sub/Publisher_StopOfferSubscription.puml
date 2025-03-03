@@ -1,0 +1,46 @@
+@startuml Detailed_Publish_StopOfferSubscription_Sequence
+!pragma teoz true
+
+title Publisher API: StopOfferSubscription
+
+box Process A
+    participant "User (Sender)" as UserPub
+    participant Publisher
+    participant "PublisherPtmpLayer (app layer)" as PublisherPtmpLayer
+    participant "PtpEndpoint (protocol)" as PtpEndpointPub
+end box
+
+box Process B
+    participant "PtpEndpoint (protocol)" as PtpEndpointSub
+    participant "SubscriberPtpLayer (app layer)" as SubscriberPtpLayer
+    participant "User (Receiver)" as UserSub
+end box
+
+activate UserPub
+UserPub -> Publisher : stopOfferSubscription()
+activate Publisher
+Publisher -> PublisherPtmpLayer: stopOfferSubscription(endpoint)
+activate PublisherPtmpLayer
+loop for every active subscriber
+PublisherPtmpLayer -> PtpEndpointPub: send(UnsubscriptionNotificationPdu)
+activate PtpEndpointPub
+PtpEndpointPub -> PtpEndpointPub: prepare pdu in protocol layers
+PtpEndpointPub ---> PtpEndpointSub: send pdu via network layer (shm ipc MW sockets, etc.)
+return
+end
+return
+return
+deactivate UserPub
+
+activate PtpEndpointSub
+PtpEndpointSub -> SubscriberPtpLayer: process msg in lower layers /\nforward to app layer\nreceive(...)
+activate SubscriberPtpLayer
+SubscriberPtpLayer -> SubscriberPtpLayer: update subscription state\n to SubscriptionPending
+SubscriberPtpLayer -> UserSub: userFunction(SubscriberPublicState)
+activate UserSub
+UserSub -> UserSub: process \nstate \nchange
+return
+return
+deactivate PtpEndpointSub
+
+@enduml

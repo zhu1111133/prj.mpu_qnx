@@ -1,0 +1,35 @@
+@startuml 
+
+title Persistency::initPersistency()
+
+start
+while(getCfgHandle() returns a valid handle)
+   
+   if (Create InstanceSpecifier for the config) then (successful)
+      if (type of the config) then ("KVS")
+         :create KVS;
+         :add KVS to persistencyKvsMap;
+         :call KVS.update() to install the KVS;
+      else ("FS")
+         :create FS;
+         :add FS to persistencyFsMap;
+         :call FS.update() to install the FS;
+      endif
+      if (Error occurred) then (true)
+         :return Error;
+         end
+      else (no error)
+      endif
+   else (failed)
+      :return Error;
+      end
+   endif
+endwhile
+
+if(result) then (failed)
+else (valid)
+   :savePersistencyVersion();
+endif 
+stop
+
+@enduml

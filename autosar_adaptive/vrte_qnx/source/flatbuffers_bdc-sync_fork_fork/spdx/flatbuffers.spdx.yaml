@@ -1,0 +1,22 @@
+SPDXID: SPDXRef-DOCUMENT
+creationInfo:
+  created: '2023-12-13T15:24:41Z'
+  creators:
+    - 'Organization: Robert Bosch GmbH'
+dataLicense: CC0-1.0
+documentNamespace: https://etas.com/spdx-oss-component-7ba882d7-00eb-4fe0-af6a-90b307935bf8
+name: SPDX Document for OSS component flatbuffers
+packages:
+  - SPDXID: SPDXRef-PACKAGE-flatbuffers-33281e54-2a13-4177-980a-bda620607072
+    downloadLocation: NONE
+    filesAnalyzed: false
+    homepage: https://github.com/google/flatbuffers
+    licenseConcluded: NONE
+    licenseDeclared: Apache-2.0
+    name: flatbuffers
+    versionInfo: 1.12.0
+relationships:
+  - relatedSpdxElement: SPDXRef-PACKAGE-flatbuffers-33281e54-2a13-4177-980a-bda620607072
+    relationshipType: DESCRIBES
+    spdxElementId: SPDXRef-DOCUMENT
+spdxVersion: SPDX-2.3

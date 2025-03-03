@@ -1,0 +1,24 @@
+@startuml
+
+Title FGM deprecated recovery action logic
+
+component "EXM" as exm
+component "PHM" as phm
+
+rectangle "STM" as stm {
+
+    component "RecoveryAction" as recact
+
+    rectangle "FGM" as fgm {
+        component "StateClient" as stateclient
+    }
+
+    file "ARXML Config" as arxml <<Flatbuffers>>
+
+    phm <-> recact : Error information
+    recact <--> fgm : Error information
+    stateclient <-> exm
+    fgm <-> arxml : Error information
+}
+
+@enduml

@@ -1,0 +1,222 @@
+@startuml
+
+'
+
+title "\nConfig Reader Interface Overview\n"
+
+
+
+class ClientFlatConfig
+{
+    +getSomeipProvidedInstance(InstanceId id, string interfaceName)
+    +getSomeipRequiredInstance(InstanceId id, string interfaceName)
+    +getIpcProvidedInstance(InstanceId id, string interfaceName)
+    +getIpcRequiredInstance(InstanceId id, string interfaceName)
+}
+
+class ProvidedSomeipInstance
+{
+    string name
+    uint16 instanceId
+    SomeipDeployment deployment
+    E2EProtectionProps eventProtectionProps
+    E2EProtectionProps methodProtectionProps
+    SignalTriggeringToEventMap signalTriggeringToEventMap
+}
+
+class RequiredSomeipInstance
+{
+    string name
+    uint16 instanceId
+    uint32 requiredMinVersion
+    bool minimumMinorVersionFlag
+    SomeipDeployment deployment
+    BlacklistVersion blacklistVersions
+    E2EProtectionProps eventProtectionProps
+    E2EProtectionProps methodProtectionProps
+    SignalTriggeringToEventMap signalTriggeringToEventMap
+}
+
+class ProvidedImplicitInstance
+{
+    uint16 instanceId
+    ImplicitDeployment deployment
+}
+
+class RequiredImplicitInstance
+{
+    uint16 instanceId
+    uint32 requiredMinVersion
+    bool minimumMinorVersionFlag
+    ImplicitDeployment deployment
+}
+
+ClientFlatConfig ..> ProvidedSomeipInstance
+ClientFlatConfig ..> RequiredSomeipInstance
+ClientFlatConfig ..> ProvidedIpcInstance
+ClientFlatConfig ..> RequiredIpcInstance
+ClientFlatConfig ..> ProvidedImplicitInstance
+ClientFlatConfig ..> RequiredImplicitInstance
+
+class ProvidedIpcInstance
+{
+    string name
+    uint16 instanceId
+    IpcDeployment deployment
+}
+
+class RequiredIpcInstance
+{
+    string name
+    uint16 instanceId
+    uint32 requiredMinVersion
+    bool minimumMinorVersionFlag
+    IpcDeployment deployment
+    BlacklistVersion blacklistVersions
+}
+
+class SomeipDeployment
+{
+    string serviceInterfaceName
+    uint16 serviceId
+    uint8 majorVersion
+    uint32 minorVersion
+    SomeipEvent events
+    SomeipMethod methods
+    SomeipField fields
+}
+
+class IpcDeployment
+{
+    string serviceInterfaceName
+    uint16 serviceId
+    uint8 majorVersion
+    uint32 minorVersion
+    IpcEvent events
+    IpcMethod methods
+    IpcField fields
+}
+
+ProvidedSomeipInstance ..> SomeipDeployment
+RequiredSomeipInstance ..> SomeipDeployment
+ProvidedIpcInstance ..> IpcDeployment
+RequiredIpcInstance ..> IpcDeployment
+
+class SomeipEvent
+{
+    string name
+    uint16 id
+    uint32 maxSerializationSize
+    uint32 maxPublisherSlots
+    uint32 maxSubscriberSlots
+    enum <TransportLayerProtocolEnum> transportProtocol
+    uint32 segmentLength
+    bool sessionHandling
+    bool signalBased
+}
+
+class SomeipMethod
+{
+    string name
+    uint16 id
+    uint32 requestMaxSerializationSize
+    uint32 responseMaxSerializationSize
+    uint32 maxSlots
+}
+
+class SomeipField
+{
+    string name
+    bool hasNotifier
+    bool hasGetter
+    bool hasSetter
+    SomeipEvent notifier
+    SomeipMethod getter
+    SomeipMethod setter
+}
+
+SomeipDeployment ..> SomeipEvent
+SomeipDeployment ..> SomeipMethod
+SomeipDeployment ..> SomeipField
+
+class IpcEvent
+{
+    string name
+    uint16 id
+    uint32 maxSerializationSize
+    uint32 maxPublisherSlots
+    uint32 maxSubscriberSlots
+}
+
+class IpcMethod
+{
+    string name
+    uint16 id
+    uint32 requestMaxSerializationSize
+    uint32 responseMaxSerializationSize
+    uint32 maxSlots
+}
+
+class IpcField
+{
+    string name
+    bool hasNotifier
+    bool hasGetter
+    bool hasSetter
+    IpcEvent notifier
+    IpcMethod getter
+    IpcMethod setter
+}
+
+IpcDeployment ..> IpcEvent
+IpcDeployment ..> IpcMethod
+IpcDeployment ..> IpcField
+
+class ImplicitDeployment
+{
+    string serviceInterfaceName
+    uint16 serviceId
+    uint8 majorVersion
+    uint32 minorVersion
+    ImplicitEvent events
+    ImplicitMethod methods
+    ImplicitField fields
+}
+
+ProvidedImplicitInstance ..> ImplicitDeployment
+RequiredImplicitInstance ..> ImplicitDeployment
+
+class ImplicitEvent
+{
+    string name
+    uint16 id
+    uint32 maxSerializationSize
+    uint32 maxPublisherSlots
+    uint32 maxSubscriberSlots
+}
+
+class ImplicitMethod
+{
+    string name
+    uint16 id
+    uint32 requestMaxSerializationSize
+    uint32 responseMaxSerializationSize
+    uint32 maxSlots
+}
+
+class ImplicitField
+{
+    string name
+    bool hasNotifier
+    bool hasGetter
+    bool hasSetter
+    ImplicitEvent notifier
+    ImplicitMethod getter
+    ImplicitMethod setter
+}
+
+ImplicitDeployment ..> ImplicitEvent
+ImplicitDeployment ..> ImplicitMethod
+ImplicitDeployment ..> ImplicitField
+
+@enduml

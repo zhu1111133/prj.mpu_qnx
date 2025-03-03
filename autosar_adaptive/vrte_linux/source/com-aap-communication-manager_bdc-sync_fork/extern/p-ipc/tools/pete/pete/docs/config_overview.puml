@@ -1,0 +1,67 @@
+@startuml pete_overview
+!pragma teoz true
+
+title Configuration Overview (DRAFT)\n
+
+
+class TestConfig<**JSON**> {
+    name
+    type
+    test_dir
+    target_test_dir
+    output_dir
+}
+
+class CommonFilesConfig<**JSON**> {
+
+}
+
+class MachinesConfig<**JSON**> {
+
+}
+
+class MachineConfig {
+    name: str
+    ip_address: str
+    port: int
+    user: str
+    password: str
+    files: List[FileConfig]
+    apps: List[AppConfig]
+}
+
+class MachineServerConfig {
+    type: str
+    fileInterface: str
+}
+
+class AppConfig {
+    name: str
+    src_path: str
+    args: List[str]
+    env: dict[str, str]
+    attributes : List[str]
+}
+
+class FileConfig {
+    src_path: str
+    tgt_path: str
+}
+
+
+
+MachinesConfig *-- MachineServerConfig
+MachinesConfig *-- MachineConfig
+
+TestConfig *-- AppConfig
+TestConfig *-- FileConfig
+TestConfig *-- MachinesConfig
+TestConfig *-right- CommonFilesConfig
+
+CommonFilesConfig *-- FileConfig
+
+MachineConfig .up.> FileConfig
+MachineConfig .up.> AppConfig
+
+
+@enduml

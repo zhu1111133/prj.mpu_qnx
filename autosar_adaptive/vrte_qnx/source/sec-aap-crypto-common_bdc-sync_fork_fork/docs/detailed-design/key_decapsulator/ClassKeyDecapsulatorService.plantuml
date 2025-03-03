@@ -1,0 +1,81 @@
+@startuml
+
+!include ../common/ClassCommonService.plantuml
+
+interface svc::crypto::providers::KeyDecapsulator{
+
+        +{abstract} bool SetKey()
+
+        +{abstract} bool DecapsulateSeed()
+
+        +{abstract} bool DecapsulateKey()
+
+}
+
+
+
+class svc::crypto::providers::wolfssl::KeyDecapsulatorImpl{
+
+        + bool SetKey()
+
+        + bool DecapsulateSeed()
+
+        + bool DecapsulateKey()
+
+        + bool decapsulateSetMaterial()
+
+        + bool decapsulateMaterial()
+
+
+
+        - std::uint32_t m_ActivePrivKeyId
+
+        - keystore::RAMKeyStore& mRamKs
+
+        - std::unique_ptr<std::uint8_t[]> m_EncCipherTxt
+
+        - size_t m_EncCipherTxtSz
+
+        - datastore::kdf::DataWrapper::Sptr mKDFDataWrapper
+
+        - KeyDerivFuncImpl m_KDF
+
+        - DecryptorPrivateImpl mDecryptor
+}
+
+
+
+class svc::crypto::providers::Factory{
+
+        + KeyDecapsulator::Uptr CreateKeyDecapsulator(ara::crypto::ipc::crypto_providers::CryptoProviderId provider,
+
+                                                    datastore::kdf::DataWrapper::Sptr dataWrapper)
+
+}
+
+
+
+class svc::crypto::handlers::KeyDecapsulator{
+
+        +KeyDecapsulator()
+
+        +ara::crypto::ipc::IPCReturnCode handleClientRequest()
+
+
+
+        -ara::crypto::ipc::CryptoDataType* mShmObj;
+
+        -providers::KeyDecapsulator::Uptr mSvc;
+
+}
+
+
+
+svc::crypto::providers::KeyDecapsulator<|-- svc::crypto::providers::wolfssl::KeyDecapsulatorImpl
+
+svc::crypto::providers::Factory ..> svc::crypto::providers::wolfssl::KeyDecapsulatorImpl
+
+svc::crypto::handlers::Handler <|-- svc::crypto::handlers::KeyDecapsulator
+
+svc::crypto::handlers::KeyDecapsulator*-- svc::crypto::providers::KeyDecapsulator
+@enduml

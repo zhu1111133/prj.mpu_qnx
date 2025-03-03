@@ -1,0 +1,184 @@
+@startuml
+
+title StopUpdateSession
+
+actor UCMS as ucm
+box "StateManagement" #LightBlue
+    participant "<<ServiceInterface>>\nUpdateRequest" as ucm_if
+    participant StateMachineManager as smm
+    participant "Persistency Handler" as ph
+    participant "<<StateMachine>>\nagent_01" as agent1
+    participant "<<StateMachine>>\nagent_02" as agent2
+    participant "<<plugin>>\nStateMachine\nService" as smsplugin
+    participant "<<StateMachineService>>\nController" as controller_if
+    participant "<<StateMachine\nService>>\nagent_01" as agent1_if
+    participant "<<StateMachine\nService>>\nagent_02" as agent2_if
+end box
+actor App as app
+
+activate ucm
+activate ucm_if
+activate smm
+activate controller_if
+activate agent1
+activate agent2
+activate agent1_if
+activate agent2_if
+activate smsplugin
+activate app
+
+== Validate call ==
+
+ucm ->> ucm_if: StopUpdateSession()
+note left of ucm_if #FFFF00: SWS_SM_00205
+
+ucm_if -> ucm_if: update_session active?
+group #Pink false
+    ucm_if -->> ucm: kRejected (errorCode=5)
+    note left of ucm_if #FFFF00: SWS_SM_91017, SWS_SM_91010
+end
+
+note right of ucm_if 
+    Please note that kRejected is the only case, where the StateManagement can return an error code
+    to the UCMS. There is no kFailed since the StopUpdateSession() from the UCMS point of view cannot failed.
+
+    After this moment and since the StopUpdateSession() shall be called only after a successful VerifyUpdate()
+    even if errors occur, they are no longer in the scope of the UCMS update session, and they will be 
+    handle via the error recovery mechanisms from EXM and PHM.
+end note 
+
+== Persistency clean-up ==
+
+ucm_if -> ph : setUpdateSessionInactive
+note right of ucm_if #FFFF00: SWS_SM_00204
+activate ph 
+ph -> ph : update session = false
+group #Pink persistency error  
+    ucm_if <-- ph : error
+    note right of ucm_if : kRejected cannot be used anymore for this kind of error!
+    ucm_if -> ucm_if : log error
+else #LightGreen
+    ucm_if <-- ph : OK 
+end 
+deactivate ph
+
+
+== Finalizing update session and unblocking Controller ==
+
+ucm_if ->> smm: EV_EH_STOP_UPDATE
+
+smm -> smm : unblocking controller
+
+group #LightGreen officially finalizing update session 
+    smm ->> controller_if : EV_SMM_UPDATE_SESSION_INACTIVE
+    ucm_if <<-- smm: EV_EH_STOP_UPDATE_SUCCESS
+    ucm <<-- ucm_if : OK
+    note left of ucm_if #FFFF00: SWS_SM_91017
+
+    note across 
+        **This is the moment where the Update Session officially finalizes.**
+        **UCMS receives the OK return and the SMM starts overtaking the controll of all StateMachines.**
+
+        The return to the UCMS StopUpdateSession() call is done at this moment since of the following reasons:
+
+        - Any future error during unblocking the interfaces or during any StateMachineState transition is out of 
+           scope for the UCMS, and no error can be reported to the UCMS any more.
+        - Once the interfaces are unblocked, any RequestState will be accepted and performed (SWS_SM_00647),
+           therefore it would be strange, that the UCMS has not yet received the confirmation of the 
+           StopUpdateSession, but at the same time, the Controller or any other Agent is already performing
+           StateMachineState transitions.
+    end note 
+end 
+
+controller_if -> controller_if : accepting\n incoming requests
+note right of controller_if #FFFF00: SWS_SM_00647
+
+group #LightGreen Controller RequestState(X)
+    controller_if <<- app : RequestState(x)
+    controller_if -> controller_if : accept
+
+    note over controller_if
+        Since the update session finalized, an external request
+        could already "cancel" the current transition to 
+        "AfterUpdate" state from the Controller.
+    end note 
+end 
+
+== Transition to AfterUpdate state ==
+
+smm -> smm : retrieve AfterUpdate\n state from \n Controller
+
+note right of smm 
+    For the current exmple it is "S_OtherState"
+end note 
+
+smm -> smm : unblock incoming\n recovery actions\n for any \n StateMachine
+note right of smm
+    From now on, SMM shall accept any recovery action for any Agent
+    and Controller. See SWS_SM_00647.
+end note 
+
+group transit Controller to AfterUpdate state
+
+    note right of smm
+        This diagram focuses only in the update session.
+
+        Processing "S_OtherState"'s ActionList for the Controller 
+        and Agents are not shown in detailed:
+        - MachineFG::Running
+        - Agent_01::stop
+            - FG50::Off
+            - FG60::Off
+        - Agent_02::start(S_On)
+            - FG1000::On
+            - FG2000::On
+
+        Please refer to the other diagrams for detailed 
+        information about processing ActionItemLists.
+    end note
+
+    smm ->>? : request MachineFG::Running
+    smm ->> smsplugin : EV_EH_SET_SM_SERVICE_INSTANCE;agent_01;STOP
+    smsplugin -> agent1_if : stop interface
+    note left of agent1_if
+        Please note that for the current example, this 
+        interface was blocked due to the VerifyUpdate 
+        phase. See SWS_SM_00649.
+    end note 
+    deactivate agent1_if
+    smm <<-- smsplugin : EV_EH_SET_SM_SERVICE_INSTANCE_SUCCESS;agent_01;STOP
+    smm -> agent1 : stop agent
+    agent1 -> agent1 : stop
+    deactivate agent1
+
+    smm -> agent2 : transit to S_On
+    smm ->> smsplugin : EV_EH_SET_SM_SERVICE_INSTANCE;agent_02;START
+    smsplugin -> agent2_if : start interface
+    agent2_if -> agent2_if : fully unblocked\n accept RequestState
+    note right of agent2_if #FFFF00: SWS_SM_00647
+
+    group #LightGreen Agent2 RequestState(X)
+        agent2_if <<- app : RequestState(x)
+        agent2_if -> agent2_if : accept
+
+        note over agent2_if
+            Since the update session finalized, an external request
+            could already "cancel" the current transition to 
+            "S_On" state from Agent2.
+        end note 
+    end 
+
+    smm <<-- smsplugin : EV_EH_SET_SM_SERVICE_INSTANCE_SUCCESS;agent_02;START
+    agent2 -> agent2 : transition to S_On
+end
+
+group #Pink ActionItem failed
+    note over smm, agent2_if
+        Any error during transitions will trigger Recovery Actions.
+        Please refer to the error handling section and diagrams
+        for more details.
+    end note 
+end 
+
+
+@enduml

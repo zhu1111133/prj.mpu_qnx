@@ -1,0 +1,75 @@
+@startuml
+' OSM_OperationalStateHandling
+' title changes of OSM states depending on other (StateManagement) components
+
+box "StateManagement" #lightblue
+participant "CM" order 3
+participant "OSM" order 2
+participant "EH" order 1
+end box
+participant "Component 1" order 5
+
+participant "Component 2" order 6
+
+"Component 1" -[hidden]> "Component 2"
+note right
+Pre-condiiton is that 
+the StM components 
+are registered at the 
+CurrentOperationalState() 
+Property
+end note
+
+"EH" -[#Black]> "OSM" : speed(fast)
+note left
+Not all events at which 
+OSM is registered to, 
+will trigger an 
+new Operational Sate, a 
+new Operational State 
+can be triggered 
+after receiving a group of 
+Events
+end note
+"Component 1" -[#Black]> "CM" : getState(Comp1)
+"OSM" -[#Black]> "OSM" : ComputeNewOperationalSate()
+"Component 2" -[#Black]> "CM" : getState(Comp2)
+"OSM" -[#Black]> "EH" : CurrentOperationalState(A)
+"OSM" -[#Black]> "CM" : CurrentOperationalState(A)
+"CM" -[#Black]> "CM" : Internal_logic()
+"CM" -[#Black]> "Component 1" : getState(Comp1, State W)
+"Component 1" -[#Black]> "CM" : getSate(Comp1)
+"CM" -[#Black]> "Component 2" : getState(Comp2, State B)
+"CM" -[#Black]> "OSM" : CMStateReached(A)
+"Component 2" -[#Black]> "CM" : getState(Comp2)
+"OSM" -[#Black]> "EH" : eventB(param)
+note right 
+OSM can send events 
+on its own according 
+to its configuration
+end note
+"EH" -[#Black]> "OSM" : speed(fast)
+note left
+Not all events at which 
+OSM is registered to, 
+will trigger an 
+new Operational Sate, a 
+new Operational State 
+can be triggered 
+after receiving a group of 
+Events
+end note
+"EH" -[#Black]> "OSM" : turningLightON(right)
+"EH" -[#Black]> "OSM" : turningLightOFF(right)
+"OSM" -[#Black]> "EH" : eventA(param)
+"EH" -[#Black]> "OSM" : speed(slow)
+"OSM" -[#Black]> "OSM" : ComputeNewOperationalSate()
+"OSM" -[#Black]> "CM" : CurrentOperationalState(U)
+"CM" -[#Black]> "CM" : Internal_logic()
+"OSM" -[#Black]> "EH" : CurrentOperationalState(U)
+"CM" -[#Black]> "Component 1" : getState(Comp1, State T)
+"Component 1" -[#Black]> "CM" : getState(Comp1)
+"CM" -[#Black]> "Component 2" : getState(Comp2, State X)
+"Component 2" -[#Black]> "CM" : getState(Comp2)
+"CM" -[#Black]> "OSM" : CMStateReached(U)
+@enduml

@@ -1,0 +1,53 @@
+meta:
+  schema:
+    version: 1
+
+packages:
+  - name: iam-common
+    software-binaries:
+      conanfile:
+        filename: conanfile.py
+    software-tests:
+      unit:
+        conanfile:
+          filename: conanfile_unittest.py
+        build-test-environment-command: ${PYTHON} tests/TestFramework/ut_setup.py -p ${VARIANT_PATH} -v ${VARIANT} -d ${DOMAIN}
+        run-tests-command:
+          command: ${PYTHON} ut_run.py --pytestFileOrFolder test_UT.py
+          working-directory: _ut
+        result-path: _ut/_test_reports/ut_reports
+        runtime-dependencies-descriptor: conan_settings.py:unittest_runtime_dependencies
+      component:
+        # Example with execution of setup script by conanfile.
+        conanfile:
+          filename: conanfile_componenttest.py
+        build-test-environment-command: ${PYTHON} tests/TestFramework/ct_setup.py -p ${VARIANT_PATH} -v ${VARIANT} -d ${DOMAIN}
+        run-tests-command:
+          command: ${PYTHON} ct_run.py --pytestFileOrFolder test_SCT.py
+          working-directory: _ct
+        result-path: _ct/_test_reports/ct_reports/
+        runtime-dependencies-descriptor: conan_settings.py:comptest_runtime_dependencies
+      binary:
+        conanfile:
+          filename: conanfile_binarytest.py
+        build-test-environment-command: ${PYTHON} tests/TestFramework/bt_setup.py -p ${VARIANT_PATH} -v ${VARIANT} -d ${DOMAIN}
+        run-tests-command:
+          command: ${PYTHON} bt_run.py --pytestFileOrFolder test_BT.py
+          working-directory: _bt
+        result-path: _bt/_test_reports/bt_reports/
+        runtime-dependencies-descriptor: conan_settings.py:binarytest_runtime_dependencies
+    sca:
+      exclude-directories:
+        - "_build/*"
+        - "tests/*"
+        - "tools/*"
+      exclude-file-patterns:
+        - "*/_*/*"
+    code-coverage:
+      exclude-file-patterns:
+        - "*/tests/*"
+        - "*/_bin/*"
+        - "*/_build/*"
+#documentation:
+#  conanfile:
+#    filename: conanfile-doc.py

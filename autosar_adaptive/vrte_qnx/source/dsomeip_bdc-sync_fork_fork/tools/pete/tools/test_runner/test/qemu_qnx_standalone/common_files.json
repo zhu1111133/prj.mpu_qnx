@@ -1,0 +1,8 @@
+{
+    "template" : "CommonFilesIntTest",
+    "name": "CommonFilesIntTest01",
+    "files": [
+        "comment: dummy file to be listed in script",
+        {"srcPath": "../dummy.txt", "tgtPath": "/opt/vrte/dummy.txt"}
+    ]
+}

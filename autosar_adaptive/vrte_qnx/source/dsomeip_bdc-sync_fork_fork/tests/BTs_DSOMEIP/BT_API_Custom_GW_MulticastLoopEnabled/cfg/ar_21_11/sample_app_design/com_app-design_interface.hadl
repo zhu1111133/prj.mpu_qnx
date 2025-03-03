@@ -1,0 +1,9 @@
+import aubist.com_app.types.RadarObjects
+
+
+package aubist.com_app {
+	interface radarSwcInterface namespace aubist.com_app {
+		event brakeEvent of RadarObjects
+		event parkingBrakeEvent of RadarObjects
+	}
+}

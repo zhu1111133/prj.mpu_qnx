@@ -1,0 +1,9 @@
+{
+    "files":
+    [
+        {"srcPath": "dummy_common.txt", "tgtPath": "/opt/vrte"},
+        {"srcPath": "RouDi", "tgtPath": "/opt/vrte/bin"},
+        {"srcPath": "someip_domain_gateway", "tgtPath": "/opt/vrte/bin"},
+        {"srcPath": "service_discovery_manager", "tgtPath": "/opt/vrte/bin"}
+    ]
+}

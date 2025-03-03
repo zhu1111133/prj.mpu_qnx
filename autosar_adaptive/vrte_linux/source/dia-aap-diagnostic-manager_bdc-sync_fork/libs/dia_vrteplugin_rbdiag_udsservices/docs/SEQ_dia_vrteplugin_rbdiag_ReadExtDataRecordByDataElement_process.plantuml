@@ -1,0 +1,92 @@
+@startuml
+'@copyright 2022-2023 ETAS GmbH. All rights reserved.
+
+title Execution of ara::diag ReadExtDataRecordByDataElement based on ara::com
+skinparam wrapWidth 200
+
+participant ExtendedDataCollectionStrategy
+box DM
+participant "dia::vrteplugin::rbdiag::udsservices::\nReadExtDataRecordByDataElement" as service_handler
+participant "dia::vrteplugin::rbdiag::udsservices::\nAraComUdsServiceHandlerWrapper" as proxy_wrapper
+participant "bosch::vrte::dia::rb_diag_udsservices::ara_com::servicehandler::\nproxy::ServiceHandlerProxy" as proxy
+participant uCore
+end box
+
+== Runtime ==
+ExtendedDataCollectionStrategy->>service_handler: ReadExtDataRecordByDataElement
+rnote right ExtendedDataCollectionStrategy
+ReadExtDataRecordByDataElement is an internal service (not triggered by UDS tester)
+endrnote
+service_handler->service_handler++: vProcessRequest
+service_handler->proxy_wrapper++: process(this, araDiagInstanceSpecifier, UdsServiceRequest(UdsServiceRequestType::ReadDataElement, ara::core::Span<const uint8_t>(request_data), oDiagMsgBuffer().getMessage()))
+ref over  proxy_wrapper, proxy
+See UDS Service Processing: Runtime
+end ref
+break serviceHandlerProxy not valid
+proxy_wrapper->service_handler++: listener->onServiceResponse({.response_code = kGeneralReject})
+end
+proxy_wrapper->proxy_wrapper: ukernel::setInterfaceListener<IUdsServiceListener>(listener)
+proxy_wrapper->proxy++: process(araDiagInstanceSpecifier, request_id, UdsServiceRequestType::ReadDataElement, ara::core::Vector<const uint8_t>(request_data), MetaInfoType)
+proxy->>skeleton: ara::com method call
+return
+ref over service_handler, proxy_wrapper
+See UDS Service Processing: Runtime
+end ref
+service_handler-->>ExtendedDataCollectionStrategy: NRC_ResponsePending
+...
+
+skeleton->>proxy: ara::com method return
+ref over service_handler, proxy_wrapper, proxy
+See UDS Service Processing: Runtime
+end ref
+alt onServiceResponse called before timeout
+service_handler->service_handler++: onServiceResponse(serviceResponse)
+loop for all DataElements
+alt End of processProxyHandlerList
+alt if data element has FIXED size and Payload Length is not equal to configured value or if data element has variable size and Payload Length is greater than configured value or nrc received
+rnote right service_handler
+Fill the missing data with the padding value 0xFF
+endrnote
+end
+service_handler->service_handler: finalResponse.insert(end,serviceResponse.response_data.begin(), serviceResponse.response_data.end())
+service_handler->service_handler: oDiagMsgBuffer( ).vSetPosResp( )
+service_handler->service_handler: oDiagMsgBuffer( ).vSetDataLength( DIA_C_U8_DATA_START + finalResponse.size( ) )
+service_handler->service_handler: (void) oDiagMsgBuffer( ).setDataArray( DIA_C_U8_DATA_START, finalResponse( ), TotalResponse.begin( ) )
+service_handler->service_handler: vResReadyAndQuit()
+else Not reached end of processProxyHandlerList 
+rnote right service_handler
+All dataElements other than last one will be fixed length and hence shall be checked against fixed value
+endrnote
+alt Payload Length is not equal to configured value nrc received
+rnote right service_handler
+Fill the missing data with the padding value 0xFF
+endrnote
+end
+service_handler->service_handler: finalResponse.insert(end,serviceResponse.response_data.begin(), serviceResponse.response_data.end())
+service_handler->proxy_wrapper++: process(this, araDiagInstanceSpecifier, UdsServiceRequest(UdsServiceRequestType::ReadDataElement, ara::core::Span<const uint8_t>(request_data), oDiagMsgBuffer().getMessage()))
+ref over  proxy_wrapper, proxy
+See UDS Service Processing: Runtime
+end ref
+proxy_wrapper->proxy_wrapper: ukernel::setInterfaceListener<IUdsServiceListener>(listener)
+proxy_wrapper->proxy++: process(araDiagInstanceSpecifier, request_id, UdsServiceRequestType::ReadDataElement, ara::core::Vector<const uint8_t>(request_data), MetaInfoType)
+proxy->>skeleton: ara::com method call
+return
+proxy_wrapper->uCore: pCore->postEvent( std::make_shared<dia::ukernel::Event>( std::string( "ReadByDataElement_ProcessDataElement" ), processEvent ) )
+ref over service_handler, proxy_wrapper
+See UDS Service Processing: Runtime
+end ref
+service_handler-->>ExtendedDataCollectionStrategy: NRC_ResponsePending
+...
+skeleton->>proxy: ara::com method return
+return
+ref over service_handler, proxy_wrapper, proxy
+See UDS Service Processing: Runtime
+end ref
+end
+end
+else no onServiceResponse call before timeout
+service_handler->service_handler: vSendNegativeResponse ( kGeneralReject )
+end
+return
+service_handler-->>ExtendedDataCollectionStrategy : Positive Response / Negative Response
+@enduml

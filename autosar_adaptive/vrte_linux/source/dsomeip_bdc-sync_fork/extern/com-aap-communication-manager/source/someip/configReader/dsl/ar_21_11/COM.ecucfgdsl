@@ -1,0 +1,389 @@
+/// @copyright : 2022 Robert Bosch GmbH. All rights reserved.
+
+structure(COM, 4.2, FBS) {
+	// HINT: Need to start with id 3 due to internal values
+	// string functionCluster(0)
+	// int versionMajor(1)
+	// int versionMinor(2)
+	container<ServiceInterface> ServiceInterfaces(3)
+	container<SomeipServiceInterfaceDeployment> SomeipServiceInterfaceDeployments(4)
+	container<SomeipServiceInstance> SomeipServiceInstances(5)
+	container<ComSecOcToCryptoKeySlotMapping> ComSecOcToCryptoKeySlotMappings(6)
+	container<SecOcSecureComProps> SecOcSecureComProps(7)
+	container<SomeipServiceInstanceToMachineMapping> SomeipServiceInstanceToMachineMappings(8)
+	container<ISignalTriggering> ISignalTriggerings(9)
+	container<PduTriggering> PduTriggerings(10)
+	container<SecuredIPdu> SecuredIPdus(11)
+	container<ServiceInstanceToSignalMapping> ServiceInstanceToSignalMappings(12)
+	
+	node ServiceInterface(ARPATH, 30) {
+		uint majorVersion(1)
+		uint minorVersion(2)
+		container<ServiceInterfaceField> fields(3)
+		container<ServiceInterfaceEvent> events(4)
+	}
+
+	node ServiceInterfaceField(SHORTNAME, 33) {
+		bool hasGetter(1)
+		bool hasNotifier(2)
+		bool hasSetter(3)
+	}
+	
+	node ServiceInterfaceEvent(ARPATH, 34) {
+		string shortName(1)
+	}
+
+	node SomeipServiceInterfaceDeployment(ARPATH, 40) {
+		string shortName(1)
+		uint serviceInterfaceId(2)
+		uint majorVersion(3)
+		uint minorVersion(4)
+		reference<ServiceInterface> serviceInterface(5, MANDATORY)
+		container<SomeipEventDeployment> eventDeployments(6)
+		container<SomeipMethodDeployment> methodDeployments(7)
+		container<SomeipFieldDeployment> fieldDeployments(8)
+	}
+
+	node SomeipEventDeployment(SHORTNAME, 41) {
+		string shortName(1)
+		uint eventId(2)
+		uint serializationSize(3)
+		bool signalBased(4)
+		enum <TransportLayerProtocolEnum> transportProtocol(5)
+		uint maximumSegmentLength(6)
+		reference<ServiceInterfaceEvent> event(7, MANDATORY)
+	}
+
+	node SomeipMethodDeployment(SHORTNAME, 42) {
+		string shortName(1)
+		uint methodId(2)
+		uint serializationSize(3)
+		bool isFireAndForget(4)
+	}
+
+	node SomeipFieldDeployment(SHORTNAME, 43) {
+		string shortName(1)
+		uint get_methodId(2)
+		uint set_methodId(3)
+		uint notifier_eventId(4)
+		reference<ServiceInterfaceField> field(5, MANDATORY)
+		uint serializationSize(6)
+	}
+	
+	node SomeipServiceInstance(ARPATH, 50) {
+		bool isProvider(1)
+		uint serviceInstanceId(2)
+		uint requiredMinorVersion(3)
+		container<ServiceInterfaceElementSecureComConfig> elementSecOcConfigs(4)
+		reference<SomeipServiceInterfaceDeployment> serviceInterfaceDeployment(5, MANDATORY)
+	}
+	
+	node ComSecOcToCryptoKeySlotMapping(ARPATH, 60) {
+	    string crypto_provider(1)
+		string key_slot(2)
+		reference<ServiceInterfaceElementSecureComConfig> serviceElementSecureComConfig(3, MANDATORY)
+	}
+	
+	node ServiceInterfaceElementSecureComConfig(ARPATH, 65) {
+		uint freshnessValueId(1)
+		uint dataId(2)
+		reference<SomeipEventDeployment> event(3)
+		// reference<SomeipFieldDeployment> fieldNotifier(4)
+		// reference<SomeipFieldDeployment> getterCall(5)
+		// reference<SomeipFieldDeployment> getterReturn(6)
+		// reference<SomeipMethodDeployment> methodCall(7)
+		// reference<SomeipMethodDeployment> methodReturn(8)
+		// reference<SomeipFieldDeployment> setterCall(9)
+		// reference<SomeipFieldDeployment> setterReturn(10)
+	}
+	
+	node SecOcSecureComProps(ARPATH, 70) {
+		string authAlgorithm(1)
+		uint authInfoTxLength(2)
+		uint freshnessValueLength(3)
+		uint freshnessValueTxLength(4)
+		uint authenticationBuildAttempts(5)
+		uint authenticationRetries(6)
+	}
+	
+	node SomeipServiceInstanceToMachineMapping(ARPATH, 75) {
+		container<ServiceInstanceRef> serviceInstances(1)
+		reference<SecOcSecureComProps> secureTcp(2)
+		reference<SecOcSecureComProps> secureUdp(3)
+		// reference<SecOcSecureComProps> secureMulticast(4)
+	}
+	
+	node ServiceInstanceRef(SHORTNAME, 76) {
+		reference<SomeipServiceInstance> serviceInstance(1, MANDATORY)
+	}
+	
+	node ISignalTriggering(ARPATH, 80){
+		string shortName(1)	
+	}
+	
+	node PduTriggering(ARPATH, 81) {
+		container<ISignalTriggeringRef> iSignalTriggeringsRefs(1)
+	}
+	
+	node ISignalTriggeringRef(SHORTNAME, 82) {
+    	reference<ISignalTriggering> iSignalTriggering(1, MANDATORY)
+	}
+	
+	node SecuredIPdu(ARPATH, 83) {
+		uint authInfoTxLength(1)
+		uint freshnessValueLength(2)
+		uint freshnessValueTxLength(3)
+		uint dataId(4)
+		uint freshnessValueId(5)
+		uint authenticationBuildAttempts(6)
+		uint authenticationRetries(7)
+		reference<PduTriggering> payload(8, MANDATORY)
+	}
+	
+	node ServiceInstanceToSignalMapping(ARPATH, 84) {
+		reference<SomeipServiceInstance> serviceInstance(1, MANDATORY)
+		container<SignalBasedEventElementToISignalTriggeringMapping> signalBasedMappings(2)
+	}
+	
+	node SignalBasedEventElementToISignalTriggeringMapping(SHORTNAME, 85) {
+		reference<ISignalTriggering> iSignalTriggering(1, MANDATORY)
+		reference<ServiceInterfaceEvent> event(2, MANDATORY)
+	}
+}
+
+transform(COM, 4.2) {
+
+	file "com__SWCL_1" {
+		
+		entrypoint ProvidedSomeipServiceInstance new SomeipServiceInstances {
+			set isProvider = true
+			set serviceInstanceId
+			set serviceInterfaceDeployment
+			foreach secureComConfigs new elementSecOcConfigs {
+				set freshnessValueId
+				set dataId
+				set event
+				// set fieldNotifier
+				// set getterCall
+				// set getterReturn
+				// set methodCall
+				// set methodReturn
+				// set setterCall
+				// set setterReturn
+			}
+		}
+		entrypoint RequiredSomeipServiceInstance new SomeipServiceInstances {
+			set isProvider = false
+			if requiredServiceInstanceId == null {
+				set serviceInstanceId = 65535
+			} else if requiredServiceInstanceId == "ALL" {
+				set serviceInstanceId = 65535
+			} else if requiredServiceInstanceId == "ANY" {
+				set serviceInstanceId = 65535
+			} else {
+				set serviceInstanceId = requiredServiceInstanceId
+			}
+			if requiredMinorVersion == null {
+				set requiredMinorVersion = 4294967295
+			} else if requiredMinorVersion == "ANY" {
+				set requiredMinorVersion = 4294967295
+			} else {
+				set requiredMinorVersion
+			}
+			set serviceInterfaceDeployment
+			foreach secureComConfigs new elementSecOcConfigs {
+				set freshnessValueId
+				set dataId
+				set event
+				// set fieldNotifier
+				// set getterCall
+				// set getterReturn
+				// set methodCall
+				// set methodReturn
+				// set setterCall
+				// set setterReturn
+			}
+		}
+		
+		entrypoint ComSecOcToCryptoKeySlotMapping new ComSecOcToCryptoKeySlotMappings {
+			set serviceElementSecureComConfig
+			set key_slot = cryptoKeySlot.shortName
+			set crypto_provider = cryptoKeySlot.cryptoAlgId
+		}
+		
+		entrypoint SecOcSecureComProps new SecOcSecureComProps {
+			set authAlgorithm
+			set authInfoTxLength
+			set freshnessValueLength
+			set freshnessValueTxLength
+			set authenticationBuildAttempts = sdg(it, "authenticationBuildAttempts")?:1
+			set authenticationRetries = sdg(it, "authenticationRetries")?:1
+		}
+		
+		entrypoint SomeipServiceInstanceToMachineMapping new SomeipServiceInstanceToMachineMappings {
+			
+			foreach serviceInstances new serviceInstances {
+				set serviceInstance = it
+			}
+			
+//			var secureMulticastCount = 0
+			foreach secOcComPropsForMulticasts {
+				fatal "secOcComPropsForMulticasts currently not supported!"
+//				if secureMulticastCount >= 1 {
+//					error "Only one secOcComPropsForMulticasts configuration allowed per SomeipServiceInstanceToMachineMapping"
+//				}
+//				set secureMulticast = it
+//				secureMulticastCount = secureMulticastCount + 1
+			}
+			// set secureMulticast = null
+			
+			set secureTcp = secureComPropsForTcp
+			set secureUdp = secureComPropsForUdp
+		}
+		
+		entrypoint ISignalTriggering new ISignalTriggerings {
+			set shortName
+		}
+		
+		entrypoint PduTriggering new PduTriggerings {
+    		foreach iSignalTriggerings new iSignalTriggeringsRefs {
+    			set iSignalTriggering
+    		}
+    	}
+    	
+    	entrypoint SecuredIPdu new SecuredIPdus {
+    		on authenticationProps {
+    			set authInfoTxLength
+    		}
+    		on freshnessProps {
+    			set freshnessValueLength
+    			set freshnessValueTxLength
+    		}
+    		on secureCommunicationProps {
+    			set dataId
+    			set freshnessValueId
+				set authenticationBuildAttempts
+				set authenticationRetries
+    		}
+    		set payload
+    	}
+    	
+    	entrypoint ServiceInstanceToSignalMapping new ServiceInstanceToSignalMappings {
+    		set serviceInstance
+    		foreach eventElementMappings new signalBasedMappings {
+    			set iSignalTriggering
+    			on dataPrototypeInServiceInterfaceRef {
+    				if exists(dataPrototype) {
+    					set event = dataPrototype.targetDataPrototype
+    				} else {
+    					set event = elementInImplDatatype.rootDataPrototype
+    				}
+    			}
+    		}
+    	}
+	} 
+	
+	ondemand ServiceInterface new ServiceInterfaces {
+		set majorVersion
+		set minorVersion
+		foreach fields new fields {
+			set hasGetter
+			set hasSetter
+			set hasNotifier
+		}
+		foreach events new events {
+			set shortName
+		}
+	}
+
+	ondemand SomeipServiceInterfaceDeployment new SomeipServiceInterfaceDeployments {
+		set shortName
+		set serviceInterfaceId
+		set serviceInterface
+		set majorVersion = serviceInterfaceVersion.majorVersion
+		set minorVersion = serviceInterfaceVersion.minorVersion
+		foreach eventDeployments is SomeipEventDeployment new eventDeployments {
+			set shortName
+			set eventId
+			set maximumSegmentLength = it.maximumSegmentLength ?:1404
+
+			on event {
+				set serializationSize = sdg(it, "size")?:10240
+			}
+			
+			var isSignalBased = false
+			if exists(it.serializer) {
+				isSignalBased = it.serializer.uppercase() == "SIGNAL-BASED"
+			}
+			set signalBased = isSignalBased
+			set transportProtocol
+			set event
+		}
+		
+		foreach methodDeployments is SomeipMethodDeployment new methodDeployments {
+			set shortName
+			set methodId
+			on method {
+				var isFF = isFireAndForgetMethod(it)
+				set isFireAndForget = isFF
+				var serSize = sdg(it, "size")?:10240
+				if isFF {
+					if !methodHasInArgs(it) {
+						serSize = 0
+					}
+				}
+				set serializationSize = serSize
+			}
+		}
+		
+		foreach fieldDeployments is SomeipFieldDeployment new fieldDeployments {
+			set shortName
+			set get_methodId = get.methodId
+			set set_methodId = set.methodId
+			set notifier_eventId = notifier.eventId
+			set field
+			on field {
+				set serializationSize = sdg(it, "size")?:10240
+			}
+		}
+	}
+	
+	function isFireAndForgetMethod(ClientServerOperation method) : bool
+	{
+		var isFF = true
+		on method {
+			// This is not ideal. To deduce if a method is FF, we should look at fireAndForget configuration not at the arguments
+			foreach arguments {
+				// If atleast one argument has direction OUT or INOUT, then the method is not FF
+				if it.direction == "OUT" {
+					isFF = false
+				}
+				if it.direction == "INOUT" {
+					isFF = false
+				}
+			}
+		}
+		return isFF
+	}
+	
+	function methodHasInArgs(ClientServerOperation method) : bool
+	{
+		var hasInArgs = false
+		on method {
+			foreach arguments {
+				if it.direction == "IN" {
+					hasInArgs = true
+				}
+			}
+		}
+		return hasInArgs
+	}
+	
+	validate Referrable with 
+		"com.bosch.vrte.adaptive.constraints.serviceinterface",
+		"com.bosch.vrte.adaptive.constraints.serviceinstance",
+		"com.bosch.vrte.adaptive.constraints.serviceinterfacedeployment" {
+		do check(it)
+	}
+	
+}

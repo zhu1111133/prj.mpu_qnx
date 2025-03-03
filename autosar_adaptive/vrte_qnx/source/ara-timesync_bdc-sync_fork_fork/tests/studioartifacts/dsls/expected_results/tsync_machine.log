@@ -1,0 +1,18 @@
+WARN  ** VRTE_AS_237: The AUTOSAR standard has declared attribute <ipV6PathMtuEnabled> of <EthernetCommunicationConnector> as removed for <EthernetCommunicationConnector EthernetCommunicationConnector>, hence it should not be used anymore. [Infos] </ARRoot/MachineDesign/EthernetCommunicationConnector>.  : config_ar-21-11.arxml
+ERROR ** VRTE_AS_161: The attribute <moduleInstantiations> of <Machine> is missing from <Machine Machine2> but at least one LogAndTraceModuleInstantion is mandatory. [Infos] </ARRoot/Machine2>.  : config_ar-21-11.arxml
+WARN  ** VRTE_AS_161: The attribute <communicationConnector> of <Global Time Eth Master> is missing from <GlobalTimeEthMaster GlobalTimeEthMaster3> but declared mandatory in the Adaptive AUTOSAR meta-model.  Please check the VRTE documentation of this domain in case you face problems in this area. [Infos] </ARRoot/GlobalTimeDomain3/GlobalTimeEthMaster3>.  : config_ar-21-11.arxml
+WARN  ** VRTE_AS_161: The attribute <isSystemWideGlobalTimeMaster> of <Global Time Eth Master> is missing from <GlobalTimeEthMaster GlobalTimeEthMaster3> but declared mandatory in the Adaptive AUTOSAR meta-model.  Please check the VRTE documentation of this domain in case you face problems in this area. [Infos] </ARRoot/GlobalTimeDomain3/GlobalTimeEthMaster3>.  : config_ar-21-11.arxml
+WARN  ** VRTE_AS_161: The attribute <syncPeriod> of <Global Time Eth Master> is missing from <GlobalTimeEthMaster GlobalTimeEthMaster3> but declared mandatory in the Adaptive AUTOSAR meta-model.  Please check the VRTE documentation of this domain in case you face problems in this area. [Infos] </ARRoot/GlobalTimeDomain3/GlobalTimeEthMaster3>.  : config_ar-21-11.arxml
+WARN  ** VRTE_AS_161: The attribute <communicationConnector> of <Global Time Eth Slave> is missing from <GlobalTimeEthSlave GlobalTimeEthSlave3> but declared mandatory in the Adaptive AUTOSAR meta-model.  Please check the VRTE documentation of this domain in case you face problems in this area. [Infos] </ARRoot/GlobalTimeDomain3/GlobalTimeEthSlave3>.  : config_ar-21-11.arxml
+WARN  ** VRTE_FS_0127 No moduleInstantiations found in machine2/TSYNC__Machine2
+       at RootEntryPoint for Machine (src/ecucfgdsl/TSYNC_MACHINE.ecucfgdsl:141)
+ERROR ** VRTE_FS_0127 GlobalTimeEthMaster must have a valid reference to communication connector
+       at OnDemandEntryPoint for GlobalTimeDomain (src/ecucfgdsl/TSYNC_MACHINE.ecucfgdsl:155)
+ERROR ** VRTE_FS_0127 IS-SYSTEM-WIDE-GLOBAL-TIME-MASTER element not defined for GlobalTimeEthMaster
+       at OnDemandEntryPoint for GlobalTimeDomain (src/ecucfgdsl/TSYNC_MACHINE.ecucfgdsl:159)
+ERROR ** VRTE_FS_0127 SYNC-PERIOD element not defined for GlobalTimeEthMaster
+       at OnDemandEntryPoint for GlobalTimeDomain (src/ecucfgdsl/TSYNC_MACHINE.ecucfgdsl:163)
+ERROR ** VRTE_FS_0127 GlobalTimeEthSlave must have a valid reference to communication connector
+       at OnDemandEntryPoint for GlobalTimeDomain (src/ecucfgdsl/TSYNC_MACHINE.ecucfgdsl:185)
+ERROR ** VRTE_FS_0127 fupDataIDLists for GlobalTimeDomain 'GlobalTimeDomain3' must contain exactly 16 or 0 elements
+       at OnDemandEntryPoint for GlobalTimeDomain (src/ecucfgdsl/TSYNC_MACHINE.ecucfgdsl:231)

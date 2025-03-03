@@ -1,0 +1,8 @@
+package RB.VRTE.StateManagement {
+    interface<DiagnosticEcuResetInterface> DiagnosticEcuResetInterface
+
+    component stm_component_ecureset_request 
+    {
+        provide PP_EcuResetRequest for DiagnosticEcuResetInterface
+    }
+}

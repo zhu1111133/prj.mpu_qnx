@@ -1,0 +1,19 @@
+@startuml
+
+package CryptoLibrary <<Rectangle>> {
+  class ObjectAllocator
+}
+
+class ara::crypto::cryp::ObjectAllocator{
+        +void* AllocCryptoContext()
+        +void FreeCryptoContext()
+        +void* AllocCryptoProvider()
+        +void FreeCryptoProvider()
+        +void* AllocCryptoPrimitiveId()
+        +void FreeCryptoPrimitiveId()
+        +ara::crypto::ObjectAllocator& GetObjectAllocator()
+
+        -ObjectAllocatorImpl* mImpl;
+}
+
+@enduml

@@ -1,0 +1,158 @@
+@startuml Config data structure class diagram
+skinparam ClassAttributeIconSize 0
+
+class CConfigManager{
+}
+class CMachineDesignConfig {
+    +m_pncPrepareSleepTimer
+    +m_pnResetTimer    
+}
+class CNmInstantiationConfig {
+    +m_serviceInstanceId
+    +m_partialNetworkList
+    +m_vlanList
+}
+class CPartialNetworkConfig {
+    +m_ident
+}
+class CVlanConfig {
+    +m_ipv4Address
+}
+class CUdpNmClusterConfig {
+    +m_nmPncParticipation
+    +m_networkConfigurarionList
+    +m_nmCbvPosition
+    +m_nmImmediateNmCycleTime
+    +m_nmImmediateNmTransmissions
+    +m_nmMsgCycleTime
+    +m_nmNetworkTimeout
+    +m_nmNidPosition
+    +m_nmRepeatMessageTime
+    +m_nmUserDataLength
+    +m_nmUserDataOffset
+    +m_nmWaitBusSleepTime
+    +m_udpNmNodeList
+}
+class CNetworkConfigurationConfig {
+    +m_ipv4MulticastIpAddress
+    +m_udpPort
+}
+class CUdpNmNodeConfig {
+    +m_nmNodeId
+    +m_allNmMessagesKeepAwake
+    +m_ipv4Address
+    +m_nmMsgCycleOffset
+    +m_nmPnHandleMultipleNetworkRequests
+}
+class CSystemConfig {
+    +m_pncVectorLength
+    +m_pncVectorOffset
+}
+class CPncMappingConfig {
+    +m_ident
+    +m_pncIdentifier
+    +m_physicalChannelList
+}
+class CPhysicalChannelConfig {
+    +m_networkEndpointList
+}
+class CNetworkEndpointConfig {
+    +m_ipv4Address
+}
+
+class CNmChannelConfig {
+    +m_nmPncParticipation
+    +m_nmMsgCycleTime
+    +m_nmNetworkTimeout
+    +m_nmRepeatMessageTime
+    +m_nmWaitBusSleepTime
+    +m_nmMsgCycleOffset
+    +m_nmLocalAddress
+    +m_nmRemoteAddress
+    +m_nmRemotePort
+    +m_nmCbvPosition
+    +m_nmNidPosition
+    +m_nmUserDataLength
+    +m_nmUserDataOffset
+    +m_nmNodeId
+    +m_allNmMessagesKeepAwake
+    +m_pncVectorLength
+    +m_pncVectorOffset
+    +m_pncIdentifiers
+    +m_nmImmediateNmCycleTime
+    +m_nmImmediateNmTransmissions
+    +m_nmPnHandleMultipleNetworkRequests
+}
+class CNmPartialStateMachineConfig {
+    +m_pncPrepareSleepTimer
+    +m_pnResetTimer
+    +m_ident
+    +m_physicalChannelIPList
+    +m_pncIdentifier
+}
+class CNmNetworkHandleConfig {
+    +m_serviceInstanceId
+    +m_pnIdentList
+    +m_vlanIpAddressList
+}
+
+class CConfigReader{
+}
+class CNmConfig{
+}
+class CNmMachineCfg <<static>> {
+}
+note left #LightGoldenRodYellow: Prepare parsed data for each purpose
+class CUdpClient{
+}
+class CUdpServer{
+}
+class CUdpInterface{
+}
+class CNmChannel{
+}
+class CNmMessage{
+}
+class CNmPnStateMachine {
+}
+
+CConfigManager o-> CConfigReader : use
+note right #LightGoldenRodYellow: parse nm_config.json
+
+CConfigManager "1" *-l- "0..1" CMachineDesignConfig
+
+CConfigManager "1" *-l- "0..*" CNmInstantiationConfig
+CNmInstantiationConfig "1" *-d- "0..*" CPartialNetworkConfig
+CNmInstantiationConfig "1" *-d- "0..*" CVlanConfig
+
+CConfigManager "1" *-l- "0..*" CUdpNmClusterConfig
+CUdpNmClusterConfig "1" *-d- "1" CNetworkConfigurationConfig
+CUdpNmClusterConfig "1" *-d- "0..*" CUdpNmNodeConfig
+
+CConfigManager "1" *-l- "0..1" CSystemConfig
+
+CConfigManager "1" *-l- "0..*" CPncMappingConfig
+CPncMappingConfig "1" *-d- "0..*" CPhysicalChannelConfig
+CPhysicalChannelConfig "1" *-d- "0..*" CNetworkEndpointConfig
+
+CNmMachineCfg o-u-> CConfigManager
+CNmConfig "1" *-- "0..*" CNmChannelConfig
+CNmConfig "1" *-- "0..*" CNmPartialStateMachineConfig
+CNmConfig "1" *-- "0..*" CNmNetworkHandleConfig
+
+CNmConfig -u-> CNmMachineCfg
+'CNmConfig <-d- CUdpClient
+CNmMain o-u-> CNmNetworkHandleConfig
+CNmChannel o-u-> CNmChannelConfig
+CNmPnStateMachine o-u-> CNmPartialStateMachineConfig
+CNmMessage o-u-> CNmChannelConfig
+CUdpClient o-u-> CNmChannelConfig
+CUdpServer o-u-> CNmChannelConfig
+'CNmConfig -d-> CUdpServer
+CUdpClient -d-|> CUdpInterface
+CUdpServer -d-|> CUdpInterface
+'CNmConfig -d-> CNmChannel
+'CNmConfig -d-> CNmMessage
+'CNmConfig -d-> CNmPnStateMachine
+
+@enduml

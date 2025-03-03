@@ -1,0 +1,702 @@
+type supertype;
+type default;
+type default_rules;
+
+#test types
+type SecPolA_t;
+type SecPolB_t;
+type SecPolC_t;
+
+#Placed in: INIT FS - BOOT SCRIPT
+type pci_server_t;
+type qldr_t;
+type devb_umass_t;
+type io_usb_otg_t;
+type devc_serhsu_t;
+type mount_t;
+type secpolgen_t;
+type slogger_t;
+type login_t;
+
+#Placed in: STARTUP.SH/STARTUP_DEBUG
+type startup_Debug_t;
+type explorer_t;
+type pipe_t;
+type random_t;
+type devc_pty_t;
+type dumper_t;
+type sboxinit_t;
+type if_up_t;
+type ifconfig_t;
+# type pps_t; # For what is this used?
+type io_pkt_v6_hc_t; # Change all to io_pkt_v6_hc_t 
+type sshd_t;
+type qconn_t;
+type sysresmon_t;
+
+#Placed in: CONFIG.SH
+type config_sh_t;
+
+#Placed in: TCPIP_STARTUP_CFG.SH
+type TcpIp_Startup_Cfg_sh_t;
+type route_t;
+
+# Used Dynamic Abilities 
+ability iofunc/chown;
+ability iofunc/dup;
+ability iofunc/exec;
+ability vfs/mount-blk;
+ability network/interface/setpriv;
+ability network/route/set;
+ability network/bind/privport;
+# NOT YET Used Dynamic Abilities 
+ability fsevmgr/qnxext;
+ability fsevmgr/recurse;
+ability ioaudio/capturerestricted;
+ability ioaudio/playbackrestricted;
+ability iofunc/read;
+ability io-gpio/all/dev/gpio/control;
+ability network/interface/getpriv;
+ability network/socket/rawsock;
+ability vfs/fs-control;
+ability vfs/hook-control;
+ability vfs/pregrow;
+ability vfs/relearn;
+ability vfs/stats-clear;
+#ability INTERRUPTEVENT;
+
+allow_attach supertype {
+    /...
+    /
+    /nfs
+    /nfs/_test_bin_qnx_x86_64
+    /dev/socket
+    /dev/socket/2
+    /dev/socket/17
+    /dev/socket/1
+    /dev/socket/24
+    /dev/socket/autoconnect
+    /dev/socket/config
+    /dev/socket/pppmgr
+    /
+    /dev/console
+    /dev/crypto
+    /dev/bpf
+    /dev/bpf0
+    /dev/socket/pppmgr
+    /dev/tun0
+    /dev/tun1
+    /dev/tun2
+    /dev/tun3
+    /dev/tap
+    /dev/tty
+    /dev/ttyp*
+    /dev/ptyp*
+    /dev/tymem
+    /dev/hd0
+    /dev/hd0t177
+    /dev/hd0t177.1
+};
+
+allow_link supertype {
+    /...
+    /
+    /nfs
+    /nfs/_test_bin_qnx_x86_64
+    /dev/socket
+    /dev/socket/2
+    /dev/socket/17
+    /dev/socket/1
+    /dev/socket/24
+    /dev/socket/autoconnect
+    /dev/socket/config
+    /dev/socket/pppmgr
+    /
+    /dev/console
+    /dev/crypto
+    /dev/bpf
+    /dev/bpf0
+    /dev/socket/pppmgr
+    /dev/tun0
+    /dev/tun1
+    /dev/tun2
+    /dev/tun3
+    /dev/tap
+    /dev/tty
+    /dev/ttyp*
+    /dev/ptyp*
+    /dev/tymem
+    /dev/hd0
+    /dev/hd0t177
+    /dev/hd0t177.1
+};
+
+allow_attach SecPolA_t {
+    /
+};
+
+allow_attach SecPolB_t {
+    /...
+};
+
+allow_attach SecPolC_t {
+    /...
+};
+
+allow_attach pci_server_t{
+    /dev/pci
+};
+
+allow_attach devb_umass_t{
+    /dev/hd0
+    /dev/hd0t178
+    /dev/hd0t179
+    /dev/hd0t178.1
+    /
+    /home
+};
+
+allow_attach io_usb_otg_t{
+    /dev/usb/io-usb-otg
+    /dev/usb/ctrl
+    /dev/usb/devu-hcd-xhci.so
+};
+
+allow_attach devc_serhsu_t{
+    /dev/ser3
+    /dev/ser1
+};
+
+allow_attach secpolgen_t {
+    /dev/secpolgenerate/...
+    /dev/name/local/_tracelog
+};
+
+allow_attach pipe_t {
+    /
+    /dev/pipe
+};
+
+allow_attach random_t {
+    /dev/random
+    /dev/urandom
+};
+
+allow_attach devc_pty_t {
+    /dev/ttyp*
+    /dev/ptyp*
+};
+
+allow_attach slogger_t{
+    /dev/name/local/slogger2
+    /dev/slog
+    /dev/slog2/notify
+    /dev/slog2/stdout
+    /dev/slog2/stderr
+    /dev/console
+};
+
+allow_attach dumper_t{
+    /proc/dumper
+};
+
+allow_attach io_pkt_v6_hc_t{
+    /dev/socket/2
+    /dev/socket/17
+    /dev/socket/1
+    /dev/socket/24
+    /dev/socket/autoconnect
+    /dev/socket/config
+    /
+    /dev/crypto
+    /dev/bpf
+    /dev/bpf0
+    /dev/socket/pppmgr
+    /dev/tun0
+    /dev/tun1
+    /dev/tun2
+    /dev/tun3
+    /dev/tap
+};
+
+allow_attach qconn_t{
+    /dev/profiler
+};
+
+#all types are not granted 10 default abilities by default any longer
+allow default_rules self:ability {};
+
+#this sets default type (id=0) as a null set (proved on VM)
+allow default self : ability {};
+#EOL deny root nonroot inherit lock
+
+allow supertype self:ability{
+    #static abilities
+    able_create
+    able_priv
+    aps_root
+    channel_connect
+    child_newapp
+    chroot
+    clockperiod
+    clockset
+    confset
+    connection
+    cpumode
+    default_timer_tolerance
+    event
+    fork
+    getid
+    interrupt
+    io
+    keydata
+    mac_policy
+    map_fixed
+    mem_add
+    mem_global
+    mem_lock
+    mem_peer
+    mem_phys
+    mem_special
+    pathspace
+    path_trust
+    pgrp
+    power
+    priority
+    prot_exec
+    prot_write_and_exec
+    public_channel
+    qnet
+    qvm
+    rconstraint
+    reboot
+    rlimit
+    rlimit_peer
+    rsrcdbmgr
+    runstate
+    runstate_burst
+    sandbox
+    schedule
+    session
+    setgid
+    settypeid:explorer_t,pipe_t,random_t,devc_pty_t,sboxinit_t,if_up_t,io_pkt_v6_hc_t,sshd_t,qconn_t,sysresmon_t,supertype,dumper_t,ifconfig_t,mount_t,route_t,SecPolA_t,SecPolB_t,SecPolC_t
+    setuid
+    signal
+    spawn
+    spawn_setgid
+    spawn_setuid
+    srandom
+    swap
+    timer
+    trace
+    umask
+    v86
+    wait
+    xprocess_query
+    xthread_threadctl
+    #dynamic abilities
+    fsevmgr/qnxext
+    fsevmgr/recurse
+    ioaudio/capturerestricted
+    ioaudio/playbackrestricted
+    iofunc/chown
+    iofunc/dup
+    iofunc/exec
+    iofunc/read
+    io-gpio/all/dev/gpio/control
+    network/bind/privport
+    network/interface/getpriv
+    network/interface/setpriv
+    network/route/set
+    network/socket/rawsock
+    vfs/fs-control
+    vfs/hook-control
+    vfs/mount-blk
+    vfs/pregrow
+    vfs/relearn
+    vfs/stats-clear
+    nonroot
+    INTERRUPTEVENT
+};
+
+allow  SecPolA_t self : ability {
+   #channel_connect
+    PRIORITY
+    SPAWN
+    fork
+    map_fixed
+    pathspace
+    prot_exec
+    public_channel
+    pgrp
+    iofunc/exec
+    nonroot
+};
+
+allow  SecPolB_t self : ability {
+    PRIORITY
+    #CHANNEL_CONNECT
+    MAP_FIXED
+    PROT_EXEC
+    pgrp
+    nonroot
+};
+
+allow  SecPolC_t self : ability {
+    #PRIORITY:100
+    SPAWN
+    #CHANNEL_CONNECT
+    PROT_EXEC
+    MAP_FIXED
+    nonroot
+};
+
+allow pci_server_t self : ability {
+    PROT_EXEC
+    MAP_FIXED
+    CHANNEL_CONNECT #2,1
+    IO
+    RSRCDBMGR
+    MEM_PHYS
+    MEM_PEER
+    PUBLIC_CHANNEL
+    PATHSPACE
+    PRIORITY:100
+    nonroot
+};
+
+allow devb_umass_t self : ability {
+    PROT_EXEC
+    MAP_FIXED
+    CHANNEL_CONNECT #2,1
+    IO
+    MEM_PHYS
+    XTHREAD_THREADCTL
+    ABLE_CREATE
+    PUBLIC_CHANNEL
+    PATHSPACE
+    RSRCDBMGR
+    PRIORITY:100,255
+    nonroot
+};
+
+allow io_usb_otg_t self : ability {
+    PROT_EXEC
+    MAP_FIXED
+    MEM_PHYS
+    PUBLIC_CHANNEL
+    PATHSPACE
+    CHANNEL_CONNECT
+    IO
+    XTHREAD_THREADCTL:11
+    PRIORITY:255
+    nonroot
+};
+
+allow devc_serhsu_t self : ability {
+    PROT_EXEC
+    MAP_FIXED
+    MEM_PHYS
+    PATHSPACE
+    RSRCDBMGR
+    CHANNEL_CONNECT
+    PUBLIC_CHANNEL
+    IO
+    PRIORITY:100
+    SESSION
+    KEYDATA
+    iofunc/exec
+    nonroot
+};
+
+allow mount_t self : ability {
+    #PRIORITY:100
+    SPAWN
+    CHANNEL_CONNECT
+    vfs/mount-blk
+    PROT_EXEC
+    MAP_FIXED
+    iofunc/exec
+    nonroot
+};
+
+allow secpolgen_t self:ability {
+    pathspace
+    mem_phys
+    prot_exec
+    interrupt:2147418112
+    io
+    trace
+    map_fixed
+    public_channel
+    signal:0
+};
+
+allow pipe_t self:ability{
+#   channel_connect
+    map_fixed
+    pathspace
+    prot_exec
+    public_channel
+    iofunc/exec
+    nonroot
+};
+
+allow random_t self:ability{
+    channel_connect
+    map_fixed
+    pathspace
+    prot_exec
+    public_channel
+    iofunc/exec
+    nonroot
+};
+
+allow random_t self:ability{
+    #priority:100
+};
+
+allow devc_pty_t self:ability{
+#   channel_connect
+    io
+    map_fixed
+    pathspace
+    prot_exec
+    public_channel
+    rsrcdbmgr
+    iofunc/exec
+    nonroot
+};
+
+allow slogger_t self : ability {
+    PROT_EXEC
+    MAP_FIXED
+    PUBLIC_CHANNEL
+    PATHSPACE
+    SETUID:0
+    SETGID:0
+    XPROCESS_QUERY:0
+    iofunc/chown
+    nonroot
+};
+
+allow slogger_t self : ability {
+    CHANNEL_CONNECT:devb_umass_t,supertype
+    SETUID:99
+    PRIORITY:100
+};
+
+allow explorer_t self:ability{
+    PROT_EXEC
+    IO
+    MAP_FIXED
+    CHANNEL_CONNECT
+    iofunc/exec
+    nonroot
+};
+
+allow dumper_t self:ability{
+    PATHSPACE
+    PROT_EXEC
+    MAP_FIXED
+    PUBLIC_CHANNEL
+    iofunc/exec
+    nonroot
+};
+
+allow sboxinit_t self:ability{
+    PROT_EXEC
+    # CLOCKPERIOD
+    MAP_FIXED
+    CHANNEL_CONNECT
+    iofunc/exec
+    nonroot
+};
+
+allow if_up_t self:ability{
+    PROT_EXEC
+    MAP_FIXED
+    CHANNEL_CONNECT
+    iofunc/exec
+    nonroot
+};
+
+allow ifconfig_t self:ability{
+    PROT_EXEC
+    MAP_FIXED
+    #PRIORITY:100 #its unused nonroot
+    iofunc/exec
+    network/interface/setpriv
+    nonroot
+};
+
+allow sysresmon_t self:ability{
+    PROT_EXEC
+    MAP_FIXED
+    CHANNEL_CONNECT
+    iofunc/exec
+    nonroot
+};
+
+allow io_pkt_v6_hc_t self:ability{
+    PATHSPACE
+    MEM_PHYS
+    PROT_EXEC
+    INTERRUPT
+    IO
+    #PRIORITY
+    MAP_FIXED
+    PUBLIC_CHANNEL
+    ABLE_CREATE
+    CHANNEL_CONNECT
+    iofunc/exec
+    nonroot
+};
+
+allow sshd_t self:ability{
+    FORK
+    PROT_EXEC
+    PGRP
+    MAP_FIXED
+    CHANNEL_CONNECT
+    iofunc/exec
+    iofunc/read
+    network/bind/privport
+    nonroot
+};
+
+allow qconn_t self:ability{
+    PATHSPACE
+    PROT_EXEC
+    IO
+    #PRIORITY
+    MAP_FIXED
+    PUBLIC_CHANNEL
+    CHANNEL_CONNECT
+    iofunc/exec
+    iofunc/read
+    nonroot
+};
+
+allow route_t self:ability{
+    PROT_EXEC
+    MAP_FIXED
+    #PRIORITY:100
+    CHANNEL_CONNECT
+    iofunc/exec
+    network/route/set
+    nonroot
+};
+
+allow login_t self:ability{
+    #static abilities
+    able_create
+    able_priv
+    aps_root
+    channel_connect
+    child_newapp
+    chroot
+    clockperiod
+    clockset
+    confset
+    connection
+    cpumode
+    default_timer_tolerance
+    event
+    fork
+    getid
+    interrupt
+    io
+    keydata
+    mac_policy
+    map_fixed
+    mem_add
+    mem_global
+    mem_lock
+    mem_peer
+    mem_phys
+    mem_special
+    pathspace
+    path_trust
+    pgrp
+    power
+    priority
+    prot_exec
+    prot_write_and_exec
+    public_channel
+    qnet
+    qvm
+    rconstraint
+    reboot
+    rlimit
+    rlimit_peer
+    rsrcdbmgr
+    runstate
+    runstate_burst
+    sandbox
+    schedule
+    session
+    setgid
+    setuid
+    signal
+    spawn
+    spawn_setgid
+    spawn_setuid
+    srandom
+    swap
+    timer
+    trace
+    umask
+    v86
+    wait
+    xprocess_query
+    xthread_threadctl
+    #dynamic abilities
+    fsevmgr/qnxext
+    fsevmgr/recurse
+    ioaudio/capturerestricted
+    ioaudio/playbackrestricted
+    iofunc/chown
+    iofunc/dup
+    iofunc/exec
+    iofunc/read
+    io-gpio/all/dev/gpio/control
+    network/bind/privport
+    network/interface/getpriv
+    network/interface/setpriv
+    network/route/set
+    network/socket/rawsock
+    vfs/fs-control
+    vfs/hook-control
+    vfs/mount-blk
+    vfs/pregrow
+    vfs/relearn
+    vfs/stats-clear
+    nonroot
+};
+
+allow {supertype}{default supertype SecPolA_t SecPolB_t SecPolC_t slogger_t pci_server_t devb_umass_t io_usb_otg_t devc_serhsu_t mount_t secpolgen_t pipe_t random_t devc_pty_t ifconfig_t if_up_t sboxinit_t dumper_t explorer_t io_pkt_v6_hc_t sshd_t qconn_t sysresmon_t}:channel connect;
+allow {SecPolA_t}{}:channel connect;
+allow {SecPolB_t}{}:channel connect;
+allow {SecPolC_t}{}:channel connect;
+allow {slogger_t}{random_t}:channel connect;
+allow {pci_server_t}{slogger_t devb_umass_t}:channel connect;
+allow {devb_umass_t}{slogger_t io_usb_otg_t}:channel connect;
+allow {io_usb_otg_t}{slogger_t pci_server_t}:channel connect;
+allow {devc_serhsu_t}{slogger_t pci_server_t devb_umass_t}:channel connect;
+allow {mount_t}{devb_umass_t io_pkt_v6_hc_t}:channel connect;
+#allow {secpolgen_t}{}:channel connect;
+#allow {pipe_t}{}:channel connect;
+allow {random_t}{slogger_t devb_umass_t}:channel connect;
+#allow {devc_pty_t}{}:channel connect;
+allow {ifconfig_t}{devb_umass_t io_pkt_v6_hc_t}:channel connect;
+allow {if_up_t}{supertype devb_umass_t io_pkt_v6_hc_t}:channel connect;
+allow {sboxinit_t}{slogger_t devb_umass_t io_pkt_v6_hc_t}:channel connect;
+#allow {dumper_t}{}:channel connect;
+allow {explorer_t}{slogger_t devb_umass_t}:channel connect;
+allow {io_pkt_v6_hc_t}{slogger_t pci_server_t devb_umass_t random_t}:channel connect;
+allow {sshd_t}{devb_umass_t random_t io_pkt_v6_hc_t}:channel connect;
+allow {qconn_t}{devb_umass_t io_pkt_v6_hc_t}:channel connect;
+allow {sysresmon_t}{slogger_t devb_umass_t}:channel connect;
+allow {route_t}{devb_umass_t io_pkt_v6_hc_t}:channel connect;
+allow {login_t}{supertype slogger_t pci_server_t devb_umass_t io_usb_otg_t devc_serhsu_t mount_t secpolgen_t pipe_t random_t devc_pty_t ifconfig_t if_up_t sboxinit_t dumper_t explorer_t io_pkt_v6_hc_t sshd_t qconn_t sysresmon_t}:channel connect;

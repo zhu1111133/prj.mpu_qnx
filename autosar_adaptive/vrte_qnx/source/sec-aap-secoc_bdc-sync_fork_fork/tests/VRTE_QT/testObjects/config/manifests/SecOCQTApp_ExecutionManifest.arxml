@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00049.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>FlexibleSafety</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>Executables</SHORT-NAME>
+                  <ELEMENTS>
+                    <EXECUTABLE>
+                      <SHORT-NAME>SecOC_QTExecutable</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="path">/invalid/just/for/testing</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <BUILD-TYPE>BUILD-TYPE-DEBUG</BUILD-TYPE>
+                      <LOGGING-BEHAVIOR>USES-LOGGING</LOGGING-BEHAVIOR>
+                      <MINIMUM-TIMER-GRANULARITY>0.123</MINIMUM-TIMER-GRANULARITY>
+                      <REPORTING-BEHAVIOR>DOES-NOT-REPORT-EXECUTION-STATE</REPORTING-BEHAVIOR>
+                      <ROOT-SW-COMPONENT-PROTOTYPE>
+                        <SHORT-NAME>RSCP_SecOC_QTUser</SHORT-NAME>
+                        <APPLICATION-TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/RB/VRTE/SWC_SecOC_QTApp</APPLICATION-TYPE-TREF>
+                      </ROOT-SW-COMPONENT-PROTOTYPE>
+                    </EXECUTABLE>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>Processs</SHORT-NAME>
+                  <ELEMENTS>
+                    <PROCESS-TO-MACHINE-MAPPING-SET>
+                      <SHORT-NAME>ProcMachineMapSet_SecOC_QTApp</SHORT-NAME>
+                      <PROCESS-TO-MACHINE-MAPPINGS>
+                        <PROCESS-TO-MACHINE-MAPPING>
+                          <SHORT-NAME>ProcMachineMap_SecOC_QTApp</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/RB/VRTE/Machines/FlexibleSafety</MACHINE-REF>
+                          <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processs/SecOC_QTProcess</PROCESS-REF>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                      </PROCESS-TO-MACHINE-MAPPINGS>
+                    </PROCESS-TO-MACHINE-MAPPING-SET>
+                    <PROCESS>
+                      <SHORT-NAME>SecOC_QTProcess</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="uid">0</SD>
+                            <SD GID="gid">0</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <DESIGN-REF DEST="PROCESS-DESIGN">/RB/VRTE/PD_SecOC_QTApp</DESIGN-REF>
+                      <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/FlexibleSafety/Executables/SecOC_QTExecutable</EXECUTABLE-REF>
+                      <NUMBER-OF-RESTART-ATTEMPTS>3</NUMBER-OF-RESTART-ATTEMPTS>
+                      <PRE-MAPPING>false</PRE-MAPPING>
+                      <STATE-DEPENDENT-STARTUP-CONFIGS>
+                        <STATE-DEPENDENT-STARTUP-CONFIG S="">
+                          <FUNCTION-GROUP-STATE-IREFS>
+                            <FUNCTION-GROUP-STATE-IREF>
+                              <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                              <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Restart</TARGET-MODE-DECLARATION-REF>
+                            </FUNCTION-GROUP-STATE-IREF>
+                            <FUNCTION-GROUP-STATE-IREF>
+                              <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                              <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/StartUp</TARGET-MODE-DECLARATION-REF>
+                            </FUNCTION-GROUP-STATE-IREF>
+                            <FUNCTION-GROUP-STATE-IREF>
+                              <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                              <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Shutdown</TARGET-MODE-DECLARATION-REF>
+                            </FUNCTION-GROUP-STATE-IREF>
+                          </FUNCTION-GROUP-STATE-IREFS>
+                          <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/VRTE/FlexibleSafety/StartupConfigSets/Dummy_rb_secoc_StartupConfigSet_rb_secoc_StartupConfig</STARTUP-CONFIG-REF>
+                        </STATE-DEPENDENT-STARTUP-CONFIG>
+                      </STATE-DEPENDENT-STARTUP-CONFIGS>
+                    </PROCESS>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>StartupConfigSets</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="_conversion">
+                        <SDG GID="STARTUP-CONFIG">
+                          <SDG GID="SHORT-NAME">
+                            <SD GID="_mixed">Dummy_rb_secoc_StartupConfigSet_rb_secoc_StartupConfig</SD>
+                          </SDG>
+                          <SDG GID="ENVIRONMENT-VARIABLES">
+                            <SDG GID="TAG-WITH-OPTIONAL-VALUE">
+                              <SDG GID="KEY">
+                                <SD GID="_mixed">LD_LIBRARY_PATH</SD>
+                              </SDG>
+                              <SDG GID="VALUE">
+                                <SD GID="_mixed">/opt/vrte/lib</SD>
+                              </SDG>
+                              <SD GID="_mixed" />
+                            </SDG>
+                            <SDG GID="TAG-WITH-OPTIONAL-VALUE">
+                              <SDG GID="KEY">
+                                <SD GID="_mixed">ECUCFG_ENV_VAR_ROOTFOLDER</SD>
+                              </SDG>
+                              <SDG GID="VALUE">
+                                <SD GID="_mixed">/opt/vrte/sec-aap-secoc/etc/ecu-cfg</SD>
+                              </SDG>
+                              <SD GID="_mixed" />
+                            </SDG>
+                            <SD GID="_mixed" />
+                          </SDG>
+                          <SDG GID="PROCESS-ARGUMENTS">
+                            <SDG GID="PROCESS-ARGUMENT">
+                              <SDG GID="ARGUMENT">
+                                <SD GID="_mixed">-k</SD>
+                              </SDG>
+                              <SD GID="_mixed" />
+                            </SDG>
+                            <SDG GID="PROCESS-ARGUMENT">
+                              <SDG GID="ARGUMENT">
+                                <SD GID="_mixed">ecucfg</SD>
+                              </SDG>
+                              <SD GID="_mixed" />
+                            </SDG>
+                            <SD GID="_mixed" />
+                          </SDG>
+                          <SDG GID="TIMEOUT">
+                            <SDG GID="ENTER-TIMEOUT-VALUE">
+                              <SD GID="_mixed">1.1</SD>
+                            </SDG>
+                            <SDG GID="EXIT-TIMEOUT-VALUE">
+                              <SD GID="_mixed">2.2</SD>
+                            </SDG>
+                            <SD GID="_mixed" />
+                          </SDG>
+                          <SD GID="_mixed" />
+                        </SDG>
+                        <SD GID="_path">STARTUP-CONFIG@0/ELEMENTS@2</SD>
+                        <SD GID="_target">org.artop.aal.autosar4500</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <ELEMENTS />
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

@@ -1,0 +1,186 @@
+\@startuml Sequencekeyslot
+
+
+box "sc_svc_keys" 
+        participant "//svc::crypto::handlers//\n**KeySlot**" as Handler
+        participant "//svc::crypto::keystore//\n**KeyStorageProvider**" as KSP
+        participant "//svc::crypto::keystore//\n**KeySlotManager**" as KSManager  
+        participant "//svc::crypto::keystore//\n**RamKeyContainer**" as RamKeyContainer 
+        participant "//svc::crypto::config//\n**IKeyManagerConfig**" as KsConfig
+end box
+
+'***********************open start***************************
+==  KeySlotOpen  ==
+->Handler:handleClientRequest(ReqID::KeySlotOpen)
+activate Handler
+        Handler->KsConfig:fetching kspinstance by using keystorageProviderFactory class using KSHandle.
+        note right of KsConfig
+        ksp instance is created and retruned based on the associated provider, if the a valid keySlotId
+        endnote
+        activate KsConfig
+                activate Handler
+                        KsConfig-->Handler:validHandle
+        deactivate KsConfig
+                        Handler ->Handler:validHandle
+                deactivate Handler
+                        Handler -> KSP :OpenKeySlot(handle,subscribeforUpdate,writable)     
+                activate Handler
+                        activate KSP
+                               
+                                KSP -> KSManager:getRuntimeVersionOfKeySlot    
+                                activate KSP
+                                        activate  KSManager  
+                                                KSP<--KSManager:RuntimeVersion
+                                        deactivate  KSManager  
+                                deactivate KSP
+                                 note right of KSP
+                                when runtimeversion in keyslotable is different than runtimeversion of particular id in keySlotTable  then it will return error
+                                otherwise it will move ahead.
+                                endnote
+                                KSP->KSP:getRuntimeVersionOfKeySlot(keySlot.Id) == keySlot.RuntimeVersion
+                                alt#Gold #PaleGreen Successful case  
+                                 KSP-->KSP:Runtime version is same                  
+                                else #LightPink RuntimeVersion different Than keySlotTable                              
+                                KSP-->Handler:CryptoErrc::kModifiedResource
+                                <--Handler:CryptoErrc::kModifiedResource
+                                end                                        
+                                activate KSP
+                                        activate KSManager
+                                         KSP->KSManager :openKeySlot(keySlot.Id, writeable)
+                                                alt#Gold #PaleGreen Successful case
+                                                 note left of KSManager
+                                                       it will update rw access permission if it is not set as busy already and later increment it's reference count
+                                                        endnote
+                                                                        KSP<--KSManager:Successful
+                                                                                  
+                                                        else #LightPink RW access already set as busy returning error
+                                                        note left of KSManager
+                                                        when slot is busy and rwaccess is true
+                                                        endnote
+                                                        KSP<--KSManager:CryptoErrc::kBusyResource
+                                                        Handler<--KSP:CryptoErrc::kBusyResource
+                                                        <--Handler:CryptoErrc::kBusyResource
+                                                        end                                       
+                                                        
+                                                deactivate KSManager
+                                                KSP->KSP:update IOIHandle with id,runtimeversion,writable \n and instance
+                                                Handler<--KSP:ioiHandle
+                                        deactivate KSP
+                                        Handler<--Handler:NO_ERROR
+                                   deactivate KSP
+                note left of Handler
+                Handleid,Id_1,RefKeyHandleId,ErrorCode  on shared memory will be updated with \n keySlotIoi->Id,keySlotIoi->RuntimeVersion,refhandle and error code respectively
+                endnote               
+                deactivate Handler
+                <--Handler:NO_ERROR
+
+deactivate Handler
+
+
+'***************************open end*********************
+
+'***************************clear start******************
+
+==  KeySlotClear  ==
+->Handler:handleClientRequest(ReqID::KeySlotClear)
+activate Handler
+        Handler->KsConfig:fetching kspinstance by using keystorageProviderFactory class using KSHandle.
+        note right of KsConfig
+        ksp instance is created and retruned based on the associated provider, if the a valid keySlotId
+        endnote
+        activate KsConfig
+                activate Handler
+                        KsConfig-->Handler:validHandle
+        deactivate KsConfig
+                        Handler ->Handler:validHandle
+                deactivate Handler
+        Handler -> KSP :ClearKeySlot(keySlotHandle)    
+                activate Handler
+                                KSP -> KSManager:getRuntimeVersionOfKeySlot    
+                                activate KSP
+                                        activate  KSManager 
+                                                alt#Gold #PaleGreen Successful case
+                                                KSP<--KSManager:RuntimeVersion
+                                                
+                                                else #LightPink RuntimeVersion not available returning error
+                                                KSP<--KSManager:CryptoErrc::kUnreservedResource
+                                                Handler<--KSP:CryptoErrc::kUnreservedResource
+                                                end
+                                
+                                        deactivate  KSManager  
+                                deactivate KSP
+                        KSP -> KSManager:clear(keySlot.Id)
+                        activate KSP
+                                activate KSManager
+                                        note right of KSManager
+                                        it will look for keySlotId in keySlotTable and also check whether rw access
+                                        for this id is busy or not if busy it will return error kModifiedResource
+                                        endnote
+                                        activate KsConfig
+                                                KSManager ->KsConfig:Clear(keySlotId)                                
+                                                note right of KsConfig
+                                              
+                                                To retrieve deployment for given keyslotId which is key-value pair .i.e
+                                                ("SWKeyFile", "/opt/vrte/crypto_daemon/per/type2/customkeyslot1.bin")
+                                                endnote
+                                                KsConfig->KsConfig:getDeployment(keySlotId)
+                                                activate KsConfig 
+                                              
+                                                note right of KsConfig
+                                                here we have retrieved file as found above and later will check
+                                                if it is empty or not 
+                                                endnote
+                                                KsConfig->KsConfig:isFileEmpty(filePath)
+                                                activate KsConfig 
+                                                deactivate KsConfig
+                                                alt #PaleGreen Successful
+                                                note right of KsConfig
+                                                if (!isFileEmpty.Value)
+                                                endnote
+                                                else  #pink Keyfile Empty/corrup returning error
+                                                note right of KsConfig
+                                                KeyFile is empty or corrupt
+                                                endnote
+                                                KSManager<--KsConfig:CryptoErrc::kResourceFault
+                                                KSP<--KSManager:CryptoErrc::kResourceFault
+                                                Handler<--KSP:CryptoErrc::kResourceFault
+                                                end
+                                                note right of KsConfig
+                                                As we do not  delete metadata of file so we write to buffer and then write back to file
+                                                endnote
+                                                KsConfig->KsConfig:outfile.Write()
+                                                alt #PaleGreen #successful
+                                                        note right of KsConfig
+                                                        Writing to file was successful
+                                                        endnote
+                                                else #pink TargetSlot is not wrtiable returning error
+                                                note right of KsConfig
+                                                if target slot not writable
+                                                endnote
+                                                 KSManager<--KsConfig:CryptoErrc::kUnreservedResource
+                                                KSP<--KSManager:CryptoErrc::kUnreservedResource
+                                                Handler<--KSP:CryptoErrc::kUnreservedResource
+                                        end
+                                        deactivate KsConfig
+                                        deactivate KsConfig
+                                        activate RamKeyContainer      
+                                                KSManager->RamKeyContainer:DecrementRefCount
+                                                KSManager<--RamKeyContainer:decrementRefCount
+                                        deactivate RamKeyContainer
+                                        note right of KSManager
+                                        Update KSP info like cacheHandle,IsEmpty,version
+                                        endnote
+                                         KSP<--KSManager:NO_ERROR
+                                deactivate KSManager                                     
+                                Handler<--KSP:NO_ERROR
+                deactivate KSP    
+        deactivate Handler
+        Handler<--Handler:NO_ERROR
+        <--Handler:NO_ERROR
+         note left of Handler
+                ErrorCode  on shared memory will be updated with error code returned
+        endnote   
+deactivate Handler
+
+'***********************clear end*****************************
+@endumls

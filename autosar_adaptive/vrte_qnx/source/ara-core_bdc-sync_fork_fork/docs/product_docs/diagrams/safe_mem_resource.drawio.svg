@@ -1,0 +1,129 @@
+<svg host="65bd71144e" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="771px" height="291px" viewBox="-0.5 -0.5 771 291" content="&lt;mxfile&gt;&lt;diagram id=&quot;zW2VPHLr3eOyP__u_qFm&quot; name=&quot;Page-1&quot;&gt;7VjbctMwEP2azMBDGF/qkD6m6YWHMnSaMtBHYSu2QJaMLCcxX8+uJSW+QVtaKDMw02mkI+1K2j17SSbhMt9dKFJkb2VC+STwkt0kPJ0Ege+HHnwgUhskCn0DpIoldtMBWLFv1IJWLq1YQsvORi0l16zogrEUgsa6gxGl5La7bS1599SCpHQArGLCh+gHlujMoPPIO+BvKEszd7Lv2ZWcuM0WKDOSyG0LCs8m4VJJqc0o3y0pR+M5uxi58x+s7i+mqND3EQiMwIbwyr7tLc2lqgG7pqWsVAx2DrylFDEtNNpKyRyBSXACf/5rGL9QlNMNEdqcrFHgE4m/FFJpmrycBDMOdzn5pGCU4qiR7YOntSA5i9EmWip0APiKcxkTzaRoJqlUTGd4/M1WTi/ppqHViqaKpgSOgsk5w1u8uLlcnY8djC/sgwvUQdZ43uDt1km6dp7fZkzTVUFinG+B3aAg0zmHmd+8rG9+65ENBVvsWpB1xwWVOdXNmXYVosGI2NgI55Yq2wPTjhyfshbL3D5iyZ3uVR/8DwNLgXE6hAM6OHslbNOxxOxrJY0vWyPrXSNRFkSMiiA3UiUrkUxjyaWahOgCJphmhI+qtGyDXcCRxs+Kfq2YojnYuWzkzZnwPnNs9yoAN/fvog9/UsX7CGe/8dkLQ3+pFltgFMSgJkxQdfdjh7f6M/f8lZsBODRr32EPi0LCWSpgzOn6IP6ooHSZ3cak/zoaxKR/PBKTx08Qk0eDmLzA8seBCmVTvBSWvwzzV1Xif7l2QD/VuawNKj1ORFqZNMuQCDHkVgYlDm8rkqFsCSlS11PI9TbVlnWpad6OvnaG7yPXFcejFv58Gk0jUzWaEAZVy+F2LOdxRvBmS1tWgH0cXUIqLXNiKstz8yIMox4xhsnan48QY98RPIYZswEzznYQdq5gNjxYJKTQbIO2vwLPAVvyobVXcq0xxeB+FaMRY12phgunNGYl6CtHCuf7m3erxTUKXWHNDPyp79+TDtErH5Xva37uKm+75D+3d2d+L+xHSvG+J33qUjwfKcU9g9AEulI7FVLAxwm0XJlMpSD8UsrCWuYz1bq2XTRGT9dudMf0Rxh7ryI7u22tnKItPDep3UTAa1pCOL1trx3EmpmT+6FTbLvVbkI0USnVnTYVH/xTx7Uc43zQJCwMgM6XgBHHWG1XkjWdrGvHvC4HwqDnW3NzK9XutPuK5ncoMu8dKFooRerWtgI3lAMm7Y1wL3Id/7PkOvqbyHUUdDmx7zMeSq7Iu0PRnySX7xLtv8eu2X92PTG7YHr4NcRsP/ymFJ59Bw==&lt;/diagram&gt;&lt;/mxfile&gt;">
+    <defs/>
+    <g>
+        <rect x="175" y="210" width="400" height="80" fill="rgb(255, 255, 255)" stroke="rgb(0, 0, 0)" pointer-events="all"/>
+        <g transform="translate(-0.5 -0.5)">
+            <switch>
+                <foreignObject pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility" style="overflow: visible; text-align: left;">
+                    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 398px; height: 1px; padding-top: 250px; margin-left: 176px;">
+                        <div data-drawio-colors="color: rgb(0, 0, 0); " style="box-sizing: border-box; font-size: 0px; text-align: center;">
+                            <div style="display: inline-block; font-size: 12px; font-family: Helvetica; color: rgb(0, 0, 0); line-height: 1.2; pointer-events: all; white-space: normal; overflow-wrap: normal;">
+                                Memory Resources Concept from C++17 (relevant parts backported)
+                                <br/>
+                                +
+                                <br/>
+                                Dynamic storage allocation algorithm Two-Level Segregated Fit (TLSF)
+                                <br/>
+                                =
+                                <br/>
+                                A Safe Memory Resource
+                            </div>
+                        </div>
+                    </div>
+                </foreignObject>
+                <text x="375" y="254" fill="rgb(0, 0, 0)" font-family="Helvetica" font-size="12px" text-anchor="middle">
+                    Memory Resources Concept from C++17 (relevant parts backported)...
+                </text>
+            </switch>
+        </g>
+        <rect x="0" y="5" width="190" height="90" fill="rgb(255, 255, 255)" stroke="rgb(0, 0, 0)" pointer-events="all"/>
+        <g transform="translate(-0.5 -0.5)">
+            <switch>
+                <foreignObject pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility" style="overflow: visible; text-align: left;">
+                    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe flex-start; width: 188px; height: 1px; padding-top: 50px; margin-left: 2px;">
+                        <div data-drawio-colors="color: rgb(0, 0, 0); " style="box-sizing: border-box; font-size: 0px; text-align: left;">
+                            <div style="display: inline-block; font-size: 12px; font-family: Helvetica; color: rgb(0, 0, 0); line-height: 1.2; pointer-events: all; white-space: normal; overflow-wrap: normal;">
+                                <div style="">
+                                    <span style="background-color: initial;">
+                                        C++ named requirements:
+                                    </span>
+                                </div>
+                                <div style="">
+                                    <ul>
+                                        <li>
+                                            <span style="background-color: initial;">
+                                                AllocatorAwareContainer
+                                            </span>
+                                        </li>
+                                        <li>
+                                            <span style="background-color: initial;">
+                                                Allocator
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </foreignObject>
+                <text x="2" y="54" fill="rgb(0, 0, 0)" font-family="Helvetica" font-size="12px">
+                    C++ named requirements:...
+                </text>
+            </switch>
+        </g>
+        <rect x="285" y="0" width="180" height="100" fill="rgb(255, 255, 255)" stroke="rgb(0, 0, 0)" pointer-events="all"/>
+        <g transform="translate(-0.5 -0.5)">
+            <switch>
+                <foreignObject pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility" style="overflow: visible; text-align: left;">
+                    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe flex-start; width: 178px; height: 1px; padding-top: 50px; margin-left: 287px;">
+                        <div data-drawio-colors="color: rgb(0, 0, 0); " style="box-sizing: border-box; font-size: 0px; text-align: left;">
+                            <div style="display: inline-block; font-size: 12px; font-family: Helvetica; color: rgb(0, 0, 0); line-height: 1.2; pointer-events: all; white-space: normal; overflow-wrap: normal;">
+                                Guidelines for the use of the
+                                <br/>
+                                C++14 language in critical and
+                                <br/>
+                                safety-related systems:
+                                <br/>
+                                <br/>
+                                Rule A18-5-5 (required,
+                                <br/>
+                                toolchain, partially automated)
+                            </div>
+                        </div>
+                    </div>
+                </foreignObject>
+                <text x="287" y="54" fill="rgb(0, 0, 0)" font-family="Helvetica" font-size="12px">
+                    Guidelines for the use of the...
+                </text>
+            </switch>
+        </g>
+        <rect x="560" y="10" width="210" height="80" fill="rgb(255, 255, 255)" stroke="rgb(0, 0, 0)" pointer-events="all"/>
+        <g transform="translate(-0.5 -0.5)">
+            <switch>
+                <foreignObject pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility" style="overflow: visible; text-align: left;">
+                    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe flex-start; width: 208px; height: 1px; padding-top: 50px; margin-left: 562px;">
+                        <div data-drawio-colors="color: rgb(0, 0, 0); " style="box-sizing: border-box; font-size: 0px; text-align: left;">
+                            <div style="display: inline-block; font-size: 12px; font-family: Helvetica; color: rgb(0, 0, 0); line-height: 1.2; pointer-events: all; white-space: normal; overflow-wrap: normal;">
+                                Expanation of Adaptive Platform
+                                <br/>
+                                Software Architectural Decisions
+                                <br/>
+                                AUTOSAR AP R21-11:
+                                <br/>
+                                <br/>
+                                5.1 Dynamic memory allocation
+                            </div>
+                        </div>
+                    </div>
+                </foreignObject>
+                <text x="562" y="54" fill="rgb(0, 0, 0)" font-family="Helvetica" font-size="12px">
+                    Expanation of Adaptive Platform...
+                </text>
+            </switch>
+        </g>
+        <path d="M 95 95 L 369.11 207.58" fill="none" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="stroke"/>
+        <path d="M 373.97 209.58 L 366.16 210.15 L 369.11 207.58 L 368.82 203.68 Z" fill="rgb(0, 0, 0)" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="all"/>
+        <path d="M 375 100 L 375 203.63" fill="none" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="stroke"/>
+        <path d="M 375 208.88 L 371.5 201.88 L 375 203.63 L 378.5 201.88 Z" fill="rgb(0, 0, 0)" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="all"/>
+        <path d="M 665 90 L 380.88 207.57" fill="none" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="stroke"/>
+        <path d="M 376.03 209.57 L 381.16 203.66 L 380.88 207.57 L 383.84 210.13 Z" fill="rgb(0, 0, 0)" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="all"/>
+    </g>
+    <switch>
+        <g requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"/>
+        <a transform="translate(0,-5)" xlink:href="https://www.diagrams.net/doc/faq/svg-export-text-problems" target="_blank">
+            <text text-anchor="middle" font-size="10px" x="50%" y="100%">
+                Text is not SVG - cannot display
+            </text>
+        </a>
+    </switch>
+</svg>

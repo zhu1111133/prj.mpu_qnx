@@ -1,0 +1,88 @@
+@startuml
+'=============================================================================
+' C O P Y R I G H T
+'-----------------------------------------------------------------------------
+' copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=============================================================================
+
+concise "PHM concurrency support\nDeadline instance Package1" as PHM1
+concise "PHM concurrency support\nDeadline instance Package2" as PHM2
+concise "PHM concurrency support\nDeadline instance Package3" as PHM3
+concise "__**PHM AR21-11**__" as PHM
+concise "Consumer A\nCore0" as ConsA
+concise "Consumer B\nCore1" as ConsB
+robust "Producer" as Prod
+
+@0
+PHM is {-}
+PHM1 is {-}
+PHM2 is {-}
+PHM3 is {-}
+Prod is collecting
+ConsA is Waiting #LightGray
+ConsB is Waiting #LightGray
+
+@6
+Prod is "Data Ready"
+Prod -> PHM : source\nPackage1
+ConsA is Processing
+PHM is Deadline #LightGreen
+PHM1 is "Deadline Package1" #LightGreen
+
+@6.1
+Prod is collecting
+
+@11
+ConsA is Waiting #LightGray
+ConsA -> PHM : \ntarget\nPackage1
+PHM is {-}
+PHM1 is {-}
+
+@12
+Prod is "Data Ready"
+Prod -> PHM : source\nPackage2
+ConsB is Processing
+PHM is Deadline #Pink
+PHM2 is "Deadline Package2" #LightGreen
+
+@12.1
+Prod is collecting
+
+@18
+Prod is "Data Ready"
+Prod -> PHM : source\nPackage3
+ConsA is Processing
+PHM is {-}
+PHM3 is "Deadline Package3" #LightGreen
+
+@18.1
+Prod is collecting
+
+@19
+ConsB is Waiting #LightGray
+ConsB -> PHM : \ntarget\nPackage2
+PHM2 is {-}
+
+@24
+Prod is "Data Ready"
+Prod -> PHM : source\nPackage4
+ConsB is Processing
+PHM is Deadline #LightGrey
+
+@24.1
+Prod is collecting
+
+@25
+ConsA is Waiting #LightGray
+ConsA -> PHM : \ntarget\nPackage3
+PHM3 is {-}
+
+footer File: %filename()
+
+@enduml

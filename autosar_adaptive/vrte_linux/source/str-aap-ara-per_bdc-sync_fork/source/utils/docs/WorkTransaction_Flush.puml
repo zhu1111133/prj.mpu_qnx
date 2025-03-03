@@ -1,0 +1,9 @@
+@startuml WorkTransaction - Flush
+start
+if (transactionActive) then (true)
+    :synchToDisk();
+    :atomicCopyPath(workingPath, backupPath);
+else (false)
+endif
+stop
+@enduml

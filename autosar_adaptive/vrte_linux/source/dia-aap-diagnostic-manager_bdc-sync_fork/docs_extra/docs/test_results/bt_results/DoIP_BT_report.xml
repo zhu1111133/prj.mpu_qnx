@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<testsuites xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="xunit.xsd">
+  <testsuite id="0" package="All DoIP ISO-13400-2 Tests " name="CANoe.CAN.Ethernet /pro 13.0.155 (SP2)" timestamp="2023-09-11T07:59:33" hostname="ST46-C-0000H" tests="46" failures="0" errors="0" skipped="2" time="515.1335">
+    <testcase name="DIA_DoIP_CD_Eth_Vehicle_announcement_Broadcast" time="33.00675" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_Diagnosis_CD_DoIP_Vehicle_announcement_Timing" time="32.8425" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_VehicleIdentificationRequest_invalidEID" time="0.5" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_VehicleIdentificationRequest_invalidVIN" time="0.5" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_VehicleIdentificationRequest_No_Parameters" time="3.950000000000003" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_VehicleIdentificationRequest_Valid_EID" time="0.450000000000003" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_VehicleIdentificationRequest_Valid_VIN" time="1.299999999999997" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_VehicleIdentificationResp_Delay" time="2.200000000000003" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_VIR_Unicast" time="8.099999999999994" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_VLAN_ID_2_VIN_GID_syncstatus_VehicleAnnouncementVehicleIdentification" time="0.900000000000006" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_VLAN_ID_2_VIR_broad_or_unicast" time="1" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_RoutingActivation_ResponseCode03_Alive_Check" time="12.5" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_RoutingActivationRequest_ActivationType_00" time="2.700000000000003" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_RoutingActivationRequest_ActivationType_01" time="2.700000000000003" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_RoutingActivationRequest_ActivationType_E0" time="2.799999999999997" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_RoutingActivationRequest_Invalid_Source_Address" time="2.399999999999991" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_RoutingActivationRequest_Invalid_Source_Address_FFFF" time="2.400000000000006" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_RoutingActivationRequest_ResponseCode02" time="2.849999999999994" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_VLAN_ID_2_Routing_Activation_Request_Response" time="3.150000000000006" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_Accept_RoutingActivationRequest_Same_SourceAddress" time="4" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_AliveCheck_Registered_Connection" time="3.150000000000006" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_UDP_NACK_Incorrect_Inverse_Protocol_version_00" time="1.75" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_UDP_NACK_Incorrect_Protocol_version_00" time="1.900000000000006" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_UDP_NACK_Incorrect_Protocol_version_01" time="3.199999999999989" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_UDP_NACK_Invalid_PayloadLength_04" time="1.25" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_UDP_NACK_Unknown_Payload_type_01" time="1.349999999999994" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_Unsupported_Payloads_on_UDP" time="1.5" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_Message_too_large_02" time="3.550000000000011" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_NACK_Target_Unreachable_06_1" time="0.0" classname="DoIP.DoIP_Tests.dia_DoIPTests">
+      <skipped type="user"/>
+    </testcase>
+    <testcase name="DIA_DoIP_CD_Eth_NACK_Transport_protocol_error_08" time="5.774249999999995" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_TCP_Data_Port_NACK_Incorrect_Inverse_Protocol_version" time="3.949999999999989" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_TCP_Data_Port_NACK_Incorrect_Payload_Type" time="3.650000000000006" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_TCP_Data_Port_NACK_Incorrect_Protocol_version_00" time="3.450000000000017" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_TCP_Data_Port_NACK_Incorrect_Protocol_version_01" time="3.449999999999989" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_TCP_Data_Port_NACK_Incorrect_Source_Address" time="2.75" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_TCP_Data_Port_NACK_Incorrect_Target_Address" time="4.800000000000011" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_TCP_Data_Port_NACK_Invalid_Payload_length_max" time="0.0" classname="DoIP.DoIP_Tests.dia_DoIPTests">
+      <skipped type="user"/>
+    </testcase>
+    <testcase name="DIA_DoIP_CD_Eth_TCP_Data_Port_NACK_Invalid_Payload_length_min" time="4.049999999999983" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_UnSupported_Payloads_on_TCP" time="5.159999999999997" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_TCP_Data_Port_Discard_message" time="10.05" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_NACK_InvalidSourceAddress02_WithoutRoutingActivation" time="5.5" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_DiagnosticPowerModeRequest" time="0.650000000000006" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_NOT_SUPPORTED_VLAN_ID" time="3.799999999999983" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_VLAN_ID_1_Previous_diagnostic_message_data_Positive_ACK" time="2.850000000000023" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_VLAN_ID_2_Functional_Address_EF0D" time="2" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_General_Inactivity_Timer" time="303.75" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_Initial_Inactivity_Timer" time="7.800000000000011" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+    <testcase name="DIA_DoIP_CD_Eth_Entity_Status_Request_One_Tester_Active" time="3.799999999999955" classname="DoIP.DoIP_Tests.dia_DoIPTests"/>
+  </testsuite>
+</testsuites>

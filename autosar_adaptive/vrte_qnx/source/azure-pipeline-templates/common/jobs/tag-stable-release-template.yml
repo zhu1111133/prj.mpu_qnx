@@ -1,0 +1,51 @@
+#********************************************************************************************************************
+#* COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+#* The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+#* others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+#* All rights reserved in the event of the grant of a patent, utility model or design.                              *
+#********************************************************************************************************************
+# Job template to tag a Git repository for a stable release whereas
+# preconditions need to be defined in stage that calls this template.
+#
+# Other dependencies:
+#    SemVer must be passed as parameter in order for correct tagging
+#    Additionally parameters for pool and container reference in case default
+#    does not fit.
+#
+# Sets following Azure pipeline variables:
+#    none
+#
+# Sets following Azure pipeline output variables:
+#    none
+# ========================================================================
+---
+# ========================================================================
+#                          Parameters
+# ========================================================================
+parameters:
+  - name: gitTagJobPool
+    type: string
+    default: "vrte-build-agent-pool"
+  - name: gitTagContainerReference
+    displayName: Container reference defined as container resource in actual pipeline
+    type: string
+    default: "ubuntu2004-extended"
+  - name: SemVer
+    type: string
+    displayName: Pass calculated SemVer from get-semantic-version-template.yml
+
+# ========================================================================
+#                              Job
+# ========================================================================
+jobs:
+  - job: GIT_TAG_STABLE_RELEASE
+    workspace:
+      clean: all
+    pool:
+      name: ${{ parameters.gitTagJobPool }}
+    container: ${{ parameters.gitTagContainerReference }}
+
+    steps:
+      - template: /common/steps/tag-repo-template.yml
+        parameters:
+          sem_ver: ${{ parameters.SemVer }}

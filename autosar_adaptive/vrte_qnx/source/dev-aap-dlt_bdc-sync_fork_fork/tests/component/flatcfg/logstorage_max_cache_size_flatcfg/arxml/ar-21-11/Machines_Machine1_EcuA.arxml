@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>QT</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>FLATCFG</SHORT-NAME>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>CheckExtractTool</SHORT-NAME>
+                      <AR-PACKAGES>
+                        <AR-PACKAGE>
+                          <SHORT-NAME>MachineManifest</SHORT-NAME>
+                          <AR-PACKAGES>
+                            <AR-PACKAGE>
+                              <SHORT-NAME>Machines</SHORT-NAME>
+                              <ELEMENTS>
+                                <MACHINE>
+                                  <SHORT-NAME>Machine1_EcuA</SHORT-NAME>
+                                  <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/RB/VRTE/QT/FLATCFG/CheckExtractTool/SystemDesign/MachineDesigns/MachineDesign1</MACHINE-DESIGN-REF>
+                                  <MODULE-INSTANTIATIONS>
+                                    <LOG-AND-TRACE-INSTANTIATION>
+                                      <SHORT-NAME>DLT_1</SHORT-NAME>
+                                      <ADMIN-DATA>
+                                        <SDGS>
+                                          <SDG>
+                                            <SD GID="offlineLogstorageCacheSize">70</SD>
+                                          </SDG>
+                                        </SDGS>
+                                      </ADMIN-DATA>
+                                      <DLT-ECU-REF DEST="DLT-ECU">/RB/VRTE/QT/FLATCFG/CheckExtractTool/MachineManifest/Machines/ECU_ID1</DLT-ECU-REF>
+                                      <LOG-SINK-REFS>
+                                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/DltLogSinks/DltLogSink_console</LOG-SINK-REF>
+                                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/DltLogSinks/DltLogSink_file</LOG-SINK-REF>
+                                      </LOG-SINK-REFS>
+                                    </LOG-AND-TRACE-INSTANTIATION>
+                                  </MODULE-INSTANTIATIONS>
+                                </MACHINE>
+                                <DLT-ECU>
+                                  <SHORT-NAME>ECU_ID1</SHORT-NAME>
+                                  <APPLICATIONS>
+                                    <DLT-APPLICATION>
+                                      <SHORT-NAME>app</SHORT-NAME>
+                                      <APPLICATION-DESCRIPTION>DLC_applicationDescription</APPLICATION-DESCRIPTION>
+                                      <APPLICATION-ID>DLC_applicationId</APPLICATION-ID>
+                                    </DLT-APPLICATION>
+                                  </APPLICATIONS>
+                                  <ECU-ID>ECU_ID1</ECU-ID>
+                                </DLT-ECU>
+                                <DLT-CONTEXT>
+                                  <SHORT-NAME>ctx</SHORT-NAME>
+                                  <CONTEXT-DESCRIPTION>DLC_contextDescription</CONTEXT-DESCRIPTION>
+                                  <CONTEXT-ID>DLC_contextId</CONTEXT-ID>
+                                </DLT-CONTEXT>
+                                <DLT-APPLICATION-TO-PROCESS-MAPPING>
+                                  <SHORT-NAME>app_pro_map</SHORT-NAME>
+                                  <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/RB/VRTE/QT/FLATCFG/CheckExtractTool/MachineManifest/Machines/ECU_ID1/app</DLT-APPLICATION-REF>
+                                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/logstorage_max_cache_size_flatcfg</PROCESS-REF>
+                                </DLT-APPLICATION-TO-PROCESS-MAPPING>
+                                <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                                  <SHORT-NAME>DltLogSinkToProcessMapping1_file</SHORT-NAME>
+                                  <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/QT/FLATCFG/CheckExtractTool/MachineManifest/Machines/ctx</DLT-CONTEXT-REF>
+                                  <DLT-LOG-SINK-REFS>
+                                    <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/DltLogSinks/DltLogSink_file</DLT-LOG-SINK-REF>
+                                  </DLT-LOG-SINK-REFS>
+                                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/logstorage_max_cache_size_flatcfg</PROCESS-REF>
+                                </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                                <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                                  <SHORT-NAME>DltLogSinkToProcessMapping1_console</SHORT-NAME>
+                                  <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+                                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/QT/FLATCFG/CheckExtractTool/MachineManifest/Machines/ctx</DLT-CONTEXT-REF>
+                                  <DLT-LOG-SINK-REFS>
+                                    <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/DltLogSinks/DltLogSink_console</DLT-LOG-SINK-REF>
+                                  </DLT-LOG-SINK-REFS>
+                                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/logstorage_max_cache_size_flatcfg</PROCESS-REF>
+                                </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                              </ELEMENTS>
+                            </AR-PACKAGE>
+                          </AR-PACKAGES>
+                        </AR-PACKAGE>
+                      </AR-PACKAGES>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

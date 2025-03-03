@@ -1,0 +1,55 @@
+//=============================================================================
+// C O P Y R I G H T
+//-----------------------------------------------------------------------------
+// Copyright (c) 2018-2024 by Robert Bosch GmbH. All rights reserved.
+//
+// This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
+// distribution is an offensive act against international law and may be
+// prosecuted under federal law. Its content is company confidential.
+//=============================================================================
+//
+/// @file      tests/VRTE_UT/externalinterfacefactory_UT/externalinterfacefactory.hpp
+/// @brief     Stub implementation of CExternalInterfacesFactory class
+/// @copyright Robert Bosch GmbH 2018-2024
+/// @author    VRTE StM Team
+//
+//=============================================================================
+
+#ifndef EXTERNALINTERFACEFACTORY_HPP_INCLUDED
+#define EXTERNALINTERFACEFACTORY_HPP_INCLUDED
+
+#include "gmock/gmock.h"
+#include <gtest/gtest.h>
+#include <include/bosch/vrte/stm/eh/iexternalinterface.hpp>
+
+namespace bosch
+{
+namespace vrte
+{
+namespace stm
+{
+namespace eh
+{
+
+class CExternalInterfacesFactory_UT : public CExternalInterfacesFactory
+{
+public:
+    CExternalInterfacesFactory_UT(eh::CIEventHandler& eh, cm::CIComponentManager& cm)
+        : CExternalInterfacesFactory(eh, cm)
+    {
+    }
+
+    virtual ~CExternalInterfacesFactory_UT() = default;
+
+    void create()
+    {
+        CExternalInterfacesFactory::create();
+    }
+};
+
+}  // namespace eh
+}  // namespace stm
+}  // namespace vrte
+}  // namespace bosch
+
+#endif  // EXTERNALINTERFACEFACTORY_HPP_INCLUDED

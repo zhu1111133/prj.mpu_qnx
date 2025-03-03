@@ -1,0 +1,7 @@
+# build, test dependency
+# ara-meta contains: ara-dev and pytatoo
+ara-meta == 1.2.*
+# package test dependency
+junit-xml==1.9
+# heap allocation analysis dependency
+matplotlib==3.6.*

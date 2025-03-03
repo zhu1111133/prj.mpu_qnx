@@ -1,0 +1,23 @@
+namespace DLTDFlatBuffer;
+
+// DLTD version 1.0
+
+file_identifier "BDLT";
+file_extension "bin";
+
+table DLTDEcuCfg {
+  functionCluster: string (id:0);
+  versionMajor: int (id:1);
+  versionMinor: int (id:2);
+  daemonConfig: [DaemonConfig] (id:3);
+}
+
+table DaemonConfig {
+  ruleContextKey: string (id:0);
+  ecuId: string (id:1);
+  logStorageDelimiter: string (id:2);
+  logStorageTimestamp: bool (id:3);
+  logStorageCacheSizeKB: int (id:4);
+}
+
+root_type DLTDEcuCfg;

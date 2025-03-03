@@ -1,0 +1,9 @@
+@startuml
+GetStateRequestMsg --|> FuncGroupMessage
+SetStateRequestMsg --|> FuncGroupMessage
+StateResponseMsg --|> FuncGroupMessage
+
+interface IChannelMessage 
+
+FuncGroupMessage --|> IChannelMessage
+@enduml

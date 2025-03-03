@@ -1,0 +1,45 @@
+@startuml
+
+!include ../../../../../../docs/architecture/components/_comp-style-sheet.puml
+!include ../../../../../../docs/architecture/components/_comp-default-legend.puml
+
+component Supervision
+component IfAppl
+component IfExm 
+component Common
+component Logging
+component Recovery
+component Timers
+component PhmLib
+
+interface ProcessState 
+interface "Types:\n- LocalSupervisionStatus\n- GlobalSupervisionStatus" as PhmLibTypes
+
+'Exported Interfaces
+Supervision .. Global : provides
+Supervision .. Local : provides
+Supervision .. Logical : provides 
+Supervision .. Deadline : provides
+Supervision .. Alive : provides
+
+'Required Interfaces
+IfExm .. ProcessState
+    ProcessState ).. Supervision 
+IfAppl .. CheckpointObserver
+    CheckpointObserver ).. Supervision
+Common .. Observer
+Common .. Observable
+Common .. TimeSortingBuffer
+    Observer ).. Supervision
+    Observable ).. Supervision
+    TimeSortingBuffer ).. Supervision
+Logging .. PhmLogger
+    PhmLogger ).. Supervision
+Recovery .. Notification
+    Notification ).. Supervision
+Timers .. OsClock
+    OsClock ).. Supervision
+PhmLib .. PhmLibTypes
+    PhmLibTypes ).. Supervision
+
+@enduml

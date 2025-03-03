@@ -1,0 +1,14 @@
+@startuml
+
+component "COVESA DLT Library Adapter" as LAD
+component "Logging Framework Core" as LFC
+component "COVESA DLT daemon" as CDD
+component "Log Framework Interface R21-11" as AR21
+interface "Log and Trace \nInterface R21-11" as IR21
+
+AR21 -up- IR21
+LAD ..> CDD
+LFC ..> LAD
+AR21 ..> LFC
+
+@enduml

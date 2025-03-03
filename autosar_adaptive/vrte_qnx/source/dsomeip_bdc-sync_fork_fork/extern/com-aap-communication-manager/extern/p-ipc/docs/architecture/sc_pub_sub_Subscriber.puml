@@ -1,0 +1,50 @@
+@startuml Detailed_Subscriber_Sequence
+!pragma teoz true
+
+title Subscriber API: 
+
+box Process A
+  participant "Publisher" as Publisher
+end box
+
+box Process B
+    participant "Subscriber" as Subscriber_1
+    participant "User code" as UserCode
+end box
+
+group RegisterSubscriptionStateChangeCbk
+    UserCode -> Subscriber_1: registerSubscriptionStateChangeCbk(userStateCbk)
+    return
+end
+
+group Subscribe
+    UserCode -> Subscriber_1: subscribe()
+    Subscriber_1 ---> Publisher: request subscription
+    Publisher ---> Subscriber_1: ack/deny subscription
+    Subscriber_1 -> UserCode: userStateCbk(subscriptionState)
+    UserCode -> UserCode: processes\nstate change
+end
+
+group RegisterEventReceivedCbk
+    UserCode -> Subscriber_1: registerEventReceivedCbk(userFunction)
+    return
+end
+
+group Receiving data from Publisher (tryReceive)
+    Publisher ---> Subscriber_1: sends data
+    Subscriber_1 -> UserCode: userFunction()
+    UserCode -> Subscriber_1: tryReceive(T& data)
+    return  
+    UserCode -> UserCode: processes data
+end
+
+group Unsubscribe
+    UserCode -> Subscriber_1: unsubscribe()
+    Subscriber_1 ---> Publisher: request unsubscription
+    Publisher ---> Subscriber_1: ack/deny unsubscription
+    Subscriber_1 -> UserCode: userStateCbk(subscriptionState)
+    UserCode -> UserCode: processes\nstate change
+end
+
+
+@enduml

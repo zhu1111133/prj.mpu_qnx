@@ -1,0 +1,105 @@
+@startuml
+
+actor requester as req
+box "StateManagement" #LightBlue
+    participant StateMachineService as sms
+    participant EventHandler as eh
+    participant StateMachineManager as smm
+    participant FGM as fgm
+    participant "FGx" as fg
+end box
+participant EXM as exm
+
+req -> sms : RequestState(SM_Core::ev_S_INIT)
+
+sms -> eh : EV_EH_SET_SM_STATE;SM_Core;ev_S_INIT
+
+eh -> smm : EV_EH_SET_SM_STATE;SM_Core;ev_S_INIT
+
+smm -> smm : infer StateMachineState\n based on Trigger
+
+group #AAAAAA ActionItems in SM_Core::S_INIT ActionItemList
+
+== ActionItem FunctionGroupState from SM_Core ==
+
+    smm -> eh : EV_EH_SET_FG_STATE;DefaultFG;On
+    eh -> fgm : EV_EH_SET_FG_STATE;DefaultFG;On
+    fgm -> fg : EV_EH_SET_FG_STATE;On
+    fg -> exm : setState(DefaultFG,On)
+    
+
+    group #LightGreen alt [StateMachineState SM_Core::S_INIT successful]
+        exm ---> fg : return (OK)
+        fg -> fgm : EV_EH_SET_FG_STATE_SUCCESS
+        fgm -> eh : EV_EH_SET_FG_STATE_SUCCESS;DefaultFG;On
+        eh -> smm : EV_EH_SET_FG_STATE_SUCCESS;DefaultFG;On
+    else #Pink Build failed
+        exm ---> fg : return (NOK)
+        fg -> fgm : EV_EH_SET_FG_STATE_FAILED
+        fgm -> eh : EV_EH_SET_FG_STATE_FAILED;DefaultFG;On
+        eh -> smm : EV_EH_SET_FG_STATE_FAILED;DefaultFG;On
+
+        smm -> eh : EV_EH_SET_SM_STATE_FAILED;SM_Core;ev_S_INIT
+
+        eh -> sms : EV_EH_SET_SM_STATE_FAILED;SM_Core;ev_S_INIT
+
+        sms ---> req : RequestState(SM_Core::ev_S_INIT) ErrorCode
+        note right sms : See SWS_SM_91022 for ErrorCodes 
+    end
+
+== Start StateMachine SM_1 from SM_Core ==
+
+    smm -> smm : retrieve Trigger for initial mode for SM_1
+    note right smm : since SM_1 has to be "started"\n the **Trigger** for the \n**initial mode** has to be requested
+
+    smm -> eh : EV_EH_SET_SM_STATE;SM_1;ev_On
+    eh -> smm : EV_EH_SET_SM_STATE;SM_1;ev_On
+
+    note right smm
+       By receiving the StateMachineState transition 
+       request via event, the same implementation used 
+       for StateMachineState requests can be re-used.
+       No special SMM internal logic needed.
+    end note
+
+    smm -> smm : infer StateMachineState\n based on Trigger
+
+== ActionItem FunctionGroupState from S_On ==
+
+    group #CCCCCC ActionItems in S_On ActionItemList
+        smm -> eh : EV_EH_SET_FG_STATE;FG1;On
+        eh -> fgm : EV_EH_SET_FG_STATE;FG1;On
+
+        fgm -> fg : EV_EH_SET_FG_STATE;On
+        fg -> exm : setState(FG1,On)
+        exm ---> fg : return (OK)
+        fg -> fgm : EV_EH_SET_FG_STATE_SUCCESS
+        fgm -> eh : EV_EH_SET_FG_STATE_SUCCESS;FG1;On
+        eh -> smm : EV_EH_SET_FG_STATE_SUCCESS;FG1;On
+    end
+
+    group #LightGreen alt [StateMachineState successful]
+        smm -> eh : EV_EH_SET_SM_STATE_SUCCESS;SM_Core;ev_S_INIT
+
+        eh -> sms : EV_EH_SET_SM_STATE_SUCCESS;SM_Core;ev_S_INIT
+
+        sms ---> req : RequestState(SM_Core::ev_S_INIT) OK 
+    else #Pink Build failed
+        exm ---> fg : return (NOK)
+        fg -> fgm : EV_EH_SET_FG_STATE_FAILED
+        fgm -> eh : EV_EH_SET_FG_STATE_FAILED;FG1;On
+        eh -> smm : EV_EH_SET_FG_STATE_FAILED;FG1;On
+
+        smm -> eh : EV_EH_SET_SM_STATE_FAILED;SM_1;ev_On
+        note right smm : the EV_EH_SET_SM_STATE_FAILED;SM_Core;ev_On \nis not relevant to the StateMachineService
+
+        smm -> eh : EV_EH_SET_SM_STATE_FAILED;SM_Core;ev_S_INIT
+
+        eh -> sms : EV_EH_SET_SM_STATE_FAILED;SM_Core;ev_S_INIT
+
+        sms ---> req : RequestState(SM_Core::ev_S_INIT) ErrorCode
+        note right sms : See SWS_SM_91022 for ErrorCodes
+    end
+end
+
+@enduml

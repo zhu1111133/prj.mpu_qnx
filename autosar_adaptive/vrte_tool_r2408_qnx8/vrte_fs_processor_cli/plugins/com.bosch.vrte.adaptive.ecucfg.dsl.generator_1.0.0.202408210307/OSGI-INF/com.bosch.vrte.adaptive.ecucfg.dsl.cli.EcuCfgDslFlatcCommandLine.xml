@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0" name="com.bosch.vrte.adaptive.ecucfg.dsl.cli.EcuCfgDslFlatcCommandLine">
+   <property name="AppFunctionName" value="flatc"/>
+   <property name="AppFunctionDetailedDescription" value="Vrte DSL based Flatc generator&lt;br&gt;&lt;br&gt;Examples:&lt;br&gt;&gt; vrte_fs -v -b &lt;Path to ARXML files&gt; -fp **.arxml flatc -cpp -dsl &lt;dsl file&gt; -o &lt;Path to exiting folder&gt;&lt;br&gt;"/>
+   <property name="AppFunctionDescription" value="VRTE Adaptive DSL based Flatc Generator"/>
+   <property name="AppFunctionParam_softwarecluster" value="softwarecluster,sc,STRING,*,filter by software cluster name"/>
+   <property name="AppFunctionParam_functioncluster" value="functioncluster,fc,STRING,*,filter by function cluster name"/>
+   <property name="AppFunctionParam_dslfile" value="dslfile,dsl,FILE,*,input dsl file"/>
+   <property name="AppFunctionParam_dslfolder" value="dslfolder,dsls,FILE,*,input dsl folder"/>
+   <property name="AppFunctionParam_cppcode" value="cppcode,cpp,,?,activates flatc cpp code file generator"/>
+   <property name="AppFunctionParam_binary" value="binary,bin,,?,activates flatc bin file generator"/>
+   <property name="AppFunctionParam_json" value="fbjson,json,,?,activates flatc json file generator"/>
+   <property name="AppFunctionParam_fbs" value="fbschema,fbs,,?,activates flatc fbs file generator"/>
+   <property name="AppFunctionParam_scopedEnums" value="scoped-enums,scopedEnums,,?,activates flatc cpp file generator to generate scoped enums"/>
+   <property name="AppFunctionParam_forceDefaults" value="force-defaults,forceDefaults,,?,activates flatc bin file generator to enforce writing default values to bin file"/>
+   <property name="AppFunctionParam_out" value="out,o,FILE,?,output folder for generated files"/>
+   <service>
+      <provide interface="com.bosch.vrte.adaptive.ecucfg.dsl.cli.EcuCfgDslFlatcCommandLine"/>
+   </service>
+   <reference bind="setHelper" interface="com.bosch.vrte.adaptive.core.cli.api.ICommandRunnableHelper" name="Helper"/>
+   <implementation class="com.bosch.vrte.adaptive.ecucfg.dsl.cli.EcuCfgDslFlatcCommandLine"/>
+</scr:component>

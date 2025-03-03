@@ -1,0 +1,86 @@
+@startuml
+'Copyright (c) 2021-2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+
+title dia_vrteplugin_rbdiag_eventmanagement: Monitor Initialization / Deinitialization
+
+skinparam wrapWidth 200
+
+participant "CVrtePluginRbDiagEventManagement" as plugin
+participant "m_eventConfiguration\n:CEventConfigurationStorage" as m_eventConfiguration
+participant "m_monitorManager\n:CRbDiagMonitorManager" as m_monitorManager
+participant "monitorWrapper\n:CRbDiagMonitorWrapper" as monitorWrapper
+boundary "CRbDiagMonitorProxy" as staticMonitorProxy
+boundary "m_monitorProxy\n:CRbDiagMonitorProxy" as m_monitorProxy
+
+[->plugin++: install()
+  plugin->plugin: Get configuration manager from ukernel
+  create m_eventConfiguration
+  plugin->m_eventConfiguration++: std::make_unique...(configuration_manager&)
+    m_eventConfiguration->m_eventConfiguration: Build up internal data structures if needed
+    note right: store the hash value of instance identifier (i.e., hash(instance_specifier) + hash(process_identifier))
+    return
+
+  create m_monitorManager
+  plugin->m_monitorManager++: std::make_unique...(m_eventConfiguration&)
+    return
+
+  return
+
+...
+
+[->plugin++: activate()
+  plugin->m_monitorManager++: activate()
+    m_monitorManager->m_monitorManager: ukernel::setInterfaceListener<IDemEventMemoryListener>(this)
+    m_monitorManager->m_monitorManager: createMonitorProxies()
+    return
+  return
+
+...
+
+m_monitorManager->m_monitorManager++: createMonitorProxies()
+  loop handle in m_eventConfiguration.getMonitorHandles()
+    m_monitorManager->m_monitorManager: ara::core::String instanceIdentifier = std::move( std::string( handle.GetInstanceId() ) )
+    m_monitorManager->m_monitorManager: it = m_monitors.find(instanceIdentifier)
+    opt it == m_monitors.end()
+      note over m_monitorManager: Monitor instance unknown
+      m_monitorManager->m_eventConfiguration++: config = getConfig(instanceIdentifier)
+        return
+      create monitorWrapper
+      m_monitorManager->monitorWrapper++: std::unique_ptr<CRbDiagMonitorWrapper> monitor =\n std::make_unique<CRbDiagMonitorWrapper>(handle, config->itc())
+        monitorWrapper->m_monitorProxy**: CRbDiagMonitorProxy(handle)
+        monitorWrapper->m_monitorProxy++: m_monitorAction.SetReceiveHandler(std::bind(onMonitorAction, this))
+          return
+        monitorWrapper->m_monitorProxy++: m_monitorAction.Subscribe(MONITORACTION_SUBSCRIBE_BUFFER_SIZE)
+          return
+        return
+      m_monitorManager->m_monitorManager: m_monitors.emplace(instanceIdentifier, std::move(monitor))
+    end
+  end
+  return
+
+...
+
+[->plugin++: deactivate()
+  plugin->m_monitorManager++: deactivate()
+    m_monitorManager->m_monitorManager: ukernel::unsetInterfaceListener<IDemEventMemoryListener>(this)
+    m_monitorManager->m_monitorManager++: m_monitors.clear()
+        loop
+          m_monitorManager->monitorWrapper++: ~CRbDiagMonitorWrapper()
+            monitorWrapper->m_monitorProxy++: m_monitorAction.Unsubscribe()
+              return
+            monitorWrapper->m_monitorProxy!!
+            return
+          destroy monitorWrapper
+        end
+      return
+    return
+  return
+
+...
+
+[->plugin++: deinstall()
+  plugin->m_monitorManager!!: m_monitorManager.reset()
+  plugin->m_eventConfiguration!!: m_eventConfiguration.reset()
+  return
+
+@enduml

@@ -1,0 +1,183 @@
+#********************************************************************************************************************
+#*                                                                                                                  *
+#* COPYRIGHT RESERVED, Robert Bosch GmbH, 2021. All rights reserved.                                                *
+#* The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+#* others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+#* All rights reserved in the event of the grant of a patent, utility model or design.                              *
+#*                                                                                                                  *
+#********************************************************************************************************************
+# Template for cleaning conan repositories in Jfrog artifactory
+#
+# Uses template:
+#     setup-conan-template.yml
+#
+# Other dependencies:
+#    Secure file: There must be an Azure Pipeline secure file with name "export_conan_credentials_v2.sh" available in the current Azure DevOps project. Check below for details what must be contained in the file.
+#    Template: create-org-var-with-credentials-template.yml
+#
+# Parameters:
+#    Pool : Agent Pool Name
+#    ArtifactoryUrl : Base URL to Jfrog Artifactory
+#    CleanupRepoNames : Conan Repositories to be cleaned
+#
+# Sets following Azure pipeline variables:
+#    None
+#
+# Sets following Azure pipeline output variables:
+#    None
+#
+# ========================================================================
+#                              Variables
+# ========================================================================
+variables:
+  imageName: "ubuntu2004-extended"
+  imageFolder: "vrte-build-images"
+  imageTag: "2.0.5"
+  serviceEndpoint: "azure-customer-acr-service-connection-pull"
+
+resources:
+  containers:
+    - container: ${{ variables.imageName }}
+      image: ${{ variables.imageFolder }}/${{ variables.imageName }}:${{ variables.imageTag }}
+      endpoint: ${{ variables.serviceEndpoint }}
+      options: --hostname $(Agent.Name) -v /var/hostcache/:/host:rshared
+
+# ========================================================================
+#                              Parameters
+# ========================================================================
+parameters:
+  - name: Pool
+    type: string
+    default: ' '
+
+  - name: ArtifactoryUrl
+    type: string
+    default: ' '
+
+  - name: TimeoutInMinutes
+    displayName: How long to run the job before automatically cancelling. Applicable for all jobs.
+    type: number
+    default: 90
+
+  - name: DryRun
+    type: boolean
+    default: false
+
+  - name: pipRequirements
+    type: string
+    default: 'requirements.txt'
+
+  # Example: 
+  # name: RetentionPolicySnapshots
+  #  type: object
+  #  default:
+  #   RepoName: vrte-rbdn-conan-snapshots-local
+  #     DefaultRetention: "30"
+  #     RetentionPolicy:
+  #       30:
+  #         - "*/*/*/testing/*"
+  #         - "*/*/*/develop/*"
+  #         - "*/*/*/prerelease/*"
+  #         - "*/*/*/feature/*"
+  #         - "*/*/*/bugfix/*"
+  #       70:
+  #         - "*/*/stable/*"
+  #         - "*/*/*/hotfix/*"
+  #         - "*/*/*/support/*"
+  - name: RetentionPolicySnapshots
+    type: object
+    default: None
+
+  # Example: 
+  # name: RetentionPolicyLocalDev
+  #  type: object
+  #  default:
+  #   RepoName: vrte-rbdn-conan-local-dev-local
+  #     DefaultRetention: "30"
+  #     RetentionPolicy: None
+  - name: RetentionPolicyLocalDev
+    type: object
+    default: None
+
+  # The format of the cleanup path can be summarised as "user/package_name/version/channel/recipe_revision/package/package_id/package_revision"
+  # Cleanup path can be passed to search for a specific conan package.
+  # It could be user, package, version, channel or a combination of them.
+  # path: "*/*/*/testing/*"            // searches for all packages having testing as a channel
+  # path: "*/*/latest/baselines/*"     // searches for all packages having baselines as a channel and latest as a version
+
+  # CAUTION!!!!
+  # Please be aware that matching of the packages is done based on the wildcards from Artifactory Query Language:
+  # https://www.jfrog.com/confluence/display/JFROG/Artifactory+Query+Language#ArtifactoryQueryLanguage-UsingWildcards
+
+  - name: CleanupRepoNames
+    type: object
+    default:
+      vrte-rbdn-conan-snapshots-local:
+        CleanupRepoName: vrte-rbdn-conan-snapshots-local
+      vrte-rbdn-conan-local-dev-local:
+        CleanupRepoName: vrte-rbdn-conan-local-dev-local
+
+# ========================================================================
+#                              Jobs
+# ========================================================================
+jobs:
+  - job: Cleanup_Artifactory_Repos
+    timeoutInMinutes: ${{ parameters.TimeoutInMinutes }}
+    strategy:
+      matrix: ${{ parameters.CleanupRepoNames }}
+
+    pool:
+      name: ${{ parameters.Pool }}
+    container: ${{ variables.imageName }}
+
+    steps:
+      - template: ../../common/steps/setup-conan-template.yml
+        parameters:
+          download_cache_activation_strategy: "never" # download cache not required since not downloading any package
+
+      - task: PipAuthenticate@1
+        displayName: 'Pip Authenticate'
+        inputs:
+          artifactFeeds: 'VRTE-Infrastructure/python'
+
+      - script: |
+          python3 -m pip install --upgrade pip
+        displayName: 'Upgrade pip'
+
+      - script: |
+          if [ -f "${{ parameters.pipRequirements }}" ]; then
+            pip3 install -r ${{ parameters.pipRequirements }}
+          else
+            echo "##vso[task.logissue type=warning]${{ parameters.pipRequirements }} file is missing!"
+          fi
+        displayName: 'Install ${{ parameters.pipRequirements }}'
+
+      - bash: |
+          if [[ $(CleanupRepoName) =~ .*release.* ]]; then
+            echo "##vso[task.logissue type=warning]Release repository was specified as cleanup target repo. Release repository cannot be deleted. Skipped."
+          else
+            set -e
+            chmod +x $(conanCredentials.secureFilePath)
+            source $(conanCredentials.secureFilePath)
+            export CONAN_REVISIONS_ENABLED=1
+            if [[ $(CleanupRepoName) =~ .*snapshots.* ]]; then
+              export RETENTION_POLICY=$RETENTION_POLICY_SNAPSHOTS
+            fi
+            if [[ $(CleanupRepoName) =~ .*local-dev.* ]]; then
+              export RETENTION_POLICY=$RETENTION_POLICY_LOCAL_DEV
+            fi
+            if [[ ${{ parameters.DryRun }} == "False" ]]; then
+              echo "___ Starting cleanup routine ___"
+              echo "___Dry run is ${{ parameters.DryRun }}___"
+              python3 do_artifactory_cleanup.py
+            else
+              echo "___Dry run is ${{ parameters.DryRun }}___"
+              python3 do_artifactory_cleanup.py -d
+            fi
+          fi
+        env:
+          RETENTION_POLICY_SNAPSHOTS: ${{ convertToJson(parameters.RetentionPolicySnapshots) }}
+          RETENTION_POLICY_LOCAL_DEV: ${{ convertToJson(parameters.RetentionPolicyLocalDev) }}
+          CLEANUP_REPO: $(CleanupRepoName)
+          ARTIFACTORY_URL: ${{ parameters.ArtifactoryUrl }}
+        displayName: "Cleanup of Packages in Artifactory"

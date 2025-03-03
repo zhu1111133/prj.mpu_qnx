@@ -1,0 +1,124 @@
+@startuml
+'@copyright 2021-2023 ETAS GmbH. All rights reserved.
+
+title 
+Execution of ara::diag ServiceValidation based on ara::com
+
+This diagram uses ServiceValidationManufacturer as an example,
+but ServiceValidationSupplier has the same sequence.
+end title
+skinparam wrapWidth 200
+
+box DM
+participant dia_coreplugin_engine as engine
+participant "dia::vrteplugin::rbdiag::udsservices::\nServiceValidationManufacturer" as ServiceValidationManufacturer
+participant "dia::vrteplugin::rbdiag::udsservices::\nAraComUdsServiceHandlerWrapper" as proxy_wrapper
+participant "bosch::vrte::dia::rb_diag_udsservices::ara_com::servicehandler::\nproxy::ServiceHandlerProxy" as proxy
+end box
+
+== Validation ==
+engine->ServiceValidationManufacturer++: validatePermissionCheckManufacturer(MsgBuffer)
+    ServiceValidationManufacturer->ServiceValidationManufacturer++: validatePermissionCheck(f_MsgBuffer)
+    ServiceValidationManufacturer->proxy_wrapper++: process(listener=this, araDiagInstanceSpecifier, UdsServiceRequest(UdsServiceRequestType::Validate, ara::core::Span<const uint8_t>(request_data), f_MsgBuffer.getMessage()))
+    ref over  proxy_wrapper, proxy
+    See UDS Service Processing: Runtime
+    end ref
+    break serviceHandlerProxy not valid
+    proxy_wrapper->ServiceValidationManufacturer++: listener->onServiceResponse({.response_code = kGeneralReject})
+        ServiceValidationManufacturer -> ServiceValidationManufacturer++ : callPermissionCheckListener(retCode)
+        ServiceValidationManufacturer ->> engine : dia::engine::IPermissionCheckManufacturerListener::onPermissionCheckManufacturerResult(retCode)
+        return
+    return
+    end
+        proxy_wrapper->proxy++: process(araDiagInstanceSpecifier, request_id, UdsServiceRequestType::Validate, ara::core::Vector<const uint8_t>(request_data), MetaInfoType)
+            proxy->>skeleton: ara::com method call
+            return
+        ref over ServiceValidationManufacturer, proxy_wrapper
+        See UDS Service Processing: Runtime
+        end ref
+        return
+    return
+return
+...
+
+skeleton->>proxy: ara::com method return
+ref over ServiceValidationManufacturer, proxy_wrapper, proxy
+See UDS Service Processing: Runtime
+end ref
+    ServiceValidationManufacturer->ServiceValidationManufacturer++: onServiceResponse(serviceResponse)
+    alt serviceResponse.response_code == kPositiveResponse
+    ServiceValidationManufacturer -> ServiceValidationManufacturer : retCode = dia::DIA_SUCCESS
+    else 
+    ServiceValidationManufacturer -> ServiceValidationManufacturer : retCode = VrteNrcInternalMapping::getInternalNrc(\nserviceResponse.response_code)
+    end
+    ServiceValidationManufacturer -> ServiceValidationManufacturer++ : callPermissionCheckListener(retCode)
+        ServiceValidationManufacturer ->> engine : dia::engine::IPermissionCheckManufacturerListener::onPermissionCheckManufacturerResult(retCode)
+        note right
+        Workaround for ara::com limitaion is needed here.
+
+        To avoid the limitation ,this Listener method should be executed on the thread in DiagSessionUds.
+        Because of that vEmit() with diag::ukernel::EventIntMsgRxGeneric and functor of this method is called here.
+        end note
+        return
+    return
+
+
+== Confirmation ==
+engine->ServiceValidationManufacturer++: confirmPermissionCheckManufacturer(ResponseType)
+    ServiceValidationManufacturer->ServiceValidationManufacturer++: confirmPermissionCheck(f_ConfirmationStatusType)
+    ServiceValidationManufacturer->proxy_wrapper++: process(listener=nullptr, araDiagInstanceSpecifier, UdsServiceRequest(UdsServiceRequestType::Confirmation, ara::core::Span<const uint8_t>(request_data)))
+    note left
+    Set nullptr for listener because no response from AraComUdsServiceHandlerWrapper class is required.
+    end note
+    ref over  proxy_wrapper, proxy
+    See UDS Service Processing: Runtime
+    end ref
+        proxy_wrapper->proxy++: process(araDiagInstanceSpecifier, request_id, UdsServiceRequestType::Confirmation, ara::core::Vector<const uint8_t>(request_data), MetaInfoType)
+            proxy->>skeleton: ara::com method call
+            return
+            ref over ServiceValidationManufacturer, proxy_wrapper
+            See UDS Service Processing: Runtime
+            end ref
+        return
+    return
+return
+...
+
+skeleton->>proxy: ara::com method return
+ref over ServiceValidationManufacturer, proxy_wrapper, proxy
+See UDS Service Processing: Runtime
+end ref
+
+== Timeout ==
+engine -> ServiceValidationManufacturer++ : onTimeout()
+    ServiceValidationManufacturer -> ServiceValidationManufacturer++ : onTimeoutCommon()
+    ServiceValidationManufacturer -> proxy_wrapper++ : process(listener=nullptr, araDiagInstanceSpecifier, UdsServiceRequest(UdsServiceRequestType::Confirmation, ara::core::Span<const uint8_t>(kResNegOk)))
+    ref over  proxy_wrapper, proxy
+    See UDS Service Processing: Runtime
+    end ref
+        proxy_wrapper->proxy++: process(araDiagInstanceSpecifier, request_id, UdsServiceRequestType::Confirmation, ara::core::Vector<const uint8_t>(kResNegOk), MetaInfoType)
+            proxy->>skeleton: ara::com method call
+            return
+            ref over ServiceValidationManufacturer, proxy_wrapper
+            See UDS Service Processing: Runtime
+            end ref
+        return
+    return
+return
+
+== Cancellation ==
+engine -> ServiceValidationManufacturer++ : onCancel()
+    ServiceValidationManufacturer -> ServiceValidationManufacturer++ : onCancelCommon()
+    ServiceValidationManufacturer-> proxy_wrapper++ : cancel()
+        ref over proxy_wrapper, proxy
+        See UDS Service Processing: Cancel UDS Request
+        end ref
+        return
+    return
+    ServiceValidationManufacturer -> ServiceValidationManufacturer : vCancellationConfirmed()
+        activate ServiceValidationManufacturer
+          ServiceValidationManufacturer ->> engine : vEmit(\n <b>evCancellationConfirmed</b>)
+        deactivate ServiceValidationManufacturer
+return
+
+@enduml

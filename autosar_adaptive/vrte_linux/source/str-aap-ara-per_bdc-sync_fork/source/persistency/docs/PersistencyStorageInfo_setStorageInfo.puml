@@ -1,0 +1,12 @@
+@startuml PersistencyStorageInfo_setStorageInfo
+
+title setStorageInfo(instanceSpecifier, exec_vers, swc_vers)
+start
+  :get global config Handle;
+  :get Cfgelement for instanceSpecifier;
+  :get uriPath;
+  :create storageInfo struct;
+  :add storageInfo to storageInfoMap;
+stop
+
+@enduml

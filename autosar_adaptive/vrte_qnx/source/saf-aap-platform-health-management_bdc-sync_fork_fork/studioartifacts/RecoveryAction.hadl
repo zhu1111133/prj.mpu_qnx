@@ -1,0 +1,20 @@
+import AUTOSAR.StdTypes.bool
+import AUTOSAR.StdTypes.uint32_t
+import AUTOSAR.StdTypes.uint8_t
+
+package RB.VRTE.PHM
+{
+    typedef charArray namespace xaap.vrte.saf.recovery.supervision of array <uint8_t, 1024>
+
+    struct SupervisionErrorInfo namespace xaap.vrte.saf.recovery.supervision
+    {
+        failedProcessExecutionError of uint32_t
+        failedSupervisionType of uint32_t
+        failedfunctionGroupMetaModelIdentifier of charArray
+    }
+
+    interface RecoveryAction namespace xaap.vrte.saf.recovery.supervision
+    {
+        method RecoveryHandlerWrapper (out isSuccess of bool, in errorInfo of SupervisionErrorInfo)
+    }   
+}

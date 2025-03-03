@@ -1,0 +1,31 @@
+@startuml GetDTCNumber
+'Copyright (c) 2021 Robert Bosch GmbH. All rights reserved.
+
+title GetDTCNumber
+
+skinparam wrapWidth 200
+
+actor "myEvent\n:ASW" as myEvent
+
+participant "m_event\n:ara::diag::Event" as m_event
+participant "impl\n:EventImpl" as impl
+
+myEvent -> m_event++ : GetDTCNumber(dtcFormat)
+  m_event -> impl++ : GetDTCNumber(dtcFormat)
+    break dtcFormat != kDTCFormatUDS
+      impl -> impl : Log error and return ara::core::Result<uint32_t>::FromError(kInvalidArgument)
+    end
+
+    break nullptr == m_eventCfg
+      impl -> impl : Log configuration mismatch error and return ara::core::Result<uint32_t>::FromError(kGenericError)
+    end
+
+    impl -> impl : dtcNumber  = m_eventCfg->udsDtcValue()
+
+    break 0 == dtcNumber
+      impl -> impl : Log error and return ara::core::Result<uint32_t>::FromError(kGenericError)
+    end
+
+    return ara::core::Result<std::uint32_t>::FromValue( dtcNumber )
+  return
+@enduml

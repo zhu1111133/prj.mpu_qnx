@@ -1,0 +1,24 @@
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.iFileStorage
+package RB.VRTE.PER.APP_DESIGN.INTERFACES.APP_SWC_TYPE {
+	component ASWC1 {
+		require FileStorage for iFileStorage
+	}
+	component ASWC2 {
+		require FileStorage for iFileStorage
+	}
+}
+
+package RB.VRTE.PER.APP_DESIGN.INTERFACES {
+	interface<PerFileStorage> iFileStorage {
+		fileType = TEXT_FILE
+		maxNumberOfFiles = 3
+		minimumSustainedSize = 1024
+		redundancy = NONE
+		updateStrategy = KEEP_EXISTING
+		fileElement File = {
+			contentURI = "/opt/vrte/FileStorage/File",
+			fileName = "File",
+			updateStrategy = KEEP_EXISTING
+		}
+	}
+}

@@ -1,0 +1,73 @@
+file = {
+  name = null
+  refId = null
+  contextKey = null
+  fileName = softwareclusters_withfgnametoolong/PHM_DummyAppProcess__SoftwareClusters_WithFGNameTooLong
+  structureNode = PHM null: 6.0
+  containers = {
+    container = {
+      name = PhmSupervisedEntityInterface
+      contextKey = []
+      many = true
+      structureContainer = PhmSupervisedEntityInterface [2] : PhmSupervisedEntityInterface [13] : INDEX
+      datanodes = {
+        node = {
+          name = PhmSupervisedEntityInterface
+          refId = 0
+          contextKey = 0
+          structureNode = PhmSupervisedEntityInterface [13] : INDEX
+          attributes = {
+            attribute = {
+              name = instanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = instanceSpecifier [0] : string
+              values = [Executable_DummyApp/RootSwPrototype/DummyApp_SE_RPort]
+            }
+            attribute = {
+              name = processShortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = processShortName [1] : string
+              values = [DummyAppProcess]
+            }
+            attribute = {
+              name = portPrototype
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = portPrototype [3] : string
+              values = [DummyApp_SE_RPort]
+            }
+            attribute = {
+              name = interfacePath
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = interfacePath [4] : string
+              values = [phm_DummyAppProcess_b759e0f96ea8925d]
+            }
+            attribute = {
+              name = refProcessIndex
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = refProcessIndex [5] : uint32
+              values = [0]
+            }
+            attribute = {
+              name = permittedUid
+              datatype = int32
+              enumtype = null
+              many = false
+              structureAttribute = permittedUid [6] : int32
+              values = [-1]
+            }
+          }
+        }
+      }
+    }
+  }
+}

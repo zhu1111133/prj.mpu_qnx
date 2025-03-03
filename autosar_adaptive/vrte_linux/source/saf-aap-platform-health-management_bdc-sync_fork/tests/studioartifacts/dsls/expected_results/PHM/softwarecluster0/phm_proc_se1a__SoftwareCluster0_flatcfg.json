@@ -1,0 +1,14 @@
+{
+  "functionCluster" : "PHM",
+  "versionMajor" : 4,
+  "versionMinor" : 6,
+  "PhmSupervisedEntityInterface" : [ {
+    "ruleContextKey" : "0",
+    "instanceSpecifier" : "exe1/RootSwComponentPrototype_se1/se1_port_0",
+    "processShortName" : "proc_se1a",
+    "supervisedEntityId" : 2586169846,
+    "portPrototype" : "se1_port_0",
+    "interfacePath" : "phm_proc_se1a_2586169846_se1_port_0",
+    "refProcessIndex" : 4
+  } ]
+}

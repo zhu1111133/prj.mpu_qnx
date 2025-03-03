@@ -1,0 +1,23 @@
+@startuml
+skinparam groupInheritance 1
+skinparam linetype polyline
+
+set namespaceSeparator ::
+class exm::ses::SesReporter {
+__ Variables __
+- bool m_notificationFlg;
+__ Methods __
++  SesReporter( )
++  ~SesReporter()
++  void enableNotification();
++  void disableNotification();
++  void notificateCheckpoint();
+}
+exm::ses::SesReporter --o exm::utils::TimeoutServer
+exm::ses::SesReporter --o exm::apl::ApplicationLauncher
+class exm::utils::TimeoutServer {
+}
+class exm::apl::ApplicationLauncher {
+}
+
+@enduml

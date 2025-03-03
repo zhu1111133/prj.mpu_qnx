@@ -1,0 +1,19 @@
+@startuml
+title SizeObserver::reserveStorage(rsvSize size)
+
+actor User
+
+User->SizeObserver++:reserveStorage(rsvSize size)
+SizeObserver->SizeObserver++:getStorageSize()
+return
+note left : check if size is the underflow\ncheck if size is the overflow 
+ SizeObserver->SizeObserver++:cancelStorage(rsvId)
+ SizeObserver->SizeObserver++:deregisterReservation(rsvId)
+ note over SizeObserver : Deregister reservation
+ return
+return
+SizeObserver->SizeObserver++:registerReservation(rsvId)
+note over SizeObserver : Register reservation after cancel old reservations
+return
+return
+@enduml

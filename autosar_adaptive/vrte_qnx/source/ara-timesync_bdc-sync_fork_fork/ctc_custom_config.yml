@@ -1,0 +1,1 @@
+blacklist_data: ['_tools', '_bin', '_build', 'ptp-lib-demo', 'e2e-test', 'tests']

@@ -1,0 +1,166 @@
+' \copyright  (c) 2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+@startuml
+
+class ObjectWithUID {
+   + std::string getName()
+   + UID getUID()
+}
+hide ObjectWithUID fields
+
+enum LogLevel {
+   Fatal = 0
+   Error
+   Warning
+   Minimal
+   Info1
+   Info2
+   Info3
+   Info4
+   Info
+   Debug1
+   Debug2
+   Debug3
+   Debug4
+   Debug
+}
+hide LogLevel methods
+note right
+   Info1 to Info4 and Debug1 to Debug4
+   are reserved for optimizations. In 
+   general Info and Debug shall be used.
+end note
+
+class LogContext {
+   + LogContext( std::string const f_ctxtName )
+   + bool isActive() const
+   + void setMode( const bool f_val )
+   + void setLogLevel( const LogLevel f_level )
+   + LogLevel getLogLevel() const
+
+   # LogLevel s_level
+   # bool s_isActive
+}
+
+class Logger {
+   + {method} {static} void setLoggerInstance( const std::shared_ptr<AdapterLogger>& f_adapter_sp )
+
+   + {method} {static} bool isActive()
+   + {method} {static} bool isActiveContext( const LogContextID f_ctxtId )
+   + {method} {static} void setLoggerMode( const bool f_mode )
+   + {method} {static} void setLoggerModeContext( const LogContextID f_ctxtId, const bool f_mode )
+   + {method} {static} void setLoggerModeContext ( const std::string& f_ctxtName, const bool f_mode )
+
+   + {method} {static} void setLogLevel( const LogLevel f_level )
+   + {method} {static} void setLogLevelContext( const LogContextID f_ctxtId, const LogLevel f_level )
+   + {method} {static} void setLogLevelContext( const std::string& f_ctxtName, const LogLevel f_level )
+   + {method} {static} LogLevel getLogLevel()
+   + {method} {static} LogLevel getLogLevelContext( const LogContextID f_ctxtId )
+   + {method} {static} std::string getLogLevelName ()
+   + {method} {static} LogLevel getLogLevelId ( const std::string& f_logLevelName )
+
+   + {method} {static} LogContextID createLoggerContext( const std::string& f_ctxtName );
+   + {method} {static} LogContextID getTraceContext ( const std::string& f_ctxtName, bool f_mode = true )
+
+   + {method} template<typename ... TArgs> {static} void logFatal( const std::string& f_prefix, const char* f_format, TArgs const& ... f_args)
+   + {method} template<typename ... TArgs> {static} void logError( const std::string& f_prefix, const char* f_format, TArgs const& ... f_args)
+   + {method} template<typename ... TArgs> {static} void logWarning( const std::string& f_prefix, const char* f_format, TArgs const& ... f_args)
+   + {method} template<typename ... TArgs> {static} void logMinimal( const std::string& f_prefix, const char* f_format, TArgs const& ... f_args)
+   + {method} template<typename ... TArgs> {static} void logInfo( const std::string& f_prefix, const char* f_format, TArgs const& ... f_args)
+   + {method} template<typename ... TArgs> {static} void logDebug( const std::string& f_prefix, const char* f_format, TArgs const& ... f_args)
+
+   + {method} {static} tDiaResult evaluateCommandLineArguments( const std::vector<std::string>& f_args );
+
+   # {method} {static} void evaluateEnvTraceMode ()
+   # {method} {static} void evaluateEnvTraceLevel ()
+   # {method} {static} void evaluateEnvTraceContexts ()
+
+   # {field} {static} bool s_isActive
+   # {field} {static} LogLevel s_level
+   # {field} {static} std::vector<LogContext> s_contextRep
+   # {field} {static} std::map<std::string, uint16_t> s_contextNameIDMap
+   # {field} {static} uint16_t s_contextSerial
+   # {field} {static} std::shared_ptr<AdapterLogger> s_logger_sp;
+}
+
+abstract class Adapter {
+}
+hide Adapter fields
+hide Adapter methods
+
+abstract class AdapterLogger {
+/'
+   virtual ~AdapterLogger() noexcept
+   virtual std::string getTimestamp() const;
+   virtual void getFormatSpecifiers( std::list<LogFormatSpecifier>& f_formatSpec, std::string& f_separator ) const;
+/'
+   void logFatalBase( std::string const& f_str ) const noexcept
+'/
+   virtual void logFatal( std::string const& /*f_str*/ ) const noexcept
+/'
+   void logErrorBase( std::string const& f_str ) const noexcept
+'/
+   virtual void logError( std::string const& /*f_str*/ ) const noexcept
+/'
+   void logWarningBase( std::string const& f_str ) const noexcept
+'/
+   virtual void logWarning( std::string const& /*f_str*/ ) const noexcept
+/'
+   void logMinimalBase( std::string const& f_str ) const noexcept
+'/
+   virtual void logMinimal( std::string const& /*f_str*/ ) const noexcept
+/'
+   void logInfoBase( std::string const& f_str ) const noexcept
+'/
+   virtual void logInfo( std::string const& /*f_str*/ ) const noexcept
+/'
+   void logDebugBase( std::string const& f_str ) const noexcept
+'/
+   virtual void logDebug( std::string const& /*f_str*/ ) const noexcept
+/'
+   void setLog2File( const bool f_value, const char f_filepath[] = "/tmp/rb_dm.log" )
+   void setLog2StdOut( const bool f_value )
+   void setLogTimestamp( const bool f_value );
+   bool getLogTimestamp() const;
+'/
+
+/'
+   mutable std::ofstream m_fileStream;
+   explicit AdapterLogger( std::string const& f_str )
+
+private:
+   bool m_log2File { false };
+   bool m_log2StdOut { false };
+   bool m_logTimestamp { false };
+
+   mutable std::mutex m_mutex;
+
+   const char* getLogLevelString( const LogLevel f_level ) const noexcept;
+
+   void log2File( const LogLevel f_level, const std::string& f_str ) const noexcept
+   void log2StdOut( const LogLevel f_level, const std::string& f_str ) const noexcept
+'/
+}
+hide AdapterLogger fields
+
+class ConcreteAdapterLogger <<place_holder>> #lightgrey {
+}
+hide ConcreteAdapterLogger fields
+hide ConcreteAdapterLogger methods
+
+note left
+   Concrete implementation of a logging
+   backend, e.g. for logging to stdout or
+   a file, logging via DLT or ARA::LOG 
+   (Adaptive AUTOSAR logging framework)
+end note
+
+ObjectWithUID <|-- LogContext
+Adapter <|-down- AdapterLogger
+AdapterLogger <|-down- ConcreteAdapterLogger
+Logger *-- "0..N" LogContext
+Logger *-- "0..1" AdapterLogger
+Logger - LogLevel
+LogContext - LogLevel
+
+@enduml

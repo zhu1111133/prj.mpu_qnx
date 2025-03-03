@@ -1,0 +1,177 @@
+@startuml
+' @copyright 2021-2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+
+title Execution of UDSService based on ara::com
+skinparam wrapWidth 200
+
+participant Tester
+box DM
+participant "dia::vrteplugin::rbdiag::udsservices::\nUDSServiceHandler" as service_handler
+participant "dia::vrte::rbdiag::diagnosticservices::\nAraComUdsServiceHandlerWrapper" as proxy_wrapper
+participant "bosch::vrte::dia::rb_diag_udsservices::\nara_com::servicehandler::proxy::\nServiceHandlerProxy" as proxy
+participant "bosch::vrte::dia::rb_diag_udsservices::\nara_com::::skeleton::\nServiceHandlerSkeleton" as skeleton
+end box
+
+== UDS Request Processing ==
+Tester->service_handler++: UDSRequest
+    service_handler -> proxy_wrapper++ : process()
+        ref over service_handler, proxy_wrapper
+            UDS service specific: Runtime
+        end ref
+        proxy_wrapper->proxy_wrapper++: subscribeService()
+            proxy_wrapper->proxy++: FindService(ara::core::InstanceSpecifier( "rb_dm/rb_dm_RootSwComponent/dia_vrteplugin_rbdiag_udsservices/rServiceHandler__" + m_processIdentifier ))
+            return handles
+            proxy_wrapper->proxy++: serviceHandlerProxy = std::make_unique<ServiceHandlerProxy>(handles.front())
+            return
+        return
+        alt serviceHandlerProxy not valid
+            alt listener is not nullptr
+                proxy_wrapper->service_handler++: listener->onServiceResponse({.response_code = kGeneralReject})
+                ref over service_handler
+                    UDS service specific: Runtime
+                end ref
+                return
+            else
+                proxy_wrapper->service_handler: Log error and return
+            end
+        end
+        proxy_wrapper->proxy_wrapper: cancel_future = m_promise_cancelContinuation.get_future()
+
+        proxy_wrapper -> proxy_wrapper++ : metaInfo = createMetaInfoFromMessage(f_udsServiceRequest.getMessage())
+
+            ref over proxy_wrapper
+                <color #purple>**See Creation of Meta Info from Message**
+            end ref
+        return metaInfo
+
+        proxy_wrapper -> proxy++: process(instance_specifier, request_id, requestType, requestData, metaInfo, responsePromise)
+            proxy->skeleton++: ara::com method call
+                ref over proxy_wrapper, proxy, skeleton
+                    UDS service specific: Runtime
+                end ref
+            return future = proxy_promise.get_future()
+        return proxy_future
+
+        proxy_wrapper->proxy_wrapper: proxy_future.then(onProxyFutureReady, listener, cancel_future)
+
+        ref over proxy_wrapper, skeleton
+            proxy_future will set once response is available from application.
+            see <color #purple>**Reponse Handling (onProxyFutureReady)**
+        end ref
+
+        ref over service_handler, skeleton
+            Request can get cancelled internally which it is getting processed at application.
+            For detailed flow of cancellation processing see see <color #purple>**Request Cancellation Handling**
+        end ref
+    return
+return
+
+== Response Handling (onProxyFutureReady) ==
+skeleton->proxy++: proxy_future set
+    proxy -> proxy_wrapper++: onProxyFutureReady
+        proxy_wrapper -> proxy_wrapper: outputProcessResult = proxyFuture.GetResult()
+        alt if outputProcessResult has no value set
+            proxy_wrapper -> proxy_wrapper: serviceResponse = kGeneralReject
+        else
+            alt outputProcessResult.response_code != UDSNegativeResponseCode::kPositiveResponse
+                proxy_wrapper -> proxy_wrapper: serviceResponse = outputProcessResult.response_code
+            else
+                proxy_wrapper -> proxy_wrapper: serviceResponse = outputProcess.response_data
+            end
+        end
+        alt cancel is not called (!cancel_future.is_ready())
+            alt alt listener is not nullptr
+                proxy_wrapper->service_handler++: listener->onServiceResponse(proxy_future.get())
+                    service_handler->service_handler++: onServiceResponse(serviceResponse).
+                    ref over service_handler
+                        UDS service specific: Runtime
+                    end ref
+                    return
+                return
+            else if no listener provided
+                alt response_code is not kPositiveResponse
+                    proxy_wrapper->proxy_wrapper: Log and return
+                end
+            end
+        end
+    return
+return
+
+== Request Cancellation Handling ==
+service_handler--> service_handler++: Once request is cancelled internally, vOnCancel will be invoked.
+    service_handler -> proxy_wrapper++: cancel(araDiagInstanceSpecifier)
+        proxy_wrapper -> proxy_wrapper: read request id.
+        proxy_wrapper -> proxy_wrapper: set cancellation promise (m_promise_cancelContinuation.set_value()).
+        note right: Cancellation promise is used to make sure that even if cancal is called and still response is received then no any callback invoked to service_handler.
+        proxy_wrapper -> proxy++: cancel(instance_specifier, requestId)
+            note over proxy_wrapper, proxy
+                Forward the cancel call to application.
+            end note
+        return
+    return
+return
+
+
+== Creation of Meta Info from Message ==
+proxy_wrapper -> proxy_wrapper++: metaInfo = createMetaInfoFromMessage(f_udsServiceRequest.getMessage())
+    alt (nullptr != f_message)
+        proxy_wrapper -> proxy_wrapper: metaInfo = INVALID_META_INFO (Log error and return invalid meta info)
+    end
+    proxy_wrapper -> proxy_wrapper : result = f_message->getPropertyUInt64("MetaInfo_ContextType", testerAddressProperty)
+    alt (DIA_SUCCESS == result)
+        alt contextType == kDoIP
+            proxy_wrapper -> proxy_wrapper: set metaInfo.m_Context as kDoIP with all other element values set to default / invalid and return metaInfo.
+        end
+    end
+
+    proxy_wrapper -> proxy_wrapper : result = f_message->getPropertyUInt64("TesterAddress", testerAddressProperty)
+    alt (DIA_SUCCESS != result)
+        proxy_wrapper -> proxy_wrapper : metaInfo = INVALID_META_INFO (Log error and return invalid meta info)
+    end
+    proxy_wrapper -> proxy_wrapper : result = f_message->getPropertyUInt64("TargetAddress", targetAddressProperty)
+    alt (DIA_SUCCESS != result)
+        proxy_wrapper -> proxy_wrapper : metaInfo = INVALID_META_INFO (Log error and return invalid meta info)
+    end
+    proxy_wrapper -> proxy_wrapper : result = f_message->getPropertyBool("FunctionalAddressed", isFunctionalAddressed)
+    alt (DIA_SUCCESS != result)
+        proxy_wrapper -> proxy_wrapper : metaInfo = INVALID_META_INFO (Log error and return invalid meta info)
+    end
+    proxy_wrapper -> proxy_wrapper : result = f_message->getPropertyUInt64("RequestHandle", requestHandle)
+    alt (DIA_SUCCESS != result)
+        proxy_wrapper -> proxy_wrapper : metaInfo = INVALID_META_INFO (Log error and return invalid meta info)
+    end
+    proxy_wrapper -> proxy_wrapper : result = f_message->getPropertyString("LocalIPAddress", localIP)
+    alt (DIA_SUCCESS != result)
+        proxy_wrapper -> proxy_wrapper : metaInfo = INVALID_META_INFO (Log error and return invalid meta info)
+    end
+    proxy_wrapper -> proxy_wrapper : result = f_message->getPropertyUInt64("LocalPortNumber", localPortNumber)
+    alt (DIA_SUCCESS != result)
+        proxy_wrapper -> proxy_wrapper : metaInfo = INVALID_META_INFO (Log error and return invalid meta info)
+    end
+    proxy_wrapper -> proxy_wrapper : result = f_message->getPropertyString("RemoteIPAddress", remoteIP)
+    alt (DIA_SUCCESS != result)
+        proxy_wrapper -> proxy_wrapper : metaInfo = INVALID_META_INFO (Log error and return invalid meta info)
+    end
+    proxy_wrapper -> proxy_wrapper : result = f_message->getPropertyUInt64("RemotePortNumber", remotePortNumber)
+    alt (DIA_SUCCESS != result)
+        proxy_wrapper -> proxy_wrapper : metaInfo = INVALID_META_INFO (Log error and return invalid meta info)
+    end
+    alt (isFunctionalAddressed != FALSE)
+        proxy_wrapper -> proxy_wrapper : metaInfo.taType = kFunctional
+    else
+        proxy_wrapper -> proxy_wrapper : metaInfo.taType = kPhysical
+    end
+
+    proxy_wrapper -> proxy_wrapper : byteStreamSourceAddress << std::hex << testerAddressProperty
+    proxy_wrapper -> proxy_wrapper : byteStreamTargetAddress << std::hex << targetAddressProperty
+    loop byteStreamSourceAddress.get(byteCharSourceAddress) && byteStreamTargetAddress.get(byteCharTargetAddress)
+        proxy_wrapper -> proxy_wrapper : metaInfo.m_SA[index] = byteCharSourceAddress
+        proxy_wrapper -> proxy_wrapper : metaInfo.m_TA[index] = byteCharTargetAddress
+    end
+    proxy_wrapper -> proxy_wrapper : metaInfo.m_RequestHandle = std::to_string( requestHandle );
+    proxy_wrapper -> proxy_wrapper : metaInfo.m_LocalIP       = static_cast<ara::core::String>( localIP );
+    proxy_wrapper -> proxy_wrapper : metaInfo.m_LocalPort     = std::to_string( localPortNumber );
+    proxy_wrapper -> proxy_wrapper : metaInfo.m_RemoteIP      = static_cast<ara::core::String>( remoteIP );
+    proxy_wrapper -> proxy_wrapper : metaInfo.m_RemotePort    = std::to_string( remotePortNumber );
+return metaInfo
+@enduml

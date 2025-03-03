@@ -1,0 +1,22 @@
+@startuml IVersionPersistency_savePersistency
+
+title savePersistencyVersion()
+
+   :Get Executable Version;
+   :Get StorageVersion;
+   if(savePersistencyStorageList) then (failed)
+      stop
+   else (successfull)   
+     :make_sharedVersionChecker();
+     if(isPersistedVersionsAvailable) then (true)
+         if(version) then (newer)
+           :persistNewVersions;
+           stop
+         else
+           stop
+         endif
+     else(false)
+        :persistNewVersions;
+         stop
+     endif         
+@enduml

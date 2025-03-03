@@ -1,0 +1,14 @@
+@startuml
+
+actor "App_1" as req1
+box "StateManagement" #LightBlue
+    participant "Service Instance\n<Controller>" as sms0
+    participant "Service Instance\n<Agent_01>" as sms1
+    participant "Service Instance\n<Agent_02>" as sms2
+    participant StateMachineManager as smm
+    participant FGM as fgm
+end box
+participant EXM as exm
+
+
+@enduml

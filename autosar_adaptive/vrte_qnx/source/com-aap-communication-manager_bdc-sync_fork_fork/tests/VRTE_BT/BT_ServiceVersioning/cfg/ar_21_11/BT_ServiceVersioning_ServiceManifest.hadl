@@ -1,0 +1,115 @@
+import AUTOSAR.StdTypes.uint32_t
+import com.testing.TestController
+
+package com.testing.bt.service_versioning {
+
+	struct NestStructData {
+		Data1 of uint32_t
+		Struct1 of StructData
+		Data2 of uint32_t
+		Data3 of uint32_t
+	}
+
+	struct StructData {
+		Data4 of uint32_t
+		Data5 of uint32_t
+	}
+
+	struct OtherNestStructData {
+		Data1 of uint32_t
+		Struct1 of OtherStructData
+		Data2 of uint32_t
+	}
+
+	struct OtherStructData {
+		Data4 of uint32_t
+	}
+
+	interface FindBehaviorExactOK namespace com.testing.bt.service_versioning {
+		field FindBehaviorExactOKField of uint32_t (get set notify)
+		event S2SEvent of uint32_t
+	}
+
+	interface FindBehaviorMinOK namespace com.testing.bt.service_versioning {
+		field FindBehaviorMinOKField of NestStructData (get set notify)
+		event S2SEvent of uint32_t
+	}
+	interface FindBehaviorOtherMinOK namespace com.testing.bt.service_versioning {
+		field FindBehaviorOtherMinOKField of OtherNestStructData (get set notify)
+		event S2SEvent of uint32_t
+	}
+
+	interface MinorAllOK namespace com.testing.bt.service_versioning {
+		field MinorAllOKField of uint32_t (get set notify)
+		event S2SEvent of uint32_t
+	}
+
+	interface InstanceAllOK namespace com.testing.bt.service_versioning {
+		field InstanceAllOKField of uint32_t (get set notify)
+		event S2SEvent of uint32_t
+	}
+
+	interface MajorDiffNG namespace com.testing.bt.service_versioning {
+		field MajorDiffNGField of uint32_t (get set notify)
+	}
+	interface OtherMajorDiffNG namespace com.testing.bt.service_versioning {
+		field OtherMajorDiffNGField of uint32_t (get set notify)
+	}
+
+	interface FindBehaviorExactNG namespace com.testing.bt.service_versioning {
+		field FindBehaviorExactNGField of uint32_t (get set notify)
+	}
+
+	interface FindBehaviorMinNG namespace com.testing.bt.service_versioning {
+		field FindBehaviorMinNGField of uint32_t (get set notify)
+	}
+
+	interface BlacklistNG namespace com.testing.bt.service_versioning {
+		field BlacklistNGField of uint32_t (get set notify)
+	}
+	
+	interface EmptyFindServiceConfig namespace com.testing.bt.service_versioning {
+		field EmptyFindServiceConfigField of uint32_t (get set notify)
+	}
+
+	component app1 {
+		provide pp_app1_FindBehaviorExactOK id single for FindBehaviorExactOK
+		provide pp_app1_FindBehaviorMinOK id single for FindBehaviorMinOK
+		provide pp_app1_MinorAllOK id single for MinorAllOK
+		provide pp_app1_InstanceAllOK id single for InstanceAllOK
+		provide pp_app1_MajorDiffNG id single for MajorDiffNG
+		provide pp_app1_FindBehaviorExactNG id single for FindBehaviorExactNG
+		provide pp_app1_FindBehaviorMinNG id single for FindBehaviorMinNG
+		provide pp_app1_BlacklistNG id single for BlacklistNG
+		provide pp_app1_EmptyFindServiceConfig id single for EmptyFindServiceConfig
+		provide pp_app1_TestController id single for TestController
+	}
+
+	component app2 {
+		require rp_app2_FindBehaviorExactOK id single for FindBehaviorExactOK
+		require rp_app2_FindBehaviorMinOK id single for FindBehaviorMinOK
+		require rp_app2_FindBehaviorOtherMinOK id single for FindBehaviorOtherMinOK
+		require rp_app2_MinorAllOK id single for MinorAllOK
+		require rp_app2_InstanceAllOK id single for InstanceAllOK
+		require rp_app2_MajorDiffNG id single for OtherMajorDiffNG
+		require rp_app2_FindBehaviorExactNG id single for FindBehaviorExactNG
+		require rp_app2_FindBehaviorMinNG id single for FindBehaviorMinNG
+		require rp_app2_BlacklistNG id single for BlacklistNG
+		require rp_app2_EmptyFindServiceConfig id single for EmptyFindServiceConfig
+		require rp_app2_TestController id single for TestController
+	}
+
+	component app3 {
+		require rp_app3_FindBehaviorExactOK id single for FindBehaviorExactOK
+		require rp_app3_FindBehaviorMinOK id single for FindBehaviorMinOK
+		require rp_app3_FindBehaviorOtherMinOK id single for FindBehaviorOtherMinOK
+		require rp_app3_MinorAllOK id single for MinorAllOK
+		require rp_app3_InstanceAllOK id single for InstanceAllOK
+		require rp_app3_MajorDiffNG id single for OtherMajorDiffNG
+		require rp_app3_FindBehaviorExactNG id single for FindBehaviorExactNG
+		require rp_app3_FindBehaviorMinNG id single for FindBehaviorMinNG
+		require rp_app3_BlacklistNG id single for BlacklistNG
+		require rp_app3_EmptyFindServiceConfig id single for EmptyFindServiceConfig
+		require rp_app3_TestController id single for TestController
+	}
+}

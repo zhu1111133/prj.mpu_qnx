@@ -1,0 +1,127 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "(gdb) (qnx) (remote) Test Launch",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${config:BINARY_FULLPATH_HOST}",
+            "args": [],
+            "stopAtEntry": true,
+            "cwd": "${fileDirname}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "targetArchitecture": "x86_64",
+            "additionalSOLibSearchPath": "${config:SHARED_LIB_SEARCH_PATH_HOST}",
+            "sourceFileMap": {
+                "${config:SOURCEMAP_ORIGINAL_1}": "${config:SOURCEMAP_LOCAL_1}"
+            },
+            "customLaunchSetupCommands": [
+                {
+                    "text": "file ${config:BINARY_FULLPATH_HOST}",
+                    "description": "read symbols",
+                    "ignoreFailures": false
+                },
+                {
+                    "text": "target qnx localhost:8010",
+                    "description": "set target",
+                    "ignoreFailures": false
+                },
+                {
+                    "text": "upload ${config:BINARY_FULLPATH_HOST} ${config:BINARY_FULLPATH_TARGET}",
+                    "description": "upload binary",
+                    "ignoreFailures": false
+                },
+                {
+                    "text": "set nto-inherit-env 0",
+                    "description": "set env",
+                    "ignoreFailures": false
+                },
+                {
+                    "text": "set env LD_LIBRARY_PATH $LD_LIBRARY_PATH:/opt/vrte/lib",
+                    "description": "set env",
+                    "ignoreFailures": false
+                },
+                {
+                    "text": "set env ECUCFG_ENV_VAR_ROOTFOLDER ${config:CFG_TARGET}",
+                    "description": "set env",
+                    "ignoreFailures": false
+                },
+                {
+                    "text": "set env PROCESSIDENTIFIER ${config:PROC_ID_TARGET}",
+                    "description": "set env",
+                    "ignoreFailures": false
+                },
+                {
+                    "text": "set env LD_PRELOAD ${config:PRELOAD_LIBRARIES}",
+                    "description": "set env",
+                    "ignoreFailures": false
+                }
+            ],
+            "launchCompleteCommand": "exec-run",
+            "miDebuggerPath": "${config:QNX_PATH}",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "(gdb) (yocto linux) (remote) Test Launch",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${config:BINARY_FULLPATH_HOST}",
+            "args": [],
+            "stopAtEntry": true,
+            "cwd": "${fileDirname}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "targetArchitecture": "x86_64",
+            "additionalSOLibSearchPath": "${config:SHARED_LIB_SEARCH_PATH_HOST}",
+            "sourceFileMap": {
+                "${config:SOURCEMAP_ORIGINAL_1}": "${config:SOURCEMAP_LOCAL_1}"
+            },
+            "preLaunchTask": "T2: Run test binary with gdbserver in Remote Target (Yocto Linux)",
+            "customLaunchSetupCommands": [
+                {
+                    "text": "file ${config:BINARY_FULLPATH_HOST}",
+                    "description": "read symbols",
+                    "ignoreFailures": false
+                },
+                {
+                    "text": "target remote localhost:1234",
+                    "description": "set target",
+                    "ignoreFailures": false
+                },
+                {
+                    "text": "set sysroot ${workspaceFolder}",
+                    "description": "map folder",
+                    "ignoreFailures": false
+                }
+            ],
+            "launchCompleteCommand": "exec-run",
+            "miDebuggerPath": "${config:YOCTO_PATH}",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ]
+        }
+    ]
+}

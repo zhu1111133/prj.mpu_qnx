@@ -1,0 +1,22 @@
+{
+    "PersistentStorageHeaderType": {
+        "mMetadataVersionNumber": 0,
+        "mObjectEncoding": "raw",
+        "mExportAllowed": true
+    },
+    "PersistentStoragePayloadPropertiesType": {
+        "mAlgId": "SECP256R1",
+        "mContentAllowedUsage": {
+            "kAllowVerification": true
+        },
+        "mObjectType": "kPublicKey",
+        "mObjectUid": {
+            "mGeneratorUid": {
+                "mQwordLs": 1,
+                "mQwordMs": 2
+            },
+            "mVersionStamp": 0
+        }
+    },
+    "PersistentStoragePayloadData": "4bce1165cbe52da9e2c1a9709d7d2c2948090b49d4d2ea81a614443b6f7ebd43cde5536fafe772a0ca2064f38867ca138c42ef26cc71baa3c16218df4a642a92"
+}

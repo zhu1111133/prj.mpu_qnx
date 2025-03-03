@@ -1,0 +1,119 @@
+{
+  "DoIp": {
+    "BusNumberEthernet": 0,
+    "DoIpProtocolVersion": 3,
+    "DoIpSaLocal": 1863,
+    "Eid": "000000000000",
+    "EthernetName": "vt0",
+    "EthernetNameParent": "vt0",
+    "Gid": "000000000000",
+    "GidVinStatusByteUsed": false,
+    "OemSpecificRoutingActivationResponseBytesUsed": true,
+    "RouteNumberLocal": 0,
+    "Server": {
+      "AliveCheckResponseTimeout": 500,
+      "GeneralInactivityTime": 300000,
+      "InitialInactivityTime": 2000,
+      "InitialVehicleAnnouncementTime": 100,
+      "RouteNumberToRouteTarget": [
+        {
+          "RouteNumber": 0,
+          "TargetSa": "0x747"
+        },
+        {
+          "RouteNumber": 0,
+          "TargetSa": "0xE000"
+        },
+        {
+          "RouteNumber": 0,
+          "TargetSa": "0xE400"
+        }
+      ],
+      "TcpBufferSize": 131072,
+      "TcpMaxRequestSize": 1048596,
+      "TargetSaToRoutingActivationTarget": [
+        {
+          "BusNumber": 0,
+          "TargetRouting": "0x747",
+          "TargetSa": "0x747"
+        },
+        {
+          "BusNumber": 0,
+          "TargetRouting": "0xE000",
+          "TargetSa": "0xE000"
+        },
+        {
+          "BusNumber": 0,
+          "TargetRouting": "0xE400",
+          "TargetSa": "0xE400"
+        }
+      ],
+      "TesterSaToRouteNumber": [
+        {
+          "RouteNumber": 0,
+          "TesterSa": "0x767"
+        },
+        {
+          "RouteNumber": 0,
+          "TesterSa": "0x787"
+        },
+        {
+          "RouteNumber": 0,
+          "TesterSa": "0x7A7"
+        }
+      ],
+      "TesterSaToTesterCfg": [
+        {
+          "NumEchoBytesDiagAckNack": 0,
+          "TesterSa": "0x767"
+        },
+        {
+          "NumEchoBytesDiagAckNack": 0,
+          "Priority": 1,
+          "TesterSa": "0x787"
+        },
+        {
+          "NumEchoBytesDiagAckNack": 0,
+          "Priority": 0,
+          "TesterSa": "0x7A7"
+        }
+      ],
+      "Thread": {
+        "Priority": 27,
+        "Scheduler": 2
+      },
+      "UdpBufferSize": 128,
+      "VehicleAnnouncementInterval": 500,
+      "VehicleAnnouncementRepetition": 3
+    },
+    "Port": 13400,
+    "Vin": "00000000000000000"
+  },
+  "Uds": {
+    "ConversationManager": {
+      "Thread": {
+        "Priority": 28,
+        "Scheduler": 1
+      }
+    },
+    "Engine": {
+      "Thread": {
+        "Priority": 20,
+        "Scheduler": 2
+      },
+      "MaxTimeValidationAndConfirmation": 35000,
+      "MaxTimeWaitConfAndQuit": 35000
+    },
+    "ServiceHandler": {
+      "MaxProcessingTime": 4000000000
+    }
+  },
+  "uCore": {
+    "Timer": {
+      "Thread": {
+        "Priority": 30,
+        "Scheduler": 1
+      }
+    }
+  }
+}

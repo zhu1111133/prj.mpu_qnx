@@ -1,0 +1,186 @@
+@startuml
+
+' https://www.visual-paradigm.com/guide/uml-unified-modeling-language/uml-aggregation-vs-composition/
+
+set namespaceSeparator ::
+class bosch::vrte::Com
+{
+    
+}
+
+
+'structure to hold config used for authenticate '
+set namespaceSeparator ::
+struct bosch::vrte::sec::secoc::AuthCfg
+{
+   mAuthCfgMap : std::unordered_map<uint16_t, SecOCAuthenticatorCfg>
+   SecOCAuthenticationBuildAttempts : std::uint16_t
+};
+
+'structure to hold config used for verify operation '
+set namespaceSeparator ::
+struct bosch::vrte::sec::secoc::VerifyCfg
+{
+   mAuthCfgMap : std::unordered_map<uint16_t, SecOCAuthenticatorCfg>
+   SecOCAuthenticationBuildAttempts : std::uint16_t
+   SecOCAuthenticationVerifyAttempts : std::uint16_t
+};
+
+
+set namespaceSeparator ::
+class bosch::vrte::sec::secoc::SecOCAuthenticate /'SWS_CM_11274'/
+{
+    -mAuthCfg : std::unordered_map<Integer, struct SecOCAuthenticatorCfg>
+    -mAuthenticationBuildCounter : std::uint16_t
+    -mSecOCCryptoCfg : struct SecOCCryptoCfg
+    -mSecOCMac : class SecOCMac
+    -mFvm : ara::com::secoc::FVMImpl
+    -{static}sBuildAttempts : Integer
+    +SecOCAuthenticate(const AuthCfg&, SecOCCryptoCfg)
+    +SecOCAuthenticateMessage(uint8_t* pAuthenticMsg, uint16_t authenticMsgLength,uint16_t dataID) :  Enum ara::com::secoc::VerificationStatusResult
+    +SecOCGetAuthenticationLen(uint16_t dataID) :  Integer
+    -CreateSecuredMsg(uint16_t dataID, uint8_t*  pAuthenticMsg, uint16_t authenticMsgLength, uint8_t* FreshnessBuffer,uint8_t* Authenticator) : void
+    +explicit operator bool() const : bool
+}
+
+'Enum to set the state of Authenticate class internally'
+set namespaceSeparator ::
+enum bosch::vrte::sec::secoc::authenticState
+{
+  kSecOcFreshnessCalc
+  kSecOCMacGeneration
+}
+
+set namespaceSeparator ::
+class bosch::vrte::sec::secoc::SecOCVerify /'SWS_CM_11276'/
+{
+    -mAuthCfg : std::unordered_map<Integer, struct SecOCAuthenticatorCfg>
+    -mAuthenticationBuildCounterMax : std::uint16_t
+    -mVerificationAttemptCounterMax : std::uint16_t
+    -mSecOCMac : class SecOCMac
+    -mBuildAttempts : Integer
+    -mOverrideStatus : std::unordered_map<Integer, struct dataIdOverrideStatus>
+    -mFvm : ara::com::secoc::FVMImpl
+    -mSecOCOverrideStatusWithDataId : bool
+    +explicit operator bool() const : bool
+    +SecOCVerify(const VerifyCfg& , SecOCCryptoCfg cryptoCfg , uint16_t buildAttempts, bool overrideStatusWithDataId)
+    +SecOCVerifyStatusOverride(uint16 ValueID, SecOC_OverrideStatusType overrideStatus, uint8 numberOfMessagesToOverride) : Enum ara::com::secoc::VerificationStatusResult
+    +SecOCVerifyMessage(uint16_t dataId, uint8_t* pSecuredMsg, uint16_t securedMsgLength) : Enum ara::com::secoc::VerificationStatusResult
+    +SecOCGetAuthenticationLen(uint16_t dataID) :  Integer
+    -SecOCUpdateOverrideStatus(uint16_t dataId) : Enum ara::com::secoc::VerificationStatusResult
+}
+
+set namespaceSeparator ::
+enum bosch::vrte::sec::secoc::OverrideStatus
+{
+  kSecOcOverrideDropUntilNotice
+  kSecOcOverrideDropUntilLimit
+  kSecOcOverrideCancel
+  kSecOcOverridePassUntilNotice
+  kSecOcOverrideSkipUntilLimit
+  kSecOcOverridePassUntilLimit
+  kSecOcOverrideSkipUntilNotice
+}
+
+set namespaceSeparator ::
+class bosch::vrte::sec::secoc::dataIdOverrideStatus
+{
+    +overrideStatus : Enum OverrideStatus
+    +currentMessagesOverridden : Integer
+    +numberOfMessagesToOverride : Integer
+}
+
+set namespaceSeparator ::
+class bosch::vrte::sec::secoc::SecOCAuthenticatorCfg
+{
+    -authInfoTxLength : Integer
+    -freshnessValID : Integer
+    -freshnessValueLength : Integer
+    -freshnessValueTxLength : Integer
+}
+
+set namespaceSeparator ::
+class bosch::vrte::sec::secoc::SecOCCryptoCfg
+{
+    -authAlgo : string
+    -cryptoProvider : string
+    -keySlot : string
+}
+
+'structure in secoc header to bundle the status of a verification attempt for a specific Freshness Value and Data ID'
+set namespaceSeparator ::
+enum ara::com::secoc:VerificationStatusResult
+{
+    kSecOcVerificationSuccess
+    kSecOcVerificationFailure 
+    kSecOcFreshnessFailure
+    kSecOcAuthenticationBuildFailure
+    kSecOcNoVerification
+    kSecOcVerificationFailureOverwritten 
+}
+
+set namespaceSeparator ::
+class ara::com::secoc::FVMImpl
+{
+    +Initialize() : ara::core::Result<void>
+    +GetRxFreshness(std::uint16_t SecOCFreshnessValueID, const FVContainer& SecOCTruncatedFreshnessValue, std::uint16_t SecOCAuthVerifyAttempts) : ara::core::Result<FVContainer, SecOcFvmErrc>
+    +GetTxFreshness(std::uint16_t SecOCFreshnessValueID) : ara::core::Result<FVContainer, SecOcFvmErrc>
+    +SetVerificationStatus(std::uint16_t SecOCFreshnessValueID, VerificationStatusResult SecOCVerificationStatusResult) : ara::core::Result<void>                                             
+}
+
+set namespaceSeparator ::
+class bosch::vrte::sec::secoc::SecOCMac
+{
+    -mSecocCryptoCfg : struct SecOCCryptoCfg
+    -mSymKey : ara::crypto::cryp::SymmetricKey::Uptrc
+    -mMessageAuthnCtx : ara::crypto::cryp::MessageAuthnCodeCtx::Uptr
+    -mKeySlot : ara::crypto::keys::KeySlot::Uptr
+    +SecOCMac(SecOCCryptoCfg secocCryptoCfg)
+    +SecOCGenerateMAC(uint8_t* authenticMsg, uint16_t authenticMsgLength,uint8_t* securedMsg, uint16_t securedMsgLength) : Enum ara::com::secoc::VerificationStatusResult
+    +SecOCVerifyMAC(const uint8_t* pAuthExpected, uint16_t authExpectedLength, const uint8_t* pDataToAuthenticator, uint16_t dataToAuthenticatorLength) : Enum ara::com::secoc::VerificationStatusResult
+    +explicit operator bool() const : bool
+}
+
+set namespaceSeparator ::
+class bosch::vrte::sec::crypto::Mac
+{
+    +Mac()
+    +GenerateMAC(uint8_t* authenticMsg, int dataID,  uint8_t* generatedMAC, string authAlgo) : Integer
+    +VerifyMAC(uint8_t* generatedMAC, uint8_t* authenticator,  string authAlgo) : Integer
+}
+
+bosch::vrte::sec::secoc::SecOCMac o-- bosch::vrte::sec::crypto::Mac
+
+
+class bosch::vrte::sec::secoc::Utility << (U,orchid) >>
+{
+    inline SearchId(uint16_t dataID, std::unordered_map<uint16_t, SecOCAuthenticatorCfg>& hashmap) : bool
+    inline CheckMsgDataId(std::unordered_map<uint16_t, SecOCAuthenticatorCfg>& hashmap, uint16_t dataID) : Enum ara::com::secoc::VerificationStatusResult
+    inline freshnessLengthInMsg(std::unordered_map<uint16_t, SecOCAuthenticatorCfg>& hashmap, uint16_t dataID) : Integer
+}
+
+bosch::vrte::sec::secoc::Utility o-- ara::com::secoc::VerificationStatusResult
+
+'Authenticate class linking'
+bosch::vrte::Com *-- bosch::vrte::sec::secoc::SecOCAuthenticate
+bosch::vrte::sec::secoc::SecOCAuthenticate o-- bosch::vrte::sec::secoc::SecOCAuthenticatorCfg
+bosch::vrte::sec::secoc::SecOCAuthenticate o-- bosch::vrte::sec::secoc::SecOCCryptoCfg
+bosch::vrte::sec::secoc::SecOCAuthenticate o-- ara::com::secoc::VerificationStatusResult
+bosch::vrte::sec::secoc::SecOCAuthenticate o-- bosch::vrte::sec::secoc::authenticState
+bosch::vrte::sec::secoc::SecOCAuthenticate *--ara::com::secoc::FVMImpl
+bosch::vrte::sec::secoc::SecOCAuthenticate o-- bosch::vrte::sec::secoc::Utility
+bosch::vrte::sec::secoc::SecOCAuthenticate *-- bosch::vrte::sec::secoc::SecOCMac
+
+'Verify class linking'
+bosch::vrte::Com *-- bosch::vrte::sec::secoc::SecOCVerify
+bosch::vrte::sec::secoc::SecOCVerify o-- bosch::vrte::sec::secoc::OverrideStatus
+bosch::vrte::sec::secoc::SecOCVerify o-- bosch::vrte::sec::secoc::dataIdOverrideStatus
+bosch::vrte::sec::secoc::SecOCVerify o-- bosch::vrte::sec::secoc::SecOCAuthenticatorCfg
+bosch::vrte::sec::secoc::SecOCVerify o-- bosch::vrte::sec::secoc::SecOCCryptoCfg
+bosch::vrte::sec::secoc::SecOCVerify o-- ara::com::secoc::VerificationStatusResult
+bosch::vrte::sec::secoc::SecOCVerify *-- ara::com::secoc::FVMImpl
+bosch::vrte::sec::secoc::SecOCVerify *-- bosch::vrte::sec::secoc::SecOCMac
+bosch::vrte::sec::secoc::SecOCVerify o-- bosch::vrte::sec::secoc::Utility
+
+
+@enduml

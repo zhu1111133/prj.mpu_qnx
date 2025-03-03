@@ -1,0 +1,209 @@
+@startuml SequenceX509
+
+actor User
+box "SC_CRYPTO_X509" #CornflowerBlue
+        participant "//ara::crypto:://\n**EntryPoint**" as EP
+        participant "//ara::crypto::x509:://\n**X509Provider**" as X509Prov
+        participant "//ara::crypto::x509:://\n**Certificate**" as Cert
+        participant "//ara::crypto::x509:://\n**X509DN**" as X509DN
+        participant "//ara::crypto::x509:://\n**X509PublicKeyInfo**" as X509PK
+end box
+
+box "SC_IPC" #LightSteelBlue
+        participant "//svc::crypto::ipc//\n**Connection**" as iConn
+end box
+
+
+
+'*************************** Load X509 Provider start *****************************
+==  Load X509 Provider  ==
+User -> EP: ara::crypto::LoadX509Provider()
+activate EP
+EP -> iConn: ipc::Connect()
+activate iConn
+iConn->EP: ara::crypto::ipc::Connection
+deactivate iConn
+deactivate EP
+EP -> User: X509Provider
+'*************************** Load X509 Provider end ********************************
+
+'***************************  X509 ParseCert start *********************************
+==  X509 ParseCert  ==
+User -> X509Prov: ParseCert(X509Provider , ReadOnlyMemRegion , Serializable::FormatId)
+activate X509Prov
+X509Prov -> iConn: Send (ipc::IPCRequest {ipc::ReqID::X509ParseCertificate})
+activate iConn
+
+
+alt#Gold #PaleGreen Successful case
+
+X509Prov <- iConn: true
+X509Prov -> iConn: obj = mComClient.GetTargetMem()
+X509Prov <- iConn: obj->ErrorCode == CryptoErrc::kNoError
+X509Prov -> X509Prov : Certificate =  encodeCertificate
+activate X509Prov
+User <- X509Prov: Certificate
+deactivate X509Prov
+
+else #LightPink Send ipc call fails and returns error
+
+X509Prov <- iConn: false
+User <- X509Prov: CryptoErrc::kRuntimeFault
+
+else #LightPink Daemon returns error
+
+X509Prov <- iConn: true
+X509Prov -> iConn: obj = mComClient.GetTargetMem()
+deactivate  iConn
+User <- X509Prov: obj->ErrorCode
+deactivate X509Prov
+
+end
+
+'***************************  X509 ParseCert end ***********************************
+
+'***************************  X509 LoadCertificate start ***************************
+==  X509 LoadCertificate  ==
+User -> X509Prov: LoadCertificate(X509Provider* , const core::InstanceSpecifier& )
+activate X509Prov
+X509Prov -> iConn: Send (ipc::IPCRequest {ipc::ReqID::X509ProviderLoadCertificate})
+activate iConn
+
+
+alt#Gold #PaleGreen Successful case
+
+X509Prov <- iConn: true
+X509Prov -> iConn: obj = mComClient.GetTargetMem()
+X509Prov <- iConn: obj->ErrorCode == CryptoErrc::kNoError
+X509Prov -> X509Prov : Certificate =  encodeCertificate
+activate X509Prov
+User <- X509Prov: Certificate
+deactivate X509Prov
+
+else #LightPink Send ipc call fails and returns error
+
+X509Prov <- iConn: false
+User <- X509Prov: CryptoErrc::kRuntimeFault
+
+else #LightPink Daemon returns error
+
+X509Prov <- iConn: true
+X509Prov -> iConn: obj = mComClient.GetTargetMem()
+deactivate  iConn
+User <- X509Prov: obj->ErrorCode
+deactivate X509Prov
+
+end
+
+'***************************  X509 LoadCertificate end **************************
+
+
+'***************************  X509 Remove start *********************************
+==  X509 Remove  ==
+User -> X509Prov: Remove(const CertificateImpl& cert)
+activate X509Prov
+X509Prov -> iConn: Send (ipc::IPCRequest {ipc::ReqID::X509ProviderRemove})
+activate iConn
+alt#Gold #PaleGreen Successful case (GetTargetMem()->ErrorCode == CryptoErrc::kNoError)
+
+X509Prov <- iConn: true
+X509Prov -> iConn: obj = mComClient.GetTargetMem()
+User <- X509Prov: obj->flag_1
+
+else #LightPink Send ipc call fails and returns error
+
+X509Prov <- iConn: false
+User <- X509Prov:false
+
+else #LightPink Daemon returns error : (GetTargetMem()->ErrorCode != CryptoErrc::kNoError)
+
+X509Prov <- iConn: true
+X509Prov -> iConn: obj = mComClient.GetTargetMem()
+deactivate  iConn
+User <- X509Prov:false
+deactivate X509Prov
+
+end
+
+'***************************  X509 Remove end ***********************************
+
+
+'***************************  X509 FindCertBySn start ***************************
+==  X509 FindCertBySn  ==
+User -> X509Prov: FindCertBySn(X509Provider* provider, ReadOnlyMemRegion , const X509DN& )
+activate X509Prov
+X509Prov -> iConn: obj = mComClient.GetTargetMem()
+
+X509Prov -> X509DN : issuerDnStringResult = GetDnString()
+
+activate X509DN
+
+X509Prov <-- X509DN :
+
+alt#Gold #LightPink Failure case : (!issuerDnStringResult.HasValue())
+User <- X509Prov: issuerDnStringResult.Error()
+deactivate X509DN
+else #PaleGreen : Success case (issuerDnStringResult.HasValue())
+X509Prov -> iConn: Send (ipc::IPCRequest {ipc::ReqID::X509FindCertBySN})
+activate iConn
+end
+
+alt#Gold #LightPink Failure case : IPC call fails
+X509Prov <- iConn: false
+User <- X509Prov: CryptoErrc::kRuntimeFault
+
+else #LightPink Failure case : Daemon returns error - (obj->ErrorCode != CryptoErrc::kNoError)
+X509Prov <- iConn: true
+User <- X509Prov: core::Result<Certificate::Uptrc>::FromError(obj->ErrorCode)
+
+else #PaleGreen  Success case :
+X509Prov <- iConn: true
+deactivate iConn
+X509Prov -> X509Prov : foundCertificate = encodeConstCertificate(provider, obj->KeyHandleId, obj->certAttr)
+end
+
+activate X509Prov
+alt#Gold #LightPink Failure case : ! foundCertificate.HasValue()
+User <- X509Prov: core::Result<Certificate::Uptrc>::FromError(foundCertificate.Error())
+
+else #PaleGreen  Success case : foundCertificate.HasValue()
+User <- X509Prov: foundCertificate
+end
+deactivate X509Prov
+
+'***************************  X509 FindCertBySn end ****************************
+
+'***************************  X509 Import start *********************************
+==  X509 Import  ==
+User -> X509Prov: Import(const CertificateImpl& ,const core::Optional<core::InstanceSpecifier>& iSpecif)
+activate X509Prov
+
+X509Prov -> iConn: obj = mComClient.GetTargetMem()
+
+activate iConn
+
+alt#Gold #PaleGreen : (iSpecify == true)
+X509Prov -> iConn: Send (ipc::IPCRequest {ipc::ReqID::X509ProviderImport})
+else #PaleGreen : (iSpecify != true)
+X509Prov -> iConn: Send (ipc::IPCRequest {ipc::ReqID::X509ProviderImportVolatile})
+
+end
+
+alt#Gold #LightPink Failure case : IPC call fails
+X509Prov <- iConn: false
+User <- X509Prov: CryptoErrc::core::Result<Certificate::Uptrc>::FromError(kRuntimeFault)
+
+else #LightPink Failure case : Daemon returns error - (obj->ErrorCode != CryptoErrc::kNoError)
+X509Prov <- iConn: true
+User <- X509Prov: core::Result<Certificate::Uptrc>::FromError(obj->ErrorCode)
+
+else #PaleGreen  Success case :
+X509Prov <- iConn: true
+deactivate iConn
+User <- X509Prov: core::Result<void>::FromValue();
+deactivate X509Prov
+end
+
+'***************************  X509 Import end ***********************************
+
+@enduml

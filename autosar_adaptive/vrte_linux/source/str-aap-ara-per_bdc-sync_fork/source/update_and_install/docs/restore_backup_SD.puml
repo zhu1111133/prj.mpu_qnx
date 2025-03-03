@@ -1,0 +1,47 @@
+@startuml 
+
+title UpdateStrategyInterface::restoreBackup()
+
+box "Persistency"
+participant "PersistencyKvsStorage/PersistencyFileStorage" as per
+end box
+box "UpdateAndInstall" #LightGreen
+
+participant UpdateStrategyInterface
+participant BackupInfo
+end box
+
+box "Utils"
+participant FileSystemHelper
+end box
+
+per->UpdateStrategyInterface : restoreBackup(instance)
+activate UpdateStrategyInterface
+
+
+UpdateStrategyInterface->BackupInfo:getBackupHandle()
+activate BackupInfo
+return backupInfo handle
+
+UpdateStrategyInterface->BackupInfo:hasBackupInfo(instance)
+activate BackupInfo
+return backup info available
+
+alt hasBackupInfo returns true
+  UpdateStrategyInterface->BackupInfo:getBackupPath(instance)
+  activate BackupInfo
+  return backup path
+  UpdateStrategyInterface->BackupInfo:getUri(instance)
+  activate BackupInfo
+  return uri path
+  UpdateStrategyInterface->FileSystemHelper:copyRecursive(backup_path,uri_path)
+  activate FileSystemHelper
+  return backup restored
+
+else 
+  UpdateStrategyInterface->UpdateStrategyInterface:set error
+end
+
+return result
+
+@enduml

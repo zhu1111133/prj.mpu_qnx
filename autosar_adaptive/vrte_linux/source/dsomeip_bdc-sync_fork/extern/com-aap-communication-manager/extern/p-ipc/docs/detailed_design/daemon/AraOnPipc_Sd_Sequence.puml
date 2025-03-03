@@ -1,0 +1,149 @@
+@startuml AraOnPipc_Sd_Sequence
+!pragma teoz true
+
+title ARA on PIPC: Service Discovery\n
+
+box Process A
+    participant Skeleton
+    participant "PIPC SD Client" as Pipc_Sd_Client_A
+end box
+
+box Daemon
+    participant "PIPC SD Server" as Pipc_Sd_Server
+end box
+
+box Process B
+    participant "PIPC SD Client " as Pipc_Sd_Client_B
+    participant Proxy
+end box
+
+group Skeleton Constructor
+    activate Skeleton
+    Skeleton -> Skeleton : translate InstanceIdentifier to a ProviderId
+    loop Events
+        Skeleton -> Skeleton : construct each component
+    end
+    deactivate Skeleton
+end
+
+group Skeleton OfferService
+    activate Skeleton
+    Skeleton -> Pipc_Sd_Client_A : offerService(ProviderId)
+    activate Pipc_Sd_Client_A
+    Pipc_Sd_Client_A -> Pipc_Sd_Server : offerService(ProviderId)
+    activate Pipc_Sd_Server
+    note over Pipc_Sd_Server : See Daemon_AraOfferService_Sequence.puml
+    return
+    return
+    alt If IAM pass
+        loop Events
+            Skeleton -> Pipc_Sd_Client_A : registerProviderId(ProviderId, PortPair, size=0)
+            activate Pipc_Sd_Client_A
+            Pipc_Sd_Client_A -> Pipc_Sd_Server : registerProviderId(ProviderId, PortPair, size=0)
+            activate Pipc_Sd_Server
+            note over Pipc_Sd_Server : See Daemon_RegisterProviderId_Sequence.puml
+            return
+            return
+            note over Skeleton 
+                If IAM check fails for Event registerProviderId,
+                then Event.Send() shall be disabled
+            end note
+        end
+    end
+    deactivate Skeleton
+end
+
+group Proxy FindService
+    activate Proxy
+    Proxy -> Proxy : translate InstanceIdentifier to a ProviderId
+    Proxy -> Pipc_Sd_Client_B : findService(ProviderId)
+    activate Pipc_Sd_Client_B
+    Pipc_Sd_Client_B -> Pipc_Sd_Server : findService(ProviderId)
+    activate Pipc_Sd_Server
+    note over Pipc_Sd_Server : See Daemon_AraFindService_Sequence.puml
+    return
+    alt If IAM pass
+        Pipc_Sd_Client_B --> Proxy : Ara service callback
+    else If IAM fail
+        Pipc_Sd_Client_B --> Proxy : Ara error
+    end
+    deactivate Pipc_Sd_Client_B
+    deactivate Proxy
+end
+
+group Proxy StartFindService
+    activate Proxy
+    Proxy -> Proxy : translate InstanceIdentifier to a ProviderId
+    Proxy -> Pipc_Sd_Client_B : startFindService(callback, ProviderId)
+    activate Pipc_Sd_Client_B
+    Pipc_Sd_Client_B -> Pipc_Sd_Server : startFindService(ProviderId)
+    activate Pipc_Sd_Server
+    note over Pipc_Sd_Server : See Daemon_AraStartFindService_Sequence.puml.puml
+    return
+    alt If IAM pass
+        Pipc_Sd_Client_B --> Proxy : Ara find service callback
+    else If IAM fail
+        Pipc_Sd_Client_B --> Proxy : Ara error
+    end
+    deactivate Pipc_Sd_Client_B
+    deactivate Proxy
+end
+
+group Proxy Constructor
+    activate Proxy
+    Proxy -> Proxy : Contruct proxy using an Ara service callback
+    Proxy -> Proxy : Extract ProviderId from Ara service callback
+    Proxy -> Proxy : Construct each component using ProviderId
+    loop Events
+        Proxy -> Pipc_Sd_Client_B : startFindProviderId(Subscriber*)
+        activate Pipc_Sd_Client_B
+        Pipc_Sd_Client_B -> Pipc_Sd_Server : startFindProviderId(ProviderId)
+        activate Pipc_Sd_Server
+        note over Pipc_Sd_Server : See Daemon_StartFindProviderId_Sequence.puml
+        return
+        return
+        note over Proxy
+            If IAM check fails for startFindProviderId,
+            Event.subscribe() and Method call() shall
+            be disabled
+        end note
+    end 
+    deactivate Proxy
+end
+
+group Proxy StopFindService
+    activate Proxy
+    Proxy -> Pipc_Sd_Client_B : stopFindService(Ara find service callback)
+    activate Pipc_Sd_Client_B
+    Pipc_Sd_Client_B -> Pipc_Sd_Server : stopFindService(ProviderId)
+    activate Pipc_Sd_Server
+    note over Pipc_Sd_Server : See Daemon_AraStopFindService_Sequence.puml
+    deactivate Pipc_Sd_Server
+    deactivate Pipc_Sd_Client_B
+    deactivate Proxy
+end
+
+group Skeleton StopOfferService
+    activate Skeleton
+    Skeleton -> Pipc_Sd_Client_A : stopOfferService(ProviderId)
+    activate Pipc_Sd_Client_A
+    Pipc_Sd_Client_A -> Pipc_Sd_Server : stopOfferService(ProviderId)
+    activate Pipc_Sd_Server
+    note over Pipc_Sd_Server : See Daemon_AraStopOfferService_Sequence.puml
+    deactivate Pipc_Sd_Server
+    deactivate Pipc_Sd_Client_A
+    loop Events
+        Skeleton -> Pipc_Sd_Client_A : unregisterProviderId(ProviderId)
+        activate Pipc_Sd_Client_A
+        Pipc_Sd_Client_A -> Pipc_Sd_Server : unregisterProviderId(ProviderId)
+        activate Pipc_Sd_Server
+        note over Pipc_Sd_Server : See Daemon_UnregisterProviderId_Sequence.puml
+        deactivate Pipc_Sd_Server
+        deactivate Pipc_Sd_Client_A
+    end
+    deactivate Skeleton
+end
+
+
+
+@enduml

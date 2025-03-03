@@ -1,0 +1,2159 @@
+file = {
+  name = null
+  refId = null
+  contextKey = null
+  fileName = swcl_1/COMCLIENT_clientflatbufferreader_ct_app3__SWCL_1
+  structureNode = COMCLIENT null: 1.0
+  attributes = {
+    attribute = {
+      name = threadPoolSize
+      datatype = uint8
+      enumtype = null
+      many = false
+      structureAttribute = threadPoolSize [20] : uint8
+      values = [0]
+    }
+  }
+  containers = {
+    container = {
+      name = providedSomeipInstances
+      contextKey = []
+      many = true
+      structureContainer = providedSomeipInstances [5] : ProvidedSomeipInstance [22] : ARPATH
+      datanodes = {
+        node = {
+          name = ProvidedSomeipInstance
+          refId = /RB/VRTE/ServiceInstances/CompositionProvidedInstance3
+          contextKey = /RB/VRTE/ServiceInstances/CompositionProvidedInstance3
+          structureNode = ProvidedSomeipInstance [22] : ARPATH
+          attributes = {
+            attribute = {
+              name = name
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = name [1] : string
+              values = [CompositionProvidedInstance3]
+            }
+            attribute = {
+              name = instanceId
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = instanceId [2] : uint32
+              values = [100]
+            }
+          }
+          associations = [
+            association = {
+              name = deployment
+              refIds = [/RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1]
+              contextKey = [/RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1]
+              many = false
+              structureAssociation = deployment [3] : SomeipDeployment [20] : ARPATH
+              datanodes = {
+                ref = SomeipDeployment [/RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1] : SomeipDeployment [20] : ARPATH
+              }
+            }
+          ]
+        }
+      }
+    }
+    container = {
+      name = someipDeployments
+      contextKey = []
+      many = true
+      structureContainer = someipDeployments [3] : SomeipDeployment [20] : ARPATH
+      datanodes = {
+        node = {
+          name = SomeipDeployment
+          refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1
+          contextKey = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1
+          structureNode = SomeipDeployment [20] : ARPATH
+          attributes = {
+            attribute = {
+              name = serviceInterfaceName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = serviceInterfaceName [1] : string
+              values = [ara.com.testing.TestInterface1]
+            }
+            attribute = {
+              name = serviceId
+              datatype = uint16
+              enumtype = null
+              many = false
+              structureAttribute = serviceId [2] : uint16
+              values = [11]
+            }
+            attribute = {
+              name = majorVersion
+              datatype = uint8
+              enumtype = null
+              many = false
+              structureAttribute = majorVersion [3] : uint8
+              values = [2]
+            }
+            attribute = {
+              name = minorVersion
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = minorVersion [4] : uint32
+              values = [15]
+            }
+          }
+          containers = {
+            container = {
+              name = events
+              contextKey = []
+              many = true
+              structureContainer = events [5] : SomeipEvent [25] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = SomeipEvent
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1/Event1
+                  contextKey = Event1
+                  structureNode = SomeipEvent [25] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [Event1]
+                    }
+                    attribute = {
+                      name = id
+                      datatype = uint16
+                      enumtype = null
+                      many = false
+                      structureAttribute = id [2] : uint16
+                      values = [1]
+                    }
+                    attribute = {
+                      name = maxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSerializationSize [3] : uint32
+                      values = [908]
+                    }
+                    attribute = {
+                      name = maxPublisherSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxPublisherSlots [4] : uint32
+                      values = [13]
+                    }
+                    attribute = {
+                      name = maxSubscriberSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSubscriberSlots [5] : uint32
+                      values = [9]
+                    }
+                    attribute = {
+                      name = transportProtocol
+                      datatype = null
+                      enumtype = TransportLayerProtocolEnum
+                      many = false
+                      structureAttribute = transportProtocol [6] : null
+                      values = [UDP]
+                    }
+                    attribute = {
+                      name = segmentLength
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = segmentLength [7] : uint32
+                      values = [1000]
+                    }
+                    attribute = {
+                      name = signalBased
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = signalBased [9] : bool
+                      values = [0]
+                    }
+                  }
+                }
+                node = {
+                  name = SomeipEvent
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1/E2Eevent
+                  contextKey = E2Eevent
+                  structureNode = SomeipEvent [25] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [E2Eevent]
+                    }
+                    attribute = {
+                      name = id
+                      datatype = uint16
+                      enumtype = null
+                      many = false
+                      structureAttribute = id [2] : uint16
+                      values = [6]
+                    }
+                    attribute = {
+                      name = maxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSerializationSize [3] : uint32
+                      values = [10240]
+                    }
+                    attribute = {
+                      name = maxPublisherSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxPublisherSlots [4] : uint32
+                      values = [20]
+                    }
+                    attribute = {
+                      name = maxSubscriberSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSubscriberSlots [5] : uint32
+                      values = [10]
+                    }
+                    attribute = {
+                      name = transportProtocol
+                      datatype = null
+                      enumtype = TransportLayerProtocolEnum
+                      many = false
+                      structureAttribute = transportProtocol [6] : null
+                      values = [TCP]
+                    }
+                    attribute = {
+                      name = segmentLength
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = segmentLength [7] : uint32
+                      values = [1404]
+                    }
+                    attribute = {
+                      name = sessionHandling
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = sessionHandling [8] : bool
+                      values = [1]
+                    }
+                    attribute = {
+                      name = signalBased
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = signalBased [9] : bool
+                      values = [0]
+                    }
+                  }
+                }
+                node = {
+                  name = SomeipEvent
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1/E2Eevent_P11_1
+                  contextKey = E2Eevent_P11_1
+                  structureNode = SomeipEvent [25] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [E2Eevent_P11_1]
+                    }
+                    attribute = {
+                      name = id
+                      datatype = uint16
+                      enumtype = null
+                      many = false
+                      structureAttribute = id [2] : uint16
+                      values = [14]
+                    }
+                    attribute = {
+                      name = maxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSerializationSize [3] : uint32
+                      values = [10240]
+                    }
+                    attribute = {
+                      name = maxPublisherSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxPublisherSlots [4] : uint32
+                      values = [20]
+                    }
+                    attribute = {
+                      name = maxSubscriberSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSubscriberSlots [5] : uint32
+                      values = [10]
+                    }
+                    attribute = {
+                      name = transportProtocol
+                      datatype = null
+                      enumtype = TransportLayerProtocolEnum
+                      many = false
+                      structureAttribute = transportProtocol [6] : null
+                      values = [TCP]
+                    }
+                    attribute = {
+                      name = segmentLength
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = segmentLength [7] : uint32
+                      values = [1404]
+                    }
+                    attribute = {
+                      name = sessionHandling
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = sessionHandling [8] : bool
+                      values = [1]
+                    }
+                    attribute = {
+                      name = signalBased
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = signalBased [9] : bool
+                      values = [0]
+                    }
+                  }
+                }
+                node = {
+                  name = SomeipEvent
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1/E2Eevent_P11_2
+                  contextKey = E2Eevent_P11_2
+                  structureNode = SomeipEvent [25] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [E2Eevent_P11_2]
+                    }
+                    attribute = {
+                      name = id
+                      datatype = uint16
+                      enumtype = null
+                      many = false
+                      structureAttribute = id [2] : uint16
+                      values = [15]
+                    }
+                    attribute = {
+                      name = maxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSerializationSize [3] : uint32
+                      values = [10240]
+                    }
+                    attribute = {
+                      name = maxPublisherSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxPublisherSlots [4] : uint32
+                      values = [20]
+                    }
+                    attribute = {
+                      name = maxSubscriberSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSubscriberSlots [5] : uint32
+                      values = [10]
+                    }
+                    attribute = {
+                      name = transportProtocol
+                      datatype = null
+                      enumtype = TransportLayerProtocolEnum
+                      many = false
+                      structureAttribute = transportProtocol [6] : null
+                      values = [TCP]
+                    }
+                    attribute = {
+                      name = segmentLength
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = segmentLength [7] : uint32
+                      values = [1404]
+                    }
+                    attribute = {
+                      name = sessionHandling
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = sessionHandling [8] : bool
+                      values = [1]
+                    }
+                    attribute = {
+                      name = signalBased
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = signalBased [9] : bool
+                      values = [0]
+                    }
+                  }
+                }
+                node = {
+                  name = SomeipEvent
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1/E2Eevent_P11_3
+                  contextKey = E2Eevent_P11_3
+                  structureNode = SomeipEvent [25] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [E2Eevent_P11_3]
+                    }
+                    attribute = {
+                      name = id
+                      datatype = uint16
+                      enumtype = null
+                      many = false
+                      structureAttribute = id [2] : uint16
+                      values = [16]
+                    }
+                    attribute = {
+                      name = maxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSerializationSize [3] : uint32
+                      values = [10240]
+                    }
+                    attribute = {
+                      name = maxPublisherSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxPublisherSlots [4] : uint32
+                      values = [20]
+                    }
+                    attribute = {
+                      name = maxSubscriberSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSubscriberSlots [5] : uint32
+                      values = [10]
+                    }
+                    attribute = {
+                      name = transportProtocol
+                      datatype = null
+                      enumtype = TransportLayerProtocolEnum
+                      many = false
+                      structureAttribute = transportProtocol [6] : null
+                      values = [TCP]
+                    }
+                    attribute = {
+                      name = segmentLength
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = segmentLength [7] : uint32
+                      values = [1404]
+                    }
+                    attribute = {
+                      name = sessionHandling
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = sessionHandling [8] : bool
+                      values = [1]
+                    }
+                    attribute = {
+                      name = signalBased
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = signalBased [9] : bool
+                      values = [0]
+                    }
+                  }
+                }
+              }
+            }
+            container = {
+              name = methods
+              contextKey = []
+              many = true
+              structureContainer = methods [6] : SomeipMethod [27] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = SomeipMethod
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1/MethodRR_NoInNoOut
+                  contextKey = MethodRR_NoInNoOut
+                  structureNode = SomeipMethod [27] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [MethodRR_NoInNoOut]
+                    }
+                    attribute = {
+                      name = id
+                      datatype = uint16
+                      enumtype = null
+                      many = false
+                      structureAttribute = id [2] : uint16
+                      values = [2]
+                    }
+                    attribute = {
+                      name = requestMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = requestMaxSerializationSize [3] : uint32
+                      values = [1123]
+                    }
+                    attribute = {
+                      name = responseMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = responseMaxSerializationSize [4] : uint32
+                      values = [32]
+                    }
+                    attribute = {
+                      name = maxSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSlots [5] : uint32
+                      values = [22]
+                    }
+                  }
+                }
+                node = {
+                  name = SomeipMethod
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1/MethodRR_E2E_NoInNoOut
+                  contextKey = MethodRR_E2E_NoInNoOut
+                  structureNode = SomeipMethod [27] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [MethodRR_E2E_NoInNoOut]
+                    }
+                    attribute = {
+                      name = id
+                      datatype = uint16
+                      enumtype = null
+                      many = false
+                      structureAttribute = id [2] : uint16
+                      values = [7]
+                    }
+                    attribute = {
+                      name = requestMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = requestMaxSerializationSize [3] : uint32
+                      values = [10240]
+                    }
+                    attribute = {
+                      name = responseMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = responseMaxSerializationSize [4] : uint32
+                      values = [32]
+                    }
+                    attribute = {
+                      name = maxSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSlots [5] : uint32
+                      values = [20]
+                    }
+                  }
+                }
+                node = {
+                  name = SomeipMethod
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1/MethodFF_In
+                  contextKey = MethodFF_In
+                  structureNode = SomeipMethod [27] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [MethodFF_In]
+                    }
+                    attribute = {
+                      name = id
+                      datatype = uint16
+                      enumtype = null
+                      many = false
+                      structureAttribute = id [2] : uint16
+                      values = [8]
+                    }
+                    attribute = {
+                      name = requestMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = requestMaxSerializationSize [3] : uint32
+                      values = [10240]
+                    }
+                    attribute = {
+                      name = responseMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = responseMaxSerializationSize [4] : uint32
+                      values = [0]
+                    }
+                    attribute = {
+                      name = maxSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSlots [5] : uint32
+                      values = [20]
+                    }
+                  }
+                }
+                node = {
+                  name = SomeipMethod
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1/MethodFF_NoIn
+                  contextKey = MethodFF_NoIn
+                  structureNode = SomeipMethod [27] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [MethodFF_NoIn]
+                    }
+                    attribute = {
+                      name = id
+                      datatype = uint16
+                      enumtype = null
+                      many = false
+                      structureAttribute = id [2] : uint16
+                      values = [9]
+                    }
+                    attribute = {
+                      name = requestMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = requestMaxSerializationSize [3] : uint32
+                      values = [0]
+                    }
+                    attribute = {
+                      name = responseMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = responseMaxSerializationSize [4] : uint32
+                      values = [0]
+                    }
+                    attribute = {
+                      name = maxSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSlots [5] : uint32
+                      values = [20]
+                    }
+                  }
+                }
+                node = {
+                  name = SomeipMethod
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1/MethodRR_OnlyIn
+                  contextKey = MethodRR_OnlyIn
+                  structureNode = SomeipMethod [27] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [MethodRR_OnlyIn]
+                    }
+                    attribute = {
+                      name = id
+                      datatype = uint16
+                      enumtype = null
+                      many = false
+                      structureAttribute = id [2] : uint16
+                      values = [10]
+                    }
+                    attribute = {
+                      name = requestMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = requestMaxSerializationSize [3] : uint32
+                      values = [10240]
+                    }
+                    attribute = {
+                      name = responseMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = responseMaxSerializationSize [4] : uint32
+                      values = [32]
+                    }
+                    attribute = {
+                      name = maxSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSlots [5] : uint32
+                      values = [20]
+                    }
+                  }
+                }
+                node = {
+                  name = SomeipMethod
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1/MethodRR_OnlyOut
+                  contextKey = MethodRR_OnlyOut
+                  structureNode = SomeipMethod [27] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [MethodRR_OnlyOut]
+                    }
+                    attribute = {
+                      name = id
+                      datatype = uint16
+                      enumtype = null
+                      many = false
+                      structureAttribute = id [2] : uint16
+                      values = [11]
+                    }
+                    attribute = {
+                      name = requestMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = requestMaxSerializationSize [3] : uint32
+                      values = [10240]
+                    }
+                    attribute = {
+                      name = responseMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = responseMaxSerializationSize [4] : uint32
+                      values = [10240]
+                    }
+                    attribute = {
+                      name = maxSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSlots [5] : uint32
+                      values = [20]
+                    }
+                  }
+                }
+                node = {
+                  name = SomeipMethod
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1/MethodRR_InAndOut
+                  contextKey = MethodRR_InAndOut
+                  structureNode = SomeipMethod [27] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [MethodRR_InAndOut]
+                    }
+                    attribute = {
+                      name = id
+                      datatype = uint16
+                      enumtype = null
+                      many = false
+                      structureAttribute = id [2] : uint16
+                      values = [12]
+                    }
+                    attribute = {
+                      name = requestMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = requestMaxSerializationSize [3] : uint32
+                      values = [20480]
+                    }
+                    attribute = {
+                      name = responseMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = responseMaxSerializationSize [4] : uint32
+                      values = [20480]
+                    }
+                    attribute = {
+                      name = maxSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSlots [5] : uint32
+                      values = [20]
+                    }
+                  }
+                }
+                node = {
+                  name = SomeipMethod
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1/MethodFF_CustomSize
+                  contextKey = MethodFF_CustomSize
+                  structureNode = SomeipMethod [27] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [MethodFF_CustomSize]
+                    }
+                    attribute = {
+                      name = id
+                      datatype = uint16
+                      enumtype = null
+                      many = false
+                      structureAttribute = id [2] : uint16
+                      values = [13]
+                    }
+                    attribute = {
+                      name = requestMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = requestMaxSerializationSize [3] : uint32
+                      values = [100000]
+                    }
+                    attribute = {
+                      name = responseMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = responseMaxSerializationSize [4] : uint32
+                      values = [0]
+                    }
+                    attribute = {
+                      name = maxSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSlots [5] : uint32
+                      values = [20]
+                    }
+                  }
+                }
+              }
+            }
+            container = {
+              name = fields
+              contextKey = []
+              many = true
+              structureContainer = fields [7] : SomeipField [29] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = SomeipField
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1/Field1
+                  contextKey = Field1
+                  structureNode = SomeipField [29] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [Field1]
+                    }
+                    attribute = {
+                      name = hasNotifier
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasNotifier [2] : bool
+                      values = [true]
+                    }
+                    attribute = {
+                      name = hasGetter
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasGetter [3] : bool
+                      values = [true]
+                    }
+                    attribute = {
+                      name = hasSetter
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasSetter [4] : bool
+                      values = [true]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = notifier
+                      refIds = [/RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1/Field1/Field1_event]
+                      contextKey = [/RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1/Field1/Field1_event]
+                      many = false
+                      structureAssociation = notifier [5] : SomeipEvent [25] : SHORTNAME
+                      datanodes = {
+                        ref = SomeipEvent [Field1_event] : SomeipEvent [25] : SHORTNAME
+                      }
+                    }
+                    association = {
+                      name = setter
+                      refIds = [/RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1/Field1/Field1_setter]
+                      contextKey = [/RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1/Field1/Field1_setter]
+                      many = false
+                      structureAssociation = setter [6] : SomeipMethod [27] : SHORTNAME
+                      datanodes = {
+                        ref = SomeipMethod [Field1_setter] : SomeipMethod [27] : SHORTNAME
+                      }
+                    }
+                    association = {
+                      name = getter
+                      refIds = [/RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1/Field1/Field1_getter]
+                      contextKey = [/RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1/Field1/Field1_getter]
+                      many = false
+                      structureAssociation = getter [7] : SomeipMethod [27] : SHORTNAME
+                      datanodes = {
+                        ref = SomeipMethod [Field1_getter] : SomeipMethod [27] : SHORTNAME
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = SomeipDeployment
+          refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2
+          contextKey = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2
+          structureNode = SomeipDeployment [20] : ARPATH
+          attributes = {
+            attribute = {
+              name = serviceInterfaceName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = serviceInterfaceName [1] : string
+              values = [ara.com.testing.TestInterface2]
+            }
+            attribute = {
+              name = serviceId
+              datatype = uint16
+              enumtype = null
+              many = false
+              structureAttribute = serviceId [2] : uint16
+              values = [12]
+            }
+            attribute = {
+              name = majorVersion
+              datatype = uint8
+              enumtype = null
+              many = false
+              structureAttribute = majorVersion [3] : uint8
+              values = [2]
+            }
+            attribute = {
+              name = minorVersion
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = minorVersion [4] : uint32
+              values = [15]
+            }
+          }
+          containers = {
+            container = {
+              name = events
+              contextKey = []
+              many = true
+              structureContainer = events [5] : SomeipEvent [25] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = SomeipEvent
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2/Event2
+                  contextKey = Event2
+                  structureNode = SomeipEvent [25] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [Event2]
+                    }
+                    attribute = {
+                      name = id
+                      datatype = uint16
+                      enumtype = null
+                      many = false
+                      structureAttribute = id [2] : uint16
+                      values = [1]
+                    }
+                    attribute = {
+                      name = maxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSerializationSize [3] : uint32
+                      values = [908]
+                    }
+                    attribute = {
+                      name = maxPublisherSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxPublisherSlots [4] : uint32
+                      values = [13]
+                    }
+                    attribute = {
+                      name = maxSubscriberSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSubscriberSlots [5] : uint32
+                      values = [9]
+                    }
+                    attribute = {
+                      name = transportProtocol
+                      datatype = null
+                      enumtype = TransportLayerProtocolEnum
+                      many = false
+                      structureAttribute = transportProtocol [6] : null
+                      values = [UDP]
+                    }
+                    attribute = {
+                      name = segmentLength
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = segmentLength [7] : uint32
+                      values = [1000]
+                    }
+                    attribute = {
+                      name = signalBased
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = signalBased [9] : bool
+                      values = [0]
+                    }
+                  }
+                }
+                node = {
+                  name = SomeipEvent
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2/E2Eevent2
+                  contextKey = E2Eevent2
+                  structureNode = SomeipEvent [25] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [E2Eevent2]
+                    }
+                    attribute = {
+                      name = id
+                      datatype = uint16
+                      enumtype = null
+                      many = false
+                      structureAttribute = id [2] : uint16
+                      values = [6]
+                    }
+                    attribute = {
+                      name = maxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSerializationSize [3] : uint32
+                      values = [10240]
+                    }
+                    attribute = {
+                      name = maxPublisherSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxPublisherSlots [4] : uint32
+                      values = [20]
+                    }
+                    attribute = {
+                      name = maxSubscriberSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSubscriberSlots [5] : uint32
+                      values = [10]
+                    }
+                    attribute = {
+                      name = transportProtocol
+                      datatype = null
+                      enumtype = TransportLayerProtocolEnum
+                      many = false
+                      structureAttribute = transportProtocol [6] : null
+                      values = [TCP]
+                    }
+                    attribute = {
+                      name = segmentLength
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = segmentLength [7] : uint32
+                      values = [1404]
+                    }
+                    attribute = {
+                      name = sessionHandling
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = sessionHandling [8] : bool
+                      values = [1]
+                    }
+                    attribute = {
+                      name = signalBased
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = signalBased [9] : bool
+                      values = [0]
+                    }
+                  }
+                }
+              }
+            }
+            container = {
+              name = methods
+              contextKey = []
+              many = true
+              structureContainer = methods [6] : SomeipMethod [27] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = SomeipMethod
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2/MethodRR_NoInNoOut2
+                  contextKey = MethodRR_NoInNoOut2
+                  structureNode = SomeipMethod [27] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [MethodRR_NoInNoOut2]
+                    }
+                    attribute = {
+                      name = id
+                      datatype = uint16
+                      enumtype = null
+                      many = false
+                      structureAttribute = id [2] : uint16
+                      values = [2]
+                    }
+                    attribute = {
+                      name = requestMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = requestMaxSerializationSize [3] : uint32
+                      values = [1123]
+                    }
+                    attribute = {
+                      name = responseMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = responseMaxSerializationSize [4] : uint32
+                      values = [32]
+                    }
+                    attribute = {
+                      name = maxSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSlots [5] : uint32
+                      values = [22]
+                    }
+                  }
+                }
+                node = {
+                  name = SomeipMethod
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2/MethodRR_E2E_NoInNoOut2
+                  contextKey = MethodRR_E2E_NoInNoOut2
+                  structureNode = SomeipMethod [27] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [MethodRR_E2E_NoInNoOut2]
+                    }
+                    attribute = {
+                      name = id
+                      datatype = uint16
+                      enumtype = null
+                      many = false
+                      structureAttribute = id [2] : uint16
+                      values = [7]
+                    }
+                    attribute = {
+                      name = requestMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = requestMaxSerializationSize [3] : uint32
+                      values = [10240]
+                    }
+                    attribute = {
+                      name = responseMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = responseMaxSerializationSize [4] : uint32
+                      values = [32]
+                    }
+                    attribute = {
+                      name = maxSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSlots [5] : uint32
+                      values = [20]
+                    }
+                  }
+                }
+                node = {
+                  name = SomeipMethod
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2/MethodFF_In2
+                  contextKey = MethodFF_In2
+                  structureNode = SomeipMethod [27] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [MethodFF_In2]
+                    }
+                    attribute = {
+                      name = id
+                      datatype = uint16
+                      enumtype = null
+                      many = false
+                      structureAttribute = id [2] : uint16
+                      values = [8]
+                    }
+                    attribute = {
+                      name = requestMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = requestMaxSerializationSize [3] : uint32
+                      values = [10240]
+                    }
+                    attribute = {
+                      name = responseMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = responseMaxSerializationSize [4] : uint32
+                      values = [0]
+                    }
+                    attribute = {
+                      name = maxSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSlots [5] : uint32
+                      values = [20]
+                    }
+                  }
+                }
+                node = {
+                  name = SomeipMethod
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2/MethodFF_NoIn2
+                  contextKey = MethodFF_NoIn2
+                  structureNode = SomeipMethod [27] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [MethodFF_NoIn2]
+                    }
+                    attribute = {
+                      name = id
+                      datatype = uint16
+                      enumtype = null
+                      many = false
+                      structureAttribute = id [2] : uint16
+                      values = [9]
+                    }
+                    attribute = {
+                      name = requestMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = requestMaxSerializationSize [3] : uint32
+                      values = [0]
+                    }
+                    attribute = {
+                      name = responseMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = responseMaxSerializationSize [4] : uint32
+                      values = [0]
+                    }
+                    attribute = {
+                      name = maxSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSlots [5] : uint32
+                      values = [20]
+                    }
+                  }
+                }
+                node = {
+                  name = SomeipMethod
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2/MethodRR_OnlyIn2
+                  contextKey = MethodRR_OnlyIn2
+                  structureNode = SomeipMethod [27] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [MethodRR_OnlyIn2]
+                    }
+                    attribute = {
+                      name = id
+                      datatype = uint16
+                      enumtype = null
+                      many = false
+                      structureAttribute = id [2] : uint16
+                      values = [10]
+                    }
+                    attribute = {
+                      name = requestMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = requestMaxSerializationSize [3] : uint32
+                      values = [10240]
+                    }
+                    attribute = {
+                      name = responseMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = responseMaxSerializationSize [4] : uint32
+                      values = [32]
+                    }
+                    attribute = {
+                      name = maxSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSlots [5] : uint32
+                      values = [20]
+                    }
+                  }
+                }
+                node = {
+                  name = SomeipMethod
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2/MethodRR_OnlyOut2
+                  contextKey = MethodRR_OnlyOut2
+                  structureNode = SomeipMethod [27] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [MethodRR_OnlyOut2]
+                    }
+                    attribute = {
+                      name = id
+                      datatype = uint16
+                      enumtype = null
+                      many = false
+                      structureAttribute = id [2] : uint16
+                      values = [11]
+                    }
+                    attribute = {
+                      name = requestMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = requestMaxSerializationSize [3] : uint32
+                      values = [10240]
+                    }
+                    attribute = {
+                      name = responseMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = responseMaxSerializationSize [4] : uint32
+                      values = [10240]
+                    }
+                    attribute = {
+                      name = maxSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSlots [5] : uint32
+                      values = [20]
+                    }
+                  }
+                }
+                node = {
+                  name = SomeipMethod
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2/MethodRR_InAndOut2
+                  contextKey = MethodRR_InAndOut2
+                  structureNode = SomeipMethod [27] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [MethodRR_InAndOut2]
+                    }
+                    attribute = {
+                      name = id
+                      datatype = uint16
+                      enumtype = null
+                      many = false
+                      structureAttribute = id [2] : uint16
+                      values = [12]
+                    }
+                    attribute = {
+                      name = requestMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = requestMaxSerializationSize [3] : uint32
+                      values = [20480]
+                    }
+                    attribute = {
+                      name = responseMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = responseMaxSerializationSize [4] : uint32
+                      values = [20480]
+                    }
+                    attribute = {
+                      name = maxSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSlots [5] : uint32
+                      values = [20]
+                    }
+                  }
+                }
+                node = {
+                  name = SomeipMethod
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2/MethodFF_CustomSize2
+                  contextKey = MethodFF_CustomSize2
+                  structureNode = SomeipMethod [27] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [MethodFF_CustomSize2]
+                    }
+                    attribute = {
+                      name = id
+                      datatype = uint16
+                      enumtype = null
+                      many = false
+                      structureAttribute = id [2] : uint16
+                      values = [13]
+                    }
+                    attribute = {
+                      name = requestMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = requestMaxSerializationSize [3] : uint32
+                      values = [100000]
+                    }
+                    attribute = {
+                      name = responseMaxSerializationSize
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = responseMaxSerializationSize [4] : uint32
+                      values = [0]
+                    }
+                    attribute = {
+                      name = maxSlots
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = maxSlots [5] : uint32
+                      values = [20]
+                    }
+                  }
+                }
+              }
+            }
+            container = {
+              name = fields
+              contextKey = []
+              many = true
+              structureContainer = fields [7] : SomeipField [29] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = SomeipField
+                  refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2/Field2
+                  contextKey = Field2
+                  structureNode = SomeipField [29] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = name
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = name [1] : string
+                      values = [Field2]
+                    }
+                    attribute = {
+                      name = hasNotifier
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasNotifier [2] : bool
+                      values = [true]
+                    }
+                    attribute = {
+                      name = hasGetter
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasGetter [3] : bool
+                      values = [true]
+                    }
+                    attribute = {
+                      name = hasSetter
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasSetter [4] : bool
+                      values = [true]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = notifier
+                      refIds = [/RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2/Field2/Field2_event]
+                      contextKey = [/RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2/Field2/Field2_event]
+                      many = false
+                      structureAssociation = notifier [5] : SomeipEvent [25] : SHORTNAME
+                      datanodes = {
+                        ref = SomeipEvent [Field2_event] : SomeipEvent [25] : SHORTNAME
+                      }
+                    }
+                    association = {
+                      name = setter
+                      refIds = [/RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2/Field2/Field2_setter]
+                      contextKey = [/RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2/Field2/Field2_setter]
+                      many = false
+                      structureAssociation = setter [6] : SomeipMethod [27] : SHORTNAME
+                      datanodes = {
+                        ref = SomeipMethod [Field2_setter] : SomeipMethod [27] : SHORTNAME
+                      }
+                    }
+                    association = {
+                      name = getter
+                      refIds = [/RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2/Field2/Field2_getter]
+                      contextKey = [/RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2/Field2/Field2_getter]
+                      many = false
+                      structureAssociation = getter [7] : SomeipMethod [27] : SHORTNAME
+                      datanodes = {
+                        ref = SomeipMethod [Field2_getter] : SomeipMethod [27] : SHORTNAME
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = fieldSomeipNotifiers
+      contextKey = []
+      many = true
+      structureContainer = fieldSomeipNotifiers [9] : SomeipEvent [25] : SHORTNAME
+      datanodes = {
+        node = {
+          name = SomeipEvent
+          refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1/Field1/Field1_event
+          contextKey = Field1_event
+          structureNode = SomeipEvent [25] : SHORTNAME
+          attributes = {
+            attribute = {
+              name = name
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = name [1] : string
+              values = [Field1_event]
+            }
+            attribute = {
+              name = id
+              datatype = uint16
+              enumtype = null
+              many = false
+              structureAttribute = id [2] : uint16
+              values = [3]
+            }
+            attribute = {
+              name = transportProtocol
+              datatype = null
+              enumtype = TransportLayerProtocolEnum
+              many = false
+              structureAttribute = transportProtocol [6] : null
+              values = [UDP]
+            }
+            attribute = {
+              name = segmentLength
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = segmentLength [7] : uint32
+              values = [1404]
+            }
+            attribute = {
+              name = maxSerializationSize
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = maxSerializationSize [3] : uint32
+              values = [1122]
+            }
+            attribute = {
+              name = maxPublisherSlots
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = maxPublisherSlots [4] : uint32
+              values = [14]
+            }
+            attribute = {
+              name = maxSubscriberSlots
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = maxSubscriberSlots [5] : uint32
+              values = [8]
+            }
+            attribute = {
+              name = sessionHandling
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = sessionHandling [8] : bool
+              values = [1]
+            }
+          }
+        }
+        node = {
+          name = SomeipEvent
+          refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2/Field2/Field2_event
+          contextKey = Field2_event
+          structureNode = SomeipEvent [25] : SHORTNAME
+          attributes = {
+            attribute = {
+              name = name
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = name [1] : string
+              values = [Field2_event]
+            }
+            attribute = {
+              name = id
+              datatype = uint16
+              enumtype = null
+              many = false
+              structureAttribute = id [2] : uint16
+              values = [3]
+            }
+            attribute = {
+              name = transportProtocol
+              datatype = null
+              enumtype = TransportLayerProtocolEnum
+              many = false
+              structureAttribute = transportProtocol [6] : null
+              values = [UDP]
+            }
+            attribute = {
+              name = segmentLength
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = segmentLength [7] : uint32
+              values = [1404]
+            }
+            attribute = {
+              name = maxSerializationSize
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = maxSerializationSize [3] : uint32
+              values = [1122]
+            }
+            attribute = {
+              name = maxPublisherSlots
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = maxPublisherSlots [4] : uint32
+              values = [14]
+            }
+            attribute = {
+              name = maxSubscriberSlots
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = maxSubscriberSlots [5] : uint32
+              values = [8]
+            }
+            attribute = {
+              name = sessionHandling
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = sessionHandling [8] : bool
+              values = [1]
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = fieldSomeipMethods
+      contextKey = []
+      many = true
+      structureContainer = fieldSomeipMethods [11] : SomeipMethod [27] : SHORTNAME
+      datanodes = {
+        node = {
+          name = SomeipMethod
+          refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1/Field1/Field1_setter
+          contextKey = Field1_setter
+          structureNode = SomeipMethod [27] : SHORTNAME
+          attributes = {
+            attribute = {
+              name = name
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = name [1] : string
+              values = [Field1_setter]
+            }
+            attribute = {
+              name = id
+              datatype = uint16
+              enumtype = null
+              many = false
+              structureAttribute = id [2] : uint16
+              values = [5]
+            }
+            attribute = {
+              name = requestMaxSerializationSize
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = requestMaxSerializationSize [3] : uint32
+              values = [1122]
+            }
+            attribute = {
+              name = responseMaxSerializationSize
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = responseMaxSerializationSize [4] : uint32
+              values = [1122]
+            }
+            attribute = {
+              name = maxSlots
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = maxSlots [5] : uint32
+              values = [11]
+            }
+          }
+        }
+        node = {
+          name = SomeipMethod
+          refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1/Field1/Field1_getter
+          contextKey = Field1_getter
+          structureNode = SomeipMethod [27] : SHORTNAME
+          attributes = {
+            attribute = {
+              name = name
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = name [1] : string
+              values = [Field1_getter]
+            }
+            attribute = {
+              name = id
+              datatype = uint16
+              enumtype = null
+              many = false
+              structureAttribute = id [2] : uint16
+              values = [4]
+            }
+            attribute = {
+              name = requestMaxSerializationSize
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = requestMaxSerializationSize [3] : uint32
+              values = [1122]
+            }
+            attribute = {
+              name = responseMaxSerializationSize
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = responseMaxSerializationSize [4] : uint32
+              values = [1122]
+            }
+            attribute = {
+              name = maxSlots
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = maxSlots [5] : uint32
+              values = [11]
+            }
+          }
+        }
+        node = {
+          name = SomeipMethod
+          refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2/Field2/Field2_setter
+          contextKey = Field2_setter
+          structureNode = SomeipMethod [27] : SHORTNAME
+          attributes = {
+            attribute = {
+              name = name
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = name [1] : string
+              values = [Field2_setter]
+            }
+            attribute = {
+              name = id
+              datatype = uint16
+              enumtype = null
+              many = false
+              structureAttribute = id [2] : uint16
+              values = [5]
+            }
+            attribute = {
+              name = requestMaxSerializationSize
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = requestMaxSerializationSize [3] : uint32
+              values = [1122]
+            }
+            attribute = {
+              name = responseMaxSerializationSize
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = responseMaxSerializationSize [4] : uint32
+              values = [1122]
+            }
+            attribute = {
+              name = maxSlots
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = maxSlots [5] : uint32
+              values = [11]
+            }
+          }
+        }
+        node = {
+          name = SomeipMethod
+          refId = /RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2/Field2/Field2_getter
+          contextKey = Field2_getter
+          structureNode = SomeipMethod [27] : SHORTNAME
+          attributes = {
+            attribute = {
+              name = name
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = name [1] : string
+              values = [Field2_getter]
+            }
+            attribute = {
+              name = id
+              datatype = uint16
+              enumtype = null
+              many = false
+              structureAttribute = id [2] : uint16
+              values = [4]
+            }
+            attribute = {
+              name = requestMaxSerializationSize
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = requestMaxSerializationSize [3] : uint32
+              values = [1122]
+            }
+            attribute = {
+              name = responseMaxSerializationSize
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = responseMaxSerializationSize [4] : uint32
+              values = [1122]
+            }
+            attribute = {
+              name = maxSlots
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = maxSlots [5] : uint32
+              values = [11]
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = requiredSomeipInstances
+      contextKey = []
+      many = true
+      structureContainer = requiredSomeipInstances [7] : RequiredSomeipInstance [23] : ARPATH
+      datanodes = {
+        node = {
+          name = RequiredSomeipInstance
+          refId = /RB/VRTE/ServiceInstances/CompositionRequiredInstance3
+          contextKey = /RB/VRTE/ServiceInstances/CompositionRequiredInstance3
+          structureNode = RequiredSomeipInstance [23] : ARPATH
+          attributes = {
+            attribute = {
+              name = name
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = name [1] : string
+              values = [CompositionRequiredInstance3]
+            }
+            attribute = {
+              name = instanceId
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = instanceId [2] : uint32
+              values = [4294967295]
+            }
+            attribute = {
+              name = requiredMinVersion
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = requiredMinVersion [3] : uint32
+              values = [4294967295]
+            }
+            attribute = {
+              name = minimumMinorVersionFlag
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = minimumMinorVersionFlag [4] : bool
+              values = [0]
+            }
+          }
+          associations = [
+            association = {
+              name = deployment
+              refIds = [/RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2]
+              contextKey = [/RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2]
+              many = false
+              structureAssociation = deployment [5] : SomeipDeployment [20] : ARPATH
+              datanodes = {
+                ref = SomeipDeployment [/RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2] : SomeipDeployment [20] : ARPATH
+              }
+            }
+          ]
+        }
+      }
+    }
+    container = {
+      name = instanceSpecifiers
+      contextKey = []
+      many = true
+      structureContainer = instanceSpecifiers [19] : InstanceSpecifier [41] : ARPATH
+      datanodes = {
+        node = {
+          name = InstanceSpecifier
+          refId = /RB/VRTE/ServiceInstanceToPortPrototypeMappings/CompositionProvidedInstance3_pp_TestInterface1
+          contextKey = /RB/VRTE/ServiceInstanceToPortPrototypeMappings/CompositionProvidedInstance3_pp_TestInterface1
+          structureNode = InstanceSpecifier [41] : ARPATH
+          attributes = {
+            attribute = {
+              name = name
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = name [1] : string
+              values = [exec3/app3_rootSwComp/SwComponent_3/pp_TestInterface1]
+            }
+            attribute = {
+              name = instanceId
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = instanceId [2] : uint32
+              values = [100]
+            }
+            attribute = {
+              name = serviceId
+              datatype = uint16
+              enumtype = null
+              many = false
+              structureAttribute = serviceId [3] : uint16
+              values = [11]
+            }
+            attribute = {
+              name = deploymentType
+              datatype = null
+              enumtype = DeploymentType
+              many = false
+              structureAttribute = deploymentType [4] : null
+              values = [->EEnumLiteral('SOMEIP')]
+            }
+          }
+        }
+        node = {
+          name = InstanceSpecifier
+          refId = /RB/VRTE/ServiceInstanceToPortPrototypeMappings/CompositionRequiredInstance3_rp_TestInterface2
+          contextKey = /RB/VRTE/ServiceInstanceToPortPrototypeMappings/CompositionRequiredInstance3_rp_TestInterface2
+          structureNode = InstanceSpecifier [41] : ARPATH
+          attributes = {
+            attribute = {
+              name = name
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = name [1] : string
+              values = [exec3/app3_rootSwComp/SwComponent_3/rp_TestInterface2]
+            }
+            attribute = {
+              name = instanceId
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = instanceId [2] : uint32
+              values = [4294967295]
+            }
+            attribute = {
+              name = serviceId
+              datatype = uint16
+              enumtype = null
+              many = false
+              structureAttribute = serviceId [3] : uint16
+              values = [12]
+            }
+            attribute = {
+              name = deploymentType
+              datatype = null
+              enumtype = DeploymentType
+              many = false
+              structureAttribute = deploymentType [4] : null
+              values = [->EEnumLiteral('SOMEIP')]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+../gtest_dlt_daemon_offline_log.sh

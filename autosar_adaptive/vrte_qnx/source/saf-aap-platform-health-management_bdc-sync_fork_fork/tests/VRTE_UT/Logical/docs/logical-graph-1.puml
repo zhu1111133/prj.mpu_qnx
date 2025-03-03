@@ -1,0 +1,20 @@
+@startuml
+
+title logicalSupMaxBufferMinMaxFunGrpState
+
+state Graph1_Initial_100 
+state Graph1_Checkpoint_101 
+state Graph1_Checkpoint_102 
+state Graph1_Final_103
+
+[*] --> Graph1_Initial_100
+
+Graph1_Initial_100 --> Graph1_Checkpoint_101
+Graph1_Checkpoint_101 --> Graph1_Checkpoint_102
+Graph1_Checkpoint_102 --> Graph1_Final_103
+
+Graph1_Final_103 --> [*]
+
+footer File: %filename()
+
+@enduml

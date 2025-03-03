@@ -1,0 +1,65 @@
+@startuml
+skinparam groupInheritance 1
+'skinparam linetype polyline
+
+set namespaceSeparator ::
+
+bosch::vrte::exm::IExecutionClientExt <|-- bosch::vrte::exm::ExecutionClientExt
+bosch::vrte::exm::IExecutionClientExt <|-- bosch::vrte::exm::ExecutionClientExtImpl : implements
+
+
+bosch::vrte::exm::ExecutionClientExt ...> bosch::vrte::exm::ExecutionClientExtImpl : uses via\nglobal object
+
+note as N5 #LightCoral
+    bosch::vrte::exm::ExecutionClientExt uses
+    a global bosch::vrte::exm::ExecutionClientExtImpl 
+    object to access the implementation
+end note
+bosch::vrte::exm::ExecutionClientExt . N5
+
+note "Interface\n" as N1 #LightCyan
+note "Implementation\n" as N2 #LightGoldenRodYellow 
+'N1 .[hidden]. N2
+
+interface bosch::vrte::exm::IExecutionClientExt #LightCyan {
+    __ Variables __
+    __ Methods __
+    + ~IExecutionClientExt()
+ {abstract}   + const char* GetExecutableVersion() const noexcept
+ {abstract}   + const char* GetlogTraceDefaultLogLevel() const noexcept
+ {abstract}   + const char* GetLogTraceFilePath() const noexcept
+ {abstract}   + const char* GetLogTraceFileSize() const noexcept
+ {abstract}   + const char* GetLogTraceLogMode() const noexcept
+ {abstract}   + const char* GetLogTraceProcessDesc() const noexcept
+ {abstract}   + const char* GetlogTraceProcessId() const noexcept
+ {abstract}   + const char* GetProcessIdentifier() const noexcept
+}
+
+class bosch::vrte::exm::ExecutionClientExt  {}
+
+
+class bosch::vrte::exm::ExecutionClientExtImpl #LightGoldenRodYellow {
+__ Variables __
+- static constexpr uint32_t STR_MAX_SIZE
+- ::exm::utils::String<STR_MAX_SIZE> executableVersion
+- ::exm::utils::String<STR_MAX_SIZE> logTraceDefaultLogLevel
+- ::exm::utils::String<STR_MAX_SIZE> logTraceFilePath
+- ::exm::utils::String<STR_MAX_SIZE> logTraceFileSize
+- ::exm::utils::String<STR_MAX_SIZE> logTraceLogMode
+- ::exm::utils::String<STR_MAX_SIZE> logTraceProcessDesc
+- ::exm::utils::String<STR_MAX_SIZE> logTraceProcessId
+- ::exm::utils::String<STR_MAX_SIZE> processIdentifier
+__ Methods __
++  ~ExecutionClientExtImpl( )
++  ExecutionClientExtImpl( )
++  const char* GetExecutableVersion() const noexcept
++  const char* GetlogTraceDefaultLogLevel() const noexcept
++  const char* GetLogTraceFilePath() const noexcept
++  const char* GetLogTraceFileSize() const noexcept
++  const char* GetLogTraceLogMode() const noexcept
++  const char* GetLogTraceProcessDesc() const noexcept
++  const char* GetlogTraceProcessId() const noexcept
++  const char* GetProcessIdentifier() const noexcept
+}
+
+@enduml

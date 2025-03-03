@@ -1,0 +1,34 @@
+# local domain requests
+local:
+   # Requester Unique Id
+    - 123:
+   # list of allowed services
+      # service Id
+      - 111:
+        # service instance Id 
+        - 222:
+           # SD usecase
+           - 000:
+              - offer
+              - find
+           # method Id
+           - 333:
+           # allowed operations
+              - call
+           # event Id
+           - 444:
+           # allowed operations
+              - subscribe
+              - send
+           # field event Id
+           - 555:
+           # allowed operations
+              - subscribe           
+              - update
+           # field method Id
+           - 666:
+           # allowed operations
+              - get
+              - set          
+remote:
+    - tbd

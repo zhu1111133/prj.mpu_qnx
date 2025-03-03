@@ -1,0 +1,47 @@
+@startuml
+skinparam groupInheritance 1
+skinparam linetype polyline
+
+set namespaceSeparator ::
+
+exm::rep::IApplicationError <|-- exm::rep::Reporter
+exm::rep::ICriticalError <|-- exm::rep::Reporter
+exm::rep::Reporter *-- exm::prd::IExecInstanceStaticDataAccessor
+exm::rep::Reporter *-- exm::utils::IMutex
+
+class exm::rep::Reporter #LightCyan {
+__ Variables __
+- prd::IExecInstanceStaticDataAccessor& istatDataAccessor
+- utils::IMutex& fdsLock
+__ Methods __
++  Reporter(prd::IExecInstanceStaticDataAccessor& stat, utils::IMutex& fdslock_)
++  ~Reporter( )
++  void report(const ApplicationError errortype, const AppInstId appid, const void* const errordata)
++  void report(const CriticalError errortype)
+__ Operators __
+}
+
+class exm::rep::IApplicationError {
+__ Variables __
+{enum} + class ApplicationError
+__ Methods __
++ {static} const char* errorToString(
+            const ApplicationError errorCode)
++ ~IApplicationError()
+{abstract} + void report(ApplicationError errortype, \nAppInstId appid, \nconst void* const errordata)
+__ Operators __
+}
+
+
+class exm::rep::ICriticalError {
+__ Variables __
+{enum} + class CriticalError
+__ Methods __
++ {static} const char* errorToString(
+            const CriticalError errorCode)
++ ~ICriticalError()
+{abstract} + void report(CriticalError errortype)
+__ Operators __
+}
+
+@enduml

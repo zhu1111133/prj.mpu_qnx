@@ -1,0 +1,20 @@
+Creating a project with Helix SCA:
+
+There are 2 possibilities to create your project:
+
+1) Making a new build and monitoring it with Helix
+2) Using an existing build and use the compile_commands.json from CMake for creating the project
+
+If you monitor a build, you will probably get include errors in the project, because Helix cannot find all included headers correctly.
+So use the 2nd option if you can. You can do this by e.g. ...
+
+- Building your project (e.g. call perform_clean_build_for_SCA.sh in test_framework)
+-> the script will automatically call the VRTE Build twice, because for some reason after the first build there is no compile_commands.json file created
+- run sca_tools_package_/project/qac.sh to create a Helix Project
+
+Most important options for the qac.sh script are :
+
+1: Create the project (compile_commands.json needs to be available)
+2: Run the analysis
+3: Export to Excel
+6: See the analysis in Helix's GUI

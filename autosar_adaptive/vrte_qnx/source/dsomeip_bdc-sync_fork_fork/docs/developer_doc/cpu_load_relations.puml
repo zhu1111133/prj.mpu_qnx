@@ -1,0 +1,17 @@
+@startuml
+    actor user as user
+    
+    usecase stop_periodic as "Stop Periodic"
+    usecase load_monitor as "load_monitor.sh"
+    usecase run_periodic as "run_periodic.sh"
+    usecase cpu_load_snap as "cpu_load_snap.sh"
+
+    user --> load_monitor : Send SIGUSR1
+    user --> load_monitor : Send SIGUSR2
+    user --> load_monitor : Send SIGHUP
+
+    load_monitor --> run_periodic : SIGUSR1 received & Uses
+    load_monitor --> cpu_load_snap : SIGHUP received
+    run_periodic --> cpu_load_snap : Uses
+    run_periodic --> stop_periodic : SIGUSR2 received
+@enduml

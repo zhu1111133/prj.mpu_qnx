@@ -1,0 +1,12 @@
+/*@!Encoding:1252*/
+variables
+{
+  //Max. waiting time for diagnostic response 
+  //Time in milliseconds
+  dword diagTimeout = 60000;
+  
+  //Max. waiting time for shutdown (bus off) of device under test
+  //Time in milliseconds
+  dword shutdownTimeout = 60000;
+  
+}

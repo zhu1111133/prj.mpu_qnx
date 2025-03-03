@@ -1,0 +1,94 @@
+' \copyright  (c) 2021 Robert Bosch GmbH. All rights reserved.
+'
+@startuml
+
+actor Tester
+participant CommChannelTP
+participant Message
+participant EngineUDS
+participant ServiceHandler
+participant SomeApplication
+
+Tester ->> CommChannelTP : <<TP,UDS>> sendRequest
+note right
+The TP layer is used to deliver a UDS message to the ECU.
+A TP stack is encapsulated within a concrete CommChannel  
+end note
+
+CommChannelTP -> CommChannelTP : extractUdsMessage
+Tester <<-- CommChannelTP : <<TP>> ack
+
+CommChannelTP -> Message : create(data)
+CommChannelTP <-- Message : msg
+loop attach additional information as meta information to the message
+CommChannelTP -> Message : setProperty<uint64_t>("propName",value)
+note right
+Meta information is attached with help of properties. Properties can be
+of type uint64_t, bool or string. Properties store information like the
+addressing mode (physical or functional), that the response to the tester
+shall be suppressed etc.
+end note 
+CommChannelTP <- Message 
+end 
+CommChannelTP -> EngineUDS : callbackFunc_onRequest(msg)
+note right
+The callback function is registered when the engine connects 
+to the communication channel
+end note
+EngineUDS ->> EngineUDS : postMessage(msg)
+note right
+Post message to the UDS worker threads queue and switching thread 
+context to the UDS worker thread
+end note
+CommChannelTP <- EngineUDS
+
+EngineUDS -> EngineUDS : validateMessage(msg)
+EngineUDS -> EngineUDS : lookupHandler(msg)
+
+EngineUDS -> ServiceHandler : processRequest(msg)
+ServiceHandler ->> SomeApplication : <<IPC>> send(request)
+EngineUDS <-- ServiceHandler
+
+SomeApplication -> SomeApplication : process(request)
+ServiceHandler <<- SomeApplication : <<IPC>> send(response)
+note left
+The response is delivered in the thread
+context of the IPC layer thread
+end note
+ServiceHandler -> ServiceHandler : handleResponse()
+
+Message <- ServiceHandler : create()
+Message --> ServiceHandler : txMsg
+Message <- ServiceHandler : storeResponseData()
+Message --> ServiceHandler
+
+EngineUDS <<- ServiceHandler : postEvent(evServiceProcessed)
+note left
+Thread context is switched to the UDS worker thread
+end note
+
+CommChannelTP <- EngineUDS : sendAsync(channelUID,txMsg,callbackFunc_onACK)
+note right
+Forward response message to communication channel and provide a 
+callback method to deliver the ACK that the message was sent
+end note
+
+Tester <<- CommChannelTP : <<TP,UDS>> sendResponse(txMsg)
+
+CommChannelTP --> EngineUDS
+
+Tester -->> CommChannelTP : <<TP>> ack
+
+CommChannelTP ->> EngineUDS : callbackFunc_onACK(OK)
+note right
+Call the callback method passed during sendAsync() call 
+to deliver the ACK
+end note
+
+EngineUDS ->> EngineUDS : vEmit(EventConfTxOk)
+
+CommChannelTP <-- EngineUDS
+
+EngineUDS -> EngineUDS : finalizeProcessing
+
+@enduml

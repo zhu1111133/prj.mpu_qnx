@@ -1,0 +1,93 @@
+@startuml SequenceLoadObject
+
+actor User
+
+box "API" #LightBlue
+        participant "//ara::crypto::cryp:://\n**CryptoProviderImpl**" as CPImpl
+        participant "//ara::crypto::cryp:://\n**CryptoProviderHandler**" as CPHandler
+        participant "//ara::crypto::cryp:://\n**CryptoObject**" as Obj
+end box
+
+box "SVC" #LightGreen
+        participant "//svc::crypto::handlers//\n**CryptoProvider**" as CP
+        participant "//svc::crypto::handlers//\n**ICryptoProvider**" as ICP
+        participant "//svc::crypto::keystore//\n**KeyStorageProvider**" as KSP
+        participant "//svc::crypto::keystore//\n**KeySlotManager**" as KSM
+        participant "//svc::crypto::keystore//\n**RamKeyContainer**" as RamC
+        participant "//svc::crypto::config//\n**IKeyManagerConfig**" as KsConfig
+end box
+
+User -> CPImpl : LoadSymmetricKey(ioInterface)
+CPImpl -> CPHandler : loadKeyObject(ioInterface, expectedType=SymmetricKey)
+CPHandler -> CP : ReqID::CryptoProviderLoadObject
+
+CP -> ICP : LoadObject(ioiHandle, expectedType, ...)
+ICP -> KSP : LoadFromIOInterface(ioiHandle, expectedType)
+
+alt ioiHandle=KeySlot
+    KSP -> KSM : getRuntimeVersionOfKeySlot(ioiHandle.id)
+    KSP <-- KSM : runtimeVersion
+    KSP -> KSP : Check runtimeVersion against Lib Side runtime version
+
+    KSP -> KsConfig : getContentProps(ioiHandle.id)
+    KSP <-- KsConfig : contentProps
+
+    KSP -> KSP : Check contentType agains expected type from Lib side
+
+    KSP -> KSM : loadKey(ioiHandle.id)
+
+    KSM -> KSM : Check KSTable for corresponding KeySlot
+    KSM -> KSM : Validate that KeySlot is not Empty
+
+    KSM -> KSM : Check if key material is already present in RamKeyContainer via cacheHandle
+    alt KeyMaterial not yet present
+        KSM -> KSM : loadKeyMaterialToRam(keySlotId)
+        KSM <-- KSM : ramHandle
+        KSM -> KSM : update cacheHandle=ramHandle
+    end alt
+    KSM -> RamC : IncrementRefCount(ramHandle)
+    KSM <-- RamC
+    
+    KSP <-- KSM
+
+else ioiHandle = VolContainer
+    note over KSP, RamC
+            Hint: We do not need a version check here, since we only have a single (always updated) IOI per VolContainer
+    end note
+    alt instanceHandle!=0
+        KSP -> RamC : GetContentProps(instanceHandle_from_ioi)
+        KSP <-- RamC : contentProps
+
+        alt contentProps.mObjectType==expectedType
+            KSP -> RamC : IncrementRefCount(instanceHandle_from_ioi)
+            KSP <-- RamC
+        end alt
+    else instanceHandle==0
+        KSP -> RamC : GetContentProps(remappedHandle)
+        KSP <-- RamC : contentProps
+
+        alt contentProps.mObjectType==expectedType
+            KSP -> RamC : DuplicateElement(remappedHandle, readOnly=true)
+            KSP <-- RamC : newInstanceHandle
+            alt newInstanceHandle
+                KSP -> RamC : IncrementRefCount(newInstanceHandle)
+                KSP <-- RamC
+            end alt
+        end alt
+    end alt
+end alt
+
+ICP <-- KSP
+CP <-- ICP
+
+CPHandler <-- CP
+
+create Obj
+CPHandler -> Obj : create and populate
+
+CPHandler <-- Obj
+CPImpl <-- CPHandler : CryptoObject
+
+User <-- CPImpl : SymmetricKey(CryptoObject)
+
+@enduml

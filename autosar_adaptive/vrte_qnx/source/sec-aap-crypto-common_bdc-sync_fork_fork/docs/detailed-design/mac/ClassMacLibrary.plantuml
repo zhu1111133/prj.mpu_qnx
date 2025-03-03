@@ -1,0 +1,60 @@
+@startuml
+
+!include ../common/ClassCommonLibrary.plantuml
+
+class ara::crypto::cryp::MessageAuthnCodeCtxHandler{
+        +bool setIV()
+        +bool update()
+        +bool getSignature()
+        +core::Vector<core::Byte> digest()
+}
+
+interface ara::crypto::cryp::MessageAuthnCodeCtx {
+        +{abstract}DigestService::Uptr GetDigestService()
+        +{abstract}ara::core::Result<void> Start()(2 overload)
+        +{abstract}ara::core::Result<void> Update()(3 overload)
+        +{abstract}ara::core::Result<Signature::Uptrc> Finish()
+        +{abstract}ara::core::Result<ara::core::Vector<ara::core::Byte>> GetDigest()
+        +{abstract}ara::core::Result<void> SetKey()
+        +{abstract}ara::core::Result<bool> Check()
+        +{abstract}ara::core::Result<void> Reset()
+}
+
+class ara::crypto::cryp::MessageAuthnCodeCtxImpl {
+        +DigestService::Uptr GetDigestService()
+        +ara::core::Result<void> Start()(2 overload)()
+        +ara::core::Result<void> Update()(3 overload)
+        +ara::core::Result<Signature::Uptrc> Finish()
+        +ara::core::Result<ara::core::Vector<ara::core::Byte>> GetDigest()
+        +ara::core::Result<void> SetKey()
+        +ara::core::Result<bool> Check()
+        +ara::core::Result<void> Reset()
+
+        -CryptoTransform m_DirectTransform
+        -DigestServiceImpl m_DigestService
+        -CryptoPrimitiveIdImpl m_PrimitiveId
+        -std::shared_ptr<MessageAuthnCodeCtxHandler> m_handler
+        -CryptoProvider* m_Provider
+        -ErrorHandlerMessageAuthnCode m_ErrorHandler
+}
+
+class ara::crypto::cryp::ErrorHandlerMessageAuthnCode{
+        +core::Result<void> ValidateStart()(2 overload)
+        +core::Result<void> ValidateUpdate()
+        +core::Result<Signature::Uptrc> ValidateFinish()
+        +core::Result<core::Vector<core::Byte>> ValidateGetDigest()
+        +core::Result<void> ValidateSetKey()
+        +core::Result<bool> ValidateCheck()
+
+        -DigestServiceImpl& mDigestSvc
+}
+
+ara::crypto::cryp::ErrorHandlerCommon <|-- ara::crypto::cryp::ErrorHandlerMessageAuthnCode
+ara::crypto::cryp::CryptoContext <|-- ara::crypto::cryp::MessageAuthnCodeCtx
+ara::crypto::cryp::MessageAuthnCodeCtx <|-- ara::crypto::cryp::MessageAuthnCodeCtxImpl
+ara::crypto::cryp::MessageAuthnCodeCtxImpl o-- ara::crypto::cryp::MessageAuthnCodeCtxHandler
+ara::crypto::cryp::MessageAuthnCodeCtxImpl *-- ara::crypto::cryp::ErrorHandlerMessageAuthnCode
+
+ara::crypto::cryp::CryptoHandlerCommon <|-- ara::crypto::cryp::MessageAuthnCodeCtxHandler
+
+@enduml

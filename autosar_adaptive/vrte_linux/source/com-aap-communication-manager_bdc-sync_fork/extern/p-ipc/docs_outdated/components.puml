@@ -1,0 +1,55 @@
+@startuml
+
+    package PublishSubscribeMsgBased {
+        [Publisher]
+        [Subscriber]
+        interface PubSubMsgApi
+    }
+
+    package PublishSubscribeMemBased {
+        [Publisher] as pub_mem
+        [Subscriber] as sub_mem
+        interface PubSubMemApi
+    }
+
+    note top of PubSubMsgApi : Same as PubSubMemApi?
+    package SharedMemoryTransport {
+        interface SharedMemoryTransportApi
+        [LoanManager]
+        [MemManager]
+        [LoanMessageProtocol]
+        SharedMemoryApi -- LoanManager
+        SharedMemoryApi -- MemManager
+        SharedMemoryApi -- LoanMessageProtocol
+        note right of MemManager : Payload only
+    }
+
+package MsgTransport{
+    interface MsgTransportApi
+    [Transceiver]
+    note right of Transceiver : Transports typed messages
+    package "QNX MP messaging" as qnx_mp {
+        ' [Mailbox]
+        ' [Socket]
+        ' [Routing]
+        ' [TransportMsg]
+        ' [QNX Channel] as qnx_channel
+    }
+    package SharedMemoryMP
+    MsgTransportApi -- Transceiver
+    Transceiver --> qnx_mp
+    Transceiver --> SharedMemoryMP
+}
+
+' Publisher --> Transceiver
+Publisher --> MsgTransportApi
+' Subscriber --> Transceiver
+Subscriber --> MsgTransportApi
+LoanMessageProtocol --> MsgTransportApi
+
+pub_mem --> SharedMemoryApi
+sub_mem --> SharedMemoryApi
+
+database "Posix\nShared Memories" as posix_shmem
+MemManager --> posix_shmem
+@enduml

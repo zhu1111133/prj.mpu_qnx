@@ -1,0 +1,200 @@
+import AUTOSAR.StdTypes.uint8_t
+import AUTOSAR.StdTypes.int8_t
+import AUTOSAR.StdTypes.uint16_t
+import AUTOSAR.StdTypes.uint32_t
+import AUTOSAR.StdTypes.uint64_t
+import AUTOSAR.StdTypes.string
+import AUTOSAR.StdTypes.bool
+
+package config1 {
+
+	// events, fields and methods with various data type, used also for Someip transformation props with size 1
+
+	typedef U8Array of array<uint8_t, 10>
+	typedef U16Vector of vector<uint16_t>
+	typedef StringVector of vector<string>
+	typedef TestVariant of variant<uint16_t, StringVector>
+	typedef TestMap of map<uint16_t, uint16_t>
+	typedef StructArray of array<Struct2, 10>
+	typedef StringArray of array<DataSimpleString, 2>
+	typedef DataSimpleString of string
+	typedef TestMapString of map<DataSimpleString, DataSimpleString>
+	typedef StructMap of map<uint8_t, DataStruct>
+	typedef EnumArray of array<Directions, 10>
+
+	errordomain Domain1 namespace test = 42
+	errordomain Domain2 namespace test = 111
+	error error1Domain1 of Domain1 = 1
+	error error2Domain1 of Domain1 = 2
+	error error1Domain2 of Domain2 = 1
+	error error2Domain2 of Domain2 = 2
+	errorset multiErrors(error1Domain1, error2Domain1, error1Domain2, error2Domain2)
+
+	enum Directions of uint16_t {
+		FRONT BACK LEFT RIGHT
+	}
+
+	struct DataStruct {
+		DataBool of bool
+		DataUint32Array of uint32_t[3]
+		Enum of Directions
+	}
+
+	struct TestStruct {
+		DataString of string
+		DataEnum of Directions
+		DataMap of map<uint16_t, uint16_t>
+		DataVariant of variant<uint8_t, uint16_t, uint32_t>
+	}
+
+	struct Struct2 {
+		Data1 of int8_t
+		Data2 of uint16_t
+	}
+
+	struct Struct1 {
+		Data1 of uint64_t
+		Data2 of Struct2
+		Data3 of Struct2
+	}
+
+	struct DataArrayStringVector {
+		Data of vector<StringArray>
+	}
+
+	struct DataMapString {
+		Data of TestMapString
+	}
+
+	struct EmptyStruct{
+	}
+
+	struct StructTlv {
+		a(tlvId:11) of uint16_t
+		b(tlvId:22) of optional<string>
+		c(tlvId:33) of optional<vector<uint16_t>>
+		d(tlvId:44) of optional<EmptyStruct>
+		e(tlvId:55) of TestStruct
+    }
+
+	interface interface1 namespace config {
+
+		event event1 of uint8_t
+		event event2 of uint16_t
+		event event3 of string
+		event event4 of U8Array
+		event event5 of U16Vector
+		event event6 of TestStruct
+		event event7 of EnumArray
+		event event8 of TestVariant
+		event event9 of TestMap
+		event event10 of Struct1
+		event event11 of StructArray
+		event event12 of DataArrayStringVector
+		event event13 of DataMapString
+		event event14 of StructMap
+		event event15 of Directions
+		event event16 of EmptyStruct
+		event event17 of StructTlv
+
+		field field1 of uint8_t(set get notify)
+		field field2 of uint8_t(notify)
+		field field3 of uint16_t(get notify)
+		field field4 of uint16_t(set)
+		field field5 of uint16_t(get)
+		field field6 of uint16_t(set get)
+		field field7 of uint16_t(set notify)
+
+		method method1(in Arg1 of uint8_t, out Arg2 of uint8_t)
+		method method2(in Arg1 of uint8_t)
+		method method3(in Arg1 of uint8_t, in Arg2 of uint8_t)
+		method method4()
+		method method5(in Arg1 of uint8_t) fireAndForget
+		method method6(in Arg1 of uint32_t, out Arg2 of uint32_t) throws error1Domain1, error2Domain1, error2Domain1
+		method method7(in Arg1 of uint32_t, out Arg2 of uint32_t) throws multiErrors, error1Domain1
+		method method8() fireAndForget
+
+	}
+
+	component app1 {
+		require id1 id
+		single for interface1
+	}
+}
+
+package config2 {
+
+	// configuration with event only, used also for Someip transformation props with size 2
+
+	interface interface2 namespace config {
+		event event1 of uint8_t
+	}
+
+	component app2 {
+		require id2 id
+		single for interface2
+	}
+}
+
+package config3 {
+
+	// configuration with method only
+
+	interface interface3 namespace config {
+		method method1()
+	}
+
+	component app3 {
+		require id3 id
+		single for interface3
+	}
+}
+
+package config4 {
+
+	// configuration used for Someip transformation props with size 4
+
+	interface interface4 namespace config {
+		event event1 of uint8_t
+	}
+
+	component app4 {
+		require id4 id
+		single for interface4
+	}
+}
+
+package config5 {
+
+	// configuration used for Someip transformation props with size 0
+
+	typedef StructInt8Array of array<StructInt8, 10>
+
+	struct StructInt8 {
+		Data of int8_t
+	}
+
+	interface interface5 namespace config {
+		event event1 of uint8_t
+		event event2 of StructInt8Array
+	}
+
+	component app5 {
+		require id5 id
+		single for interface5
+	}
+}
+
+package config6 {
+
+	//configuration used for Someip transformation props without size information
+
+	interface interface6 namespace config {
+		event event1 of uint8_t
+	}
+
+	component app6 {
+		require id6 id
+		single for interface6
+	}
+}

@@ -1,0 +1,73 @@
+@startuml Pimp_Classes
+!pragma teoz true
+
+title Network: Classes Overview\n
+
+class pimp::Socket
+{
+}
+
+class Socket
+{
+    -NodeId nodeId
+    +NodeId getNodeId()
+}
+
+Socket .right.|> pimp::Socket
+
+class PtpLayer
+{
+    Socket* socket
+    ReturnCode send<T>(const T& msg)
+}
+
+PtpLayer .right.> Socket
+
+
+class Listener<TReceiver=MsgReceiver, TSocket=Socket> {
+    TSocket& socket
+    TReceiver& receiver
+    Thread thread
+    ListenerState state
+    + void start()
+    + void stop()
+    + void poll()
+    + void scheduleCommand(...)
+}
+
+class MsgReceiver
+{
+    Command command
+    + void receive(TSocket&, TMsg&)
+}
+
+Listener .right.> MsgReceiver
+Listener .down.> Socket
+
+note as NListener
+Usage of Listener:
+
+A thread listens on messages from the socket and
+forwards them to the Receiver.
+end note
+
+NListener .down. Listener
+
+
+interface TISocket {
+    ReturnCode send<T>(T& val)
+    ReturnCode receive<T>(T& val)
+}
+
+TISocket .down[hidden]. MsgReceiver
+
+note as NTISocket
+TISocket:
+
+Template interface used for pimp Socket
+when auto-completion is required.
+end note
+
+NTISocket .left. TISocket
+
+@enduml

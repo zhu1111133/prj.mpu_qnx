@@ -1,0 +1,48 @@
+' \copyright  (c) 2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+@startuml
+
+' Dependencies
+package "µCore" {
+
+   portout PluginManager        as uCoreP1
+   portout HashCalculator       as uCoreP3
+   portout ConfigurationManager as uCoreP2
+}
+
+package "dia_coreplugin_props" {
+
+   portout PropertyManager as propsP1
+}
+
+package "dia_plugin_persistence" {
+   component "persistence::PersistenceManager" as PersistenceManager << (S,#FF7700) Singleton >> 
+}
+
+' interaction with DEM
+package "DEM" as pkgDem {
+   component DemEngineManager << (S,#FF7700) Singleton >>
+   component EventMemoryManager << (S,#FF7700) Singleton >> 
+   component DemOperationCycleManager << (S,#FF7700) Singleton >> 
+
+   collections "DemEngine" as demEngine1
+   collections "EventMemory" as demEventMemory1
+   collections "OperationCycle" as demOpCycle1
+   collections "persistence::IPersistenceModule" as demEventMemoryPersistenceModule
+}
+
+µCore --r--> dia_coreplugin_props
+
+[DemEngineManager]         -d0)- demEngine1
+[EventMemoryManager]       -d0)- demEventMemory1
+[DemOperationCycleManager] -d0)- demOpCycle1
+[PersistenceManager]       -d0)- demEventMemoryPersistenceModule
+
+pkgDem --u-> uCoreP1
+pkgDem <--u-> uCoreP3
+EventMemoryManager -u-> uCoreP2
+DemEngineManager -u-> uCoreP2
+
+DemEngineManager --u-> propsP1
+
+@enduml

@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>TransformationProps</SHORT-NAME>
+              <ELEMENTS>
+                <TRANSFORMATION-PROPS-SET>
+                  <SHORT-NAME>TransformationPropsset_LengthField_0</SHORT-NAME>
+                  <TRANSFORMATION-PROPSS>
+                    <AP-SOMEIP-TRANSFORMATION-PROPS>
+                      <SHORT-NAME>ApSomeipTransformationPropsLengthField_0</SHORT-NAME>
+                      <BYTE-ORDER>MOST-SIGNIFICANT-BYTE-FIRST</BYTE-ORDER>
+                      <SIZE-OF-ARRAY-LENGTH-FIELD>0</SIZE-OF-ARRAY-LENGTH-FIELD>
+                      <SIZE-OF-STRING-LENGTH-FIELD>0</SIZE-OF-STRING-LENGTH-FIELD>
+                      <SIZE-OF-STRUCT-LENGTH-FIELD>0</SIZE-OF-STRUCT-LENGTH-FIELD>
+                      <SIZE-OF-UNION-LENGTH-FIELD>0</SIZE-OF-UNION-LENGTH-FIELD>
+                      <SIZE-OF-UNION-TYPE-SELECTOR-FIELD>0</SIZE-OF-UNION-TYPE-SELECTOR-FIELD>
+                    </AP-SOMEIP-TRANSFORMATION-PROPS>
+                  </TRANSFORMATION-PROPSS>
+                </TRANSFORMATION-PROPS-SET>
+                <TRANSFORMATION-PROPS-SET>
+                  <SHORT-NAME>TransformationPropsset_LengthField_1</SHORT-NAME>
+                  <TRANSFORMATION-PROPSS>
+                    <AP-SOMEIP-TRANSFORMATION-PROPS>
+                      <SHORT-NAME>ApSomeipTransformationPropsLengthField_1</SHORT-NAME>
+                      <BYTE-ORDER>MOST-SIGNIFICANT-BYTE-FIRST</BYTE-ORDER>
+                      <SIZE-OF-ARRAY-LENGTH-FIELD>1</SIZE-OF-ARRAY-LENGTH-FIELD>
+                      <SIZE-OF-STRING-LENGTH-FIELD>1</SIZE-OF-STRING-LENGTH-FIELD>
+                      <SIZE-OF-STRUCT-LENGTH-FIELD>1</SIZE-OF-STRUCT-LENGTH-FIELD>
+                      <SIZE-OF-UNION-LENGTH-FIELD>1</SIZE-OF-UNION-LENGTH-FIELD>
+                      <SIZE-OF-UNION-TYPE-SELECTOR-FIELD>1</SIZE-OF-UNION-TYPE-SELECTOR-FIELD>
+                    </AP-SOMEIP-TRANSFORMATION-PROPS>
+                  </TRANSFORMATION-PROPSS>
+                </TRANSFORMATION-PROPS-SET>
+                <TRANSFORMATION-PROPS-SET>
+                  <SHORT-NAME>TransformationPropsset_LengthField_2</SHORT-NAME>
+                  <TRANSFORMATION-PROPSS>
+                    <AP-SOMEIP-TRANSFORMATION-PROPS>
+                      <SHORT-NAME>ApSomeipTransformationPropsLengthField_2</SHORT-NAME>
+                      <BYTE-ORDER>MOST-SIGNIFICANT-BYTE-FIRST</BYTE-ORDER>
+                      <SIZE-OF-ARRAY-LENGTH-FIELD>2</SIZE-OF-ARRAY-LENGTH-FIELD>
+                      <SIZE-OF-STRING-LENGTH-FIELD>2</SIZE-OF-STRING-LENGTH-FIELD>
+                      <SIZE-OF-STRUCT-LENGTH-FIELD>2</SIZE-OF-STRUCT-LENGTH-FIELD>
+                      <SIZE-OF-UNION-LENGTH-FIELD>2</SIZE-OF-UNION-LENGTH-FIELD>
+                      <SIZE-OF-UNION-TYPE-SELECTOR-FIELD>2</SIZE-OF-UNION-TYPE-SELECTOR-FIELD>
+                    </AP-SOMEIP-TRANSFORMATION-PROPS>
+                  </TRANSFORMATION-PROPSS>
+                </TRANSFORMATION-PROPS-SET>
+                <TRANSFORMATION-PROPS-SET>
+                  <SHORT-NAME>TransformationPropsset_LengthField_4</SHORT-NAME>
+                  <TRANSFORMATION-PROPSS>
+                    <AP-SOMEIP-TRANSFORMATION-PROPS>
+                      <SHORT-NAME>ApSomeipTransformationPropsLengthField_4</SHORT-NAME>
+                      <BYTE-ORDER>MOST-SIGNIFICANT-BYTE-FIRST</BYTE-ORDER>
+                      <SIZE-OF-ARRAY-LENGTH-FIELD>4</SIZE-OF-ARRAY-LENGTH-FIELD>
+                      <SIZE-OF-STRING-LENGTH-FIELD>4</SIZE-OF-STRING-LENGTH-FIELD>
+                      <SIZE-OF-STRUCT-LENGTH-FIELD>4</SIZE-OF-STRUCT-LENGTH-FIELD>
+                      <SIZE-OF-UNION-LENGTH-FIELD>4</SIZE-OF-UNION-LENGTH-FIELD>
+                      <SIZE-OF-UNION-TYPE-SELECTOR-FIELD>4</SIZE-OF-UNION-TYPE-SELECTOR-FIELD>
+                    </AP-SOMEIP-TRANSFORMATION-PROPS>
+                  </TRANSFORMATION-PROPSS>
+                </TRANSFORMATION-PROPS-SET>
+                <TRANSFORMATION-PROPS-SET>
+                  <SHORT-NAME>TransformationPropsset_LengthField_None</SHORT-NAME>
+                  <TRANSFORMATION-PROPSS>
+                    <AP-SOMEIP-TRANSFORMATION-PROPS>
+                      <SHORT-NAME>ApSomeipTransformationPropsLengthField_None</SHORT-NAME>
+                      <BYTE-ORDER>MOST-SIGNIFICANT-BYTE-FIRST</BYTE-ORDER>
+                    </AP-SOMEIP-TRANSFORMATION-PROPS>
+                  </TRANSFORMATION-PROPSS>
+                </TRANSFORMATION-PROPS-SET>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>com</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>testing</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>bt</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>serializer</SHORT-NAME>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>TestLengthField0Props</SHORT-NAME>
+                      <AR-PACKAGES>
+                        <AR-PACKAGE>
+                          <SHORT-NAME>TransformationPropsToServiceInterfaceElementMappingSets</SHORT-NAME>
+                          <ELEMENTS>
+                            <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                              <SHORT-NAME>transformationPropsToServiceInterfaceElementMappingSet_SerialiserMapping_ApSomeipTransformationPropsLengthField_0</SHORT-NAME>
+                              <EVENT-REFS>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField0/testStruct</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField0/testString</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField0/testArray</EVENT-REF>
+                              </EVENT-REFS>
+                              <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/RB/VRTE/TransformationProps/TransformationPropsset_LengthField_0/ApSomeipTransformationPropsLengthField_0</TRANSFORMATION-PROPS-REF>
+                            </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                          </ELEMENTS>
+                        </AR-PACKAGE>
+                      </AR-PACKAGES>
+                    </AR-PACKAGE>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>TestLengthField1Props</SHORT-NAME>
+                      <AR-PACKAGES>
+                        <AR-PACKAGE>
+                          <SHORT-NAME>TransformationPropsToServiceInterfaceElementMappingSets</SHORT-NAME>
+                          <ELEMENTS>
+                            <TLV-DATA-ID-DEFINITION-SET>
+                              <SHORT-NAME>TlvDataIdDefinitionSet_FixedLengthField_1</SHORT-NAME>
+                              <TLV-DATA-ID-DEFINITIONS>
+                                <TLV-DATA-ID-DEFINITION>
+                                  <ID>11</ID>
+                                  <TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF DEST="CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT">/com/testing/bt/serializer/StructTlv/a</TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF>
+                                </TLV-DATA-ID-DEFINITION>
+                                <TLV-DATA-ID-DEFINITION>
+                                  <ID>22</ID>
+                                  <TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF DEST="CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT">/com/testing/bt/serializer/StructTlv/b</TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF>
+                                </TLV-DATA-ID-DEFINITION>
+                                <TLV-DATA-ID-DEFINITION>
+                                  <ID>33</ID>
+                                  <TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF DEST="CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT">/com/testing/bt/serializer/StructTlv/c</TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF>
+                                </TLV-DATA-ID-DEFINITION>
+                              </TLV-DATA-ID-DEFINITIONS>
+                            </TLV-DATA-ID-DEFINITION-SET>
+                            <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                              <SHORT-NAME>transformationPropsToServiceInterfaceElementMappingSet_SerialiserMapping_ApSomeipTransformationPropsLengthField_1</SHORT-NAME>
+                              <EVENT-REFS>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField1/testStruct</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField1/testString</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField1/testArray</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField1/testMap</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField1/testVariant</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField1/testVector</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField1/testCompareArray</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField1/testStructVariant</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField1/testStructTlv</EVENT-REF>
+                              </EVENT-REFS>
+                              <TLV-DATA-ID-DEFINITION-REFS>
+                                <TLV-DATA-ID-DEFINITION-REF DEST="TLV-DATA-ID-DEFINITION-SET">/com/testing/bt/serializer/TestLengthField1Props/TransformationPropsToServiceInterfaceElementMappingSets/TlvDataIdDefinitionSet_FixedLengthField_1</TLV-DATA-ID-DEFINITION-REF>
+                              </TLV-DATA-ID-DEFINITION-REFS>
+                              <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/RB/VRTE/TransformationProps/TransformationPropsset_LengthField_1/ApSomeipTransformationPropsLengthField_1</TRANSFORMATION-PROPS-REF>
+                            </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                          </ELEMENTS>
+                        </AR-PACKAGE>
+                      </AR-PACKAGES>
+                    </AR-PACKAGE>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>TestLengthField2Props</SHORT-NAME>
+                      <AR-PACKAGES>
+                        <AR-PACKAGE>
+                          <SHORT-NAME>TransformationPropsToServiceInterfaceElementMappingSets</SHORT-NAME>
+                          <ELEMENTS>
+                            <TLV-DATA-ID-DEFINITION-SET>
+                              <SHORT-NAME>TlvDataIdDefinitionSet_FixedLengthField_2</SHORT-NAME>
+                              <TLV-DATA-ID-DEFINITIONS>
+                                <TLV-DATA-ID-DEFINITION>
+                                  <ID>11</ID>
+                                  <TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF DEST="CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT">/com/testing/bt/serializer/StructTlv/a</TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF>
+                                </TLV-DATA-ID-DEFINITION>
+                                <TLV-DATA-ID-DEFINITION>
+                                  <ID>22</ID>
+                                  <TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF DEST="CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT">/com/testing/bt/serializer/StructTlv/b</TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF>
+                                </TLV-DATA-ID-DEFINITION>
+                                <TLV-DATA-ID-DEFINITION>
+                                  <ID>33</ID>
+                                  <TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF DEST="CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT">/com/testing/bt/serializer/StructTlv/c</TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF>
+                                </TLV-DATA-ID-DEFINITION>
+                              </TLV-DATA-ID-DEFINITIONS>
+                            </TLV-DATA-ID-DEFINITION-SET>
+                            <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING UUID="">
+                              <SHORT-NAME>transformationPropsToServiceInterfaceElementMappingSet_SerialiserMapping_ApSomeipTransformationPropsLengthField_2</SHORT-NAME>
+                              <EVENT-REFS>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField2/testStruct</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField2/testString</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField2/testArray</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField2/testVector</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField2/testMap</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField2/testVariant</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField2/testStructVariant</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField2/testStructTlv</EVENT-REF>
+                              </EVENT-REFS>
+                              <TLV-DATA-ID-DEFINITION-REFS>
+                                <TLV-DATA-ID-DEFINITION-REF DEST="TLV-DATA-ID-DEFINITION-SET">/com/testing/bt/serializer/TestLengthField2Props/TransformationPropsToServiceInterfaceElementMappingSets/TlvDataIdDefinitionSet_FixedLengthField_2</TLV-DATA-ID-DEFINITION-REF>
+                              </TLV-DATA-ID-DEFINITION-REFS>
+                              <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/RB/VRTE/TransformationProps/TransformationPropsset_LengthField_2/ApSomeipTransformationPropsLengthField_2</TRANSFORMATION-PROPS-REF>
+                            </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                          </ELEMENTS>
+                        </AR-PACKAGE>
+                      </AR-PACKAGES>
+                    </AR-PACKAGE>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>TestLengthField4Props</SHORT-NAME>
+                      <AR-PACKAGES>
+                        <AR-PACKAGE>
+                          <SHORT-NAME>TransformationPropsToServiceInterfaceElementMappingSets</SHORT-NAME>
+                          <ELEMENTS>
+                            <TLV-DATA-ID-DEFINITION-SET>
+                              <SHORT-NAME>TlvDataIdDefinitionSet_FixedLengthField_4</SHORT-NAME>
+                              <TLV-DATA-ID-DEFINITIONS>
+                                <TLV-DATA-ID-DEFINITION>
+                                  <ID>11</ID>
+                                  <TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF DEST="CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT">/com/testing/bt/serializer/StructTlv/a</TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF>
+                                </TLV-DATA-ID-DEFINITION>
+                                <TLV-DATA-ID-DEFINITION>
+                                  <ID>22</ID>
+                                  <TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF DEST="CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT">/com/testing/bt/serializer/StructTlv/b</TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF>
+                                </TLV-DATA-ID-DEFINITION>
+                                <TLV-DATA-ID-DEFINITION>
+                                  <ID>33</ID>
+                                  <TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF DEST="CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT">/com/testing/bt/serializer/StructTlv/c</TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF>
+                                </TLV-DATA-ID-DEFINITION>
+                              </TLV-DATA-ID-DEFINITIONS>
+                            </TLV-DATA-ID-DEFINITION-SET>
+                            <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING UUID="">
+                              <SHORT-NAME>transformationPropsToServiceInterfaceElementMappingSet_SerialiserMapping_ApSomeipTransformationPropsLengthField_4</SHORT-NAME>
+                              <EVENT-REFS>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField4/testStruct</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField4/testString</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField4/testArray</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField4/testVector</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField4/testMap</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField4/testVariant</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField4/testStructVariant</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthField4/testStructTlv</EVENT-REF>
+                              </EVENT-REFS>
+                              <TLV-DATA-ID-DEFINITION-REFS>
+                                <TLV-DATA-ID-DEFINITION-REF DEST="TLV-DATA-ID-DEFINITION-SET">/com/testing/bt/serializer/TestLengthField4Props/TransformationPropsToServiceInterfaceElementMappingSets/TlvDataIdDefinitionSet_FixedLengthField_4</TLV-DATA-ID-DEFINITION-REF>
+                              </TLV-DATA-ID-DEFINITION-REFS>
+                              <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/RB/VRTE/TransformationProps/TransformationPropsset_LengthField_4/ApSomeipTransformationPropsLengthField_4</TRANSFORMATION-PROPS-REF>
+                            </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                          </ELEMENTS>
+                        </AR-PACKAGE>
+                      </AR-PACKAGES>
+                    </AR-PACKAGE>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>TestLengthFieldNoneProps</SHORT-NAME>
+                      <AR-PACKAGES>
+                        <AR-PACKAGE>
+                          <SHORT-NAME>TransformationPropsToServiceInterfaceElementMappingSets</SHORT-NAME>
+                          <ELEMENTS>
+                            <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING UUID="">
+                              <SHORT-NAME>transformationPropsToServiceInterfaceElementMappingSet_SerialiserMapping_ApSomeipTransformationPropsLengthField_None</SHORT-NAME>
+                              <EVENT-REFS>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthFieldNone/testStruct</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthFieldNone/testString</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthFieldNone/testArray</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthFieldNone/testMap</EVENT-REF>
+                                <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/serializer/TestLengthFieldNone/testVector</EVENT-REF>
+                              </EVENT-REFS>
+                              <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/RB/VRTE/TransformationProps/TransformationPropsset_LengthField_None/ApSomeipTransformationPropsLengthField_None</TRANSFORMATION-PROPS-REF>
+                            </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                          </ELEMENTS>
+                        </AR-PACKAGE>
+                      </AR-PACKAGES>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

@@ -1,0 +1,29 @@
+@startuml
+hide empty description
+
+state "Idle" as Idle
+state "Starting" as Starting
+state "Initializing" as Initializing
+state "Running" as Running
+state "Terminated" as Terminated
+state "Terminating" as Terminating
+
+[*] --> Idle : Manager is initialized
+Idle --> Starting : A:Selected as start process
+Starting -right-> Initializing : B1:Success to spawn() \n (in case of Reporting Process)
+Starting -up-> Idle : B3:Faile to spawn()
+Starting --> Running : B2:Success to spawn() \n (in case of NON Reporting Process)
+Starting --> Terminated : D:Selected as \n stop process
+
+Initializing --> Terminated : C3:Timeout detection \n (Expierd) \n or \n E1:Detect termination
+Initializing --> Running : C1:Recive kRunning
+Initializing -> Terminating : D:Selected as \n stop process
+
+Running --> Terminated : E1:Detect termination
+Running --> Terminating : D:Selected as \n stop process
+
+Terminating --> Terminated : E1:Detect termination \n or \n E2:Timeout detection (Kill)
+
+Terminated -up-> Starting : A:Selected as\n start process
+
+@enduml

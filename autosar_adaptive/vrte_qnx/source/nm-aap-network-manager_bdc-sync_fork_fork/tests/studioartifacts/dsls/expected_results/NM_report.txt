@@ -1,0 +1,36 @@
+** Structure Coverage **
+--------------------------------------------------
+ Node name       | members | missing | coverage 
+--------------------------------------------------
+ Root                    4         0    100.00% 
+ MachineDesign           5         0    100.00% 
+ NmInstantiation         2         0    100.00% 
+ NmNetworkHandle         4         0    100.00% 
+ Vlan                    1         0    100.00% 
+ PartialNetwork          1         0    100.00% 
+ UdpNmCluster           26         0    100.00% 
+ UdpNmNode               9         0    100.00% 
+ System                  6         0    100.00% 
+ PncMapping              3         0    100.00% 
+ PhysicalChannel         1         0    100.00% 
+ NetworkEndpoint         1         0    100.00% 
+--------------------------------------------------
+ Total                  59         0    100.00% 
+--------------------------------------------------
+
+** Transform Coverage **
+--------------------------------------------------------------------------------
+ Type           | Node name       | statements | missing | partial | coverage 
+--------------------------------------------------------------------------------
+ function         default_double             5         3         0     40.00% 
+ function         default_bool               5         3         0     40.00% 
+ function         default_int32              5         3         0     40.00% 
+ function         default_uint32             5         3         0     40.00% 
+ ondemand         System                    33         4         0     87.88% 
+ ondemand         UdpNmCluster              63         6         0     90.48% 
+ ondemand         NmInstantiation           54         3         0     94.44% 
+ rootentrypoint   Machine                   19         1         0     94.74% 
+ ondemand         MachineDesign             14         0         0    100.00% 
+--------------------------------------------------------------------------------
+ Total                                     203        26         0     87.19% 
+--------------------------------------------------------------------------------

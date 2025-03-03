@@ -1,0 +1,77 @@
+@startuml
+'=============================================================================
+' C O P Y R I G H T
+'-----------------------------------------------------------------------------
+' copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=============================================================================
+
+!include _seq-style-sheet.puml
+
+title Construct Worker - Recovery Notifications
+
+box "SC: Daemon"
+    participant SwClusterHandler
+end box
+box "SC: Factory"
+    participant "FlatCfgFactory" as IPhmFactory
+end box
+box "SC: Supervision"
+    collections Global
+end box
+box "SC: Recovery"
+    collections Notification
+end box
+box "Package:\nflatbuffers" #LightSteelBlue
+    participant "PublicInterface:\nPHMEcuCfg\n(generated code)" as PHMEcuCfg #LightCyan
+end box
+
+SwClusterHandler -> IPhmFactory ++ : createRecoveryNotifications(\n   vector<Notification>,\n   vector<Global>)
+    group#Gold Construct Recovery Notification
+
+        IPhmFactory -> IPhmFactory : success = True
+
+        IPhmFactory -> PHMEcuCfg ++ : flatBuffer->RecoveryNotification()->size()
+        return
+
+        loop for each configured recovery Notification
+
+            IPhmFactory -> PHMEcuCfg ++ : shortName()
+            return name
+            IPhmFactory -> PHMEcuCfg ++ : contextkeyIref()
+            return instanceSpecifierPath
+            IPhmFactory -> PHMEcuCfg ++ : functionGroupMetaModelIdentifier()
+            return functionGroupIdentifier
+            IPhmFactory -> PHMEcuCfg ++ : recoveryNotificationTimeout()
+            return timeout
+
+            IPhmFactory -> IPhmFactory : create notification config from:\nname, instanceSpecifierPath, functionGroupIdentifier, timeout
+            IPhmFactory -> Notification ** : vector<Notification>.emplace_back(notificationConfig)
+            activate Notification
+            return
+
+            IPhmFactory -> PHMEcuCfg ++ : recoveryNotification.refGlobalSupervisionIndex()
+            return refGlobalSupervisionIndex
+
+            IPhmFactory -> IPhmFactory : vector<Global>.at(refGlobalSupervisionIndex)
+            IPhmFactory -> Global ++ : registerRecoveryNotification('created Notification')
+            return
+
+        end loop
+
+        alt #Pink Exception
+            IPhmFactory -> IPhmFactory : success = False
+            IPhmFactory -> Global !! : vector<Notification>.clear()
+        end alt
+
+    end group
+return success
+
+footer File: %filename()
+
+@enduml

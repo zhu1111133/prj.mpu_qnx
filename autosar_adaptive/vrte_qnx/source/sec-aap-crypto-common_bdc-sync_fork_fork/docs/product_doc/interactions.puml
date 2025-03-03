@@ -1,0 +1,37 @@
+@startuml
+
+skinparam nodesep 40
+skinparam ranksep 10
+
+rectangle "Adaptive Platform" {
+
+    Interface "ExecutionClient" as excl
+    Interface "UcmTrigger" as ucmt
+    Interface "Crypto API" as api
+
+    Component "Crypto Daemon" as cryptod #Yellow
+    Component "Execution Manager" as exe
+    Component "Update and \nConfiguration Management" as ucm
+    Component "Secure Onboard \nCommunication" as secoc
+    Component "Intrusion Detection \nSystem Manager" as idsm
+}
+
+Component "AUTOSAR \nAdaptive Application" as app
+
+' Interactions
+
+exe -down- excl
+cryptod .up.> excl : use
+
+ucm -down- ucmt
+cryptod .up.> ucmt : use
+
+cryptod -down- api
+
+app .left.> api : use
+secoc .up.> api : use
+idsm .up.> api : use
+ucm ..> api : use
+
+
+@enduml

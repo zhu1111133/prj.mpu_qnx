@@ -1,0 +1,24 @@
+@startuml
+
+start
+:Call RecoverAllFiles();
+repeat :For each file listed in FileStateInfo.csv;
+  if(RecoverFile(file)) then (success)
+    :Call callback with RecoveryReportKind::kFileRecovered;
+  else (error)
+    :Call callback with RecoveryReportKind::kFileRecoveryFailed;
+  endif
+repeat while (files to be recovered > 0);
+
+switch (Check recovery results)
+case(All files recovered successfully)
+  :Return success;
+case(Some files recovered successfully)
+  :Return PerErrc::kExtPartialRecovery;
+case(No files recovered successfully)
+  :Return PerErrc::kExtRecoveryFailed;
+endswitch
+
+stop
+
+@enduml

@@ -1,0 +1,39 @@
+@startuml
+
+component shmem #palegreen
+interface Mapping
+shmem .. Mapping
+
+component e2e #palegreen
+interface E2EProtection
+interface IntegralWrapper
+interface TypeWrapper
+e2e .. E2EProtection
+e2e .. IntegralWrapper
+e2e .. TypeWrapper
+
+component utils #palegreen
+interface ErrorHandler
+interface FastSemaphore
+utils .. ErrorHandler
+utils .. FastSemaphore
+
+component pimp #palegreen
+interface "Public interface:\nSocket" as Socket
+pimp .. Socket
+
+pimp .u.( Mapping
+
+pimp .u.( E2EProtection
+pimp .u.( IntegralWrapper
+pimp .u.( TypeWrapper
+
+pimp .u.( ErrorHandler
+pimp .u.( FastSemaphore
+
+legend right
+    --( requires
+    -- provides
+endlegend
+
+@enduml

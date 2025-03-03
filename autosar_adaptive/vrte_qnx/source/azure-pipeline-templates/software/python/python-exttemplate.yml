@@ -1,0 +1,329 @@
+---
+# ********************************************************************************************************************
+# *                                                                                                                  *
+# * COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+# * The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+# * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+# * All rights reserved in the event of the grant of a patent, utility model or design.                              *
+# *                                                                                                                  *
+# ********************************************************************************************************************
+
+# Template job to build python packages. This template supports building using setuptools and its
+# classical (now deprecated) way using a setup.py file and the modern way using python build module.
+# The build type can be controlled by the buildType parameter.
+# If usePip is set true pip will be used to install dependencies and tox will run natively.
+# If usePipenv is set true pipenv will be used to install dependencies and tox will be run using pipenv run.
+# Optionally executes test automation tooling (using tox). Optionally upload generated test results.
+# Additionally there are a lot hooks available to hook in custom functionality during the main steps.
+
+# ========================================================================
+#                              Parameters
+# ========================================================================
+parameters:
+  - name: runTestAutomation
+    displayName: run tox test automation tool
+    type: boolean
+    default: true
+
+  - name: testAutomationArgs
+    displayName: optional command line arguments for tox test automation tool
+    type: string
+    default: ''
+
+  - name: testAutomationConfigPath
+    displayName: optional path to the tox test automation configuration file
+    type: string
+    default: './tox.ini'
+
+  - name: publishTestResults
+    displayName: publish the test results
+    type: boolean
+    default: false
+
+  - name: usePip
+    displayName: use pip to install requirements
+    type: boolean
+    default: true
+
+  - name: usePipWithVenv
+    displayName: use virtual environment (venv) named 'virtual_environment' for pip installations
+    type: boolean
+    default: true
+
+  - name: pipRequirementsFile
+    displayName: provide path to the requirements.txt file to use, requires usePip to be true
+    type: string
+    default: requirements-dev.txt
+
+  - name: usePipenv
+    displayName: use pipenv to install requirements
+    type: boolean
+    default: false
+
+  - name: pipenvInstallDevDeps
+    displayName: install pipenv development requirements, requires usePipenv to be true
+    type: boolean
+    default: true
+
+  - name: pipenvVersion
+    displayName: pipenv version to install and use, requires usePipenv to be true
+    type: string
+    default: '2022.3.28'
+
+  - name: testResultsPath
+    displayName: path to the test results folder to publish, requires runTestAutomation to be true
+    type: string
+    default: '_reports'
+
+  - name: workDir
+    displayName: path to the workspace to run tox in
+    type: string
+    default: '.'
+
+  - name: agentPoolName
+    displayName: agent pool to use
+    type: string
+    default: 'vrte-build-agent-pool'
+
+  - name: downloadArtifactFeeds
+    displayName: authenticate with these artifact feeds for downloads (pip, pipenv install), multiple allowed, separate by comman WITHOUT space between
+    type: string
+    default: VRTE-Infrastructure/python,python-common
+
+  - name: buildType
+    displayName: Build type
+    type: string
+    default: setup_py
+    values:
+      - setup_py
+      - python_build
+
+  - name: publishPackage
+    displayName: build and publish wheel package
+    type: boolean
+    default: false
+
+  - name: publishPackageIgnoreErrors
+    displayName: ignore errors during package publishing and continue pipeline
+    type: boolean
+    default: false
+
+  - name: publishArtifactFeed
+    displayName: authenticate with this artifact feed for publishing (twine), only one allowed
+    type: string
+    default: python-common
+
+  - name: setupConan
+    displayName: setup conan to be able to download and/or publish conan packages
+    type: boolean
+    default: false
+
+  - name: preInstallSteps
+    displayName: additional steps to run before dependency installation
+    type: stepList
+    default: []
+
+  - name: postInstallSteps
+    displayName: additional steps to run after dependency installation
+    type: stepList
+    default: []
+
+  - name: preTestSteps
+    displayName: additional steps to run before test automation execution, only executed if runTestAutomation is true
+    type: stepList
+    default: []
+
+  - name: postTestSteps
+    displayName: additional steps to run after test automation execution, before test result publishing, only executed if runTestAutomation is true
+    type: stepList
+    default: []
+
+  - name: postTestResultPublishSteps
+    displayName: additional steps to run after test result publishing, only executed if runTestAutomation is true
+    type: stepList
+    default: []
+
+  - name: prePublishSteps
+    displayName: additional steps to run before publishing, only executed if publishPackage is true
+    type: stepList
+    default: []
+
+  - name: postPublishSteps
+    displayName: additional steps to run after publishing, only executed if publishPackage is true
+    type: stepList
+    default: []
+
+# ========================================================================
+#                              Variables
+# ========================================================================
+variables:
+  serviceEndpoint: 'azure-customer-acr-service-connection-pull'
+
+  ForceUploadOption: ""
+
+  # container image settings
+  imageName: 'ubuntu2004-extended'
+  imageFolder: 'vrte-build-images'
+  imageTag: '2.0.5'
+
+# ========================================================================
+#                              Resources
+# ========================================================================
+resources:
+  containers:
+    - container: ${{ variables.imageName }}
+      image: ${{ variables.imageFolder }}/${{ variables.imageName }}:${{ variables.imageTag }}
+      endpoint: ${{ variables.serviceEndpoint }}
+      options: --hostname $(Agent.Name) -v /var/hostcache/:/host:rshared
+
+# ========================================================================
+#                          Pipeline start
+# ========================================================================
+jobs:
+  - job: VRTE_PYTHON_BUILD_JOB # Do not change this id. It is referred to from reporting to identify a pipeline to
+                               # be of type Python
+    displayName: Python Build Job
+
+    pool:
+      name: ${{ parameters.agentPoolName }}
+    container: ${{ variables.imageName }}
+
+    workspace:
+      clean: all
+
+    steps:
+      - checkout: self
+        persistCredentials: true
+
+      - template: ../../common/steps/show-workspace-information-template.yml
+
+      # test if pip and pipenv have been both requested. fail if so.
+      - ${{ if and(eq(parameters.usePip, true), eq(parameters.usePipenv, true)) }}:
+        - script: |
+            echo "##vso[task.logissue type=error]You cannot request usage of pip and pipenv in parallel."
+            echo "##vso[task.complete result=Failed;]Make step fail"
+            exit 0
+          displayName: Test usePip and usePipenv arguments valid
+
+      # setup conan
+      - ${{ if eq(parameters.setupConan, true) }}:
+        - template: ../../common/steps/setup-conan-template.yml
+
+      - ${{ parameters.preInstallSteps }}
+
+      # install python dependencies
+      - template: ../../common/steps/python-deps-install-template.yml
+        parameters:
+          usePip: ${{ parameters.usePip }}
+          pipRequirementsFile: ${{ parameters.pipRequirementsFile }}
+          usePipenv: ${{ parameters.usePipenv }}
+          usePipWithVenv: ${{ parameters.usePipWithVenv }}
+          pipenvInstallDevDeps: ${{ parameters.pipenvInstallDevDeps }}
+          pipenvVersion: ${{ parameters.pipenvVersion }}
+          artifactFeeds: ${{ parameters.downloadArtifactFeeds }}
+
+      - ${{ parameters.postInstallSteps }}
+
+      - ${{ if eq(parameters.runTestAutomation, true) }}:
+        - ${{ parameters.preTestSteps }}
+
+        # run tox using pipenv run
+        - ${{ if eq(parameters.usePipenv, true) }}:
+          - script: |
+              set -ex
+              cd ${{ parameters.workDir }}
+              python3 -m pipenv run tox -c ${{ parameters.testAutomationConfigPath }} ${{ parameters.testAutomationArgs }}
+            displayName: Run tox using pipenv
+
+        # run tox natively
+        - ${{ if eq(parameters.usePip, true) }}:
+          - script: |
+              set -ex
+              cd ${{ parameters.workDir }}
+              # pip binary packages are installed into ~/.local/bin normally
+              if [[ ! -f ~/.local/bin/tox ]]; then
+                echo "##vso[task.logissue type=error]tox not found in ~/.local/bin/tox, is tox installed?"
+                echo "##vso[task.complete result=Failed;]Make step fail"
+                exit 0
+              fi
+              ~/.local/bin/tox -c ${{ parameters.testAutomationConfigPath }} ${{ parameters.testAutomationArgs }}
+            displayName: Run tox natively
+
+        - ${{ parameters.postTestSteps }}
+
+        # publish test results if requested
+        - ${{ if eq(parameters.publishTestResults, true) }}:
+          # publish unit test results
+          - task: PublishTestResults@2
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFormat: 'JUnit'
+              testResultsFiles: '**/*.xml'
+              searchFolder: $(System.DefaultWorkingDirectory)/${{ parameters.testResultsPath }}
+              configuration: 'test'
+              failTaskOnFailedTests: false
+            displayName: Publish test result reports
+
+          # publish unit test coverage
+          - template: ../../common/steps/publish-code-coverage-results-with-dotnet-template.yml
+
+        - ${{ parameters.postTestResultPublishSteps }}
+
+      - ${{ if eq(parameters.publishPackage, true) }}:
+        - ${{ parameters.prePublishSteps }}
+
+        - script: |
+            set -e
+            cd ${{ parameters.workDir }}
+            if [[ ! -f setup.py ]]; then
+              echo "##vso[task.logissue type=error]setup.py not found"
+              echo "##vso[task.complete result=Failed;]Make step fail"
+              exit 0
+            fi
+          displayName: check setup.py availability
+
+        - script: |
+            set -e
+            python3 -m pip install wheel twine build
+          displayName: Install build tools
+
+        - script: |
+            set -e
+            cd ${{ parameters.workDir }}
+            python3 setup.py bdist_wheel
+          displayName: Build package wheel (using setup.py)
+          condition: and(succeeded(), eq('${{ parameters.buildType }}', 'setup_py'))
+
+        - script: |
+            set -e
+            cd ${{ parameters.workDir }}
+            python3 -m build
+          displayName: Build package wheel (using build)
+          condition: and(succeeded(), eq('${{ parameters.buildType }}', 'python_build'))
+
+        - task: TwineAuthenticate@1
+          inputs:
+            artifactFeed: ${{ parameters.publishArtifactFeed }}
+
+        - script: |
+            set -e
+            cd ${{ parameters.workDir }}
+            if [[ "${{ parameters.publishPackageIgnoreErrors }}" == "True" ]]; then
+              echo "requested to ignore errors during publishing"
+              set +e
+            fi
+            # $(PYPIRC_PATH) derived from `TwineAuthenticate` and is required to upload packaged
+            python3 -m twine upload -r ${{ parameters.publishArtifactFeed }} --config-file $(PYPIRC_PATH) dist/*.whl --verbose
+            RESULT=$?
+            if [[ "${{ parameters.publishPackageIgnoreErrors }}" == "True" ]]; then
+              set -e
+              if [[ ${RESULT} -ne 0 ]]; then
+                echo "package upload failed"
+                echo "##vso[task.logissue type=warning]Package upload failed, continue as publishPackageIgnoreErrors is set true."
+                echo "##vso[task.complete result=SucceededWithIssues;]Package upload failed"
+              fi
+            fi
+          displayName: Upload package
+          condition: and(succeeded(), in(variables['Build.Reason'], 'Manual', 'PullRequest', 'BatchedCI'))
+
+        - ${{ parameters.postPublishSteps }}

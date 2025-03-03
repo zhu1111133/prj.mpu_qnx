@@ -1,0 +1,171 @@
+@startuml
+skinparam groupInheritance 1
+'skinparam linetype polyline
+
+set namespaceSeparator ::
+
+exm::FuncGroupClient *--- exm::utils::PipcChannelSTM
+exm::FuncGroupClient *--- exm::FuncGroupJob
+exm::FuncGroupClient *-- exm::utils::TimeoutServer
+exm::FuncGroupClient *--- exm::FuncGroupClientRequestHandler
+exm::FuncGroupClient *---- exm::utils::Thread
+exm::FuncGroupClient *---- exm::FuncGroupClientResponseHandler
+exm::FuncGroupClient *- exm::utils::Mutex
+exm::FuncGroupClient o- bosch::vrte::exm::IStateClientNotificator : uses
+exm::utils::IThread <|-- exm::FuncGroupClientResponseHandler
+interface exm::utils::ITimeoutNotificator
+exm::utils::ITimeoutNotificator <|-- exm::FuncGroupJob
+
+
+class exm::FuncGroupClient #LightCyan {
+__ Variables __
+- {static} constexpr uint32_t POLLING_TIME = 200U;
+- utils::PipcChannelSTM pipcChannel
+- FuncGroupJob jobContainer[fgclt::config::maxNrOfParallelJobs]
+- utils::TimeoutServer<fgclt::config::maxNrOfParallelJobs> timeoutServer
+- FuncGroupClientRequestHandler requestHandler
+- utils::Thread readThread
+- FuncGroupClientResponseHandler responseHandler
+- bool isInitialized
+- tils::Mutex initMutex
+__ Methods __
++  FuncGroupClient( )
++  ~FuncGroupClient( )
++ bosch::vrte::exm::StateClientResult SetState(char* funcGroup, 
+            char* funcGroupState, bosch::vrte::exm::IStateClientNotificator& notifier)
++ bosch::vrte::exm::StateClientResult SetState(bosch::vrte::exm::StateClient::TransitionRequests& request, 
+            bosch::vrte::exm::IStateClientNotificator& notifier)
++ bosch::vrte::exm::StateClientResult GetState(char* funcGroup, char* funcGroupState, 
+            uint32_t funcGroupStateMaxSize, bosch::vrte::exm::IStateClientNotificator& notifier)
++ bosch::vrte::exm::StateClientResult GetState(char* funcGroup, char* funcGroupState, 
+            uint32_t funcGroupStateMaxSize, bosch::vrte::exm::IStateClientNotificator& notifier, uint32_t timeout)
++ bosch::vrte::exm::StateClientResult GetExecutionError(char* funcGroup, char* process, 
+            uint32_t processNameMaxSize, bosch::vrte::exm::IStateClientNotificator& notifier)
+- StdReturnType CheckAndDoInit( )
+- StdReturnType DoInit( )
+- void CancelAndJoinTimeoutServer( )
+- StdReturnType InitializeJobs( )
+- StdReturnType CheckReportingProcess(const char* envVarName)
+}
+
+class exm::FuncGroupClientResponseHandler {
+__ Variables __
+- utils::PipcChannelSTM& channel
+- FuncGroupJob (&jobContainer)[fgclt::config::maxNrOfParallelJobs]
+- std::atomic cancelLoop
+__ Methods __
++  FuncGroupClientResponseHandler(PipcChannelSTM& channel_, 
+            &container)[fgclt::config::maxNrOfParallelJobs] (&container)[fgclt::config::maxNrOfParallelJobs]
++  ~FuncGroupClientResponseHandler( )
++ void routine( )
++ void DoShutdown( )
+- void HandleResponse( )
+- void HandleGetStateResponse(exm::PipcMessageSTM& baseMsg)
+- void HandleSetStateResponse(exm::PipcMessageSTM& baseMsg)
+- void HandleGetExecutionErrorResponse(exm::PipcMessageSTM& baseMsg)
+}
+
+class exm::FuncGroupClientRequestHandler {
+__ Variables __
+- utils::PipcChannelSTM& channel
+- FuncGroupJob (&jobContainer)[fgclt::config::maxNrOfParallelJobs]
+- uint8_t currentTransactionId
+- utils::Mutex transactionIdMutex
+__ Methods __
++  FuncGroupClientRequestHandler(PipcChannelSTM& channel_, 
+            &container)[fgclt::config::maxNrOfParallelJobs] (&container)[fgclt::config::maxNrOfParallelJobs]
++  ~FuncGroupClientRequestHandler( )
++ bosch::vrte::exm::StateClientResult SetState(char* funcGroup, char* funcGroupState, 
+            bosch::vrte::exm::IStateClientNotificator& notifier)
++ bosch::vrte::exm::StateClientResult SetState(bosch::vrte::exm::StateClient::TransitionRequests& requests, 
+            bosch::vrte::exm::IStateClientNotificator& notifier)
++ bosch::vrte::exm::StateClientResult GetState(const char* const funcGroup, char* const funcGroupState,
+            uint32_t funcGroupStateMaxSize, ::bosch::vrte::exm::IStateClientNotificator& notifier,
+            bool hasTimeout, uint32_t timeout = 0U)
++ bosch::vrte::exm::StateClientResult GetExecutionError(char* funcGroup, char* process, 
+            uint32_t processNameMaxSize, bosch::vrte::exm::IStateClientNotificator& notifier)
+-}
+
+class exm::FuncGroupJob {
+__ Variables __
+- JobState jobState
+- uint8_t transactionId
+- char* getStateResponseBuffer
+- uint32_t getStateResponseMaxSize
+- char* getExecutionErrorResponseBuffer
+- uint32_t getExecutionErrorResponseMaxSize
+- utils::ITimeout* ipcTimeout
+- ::bosch::vrte::exm::IStateClientNotificator* caller
+- utils::Mutex stateMutex
+- uint32_t pendingResponses
+- uint32_t failedTransitions
+- utils::PipcChannelSTM* channel
+- utils::Time getStateTimeoutTime
+- bool nextTimeNotifyIsForResend
+- char funcGroupBuffer[utils::MAXSIZE_FUNC_GROUP_OR_STATE_ARPATH]
+__ Methods __
++ FuncGroupJob()
++ ~FuncGroupJob()
++ void TimeoutNotification(void* userData) override
++ StdReturnType InitJob(utils::ITimeoutServer& timeoutServer, utils::PipcChannelSTM& channel_)
++ StdReturnType PrepareSetState(uint8_t transactionId_, ::bosch::vrte::exm::IStateClientNotificator& caller_, uint32_t nrOfTransitionRequests)
++ StdReturnType PrepareGetState(
+            uint8_t transactionId_,
+            ::bosch::vrte::exm::IStateClientNotificator& caller_,
+            char* responseBuffer,
+            uint32_t responseBufferSize,
+            bool isBlocking,
+            uint32_t timeoutMs = 0U)
++ StdReturnType PrepareGetExecutionError(
+            uint8_t transactionId_,
+            ::bosch::vrte::exm::IStateClientNotificator& caller_,
+            char* responseBuffer,
+            uint32_t responseBufferSize)
++ void Cancel()
++ StdReturnType CheckFinishGetState(
+            uint8_t transactionId_, ::bosch::vrte::exm::StateClientResult result, const char* funcGroup, const char* funcGroupState)
++ StdReturnType CheckFinishSetState(
+            uint8_t transactionId_, ::bosch::vrte::exm::StateClientResult result, const char* funcGroup, const char* funcGroupState)
++ StdReturnType CheckFinishGetExecutionError(
+            uint8_t transactionId_, ::bosch::vrte::exm::StateClientResult result, const char* funcGroup, const char* process)
+- StdReturnType InsideCheckFinishGetState(
+            uint8_t transactionId_,
+            ::bosch::vrte::exm::StateClientResult result,
+            const char* funcGroup,
+            const char* funcGroupState,
+            StackDataGetStateFinished& stackObjGetState)
+- StdReturnType InsideCheckFinishSetState(
+            uint8_t transactionId_,
+            ::bosch::vrte::exm::StateClientResult result,
+            const char* funcGroup,
+            const char* funcGroupState,
+            StackDataSetStateFinished& stackObjSetState,
+            StackDataSetStatePartFinished& stackObjSetStatePart)
+- StdReturnType InsideCheckFinishGetExecutionError(
+            uint8_t transactionId_,
+            ::bosch::vrte::exm::StateClientResult result,
+            const char* funcGroup,
+            const char* process,
+            StackDataGetExecutionErrorFinished& stackObjGetExecutionError)
+- void ResendGetStateMessage(uint8_t receivedTransactionId, StackDataGetStateFinished& stackObjGetState)
+- void FinishGetState(::bosch::vrte::exm::StateClientResult result, const char* funcGroupState, StackDataGetStateFinished& stackObjGetState)
+- void FinishGetExecutionError(
+            ::bosch::vrte::exm::StateClientResult result,
+            const char* process,
+            StackDataGetExecutionErrorFinished& stackObjGetExecutionError)
+
+    - class StackDataSetStateFinished
+    - class StackDataSetStatePartFinished
+    - class StackDataGetStateFinished
+    - class StackDataGetExecutionErrorFinished
+}
+
+interface exm::utils::ITimeoutNotificator {
+__ Variables __
+__ Methods __
++ ITimeoutNotificator()
++ ~ITimeoutNotificator()
++ void TimeoutNotification(void* userData) = 0
+}
+
+@enduml

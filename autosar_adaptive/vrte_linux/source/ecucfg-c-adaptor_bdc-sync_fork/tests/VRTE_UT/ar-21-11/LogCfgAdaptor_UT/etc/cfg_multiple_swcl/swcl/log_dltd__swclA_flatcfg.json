@@ -1,0 +1,36 @@
+{
+  "functionCluster" : "LOG",
+  "versionMajor" : 3,
+  "versionMinor" : 0,
+  "dltSinksDaemon" : [ {
+    "ruleContextKey" : "/Machines/LogCfgAdaptorLoadMultipleClusters_A_LS0",
+    "category" : 8,
+    "nonVerboseMode" : false,
+    "defaultLogLevel" : 4,
+    "logStoragePath" : "PATH_A",
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "context" : "$.dltContext[0]",
+    "application" : "$.dltApplication[0]"
+  }, {
+    "ruleContextKey" : "/Machines/LogCfgAdaptorLoadMultipleClusters_A_LS1",
+    "category" : 1,
+    "nonVerboseMode" : false,
+    "defaultLogLevel" : 3,
+    "logStoragePath" : "PATH_A",
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "context" : "$.dltContext[0]",
+    "application" : "$.dltApplication[0]"
+  } ],
+  "dltContext" : [ {
+    "ruleContextKey" : "/Machines/LogCfgAdaptorLoadMultipleClusters_CTX_A",
+    "id" : "TACI",
+    "description" : "Context description for App_A"
+  } ],
+  "dltApplication" : [ {
+    "ruleContextKey" : "/Machines/LogCfgAdaptorLoadMultipleClusters_ECU/LogCfgAdaptorLoadMultipleClusters_DA_A",
+    "id" : "LMCA",
+    "description" : "DltApp_A for LogCfgAdaptorLoadMultipleClusters_BT"
+  } ]
+}

@@ -1,0 +1,76 @@
+@startuml
+
+concise "Func_Group_State" as FuncGroupState
+concise "Process_A_State" as ProcAState
+robust "Deadline_Checkpoints" as DeadlineCP
+concise "PHM_Daemon_Cycle" as PHMDaemon
+concise "Deadline_Supervision_Status" as DeadlineStatus
+
+@0
+FuncGroupState is {-} : configured active modes: FG_ModeA, FG_ModeB
+ProcAState is off #LightGray : configured process: Process_A \nconfigured checkpoint: source, target
+DeadlineCP is none
+PHMDaemon is {-} : periodicity: 10ms
+DeadlineStatus is Deactivated #LightGray : min:2ms,max:4ms
+
+@1
+ProcAState is init
+
+@2
+FuncGroupState is FG_ModeA
+ProcAState is running
+
+@3
+DeadlineCP is source
+@DeadlineCP
+@3 <-> @+3 : 3 ms
+@3.25
+DeadlineCP is none
+@6
+DeadlineCP is target
+@6.25
+DeadlineCP is none
+
+@10
+PHMDaemon is Analysing 
+DeadlineStatus is Ok #LightGreen
+
+@11
+DeadlineCP is source
+@DeadlineCP
+@11 <-> @+3 : 3 ms
+@11.25
+DeadlineCP is none
+
+@11.75
+PHMDaemon is {-}
+
+@14
+FuncGroupState is {-}
+ProcAState is sigterm #LightGray 
+DeadlineCP is none : sigterm before \nmax deadline
+
+@16
+ProcAState is off #LightGray
+
+@17
+ProcAState is init
+
+@18
+FuncGroupState is FG_ModeB
+ProcAState is running
+
+@19
+DeadlineCP is target : target without\nsource
+@19.25
+DeadlineCP is none
+
+@20
+PHMDaemon is Analysing 
+
+@21.75
+PHMDaemon is {-}
+
+footer File: %filename()
+
+@enduml

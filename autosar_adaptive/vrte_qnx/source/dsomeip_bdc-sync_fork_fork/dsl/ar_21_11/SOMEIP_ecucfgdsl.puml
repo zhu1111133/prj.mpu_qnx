@@ -1,0 +1,232 @@
+@startuml
+left to right direction
+
+class service_key {
+  {field} service__service_id
+  {field} service__instance_id
+  {field} service__major
+  {field} service__minor
+  {field} service__is_provided
+}
+
+class service__vlan__keep_alive {
+  {field} service__vlan__keep_alive__interval
+  {field} service__vlan__keep_alive__probes_max
+  {field} service__vlan__keep_alive__time
+  {field} service__vlan__keep_alive__enable
+}
+
+class service__vlan__ip {
+  {field} service__vlan__ip__ipv4_src_address
+  {field} service__vlan__ip__ipv4_src_address_priority
+  {field} service__vlan__ip__ipv4_ttl
+  {field} service__vlan__ip__network_mask
+}
+
+class service__events_common {
+  {field} service__events__event_id
+  {field} service__events__is_reliable
+  {field} service__events__serializer
+}
+
+class service__events {
+  {field} service__events__is_field
+  {field} service__events__burstSize
+  {field} service__events__maximum_segment_length
+  {field} service__events__separation_time
+  {field} service__events__session_handling
+  {field} service__events__udp_collection_trigger
+  {field} service__events__udp_collection_buffer_timeout
+}
+service__events_common <|-- service__events
+
+class service__event_groups_events {
+  {field} service__event_groups__event_id
+}
+
+class service__event_groups_multicast {
+  {field} service__event_groups__multicast_ip
+  {field} service__event_groups__multicast_port
+}
+
+class service__event_groups_request_response {
+  {field} service__event_groups__request_response_min
+  {field} service__event_groups__request_response_max
+}
+
+class service__event_groups {
+  {field} service__event_groups__eventgroup_id
+  {field} service__event_groups__multicast_threshhold
+  {field} service__event_groups_multicast
+  {field} service__event_groups_events
+  {field} service__event_groups_request_response
+  {field} service__event_groups__ttl
+  {field} service__event_groups__subscribe_retry_delay
+  {field} service__event_groups__subscribe_retry_max
+}
+
+class service__vlan__src_port {
+  {field} service__vlan__src_port__src_reliable_port
+  {field} service__vlan__src_port__src_unreliable_port
+  {field} service__vlan__src_port__src_reliable_port_priority
+  {field} service__vlan__src_port__src_unreliable_port_priority
+}
+
+class service__vlan_common {
+  {field} service__vlan__ip
+  {field} service__vlan__src_port
+  {field} service__vlan__service_discovery
+  {field} service__vlan__udp_collection_buffer_size_threshold
+}
+
+class service__vlan {
+  {field} service__vlan__keep_alive
+}
+service__vlan_common <|-- service__vlan
+
+class raw_service_common {
+  {field} service__initial_sd_delay_config
+  {field} service__ttl
+  {field} service__events
+  {field} service__event_groups
+  {field} service__methods
+  {field} service__so_rcv_buf
+}
+service_key <|-- raw_service_common
+service__vlan_common <|-- raw_service_common
+
+class raw_service {
+  {field} service__instance_priority
+  {field} service__vlan__keep_alive
+  {field} service__cyclic_offer
+  {field} service__request_response__minimum
+  {field} service__request_response__maximum
+  {field} service__static_configuration
+}
+raw_service_common <|-- raw_service
+
+class raw_required_service {
+  {field} required_service__static_configuration
+}
+raw_service_common <|-- raw_required_service
+
+class service__vlan__service_discovery {
+  {field} service__vlan__service_discovery__multicast_sd_ip_address
+  {field} service__vlan__service_discovery__sd_port
+  {field} service__vlan__service_discovery__sd_priority
+  {field} service__vlan__service_discovery__network_mask
+}
+
+class service {
+  {field} service__instance_priority
+  {field} service__vlan
+  {field} service__initial_sd_delay_config
+  {field} service__cyclic_offer
+  {field} service__request_response
+  {field} service__ttl
+  {field} service__static_configuration
+  {field} required_service__static_configuration
+  {field} service__events
+  {field} service__event_groups
+  {field} service__methods
+  {field} service__so_rcv_buf
+}
+service_key <|-- service
+
+class service__static_sd_config__static_sd_src_port {
+  {field} service__static_sd_config__static_sd_src_port__sd_src_unreliable_port
+  {field} service__static_sd_config__static_sd_src_port__sd_src_unreliable_port_priority
+  {field} service__static_sd_config__static_sd_src_port__sd_src_reliable_port
+  {field} service__static_sd_config__static_sd_src_port__sd_src_reliable_port_priority
+}
+
+class service__static_sd_config__static_sd_dst_port {
+  {field} service__static_sd_config__static_sd_dst_port__sd_dst_unreliable_port
+  {field} service__static_sd_config__static_sd_dst_port__sd_dst_reliable_port
+}
+
+class service__static_sd_config_common {
+  {field} service__static_sd_config__sd_src_ipv4_address
+  {field} service__static_sd_config__sd_src_ipv4_address_priority
+  {field} service__static_sd_config__static_sd_src_port
+}
+
+class service__static_sd_config__static_sd_dst {
+  {field} service__static_sd_config__sd_dst_ipv4_address
+  {field} service__static_sd_config__static_sd_dst_port
+}
+
+class service__static_sd_config {
+  {field} service__static_sd_config__static_sd_dst
+}
+service__static_sd_config_common <|-- service__static_sd_config
+
+class required_service__static_sd_config {
+  {field} service__static_sd_config__static_sd_src_ipv4_multicast_address
+  {field} service__static_sd_config__static_sd_src_multicast_port
+  {field} service__static_sd_config__sd_dst_ipv4_address
+  {field} service__static_sd_config__static_sd_dst_port
+}
+service__static_sd_config_common <|-- required_service__static_sd_config
+
+class service__so_rcv_buf {
+  {field} service__so_rcv_buf__for_unreliable_port
+  {field} service__so_rcv_buf__for_reliable_port
+}
+
+class service__initial_sd_delay_config {
+  {field} service__initial_sd_delay_config__minimum
+  {field} service__initial_sd_delay_config__maximum
+  {field} service__initial_sd_delay_config__repetition_base
+  {field} service__initial_sd_delay_config__repetition_max
+}
+
+class thread_config {
+  {field} thread_config__is_aa
+  {field} thread_config__max_thread_count
+  {field} thread_config__max_timer_count
+  {field} thread_config__max_dispatcher_count
+  {field} thread_config__dispatch_queue_limit
+}
+
+class service__request_response {
+  {field} service__request_response__minimum
+  {field} service__request_response__maximum
+}
+
+class client_definition {
+  {field} client_definition__client_id
+  {field} service__service_id
+  {field} service__instance_id
+  {field} service__major
+  {field} service__minor
+  {field} client_definition__client_server_operations
+}
+
+class service__methods {
+  {field} service__methods__method_id
+  {field} service__methods__is_field
+  {field} service__methods__is_reliable
+  {field} service__methods__burstSize
+  {field} service__methods__maximum_segment_length
+  {field} service__methods__separation_time
+  {field} service__methods__udp_collection_trigger
+  {field} service__methods__udp_collection_buffer_timeout
+}
+
+class service__static_configuration_common {
+  {field} service__static_sd_enable
+}
+
+class service__static_configuration {
+  {field} service__static_sd_config
+}
+service__static_configuration_common <|-- service__static_configuration
+
+class required_service__static_configuration {
+  {field} required_service__static_sd_config
+}
+service__static_configuration_common <|-- required_service__static_configuration
+
+@enduml
+

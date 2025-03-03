@@ -1,0 +1,10 @@
+phm_daemon_mock RUNNING
+SWS_EM_EXT_239961
+maxPollingTime : 400(ms)
+SWS_EM_EXT_239966
+SesReporter::enableNotification: Enable checkpoint notifications to phm.
+SWS_EM_EXT_239961
+An application error is reported for app - phm_daemon_mock_090008 with appId = 1 error type UNEXPECTED_TERMINATION
+SWS_EM_EXT_239961
+SesReporter::disableNotification: Disable checkpoint notifications to phm.
+SWS_EM_EXT_239961

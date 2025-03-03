@@ -1,0 +1,19 @@
+@startuml
+skinparam groupInheritance 1
+skinparam linetype polyline
+
+set namespaceSeparator ::
+class exm::ldr::ExMConfig {
+__ Variables __
+__ Methods __
++  ~ExMConfig( )
++  ExMConfig( )
++ StdReturnType start(ILoaderRegistrar& reg)
++ StdReturnType join( )
++ StdReturnType cancel( )
++ StdReturnType get_em_sched(Integer& sch_policy, sched_param& sch_param)
++ utils::ISecurityPolicy* getISecurityPolicy( )
+__ Operators __
+}
+exm::ldr::ILoaderControl <|-- exm::ldr::ExMConfig
+@enduml

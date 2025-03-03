@@ -1,0 +1,140 @@
+@startuml
+!pragma teoz true
+
+skinparam DefaultFontSize 24
+'skinparam ParticipantFontSize 22
+
+title 
+<size:18>FGCLRequstHdlr means FuncGroupClientRequestHandler
+<size:18>FGCLResponseHdlr means FuncGroupClientResponseHandler
+<size:18>OS means OperatingSystem
+end title
+
+'skinparam maxMessageSize 60
+participant StateClient
+participant NotificationHelper
+participant FuncGroupClient
+participant FuncGroupRequest
+participant FuncGroup
+participant FuncGroupJob
+participant FuncGroupManager
+
+ExecutionManager -> ExecutionManager : start()
+ExecutionManager -> ExecutionManager : ConfigurePipes()
+ExecutionManager -> ExecutionManager : startServices()
+ExecutionManager -> ExecutionManager : startFgctrl()
+ExecutionManager -> FuncGroupController : startWaitingForRequests\n(fdPair, internalPipe)
+FuncGroupController -> Channel : init\n(fdRead, fdWrite)
+FuncGroupController -> FuncGroupController : add fdRead to\nreadDescriptors \narray
+FuncGroupController -> Channel : init\n(internalPipe.fdRead,\ninternalPipe.fdWrite)
+FuncGroupController -> FuncGroupController : add \ninternalPipe.fdRead\nto readDescriptors \narray
+FuncGroupController -> Thread : create "EM_FgControl" 
+Thread -[#red]-> "<font color=red>EM_FgControl" ** : requestHdlr\nthread \nstarted
+    loop <font color=red>endless
+        "<font color=red>EM_FgControl" -> "<font color=red>EM_FgControl" : <font color=red>poll() over\n<font color=red>FuncGroupController\n<font color=red>::readDescriptors\n<font color=red>array
+    end
+...
+
+StateClient -> FuncGroupClient : SetState\n(group,\state,\nnotifier)
+...
+group Client initialization
+FuncGroupClient -> TimeoutServer : start()
+FuncGroupClient -> OS : getFiledescriptorFromEnvVar()\nfor fdRead
+FuncGroupClient -> OS : getFiledescriptorFromEnvVar()\nfor fdWrite
+FuncGroupClient -> Channel : Initialize channel\nwith fdRead and fdWrite\ninit (fdRead, fdWrite)
+FuncGroupClient -> FuncGroupJob : InitJob\n(timeoutServer, channel)\nloop over JobContainer
+FuncGroupClient -> Thread : Create the "EM_FgClient"\nthread for receiving responses
+...
+end
+...
+Thread -[#Blue]-> "<font color=blue>EM_FgClient" ** : responseHdlr thread \nstarted
+...
+   loop <font color=blue>endless
+        "<font color=blue>EM_FgClient" -> "<font color=blue>EM_FgClient" : <font color=blue>poll()
+    end
+...
+'newpage
+' page 2:
+...
+FuncGroupClient -> FGCLRequstHdlr : SetState(group, state, notifier)
+
+FGCLRequstHdlr -> FuncGroupJob : prepareSetState()
+FuncGroupJob -> FuncGroupJob : startTimer()
+FuncGroupJob -> FuncGroupJob: set jobState to\nWAIT_FOR_SET_STATE
+FGCLRequstHdlr -> Channel : sendMessage (requestMsg) is called with a new created SetStateRequestMsg
+Channel -> "<font color=red>EM_FgControl" : <font color=red>New request message\n<font color=red>is transmitted via pipe
+
+note over "<font color=red>EM_FgControl": <font color=red>New data available.
+...
+
+group HandlePendingRequests
+"<font color=red>EM_FgControl" -> "<font color=red>EM_FgControl" : Find out which descriptors,\ni.e. channels from\nreadDescriptors array \nreceived data\nThe last array \ndescriptor will be\nchecked later - \nit is used for notifications
+note right of "<font color=red>EM_FgControl": Got file descriptor \nwith data
+
+    group Call HandleStateRequests for each file descriptor/channel that has data\n
+    "<font color=red>EM_FgControl" --> Channel : Read the message \nfrom the channel
+    "<font color=red>EM_FgControl" -> "<font color=red>EM_FgControl" : Determine the message type:\nSET_STATE\nGET_STATE\nGET_EXECUTION_ERROR
+    "<font color=red>EM_FgControl" -> "<font color=red>EM_FgControl" : Call the appropriate \nhandler\nFor SET_STATE it is\nHandleSetStateMessage\n(baseMsg, channel)
+    "<font color=red>EM_FgControl" -> "<font color=red>EM_FgControl" : Parse the message payload \ninto SetStateRequestMsg
+    "<font color=red>EM_FgControl" -> "<font color=red>EM_FgControl" : For the message read:\nget the request\nfrom the requestContainer\nor create one \nif it doesn't already \nexist
+    "<font color=red>EM_FgControl" -> FuncGroupRequest : SetRequest \n(group, state, request.getTransactionId(), &channel, translator)
+    FuncGroupRequest -> FuncGroupRequest : Set \nfuncGroupId=group\nfuncGroupStateId=state\ntransactionId=\nrequest.getTransactionId()\n and \nrequestChannel=channel
+    FuncGroupRequest -> FuncGroupRequest : Set request state \nto WaitForProcessing
+    end
+...
+'newpage
+
+"<font color=red>EM_FgControl" -> "<font color=red>EM_FgControl" : Check for data on\nthe notification \ndescriptor
+opt  Notification available on internal sendToSelf pipe
+    "<font color=red>EM_FgControl" -> NotificationHelper : ProcessNotifications ()
+    NotificationHelper --> Channel : Read the notification \nand extract groupID \nand stateID from it
+    NotificationHelper -> FuncGroupController : Call FuncGroupController::\nFuncGroupStateChanged\n(groupID, stateID);
+    FuncGroupController -> FuncGroupController : For the group: get \nFuncGroupRequest \nrequest from \nrequestContainer
+    FuncGroupController -> FuncGroupRequest : Call FuncGroupStateChanged\n(state, translator)
+    FuncGroupRequest -> FuncGroupRequest : Call \nSendSetStateResponse\n(result, translator)
+    FuncGroupRequest -> FuncGroupRequest : Create \nStateResponseMsg \nmessage of type \nSET_STATE_RESPONSE 
+    FuncGroupRequest --> Channel : Send the response message \nusing the same channel \non which the request was received
+...
+end
+...
+note over Channel: <font color=red>New response message available\n<font color=red>for the SetState request caller\n<font color=red>in the pipe of the "<font color=red>EM_FgControl" thread
+...
+end
+...
+note over "<font color=red>EM_FgControl": <font color=red>New data available.
+
+"<font color=red>EM_FgControl" -> FuncGroupRequest: Call ProcessRequest() \nfor each request in the requestContainer,\npassing funcGroup, notificatonHelper, translator \nand ProcessAccessor as parameters
+...
+note over of FuncGroupRequest: That forwards the currently \nstored request to \nFunctionGroupManager
+...
+FuncGroupRequest -> FuncGroupManager : SetAppPropertiesAccessor \nis called
+FuncGroupRequest -> FuncGroupManager : Call SetState \n(group, state, notificatonHelper)
+FuncGroupManager -> FuncGroupManager : Get function \ngroup instance \nfrom the \nfuncGroupContainer
+FuncGroupManager -> FuncGroup : Call SetState \n(state, notificatonHelper) \non this instance
+...
+'newpage
+'page 4:
+...
+group #AliceBlue Perform state transition
+...
+FuncGroup -> FuncGroup : Reconfigure state variables:\noldState = currentState\ncurrentState = INTRANSITION\ntargetState = state\ntransitionSubState = STOP_APP_IDS\nSet currentFuncGroupNotificator\n = notificatonHelper
+FuncGroup -> FuncGroup : Use targetState and oldState \nto determine processes \to stop during \nthe state transition
+FuncGroup -> FuncGroup : Use targetState and oldState \nto determine processes \nto start during \nthe state transition
+FuncGroup -> FuncGroup : Call ProcessStateTransition()\nDuring processing, \nthe transitionSubState\nchanges from STOP_APP_IDS \nupon entry via \nWAIT_STOP_APP_IDS\nand START_APP_IDS\nto WAIT_START_APP_IDS
+FuncGroup -> FuncGroup : Reconfigure state \nvariable again:\ncurrentState = targetState\nnotifyAboutStateChange = true
+end
+...
+FuncGroup -> FuncGroup : Call RetrieveNotifications\nto prepare the notifier for \nthe callback.\nIt sets\nstateToNotify = currentState and\nfuncGroupNotificator =\ncurrentFuncGroupNotificator
+FuncGroup -> FuncGroup : notifyAboutStateChange \nchanges to false
+FuncGroup -> FuncGroup : Pass the notifier to\nNotifyExistingStateChanges()
+note right of FuncGroup: The notifier here \nis of type \nNotificationHelper
+
+FuncGroup -> NotificationHelper : Call FuncGroupStateChanged \nand pass the groupID \nand the new state
+NotificationHelper -> NotificationHelper : Create \nStateChangedMsg \nmessage with \nthe groupID \nand the new state
+NotificationHelper --> Channel : Send the message using the internal notification channel sendToSelf
+Channel -> "<font color=red>EM_FgControl" : <font color=red>The new StateChangedMsg \n<font color=red>notification is transmitted \n<font color=red>via the sendToSelf pipe
+...
+note left "<font color=red>EM_FgControl": <font color=red>New StateChangedMsg message \n<font color=red>available in sentToSelf pipe.
+...
+
+@enduml

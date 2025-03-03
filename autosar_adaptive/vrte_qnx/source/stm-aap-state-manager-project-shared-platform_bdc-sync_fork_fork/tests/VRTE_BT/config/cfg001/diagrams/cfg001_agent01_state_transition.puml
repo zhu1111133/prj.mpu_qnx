@@ -1,0 +1,22 @@
+@startuml
+
+'Agent_01
+state "StateMachine: Agent_01" as Agent_01 {
+
+  [*] --> S_On
+
+  ' TransitionRequestTable
+  S_Off --> S_On : 1000
+  S_On --> S_Off : 1000
+  S_On --> S_Calibrate : 1001
+
+  ' ErrorRecoveryTable
+  Agent_01 --> S_Off : 1023 (error)
+  Agent_01 --> S_Off : 56 (error)
+  Agent_01 --> S_Off : 9 (error)
+  Agent_01 --> S_Off : ANY (error)
+
+  S_Off --> [*]
+}
+
+@enduml

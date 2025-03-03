@@ -1,0 +1,69 @@
+@startuml
+' -----------------------------------------------------
+skinparam defaultTextAlignment center
+' -----------------------------------------------------
+top to bottom direction
+node "EXM Binary Description"{
+
+    package "exm-aap-execution-manager" {
+        component "<<SwBinary,lib>>\nlibrb-ara-exec" as araexec 
+        component "<<SwBinary,lib>>\nlibrb-ara-exec-state-client" as execstateclient 
+        component "<<SwBinary,lib>>\nlibrb-state-client" as stateclient
+        component "<<SwBinary,lib>>\nlibxaap-processstate-client" as processstateclient
+        component "<<SwBinary,exe>>\nrb-exmd.exe" as exmd #Aqua
+
+        execstateclient .left.> araexec : <<Dynamic>>
+        execstateclient .right.> stateclient : <<Dynamic>>
+        exmd .left.> execstateclient : <<Dynamic>>
+        exmd .left.> araexec : <<Dynamic>>
+    }
+
+    package "Build Level 1"{
+        component "<<Package>>\ncore-types" as core_types
+        component "<<Package>>\nsafe-json-parser-lib" as jsonparser
+    }
+
+    package "Build Level 2"{
+        component "<<Package>>\nflatcfg-lib" as flatcfg
+        component "<<Package>>\nucms-ipc" as ucms_ipc
+    }
+
+    package "Build Level 3"{
+        component "<<Package>>\nlog-ecucfg-adaptor" as log_ecucfg_adaptor
+    }
+
+    package "Build Level 4"{
+        component "<<Package>>\nlog-framework-if" as log_framework_if
+        component "<<Package>>\nlog-dlt-daemon" as log_dlt_daemon
+        note left of log_dlt_daemon #FFFF00 : Needed only for QTs
+    }
+
+    component "<<SwBinary,lib,VRTE>>\ngoogletest-vrte" as googletest_vrte 
+    component "<<SwBinary,lib,AAB>>\nflatbuffers" as flatbuffers
+
+
+    processstateclient .down..>core_types: "<<Dynamic>>"
+
+    araexec .down..>jsonparser: "<<Dynamic>>"
+    araexec .down..>core_types: "<<Dynamic>>"
+
+    execstateclient .down..>core_types: "<<Dynamic>>"
+    execstateclient .down..>jsonparser: "<<Dynamic>>"
+    execstateclient .down..>flatcfg: "<<Dynamic>>"
+    execstateclient .down..>ucms_ipc: "<<Dynamic>>"
+    execstateclient .down..>log_ecucfg_adaptor: "<<Dynamic>>"
+    execstateclient .down..>log_framework_if: "<<Dynamic>>"
+
+    exmd .down..>core_types: "<<Dynamic>>"
+    exmd .down..>jsonparser: "<<Dynamic>>"
+    exmd .down..>flatcfg: "<<Dynamic>>"
+    exmd .down..>log_ecucfg_adaptor: "<<Dynamic>>"
+    exmd .down..>log_framework_if: "<<Dynamic>>"
+    exmd .down..>log_dlt_daemon: "<<Dynamic>>"
+
+    exmd .down..>googletest_vrte: "<<Dynamic>>"
+    exmd .down..>flatbuffers: "<<Dynamic>>"
+
+}
+
+@enduml

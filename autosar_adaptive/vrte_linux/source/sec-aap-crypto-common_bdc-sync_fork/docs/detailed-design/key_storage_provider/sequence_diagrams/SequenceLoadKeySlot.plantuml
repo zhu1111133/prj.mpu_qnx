@@ -1,0 +1,75 @@
+@startuml SequenceLoadKeySlot
+
+actor User
+
+box "API" #LightBlue
+        participant "//ara::crypto::keys:://\n**KeyStorageProviderImpl**" as KSP
+        participant "//ara::crypto::keys:://\n**KeyStorageProviderHandler**" as KSPHandler
+        participant "//ara::crypto::keys:://\n**KeySlot**" as KeySlot
+end box
+
+box "SVC" #LightGreen
+        participant "//svc::crypto::handlers//\n**KeyStorageProvider**" as Handler
+        participant "//svc::crypto::keystore//\n**KeyStorageProviderFactory**" as KspFactory_Backend
+        participant "//svc::crypto::keystore//\n**KeyStorageProvider**" as KeySlotTable
+        participant "//svc::crypto::keystore//\n**KeySlotManager**" as KSManager
+        participant "//svc::crypto::keystore//\n**RamKeyContainer**" as RamKeyContainer
+        participant "//svc::crypto::config//\n**IKeyManagerConfig**" as KsConfig
+end box
+
+User -> KSP: LoadKeySlot(iSpecify)
+KSP -> KSPHandler: LoadKeySlot(iSpecify)
+KSPHandler -> Handler : ReqID::KeySlotLoad
+
+Handler -> KspFactory_Backend : GetInstance(iSpecify, peerUid)
+Handler <-- KspFactory_Backend : KspInstance
+
+Handler -> KeySlotTable : LoadKeySlot(iSpecify, peerUid)
+
+KeySlotTable -> KSManager : loadKeySlot(iSpecify)
+
+KSManager -> KsConfig : getKeySlotId(iSpecify)
+KSManager <-- KsConfig : keySlotId
+
+KSManager -> KSManager : loadKeyMaterialToRam(keySlotId)
+activate KSManager
+
+KSManager -> KsConfig : getContentProps(keySlotId)
+KSManager <-- KsConfig : contentProps
+
+KSManager -> RamKeyContainer : AllocateElement(contentProps.mObjectSize)
+KSManager <-- RamKeyContainer : resourceId
+KSManager -> RamKeyContainer : PopulateFromKeySlot(resourceId, keySlotId, contentProps)
+
+RamKeyContainer -> KsConfig : getKeyMaterial(keySlotId, destBuffer, destBufferSize)
+RamKeyContainer <-- KsConfig
+
+KSManager <-- RamKeyContainer
+KSManager -> RamKeyContainer : MarkElementReadOnly(resourceId)
+KSManager <-- RamKeyContainer
+
+KSManager -> KSManager : update cache handle from resourceId
+
+KeySlotTable <-- KSManager : keySlotHandle
+deactivate KSManager
+
+KeySlotTable -> KSManager : getRuntimeVersionOfKeySlot(keySlotHandle.Id)
+KeySlotTable <-- KSManager : keySlotVersion
+
+Handler <-- KeySlotTable : keySlotHandle
+
+alt Query all information to construct KeySlot object on Lib-side (brief)
+        Handler -> KeySlotTable : GetKeySlotPrototypeProps(keySlot)
+        Handler <-- KeySlotTable : prototypeProps
+end
+
+KSPHandler <-- Handler : keySlotHandle + information
+
+KSP <-- KSPHandler
+
+create KeySlot
+KSP -> KeySlot : create and populate
+
+User <-- KeySlot : retrun new KeySlot object
+
+@enduml

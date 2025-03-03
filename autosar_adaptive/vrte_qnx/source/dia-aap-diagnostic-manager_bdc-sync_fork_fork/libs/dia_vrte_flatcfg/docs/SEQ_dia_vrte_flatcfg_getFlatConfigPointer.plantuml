@@ -1,0 +1,52 @@
+@startuml
+'Copyright (c) 2022 Robert Bosch GmbH. All rights reserved.
+
+title dia::vrte::flatcfg::ConfigParserVrteFlatCfg: Dynamic View
+skinparam wrapWidth 200
+
+participant uCore
+participant "dia::ukernel::ConfigurationManager" as ConfigurationManager
+participant "dia::ProtoFactory" as Factory
+participant "dia::vrte::flatcfg::ConfigParserVrteFlatCfg" as FlatCfgParser
+participant "flatCfg:\nflatcfg::FlatCfg" as flatCfg
+
+uCore -> Factory++: makeConfigurations()
+    Factory -> FlatCfgParser**: configParserVrteFlatCfg = std::make_shared<dia::vrte::flatcfg::ConfigParserVrteFlatCfg>("FlatCfgParser")
+    Factory -> ConfigurationManager++: dia::ukernel::ConfigurationManager::addConfigurationParser( configParserVrteFlatCfg )
+        return
+return
+
+uCore -> ConfigurationManager: loadConfigurations()
+ConfigurationManager -> FlatCfgParser++: parseConfiguration(f_upCfg)
+    FlatCfgParser -> FlatCfgParser++ #FFFF00: flatBuffer = getFlatBufferPtr()
+        FlatCfgParser -> flatCfg**: flatcfg::FlatCfg( flatbuffers::vrte::ARADIAGD {} )
+        FlatCfgParser -> flatCfg++: listOfSwClusters = getSwClusterList()
+            return
+        FlatCfgParser -> flatCfg++: loadConfigResult = load(listOfSwClusters.Value().front())
+        note left: only one SW cluster is available in the list
+            flatCfg -> flatCfg: Allocate memory.
+            return shared pointer to flatcfg data for SW cluster
+        FlatCfgParser -> flatCfg++: flatbuffer = GetARADIAGDEcuCfg( loadConfigResult)
+            return pointer to flatbuffer
+    return std::shared_ptr<const ARADIAGDFlatBuffer::ARADIAGDEcuCfg>(loadConfigResult.Value(), flatbuffer)
+    note left: we use the aliasing constructor for the shared pointer so that ref count is shared
+
+    break nullptr== flatBuffer
+        FlatCfgParser ->x FlatCfgParser: Log error and Abort
+    end
+
+    FlatCfgParser -> FlatCfgParser: configuration = std::make_unique<ukernel::Configuration>( "FLAT_CFG" )
+    FlatCfgParser -> FlatCfgParser++ #00FF00: addFlatBufferPtrToConfigTree(*configuration, flatBuffer)
+        FlatCfgParser -> FlatCfgParser: configurationItem = std::make_unique<ukernel::ConfigurationItem>( "DAEMON_CFG" )
+        FlatCfgParser -> FlatCfgParser: configurationItem->setAttributeByID("FlatBufferPointer", f_flatBuffer)
+        FlatCfgParser -> FlatCfgParser: f_config.addConfigItem(daemon_config)
+    return
+
+    FlatCfgParser -> FlatCfgParser++ #0000FF: createCoreConfigurationTree(*configuration, *flatBuffer)
+        ref over FlatCfgParser
+        Refer the createCoreConfigurationTree sequence diagram
+        end ref
+    return
+    FlatCfgParser -> FlatCfgParser: f_upCfg = std::move(configuration)
+return
+@enduml

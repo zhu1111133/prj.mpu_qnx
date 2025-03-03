@@ -1,0 +1,185 @@
+file = {
+  name = null
+  refId = null
+  contextKey = null
+  fileName = softwarecluster0/PHM_proc_se0a__SoftwareCluster0
+  structureNode = PHM null: 6.0
+  containers = {
+    container = {
+      name = PhmSupervisedEntityInterface
+      contextKey = []
+      many = true
+      structureContainer = PhmSupervisedEntityInterface [2] : PhmSupervisedEntityInterface [13] : INDEX
+      datanodes = {
+        node = {
+          name = PhmSupervisedEntityInterface
+          refId = 0
+          contextKey = 0
+          structureNode = PhmSupervisedEntityInterface [13] : INDEX
+          attributes = {
+            attribute = {
+              name = instanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = instanceSpecifier [0] : string
+              values = [exe0/RootSwComponentPrototype_exe0/Composition1/se0_port_0]
+            }
+            attribute = {
+              name = processShortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = processShortName [1] : string
+              values = [proc_se0a]
+            }
+            attribute = {
+              name = portPrototype
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = portPrototype [3] : string
+              values = [se0_port_0]
+            }
+            attribute = {
+              name = interfacePath
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = interfacePath [4] : string
+              values = [phm_proc_se0a_1f73bb36b40bdb8e]
+            }
+            attribute = {
+              name = refProcessIndex
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = refProcessIndex [5] : uint32
+              values = [1]
+            }
+            attribute = {
+              name = permittedUid
+              datatype = int32
+              enumtype = null
+              many = false
+              structureAttribute = permittedUid [6] : int32
+              values = [1]
+            }
+          }
+        }
+        node = {
+          name = PhmSupervisedEntityInterface
+          refId = 1
+          contextKey = 1
+          structureNode = PhmSupervisedEntityInterface [13] : INDEX
+          attributes = {
+            attribute = {
+              name = instanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = instanceSpecifier [0] : string
+              values = [exe0/RootSwComponentPrototype_exe0/Composition2/se0_port_0]
+            }
+            attribute = {
+              name = processShortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = processShortName [1] : string
+              values = [proc_se0a]
+            }
+            attribute = {
+              name = portPrototype
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = portPrototype [3] : string
+              values = [se0_port_0]
+            }
+            attribute = {
+              name = interfacePath
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = interfacePath [4] : string
+              values = [phm_proc_se0a_6fba71d773b48847]
+            }
+            attribute = {
+              name = refProcessIndex
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = refProcessIndex [5] : uint32
+              values = [1]
+            }
+            attribute = {
+              name = permittedUid
+              datatype = int32
+              enumtype = null
+              many = false
+              structureAttribute = permittedUid [6] : int32
+              values = [1]
+            }
+          }
+        }
+        node = {
+          name = PhmSupervisedEntityInterface
+          refId = 2
+          contextKey = 2
+          structureNode = PhmSupervisedEntityInterface [13] : INDEX
+          attributes = {
+            attribute = {
+              name = instanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = instanceSpecifier [0] : string
+              values = [exe0/RootSwComponentPrototype_exe0/Composition1/se0_port_1]
+            }
+            attribute = {
+              name = processShortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = processShortName [1] : string
+              values = [proc_se0a]
+            }
+            attribute = {
+              name = portPrototype
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = portPrototype [3] : string
+              values = [se0_port_1]
+            }
+            attribute = {
+              name = interfacePath
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = interfacePath [4] : string
+              values = [phm_proc_se0a_2264d69f790263b1]
+            }
+            attribute = {
+              name = refProcessIndex
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = refProcessIndex [5] : uint32
+              values = [1]
+            }
+            attribute = {
+              name = permittedUid
+              datatype = int32
+              enumtype = null
+              many = false
+              structureAttribute = permittedUid [6] : int32
+              values = [1]
+            }
+          }
+        }
+      }
+    }
+  }
+}

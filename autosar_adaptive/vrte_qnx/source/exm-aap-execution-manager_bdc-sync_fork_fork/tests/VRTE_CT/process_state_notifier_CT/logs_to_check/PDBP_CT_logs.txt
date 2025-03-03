@@ -1,0 +1,8 @@
+CTEST: PDBP_CT.InitAndCleanProcessDataBaseAndWriteProcessDataBaseSuccess
+ProcessDataBaseProvider::Init successfully executed
+ProcessDataBaseProvider::CleanProcessDataBase successfully executed
+ProcessDataBaseProvider::WriteProcessDataBase successfully executed
+CTEST: PDBP_CT.AppendProcessWithIdSuccess
+AppendProcessWithId: NAME 0
+CTEST: PDBP_CT.AppendFuncGroupStateWithIdSuccess
+AppendFuncGroupStateWithId: NAME 1

@@ -1,0 +1,51 @@
+@startuml
+
+!include ../common/ClassCommonService.plantuml
+
+interface svc::crypto::providers::AuthCipher{
+    +bool SetKey()
+    +bool Encrypt()
+    +bool Decrypt()
+    +bool Start()(2 overload)
+    +bool UpdateAssociatedData()(2 overload)
+    +bool GetDigest()
+    +bool CompareTag()
+}
+
+class svc::crypto::providers::wolfssl::AuthCipherImpl{
+    +bool SetKey()
+    +bool Encrypt()
+    +bool Decrypt()
+    +bool Start()(2 overload)
+    +bool UpdateAssociatedData()(2 overload)
+    +bool GetDigest()
+    +bool CompareTag()
+    -std::uint32_t m_ActiveSecretSeedId
+    -std::uint32_t m_ActiveSymmKeyId
+    -std::unique_ptr<Aes> m_Aes
+    -ksp::KeyContainer& m_KeyData
+    -std::unique_ptr<std::uint8_t[]> m_AuthInTag
+    -size_t m_AuthInTagSize
+    -std::uint8_t m_AuthOutTag[api::utils::AES_BLOCK_SIZE_16]
+    -std::unique_ptr<std::uint8_t[]> m_IV
+    -size_t m_IVSize
+    -std::uint32_t m_ActiveKeyMaterialId
+}
+
+class svc::crypto::providers::Factory{
+    AuthCipher::Uptr CreateAuthCipher(ara::crypto::ipc::crypto_providers::CryptoProviderId provider)
+}
+
+class svc::crypto::handlers::AuthCipher{
+    +AuthCipher(ara::crypto::ipc::CryptoDataType* shmObj, providers::AuthCipher::Uptr svc)
+    +ara::crypto::ipc::IPCReturnCode handleClientRequest()
+    -ara::crypto::ipc::CryptoDataType* mShmObj;
+    -providers::AuthCipher::Uptr mSvc;
+}
+
+svc::crypto::providers::AuthCipher <|-- svc::crypto::providers::wolfssl::AuthCipherImpl
+svc::crypto::providers::Factory ..> svc::crypto::providers::wolfssl::AuthCipherImpl
+svc::crypto::handlers::Handler <|-- svc::crypto::handlers::AuthCipher
+svc::crypto::handlers::AuthCipher *-- svc::crypto::providers::AuthCipher
+
+@enduml

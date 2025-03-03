@@ -1,0 +1,52 @@
+@startuml
+
+box "PHM"
+participant PHM
+end box
+box "RB-STM"
+participant STM_MAIN
+participant FunctionGroupProject
+participant FGM_FSM_StateMachine
+end box
+
+box "FunctionGroupProject Foo"
+participant PRO_A
+participant PRO_B
+end box
+
+== StartUp System ==
+EXM -> PHM : spawn()
+EXM -> STM_MAIN : spawn()
+STM_MAIN -> FunctionGroupProject: create
+
+== FunctionGroupProject contructor ==
+FunctionGroupProject -> PHM: ara::phm::RecoveryAction(ara::core::InstanceSpecifier) : create the RecoveryAction
+note right : ara::core::InstanceSpecifier hardcoding, need to get from phm generated code [1]
+FunctionGroupProject -> PHM: Offer() : Start recovery action
+
+== FunctionGroupProject change state ==
+FunctionGroupProject ->  EXM : stateclient::SetState(FunctionGroupState "FooBar") by a trigger
+EXM -> PRO_A : spawn() :
+loop many times
+    PRO_A -> PHM : ReportCheckpoint()
+end
+EXM -> PRO_B : spawn() :
+EXM -> FunctionGroupProject: Result of setstate via the  ara::core::Future
+
+== Global Supervisor GLOBAL_STATUS_STOPPED ==
+
+PHM -> FunctionGroupProject: RecoveryHandler(ara::exec::ExecutionErrorEvent,TypeOfSupervision)
+alt  MachineStateFunctionGroup
+    FunctionGroupProject ->  FunctionGroupProject: Currently, nothing to do with MachineState FG in Recovery Handler
+    return done
+else
+    FunctionGroupProject -> EXM: construct FunctionGroupState("Off")
+    FunctionGroupProject -> EXM: StateClient change to state of FunctionGroup to "Off"
+    FunctionGroupProject -> FGM_FSM_StateMachine: Update event result of set "Off" state
+end
+note right: The actions inside the RecoveryHandler has the limtted timming (RecoveryNotification.recoveryNotificationTimeout)
+
+== FunctionGroupProject destructor ==
+FunctionGroupProject -> PHM: StopOffer() : Disable recovery action
+
+@enduml

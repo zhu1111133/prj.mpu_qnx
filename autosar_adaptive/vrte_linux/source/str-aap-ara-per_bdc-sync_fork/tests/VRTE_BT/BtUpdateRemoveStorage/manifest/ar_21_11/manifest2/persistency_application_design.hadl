@@ -1,0 +1,13 @@
+import AUTOSAR.StdTypes.string
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.iFileStorage2
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.iKeyValueStorage2
+
+package RB.VRTE.PER.APP_DESIGN.APP_SWC_TYPE{
+	component ASWC1 {
+		require KeyValueStorage for iKeyValueStorage
+	}
+}
+
+package RB.VRTE.PER.APP_DESIGN.INTERFACES {
+	interface<PerKeyValueStorage> iKeyValueStorage
+}

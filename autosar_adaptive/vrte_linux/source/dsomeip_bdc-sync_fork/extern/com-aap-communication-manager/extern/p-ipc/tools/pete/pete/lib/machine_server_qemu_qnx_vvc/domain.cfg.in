@@ -1,0 +1,50 @@
+        {
+            "id": "domain_${machine_id}",
+            "type": "qnx",
+            "interactive": false,
+            "vm": {
+                "type": "qemu",
+                "cpu": "qemu64",
+                "cores": 2,
+                "memory": 1024,
+                "network": {
+                    "device": "virtio-net",
+                    "user": "root",
+                    "password": "root",
+                    "mac": "52:54:00:12:34:1${machine_id}",
+                    "interface": "vt0",
+                    "img_ip": "192.168.111.1${machine_id}",
+                    "exposed_ports": [
+                        {
+                            "service_name": "ssh",
+                            "service_src": "domain",
+                            "service_dest": "host",
+                            "service_src_port": 22,
+                            "service_dest_port": 221${machine_id},
+                            "protocol": "tcp"
+                        }, {
+                            "service_name": "qconn",
+                            "service_src": "domain",
+                            "service_dest": "host",
+                            "service_src_port": 8000,
+                            "service_dest_port": 801${machine_id},
+                            "protocol": "tcp"
+                        }, {
+                            "service_name": "dlt",
+                            "service_src": "domain",
+                            "service_dest": "host",
+                            "service_src_port": 3490,
+                            "service_dest_port": 351${machine_id},
+                            "protocol": "tcp"
+                        }
+                    ],
+                    "connection_time_out": 10
+                },
+                "kernel": "/vvc/assets/qnx/qnx-x86_64-qemu-7.1_1.elf",
+                "img": "/opti/1${machine_id}/img/disk.qcow2",
+                "other_args": "" //add extra QEMU arguments (Example: "-enable-kvm")
+            },
+            "shared_dirs": [
+                {"container_src":"/opt/logs", "remote_dist":"/opt/logs"}
+            ]
+        }

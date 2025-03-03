@@ -1,0 +1,21 @@
+import AUTOSAR.StdTypes.string
+
+package com.testing.bt.events_scapy {
+
+    interface IAppEventProfileCheckStatus namespace com.testing.bt.events_scapy {
+        event DataApp_Profile04 of string
+        event DataApp_Profile05 of string
+        event DataApp_Profile06 of string
+        event DataApp_Profile07 of string
+        event DataApp_Profile11 of string
+        event DataApp_ProfileDisabled of string
+    }
+
+    component app1 {
+        require rp_app1_IAppEventProfileCheckStatus id single for IAppEventProfileCheckStatus
+    }
+
+    component app2 {
+        provide pp_app2_IAppEventProfileCheckStatus id single for IAppEventProfileCheckStatus
+    }
+}

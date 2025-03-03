@@ -1,0 +1,13 @@
+{
+  "app_result_sequence": [ "0x51" ],
+  "time_out": 0,
+  "repetition": 256,
+  "element_data_map": [
+    {
+      "sid": "auth_verifyCertUni", "messages": [
+        { "msg": [ "0x01", "0x02", "0x03", "0x04", "0x05" ] },
+        { "msg": [ "0x05", "0x02", "0x02", "0x03" ] }
+      ]
+    }
+  ]
+}

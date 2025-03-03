@@ -1,0 +1,246 @@
+' \copyright  (c) 2022 Robert Bosch GmbH. All rights reserved.
+'
+@startuml
+
+title
+   <u> Sequence of UDS Processing with Conversation Prioritization </u>
+end title
+
+actor Tester
+
+participant "doip::\nCommChannelDoIP" as CommChannelDoIP
+
+box "UdsEngine-Thread" #LightYellow
+participant "engine::\nEngineUds\n(EngineBodyUds)" as EngineUds
+participant "engine::\nConversationManager" as ConversationManager
+participant "engine::\nConversation" as Conversation
+participant "engine::\nEcuResetHandler" as EcuResetHandler
+participant "engine::\nMultipleReadDataByIDHandler" as MultipleReadDataByIDHandler
+participant "engine::\nServiceHandler" as ServiceHandler
+endbox
+
+actor AA
+
+== UDS Processing (request) == 
+
+Tester -> CommChannelDoIP : UDS
+
+activate CommChannelDoIP
+CommChannelDoIP ->> CommChannelDoIP : vRxIndication()
+CommChannelDoIP -> EngineUds : onDiagnosticRequest(pMsg)
+  activate EngineUds
+  EngineUds ->> ConversationManager : postDiagnosticRequest()
+    'THREAD START ConversationManager
+    activate ConversationManager
+    ConversationManager ->> ConversationManager : m_pMsgQueue->addElement( Event )
+EngineUds --> CommChannelDoIP
+  deactivate EngineUds
+deactivate CommChannelDoIP
+
+ConversationManager -> ConversationManager : handleDiagnosticRequest(pMsg)
+  activate ConversationManager
+  alt UDS is SID 0x3E with SubFunction 0x80 (SPRMIB=true) and functional addressed
+    ref over Conversation
+      See Engine TesterPresent Sequence
+    end ref
+  else General UDS
+    ConversationManager ->> ConversationManager : postEvent(\n <b>evReceivedRequest</b>)
+    note right : Start prioritization
+  end
+  deactivate ConversationManager
+
+== Evaluate tester priority and assign DiagnosticConversation ==
+
+alt At initial state (there is no active Conversation)
+
+ConversationManager -> ConversationManager : vFsmProcessRequest()
+  activate ConversationManager
+
+note right
+If DiagnosticConversation is not assigned to any tester, 
+ConversationManager assign DiagnosticConversation to incoming tester. 
+And Issue evReceivedRequest event to process UDS request.
+end note
+
+  ConversationManager ->> Conversation : postReceivedRequestEvent()
+    activate Conversation
+    Conversation ->> Conversation : postEvent(\n <b>evReceivedRequest</b>)
+  deactivate ConversationManager
+
+else At active state (active Conversation is exists)
+
+ConversationManager -> ConversationManager : vFsmPrioritizeConversation()
+note right
+If DiagnosticConversation is already assigned another tester,
+ConversationManager evaluate priority of incoming tester.
+end note
+  activate ConversationManager
+  ConversationManager -> ConversationManager : testerPriority =\n f_pMsg->getPropertyUInt64("TesterPriority")
+
+alt Incoming request's tester priority is same or lower than Conversation's tester prority
+
+  ConversationManager ->> ConversationManager : postEvent(\n <b>evPrioritizationDone</b>)
+note right
+  If incoming tester has same or lower priority than running,
+  ConversationManager refuse incoming testers UDS request.
+end note
+
+ref over ConversationManager
+  See Sequence of Refusal UDS Request due to Conversation Prioritization
+end ref
+
+else Incoming request's tester priority is higher than Conversation's tester prority
+
+  ConversationManager ->> ConversationManager : postEvent(\n <b>evPrioritizationDone</b>)
+note right
+  If incoming tester has higher priority than running,
+  ConversationManager issue <b>Cancel</b> event to Conversation
+end note
+
+ref over ConversationManager
+  See Sequence of Cancellation UDS Request due to Conversation Prioritization
+end ref
+
+end
+  deactivate ConversationManager
+end
+
+rnote over Conversation #FFFFFF
+If DiagnosticConversation is assigned,
+DiagnosticConversation start processing UDS
+end note
+activate Conversation
+Conversation -> Conversation : vFsmStartProcessing()
+  activate Conversation
+  Conversation -> EngineUds : startDiagnosticRequest(pMsg)
+    activate EngineUds
+  deactivate Conversation
+Conversation -> Conversation : vFsmStartTimerP2()
+  activate Conversation
+  deactivate Conversation
+deactivate Conversation
+
+deactivate ConversationManager
+
+    EngineUds->EcuResetHandler : handleMessage(pMsg)
+      activate EcuResetHandler
+      alt EcuReset is active
+      EcuResetHandler --> EngineUds : handleResult = DIA_SUCCESS
+      else
+      EcuResetHandler -> MultipleReadDataByIDHandler : handleMessage(pMsg)
+        activate MultipleReadDataByIDHandler
+        alt Request is read multiple DIDs
+      MultipleReadDataByIDHandler --> EcuResetHandler : handleResult = DIA_SUCCESS
+    EcuResetHandler --> EngineUds
+        else
+      MultipleReadDataByIDHandler --> EcuResetHandler : handleResult = DIA_E_NOT_AVAILABLE
+        deactivate MultipleReadDataByIDHandler
+    EcuResetHandler --> EngineUds : handleResult = DIA_E_NOT_AVAILABLE
+      deactivate EcuResetHandler
+        end
+      end
+
+    opt handleResult = DIA_E_NOT_AVAILABLE
+      EngineUds -> EngineUds  : MessageBufferUDS(\n pMsg, EngineUds::onDiagnosisResponse)
+      EngineUds ->> EngineUds: vEmit(\n EventReqRx(pMsgBufferUDS))
+        activate EngineUds
+        EngineUds ->> EngineUds : postEvent(\n<b>evStartProcessing</b>)
+        deactivate EngineUds
+    end
+
+EngineUds -> EngineUds : vFsmStartConversation()
+  activate EngineUds
+  EngineUds -> Conversation : setActivityStatus(true)
+  deactivate EngineUds
+
+EngineUds -> EngineUds : vFsmStartProcessing()
+  activate EngineUds
+  EngineUds -> ServiceHandler : ServiceDispatcher::\nvProcessRequest()
+    activate ServiceHandler
+    ServiceHandler ->> AA 
+      activate AA
+      note right : start UDS Processing
+  ServiceHandler --> EngineUds :
+    deactivate ServiceHandler
+  deactivate EngineUds
+
+deactivate EngineUds
+
+== UDS Processing (response) == 
+
+AA -> EngineUds : onDiagnosisResponse(pMsgBuffer)
+  activate EngineUds
+  EngineUds -> CommChannelDoIP : sendAsync(pMsg, CbFuncTxACK)
+    activate CommChannelDoIP
+
+    CommChannelDoIP -> EngineUds : onCommChannelNotification(\n  <b>REQUEST_PROCESSED</b>)
+      activate EngineUds
+      EngineUds -> ConversationManager : handleCommChannelNotification(\n <b>REQUEST_PROCESSED</b>,\n TesterAddress);
+        activate ConversationManager
+        ConversationManager ->> Conversation : postRequestProcessedEvent()
+          activate Conversation
+          note right : Detect command is terminated
+          Conversation ->> Conversation : postEvent(\n <b>evRequestProcessed</b>)
+      ConversationManager --> EngineUds :
+
+    EngineUds --> CommChannelDoIP : 
+      deactivate EngineUds
+
+    CommChannelDoIP -> Tester : UDS : Response
+    CommChannelDoIP -> CommChannelDoIP : vTxConfirmation()
+      activate CommChannelDoIP
+      CommChannelDoIP -> EngineUds : onDiagnosticResponseACK(DIA_SUCCESS)
+        activate EngineUds
+        EngineUds -> ConversationManager : handleDiagnosticResponseACK(pMsgAck)
+          activate ConversationManager
+          note right
+            Check if Session is changed, 
+            and update m_bSessionChangeIsActive
+          end note
+        ConversationManager --> EngineUds :
+          deactivate ConversationManager
+
+        EngineUds ->> EngineUds : vEmit(\n <b>EventConfTxOk</b>)
+          activate EngineUds
+          EngineUds ->> EngineUds : postEvent(\n<b>evConfTxOk</b>)
+          deactivate EngineUds
+
+      EngineUds --> CommChannelDoIP : 
+        deactivate EngineUds
+    CommChannelDoIP --> CommChannelDoIP: 
+      deactivate CommChannelDoIP
+
+  CommChannelDoIP --> EngineUds : 
+
+  deactivate CommChannelDoIP
+EngineUds --> AA : 
+deactivate AA
+
+EngineUds -> EngineUds : vFsmInitConversation()
+  activate EngineUds
+  EngineUds -> Conversation : setActivityStatus(false)
+  deactivate EngineUds
+
+deactivate EngineUds
+
+
+== UDS Processing (after response) ==
+ 
+Conversation -> Conversation : vFsmStopTimerP2()
+  activate Conversation
+  deactivate Conversation
+
+Conversation -> Conversation : vFsmRequestProcessed()
+  activate Conversation
+  deactivate Conversation
+
+Conversation-> Conversation : vFsmDeactivated()
+  activate Conversation
+  Conversation -> ConversationManager++ : postDeactivateConversationEvent()
+    ConversationManager ->> ConversationManager : postEvent(\n <b>evDeactivateConversation</b>)
+  return
+  deactivate Conversation
+  deactivate Conversation
+
+deactivate ConversationManager
+@enduml

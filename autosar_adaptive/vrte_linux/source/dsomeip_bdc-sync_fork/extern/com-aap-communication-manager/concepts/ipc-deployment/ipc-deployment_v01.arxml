@@ -1,0 +1,593 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd" S="B2482D1B31352A8500118F97DA4A76883B3DDFE1">
+	<AR-PACKAGES>
+		<!-- /com -->
+		<AR-PACKAGE>
+			<SHORT-NAME>com</SHORT-NAME>
+			<AR-PACKAGES>
+				<!-- /com/testing -->
+				<AR-PACKAGE>
+					<SHORT-NAME>testing</SHORT-NAME>
+					<AR-PACKAGES>
+						<!-- /com/testing/bt -->
+						<AR-PACKAGE>
+							<SHORT-NAME>bt</SHORT-NAME>
+							<AR-PACKAGES>
+								<!-- /com/testing/bt/MachineManifest -->
+								<AR-PACKAGE T="2023-03-23T13:38:38+01:00" UUID="34C10C81A7CF4D709418720EB6907A5E">
+									<SHORT-NAME>MachineManifest</SHORT-NAME>
+									<ELEMENTS>
+										<!-- /com/testing/bt/MachineManifest/Machine_01 -->
+										<MACHINE UUID="BD4605851E3E465FB11A6D0D8CDC70C9" T="2023-03-23T13:39:21+01:00">
+											<SHORT-NAME>Machine_01</SHORT-NAME>
+											<MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/com/testing/bt/MachineManifest/Machine_01_Design</MACHINE-DESIGN-REF>
+											<PROCESSORS>
+												<!-- /com/testing/bt/MachineManifest/Machine_01/CPU1 -->
+												<PROCESSOR T="2023-03-24T09:49:54+01:00" UUID="45E29E34FB8149D6AFFF89A944B868C3">
+													<SHORT-NAME>CPU1</SHORT-NAME>
+													<CORES>
+														<!-- /com/testing/bt/MachineManifest/Machine_01/CPU1/Core1 -->
+														<PROCESSOR-CORE UUID="FC7D2F17D3084B6FA3E7EBCACABE6FE1" T="2023-03-24T09:50:09+01:00">
+															<SHORT-NAME>Core1</SHORT-NAME>
+														</PROCESSOR-CORE>
+													</CORES>
+												</PROCESSOR>
+											</PROCESSORS>
+										</MACHINE>
+										<!-- /com/testing/bt/MachineManifest/Machine_01_Design -->
+										<MACHINE-DESIGN T="2023-03-23T15:17:13+01:00" UUID="D678E1D40EEF4925A0FA2258538FC771">
+											<SHORT-NAME>Machine_01_Design</SHORT-NAME>
+											<COMMUNICATION-CONNECTORS>
+												<!-- /com/testing/bt/MachineManifest/Machine_01_Design/ipc_com_connector -->
+												<USER-DEFINED-COMMUNICATION-CONNECTOR T="2023-03-23T15:17:30+01:00" UUID="CB8D0101CE2C4FE48FF617D054462F56">
+													<SHORT-NAME>ipc_com_connector</SHORT-NAME>
+												</USER-DEFINED-COMMUNICATION-CONNECTOR>
+											</COMMUNICATION-CONNECTORS>
+										</MACHINE-DESIGN>
+									</ELEMENTS>
+								</AR-PACKAGE>
+								<!-- /com/testing/bt/ApplicationDesign -->
+								<AR-PACKAGE UUID="A2F67B43BA894483BE6952A85D0092D6" T="2023-03-23T13:45:29+01:00">
+									<SHORT-NAME>ApplicationDesign</SHORT-NAME>
+									<ELEMENTS>
+										<!-- /com/testing/bt/ApplicationDesign/app1 -->
+										<ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE UUID="D43FB1C6134E4A5F81CA32112BE4C57C" T="2023-03-23T13:46:25+01:00">
+											<SHORT-NAME>app1</SHORT-NAME>
+											<PORTS>
+												<!-- /com/testing/bt/ApplicationDesign/app1/pp_app1_event_ipc -->
+												<P-PORT-PROTOTYPE T="2023-03-23T17:26:30+01:00" UUID="E0168A5E2EA947CB8BACB855F4E4FF07">
+													<SHORT-NAME>pp_app1_event_ipc</SHORT-NAME>
+													<PROVIDED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/com/testing/bt/ApplicationDesign/interface_ipc</PROVIDED-INTERFACE-TREF>
+												</P-PORT-PROTOTYPE>
+											</PORTS>
+										</ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+										<!-- /com/testing/bt/ApplicationDesign/app2 -->
+										<ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE UUID="79201C3193FD4D96A9C9370E5008BD80" T="2023-03-23T14:07:08+01:00">
+											<SHORT-NAME>app2</SHORT-NAME>
+											<PORTS>
+												<!-- /com/testing/bt/ApplicationDesign/app2/rp_app2_event_ipc -->
+												<R-PORT-PROTOTYPE T="2023-03-23T17:30:09+01:00" UUID="784417BDE04C4FC091F59968EA94400C">
+													<SHORT-NAME>rp_app2_event_ipc</SHORT-NAME>
+													<REQUIRED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/com/testing/bt/ApplicationDesign/interface_ipc</REQUIRED-INTERFACE-TREF>
+												</R-PORT-PROTOTYPE>
+											</PORTS>
+										</ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+										<!-- /com/testing/bt/ApplicationDesign/app1Exec -->
+										<EXECUTABLE T="2023-03-23T14:08:46+01:00" UUID="3D890749DB68455E9A2474F27E57B6B7">
+											<SHORT-NAME>app1Exec</SHORT-NAME>
+											<BUILD-TYPE>BUILD-TYPE-DEBUG</BUILD-TYPE>
+											<REPORTING-BEHAVIOR>DOES-NOT-REPORT-EXECUTION-STATE</REPORTING-BEHAVIOR>
+											<!-- /com/testing/bt/ApplicationDesign/app1Exec/app1 -->
+											<ROOT-SW-COMPONENT-PROTOTYPE UUID="35B14353F4764750AEF08ACE4AE84348" T="2023-03-23T14:08:56+01:00">
+												<SHORT-NAME>app1</SHORT-NAME>
+												<APPLICATION-TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/com/testing/bt/ApplicationDesign/app1</APPLICATION-TYPE-TREF>
+											</ROOT-SW-COMPONENT-PROTOTYPE>
+											<VERSION>1.0.0</VERSION>
+										</EXECUTABLE>
+										<!-- /com/testing/bt/ApplicationDesign/app2Exec -->
+										<EXECUTABLE T="2023-03-23T14:10:36+01:00" UUID="971CF88DDA5A4330810913588D7DB92F">
+											<SHORT-NAME>app2Exec</SHORT-NAME>
+											<BUILD-TYPE>BUILD-TYPE-DEBUG</BUILD-TYPE>
+											<REPORTING-BEHAVIOR>DOES-NOT-REPORT-EXECUTION-STATE</REPORTING-BEHAVIOR>
+											<!-- /com/testing/bt/ApplicationDesign/app2Exec/app2 -->
+											<ROOT-SW-COMPONENT-PROTOTYPE UUID="2D3D1D7B74BC4A62A869B60101199910" T="2023-03-23T14:10:43+01:00">
+												<SHORT-NAME>app2</SHORT-NAME>
+												<APPLICATION-TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/com/testing/bt/ApplicationDesign/app2</APPLICATION-TYPE-TREF>
+											</ROOT-SW-COMPONENT-PROTOTYPE>
+											<VERSION>1.0.0</VERSION>
+										</EXECUTABLE>
+										<!-- /com/testing/bt/ApplicationDesign/interface_ipc -->
+										<SERVICE-INTERFACE T="2023-03-23T17:28:02+01:00" UUID="6AED43F4735E4887870A0E620EAAD7E5">
+											<SHORT-NAME>interface_ipc</SHORT-NAME>
+											<NAMESPACES>
+												<!-- /com/testing/bt/ApplicationDesign/interface_ipc/com -->
+												<SYMBOL-PROPS>
+													<SHORT-NAME>com</SHORT-NAME>
+													<SYMBOL>com</SYMBOL>
+												</SYMBOL-PROPS>
+												<!-- /com/testing/bt/ApplicationDesign/interface_ipc/testing -->
+												<SYMBOL-PROPS>
+													<SHORT-NAME>testing</SHORT-NAME>
+													<SYMBOL>testing</SYMBOL>
+												</SYMBOL-PROPS>
+											</NAMESPACES>
+											<EVENTS>
+												<!-- /com/testing/bt/ApplicationDesign/interface_ipc/event_ipc -->
+												<VARIABLE-DATA-PROTOTYPE T="2023-03-23T17:28:12+01:00" UUID="ADD77250E6B94FCFA0DB551B838E5F81">
+													<SHORT-NAME>event_ipc</SHORT-NAME>
+													<ADMIN-DATA>
+														<SDGS>
+															<SDG GID="VRTE">
+																<SDG GID="Chunk-Size-in-Bytes">
+																	<SD>8</SD>
+																</SDG>
+															</SDG>
+														</SDGS>
+													</ADMIN-DATA>
+													<TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/autosar/stdtypes/uint8_t</TYPE-TREF>
+												</VARIABLE-DATA-PROTOTYPE>
+											</EVENTS>
+											<FIELDS>
+												<!-- /com/testing/bt/ApplicationDesign/interface_ipc/field_ipc -->
+												<FIELD UUID="1E7BF1CE3F8745B0A49C1F9DC31F5921" T="2023-03-27T15:57:09+02:00">
+													<SHORT-NAME>field_ipc</SHORT-NAME>
+													<ADMIN-DATA>
+														<SDGS>
+															<SDG GID="VRTE">
+																<SDG GID="Chunk-Size-in-Bytes">
+																	<SD>24</SD>
+																</SDG>
+															</SDG>
+														</SDGS>
+													</ADMIN-DATA>
+													<TYPE-TREF DEST="ABSTRACT-IMPLEMENTATION-DATA-TYPE">/autosar/stdtypes/uint8_t</TYPE-TREF>
+													<HAS-GETTER>true</HAS-GETTER>
+													<HAS-NOTIFIER>true</HAS-NOTIFIER>
+													<HAS-SETTER>true</HAS-SETTER>
+												</FIELD>
+											</FIELDS>
+											<METHODS>
+												<!-- /com/testing/bt/ApplicationDesign/interface_ipc/method_ipc -->
+												<CLIENT-SERVER-OPERATION UUID="0D3C1C50D7AD453EB20301FC71AFE8F4" T="2023-03-27T08:46:40+02:00">
+													<SHORT-NAME>method_ipc</SHORT-NAME>
+													<ADMIN-DATA>
+														<SDGS>
+															<SDG GID="VRTE">
+																<SDG GID="Chunk-Size-in-Bytes">
+																	<SD>24</SD>
+																</SDG>
+															</SDG>
+														</SDGS>
+													</ADMIN-DATA>
+													<ARGUMENTS>
+														<!-- /com/testing/bt/ApplicationDesign/interface_ipc/method_ipc/InParam -->
+														<ARGUMENT-DATA-PROTOTYPE UUID="2AFF811669E943FBA8986B760D280806" T="2023-03-27T08:47:13+02:00">
+															<SHORT-NAME>InParam</SHORT-NAME>
+															<TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/autosar/stdtypes/uint8_t</TYPE-TREF>
+															<DIRECTION>IN</DIRECTION>
+														</ARGUMENT-DATA-PROTOTYPE>
+														<!-- /com/testing/bt/ApplicationDesign/interface_ipc/method_ipc/outParam -->
+														<ARGUMENT-DATA-PROTOTYPE UUID="292BE8133DA6461E86D0BBBB44ADB036" T="2023-03-27T08:49:31+02:00">
+															<SHORT-NAME>outParam</SHORT-NAME>
+															<TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/autosar/stdtypes/uint16_t</TYPE-TREF>
+															<DIRECTION>OUT</DIRECTION>
+														</ARGUMENT-DATA-PROTOTYPE>
+													</ARGUMENTS>
+												</CLIENT-SERVER-OPERATION>
+											</METHODS>
+										</SERVICE-INTERFACE>
+									</ELEMENTS>
+								</AR-PACKAGE>
+								<!-- /com/testing/bt/ExecutionManifest -->
+								<AR-PACKAGE UUID="380E9BF7B2914FB2BA8E47C68C206664" T="2023-03-23T14:08:13+01:00">
+									<SHORT-NAME>ExecutionManifest</SHORT-NAME>
+									<ELEMENTS>
+										<!-- /com/testing/bt/ExecutionManifest/app1 -->
+										<PROCESS UUID="3B2FBEA61F2E472BA203EFF55D520267" T="2023-03-23T14:12:44+01:00">
+											<SHORT-NAME>app1</SHORT-NAME>
+											<EXECUTABLE-REF DEST="EXECUTABLE">/com/testing/bt/ApplicationDesign/app1Exec</EXECUTABLE-REF>
+										</PROCESS>
+										<!-- /com/testing/bt/ExecutionManifest/app2 -->
+										<PROCESS UUID="2BC4476CA6CD40F790CAE4834AAFD257" T="2023-03-23T14:35:18+01:00">
+											<SHORT-NAME>app2</SHORT-NAME>
+											<EXECUTABLE-REF DEST="EXECUTABLE">/com/testing/bt/ApplicationDesign/app2Exec</EXECUTABLE-REF>
+										</PROCESS>
+										<!-- /com/testing/bt/ExecutionManifest/app1_to_machine_01 -->
+										<PROCESS-TO-MACHINE-MAPPING-SET T="2023-03-23T14:15:13+01:00" UUID="B80A828A4C3C4674A343C71457E91937">
+											<SHORT-NAME>app1_to_machine_01</SHORT-NAME>
+											<PROCESS-TO-MACHINE-MAPPINGS>
+												<!-- /com/testing/bt/ExecutionManifest/app1_to_machine_01/app1_to_machine_01 -->
+												<PROCESS-TO-MACHINE-MAPPING T="2023-03-23T14:15:50+01:00" UUID="C222FE9296AD4089B9A89DD38528B812">
+													<SHORT-NAME>app1_to_machine_01</SHORT-NAME>
+													<MACHINE-REF DEST="MACHINE-DESIGN">/com/testing/bt/MachineManifest/Machine_01_Design</MACHINE-REF>
+													<PROCESS-REF DEST="PROCESS">/com/testing/bt/ExecutionManifest/app1</PROCESS-REF>
+												</PROCESS-TO-MACHINE-MAPPING>
+											</PROCESS-TO-MACHINE-MAPPINGS>
+										</PROCESS-TO-MACHINE-MAPPING-SET>
+										<!-- /com/testing/bt/ExecutionManifest/app2_to_machine_01 -->
+										<PROCESS-TO-MACHINE-MAPPING-SET T="2023-03-23T15:01:33+01:00" UUID="6956CEFDAE9C46AF96F91B5DE5572C34">
+											<SHORT-NAME>app2_to_machine_01</SHORT-NAME>
+											<PROCESS-TO-MACHINE-MAPPINGS>
+												<!-- /com/testing/bt/ExecutionManifest/app2_to_machine_01/app2_to_machine_01 -->
+												<PROCESS-TO-MACHINE-MAPPING T="2023-03-23T15:01:56+01:00" UUID="A5586CDE51AF441CA1CD8BF8A0705443">
+													<SHORT-NAME>app2_to_machine_01</SHORT-NAME>
+													<MACHINE-REF DEST="MACHINE-DESIGN">/com/testing/bt/MachineManifest/Machine_01_Design</MACHINE-REF>
+													<PROCESS-REF DEST="PROCESS">/com/testing/bt/ExecutionManifest/app2</PROCESS-REF>
+												</PROCESS-TO-MACHINE-MAPPING>
+											</PROCESS-TO-MACHINE-MAPPINGS>
+										</PROCESS-TO-MACHINE-MAPPING-SET>
+									</ELEMENTS>
+								</AR-PACKAGE>
+								<!-- /com/testing/bt/ServiceInstanceManifest -->
+								<AR-PACKAGE UUID="11C79FE0421147A3BAD402AC5F5C6D1E" T="2023-03-23T15:08:14+01:00">
+									<SHORT-NAME>ServiceInstanceManifest</SHORT-NAME>
+									<AR-PACKAGES>
+										<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment -->
+										<AR-PACKAGE T="2023-03-24T09:47:16+01:00" UUID="FDC5A5AEAE5D4176902417E9C3F6C237">
+											<SHORT-NAME>IPC_Deployment</SHORT-NAME>
+											<AR-PACKAGES>
+												<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/provided -->
+												<AR-PACKAGE UUID="6F7186F514FA429F8C0C99269D165F59" T="2023-03-24T11:12:20+01:00">
+													<SHORT-NAME>provided</SHORT-NAME>
+													<ELEMENTS>
+														<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/provided/interface_ipc -->
+														<PROVIDED-USER-DEFINED-SERVICE-INSTANCE UUID="2C48D54BB06642FD81009B8C3FAE8A91" T="2023-03-24T11:16:21+01:00">
+															<SHORT-NAME>interface_ipc</SHORT-NAME>
+															<ADMIN-DATA>
+																<SDGS>
+																	<SDG GID="VRTE">
+																		<SDG GID="Service-Instance-ID">
+																			<SD>1</SD>
+																		</SDG>
+																	</SDG>
+																</SDGS>
+															</ADMIN-DATA>
+															<E-2-E-EVENT-PROTECTION-PROPSS>
+																<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/provided/interface_ipc/EndToEndEventProtectionProps -->
+																<END-2-END-EVENT-PROTECTION-PROPS UUID="CA2BDC95FDB34DCCAF56301DFA47C88C" T="2023-03-27T15:32:16+02:00">
+																	<SHORT-NAME>EndToEndEventProtectionProps</SHORT-NAME>
+																	<DATA-IDS>
+																		<DATA-ID>1</DATA-ID>
+																	</DATA-IDS>
+																	<E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/com/testing/bt/ServiceInstanceManifest/EndToEndProtection/EndToEndProtectionProfiles/Profil5</E-2-E-PROFILE-CONFIGURATION-REF>
+																	<EVENT-REF DEST="USER-DEFINED-EVENT-DEPLOYMENT">/com/testing/bt/ServiceInstanceManifest/IPC_Deployment/ServiceInterfaceDeployment/interface_ipc/event_ipc</EVENT-REF>
+																	<MAX-DATA-LENGTH>8</MAX-DATA-LENGTH>
+																	<MIN-DATA-LENGTH>8</MIN-DATA-LENGTH>
+																</END-2-END-EVENT-PROTECTION-PROPS>
+																<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/provided/interface_ipc/EndToEndFieldNotifierProtectionProps -->
+																<END-2-END-EVENT-PROTECTION-PROPS UUID="E8F02C8660D044A2B7B809D77F066810" T="2023-03-27T17:01:56+02:00">
+																	<SHORT-NAME>EndToEndFieldNotifierProtectionProps</SHORT-NAME>
+																	<DATA-IDS>
+																		<DATA-ID>33</DATA-ID>
+																	</DATA-IDS>
+																	<E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/com/testing/bt/ServiceInstanceManifest/EndToEndProtection/EndToEndProtectionProfiles/Profil5</E-2-E-PROFILE-CONFIGURATION-REF>
+																	<EVENT-REF DEST="USER-DEFINED-EVENT-DEPLOYMENT">/com/testing/bt/ServiceInstanceManifest/IPC_Deployment/ServiceInterfaceDeployment/interface_ipc/field_ipc/notifier</EVENT-REF>
+																	<MAX-DATA-LENGTH>8</MAX-DATA-LENGTH>
+																	<MIN-DATA-LENGTH>8</MIN-DATA-LENGTH>
+																</END-2-END-EVENT-PROTECTION-PROPS>
+															</E-2-E-EVENT-PROTECTION-PROPSS>
+															<E-2-E-METHOD-PROTECTION-PROPSS>
+																<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/provided/interface_ipc/EndToEndMethodProtectionProps -->
+																<END-2-END-METHOD-PROTECTION-PROPS UUID="F3145F3047F04898A57A5DE3F0A6ED53" T="2023-03-27T15:47:23+02:00">
+																	<SHORT-NAME>EndToEndMethodProtectionProps</SHORT-NAME>
+																	<DATA-IDS>
+																		<DATA-ID>2</DATA-ID>
+																	</DATA-IDS>
+																	<E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/com/testing/bt/ServiceInstanceManifest/EndToEndProtection/EndToEndProtectionProfiles/Profil4m</E-2-E-PROFILE-CONFIGURATION-REF>
+																	<MAX-DATA-LENGTH>24</MAX-DATA-LENGTH>
+																	<METHOD-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/com/testing/bt/ServiceInstanceManifest/IPC_Deployment/ServiceInterfaceDeployment/interface_ipc/method_ipc</METHOD-REF>
+																	<MIN-DATA-LENGTH>24</MIN-DATA-LENGTH>
+																</END-2-END-METHOD-PROTECTION-PROPS>
+																<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/provided/interface_ipc/EndToEndFieldSetterProtectionProps -->
+																<END-2-END-METHOD-PROTECTION-PROPS UUID="DE3769A5D27D465392380F07298A9B69" T="2023-03-27T17:10:28+02:00">
+																	<SHORT-NAME>EndToEndFieldSetterProtectionProps</SHORT-NAME>
+																	<DATA-IDS>
+																		<DATA-ID>22</DATA-ID>
+																	</DATA-IDS>
+																	<E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/com/testing/bt/ServiceInstanceManifest/EndToEndProtection/EndToEndProtectionProfiles/Profil4m</E-2-E-PROFILE-CONFIGURATION-REF>
+																	<MAX-DATA-LENGTH>8</MAX-DATA-LENGTH>
+																	<METHOD-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/com/testing/bt/ServiceInstanceManifest/IPC_Deployment/ServiceInterfaceDeployment/interface_ipc/field_ipc/setter</METHOD-REF>
+																	<MIN-DATA-LENGTH>8</MIN-DATA-LENGTH>
+																</END-2-END-METHOD-PROTECTION-PROPS>
+																<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/provided/interface_ipc/EndToEndFieldGetterProtectionProps -->
+																<END-2-END-METHOD-PROTECTION-PROPS UUID="E0070DACBDE147AABCAB441BF4091A9D" T="2023-03-27T17:10:58+02:00">
+																	<SHORT-NAME>EndToEndFieldGetterProtectionProps</SHORT-NAME>
+																	<DATA-IDS>
+																		<DATA-ID>44</DATA-ID>
+																	</DATA-IDS>
+																	<E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/com/testing/bt/ServiceInstanceManifest/EndToEndProtection/EndToEndProtectionProfiles/Profil4m</E-2-E-PROFILE-CONFIGURATION-REF>
+																	<MAX-DATA-LENGTH>8</MAX-DATA-LENGTH>
+																	<METHOD-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/com/testing/bt/ServiceInstanceManifest/IPC_Deployment/ServiceInterfaceDeployment/interface_ipc/field_ipc/getter</METHOD-REF>
+																	<MIN-DATA-LENGTH>8</MIN-DATA-LENGTH>
+																</END-2-END-METHOD-PROTECTION-PROPS>
+															</E-2-E-METHOD-PROTECTION-PROPSS>
+															<SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/bt/ServiceInstanceManifest/IPC_Deployment/ServiceInterfaceDeployment/interface_ipc</SERVICE-INTERFACE-DEPLOYMENT-REF>
+														</PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+														<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/provided/interface_ipc_to_pp_app1_interface_ipc -->
+														<SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING T="2023-03-24T11:25:23+01:00" UUID="0B1E4A48898E4780B716D3ACAC883CCA">
+															<SHORT-NAME>interface_ipc_to_pp_app1_interface_ipc</SHORT-NAME>
+															<PORT-PROTOTYPE-IREF>
+																<TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/ApplicationDesign/app1/pp_app1_event_ipc</TARGET-PORT-PROTOTYPE-REF>
+															</PORT-PROTOTYPE-IREF>
+															<PROCESS-REF DEST="PROCESS">/com/testing/bt/ExecutionManifest/app1</PROCESS-REF>
+															<SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/ServiceInstanceManifest/IPC_Deployment/provided/interface_ipc</SERVICE-INSTANCE-REF>
+														</SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+														<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/provided/interface_ipc_to_machine_01 -->
+														<USER-DEFINED-SERVICE-INSTANCE-TO-MACHINE-MAPPING T="2023-03-24T11:17:29+01:00" UUID="86D2BCDA380744F984E6192D0D555CCC">
+															<SHORT-NAME>interface_ipc_to_machine_01</SHORT-NAME>
+															<COMMUNICATION-CONNECTOR-REF DEST="USER-DEFINED-COMMUNICATION-CONNECTOR">/com/testing/bt/MachineManifest/Machine_01_Design/ipc_com_connector</COMMUNICATION-CONNECTOR-REF>
+															<SERVICE-INSTANCE-REFS>
+																<SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/ServiceInstanceManifest/IPC_Deployment/provided/interface_ipc</SERVICE-INSTANCE-REF>
+															</SERVICE-INSTANCE-REFS>
+														</USER-DEFINED-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+													</ELEMENTS>
+												</AR-PACKAGE>
+												<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/required -->
+												<AR-PACKAGE UUID="99D3E7365A8B4E4C8CC526B724FBEA99" T="2023-03-24T11:12:28+01:00">
+													<SHORT-NAME>required</SHORT-NAME>
+													<ELEMENTS>
+														<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/required/interface_ipc -->
+														<REQUIRED-USER-DEFINED-SERVICE-INSTANCE UUID="E31434B3976E457782321E048154D07E" T="2023-03-24T11:20:06+01:00">
+															<SHORT-NAME>interface_ipc</SHORT-NAME>
+															<ADMIN-DATA>
+																<SDGS>
+																	<SDG GID="VRTE">
+																		<SDG GID="Service-Instance-ID">
+																			<SD>1</SD>
+																		</SDG>
+																		<SDG GID="Required-Minor-Version">
+																			<SD>15</SD>
+																		</SDG>
+																		<SDG GID="Version-driven-find-behaviour">
+																			<SD>EXACT-OR-ANY-MINOR-VERSION</SD>
+																		</SDG>
+																		<SDG GID="Blacklisted-Versions">
+																			<SDG GID="Service-Version">
+																				<SDG GID="Major-Version">
+																					<SD>14</SD>
+																				</SDG>
+																				<SDG GID="Minor-Version">
+																					<SD>1</SD>
+																				</SDG>
+																			</SDG>
+																		</SDG>
+																	</SDG>
+																</SDGS>
+															</ADMIN-DATA>
+															<E-2-E-EVENT-PROTECTION-PROPSS>
+																<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/required/interface_ipc/EndToEndEventProtectionProps -->
+																<END-2-END-EVENT-PROTECTION-PROPS UUID="2CA4C6BEB702487EB8044DEF66A7162C" T="2023-03-27T15:41:21+02:00">
+																	<SHORT-NAME>EndToEndEventProtectionProps</SHORT-NAME>
+																	<DATA-IDS>
+																		<DATA-ID>1</DATA-ID>
+																	</DATA-IDS>
+																	<E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/com/testing/bt/ServiceInstanceManifest/EndToEndProtection/EndToEndProtectionProfiles/Profil5</E-2-E-PROFILE-CONFIGURATION-REF>
+																	<EVENT-REF DEST="USER-DEFINED-EVENT-DEPLOYMENT">/com/testing/bt/ServiceInstanceManifest/IPC_Deployment/ServiceInterfaceDeployment/interface_ipc/event_ipc</EVENT-REF>
+																	<MAX-DATA-LENGTH>8</MAX-DATA-LENGTH>
+																	<MIN-DATA-LENGTH>8</MIN-DATA-LENGTH>
+																</END-2-END-EVENT-PROTECTION-PROPS>
+																<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/required/interface_ipc/EndToEndFieldNotifierProtectionProps -->
+																<END-2-END-EVENT-PROTECTION-PROPS UUID="BF204712B71E48ECB6B904D68CA1CEF0" T="2023-03-27T17:14:31+02:00">
+																	<SHORT-NAME>EndToEndFieldNotifierProtectionProps</SHORT-NAME>
+																	<DATA-IDS>
+																		<DATA-ID>33</DATA-ID>
+																	</DATA-IDS>
+																	<E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/com/testing/bt/ServiceInstanceManifest/EndToEndProtection/EndToEndProtectionProfiles/Profil5</E-2-E-PROFILE-CONFIGURATION-REF>
+																	<EVENT-REF DEST="USER-DEFINED-EVENT-DEPLOYMENT">/com/testing/bt/ServiceInstanceManifest/IPC_Deployment/ServiceInterfaceDeployment/interface_ipc/field_ipc/notifier</EVENT-REF>
+																	<MAX-DATA-LENGTH>8</MAX-DATA-LENGTH>
+																	<MIN-DATA-LENGTH>8</MIN-DATA-LENGTH>
+																</END-2-END-EVENT-PROTECTION-PROPS>
+															</E-2-E-EVENT-PROTECTION-PROPSS>
+															<E-2-E-METHOD-PROTECTION-PROPSS>
+																<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/required/interface_ipc/EndToEndMethodProtectionProps -->
+																<END-2-END-METHOD-PROTECTION-PROPS UUID="6FD3A7C7100D476886AB80AD0BE1AD8A" T="2023-03-27T15:55:31+02:00">
+																	<SHORT-NAME>EndToEndMethodProtectionProps</SHORT-NAME>
+																	<DATA-IDS>
+																		<DATA-ID>2</DATA-ID>
+																	</DATA-IDS>
+																	<MAX-DATA-LENGTH>24</MAX-DATA-LENGTH>
+																	<METHOD-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/com/testing/bt/ServiceInstanceManifest/IPC_Deployment/ServiceInterfaceDeployment/interface_ipc/method_ipc</METHOD-REF>
+																	<MIN-DATA-LENGTH>24</MIN-DATA-LENGTH>
+																</END-2-END-METHOD-PROTECTION-PROPS>
+																<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/required/interface_ipc/EndToEndFieldSetterProtectionProps -->
+																<END-2-END-METHOD-PROTECTION-PROPS UUID="928B36203EAA491FA8F10A529407D3E7" T="2023-03-27T17:15:37+02:00">
+																	<SHORT-NAME>EndToEndFieldSetterProtectionProps</SHORT-NAME>
+																	<DATA-IDS>
+																		<DATA-ID>22</DATA-ID>
+																	</DATA-IDS>
+																	<E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/com/testing/bt/ServiceInstanceManifest/EndToEndProtection/EndToEndProtectionProfiles/Profil4m</E-2-E-PROFILE-CONFIGURATION-REF>
+																	<MAX-DATA-LENGTH>8</MAX-DATA-LENGTH>
+																	<MIN-DATA-LENGTH>8</MIN-DATA-LENGTH>
+																</END-2-END-METHOD-PROTECTION-PROPS>
+																<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/required/interface_ipc/EndToEndFieldGetterProtectionProps -->
+																<END-2-END-METHOD-PROTECTION-PROPS UUID="861337C282E04CF990C2AB97C360EC09" T="2023-03-27T17:15:44+02:00">
+																	<SHORT-NAME>EndToEndFieldGetterProtectionProps</SHORT-NAME>
+																	<DATA-IDS>
+																		<DATA-ID>44</DATA-ID>
+																	</DATA-IDS>
+																	<E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/com/testing/bt/ServiceInstanceManifest/EndToEndProtection/EndToEndProtectionProfiles/Profil4m</E-2-E-PROFILE-CONFIGURATION-REF>
+																	<MAX-DATA-LENGTH>8</MAX-DATA-LENGTH>
+																	<MIN-DATA-LENGTH>8</MIN-DATA-LENGTH>
+																</END-2-END-METHOD-PROTECTION-PROPS>
+															</E-2-E-METHOD-PROTECTION-PROPSS>
+															<SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/bt/ServiceInstanceManifest/IPC_Deployment/ServiceInterfaceDeployment/interface_ipc</SERVICE-INTERFACE-DEPLOYMENT-REF>
+														</REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+														<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/required/interface_ipc_to_rp_app1_interface_ipc -->
+														<SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING T="2023-03-24T11:26:43+01:00" UUID="50D3035B6F3348EA920D1E2748FBDD62">
+															<SHORT-NAME>interface_ipc_to_rp_app1_interface_ipc</SHORT-NAME>
+															<PORT-PROTOTYPE-IREF>
+																<TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/ApplicationDesign/app2/rp_app2_event_ipc</TARGET-PORT-PROTOTYPE-REF>
+															</PORT-PROTOTYPE-IREF>
+															<PROCESS-REF DEST="PROCESS">/com/testing/bt/ExecutionManifest/app2</PROCESS-REF>
+															<SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/ServiceInstanceManifest/IPC_Deployment/required/interface_ipc</SERVICE-INSTANCE-REF>
+														</SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+														<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/required/interface_ipc_o_machine_01 -->
+														<USER-DEFINED-SERVICE-INSTANCE-TO-MACHINE-MAPPING T="2023-03-24T11:27:56+01:00" UUID="1F33D7ECFD14407888BE016CB8A89750">
+															<SHORT-NAME>interface_ipc_o_machine_01</SHORT-NAME>
+															<COMMUNICATION-CONNECTOR-REF DEST="USER-DEFINED-COMMUNICATION-CONNECTOR">/com/testing/bt/MachineManifest/Machine_01_Design/ipc_com_connector</COMMUNICATION-CONNECTOR-REF>
+															<SERVICE-INSTANCE-REFS>
+																<SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/ServiceInstanceManifest/IPC_Deployment/required/interface_ipc</SERVICE-INSTANCE-REF>
+															</SERVICE-INSTANCE-REFS>
+														</USER-DEFINED-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+													</ELEMENTS>
+												</AR-PACKAGE>
+												<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/ServiceInterfaceDeployment -->
+												<AR-PACKAGE UUID="785016D2B68141D3852DAF02AC6E8E9C" T="2023-03-24T11:13:33+01:00">
+													<SHORT-NAME>ServiceInterfaceDeployment</SHORT-NAME>
+													<ELEMENTS>
+														<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/ServiceInterfaceDeployment/interface_ipc -->
+														<USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT T="2023-03-24T11:13:55+01:00" UUID="F4EE007FDCEF47CD9149E195105AF40D">
+															<SHORT-NAME>interface_ipc</SHORT-NAME>
+															<ADMIN-DATA>
+																<SDGS>
+																	<SDG GID="VRTE">
+																		<SDG GID="Service-Interface-ID">
+																			<SD>1</SD>
+																		</SDG>
+																		<SDG GID="Major-Version">
+																			<SD>15</SD>
+																		</SDG>
+																		<SDG GID="Minor-Version">
+																			<SD>15</SD>
+																		</SDG>
+																	</SDG>
+																</SDGS>
+															</ADMIN-DATA>
+															<EVENT-DEPLOYMENTS>
+																<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/ServiceInterfaceDeployment/interface_ipc/event_ipc -->
+																<USER-DEFINED-EVENT-DEPLOYMENT UUID="09AB58CF78AE40C4AB8C19C78080DE4A" T="2023-03-24T11:14:43+01:00">
+																	<SHORT-NAME>event_ipc</SHORT-NAME>
+																	<ADMIN-DATA>
+																		<SDGS>
+																			<SDG GID="VRTE">
+																				<SDG GID="Event-ID">
+																					<SD>15</SD>
+																				</SDG>
+																			</SDG>
+																		</SDGS>
+																	</ADMIN-DATA>
+																	<EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/ApplicationDesign/interface_ipc/event_ipc</EVENT-REF>
+																</USER-DEFINED-EVENT-DEPLOYMENT>
+															</EVENT-DEPLOYMENTS>
+															<FIELD-DEPLOYMENTS>
+																<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/ServiceInterfaceDeployment/interface_ipc/field_ipc -->
+																<USER-DEFINED-FIELD-DEPLOYMENT UUID="848C55AF975E4525815E871A91D97D7B" T="2023-03-27T15:59:06+02:00">
+																	<SHORT-NAME>field_ipc</SHORT-NAME>
+																	<FIELD-REF DEST="FIELD">/com/testing/bt/ApplicationDesign/interface_ipc/field_ipc</FIELD-REF>
+																	<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/ServiceInterfaceDeployment/interface_ipc/field_ipc/getter -->
+																	<GET>
+																		<SHORT-NAME>getter</SHORT-NAME>
+																		<ADMIN-DATA>
+																			<SDGS>
+																				<SDG GID="VRTE">
+																					<SDG GID="Method-ID">
+																						<SD>25</SD>
+																					</SDG>
+																				</SDG>
+																			</SDGS>
+																		</ADMIN-DATA>
+																	</GET>
+																	<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/ServiceInterfaceDeployment/interface_ipc/field_ipc/notifier -->
+																	<NOTIFIER>
+																		<SHORT-NAME>notifier</SHORT-NAME>
+																		<ADMIN-DATA>
+																		<SDGS>
+																			<SDG GID="VRTE">
+																				<SDG GID="Event-ID">
+																					<SD>16</SD>
+																				</SDG>
+																			</SDG>
+																		</SDGS>
+																	</ADMIN-DATA>
+																	</NOTIFIER>
+																	<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/ServiceInterfaceDeployment/interface_ipc/field_ipc/setter -->
+																	<SET>
+																		<SHORT-NAME>setter</SHORT-NAME>
+																		<ADMIN-DATA>
+																			<SDGS>
+																				<SDG GID="VRTE">
+																					<SDG GID="Method-ID">
+																						<SD>24</SD>
+																					</SDG>
+																				</SDG>
+																			</SDGS>
+																		</ADMIN-DATA>
+																	</SET>
+																</USER-DEFINED-FIELD-DEPLOYMENT>
+															</FIELD-DEPLOYMENTS>
+															<METHOD-DEPLOYMENTS>
+																<!-- /com/testing/bt/ServiceInstanceManifest/IPC_Deployment/ServiceInterfaceDeployment/interface_ipc/method_ipc -->
+																<USER-DEFINED-METHOD-DEPLOYMENT T="2023-03-27T09:02:12+02:00" UUID="2CFFF43CA0B2400BA15F098027626588">
+																	<SHORT-NAME>method_ipc</SHORT-NAME>
+																	<ADMIN-DATA>
+																		<SDGS>
+																			<SDG GID="VRTE">
+																				<SDG GID="Method-ID">
+																					<SD>23</SD>
+																				</SDG>
+																			</SDG>
+																		</SDGS>
+																	</ADMIN-DATA>
+																	<METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/testing/bt/ApplicationDesign/interface_ipc/method_ipc</METHOD-REF>
+																</USER-DEFINED-METHOD-DEPLOYMENT>
+															</METHOD-DEPLOYMENTS>
+															<SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/ApplicationDesign/interface_ipc</SERVICE-INTERFACE-REF>
+														</USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+													</ELEMENTS>
+												</AR-PACKAGE>
+											</AR-PACKAGES>
+										</AR-PACKAGE>
+										<!-- /com/testing/bt/ServiceInstanceManifest/EndToEndProtection -->
+										<AR-PACKAGE UUID="41D755A4CECA4B21BC4F98F0BF8D2871" T="2023-03-27T15:34:51+02:00">
+											<SHORT-NAME>EndToEndProtection</SHORT-NAME>
+											<ELEMENTS>
+												<!-- /com/testing/bt/ServiceInstanceManifest/EndToEndProtection/EndToEndProtectionProfiles -->
+												<E-2-E-PROFILE-CONFIGURATION-SET T="2023-03-27T15:35:17+02:00" UUID="025558C7A1EE459DA945AE68AA5D053B">
+													<SHORT-NAME>EndToEndProtectionProfiles</SHORT-NAME>
+													<E-2-E-PROFILE-CONFIGURATIONS>
+														<!-- /com/testing/bt/ServiceInstanceManifest/EndToEndProtection/EndToEndProtectionProfiles/Profil5 -->
+														<E-2-E-PROFILE-CONFIGURATION UUID="D0E6800176424C11B3DB281CE3EF5685" T="2023-03-27T15:36:22+02:00">
+															<SHORT-NAME>Profil5</SHORT-NAME>
+															<CLEAR-FROM-VALID-TO-INVALID>true</CLEAR-FROM-VALID-TO-INVALID>
+															<MAX-DELTA-COUNTER>5</MAX-DELTA-COUNTER>
+															<MAX-ERROR-STATE-INIT>3</MAX-ERROR-STATE-INIT>
+															<MAX-ERROR-STATE-INVALID>3</MAX-ERROR-STATE-INVALID>
+															<MAX-ERROR-STATE-VALID>3</MAX-ERROR-STATE-VALID>
+															<MIN-OK-STATE-INIT>5</MIN-OK-STATE-INIT>
+															<MIN-OK-STATE-INVALID>5</MIN-OK-STATE-INVALID>
+															<MIN-OK-STATE-VALID>5</MIN-OK-STATE-VALID>
+															<PROFILE-NAME>PROFIL_05</PROFILE-NAME>
+															<WINDOW-SIZE-INIT>30</WINDOW-SIZE-INIT>
+															<WINDOW-SIZE-INVALID>30</WINDOW-SIZE-INVALID>
+															<WINDOW-SIZE-VALID>30</WINDOW-SIZE-VALID>
+														</E-2-E-PROFILE-CONFIGURATION>
+														<!-- /com/testing/bt/ServiceInstanceManifest/EndToEndProtection/EndToEndProtectionProfiles/Profil4m -->
+														<E-2-E-PROFILE-CONFIGURATION UUID="628D822E803440FB842E1BBBD2905A4D" T="2023-03-27T15:44:52+02:00">
+															<SHORT-NAME>Profil4m</SHORT-NAME>
+															<CLEAR-FROM-VALID-TO-INVALID>true</CLEAR-FROM-VALID-TO-INVALID>
+															<MAX-DELTA-COUNTER>1</MAX-DELTA-COUNTER>
+															<MAX-ERROR-STATE-INIT>3</MAX-ERROR-STATE-INIT>
+															<MAX-ERROR-STATE-INVALID>3</MAX-ERROR-STATE-INVALID>
+															<MAX-ERROR-STATE-VALID>3</MAX-ERROR-STATE-VALID>
+															<MIN-OK-STATE-INIT>5</MIN-OK-STATE-INIT>
+															<MIN-OK-STATE-INVALID>5</MIN-OK-STATE-INVALID>
+															<MIN-OK-STATE-VALID>5</MIN-OK-STATE-VALID>
+															<PROFILE-NAME>PROFIL_04m</PROFILE-NAME>
+															<WINDOW-SIZE-INIT>30</WINDOW-SIZE-INIT>
+															<WINDOW-SIZE-INVALID>30</WINDOW-SIZE-INVALID>
+															<WINDOW-SIZE-VALID>30</WINDOW-SIZE-VALID>
+														</E-2-E-PROFILE-CONFIGURATION>
+													</E-2-E-PROFILE-CONFIGURATIONS>
+												</E-2-E-PROFILE-CONFIGURATION-SET>
+											</ELEMENTS>
+										</AR-PACKAGE>
+									</AR-PACKAGES>
+								</AR-PACKAGE>
+							</AR-PACKAGES>
+						</AR-PACKAGE>
+					</AR-PACKAGES>
+				</AR-PACKAGE>
+			</AR-PACKAGES>
+		</AR-PACKAGE>
+	</AR-PACKAGES>
+</AUTOSAR>

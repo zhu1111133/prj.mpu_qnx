@@ -1,0 +1,183 @@
+@startuml
+'Copyright (c) 2024 ETAS GmbH. All rights reserved.
+
+participant "Swc1::\nAuthenticationApplication" as asw
+participant "ara::diag::\nDiagnosticServiceDynamicAccessList" as dynamicAccessList
+participant "ara::diag::\nDiagnosticServiceDynamicAccessList::Impl" as dynamicAccessListImpl
+participant "ara::diag::\nDynamicAccessListDiagServiceBuilder" as dynamicAccessListBuilder
+participant "ara::diag::\nDynamicAccessListDiagServiceBuilder::Impl" as dynamicAccessListBuilderImpl
+
+== Creating a dynamic access list ==
+
+create dynamicAccessList
+asw -> dynamicAccessList++: ara::diag::DiagnosticServiceDynamicAccessList()
+   dynamicAccessList -> dynamicAccessListImpl++: Impl()
+   return
+return
+
+asw -> dynamicAccessList++: Reserve(maxNumberOfPatterns, 4U)
+note right
+   Reserve the maximum number of patterns that will be added in this list.
+   This is to do a pre-allocatio of memory. If the application still wants
+   to add more patterns, it can do so.
+end note
+   dynamicAccessList -> dynamicAccessListImpl++: m_impl_sp->Reserve(f_maxNumberOfPatterns)
+      dynamicAccessListImpl -> dynamicAccessListImpl: m_dynamicAccessList.reserve(f_maxNumberOfPatterns)
+   return
+return
+
+asw -> dynamicAccessList++: serviceBuilder = MakeServiceBuilder(sid=0x34)
+   create dynamicAccessListBuilder
+   dynamicAccessList -> dynamicAccessListBuilder++: dynamicAccessListServiceBuilder = ara::diag::DynamicAccessListDiagServiceBuilder(sid, m_impl_sp->getDynamicAccessListRef())
+   note left
+      The serialized vector is a vector of struct containing the byte pattern and its associated validity pattern.
+      This vector contains all the patterns. After the Build() is called, final DynamicAccessList will be built using this vector.
+   end note
+      dynamicAccessListBuilder -> dynamicAccessListBuilderImpl++: Impl(sid, f_dynamicAccessListRef)
+         dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl : m_dynamicAccessListRef = f_dynamicAccessListRef
+         dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl : dynamicAccessListElement.bytePattern.push_back(0x34), dynamicAccessListElement.byteMatchOperationPattern.push_back(enMatch)
+         note right
+               Create new local element dynamicAccessListElement of ara::diag::DynamicAccessListType and fill the pattern in the same.
+            end note
+         dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl : m_dynamicAccessList.push_back(dynamicAccessListElement)
+         note right
+            Create new entry inside Dynamic Access List((m_dynamicAccessList)).
+         end note
+      return
+   return
+return serviceBuilder
+
+asw -> dynamicAccessList++: serviceBuilder = MakeServiceBuilder(serviceHead = ara::core::span<std::uint8_t>(0x22, 0xF1, 0x90))
+   create dynamicAccessListBuilder
+   dynamicAccessList -> dynamicAccessListBuilder++: dynamicAccessListServiceBuilder = ara::diag::DynamicAccessListDiagServiceBuilder(sid, m_impl_sp->getDynamicAccessListRef())
+   note left
+      The serialized vector is a vector of struct containing the byte pattern and its associated validity pattern.
+      This vector contains all the patterns. After the Build() is called, final DynamicAccessList will be built using this vector.
+   end note
+      dynamicAccessListBuilder -> dynamicAccessListBuilderImpl++: Impl(serviceHead, f_dynamicAccessListRef)
+         dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl : m_dynamicAccessListRef = f_dynamicAccessListRef
+         alt ((serviceHead.empty() == true) or (serviceHead.size() > 4))
+            dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl : Discard the pattern.
+            note right
+               Add error log mentioning that, Service request size exceeds the maximum allowed size of 4 bytes. This request will not be added to DynamicAccessList.
+            end note
+         else else
+            dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl : dynamicAccessListElement.bytePattern.insert(dynamicAccessListElement.bytePattern.end(), serviceHead.begin(), serviceHead.end()), 
+            note right
+               Create new local element dynamicAccessListElement of ara::diag::DynamicAccessListType and fill the pattern in the same.
+            end note
+            dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl : dynamicAccessListElement.byteMatchOperationPattern.resize(serviceHead.size(), enMatch) 
+            dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl : m_dynamicAccessList.push_back(dynamicAccessListElement)
+            note right
+               Create new entry of dynamicAccessListElement inside Dynamic Access List(m_dynamicAccessList).
+            end note
+         end
+      return
+   return
+return serviceBuilder
+
+asw -> dynamicAccessListBuilder++: Add(byteString = ara::core::span<std::uint8_t>(0x22, 0xF1, 0x90))
+   note right
+      Add a dynamic access list pattern using ara::diag::DynamicAccessListDiagServiceBuilder::ByteString (ara::core::Span<Byte>).
+      Call to Add() starts a new pattern and implicitly finishes up the previous one.
+   end note
+   dynamicAccessListBuilder -> dynamicAccessListBuilderImpl++: Impl->Add(byteString)
+      alt (byteString.empty() or (byteString.size() > 4))
+         dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl : Discard the pattern.
+         note right
+            Add error log mentioning that, Service request size exceeds the maximum allowed size of 4 bytes. This request will not be added to DynamicAccessList.
+         end note
+      else byteString has valid service
+         dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl : dynamicAccessListElement.bytePattern.insert(dynamicAccessListElement.bytePattern.end(), serviceHead.begin(), serviceHead.end()), 
+         note right
+            Create new local element dynamicAccessListElement of ara::diag::DynamicAccessListType and fill the pattern in the same.
+         end note
+         dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl : dynamicAccessListElement.byteMatchOperationPattern.resize(serviceHead.size(), enMatch) 
+         dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl : m_dynamicAccessList.push_back(dynamicAccessListElement)
+         note right
+            Create new entry of dynamicAccessListElement inside Dynamic Access List(m_dynamicAccessList).
+         end note
+      end
+   return
+return serviceBuilder (*this)
+
+asw -> dynamicAccessListBuilder++: Add(byte = 0x2E)
+   note right
+      Add a dynamic access list pattern with wildcards. Call to Add() starts a new pattern and implicitly finishes up the previous one.
+   end note
+   dynamicAccessListBuilder -> dynamicAccessListBuilderImpl++: Impl->Add(byte)
+      dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl : dynamicAccessListElement.bytePattern.push_back(byte), dynamicAccessListElement.byteMatchOperationPattern.push_back(enMatch)
+      note right
+         Create new local element dynamicAccessListElement of ara::diag::DynamicAccessListType and fill the pattern in the same.
+      end note
+      dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl : m_dynamicAccessList.push_back(dynamicAccessListElement)
+      note right
+         Create new entry inside Dynamic Access List((m_dynamicAccessList)).
+      end note
+   return
+return serviceBuilder (*this)
+
+asw -> dynamicAccessListBuilder++: Any(numberOfBytesToIgnore = 1)
+   note right
+      The byte after SID=0x2E shall be treated as wild card.
+   end note
+   dynamicAccessListBuilder -> dynamicAccessListBuilderImpl++: Impl->Any(numberOfBytesToIgnore)
+      alt if total number of bytes exceeds the maximum size ((m_dynamicAccessList.back().bytePattern.size() + numberOfBytesToIgnore) > 4)
+         dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl : Discard the any call.
+         note right
+            Add error log mentioning that, Service numberOfBytesToIgnore exceeds the maximum allowed size of 4 bytes. This any call shall be discarded.
+         end note
+      else else
+         dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl : m_dynamicAccessList.back().bytePattern.resize((m_dynamicAccessList.back().bytePattern.size() + numberOfBytesToIgnore), 0xFF)
+         dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl : m_dynamicAccessList.back().byteMatchOperationPattern.resize((m_dynamicAccessList.back().byteMatchOperationPattern.size() + numberOfBytesToIgnore), enIgnore)
+      end
+   return
+return serviceBuilder (*this)
+
+asw -> dynamicAccessListBuilder++: EndsWith(Byte = 0xF0)
+   note right
+      Finish the access list pattern by specifying the bytes at the end of it.
+   end note
+   dynamicAccessListBuilder -> dynamicAccessListBuilderImpl++: Impl->EndsWith(byte)
+      alt if(m_dynamicAccessList.bytePattern.size() == 3)
+         dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl : m_dynamicAccessList.bytePattern.resize(4, byte)
+         dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl : m_dynamicAccessList.byteMatchOperationPattern.resize(4, enMatch)
+      else else
+         dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl : warning : "Unable to add end pattern as size of dynamicAccessList is invalid with this context."
+      end
+   return
+return
+
+asw -> dynamicAccessListBuilder++: Build()
+   note right
+      Finalize the access list. The serialized vector should be made available to the DynamicAccessList object.
+      The Builder object can be deleted after that.
+   end note
+   dynamicAccessListBuilder -> dynamicAccessListBuilderImpl++: Finalize the list and make the output vector available.
+   dynamicAccessListBuilder -> dynamicAccessListBuilderImpl++: Impl->Build()
+      note right
+         Copy data from Access List to final final DynamicAccessList
+      end note
+      alt if(m_dynamicAccessList.empty())
+         dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl: print error log and return
+         note right
+            Dynamic Access list can not be finalized and it did not consist of any entries.
+         end note 
+      else dynamic list has valid entries
+         loop for all elements of m_dynamicAccessList (auto elements: m_dynamicAccessList)
+            alt if pattern is invalid (elements.bytePattern.size()> 4)
+               dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl: print error log and continue
+            end
+            dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl : DynamicAccessListType accessListParameter{ {0xFF,0xFF,0xFF,0xFF }, {enInvalid,enInvalid,enInvalid,enInvalid}}
+            note right
+               create local object of DynamicAccessListType to copy to final list.
+            end note
+            dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl: std::copy(elements.bytePattern.begin(), elements.bytePattern.end(), accessListParameter.bytePattern.begin())
+            dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl: std::copy(elements.byteMatchOperationPattern.begin(), elements.byteMatchOperationPattern.end(), accessListParameter.byteMatchOperationPattern.begin())
+            dynamicAccessListBuilderImpl -> dynamicAccessListBuilderImpl: m_dynamicAccessListRef.push_back(accessListParameter)
+         end
+      end
+   return
+return
+
+@enduml

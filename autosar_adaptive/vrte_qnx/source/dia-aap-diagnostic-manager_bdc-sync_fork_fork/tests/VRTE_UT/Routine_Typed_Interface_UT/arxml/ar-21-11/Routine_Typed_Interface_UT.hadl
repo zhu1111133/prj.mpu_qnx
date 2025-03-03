@@ -1,0 +1,46 @@
+import AUTOSAR.StdTypes.uint8_t
+import AUTOSAR.StdTypes.int8_t
+import AUTOSAR.StdTypes.uint16_t
+import AUTOSAR.StdTypes.int16_t
+import AUTOSAR.StdTypes.uint32_t
+import AUTOSAR.StdTypes.int32_t
+import AUTOSAR.StdTypes.float
+import AUTOSAR.StdTypes.bool
+
+package RB.VRTE namespace bosch.vrte.dia.routine_typed_interface_types {
+
+    typedef VectorOfUInt16Type of vector <uint16_t>
+    typedef ArrayOfInt16Type of array <int16_t, 2>
+    typedef Int32 of int32_t
+}
+
+package RB.VRTE  namespace bosch.vrte.dia.routine_typed_interface_ut {
+
+    interface<DiagnosticRoutineInterface> Routine_Typed_Interface_UT
+    {
+        start(in in1 of uint8_t,
+              in in2 of int8_t,
+              in in3 of uint16_t,
+              in in4 of int16_t,
+              in in5 of uint32_t,
+              in in6 of Int32,
+              in in7 of float,
+              in in8 of bool,
+              in in9 of ArrayOfInt16Type,
+              in in10 of VectorOfUInt16Type,
+              out out1 of uint8_t,
+              out out2 of int8_t,
+              out out3 of uint16_t,
+              out out4 of int16_t,
+              out out5 of uint32_t,
+              out out6 of Int32,
+              out out7 of float,
+              out out8 of bool,
+              out out9 of ArrayOfInt16Type,
+              out out10 of VectorOfUInt16Type
+        )
+
+        stop(
+        )
+    }
+}

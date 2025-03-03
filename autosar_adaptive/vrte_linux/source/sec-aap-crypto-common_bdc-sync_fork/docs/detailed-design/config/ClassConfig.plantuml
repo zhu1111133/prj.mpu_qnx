@@ -1,0 +1,35 @@
+@startuml ClassConfigProposal
+
+!include ../common/CustomSkin.iuml
+!include ../common/ClassListConfig.iuml
+hide @unlinked
+
+class JsonKeyManagerConfig #SkyBlue implements IKeyManagerConfig
+class EcuCfgKeyManagerConfig #GreenYellow implements IKeyManagerConfig
+
+ConfigFactory -> IKeyManagerConfig
+circle "IKeyStorageProvider, IRamKeyContainer \ncrypto providers and handlers" as user 
+user -down-> ConfigFactory
+
+KeySlotConfigurationType --* EcuCfgKeyManagerConfig
+
+note top of IKeyManagerConfig
+    1. uid need to be considered additionally
+    2. for getKeyMaterial() upper layers should allocate memory
+            and pass the pointer to config class
+end note
+
+note bottom of EcuCfgKeyManagerConfig
+    1. Parse() will be invoked at daemon startup.
+        read all ecucfg/flatcfg and dump into a map.
+    2. when getContentProps() is invoked,
+        get deployment details from the above map.
+        Read file, and return content props.
+    3. Optionally, the content props can be stored in the map
+end note
+
+note bottom of JsonKeyManagerConfig
+    Hint: File Manager may be implemented here underneath.
+end note
+
+@enduml

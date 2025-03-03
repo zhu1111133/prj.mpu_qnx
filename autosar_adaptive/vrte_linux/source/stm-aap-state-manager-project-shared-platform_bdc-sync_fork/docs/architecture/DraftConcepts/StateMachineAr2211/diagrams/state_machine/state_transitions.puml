@@ -1,0 +1,34 @@
+@startuml
+' scale 350 width
+
+state SM_CORE {
+  [*] --> S_Basic
+  S_Basic --> S_Full : ev_Full
+  S_Basic --> S_Shutdown : ev_Shutdown
+  S_Full --> S_Shutdown : ev_Shutdown
+  S_Full --> S_Basic : ev_Basic
+
+  S_Basic --> S_Recovery #FF0000 : phm_error_1023
+  S_Full --> S_Recovery : phm_error_1023
+  S_Basic --> S_ForceRestart #FF0000 : phm_error_56
+  S_Full --> S_ForceRestart : phm_error_56
+  S_Recovery --> S_ForceRestart : phm_error_56
+
+  S_Shutdown --> [*]
+  S_ForceRestart --> [*]
+}
+
+
+state SM_1 {
+  [*] --> S_Off
+  S_Off --> S_On : ev_On
+  S_Off --> S_Verify : ev_Verify
+  S_On  --> S_Verify : ev_Verify
+  S_On  --> S_Off : ev_Off
+  S_Verify --> S_Off : ev_Off
+}
+
+S_Full -[#blue,bold]-> SM_1 : start
+S_Recovery -[#red,bold]-> SM_1 : stop
+
+@enduml

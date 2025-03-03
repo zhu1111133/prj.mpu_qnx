@@ -1,0 +1,43 @@
+@startuml
+
+== Initialization ==
+
+Producer -> Producer
+create ProducerNode
+Producer -> ProducerNode : Node("Identifier")
+create ProducerPort
+Producer -> ProducerPort : Port(ProducerNode, 42)
+Producer -> Producer : adresses = list of consummer ports
+
+Consummer -> Consummer
+create ConsummerNode
+Consummer -> ConsummerNode : Node("NamedAddress")
+create ConsummerPort
+Consummer -> ConsummerPort : Port(ConsummerNode, 100)
+Consummer -> ConsummerNode : rx_and_dispatch_to_port_queues()\nreceives the next Message - blocking call
+activate ConsummerNode
+
+== Sending data ==
+
+Producer -> Producer : produce a message
+Producer -> ProducerPort : send(addresses, message)
+
+ProducerPort ->> ConsummerNode : message passed via pseudo-async MP
+
+== Receiving data ==
+
+ConsummerNode -> ConsummerPort : message routed to the corresponding\nConsummerPort's rx queue
+ConsummerNode --> Consummer : OK, unblock
+deactivate ConsummerNode
+
+Consummer -> ConsummerPort : Port::select([ConsummerPort, ...], notifier)\nwait on any port's queue to contain data
+activate ConsummerPort
+ConsummerPort -> Consummer : notifier(message)
+activate Consummer
+Consummer -> Consummer : read the message
+Consummer --> ConsummerPort
+deactivate Consummer
+ConsummerPort --> Consummer
+deactivate ConsummerPort
+
+@enduml

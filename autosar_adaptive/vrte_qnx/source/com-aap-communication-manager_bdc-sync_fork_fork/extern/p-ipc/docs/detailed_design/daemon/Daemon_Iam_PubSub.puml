@@ -1,0 +1,52 @@
+@startuml PubSub_Startup_Sequence
+!pragma teoz true
+
+title Identity Access Management for Pub/Sub\n
+
+box Process A
+  'participant "SD Client" as Runtime_A
+  participant Publisher
+end box
+
+box Daemon
+    'participant Daemon_QnxMp
+    participant "SD Server" as Daemon_Sd
+    participant "IAM" as Daemon_Iam
+end box
+
+box Process B
+    participant Subscriber
+    'participant "SD Client" as Runtime_B
+end box
+
+group Publisher IAM
+  activate Publisher
+  Publisher --> Daemon_Sd : RegisterProviderIdRequest\n(ProviderId, segmentSize)
+  activate Daemon_Sd
+  Daemon_Sd -> Daemon_Iam : check(ProviderId, uid_A)
+  activate Daemon_Iam
+  return acknowledged
+  alt segmentSize > 0
+    Daemon_Sd -> Daemon_Sd : create segment &\ngrant read/write access\nfor Process A
+  end
+  Daemon_Sd --> Publisher : RegisterProviderIdReply\n(ProviderId, acknowledged)
+  deactivate Daemon_Sd
+  deactivate Publisher
+end group
+
+group Subscriber IAM
+  activate Subscriber
+  Subscriber --> Daemon_Sd : FindProviderIdRequest(ProviderId)
+  activate Daemon_Sd
+  Daemon_Sd -> Daemon_Iam : check(ProviderId, uid_B)
+  activate Daemon_Iam
+  return acknowledged
+  alt segmentSize > 0
+      Daemon_Sd -> Daemon_Sd : grant read access\nfor Process B
+  end
+  Daemon_Sd --> Subscriber : FindProviderIdReply\n(ProviderId, Endpoint, acknowledged)
+  deactivate Daemon_Sd
+  deactivate Subscriber
+end
+
+@enduml

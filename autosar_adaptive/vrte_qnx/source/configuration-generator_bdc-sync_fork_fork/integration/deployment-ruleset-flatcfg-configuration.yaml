@@ -1,0 +1,13 @@
+---
+name: generate-flatcfg
+rules:
+  - name: flatcfg
+    include:
+      - "**/*"
+    exclude:
+      - _gen/*
+      - _gen
+      - integration/*
+    flags:
+      - sdk
+      - target

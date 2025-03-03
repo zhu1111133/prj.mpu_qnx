@@ -1,0 +1,292 @@
+#********************************************************************************************************************
+#*                                                                                                                  *
+#* COPYRIGHT RESERVED, Robert Bosch GmbH, 2021. All rights reserved.                                                *
+#* The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+#* others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+#* All rights reserved in the event of the grant of a patent, utility model or design.                              *
+#*                                                                                                                  *
+#********************************************************************************************************************
+#
+#  Extension type template that runs a pipeline which is aware of variants defined in the variant configuration.
+#
+#  The pipeline contains two basic steps:
+#    1. fetch the available variants (using the variant configuration conan package)
+#    2. run a matrix build that executes the business logic by using the conan-upload-template.yml, thus
+#       creating a package using Conan.
+#
+#  Some parameters to that conan-upload-template are injected by the matrix configuration. Matrix configuration and
+#  variables are read from a json file that has to be part of the variant configuration package.
+#
+#  There is a configurable limit of max parallel running pipeline jobs, default to 10000 (a.k.a. no limit).
+#
+# ========================================================================
+#                          Parameters
+# ========================================================================
+---
+parameters:
+  - name: Pool
+    type: string
+    default: 'vrte-build-agent-pool'
+
+  - name: MainlineBranchName
+    type: string
+    default: 'develop-vrte'
+
+  - name: PackageName # Name of the conan package. Uses provided value else repo name is set as package name
+    type: string
+    default: ""
+
+  - name: PackageVersion # Version of conan package. Uses provided version
+    type: string
+    default: ""
+
+  - name: TimeoutInMinutes # How long to run the job before automatically cancelling. Applicable for all jobs.
+    type: number
+    default: 90
+
+  # ------------------------------------------------
+  # Conan related
+  # ------------------------------------------------
+  - name: ReleaseBuild # Can be true/false. If true upload the package to releases conan repository in addition to upload to snapshot repo
+    type: boolean
+    default: "false"
+
+  - name: RemoteSnapshots # Conan remote repository to which packages are uploaded
+    type: string
+    default: "vrte-rbdn-conan-snapshots-local"
+
+  - name: RemoteReleases # Conan remote repository to which release version of packages will be uploaded
+    type: string
+    default: "vrte-rbdn-conan-releases-local"
+
+  - name: ConanPackageUser # name of user that is used when uploading conan packages
+    type: string
+    default: "vrte-ci"
+
+  - name: ConanPackageChannel # name of channel that is used when uploading conan packages
+    type: string
+    default: "tools"
+
+  - name: ConanRecipeFile # Conan recipe file name. Uses provided recipe file, else uses default
+    type: string
+    default: "conanfile.py"
+
+  - name: ProfileName # Profile to be used by conan install
+    type: string
+    default: "default"
+
+  - name: CustomSettingsAndOptions # Custom settings and options that can be passed to conan install in addition to the default profile. e.g: "--no-imports -v" , "-s compiler=gcc"
+    # For more details on settings and options: https://docs.conan.io/en/latest/reference/commands/consumer/install.html
+    type: string
+    default: ""
+
+  - name: ForceUpload # Forcefully perform conan upload. Can be true/false. When set to 'true' it overwrites existing package if present in remote
+    type: boolean
+    default: "false"
+
+  - name: ShowWorkspace
+    type: boolean
+    default: "false"
+
+  # Bash extended regular expression that must match the conan repo remote names to which a login shall be done.
+  # Login credentials must be defined in provided secret shell script that is used in setup-conan-template.yml
+  - name: conan_remotes_to_login_regex
+    type: string
+    displayName: "Regex for additional conan login"
+    default: " "  # Whitespace, because no empty default parameters allowed
+
+  # Defines the set of allowed strategies to decide whether the conan download cache shall be enabled or not. A strategy might need to be parameterized too.
+  # Find the range of allowed values in the parameter definition with same name in setup-conan-template.yml
+  # Hint: Using the pipeline variable DOWNLOAD_CACHE_ACTIVATION_STRATEGY_OVERRIDE the given/defined parameter value can be overridden
+  #       from the outside.
+  - name: download_cache_activation_strategy
+    type: string
+    default: "always"
+
+  # The parameter value influencing the result of the conan download cache activation strategy execution
+  # Hint: Using the pipeline variable DOWNLOAD_CACHE_ACTIVATION_STRATEGY_PARAM_OVERRIDE the given/defined parameter value can be overridden
+  #       from the outside.
+  - name: download_cache_activation_strategy_param
+    type: number
+    default: 7
+
+  - name: MatrixFile # json file from variant config sets package for matrix setup
+    type: string
+    default: "pipeline_matrix_swe.json"
+  - name: VariantDataPackageName # package name of variant data information
+    type: string
+    default: "system_variant_profiles"
+  - name: VariantDataPackageVersion # Version string for variant package version
+    type: string
+  - name: VariantDataPackageChannel # Version string for variant package channel
+    type: string
+    default: "stable"
+  - name: VariantDataPackageUser # User string
+    type: string
+    default: "vrte-ci"
+  - name: MaxParallelJobs
+    type: int
+    default: 10000
+
+  # Support not automatic calculated deployment, default will be SemVer calculated in this template
+  - name: semver_upload
+    displayName: "Version calculation done within this template (default) and GitFlow based validation can be executed"
+    type: boolean
+    default: true
+
+  # Allow developers to disable conan dependencies check in the pipeline
+  - name: override_conan_dependency_requirements
+    type: boolean
+    default: false
+
+  - name: validate_conan_dependency
+    displayName: "Execute 'validate-conan-dependency-template.yml'"
+    type: boolean
+    default: false
+
+# ========================================================================
+#                          Variables
+# ========================================================================
+variables:
+  - name: ServiceEndpoint
+    value: 'azure-customer-acr-service-connection-pull'
+
+  - name: VrteAapBuildImageName
+    value: 'ubuntu2004-extended'
+  - name: VrteAapBuildImageFolder
+    value: 'vrte-build-images'
+  - name: VrteAapBuildImageTag
+    value: '2.0.5'
+
+  # Force upload option - set by parsing ForceUpload param
+  - name: ForceUploadOption
+    value: ""
+
+  - template: ../../common/variables/branch-variables-template.yml
+
+# ========================================================================
+#                              Resources
+# ========================================================================
+resources:
+  containers:
+    - container: ${{ variables.VrteAapBuildImageName }}
+      image: ${{ variables.VrteAapBuildImageFolder }}/${{ variables.VrteAapBuildImageName }}:${{ variables.VrteAapBuildImageTag }}
+      endpoint: ${{ variables.ServiceEndpoint }}
+      options: --hostname $(Agent.Name) -v /var/hostcache/:/host:rshared
+
+
+# ========================================================================
+#                              Stages
+# ========================================================================
+stages:
+  - stage: VRTE_CONAN_PACKAGE_VARIANTS_STAGE # Do not change this id. It is referred to from reporting to identify a pipeline to
+                                             # be of type "Conan Packaging"
+    displayName: Conan Package w. Variant Support
+    jobs:
+      #======================================================================================================================
+      - job: FETCH_VARIANTS
+        timeoutInMinutes: ${{ parameters.TimeoutInMinutes }}
+        workspace:
+          clean: all
+        pool:
+          name: ${{ parameters.Pool }}
+        container: ${{ variables.VrteAapBuildImageName }}
+
+        steps:
+          - checkout: none
+
+          - template: ../../common/steps/setup-pipeline-matrix-template.yml
+            parameters:
+              MatrixFile: ${{parameters.MatrixFile}}
+              VariantDataPackageName: ${{ parameters.VariantDataPackageName }}
+              VariantDataPackageVersion: ${{ parameters.VariantDataPackageVersion }}
+              VariantDataPackageChannel: ${{ parameters.VariantDataPackageChannel }}
+              VariantDataPackageUser: ${{ parameters.VariantDataPackageUser }}
+
+          - task: PublishPipelineArtifact@1
+            condition: always()
+            inputs:
+              targetPath: '$(System.DefaultWorkingDirectory)'
+              artifact: 'variant_configuration_data'
+              parallel: true
+
+      # ======================================================================================================================
+      - job: VRTE_CONAN_PACKAGE_JOB
+      # ======================================================================================================================
+        dependsOn:
+        - FETCH_VARIANTS
+        condition: succeeded()
+        strategy:
+          matrix: $[ dependencies.FETCH_VARIANTS.outputs['getVariantConfig.azure_matrix'] ]
+          maxParallel: ${{ parameters.MaxParallelJobs }}
+
+        timeoutInMinutes: ${{ parameters.TimeoutInMinutes }}
+        pool:
+          name: ${{ parameters.Pool }}
+        container: ${{ variables.VrteAapBuildImageName }}
+
+        variables:
+          # conan profile name can be defined by explicitely setting the parameter 'parameters.ProfileName'.
+          # Otherwise its value is read from the matrix json variable 'profile' (=default behavior)
+          conan_profile_name: $(parameters.ProfileName)
+
+        steps:
+          - checkout: self
+            clean: true
+            persistCredentials: true
+            path: s  # Multiple repositories changes folder structure on agents, therefore path: s
+            submodules: recursive
+
+          - task: DownloadPipelineArtifact@2
+            inputs:
+              source: 'current'
+              artifact: 'variant_configuration_data'
+              path: $(System.DefaultWorkingDirectory)
+
+          - ${{ if eq(parameters.ProfileName, 'default') }}:
+            # no external profile name given. Read it from azure_matrix variable
+            - script: |
+                set -e
+                echo "##vso[task.setVariable variable=conan_profile_name]$(profile)"
+                echo "setting azure variable 'conan_profile_name' to $(profile)"
+              displayName: read variant profile name
+
+          - template: /common/steps/conan-upload-template.yml
+            parameters:
+              Pool: ${{ parameters.Pool }}
+              MainlineBranchName: ${{ parameters.MainlineBranchName }}
+              PackageName: ${{ parameters.PackageName }}
+              PackageVersion: ${{ parameters.PackageVersion }}
+              TimeoutInMinutes: ${{ parameters.TimeoutInMinutes }}
+              ReleaseBuild: ${{ parameters.ReleaseBuild }}
+              RemoteSnapshots: ${{ parameters.RemoteSnapshots }}
+              RemoteReleases: ${{ parameters.RemoteReleases }}
+              ConanPackageUser: ${{ parameters.ConanPackageUser }}
+              ConanPackageChannel: ${{ parameters.ConanPackageChannel }}
+              ConanRecipeFile: ${{ parameters.ConanRecipeFile }}
+              ProfileName: $(conan_profile_name)
+              CustomSettingsAndOptions: ${{ parameters.CustomSettingsAndOptions }}
+              ForceUpload: ${{ parameters.ForceUpload }}
+              ShowWorkspace: ${{ parameters.ShowWorkspace }}
+              conan_remotes_to_login_regex: ${{ parameters.conan_remotes_to_login_regex }}
+              download_cache_activation_strategy: ${{ parameters.download_cache_activation_strategy }}
+              download_cache_activation_strategy_param: ${{ parameters.download_cache_activation_strategy_param }}
+              semver_upload: ${{ parameters.semver_upload }}
+              override_conan_dependency_requirements: ${{ parameters.override_conan_dependency_requirements }}
+              validate_conan_dependency: ${{ parameters.validate_conan_dependency }}
+
+  # ======================================================================================================================
+  - stage: VRTE_TAG_STABLE_RELEASE_STAGE
+  # ======================================================================================================================
+    dependsOn: VRTE_CONAN_PACKAGE_STAGE
+    condition: >-
+      and(succeeded('VRTE_CONAN_PACKAGE_STAGE'),
+          or( eq(variables.isTaggingBranch, 'true'),
+              eq(variables.ForceDeployment, 'true')))
+    variables:
+      SemVer: $[ stageDependencies.VRTE_CONAN_PACKAGE_STAGE.VRTE_CONAN_PACKAGE_JOB.outputs['GitVersion.SemVer'] ]
+
+    jobs:
+      - template: ../../common/jobs/tag-stable-release-template.yml
+        parameters:
+          SemVer: $(SemVer)

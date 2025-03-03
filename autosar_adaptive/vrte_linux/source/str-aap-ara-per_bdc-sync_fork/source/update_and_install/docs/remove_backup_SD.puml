@@ -1,0 +1,50 @@
+@startuml 
+title UpdateStrategyInterface::removeBackup()
+
+box "Persistency"
+participant "PersistencyKvsStorage/PersistencyFileStorage" as per
+end box
+box "UpdateAndInstall" #LightGreen
+
+participant UpdateStrategyInterface
+participant BackupInfo
+end box
+
+box "Utils"
+participant FileSystemHelper
+end box
+
+per->UpdateStrategyInterface : removeBackup(instance)
+activate UpdateStrategyInterface
+
+UpdateStrategyInterface->BackupInfo : getBackupHandle()
+activate BackupInfo
+return backupInfo handle
+
+UpdateStrategyInterface->BackupInfo:hasBackupInfo(instance)
+activate BackupInfo
+return backup info available
+
+alt hasBackupInfo returns true
+  UpdateStrategyInterface->BackupInfo:getBackupPath(instance)
+  activate BackupInfo
+  return backup path
+  UpdateStrategyInterface->FileSystemHelper:removeRecursive(backup_path)
+  activate FileSystemHelper
+  return backup storage removed
+
+  alt remove success
+    UpdateStrategyInterface->BackupInfo:removeBackupInfo(instance)
+    activate BackupInfo
+    return backupinfo removed
+    UpdateStrategyInterface->BackupInfo:sync()
+    activate BackupInfo
+    return backup info synced to storage
+  end
+
+end
+
+
+return result
+
+@enduml

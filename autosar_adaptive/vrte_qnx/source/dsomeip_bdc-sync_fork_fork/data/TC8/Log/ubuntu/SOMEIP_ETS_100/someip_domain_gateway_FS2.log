@@ -1,0 +1,3 @@
+2023/09/01 06:53:20.095660  246022606 000 ECU1 COM SOIP log warn V 1 [Couldn't report state kRunning to EXM!]
+2023/09/01 06:53:53.465084  246356300 000 ECU1 COM pSOM log warn V 13 [[ SOMEIP ][ threadID:140498287183616 ][ WARN  ][ worker_th15 ] FindService TTL timer has expired { service: 0xff00 instance: 0x0002 major: 0x01 minor: 0x00000000 ttl: 0x0000000a seconds }]
+2023/09/01 06:54:06.659855  246488248 001 ECU1 COM pSOM log error V 6 [[ SOMEIP ][ threadID:140498998957824 ][ ERROR ][ worker_th11 ] could not accept new clients : Invalid argument { fd: 67 }]

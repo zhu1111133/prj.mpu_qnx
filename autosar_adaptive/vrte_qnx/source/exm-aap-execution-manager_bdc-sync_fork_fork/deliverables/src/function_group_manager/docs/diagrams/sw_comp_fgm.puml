@@ -1,0 +1,27 @@
+@startuml
+
+component  [Function Group Manager] as FGM
+component  [PipcMessage] as PipcSocket #LightGreen
+
+interface "IFuncGroupNotificator" as IFGN
+interface "IFuncGroup" as IFG
+
+interface "IFuncGroupStaticDataAccessor" as IFGSDA
+interface "IAppInstPropertiesAccessor" as IAppInstPropertiesAccessor
+interface "IAppInstanceWorkerNotificator" as IAIWN
+interface "IAppInstanceWorker" as IAIW
+
+
+' -------------- Function Group Manager ----------------
+FGM .> PipcSocket : uses
+
+IFGN <-- FGM : provides
+IFG <-- FGM : provides
+
+IFGSDA <. FGM  : uses
+FGM ..> IAIWN : uses
+FGM ..> IAIW : uses
+FGM ..> IAppInstPropertiesAccessor : uses
+
+
+@enduml

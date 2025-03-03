@@ -1,0 +1,56 @@
+@startuml
+'Copyright (c) 2023 Robert Bosch GmbH. All rights reserved.
+
+title Enable Conditions Initialization
+
+skinparam wrapWidth 200
+
+actor "EnableConditionClient\n:ASW" as client
+participant "ara::diag::Condition" as condition
+participant "ara::diag::Condition::Impl" as conditionImpl
+participant "CAraComRbDiagConditionSkeleton" as CAraComRbDiagConditionSkeleton
+participant "CAraComProxyFactory" as CAraComProxyFactory
+participant "CEnableConditionsProxyManager" as CEnableConditionsProxyManager
+participant "CAraComRbDiagEnableConditionsProxy" as CAraComRbDiagEnableConditionsProxy
+participant "ara_com::condition::proxy::\nCRbDiagConditionProxy" as CRbDiagConditionProxy
+participant "Monitor" as monitor
+
+monitor -> CEnableConditionsProxyManager**: CEnableConditionsProxyManager( f_monitorPtr, f_callback )
+    CEnableConditionsProxyManager -> CEnableConditionsProxyManager++ : initializeProxies( f_monitorPtr )
+    loop it in f_monitorPtr->conditionsMonitor()
+        note right: The instancespecifier and process identifier are shortened using hash function here to adapt to instance id length limitation in COM.\n ara::com::InstanceIdentifier( StringHasher::hash( f_process_identifier + "$" +  f_specifier.ToString()))
+        CEnableConditionsProxyManager -> CEnableConditionsProxyManager : proxyHandle = ara_com::CAraComProxyFactory::getProxyHandle( instance_identifier )
+        CEnableConditionsProxyManager -> CEnableConditionsProxyManager++ : createEnableConditionProxy( proxyHandle )
+            CEnableConditionsProxyManager -> CEnableConditionsProxyManager : m_proxies.find( handle.GetInstanceId() )
+            alt it == m_proxies.end()
+                CEnableConditionsProxyManager -> CEnableConditionsProxyManager : proxy = std::make_unique<CAraComRbDiagEnableConditionsProxy>( handle, handleEnableConditionStateChanged )
+                create CAraComRbDiagEnableConditionsProxy
+                    CEnableConditionsProxyManager -> CAraComRbDiagEnableConditionsProxy++ : CAraComRbDiagEnableConditionsProxy( handle, handleEnableConditionStateChanged )
+                    create CRbDiagConditionProxy
+                        CAraComRbDiagEnableConditionsProxy -> CRbDiagConditionProxy++ : CRbDiagConditionProxy( handle )
+                    return
+                return
+                CEnableConditionsProxyManager -> CEnableConditionsProxyManager : m_proxies.insert( { instance_id, proxy } )
+            end
+        return
+    end
+    return
+CEnableConditionsProxyManager --> monitor
+
+create condition
+    client -> condition++ : Condition(ara::core::InstanceSpecifier& specifier)
+    condition -> condition++ : m_impl=std::make_unique<Impl>( specifier )
+    condition -> conditionImpl** : Condition::Impl( specifier )
+        conditionImpl -> conditionImpl++
+        conditionImpl -> conditionImpl: processIdentifier=exm.GetProcessIdentifier()
+        conditionImpl -> CAraComRbDiagConditionSkeleton**: CAraComRbDiagConditionSkeleton( specifier, processIdentifier )
+        conditionImpl -> CAraComRbDiagConditionSkeleton : updateConditionState()
+        conditionImpl -> CAraComRbDiagConditionSkeleton : offer()
+        CAraComRbDiagConditionSkeleton ->>] : Offer ara::com service CRbDiagConditionSkeleton
+        return
+    conditionImpl --> condition
+    return
+condition --> client
+deactivate
+
+@enduml

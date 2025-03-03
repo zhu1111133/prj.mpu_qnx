@@ -1,0 +1,35 @@
+namespace dia.testappdata;
+
+table InstanceIdMapping {
+  test_app_id:uint16 (id:0);
+  instance_id:string (id:1);
+}
+
+struct CounterBasedDebouncing {
+  failedThreshold:int16 (id:0);
+  passedThreshold:int16 (id:1);
+  failedStepsize:uint16 (id:2);
+  passedStepsize:uint16 (id:3);
+  failedJumpValue:int16 (id:4);
+  passedJumpValue:int16 (id:5);
+  useJumpToFailed:bool (id:6);
+  useJumpToPassed:bool (id:7);
+}
+
+table CounterBasedMonitors {
+  test_app_id: uint16 (id:0);
+  instance_id: string (id:1);
+  counter_based_debouncing: CounterBasedDebouncing (id:2);
+}
+
+table EventTestAppData {
+  port_number:uint32 (id:0);
+  operation_cycles:[InstanceIdMapping] (id:1);
+  monitors:[InstanceIdMapping] (id:2);
+  dtc_informations:[InstanceIdMapping] (id:3);
+  events:[InstanceIdMapping] (id:4);
+  conditions:[InstanceIdMapping] (id:5);
+  counter_based_monitors:[CounterBasedMonitors] (id:6);
+}
+
+root_type EventTestAppData;

@@ -1,0 +1,10 @@
+import RB.VRTE.StateManagement.TriggerInOut_StateMachineState
+
+package RB.VRTE.StateManagementProvidedPorts namespace ara.sm
+{
+    //R19-11 interface for Function Group Machine State
+    component STM_TriggerInOut_MachineState
+    {
+        provide PP_FunctionGroupState_StateMachineState for TriggerInOut_StateMachineState
+    }
+}

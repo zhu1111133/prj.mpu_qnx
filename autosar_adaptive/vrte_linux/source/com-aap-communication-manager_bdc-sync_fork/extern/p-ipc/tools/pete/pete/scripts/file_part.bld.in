@@ -1,0 +1,26 @@
+# **********************************************************************************************************************
+# *                                                                                                                    *
+# * COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                  *
+# * The reproduction, distribution and utilization of this document as well as the communication of its contents to    *
+# * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.     *
+# * All rights reserved in the event of the grant of a patent, utility model or design.                                *
+# *                                                                                                                    *
+# **********************************************************************************************************************
+
+# Default directories we want to have available
+[num_sectors=${file_part_sectors}]
+[uid=0 gid=0 type=dir] /
+[uid=0 gid=0 type=dir] /bin
+[uid=0 gid=0 type=dir] /etc
+[uid=0 gid=0 type=dir] /etc/ssh
+[uid=0 gid=0 type=dir] /lib
+[uid=0 gid=0 type=dir] /opt
+[uid=0 gid=0 type=dir] /root
+[uid=0 gid=0 type=dir] /sbin
+[uid=0 gid=0 type=dir] /usr
+[uid=0 gid=0 type=dir] /usr/bin
+[uid=0 gid=0 type=dir] /usr/libexec
+[uid=0 gid=0 type=dir] /usr/lib
+[uid=0 gid=0 type=dir] /usr/sbin
+[uid=0 gid=0 type=dir] /usr/tmp
+[uid=0 gid=0 type=dir] /var

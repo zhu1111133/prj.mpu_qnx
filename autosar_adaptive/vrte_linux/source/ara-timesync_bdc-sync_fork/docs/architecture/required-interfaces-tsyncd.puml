@@ -1,0 +1,43 @@
+@startuml
+
+component "rb-tsyncd" as tsyncd
+
+package core-types  {
+   interface Initialize
+   interface Deinitialize
+}
+
+' core-types
+tsyncd .up.> Initialize : uses
+tsyncd .up.> Deinitialize :uses
+
+package exm-executionclient-lib {
+   interface ExecutionClient
+}
+
+' exm-executionclient-lib
+tsyncd ..> ExecutionClient : uses
+
+package phm-lib #fffc33 {
+   interface SupervisedEntity
+}
+
+' phm-lib
+tsyncd ..> SupervisedEntity : uses
+
+
+package tsync-lib  {
+   interface SynchronizedTimeBaseProvider
+}
+
+' tsync-lib
+tsyncd ..> SynchronizedTimeBaseProvider : uses
+
+
+legend right
+    |        | State |
+    |<#00000>| current |
+    |<#fffc33>| future |
+endlegend
+
+@enduml

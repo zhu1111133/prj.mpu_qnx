@@ -1,0 +1,61 @@
+@startuml
+'=============================================================================
+' C O P Y R I G H T
+'-----------------------------------------------------------------------------
+' copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=============================================================================
+
+!include ../../../../../../docs/architecture/sequence-diagrams/_seq-style-sheet.puml
+
+title Construct Worker - Supervised Entity Interface
+
+box "SC: Factory"
+    participant "FlatCfgFactory" as IPhmFactory
+end box
+box "SC: Ipc"
+    collections IpcServer
+end box
+box "SC: Interface Application"
+    collections SupervisedEntityIfDaemon
+end box
+box "SC: Interface Exeuction Manager"
+    collections ProcessState
+end box
+box "Package:\nflatbuffers" #LightSteelBlue
+    participant "PublicInterface:\nPHMEcuCfg\n(generated code)" as PHMEcuCfg #LightCyan
+end box
+
+[-> IPhmFactory ++ : createSupervisedEntityIf(\n   vector<SupervisedEntityIfDaemon>,\n   vector<IpcServer>,\n   vector<ProcessState>)
+    group#Gold #White Construct SupervisedEntityIfDaemon
+        loop for each IpcServer
+
+            IPhmFactory -> IPhmFactory : success = True
+
+            IPhmFactory -> IpcServer ++ : getPath()
+            return path
+            IPhmFactory -> SupervisedEntityIfDaemon ** : vector<SupervisedEntityIfDaemon>.emplace_back(ipcServer, path)
+            activate SupervisedEntityIfDaemon
+            return
+
+            IPhmFactory -> PHMEcuCfg ++ : PhmSupervisedEntityInterface.at(index)->refProcessIndex()
+            return refProcessIndex
+            IPhmFactory -> ProcessState ++ : vector<ProcessState>.at(refProcessIndex).attachObserver(last constructed SupervisedEntityIfDaemon)
+            return
+        end loop
+
+        alt #Pink Exception
+            IPhmFactory -> IPhmFactory : success = false
+            IPhmFactory -> SupervisedEntityIfDaemon !! : vector<SupervisedEntityIfDaemon>.clear()
+        end alt
+    end group
+return success
+
+footer File: %filename()
+
+@enduml

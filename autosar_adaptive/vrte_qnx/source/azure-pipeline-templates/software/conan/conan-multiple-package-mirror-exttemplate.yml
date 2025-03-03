@@ -1,0 +1,229 @@
+# ********************************************************************************************************************
+# * COPYRIGHT RESERVED, Robert Bosch GmbH, 2022. All rights reserved.                                                *
+# * The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+# * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+# * All rights reserved in the event of the grant of a patent, utility model or design.                              *
+# ********************************************************************************************************************
+# Extension type template that mirrors multiple conan packages defined in a JSON from one artifactory repo to another
+# remote
+# ========================================================================
+
+# ========================================================================
+#                              Parameters
+# ========================================================================
+parameters:
+  - name: Pool
+    type: string
+    default: "vrte-build-agent-pool"
+
+  - name: ConanRemoteMirrorSrc
+    type: string
+
+  - name: ConanRemoteMirrorTarget
+    type: string
+
+  #  ---- Structure or release.json ----
+  # Below JSON structure shows the expected JSON array in the Git repo using this exttemplate,
+  # whereas the parameter indicates it's absolute path, e.g. "release-folder/packages-for-r22-06.json".
+  # For possible declarations of ConanRevisionString, check explanation in 'conan-package-mirror-exttemplate.yml'.
+  # [
+  #  {
+  #      "PackageName": "<package_name-name>",
+  #      "PackageVersion": "<package_version>",
+  #      "ConanPackageUser": "<package_user>",
+  #      "ConanPackageChannel": "<package_channel>",
+  #      "ConanRevisionString": "<empty-or-package_revision_string>"
+  #  }, ...
+  # ]
+  - name: ReleasePackagesJsonFilePath
+    type: string
+    displayName: Absolute repo path to release.json containing packages to be released
+    default: ""
+
+  # Consume JSON from another repo defined in own resource:
+  # resources:
+  #   repositories:
+  #     - repository: <repo-reference-name>
+  #       type: git
+  #       name: <project>/<repo>
+  #       ref: <branch, e.g. refs/heads/develop-vrte>
+  # Referenced then like:
+  # extends:
+  #   template: software/conan/conan-multiple-package-mirror-exttemplate.yml@templates
+  #   parameters:
+  #     RepoAlias: '<repo-reference-name>'
+  - name: repoAlias
+    displayName: Alias for repository ressource defined in pipeline yml that is using this template, mandatory and must not be empty.
+    type: string
+    default: self
+
+  # conan_config_repo_project_name: name of AZDO project that contains the GIT repo
+  - name: conan_config_repo_project_name
+    type: string
+    default: "default"
+
+  # conan_config_repo_name: Name of git repo where the conan configuration is located to be used
+  - name: conan_config_repo_name
+    type: string
+    default: "default"
+
+  # conan_config_repo_version_ref: Ref (=version) of conan config repo to use, either full branch name (e.g. feature/1345_impl_a_feature) or tag name (e.g. 1.0.0)
+  - name: conan_config_repo_version_ref
+    type: string
+    default: "default"
+
+  # Bash extended regular expression that must match the conan repo remote names to which a login shall be done.
+  # Login credentials must be defined in provided secret shell script that is used in setup-conan-template.yml
+  - name: conan_remotes_to_login_regex
+    type: string
+    displayName: "Regex for additional conan login"
+    default: "default"
+
+  # Defines the set of allowed strategies to decide whether the Conan download cache shall be enabled or not. A strategy might need to be parameterized too.
+  # Find the range of allowed values in the parameter definition with same name in setup-conan-template.yml
+  # Hint: Using the pipeline variable DOWNLOAD_CACHE_ACTIVATION_STRATEGY_OVERRIDE the given/defined parameter value can be overridden
+  #       from the outside.
+  - name: download_cache_activation_strategy
+    type: string
+    default: "always"
+
+  # The parameter value influencing the result of the Conan download cache activation strategy execution
+  # Hint: Using the pipeline variable DOWNLOAD_CACHE_ACTIVATION_STRATEGY_PARAM_OVERRIDE the given/defined parameter value can be overridden
+  #       from the outside.
+  - name: download_cache_activation_strategy_param
+    type: number
+    default: 7
+
+  # Parameter to pass custom location for conan package cache (see setup-conan-template.yml)
+  # Must be a valid absolute path to a folder
+  - name: custom_conan_package_cache_folder
+    type: string
+    default: ""
+
+  - name: timeout_in_minutes
+    displayName: "Minutes until job gets cancelled automatically."
+    type: number
+    default: 90
+
+# ========================================================================
+#                              Variables
+# ========================================================================
+variables:
+  imageName: 'ubuntu2004-extended'
+  imageFolder: 'vrte-build-images'
+  imageTag: '2.0.5'
+  serviceEndpoint: 'azure-customer-acr-service-connection-pull'
+
+resources:
+  containers:
+    - container: ${{ variables.imageName }}
+      image: ${{ variables.imageFolder }}/${{ variables.imageName }}:${{ variables.imageTag }}
+      endpoint: ${{ variables.serviceEndpoint }}
+      options: --hostname $(Agent.Name) -v /var/hostcache/:/host:rshared
+
+# ========================================================================
+#                              Jobs
+# ========================================================================
+jobs:
+  - job: Mirror_Multiple_Conan_Package
+    displayName: Mirror Multiple Conan Packages
+    workspace:
+      clean: all
+    pool:
+      name: ${{ parameters.Pool }}
+    container: ${{ variables.imageName }}
+    timeoutInMinutes: ${{ parameters.timeout_in_minutes }}
+
+    steps:
+      - checkout: ${{ parameters.repoAlias }}
+        persistCredentials: true
+        clean: true
+
+      - script: |
+          if [[ -f "${{ parameters.ReleasePackagesJsonFilePath }}" ]]; then
+              echo "##[debug] ${{ parameters.ReleasePackagesJsonFilePath }} exists, continue."
+              package_count=$(jq '. | length' "${{ parameters.ReleasePackagesJsonFilePath }}")
+              echo "##[debug] Package Count: $package_count"
+          else
+            echo "##vso[task.logissue type=error] Mandatory JSON ${{ parameters.ReleasePackagesJsonFilePath }} not found, aborting pipeline!"
+            echo "##vso[task.complete result=Failed;]"
+            exit 0
+          fi
+        displayName: 'Check if file is available'
+
+      - template: /common/steps/setup-conan-template.yml
+        parameters:
+          conan_config_repo_project_name: ${{ parameters.conan_config_repo_project_name }}
+          conan_config_repo_name: ${{ parameters.conan_config_repo_name }}
+          conan_config_repo_version_ref: ${{ parameters.conan_config_repo_version_ref }}
+          conan_remotes_to_login_regex: ${{ parameters.conan_remotes_to_login_regex }}
+          download_cache_activation_strategy: ${{ parameters.download_cache_activation_strategy }}
+          download_cache_activation_strategy_param: ${{ parameters.download_cache_activation_strategy_param }}
+          custom_conan_package_cache_folder: ${{ parameters.custom_conan_package_cache_folder }}
+
+      - script: |
+          log_folder="mirror_logs"
+          mkdir -p ${log_folder}
+          extracted_name=$(echo "${{ parameters.ReleasePackagesJsonFilePath }}" | cut -d "/" -f2 | cut -d "." -f1)
+          log_file="${log_folder}/${extracted_name}.log"
+          download_error_log_file="${log_folder}/${extracted_name}-download-errors.log"
+          upload_error_log_file="${log_folder}/${extracted_name}-upload-errors.log"
+
+          jq -c '.[]' "${{ parameters.ReleasePackagesJsonFilePath }}" | while read json; do
+            package_name=$(echo "$json" | jq -r '.PackageName')
+            package_version=$(echo "$json" | jq -r '.PackageVersion')
+            package_user=$(echo "$json" | jq -r '.ConanPackageUser')
+            package_channel=$(echo "$json" | jq -r '.ConanPackageChannel')
+            conan_revision_string=$(echo "$json" | jq -r '.ConanRevisionString')
+
+            echo "" | tee -a "${log_file}"
+            echo "##[group] Extraction: package_name: ${package_name}, package_version: ${package_version}, package_user: ${package_user}, \
+            package_channel: ${package_channel}, conan_revision_string: ${conan_revision_string}" | tee -a "${log_file}"
+
+            # Support JSON without ConanRevisionString by changing value to empty String if it was null
+            if [[ "${conan_revision_string}" == "null" ]]; then
+              conan_revision_string=""
+            fi
+
+            echo "##[section] Download Conan Package from ${{ parameters.ConanRemoteMirrorSrc }}" | tee -a "${log_file}"
+            echo "##[command] conan download ${package_name}/${package_version}@${package_user}/${package_channel}${conan_revision_string} \
+            -r ${{ parameters.ConanRemoteMirrorSrc }} 2>&1 > tmp_download_log.log"
+            download_command=$(conan download "${package_name}/${package_version}@${package_user}/${package_channel}${conan_revision_string}" \
+            -r "${{ parameters.ConanRemoteMirrorSrc }}" 2>&1 > tmp_download_log.log)
+            download_result=$?
+            if [ $download_result -ne 0 ]; then
+              echo "##[error]Download error for:"
+              echo "${package_name}/${package_version}@${package_user}/${package_channel}${conan_revision_string}" | tee -a "${download_error_log_file}"
+              echo "${download_command}" >> "${download_error_log_file}"
+              cat tmp_download_log.log >> "${download_error_log_file}"
+            fi
+            cat tmp_download_log.log >> "${log_file}"
+
+            echo "##[section] Upload Conan Package to ${{ parameters.ConanRemoteMirrorTarget }}" | tee -a "${log_file}"
+            echo "##[command] conan upload ${package_name}/${package_version}@${package_user}/${package_channel} -r ${{ parameters.ConanRemoteMirrorTarget }} \
+            --all --confirm --parallel -j 'upload_info.json' 2>&1 > tmp_upload_log.log"
+            upload_command=$(conan upload "${package_name}/${package_version}@${package_user}/${package_channel}" -r "${{ parameters.ConanRemoteMirrorTarget }}" \
+            --all --confirm --parallel -j "upload_info.json" 2>&1 > tmp_upload_log.log)
+
+            upload_result=$?
+            if [ $upload_result -ne 0 ]; then
+              echo "##[error]Upload error for:"
+              echo "${package_name}/${package_version}@${package_user}/${package_channel}${conan_revision_string}" | tee -a "${upload_error_log_file}"
+              echo "${upload_command}" >> "${upload_error_log_file}"
+              cat upload_info.json | jq . >> "${upload_error_log_file}"
+            fi
+            cat tmp_upload_log.log >> "${log_file}"
+            cat upload_info.json | jq . >> "${log_file}"
+            cat upload_info.json | jq . >> "${extracted_name}".json
+
+          done
+          mv ${extracted_name}.json ${log_folder}/
+        displayName: 'Mirror Conan Packages'
+
+      - task: PublishPipelineArtifact@1
+        inputs:
+          targetPath: $(System.DefaultWorkingDirectory)/mirror_logs
+          artifactName: 'mirror_logs'
+          parallel: true
+        displayName: 'Publish mirror logs'
+        continueOnError: true

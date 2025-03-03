@@ -1,0 +1,19 @@
+@startuml
+
+component  [LOGGER] as LOG
+
+interface "ILog" as ILog
+interface "ILogStaticDataAccessor" as ILogStaticDataAccessor
+interface "IFuncGroupUniqueIdTranslator" as IFuncGroupUniqueIdTranslator
+
+
+' -------------- LOGGER ----------------
+
+
+LOG --> ILogStaticDataAccessor : provides
+LOG ..> IFuncGroupUniqueIdTranslator : uses
+
+ILog <-- LOG: provides
+
+
+@enduml

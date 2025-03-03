@@ -1,0 +1,3 @@
+#!/bin/sh
+echo "Placeholder someip_domain_gateway"
+sleep 30

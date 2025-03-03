@@ -1,0 +1,28 @@
+{
+  "RCF_FILE": "sca_tools/cfg/config/rcf/helix2019.2_1.5_ccda_cpp.rcf",
+  "ACF_FILE": "sca_tools/cfg/config/acf/prqa_ccda_config_cpp_1.2.acf",
+  "VCF_FILE": "sca_tools/cfg/config/vcf/prqa_ccda_config_git_1.0.xml",
+
+  "test_1_5": {
+    "QAC_PROJECT_PATH": "sca_tools/integration_test/bin/qac1.5",
+    "SYNC_BUILD_LOG_FILE": "sca_tools/integration_test/testdata/src/build_commands/compile_commands.json.fixed.json",
+    "QAC_BIN_PATH": "C:/TCC/Tools/helix_qac/2019.2_WIN64/common/bin",
+    "SYNC_TYPE": "JSON", 
+    "SYNC_TYPE_JSON_PATH_PATTERN_WHITELIST": "/.cpp$",
+    "SYNC_BUILD_COMMAND": "sca_tools/integration_test/testdata/src/build.bat",
+    "ACF_FILE": "sca_tools/cfg/config/acf/helix2019.2_1.5_ccda_cpp.acf",
+    "NCF_FILE": "sca_tools/cfg/config/ncf/prqa_ccda_config_cpp_naming_1.0.ncf",
+    "USER_MESSAGES": "sca_tools/cfg/user_library/user_messages/helix2019.2_1.5.1_messages_cpp_4helper.xml",
+    "CUSTOM_HELP_PATH": "",
+    "COMPILER_LIST": [
+      "MS_VC++_CL_19_x64_C++.cct"
+    ],
+    "ANALYZE_PARAMS": "--file-based-analysis --force-complete -I",    
+    "QAC_MODULES": ["qacpp-4.5.0"],
+    "QAC_SYNC_PATH_BLACKLIST": ["build", "TCC", "qac1.5_project"],
+    "QAC_ANALYSIS_PATH_BLACKLIST": ["build", "TCC", "qac1.5_project"], 
+    "HELPER_SUPPRESS_FILE_LIST_S":"sca_tools/integration_test/testdata/src/supression_list_s.txt",
+    "HELPER_SUPPRESS_FILE_LIST_A":"sca_tools/integration_test/testdata/src/supression_list_a.txt",
+    "LOCAL_BASELINE_PATH": ""
+  }
+}

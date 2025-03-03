@@ -1,0 +1,536 @@
+//==============================================================================
+// C O P Y R I G H T
+//-----------------------------------------------------------------------------
+/// @copyright (c) 2023 by Robert Bosch GmbH. All rights reserved.
+//
+// The reproduction, distribution and utilization of this file as
+// well as the communication of its contents to others without express
+// authorization is prohibited. Offenders will be held liable for the
+// payment of damages. All rights reserved in the event of the grant
+// of a patent, utility model or design.
+//==============================================================================
+
+#include "bosch/vrte/saf/supervision/Global.hpp"
+
+#include "ara/core/vector.h"
+#include "bosch/vrte/saf/ifexm/ProcessState.hpp"
+#include "bosch/vrte/saf/logging/PhmLogger.hpp"
+#include "bosch/vrte/saf/recovery/Notification.hpp"
+#include "bosch/vrte/saf/supervision/Local.hpp"
+
+namespace bosch
+{
+namespace vrte
+{
+namespace saf
+{
+namespace recovery
+{
+class Notification;
+}
+namespace supervision
+{
+
+Global::Global(const GlobalSupervisionCfg& f_globalCfg_r) :
+    ISupervision(f_globalCfg_r.cfgName_p),
+    Observer<ifexm::ProcessState>(),
+    Observer<Local>(),
+    k_expiredTolerances(f_globalCfg_r.expiredTolerances_r),
+    k_refFuntionGroupStates(f_globalCfg_r.refFuntionGroupStates_r),
+    timeSortingLocalSupStateBuffer(common::TimeSortingBuffer<TimeSortedElem>(f_globalCfg_r.localEventBufferSize)),
+    logger_r(logging::PhmLogger::getLogger(logging::PhmLogger::EContext::supervision))
+{
+    // Should always be true as the vectors are paired
+    assert(k_expiredTolerances.size() == k_refFuntionGroupStates.size());
+
+    assert((globalStatus == ara::phm::GlobalSupervisionStatus::kDeactivated) &&
+           ("Global Supervision must start in deactivated state, see SWS_PHM_00218"));
+}
+
+void Global::updateData(const ifexm::ProcessState& f_observable_r) noexcept(true)
+{
+    auto currentState = f_observable_r.getFunctionGroupState();
+    const auto timestamp = f_observable_r.getTimestamp();
+    bool isFound{false};
+
+    for (size_t index = 0U; index < k_refFuntionGroupStates.size(); index++)
+    {
+        if (currentState == k_refFuntionGroupStates[index])
+        {
+            isFound = true;
+            // Vector k_refFuntionGroupStates and k_expiredTolerances are 'paired'
+            const auto stateChange = TimeSortedFGStateChange{k_expiredTolerances[index], timestamp};
+            if (!timeSortingLocalSupStateBuffer.push(TimeSortedElem(stateChange), timestamp))
+            {
+                isDataLossEvent = true;
+            }
+            break;
+        }
+    }
+
+    if (!isFound)
+    {
+        // This should theoretically be prevented by TPS_Manifest constraints, to be on the safe side the
+        // lowest possible debounce time is used for this case.
+        const auto stateChange = TimeSortedFGStateChange{0U, timestamp};
+        if (!timeSortingLocalSupStateBuffer.push(TimeSortedElem(stateChange), timestamp))
+        {
+            isDataLossEvent = true;
+        }
+    }
+}
+
+void Global::updateData(const Local& f_observable_r) noexcept(true)
+{
+    TimeSortedLocalSupState localState{};
+    localState.localId = &f_observable_r;
+    localState.state = f_observable_r.getStatus();
+    localState.supervisionType = f_observable_r.getSupervisionType();
+    localState.timestamp = f_observable_r.getTimestamp();
+    if (!timeSortingLocalSupStateBuffer.push(TimeSortedElem(localState), localState.timestamp))
+    {
+        isDataLossEvent = true;
+    }
+}
+
+void Global::registerLocalSupervision(const Local& f_localSupervision_r)
+{
+    const auto ret =
+        localStatusOverTime.insert({&f_localSupervision_r, ara::phm::LocalSupervisionStatus::kDeactivated});
+    static_cast<void>(ret);
+    assert(ret.second && "Same local supervision element was registered twice!");
+}
+
+void Global::evaluate(const timers::NanoSecondType f_syncTimestamp)
+{
+    if (isDataLossEvent)
+    {
+        expiredSupervision = kInternalErrorSupervisionType;
+        switchToStopped(EGlobalStoppedReason::history_buffer_overflow);
+        timeSortingLocalSupStateBuffer.clear();
+        isDataLossEvent = false;
+        return;
+    }
+
+    processTimeSortedEvents();
+
+    // We still need to check the debounce timer in case we are in expired state.
+    // Debouncing was only evaluated against timestamp from local supervision update / fg state change before.
+    if (ara::phm::GlobalSupervisionStatus::kExpired == globalStatus)
+    {
+        if (isDebounced(f_syncTimestamp))
+        {
+            switchToStopped(EGlobalStoppedReason::expirationTimeout);
+        }
+    }
+}
+
+void Global::processTimeSortedEvents()
+{
+    const Global::TimeSortedElem* timeSortedEvent = timeSortingLocalSupStateBuffer.getNextElement();
+
+    while (timeSortedEvent != nullptr)
+    {
+        if (ara::core::holds_alternative<TimeSortedFGStateChange>(*timeSortedEvent))
+        {
+            evaluateFGStateChange(*(timeSortedEvent->get<TimeSortedFGStateChange>()));
+        }
+        else
+        {
+            // Only two types are possible, therefore it must be TimeSortedLocalSupState
+            assert(ara::core::holds_alternative<TimeSortedLocalSupState>(*timeSortedEvent));
+            evaluateLocalSupervisionUpdate(*(timeSortedEvent->get<TimeSortedLocalSupState>()));
+        }
+
+        timeSortedEvent = timeSortingLocalSupStateBuffer.getNextElement();
+    }
+    timeSortingLocalSupStateBuffer.clear();
+}
+
+void Global::evaluateLocalSupervisionUpdate(const TimeSortedLocalSupState& f_local_r)
+{
+    // The table reflects the status of all local supervisions at that point in time.
+    // All local supervisions are already present in the map, no new entries are added
+    // and no new memory is being allocated.
+    assert(localStatusOverTime.find(f_local_r.localId) != localStatusOverTime.end());
+    localStatusOverTime[f_local_r.localId] = f_local_r.state;
+
+    switch (globalStatus)
+    {
+        case ara::phm::GlobalSupervisionStatus::kDeactivated:
+        {
+            checkTransitionsOutOfDeactivated(f_local_r);
+            break;
+        }
+
+        case ara::phm::GlobalSupervisionStatus::kOK:
+        {
+            checkTransitionsOutOfOk(f_local_r);
+            break;
+        }
+
+        case ara::phm::GlobalSupervisionStatus::kFailed:
+        {
+            checkTransitionsOutOfFailed(f_local_r);
+            break;
+        }
+        case ara::phm::GlobalSupervisionStatus::kExpired:
+        {
+            checkTransitionsOutOfExpired(f_local_r);
+            break;
+        }
+        case ara::phm::GlobalSupervisionStatus::kStopped:
+        {
+            checkTransitionsOutOfStopped();
+            break;
+        }
+        default:
+        {
+            // Data corruption
+            expiredSupervision = kInternalErrorSupervisionType;
+            switchToStopped(EGlobalStoppedReason::data_corruption);
+            break;
+        }
+    }
+}
+void Global::evaluateFGStateChange(const TimeSortedFGStateChange f_fgChange) noexcept
+{
+    expiredTolerance = f_fgChange.expiredTolerance;
+    if ((ara::phm::GlobalSupervisionStatus::kExpired == globalStatus) && (isDebounced(f_fgChange.timestamp)))
+    {
+        switchToStopped(EGlobalStoppedReason::expirationTimeout);
+    }
+}
+
+ara::phm::GlobalSupervisionStatus Global::getStatus(void) const noexcept
+{
+    return globalStatus;
+}
+
+void Global::registerRecoveryNotification(bosch::vrte::saf::recovery::Notification& f_notification_r)
+{
+    // Register the Recovery Notification by adding a pointer to it in a vector
+    registeredRecoveryNotifications.push_back(&f_notification_r);
+}
+
+void Global::checkTransitionsOutOfDeactivated(const TimeSortedLocalSupState& f_local_r)
+{
+    ara::phm::LocalSupervisionStatus status{f_local_r.state};
+
+    if (ara::phm::LocalSupervisionStatus::kOK == status)
+    {
+        switchToOk();
+    }
+    else if (ara::phm::LocalSupervisionStatus::kFailed == status)
+    {
+        switchToFailed();
+    }
+    else if (ara::phm::LocalSupervisionStatus::kExpired == status)
+    {
+        expiredSupervision = f_local_r.supervisionType;
+
+        if (isDebounced(f_local_r.timestamp))
+        {
+            switchToStopped(EGlobalStoppedReason::expirationTimeout);
+        }
+        else
+        {
+            switchToExpired(f_local_r.timestamp);
+        }
+    }
+    else
+    {
+        // Remain in status Deactivated
+    }
+}
+
+void Global::checkTransitionsOutOfOk(const TimeSortedLocalSupState& f_local_r)
+{
+    ara::phm::LocalSupervisionStatus status{f_local_r.state};
+
+    if (ara::phm::LocalSupervisionStatus::kDeactivated == status)
+    {
+        const ara::phm::LocalSupervisionStatus accState = getAccumulatedState();
+        if (ara::phm::LocalSupervisionStatus::kDeactivated == accState)
+        {
+            switchToDeactivated();
+        }
+    }
+    else if (ara::phm::LocalSupervisionStatus::kFailed == status)
+    {
+        switchToFailed();
+    }
+    else if (ara::phm::LocalSupervisionStatus::kExpired == status)
+    {
+        expiredSupervision = f_local_r.supervisionType;
+
+        if (isDebounced(f_local_r.timestamp))
+        {
+            switchToStopped(EGlobalStoppedReason::expirationTimeout);
+        }
+        else
+        {
+            switchToExpired(f_local_r.timestamp);
+        }
+    }
+    else
+    {
+        // Remain in status Ok
+    }
+}
+
+void Global::checkTransitionsOutOfFailed(const TimeSortedLocalSupState& f_local_r)
+{
+    ara::phm::LocalSupervisionStatus status{f_local_r.state};
+
+    if (ara::phm::LocalSupervisionStatus::kExpired == status)
+    {
+        expiredSupervision = f_local_r.supervisionType;
+
+        if (isDebounced(f_local_r.timestamp))
+        {
+            switchToStopped(EGlobalStoppedReason::expirationTimeout);
+        }
+        else
+        {
+            switchToExpired(f_local_r.timestamp);
+        }
+    }
+    else if (ara::phm::LocalSupervisionStatus::kFailed == status)
+    {
+        // Remain in status Failed
+    }
+    else  // Local Supervision reported Deactivated or Ok
+    {
+        const ara::phm::LocalSupervisionStatus accState = getAccumulatedState();
+        if (ara::phm::LocalSupervisionStatus::kDeactivated == accState)
+        {
+            switchToDeactivated();
+        }
+        else if (ara::phm::LocalSupervisionStatus::kOK == accState)
+        {
+            switchToOk();
+        }
+        else
+        {
+            // Remain in status Failed
+        }
+    }
+}
+
+/* RULECHECKER_comment(0, 3, check_max_control_nesting_depth, "Control nesting greater 3 is tolerated for this\
+    function.", true_no_defect) */
+void Global::checkTransitionsOutOfExpired(const TimeSortedLocalSupState& f_local_r)
+{
+    ara::phm::LocalSupervisionStatus status{f_local_r.state};
+
+    if (isDebounced(f_local_r.timestamp))
+    {
+        switchToStopped(EGlobalStoppedReason::expirationTimeout);
+    }
+    else if (ara::phm::LocalSupervisionStatus::kExpired == status)
+    {
+        // Remain in status Expired
+    }
+    else  // Local Supervision reported Deactivated, Ok or Failed
+    {
+        const ara::phm::LocalSupervisionStatus accState = getAccumulatedState();
+        if (ara::phm::LocalSupervisionStatus::kDeactivated == accState)
+        {
+            switchToDeactivated();
+        }
+        else if (ara::phm::LocalSupervisionStatus::kOK == accState)
+        {
+            switchToOk();
+        }
+        else if (ara::phm::LocalSupervisionStatus::kFailed == accState)
+        {
+            switchToFailed();
+        }
+        else
+        {
+            // Remain in status Expired
+        }
+    }
+}
+
+void Global::checkTransitionsOutOfStopped()
+{
+    const ara::phm::LocalSupervisionStatus accState = getAccumulatedState();
+    if (ara::phm::LocalSupervisionStatus::kDeactivated == accState)
+    {
+        switchToDeactivated();
+    }
+    else if (ara::phm::LocalSupervisionStatus::kOK == accState)
+    {
+        switchToOk();
+    }
+    else if (ara::phm::LocalSupervisionStatus::kFailed == accState)
+    {
+        switchToFailed();
+    }
+    else
+    {
+        // Remain in status Stopped
+    }
+}
+
+void Global::switchToDeactivated() noexcept
+{
+    logger_r.LogDebug() << "Global Supervision (" << getConfigName() << ") switched to DEACTIVATED.";
+    globalStatus = ara::phm::GlobalSupervisionStatus::kDeactivated;
+
+    startExpired = UINT64_MAX;
+    expiredTolerance = 0U;
+}
+
+void Global::switchToOk() noexcept
+{
+    logger_r.LogDebug() << "Global Supervision (" << getConfigName() << ") switched to OK.";
+    globalStatus = ara::phm::GlobalSupervisionStatus::kOK;
+
+    startExpired = UINT64_MAX;
+}
+
+void Global::switchToFailed() noexcept
+{
+    logger_r.LogWarn() << "Global Supervision (" << getConfigName() << ") switched to FAILED.";
+    globalStatus = ara::phm::GlobalSupervisionStatus::kFailed;
+
+    startExpired = UINT64_MAX;
+}
+
+void Global::switchToExpired(const timers::NanoSecondType f_starttime) noexcept
+{
+    logger_r.LogWarn() << "Global Supervision (" << getConfigName() << ") switched to EXPIRED.";
+    globalStatus = ara::phm::GlobalSupervisionStatus::kExpired;
+    startExpired = f_starttime;
+}
+
+void Global::switchToStopped(EGlobalStoppedReason f_reason) noexcept
+{
+    switch (f_reason)
+    {
+        case EGlobalStoppedReason::expirationTimeout:
+            logger_r.LogWarn() << "Global Supervision (" << getConfigName()
+                               << ") switched to STOPPED due to expired supervision tolerance.";
+            break;
+        case EGlobalStoppedReason::history_buffer_overflow:
+            logger_r.LogWarn() << "Global Supervision (" << getConfigName()
+                               << ") switched to STOPPED due to history buffer overflow.";
+            break;
+        default:
+            logger_r.LogWarn() << "Global Supervision (" << getConfigName()
+                               << ") switched to STOPPED due to data corruption.";
+            break;
+    }
+
+    globalStatus = ara::phm::GlobalSupervisionStatus::kStopped;
+    startExpired = UINT64_MAX;
+
+    for (auto notification : registeredRecoveryNotifications)
+    {
+        recovery::supervision::SupervisionErrorInfo errorInfo;
+
+        // Set to 0 to make it obvious that this is currently not supported.
+        /// @todo Replace it once value can be fetched from configuration.
+        errorInfo.failedProcessExecutionError = 0U;
+
+        // Should always be true otherwise send recovery information will be wrong
+        static_assert(static_cast<uint32_t>(ICheckpointSupervision::EType::aliveSupervision) ==
+                          static_cast<uint32_t>(ara::phm::TypeOfSupervision::AliveSupervision),
+                      "ICheckpointSupervision Enum for Alive and ara::phm::TypeOfSupervision Enum for Alive match.");
+        static_assert(
+            static_cast<uint32_t>(ICheckpointSupervision::EType::deadlineSupervision) ==
+                static_cast<uint32_t>(ara::phm::TypeOfSupervision::DeadlineSupervision),
+            "ICheckpointSupervision Enum for Deadline and ara::phm::TypeOfSupervision Enum for Deadline match.");
+        static_assert(
+            static_cast<uint32_t>(ICheckpointSupervision::EType::logicalSupervision) ==
+                static_cast<uint32_t>(ara::phm::TypeOfSupervision::LogicalSupervision),
+            "ICheckpointSupervision Enum for Logical and ara::phm::TypeOfSupervision Enum for Logical match.");
+
+        errorInfo.failedSupervisionType = static_cast<uint32_t>(expiredSupervision);
+        // NOTE: failedfunctionGroupInstanceSpecifier is maintained in the Notification class directly!
+        notification->send(errorInfo);
+    }
+}
+
+ara::phm::LocalSupervisionStatus Global::getAccumulatedState(void) noexcept
+{
+    // Accumulating the state is done by calculating the maximum enum value.
+    // This approach is only valid if the enum values are in the expected order:
+    // - Least critical case => lowest value
+    // - Highest critical case => highest value
+    // kDeactivated is an exception to this rule, which is treated differently in the
+    // calculation of accumulated state below
+    static_assert(static_cast<uint32_t>(ara::phm::LocalSupervisionStatus::kOK) == 0U,
+                  "Value of ara::phm::LocalSupervision::kOK is 0 as expected.");
+    static_assert(static_cast<uint32_t>(ara::phm::LocalSupervisionStatus::kFailed) == 1U,
+                  "Value of ara::phm::LocalSupervision::kFailed is 1 as expected.");
+    static_assert(static_cast<uint32_t>(ara::phm::LocalSupervisionStatus::kExpired) == 2U,
+                  "Value of ara::phm::LocalSupervision::kExpired is 2 as expected.");
+    static_assert(static_cast<uint32_t>(ara::phm::LocalSupervisionStatus::kDeactivated) == 4U,
+                  "Value of ara::phm::LocalSupervision::kDeactivated is 4 as expected.");
+
+    // Value of -1 is treated as kDeactivated. Using the underlying integer of kDeactivated would
+    // mess up the usage of std::max
+    static constexpr std::int32_t kDeactivatedPlaceholder = -1;
+    std::int32_t aggregateState{kDeactivatedPlaceholder};
+
+    for (const auto& local : localStatusOverTime)
+    {
+        const auto localStatus = local.second;
+        if (localStatus != ara::phm::LocalSupervisionStatus::kDeactivated)
+        {
+            aggregateState = std::max(static_cast<std::int32_t>(localStatus), aggregateState);
+            if (ara::phm::LocalSupervisionStatus::kExpired == localStatus)
+            {
+                break;  // Worst state already reached
+            }
+        }
+    }
+
+    ara::phm::LocalSupervisionStatus accState{ara::phm::LocalSupervisionStatus::kDeactivated};
+    if (aggregateState != kDeactivatedPlaceholder)
+    {
+        accState = static_cast<ara::phm::LocalSupervisionStatus>(aggregateState);
+    }
+
+    return accState;
+}
+
+bool Global::isDebounced(timers::NanoSecondType f_time) const noexcept
+{
+    bool retVal{false};
+
+    // Clock error
+    if (0U == f_time)
+    {
+        f_time = UINT64_MAX;
+    }
+
+    if (0U == expiredTolerance)
+    {
+        retVal = true;
+    }
+    else
+    {
+        timers::NanoSecondType toleranceEnd{startExpired + expiredTolerance};
+        if (toleranceEnd <= startExpired)
+        {
+            // Overflow occurred
+            toleranceEnd = UINT64_MAX;
+        }
+        if (f_time >= toleranceEnd)
+        {
+            retVal = true;
+        }
+    }
+
+    return retVal;
+}
+
+}  // namespace supervision
+}  // namespace saf
+}  // namespace vrte
+}  // namespace bosch

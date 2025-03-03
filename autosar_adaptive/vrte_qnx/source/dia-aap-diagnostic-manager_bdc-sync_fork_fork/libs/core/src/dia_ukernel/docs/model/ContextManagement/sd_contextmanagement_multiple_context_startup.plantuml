@@ -1,0 +1,110 @@
+' \copyright  (c) 2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+@startuml
+
+title
+   Startup of Multiple Contexts (<u>Simplyfied</u> ContextManagement Sequence Diagram)
+end title
+
+participant uCore
+participant ContextManager
+participant Context
+participant ContextConfiguration
+participant "Plugin" as plugin <<place_holder>> #lightgrey
+participant Factory
+participant DataProvider <<place_holder>> #lightgrey
+participant FileSystem <<place_holder>> #lightgrey
+
+note over uCore, Factory #lightsalmon 
+The prototype implementation does not yet support handling of multiple contexts completely. It is prepared
+for handling of multiple contexts by decoupling the creation/deletion of context specific objects from the 
+install and activate methods of plugins. It is also not having concrete implementations for reading information 
+about multiple contexts
+end note
+
+uCore -> ContextManager : getInstance()
+uCore <-- ContextManager : pInstance
+uCore -> ContextManager : addContexts()
+ContextManager -> Factory : makeContexts()
+alt retrieve from other component
+Factory -> DataProvider : getContextInformation
+DataProvider -> DataProvider : collectContextInformation
+Factory <-- DataProvider : listOfContextInfos
+else scan folder with specifications
+Factory -> FileSystem : scanFolderWithSpecifications
+FileSystem -> FileSystem : scan
+Factory <-- FileSystem : listOfContextInfos
+end
+loop every item in listOfContextInfos
+Factory -> ContextConfiguration : create(item)
+Factory <-- ContextConfiguration : ctxtConfig
+Factory -> Context : create(ctxConfig)
+Factory <-- Context : ctxt
+Factory -> ContextManager : addContext(ctxt)
+ContextManager -> ContextManager : queryContext(ctxt)
+note right 
+In contrast to adding contexts at run-time this method always will return 'not found' in this use case
+end note
+ContextManager -> ContextManager : addToContextRepo(ctxt)
+Factory <-- ContextManager : SUCESS
+end
+ContextManager <-- Factory
+uCore <-- ContextManager
+
+loop over all loaded plugins
+uCore -> plugin : install()
+plugin -> plugin : createInfrastructure
+note right
+Infrastructure here denotes all objects 
+not related to any context, e.g. singletons
+like the EngineManager
+end note
+plugin -> ContextManager : registerFactoryMethods for install, deinstall, activate, deactivate
+note right
+With help of factory methods context specific instances of plugin
+data types will be created and removed
+end note
+plugin <-- ContextManager
+uCore <-- plugin
+end
+
+uCore -> ContextManager : install()
+loop over all known contexts
+loop over all registered factory methods of the installed plugins for the given context
+ContextManager -> plugin : factoryMethodInstall(contextID)
+plugin -> plugin : create objects
+note right
+Instantiate objects associated with the given context,
+e.g. the UDS server engine
+end note
+ContextManager <-- plugin
+end
+end
+uCore <-- ContextManager
+
+loop activate all plugins
+uCore -> plugin : activate()
+plugin -> plugin : activateInfrastructure
+note right
+Register and offer interfaces of the
+infrastructure
+end note
+uCore <-- plugin
+end
+
+uCore -> ContextManager : activate()
+loop over all known contexts
+loop over all registered factory methods to activate the created instances for the given context
+ContextManager -> plugin : factoryMethodActivate(contextID)
+plugin -> plugin : activate objects
+note right
+Activate the previously created objects associated 
+with the given context, e.g. register and offer their
+interfaces
+end note
+ContextManager <-- plugin
+end
+end
+uCore <-- ContextManager
+
+@enduml

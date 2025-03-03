@@ -1,0 +1,567 @@
+file = {
+  name = null
+  refId = null
+  contextKey = null
+  fileName = softwareclusters_withfgnametoolong/PHM__SoftwareClusters_WithFGNameTooLong
+  structureNode = PHM null: 6.0
+  containers = {
+    container = {
+      name = Process
+      contextKey = []
+      many = true
+      structureContainer = Process [1] : Process [10] : ARPATH
+      datanodes = {
+        node = {
+          name = Process
+          refId = /FGStateNameTooLong/DeploymentLongFunctionGroupX/DummyAppProcess
+          contextKey = /FGStateNameTooLong/DeploymentLongFunctionGroupX/DummyAppProcess
+          structureNode = Process [10] : ARPATH
+          attributes = {
+            attribute = {
+              name = index
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = index [3] : uint32
+              values = [0]
+            }
+            attribute = {
+              name = shortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = shortName [0] : string
+              values = [DummyAppProcess]
+            }
+            attribute = {
+              name = executableName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = executableName [1] : string
+              values = [Executable_DummyApp]
+            }
+            attribute = {
+              name = autosarPath
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = autosarPath [2] : string
+              values = [/FGStateNameTooLong/DeploymentLongFunctionGroupX/DummyAppProcess]
+            }
+            attribute = {
+              name = processType
+              datatype = null
+              enumtype = ProcessType
+              many = false
+              structureAttribute = processType [4] : null
+              values = [->EEnumLiteral('REGULAR_PROCESS')]
+            }
+          }
+          containers = {
+            container = {
+              name = refFunctionGroupStates
+              contextKey = []
+              many = true
+              structureContainer = refFunctionGroupStates [0] : PhmRefFunctionGroupStates [11] : INDEX
+              datanodes = {
+                node = {
+                  name = PhmRefFunctionGroupStates
+                  refId = /FGStateNameTooLong/DeploymentLongFunctionGroupX/DummyAppProcess/0
+                  contextKey = 0
+                  structureNode = PhmRefFunctionGroupStates [11] : INDEX
+                  attributes = {
+                    attribute = {
+                      name = autosarPath
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = autosarPath [1] : string
+                      values = [/FGStateNameTooLong/DeploymentLongFunctionGroupX/PackageWithLongShortName1_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName2_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName3_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName4_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName5_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName6_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName7_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/FunctionGroup_NameTooLong_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/on]
+                    }
+                  }
+                }
+              }
+            }
+            container = {
+              name = processExecutionErrors
+              contextKey = []
+              many = true
+              structureContainer = processExecutionErrors [1] : PhmProcessExecutionError [31] : INDEX
+              datanodes = {
+                node = {
+                  name = PhmProcessExecutionError
+                  refId = /FGStateNameTooLong/DeploymentLongFunctionGroupX/DummyAppProcess/0
+                  contextKey = 0
+                  structureNode = PhmProcessExecutionError [31] : INDEX
+                  attributes = {
+                    attribute = {
+                      name = processExecutionError
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = processExecutionError [0] : uint32
+                      values = [0]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = PhmSupervisedEntityInterface
+      contextKey = []
+      many = true
+      structureContainer = PhmSupervisedEntityInterface [2] : PhmSupervisedEntityInterface [13] : INDEX
+      datanodes = {
+        node = {
+          name = PhmSupervisedEntityInterface
+          refId = 0
+          contextKey = 0
+          structureNode = PhmSupervisedEntityInterface [13] : INDEX
+          attributes = {
+            attribute = {
+              name = instanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = instanceSpecifier [0] : string
+              values = [Executable_DummyApp/RootSwPrototype/DummyApp_SE_RPort]
+            }
+            attribute = {
+              name = processShortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = processShortName [1] : string
+              values = [DummyAppProcess]
+            }
+            attribute = {
+              name = portPrototype
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = portPrototype [3] : string
+              values = [DummyApp_SE_RPort]
+            }
+            attribute = {
+              name = interfacePath
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = interfacePath [4] : string
+              values = [phm_DummyAppProcess_b759e0f96ea8925d]
+            }
+            attribute = {
+              name = refProcessIndex
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = refProcessIndex [5] : uint32
+              values = [0]
+            }
+            attribute = {
+              name = permittedUid
+              datatype = int32
+              enumtype = null
+              many = false
+              structureAttribute = permittedUid [6] : int32
+              values = [-1]
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = PhmSupervisionCheckpoint
+      contextKey = []
+      many = true
+      structureContainer = PhmSupervisionCheckpoint [3] : PhmSupervisionCheckpoint [14] : ARPATH
+      datanodes = {
+        node = {
+          name = PhmSupervisionCheckpoint
+          refId = /FGStateNameTooLong/DeploymentLongFunctionGroupX/Contribution/DummyAppCP0
+          contextKey = /FGStateNameTooLong/DeploymentLongFunctionGroupX/Contribution/DummyAppCP0
+          structureNode = PhmSupervisionCheckpoint [14] : ARPATH
+          attributes = {
+            attribute = {
+              name = shortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = shortName [0] : string
+              values = [DummyAppCP0]
+            }
+            attribute = {
+              name = checkpointId
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = checkpointId [1] : uint32
+              values = [0]
+            }
+            attribute = {
+              name = refInterfaceIndex
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = refInterfaceIndex [2] : uint32
+              values = [0]
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = PhmAliveSupervision
+      contextKey = []
+      many = true
+      structureContainer = PhmAliveSupervision [5] : PhmAliveSupervision [16] : SHORTNAME
+      datanodes = {
+        node = {
+          name = PhmAliveSupervision
+          refId = /FGStateNameTooLong/DeploymentLongFunctionGroupX/Contribution/GlobalSupervision_DummyApp/AliveSupervision_DummyApp
+          contextKey = AliveSupervision_DummyApp
+          structureNode = PhmAliveSupervision [16] : SHORTNAME
+          attributes = {
+            attribute = {
+              name = refCheckPointIndex
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = refCheckPointIndex [0] : uint32
+              values = [0]
+            }
+            attribute = {
+              name = aliveReferenceCycle
+              datatype = double
+              enumtype = null
+              many = false
+              structureAttribute = aliveReferenceCycle [1] : double
+              values = [100.0]
+            }
+            attribute = {
+              name = minAliveIndications
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = minAliveIndications [2] : uint32
+              values = [1]
+            }
+            attribute = {
+              name = maxAliveIndications
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = maxAliveIndications [3] : uint32
+              values = [3]
+            }
+            attribute = {
+              name = isMinCheckDisabled
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = isMinCheckDisabled [4] : bool
+              values = [0]
+            }
+            attribute = {
+              name = isMaxCheckDisabled
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = isMaxCheckDisabled [5] : bool
+              values = [0]
+            }
+            attribute = {
+              name = failedSupervisionCyclesTolerance
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = failedSupervisionCyclesTolerance [6] : uint32
+              values = [0]
+            }
+            attribute = {
+              name = refProcessIndex
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = refProcessIndex [7] : uint32
+              values = [0]
+            }
+          }
+          associations = [
+            association = {
+              name = infoCheckpoint
+              refIds = [/FGStateNameTooLong/DeploymentLongFunctionGroupX/Contribution/DummyAppCP0]
+              contextKey = [/FGStateNameTooLong/DeploymentLongFunctionGroupX/Contribution/DummyAppCP0]
+              many = false
+              structureAssociation = infoCheckpoint [0] : PhmSupervisionCheckpoint [14] : ARPATH
+              datanodes = {
+                ref = PhmSupervisionCheckpoint [/FGStateNameTooLong/DeploymentLongFunctionGroupX/Contribution/DummyAppCP0] : PhmSupervisionCheckpoint [14] : ARPATH
+              }
+            }
+          ]
+          containers = {
+            container = {
+              name = refFunctionGroupStates
+              contextKey = []
+              many = true
+              structureContainer = refFunctionGroupStates [0] : PhmRefFunctionGroupStates [11] : INDEX
+              datanodes = {
+                node = {
+                  name = PhmRefFunctionGroupStates
+                  refId = /FGStateNameTooLong/DeploymentLongFunctionGroupX/Contribution/GlobalSupervision_DummyApp/AliveSupervision_DummyApp/0
+                  contextKey = 0
+                  structureNode = PhmRefFunctionGroupStates [11] : INDEX
+                  attributes = {
+                    attribute = {
+                      name = autosarPath
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = autosarPath [1] : string
+                      values = [/FGStateNameTooLong/DeploymentLongFunctionGroupX/PackageWithLongShortName1_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName2_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName3_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName4_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName5_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName6_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName7_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/FunctionGroup_NameTooLong_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/on]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = PhmLocalSupervision
+      contextKey = []
+      many = true
+      structureContainer = PhmLocalSupervision [8] : PhmLocalSupervision [22] : SHORTNAME
+      datanodes = {
+        node = {
+          name = PhmLocalSupervision
+          refId = LocalSupervision_of_phm_DummyAppProcess_b759e0f96ea8925d
+          contextKey = LocalSupervision_of_phm_DummyAppProcess_b759e0f96ea8925d
+          structureNode = PhmLocalSupervision [22] : SHORTNAME
+          attributes = {
+            attribute = {
+              name = infoRefInterfacePath
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = infoRefInterfacePath [0] : string
+              values = [phm_DummyAppProcess_b759e0f96ea8925d]
+            }
+          }
+          containers = {
+            container = {
+              name = PhmRefAliveSupervision
+              contextKey = []
+              many = true
+              structureContainer = PhmRefAliveSupervision [0] : PhmRefAliveSupervision [24] : INDEX
+              datanodes = {
+                node = {
+                  name = PhmRefAliveSupervision
+                  refId = 
+                  contextKey = 0
+                  structureNode = PhmRefAliveSupervision [24] : INDEX
+                  attributes = {
+                    attribute = {
+                      name = autosarPath
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = autosarPath [0] : string
+                      values = [/FGStateNameTooLong/DeploymentLongFunctionGroupX/Contribution/GlobalSupervision_DummyApp/AliveSupervision_DummyApp]
+                    }
+                    attribute = {
+                      name = refAliveSupervisionIdx
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = refAliveSupervisionIdx [1] : uint32
+                      values = [0]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = refPhmAliveSupervision
+                      refIds = [/FGStateNameTooLong/DeploymentLongFunctionGroupX/Contribution/GlobalSupervision_DummyApp/AliveSupervision_DummyApp]
+                      contextKey = [/FGStateNameTooLong/DeploymentLongFunctionGroupX/Contribution/GlobalSupervision_DummyApp/AliveSupervision_DummyApp]
+                      many = false
+                      structureAssociation = refPhmAliveSupervision [0] : PhmAliveSupervision [16] : SHORTNAME
+                      datanodes = {
+                        ref = PhmAliveSupervision [AliveSupervision_DummyApp] : PhmAliveSupervision [16] : SHORTNAME
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = PhmGlobalSupervision
+      contextKey = []
+      many = true
+      structureContainer = PhmGlobalSupervision [9] : PhmGlobalSupervision [26] : SHORTNAME
+      datanodes = {
+        node = {
+          name = PhmGlobalSupervision
+          refId = /FGStateNameTooLong/DeploymentLongFunctionGroupX/Contribution/GlobalSupervision_DummyApp
+          contextKey = GlobalSupervision_DummyApp
+          structureNode = PhmGlobalSupervision [26] : SHORTNAME
+          containers = {
+            container = {
+              name = refProcesses
+              contextKey = []
+              many = true
+              structureContainer = refProcesses [1] : PhmRefProcess [12] : INDEX
+              datanodes = {
+                node = {
+                  name = PhmRefProcess
+                  refId = 
+                  contextKey = 0
+                  structureNode = PhmRefProcess [12] : INDEX
+                  attributes = {
+                    attribute = {
+                      name = index
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = index [0] : uint32
+                      values = [0]
+                    }
+                  }
+                }
+              }
+            }
+            container = {
+              name = refFunctionGroupStates
+              contextKey = []
+              many = true
+              structureContainer = refFunctionGroupStates [2] : PhmRefFunctionGroupStatesGlobal [28] : INDEX
+              datanodes = {
+                node = {
+                  name = PhmRefFunctionGroupStatesGlobal
+                  refId = /FGStateNameTooLong/DeploymentLongFunctionGroupX/Contribution/ModeCondition_FGNameTooLong/@stateReferences.-1
+                  contextKey = 0
+                  structureNode = PhmRefFunctionGroupStatesGlobal [28] : INDEX
+                  attributes = {
+                    attribute = {
+                      name = autosarPath
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = autosarPath [0] : string
+                      values = [/FGStateNameTooLong/DeploymentLongFunctionGroupX/PackageWithLongShortName1_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName2_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName3_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName4_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName5_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName6_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName7_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/FunctionGroup_NameTooLong_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/on]
+                    }
+                    attribute = {
+                      name = expiredSupervisionTolerance
+                      datatype = double
+                      enumtype = null
+                      many = false
+                      structureAttribute = expiredSupervisionTolerance [1] : double
+                      values = [0.0]
+                    }
+                  }
+                }
+              }
+            }
+            container = {
+              name = localSupervision
+              contextKey = []
+              many = true
+              structureContainer = localSupervision [0] : PhmGlobalSupervisionLocalRef [27] : INDEX
+              datanodes = {
+                node = {
+                  name = PhmGlobalSupervisionLocalRef
+                  refId = /FGStateNameTooLong/DeploymentLongFunctionGroupX/Contribution/GlobalSupervision_DummyApp/0
+                  contextKey = 0
+                  structureNode = PhmGlobalSupervisionLocalRef [27] : INDEX
+                  attributes = {
+                    attribute = {
+                      name = refLocalSupervisionIndex
+                      datatype = uint32
+                      enumtype = null
+                      many = false
+                      structureAttribute = refLocalSupervisionIndex [0] : uint32
+                      values = [0]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = PhmRecoveryNotification
+      contextKey = []
+      many = true
+      structureContainer = PhmRecoveryNotification [10] : RecoveryNotification [30] : ARPATH
+      datanodes = {
+        node = {
+          name = RecoveryNotification
+          refId = /FGStateNameTooLong/DeploymentLongFunctionGroupX/Contribution/HealthChannelSupervision/Recovery_WithFGNameTooLong
+          contextKey = /FGStateNameTooLong/DeploymentLongFunctionGroupX/Contribution/HealthChannelSupervision/Recovery_WithFGNameTooLong
+          structureNode = RecoveryNotification [30] : ARPATH
+          attributes = {
+            attribute = {
+              name = shortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = shortName [1] : string
+              values = [Recovery_WithFGNameTooLong]
+            }
+            attribute = {
+              name = recoveryNotificationTimeout
+              datatype = double
+              enumtype = null
+              many = false
+              structureAttribute = recoveryNotificationTimeout [2] : double
+              values = [1000.0]
+            }
+            attribute = {
+              name = functionGroupMetaModelIdentifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = functionGroupMetaModelIdentifier [3] : string
+              values = [/FGStateNameTooLong/DeploymentLongFunctionGroupX/PackageWithLongShortName1_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName2_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName3_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName4_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName5_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName6_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/PackageWithLongShortName7_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/FunctionGroup_NameTooLong_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX]
+            }
+            attribute = {
+              name = refGlobalSupervisionIndex
+              datatype = uint32
+              enumtype = null
+              many = false
+              structureAttribute = refGlobalSupervisionIndex [4] : uint32
+              values = [0]
+            }
+            attribute = {
+              name = instanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = instanceSpecifier [5] : string
+              values = [rb_phmd/Phm_RootSWC/RecoveryDummy_PPort_COM_1448734892]
+            }
+            attribute = {
+              name = shouldFireWatchdog
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = shouldFireWatchdog [6] : bool
+              values = [0]
+            }
+          }
+        }
+      }
+    }
+  }
+}

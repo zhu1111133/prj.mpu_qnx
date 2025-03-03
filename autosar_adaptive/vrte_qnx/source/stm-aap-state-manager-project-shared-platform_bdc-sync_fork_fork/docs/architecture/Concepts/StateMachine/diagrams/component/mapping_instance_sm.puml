@@ -1,0 +1,27 @@
+@startuml
+
+rectangle "ARXML element based on AUTOSAR 23-11" as standard_model #00FF00 
+rectangle "ARXML element based on xAAP Admin-Data" as xaap_model
+
+standard_model -[hidden]d-> xaap_model
+
+rectangle "ARXML config" as arxml {
+    component "StateMachineService" as service <<ServiceInterface>> #00FF00
+    component "Controller\nID=1000" as servis_contr <<ProvidedSomeipServiceInstance>> #00FF00
+    component "Agent_1\nID=2000" as servis_agent1 <<ProvidedSomeipServiceInstance>> #00FF00
+    component "Agent_2\nID=3000" as servis_agent2 <<ProvidedSomeipServiceInstance>> #00FF00
+
+    component "Controller" as sm_contr <<StateMachine>>
+    component "Agent_1" as sm_agent1 <<StateMachine>>
+    component "Agent_2" as sm_agent2 <<StateMachine>>
+}
+
+service -[#00FF00]d-> servis_contr : deployment
+service -[#00FF00]d-> servis_agent1 : deployment
+service -[#00FF00]d-> servis_agent2 : deployment
+
+sm_contr -u-> servis_contr : ref
+sm_agent1 -u-> servis_agent1 : ref
+sm_agent2 -u-> servis_agent2 : ref
+
+@enduml

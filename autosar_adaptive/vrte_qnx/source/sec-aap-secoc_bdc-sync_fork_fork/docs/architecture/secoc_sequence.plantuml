@@ -1,0 +1,138 @@
+@startuml
+
+actor User
+        
+box "SW_component_secoc" #CornflowerBlue
+       participant "//bosch::vrte::sec::secoc:://\n**SecOCAuthenticate**" as Auth
+       participant "//bosch::vrte::sec::secoc:://\n**SecOCVerify**" as Verify
+end box
+
+box "SW_component_FVM" #LightSteelBlue
+        participant "//ara::com::secoc:://\n**FVMImpl**" as FVMImpl
+end box
+
+'*************************** SecOCAuthenticate start *********************************
+
+User -> Auth:bosch::vrte::sec::secoc::SecOCAuthenticate(..)
+Activate Auth
+Auth -> Auth: Configure SecOC (bosch::vrte::sec::secoc::SecOCMac)
+Auth -> FVMImpl: Configure FVM (ara::com::secoc:: FVMImpl::Initialize())
+Activate FVMImpl
+Auth <- FVMImpl: Done
+Deactivate FVMImpl
+Auth -> Crypto: Configure crypto 
+Activate Crypto
+Auth <- Crypto: Done
+Deactivate Crypto
+Auth--> User: Done
+Deactivate Auth
+
+User -> Auth:bosch::vrte::sec::secoc::SecOCAuthenticateMessage(..)
+Activate Auth
+loop Retry until Success or Build attempts reached
+Auth -> FVMImpl: Read Freshness Value (FVMImpl::GetTxFreshness)
+Activate FVMImpl
+alt#Gold #LightPink error:Recoverable error ? (SecOcFvmErrc::kFVNotAvailable == freshnessValueResult.Error())
+else Yes
+Auth -> Auth: increment build counter
+end
+alt#Gold #LightPink error:Non Recoverable error ? (SecOcStatusResult::kSecOcVerificationFailure)
+else Yes
+Auth -> User: Error Verification Failure (SecOcStatusResult::kSecOcVerificationFailure)
+end
+FVMImpl -> Auth: Freshness Value
+Deactivate FVMImpl
+
+Auth -> Crypto: Request CMAC message (SecOCGenerateMAC)
+Activate User
+alt#Gold #LightPink error:Authorizator calculation? (SecOcStatusResult::kSecOcAuthenticationBuildFailure)
+else Yes
+alt#Gold #LightPink Build attempts reached?
+else Yes
+Auth ->User: Error build counter (SecOcStatusResult::kSecOcVerificationFailure)
+end
+else #PaleGreen No
+Auth <- Crypto: Authenticator Value (SecOcStatusResult::kSecOcVerificationSuccess)
+end
+Deactivate Crypto
+end
+Auth -> User: Authenticator Value
+Deactivate Auth
+
+'*************************** SecOCAuthenticate end *********************************
+
+'*************************** SecOCVerify start *********************************
+User -> Verify:bosch::vrte::sec::secoc::SecOCVerify(..)
+Activate  Verify
+Verify ->  Verify: Configure SecOC (bosch::vrte::sec::secoc::SecOCMac)
+Verify -> FVMImpl: Configure FVM (ara::com::secoc::FVMImpl::Initialize())
+Activate FVMImpl
+Verify <- FVMImpl: Done
+Deactivate FVMImpl
+Verify -> Crypto: Configure crypto 
+Activate Crypto
+Verify <- Crypto: Done
+Deactivate Crypto
+Verify --> User: Done
+Deactivate Verify
+
+loop Retry until Success or Build attempts reached or verify attempt counter reached
+' FVMImpl call 
+Verify -> FVMImpl: Read Freshness Value (FVMImpl::GetTxFreshness)
+Activate FVMImpl
+alt#Gold #LightPink  Freshness Error? (SecOcStatusResult::kSecOcFreshnessFailure)
+end
+alt#Gold #LightPink error:Recoverable error ? (SecOcStatusResult::kSecOcAuthenticationBuildFailure
+else Yes
+Verify -> Verify: increment build counter
+end
+alt#Gold #LightPink error:Non Recoverable error ?
+else Yes
+Verify -> User: Error Verification Failure(SecOcStatusResult::kSecOcFreshnessFailure)
+end
+FVMImpl -> Verify : Freshness Value
+Deactivate FVMImpl
+' FVMImpl  call part end 
+
+
+Verify -> Verify: Verify authenticator (SecOCMac::SecOCVerifyMAC)
+Verify -> Crypto: ara::crypto::cryp::MessageAuthnCodeCtx::SetKey()
+Verify -> Crypto: ara::crypto::cryp::MessageAuthnCodeCtx::Start()
+alt#Gold #LightPink Start failed
+else Yes
+Crypto -> Verify: CryptoErrc::kUnsupported
+end 
+Verify -> Crypto: ara::crypto::cryp::MessageAuthnCodeCtx::Update()
+alt#Gold #LightPink Update failed
+Crypto -> Verify: CryptoErrc::kUnsupported
+end
+Verify -> Crypto: ara::crypto::cryp::MessageAuthnCodeCtx::Digest()
+alt#Gold #LightPink Failed GetDigest operation
+Crypto -> Verify: CryptoErrc::kProcessingNotFinished
+end
+
+alt#Gold #LightPink  error in Verification?
+else Is it a recoverable error ? (SecOcStatusResult::kSecOcAuthenticationBuildFailure)
+Verify -> Verify: increment verify counter
+else Is it a non-recoverable error ?
+Verify -> User: SecOcStatusResult::kSecOcVerificationFailure
+end
+
+
+alt#Gold #LightPink Build / Verify counter reaches max?
+else build counter reaches to SecOCAuthenticationBuildAttempts
+Verify -> User: SecOcStatusResult::kSecOcAuthenticationBuildFailure
+else verification retry counter reaches SecOCAuthenticationVerifyAttempts
+Verify -> User: SecOcStatusResult::kSecOcVerificationFailure
+
+
+else #PaleGreen 
+Verify -> User : SecOcStatusResult::kSecOcVerificationSuccess
+end
+Deactivate Crypto
+end
+' end of retry loop
+
+
+Deactivate Verify
+@enduml

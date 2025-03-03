@@ -1,0 +1,27 @@
+@startuml
+'Copyright (c) 2021 Robert Bosch GmbH. All rights reserved.
+
+title dia_vrteplugin_rbdiag_eventmanagement: Monitor ReportMonitorAction
+
+skinparam wrapWidth 200
+
+participant "dia::dem::Engine" as dem
+participant "monitorWrapper\n:CRbDiagMonitorWrapper" as monitorWrapper
+boundary "m_monitorProxy\n:CRbDiagMonitorProxy" as m_monitorProxy
+
+]->>m_monitorProxy: Receive ara::com event
+m_monitorProxy->monitorWrapper++: onMonitorAction()
+  monitorWrapper->monitorWrapper: ukernel::queryInterface<IDem>(pDem)
+  monitorWrapper -> m_monitorProxy++ : m_monitorAction.GetNewSamples(lambda function))
+    loop samples available
+      m_monitorProxy -> monitorWrapper++ : lambda function(sample_ptr)
+        monitorWrapper->monitorWrapper: testReportStatus=monitorActionKey2TestReportStatus(*sample_ptr)
+        monitorWrapper->monitorWrapper: testReport=std::make_shared<dem::TestReport>(m_Itc, testReportStatus);
+        monitorWrapper->dem++: pDem->reportTestResult(testReport);
+          return
+        return
+    end
+    return
+  return
+
+@enduml

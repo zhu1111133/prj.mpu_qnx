@@ -1,0 +1,61 @@
+@startuml
+
+actor  "SecOC BT App" as APP
+
+package "SecOC logging library" {
+component "SecOCLogger" as logger
+}
+
+package "SecOC library configuration" {
+component "log client configuration" as clientBin
+component "log daemon configuration" as daemonBin
+}
+
+note left of clientBin
+log_qtappprocess__QtAppSoftwareCluster_flatcfg.bin 
+context: SecOCAppContextId
+Category: Console
+end note
+
+note bottom of daemonBin
+log__QtAppSoftwareCluster_flatcfg.bin 
+not used so far
+end note
+
+clientBin .. APP :take cfg from\n${ECUCFG_ENV_VAR_ROOTFOLDER}
+APP -- logger
+
+package "SecOC library" {
+component "SecOCLib" as SecOCLib
+}
+
+
+package "Log Framework" {
+component "Log Framework Interface" as LFIC
+component "Log Framework Core" as  LFC
+component "COVESA DLT backend" as GDD
+}
+
+note right of GDD
+not configured as of now
+end note
+
+interface "Log Framework Interface" as LFI
+
+rectangle "Log Client" as LC
+rectangle "Console" as C
+rectangle "Persistent Storage" as PS
+
+APP -- SecOCLib
+SecOCLib ..> logger : "message"
+logger ..> LFI : "message"
+LFI ..> LFIC : "message"
+
+LFIC -> LFC
+LFC -> GDD
+
+GDD ..> LC :"message"
+GDD ..> PS : "message"
+LFC ..> C : "message"
+
+@enduml

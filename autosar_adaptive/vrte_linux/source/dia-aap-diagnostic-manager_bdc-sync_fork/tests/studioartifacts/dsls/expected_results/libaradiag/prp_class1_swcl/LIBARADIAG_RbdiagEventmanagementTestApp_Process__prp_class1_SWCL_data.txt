@@ -1,0 +1,1033 @@
+file = {
+  name = null
+  refId = null
+  contextKey = null
+  fileName = prp_class1_swcl/LIBARADIAG_RbdiagEventmanagementTestApp_Process__prp_class1_SWCL
+  structureNode = LIBARADIAG draft: 4.0
+  containers = {
+    container = {
+      name = operationCycles
+      contextKey = []
+      many = true
+      structureContainer = operationCycles [5] : DiagnosticOperationCycle [null] : NONE
+      datanodes = {
+        node = {
+          name = DiagnosticOperationCycle
+          refId = /Diagnostics/Dem/Mappings/OperationCyclePortMapping1
+          contextKey = null
+          structureNode = DiagnosticOperationCycle [null] : NONE
+          attributes = {
+            attribute = {
+              name = operationCycleInstanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = operationCycleInstanceSpecifier [0] : string
+              values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/operationCycle1]
+            }
+            attribute = {
+              name = operationCycleName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = operationCycleName [1] : string
+              values = [DEM_IGNITION]
+            }
+          }
+        }
+        node = {
+          name = DiagnosticOperationCycle
+          refId = /Diagnostics/Dem/Mappings/OperationCyclePortMapping2
+          contextKey = null
+          structureNode = DiagnosticOperationCycle [null] : NONE
+          attributes = {
+            attribute = {
+              name = operationCycleInstanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = operationCycleInstanceSpecifier [0] : string
+              values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/operationCycle2]
+            }
+            attribute = {
+              name = operationCycleName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = operationCycleName [1] : string
+              values = [DEM_POWER]
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = monitors
+      contextKey = []
+      many = true
+      structureContainer = monitors [6] : DiagnosticMonitor [null] : NONE
+      datanodes = {
+        node = {
+          name = DiagnosticMonitor
+          refId = /Diagnostics/Common/mapping/DTC_0xccddbb_Event_DiagnosticMonitorPortMapping
+          contextKey = null
+          structureNode = DiagnosticMonitor [null] : NONE
+          attributes = {
+            attribute = {
+              name = monitorInstanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = monitorInstanceSpecifier [0] : string
+              values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/monitor_ccbbdd]
+            }
+            attribute = {
+              name = eventName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = eventName [1] : string
+              values = [DTC_0xccddbb_EventWithoutDebouncing]
+            }
+            attribute = {
+              name = operationCycleName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = operationCycleName [2] : string
+              values = [DEM_POWER]
+            }
+          }
+          containers = {
+            container = {
+              name = conditionsMonitor
+              contextKey = []
+              many = true
+              structureContainer = conditionsMonitor [3] : EnableCondition [null] : NONE
+              datanodes = {
+                node = {
+                  name = EnableCondition
+                  refId = /Diagnostics/Common/mapping/DiagnosticEC_SL_ECU_LEVEL1_PortMapping
+                  contextKey = null
+                  structureNode = EnableCondition [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = conditionInstanceSpecifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionInstanceSpecifier [0] : string
+                      values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_ECU_LEVEL_1]
+                    }
+                    attribute = {
+                      name = conditionProcessIdentifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionProcessIdentifier [1] : string
+                      values = [RbdiagEventmanagementTestApp_Conditions_Process]
+                    }
+                  }
+                }
+                node = {
+                  name = EnableCondition
+                  refId = /Diagnostics/Common/mapping/DiagnosticEC_SL_ECU_LEVEL2_PortMapping
+                  contextKey = null
+                  structureNode = EnableCondition [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = conditionInstanceSpecifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionInstanceSpecifier [0] : string
+                      values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_ECU_LEVEL_2]
+                    }
+                    attribute = {
+                      name = conditionProcessIdentifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionProcessIdentifier [1] : string
+                      values = [RbdiagEventmanagementTestApp_Conditions_Process]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = DiagnosticMonitor
+          refId = /Diagnostics/Dem/Mappings/DTC_0xefabcd_Event_DiagnosticMonitorPortMapping
+          contextKey = null
+          structureNode = DiagnosticMonitor [null] : NONE
+          attributes = {
+            attribute = {
+              name = monitorInstanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = monitorInstanceSpecifier [0] : string
+              values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/monitor_efabcd]
+            }
+            attribute = {
+              name = eventName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = eventName [1] : string
+              values = [DTC_0xefabcd_Event]
+            }
+            attribute = {
+              name = operationCycleName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = operationCycleName [2] : string
+              values = [DEM_POWER]
+            }
+          }
+          containers = {
+            container = {
+              name = conditionsMonitor
+              contextKey = []
+              many = true
+              structureContainer = conditionsMonitor [3] : EnableCondition [null] : NONE
+              datanodes = {
+                node = {
+                  name = EnableCondition
+                  refId = /Diagnostics/Common/mapping/DiagnosticEC_SL_ECU_LEVEL1_PortMapping
+                  contextKey = null
+                  structureNode = EnableCondition [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = conditionInstanceSpecifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionInstanceSpecifier [0] : string
+                      values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_ECU_LEVEL_1]
+                    }
+                    attribute = {
+                      name = conditionProcessIdentifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionProcessIdentifier [1] : string
+                      values = [RbdiagEventmanagementTestApp_Conditions_Process]
+                    }
+                  }
+                }
+                node = {
+                  name = EnableCondition
+                  refId = /Diagnostics/Common/mapping/DiagnosticEC_SL_ECU_LEVEL2_PortMapping
+                  contextKey = null
+                  structureNode = EnableCondition [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = conditionInstanceSpecifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionInstanceSpecifier [0] : string
+                      values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_ECU_LEVEL_2]
+                    }
+                    attribute = {
+                      name = conditionProcessIdentifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionProcessIdentifier [1] : string
+                      values = [RbdiagEventmanagementTestApp_Conditions_Process]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = DiagnosticMonitor
+          refId = /Diagnostics/Dem/Mappings/DTC_0x123456_Event_DiagnosticMonitorPortMapping
+          contextKey = null
+          structureNode = DiagnosticMonitor [null] : NONE
+          attributes = {
+            attribute = {
+              name = monitorInstanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = monitorInstanceSpecifier [0] : string
+              values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/monitor_123456]
+            }
+            attribute = {
+              name = eventName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = eventName [1] : string
+              values = [DTC_0x123456_Event]
+            }
+            attribute = {
+              name = operationCycleName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = operationCycleName [2] : string
+              values = [DEM_POWER]
+            }
+          }
+          containers = {
+            container = {
+              name = conditionsMonitor
+              contextKey = []
+              many = true
+              structureContainer = conditionsMonitor [3] : EnableCondition [null] : NONE
+              datanodes = {
+                node = {
+                  name = EnableCondition
+                  refId = /Diagnostics/Common/mapping/DiagnosticEC_SL_NETWORK_COMM_NO_CLAMP15_PortMapping
+                  contextKey = null
+                  structureNode = EnableCondition [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = conditionInstanceSpecifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionInstanceSpecifier [0] : string
+                      values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_NETWORK_COMM_NO_CLAMP15]
+                    }
+                    attribute = {
+                      name = conditionProcessIdentifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionProcessIdentifier [1] : string
+                      values = [RbdiagEventmanagementTestApp_Conditions_Process]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = DiagnosticMonitor
+          refId = /Diagnostics/Dem/Mappings/DTC_0xabcdef_Event_DiagnosticMonitorPortMapping
+          contextKey = null
+          structureNode = DiagnosticMonitor [null] : NONE
+          attributes = {
+            attribute = {
+              name = monitorInstanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = monitorInstanceSpecifier [0] : string
+              values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/monitor_abcdef]
+            }
+            attribute = {
+              name = eventName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = eventName [1] : string
+              values = [DTC_0xabcdef_Event]
+            }
+            attribute = {
+              name = operationCycleName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = operationCycleName [2] : string
+              values = [DEM_POWER]
+            }
+          }
+          containers = {
+            container = {
+              name = conditionsMonitor
+              contextKey = []
+              many = true
+              structureContainer = conditionsMonitor [3] : EnableCondition [null] : NONE
+              datanodes = {
+                node = {
+                  name = EnableCondition
+                  refId = /Diagnostics/Common/mapping/DiagnosticEC_SL_ECU_LEVEL1_PortMapping
+                  contextKey = null
+                  structureNode = EnableCondition [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = conditionInstanceSpecifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionInstanceSpecifier [0] : string
+                      values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_ECU_LEVEL_1]
+                    }
+                    attribute = {
+                      name = conditionProcessIdentifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionProcessIdentifier [1] : string
+                      values = [RbdiagEventmanagementTestApp_Conditions_Process]
+                    }
+                  }
+                }
+                node = {
+                  name = EnableCondition
+                  refId = /Diagnostics/Common/mapping/DiagnosticEC_SL_ECU_LEVEL2_PortMapping
+                  contextKey = null
+                  structureNode = EnableCondition [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = conditionInstanceSpecifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionInstanceSpecifier [0] : string
+                      values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_ECU_LEVEL_2]
+                    }
+                    attribute = {
+                      name = conditionProcessIdentifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionProcessIdentifier [1] : string
+                      values = [RbdiagEventmanagementTestApp_Conditions_Process]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = DiagnosticMonitor
+          refId = /Diagnostics/Dem/Mappings/DTC_0xbcdefa_Event_DiagnosticMonitorPortMapping
+          contextKey = null
+          structureNode = DiagnosticMonitor [null] : NONE
+          attributes = {
+            attribute = {
+              name = monitorInstanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = monitorInstanceSpecifier [0] : string
+              values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/monitor_bcdefa]
+            }
+            attribute = {
+              name = eventName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = eventName [1] : string
+              values = [DTC_0xbcdefa_Event]
+            }
+            attribute = {
+              name = operationCycleName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = operationCycleName [2] : string
+              values = [DEM_POWER]
+            }
+          }
+          containers = {
+            container = {
+              name = conditionsMonitor
+              contextKey = []
+              many = true
+              structureContainer = conditionsMonitor [3] : EnableCondition [null] : NONE
+              datanodes = {
+                node = {
+                  name = EnableCondition
+                  refId = /Diagnostics/Common/mapping/DiagnosticEC_SL_ECU_LEVEL1_PortMapping
+                  contextKey = null
+                  structureNode = EnableCondition [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = conditionInstanceSpecifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionInstanceSpecifier [0] : string
+                      values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_ECU_LEVEL_1]
+                    }
+                    attribute = {
+                      name = conditionProcessIdentifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionProcessIdentifier [1] : string
+                      values = [RbdiagEventmanagementTestApp_Conditions_Process]
+                    }
+                  }
+                }
+                node = {
+                  name = EnableCondition
+                  refId = /Diagnostics/Common/mapping/DiagnosticEC_SL_ECU_LEVEL2_PortMapping
+                  contextKey = null
+                  structureNode = EnableCondition [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = conditionInstanceSpecifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionInstanceSpecifier [0] : string
+                      values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_ECU_LEVEL_2]
+                    }
+                    attribute = {
+                      name = conditionProcessIdentifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionProcessIdentifier [1] : string
+                      values = [RbdiagEventmanagementTestApp_Conditions_Process]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = DiagnosticMonitor
+          refId = /Diagnostics/Dem/Mappings/DTC_0xcdefab_Event_DiagnosticMonitorPortMapping
+          contextKey = null
+          structureNode = DiagnosticMonitor [null] : NONE
+          attributes = {
+            attribute = {
+              name = monitorInstanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = monitorInstanceSpecifier [0] : string
+              values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/monitor_cdefab]
+            }
+            attribute = {
+              name = eventName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = eventName [1] : string
+              values = [DTC_0xcdefab_Event]
+            }
+            attribute = {
+              name = operationCycleName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = operationCycleName [2] : string
+              values = [DEM_POWER]
+            }
+          }
+          containers = {
+            container = {
+              name = conditionsMonitor
+              contextKey = []
+              many = true
+              structureContainer = conditionsMonitor [3] : EnableCondition [null] : NONE
+              datanodes = {
+                node = {
+                  name = EnableCondition
+                  refId = /Diagnostics/Common/mapping/DiagnosticEC_SL_ECU_LEVEL1_PortMapping
+                  contextKey = null
+                  structureNode = EnableCondition [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = conditionInstanceSpecifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionInstanceSpecifier [0] : string
+                      values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_ECU_LEVEL_1]
+                    }
+                    attribute = {
+                      name = conditionProcessIdentifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionProcessIdentifier [1] : string
+                      values = [RbdiagEventmanagementTestApp_Conditions_Process]
+                    }
+                  }
+                }
+                node = {
+                  name = EnableCondition
+                  refId = /Diagnostics/Common/mapping/DiagnosticEC_SL_ECU_LEVEL2_PortMapping
+                  contextKey = null
+                  structureNode = EnableCondition [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = conditionInstanceSpecifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionInstanceSpecifier [0] : string
+                      values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_ECU_LEVEL_2]
+                    }
+                    attribute = {
+                      name = conditionProcessIdentifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionProcessIdentifier [1] : string
+                      values = [RbdiagEventmanagementTestApp_Conditions_Process]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = DiagnosticMonitor
+          refId = /Diagnostics/Dem/Mappings/DTC_0x321654_Event_DiagnosticMonitorPortMapping
+          contextKey = null
+          structureNode = DiagnosticMonitor [null] : NONE
+          attributes = {
+            attribute = {
+              name = monitorInstanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = monitorInstanceSpecifier [0] : string
+              values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/monitor_321654]
+            }
+            attribute = {
+              name = eventName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = eventName [1] : string
+              values = [DTC_0x321654_Event]
+            }
+            attribute = {
+              name = operationCycleName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = operationCycleName [2] : string
+              values = [DEM_POWER]
+            }
+          }
+          containers = {
+            container = {
+              name = conditionsMonitor
+              contextKey = []
+              many = true
+              structureContainer = conditionsMonitor [3] : EnableCondition [null] : NONE
+              datanodes = {
+                node = {
+                  name = EnableCondition
+                  refId = /Diagnostics/Common/mapping/DiagnosticEC_SL_ECU_LEVEL1_PortMapping
+                  contextKey = null
+                  structureNode = EnableCondition [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = conditionInstanceSpecifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionInstanceSpecifier [0] : string
+                      values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_ECU_LEVEL_1]
+                    }
+                    attribute = {
+                      name = conditionProcessIdentifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionProcessIdentifier [1] : string
+                      values = [RbdiagEventmanagementTestApp_Conditions_Process]
+                    }
+                  }
+                }
+                node = {
+                  name = EnableCondition
+                  refId = /Diagnostics/Common/mapping/DiagnosticEC_SL_ECU_LEVEL2_PortMapping
+                  contextKey = null
+                  structureNode = EnableCondition [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = conditionInstanceSpecifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionInstanceSpecifier [0] : string
+                      values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_ECU_LEVEL_2]
+                    }
+                    attribute = {
+                      name = conditionProcessIdentifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionProcessIdentifier [1] : string
+                      values = [RbdiagEventmanagementTestApp_Conditions_Process]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = DiagnosticMonitor
+          refId = /Diagnostics/Dem/Mappings/DTC_0x654321_Event_DiagnosticMonitorPortMapping
+          contextKey = null
+          structureNode = DiagnosticMonitor [null] : NONE
+          attributes = {
+            attribute = {
+              name = monitorInstanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = monitorInstanceSpecifier [0] : string
+              values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/monitor_654321]
+            }
+            attribute = {
+              name = eventName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = eventName [1] : string
+              values = [DTC_0x654321_Event]
+            }
+            attribute = {
+              name = operationCycleName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = operationCycleName [2] : string
+              values = [DEM_POWER]
+            }
+          }
+          containers = {
+            container = {
+              name = conditionsMonitor
+              contextKey = []
+              many = true
+              structureContainer = conditionsMonitor [3] : EnableCondition [null] : NONE
+              datanodes = {
+                node = {
+                  name = EnableCondition
+                  refId = /Diagnostics/Common/mapping/DiagnosticEC_SL_NETWORK_COMM_NO_CLAMP15_PortMapping
+                  contextKey = null
+                  structureNode = EnableCondition [null] : NONE
+                  attributes = {
+                    attribute = {
+                      name = conditionInstanceSpecifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionInstanceSpecifier [0] : string
+                      values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_NETWORK_COMM_NO_CLAMP15]
+                    }
+                    attribute = {
+                      name = conditionProcessIdentifier
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = conditionProcessIdentifier [1] : string
+                      values = [RbdiagEventmanagementTestApp_Conditions_Process]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = dtcInformations
+      contextKey = []
+      many = true
+      structureContainer = dtcInformations [8] : DtcInformation [null] : NONE
+      datanodes = {
+        node = {
+          name = DtcInformation
+          refId = /Diagnostics/Common/mapping/DiagnosticMemoryDestinationPortMapping_Primary
+          contextKey = null
+          structureNode = DtcInformation [null] : NONE
+          attributes = {
+            attribute = {
+              name = memoryId
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = memoryId [0] : string
+              values = [PrimaryMemory]
+            }
+            attribute = {
+              name = dtcInformationInstanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = dtcInformationInstanceSpecifier [1] : string
+              values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/DTCInformation_Primary]
+            }
+          }
+        }
+        node = {
+          name = DtcInformation
+          refId = /Diagnostics/Common/mapping/DiagnosticMemoryDestinationPortMapping_UserDefined000
+          contextKey = null
+          structureNode = DtcInformation [null] : NONE
+          attributes = {
+            attribute = {
+              name = memoryId
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = memoryId [0] : string
+              values = [UserDefinedMemory000]
+            }
+            attribute = {
+              name = dtcInformationInstanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = dtcInformationInstanceSpecifier [1] : string
+              values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/DTCInformation_UserDefined000]
+            }
+          }
+        }
+        node = {
+          name = DtcInformation
+          refId = /Diagnostics/Common/mapping/DiagnosticMemoryDestinationPortMapping_UserDefined255
+          contextKey = null
+          structureNode = DtcInformation [null] : NONE
+          attributes = {
+            attribute = {
+              name = memoryId
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = memoryId [0] : string
+              values = [UserDefinedMemory255]
+            }
+            attribute = {
+              name = dtcInformationInstanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = dtcInformationInstanceSpecifier [1] : string
+              values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/DTCInformation_UserDefined255]
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = securityLevels
+      contextKey = []
+      many = true
+      structureContainer = securityLevels [4] : SecurityLevel [null] : NONE
+      datanodes = {
+        node = {
+          name = SecurityLevel
+          refId = /Diagnostics/Dcm/SecurityLevels/SECA_LEV_1
+          contextKey = null
+          structureNode = SecurityLevel [null] : NONE
+          attributes = {
+            attribute = {
+              name = securityLevelName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = securityLevelName [0] : string
+              values = [SECA_LEV_1]
+            }
+            attribute = {
+              name = securityLevelValue
+              datatype = uint8
+              enumtype = null
+              many = false
+              structureAttribute = securityLevelValue [1] : uint8
+              values = [1]
+            }
+          }
+        }
+        node = {
+          name = SecurityLevel
+          refId = /Diagnostics/Dcm/SecurityLevels/SECA_LEV_2
+          contextKey = null
+          structureNode = SecurityLevel [null] : NONE
+          attributes = {
+            attribute = {
+              name = securityLevelName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = securityLevelName [0] : string
+              values = [SECA_LEV_2]
+            }
+            attribute = {
+              name = securityLevelValue
+              datatype = uint8
+              enumtype = null
+              many = false
+              structureAttribute = securityLevelValue [1] : uint8
+              values = [2]
+            }
+          }
+        }
+        node = {
+          name = SecurityLevel
+          refId = /Diagnostics/Common/securityLevels/SECA_LEV_3
+          contextKey = null
+          structureNode = SecurityLevel [null] : NONE
+          attributes = {
+            attribute = {
+              name = securityLevelName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = securityLevelName [0] : string
+              values = [SECA_LEV_3]
+            }
+            attribute = {
+              name = securityLevelValue
+              datatype = uint8
+              enumtype = null
+              many = false
+              structureAttribute = securityLevelValue [1] : uint8
+              values = [3]
+            }
+          }
+        }
+        node = {
+          name = SecurityLevel
+          refId = /Diagnostics/Common/securityLevels/SECA_LEV_4
+          contextKey = null
+          structureNode = SecurityLevel [null] : NONE
+          attributes = {
+            attribute = {
+              name = securityLevelName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = securityLevelName [0] : string
+              values = [SECA_LEV_4]
+            }
+            attribute = {
+              name = securityLevelValue
+              datatype = uint8
+              enumtype = null
+              many = false
+              structureAttribute = securityLevelValue [1] : uint8
+              values = [4]
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = sessions
+      contextKey = []
+      many = true
+      structureContainer = sessions [3] : Session [null] : NONE
+      datanodes = {
+        node = {
+          name = Session
+          refId = /Diagnostics/Dcm/DiagnosticSessions/Default
+          contextKey = null
+          structureNode = Session [null] : NONE
+          attributes = {
+            attribute = {
+              name = sessionName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = sessionName [0] : string
+              values = [Default]
+            }
+            attribute = {
+              name = sessionId
+              datatype = uint8
+              enumtype = null
+              many = false
+              structureAttribute = sessionId [1] : uint8
+              values = [1]
+            }
+          }
+        }
+        node = {
+          name = Session
+          refId = /Diagnostics/Dcm/DiagnosticSessions/Extended
+          contextKey = null
+          structureNode = Session [null] : NONE
+          attributes = {
+            attribute = {
+              name = sessionName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = sessionName [0] : string
+              values = [Extended]
+            }
+            attribute = {
+              name = sessionId
+              datatype = uint8
+              enumtype = null
+              many = false
+              structureAttribute = sessionId [1] : uint8
+              values = [3]
+            }
+          }
+        }
+        node = {
+          name = Session
+          refId = /Diagnostics/Dcm/DiagnosticSessions/Programming
+          contextKey = null
+          structureNode = Session [null] : NONE
+          attributes = {
+            attribute = {
+              name = sessionName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = sessionName [0] : string
+              values = [Programming]
+            }
+            attribute = {
+              name = sessionId
+              datatype = uint8
+              enumtype = null
+              many = false
+              structureAttribute = sessionId [1] : uint8
+              values = [2]
+            }
+          }
+        }
+        node = {
+          name = Session
+          refId = /Diagnostics/Dcm/DiagnosticSessions/SystemSupplierSpecific
+          contextKey = null
+          structureNode = Session [null] : NONE
+          attributes = {
+            attribute = {
+              name = sessionName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = sessionName [0] : string
+              values = [SystemSupplierSpecific]
+            }
+            attribute = {
+              name = sessionId
+              datatype = uint8
+              enumtype = null
+              many = false
+              structureAttribute = sessionId [1] : uint8
+              values = [96]
+            }
+          }
+        }
+      }
+    }
+  }
+}

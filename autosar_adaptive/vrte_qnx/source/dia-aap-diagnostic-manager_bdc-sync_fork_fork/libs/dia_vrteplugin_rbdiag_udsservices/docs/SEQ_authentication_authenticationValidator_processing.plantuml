@@ -1,0 +1,157 @@
+@startuml AuthenticationValidator - processing
+'Copyright (c) 2023 ETAS GmbH. All rights reserved.
+
+title Validate UDS request for authentication check (NRC 0x34)
+
+participant "dia::engine::\nEngineBodyUDS" as engine
+participant "dia::engine::\nValidatorGeneric" as validatorGeneric
+participant "dia::ukernel::\nInterfaceManager" as ifManager
+participant "dia::vrteplugin::rbdiag::udsservices::authentication::\nAuthenticationValidator" as authenticationValidator
+participant "dia::vrteplugin::rbdiag::udsservices::authentication::\nAuthenticationManager" as authenticationManager
+
+== Validate UDS request at service id level ==
+engine -> engine++
+    engine -> validatorGeneric++: validateMessage( msg )
+        validatorGeneric -> validatorGeneric++: m_ValidationFunc( msg )
+            validatorGeneric -> ifManager++: queryInterface<IValidatorAuthentication>( &validatorAuthentication_p )
+            return validatorAuthentication_p
+
+            validatorGeneric -> authenticationValidator++: validatorAuthentication_p->validateAuthenticationService( msg.getTesterAddress(), msg.u8GetServiceId() )
+                authenticationValidator -> authenticationManager++: m_authenticationManager-> validateRequest( clientAddress, serviceId, AuthenticationLevel::enServiceId )
+                ref over authenticationManager
+                    See Seq diagram of AuthenticationManager processing :: validate request
+                end ref
+                return authenticationResult
+            return authenticationResult
+        return authenticationResult
+    return authenticationResult
+return
+
+== Validate UDS request at subfunction level ==
+
+engine -> engine++
+    engine -> validatorGeneric++: validateMessage( msg )
+        validatorGeneric -> validatorGeneric++: m_ValidationFunc( msg )
+            validatorGeneric -> ifManager++: queryInterface<IValidatorAuthentication>( &validatorAuthentication_p )
+            return validatorAuthentication_p
+
+            validatorGeneric -> authenticationValidator++: validatorAuthentication_p->validateAuthenticationServiceAndSubfunction( msg.getTesterAddress(), msg.u8GetServiceId(), msg.u8GetSubServiceId())
+                authenticationValidator -> authenticationValidator: request = ( sid << 8U ) | subFunc
+                    authenticationValidator -> authenticationManager++: m_authenticationManager-> validateRequest( clientAddress, request, AuthenticationLevel::enServiceInstance )
+                    ref over authenticationManager
+                        See Seq diagram of AuthenticationManager processing :: validate request
+                    end ref
+                    return authenticationResult
+            return authenticationResult
+        return authenticationResult
+    return authenticationResult
+return
+
+== Validate UDS request ReadDataByIdentifier/WriteDataByIdentifier ==
+engine -> engine++
+    engine -> validatorGeneric++: validateMessage( msg )
+        validatorGeneric -> validatorGeneric++: m_ValidationFunc( msg )
+            validatorGeneric -> ifManager++: queryInterface<IValidatorAuthentication>( &validatorAuthentication_p )
+            return validatorAuthentication_p
+
+            validatorGeneric -> validatorGeneric: dataIds = getDataIdentifiersFromMessage( msg )
+            note right
+                Get vector of DIDs from the UDS request (applicable for RDBI)
+            end note
+
+            validatorGeneric -> authenticationValidator++: validatorAuthentication_p->validateAuthenticationDataIdentifiers( clientAddress = msg.getTesterAddress(), sid = msg.u8GetServiceId(), dataIDs)
+                loop dataId: dataIDs
+                    authenticationValidator -> authenticationValidator: request = ( sid << 16U ) | dataId
+                        authenticationValidator -> authenticationManager++: authenticationResult = m_authenticationManager-> validateRequest( clientAddress, request, AuthenticationLevel::enServiceInstance )
+                        ref over authenticationManager
+                            See seq diagram of AuthenticationManager processing :: validate request
+                        end ref
+                        return authenticationResult
+                    break authenticationResult == DIA_FAILED
+                         authenticationValidator->authenticationValidator: return authenticationResult
+                    end
+                end
+                return authenticationResult
+            return authenticationResult
+        return authenticationResult
+    return authenticationResult
+
+== Validate UDS request Routine control ==
+
+engine -> engine++
+    engine -> validatorGeneric++: validateMessage( msg )
+        validatorGeneric -> validatorGeneric++: m_ValidationFunc( msg )
+            validatorGeneric -> ifManager++: queryInterface<IValidatorAuthentication>( &validatorAuthentication_p )
+            return validatorAuthentication_p
+
+            validatorGeneric -> validatorGeneric: rid = getRoutineIdentifier( msg )
+            note right
+                Get the routine identifier from the uds message
+            end note
+
+            validatorGeneric -> validatorGeneric: subFuncId = getRoutineSubfunctionId( msg )
+            note right
+                Get the subfunction id of the routine.
+            end note
+
+            validatorGeneric -> authenticationValidator++: validatorAuthentication_p->validateAuthenticationRoutineControl(clientAddress = msg.getTesterAddress(), sid = msg.u8GetServiceId(), subFuncId, rid)
+                authenticationValidator -> authenticationValidator: request = ( sid << 24U ) | ( subFuncId << 16U ) | rid
+                    authenticationValidator -> authenticationManager++: m_authenticationManager-> validateRequest( clientAddress, request, AuthenticationLevel::enServiceInstance )
+                    ref over authenticationManager
+                        See seq diagram of AuthenticationManager processing :: validate request
+                    end ref
+                    return authenticationResult
+            return authenticationResult
+        return authenticationResult
+    return authenticationResult
+return
+
+== Validate UDS request Read DTC for user-defined memory ==
+
+engine -> engine++
+    engine -> validatorGeneric++: validateMessage( msg )
+        validatorGeneric -> validatorGeneric++: m_ValidationFunc( msg )
+            validatorGeneric -> ifManager++: queryInterface<IValidatorAuthentication>( &validatorAuthentication_p )
+            return validatorAuthentication_p
+
+            validatorGeneric -> validatorGeneric: memSelection = getMemSelectionValue( msg )
+            note right
+                Get the memory selection from message (if avaialable).
+            end note
+
+            validatorGeneric -> authenticationValidator++: validatorAuthentication_p->validateAuthenticationReadDTC( clientAddress = msg.getTesterAddress(), memSelection )
+                authenticationValidator -> authenticationValidator: request = ( 0x19 << 8U ) | memSelection
+                    authenticationValidator -> authenticationManager++: m_authenticationManager-> validateRequest( clientAddress, request, AuthenticationLevel::enServiceInstance )
+                    ref over authenticationManager
+                        See seq diagram of AuthenticationManager processing  :: validate request
+                    end ref
+                    return authenticationResult
+            return authenticationResult
+        return authenticationResult
+    return authenticationResult
+return
+
+== Validate UDS request Clear DTC for user-defined memory ==
+
+engine -> engine++
+    engine -> validatorGeneric++: validateMessage( msg )
+        validatorGeneric -> validatorGeneric++: m_ValidationFunc( msg )
+            validatorGeneric -> ifManager++: queryInterface<IValidatorAuthentication>( &validatorAuthentication_p )
+            return validatorAuthentication_p
+
+            validatorGeneric -> validatorGeneric: memSelection = getMemSelectionValue( msg )
+            note right
+                Get the memory selection from message (if avaialable).
+            end note
+
+            validatorGeneric -> authenticationValidator++: validatorAuthentication_p->validateAuthenticationClearDTC( clientAddress = msg.getTesterAddress(), memSelection )
+                authenticationValidator -> authenticationValidator: request = (0x14 << 8U) | memSelection
+                    authenticationValidator -> authenticationManager++: m_authenticationManager-> validateRequest( clientAddress, request, AuthenticationLevel::enServiceInstance )
+                    ref over authenticationManager
+                        See seq diagram of AuthenticationManager processing :: validate request
+                    end ref
+                    return authenticationResult
+            return authenticationResult
+        return authenticationResult
+    return authenticationResult
+return

@@ -1,0 +1,45 @@
+{
+  "functionCluster" : "LOG",
+  "versionMajor" : 3,
+  "versionMinor" : 0,
+  "dltSinksUser" : [ {
+    "ruleContextKey" : "/TestConfig/LTI_lc1_Console",
+    "category" : 1,
+    "defaultLogLevel" : 6,
+    "nonVerboseMode" : false,
+    "context" : "$.dltContext[0]"
+  }, {
+    "ruleContextKey" : "/TestConfig/LTI_lc2",
+    "category" : 1,
+    "defaultLogLevel" : 3,
+    "nonVerboseMode" : false,
+    "context" : "$.dltContext[0]"
+  } ],
+  "dltContext" : [ {
+    "ruleContextKey" : "/TestConfig/DltContext_OTHR",
+    "id" : "OTHR",
+    "description" : "Bla"
+  } ],
+  "userConfig" : [ {
+    "ruleContextKey" : "/TestConfig/DltApplication_DIAGTogoodEcucfgMapping",
+    "queueSize" : 768,
+    "sessionIdSupport" : false,
+    "disableLogging" : true,
+    "defaultChannelContextId" : "XXXC",
+    "defaultChannelContextDescription" : "ERROR: Unconfigured log channel",
+    "defaultLibQueueSize" : 50000,
+    "defaultApplicationId" : "XXXA",
+    "defaultApplicationDescription" : "ERROR: Unconfigured application",
+    "receiverThreadName" : "RbLogControl",
+    "ipcPath" : "/opt/vrte/dev-aap-dlt/data/dlt-sockets",
+    "ipcUserDirPath" : "/dltpipes",
+    "fifoWaitMillisec" : 100,
+    "fifoAgainWait" : 100,
+    "application" : "$.dltApplication[0]"
+  } ],
+  "dltApplication" : [ {
+    "ruleContextKey" : "/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG",
+    "id" : "DIAG",
+    "description" : "dia-aap-diagnostic-manager"
+  } ]
+}

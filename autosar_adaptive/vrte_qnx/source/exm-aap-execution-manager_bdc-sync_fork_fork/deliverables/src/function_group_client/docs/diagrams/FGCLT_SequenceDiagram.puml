@@ -1,0 +1,222 @@
+@startuml FGCLT_SequenceDiagram 
+
+hide footbox
+!pragma teoz true
+box "FG" #LightGoldenRodYellow
+' participant FGCLT order 21
+' participant FGCTRL order 22
+' participant FGMNG order 23
+
+box "BASEMSG" #LightSeaGreen
+' participant PipcMessageSTM order 14
+end box
+
+
+box "FGCLT" #LightBlue
+participant fgclt_FGCLT order 10
+participant fgclt_FGJob order 11
+participant fgclt_RequestHandeler order 12
+participant fgclt_ResponceHandler order 13
+end box
+end box 
+participant Caller order 1
+box "utils" #LightYellow
+participant utils_Thread
+participant utils_TimeoutServer
+participant utils_MutexGuard
+participant utils_PipcChannelSTM
+participant utils_ITimeout
+end box
+
+!pragma teoz true
+note over fgclt_FGCLT
+ensures channel and
+container is initialized
+before first use.
+end note
+/ note over fgclt_FGJob
+Handles states of pending requests
+and monitor timeout of requests.
+end note
+/ note over fgclt_RequestHandeler
+handle StateClient requests
+end note
+
+
+Caller -[#red]> fgclt_FGCLT :  Ask for a request
+
+==Initialisation==
+activate fgclt_FGCLT
+fgclt_FGCLT -> fgclt_FGCLT : CheckAndDoInit()
+fgclt_FGCLT -> utils_MutexGuard : Lock (initMutex)
+
+alt not initialized
+fgclt_FGCLT -> utils_TimeoutServer : start
+note over fgclt_FGCLT #LightCoral
+timeoutserver started
+end note
+
+fgclt_FGCLT -> utils_PipcChannelSTM : Init(server, client)
+
+note over fgclt_FGCLT #LightCoral
+InitializeJobs
+end note
+
+fgclt_FGJob  --> fgclt_FGCLT: OK
+fgclt_FGCLT <-- utils_Thread : readThread.create(responseHandler, name)
+activate utils_Thread
+end 
+== SetState Request ==
+fgclt_FGCLT -> fgclt_RequestHandeler : SetState(funcGroup, funcGroupState, notifier)
+activate fgclt_RequestHandeler
+break INVALID_ARGUMENTS
+fgclt_FGCLT <-- fgclt_RequestHandeler : INVALID_ARGUMENTS
+Caller <--[#red] fgclt_FGCLT : INVALID_ARGUMENTS
+end
+fgclt_RequestHandeler -> fgclt_RequestHandeler : singleRequest.Push_back(singleTransition)
+break return false 
+fgclt_FGCLT <-- fgclt_RequestHandeler : INSUFFICIENT_RESOURCES
+Caller <--[#red] fgclt_FGCLT : INSUFFICIENT_RESOURCES
+end
+fgclt_RequestHandeler -> utils_MutexGuard : lock (transactionIdMutex)
+
+note over fgclt_FGCLT #LightCoral
+Finding a new job
+end note
+
+loop maxNrOfParallelJobs
+    fgclt_RequestHandeler -> fgclt_FGJob : PrepareSetState(transactionId, notifier, requests.size())
+    fgclt_FGJob -> utils_MutexGuard : lock (stateMutex)
+    break IDLE != jobState
+    fgclt_FGJob --> fgclt_RequestHandeler : INVALID_STATE
+    fgclt_RequestHandeler --> fgclt_FGCLT : INSUFFICIENT_RESOURCES
+    Caller <--[#red] fgclt_FGCLT : INSUFFICIENT_RESOURCES
+    end
+    fgclt_FGJob -> utils_ITimeout : Ipctimeout.Start(fgclt_config::defaultRequestStateTimeoutMs, *this, ipcTimeout)
+    note over fgclt_FGJob
+        job state set to WAIT_FOR_SET_STATE
+    end note
+end 
+
+note over fgclt_FGCLT #LightCoral
+Create and send message
+end note
+
+fgclt_RequestHandeler -> PipcMessageSTM : (transactionId, requests)
+activate PipcMessageSTM 
+fgclt_RequestHandeler <-- PipcMessageSTM: requestMsg
+deactivate PipcMessageSTM
+fgclt_RequestHandeler -> utils_PipcChannelSTM: SendMessage(&requestMsg)
+alt Error occurred while preparing or sending msg
+fgclt_RequestHandeler <-- utils::PipcChannelSTM: GENERAL_ERROR
+fgclt_RequestHandeler <--  fgclt_FGJob : Cancel()
+fgclt_RequestHandeler --> fgclt_FGCLT : GENERAL_ERROR
+Caller <--[#red] fgclt_FGCLT : GENERAL_ERROR
+end 
+fgclt_RequestHandeler <-- utils::PipcChannelSTM: OK
+fgclt_RequestHandeler --> fgclt_FGCLT : OK
+Caller <--[#red] fgclt_FGCLT : OK
+deactivate fgclt_RequestHandeler
+deactivate fgclt_FGCLT
+
+== GetState Request ==
+fgclt_FGCLT -> fgclt_RequestHandeler : GetState(funcGroup, funcGroupState, funcGroupStateMaxSize, notifier, false)
+activate fgclt_FGCLT
+activate fgclt_RequestHandeler
+break INVALID_ARGUMENTS
+    fgclt_FGCLT <-- fgclt_RequestHandeler : INVALID_ARGUMENTS
+    Caller <--[#red] fgclt_FGCLT : INVALID_ARGUMENTS
+end 
+fgclt_RequestHandeler -> utils_MutexGuard : lock (transactionIdMutex)
+
+note over fgclt_FGCLT #LightCoral
+Finding a new job
+end note
+
+loop maxNrOfParallelJobs
+    fgclt_RequestHandeler -> fgclt_FGJob : PrepareGetState(transactionId, notifier, requests.size())
+    fgclt_FGJob -> utils_MutexGuard : lock (stateMutex)
+    fgclt_FGJob -> utils_ITimeout : Ipctimeout.Start(fgclt::config::defaultGetStateTimeoutMs, *this, nullptr)
+    alt isBlocking
+        note over fgclt_FGJob
+            job state set to WAIT_FOR_GET_STATE_BLOCKING
+        end note
+    else 
+        note over fgclt_FGJob
+        job state set to WAIT_FOR_GET_STATE
+        end note
+    end
+end 
+
+note over fgclt_FGCLT #LightCoral
+Create and send message
+end note
+
+fgclt_RequestHandeler -> PipcMessageSTM : (transactionId, requests)
+activate PipcMessageSTM 
+fgclt_RequestHandeler <-- PipcMessageSTM: requestMsg
+deactivate PipcMessageSTM
+fgclt_RequestHandeler -> utils::PipcChannelSTM: SendMessage(&requestMsg)
+alt Error occurred while preparing or sending msg
+fgclt_RequestHandeler <-- utils::PipcChannelSTM: GENERAL_ERROR
+fgclt_RequestHandeler <--  fgclt_FGJob : Cancel()
+fgclt_RequestHandeler --> fgclt_FGCLT : GENERAL_ERROR
+Caller <--[#red] fgclt_FGCLT : GENERAL_ERROR
+end 
+fgclt_RequestHandeler <-- utils::PipcChannelSTM: OK
+fgclt_RequestHandeler --> fgclt_FGCLT : OK
+Caller <--[#red] fgclt_FGCLT : OK
+deactivate fgclt_RequestHandeler
+deactivate fgclt_FGCLT
+
+== GetExecutionError Request ==
+
+fgclt_FGCLT -> fgclt_RequestHandeler : GetExecutionError(funcGroup, process, processNameMaxSize, notifier)
+activate fgclt_FGCLT
+activate fgclt_RequestHandeler
+break INVALID_ARGUMENTS
+    fgclt_FGCLT <-- fgclt_RequestHandeler : INVALID_ARGUMENTS
+    Caller <--[#red] fgclt_FGCLT : INVALID_ARGUMENTS
+end 
+fgclt_RequestHandeler -> utils_MutexGuard : lock (transactionIdMutex)
+
+note over fgclt_FGCLT #LightCoral
+Finding a new job
+end note
+
+loop maxNrOfParallelJobs
+    fgclt_RequestHandeler -> fgclt_FGJob : PrepareGetExecutionError(transactionId, notifier, process, processNameMaxSize)
+    fgclt_FGJob -> utils_MutexGuard : lock (stateMutex)
+    fgclt_FGJob -> utils_ITimeout : Ipctimeout.Start(fgclt::config::defaultGetStateTimeoutMs, *this, nullptr)
+    break error occurred 
+        fgclt_FGJob --> fgclt_RequestHandeler : GENERAL_ERROR
+        fgclt_RequestHandeler --> fgclt_FGCLT : FAILED
+        Caller <--[#red] fgclt_FGCLT : INVALID_ARGUMENTS : FAILED
+    end
+    note over fgclt_FGJob
+    job state set to WAIT_FOR_GET_EXECUTION_ERROR
+    end note
+
+end 
+
+note over fgclt_FGCLT #LightCoral
+Create and send message
+end note
+
+fgclt_RequestHandeler -> PipcMessageSTM : (transactionId, requests)
+activate PipcMessageSTM 
+fgclt_RequestHandeler <-- PipcMessageSTM: requestMsg
+deactivate PipcMessageSTM
+fgclt_RequestHandeler -> utils::PipcChannelSTM: SendMessage(&requestMsg)
+alt Error occurred while preparing or sending msg
+fgclt_RequestHandeler <-- utils::PipcChannelSTM: CHANNEL_ERROR
+fgclt_RequestHandeler <--  fgclt_FGJob : Cancel()
+fgclt_RequestHandeler --> fgclt_FGCLT : CHANNEL_ERROR
+Caller <--[#red] fgclt_FGCLT : CHANNEL_ERROR
+end 
+fgclt_RequestHandeler <-- utils::PipcChannelSTM: OK
+fgclt_RequestHandeler --> fgclt_FGCLT : OK
+Caller <--[#red] fgclt_FGCLT : OK
+
+
+@enduml

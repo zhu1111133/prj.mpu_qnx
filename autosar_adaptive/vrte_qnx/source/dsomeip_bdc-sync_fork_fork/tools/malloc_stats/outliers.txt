@@ -1,0 +1,8 @@
+# Outliers file
+
+# TP tests are excluded from overview stats for now
+_TP
+
+# Other tests
+Multiclient_UDP.fusion
+MultiServiceInstance.fusion

@@ -1,0 +1,58 @@
+' \copyright  (c) 2022 Robert Bosch GmbH. All rights reserved.
+'
+@startuml name
+title ConversationManager FSM
+
+[*] --> TopLevelStatus 
+
+state TopLevelStatus {
+
+    [*] --> IdleState
+
+    IdleState --> ActiveState : evReceivedRequest / vFsmCheckConversations ^ evCheckConversations
+
+    state ActiveState {
+
+        [H]       --> ConversationActiveState
+
+        ActiveState --> IdleState : evNoConversationsActive
+        ReplaceConversationActiveState : entry / vFsmRequestCancellation
+        ReplaceConversationActiveState : defer / evReceivedRequest
+        ReplaceConversationActiveState : evConversationUpdate / vFsmResetToNext
+        ReplaceConversationActiveState : evDeactivateConversation [isS3TimerRequired] / vFsmResetSessionToDefault
+        ReplaceConversationActiveState : evDeactivateConversation [else] / vFsmResetToNext
+
+        ConversationActiveState   : evDeactivateConversation [isS3TimerRequired] / vFsmResetSessionToDefault\nevDeactivateConversation [else] / vFsmResetToNext
+
+        state ConversationActiveState {
+
+            [H]                               --> DefaultConversationActiveState
+
+            ConversationActiveState : evPrioritizationDone [!isConversationReplacementRequired] / vFsmRejectRequestDueToPrioritization
+            ConversationActiveState : evDeactivateConversation [isS3TimerRequired] / vFsmResetSessionToDefault
+            ConversationActiveState : evDeactivateConversation [else] / evConversationUpdate
+
+            DefaultConversationActiveState : evReceivedRequest [isClientAlreadyAssigned isConversationBusy] / vFsmRejectRequestSilently
+            DefaultConversationActiveState : evReceivedRequest [isClientAlreadyAssigned] / vFsmProcessRequest
+            DefaultConversationActiveState : evCheckConversations [isMaxNumberOfConversationsReached] / vFsmPrioritizeConversation ^ evPrioritizationDone
+            DefaultConversationActiveState : evCheckConversations [else] / {vFsmEstablishConversation vFsmAssignConversation vFsmProcessRequest}
+            DefaultConversationActiveState : evConversationUpdate [areNoConversationsActive] / evNoConversationsActive
+
+            NonDefaultConversationActiveState : evReceivedRequest [isClientAlreadyAssigned isConversationBusy] / vFsmRejectRequestSilently
+            NonDefaultConversationActiveState : evReceivedRequest [isClientAlreadyAssigned] / vFsmProcessRequest
+            NonDefaultConversationActiveState : evCheckConversations / vFsmPrioritizeConversation ^ evPrioritizationDone
+
+            DefaultConversationActiveState    -right-> NonDefaultConversationActiveState  : evConversationUpdate [areNonDefaultConversationsActive]
+            NonDefaultConversationActiveState -left-> DefaultConversationActiveState     : evConversationUpdate [else]
+
+            DefaultConversationActiveState    --> ReplaceConversationActiveState     : evPrioritizationDone [isConversationReplacementRequired] / vFsmPrioritizeConversation
+            NonDefaultConversationActiveState --> ReplaceConversationActiveState     : evPrioritizationDone [isConversationReplacementRequired] / vFsmPrioritizeConversation
+
+            ReplaceConversationActiveState  --> DefaultConversationActiveState : evConversationCancelled / {vFsmEstablishConversation vFsmAssignConversation vFsmProcessRequest} ^ evCheckConversations
+        }
+
+    }
+}
+@enduml
+
+

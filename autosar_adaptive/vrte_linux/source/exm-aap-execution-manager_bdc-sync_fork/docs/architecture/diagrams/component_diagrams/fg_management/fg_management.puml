@@ -1,0 +1,41 @@
+@startuml
+
+component  [Function Group Controller] as FGC
+component  [Function Group Manager] as FGM
+component  [Application Worker] as AW
+
+interface "IFuncGroupUniqueIdTranslator" as IFGUT
+interface "IFuncGroupNotificator" as IFGN
+interface "IFuncGroup" as IFG
+
+interface "IFuncGroupStaticDataAccessor" as IFGSDA
+interface "IAppInstanceWorkerNotificator" as IAIWN
+interface "IAppInstanceWorker" as IAIW
+
+interface "IAppInstanceLauncher" as IAIL
+interface "IAppInstanceLauncherNotificator" as IAILN
+
+
+' -------------- Function Group Controller ----------------
+
+IFGUT <- FGC : uses
+FGC --> IFG : uses
+
+FGC -- IFGN : provides
+
+' -------------- Function Group Manager ----------------
+
+IFGN <-- FGM : uses
+IFG -- FGM : provides
+IFGSDA <- FGM  : uses
+FGM --IAIWN : provides
+FGM --> IAIW : uses
+
+' -------------- Application Worker ----------------
+
+IAIWN <-- AW : uses
+IAIW -- AW : provides
+AW --> IAIL : uses
+AW -- IAILN : provides
+
+@enduml

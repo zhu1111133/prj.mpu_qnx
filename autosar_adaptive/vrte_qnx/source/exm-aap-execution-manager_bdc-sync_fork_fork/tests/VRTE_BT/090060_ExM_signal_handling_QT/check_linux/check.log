@@ -1,0 +1,30 @@
+Successful state transition request to /FunctionGroups/DefaultFG/On
+SWS_EM_EXT_175215, SWS_EM_EXT_175217
+Successful state transition request to /FunctionGroups/DefaultFG/Off
+SWS_EM_EXT_175215, SWS_EM_EXT_175217
+Successful state transition request to /FunctionGroups/MachineFG
+SWS_EM_EXT_175215, SWS_EM_EXT_175217
+Catch termination signal: Hangup
+SWS_EM_EXT_175215, SWS_EM_EXT_175217
+Catch termination signal: Interrupt
+SWS_EM_EXT_175215, SWS_EM_EXT_175217
+Catch termination signal: Quit
+SWS_EM_EXT_175215, SWS_EM_EXT_175217
+Catch termination signal: User defined signal 1
+SWS_EM_EXT_175215, SWS_EM_EXT_175217
+Catch termination signal: User defined signal 2
+SWS_EM_EXT_175215, SWS_EM_EXT_175217
+Catch termination signal: Alarm clock
+SWS_EM_EXT_175215, SWS_EM_EXT_175217
+Catch termination signal: Terminated
+SWS_EM_EXT_175215, SWS_EM_EXT_175217
+Catch termination signal: Virtual timer expired
+SWS_EM_EXT_175215, SWS_EM_EXT_175217
+Catch termination signal: Profiling timer expired
+SWS_EM_EXT_175215, SWS_EM_EXT_175217
+Catch termination signal: I/O possible
+SWS_EM_EXT_175215, SWS_EM_EXT_175217
+Execution Management daemon has been terminated
+SWS_EM_EXT_175215, SWS_EM_EXT_175217
+Exit status: 0
+SWS_EM_EXT_175215, SWS_EM_EXT_175217

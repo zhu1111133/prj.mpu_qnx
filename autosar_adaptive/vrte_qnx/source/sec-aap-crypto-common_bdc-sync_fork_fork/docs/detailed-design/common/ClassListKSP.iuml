@@ -1,0 +1,173 @@
+@startuml ClassListKSP
+
+class KeyStorageProviderFactory
+{
+    +static KeyStorageProvider& getInstance()
+    +ara::core::Result<IKeyStorageProvider&> GetAssociatedKeyStorageProviderInstance(const ara::core::InstanceSpecifier& instanceSpecifier, const uid_t uid)
+    +ara::core::Result<IKeyStorageProvider&> GetAssociatedKeyStorageProviderInstance(const CryptoProviderHandleType& providerHandle)
+    +ara::core::Result<IKeyStorageProvider&> GetAssociatedKeyStorageProviderInstance(const KeySlotId& keySlotId)
+
+    -bool init()
+
+    -std::map<CryptoProviderHandleType, IKeyStorageProvider&> ksps
+}
+
+interface ICryptoProvider
+{
+    .. Generation of CryptoObjects (Insertion in to RAMContainer via IKeyStorageProvider) ..
+    +ara::core::Result<CryptoMaterialHandleType> GenerateSymmetricKey(AlgId algId,AllowedUsageFlags allowedUsage,bool isSession = true,bool isExportable = false)
+    +ara::core::Result<CryptoMaterialHandleType> GeneratePrivateKey(AlgId algId,AllowedUsageFlags allowedUsage,bool isSession = false,bool isExportable = false)
+    +ara::core::Result<CryptoMaterialHandleType> GenerateSeed(AlgId algId, SecretSeed::Usage allowedUsage, bool isSession = true,bool isExportable = false)
+    
+    .. AllocVolatileContainer & Load (Directly forwarded to IKeyStorageProvider) ..
+    +ara::core::Result<CryptoMaterialHandleType> LoadFromIOInterface(const IOInterfaceHandleType& ioi, CryptoObjectType expectedType)
+    +ara::core::Result<IOInterfaceHandleType> AllocVolatileContainer(std::size_t capacity=0)
+
+    .. Import and Export (Wrapping shall be done by ICryptoProvider, Getting the material in and out of the KeyM via IKeyStorageProvider. Encoding & Decoding TBD) ..
+    .. APIs here should be the AUTOSAR ones. E.g. ImportPublic / ImportSecured and ExportPublic and ExportSecured -> ICryptoProvider is resonsible for the wrapping ..
+    +ara::core::Result<ara::core::Vector<ara::core::Byte>> ExportCryptoObject(const CryptoMaterialHandleType& cryptoObject, Serializable::FormatId formatId=Serializable::kFormatDefault) const
+    +ara::core::Result<ara::core::Vector<ara::core::Byte>> ExportFromIOInterface(const IOIHandleId& ioi, Serializable::FormatId formatId=Serializable::kFormatDefault) const
+    +ara::core::Result<void> ImportToIOInterface(IOIHandleId& destIoi, ReadOnlyMemRegion serialized, CryptoObjectType expectedObject=CryptoObjectType::kUndefined, bool isExportable=false)
+
+    +ImportPublicObject
+    +ImportSecuredObject
+    +ExportPublicObject
+    +ExportSecuredObject(fromCryptoObject)
+    +ExportSecuredObject(fromIoi)
+}
+
+class KeySlotHandleType
+{
+    +KeySlotId
+    +KeySlotRuntimeVersion
+}
+
+class IOIInterfaceHandelType
+{
+    +IOIId
+    +IOIRuntimeVersion
+    +WriteAccess
+    +InstanceHandle
+}
+
+class ara::keys::KeySlotContentProps
+{
+}
+
+class ksp::IKeyStorageProvider::CryptoMaterialContentPropertiesType
+{
+    isExportable
+    isSession
+}
+
+interface IKeyStorageProvider
+{
+    +IRuntimeKeyContainer& GetRuntimeKeyContainer()
+
+    .. Internal need ..
+    +ara::core::Result<bool> LoadAllKeySlots(CryptoProviderHandleType providerHandle)
+
+    .. AR KeyStorageProvider ..
+    +ara::core::Result<KeySlotHandleType> LoadKeySlot(ara::core::InstanceSpecifier& iSpecify, uid_t uid)
+
+    .. KeySlot usage ..
+    +ara::core::Result<IOInterfaceHandleType> OpenKeySlot(const KeySlotHandleType& keySlot, bool subscribeForUpdates = false, bool writeable = false)
+    +void ReleaseKeySlotObject(const KeySlotHandleType& keySlot)
+
+    +ara::core::Result<bool> IsKeySlotEmpty(const KeySlotHandleType& keySlot) const
+    +ara::core::Result<const ksp::IKeyStorageProvider::CryptoMaterialContentPropertiesType> GetKeySlotContentProps(const KeySlotHandleType& keySlot) const
+    +ara::core::Result<const KeySlotPrototypeProps> GetKeySlotPrototypedProps(const KeySlotHandleType& keySlot) const
+    +ara::core::Result<CryptoProviderHandleType> GetAssociatedProviderHandle(const KeySlotHandleType& keySlot) const
+
+    +ara::core::Result<void> ClearKeySlot(const KeySlotHandleType& keySlot)
+    +ara::core::Result<void> SaveCopyToKeySlot(const KeySlotHandleType& destKeySlot, const IOIInterfaceHandelType& sourceIoi)
+
+    .. IOInterface usage ..
+    +void CloseIOInterface(const IOIInterfaceHandelType &sourceIoi)
+    +ara::core::Result<bool> IsIOInterfaceValid(const IOIInterfaceHandelType &sourceIoi) const
+    +ara::core::Result<const ksp::IKeyStorageProvider::CryptoMaterialContentPropertiesType> GetIOInterfaceContentProps(const IOIInterfaceHandelType& ioiHandle) const
+
+    .. Handling of CryptoObjects ..
+    +ara::core::Result<void> ReleaseCryptoObject(const CryptoMaterialHandleType& cryptoObject)
+    +ara::core::Result<void> SaveCryptoObject(IOInterfaceHandleType& destIoi, const CryptoMaterialHandleType& sourceCryptoObject)
+    
+    .. Used by CryptoProvider Functions ..
+    +ara::core::Result<IOInterfaceHandleType> AllocVolatileContainer(std::size_t capacity=0)
+    +ara::core::Result<ara::core::Vector<ara::core::Byte>> ExportCryptoObject(const CryptoMaterialHandleType& cryptoObject, Serializable::FormatId formatId=Serializable::kFormatDefault) const
+    +ara::core::Result<ara::core::Vector<ara::core::Byte>> ExportFromIOInterface(const IOIHandleId& ioi, Serializable::FormatId formatId=Serializable::kFormatDefault) const
+    +ara::core::Result<void> ImportToIOInterface(IOIHandleId& destIoi, ReadOnlyMemRegion serialized, CryptoObjectType expectedObject=CryptoObjectType::kUndefined, bool isExportable=false)
+    +ara::core::Result<CryptoMaterialHandleType> LoadFromIOInterface(const IOInterfaceHandleType& ioi, CryptoObjectType expectedType)
+
+    -IRuntimeKeyContainer& runtimeContainer;
+    -std::map<DeploymentInfo, IKeyStore&> keyStores; 
+}
+
+interface IKeyStore
+{
+    +ara::core::Result<CryptoMaterialHandleType> loadPersistentKeySlot(KeySlotId id, UpdateCounterType& updateCounter)
+    +ara::core::Result<void> savePersistentKeySlot(KeySlotId id, CryptoMaterialHandleType sourceHandle, UpdateCounterType updateCounter)
+    +ara::core::Result<bool> isPersistentKeySlotEmpty(KeySlotId id)
+}
+
+class RuntimeKeyContainerDataType
+{
+    +ara::crypt::keys::CryptoMaterialContentProps
+    +ara::core::Span<std::uint8_t>
+}
+
+interface IRuntimeKeyContainer
+{
+    .. Insert existing elements ..
+    +ara::core::Result<RuntimeKeyContainerHandleType> Insert(const RuntimeKeyContainerDataType& data, bool isReadOnly)
+    +ara::core::Result<RuntimeKeyContainerHandleType> DuplicateElement(RuntimeKeyContainerHandleType handle, bool isReadOnly)
+    
+    .. Find key material (Only RO elements) ..
+    +ara::core::Result<const RuntimeKeyContainerDataType*> Find(RuntimeKeyContainerHandleType handle) const
+    +ara::core::Result<std::pair<RuntimeKeyContainerHandleType, const RuntimeKeyContainerDataType*>> FindPublicKey(RuntimeKeyContainerHandleType privKeyHandle) const
+
+    .. Allocate empty RW element ..
+    +ara::core::Result<RuntimeKeyContainerHandleType> AllocateElement(std::size_t requiredPayloadSize) 
+    
+    .. Modify elements (Only RW elements) ..
+    +ara::core::Result<void> Update(RuntimeKeyContainerHandleType handle, const RuntimeKeyContainerDataType& data)
+    +ara::core::Result<void> SetKeyObjectData(RuntimeKeyContainerHandleType handle, const ksp::IKeyStorageProvider::CryptoMaterialContentPropertiesType& props, const std::uint8_t* v, size_t len)
+    +ara::core::Result<RuntimeKeyContainerHandleType> CopyElement(RuntimeKeyContainerHandleType destHandle, RuntimeKeyContainerHandleType srcHandle)
+    +ara::core::Result<bool> Clear(RuntimeKeyContainerHandleType handle)
+    
+    .. RW / RO state handling ..
+    +ara::core::Result<void> MarkElementReadOnly(RuntimeKeyContainerHandleType handle)
+    +ara::core::Result<bool> IsElementReadOnly(RuntimeKeyContainerHandleType handle) const
+
+    .. Management operations ..
+    +ara::core::Result<bool> IncrementRefCount(RuntimeKeyContainerHandleType handle)
+    +ara::core::Result<bool> DecrementRefCount(RuntimeKeyContainerHandleType handle)
+    +ara::core::Result<std::size_t> GetPayloadCapacity(RuntimeKeyContainerHandleType handle) const 
+    
+    .. New ..
+    +ara::core::Result<bool> IsElementEmpty(RuntimeKeyContainerHandleType handle) const
+    +ara::core::Result<ksp::IKeyStorageProvider::CryptoMaterialContentPropertiesType> GetContentProps(RuntimeKeyContainerHandleType handle) const    
+}
+
+interface IKeyFileManager
+{
+    loadFromFile()
+    saveToFile()
+}
+
+class KeySlotManager
+{
+    ara::core::Result<KeySlotId> loadKeySlot(const ara::core::InstanceSpecifier& instanceSpec);
+    ara::core::Result<void> openKeySlot(KeySlotId keySlotId, bool rwAccess);
+    void closeKeySlot(KeySlotId keySlotId, bool rwHandle);
+
+    void incrementRefCount(KeySlotId keySlotId);
+    void decrementRefCount(KeySlotId keySlotId);
+    
+    ara::core::Result<CryptoObjectHandleType> loadKey(KeySlotId keySlotId);
+    
+    ara::core::Result<KeySlotVersionType> getRuntimeVersionOfKeySlot(KeySlotId keySlotId) const;
+
+    ara::core::Result<void> importToKeySlot(KeySlotId keySlotId, CryptoObjectHandleType cachedCryptoObjectHandle);
+}
+
+@enduml

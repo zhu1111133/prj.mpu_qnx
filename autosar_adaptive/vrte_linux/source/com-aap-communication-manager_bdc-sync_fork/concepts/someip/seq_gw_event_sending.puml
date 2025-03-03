@@ -1,0 +1,35 @@
+@startuml
+
+hide footbox
+
+box UserProcss
+actor UserCode
+participant EventPublisherSomeIp
+participant "pipc::publisher" as event_pub
+end box
+
+box "SOME/IP Gateway"
+participant EventSubscriberDelegate
+participant dsomeip
+end box
+
+actor OtherMachine
+
+note over EventSubscriberDelegate : Doesn't care about SOME/IP subscriptions.
+
+UserCode -> EventPublisherSomeIp : samplePtr = Allocate()
+EventPublisherSomeIp -> EventPublisherSomeIp : samplePtr = Allocate(localCache)
+note over EventPublisherSomeIp : Local allocation depends on ara::core impl.\nLeave as is for now.
+UserCode -> EventPublisherSomeIp : Send(samplePtr)
+EventPublisherSomeIp -> event_pub : pipc_dataref = Allocate()
+EventPublisherSomeIp -> EventPublisherSomeIp : pipc_dataref(SIP(eventData)) = serializeAndPackage(samplePtr, pipc_dataref)
+EventPublisherSomeIp -> event_pub : send(pipc_dataref)
+event_pub ->> EventSubscriberDelegate : loan(pipc_dataref)
+EventPublisherSomeIp <-- event_pub :
+EventSubscriberDelegate -> EventSubscriberDelegate : dsomeip_message = create_message()
+EventSubscriberDelegate -> EventSubscriberDelegate : fill_message(instance, eventData)
+EventSubscriberDelegate -> dsomeip : send_message(dsomeip_message)
+note over EventSubscriberDelegate : Data is copied, so immediate restitute\nDifferent in case of zero-copy passing.
+EventSubscriberDelegate -->> event_pub : restitude(pipc_dataref)
+dsomeip ->> OtherMachine : SOMEIP(event)
+@enduml

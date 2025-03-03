@@ -1,0 +1,45 @@
+import AUTOSAR.StdTypes.uint8_t
+import AUTOSAR.StdTypes.uint32_t
+import AUTOSAR.StdTypes.string
+
+package com.testing.bt.app_error {
+
+	// The Maximum data length for a UDP package is 1400 Bytes
+	struct DataMessage {
+		data of uint8_t[100]
+	} 
+	
+	errordomain App namespace com.testing.bt.app_error = 42
+	error kErrorBad of App = 101
+	error kErrorWorse of App = 102
+	
+	errordomain AppExt namespace com.testing.bt.app_error2 = 205
+	error kErrorExtBad of AppExt = 201
+	error kErrorExtWorse of AppExt = 202
+	
+	interface TestMethodsIpc namespace com.testing.bt.app_error{
+		method SingleErrorDomainIpc (in input of DataMessage, in errorRisk of uint8_t, out output of DataMessage) throws kErrorBad, kErrorWorse
+		method SingleErrorDomainIpcVoidRet (in errorRisk of uint8_t) throws kErrorBad, kErrorWorse
+		method MultiErrorDomainIpc (in input of DataMessage, in errorKind of uint8_t, out output of DataMessage) throws kErrorBad, kErrorExtBad
+	}
+	
+	interface TestMethodsSomeip namespace com.testing.bt.app_error{
+		method SingleErrorDomainSomeip (in input of DataMessage, in errorRisk of uint8_t, out output of DataMessage) throws kErrorBad, kErrorWorse
+		method SingleErrorDomainSomeipVoidRet (in errorRisk of uint8_t) throws kErrorBad, kErrorWorse
+		method MultiErrorDomainSomeip (in input of DataMessage, in errorKind of uint8_t, out output of DataMessage) throws kErrorBad, kErrorExtBad
+		method MethodE2ESomeip (in StringInput of string, out StringSize of uint32_t) throws kErrorBad
+	}	
+	
+	component app1 {
+		require rp_app1_TestMethodsIPC id single for TestMethodsIpc
+		require rp_app1_TestMethodsSOMEIP id single for TestMethodsSomeip
+	}
+	
+	component app2 {
+		provide pp_app2_TestMethodsIPC id single for TestMethodsIpc
+	}
+
+	component app3 {
+        provide pp_app3_TestMethodsSOMEIP id single for TestMethodsSomeip
+	}
+}

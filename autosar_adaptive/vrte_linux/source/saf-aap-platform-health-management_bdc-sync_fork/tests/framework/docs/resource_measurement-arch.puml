@@ -1,0 +1,48 @@
+'=============================================================================
+' C O P Y R I G H T
+'-----------------------------------------------------------------------------
+' copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=============================================================================
+@startuml
+box "Pytest (Host)" #LightGreen
+    participant "binary test (pytest)" as bt
+end box
+box "Target / C++ Binary (Test Framework)" #LightGreen
+    participant "resource_monitor" as remo
+    database procfs
+end box
+box "Target / C++ Binary (Production)" #LightBlue
+    participant phmd
+end box
+
+->bt ++ : start testcase
+
+    bt->remo ** : ./resource_monitor -i 1 -b /opt/.../rb-phmd
+    activate remo
+        remo -> phmd **: fork && exec
+            activate phmd
+            phmd --> remo: pid
+
+            loop capture raw measurement
+                remo -> procfs ++: read /proc/[pid]/...
+                return raw data
+            end loop
+
+            bt->phmd : SIGTERM 
+            destroy phmd
+        return
+    return
+
+    bt -> remo ++ : get raw data
+    return raw_data
+        
+    bt -> bt : calculate metrics from raw data
+return raw data logfile\n+metrics csv
+
+@enduml

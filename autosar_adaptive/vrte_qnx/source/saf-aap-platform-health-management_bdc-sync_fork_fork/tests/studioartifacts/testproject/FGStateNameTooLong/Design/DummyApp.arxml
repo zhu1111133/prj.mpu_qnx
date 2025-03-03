@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>FGStateNameTooLong</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>Design</SHORT-NAME>
+          <ELEMENTS>
+            <EXECUTABLE>
+              <SHORT-NAME>Executable_DummyApp</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="VRTE">
+                    <SD GID="path">/opt/vrte/DummyApp/bin/DummyApp</SD>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+              <ROOT-SW-COMPONENT-PROTOTYPE>
+                <SHORT-NAME>RootSwPrototype</SHORT-NAME>
+                <APPLICATION-TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/FGStateNameTooLong/Design/DummyApp</APPLICATION-TYPE-TREF>
+              </ROOT-SW-COMPONENT-PROTOTYPE>
+            </EXECUTABLE>
+            <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+              <SHORT-NAME>DummyApp</SHORT-NAME>
+              <PORTS>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>RecoveryDummy_PPort</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="PHM-SUPERVISION-RECOVERY-NOTIFICATION-INTERFACE">/FGStateNameTooLong/Design/RecoveryDummyApp</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>DummyApp_SE_RPort</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="PHM-SUPERVISED-ENTITY-INTERFACE">/FGStateNameTooLong/Design/DummyApp_SE</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+              </PORTS>
+            </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+            <PHM-SUPERVISION-RECOVERY-NOTIFICATION-INTERFACE>
+              <SHORT-NAME>RecoveryDummyApp</SHORT-NAME>
+              <RECOVERY>
+                <SHORT-NAME>MyClientServerOperation</SHORT-NAME>
+                <FIRE-AND-FORGET>true</FIRE-AND-FORGET>
+              </RECOVERY>
+            </PHM-SUPERVISION-RECOVERY-NOTIFICATION-INTERFACE>
+            <PHM-SUPERVISED-ENTITY-INTERFACE>
+              <SHORT-NAME>DummyApp_SE</SHORT-NAME>
+              <CHECKPOINTS>
+                <PHM-CHECKPOINT>
+                  <SHORT-NAME>DummyApp_CP0</SHORT-NAME>
+                  <CHECKPOINT-ID>0</CHECKPOINT-ID>
+                </PHM-CHECKPOINT>
+              </CHECKPOINTS>
+            </PHM-SUPERVISED-ENTITY-INTERFACE>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

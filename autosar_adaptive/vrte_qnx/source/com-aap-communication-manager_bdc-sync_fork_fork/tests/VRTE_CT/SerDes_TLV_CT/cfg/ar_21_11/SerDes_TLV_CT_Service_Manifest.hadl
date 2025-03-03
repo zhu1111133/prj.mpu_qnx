@@ -1,0 +1,88 @@
+import AUTOSAR.StdTypes.uint8_t
+import AUTOSAR.StdTypes.uint16_t
+import AUTOSAR.StdTypes.int32_t
+import AUTOSAR.StdTypes.string
+
+package com.testing.ct.serdes.tlv {
+	
+	enum b_enum of uint8_t {
+		VAL1 = 1
+		VAL2 = 2
+		VAL99 = 99
+	}
+
+	struct c_struct {
+		c1 of uint8_t
+		c2 of uint8_t
+		c3 of c3_struct
+		c4 of array<uint8_t, 11>
+		c5 of uint8_t
+	}
+
+	struct c3_struct {
+		c31 of uint8_t
+		c32 of c32_struct
+		c33 of uint8_t
+	}
+
+	struct c32_struct {
+		c321 of uint8_t
+		c322 of array<uint8_t, 31>
+		c323 of uint8_t
+	}
+
+	struct e_struct {
+		e1 of uint8_t
+		e2 of uint8_t
+	}
+
+	// The structure used in these examples was taken from SOME/IP Protocol Specification document section 4.1.4.3.
+
+	struct TlvStruct {
+		a(tlvId:0) of uint8_t
+		b(tlvId:1) of b_enum
+		c(tlvId:2) of c_struct
+		d(tlvId:3) of uint8_t
+		e(tlvId:4) of e_struct
+		f(tlvId:5) of string
+		g(tlvId:6) of variant<int32_t, uint16_t, uint8_t>
+		h(tlvId:7) of vector<uint16_t>
+		i(tlvId:8) of array<uint8_t, 65537>
+	}
+
+	struct TlvStructWithOptionalMembers {
+		a(tlvId:4087) of optional<uint8_t>
+		b(tlvId:4088) of optional<uint8_t>
+		c(tlvId:4089) of optional<c_struct>
+		d(tlvId:4090) of uint8_t
+		e(tlvId:4091) of e_struct
+		f(tlvId:4092) of optional<string>
+		g(tlvId:4093) of optional<variant<int32_t, uint16_t, uint8_t>>
+		h(tlvId:4094) of optional<vector<uint16_t>>
+		i(tlvId:4095) of optional<array<uint8_t, 65537>>
+	}
+
+	interface IStructTlvFixedLengthField_CT namespace com.testing.ct.serdes.tlv {
+		event StructTlvFixedLengthField_CT of TlvStruct
+	}
+
+	interface IStructTlvDynamicLengthField_CT namespace com.testing.ct.serdes.tlv {
+		event StructTlvDynamicLengthField_CT of TlvStruct
+	}
+
+	interface IStructTlvWithOptionalMembers_CT namespace com.testing.ct.serdes.tlv {
+		event StructTlvWithOptionalMembers_CT of TlvStructWithOptionalMembers
+	}
+
+	component app1 {
+		provide pp_app1_IStructTlvFixedLengthField_CT id single for IStructTlvFixedLengthField_CT
+		provide pp_app1_IStructTlvDynamicLengthField_CT id single for IStructTlvDynamicLengthField_CT
+		provide pp_app1_IStructTlvWithOptionalMembers_CT id single for IStructTlvWithOptionalMembers_CT
+	}
+
+	component app2 {
+		require rp_app2_IStructTlvFixedLengthField_CT id single for IStructTlvFixedLengthField_CT
+		require rp_app2_IStructTlvDynamicLengthField_CT id single for IStructTlvDynamicLengthField_CT
+		require rp_app2_IStructTlvWithOptionalMembers_CT id single for IStructTlvWithOptionalMembers_CT
+	}
+}

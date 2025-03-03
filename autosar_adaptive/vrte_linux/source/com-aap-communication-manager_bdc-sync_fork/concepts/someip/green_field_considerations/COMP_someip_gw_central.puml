@@ -1,0 +1,74 @@
+@startuml
+Title "SOME/IP Component Diagram - Target Picture Central Gateway"
+
+
+'This image shows a brief overview of the planned COM gateway
+note "Warning: This diagram is work in progress!" as N1
+
+node "server application" {
+  interface "ara::com" as s_ara_com
+  frame com_lib as server_lib {
+    frame "binding::someip" as s_someip {
+      frame ServiceSkeletonSomeIp {
+        [server state machine]
+        [MethodServerSomeIp]
+        frame EventGroupPublisher {
+          [EventPublisherSomeIp]
+        }
+      }
+    }
+  }
+  server_lib - s_ara_com
+}
+s_someip <--> s_gw : IPC
+
+node "server side gateway" as s_gw {
+  
+  [service discovery routing] as sd
+
+  frame "socket handling" as s_sockets {
+    [UDP port] as s_udp
+    [TCP Port] as s_tcp
+  }
+  frame "provided service routing" {
+    [ProviderEventGroupRouting]
+    [SomeIp_TP]
+  }
+}
+cloud network
+s_gw --> network
+note bottom of ProviderEventGroupRouting: Needs to know assigned events
+node "client side gateway" as c_gw {
+  
+  [service discovery routing] as c_sd
+
+  frame "socket handling" as c_sockets {
+    [UDP port] as c_udp
+    [TCP Port] as c_tcp
+  }
+  frame "required service routing" {
+    [SubscriberEventGroupRouting]
+    [method session routing]
+  }
+}
+network <-- c_gw
+
+node "client application" {
+    interface "ara::com" as c_ara_com
+    frame com_lib as client_lib {
+        frame "binding::someip" as c_someip {
+    frame ServiceProxySomeIp {
+        [client state machine] as rs_sm
+        frame EventGroupSubscriber as rs_eventgroup{
+        [EventSubscriberSomeIp] as rs_event
+        }
+        [MethodClientSomeIp] as rs_method
+    }
+    }
+    }
+    client_lib - c_ara_com
+}
+c_gw <--> c_someip : IPC
+
+
+@enduml

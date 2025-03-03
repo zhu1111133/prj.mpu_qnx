@@ -1,0 +1,51 @@
+{
+  "functionCluster" : "LOG",
+  "versionMajor" : 3,
+  "versionMinor" : 0,
+  "dltSinksDaemon" : [ {
+    "ruleContextKey" : "/Machines/rb_dm_DltLogSink",
+    "category" : 8,
+    "nonVerboseMode" : false,
+    "defaultLogLevel" : 6,
+    "logStoragePath" : "./",
+    "logStorageMaxFileSizeB" : 8192,
+    "logStorageMaxNoFiles" : 4,
+    "logStorageSyncBehavior" : 4,
+    "logStorageSpecificSizeB" : 512,
+    "logStorageOverwriteStrategy" : "DISCARD_OLD",
+    "context" : "$.dltContext[0]",
+    "application" : "$.dltApplication[0]"
+  }, {
+    "ruleContextKey" : "/Machines/rb_nm_DltLogSink_console",
+    "category" : 1,
+    "nonVerboseMode" : false,
+    "defaultLogLevel" : 6,
+    "logStoragePath" : "./",
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "application" : "$.dltApplication[1]"
+  }, {
+    "ruleContextKey" : "/Machines/rb_nm_DltLogSink_remote",
+    "category" : 8,
+    "nonVerboseMode" : false,
+    "defaultLogLevel" : 6,
+    "logStoragePath" : "./",
+    "logStorageSyncBehavior" : 1,
+    "logStorageOverwriteStrategy" : "DISCARD_NEW",
+    "application" : "$.dltApplication[1]"
+  } ],
+  "dltContext" : [ {
+    "ruleContextKey" : "/Machines/DltContext_TSNM",
+    "id" : "TSNM",
+    "description" : "Test"
+  } ],
+  "dltApplication" : [ {
+    "ruleContextKey" : "/Machines/dltEcu/rb_dm",
+    "id" : "DIAG",
+    "description" : "dia-aap-diagnostic-manager"
+  }, {
+    "ruleContextKey" : "/Machines/dltEcu/rb_nm",
+    "id" : "NMAp",
+    "description" : "UdpNm logger"
+  } ]
+}

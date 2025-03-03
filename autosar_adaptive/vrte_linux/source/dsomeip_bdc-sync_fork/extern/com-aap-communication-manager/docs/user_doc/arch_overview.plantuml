@@ -1,0 +1,33 @@
+@startuml com_arch_overview
+
+frame "Binary: COM-using app1" as user_app_1 {
+    [ara::com (proxy)] as proxy_1
+}
+
+frame "Binary: COM-using app2" as user_app_2 {
+    [ara::com (skeleton)] as skeleton_2
+}
+
+frame "Binary: someip_domain_gateway" as gw {
+    [gw logic] as gwlogic
+    [someip lib] as someip_lib
+    gwlogic --> someip_lib
+    someip_lib <--> netstack: UDP/TCP
+}
+
+frame "Binary: arapipcd" as arapipcd {
+    [ipc daemon] as ipc_daemon
+}
+
+frame "Network stack" as netstack {
+    [UDP] as netudp
+    [TCP] as nettcp
+}
+
+user_app_1 <-right-> arapipcd: ipc
+user_app_2 <--> arapipcd: ipc
+
+user_app_1 <--> gw: ipc
+user_app_2 <--> gw: ipc
+
+@enduml

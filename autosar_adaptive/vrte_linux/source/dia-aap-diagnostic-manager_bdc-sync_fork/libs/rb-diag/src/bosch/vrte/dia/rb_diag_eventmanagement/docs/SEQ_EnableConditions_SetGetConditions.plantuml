@@ -1,0 +1,44 @@
+@startuml
+'Copyright (c) 2023 Robert Bosch GmbH. All rights reserved.
+
+title Enable Conditions Set/Get
+
+skinparam wrapWidth 200
+
+actor "EnableConditionClient\n:ASW" as client
+participant "ara::diag::Condition" as condition
+participant "ara::diag::Condition::Impl" as conditionImpl
+participant "CAraComRbDiagConditionSkeleton" as CAraComRbDiagConditionSkeleton
+participant "CEnableConditionsProxyManager" as CEnableConditionsProxyManager
+participant "CAraComRbDiagEnableConditionsProxy" as CAraComRbDiagEnableConditionsProxy
+participant "ara_com::condition::proxy::\nCRbDiagConditionProxy" as CRbDiagConditionProxy
+
+client -> condition++ : SetCondition( newCondition )
+condition -> conditionImpl++ : implSetCondition( newCondition )
+    alt newCondition != oldCondition
+        conditionImpl -> CAraComRbDiagConditionSkeleton++ : updateConditionState( newCondition )
+        CAraComRbDiagConditionSkeleton ->>] : Update ara::com CRbDiagCondition.m_conditionState
+        return
+    end
+return
+return
+
+...
+
+]->> CAraComRbDiagEnableConditionsProxy : ara::com field CRbDiagCondition.m_conditionState.updated
+CAraComRbDiagEnableConditionsProxy -> CAraComRbDiagEnableConditionsProxy++ : onEnableConditionStateUpdate()
+    CAraComRbDiagEnableConditionsProxy -> CRbDiagConditionProxy : m_conditionState.GetNewSamples()
+    CAraComRbDiagEnableConditionsProxy -> CEnableConditionsProxyManager : handleEnableConditionStateChanged()
+    ref over CEnableConditionsProxyManager
+        See Monitor initialization on EnableConditions and ControlDTCSetting changes Sequence
+    end ref
+return
+
+...
+
+client -> condition++ : GetCondition(  )
+condition -> conditionImpl++ : implGetCondition( )
+return m_conditionState
+return m_conditionState
+
+@enduml

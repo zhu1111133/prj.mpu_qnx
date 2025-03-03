@@ -1,0 +1,13 @@
+import com.testing.bt.api.IApp3Notification
+import com.testing.bt.api.SetGetHandlerTest
+import com.testing.TestController
+
+
+package com.testing.bt.api {
+
+	component app3 {
+		provide pp_app3_TestController id single for TestController
+		provide pp_app3_IApp3Notification id single for IApp3Notification
+		provide pp_app3_SetGetHandlerTest id single for SetGetHandlerTest
+	}
+}

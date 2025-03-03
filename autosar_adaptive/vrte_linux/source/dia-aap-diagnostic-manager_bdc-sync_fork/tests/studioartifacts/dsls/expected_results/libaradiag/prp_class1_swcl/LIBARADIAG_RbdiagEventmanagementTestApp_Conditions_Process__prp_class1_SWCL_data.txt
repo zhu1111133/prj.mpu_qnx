@@ -1,0 +1,297 @@
+file = {
+  name = null
+  refId = null
+  contextKey = null
+  fileName = prp_class1_swcl/LIBARADIAG_RbdiagEventmanagementTestApp_Conditions_Process__prp_class1_SWCL
+  structureNode = LIBARADIAG draft: 4.0
+  containers = {
+    container = {
+      name = conditions
+      contextKey = []
+      many = true
+      structureContainer = conditions [9] : DiagnosticEnableCondition [null] : NONE
+      datanodes = {
+        node = {
+          name = DiagnosticEnableCondition
+          refId = /Diagnostics/Common/mapping/DiagnosticEC_SL_ECU_LEVEL2_PortMapping
+          contextKey = null
+          structureNode = DiagnosticEnableCondition [null] : NONE
+          attributes = {
+            attribute = {
+              name = conditionInstanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = conditionInstanceSpecifier [0] : string
+              values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_ECU_LEVEL_2]
+            }
+            attribute = {
+              name = conditionState
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = conditionState [1] : bool
+              values = [true]
+            }
+          }
+        }
+        node = {
+          name = DiagnosticEnableCondition
+          refId = /Diagnostics/Common/mapping/DiagnosticEC_SL_ECU_LEVEL1_PortMapping
+          contextKey = null
+          structureNode = DiagnosticEnableCondition [null] : NONE
+          attributes = {
+            attribute = {
+              name = conditionInstanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = conditionInstanceSpecifier [0] : string
+              values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_ECU_LEVEL_1]
+            }
+            attribute = {
+              name = conditionState
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = conditionState [1] : bool
+              values = [true]
+            }
+          }
+        }
+        node = {
+          name = DiagnosticEnableCondition
+          refId = /Diagnostics/Common/mapping/DiagnosticEC_SL_NETWORK_COMM_NO_CLAMP15_PortMapping
+          contextKey = null
+          structureNode = DiagnosticEnableCondition [null] : NONE
+          attributes = {
+            attribute = {
+              name = conditionInstanceSpecifier
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = conditionInstanceSpecifier [0] : string
+              values = [RbdiagEventmanagementTestApp/RootSwComponentPrototype_0/condition_DEM_SL_NETWORK_COMM_NO_CLAMP15]
+            }
+            attribute = {
+              name = conditionState
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = conditionState [1] : bool
+              values = [true]
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = securityLevels
+      contextKey = []
+      many = true
+      structureContainer = securityLevels [4] : SecurityLevel [null] : NONE
+      datanodes = {
+        node = {
+          name = SecurityLevel
+          refId = /Diagnostics/Dcm/SecurityLevels/SECA_LEV_1
+          contextKey = null
+          structureNode = SecurityLevel [null] : NONE
+          attributes = {
+            attribute = {
+              name = securityLevelName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = securityLevelName [0] : string
+              values = [SECA_LEV_1]
+            }
+            attribute = {
+              name = securityLevelValue
+              datatype = uint8
+              enumtype = null
+              many = false
+              structureAttribute = securityLevelValue [1] : uint8
+              values = [1]
+            }
+          }
+        }
+        node = {
+          name = SecurityLevel
+          refId = /Diagnostics/Dcm/SecurityLevels/SECA_LEV_2
+          contextKey = null
+          structureNode = SecurityLevel [null] : NONE
+          attributes = {
+            attribute = {
+              name = securityLevelName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = securityLevelName [0] : string
+              values = [SECA_LEV_2]
+            }
+            attribute = {
+              name = securityLevelValue
+              datatype = uint8
+              enumtype = null
+              many = false
+              structureAttribute = securityLevelValue [1] : uint8
+              values = [2]
+            }
+          }
+        }
+        node = {
+          name = SecurityLevel
+          refId = /Diagnostics/Common/securityLevels/SECA_LEV_3
+          contextKey = null
+          structureNode = SecurityLevel [null] : NONE
+          attributes = {
+            attribute = {
+              name = securityLevelName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = securityLevelName [0] : string
+              values = [SECA_LEV_3]
+            }
+            attribute = {
+              name = securityLevelValue
+              datatype = uint8
+              enumtype = null
+              many = false
+              structureAttribute = securityLevelValue [1] : uint8
+              values = [3]
+            }
+          }
+        }
+        node = {
+          name = SecurityLevel
+          refId = /Diagnostics/Common/securityLevels/SECA_LEV_4
+          contextKey = null
+          structureNode = SecurityLevel [null] : NONE
+          attributes = {
+            attribute = {
+              name = securityLevelName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = securityLevelName [0] : string
+              values = [SECA_LEV_4]
+            }
+            attribute = {
+              name = securityLevelValue
+              datatype = uint8
+              enumtype = null
+              many = false
+              structureAttribute = securityLevelValue [1] : uint8
+              values = [4]
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = sessions
+      contextKey = []
+      many = true
+      structureContainer = sessions [3] : Session [null] : NONE
+      datanodes = {
+        node = {
+          name = Session
+          refId = /Diagnostics/Dcm/DiagnosticSessions/Default
+          contextKey = null
+          structureNode = Session [null] : NONE
+          attributes = {
+            attribute = {
+              name = sessionName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = sessionName [0] : string
+              values = [Default]
+            }
+            attribute = {
+              name = sessionId
+              datatype = uint8
+              enumtype = null
+              many = false
+              structureAttribute = sessionId [1] : uint8
+              values = [1]
+            }
+          }
+        }
+        node = {
+          name = Session
+          refId = /Diagnostics/Dcm/DiagnosticSessions/Extended
+          contextKey = null
+          structureNode = Session [null] : NONE
+          attributes = {
+            attribute = {
+              name = sessionName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = sessionName [0] : string
+              values = [Extended]
+            }
+            attribute = {
+              name = sessionId
+              datatype = uint8
+              enumtype = null
+              many = false
+              structureAttribute = sessionId [1] : uint8
+              values = [3]
+            }
+          }
+        }
+        node = {
+          name = Session
+          refId = /Diagnostics/Dcm/DiagnosticSessions/Programming
+          contextKey = null
+          structureNode = Session [null] : NONE
+          attributes = {
+            attribute = {
+              name = sessionName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = sessionName [0] : string
+              values = [Programming]
+            }
+            attribute = {
+              name = sessionId
+              datatype = uint8
+              enumtype = null
+              many = false
+              structureAttribute = sessionId [1] : uint8
+              values = [2]
+            }
+          }
+        }
+        node = {
+          name = Session
+          refId = /Diagnostics/Dcm/DiagnosticSessions/SystemSupplierSpecific
+          contextKey = null
+          structureNode = Session [null] : NONE
+          attributes = {
+            attribute = {
+              name = sessionName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = sessionName [0] : string
+              values = [SystemSupplierSpecific]
+            }
+            attribute = {
+              name = sessionId
+              datatype = uint8
+              enumtype = null
+              many = false
+              structureAttribute = sessionId [1] : uint8
+              values = [96]
+            }
+          }
+        }
+      }
+    }
+  }
+}

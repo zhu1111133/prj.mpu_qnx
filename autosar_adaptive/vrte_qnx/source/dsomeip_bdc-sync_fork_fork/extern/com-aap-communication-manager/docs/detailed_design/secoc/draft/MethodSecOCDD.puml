@@ -1,0 +1,182 @@
+@startuml MethodSecOCDD
+!pragma teoz true
+
+title Method SecOC Detailed Design\n
+
+box Gateway
+participant "Bind Someip" as BindSomeip
+participant "Someip Runtime" as Runtime
+participant "Someip Message" as SomeipMessage
+participant "Someip Application" as SomeipApp
+end box
+
+box SecOc
+participant "SecOcHandler" as SecOcHandler
+end box
+
+note over Runtime : Currently cannot be implmeneted because SomeipHeader is missing from Methods
+
+group Method Call Send
+    activate BindSomeip
+    BindSomeip -> Runtime : send_message(serviceId, InstanceId, methodId, methodData)
+    activate Runtime
+    Runtime -> SomeipApp : create_message()
+    activate SomeipApp
+    return someip message
+    Runtime -> SomeipMessage : set_service_id(serviceId)
+    Runtime -> SomeipMessage : set_instance_id(InstanceId)
+    Runtime -> SomeipMessage : set_method_id(methodId)
+    Runtime -> SecOcHandler : get()
+    activate SecOcHandler
+    return SecOcHandler instance
+    Runtime -> SecOcHandler : isMethodCallProtected(serviceId, InstanceId, methodId)
+    activate SecOcHandler
+    return true/false
+    alt If Method Call is protected
+        Runtime -> SecOcHandler : getMethodCallProtectSize(serviceId, InstanceId, methodId)
+        activate SecOcHandler
+        return SecOCSize
+        alt SecOCSize == 0
+            Runtime -> Runtime : log error and return
+        end
+        Runtime -> Runtime : resize methodData by adding SecOCSize bytes at the end
+        Runtime -> SecOcHandler : protectMethodCall(serviceId, InstanceId, methodId, methodData, methodData size)
+        activate SecOcHandler
+        return true/false
+        alt If protect Method Call failed
+            Runtime -> Runtime : log error and return
+        end
+    end
+    note over Runtime 
+        The first 8 bytes from methodData contain the SomeipHeader
+        See AUTOSAR_PRS_SOMEIPProtocol '4.1.2 Header' for the 
+        someip header structure
+    end note
+    Runtime -> SomeipMessage : set_client_id(client id)
+    Runtime -> SomeipMessage : set_interface_version(interface version)
+    Runtime -> SomeipMessage : set_protocol_version(protocol version)
+    Runtime -> SomeipMessage : set_message_type(message type)
+    Runtime -> SomeipMessage : set_return_code(return code)
+    Runtime -> SomeipMessage : set_session_id(session id)
+    Runtime -> SomeipMessage : set_length(methodData size)
+    Runtime -> Runtime : remove the first 8 bytes from methodData
+    Runtime -> SomeipMessage : set_payload(methodData)
+    Runtime -> SomeipApp : send_message(someip message)
+    return client id and session id
+    deactivate BindSomeip
+end
+
+group Method Call Receive
+    SomeipApp -> Runtime : on_get(someip message)
+    activate Runtime
+    Runtime -> Runtime : create methodData buffer with\nsomeip message payload size + 8
+    Runtime -> Runtime : Get the SomeipHeader from someip message\nand copy in the first 8 bytes into methodData\n(same structure as Method Call Send)
+    Runtime -> Runtime : Copy someip message payload into methodData + 8
+    Runtime -> SecOcHandler : isMethodCallProtected(someip message serviceId, someip message InstanceId, someip message methodId)
+    activate SecOcHandler
+    return true/false
+    alt If Method Call is protected
+        Runtime -> SecOcHandler : getMethodCallCheckSize(someip message serviceId, someip message InstanceId, someip message methodId)
+        activate SecOcHandler
+        return SecOCSize
+        alt SecOCSize == 0 || SecOCSize > someip message payload size
+            Runtime -> Runtime : log error and return
+        end
+        Runtime -> SecOcHandler : checkMethodCall(\n\tsomeip message serviceId, \n\tsomeip message InstanceId, \n\tsomeip message methodId, \n\tmethodData, \n\tmethodData size)
+        activate SecOcHandler
+        return true/false
+        alt checkMethodCall failed
+            Runtime -> Runtime : log error and return
+        end
+        Runtime -> Runtime : remove the last SecOCSize bytes from methodData
+    end
+    
+    Runtime -> BindSomeip : on_someip_method_request(serviceId, InstanceId, methodId, methodData)
+    activate BindSomeip
+    return
+    deactivate Runtime
+end
+
+group Method Return Send
+    activate BindSomeip
+    BindSomeip -> Runtime : send_response_message(serviceId, InstanceId, methodId, methodData)
+    activate Runtime
+    Runtime -> SomeipApp : create_message()
+    activate SomeipApp
+    return someip message
+    Runtime -> SomeipMessage : set_service_id(serviceId)
+    Runtime -> SomeipMessage : set_instance_id(InstanceId)
+    Runtime -> SomeipMessage : set_method_id(methodId)
+    Runtime -> SecOcHandler : get()
+    activate SecOcHandler
+    return SecOcHandler instance
+    Runtime -> SecOcHandler : isMethodReturnProtected(serviceId, InstanceId, methodId)
+    activate SecOcHandler
+    return true/false
+    alt If Method Return is protected
+        Runtime -> SecOcHandler : getMethodReturnProtectSize(serviceId, InstanceId, methodId)
+        activate SecOcHandler
+        return SecOCSize
+        alt SecOCSize == 0
+            Runtime -> Runtime : log error and return
+        end
+        Runtime -> Runtime : resize methodData by adding SecOCSize bytes at the end
+        Runtime -> SecOcHandler : protectMethodReturn(serviceId, InstanceId, methodId, methodData, methodData size)
+        activate SecOcHandler
+        return true/false
+        alt If protect Method Return failed
+            Runtime -> Runtime : log error and return
+        end
+    end
+    note over Runtime 
+        The first 8 bytes from methodData contain the SomeipHeader
+        See AUTOSAR_PRS_SOMEIPProtocol '4.1.2 Header' for the 
+        someip header structure
+    end note
+    Runtime -> SomeipMessage : set_client_id(client id)
+    Runtime -> SomeipMessage : set_interface_version(interface version)
+    Runtime -> SomeipMessage : set_protocol_version(protocol version)
+    Runtime -> SomeipMessage : set_message_type(message type)
+    Runtime -> SomeipMessage : set_return_code(return code)
+    Runtime -> SomeipMessage : set_session_id(session id)
+    Runtime -> SomeipMessage : set_length(methodData size)
+    Runtime -> Runtime : remove the first 8 bytes from methodData
+    Runtime -> SomeipMessage : set_payload(methodData)
+    Runtime -> SomeipApp : send_message(someip message)
+    return
+    deactivate BindSomeip
+end
+
+group Method Return Receive
+    SomeipApp -> Runtime : on_get(someip message)
+    activate Runtime
+    Runtime -> Runtime : create methodData buffer with\nsomeip message payload size + 8
+    Runtime -> Runtime : Get the SomeipHeader from someip message\nand copy in the first 8 bytes into methodData\n(same structure as Method Return Send)
+    Runtime -> Runtime : Copy someip message payload into methodData + 8
+    Runtime -> SecOcHandler : isMethodReturnProtected(someip message serviceId, someip message InstanceId, someip message methodId)
+    activate SecOcHandler
+    return true/false
+    alt If Method Return is protected
+        Runtime -> SecOcHandler : getMethodReturnCheckSize(someip message serviceId, someip message InstanceId, someip message methodId)
+        activate SecOcHandler
+        return SecOCSize
+        alt SecOCSize == 0 || SecOCSize > someip message payload size
+            Runtime -> Runtime : log error and return
+        end
+        Runtime -> SecOcHandler : checkMethodReturn(\n\tsomeip message serviceId, \n\tsomeip message InstanceId, \n\tsomeip message methodId, \n\tmethodData, \n\tmethodData size)
+        activate SecOcHandler
+        return true/false
+        alt checkMethodReturn failed
+            Runtime -> Runtime : log error and return
+        end
+        Runtime -> Runtime : remove the last SecOCSize bytes from methodData
+    end
+    
+    Runtime -> BindSomeip : on_someip_method_response(serviceId, InstanceId, methodId, clientId, session Id, methodData)
+    activate BindSomeip
+    return
+    deactivate Runtime
+end
+
+@enduml
+

@@ -1,0 +1,65 @@
+@startuml
+
+title Example of SYNC usage 
+
+actor requester as req
+box "StateManagement" #LightBlue
+    participant "StateMachineService\n<Agent_01>" as sms
+    participant StateMachineManager as smm
+    participant FGM as fgm
+end box
+participant EXM as exm
+
+activate req 
+activate sms 
+activate smm 
+activate fgm 
+activate exm 
+
+note left of smm : NOTE: all internal events are forwarded by the EventHandler
+
+note left of fgm #FF0000
+   AT THIS MOMENT, THE AGENT_01 ALREADY EXISTS AND IT IS IN ITS INIT-MODE "S_On".
+end note
+
+req ->> sms : RequestState(1001)
+
+sms ->> smm : EV_EH_SET_SM_STATE;Agent_01;1001
+
+smm -> smm : retrieve Agent_01 look-up table
+
+group #Pink Transition not allowed
+    smm -->> sms : EV_EH_SET_SM_STATE_TRANSITION_NOT_ALLOWED;Agent_01;1001
+
+    sms -->> req : RequestState(1001) ErrorCode
+end 
+
+group #00AAFF ActionItems for NextState S_Calibrate 
+
+== SYNC starts ==
+    smm ->> fgm : EV_EH_SET_FG_STATE;DefaultFG;Calibrate
+    fgm ->> exm : setState(DefaultFG;Calibrate)
+    exm -->> fgm : return (OK)
+    fgm ->> smm : EV_FGM_SET_FG_STATE_SUCCESS;DefaultFG;Calibrate
+
+== SYNC ends ==
+
+    smm ->> fgm : EV_EH_SET_FG_STATE;PlatformFG;Calibrate
+    fgm ->> exm : setState(PlatformFG,Calibrate)
+    exm -->> fgm : return (OK)
+    fgm -->> smm : EV_FGM_SET_FG_STATE_SUCCESS;PlatformFG;Calibrate
+
+end
+
+group #LightGreen alt [StateMachineState successful]
+    smm -->> sms : EV_EH_SET_SM_STATE_SUCCESS;Agent_01;1001
+
+    sms -->> req : RequestState(1001) OK
+else #Pink Build failed
+    smm -->> sms : EV_EH_SET_SM_STATE_TRANSITION_FAILED;Agent_01;1001
+
+    sms -->> req : RequestState(1001) ErrorCode
+    note right sms : See also other error codes from SWS_SM_91022
+end
+
+@enduml

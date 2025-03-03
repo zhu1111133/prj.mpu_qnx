@@ -1,0 +1,151 @@
+@startuml
+
+hide footbox
+
+box "EM_Detailed_Start (This diagram describes the startup sequence of the execution manager daemon process)" #White
+
+participant "ldr" as ldr
+participant "exm main()" as exmMain
+participant "em:ExecutionManagerBase" as em
+participant "lifeline_0" as lifeline
+participant "timeout_server:TimeoutServer" as timeoutServer
+participant "rep:Reporter" as reporter
+participant "mfe:ManifestFrontEnd" as mfe
+participant "fds:FileDescriptorServer" as fds
+participant "prd:ProcessDriver" as prd
+participant "apl:ApplicationLauncher" as apl
+participant "fgm:FuncGroupManager" as fgm
+participant "fgctrl:FuncGroupController" as fgctrl
+participant "shm:MSM" as shm
+
+exmMain -> ldr : MyLoader()
+
+activate ldr
+activate exmMain
+deactivate exmMain
+deactivate ldr
+
+exmMain -> em : ExecutionManagerBase()
+
+activate exmMain
+activate em
+
+em -> lifeline : Logger()
+
+note over exmMain : Constructor initialization list
+em -> timeoutServer : TimeoutServer(logger)
+
+activate timeoutServer
+deactivate timeoutServer
+
+em -> rep : Reporter(logger)
+
+activate rep
+deactivate rep
+
+em -> mfe : ManifestFrontEnd(logger, rep)
+
+activate mfe
+deactivate mfe
+
+em -> fds : FileDescriptorServer(logger, rep)
+
+activate fds
+deactivate fds
+
+em-> prd : ProcessDriver(logger, rep, procFd, stat)
+
+activate prd
+deactivate prd
+
+em -> apl : ApplicationLauncher(logger, mfe, prd, rep, rep, timeout_server)
+
+activate apl
+deactivate apl
+
+em -> fgm : FuncGroupManager(logger, mfe, apl, rep)
+
+activate fgm
+deactivate fgm
+
+em -> shm : ShutdownManager(logger, mfe, fgm)
+em -> fgctrl : FuncGroupController(logger, mfe, fgm, rep, shm)
+em--> exmMain : ExecutionManagerBase(ldr)
+
+activate fgctrl
+deactivate fgctrl
+deactivate em
+
+
+exmMain -> em : start(args)
+
+activate em
+
+em -> timeoutServer : start()
+
+activate timeoutServer
+deactivate timeoutServer
+
+em -> prd : start(apl)
+
+activate prd
+deactivate prd
+
+em -> ldr : ldr=getLoaderControl()
+em -> ldr : start(mfe)
+
+activate ldr
+
+ldr -> mfe : FunctionGroup_GetOrCreate()
+ldr -> mfe : FunctionGroupState_GetOrCreate()
+ldr -> mfe : GetNewInstance()
+ldr -> mfe : RegisterInstance()
+ldr --> em : start(mfe)
+
+deactivate ldr
+
+em -> mfe : OK=GetListOfAppByRole(StateManager, appIdArray, arraySize, nElements)
+em -> fds : GetNewExternalPipe(pipe, appIdArray[0], inheritance, envVarName)
+em -> fds : GetNewExternalPipe(pipe, appIdArray[1], inheritance, envVarName)
+em -> fds : GetNewExternalPipe(pipe, appIdArray[2], inheritance, envVarName)
+em -> fgctrl : StartWaitingForRequests(pipeArray, size)
+
+activate fgctrl
+deactivate fgctrl
+
+em -> fgm : SetState(MachineStateId, StartupStateId, startupStateCallback)
+
+activate fgm
+
+em --> exmMain : ok=start(args)
+
+deactivate em
+
+exmMain -> em : waitUntilStartupStateCompleted(timeout)
+
+activate em
+
+fgm -> em : startupStateCallback(COMPLETED)
+
+deactivate fgm
+
+em --> exmMain : ok=waitUntilStartupStateCompleted()
+
+deactivate em
+
+exmMain -> em : join()
+
+activate em
+
+em -> timeoutServer : join()
+em -> prd : join()
+em -> ldr : join()
+
+activate ldr
+deactivate exmMain
+deactivate em
+deactivate ldr
+
+end box
+
+@enduml

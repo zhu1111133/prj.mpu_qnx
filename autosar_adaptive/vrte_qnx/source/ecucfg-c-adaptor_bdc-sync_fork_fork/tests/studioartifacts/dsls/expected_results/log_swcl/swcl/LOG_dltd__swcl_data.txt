@@ -1,0 +1,1081 @@
+file = {
+  name = null
+  refId = null
+  contextKey = null
+  fileName = swcl/LOG_dltd__swcl
+  structureNode = LOG draft: 3.0
+  containers = {
+    container = {
+      name = dltSinksDaemon
+      contextKey = []
+      many = true
+      structureContainer = dltSinksDaemon [1] : DltSinkDaemon [11] : ARPATH
+      datanodes = {
+        node = {
+          name = DltSinkDaemon
+          refId = /TestConfig/LTI_lc1_Console
+          contextKey = /TestConfig/LTI_lc1_Console
+          structureNode = DltSinkDaemon [11] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [1]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [6]
+            }
+            attribute = {
+              name = logStorageSyncBehavior
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageSyncBehavior [8] : int
+              values = [1]
+            }
+            attribute = {
+              name = logStorageOverwriteStrategy
+              datatype = null
+              enumtype = LogStorageOverwriteStrategy
+              many = false
+              structureAttribute = logStorageOverwriteStrategy [10] : null
+              values = [->EEnumLiteral('DISCARD_NEW')]
+            }
+            attribute = {
+              name = logStorageMaxFileSizeB
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageMaxFileSizeB [6] : int
+              values = [0]
+            }
+            attribute = {
+              name = logStorageMaxNoFiles
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageMaxNoFiles [7] : int
+              values = [0]
+            }
+            attribute = {
+              name = logStorageSpecificSizeB
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageSpecificSizeB [9] : int
+              values = [0]
+            }
+            attribute = {
+              name = logStoragePath
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = logStoragePath [5] : string
+              values = []
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+            association = {
+              name = application
+              refIds = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              contextKey = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              many = false
+              structureAssociation = application [2] : DltApplication [30] : ARPATH
+              datanodes = {
+                ref = DltApplication [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG] : DltApplication [30] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = DltSinkDaemon
+          refId = /TestConfig/LTI_lc1_Network
+          contextKey = /TestConfig/LTI_lc1_Network
+          structureNode = DltSinkDaemon [11] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [4]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [6]
+            }
+            attribute = {
+              name = logStorageSyncBehavior
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageSyncBehavior [8] : int
+              values = [1]
+            }
+            attribute = {
+              name = logStorageOverwriteStrategy
+              datatype = null
+              enumtype = LogStorageOverwriteStrategy
+              many = false
+              structureAttribute = logStorageOverwriteStrategy [10] : null
+              values = [->EEnumLiteral('DISCARD_NEW')]
+            }
+            attribute = {
+              name = logStorageMaxFileSizeB
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageMaxFileSizeB [6] : int
+              values = [0]
+            }
+            attribute = {
+              name = logStorageMaxNoFiles
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageMaxNoFiles [7] : int
+              values = [0]
+            }
+            attribute = {
+              name = logStorageSpecificSizeB
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageSpecificSizeB [9] : int
+              values = [0]
+            }
+            attribute = {
+              name = logStoragePath
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = logStoragePath [5] : string
+              values = []
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+            association = {
+              name = application
+              refIds = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              contextKey = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              many = false
+              structureAssociation = application [2] : DltApplication [30] : ARPATH
+              datanodes = {
+                ref = DltApplication [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG] : DltApplication [30] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = DltSinkDaemon
+          refId = /TestConfig/LTI_lc2
+          contextKey = /TestConfig/LTI_lc2
+          structureNode = DltSinkDaemon [11] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [2]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [2]
+            }
+            attribute = {
+              name = logStorageSyncBehavior
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageSyncBehavior [8] : int
+              values = [1]
+            }
+            attribute = {
+              name = logStorageOverwriteStrategy
+              datatype = null
+              enumtype = LogStorageOverwriteStrategy
+              many = false
+              structureAttribute = logStorageOverwriteStrategy [10] : null
+              values = [->EEnumLiteral('DISCARD_OLD')]
+            }
+            attribute = {
+              name = logStorageMaxFileSizeB
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageMaxFileSizeB [6] : int
+              values = [8192]
+            }
+            attribute = {
+              name = logStorageMaxNoFiles
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageMaxNoFiles [7] : int
+              values = [4]
+            }
+            attribute = {
+              name = logStorageSpecificSizeB
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageSpecificSizeB [9] : int
+              values = [512]
+            }
+            attribute = {
+              name = logStoragePath
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = logStoragePath [5] : string
+              values = [/logfolder]
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+            association = {
+              name = application
+              refIds = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              contextKey = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              many = false
+              structureAssociation = application [2] : DltApplication [30] : ARPATH
+              datanodes = {
+                ref = DltApplication [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG] : DltApplication [30] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = DltSinkDaemon
+          refId = /TestConfig/LTI_lc4_remote
+          contextKey = /TestConfig/LTI_lc4_remote
+          structureNode = DltSinkDaemon [11] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [8]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [6]
+            }
+            attribute = {
+              name = logStorageSyncBehavior
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageSyncBehavior [8] : int
+              values = [1]
+            }
+            attribute = {
+              name = logStorageOverwriteStrategy
+              datatype = null
+              enumtype = LogStorageOverwriteStrategy
+              many = false
+              structureAttribute = logStorageOverwriteStrategy [10] : null
+              values = [->EEnumLiteral('DISCARD_NEW')]
+            }
+            attribute = {
+              name = logStorageMaxFileSizeB
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageMaxFileSizeB [6] : int
+              values = [0]
+            }
+            attribute = {
+              name = logStorageMaxNoFiles
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageMaxNoFiles [7] : int
+              values = [0]
+            }
+            attribute = {
+              name = logStorageSpecificSizeB
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageSpecificSizeB [9] : int
+              values = [0]
+            }
+            attribute = {
+              name = logStoragePath
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = logStoragePath [5] : string
+              values = []
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+            association = {
+              name = application
+              refIds = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              contextKey = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              many = false
+              structureAssociation = application [2] : DltApplication [30] : ARPATH
+              datanodes = {
+                ref = DltApplication [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG] : DltApplication [30] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = DltSinkDaemon
+          refId = /TestConfig/LTI_lc4_file
+          contextKey = /TestConfig/LTI_lc4_file
+          structureNode = DltSinkDaemon [11] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [2]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [6]
+            }
+            attribute = {
+              name = logStorageSyncBehavior
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageSyncBehavior [8] : int
+              values = [1]
+            }
+            attribute = {
+              name = logStorageOverwriteStrategy
+              datatype = null
+              enumtype = LogStorageOverwriteStrategy
+              many = false
+              structureAttribute = logStorageOverwriteStrategy [10] : null
+              values = [->EEnumLiteral('DISCARD_NEW')]
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+            association = {
+              name = application
+              refIds = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              contextKey = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              many = false
+              structureAssociation = application [2] : DltApplication [30] : ARPATH
+              datanodes = {
+                ref = DltApplication [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG] : DltApplication [30] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = DltSinkDaemon
+          refId = /TestConfig/LTI_lc4_unkown
+          contextKey = /TestConfig/LTI_lc4_unkown
+          structureNode = DltSinkDaemon [11] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [1]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [6]
+            }
+            attribute = {
+              name = logStorageSyncBehavior
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageSyncBehavior [8] : int
+              values = [1]
+            }
+            attribute = {
+              name = logStorageOverwriteStrategy
+              datatype = null
+              enumtype = LogStorageOverwriteStrategy
+              many = false
+              structureAttribute = logStorageOverwriteStrategy [10] : null
+              values = [->EEnumLiteral('DISCARD_NEW')]
+            }
+            attribute = {
+              name = logStorageMaxFileSizeB
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageMaxFileSizeB [6] : int
+              values = [0]
+            }
+            attribute = {
+              name = logStorageMaxNoFiles
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageMaxNoFiles [7] : int
+              values = [0]
+            }
+            attribute = {
+              name = logStorageSpecificSizeB
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageSpecificSizeB [9] : int
+              values = [0]
+            }
+            attribute = {
+              name = logStoragePath
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = logStoragePath [5] : string
+              values = []
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+            association = {
+              name = application
+              refIds = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              contextKey = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              many = false
+              structureAssociation = application [2] : DltApplication [30] : ARPATH
+              datanodes = {
+                ref = DltApplication [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG] : DltApplication [30] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = DltSinkDaemon
+          refId = /TestConfig/LTI_lc5_file_on_msg
+          contextKey = /TestConfig/LTI_lc5_file_on_msg
+          structureNode = DltSinkDaemon [11] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [2]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [1]
+            }
+            attribute = {
+              name = logStorageSyncBehavior
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageSyncBehavior [8] : int
+              values = [1]
+            }
+            attribute = {
+              name = logStorageOverwriteStrategy
+              datatype = null
+              enumtype = LogStorageOverwriteStrategy
+              many = false
+              structureAttribute = logStorageOverwriteStrategy [10] : null
+              values = [->EEnumLiteral('DISCARD_NEW')]
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+            association = {
+              name = application
+              refIds = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              contextKey = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              many = false
+              structureAssociation = application [2] : DltApplication [30] : ARPATH
+              datanodes = {
+                ref = DltApplication [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG] : DltApplication [30] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = DltSinkDaemon
+          refId = /TestConfig/LTI_lc5_file_on_dae_exit
+          contextKey = /TestConfig/LTI_lc5_file_on_dae_exit
+          structureNode = DltSinkDaemon [11] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [2]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [2]
+            }
+            attribute = {
+              name = logStorageSyncBehavior
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageSyncBehavior [8] : int
+              values = [2]
+            }
+            attribute = {
+              name = logStorageOverwriteStrategy
+              datatype = null
+              enumtype = LogStorageOverwriteStrategy
+              many = false
+              structureAttribute = logStorageOverwriteStrategy [10] : null
+              values = [->EEnumLiteral('DISCARD_NEW')]
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+            association = {
+              name = application
+              refIds = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              contextKey = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              many = false
+              structureAssociation = application [2] : DltApplication [30] : ARPATH
+              datanodes = {
+                ref = DltApplication [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG] : DltApplication [30] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = DltSinkDaemon
+          refId = /TestConfig/LTI_lc5_file_on_demand
+          contextKey = /TestConfig/LTI_lc5_file_on_demand
+          structureNode = DltSinkDaemon [11] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [2]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [3]
+            }
+            attribute = {
+              name = logStorageSyncBehavior
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageSyncBehavior [8] : int
+              values = [4]
+            }
+            attribute = {
+              name = logStorageOverwriteStrategy
+              datatype = null
+              enumtype = LogStorageOverwriteStrategy
+              many = false
+              structureAttribute = logStorageOverwriteStrategy [10] : null
+              values = [->EEnumLiteral('DISCARD_NEW')]
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+            association = {
+              name = application
+              refIds = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              contextKey = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              many = false
+              structureAssociation = application [2] : DltApplication [30] : ARPATH
+              datanodes = {
+                ref = DltApplication [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG] : DltApplication [30] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = DltSinkDaemon
+          refId = /TestConfig/LTI_lc5_file_on_disconnect
+          contextKey = /TestConfig/LTI_lc5_file_on_disconnect
+          structureNode = DltSinkDaemon [11] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [2]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [4]
+            }
+            attribute = {
+              name = logStorageSyncBehavior
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageSyncBehavior [8] : int
+              values = [8]
+            }
+            attribute = {
+              name = logStorageOverwriteStrategy
+              datatype = null
+              enumtype = LogStorageOverwriteStrategy
+              many = false
+              structureAttribute = logStorageOverwriteStrategy [10] : null
+              values = [->EEnumLiteral('DISCARD_NEW')]
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+            association = {
+              name = application
+              refIds = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              contextKey = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              many = false
+              structureAssociation = application [2] : DltApplication [30] : ARPATH
+              datanodes = {
+                ref = DltApplication [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG] : DltApplication [30] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = DltSinkDaemon
+          refId = /TestConfig/LTI_lc5_file_on_file_size
+          contextKey = /TestConfig/LTI_lc5_file_on_file_size
+          structureNode = DltSinkDaemon [11] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [2]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [0]
+            }
+            attribute = {
+              name = logStorageSyncBehavior
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageSyncBehavior [8] : int
+              values = [32]
+            }
+            attribute = {
+              name = logStorageOverwriteStrategy
+              datatype = null
+              enumtype = LogStorageOverwriteStrategy
+              many = false
+              structureAttribute = logStorageOverwriteStrategy [10] : null
+              values = [->EEnumLiteral('DISCARD_NEW')]
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+            association = {
+              name = application
+              refIds = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              contextKey = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              many = false
+              structureAssociation = application [2] : DltApplication [30] : ARPATH
+              datanodes = {
+                ref = DltApplication [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG] : DltApplication [30] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = DltSinkDaemon
+          refId = /TestConfig/LTI_lc5_file_on_spec_sz
+          contextKey = /TestConfig/LTI_lc5_file_on_spec_sz
+          structureNode = DltSinkDaemon [11] : ARPATH
+          attributes = {
+            attribute = {
+              name = category
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = category [0] : int
+              values = [2]
+            }
+            attribute = {
+              name = nonVerboseMode
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = nonVerboseMode [1] : bool
+              values = [false]
+            }
+            attribute = {
+              name = defaultLogLevel
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = defaultLogLevel [4] : int
+              values = [5]
+            }
+            attribute = {
+              name = logStorageSyncBehavior
+              datatype = int
+              enumtype = null
+              many = false
+              structureAttribute = logStorageSyncBehavior [8] : int
+              values = [16]
+            }
+            attribute = {
+              name = logStorageOverwriteStrategy
+              datatype = null
+              enumtype = LogStorageOverwriteStrategy
+              many = false
+              structureAttribute = logStorageOverwriteStrategy [10] : null
+              values = [->EEnumLiteral('DISCARD_NEW')]
+            }
+          }
+          associations = [
+            association = {
+              name = context
+              refIds = [/TestConfig/DltContext_OTHR]
+              contextKey = [/TestConfig/DltContext_OTHR]
+              many = false
+              structureAssociation = context [3] : DltContext [31] : ARPATH
+              datanodes = {
+                ref = DltContext [/TestConfig/DltContext_OTHR] : DltContext [31] : ARPATH
+              }
+            }
+            association = {
+              name = application
+              refIds = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              contextKey = [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG]
+              many = false
+              structureAssociation = application [2] : DltApplication [30] : ARPATH
+              datanodes = {
+                ref = DltApplication [/TestConfig/FS_LTI_DltEcu/DltApplication_DIAG] : DltApplication [30] : ARPATH
+              }
+            }
+          ]
+        }
+      }
+    }
+    container = {
+      name = dltContext
+      contextKey = []
+      many = true
+      structureContainer = dltContext [5] : DltContext [31] : ARPATH
+      datanodes = {
+        node = {
+          name = DltContext
+          refId = /TestConfig/DltContext_OTHR
+          contextKey = /TestConfig/DltContext_OTHR
+          structureNode = DltContext [31] : ARPATH
+          attributes = {
+            attribute = {
+              name = id
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = id [0] : string
+              values = [OTHR]
+            }
+            attribute = {
+              name = description
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = description [1] : string
+              values = [Bla]
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = dltApplication
+      contextKey = []
+      many = true
+      structureContainer = dltApplication [4] : DltApplication [30] : ARPATH
+      datanodes = {
+        node = {
+          name = DltApplication
+          refId = /TestConfig/FS_LTI_DltEcu/DltApplication_DIAG
+          contextKey = /TestConfig/FS_LTI_DltEcu/DltApplication_DIAG
+          structureNode = DltApplication [30] : ARPATH
+          attributes = {
+            attribute = {
+              name = id
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = id [0] : string
+              values = [DIAG]
+            }
+            attribute = {
+              name = description
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = description [1] : string
+              values = [dia-aap-diagnostic-manager]
+            }
+          }
+        }
+      }
+    }
+  }
+}

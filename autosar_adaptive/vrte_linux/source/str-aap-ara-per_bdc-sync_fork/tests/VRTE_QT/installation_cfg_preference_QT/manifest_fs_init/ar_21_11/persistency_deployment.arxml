@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>PersistencyFileArrays</SHORT-NAME>
+              <ELEMENTS>
+                <PERSISTENCY-FILE-STORAGE>
+                  <SHORT-NAME>ASWC1_FS_R_Port1_PFA</SHORT-NAME>
+                  <URI>/opt/vrte/share/demo/str-aap-ara-per/update-install/fs1</URI>
+                </PERSISTENCY-FILE-STORAGE>
+                <PERSISTENCY-FILE-STORAGE>
+                  <SHORT-NAME>ASWC1_FS_R_Port2_PFA</SHORT-NAME>
+                  <URI>/opt/vrte/share/demo/str-aap-ara-per/update-install/fs2</URI>
+                </PERSISTENCY-FILE-STORAGE>
+                <PERSISTENCY-FILE-STORAGE>
+                  <SHORT-NAME>ASWC1_FS_R_Port3_PFA</SHORT-NAME>
+                  <URI>/opt/vrte/share/demo/str-aap-ara-per/update-install/fs3</URI>
+                </PERSISTENCY-FILE-STORAGE>
+                <PERSISTENCY-FILE-STORAGE>
+                  <SHORT-NAME>ASWC1_FS_R_Port4_PFA</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <URI>/opt/vrte/share/demo/str-aap-ara-per/update-install/fs4</URI>
+                </PERSISTENCY-FILE-STORAGE>
+                <PERSISTENCY-FILE-STORAGE>
+                  <SHORT-NAME>ASWC1_FS_R_Port5_PFA</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <URI>/opt/vrte/share/demo/str-aap-ara-per/update-install/fs5</URI>
+                </PERSISTENCY-FILE-STORAGE>
+                <PERSISTENCY-FILE-STORAGE>
+                  <SHORT-NAME>ASWC1_FS_R_Port6_PFA</SHORT-NAME>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <URI>/opt/vrte/share/demo/str-aap-ara-per/update-install/fs6</URI>
+                </PERSISTENCY-FILE-STORAGE>
+                <PERSISTENCY-FILE-STORAGE>
+                  <SHORT-NAME>ASWC1_FS_R_Port7_PFA</SHORT-NAME>
+                  <URI>/opt/vrte/share/demo/str-aap-ara-per/update-install/fs7</URI>
+                </PERSISTENCY-FILE-STORAGE>
+                <PERSISTENCY-FILE-STORAGE>
+                  <SHORT-NAME>ASWC1_FS_R_Port8_PFA</SHORT-NAME>
+                  <URI>/opt/vrte/share/demo/str-aap-ara-per/update-install/fs8</URI>
+                </PERSISTENCY-FILE-STORAGE>
+                <PERSISTENCY-FILE-STORAGE>
+                  <SHORT-NAME>ASWC1_FS_R_Port9_PFA</SHORT-NAME>
+                  <URI>/opt/vrte/share/demo/str-aap-ara-per/update-install/fs9</URI>
+                </PERSISTENCY-FILE-STORAGE>
+                <PERSISTENCY-FILE-STORAGE>
+                  <SHORT-NAME>ASWC1_FS_R_Port10_PFA</SHORT-NAME>
+                  <URI>/opt/vrte/share/demo/str-aap-ara-per/update-install/fs10</URI>
+                </PERSISTENCY-FILE-STORAGE>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>PersistencyPortPrototypeToFileArrayMappings</SHORT-NAME>
+              <ELEMENTS>
+                <PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                  <SHORT-NAME>ASWC1_FS_R_Port1_MAPPING</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/PER/EXECUTABLES/Executables/persistency_demo/persistency_demo_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/PER/APP_DESIGN/APP_SWC_TYPE/ASWC1/FS_R_Port1</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/PER/PROCESS/Processes/persistency_demo</PROCESS-REF>
+                  <FILE-STORAGE-REF DEST="PERSISTENCY-FILE-STORAGE">/RB/VRTE/PersistencyFileArrays/ASWC1_FS_R_Port1_PFA</FILE-STORAGE-REF>
+                </PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                <PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                  <SHORT-NAME>ASWC1_FS_R_Port2_MAPPING</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/PER/EXECUTABLES/Executables/persistency_demo/persistency_demo_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/PER/APP_DESIGN/APP_SWC_TYPE/ASWC1/FS_R_Port2</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/PER/PROCESS/Processes/persistency_demo</PROCESS-REF>
+                  <FILE-STORAGE-REF DEST="PERSISTENCY-FILE-STORAGE">/RB/VRTE/PersistencyFileArrays/ASWC1_FS_R_Port2_PFA</FILE-STORAGE-REF>
+                </PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                <PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                  <SHORT-NAME>ASWC1_FS_R_Port3_MAPPING</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/PER/EXECUTABLES/Executables/persistency_demo/persistency_demo_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/PER/APP_DESIGN/APP_SWC_TYPE/ASWC1/FS_R_Port3</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/PER/PROCESS/Processes/persistency_demo</PROCESS-REF>
+                  <FILE-STORAGE-REF DEST="PERSISTENCY-FILE-STORAGE">/RB/VRTE/PersistencyFileArrays/ASWC1_FS_R_Port3_PFA</FILE-STORAGE-REF>
+                </PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                <PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                  <SHORT-NAME>ASWC1_FS_R_Port4_MAPPING</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/PER/EXECUTABLES/Executables/persistency_demo/persistency_demo_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/PER/APP_DESIGN/APP_SWC_TYPE/ASWC1/FS_R_Port4</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/PER/PROCESS/Processes/persistency_demo</PROCESS-REF>
+                  <FILE-STORAGE-REF DEST="PERSISTENCY-FILE-STORAGE">/RB/VRTE/PersistencyFileArrays/ASWC1_FS_R_Port4_PFA</FILE-STORAGE-REF>
+                </PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                <PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                  <SHORT-NAME>ASWC1_FS_R_Port5_MAPPING</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/PER/EXECUTABLES/Executables/persistency_demo/persistency_demo_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/PER/APP_DESIGN/APP_SWC_TYPE/ASWC1/FS_R_Port5</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/PER/PROCESS/Processes/persistency_demo</PROCESS-REF>
+                  <FILE-STORAGE-REF DEST="PERSISTENCY-FILE-STORAGE">/RB/VRTE/PersistencyFileArrays/ASWC1_FS_R_Port5_PFA</FILE-STORAGE-REF>
+                </PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                <PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                  <SHORT-NAME>ASWC1_FS_R_Port6_MAPPING</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/PER/EXECUTABLES/Executables/persistency_demo/persistency_demo_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/PER/APP_DESIGN/APP_SWC_TYPE/ASWC1/FS_R_Port6</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/PER/PROCESS/Processes/persistency_demo</PROCESS-REF>
+                  <FILE-STORAGE-REF DEST="PERSISTENCY-FILE-STORAGE">/RB/VRTE/PersistencyFileArrays/ASWC1_FS_R_Port6_PFA</FILE-STORAGE-REF>
+                </PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                <PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                  <SHORT-NAME>ASWC1_FS_R_Port7_MAPPING</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/PER/EXECUTABLES/Executables/persistency_demo/persistency_demo_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/PER/APP_DESIGN/APP_SWC_TYPE/ASWC1/FS_R_Port7</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/PER/PROCESS/Processes/persistency_demo</PROCESS-REF>
+                  <FILE-STORAGE-REF DEST="PERSISTENCY-FILE-STORAGE">/RB/VRTE/PersistencyFileArrays/ASWC1_FS_R_Port7_PFA</FILE-STORAGE-REF>
+                </PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                <PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                  <SHORT-NAME>ASWC1_FS_R_Port8_MAPPING</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/PER/EXECUTABLES/Executables/persistency_demo/persistency_demo_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/PER/APP_DESIGN/APP_SWC_TYPE/ASWC1/FS_R_Port8</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/PER/PROCESS/Processes/persistency_demo</PROCESS-REF>
+                  <FILE-STORAGE-REF DEST="PERSISTENCY-FILE-STORAGE">/RB/VRTE/PersistencyFileArrays/ASWC1_FS_R_Port8_PFA</FILE-STORAGE-REF>
+                </PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                <PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                  <SHORT-NAME>ASWC1_FS_R_Port9_MAPPING</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/PER/EXECUTABLES/Executables/persistency_demo/persistency_demo_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/PER/APP_DESIGN/APP_SWC_TYPE/ASWC1/FS_R_Port9</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/PER/PROCESS/Processes/persistency_demo</PROCESS-REF>
+                  <FILE-STORAGE-REF DEST="PERSISTENCY-FILE-STORAGE">/RB/VRTE/PersistencyFileArrays/ASWC1_FS_R_Port9_PFA</FILE-STORAGE-REF>
+                </PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                <PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+                  <SHORT-NAME>ASWC1_FS_R_Port10_MAPPING</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/PER/EXECUTABLES/Executables/persistency_demo/persistency_demo_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/PER/APP_DESIGN/APP_SWC_TYPE/ASWC1/FS_R_Port10</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/PER/PROCESS/Processes/persistency_demo</PROCESS-REF>
+                  <FILE-STORAGE-REF DEST="PERSISTENCY-FILE-STORAGE">/RB/VRTE/PersistencyFileArrays/ASWC1_FS_R_Port10_PFA</FILE-STORAGE-REF>
+                </PERSISTENCY-PORT-PROTOTYPE-TO-FILE-STORAGE-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

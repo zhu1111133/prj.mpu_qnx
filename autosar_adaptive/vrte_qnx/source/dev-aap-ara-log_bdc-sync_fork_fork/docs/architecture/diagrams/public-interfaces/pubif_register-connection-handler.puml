@@ -1,0 +1,45 @@
+
+@startuml
+
+title "RegisterConnectionStateHandler() API Dynamic Behavior"
+
+actor "LogState_BT" as BT
+entity "ara_core_fcinit" as INIT
+entity "LogManager" as LM
+entity "Receiver thread" as RCVTHR
+entity "Application Control FIFO" as ACF
+entity "Pytest Framework" as TF
+
+BT -> INIT : ara::core::Initialize()
+INIT -> ACF : creates
+INIT -> LM :  Initialize()
+LM -> RCVTHR: Setup()/Start()
+BT -> LM : ara::log::RegisterConnectionStateHandler(first_callback)
+LM -> LM : SetConnectionStateHandler(first_callback)
+BT -> BT : first_future waits until first_callback is called
+
+TF -> ACF : writes (set client_state to kNotConnected)
+TF -> TF : sleep()
+RCVTHR <-- ACF : reads
+RCVTHR --> LM : LogStateChange(ClientState)
+LM -> LM : FireConnectionStateHandler()
+
+BT -> BT : first_future is ready
+BT -> BT : output ClientState to console
+
+BT -> LM : ara::log::RegisterConnectionStateHandler(second_callback)
+LM -> LM : SetConnectionStateHandler(second_callback)
+BT -> BT : second_future waits until second_callback is called
+
+TF -> ACF : writes (set client_state to kConnected)
+TF -> TF : sleep()
+RCVTHR <-- ACF : reads
+RCVTHR --> LM : LogStateChange(ClientState)
+LM -> LM : FireConnectionStateHandler()
+
+BT -> BT : second_future is ready
+BT -> BT : output ClientState to console
+
+TF -> TF : assert the console output
+
+@enduml

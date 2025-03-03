@@ -1,0 +1,20 @@
+@startuml
+
+start
+
+:SIGTERM;
+floating note left
+    termination signal
+    is received by
+    the EXM daemon
+end note
+
+if( are EXM child-processes running? ) then (no)
+   :start EXM daemon termination;
+   stop
+else (yes)
+   :ignore signal;
+   stop
+endif
+
+@enduml

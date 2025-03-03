@@ -1,0 +1,93 @@
+@startuml
+' title 21_01_SW-QT_Testscenarios_WI_504948
+
+participant "EXM" order 1
+box "StateManagement" #lightblue
+participant "FunctionGroupManager" order 2
+participant "ComponentManager" order 5
+participant "OperationalStateManager" order 3
+participant "TriggerInExampleEvent1" order 6
+participant "TriggerInExampleEvent2" order 7
+participant "TriggerOutOsmStateImpl" order 4
+participant "TriggerInExampleEvent3" order 8
+end box
+participant "ExampleApp" order 9
+
+== Influence Operational State ==
+"EXM" -[hidden]> "FunctionGroupManager"
+note left
+Operational State is influenced
+end note 
+"ExampleApp" -[#Black]> "ComponentManager" : ComponentStateRequest()
+"ComponentManager" -[#Black]> "ExampleApp" : ComponentStateStatus()
+"ExampleApp" -[#Black]> "TriggerOutOsmStateImpl" : Subscribe()
+"ExampleApp" -[#Black]> "TriggerInExampleEvent1" : Subscribe()
+"ExampleApp" -[#Black]> "TriggerInExampleEvent2" : Subscribe()
+"ExampleApp" -[#Black]> "TriggerInExampleEvent3" : Subscribe()
+"ExampleApp" -[#Black]> "TriggerInExampleEvent1" : ExampleEvent_1()
+note left #Red
+Test points to be verified 
+at test via trace log.
+end note
+"TriggerInExampleEvent1" -[#Black]> "OperationalStateManager" : internalEvent_1()
+"OperationalStateManager" -[#Black]> "OperationalStateManager" : changeOperationalState()
+"OperationalStateManager" -[#Black]> "TriggerOutOsmStateImpl" : OperationalState(OSMExample)
+"TriggerOutOsmStateImpl" -[#Black]> "ExampleApp" : Update(ara::sm::OsmStateType::kOsmExampleEntered)()
+note left #Red
+Test points to be verified 
+at test via trace log.
+end note
+== Influence Operational State ==
+"EXM" -[hidden]> "FunctionGroupManager"
+note left
+Operational State and inherently
+FunctionGroup State are 
+influenced
+end note 
+"ExampleApp" -[#Black]> "TriggerInExampleEvent2" : ExampleEvent_2("FGStateChangeTest)
+note left #Red
+Test points to be verified 
+at test via trace log.
+end note
+"TriggerInExampleEvent2" -[#Black]> "OperationalStateManager" : internalEvent_2("FGStateChangeTest")
+"OperationalStateManager" -[#Black]> "OperationalStateManager" : changeOperationalState()
+"OperationalStateManager" -[#Black]> "ComponentManager" : OperationalState(OSMExampleState2)
+note right #Red
+Test points to be verified 
+at test via trace log.
+end note
+"OperationalStateManager" -[#Black]> "FunctionGroupManager" : OperationalState(OSMExampleState2)
+note left #Red
+Test points to be verified 
+at test via trace log.
+end note
+"FunctionGroupManager" -[#Black]> "EXM" : setStateDefaultFG(Off)
+"EXM" -[#Black]> "FunctionGroupManager" : setStateDefaultFG(Off, success)
+"FunctionGroupManager" -[#Black]> "OperationalStateManager" : DefaultFG_Off(success)
+"OperationalStateManager" -[#Black]> "TriggerOutOsmStateImpl" : OperationalState(OSMExample2)
+"TriggerOutOsmStateImpl" -[#Black]> "ExampleApp" : Update(ara::sm::OsmStateType::kOsmExample2Entered)
+note right #Red
+Test points to be verified 
+at test via trace log.
+end note
+
+== Influence COmponent State ==
+"EXM" -[hidden]> "FunctionGroupManager"
+note left
+Component State is influenced
+end note 
+"ExampleApp" -[#Black]> "TriggerInExampleEvent3" : ExampleEvent_3()
+note left #Red
+Test points to be verified 
+at test via trace log.
+end note
+"ComponentManager" -[#Black]> "ComponentManager" : changeComponentState()
+"TriggerInExampleEvent3" -[#Black]> "ComponentManager" : internalEvent_3()
+"ComponentManager" -[#Black]> "ExampleApp" : SetComponentState(Test)
+"ExampleApp" -[#Black]> "ComponentManager" : ConfirmState(Test)
+note left #Red
+Test points to be verified 
+at test via trace log.
+end note
+
+@enduml

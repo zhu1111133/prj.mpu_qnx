@@ -1,0 +1,35 @@
+@PACKAGE_INIT@
+
+set (
+   _dia_core_supported_components
+   dia_ukernel
+   dia_coreplugin_dynamic_loader
+   dia_coreplugin_udd
+   dia_coreplugin_props
+   dia_coreplugin_doip
+   dia_coreadapter_app_state_management
+   dia_coreadapter_trace
+   dia_coreplugin_command
+   dia_coreplugin_dem_base
+   dia_coreplugin_security
+   dia_coreplugin_engine
+   dia_coreplugin_updownload
+   dia_coreplugin_routines
+   dia_coreplugin_ecureset
+   dia_coreplugin_dem_srvhdl
+   dia_coreplugin_srvhdl_internal
+)
+
+if (dia_core_FIND_COMPONENTS)
+   foreach (_comp ${dia_core_FIND_COMPONENTS})
+      if (NOT _comp IN_LIST _dia_core_supported_components)
+         set (dia_core_FOUND False)
+         set (dia_core_NOT_FOUND_MESSAGE "Unsupported component: ${_comp}")
+      endif ()
+      include ("${CMAKE_CURRENT_LIST_DIR}/../../${_comp}/cmake/${_comp}Targets.cmake")
+   endforeach ()
+else ()
+   foreach (_comp ${_dia_core_supported_components})
+      include ("${CMAKE_CURRENT_LIST_DIR}/../../${_comp}/cmake/${_comp}Targets.cmake")
+   endforeach ()
+endif ()

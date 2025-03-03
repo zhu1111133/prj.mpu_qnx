@@ -1,0 +1,11 @@
+CTEST: MFE_APL_CT.AppInstPropertiesAccessor_Interface_Methods
+ManifestFrontEnd::IsAssignedMoreThanOneFg successfully executed
+ManifestFrontEnd::GetAppInfo successfully executed
+ManifestFrontEnd::GetAppDependencies successfully executed
+ManifestFrontEnd::GetProcessRegisteredFuncGroup successfully executed
+ManifestFrontEnd::GetProcessState successfully executed
+ManifestFrontEnd::GetAppResolvers successfully executed
+FuncGroupStateDefinition::CheckDependencyError - application is  present in state(Startup)
+CTEST: MFE_APL_CT.GetAppInfo_Failure
+GetAppInfo : Failed to get Process name
+accessAppConfig() - Not possible to get the appInfo Process 'dummyApp' with id=

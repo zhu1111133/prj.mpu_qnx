@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0" name="com.bosch.vrte.adaptive.headless.app.impl.LoaderCommand">
+   <property name="AppFunctionName" value="load"/>
+   <property name="AppFunctionType" value="base"/>
+   <property name="AppFunctionDescription" value="artop model loader"/>
+   <property name="AppFunctionParam_base" value="base,b,FILE,?,base path for input files"/>
+   <property name="AppFunctionParam_additionalBase" value="additionalBase,ab,FILE,*,additional base pathes and files treated like base path"/>
+   <property name="AppFunctionParam_schemaValidation" value="schemaValidation,sv,,?,enables autosar arxml schema validation"/>
+   <property name="AppFunctionParam_input" value="input,i,FILE,*,autosar input files"/>
+   <property name="AppFunctionParam_filePattern" value="filePattern,fp,GLOB,?,file glob and wildcard pattern for autosar input files e.g. **.arxml"/>
+   <property name="AppFunctionParam_noStdSdgDefs" value="noStdSdgDefs,nossd,,?,do not add build-in standard sdg definitions to project"/>
+   <service>
+      <provide interface="com.bosch.vrte.adaptive.headless.app.impl.LoaderCommand"/>
+   </service>
+   <reference bind="setHelper" interface="com.bosch.vrte.adaptive.core.cli.api.ICommandRunnableHelper" name="Helper"/>
+   <implementation class="com.bosch.vrte.adaptive.headless.app.impl.LoaderCommand"/>
+</scr:component>

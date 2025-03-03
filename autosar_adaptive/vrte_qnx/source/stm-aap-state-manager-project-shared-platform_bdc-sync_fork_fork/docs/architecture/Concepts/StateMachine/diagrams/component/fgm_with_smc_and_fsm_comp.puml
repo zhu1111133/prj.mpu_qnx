@@ -1,0 +1,40 @@
+@startuml
+
+component "EXM" as exm
+
+rectangle "State Manager" as stm {
+
+    rectangle "FGM" as fgm {
+        component "StateClient" as stateclient
+    }
+
+    rectangle "MachineFG dir" as machinedir {
+        component "FSM-Modell" as machinefsm
+        component "Plugin code" as machineplugin
+        component "Glue code" as machinegluecode
+    }
+
+    rectangle "DefaultFG dir" as defaultdir {
+        component "FSM-Modell" as defaultfsm
+        component "Plugin code" as defaultplugin
+        component "Glue code" as defaultgluecode
+    }
+
+    rectangle "Generated code dir" as gen_code {
+        component "machinefg-fsm" as machinegenerated
+        component "defaultfg-fsm" as defaultgenerated
+    }
+
+    stateclient <-> exm
+
+}
+
+component "SMC-generator" as smc
+
+machinefsm --> smc : parses FSM modell
+defaultfsm --> smc
+
+smc -> machinegenerated : deploys generated files
+smc -> defaultgenerated
+
+@enduml

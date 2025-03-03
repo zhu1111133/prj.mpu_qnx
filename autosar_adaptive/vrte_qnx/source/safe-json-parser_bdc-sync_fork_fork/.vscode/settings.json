@@ -1,0 +1,26 @@
+{
+    "taskExplorer.exclude": [
+      "_build*/**",
+      "_bin*/**"
+    ],
+    "taskExplorer.enableAnsiconForAnt": false,
+    "taskExplorer.enableAnt": false,
+    "taskExplorer.enableAppPublisher": false,
+    "taskExplorer.enableBash": false,
+    "taskExplorer.enableBatch": false,
+    "taskExplorer.enableGradle": false,
+    "taskExplorer.enableGrunt": false,
+    "taskExplorer.enableGulp": false,
+    "taskExplorer.enableMake": false,
+    "taskExplorer.enableNpm": false,
+    "taskExplorer.enableNsis": false,
+    "taskExplorer.enablePerl": false,
+    "taskExplorer.enablePowershell": false,
+    "taskExplorer.enablePython": false,
+    "taskExplorer.enableRuby": false,
+    "taskExplorer.enableTsc": false,
+    "taskExplorer.enableMaven": false,
+    "taskExplorer.groupSeparator": "/",
+    "taskExplorer.groupMaxLevel": 2
+  }
+  

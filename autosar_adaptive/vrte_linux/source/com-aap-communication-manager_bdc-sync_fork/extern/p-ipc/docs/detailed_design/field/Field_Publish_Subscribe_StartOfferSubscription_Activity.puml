@@ -1,0 +1,11 @@
+@startuml Detailed_Publish_Subscribe
+!pragma teoz true
+
+title Publisher::startOfferSubscription
+
+(*) --> "redirect to the BaseClass startOfferSubscription"
+--> "add alll active Subscribers as Debitors to the currentLoanId_"
+--> "send Loan to all subscribers"
+--> (*)
+
+@enduml

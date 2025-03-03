@@ -1,0 +1,39 @@
+@startuml EventInitialization
+' @copyright 2021-2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+
+title Event Initialization
+
+skinparam wrapWidth 200
+
+actor "myEvent\n:ASW" as myEvent
+
+participant "m_event\n:ara::diag::Event" as m_event
+participant "impl\n:ara::diag::internal::EventImpl" as impl
+boundary "m_eventProxy\nCRbDiagEventProxy" as m_eventProxy
+participant "CAraComProxyFactory" as CAraComProxyFactory
+
+myEvent -> myEvent++ : myEvent(context)
+  create m_event
+  myEvent -> m_event++ : Event(ara::core::InstanceSpecifier(\ncontext + "/RPort_myEvent"))
+    create impl
+    m_event -> impl++ : impl = std::make_unique<EventImpl>(\n specifier )
+      impl -> impl : : m_eventCfg( getEventPtrFromFlatbuffer( f_instanceSpecifier ) )
+
+      impl -> impl++ : : m_eventProxy( getEventProxyHandle( f_instanceSpecifier ) )
+
+        impl -> impl: araComSpecifier { ara::core::InstanceSpecifier( ara::core::String( f_instanceSpecifier.ToString() ) + "__rCRbDiagEvent" )}
+
+        impl -> CAraComProxyFactory++ : proxyHandle = CAraComProxyFactory::getSingleProxyHandle( araComSpecifier );
+          ref over CAraComProxyFactory
+            see CAraComProxyFactory detailed design
+          end ref
+          return
+
+        create m_eventProxy
+        impl -> m_eventProxy++ : m_eventProxy( proxyHandle )
+
+        return
+      return
+    return
+
+@enduml

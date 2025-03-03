@@ -1,0 +1,75 @@
+FSMName dia_ConversationManagerFSM
+Context dia_ConversationManagerFSMContext
+NAMESPACES dia engine
+Initial TopLevel { }
+Version Diagnostic Conversation Management State Machine 0.1 03/2022
+Copyright (c) 2022-2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+{
+   //-- trigger ----------------------- next state ------------------------ guards ---------------------------------------- events ------------------------ actions ------------------------------------------------------------
+    (TopLevel)
+    [
+        Default                         Idle                                                                                                                {}
+    ]
+    {
+    }
+
+    Idle : TopLevel
+    {
+        evReceivedRequest               Active                              {}                                              evCheckConversations            vFsmCheckConversations
+    }
+
+    (Active) : TopLevel
+    [
+        Default                         ConversationsActive                                                                                                {}
+        History shallow
+    ]
+    {
+        evNoConversationsActive         Idle                                {}                                              {}                              {}
+    }
+
+    (ConversationsActive) : Active
+    [
+        Default                         DefaultConversationsActive                                                                                          {}
+        history shallow
+    ]
+    {
+        evPrioritizationDone            ReplaceConversation                 isConversationReplacementRequired               {}                              {}
+        evPrioritizationDone            *                                   {}                                              {}                              {vFsmRejectRequestDueToPrioritization}
+        evDeactivateConversation        *                                   isS3TimerRequired                               {}                              {vFsmResetSessionToDefault}
+        evDeactivateConversation        *                                   {}                                              evConversationUpdate            {}
+    }
+
+    DefaultConversationsActive : ConversationsActive
+    {
+        evReceivedRequest               *                                   {isClientAlreadyAssigned isConversationBusy}    {}                              vFsmRejectRequestSilently
+        evReceivedRequest               *                                   {isClientAlreadyAssigned}                       {}                              vFsmProcessRequest
+        evReceivedRequest               Active                              {}                                              evCheckConversations            vFsmCheckConversations
+        evCheckConversations            *                                   isMaxNumberOfConversationsReached               evPrioritizationDone            {vFsmPrioritizeConversation}
+        evCheckConversations            *                                   {}                                              {}                              {vFsmEstablishConversation vFsmAssignConversation vFsmProcessRequest}
+        evConversationUpdate            NonDefaultConversationActive        areNonDefaultConversationsActive                {}                              {vFsmCancelDefaultConversations}
+        evConversationUpdate            *                                   areNoConversationsActive                        evNoConversationsActive         {}
+    }
+
+    NonDefaultConversationActive : ConversationsActive
+    {
+        evReceivedRequest               *                                   {isClientAlreadyAssigned isConversationBusy}    {}                              vFsmRejectRequestSilently
+        evReceivedRequest               *                                   {isClientAlreadyAssigned}                       {}                              vFsmProcessRequest
+        evReceivedRequest               Active                              {}                                              evCheckConversations            vFsmCheckConversations
+        evCheckConversations            *                                   {}                                              evPrioritizationDone            {vFsmPrioritizeConversation}
+        evConversationUpdate            *                                   areNonDefaultConversationsActive                {}                              {}
+        evConversationUpdate            DefaultConversationsActive          {}                                              evConversationUpdate            {}
+    }
+
+    ReplaceConversation : Active
+    [
+        entry                                                                                                                                               {vFsmRequestCancellation}
+        exit                                                                                                                                                {}
+        defer evReceivedRequest
+    ]
+    {
+        evConversationUpdate            *                                   {}                                              {}                              {vFsmResetToNext}
+        evDeactivateConversation        *                                   isS3TimerRequired                               {}                              {vFsmResetSessionToDefault}
+        evDeactivateConversation        *                                   {}                                              {}                              {vFsmResetToNext}
+        evConversationCancelled         DefaultConversationsActive          {}                                              {}                              {vFsmEstablishConversation vFsmAssignConversation vFsmProcessRequest}
+    }
+}

@@ -1,0 +1,27 @@
+@startuml
+set namespaceSeparator ::
+
+interface ara::crypto::cryp::X509PublicKeyInfo{
+        +{abstract} ara::crypto::cryp::CryptoPrimitiveId::Uptrc GetAlgorithmId()
+        +{abstract} std::size_t GetRequiredHashSize()
+        +{abstract} CryptoAlgId GetRequiredHashAlgId()
+        +{abstract} std::size_t GetSignatureSize()
+        +{abstract} ara::core::Result<ara::crypto::cryp::PublicKey::Uptrc> GetPublicKey()
+        +{abstract} bool IsSameKey()
+}
+
+class ara::crypto::cryp::X509PublicKeyInfoImpl{
+        + core::Result<core::Vector<core::Byte>> ExportPublicly()
+        + cryp::CryptoPrimitiveId::Uptrc GetAlgorithmId()
+        + std::size_t GetRequiredHashSize()
+        + CryptoAlgId GetRequiredHashAlgId()
+        + std::size_t GetSignatureSize()
+        + core::Result<cryp::PublicKey::Uptrc> GetPublicKey()
+        + bool IsSameKey()
+
+        + cryp::CryptoObject::COIdentifier m_COUid;
+        + std::size_t m_PubSize;
+}
+
+ara::crypto::cryp::X509PublicKeyInfo<|-- ara::crypto::cryp::X509PublicKeyInfoImpl
+@enduml

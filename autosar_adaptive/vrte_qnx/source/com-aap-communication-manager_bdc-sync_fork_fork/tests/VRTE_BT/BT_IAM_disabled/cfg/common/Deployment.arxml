@@ -1,0 +1,674 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>com</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>testing</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>bt</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>iam_disabled</SHORT-NAME>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>ServiceInstances</SHORT-NAME>
+                      <ELEMENTS>
+                        <PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                          <SHORT-NAME>app1_TestEvent_Granted_Provide</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Instance-Id">802</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/bt/iam_disabled/ServiceInterfaceDeployments/TestEventDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                        </PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                        <REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+                          <SHORT-NAME>app2_TestEvent_Granted_Required</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Instance-Id">802</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/bt/iam_disabled/ServiceInterfaceDeployments/TestEventDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                        </REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+                        <PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                          <SHORT-NAME>app1_TestEvent_NotGranted_Provide</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Instance-Id">803</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/bt/iam_disabled/ServiceInterfaceDeployments/TestEventDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                        </PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                        <REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+                          <SHORT-NAME>app2_TestEvent_NotGranted_Required</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Instance-Id">803</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/bt/iam_disabled/ServiceInterfaceDeployments/TestEventDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                        </REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+                        <REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+                          <SHORT-NAME>app1_TestEventMixed_Required</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Instance-Id">804</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/bt/iam_disabled/ServiceInterfaceDeployments/TestEventMixedDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                        </REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+                        <PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                          <SHORT-NAME>app2_TestEventMixed_Provided</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Instance-Id">804</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/bt/iam_disabled/ServiceInterfaceDeployments/TestEventMixedDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                        </PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                        <REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+                          <SHORT-NAME>app1_TestMethodsMixed_Required</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Instance-Id">805</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/bt/iam_disabled/ServiceInterfaceDeployments/TestMethodsMixedDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                        </REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+                        <PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                          <SHORT-NAME>app2_TestMethodsMixed_Provided</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Instance-Id">805</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/bt/iam_disabled/ServiceInterfaceDeployments/TestMethodsMixedDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                        </PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                        <REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+                          <SHORT-NAME>app1_TestFieldsMixed_Required</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Instance-Id">806</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/bt/iam_disabled/ServiceInterfaceDeployments/TestFieldsMixedDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                        </REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+                        <PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                          <SHORT-NAME>app2_TestFieldsMixed_Provided</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Instance-Id">806</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/bt/iam_disabled/ServiceInterfaceDeployments/TestFieldsMixedDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                        </PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                        <REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+                          <SHORT-NAME>app1_TestEvent_Granted_Required_01</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Instance-Id">807</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/bt/iam_disabled/ServiceInterfaceDeployments/TestEventDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                        </REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+                        <PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                          <SHORT-NAME>app2_TestEvent_Granted_Provided_01</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Instance-Id">807</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/bt/iam_disabled/ServiceInterfaceDeployments/TestEventDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                        </PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                        <REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+                          <SHORT-NAME>app1_TestEvent_Granted_Required_02</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Instance-Id">808</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/bt/iam_disabled/ServiceInterfaceDeployments/TestEventDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                        </REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+                        <PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                          <SHORT-NAME>app2_TestEvent_Granted_Provided_02</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Instance-Id">808</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/bt/iam_disabled/ServiceInterfaceDeployments/TestEventDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                        </PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                        <REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+                          <SHORT-NAME>app1_TestEvent_Granted_Required_03</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Instance-Id">809</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/bt/iam_disabled/ServiceInterfaceDeployments/TestEventDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                        </REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+                        <PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                          <SHORT-NAME>app2_TestEvent_Granted_Provided_03</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Instance-Id">809</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/bt/iam_disabled/ServiceInterfaceDeployments/TestEventDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                        </PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                        <REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+                          <SHORT-NAME>app1_TestEvent_NotGranted_Required</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Instance-Id">810</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/bt/iam_disabled/ServiceInterfaceDeployments/TestEventDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                        </REQUIRED-USER-DEFINED-SERVICE-INSTANCE>
+                        <PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                          <SHORT-NAME>app2_TestEvent_NotGranted_Provided</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Instance-Id">810</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/bt/iam_disabled/ServiceInterfaceDeployments/TestEventDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                        </PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                        <PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                          <SHORT-NAME>app2_TestEvent_Fake_Granted_Provided</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Instance-Id">811</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/com/testing/bt/iam_disabled/ServiceInterfaceDeployments/TestEventFakeDeployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                        </PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>ServiceInstanceToPortPrototypeMappings</SHORT-NAME>
+                      <ELEMENTS>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app1_TestEvent_Granted_Provide_pp_app1_TestEvent_Granted</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app1/pp_app1_TestEvent_Granted</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_gtest</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app1_TestEvent_Granted_Provide</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app2_TestEvent_Granted_Require_rp_app2_TestEvent_Granted</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app2/rp_app2_TestEvent</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_app2</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app2_TestEvent_Granted_Required</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app1_TestEvent_NotGranted_Provide_pp_app1_TestEvent_NotGranted</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app1/pp_app1_TestEvent_NotGranted</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_gtest</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app1_TestEvent_NotGranted_Provide</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app2_TestEvent_NotGranted_Require_rp_app2_TestEvent_NotGranted</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app2/rp_app2_TestEvent</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_app2</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app2_TestEvent_NotGranted_Required</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app1_TestEventMixed_Require_rp_app1_TestEventMixed</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app1/pp_app1_TestEvent_Granted</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_gtest</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app1_TestEventMixed_Required</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app2_TestEventMixed_Provide_pp_app2_TestEventMixed</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app1/pp_app1_TestEvent_Granted</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_app2</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app2_TestEventMixed_Provided</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app1_TestMethodsMixed_Required_rp_app1_TestMethodsMixed</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app1/rp_app1_TestMethodsMixed</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_gtest</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app1_TestMethodsMixed_Required</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app2_TestMethodsMixed_Provided_pp_app2_TestMethodsMixed</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app2/app2RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app2/pp_app2_TestMethodsMixed</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_app2</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app2_TestMethodsMixed_Provided</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app1_TestFieldsMixed_Required_rp_app1_TestFieldsMixed</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app1/rp_app1_TestFieldsMixed</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_gtest</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app1_TestFieldsMixed_Required</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app2_TestFieldsMixed_Provided_pp_app2_TestFieldsMixed</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app2/app2RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app2/pp_app2_TestFieldsMixed</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_app2</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app2_TestFieldsMixed_Provided</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app1_TestEvent_Granted_Required_01_rp_app1_TestEvent_Granted</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app1/rp_app1_TestEvent_Granted</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_gtest</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app1_TestEvent_Granted_Required_01</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app1_TestEvent_Granted_Required_01_rp_app1_TestEvent_NotGranted</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app1/rp_app1_TestEvent_NotGranted</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_gtest</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app1_TestEvent_Granted_Required_01</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app2_TestEvent_Granted_Provided_01_pp_app2_TestEvent_Granted</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app2/pp_app2_TestEvent_Granted</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_app2</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app2_TestEvent_Granted_Provided_01</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app2_TestEvent_Granted_Provided_01_pp_app2_TestEvent_NotGranted</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app2/pp_app2_TestEvent_NotGranted</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_app2</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app2_TestEvent_Granted_Provided_01</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app1_TestEvent_Granted_Required_02_rp_app1_TestEvent_Granted</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app1/rp_app1_TestEvent_Granted</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_gtest</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app1_TestEvent_Granted_Required_02</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app1_TestEvent_Granted_Required_02_rp_app1_TestEvent_NotGranted</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app1/rp_app1_TestEvent_NotGranted</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_gtest</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app1_TestEvent_Granted_Required_02</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app2_TestEvent_Granted_Provided_02_pp_app2_TestEvent_Granted</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app2/pp_app2_TestEvent_Granted</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_app2</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app2_TestEvent_Granted_Provided_02</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app2_TestEvent_Granted_Provided_02_pp_app2_TestEvent_NotGranted</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app2/pp_app2_TestEvent_NotGranted</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_app2</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app2_TestEvent_Granted_Provided_02</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app1_TestEvent_Granted_Required_03_rp_app1_TestEvent_Granted</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app1/rp_app1_TestEvent_Granted</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_gtest</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app1_TestEvent_Granted_Required_03</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app1_TestEvent_Granted_Required_03_rp_app1_TestEvent_NotGranted</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app1/rp_app1_TestEvent_NotGranted</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_gtest</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app1_TestEvent_Granted_Required_03</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app2_TestEvent_Granted_Provided_03_pp_app2_TestEvent_Granted</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app2/pp_app2_TestEvent_Granted</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_app2</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app2_TestEvent_Granted_Provided_03</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app2_TestEvent_Granted_Provided_03_pp_app2_TestEvent_NotGranted</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app2/pp_app2_TestEvent_NotGranted</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_app2</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app2_TestEvent_Granted_Provided_03</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app1_TestEvent_NotGranted_Required_rp_app1_TestEvent_NotGranted</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app1/rp_app1_TestEvent_NotGranted</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_gtest</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app1_TestEvent_NotGranted_Required</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app2_TestEvent_NotGranted_Provided_pp_app2_TestEvent_NotGranted</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app1/app1RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app2/pp_app2_TestEvent_NotGranted</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_app2</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app2_TestEvent_NotGranted_Provided</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                        <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                          <SHORT-NAME>app2_TestEvent_Fake_Granted_Provided_pp_app2_TestEvent_Granted</SHORT-NAME>
+                          <PORT-PROTOTYPE-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/com/testing/bt/iam_disabled/Executables/app2/app2RootSwComp</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/com/testing/bt/iam_disabled/app2/pp_app2_TestEvent_Fake_Granted</TARGET-PORT-PROTOTYPE-REF>
+                          </PORT-PROTOTYPE-IREF>
+                          <PROCESS-REF DEST="PROCESS">/com/testing/bt/iam_disabled/Processes/bt_iam_disabled_app2</PROCESS-REF>
+                          <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/com/testing/bt/iam_disabled/ServiceInstances/app2_TestEvent_Fake_Granted_Provided</SERVICE-INSTANCE-REF>
+                        </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>ServiceInterfaceDeployments</SHORT-NAME>
+                      <ELEMENTS>
+                        <USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                          <SHORT-NAME>TestEventDeployment</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Id">10</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <EVENT-DEPLOYMENTS>
+                            <USER-DEFINED-EVENT-DEPLOYMENT>
+                              <SHORT-NAME>testEvent</SHORT-NAME>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="VRTE">
+                                    <SD GID="Event-Id">23</SD>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/iam_disabled/TestEvent/testUint8</EVENT-REF>
+                            </USER-DEFINED-EVENT-DEPLOYMENT>
+                          </EVENT-DEPLOYMENTS>
+                          <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/iam_disabled/TestEvent</SERVICE-INTERFACE-REF>
+                        </USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                        <USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                          <SHORT-NAME>TestEventMixedDeployment</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Id">11</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <EVENT-DEPLOYMENTS>
+                            <USER-DEFINED-EVENT-DEPLOYMENT>
+                              <SHORT-NAME>testEventGranted</SHORT-NAME>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="VRTE">
+                                    <SD GID="Event-Id">24</SD>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/iam_disabled/TestEventMixed/event1Granted</EVENT-REF>
+                            </USER-DEFINED-EVENT-DEPLOYMENT>
+                            <USER-DEFINED-EVENT-DEPLOYMENT>
+                              <SHORT-NAME>testEventNotGranted</SHORT-NAME>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="VRTE">
+                                    <SD GID="Event-Id">25</SD>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/iam_disabled/TestEventMixed/event2NotGranted</EVENT-REF>
+                            </USER-DEFINED-EVENT-DEPLOYMENT>
+                          </EVENT-DEPLOYMENTS>
+                          <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/iam_disabled/TestEventMixed</SERVICE-INTERFACE-REF>
+                        </USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                        <USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                          <SHORT-NAME>TestMethodsMixedDeployment</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Id">10</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <METHOD-DEPLOYMENTS>
+                            <USER-DEFINED-METHOD-DEPLOYMENT>
+                              <SHORT-NAME>inOutGranted</SHORT-NAME>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="VRTE">
+                                    <SD GID="Method-Id">10</SD>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/testing/bt/iam_disabled/TestMethodsMixed/inOutGranted</METHOD-REF>
+                            </USER-DEFINED-METHOD-DEPLOYMENT>
+                            <USER-DEFINED-METHOD-DEPLOYMENT>
+                              <SHORT-NAME>inOutNotGranted</SHORT-NAME>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="VRTE">
+                                    <SD GID="Method-Id">11</SD>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/com/testing/bt/iam_disabled/TestMethodsMixed/inOutNotGranted</METHOD-REF>
+                            </USER-DEFINED-METHOD-DEPLOYMENT>
+                          </METHOD-DEPLOYMENTS>
+                          <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/iam_disabled/TestMethodsMixed</SERVICE-INTERFACE-REF>
+                        </USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                        <USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                          <SHORT-NAME>TestFieldsMixedDeployment</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Id">10</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <FIELD-DEPLOYMENTS>
+                            <USER-DEFINED-FIELD-DEPLOYMENT>
+                              <SHORT-NAME>fieldGranted</SHORT-NAME>
+                              <FIELD-REF DEST="FIELD">/com/testing/bt/iam_disabled/TestFieldsMixed/fieldGranted</FIELD-REF>
+                              <GET>
+                                <SHORT-NAME>fieldGranted_Getter</SHORT-NAME>
+                                <ADMIN-DATA>
+                                  <SDGS>
+                                    <SDG GID="VRTE">
+                                      <SD GID="Method-Id">30</SD>
+                                    </SDG>
+                                  </SDGS>
+                                </ADMIN-DATA>
+                              </GET>
+                              <NOTIFIER>
+                                <SHORT-NAME>fieldGranted_Noitifier</SHORT-NAME>
+                                <ADMIN-DATA>
+                                  <SDGS>
+                                    <SDG GID="VRTE">
+                                      <SD GID="Event-Id">32</SD>
+                                    </SDG>
+                                  </SDGS>
+                                </ADMIN-DATA>
+                              </NOTIFIER>
+                              <SET>
+                                <SHORT-NAME>fieldGranted_Setter</SHORT-NAME>
+                                <ADMIN-DATA>
+                                  <SDGS>
+                                    <SDG GID="VRTE">
+                                      <SD GID="Method-Id">31</SD>
+                                    </SDG>
+                                  </SDGS>
+                                </ADMIN-DATA>
+                              </SET>
+                            </USER-DEFINED-FIELD-DEPLOYMENT>
+                            <USER-DEFINED-FIELD-DEPLOYMENT>
+                              <SHORT-NAME>fieldNotGranted</SHORT-NAME>
+                              <FIELD-REF DEST="FIELD">/com/testing/bt/iam_disabled/TestFieldsMixed/fieldNotGranted</FIELD-REF>
+                              <GET>
+                                <SHORT-NAME>fieldNotGranted_Getter</SHORT-NAME>
+                                <ADMIN-DATA>
+                                  <SDGS>
+                                    <SDG GID="VRTE">
+                                      <SD GID="Method-Id">33</SD>
+                                    </SDG>
+                                  </SDGS>
+                                </ADMIN-DATA>
+                              </GET>
+                              <NOTIFIER>
+                                <SHORT-NAME>fieldNotGranted_Notifier</SHORT-NAME>
+                                <ADMIN-DATA>
+                                  <SDGS>
+                                    <SDG GID="VRTE">
+                                      <SD GID="Event-Id">35</SD>
+                                    </SDG>
+                                  </SDGS>
+                                </ADMIN-DATA>
+                              </NOTIFIER>
+                              <SET>
+                                <SHORT-NAME>fieldNotGranted_Setter</SHORT-NAME>
+                                <ADMIN-DATA>
+                                  <SDGS>
+                                    <SDG GID="VRTE">
+                                      <SD GID="Method-Id">34</SD>
+                                    </SDG>
+                                  </SDGS>
+                                </ADMIN-DATA>
+                              </SET>
+                            </USER-DEFINED-FIELD-DEPLOYMENT>
+                          </FIELD-DEPLOYMENTS>
+                          <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/iam_disabled/TestFieldsMixed</SERVICE-INTERFACE-REF>
+                        </USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                        <USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                          <SHORT-NAME>TestEventFakeDeployment</SHORT-NAME>
+                          <ADMIN-DATA>
+                            <SDGS>
+                              <SDG GID="VRTE">
+                                <SD GID="Service-Id">12</SD>
+                              </SDG>
+                            </SDGS>
+                          </ADMIN-DATA>
+                          <EVENT-DEPLOYMENTS>
+                            <USER-DEFINED-EVENT-DEPLOYMENT>
+                              <SHORT-NAME>testEvent</SHORT-NAME>
+                              <ADMIN-DATA>
+                                <SDGS>
+                                  <SDG GID="VRTE">
+                                    <SD GID="Event-Id">25</SD>
+                                  </SDG>
+                                </SDGS>
+                              </ADMIN-DATA>
+                              <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/com/testing/bt/iam_disabled/TestEvent/testUint8</EVENT-REF>
+                            </USER-DEFINED-EVENT-DEPLOYMENT>
+                          </EVENT-DEPLOYMENTS>
+                          <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/com/testing/bt/iam_disabled/TestEvent</SERVICE-INTERFACE-REF>
+                        </USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

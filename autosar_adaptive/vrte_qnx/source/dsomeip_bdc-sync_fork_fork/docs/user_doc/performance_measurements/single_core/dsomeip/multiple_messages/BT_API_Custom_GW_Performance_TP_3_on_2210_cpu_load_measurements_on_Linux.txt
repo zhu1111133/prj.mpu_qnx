@@ -1,0 +1,856 @@
+#[Fri Jul 19 08:31:45 UTC 2024: SENDING-EVENTS]
+Mem: 108508K used, 3391064K free, 8716K shrd, 2276K buff, 47692K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.36 0.17 0.06 1/93 3637
+#[Fri Jul 19 08:31:46 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8716K shrd, 2276K buff, 47692K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.36 0.17 0.06 1/93 3642
+#[Fri Jul 19 08:31:46 UTC 2024: SENDING-EVENTS]
+Mem: 108784K used, 3390788K free, 8716K shrd, 2276K buff, 47692K cached
+CPU:   0% usr   0% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.36 0.17 0.06 1/92 3647
+#[Fri Jul 19 08:31:46 UTC 2024: SENDING-EVENTS]
+Mem: 108556K used, 3391016K free, 8724K shrd, 2276K buff, 47700K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.36 0.17 0.06 2/93 3653
+#[Fri Jul 19 08:31:46 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8724K shrd, 2276K buff, 47700K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.36 0.17 0.06 1/93 3658
+#[Fri Jul 19 08:31:47 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8724K shrd, 2276K buff, 47700K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.36 0.17 0.06 2/93 3663
+#[Fri Jul 19 08:31:47 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8724K shrd, 2276K buff, 47700K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.36 0.17 0.06 1/93 3668
+#[Fri Jul 19 08:31:47 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8724K shrd, 2276K buff, 47700K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.36 0.17 0.06 1/93 3673
+#[Fri Jul 19 08:31:47 UTC 2024: SENDING-EVENTS]
+Mem: 108784K used, 3390788K free, 8724K shrd, 2276K buff, 47700K cached
+CPU:   0% usr  10% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.36 0.17 0.06 1/93 3678
+#[Fri Jul 19 08:31:48 UTC 2024: SENDING-EVENTS]
+Mem: 108784K used, 3390788K free, 8724K shrd, 2276K buff, 47700K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.36 0.17 0.06 1/93 3683
+#[Fri Jul 19 08:31:48 UTC 2024: SENDING-EVENTS]
+Mem: 108784K used, 3390788K free, 8724K shrd, 2276K buff, 47700K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.36 0.17 0.06 1/93 3688
+#[Fri Jul 19 08:31:48 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8724K shrd, 2276K buff, 47700K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.36 0.17 0.06 1/93 3693
+#[Fri Jul 19 08:31:49 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8724K shrd, 2276K buff, 47700K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.33 0.16 0.06 1/93 3698
+#[Fri Jul 19 08:31:49 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8724K shrd, 2276K buff, 47700K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.33 0.16 0.06 1/93 3703
+#[Fri Jul 19 08:31:49 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8724K shrd, 2276K buff, 47700K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.33 0.16 0.06 1/93 3708
+#[Fri Jul 19 08:31:49 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8724K shrd, 2276K buff, 47700K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.33 0.16 0.06 1/93 3713
+#[Fri Jul 19 08:31:50 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8724K shrd, 2276K buff, 47700K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.33 0.16 0.06 1/93 3718
+#[Fri Jul 19 08:31:50 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8724K shrd, 2276K buff, 47700K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.33 0.16 0.06 1/93 3723
+#[Fri Jul 19 08:31:50 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8728K shrd, 2276K buff, 47704K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.33 0.16 0.06 1/93 3728
+#[Fri Jul 19 08:31:50 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8728K shrd, 2276K buff, 47704K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.33 0.16 0.06 1/93 3733
+#[Fri Jul 19 08:31:51 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8728K shrd, 2276K buff, 47704K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.33 0.16 0.06 1/93 3738
+#[Fri Jul 19 08:31:51 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8728K shrd, 2276K buff, 47704K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.33 0.16 0.06 1/93 3743
+#[Fri Jul 19 08:31:51 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8728K shrd, 2276K buff, 47704K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.33 0.16 0.06 1/93 3748
+#[Fri Jul 19 08:31:51 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8728K shrd, 2276K buff, 47704K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.33 0.16 0.06 1/93 3753
+#[Fri Jul 19 08:31:52 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8728K shrd, 2276K buff, 47704K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.33 0.16 0.06 1/93 3758
+#[Fri Jul 19 08:31:52 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8728K shrd, 2276K buff, 47704K cached
+CPU:   9% usr   0% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.33 0.16 0.06 1/93 3763
+#[Fri Jul 19 08:31:52 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8728K shrd, 2276K buff, 47704K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.33 0.16 0.06 1/93 3768
+#[Fri Jul 19 08:31:52 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8728K shrd, 2276K buff, 47704K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.33 0.16 0.06 1/93 3773
+#[Fri Jul 19 08:31:53 UTC 2024: SENDING-EVENTS]
+Mem: 108800K used, 3390772K free, 8728K shrd, 2276K buff, 47704K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.33 0.16 0.06 2/93 3778
+#[Fri Jul 19 08:31:53 UTC 2024: SENDING-EVENTS]
+Mem: 108800K used, 3390772K free, 8728K shrd, 2276K buff, 47704K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.33 0.16 0.06 1/93 3783
+#[Fri Jul 19 08:31:53 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8728K shrd, 2276K buff, 47704K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.33 0.16 0.06 2/93 3788
+#[Fri Jul 19 08:31:53 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8728K shrd, 2276K buff, 47704K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.33 0.16 0.06 1/93 3793
+#[Fri Jul 19 08:31:54 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8728K shrd, 2276K buff, 47704K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.30 0.16 0.06 1/93 3798
+#[Fri Jul 19 08:31:54 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8728K shrd, 2276K buff, 47704K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.30 0.16 0.06 2/93 3803
+#[Fri Jul 19 08:31:54 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8728K shrd, 2276K buff, 47704K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.30 0.16 0.06 1/93 3808
+#[Fri Jul 19 08:31:54 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8728K shrd, 2276K buff, 47704K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.30 0.16 0.06 1/93 3813
+#[Fri Jul 19 08:31:55 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8732K shrd, 2276K buff, 47708K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.30 0.16 0.06 1/93 3818
+#[Fri Jul 19 08:31:55 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8732K shrd, 2276K buff, 47708K cached
+CPU:   0% usr  10% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.30 0.16 0.06 1/93 3823
+#[Fri Jul 19 08:31:55 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8732K shrd, 2276K buff, 47708K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.30 0.16 0.06 1/93 3828
+#[Fri Jul 19 08:31:55 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8732K shrd, 2276K buff, 47708K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.30 0.16 0.06 1/93 3833
+#[Fri Jul 19 08:31:56 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8732K shrd, 2276K buff, 47708K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.30 0.16 0.06 1/93 3838
+#[Fri Jul 19 08:31:56 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8732K shrd, 2276K buff, 47708K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.30 0.16 0.06 1/93 3843
+#[Fri Jul 19 08:31:56 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8732K shrd, 2276K buff, 47708K cached
+CPU:   0% usr  10% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.30 0.16 0.06 1/92 3848
+#[Fri Jul 19 08:31:56 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8732K shrd, 2276K buff, 47708K cached
+CPU:  10% usr  10% sys   0% nic  80% idle   0% io   0% irq   0% sirq
+Load average: 0.30 0.16 0.06 2/93 3854
+#[Fri Jul 19 08:31:57 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8732K shrd, 2276K buff, 47708K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.30 0.16 0.06 1/93 3859
+#[Fri Jul 19 08:31:57 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8732K shrd, 2276K buff, 47708K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.30 0.16 0.06 2/93 3864
+#[Fri Jul 19 08:31:57 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8732K shrd, 2276K buff, 47708K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.30 0.16 0.06 1/93 3869
+#[Fri Jul 19 08:31:57 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8732K shrd, 2276K buff, 47708K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.30 0.16 0.06 1/93 3874
+#[Fri Jul 19 08:31:58 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8732K shrd, 2276K buff, 47708K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.30 0.16 0.06 1/93 3879
+#[Fri Jul 19 08:31:58 UTC 2024: SENDING-EVENTS]
+Mem: 108792K used, 3390780K free, 8732K shrd, 2276K buff, 47708K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.30 0.16 0.06 2/93 3884
+#[Fri Jul 19 08:31:58 UTC 2024: SENDING-EVENTS]
+Mem: 108792K used, 3390780K free, 8732K shrd, 2276K buff, 47708K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.30 0.16 0.06 1/93 3889
+#[Fri Jul 19 08:31:58 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8732K shrd, 2276K buff, 47708K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.30 0.16 0.06 1/93 3894
+#[Fri Jul 19 08:31:59 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8732K shrd, 2276K buff, 47708K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.28 0.16 0.05 1/93 3899
+#[Fri Jul 19 08:31:59 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8732K shrd, 2276K buff, 47708K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.28 0.16 0.05 1/93 3904
+#[Fri Jul 19 08:31:59 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8736K shrd, 2276K buff, 47712K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.28 0.16 0.05 1/93 3909
+#[Fri Jul 19 08:31:59 UTC 2024: SENDING-EVENTS]
+Mem: 108800K used, 3390772K free, 8736K shrd, 2276K buff, 47712K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.28 0.16 0.05 1/93 3914
+#[Fri Jul 19 08:32:00 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8736K shrd, 2276K buff, 47712K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.28 0.16 0.05 1/93 3919
+#[Fri Jul 19 08:32:00 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8736K shrd, 2276K buff, 47712K cached
+CPU:   0% usr  10% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.28 0.16 0.05 2/93 3924
+#[Fri Jul 19 08:32:00 UTC 2024: SENDING-EVENTS]
+Mem: 108800K used, 3390772K free, 8736K shrd, 2276K buff, 47712K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.28 0.16 0.05 1/93 3929
+#[Fri Jul 19 08:32:00 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8736K shrd, 2276K buff, 47712K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.28 0.16 0.05 1/93 3934
+#[Fri Jul 19 08:32:01 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8736K shrd, 2276K buff, 47712K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.28 0.16 0.05 1/93 3939
+#[Fri Jul 19 08:32:01 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8736K shrd, 2276K buff, 47712K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.28 0.16 0.05 1/93 3944
+#[Fri Jul 19 08:32:01 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8736K shrd, 2276K buff, 47712K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.28 0.16 0.05 1/93 3949
+#[Fri Jul 19 08:32:01 UTC 2024: SENDING-EVENTS]
+Mem: 108712K used, 3390860K free, 8736K shrd, 2276K buff, 47712K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.28 0.16 0.05 2/93 3954
+#[Fri Jul 19 08:32:02 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8736K shrd, 2276K buff, 47712K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.28 0.16 0.05 1/93 3959
+#[Fri Jul 19 08:32:02 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8736K shrd, 2276K buff, 47712K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.28 0.16 0.05 1/93 3964
+#[Fri Jul 19 08:32:02 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8736K shrd, 2276K buff, 47712K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.28 0.16 0.05 1/93 3969
+#[Fri Jul 19 08:32:02 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8736K shrd, 2276K buff, 47712K cached
+CPU:   9% usr   0% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.28 0.16 0.05 1/93 3974
+#[Fri Jul 19 08:32:03 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8736K shrd, 2276K buff, 47712K cached
+CPU:  10% usr   0% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.28 0.16 0.05 1/93 3979
+#[Fri Jul 19 08:32:03 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8736K shrd, 2276K buff, 47712K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.28 0.16 0.05 1/93 3984
+#[Fri Jul 19 08:32:03 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8736K shrd, 2276K buff, 47712K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.28 0.16 0.05 1/93 3989
+#[Fri Jul 19 08:32:03 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8736K shrd, 2276K buff, 47712K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.28 0.16 0.05 1/93 3994
+#[Fri Jul 19 08:32:04 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8736K shrd, 2276K buff, 47712K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.26 0.15 0.05 2/93 3999
+#[Fri Jul 19 08:32:04 UTC 2024: SENDING-EVENTS]
+Mem: 108712K used, 3390860K free, 8736K shrd, 2276K buff, 47712K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.26 0.15 0.05 2/93 4004
+#[Fri Jul 19 08:32:04 UTC 2024: SENDING-EVENTS]
+Mem: 108712K used, 3390860K free, 8736K shrd, 2276K buff, 47712K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.26 0.15 0.05 1/93 4009
+#[Fri Jul 19 08:32:04 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8740K shrd, 2276K buff, 47716K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.26 0.15 0.05 2/93 4014
+#[Fri Jul 19 08:32:05 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8740K shrd, 2276K buff, 47716K cached
+CPU:   0% usr  10% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.26 0.15 0.05 1/93 4019
+#[Fri Jul 19 08:32:05 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8740K shrd, 2276K buff, 47716K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.26 0.15 0.05 1/93 4024
+#[Fri Jul 19 08:32:05 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8740K shrd, 2276K buff, 47716K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.26 0.15 0.05 1/93 4029
+#[Fri Jul 19 08:32:05 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8740K shrd, 2276K buff, 47716K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.26 0.15 0.05 2/93 4034
+#[Fri Jul 19 08:32:06 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8740K shrd, 2276K buff, 47716K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.26 0.15 0.05 1/93 4039
+#[Fri Jul 19 08:32:06 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8740K shrd, 2276K buff, 47716K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.26 0.15 0.05 1/93 4044
+#[Fri Jul 19 08:32:06 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8740K shrd, 2276K buff, 47716K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.26 0.15 0.05 1/93 4049
+#[Fri Jul 19 08:32:06 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8736K shrd, 2276K buff, 47712K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.26 0.15 0.05 1/92 4054
+#[Fri Jul 19 08:32:07 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8740K shrd, 2276K buff, 47716K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.26 0.15 0.05 1/93 4060
+#[Fri Jul 19 08:32:07 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8740K shrd, 2276K buff, 47716K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.26 0.15 0.05 1/93 4065
+#[Fri Jul 19 08:32:07 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8740K shrd, 2276K buff, 47716K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.26 0.15 0.05 1/93 4070
+#[Fri Jul 19 08:32:07 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8740K shrd, 2276K buff, 47716K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.26 0.15 0.05 1/93 4075
+#[Fri Jul 19 08:32:08 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8740K shrd, 2276K buff, 47716K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.26 0.15 0.05 1/93 4080
+#[Fri Jul 19 08:32:08 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8740K shrd, 2276K buff, 47716K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.26 0.15 0.05 1/93 4085
+#[Fri Jul 19 08:32:08 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8744K shrd, 2276K buff, 47720K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.26 0.15 0.05 1/93 4090
+#[Fri Jul 19 08:32:09 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8744K shrd, 2276K buff, 47720K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.15 0.05 1/93 4095
+#[Fri Jul 19 08:32:09 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8744K shrd, 2276K buff, 47720K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.15 0.05 1/93 4100
+#[Fri Jul 19 08:32:09 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8744K shrd, 2276K buff, 47720K cached
+CPU:   0% usr  10% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.15 0.05 1/93 4105
+#[Fri Jul 19 08:32:09 UTC 2024: SENDING-EVENTS]
+Mem: 108712K used, 3390860K free, 8744K shrd, 2276K buff, 47720K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.15 0.05 1/93 4110
+#[Fri Jul 19 08:32:10 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8744K shrd, 2276K buff, 47720K cached
+CPU:   0% usr  10% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.15 0.05 1/93 4115
+#[Fri Jul 19 08:32:10 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8744K shrd, 2276K buff, 47720K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.15 0.05 1/93 4120
+#[Fri Jul 19 08:32:10 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8744K shrd, 2276K buff, 47720K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.15 0.05 1/93 4125
+#[Fri Jul 19 08:32:10 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8744K shrd, 2276K buff, 47720K cached
+CPU:   9% usr   9% sys   0% nic  81% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.15 0.05 1/93 4130
+#[Fri Jul 19 08:32:11 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8744K shrd, 2276K buff, 47720K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.15 0.05 1/93 4135
+#[Fri Jul 19 08:32:11 UTC 2024: SENDING-EVENTS]
+Mem: 108712K used, 3390860K free, 8744K shrd, 2276K buff, 47720K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.15 0.05 1/93 4140
+#[Fri Jul 19 08:32:11 UTC 2024: SENDING-EVENTS]
+Mem: 108768K used, 3390804K free, 8744K shrd, 2276K buff, 47720K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.15 0.05 1/93 4145
+#[Fri Jul 19 08:32:11 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8744K shrd, 2276K buff, 47720K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.15 0.05 1/93 4150
+#[Fri Jul 19 08:32:12 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8744K shrd, 2276K buff, 47720K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.15 0.05 1/93 4155
+#[Fri Jul 19 08:32:12 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8744K shrd, 2276K buff, 47720K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.15 0.05 1/93 4160
+#[Fri Jul 19 08:32:12 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8744K shrd, 2276K buff, 47720K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.15 0.05 1/93 4165
+#[Fri Jul 19 08:32:12 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8744K shrd, 2276K buff, 47720K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.15 0.05 1/93 4170
+#[Fri Jul 19 08:32:13 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8744K shrd, 2276K buff, 47720K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.15 0.05 1/93 4175
+#[Fri Jul 19 08:32:13 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8744K shrd, 2276K buff, 47720K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.15 0.05 1/93 4180
+#[Fri Jul 19 08:32:13 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8744K shrd, 2276K buff, 47720K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.15 0.05 1/93 4185
+#[Fri Jul 19 08:32:13 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8748K shrd, 2276K buff, 47724K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.24 0.15 0.05 1/93 4190
+#[Fri Jul 19 08:32:14 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8748K shrd, 2276K buff, 47724K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.15 0.05 1/93 4195
+#[Fri Jul 19 08:32:14 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8748K shrd, 2276K buff, 47724K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.15 0.05 1/93 4200
+#[Fri Jul 19 08:32:14 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8748K shrd, 2276K buff, 47724K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.15 0.05 1/93 4205
+#[Fri Jul 19 08:32:14 UTC 2024: SENDING-EVENTS]
+Mem: 108768K used, 3390804K free, 8748K shrd, 2276K buff, 47724K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.15 0.05 1/93 4210
+#[Fri Jul 19 08:32:15 UTC 2024: SENDING-EVENTS]
+Mem: 108712K used, 3390860K free, 8748K shrd, 2276K buff, 47724K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.15 0.05 1/93 4215
+#[Fri Jul 19 08:32:15 UTC 2024: SENDING-EVENTS]
+Mem: 108712K used, 3390860K free, 8748K shrd, 2276K buff, 47724K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.15 0.05 1/93 4220
+#[Fri Jul 19 08:32:15 UTC 2024: SENDING-EVENTS]
+Mem: 108768K used, 3390804K free, 8748K shrd, 2276K buff, 47724K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.15 0.05 1/93 4225
+#[Fri Jul 19 08:32:15 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8748K shrd, 2276K buff, 47724K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.15 0.05 1/93 4230
+#[Fri Jul 19 08:32:16 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8748K shrd, 2276K buff, 47724K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.15 0.05 1/93 4235
+#[Fri Jul 19 08:32:16 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8748K shrd, 2276K buff, 47724K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.15 0.05 1/93 4240
+#[Fri Jul 19 08:32:16 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8748K shrd, 2276K buff, 47724K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.15 0.05 1/93 4245
+#[Fri Jul 19 08:32:16 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8748K shrd, 2276K buff, 47724K cached
+CPU:   0% usr  10% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.15 0.05 1/93 4250
+#[Fri Jul 19 08:32:17 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8744K shrd, 2276K buff, 47720K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.15 0.05 1/92 4255
+#[Fri Jul 19 08:32:17 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8748K shrd, 2276K buff, 47724K cached
+CPU:  11% usr  11% sys   0% nic  77% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.15 0.05 3/93 4261
+#[Fri Jul 19 08:32:17 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8748K shrd, 2276K buff, 47724K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.15 0.05 1/93 4266
+#[Fri Jul 19 08:32:17 UTC 2024: SENDING-EVENTS]
+Mem: 108768K used, 3390804K free, 8752K shrd, 2276K buff, 47728K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.15 0.05 2/93 4271
+#[Fri Jul 19 08:32:18 UTC 2024: SENDING-EVENTS]
+Mem: 108768K used, 3390804K free, 8752K shrd, 2276K buff, 47728K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.15 0.05 1/93 4276
+#[Fri Jul 19 08:32:18 UTC 2024: SENDING-EVENTS]
+Mem: 108768K used, 3390804K free, 8752K shrd, 2276K buff, 47728K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.15 0.05 1/93 4281
+#[Fri Jul 19 08:32:18 UTC 2024: SENDING-EVENTS]
+Mem: 108768K used, 3390804K free, 8752K shrd, 2276K buff, 47728K cached
+CPU:   0% usr  10% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.15 0.05 1/93 4286
+#[Fri Jul 19 08:32:18 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8752K shrd, 2276K buff, 47728K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.22 0.15 0.05 2/93 4291
+#[Fri Jul 19 08:32:19 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8752K shrd, 2276K buff, 47728K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.15 0.05 2/93 4296
+#[Fri Jul 19 08:32:19 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8752K shrd, 2276K buff, 47728K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.15 0.05 1/93 4301
+#[Fri Jul 19 08:32:19 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8752K shrd, 2276K buff, 47728K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.15 0.05 1/93 4306
+#[Fri Jul 19 08:32:19 UTC 2024: SENDING-EVENTS]
+Mem: 108712K used, 3390860K free, 8752K shrd, 2276K buff, 47728K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.15 0.05 1/93 4311
+#[Fri Jul 19 08:32:20 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8752K shrd, 2276K buff, 47728K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.15 0.05 1/93 4316
+#[Fri Jul 19 08:32:20 UTC 2024: SENDING-EVENTS]
+Mem: 108712K used, 3390860K free, 8752K shrd, 2276K buff, 47728K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.15 0.05 1/93 4321
+#[Fri Jul 19 08:32:20 UTC 2024: SENDING-EVENTS]
+Mem: 108712K used, 3390860K free, 8752K shrd, 2276K buff, 47728K cached
+CPU:   0% usr  10% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.15 0.05 1/93 4326
+#[Fri Jul 19 08:32:20 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8752K shrd, 2276K buff, 47728K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.15 0.05 1/93 4331
+#[Fri Jul 19 08:32:21 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8752K shrd, 2276K buff, 47728K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.15 0.05 1/93 4336
+#[Fri Jul 19 08:32:21 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8752K shrd, 2276K buff, 47728K cached
+CPU:   0% usr   0% sys   0% nic  90% idle   0% io   0% irq   9% sirq
+Load average: 0.20 0.15 0.05 1/93 4341
+#[Fri Jul 19 08:32:21 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8752K shrd, 2276K buff, 47728K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.15 0.05 2/93 4346
+#[Fri Jul 19 08:32:21 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8752K shrd, 2276K buff, 47728K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.15 0.05 1/93 4351
+#[Fri Jul 19 08:32:22 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8752K shrd, 2276K buff, 47728K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.15 0.05 1/93 4356
+#[Fri Jul 19 08:32:22 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8756K shrd, 2276K buff, 47732K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.15 0.05 1/93 4361
+#[Fri Jul 19 08:32:22 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8756K shrd, 2276K buff, 47732K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.15 0.05 1/93 4366
+#[Fri Jul 19 08:32:22 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8756K shrd, 2276K buff, 47732K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.15 0.05 2/93 4371
+#[Fri Jul 19 08:32:23 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8756K shrd, 2276K buff, 47732K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.15 0.05 1/93 4376
+#[Fri Jul 19 08:32:23 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8756K shrd, 2276K buff, 47732K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.15 0.05 1/93 4381
+#[Fri Jul 19 08:32:23 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8756K shrd, 2276K buff, 47732K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.15 0.05 1/93 4386
+#[Fri Jul 19 08:32:23 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8756K shrd, 2276K buff, 47732K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.20 0.15 0.05 1/93 4391
+#[Fri Jul 19 08:32:24 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8756K shrd, 2276K buff, 47732K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.14 0.05 2/93 4396
+#[Fri Jul 19 08:32:24 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8756K shrd, 2276K buff, 47732K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.14 0.05 1/93 4401
+#[Fri Jul 19 08:32:24 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8756K shrd, 2276K buff, 47732K cached
+CPU:   9% usr   0% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.14 0.05 2/93 4406
+#[Fri Jul 19 08:32:24 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8756K shrd, 2276K buff, 47732K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.14 0.05 1/93 4411
+#[Fri Jul 19 08:32:25 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8756K shrd, 2276K buff, 47732K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.14 0.05 1/93 4416
+#[Fri Jul 19 08:32:25 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8756K shrd, 2276K buff, 47732K cached
+CPU:   0% usr  10% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.14 0.05 2/93 4421
+#[Fri Jul 19 08:32:25 UTC 2024: SENDING-EVENTS]
+Mem: 108744K used, 3390828K free, 8756K shrd, 2276K buff, 47732K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.14 0.05 1/93 4426
+#[Fri Jul 19 08:32:25 UTC 2024: SENDING-EVENTS]
+Mem: 108792K used, 3390780K free, 8756K shrd, 2276K buff, 47732K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.14 0.05 1/93 4431
+#[Fri Jul 19 08:32:26 UTC 2024: SENDING-EVENTS]
+Mem: 108792K used, 3390780K free, 8756K shrd, 2276K buff, 47732K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.14 0.05 1/93 4436
+#[Fri Jul 19 08:32:26 UTC 2024: SENDING-EVENTS]
+Mem: 108712K used, 3390860K free, 8756K shrd, 2276K buff, 47732K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.14 0.05 2/93 4441
+#[Fri Jul 19 08:32:26 UTC 2024: SENDING-EVENTS]
+Mem: 108840K used, 3390732K free, 8756K shrd, 2276K buff, 47732K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.14 0.05 1/93 4446
+#[Fri Jul 19 08:32:26 UTC 2024: SENDING-EVENTS]
+Mem: 108840K used, 3390732K free, 8760K shrd, 2276K buff, 47736K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.14 0.05 1/93 4451
+#[Fri Jul 19 08:32:27 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8760K shrd, 2276K buff, 47736K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.14 0.05 1/93 4456
+#[Fri Jul 19 08:32:27 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8756K shrd, 2276K buff, 47732K cached
+CPU:   9% usr   0% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.14 0.05 1/92 4461
+#[Fri Jul 19 08:32:27 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8760K shrd, 2276K buff, 47736K cached
+CPU:  10% usr  10% sys   0% nic  80% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.14 0.05 2/93 4467
+#[Fri Jul 19 08:32:27 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8760K shrd, 2276K buff, 47736K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.14 0.05 1/93 4472
+#[Fri Jul 19 08:32:28 UTC 2024: SENDING-EVENTS]
+Mem: 108832K used, 3390740K free, 8760K shrd, 2276K buff, 47736K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.14 0.05 1/93 4477
+#[Fri Jul 19 08:32:28 UTC 2024: SENDING-EVENTS]
+Mem: 108832K used, 3390740K free, 8760K shrd, 2276K buff, 47736K cached
+CPU:   9% usr   0% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.14 0.05 1/93 4482
+#[Fri Jul 19 08:32:28 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8760K shrd, 2276K buff, 47736K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.14 0.05 1/93 4487
+#[Fri Jul 19 08:32:28 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8760K shrd, 2276K buff, 47736K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.18 0.14 0.05 1/93 4492
+#[Fri Jul 19 08:32:29 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8760K shrd, 2276K buff, 47736K cached
+CPU:  10% usr   0% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.14 0.05 1/93 4497
+#[Fri Jul 19 08:32:29 UTC 2024: SENDING-EVENTS]
+Mem: 108776K used, 3390796K free, 8760K shrd, 2276K buff, 47736K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.14 0.05 1/93 4502
+#[Fri Jul 19 08:32:29 UTC 2024: SENDING-EVENTS]
+Mem: 108840K used, 3390732K free, 8760K shrd, 2276K buff, 47736K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.14 0.05 1/93 4507
+#[Fri Jul 19 08:32:29 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8760K shrd, 2276K buff, 47736K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.14 0.05 2/93 4512
+#[Fri Jul 19 08:32:30 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8760K shrd, 2276K buff, 47736K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.14 0.05 1/93 4517
+#[Fri Jul 19 08:32:30 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8760K shrd, 2276K buff, 47736K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.14 0.05 1/93 4522
+#[Fri Jul 19 08:32:30 UTC 2024: SENDING-EVENTS]
+Mem: 108840K used, 3390732K free, 8760K shrd, 2276K buff, 47736K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.14 0.05 1/93 4527
+#[Fri Jul 19 08:32:30 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8760K shrd, 2276K buff, 47736K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.14 0.05 1/93 4532
+#[Fri Jul 19 08:32:31 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8760K shrd, 2276K buff, 47736K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.14 0.05 2/93 4537
+#[Fri Jul 19 08:32:31 UTC 2024: SENDING-EVENTS]
+Mem: 108808K used, 3390764K free, 8760K shrd, 2276K buff, 47736K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.14 0.05 1/93 4542
+#[Fri Jul 19 08:32:31 UTC 2024: SENDING-EVENTS]
+Mem: 108816K used, 3390756K free, 8764K shrd, 2276K buff, 47740K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.14 0.05 1/93 4547
+#[Fri Jul 19 08:32:31 UTC 2024: SENDING-EVENTS]
+Mem: 108848K used, 3390724K free, 8764K shrd, 2276K buff, 47740K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.14 0.05 2/93 4552
+#[Fri Jul 19 08:32:32 UTC 2024: SENDING-EVENTS]
+Mem: 108816K used, 3390756K free, 8764K shrd, 2276K buff, 47740K cached
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.14 0.05 2/93 4557
+#[Fri Jul 19 08:32:32 UTC 2024: SENDING-EVENTS]
+Mem: 108848K used, 3390724K free, 8764K shrd, 2276K buff, 47740K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.14 0.05 2/93 4562
+#[Fri Jul 19 08:32:32 UTC 2024: SENDING-EVENTS]
+Mem: 108848K used, 3390724K free, 8764K shrd, 2276K buff, 47740K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.14 0.05 1/93 4567
+#[Fri Jul 19 08:32:32 UTC 2024: SENDING-EVENTS]
+Mem: 108816K used, 3390756K free, 8764K shrd, 2276K buff, 47740K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.14 0.05 1/93 4572
+#[Fri Jul 19 08:32:33 UTC 2024: SENDING-EVENTS]
+Mem: 108848K used, 3390724K free, 8764K shrd, 2276K buff, 47740K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.14 0.05 1/93 4577
+#[Fri Jul 19 08:32:33 UTC 2024: SENDING-EVENTS]
+Mem: 108816K used, 3390756K free, 8764K shrd, 2276K buff, 47740K cached
+CPU:   0% usr  10% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.14 0.05 1/93 4582
+#[Fri Jul 19 08:32:33 UTC 2024: SENDING-EVENTS]
+Mem: 108816K used, 3390756K free, 8764K shrd, 2276K buff, 47740K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.14 0.05 1/93 4587
+#[Fri Jul 19 08:32:33 UTC 2024: SENDING-EVENTS]
+Mem: 108856K used, 3390716K free, 8764K shrd, 2276K buff, 47740K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.17 0.14 0.05 2/93 4592
+#[Fri Jul 19 08:32:34 UTC 2024: SENDING-EVENTS]
+Mem: 108856K used, 3390716K free, 8764K shrd, 2276K buff, 47740K cached
+CPU:   0% usr  10% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+Load average: 0.15 0.14 0.05 2/93 4597
+#[Fri Jul 19 08:32:34 UTC 2024: SENDING-EVENTS]
+Mem: 108800K used, 3390772K free, 8764K shrd, 2276K buff, 47740K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.15 0.14 0.05 1/93 4602
+#[Fri Jul 19 08:32:34 UTC 2024: SENDING-EVENTS]
+Mem: 108856K used, 3390716K free, 8764K shrd, 2276K buff, 47740K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.15 0.14 0.05 1/93 4607
+#[Fri Jul 19 08:32:34 UTC 2024: SENDING-EVENTS]
+Mem: 108816K used, 3390756K free, 8764K shrd, 2276K buff, 47740K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.15 0.14 0.05 1/93 4612
+#[Fri Jul 19 08:32:35 UTC 2024: SENDING-EVENTS]
+Mem: 108816K used, 3390756K free, 8764K shrd, 2276K buff, 47740K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.15 0.14 0.05 2/93 4617
+#[Fri Jul 19 08:32:35 UTC 2024: SENDING-EVENTS]
+Mem: 108848K used, 3390724K free, 8764K shrd, 2276K buff, 47740K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.15 0.14 0.05 2/93 4622
+#[Fri Jul 19 08:32:35 UTC 2024: SENDING-EVENTS]
+Mem: 108848K used, 3390724K free, 8764K shrd, 2276K buff, 47740K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.15 0.14 0.05 2/93 4627
+#[Fri Jul 19 08:32:35 UTC 2024: SENDING-EVENTS]
+Mem: 108816K used, 3390756K free, 8768K shrd, 2276K buff, 47744K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.15 0.14 0.05 1/93 4632
+#[Fri Jul 19 08:32:36 UTC 2024: SENDING-EVENTS]
+Mem: 108848K used, 3390724K free, 8768K shrd, 2276K buff, 47744K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.15 0.14 0.05 1/93 4637
+#[Fri Jul 19 08:32:36 UTC 2024: SENDING-EVENTS]
+Mem: 108848K used, 3390724K free, 8768K shrd, 2276K buff, 47744K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.15 0.14 0.05 1/93 4642
+#[Fri Jul 19 08:32:36 UTC 2024: SENDING-EVENTS]
+Mem: 108816K used, 3390756K free, 8768K shrd, 2276K buff, 47744K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.15 0.14 0.05 2/93 4647
+#[Fri Jul 19 08:32:36 UTC 2024: SENDING-EVENTS]
+Mem: 108856K used, 3390716K free, 8768K shrd, 2276K buff, 47744K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.15 0.14 0.05 1/93 4652
+#[Fri Jul 19 08:32:37 UTC 2024: SENDING-EVENTS]
+Mem: 108800K used, 3390772K free, 8768K shrd, 2276K buff, 47744K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.15 0.14 0.05 1/93 4657
+#[Fri Jul 19 08:32:37 UTC 2024: SENDING-EVENTS]
+Mem: 108800K used, 3390772K free, 8768K shrd, 2276K buff, 47744K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.15 0.14 0.05 1/93 4662
+#[Fri Jul 19 08:32:37 UTC 2024: SENDING-EVENTS]
+Mem: 108816K used, 3390756K free, 8764K shrd, 2276K buff, 47740K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.15 0.14 0.05 1/92 4667
+#[Fri Jul 19 08:32:37 UTC 2024: SENDING-EVENTS]
+Mem: 108848K used, 3390724K free, 8772K shrd, 2276K buff, 47748K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.15 0.14 0.05 2/93 4673
+#[Fri Jul 19 08:32:38 UTC 2024: SENDING-EVENTS]
+Mem: 108816K used, 3390756K free, 8772K shrd, 2276K buff, 47748K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.15 0.14 0.05 1/93 4678
+#[Fri Jul 19 08:32:38 UTC 2024: SENDING-EVENTS]
+Mem: 108816K used, 3390756K free, 8772K shrd, 2276K buff, 47748K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.15 0.14 0.05 2/93 4683
+#[Fri Jul 19 08:32:38 UTC 2024: SENDING-EVENTS]
+Mem: 108816K used, 3390756K free, 8772K shrd, 2276K buff, 47748K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.15 0.14 0.05 2/93 4688
+#[Fri Jul 19 08:32:38 UTC 2024: SENDING-EVENTS]
+Mem: 108816K used, 3390756K free, 8772K shrd, 2276K buff, 47748K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.15 0.14 0.05 1/93 4693
+#[Fri Jul 19 08:32:39 UTC 2024: SENDING-EVENTS]
+Mem: 108816K used, 3390756K free, 8772K shrd, 2276K buff, 47748K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.14 0.14 0.05 1/93 4698
+#[Fri Jul 19 08:32:39 UTC 2024: SENDING-EVENTS]
+Mem: 108816K used, 3390756K free, 8772K shrd, 2276K buff, 47748K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.14 0.14 0.05 2/93 4703
+#[Fri Jul 19 08:32:39 UTC 2024: SENDING-EVENTS]
+Mem: 108848K used, 3390724K free, 8772K shrd, 2276K buff, 47748K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.14 0.14 0.05 1/93 4708

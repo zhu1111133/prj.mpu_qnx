@@ -1,0 +1,81 @@
+@startuml
+skinparam groupInheritance 1
+skinparam linetype polyline
+
+set namespaceSeparator ::
+class exm::fds::ProcessFdInfo {
+__ Variables __
+- utils::vector fds_to_close
+- uint32_t number_of_env_var
+- AppInstId app_id
+- char envVarBuffer
+__ Methods __
++  ~ProcessFdInfo( )
++  ProcessFdInfo( )
++  ProcessFdInfo(const ProcessFdInfo&)
++ bool isMatching(AppInstId app_id_)
++ void setAppId(AppInstId app_id_)
++ StdReturnType addEnvVar(FileDesc inherited_fd, char* envVarName)
++ StdReturnType FillEnvp(char* fdList[], uint32_t fdListMax)
++ void GetFileAction(CloseFileAction& close_file_action)
++ StdReturnType add_close_action(FileDesc fd_to_close)
++ StdReturnType set_number_of_env_var(uint32_t no_of_env_var)
+__ Operators __
++ ProcessFdInfo& = const ProcessFdInfo&
+}
+utils::AppContainerElement <|-- exm::fds::ProcessFdInfo
+exm::fds::ProcessFdInfo o-- exm::utils::vector
+exm::fds::ProcessFdInfo o-- exm::AppInstId
+class exm::fds::IProcessFd {
+__ Variables __
+__ Methods __
++  ~IProcessFd( )
++  LockServer( )
++  ReleaseServer( )
++ utils::IMutex& getServerGuard( )
++  GetProcessFd(AppInstId appId, char** envVarList, uint32_t envVarListMax, CloseFileAction& close_file_action)
+__ Operators __
+}
+class exm::fds::FileDescriptorServer {
+__ Variables __
+- utils::Mutex guard
+- utils::AppContainer processContainer
+- uint8_t FD_array_size
+__ Methods __
++  ~FileDescriptorServer( )
++  FileDescriptorServer( )
++  FileDescriptorServer(const FileDescriptorServer&)
++ StdReturnType GetNewPipe(utils::Pipe& pipe_, AppInstId appIndex, PipeInheritance inheritance, char* envVarName)
++ StdReturnType GetNewPipe(utils::Pipe& pipe_)
++ StdReturnType LockServer( )
++ StdReturnType ReleaseServer( )
++ utils::IMutex& getServerGuard( )
++ StdReturnType GetProcessFd(AppInstId appId, char** envVarList, uint32_t envVarListMax, CloseFileAction& close_file_action)
+- StdReturnType RegisterFdToBeClosed(AppInstId appIndex, FileDesc inherited_fd)
+-  isStringValid(char* str, uint32_t max_allowed_size)
+- StdReturnType GetNewPublicPipe(utils::Pipe& pipe_, AppInstId appIndex, PipeInheritance inheritance, char* envVarName)
+-  GetNewPrivatePipe(utils::Pipe& pipe_)
+-  SetCloseOnExec(FileDesc fd)
+-  cleanup(FileDesc read_end, FileDesc write_end)
+__ Operators __
++ FileDescriptorServer& = const FileDescriptorServer&
+}
+exm::fds::IProcessFd <|-- exm::fds::FileDescriptorServer
+exm::fds::IFileDescriptor <|-- exm::fds::FileDescriptorServer
+exm::fds::FileDescriptorServer o-- exm::utils::Mutex
+exm::fds::FileDescriptorServer o-- exm::utils::AppContainer
+class exm::fds::IFileDescriptor {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+class exm::fds::PipeInheritance {
+__ Variables __
+__ Methods __
++  GetNewPipe(utils::Pipe& pipe, AppInstId appIndex, PipeInheritance inheritance, char* envVarName)
++  GetNewPipe(utils::Pipe& pipe)
+__ Operators __
+}
+uint8_t <|-- exm::fds::PipeInheritance
+PipeInheritance o-- IFileDescriptor
+@enduml

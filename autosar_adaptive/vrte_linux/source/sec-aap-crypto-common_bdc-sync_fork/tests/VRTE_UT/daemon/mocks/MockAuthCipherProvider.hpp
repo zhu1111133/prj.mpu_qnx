@@ -1,0 +1,123 @@
+#ifndef DAEMON_MOCKS_MOCKAUTHCIPHERPROVIDER_HPP
+#define DAEMON_MOCKS_MOCKAUTHCIPHERPROVIDER_HPP
+
+#include <gmock/gmock.h>
+
+#include "providers/AuthCipher.hpp"
+
+namespace ara
+{
+namespace crypto
+{
+namespace daemon
+{
+namespace test
+{
+using namespace ::testing;
+using namespace svc::crypto;
+
+class MockAuthCipherProvider : public svc::crypto::providers::AuthCipher
+{
+public:
+    static const auto kInvalidKeyId{std::numeric_limits<std::uint32_t>::max()};
+
+    MockAuthCipherProvider()
+    {
+        // set default return values
+
+        ON_CALL(*this, SetKey)
+            .WillByDefault(Invoke([](const std::uint32_t keyId,
+                                     ara::crypto::CryptoTransform transform) -> CryptoErrc {
+                if (keyId == kInvalidKeyId)
+                    return CryptoErrc::kInvalidArgument;
+                return CryptoErrc::kNoError;
+            }));
+
+        ON_CALL(*this, Encrypt)
+            .WillByDefault(Invoke([](const std::uint8_t* in,
+                                     const size_t inSize,
+                                     std::uint8_t* out,
+                                     const size_t outSize) -> CryptoErrc {
+                if (in == nullptr && inSize == 0)
+                    return CryptoErrc::kInvalidArgument;
+                return CryptoErrc::kNoError;
+            }));
+
+        ON_CALL(*this, Decrypt)
+            .WillByDefault(Invoke([](const std::uint8_t* in,
+                                     const size_t inSize,
+                                     const std::uint8_t* authTag,
+                                     const size_t authTagSize,
+                                     std::uint8_t* out,
+                                     const size_t outSize) -> CryptoErrc {
+                if (inSize == 0)
+                    return CryptoErrc::kInvalidArgument;
+                return CryptoErrc::kNoError;
+            }));
+
+        ON_CALL(*this, Start(_, _))
+            .WillByDefault(Invoke([](const uint8_t* iv, const size_t size) -> CryptoErrc {
+                if (iv == nullptr && size == 0)
+                    return CryptoErrc::kInvalidArgument;
+                return CryptoErrc::kNoError;
+            }));
+
+        ON_CALL(*this, Start(_)).WillByDefault(Return(CryptoErrc::kNoError));
+        ON_CALL(*this, UpdateAssociatedData(_, _)).WillByDefault(Return(CryptoErrc::kNoError));
+        ON_CALL(*this, UpdateAssociatedData(_)).WillByDefault(Return(CryptoErrc::kNoError));
+        ON_CALL(*this, GetDigest).WillByDefault(Return(CryptoErrc::kNoError));
+        ON_CALL(*this, CompareTag).WillByDefault(Return(CryptoErrc::kNoError));
+    }
+
+    MOCK_METHOD(ara::crypto::CryptoErrc,
+                SetKey,
+                (const std::uint32_t keyId, ara::crypto::CryptoTransform transform),
+                (override));
+
+    MOCK_METHOD(
+        ara::crypto::CryptoErrc,
+        Encrypt,
+        (const std::uint8_t* in, const size_t inSize, std::uint8_t * out, const size_t outSize),
+        (override));
+
+    MOCK_METHOD(ara::crypto::CryptoErrc,
+                Decrypt,
+                (const std::uint8_t* in,
+                 const size_t inSize,
+                 const std::uint8_t* authTag,
+                 const size_t authTagSize,
+                 std::uint8_t* out,
+                 const size_t outSize),
+                (override));
+
+    MOCK_METHOD(ara::crypto::CryptoErrc,
+                Start,
+                (const std::uint8_t* iIV, const size_t sizeIV),
+                (override));
+
+    MOCK_METHOD(ara::crypto::CryptoErrc, Start, (const std::uint32_t seedId), (override));
+
+    MOCK_METHOD(ara::crypto::CryptoErrc,
+                UpdateAssociatedData,
+                (const std::uint8_t* in, const size_t inSize),
+                (override));
+
+    MOCK_METHOD(ara::crypto::CryptoErrc, UpdateAssociatedData, (const std::uint32_t restrictedObjId), (override));
+
+    MOCK_METHOD(ara::crypto::CryptoErrc,
+                GetDigest,
+                (std::uint8_t * out, size_t& outSize),
+                (override));
+
+    MOCK_METHOD(ara::crypto::CryptoErrc,
+                CompareTag,
+                (const std::uint8_t* in, const size_t inSize, bool& result),
+                (override));
+};
+
+} // namespace test
+} // namespace daemon
+} // namespace crypto
+} // namespace ara
+
+#endif

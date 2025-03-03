@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0" name="com.bosch.vrte.adaptive.headless.app.migrator.VersionMigrator">
+   <property name="AppFunctionName" value="convertAR2011toAR2111"/>
+   <property name="AppFunctionDescription" value="autosar AR2011 to AR2111 schema version migrator"/>
+   <property name="AppFunctionParam_out" value="out,o,FILE,?,output folder name"/>
+   <property name="AppFunctionDetailedDescription" value="vrte schema migration tool&lt;br&gt;&gt; vrte_fs -i /workspace/p123/compa.arxml convertAR2011toAR2111 -o /workspace/migrated&lt;br&gt;&gt; vrte_fs -b /workspace/p123 -fp **.arxml convertAR2011toAR2111 -o /workspace/migrated&lt;br&gt;&gt; vrte_fs -b /workspace/project.zip -fp **.arxml convertAR2011toAR2111 -o /workspace/migrated.zip"/>
+   <service>
+      <provide interface="com.bosch.vrte.adaptive.headless.app.migrator.VersionMigrator"/>
+   </service>
+   <reference bind="setHelper" interface="com.bosch.vrte.adaptive.core.cli.api.ICommandRunnableHelper" name="Helper"/>
+   <implementation class="com.bosch.vrte.adaptive.headless.app.migrator.VersionMigrator"/>
+</scr:component>

@@ -1,0 +1,563 @@
+{
+"/COMSIPGATEWAY": {
+  "applications": [
+    {
+      "name": "/COMSIPGATEWAY",
+      "client_definitions": []
+    }
+  ],
+  "services": [
+    {
+      "service_id": "0x62",
+      "instance_id": "0x12",
+      "service_instance_priority": "",
+      "major": "0x1",
+      "minor": "0x0",
+      "vlans": [
+        {
+          "src_ipv4_address": "10.2.0.5",
+          "src_ipv4_address_priority": "",
+          "src_port": {
+            "src_unreliable_port": "0x8157",
+            "src_unreliable_port_priority": "",
+            "src_reliable_port": "",
+            "src_reliable_port_priority": ""
+          },
+          "ipv4_ttl": "",
+          "keep_alive": {
+            "interval": "",
+            "probes_max": "",
+            "enable": "false",
+            "time": ""
+          },
+          "udp_collection_buffer_size_threshold": "",
+          "tls_secure_com_props": []
+        }
+      ],
+      "events": [
+        {
+          "event_id": "0x8001",
+          "is_field": "false",
+          "is_reliable": "false",
+          "event_burstSize": "",
+          "event_maximum_segment_length": "",
+          "event_separation_time": "",
+          "session_handling": "",
+          "udp_collection_trigger": "",
+          "udp_collection_buffer_timeout": "",
+          "serializer": ""
+        },
+        {
+          "event_id": "0x8bb8",
+          "is_field": "true",
+          "is_reliable": "false",
+          "event_burstSize": "",
+          "event_maximum_segment_length": "",
+          "event_separation_time": "",
+          "session_handling": "",
+          "udp_collection_trigger": "",
+          "udp_collection_buffer_timeout": "",
+          "serializer": ""
+        }
+      ],
+      "methods": [
+        {
+          "method_id": "0xbb9",
+          "is_field": "true",
+          "is_reliable": "false",
+          "method_burstSize_response": "",
+          "method_maximum_segment_length_response": "",
+          "method_separation_time_response": "",
+          "udp_collection_trigger": "",
+          "udp_collection_buffer_timeout": ""
+        },
+        {
+          "method_id": "0xbba",
+          "is_field": "true",
+          "is_reliable": "false",
+          "method_burstSize_response": "",
+          "method_maximum_segment_length_response": "",
+          "method_separation_time_response": "",
+          "udp_collection_trigger": "",
+          "udp_collection_buffer_timeout": ""
+        },
+        {
+          "method_id": "0xfa0",
+          "is_field": "false",
+          "is_reliable": "false",
+          "method_burstSize_response": "",
+          "method_maximum_segment_length_response": "",
+          "method_separation_time_response": "",
+          "udp_collection_trigger": "",
+          "udp_collection_buffer_timeout": ""
+        }
+      ],
+      "eventgroups": [
+        {
+          "eventgroup_id": "0x1",
+          "multicast_threshold": "0x0",
+          "multicast": {
+            "dst_ipv4_address": "",
+            "dst_port": ""
+          },
+          "events": [
+            "0x8001"
+          ]
+        },
+        {
+          "eventgroup_id": "0x2",
+          "multicast_threshold": "0x0",
+          "multicast": {
+            "dst_ipv4_address": "",
+            "dst_port": ""
+          },
+          "events": [
+            "0x8bb8"
+          ]
+        }
+      ],
+      "static_sd_enable": "",
+      "static_sd_config": {
+        "static_sd_src_ipv4_address": "",
+        "static_sd_src_ipv4_address_priority": "",
+        "static_sd_src_port": {
+          "static_sd_src_unreliable_port": "",
+          "static_sd_src_unreliable_port_priority": "",
+          "static_sd_src_reliable_port": "",
+          "static_sd_src_reliable_port_priority": ""
+        },
+        "static_sd_destination_lists": []
+      },
+      "so_rcv_buf": {
+        "so_rcv_buf_for_unreliable_port": "",
+        "so_rcv_buf_for_reliable_port": ""
+      }
+    },
+    {
+      "service_id": "0x63",
+      "instance_id": "0x13",
+      "service_instance_priority": "",
+      "major": "0x1",
+      "minor": "0x0",
+      "vlans": [
+        {
+          "src_ipv4_address": "192.168.111.10",
+          "src_ipv4_address_priority": "",
+          "src_port": {
+            "src_unreliable_port": "0x8157",
+            "src_unreliable_port_priority": "",
+            "src_reliable_port": "",
+            "src_reliable_port_priority": ""
+          },
+          "ipv4_ttl": "",
+          "keep_alive": {
+            "interval": "",
+            "probes_max": "",
+            "enable": "false",
+            "time": ""
+          },
+          "udp_collection_buffer_size_threshold": "",
+          "tls_secure_com_props": []
+        }
+      ],
+      "events": [
+        {
+          "event_id": "0x8001",
+          "is_field": "false",
+          "is_reliable": "false",
+          "event_burstSize": "",
+          "event_maximum_segment_length": "0x570",
+          "event_separation_time": "0.0",
+          "session_handling": "",
+          "udp_collection_trigger": "0",
+          "udp_collection_buffer_timeout": "0.0",
+          "serializer": "someip"
+        },
+        {
+          "event_id": "0x8002",
+          "is_field": "false",
+          "is_reliable": "false",
+          "event_burstSize": "",
+          "event_maximum_segment_length": "0x570",
+          "event_separation_time": "0.0",
+          "session_handling": "",
+          "udp_collection_trigger": "0",
+          "udp_collection_buffer_timeout": "0.0",
+          "serializer": "someip"
+        },
+        {
+          "event_id": "0x8bb8",
+          "is_field": "true",
+          "is_reliable": "false",
+          "event_burstSize": "",
+          "event_maximum_segment_length": "0x570",
+          "event_separation_time": "0.0",
+          "session_handling": "",
+          "udp_collection_trigger": "0",
+          "udp_collection_buffer_timeout": "0.0",
+          "serializer": "someip"
+        },
+        {
+          "event_id": "0x8bbc",
+          "is_field": "true",
+          "is_reliable": "false",
+          "event_burstSize": "",
+          "event_maximum_segment_length": "0x570",
+          "event_separation_time": "0.0",
+          "session_handling": "",
+          "udp_collection_trigger": "0",
+          "udp_collection_buffer_timeout": "0.0",
+          "serializer": "someip"
+        },
+        {
+          "event_id": "0x8bbf",
+          "is_field": "true",
+          "is_reliable": "false",
+          "event_burstSize": "",
+          "event_maximum_segment_length": "0x570",
+          "event_separation_time": "0.0",
+          "session_handling": "",
+          "udp_collection_trigger": "0",
+          "udp_collection_buffer_timeout": "0.0",
+          "serializer": "someip"
+        },
+        {
+          "event_id": "0x8bc2",
+          "is_field": "true",
+          "is_reliable": "false",
+          "event_burstSize": "",
+          "event_maximum_segment_length": "0x570",
+          "event_separation_time": "0.0",
+          "session_handling": "",
+          "udp_collection_trigger": "0",
+          "udp_collection_buffer_timeout": "0.0",
+          "serializer": "someip"
+        }
+      ],
+      "methods": [
+        {
+          "method_id": "0xbb9",
+          "is_field": "true",
+          "is_reliable": "false",
+          "method_burstSize_response": "",
+          "method_maximum_segment_length_response": "0x570",
+          "method_separation_time_response": "0.0",
+          "udp_collection_trigger": "0",
+          "udp_collection_buffer_timeout": "0.0"
+        },
+        {
+          "method_id": "0xbba",
+          "is_field": "true",
+          "is_reliable": "false",
+          "method_burstSize_response": "",
+          "method_maximum_segment_length_response": "0x570",
+          "method_separation_time_response": "0.0",
+          "udp_collection_trigger": "0",
+          "udp_collection_buffer_timeout": "0.0"
+        },
+        {
+          "method_id": "0xbbe",
+          "is_field": "true",
+          "is_reliable": "false",
+          "method_burstSize_response": "",
+          "method_maximum_segment_length_response": "0x570",
+          "method_separation_time_response": "0.0",
+          "udp_collection_trigger": "0",
+          "udp_collection_buffer_timeout": "0.0"
+        },
+        {
+          "method_id": "0xbc3",
+          "is_field": "true",
+          "is_reliable": "false",
+          "method_burstSize_response": "",
+          "method_maximum_segment_length_response": "0x570",
+          "method_separation_time_response": "0.0",
+          "udp_collection_trigger": "0",
+          "udp_collection_buffer_timeout": "0.0"
+        },
+        {
+          "method_id": "0xc12",
+          "is_field": "false",
+          "is_reliable": "false",
+          "method_burstSize_response": "",
+          "method_maximum_segment_length_response": "0x570",
+          "method_separation_time_response": "0.0",
+          "udp_collection_trigger": "0",
+          "udp_collection_buffer_timeout": "0.0"
+        },
+        {
+          "method_id": "0xfa0",
+          "is_field": "false",
+          "is_reliable": "false",
+          "method_burstSize_response": "",
+          "method_maximum_segment_length_response": "0x570",
+          "method_separation_time_response": "0.0",
+          "udp_collection_trigger": "0",
+          "udp_collection_buffer_timeout": "0.0"
+        },
+        {
+          "method_id": "0xfaa",
+          "is_field": "false",
+          "is_reliable": "false",
+          "method_burstSize_response": "",
+          "method_maximum_segment_length_response": "0x570",
+          "method_separation_time_response": "0.0",
+          "udp_collection_trigger": "0",
+          "udp_collection_buffer_timeout": "0.0"
+        }
+      ],
+      "eventgroups": [
+        {
+          "eventgroup_id": "0x1",
+          "multicast_threshold": "0x0",
+          "multicast": {
+            "dst_ipv4_address": "",
+            "dst_port": "0x0"
+          },
+          "events": [
+            "0x8001"
+          ]
+        },
+        {
+          "eventgroup_id": "0x2",
+          "multicast_threshold": "0x0",
+          "multicast": {
+            "dst_ipv4_address": "",
+            "dst_port": "0x0"
+          },
+          "events": [
+            "0x8002"
+          ]
+        },
+        {
+          "eventgroup_id": "0x3",
+          "multicast_threshold": "0x0",
+          "multicast": {
+            "dst_ipv4_address": "",
+            "dst_port": "0x0"
+          },
+          "events": [
+            "0x8bb8"
+          ]
+        },
+        {
+          "eventgroup_id": "0x4",
+          "multicast_threshold": "0x0",
+          "multicast": {
+            "dst_ipv4_address": "",
+            "dst_port": "0x0"
+          },
+          "events": [
+            "0x8bbc"
+          ]
+        },
+        {
+          "eventgroup_id": "0x5",
+          "multicast_threshold": "0x0",
+          "multicast": {
+            "dst_ipv4_address": "",
+            "dst_port": "0x0"
+          },
+          "events": [
+            "0x8bbf"
+          ]
+        },
+        {
+          "eventgroup_id": "0x6",
+          "multicast_threshold": "0x0",
+          "multicast": {
+            "dst_ipv4_address": "",
+            "dst_port": "0x0"
+          },
+          "events": [
+            "0x8bc2"
+          ]
+        }
+      ],
+      "static_sd_enable": "",
+      "static_sd_config": {
+        "static_sd_src_ipv4_address": "",
+        "static_sd_src_ipv4_address_priority": "",
+        "static_sd_src_port": {
+          "static_sd_src_unreliable_port": "",
+          "static_sd_src_unreliable_port_priority": "",
+          "static_sd_src_reliable_port": "",
+          "static_sd_src_reliable_port_priority": ""
+        },
+        "static_sd_destination_lists": []
+      },
+      "so_rcv_buf": {
+        "so_rcv_buf_for_unreliable_port": "",
+        "so_rcv_buf_for_reliable_port": ""
+      }
+    }
+  ],
+  "required_services": [],
+  "received_tp": {
+    "udp_maximum_receive_buffer_size": "",
+    "udp_cancel_overlapped_data": "",
+    "wait_timer_for_segmented_data": ""
+  },
+  "max_tx_buffer_size_for_someip_msg": "",
+  "thread_config": {
+    "max_threads": "",
+    "max_timers": "",
+    "max_dispatchers": "",
+    "dispatch_queue_limit": ""
+  },
+  "socket_polling": {
+    "socket_polling_timeout": "17000",
+    "socket_polling_period": "150"
+  }
+},
+"service_discovery_manager": {
+  "applications": [
+    {
+      "name": "/COMSIPGATEWAY"
+    },
+    {
+      "name": "service_discovery_manager"
+    }
+  ],
+  "services": [
+    {
+      "service_id": "0x62",
+      "instance_id": "0x12",
+      "major": "0x1",
+      "minor": "0x0",
+      "vlans": [
+        {
+          "src_ipv4_address": "10.2.0.5",
+          "src_port": {
+            "src_unreliable_port": "0x8157",
+            "src_reliable_port": ""
+          },
+          "ipv4_ttl": "",
+          "service_discovery": {
+            "sd_dst_ipv4_multicast_address": "231.1.13.5",
+            "sd_port": "0x771b",
+            "sd_priority": "",
+            "network_mask": "255.255.255.0"
+          }
+        }
+      ],
+      "initial_offer": {
+        "minimum": "0.01",
+        "maximum": "0.1",
+        "repetition_base": "0.2",
+        "repetition_max": "0x3"
+      },
+      "cyclic_offer": "2.0",
+      "request_response": {
+        "minimum": "1.5",
+        "maximum": "1.5"
+      },
+      "offer_ttl": "0xa",
+      "eventgroups": [
+        {
+          "eventgroup_id": "0x1",
+          "multicast": {
+            "dst_ipv4_address": "",
+            "dst_port": ""
+          }
+        },
+        {
+          "eventgroup_id": "0x2",
+          "multicast": {
+            "dst_ipv4_address": "",
+            "dst_port": ""
+          }
+        }
+      ]
+    },
+    {
+      "service_id": "0x63",
+      "instance_id": "0x13",
+      "major": "0x1",
+      "minor": "0x0",
+      "vlans": [
+        {
+          "src_ipv4_address": "192.168.111.10",
+          "src_port": {
+            "src_unreliable_port": "0x8157",
+            "src_reliable_port": ""
+          },
+          "ipv4_ttl": "",
+          "service_discovery": {
+            "sd_dst_ipv4_multicast_address": "224.244.224.245",
+            "sd_port": "0x771b",
+            "sd_priority": "",
+            "network_mask": "255.255.255.0"
+          }
+        }
+      ],
+      "initial_offer": {
+        "minimum": "0.01",
+        "maximum": "0.1",
+        "repetition_base": "0.2",
+        "repetition_max": "0x3"
+      },
+      "cyclic_offer": "2.0",
+      "request_response": {
+        "minimum": "1.5",
+        "maximum": "1.5"
+      },
+      "offer_ttl": "0xa",
+      "eventgroups": [
+        {
+          "eventgroup_id": "0x1",
+          "multicast": {
+            "dst_ipv4_address": "",
+            "dst_port": "0x0"
+          }
+        },
+        {
+          "eventgroup_id": "0x2",
+          "multicast": {
+            "dst_ipv4_address": "",
+            "dst_port": "0x0"
+          }
+        },
+        {
+          "eventgroup_id": "0x3",
+          "multicast": {
+            "dst_ipv4_address": "",
+            "dst_port": "0x0"
+          }
+        },
+        {
+          "eventgroup_id": "0x4",
+          "multicast": {
+            "dst_ipv4_address": "",
+            "dst_port": "0x0"
+          }
+        },
+        {
+          "eventgroup_id": "0x5",
+          "multicast": {
+            "dst_ipv4_address": "",
+            "dst_port": "0x0"
+          }
+        },
+        {
+          "eventgroup_id": "0x6",
+          "multicast": {
+            "dst_ipv4_address": "",
+            "dst_port": "0x0"
+          }
+        }
+      ]
+    }
+  ],
+  "required_services": [],
+  "sd_collection_timeout": "",
+  "thread_config": {
+    "max_threads": "",
+    "max_timers": ""
+  },
+  "socket_polling": {
+    "socket_polling_timeout": "17000",
+    "socket_polling_period": "150"
+  }
+}
+}

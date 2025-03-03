@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>FGStateNameTooLong</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>DeploymentLongFunctionGroupX</SHORT-NAME>
+          <ELEMENTS>
+            <RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+              <SHORT-NAME>RecoveryNotification_WithFGNameTooLong</SHORT-NAME>
+              <PROCESS-REF DEST="PROCESS">/FGStateNameTooLong/DeploymentLongFunctionGroupX/DummyAppProcess</PROCESS-REF>
+              <RECOVERY-ACTION-IREF>
+                <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/FGStateNameTooLong/Design/Executable_DummyApp/RootSwPrototype</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/FGStateNameTooLong/Design/DummyApp/RecoveryDummy_PPort</TARGET-P-PORT-PROTOTYPE-REF>
+              </RECOVERY-ACTION-IREF>
+              <RECOVERY-NOTIFICATION-REF DEST="RECOVERY-NOTIFICATION">/FGStateNameTooLong/DeploymentLongFunctionGroupX/Contribution/HealthChannelSupervision/Recovery_WithFGNameTooLong</RECOVERY-NOTIFICATION-REF>
+            </RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

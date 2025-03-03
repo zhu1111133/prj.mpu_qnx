@@ -1,0 +1,40 @@
+@startuml
+
+title Dependencies of the Network Management
+
+skinparam linetype ortho
+skinparam nodesep 100
+skinparam ranksep 100
+
+package VRTE_AAP_AraCore {
+    file "libcore-types" as libcoretypes <<library>>
+}
+
+package "com-aap-communication-manager" {
+    file "libcom-communication-manager" as libcommunicationmanager <<library>>
+}
+
+package "dev-aap-ara-log" {
+    file "librb-aralog-core" as libaralogcore <<library>>
+    file "librb-aralog-if" as libaralogif <<library>>
+}
+
+package "exm-aap-execution-manager" {
+    file "librb-ara-exec" as libaraexec <<library>>
+}
+
+package "flatcfg-lib" {
+    file "libflatcfg" as libflatcfg <<library>>
+}
+
+package "nm-aap-network-manager" {
+    file "rb-nm" as NM <<executable>>
+    libcoretypes <.. NM : <<dynamic>>
+    libflatcfg <.. NM : <<dynamic>>
+    libcommunicationmanager <.. NM
+    NM ..> libaralogcore : <<dynamic>>
+    NM ..> libaralogif : <<dynamic>>
+    NM ..> libaraexec : <<dynamic>>
+}
+
+@enduml

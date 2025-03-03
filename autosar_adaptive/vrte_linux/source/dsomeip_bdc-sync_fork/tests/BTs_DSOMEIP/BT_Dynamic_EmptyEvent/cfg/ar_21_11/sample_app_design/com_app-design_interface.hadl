@@ -1,0 +1,7 @@
+import aubist.com_app.types.EmptyStruct
+
+package aubist.com_app {
+	interface radarSwcInterface namespace aubist.com_app {
+		event emptyEvent of EmptyStruct
+	}
+}

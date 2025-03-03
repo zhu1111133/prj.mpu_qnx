@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>xaap</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>qt_am</SHORT-NAME>
+          <ELEMENTS>
+            <MACHINE-DESIGN>
+              <SHORT-NAME>MachineDesign_qt_am</SHORT-NAME>
+            </MACHINE-DESIGN>
+          </ELEMENTS>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>qt_am</SHORT-NAME>
+          <ELEMENTS>
+            <MACHINE>
+              <SHORT-NAME>qt_am_machine</SHORT-NAME>
+              <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/xaap/qt_am/MachineDesign_qt_am</MACHINE-DESIGN-REF>
+              <MODULE-INSTANTIATIONS>
+                <LOG-AND-TRACE-INSTANTIATION>
+                  <SHORT-NAME>Machine_qt_am_LogAndTraceInstantiation</SHORT-NAME>
+                  <DLT-ECU-REF DEST="DLT-ECU">/xaap/qt_am/qt_am_machine_Machine_qt_am_LogAndTraceInstantiation_DltEcu</DLT-ECU-REF>
+                  <LOG-SINK-REFS>
+                    <LOG-SINK-REF DEST="DLT-LOG-SINK">/xaap/LogChannelToProcessMappings/Machine_qt_am_LogAndTraceInstantiation_dlt_DLTLogChannel_Console</LOG-SINK-REF>
+                    <LOG-SINK-REF DEST="DLT-LOG-SINK">/xaap/LogChannelToProcessMappings/Machine_qt_am_LogAndTraceInstantiation_dlt_DLTLogChannel_Network</LOG-SINK-REF>
+                    <LOG-SINK-REF DEST="DLT-LOG-SINK">/xaap/LogChannelToProcessMappings/Machine_qt_am_LogAndTraceInstantiation_process_A_DLTLogChannel_Console</LOG-SINK-REF>
+                    <LOG-SINK-REF DEST="DLT-LOG-SINK">/xaap/LogChannelToProcessMappings/Machine_qt_am_LogAndTraceInstantiation_process_A_DLTLogChannel_Network</LOG-SINK-REF>
+                    <LOG-SINK-REF DEST="DLT-LOG-SINK">/xaap/DltLogChannelToProcessMappings/Machine_qt_am_LogAndTraceInstantiation_exm_DLTLogChannel_Network</LOG-SINK-REF>
+                    <LOG-SINK-REF DEST="DLT-LOG-SINK">/xaap/DltLogChannelToProcessMappings/Machine_qt_am_LogAndTraceInstantiation_exm_DLTLogChannel_Console</LOG-SINK-REF>
+                    <LOG-SINK-REF DEST="DLT-LOG-SINK">/xaap/LogChannelToProcessMappings/Machine_qt_am_LogAndTraceInstantiation_process_B_DLTLogChannel_Console</LOG-SINK-REF>
+                    <LOG-SINK-REF DEST="DLT-LOG-SINK">/xaap/LogChannelToProcessMappings/Machine_qt_am_LogAndTraceInstantiation_process_B_DLTLogChannel_Network</LOG-SINK-REF>
+                    <LOG-SINK-REF DEST="DLT-LOG-SINK">/xaap/LogChannelToProcessMappings/Machine_qt_am_LogAndTraceInstantiation_stm_DLTLogChannel_Console</LOG-SINK-REF>
+                    <LOG-SINK-REF DEST="DLT-LOG-SINK">/xaap/LogChannelToProcessMappings/Machine_qt_am_LogAndTraceInstantiation_stm_DLTLogChannel_Network</LOG-SINK-REF>
+                  </LOG-SINK-REFS>
+                </LOG-AND-TRACE-INSTANTIATION>
+              </MODULE-INSTANTIATIONS>
+            </MACHINE>
+            <DLT-ECU>
+              <SHORT-NAME>qt_am_machine_Machine_qt_am_LogAndTraceInstantiation_DltEcu</SHORT-NAME>
+              <APPLICATIONS>
+                <DLT-APPLICATION>
+                  <SHORT-NAME>DltApplication_DLT</SHORT-NAME>
+                  <APPLICATION-DESCRIPTION>DLT</APPLICATION-DESCRIPTION>
+                  <APPLICATION-ID>DLT</APPLICATION-ID>
+                </DLT-APPLICATION>
+                <DLT-APPLICATION>
+                  <SHORT-NAME>DltApplication_PROA</SHORT-NAME>
+                  <APPLICATION-DESCRIPTION>process_A DLTLogChannel</APPLICATION-DESCRIPTION>
+                  <APPLICATION-ID>PROA</APPLICATION-ID>
+                </DLT-APPLICATION>
+                <DLT-APPLICATION>
+                  <SHORT-NAME>DltApplication_EXM</SHORT-NAME>
+                  <APPLICATION-DESCRIPTION>Execution Manager</APPLICATION-DESCRIPTION>
+                  <APPLICATION-ID>EXM</APPLICATION-ID>
+                  <CONTEXTS>
+                    <DLT-CONTEXT-REF-CONDITIONAL>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/xaap/DltLogChannelToProcessMappings/DltContext_EXM</DLT-CONTEXT-REF>
+                    </DLT-CONTEXT-REF-CONDITIONAL>
+                  </CONTEXTS>
+                </DLT-APPLICATION>
+                <DLT-APPLICATION>
+                  <SHORT-NAME>DltApplication_PROB</SHORT-NAME>
+                  <APPLICATION-DESCRIPTION>process_B DLTLogChannel</APPLICATION-DESCRIPTION>
+                  <APPLICATION-ID>PROB</APPLICATION-ID>
+                </DLT-APPLICATION>
+                <DLT-APPLICATION>
+                  <SHORT-NAME>DltApplication_STMM</SHORT-NAME>
+                  <APPLICATION-DESCRIPTION>stm mock</APPLICATION-DESCRIPTION>
+                  <APPLICATION-ID>STMM</APPLICATION-ID>
+                </DLT-APPLICATION>
+              </APPLICATIONS>
+            </DLT-ECU>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

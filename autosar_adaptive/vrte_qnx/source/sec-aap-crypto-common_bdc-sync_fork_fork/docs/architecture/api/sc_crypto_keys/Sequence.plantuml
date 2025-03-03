@@ -1,0 +1,177 @@
+@startuml SequenceLoadKeySlot
+
+box "SC_CRYPTO_KEYS" #CornflowerBlue
+        participant "//ara::crypto:://\n**EntryPoint**" as EP
+        participant "//ara::crypto::keys:://\n**KeyStorageProvider**" as KSP
+        participant "//ara::crypto::keys:://\n**KeySlot**" as KeySlot
+end box
+
+box "SC_IPC" #LightSteelBlue
+        participant "//svc::crypto::ipc//\n**Connection**" as iConn
+end box
+
+'**************LOAD KEY SLOT Start****************************
+ -> EP: ara::crypto::LoadKeyStorageProvider()
+EP -> KSP: KeyStorageProvider()
+activate KSP
+ <-- KSP: kspInstance
+
+ -> KSP: LoadKeySlot(iSpecify)
+KSP -> iConn : Send(ReqID::KeySlotLoad)
+note right of iConn
+Call Forwarded to 
+SC_Daemon_Keys 
+for processing
+end note
+alt#Gold #PaleGreen Successful case
+
+KSP <-- iConn: keySlotHandle + information
+KSP -> KSP: populate contentProps and protypeProps
+KSP -> KeySlot : KeySlot(info,contentProps,prototypeProps)
+KSP <-- KeySlot: kspInstance
+ <-- KSP : retrun new KeySlot object
+else #LightPink Wrong Instance Specifier
+KSP <-- iConn: CryptoErrc:kUnreservedResource
+ <-- KSP : CryptoErrc:kUnreservedResource
+end
+deactivate KSP
+'**************LOAD KEY SLOT End****************************
+
+'**************OPEN Start****************************
+ -> KeySlot :Open(subscribeForUpdates, writable) 
+activate KeySlot
+KeySlot -> iConn : Send(ReqID::KeySlotLoad)
+note right of iConn
+Call Forwarded to 
+SC_Daemon_Keys 
+for processing
+end note
+alt#Gold #PaleGreen Successful case
+KeySlot <-- iConn: IoiHandle + information
+ <-- KeySlot : IOInterface
+else #LightPink error cases
+KeySlot <-- iConn: CryptoErrc
+note left of KeySlot
+if (true == subscribeForUpdates) not implemented -> retruns CryptoErrc::kInvalidUsageOrder
+if (true == writeable) and  if keyslot is already opened writable ->retruns CryptoErrc::kBusyResource
+if the specified slot has been modified already after a load ->retruns CryptoErrc::kModifiedResource
+end note
+ <-- KeySlot : CryptoErrc
+deactivate KeySlot
+end
+
+'**************OPEN End****************************
+
+'**************GetPrototypedProps Start****************************
+ -> KeySlot :GetPrototypedProps() 
+activate KeySlot
+KeySlot -> iConn : Send(ReqID::KeySlotPrototypeProps)
+
+note right of iConn
+Call Forwarded to 
+SC_Daemon_Keys 
+for processing
+end note
+
+alt#Gold #PaleGreen Successful case
+KeySlot <-- iConn: info in IPC buffer
+ <-- KeySlot : process and create KeySlotPrototypeProps
+else #LightPink error cases
+note left of KeySlot
+Could not find prototypeProps of keyslotId
+end note
+ <-- KeySlot : CryptoErrc::kUnreservedResource
+deactivate KeySlot
+end
+
+'**************GetPrototypedProps End****************************
+
+'**************GetContentProps Start****************************
+ -> KeySlot :GetContentProps() 
+activate KeySlot
+KeySlot -> iConn : Send(ReqID::KeySlotContentProps)
+
+note right of iConn
+Call Forwarded to 
+SC_Daemon_Keys 
+for processing
+end note
+
+alt#Gold #PaleGreen Successful case
+KeySlot <-- iConn: info in IPC buffer
+ <-- KeySlot : process and create KeySlotContentProps
+else #LightPink error cases
+note left of KeySlot
+CryptoErrc::kEmptyContainer if the slot is empty
+CryptoErrc::kAccessViolation -> Not implemented
+end note
+ <-- KeySlot : CryptoErrc
+deactivate KeySlot
+end
+'**************GetContentProps End****************************
+
+'**************IsEmpty Start****************************
+ -> KeySlot :IsEmpty() 
+activate KeySlot
+KeySlot -> iConn : Send(ReqID::KeySlotIsEmpty)
+
+note right of iConn
+Call Forwarded to 
+SC_Daemon_Keys 
+for processing
+end note
+
+KeySlot <-- iConn: info in IPC buffer
+note left of KeySlot
+true if the slot is empty false otherwise
+end note
+ <-- KeySlot : true/false
+deactivate KeySlot
+'**************IsEmpty End****************************
+'**************SaveCopy Start****************************
+ -> KeySlot :SaveCopy(IOInterface) 
+activate KeySlot
+KeySlot -> iConn : Send(ReqID::KeySlotSaveCopy)
+note right of iConn
+Call Forwarded to 
+SC_Daemon_Keys 
+for processing
+end note
+
+alt#Gold #PaleGreen Successful case
+KeySlot <-- iConn: info in IPC buffer
+ <-- KeySlot : process and update ioInterface
+else #LightPink error cases
+note left of KeySlot
+CryptoErrc::kIncompatible if the source object has property "session"
+CryptoErrc::kEmptyContainer if the source IOInterface is empty
+CryptoErrc::kContentRestrictions if the source object doesn’t satisfy the slot restrictions
+CryptoErrc::kBusyResource if the keyslot is busy (deviation from autosar)
+end note
+ <-- KeySlot : CryptoErrc
+deactivate KeySlot
+end
+'**************SaveCopy End****************************
+'**************Clear Start****************************
+ -> KeySlot :Clear() 
+activate KeySlot
+KeySlot -> iConn : Send(ReqID::KeySlotClear)
+note right of iConn
+Call Forwarded to 
+SC_Daemon_Keys 
+for processing
+end note
+
+alt#Gold #PaleGreen Successful case
+KeySlot <-- iConn: info in IPC buffer
+ <-- KeySlot : process and update ioInterface
+else #LightPink error cases
+note left of KeySlot
+CryptoErrc::kBusyResource if keyslot is busy (if the target slot is opened writeable -deviation from Autosar)
+CryptoErrc::kUnreservedResource if keyslot not present (if the entry not present -deviation from Autosar)
+end note
+ <-- KeySlot : CryptoErrc
+deactivate KeySlot
+end
+'**************Clear End****************************
+@enduml

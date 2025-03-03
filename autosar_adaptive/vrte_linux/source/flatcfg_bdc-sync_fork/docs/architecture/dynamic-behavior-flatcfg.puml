@@ -1,0 +1,34 @@
+@startuml
+title FlatCfg Usage
+
+actor Application
+participant FlatCfg #99FF99
+database Filesystem
+
+== Initialization ==
+Application ->  FlatCfg:      Constructor(fc_name)
+FlatCfg     --> Application:  FlatCfg-object
+
+== Get list of available SWClusters ==
+Application ->  FlatCfg:      getSwClusterList()
+FlatCfg     ->  FileSystem:   get file-list
+FileSystem  --> FlatCfg
+FlatCfg     --> Application:  List of SWClusters
+
+== Load configuration ==
+group Can be done multiple times with different SWCluster names
+    Application ->  FlatCfg:      load(swcluster_name)
+    FlatCfg     ->  FlatCfg:      Allocate memory  
+    FlatCfg     ->  FileSystem:   Read the requested Config File
+    FileSystem  --> FlatCfg
+    FlatCfg     --> Application:  Shared pointer to flatbuffers config data for SWCluster
+end
+
+== Use configuration data ==
+note over Application: Use the config data
+
+== Unload configuration ==
+Application ->  Application:      Memory is released at invalidation of shared pointer
+
+
+@enduml

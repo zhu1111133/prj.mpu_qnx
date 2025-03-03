@@ -1,0 +1,15 @@
+{
+  "functionCluster" : "STR",
+  "versionMajor" : 6,
+  "versionMinor" : 0,
+  "ProcessToMachineMapping" : [ {
+    "ruleContextKey" : "/bosch/X1/M1_ProcessToMachineMappingSet/M1_P1x",
+    "shortName" : "M1_P1x",
+    "persistencyCentralStorageURI" : "/tmp/vrte/b",
+    "process" : "$.Process[0]"
+  } ],
+  "Process" : [ {
+    "ruleContextKey" : "/bosch/P1/P1x",
+    "shortName" : "P1x"
+  } ]
+}

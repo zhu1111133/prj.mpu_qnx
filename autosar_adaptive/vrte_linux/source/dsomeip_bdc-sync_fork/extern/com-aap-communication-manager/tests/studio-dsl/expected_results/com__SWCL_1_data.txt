@@ -1,0 +1,4247 @@
+file = {
+  name = null
+  refId = null
+  contextKey = null
+  fileName = com__SWCL_1
+  structureNode = COM null: 4.2
+  containers = {
+    container = {
+      name = SomeipServiceInstances
+      contextKey = []
+      many = true
+      structureContainer = SomeipServiceInstances [5] : SomeipServiceInstance [50] : ARPATH
+      datanodes = {
+        node = {
+          name = SomeipServiceInstance
+          refId = /ara/com/testing/ServiceInstances/PSSI_CustomSerializationSize
+          contextKey = /ara/com/testing/ServiceInstances/PSSI_CustomSerializationSize
+          structureNode = SomeipServiceInstance [50] : ARPATH
+          attributes = {
+            attribute = {
+              name = isProvider
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = isProvider [1] : bool
+              values = [1]
+            }
+            attribute = {
+              name = serviceInstanceId
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = serviceInstanceId [2] : uint
+              values = [101]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceInterfaceDeployment
+              refIds = [/ara/com/testing/ServiceInterfaceDeployments/Test_CustomSerializationSize]
+              contextKey = [/ara/com/testing/ServiceInterfaceDeployments/Test_CustomSerializationSize]
+              many = false
+              structureAssociation = serviceInterfaceDeployment [5] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              datanodes = {
+                ref = SomeipServiceInterfaceDeployment [/ara/com/testing/ServiceInterfaceDeployments/Test_CustomSerializationSize] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = SomeipServiceInstance
+          refId = /ara/com/testing/ServiceInstances/PSSI_DefaultSerializationSize
+          contextKey = /ara/com/testing/ServiceInstances/PSSI_DefaultSerializationSize
+          structureNode = SomeipServiceInstance [50] : ARPATH
+          attributes = {
+            attribute = {
+              name = isProvider
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = isProvider [1] : bool
+              values = [1]
+            }
+            attribute = {
+              name = serviceInstanceId
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = serviceInstanceId [2] : uint
+              values = [102]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceInterfaceDeployment
+              refIds = [/ara/com/testing/ServiceInterfaceDeployments/Test_DefaultSerializationSize]
+              contextKey = [/ara/com/testing/ServiceInterfaceDeployments/Test_DefaultSerializationSize]
+              many = false
+              structureAssociation = serviceInterfaceDeployment [5] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              datanodes = {
+                ref = SomeipServiceInterfaceDeployment [/ara/com/testing/ServiceInterfaceDeployments/Test_DefaultSerializationSize] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = SomeipServiceInstance
+          refId = /ara/com/testing/ServiceInstances/PSSI_Field
+          contextKey = /ara/com/testing/ServiceInstances/PSSI_Field
+          structureNode = SomeipServiceInstance [50] : ARPATH
+          attributes = {
+            attribute = {
+              name = isProvider
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = isProvider [1] : bool
+              values = [1]
+            }
+            attribute = {
+              name = serviceInstanceId
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = serviceInstanceId [2] : uint
+              values = [103]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceInterfaceDeployment
+              refIds = [/ara/com/testing/ServiceInterfaceDeployments/Test_Field]
+              contextKey = [/ara/com/testing/ServiceInterfaceDeployments/Test_Field]
+              many = false
+              structureAssociation = serviceInterfaceDeployment [5] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              datanodes = {
+                ref = SomeipServiceInterfaceDeployment [/ara/com/testing/ServiceInterfaceDeployments/Test_Field] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = SomeipServiceInstance
+          refId = /ara/com/testing/ServiceInstances/PSSI_Method
+          contextKey = /ara/com/testing/ServiceInstances/PSSI_Method
+          structureNode = SomeipServiceInstance [50] : ARPATH
+          attributes = {
+            attribute = {
+              name = isProvider
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = isProvider [1] : bool
+              values = [1]
+            }
+            attribute = {
+              name = serviceInstanceId
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = serviceInstanceId [2] : uint
+              values = [104]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceInterfaceDeployment
+              refIds = [/ara/com/testing/ServiceInterfaceDeployments/Test_Method]
+              contextKey = [/ara/com/testing/ServiceInterfaceDeployments/Test_Method]
+              many = false
+              structureAssociation = serviceInterfaceDeployment [5] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              datanodes = {
+                ref = SomeipServiceInterfaceDeployment [/ara/com/testing/ServiceInterfaceDeployments/Test_Method] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = SomeipServiceInstance
+          refId = /ara/com/testing/ServiceInstances/PSSI_S2SSecOC
+          contextKey = /ara/com/testing/ServiceInstances/PSSI_S2SSecOC
+          structureNode = SomeipServiceInstance [50] : ARPATH
+          attributes = {
+            attribute = {
+              name = isProvider
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = isProvider [1] : bool
+              values = [1]
+            }
+            attribute = {
+              name = serviceInstanceId
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = serviceInstanceId [2] : uint
+              values = [105]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceInterfaceDeployment
+              refIds = [/ara/com/testing/ServiceInterfaceDeployments/Test_S2SSecOC]
+              contextKey = [/ara/com/testing/ServiceInterfaceDeployments/Test_S2SSecOC]
+              many = false
+              structureAssociation = serviceInterfaceDeployment [5] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              datanodes = {
+                ref = SomeipServiceInterfaceDeployment [/ara/com/testing/ServiceInterfaceDeployments/Test_S2SSecOC] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              }
+            }
+          ]
+          containers = {
+            container = {
+              name = elementSecOcConfigs
+              contextKey = []
+              many = true
+              structureContainer = elementSecOcConfigs [4] : ServiceInterfaceElementSecureComConfig [65] : ARPATH
+              datanodes = {
+                node = {
+                  name = ServiceInterfaceElementSecureComConfig
+                  refId = /ara/com/testing/ServiceInstances/PSSI_S2SSecOC/providedS2SPrimitive
+                  contextKey = /ara/com/testing/ServiceInstances/PSSI_S2SSecOC/providedS2SPrimitive
+                  structureNode = ServiceInterfaceElementSecureComConfig [65] : ARPATH
+                  attributes = {
+                    attribute = {
+                      name = freshnessValueId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = freshnessValueId [1] : uint
+                      values = [2]
+                    }
+                    attribute = {
+                      name = dataId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = dataId [2] : uint
+                      values = [2]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/ServiceInterfaceDeployments/Test_S2SSecOC/S2SPrimitiveEvent]
+                      contextKey = [/ara/com/testing/ServiceInterfaceDeployments/Test_S2SSecOC/S2SPrimitiveEvent]
+                      many = false
+                      structureAssociation = event [3] : SomeipEventDeployment [41] : SHORTNAME
+                      datanodes = {
+                        ref = SomeipEventDeployment [S2SPrimitiveEvent] : SomeipEventDeployment [41] : SHORTNAME
+                      }
+                    }
+                  ]
+                }
+                node = {
+                  name = ServiceInterfaceElementSecureComConfig
+                  refId = /ara/com/testing/ServiceInstances/PSSI_S2SSecOC/providedS2SStruct
+                  contextKey = /ara/com/testing/ServiceInstances/PSSI_S2SSecOC/providedS2SStruct
+                  structureNode = ServiceInterfaceElementSecureComConfig [65] : ARPATH
+                  attributes = {
+                    attribute = {
+                      name = freshnessValueId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = freshnessValueId [1] : uint
+                      values = [3]
+                    }
+                    attribute = {
+                      name = dataId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = dataId [2] : uint
+                      values = [3]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/ServiceInterfaceDeployments/Test_S2SSecOC/S2SStructEvent]
+                      contextKey = [/ara/com/testing/ServiceInterfaceDeployments/Test_S2SSecOC/S2SStructEvent]
+                      many = false
+                      structureAssociation = event [3] : SomeipEventDeployment [41] : SHORTNAME
+                      datanodes = {
+                        ref = SomeipEventDeployment [S2SStructEvent] : SomeipEventDeployment [41] : SHORTNAME
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = SomeipServiceInstance
+          refId = /ara/com/testing/ServiceInstances/PSSI_SomeipSecOC
+          contextKey = /ara/com/testing/ServiceInstances/PSSI_SomeipSecOC
+          structureNode = SomeipServiceInstance [50] : ARPATH
+          attributes = {
+            attribute = {
+              name = isProvider
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = isProvider [1] : bool
+              values = [1]
+            }
+            attribute = {
+              name = serviceInstanceId
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = serviceInstanceId [2] : uint
+              values = [106]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceInterfaceDeployment
+              refIds = [/ara/com/testing/ServiceInterfaceDeployments/Test_SomeipSecOC]
+              contextKey = [/ara/com/testing/ServiceInterfaceDeployments/Test_SomeipSecOC]
+              many = false
+              structureAssociation = serviceInterfaceDeployment [5] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              datanodes = {
+                ref = SomeipServiceInterfaceDeployment [/ara/com/testing/ServiceInterfaceDeployments/Test_SomeipSecOC] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              }
+            }
+          ]
+          containers = {
+            container = {
+              name = elementSecOcConfigs
+              contextKey = []
+              many = true
+              structureContainer = elementSecOcConfigs [4] : ServiceInterfaceElementSecureComConfig [65] : ARPATH
+              datanodes = {
+                node = {
+                  name = ServiceInterfaceElementSecureComConfig
+                  refId = /ara/com/testing/ServiceInstances/PSSI_SomeipSecOC/providedSomeipSecOCTCP
+                  contextKey = /ara/com/testing/ServiceInstances/PSSI_SomeipSecOC/providedSomeipSecOCTCP
+                  structureNode = ServiceInterfaceElementSecureComConfig [65] : ARPATH
+                  attributes = {
+                    attribute = {
+                      name = freshnessValueId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = freshnessValueId [1] : uint
+                      values = [1]
+                    }
+                    attribute = {
+                      name = dataId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = dataId [2] : uint
+                      values = [1]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/ServiceInterfaceDeployments/Test_SomeipSecOC/SecOCEventTCP]
+                      contextKey = [/ara/com/testing/ServiceInterfaceDeployments/Test_SomeipSecOC/SecOCEventTCP]
+                      many = false
+                      structureAssociation = event [3] : SomeipEventDeployment [41] : SHORTNAME
+                      datanodes = {
+                        ref = SomeipEventDeployment [SecOCEventTCP] : SomeipEventDeployment [41] : SHORTNAME
+                      }
+                    }
+                  ]
+                }
+                node = {
+                  name = ServiceInterfaceElementSecureComConfig
+                  refId = /ara/com/testing/ServiceInstances/PSSI_SomeipSecOC/providedSomeipSecOCUDP
+                  contextKey = /ara/com/testing/ServiceInstances/PSSI_SomeipSecOC/providedSomeipSecOCUDP
+                  structureNode = ServiceInterfaceElementSecureComConfig [65] : ARPATH
+                  attributes = {
+                    attribute = {
+                      name = freshnessValueId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = freshnessValueId [1] : uint
+                      values = [2]
+                    }
+                    attribute = {
+                      name = dataId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = dataId [2] : uint
+                      values = [2]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/ServiceInterfaceDeployments/Test_SomeipSecOC/SecOCEventUDP]
+                      contextKey = [/ara/com/testing/ServiceInterfaceDeployments/Test_SomeipSecOC/SecOCEventUDP]
+                      many = false
+                      structureAssociation = event [3] : SomeipEventDeployment [41] : SHORTNAME
+                      datanodes = {
+                        ref = SomeipEventDeployment [SecOCEventUDP] : SomeipEventDeployment [41] : SHORTNAME
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = SomeipServiceInstance
+          refId = /ara/com/testing/ServiceInstances/RSSI_CustomSerializationSize
+          contextKey = /ara/com/testing/ServiceInstances/RSSI_CustomSerializationSize
+          structureNode = SomeipServiceInstance [50] : ARPATH
+          attributes = {
+            attribute = {
+              name = isProvider
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = isProvider [1] : bool
+              values = [0]
+            }
+            attribute = {
+              name = serviceInstanceId
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = serviceInstanceId [2] : uint
+              values = [101]
+            }
+            attribute = {
+              name = requiredMinorVersion
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = requiredMinorVersion [3] : uint
+              values = [4294967294]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceInterfaceDeployment
+              refIds = [/ara/com/testing/ServiceInterfaceDeployments/Test_CustomSerializationSize]
+              contextKey = [/ara/com/testing/ServiceInterfaceDeployments/Test_CustomSerializationSize]
+              many = false
+              structureAssociation = serviceInterfaceDeployment [5] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              datanodes = {
+                ref = SomeipServiceInterfaceDeployment [/ara/com/testing/ServiceInterfaceDeployments/Test_CustomSerializationSize] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = SomeipServiceInstance
+          refId = /ara/com/testing/ServiceInstances/RSSI_DefaultSerializationSize
+          contextKey = /ara/com/testing/ServiceInstances/RSSI_DefaultSerializationSize
+          structureNode = SomeipServiceInstance [50] : ARPATH
+          attributes = {
+            attribute = {
+              name = isProvider
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = isProvider [1] : bool
+              values = [0]
+            }
+            attribute = {
+              name = serviceInstanceId
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = serviceInstanceId [2] : uint
+              values = [102]
+            }
+            attribute = {
+              name = requiredMinorVersion
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = requiredMinorVersion [3] : uint
+              values = [0]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceInterfaceDeployment
+              refIds = [/ara/com/testing/ServiceInterfaceDeployments/Test_DefaultSerializationSize]
+              contextKey = [/ara/com/testing/ServiceInterfaceDeployments/Test_DefaultSerializationSize]
+              many = false
+              structureAssociation = serviceInterfaceDeployment [5] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              datanodes = {
+                ref = SomeipServiceInterfaceDeployment [/ara/com/testing/ServiceInterfaceDeployments/Test_DefaultSerializationSize] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = SomeipServiceInstance
+          refId = /ara/com/testing/ServiceInstances/RSSI_Field
+          contextKey = /ara/com/testing/ServiceInstances/RSSI_Field
+          structureNode = SomeipServiceInstance [50] : ARPATH
+          attributes = {
+            attribute = {
+              name = isProvider
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = isProvider [1] : bool
+              values = [0]
+            }
+            attribute = {
+              name = serviceInstanceId
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = serviceInstanceId [2] : uint
+              values = [103]
+            }
+            attribute = {
+              name = requiredMinorVersion
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = requiredMinorVersion [3] : uint
+              values = [1]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceInterfaceDeployment
+              refIds = [/ara/com/testing/ServiceInterfaceDeployments/Test_Field]
+              contextKey = [/ara/com/testing/ServiceInterfaceDeployments/Test_Field]
+              many = false
+              structureAssociation = serviceInterfaceDeployment [5] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              datanodes = {
+                ref = SomeipServiceInterfaceDeployment [/ara/com/testing/ServiceInterfaceDeployments/Test_Field] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = SomeipServiceInstance
+          refId = /ara/com/testing/ServiceInstances/RSSI_Method
+          contextKey = /ara/com/testing/ServiceInstances/RSSI_Method
+          structureNode = SomeipServiceInstance [50] : ARPATH
+          attributes = {
+            attribute = {
+              name = isProvider
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = isProvider [1] : bool
+              values = [0]
+            }
+            attribute = {
+              name = serviceInstanceId
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = serviceInstanceId [2] : uint
+              values = [104]
+            }
+            attribute = {
+              name = requiredMinorVersion
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = requiredMinorVersion [3] : uint
+              values = [2]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceInterfaceDeployment
+              refIds = [/ara/com/testing/ServiceInterfaceDeployments/Test_Method]
+              contextKey = [/ara/com/testing/ServiceInterfaceDeployments/Test_Method]
+              many = false
+              structureAssociation = serviceInterfaceDeployment [5] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              datanodes = {
+                ref = SomeipServiceInterfaceDeployment [/ara/com/testing/ServiceInterfaceDeployments/Test_Method] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = SomeipServiceInstance
+          refId = /ara/com/testing/ServiceInstances/RSSI_S2SSecOC
+          contextKey = /ara/com/testing/ServiceInstances/RSSI_S2SSecOC
+          structureNode = SomeipServiceInstance [50] : ARPATH
+          attributes = {
+            attribute = {
+              name = isProvider
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = isProvider [1] : bool
+              values = [0]
+            }
+            attribute = {
+              name = serviceInstanceId
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = serviceInstanceId [2] : uint
+              values = [105]
+            }
+            attribute = {
+              name = requiredMinorVersion
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = requiredMinorVersion [3] : uint
+              values = [3]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceInterfaceDeployment
+              refIds = [/ara/com/testing/ServiceInterfaceDeployments/Test_S2SSecOC]
+              contextKey = [/ara/com/testing/ServiceInterfaceDeployments/Test_S2SSecOC]
+              many = false
+              structureAssociation = serviceInterfaceDeployment [5] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              datanodes = {
+                ref = SomeipServiceInterfaceDeployment [/ara/com/testing/ServiceInterfaceDeployments/Test_S2SSecOC] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              }
+            }
+          ]
+          containers = {
+            container = {
+              name = elementSecOcConfigs
+              contextKey = []
+              many = true
+              structureContainer = elementSecOcConfigs [4] : ServiceInterfaceElementSecureComConfig [65] : ARPATH
+              datanodes = {
+                node = {
+                  name = ServiceInterfaceElementSecureComConfig
+                  refId = /ara/com/testing/ServiceInstances/RSSI_S2SSecOC/requiredS2SPrimitive
+                  contextKey = /ara/com/testing/ServiceInstances/RSSI_S2SSecOC/requiredS2SPrimitive
+                  structureNode = ServiceInterfaceElementSecureComConfig [65] : ARPATH
+                  attributes = {
+                    attribute = {
+                      name = freshnessValueId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = freshnessValueId [1] : uint
+                      values = [2]
+                    }
+                    attribute = {
+                      name = dataId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = dataId [2] : uint
+                      values = [2]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/ServiceInterfaceDeployments/Test_S2SSecOC/S2SPrimitiveEvent]
+                      contextKey = [/ara/com/testing/ServiceInterfaceDeployments/Test_S2SSecOC/S2SPrimitiveEvent]
+                      many = false
+                      structureAssociation = event [3] : SomeipEventDeployment [41] : SHORTNAME
+                      datanodes = {
+                        ref = SomeipEventDeployment [S2SPrimitiveEvent] : SomeipEventDeployment [41] : SHORTNAME
+                      }
+                    }
+                  ]
+                }
+                node = {
+                  name = ServiceInterfaceElementSecureComConfig
+                  refId = /ara/com/testing/ServiceInstances/RSSI_S2SSecOC/requiredS2SStruct
+                  contextKey = /ara/com/testing/ServiceInstances/RSSI_S2SSecOC/requiredS2SStruct
+                  structureNode = ServiceInterfaceElementSecureComConfig [65] : ARPATH
+                  attributes = {
+                    attribute = {
+                      name = freshnessValueId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = freshnessValueId [1] : uint
+                      values = [3]
+                    }
+                    attribute = {
+                      name = dataId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = dataId [2] : uint
+                      values = [3]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/ServiceInterfaceDeployments/Test_S2SSecOC/S2SStructEvent]
+                      contextKey = [/ara/com/testing/ServiceInterfaceDeployments/Test_S2SSecOC/S2SStructEvent]
+                      many = false
+                      structureAssociation = event [3] : SomeipEventDeployment [41] : SHORTNAME
+                      datanodes = {
+                        ref = SomeipEventDeployment [S2SStructEvent] : SomeipEventDeployment [41] : SHORTNAME
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = SomeipServiceInstance
+          refId = /ara/com/testing/ServiceInstances/RSSI_SomeipSecOC
+          contextKey = /ara/com/testing/ServiceInstances/RSSI_SomeipSecOC
+          structureNode = SomeipServiceInstance [50] : ARPATH
+          attributes = {
+            attribute = {
+              name = isProvider
+              datatype = bool
+              enumtype = null
+              many = false
+              structureAttribute = isProvider [1] : bool
+              values = [0]
+            }
+            attribute = {
+              name = serviceInstanceId
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = serviceInstanceId [2] : uint
+              values = [106]
+            }
+            attribute = {
+              name = requiredMinorVersion
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = requiredMinorVersion [3] : uint
+              values = [4]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceInterfaceDeployment
+              refIds = [/ara/com/testing/ServiceInterfaceDeployments/Test_SomeipSecOC]
+              contextKey = [/ara/com/testing/ServiceInterfaceDeployments/Test_SomeipSecOC]
+              many = false
+              structureAssociation = serviceInterfaceDeployment [5] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              datanodes = {
+                ref = SomeipServiceInterfaceDeployment [/ara/com/testing/ServiceInterfaceDeployments/Test_SomeipSecOC] : SomeipServiceInterfaceDeployment [40] : ARPATH
+              }
+            }
+          ]
+          containers = {
+            container = {
+              name = elementSecOcConfigs
+              contextKey = []
+              many = true
+              structureContainer = elementSecOcConfigs [4] : ServiceInterfaceElementSecureComConfig [65] : ARPATH
+              datanodes = {
+                node = {
+                  name = ServiceInterfaceElementSecureComConfig
+                  refId = /ara/com/testing/ServiceInstances/RSSI_SomeipSecOC/requiredSomeipSecOCTCP
+                  contextKey = /ara/com/testing/ServiceInstances/RSSI_SomeipSecOC/requiredSomeipSecOCTCP
+                  structureNode = ServiceInterfaceElementSecureComConfig [65] : ARPATH
+                  attributes = {
+                    attribute = {
+                      name = freshnessValueId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = freshnessValueId [1] : uint
+                      values = [1]
+                    }
+                    attribute = {
+                      name = dataId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = dataId [2] : uint
+                      values = [1]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/ServiceInterfaceDeployments/Test_SomeipSecOC/SecOCEventTCP]
+                      contextKey = [/ara/com/testing/ServiceInterfaceDeployments/Test_SomeipSecOC/SecOCEventTCP]
+                      many = false
+                      structureAssociation = event [3] : SomeipEventDeployment [41] : SHORTNAME
+                      datanodes = {
+                        ref = SomeipEventDeployment [SecOCEventTCP] : SomeipEventDeployment [41] : SHORTNAME
+                      }
+                    }
+                  ]
+                }
+                node = {
+                  name = ServiceInterfaceElementSecureComConfig
+                  refId = /ara/com/testing/ServiceInstances/RSSI_SomeipSecOC/requiredSomeipSecOCUDP
+                  contextKey = /ara/com/testing/ServiceInstances/RSSI_SomeipSecOC/requiredSomeipSecOCUDP
+                  structureNode = ServiceInterfaceElementSecureComConfig [65] : ARPATH
+                  attributes = {
+                    attribute = {
+                      name = freshnessValueId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = freshnessValueId [1] : uint
+                      values = [2]
+                    }
+                    attribute = {
+                      name = dataId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = dataId [2] : uint
+                      values = [2]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/ServiceInterfaceDeployments/Test_SomeipSecOC/SecOCEventUDP]
+                      contextKey = [/ara/com/testing/ServiceInterfaceDeployments/Test_SomeipSecOC/SecOCEventUDP]
+                      many = false
+                      structureAssociation = event [3] : SomeipEventDeployment [41] : SHORTNAME
+                      datanodes = {
+                        ref = SomeipEventDeployment [SecOCEventUDP] : SomeipEventDeployment [41] : SHORTNAME
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = SomeipServiceInterfaceDeployments
+      contextKey = []
+      many = true
+      structureContainer = SomeipServiceInterfaceDeployments [4] : SomeipServiceInterfaceDeployment [40] : ARPATH
+      datanodes = {
+        node = {
+          name = SomeipServiceInterfaceDeployment
+          refId = /ara/com/testing/ServiceInterfaceDeployments/Test_CustomSerializationSize
+          contextKey = /ara/com/testing/ServiceInterfaceDeployments/Test_CustomSerializationSize
+          structureNode = SomeipServiceInterfaceDeployment [40] : ARPATH
+          attributes = {
+            attribute = {
+              name = shortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = shortName [1] : string
+              values = [Test_CustomSerializationSize]
+            }
+            attribute = {
+              name = serviceInterfaceId
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = serviceInterfaceId [2] : uint
+              values = [11]
+            }
+            attribute = {
+              name = majorVersion
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = majorVersion [3] : uint
+              values = [254]
+            }
+            attribute = {
+              name = minorVersion
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = minorVersion [4] : uint
+              values = [4294967294]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceInterface
+              refIds = [/ara/com/testing/Test_CustomSerializationSize]
+              contextKey = [/ara/com/testing/Test_CustomSerializationSize]
+              many = false
+              structureAssociation = serviceInterface [5] : ServiceInterface [30] : ARPATH
+              datanodes = {
+                ref = ServiceInterface [/ara/com/testing/Test_CustomSerializationSize] : ServiceInterface [30] : ARPATH
+              }
+            }
+          ]
+          containers = {
+            container = {
+              name = eventDeployments
+              contextKey = []
+              many = true
+              structureContainer = eventDeployments [6] : SomeipEventDeployment [41] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = SomeipEventDeployment
+                  refId = /ara/com/testing/ServiceInterfaceDeployments/Test_CustomSerializationSize/CustomEvent
+                  contextKey = CustomEvent
+                  structureNode = SomeipEventDeployment [41] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [CustomEvent]
+                    }
+                    attribute = {
+                      name = eventId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = eventId [2] : uint
+                      values = [11]
+                    }
+                    attribute = {
+                      name = maximumSegmentLength
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = maximumSegmentLength [6] : uint
+                      values = [1404]
+                    }
+                    attribute = {
+                      name = serializationSize
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializationSize [3] : uint
+                      values = [112233]
+                    }
+                    attribute = {
+                      name = signalBased
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = signalBased [4] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = transportProtocol
+                      datatype = null
+                      enumtype = TransportLayerProtocolEnum
+                      many = false
+                      structureAttribute = transportProtocol [5] : null
+                      values = [TCP]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/Test_CustomSerializationSize/CustomEvent]
+                      contextKey = [/ara/com/testing/Test_CustomSerializationSize/CustomEvent]
+                      many = false
+                      structureAssociation = event [7] : ServiceInterfaceEvent [34] : ARPATH
+                      datanodes = {
+                        ref = ServiceInterfaceEvent [/ara/com/testing/Test_CustomSerializationSize/CustomEvent] : ServiceInterfaceEvent [34] : ARPATH
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+            container = {
+              name = methodDeployments
+              contextKey = []
+              many = true
+              structureContainer = methodDeployments [7] : SomeipMethodDeployment [42] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = SomeipMethodDeployment
+                  refId = /ara/com/testing/ServiceInterfaceDeployments/Test_CustomSerializationSize/CustomMethod
+                  contextKey = CustomMethod
+                  structureNode = SomeipMethodDeployment [42] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [CustomMethod]
+                    }
+                    attribute = {
+                      name = methodId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = methodId [2] : uint
+                      values = [12]
+                    }
+                    attribute = {
+                      name = isFireAndForget
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = isFireAndForget [4] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = serializationSize
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializationSize [3] : uint
+                      values = [1000000]
+                    }
+                  }
+                }
+              }
+            }
+            container = {
+              name = fieldDeployments
+              contextKey = []
+              many = true
+              structureContainer = fieldDeployments [8] : SomeipFieldDeployment [43] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = SomeipFieldDeployment
+                  refId = /ara/com/testing/ServiceInterfaceDeployments/Test_CustomSerializationSize/CustomField
+                  contextKey = CustomField
+                  structureNode = SomeipFieldDeployment [43] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [CustomField]
+                    }
+                    attribute = {
+                      name = get_methodId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = get_methodId [2] : uint
+                      values = [14]
+                    }
+                    attribute = {
+                      name = set_methodId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = set_methodId [3] : uint
+                      values = [15]
+                    }
+                    attribute = {
+                      name = notifier_eventId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = notifier_eventId [4] : uint
+                      values = [13]
+                    }
+                    attribute = {
+                      name = serializationSize
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializationSize [6] : uint
+                      values = [1122]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = field
+                      refIds = [/ara/com/testing/Test_CustomSerializationSize/CustomField]
+                      contextKey = [/ara/com/testing/Test_CustomSerializationSize/CustomField]
+                      many = false
+                      structureAssociation = field [5] : ServiceInterfaceField [33] : SHORTNAME
+                      datanodes = {
+                        ref = ServiceInterfaceField [CustomField] : ServiceInterfaceField [33] : SHORTNAME
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = SomeipServiceInterfaceDeployment
+          refId = /ara/com/testing/ServiceInterfaceDeployments/Test_DefaultSerializationSize
+          contextKey = /ara/com/testing/ServiceInterfaceDeployments/Test_DefaultSerializationSize
+          structureNode = SomeipServiceInterfaceDeployment [40] : ARPATH
+          attributes = {
+            attribute = {
+              name = shortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = shortName [1] : string
+              values = [Test_DefaultSerializationSize]
+            }
+            attribute = {
+              name = serviceInterfaceId
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = serviceInterfaceId [2] : uint
+              values = [10]
+            }
+            attribute = {
+              name = majorVersion
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = majorVersion [3] : uint
+              values = [1]
+            }
+            attribute = {
+              name = minorVersion
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = minorVersion [4] : uint
+              values = [0]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceInterface
+              refIds = [/ara/com/testing/Test_DefaultSerializationSize]
+              contextKey = [/ara/com/testing/Test_DefaultSerializationSize]
+              many = false
+              structureAssociation = serviceInterface [5] : ServiceInterface [30] : ARPATH
+              datanodes = {
+                ref = ServiceInterface [/ara/com/testing/Test_DefaultSerializationSize] : ServiceInterface [30] : ARPATH
+              }
+            }
+          ]
+          containers = {
+            container = {
+              name = eventDeployments
+              contextKey = []
+              many = true
+              structureContainer = eventDeployments [6] : SomeipEventDeployment [41] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = SomeipEventDeployment
+                  refId = /ara/com/testing/ServiceInterfaceDeployments/Test_DefaultSerializationSize/DefaultEvent
+                  contextKey = DefaultEvent
+                  structureNode = SomeipEventDeployment [41] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [DefaultEvent]
+                    }
+                    attribute = {
+                      name = eventId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = eventId [2] : uint
+                      values = [1]
+                    }
+                    attribute = {
+                      name = maximumSegmentLength
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = maximumSegmentLength [6] : uint
+                      values = [1122]
+                    }
+                    attribute = {
+                      name = serializationSize
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializationSize [3] : uint
+                      values = [10240]
+                    }
+                    attribute = {
+                      name = signalBased
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = signalBased [4] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = transportProtocol
+                      datatype = null
+                      enumtype = TransportLayerProtocolEnum
+                      many = false
+                      structureAttribute = transportProtocol [5] : null
+                      values = [UDP]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/Test_DefaultSerializationSize/DefaultEvent]
+                      contextKey = [/ara/com/testing/Test_DefaultSerializationSize/DefaultEvent]
+                      many = false
+                      structureAssociation = event [7] : ServiceInterfaceEvent [34] : ARPATH
+                      datanodes = {
+                        ref = ServiceInterfaceEvent [/ara/com/testing/Test_DefaultSerializationSize/DefaultEvent] : ServiceInterfaceEvent [34] : ARPATH
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+            container = {
+              name = methodDeployments
+              contextKey = []
+              many = true
+              structureContainer = methodDeployments [7] : SomeipMethodDeployment [42] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = SomeipMethodDeployment
+                  refId = /ara/com/testing/ServiceInterfaceDeployments/Test_DefaultSerializationSize/DefaultMethod
+                  contextKey = DefaultMethod
+                  structureNode = SomeipMethodDeployment [42] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [DefaultMethod]
+                    }
+                    attribute = {
+                      name = methodId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = methodId [2] : uint
+                      values = [2]
+                    }
+                    attribute = {
+                      name = isFireAndForget
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = isFireAndForget [4] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = serializationSize
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializationSize [3] : uint
+                      values = [10240]
+                    }
+                  }
+                }
+              }
+            }
+            container = {
+              name = fieldDeployments
+              contextKey = []
+              many = true
+              structureContainer = fieldDeployments [8] : SomeipFieldDeployment [43] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = SomeipFieldDeployment
+                  refId = /ara/com/testing/ServiceInterfaceDeployments/Test_DefaultSerializationSize/DefaultField
+                  contextKey = DefaultField
+                  structureNode = SomeipFieldDeployment [43] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [DefaultField]
+                    }
+                    attribute = {
+                      name = get_methodId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = get_methodId [2] : uint
+                      values = [4]
+                    }
+                    attribute = {
+                      name = set_methodId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = set_methodId [3] : uint
+                      values = [5]
+                    }
+                    attribute = {
+                      name = notifier_eventId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = notifier_eventId [4] : uint
+                      values = [3]
+                    }
+                    attribute = {
+                      name = serializationSize
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializationSize [6] : uint
+                      values = [10240]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = field
+                      refIds = [/ara/com/testing/Test_DefaultSerializationSize/DefaultField]
+                      contextKey = [/ara/com/testing/Test_DefaultSerializationSize/DefaultField]
+                      many = false
+                      structureAssociation = field [5] : ServiceInterfaceField [33] : SHORTNAME
+                      datanodes = {
+                        ref = ServiceInterfaceField [DefaultField] : ServiceInterfaceField [33] : SHORTNAME
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = SomeipServiceInterfaceDeployment
+          refId = /ara/com/testing/ServiceInterfaceDeployments/Test_Field
+          contextKey = /ara/com/testing/ServiceInterfaceDeployments/Test_Field
+          structureNode = SomeipServiceInterfaceDeployment [40] : ARPATH
+          attributes = {
+            attribute = {
+              name = shortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = shortName [1] : string
+              values = [Test_Field]
+            }
+            attribute = {
+              name = serviceInterfaceId
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = serviceInterfaceId [2] : uint
+              values = [12]
+            }
+            attribute = {
+              name = majorVersion
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = majorVersion [3] : uint
+              values = [1]
+            }
+            attribute = {
+              name = minorVersion
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = minorVersion [4] : uint
+              values = [1]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceInterface
+              refIds = [/ara/com/testing/Test_Field]
+              contextKey = [/ara/com/testing/Test_Field]
+              many = false
+              structureAssociation = serviceInterface [5] : ServiceInterface [30] : ARPATH
+              datanodes = {
+                ref = ServiceInterface [/ara/com/testing/Test_Field] : ServiceInterface [30] : ARPATH
+              }
+            }
+          ]
+          containers = {
+            container = {
+              name = fieldDeployments
+              contextKey = []
+              many = true
+              structureContainer = fieldDeployments [8] : SomeipFieldDeployment [43] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = SomeipFieldDeployment
+                  refId = /ara/com/testing/ServiceInterfaceDeployments/Test_Field/FieldOnlyNotify
+                  contextKey = FieldOnlyNotify
+                  structureNode = SomeipFieldDeployment [43] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [FieldOnlyNotify]
+                    }
+                    attribute = {
+                      name = notifier_eventId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = notifier_eventId [4] : uint
+                      values = [21]
+                    }
+                    attribute = {
+                      name = serializationSize
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializationSize [6] : uint
+                      values = [10240]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = field
+                      refIds = [/ara/com/testing/Test_Field/FieldOnlyNotify]
+                      contextKey = [/ara/com/testing/Test_Field/FieldOnlyNotify]
+                      many = false
+                      structureAssociation = field [5] : ServiceInterfaceField [33] : SHORTNAME
+                      datanodes = {
+                        ref = ServiceInterfaceField [FieldOnlyNotify] : ServiceInterfaceField [33] : SHORTNAME
+                      }
+                    }
+                  ]
+                }
+                node = {
+                  name = SomeipFieldDeployment
+                  refId = /ara/com/testing/ServiceInterfaceDeployments/Test_Field/FieldOnlySet
+                  contextKey = FieldOnlySet
+                  structureNode = SomeipFieldDeployment [43] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [FieldOnlySet]
+                    }
+                    attribute = {
+                      name = set_methodId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = set_methodId [3] : uint
+                      values = [22]
+                    }
+                    attribute = {
+                      name = serializationSize
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializationSize [6] : uint
+                      values = [10240]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = field
+                      refIds = [/ara/com/testing/Test_Field/FieldOnlySet]
+                      contextKey = [/ara/com/testing/Test_Field/FieldOnlySet]
+                      many = false
+                      structureAssociation = field [5] : ServiceInterfaceField [33] : SHORTNAME
+                      datanodes = {
+                        ref = ServiceInterfaceField [FieldOnlySet] : ServiceInterfaceField [33] : SHORTNAME
+                      }
+                    }
+                  ]
+                }
+                node = {
+                  name = SomeipFieldDeployment
+                  refId = /ara/com/testing/ServiceInterfaceDeployments/Test_Field/FieldOnlyGet
+                  contextKey = FieldOnlyGet
+                  structureNode = SomeipFieldDeployment [43] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [FieldOnlyGet]
+                    }
+                    attribute = {
+                      name = get_methodId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = get_methodId [2] : uint
+                      values = [23]
+                    }
+                    attribute = {
+                      name = serializationSize
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializationSize [6] : uint
+                      values = [10240]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = field
+                      refIds = [/ara/com/testing/Test_Field/FieldOnlyGet]
+                      contextKey = [/ara/com/testing/Test_Field/FieldOnlyGet]
+                      many = false
+                      structureAssociation = field [5] : ServiceInterfaceField [33] : SHORTNAME
+                      datanodes = {
+                        ref = ServiceInterfaceField [FieldOnlyGet] : ServiceInterfaceField [33] : SHORTNAME
+                      }
+                    }
+                  ]
+                }
+                node = {
+                  name = SomeipFieldDeployment
+                  refId = /ara/com/testing/ServiceInterfaceDeployments/Test_Field/FieldGetSet
+                  contextKey = FieldGetSet
+                  structureNode = SomeipFieldDeployment [43] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [FieldGetSet]
+                    }
+                    attribute = {
+                      name = get_methodId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = get_methodId [2] : uint
+                      values = [24]
+                    }
+                    attribute = {
+                      name = set_methodId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = set_methodId [3] : uint
+                      values = [25]
+                    }
+                    attribute = {
+                      name = serializationSize
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializationSize [6] : uint
+                      values = [10240]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = field
+                      refIds = [/ara/com/testing/Test_Field/FieldGetSet]
+                      contextKey = [/ara/com/testing/Test_Field/FieldGetSet]
+                      many = false
+                      structureAssociation = field [5] : ServiceInterfaceField [33] : SHORTNAME
+                      datanodes = {
+                        ref = ServiceInterfaceField [FieldGetSet] : ServiceInterfaceField [33] : SHORTNAME
+                      }
+                    }
+                  ]
+                }
+                node = {
+                  name = SomeipFieldDeployment
+                  refId = /ara/com/testing/ServiceInterfaceDeployments/Test_Field/FieldGetSetNotify
+                  contextKey = FieldGetSetNotify
+                  structureNode = SomeipFieldDeployment [43] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [FieldGetSetNotify]
+                    }
+                    attribute = {
+                      name = get_methodId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = get_methodId [2] : uint
+                      values = [27]
+                    }
+                    attribute = {
+                      name = set_methodId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = set_methodId [3] : uint
+                      values = [28]
+                    }
+                    attribute = {
+                      name = notifier_eventId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = notifier_eventId [4] : uint
+                      values = [26]
+                    }
+                    attribute = {
+                      name = serializationSize
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializationSize [6] : uint
+                      values = [10240]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = field
+                      refIds = [/ara/com/testing/Test_Field/FieldGetSetNotify]
+                      contextKey = [/ara/com/testing/Test_Field/FieldGetSetNotify]
+                      many = false
+                      structureAssociation = field [5] : ServiceInterfaceField [33] : SHORTNAME
+                      datanodes = {
+                        ref = ServiceInterfaceField [FieldGetSetNotify] : ServiceInterfaceField [33] : SHORTNAME
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = SomeipServiceInterfaceDeployment
+          refId = /ara/com/testing/ServiceInterfaceDeployments/Test_Method
+          contextKey = /ara/com/testing/ServiceInterfaceDeployments/Test_Method
+          structureNode = SomeipServiceInterfaceDeployment [40] : ARPATH
+          attributes = {
+            attribute = {
+              name = shortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = shortName [1] : string
+              values = [Test_Method]
+            }
+            attribute = {
+              name = serviceInterfaceId
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = serviceInterfaceId [2] : uint
+              values = [13]
+            }
+            attribute = {
+              name = majorVersion
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = majorVersion [3] : uint
+              values = [2]
+            }
+            attribute = {
+              name = minorVersion
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = minorVersion [4] : uint
+              values = [2]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceInterface
+              refIds = [/ara/com/testing/Test_Method]
+              contextKey = [/ara/com/testing/Test_Method]
+              many = false
+              structureAssociation = serviceInterface [5] : ServiceInterface [30] : ARPATH
+              datanodes = {
+                ref = ServiceInterface [/ara/com/testing/Test_Method] : ServiceInterface [30] : ARPATH
+              }
+            }
+          ]
+          containers = {
+            container = {
+              name = methodDeployments
+              contextKey = []
+              many = true
+              structureContainer = methodDeployments [7] : SomeipMethodDeployment [42] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = SomeipMethodDeployment
+                  refId = /ara/com/testing/ServiceInterfaceDeployments/Test_Method/FireAndForget1
+                  contextKey = FireAndForget1
+                  structureNode = SomeipMethodDeployment [42] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [FireAndForget1]
+                    }
+                    attribute = {
+                      name = methodId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = methodId [2] : uint
+                      values = [31]
+                    }
+                    attribute = {
+                      name = isFireAndForget
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = isFireAndForget [4] : bool
+                      values = [1]
+                    }
+                    attribute = {
+                      name = serializationSize
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializationSize [3] : uint
+                      values = [0]
+                    }
+                  }
+                }
+                node = {
+                  name = SomeipMethodDeployment
+                  refId = /ara/com/testing/ServiceInterfaceDeployments/Test_Method/FireAndForget2
+                  contextKey = FireAndForget2
+                  structureNode = SomeipMethodDeployment [42] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [FireAndForget2]
+                    }
+                    attribute = {
+                      name = methodId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = methodId [2] : uint
+                      values = [32]
+                    }
+                    attribute = {
+                      name = isFireAndForget
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = isFireAndForget [4] : bool
+                      values = [1]
+                    }
+                    attribute = {
+                      name = serializationSize
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializationSize [3] : uint
+                      values = [10240]
+                    }
+                  }
+                }
+                node = {
+                  name = SomeipMethodDeployment
+                  refId = /ara/com/testing/ServiceInterfaceDeployments/Test_Method/NotFireAndForget1
+                  contextKey = NotFireAndForget1
+                  structureNode = SomeipMethodDeployment [42] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [NotFireAndForget1]
+                    }
+                    attribute = {
+                      name = methodId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = methodId [2] : uint
+                      values = [33]
+                    }
+                    attribute = {
+                      name = isFireAndForget
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = isFireAndForget [4] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = serializationSize
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializationSize [3] : uint
+                      values = [10240]
+                    }
+                  }
+                }
+                node = {
+                  name = SomeipMethodDeployment
+                  refId = /ara/com/testing/ServiceInterfaceDeployments/Test_Method/NotFireAndForget2
+                  contextKey = NotFireAndForget2
+                  structureNode = SomeipMethodDeployment [42] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [NotFireAndForget2]
+                    }
+                    attribute = {
+                      name = methodId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = methodId [2] : uint
+                      values = [34]
+                    }
+                    attribute = {
+                      name = isFireAndForget
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = isFireAndForget [4] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = serializationSize
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializationSize [3] : uint
+                      values = [10240]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = SomeipServiceInterfaceDeployment
+          refId = /ara/com/testing/ServiceInterfaceDeployments/Test_S2SSecOC
+          contextKey = /ara/com/testing/ServiceInterfaceDeployments/Test_S2SSecOC
+          structureNode = SomeipServiceInterfaceDeployment [40] : ARPATH
+          attributes = {
+            attribute = {
+              name = shortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = shortName [1] : string
+              values = [Test_S2SSecOC]
+            }
+            attribute = {
+              name = serviceInterfaceId
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = serviceInterfaceId [2] : uint
+              values = [15]
+            }
+            attribute = {
+              name = majorVersion
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = majorVersion [3] : uint
+              values = [4]
+            }
+            attribute = {
+              name = minorVersion
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = minorVersion [4] : uint
+              values = [4]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceInterface
+              refIds = [/ara/com/testing/Test_S2SSecOC]
+              contextKey = [/ara/com/testing/Test_S2SSecOC]
+              many = false
+              structureAssociation = serviceInterface [5] : ServiceInterface [30] : ARPATH
+              datanodes = {
+                ref = ServiceInterface [/ara/com/testing/Test_S2SSecOC] : ServiceInterface [30] : ARPATH
+              }
+            }
+          ]
+          containers = {
+            container = {
+              name = eventDeployments
+              contextKey = []
+              many = true
+              structureContainer = eventDeployments [6] : SomeipEventDeployment [41] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = SomeipEventDeployment
+                  refId = /ara/com/testing/ServiceInterfaceDeployments/Test_S2SSecOC/S2SPrimitiveEvent
+                  contextKey = S2SPrimitiveEvent
+                  structureNode = SomeipEventDeployment [41] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [S2SPrimitiveEvent]
+                    }
+                    attribute = {
+                      name = eventId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = eventId [2] : uint
+                      values = [51]
+                    }
+                    attribute = {
+                      name = maximumSegmentLength
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = maximumSegmentLength [6] : uint
+                      values = [1404]
+                    }
+                    attribute = {
+                      name = serializationSize
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializationSize [3] : uint
+                      values = [10240]
+                    }
+                    attribute = {
+                      name = signalBased
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = signalBased [4] : bool
+                      values = [1]
+                    }
+                    attribute = {
+                      name = transportProtocol
+                      datatype = null
+                      enumtype = TransportLayerProtocolEnum
+                      many = false
+                      structureAttribute = transportProtocol [5] : null
+                      values = [UDP]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/Test_S2SSecOC/S2SPrimitiveEvent]
+                      contextKey = [/ara/com/testing/Test_S2SSecOC/S2SPrimitiveEvent]
+                      many = false
+                      structureAssociation = event [7] : ServiceInterfaceEvent [34] : ARPATH
+                      datanodes = {
+                        ref = ServiceInterfaceEvent [/ara/com/testing/Test_S2SSecOC/S2SPrimitiveEvent] : ServiceInterfaceEvent [34] : ARPATH
+                      }
+                    }
+                  ]
+                }
+                node = {
+                  name = SomeipEventDeployment
+                  refId = /ara/com/testing/ServiceInterfaceDeployments/Test_S2SSecOC/S2SStructEvent
+                  contextKey = S2SStructEvent
+                  structureNode = SomeipEventDeployment [41] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [S2SStructEvent]
+                    }
+                    attribute = {
+                      name = eventId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = eventId [2] : uint
+                      values = [52]
+                    }
+                    attribute = {
+                      name = maximumSegmentLength
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = maximumSegmentLength [6] : uint
+                      values = [1404]
+                    }
+                    attribute = {
+                      name = serializationSize
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializationSize [3] : uint
+                      values = [10240]
+                    }
+                    attribute = {
+                      name = signalBased
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = signalBased [4] : bool
+                      values = [1]
+                    }
+                    attribute = {
+                      name = transportProtocol
+                      datatype = null
+                      enumtype = TransportLayerProtocolEnum
+                      many = false
+                      structureAttribute = transportProtocol [5] : null
+                      values = [UDP]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/Test_S2SSecOC/S2SStructEvent]
+                      contextKey = [/ara/com/testing/Test_S2SSecOC/S2SStructEvent]
+                      many = false
+                      structureAssociation = event [7] : ServiceInterfaceEvent [34] : ARPATH
+                      datanodes = {
+                        ref = ServiceInterfaceEvent [/ara/com/testing/Test_S2SSecOC/S2SStructEvent] : ServiceInterfaceEvent [34] : ARPATH
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = SomeipServiceInterfaceDeployment
+          refId = /ara/com/testing/ServiceInterfaceDeployments/Test_SomeipSecOC
+          contextKey = /ara/com/testing/ServiceInterfaceDeployments/Test_SomeipSecOC
+          structureNode = SomeipServiceInterfaceDeployment [40] : ARPATH
+          attributes = {
+            attribute = {
+              name = shortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = shortName [1] : string
+              values = [Test_SomeipSecOC]
+            }
+            attribute = {
+              name = serviceInterfaceId
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = serviceInterfaceId [2] : uint
+              values = [14]
+            }
+            attribute = {
+              name = majorVersion
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = majorVersion [3] : uint
+              values = [3]
+            }
+            attribute = {
+              name = minorVersion
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = minorVersion [4] : uint
+              values = [3]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceInterface
+              refIds = [/ara/com/testing/Test_SomeipSecOC]
+              contextKey = [/ara/com/testing/Test_SomeipSecOC]
+              many = false
+              structureAssociation = serviceInterface [5] : ServiceInterface [30] : ARPATH
+              datanodes = {
+                ref = ServiceInterface [/ara/com/testing/Test_SomeipSecOC] : ServiceInterface [30] : ARPATH
+              }
+            }
+          ]
+          containers = {
+            container = {
+              name = eventDeployments
+              contextKey = []
+              many = true
+              structureContainer = eventDeployments [6] : SomeipEventDeployment [41] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = SomeipEventDeployment
+                  refId = /ara/com/testing/ServiceInterfaceDeployments/Test_SomeipSecOC/SecOCEventUDP
+                  contextKey = SecOCEventUDP
+                  structureNode = SomeipEventDeployment [41] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [SecOCEventUDP]
+                    }
+                    attribute = {
+                      name = eventId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = eventId [2] : uint
+                      values = [42]
+                    }
+                    attribute = {
+                      name = maximumSegmentLength
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = maximumSegmentLength [6] : uint
+                      values = [1404]
+                    }
+                    attribute = {
+                      name = serializationSize
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializationSize [3] : uint
+                      values = [10240]
+                    }
+                    attribute = {
+                      name = signalBased
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = signalBased [4] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = transportProtocol
+                      datatype = null
+                      enumtype = TransportLayerProtocolEnum
+                      many = false
+                      structureAttribute = transportProtocol [5] : null
+                      values = [UDP]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/Test_SomeipSecOC/SecOCEventUDP]
+                      contextKey = [/ara/com/testing/Test_SomeipSecOC/SecOCEventUDP]
+                      many = false
+                      structureAssociation = event [7] : ServiceInterfaceEvent [34] : ARPATH
+                      datanodes = {
+                        ref = ServiceInterfaceEvent [/ara/com/testing/Test_SomeipSecOC/SecOCEventUDP] : ServiceInterfaceEvent [34] : ARPATH
+                      }
+                    }
+                  ]
+                }
+                node = {
+                  name = SomeipEventDeployment
+                  refId = /ara/com/testing/ServiceInterfaceDeployments/Test_SomeipSecOC/SecOCEventTCP
+                  contextKey = SecOCEventTCP
+                  structureNode = SomeipEventDeployment [41] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [SecOCEventTCP]
+                    }
+                    attribute = {
+                      name = eventId
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = eventId [2] : uint
+                      values = [41]
+                    }
+                    attribute = {
+                      name = maximumSegmentLength
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = maximumSegmentLength [6] : uint
+                      values = [1404]
+                    }
+                    attribute = {
+                      name = serializationSize
+                      datatype = uint
+                      enumtype = null
+                      many = false
+                      structureAttribute = serializationSize [3] : uint
+                      values = [10240]
+                    }
+                    attribute = {
+                      name = signalBased
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = signalBased [4] : bool
+                      values = [0]
+                    }
+                    attribute = {
+                      name = transportProtocol
+                      datatype = null
+                      enumtype = TransportLayerProtocolEnum
+                      many = false
+                      structureAttribute = transportProtocol [5] : null
+                      values = [TCP]
+                    }
+                  }
+                  associations = [
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/Test_SomeipSecOC/SecOCEventTCP]
+                      contextKey = [/ara/com/testing/Test_SomeipSecOC/SecOCEventTCP]
+                      many = false
+                      structureAssociation = event [7] : ServiceInterfaceEvent [34] : ARPATH
+                      datanodes = {
+                        ref = ServiceInterfaceEvent [/ara/com/testing/Test_SomeipSecOC/SecOCEventTCP] : ServiceInterfaceEvent [34] : ARPATH
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = ServiceInterfaces
+      contextKey = []
+      many = true
+      structureContainer = ServiceInterfaces [3] : ServiceInterface [30] : ARPATH
+      datanodes = {
+        node = {
+          name = ServiceInterface
+          refId = /ara/com/testing/Test_CustomSerializationSize
+          contextKey = /ara/com/testing/Test_CustomSerializationSize
+          structureNode = ServiceInterface [30] : ARPATH
+          containers = {
+            container = {
+              name = fields
+              contextKey = []
+              many = true
+              structureContainer = fields [3] : ServiceInterfaceField [33] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = ServiceInterfaceField
+                  refId = /ara/com/testing/Test_CustomSerializationSize/CustomField
+                  contextKey = CustomField
+                  structureNode = ServiceInterfaceField [33] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = hasGetter
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasGetter [1] : bool
+                      values = [true]
+                    }
+                    attribute = {
+                      name = hasSetter
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasSetter [3] : bool
+                      values = [true]
+                    }
+                    attribute = {
+                      name = hasNotifier
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasNotifier [2] : bool
+                      values = [true]
+                    }
+                  }
+                }
+              }
+            }
+            container = {
+              name = events
+              contextKey = []
+              many = true
+              structureContainer = events [4] : ServiceInterfaceEvent [34] : ARPATH
+              datanodes = {
+                node = {
+                  name = ServiceInterfaceEvent
+                  refId = /ara/com/testing/Test_CustomSerializationSize/CustomEvent
+                  contextKey = /ara/com/testing/Test_CustomSerializationSize/CustomEvent
+                  structureNode = ServiceInterfaceEvent [34] : ARPATH
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [CustomEvent]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = ServiceInterface
+          refId = /ara/com/testing/Test_DefaultSerializationSize
+          contextKey = /ara/com/testing/Test_DefaultSerializationSize
+          structureNode = ServiceInterface [30] : ARPATH
+          containers = {
+            container = {
+              name = fields
+              contextKey = []
+              many = true
+              structureContainer = fields [3] : ServiceInterfaceField [33] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = ServiceInterfaceField
+                  refId = /ara/com/testing/Test_DefaultSerializationSize/DefaultField
+                  contextKey = DefaultField
+                  structureNode = ServiceInterfaceField [33] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = hasGetter
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasGetter [1] : bool
+                      values = [true]
+                    }
+                    attribute = {
+                      name = hasSetter
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasSetter [3] : bool
+                      values = [true]
+                    }
+                    attribute = {
+                      name = hasNotifier
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasNotifier [2] : bool
+                      values = [true]
+                    }
+                  }
+                }
+              }
+            }
+            container = {
+              name = events
+              contextKey = []
+              many = true
+              structureContainer = events [4] : ServiceInterfaceEvent [34] : ARPATH
+              datanodes = {
+                node = {
+                  name = ServiceInterfaceEvent
+                  refId = /ara/com/testing/Test_DefaultSerializationSize/DefaultEvent
+                  contextKey = /ara/com/testing/Test_DefaultSerializationSize/DefaultEvent
+                  structureNode = ServiceInterfaceEvent [34] : ARPATH
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [DefaultEvent]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = ServiceInterface
+          refId = /ara/com/testing/Test_Field
+          contextKey = /ara/com/testing/Test_Field
+          structureNode = ServiceInterface [30] : ARPATH
+          containers = {
+            container = {
+              name = fields
+              contextKey = []
+              many = true
+              structureContainer = fields [3] : ServiceInterfaceField [33] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = ServiceInterfaceField
+                  refId = /ara/com/testing/Test_Field/FieldOnlyNotify
+                  contextKey = FieldOnlyNotify
+                  structureNode = ServiceInterfaceField [33] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = hasGetter
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasGetter [1] : bool
+                      values = [false]
+                    }
+                    attribute = {
+                      name = hasSetter
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasSetter [3] : bool
+                      values = [false]
+                    }
+                    attribute = {
+                      name = hasNotifier
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasNotifier [2] : bool
+                      values = [true]
+                    }
+                  }
+                }
+                node = {
+                  name = ServiceInterfaceField
+                  refId = /ara/com/testing/Test_Field/FieldOnlySet
+                  contextKey = FieldOnlySet
+                  structureNode = ServiceInterfaceField [33] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = hasGetter
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasGetter [1] : bool
+                      values = [false]
+                    }
+                    attribute = {
+                      name = hasSetter
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasSetter [3] : bool
+                      values = [true]
+                    }
+                    attribute = {
+                      name = hasNotifier
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasNotifier [2] : bool
+                      values = [false]
+                    }
+                  }
+                }
+                node = {
+                  name = ServiceInterfaceField
+                  refId = /ara/com/testing/Test_Field/FieldOnlyGet
+                  contextKey = FieldOnlyGet
+                  structureNode = ServiceInterfaceField [33] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = hasGetter
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasGetter [1] : bool
+                      values = [true]
+                    }
+                    attribute = {
+                      name = hasSetter
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasSetter [3] : bool
+                      values = [false]
+                    }
+                    attribute = {
+                      name = hasNotifier
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasNotifier [2] : bool
+                      values = [false]
+                    }
+                  }
+                }
+                node = {
+                  name = ServiceInterfaceField
+                  refId = /ara/com/testing/Test_Field/FieldGetSet
+                  contextKey = FieldGetSet
+                  structureNode = ServiceInterfaceField [33] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = hasGetter
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasGetter [1] : bool
+                      values = [true]
+                    }
+                    attribute = {
+                      name = hasSetter
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasSetter [3] : bool
+                      values = [true]
+                    }
+                    attribute = {
+                      name = hasNotifier
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasNotifier [2] : bool
+                      values = [false]
+                    }
+                  }
+                }
+                node = {
+                  name = ServiceInterfaceField
+                  refId = /ara/com/testing/Test_Field/FieldGetSetNotify
+                  contextKey = FieldGetSetNotify
+                  structureNode = ServiceInterfaceField [33] : SHORTNAME
+                  attributes = {
+                    attribute = {
+                      name = hasGetter
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasGetter [1] : bool
+                      values = [true]
+                    }
+                    attribute = {
+                      name = hasSetter
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasSetter [3] : bool
+                      values = [true]
+                    }
+                    attribute = {
+                      name = hasNotifier
+                      datatype = bool
+                      enumtype = null
+                      many = false
+                      structureAttribute = hasNotifier [2] : bool
+                      values = [true]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = ServiceInterface
+          refId = /ara/com/testing/Test_Method
+          contextKey = /ara/com/testing/Test_Method
+          structureNode = ServiceInterface [30] : ARPATH
+        }
+        node = {
+          name = ServiceInterface
+          refId = /ara/com/testing/Test_S2SSecOC
+          contextKey = /ara/com/testing/Test_S2SSecOC
+          structureNode = ServiceInterface [30] : ARPATH
+          containers = {
+            container = {
+              name = events
+              contextKey = []
+              many = true
+              structureContainer = events [4] : ServiceInterfaceEvent [34] : ARPATH
+              datanodes = {
+                node = {
+                  name = ServiceInterfaceEvent
+                  refId = /ara/com/testing/Test_S2SSecOC/S2SPrimitiveEvent
+                  contextKey = /ara/com/testing/Test_S2SSecOC/S2SPrimitiveEvent
+                  structureNode = ServiceInterfaceEvent [34] : ARPATH
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [S2SPrimitiveEvent]
+                    }
+                  }
+                }
+                node = {
+                  name = ServiceInterfaceEvent
+                  refId = /ara/com/testing/Test_S2SSecOC/S2SStructEvent
+                  contextKey = /ara/com/testing/Test_S2SSecOC/S2SStructEvent
+                  structureNode = ServiceInterfaceEvent [34] : ARPATH
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [S2SStructEvent]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = ServiceInterface
+          refId = /ara/com/testing/Test_SomeipSecOC
+          contextKey = /ara/com/testing/Test_SomeipSecOC
+          structureNode = ServiceInterface [30] : ARPATH
+          containers = {
+            container = {
+              name = events
+              contextKey = []
+              many = true
+              structureContainer = events [4] : ServiceInterfaceEvent [34] : ARPATH
+              datanodes = {
+                node = {
+                  name = ServiceInterfaceEvent
+                  refId = /ara/com/testing/Test_SomeipSecOC/SecOCEventTCP
+                  contextKey = /ara/com/testing/Test_SomeipSecOC/SecOCEventTCP
+                  structureNode = ServiceInterfaceEvent [34] : ARPATH
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [SecOCEventTCP]
+                    }
+                  }
+                }
+                node = {
+                  name = ServiceInterfaceEvent
+                  refId = /ara/com/testing/Test_SomeipSecOC/SecOCEventUDP
+                  contextKey = /ara/com/testing/Test_SomeipSecOC/SecOCEventUDP
+                  structureNode = ServiceInterfaceEvent [34] : ARPATH
+                  attributes = {
+                    attribute = {
+                      name = shortName
+                      datatype = string
+                      enumtype = null
+                      many = false
+                      structureAttribute = shortName [1] : string
+                      values = [SecOCEventUDP]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = ComSecOcToCryptoKeySlotMappings
+      contextKey = []
+      many = true
+      structureContainer = ComSecOcToCryptoKeySlotMappings [6] : ComSecOcToCryptoKeySlotMapping [60] : ARPATH
+      datanodes = {
+        node = {
+          name = ComSecOcToCryptoKeySlotMapping
+          refId = /FCInteractions/providedSomeipSecOCTCPMapping
+          contextKey = /FCInteractions/providedSomeipSecOCTCPMapping
+          structureNode = ComSecOcToCryptoKeySlotMapping [60] : ARPATH
+          attributes = {
+            attribute = {
+              name = key_slot
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = key_slot [2] : string
+              values = [com_secoc_symkey]
+            }
+            attribute = {
+              name = crypto_provider
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = crypto_provider [1] : string
+              values = [wolfssl]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceElementSecureComConfig
+              refIds = [/ara/com/testing/ServiceInstances/PSSI_SomeipSecOC/providedSomeipSecOCTCP]
+              contextKey = [/ara/com/testing/ServiceInstances/PSSI_SomeipSecOC/providedSomeipSecOCTCP]
+              many = false
+              structureAssociation = serviceElementSecureComConfig [3] : ServiceInterfaceElementSecureComConfig [65] : ARPATH
+              datanodes = {
+                ref = ServiceInterfaceElementSecureComConfig [/ara/com/testing/ServiceInstances/PSSI_SomeipSecOC/providedSomeipSecOCTCP] : ServiceInterfaceElementSecureComConfig [65] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = ComSecOcToCryptoKeySlotMapping
+          refId = /FCInteractions/requiredSomeipSecOCTCPMapping
+          contextKey = /FCInteractions/requiredSomeipSecOCTCPMapping
+          structureNode = ComSecOcToCryptoKeySlotMapping [60] : ARPATH
+          attributes = {
+            attribute = {
+              name = key_slot
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = key_slot [2] : string
+              values = [com_secoc_symkey]
+            }
+            attribute = {
+              name = crypto_provider
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = crypto_provider [1] : string
+              values = [wolfssl]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceElementSecureComConfig
+              refIds = [/ara/com/testing/ServiceInstances/RSSI_SomeipSecOC/requiredSomeipSecOCTCP]
+              contextKey = [/ara/com/testing/ServiceInstances/RSSI_SomeipSecOC/requiredSomeipSecOCTCP]
+              many = false
+              structureAssociation = serviceElementSecureComConfig [3] : ServiceInterfaceElementSecureComConfig [65] : ARPATH
+              datanodes = {
+                ref = ServiceInterfaceElementSecureComConfig [/ara/com/testing/ServiceInstances/RSSI_SomeipSecOC/requiredSomeipSecOCTCP] : ServiceInterfaceElementSecureComConfig [65] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = ComSecOcToCryptoKeySlotMapping
+          refId = /FCInteractions/providedS2SPrimitiveMapping
+          contextKey = /FCInteractions/providedS2SPrimitiveMapping
+          structureNode = ComSecOcToCryptoKeySlotMapping [60] : ARPATH
+          attributes = {
+            attribute = {
+              name = key_slot
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = key_slot [2] : string
+              values = [com_secoc_symkey]
+            }
+            attribute = {
+              name = crypto_provider
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = crypto_provider [1] : string
+              values = [wolfssl]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceElementSecureComConfig
+              refIds = [/ara/com/testing/ServiceInstances/PSSI_S2SSecOC/providedS2SPrimitive]
+              contextKey = [/ara/com/testing/ServiceInstances/PSSI_S2SSecOC/providedS2SPrimitive]
+              many = false
+              structureAssociation = serviceElementSecureComConfig [3] : ServiceInterfaceElementSecureComConfig [65] : ARPATH
+              datanodes = {
+                ref = ServiceInterfaceElementSecureComConfig [/ara/com/testing/ServiceInstances/PSSI_S2SSecOC/providedS2SPrimitive] : ServiceInterfaceElementSecureComConfig [65] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = ComSecOcToCryptoKeySlotMapping
+          refId = /FCInteractions/requiredS2SPrimitiveMapping
+          contextKey = /FCInteractions/requiredS2SPrimitiveMapping
+          structureNode = ComSecOcToCryptoKeySlotMapping [60] : ARPATH
+          attributes = {
+            attribute = {
+              name = key_slot
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = key_slot [2] : string
+              values = [com_secoc_symkey]
+            }
+            attribute = {
+              name = crypto_provider
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = crypto_provider [1] : string
+              values = [wolfssl]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceElementSecureComConfig
+              refIds = [/ara/com/testing/ServiceInstances/RSSI_S2SSecOC/requiredS2SPrimitive]
+              contextKey = [/ara/com/testing/ServiceInstances/RSSI_S2SSecOC/requiredS2SPrimitive]
+              many = false
+              structureAssociation = serviceElementSecureComConfig [3] : ServiceInterfaceElementSecureComConfig [65] : ARPATH
+              datanodes = {
+                ref = ServiceInterfaceElementSecureComConfig [/ara/com/testing/ServiceInstances/RSSI_S2SSecOC/requiredS2SPrimitive] : ServiceInterfaceElementSecureComConfig [65] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = ComSecOcToCryptoKeySlotMapping
+          refId = /FCInteractions/providedS2SStructMapping
+          contextKey = /FCInteractions/providedS2SStructMapping
+          structureNode = ComSecOcToCryptoKeySlotMapping [60] : ARPATH
+          attributes = {
+            attribute = {
+              name = key_slot
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = key_slot [2] : string
+              values = [com_secoc_symkey]
+            }
+            attribute = {
+              name = crypto_provider
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = crypto_provider [1] : string
+              values = [wolfssl]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceElementSecureComConfig
+              refIds = [/ara/com/testing/ServiceInstances/PSSI_S2SSecOC/providedS2SStruct]
+              contextKey = [/ara/com/testing/ServiceInstances/PSSI_S2SSecOC/providedS2SStruct]
+              many = false
+              structureAssociation = serviceElementSecureComConfig [3] : ServiceInterfaceElementSecureComConfig [65] : ARPATH
+              datanodes = {
+                ref = ServiceInterfaceElementSecureComConfig [/ara/com/testing/ServiceInstances/PSSI_S2SSecOC/providedS2SStruct] : ServiceInterfaceElementSecureComConfig [65] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = ComSecOcToCryptoKeySlotMapping
+          refId = /FCInteractions/requiredS2SStructMapping
+          contextKey = /FCInteractions/requiredS2SStructMapping
+          structureNode = ComSecOcToCryptoKeySlotMapping [60] : ARPATH
+          attributes = {
+            attribute = {
+              name = key_slot
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = key_slot [2] : string
+              values = [com_secoc_symkey]
+            }
+            attribute = {
+              name = crypto_provider
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = crypto_provider [1] : string
+              values = [wolfssl]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceElementSecureComConfig
+              refIds = [/ara/com/testing/ServiceInstances/RSSI_S2SSecOC/requiredS2SStruct]
+              contextKey = [/ara/com/testing/ServiceInstances/RSSI_S2SSecOC/requiredS2SStruct]
+              many = false
+              structureAssociation = serviceElementSecureComConfig [3] : ServiceInterfaceElementSecureComConfig [65] : ARPATH
+              datanodes = {
+                ref = ServiceInterfaceElementSecureComConfig [/ara/com/testing/ServiceInstances/RSSI_S2SSecOC/requiredS2SStruct] : ServiceInterfaceElementSecureComConfig [65] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = ComSecOcToCryptoKeySlotMapping
+          refId = /FCInteractions/requiredSomeipSecOCUDPMapping
+          contextKey = /FCInteractions/requiredSomeipSecOCUDPMapping
+          structureNode = ComSecOcToCryptoKeySlotMapping [60] : ARPATH
+          attributes = {
+            attribute = {
+              name = key_slot
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = key_slot [2] : string
+              values = [com_secoc_symkey]
+            }
+            attribute = {
+              name = crypto_provider
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = crypto_provider [1] : string
+              values = [wolfssl]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceElementSecureComConfig
+              refIds = [/ara/com/testing/ServiceInstances/RSSI_SomeipSecOC/requiredSomeipSecOCUDP]
+              contextKey = [/ara/com/testing/ServiceInstances/RSSI_SomeipSecOC/requiredSomeipSecOCUDP]
+              many = false
+              structureAssociation = serviceElementSecureComConfig [3] : ServiceInterfaceElementSecureComConfig [65] : ARPATH
+              datanodes = {
+                ref = ServiceInterfaceElementSecureComConfig [/ara/com/testing/ServiceInstances/RSSI_SomeipSecOC/requiredSomeipSecOCUDP] : ServiceInterfaceElementSecureComConfig [65] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = ComSecOcToCryptoKeySlotMapping
+          refId = /FCInteractions/providedSomeipSecOCUDPMapping
+          contextKey = /FCInteractions/providedSomeipSecOCUDPMapping
+          structureNode = ComSecOcToCryptoKeySlotMapping [60] : ARPATH
+          attributes = {
+            attribute = {
+              name = key_slot
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = key_slot [2] : string
+              values = [com_secoc_symkey]
+            }
+            attribute = {
+              name = crypto_provider
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = crypto_provider [1] : string
+              values = [wolfssl]
+            }
+          }
+          associations = [
+            association = {
+              name = serviceElementSecureComConfig
+              refIds = [/ara/com/testing/ServiceInstances/PSSI_SomeipSecOC/providedSomeipSecOCUDP]
+              contextKey = [/ara/com/testing/ServiceInstances/PSSI_SomeipSecOC/providedSomeipSecOCUDP]
+              many = false
+              structureAssociation = serviceElementSecureComConfig [3] : ServiceInterfaceElementSecureComConfig [65] : ARPATH
+              datanodes = {
+                ref = ServiceInterfaceElementSecureComConfig [/ara/com/testing/ServiceInstances/PSSI_SomeipSecOC/providedSomeipSecOCUDP] : ServiceInterfaceElementSecureComConfig [65] : ARPATH
+              }
+            }
+          ]
+        }
+      }
+    }
+    container = {
+      name = SecOcSecureComProps
+      contextKey = []
+      many = true
+      structureContainer = SecOcSecureComProps [7] : SecOcSecureComProps [70] : ARPATH
+      datanodes = {
+        node = {
+          name = SecOcSecureComProps
+          refId = /SecureComProps/UDPSecOcSecureComProps
+          contextKey = /SecureComProps/UDPSecOcSecureComProps
+          structureNode = SecOcSecureComProps [70] : ARPATH
+          attributes = {
+            attribute = {
+              name = authAlgorithm
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = authAlgorithm [1] : string
+              values = [CMAC/AES-128]
+            }
+            attribute = {
+              name = authInfoTxLength
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = authInfoTxLength [2] : uint
+              values = [16]
+            }
+            attribute = {
+              name = freshnessValueLength
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = freshnessValueLength [3] : uint
+              values = [8]
+            }
+            attribute = {
+              name = freshnessValueTxLength
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = freshnessValueTxLength [4] : uint
+              values = [8]
+            }
+            attribute = {
+              name = authenticationBuildAttempts
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = authenticationBuildAttempts [5] : uint
+              values = [1]
+            }
+            attribute = {
+              name = authenticationRetries
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = authenticationRetries [6] : uint
+              values = [1]
+            }
+          }
+        }
+        node = {
+          name = SecOcSecureComProps
+          refId = /SecureComProps/TCPSecOcSecureComProps
+          contextKey = /SecureComProps/TCPSecOcSecureComProps
+          structureNode = SecOcSecureComProps [70] : ARPATH
+          attributes = {
+            attribute = {
+              name = authAlgorithm
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = authAlgorithm [1] : string
+              values = [CMAC/AES-128]
+            }
+            attribute = {
+              name = authInfoTxLength
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = authInfoTxLength [2] : uint
+              values = [32]
+            }
+            attribute = {
+              name = freshnessValueLength
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = freshnessValueLength [3] : uint
+              values = [16]
+            }
+            attribute = {
+              name = freshnessValueTxLength
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = freshnessValueTxLength [4] : uint
+              values = [16]
+            }
+            attribute = {
+              name = authenticationBuildAttempts
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = authenticationBuildAttempts [5] : uint
+              values = [5]
+            }
+            attribute = {
+              name = authenticationRetries
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = authenticationRetries [6] : uint
+              values = [7]
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = SomeipServiceInstanceToMachineMappings
+      contextKey = []
+      many = true
+      structureContainer = SomeipServiceInstanceToMachineMappings [8] : SomeipServiceInstanceToMachineMapping [75] : ARPATH
+      datanodes = {
+        node = {
+          name = SomeipServiceInstanceToMachineMapping
+          refId = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_0_SSITMM
+          contextKey = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_0_SSITMM
+          structureNode = SomeipServiceInstanceToMachineMapping [75] : ARPATH
+          containers = {
+            container = {
+              name = serviceInstances
+              contextKey = []
+              many = true
+              structureContainer = serviceInstances [1] : ServiceInstanceRef [76] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = ServiceInstanceRef
+                  refId = /ara/com/testing/ServiceInstances/PSSI_CustomSerializationSize
+                  contextKey = PSSI_CustomSerializationSize
+                  structureNode = ServiceInstanceRef [76] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = serviceInstance
+                      refIds = [/ara/com/testing/ServiceInstances/PSSI_CustomSerializationSize]
+                      contextKey = [/ara/com/testing/ServiceInstances/PSSI_CustomSerializationSize]
+                      many = false
+                      structureAssociation = serviceInstance [1] : SomeipServiceInstance [50] : ARPATH
+                      datanodes = {
+                        ref = SomeipServiceInstance [/ara/com/testing/ServiceInstances/PSSI_CustomSerializationSize] : SomeipServiceInstance [50] : ARPATH
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = SomeipServiceInstanceToMachineMapping
+          refId = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_0_SSITMM_1
+          contextKey = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_0_SSITMM_1
+          structureNode = SomeipServiceInstanceToMachineMapping [75] : ARPATH
+          containers = {
+            container = {
+              name = serviceInstances
+              contextKey = []
+              many = true
+              structureContainer = serviceInstances [1] : ServiceInstanceRef [76] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = ServiceInstanceRef
+                  refId = /ara/com/testing/ServiceInstances/PSSI_DefaultSerializationSize
+                  contextKey = PSSI_DefaultSerializationSize
+                  structureNode = ServiceInstanceRef [76] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = serviceInstance
+                      refIds = [/ara/com/testing/ServiceInstances/PSSI_DefaultSerializationSize]
+                      contextKey = [/ara/com/testing/ServiceInstances/PSSI_DefaultSerializationSize]
+                      many = false
+                      structureAssociation = serviceInstance [1] : SomeipServiceInstance [50] : ARPATH
+                      datanodes = {
+                        ref = SomeipServiceInstance [/ara/com/testing/ServiceInstances/PSSI_DefaultSerializationSize] : SomeipServiceInstance [50] : ARPATH
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = SomeipServiceInstanceToMachineMapping
+          refId = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_0_SSITMM_2
+          contextKey = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_0_SSITMM_2
+          structureNode = SomeipServiceInstanceToMachineMapping [75] : ARPATH
+          containers = {
+            container = {
+              name = serviceInstances
+              contextKey = []
+              many = true
+              structureContainer = serviceInstances [1] : ServiceInstanceRef [76] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = ServiceInstanceRef
+                  refId = /ara/com/testing/ServiceInstances/PSSI_Field
+                  contextKey = PSSI_Field
+                  structureNode = ServiceInstanceRef [76] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = serviceInstance
+                      refIds = [/ara/com/testing/ServiceInstances/PSSI_Field]
+                      contextKey = [/ara/com/testing/ServiceInstances/PSSI_Field]
+                      many = false
+                      structureAssociation = serviceInstance [1] : SomeipServiceInstance [50] : ARPATH
+                      datanodes = {
+                        ref = SomeipServiceInstance [/ara/com/testing/ServiceInstances/PSSI_Field] : SomeipServiceInstance [50] : ARPATH
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = SomeipServiceInstanceToMachineMapping
+          refId = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_0_SSITMM_3
+          contextKey = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_0_SSITMM_3
+          structureNode = SomeipServiceInstanceToMachineMapping [75] : ARPATH
+          containers = {
+            container = {
+              name = serviceInstances
+              contextKey = []
+              many = true
+              structureContainer = serviceInstances [1] : ServiceInstanceRef [76] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = ServiceInstanceRef
+                  refId = /ara/com/testing/ServiceInstances/PSSI_Method
+                  contextKey = PSSI_Method
+                  structureNode = ServiceInstanceRef [76] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = serviceInstance
+                      refIds = [/ara/com/testing/ServiceInstances/PSSI_Method]
+                      contextKey = [/ara/com/testing/ServiceInstances/PSSI_Method]
+                      many = false
+                      structureAssociation = serviceInstance [1] : SomeipServiceInstance [50] : ARPATH
+                      datanodes = {
+                        ref = SomeipServiceInstance [/ara/com/testing/ServiceInstances/PSSI_Method] : SomeipServiceInstance [50] : ARPATH
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = SomeipServiceInstanceToMachineMapping
+          refId = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_0_SSITMM_4
+          contextKey = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_0_SSITMM_4
+          structureNode = SomeipServiceInstanceToMachineMapping [75] : ARPATH
+          associations = [
+            association = {
+              name = secureUdp
+              refIds = [/SecureComProps/UDPSecOcSecureComProps]
+              contextKey = [/SecureComProps/UDPSecOcSecureComProps]
+              many = false
+              structureAssociation = secureUdp [3] : SecOcSecureComProps [70] : ARPATH
+              datanodes = {
+                ref = SecOcSecureComProps [/SecureComProps/UDPSecOcSecureComProps] : SecOcSecureComProps [70] : ARPATH
+              }
+            }
+          ]
+          containers = {
+            container = {
+              name = serviceInstances
+              contextKey = []
+              many = true
+              structureContainer = serviceInstances [1] : ServiceInstanceRef [76] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = ServiceInstanceRef
+                  refId = /ara/com/testing/ServiceInstances/PSSI_S2SSecOC
+                  contextKey = PSSI_S2SSecOC
+                  structureNode = ServiceInstanceRef [76] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = serviceInstance
+                      refIds = [/ara/com/testing/ServiceInstances/PSSI_S2SSecOC]
+                      contextKey = [/ara/com/testing/ServiceInstances/PSSI_S2SSecOC]
+                      many = false
+                      structureAssociation = serviceInstance [1] : SomeipServiceInstance [50] : ARPATH
+                      datanodes = {
+                        ref = SomeipServiceInstance [/ara/com/testing/ServiceInstances/PSSI_S2SSecOC] : SomeipServiceInstance [50] : ARPATH
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = SomeipServiceInstanceToMachineMapping
+          refId = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_0_SSITMM_5
+          contextKey = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_0_SSITMM_5
+          structureNode = SomeipServiceInstanceToMachineMapping [75] : ARPATH
+          associations = [
+            association = {
+              name = secureTcp
+              refIds = [/SecureComProps/TCPSecOcSecureComProps]
+              contextKey = [/SecureComProps/TCPSecOcSecureComProps]
+              many = false
+              structureAssociation = secureTcp [2] : SecOcSecureComProps [70] : ARPATH
+              datanodes = {
+                ref = SecOcSecureComProps [/SecureComProps/TCPSecOcSecureComProps] : SecOcSecureComProps [70] : ARPATH
+              }
+            }
+            association = {
+              name = secureUdp
+              refIds = [/SecureComProps/UDPSecOcSecureComProps]
+              contextKey = [/SecureComProps/UDPSecOcSecureComProps]
+              many = false
+              structureAssociation = secureUdp [3] : SecOcSecureComProps [70] : ARPATH
+              datanodes = {
+                ref = SecOcSecureComProps [/SecureComProps/UDPSecOcSecureComProps] : SecOcSecureComProps [70] : ARPATH
+              }
+            }
+          ]
+          containers = {
+            container = {
+              name = serviceInstances
+              contextKey = []
+              many = true
+              structureContainer = serviceInstances [1] : ServiceInstanceRef [76] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = ServiceInstanceRef
+                  refId = /ara/com/testing/ServiceInstances/PSSI_SomeipSecOC
+                  contextKey = PSSI_SomeipSecOC
+                  structureNode = ServiceInstanceRef [76] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = serviceInstance
+                      refIds = [/ara/com/testing/ServiceInstances/PSSI_SomeipSecOC]
+                      contextKey = [/ara/com/testing/ServiceInstances/PSSI_SomeipSecOC]
+                      many = false
+                      structureAssociation = serviceInstance [1] : SomeipServiceInstance [50] : ARPATH
+                      datanodes = {
+                        ref = SomeipServiceInstance [/ara/com/testing/ServiceInstances/PSSI_SomeipSecOC] : SomeipServiceInstance [50] : ARPATH
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = SomeipServiceInstanceToMachineMapping
+          refId = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_1_SSITMM
+          contextKey = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_1_SSITMM
+          structureNode = SomeipServiceInstanceToMachineMapping [75] : ARPATH
+          containers = {
+            container = {
+              name = serviceInstances
+              contextKey = []
+              many = true
+              structureContainer = serviceInstances [1] : ServiceInstanceRef [76] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = ServiceInstanceRef
+                  refId = /ara/com/testing/ServiceInstances/RSSI_CustomSerializationSize
+                  contextKey = RSSI_CustomSerializationSize
+                  structureNode = ServiceInstanceRef [76] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = serviceInstance
+                      refIds = [/ara/com/testing/ServiceInstances/RSSI_CustomSerializationSize]
+                      contextKey = [/ara/com/testing/ServiceInstances/RSSI_CustomSerializationSize]
+                      many = false
+                      structureAssociation = serviceInstance [1] : SomeipServiceInstance [50] : ARPATH
+                      datanodes = {
+                        ref = SomeipServiceInstance [/ara/com/testing/ServiceInstances/RSSI_CustomSerializationSize] : SomeipServiceInstance [50] : ARPATH
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = SomeipServiceInstanceToMachineMapping
+          refId = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_1_SSITMM_1
+          contextKey = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_1_SSITMM_1
+          structureNode = SomeipServiceInstanceToMachineMapping [75] : ARPATH
+          containers = {
+            container = {
+              name = serviceInstances
+              contextKey = []
+              many = true
+              structureContainer = serviceInstances [1] : ServiceInstanceRef [76] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = ServiceInstanceRef
+                  refId = /ara/com/testing/ServiceInstances/RSSI_DefaultSerializationSize
+                  contextKey = RSSI_DefaultSerializationSize
+                  structureNode = ServiceInstanceRef [76] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = serviceInstance
+                      refIds = [/ara/com/testing/ServiceInstances/RSSI_DefaultSerializationSize]
+                      contextKey = [/ara/com/testing/ServiceInstances/RSSI_DefaultSerializationSize]
+                      many = false
+                      structureAssociation = serviceInstance [1] : SomeipServiceInstance [50] : ARPATH
+                      datanodes = {
+                        ref = SomeipServiceInstance [/ara/com/testing/ServiceInstances/RSSI_DefaultSerializationSize] : SomeipServiceInstance [50] : ARPATH
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = SomeipServiceInstanceToMachineMapping
+          refId = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_1_SSITMM_2
+          contextKey = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_1_SSITMM_2
+          structureNode = SomeipServiceInstanceToMachineMapping [75] : ARPATH
+          containers = {
+            container = {
+              name = serviceInstances
+              contextKey = []
+              many = true
+              structureContainer = serviceInstances [1] : ServiceInstanceRef [76] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = ServiceInstanceRef
+                  refId = /ara/com/testing/ServiceInstances/RSSI_Field
+                  contextKey = RSSI_Field
+                  structureNode = ServiceInstanceRef [76] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = serviceInstance
+                      refIds = [/ara/com/testing/ServiceInstances/RSSI_Field]
+                      contextKey = [/ara/com/testing/ServiceInstances/RSSI_Field]
+                      many = false
+                      structureAssociation = serviceInstance [1] : SomeipServiceInstance [50] : ARPATH
+                      datanodes = {
+                        ref = SomeipServiceInstance [/ara/com/testing/ServiceInstances/RSSI_Field] : SomeipServiceInstance [50] : ARPATH
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = SomeipServiceInstanceToMachineMapping
+          refId = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_1_SSITMM_3
+          contextKey = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_1_SSITMM_3
+          structureNode = SomeipServiceInstanceToMachineMapping [75] : ARPATH
+          containers = {
+            container = {
+              name = serviceInstances
+              contextKey = []
+              many = true
+              structureContainer = serviceInstances [1] : ServiceInstanceRef [76] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = ServiceInstanceRef
+                  refId = /ara/com/testing/ServiceInstances/RSSI_Method
+                  contextKey = RSSI_Method
+                  structureNode = ServiceInstanceRef [76] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = serviceInstance
+                      refIds = [/ara/com/testing/ServiceInstances/RSSI_Method]
+                      contextKey = [/ara/com/testing/ServiceInstances/RSSI_Method]
+                      many = false
+                      structureAssociation = serviceInstance [1] : SomeipServiceInstance [50] : ARPATH
+                      datanodes = {
+                        ref = SomeipServiceInstance [/ara/com/testing/ServiceInstances/RSSI_Method] : SomeipServiceInstance [50] : ARPATH
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = SomeipServiceInstanceToMachineMapping
+          refId = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_1_SSITMM_4
+          contextKey = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_1_SSITMM_4
+          structureNode = SomeipServiceInstanceToMachineMapping [75] : ARPATH
+          associations = [
+            association = {
+              name = secureUdp
+              refIds = [/SecureComProps/UDPSecOcSecureComProps]
+              contextKey = [/SecureComProps/UDPSecOcSecureComProps]
+              many = false
+              structureAssociation = secureUdp [3] : SecOcSecureComProps [70] : ARPATH
+              datanodes = {
+                ref = SecOcSecureComProps [/SecureComProps/UDPSecOcSecureComProps] : SecOcSecureComProps [70] : ARPATH
+              }
+            }
+          ]
+          containers = {
+            container = {
+              name = serviceInstances
+              contextKey = []
+              many = true
+              structureContainer = serviceInstances [1] : ServiceInstanceRef [76] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = ServiceInstanceRef
+                  refId = /ara/com/testing/ServiceInstances/RSSI_S2SSecOC
+                  contextKey = RSSI_S2SSecOC
+                  structureNode = ServiceInstanceRef [76] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = serviceInstance
+                      refIds = [/ara/com/testing/ServiceInstances/RSSI_S2SSecOC]
+                      contextKey = [/ara/com/testing/ServiceInstances/RSSI_S2SSecOC]
+                      many = false
+                      structureAssociation = serviceInstance [1] : SomeipServiceInstance [50] : ARPATH
+                      datanodes = {
+                        ref = SomeipServiceInstance [/ara/com/testing/ServiceInstances/RSSI_S2SSecOC] : SomeipServiceInstance [50] : ARPATH
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = SomeipServiceInstanceToMachineMapping
+          refId = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_1_SSITMM_5
+          contextKey = /ara/com/testing/ServiceInstanceToMachineMappings/MachineDesign_1_SSITMM_5
+          structureNode = SomeipServiceInstanceToMachineMapping [75] : ARPATH
+          associations = [
+            association = {
+              name = secureTcp
+              refIds = [/SecureComProps/TCPSecOcSecureComProps]
+              contextKey = [/SecureComProps/TCPSecOcSecureComProps]
+              many = false
+              structureAssociation = secureTcp [2] : SecOcSecureComProps [70] : ARPATH
+              datanodes = {
+                ref = SecOcSecureComProps [/SecureComProps/TCPSecOcSecureComProps] : SecOcSecureComProps [70] : ARPATH
+              }
+            }
+            association = {
+              name = secureUdp
+              refIds = [/SecureComProps/UDPSecOcSecureComProps]
+              contextKey = [/SecureComProps/UDPSecOcSecureComProps]
+              many = false
+              structureAssociation = secureUdp [3] : SecOcSecureComProps [70] : ARPATH
+              datanodes = {
+                ref = SecOcSecureComProps [/SecureComProps/UDPSecOcSecureComProps] : SecOcSecureComProps [70] : ARPATH
+              }
+            }
+          ]
+          containers = {
+            container = {
+              name = serviceInstances
+              contextKey = []
+              many = true
+              structureContainer = serviceInstances [1] : ServiceInstanceRef [76] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = ServiceInstanceRef
+                  refId = /ara/com/testing/ServiceInstances/RSSI_SomeipSecOC
+                  contextKey = RSSI_SomeipSecOC
+                  structureNode = ServiceInstanceRef [76] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = serviceInstance
+                      refIds = [/ara/com/testing/ServiceInstances/RSSI_SomeipSecOC]
+                      contextKey = [/ara/com/testing/ServiceInstances/RSSI_SomeipSecOC]
+                      many = false
+                      structureAssociation = serviceInstance [1] : SomeipServiceInstance [50] : ARPATH
+                      datanodes = {
+                        ref = SomeipServiceInstance [/ara/com/testing/ServiceInstances/RSSI_SomeipSecOC] : SomeipServiceInstance [50] : ARPATH
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = ISignalTriggerings
+      contextKey = []
+      many = true
+      structureContainer = ISignalTriggerings [9] : ISignalTriggering [80] : ARPATH
+      datanodes = {
+        node = {
+          name = ISignalTriggering
+          refId = /CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_1
+          contextKey = /CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_1
+          structureNode = ISignalTriggering [80] : ARPATH
+          attributes = {
+            attribute = {
+              name = shortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = shortName [1] : string
+              values = [ISignalTriggering_1]
+            }
+          }
+        }
+        node = {
+          name = ISignalTriggering
+          refId = /CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_2
+          contextKey = /CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_2
+          structureNode = ISignalTriggering [80] : ARPATH
+          attributes = {
+            attribute = {
+              name = shortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = shortName [1] : string
+              values = [ISignalTriggering_2]
+            }
+          }
+        }
+        node = {
+          name = ISignalTriggering
+          refId = /CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_3
+          contextKey = /CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_3
+          structureNode = ISignalTriggering [80] : ARPATH
+          attributes = {
+            attribute = {
+              name = shortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = shortName [1] : string
+              values = [ISignalTriggering_3]
+            }
+          }
+        }
+        node = {
+          name = ISignalTriggering
+          refId = /CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_4
+          contextKey = /CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_4
+          structureNode = ISignalTriggering [80] : ARPATH
+          attributes = {
+            attribute = {
+              name = shortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = shortName [1] : string
+              values = [ISignalTriggering_4]
+            }
+          }
+        }
+        node = {
+          name = ISignalTriggering
+          refId = /CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_5
+          contextKey = /CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_5
+          structureNode = ISignalTriggering [80] : ARPATH
+          attributes = {
+            attribute = {
+              name = shortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = shortName [1] : string
+              values = [ISignalTriggering_5]
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = PduTriggerings
+      contextKey = []
+      many = true
+      structureContainer = PduTriggerings [10] : PduTriggering [81] : ARPATH
+      datanodes = {
+        node = {
+          name = PduTriggering
+          refId = /CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/PduTriggering1
+          contextKey = /CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/PduTriggering1
+          structureNode = PduTriggering [81] : ARPATH
+          containers = {
+            container = {
+              name = iSignalTriggeringsRefs
+              contextKey = []
+              many = true
+              structureContainer = iSignalTriggeringsRefs [1] : ISignalTriggeringRef [82] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = ISignalTriggeringRef
+                  refId = /CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/PduTriggering1/@iSignalTriggerings.-1
+                  contextKey = @iSignalTriggerings.-1
+                  structureNode = ISignalTriggeringRef [82] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = iSignalTriggering
+                      refIds = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_1]
+                      contextKey = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_1]
+                      many = false
+                      structureAssociation = iSignalTriggering [1] : ISignalTriggering [80] : ARPATH
+                      datanodes = {
+                        ref = ISignalTriggering [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_1] : ISignalTriggering [80] : ARPATH
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = PduTriggering
+          refId = /CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/PduTriggering2
+          contextKey = /CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/PduTriggering2
+          structureNode = PduTriggering [81] : ARPATH
+          containers = {
+            container = {
+              name = iSignalTriggeringsRefs
+              contextKey = []
+              many = true
+              structureContainer = iSignalTriggeringsRefs [1] : ISignalTriggeringRef [82] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = ISignalTriggeringRef
+                  refId = /CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/PduTriggering2/@iSignalTriggerings.-1
+                  contextKey = @iSignalTriggerings.-1
+                  structureNode = ISignalTriggeringRef [82] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = iSignalTriggering
+                      refIds = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_2]
+                      contextKey = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_2]
+                      many = false
+                      structureAssociation = iSignalTriggering [1] : ISignalTriggering [80] : ARPATH
+                      datanodes = {
+                        ref = ISignalTriggering [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_2] : ISignalTriggering [80] : ARPATH
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    container = {
+      name = SecuredIPdus
+      contextKey = []
+      many = true
+      structureContainer = SecuredIPdus [11] : SecuredIPdu [83] : ARPATH
+      datanodes = {
+        node = {
+          name = SecuredIPdu
+          refId = /S2S/SecuredIPdu1
+          contextKey = /S2S/SecuredIPdu1
+          structureNode = SecuredIPdu [83] : ARPATH
+          attributes = {
+            attribute = {
+              name = authInfoTxLength
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = authInfoTxLength [1] : uint
+              values = [32]
+            }
+            attribute = {
+              name = freshnessValueLength
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = freshnessValueLength [2] : uint
+              values = [32]
+            }
+            attribute = {
+              name = freshnessValueTxLength
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = freshnessValueTxLength [3] : uint
+              values = [48]
+            }
+            attribute = {
+              name = dataId
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = dataId [4] : uint
+              values = [99]
+            }
+            attribute = {
+              name = freshnessValueId
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = freshnessValueId [5] : uint
+              values = [101]
+            }
+            attribute = {
+              name = authenticationBuildAttempts
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = authenticationBuildAttempts [6] : uint
+              values = [10]
+            }
+            attribute = {
+              name = authenticationRetries
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = authenticationRetries [7] : uint
+              values = [10]
+            }
+          }
+          associations = [
+            association = {
+              name = payload
+              refIds = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/PduTriggering1]
+              contextKey = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/PduTriggering1]
+              many = false
+              structureAssociation = payload [8] : PduTriggering [81] : ARPATH
+              datanodes = {
+                ref = PduTriggering [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/PduTriggering1] : PduTriggering [81] : ARPATH
+              }
+            }
+          ]
+        }
+        node = {
+          name = SecuredIPdu
+          refId = /S2S/SecuredIPdu2
+          contextKey = /S2S/SecuredIPdu2
+          structureNode = SecuredIPdu [83] : ARPATH
+          attributes = {
+            attribute = {
+              name = authInfoTxLength
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = authInfoTxLength [1] : uint
+              values = [32]
+            }
+            attribute = {
+              name = freshnessValueLength
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = freshnessValueLength [2] : uint
+              values = [32]
+            }
+            attribute = {
+              name = freshnessValueTxLength
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = freshnessValueTxLength [3] : uint
+              values = [48]
+            }
+            attribute = {
+              name = dataId
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = dataId [4] : uint
+              values = [110]
+            }
+            attribute = {
+              name = freshnessValueId
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = freshnessValueId [5] : uint
+              values = [111]
+            }
+            attribute = {
+              name = authenticationBuildAttempts
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = authenticationBuildAttempts [6] : uint
+              values = [9]
+            }
+            attribute = {
+              name = authenticationRetries
+              datatype = uint
+              enumtype = null
+              many = false
+              structureAttribute = authenticationRetries [7] : uint
+              values = [9]
+            }
+          }
+          associations = [
+            association = {
+              name = payload
+              refIds = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/PduTriggering2]
+              contextKey = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/PduTriggering2]
+              many = false
+              structureAssociation = payload [8] : PduTriggering [81] : ARPATH
+              datanodes = {
+                ref = PduTriggering [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/PduTriggering2] : PduTriggering [81] : ARPATH
+              }
+            }
+          ]
+        }
+      }
+    }
+    container = {
+      name = ServiceInstanceToSignalMappings
+      contextKey = []
+      many = true
+      structureContainer = ServiceInstanceToSignalMappings [12] : ServiceInstanceToSignalMapping [84] : ARPATH
+      datanodes = {
+        node = {
+          name = ServiceInstanceToSignalMapping
+          refId = /S2S/ProvidedS2SMapping
+          contextKey = /S2S/ProvidedS2SMapping
+          structureNode = ServiceInstanceToSignalMapping [84] : ARPATH
+          associations = [
+            association = {
+              name = serviceInstance
+              refIds = [/ara/com/testing/ServiceInstances/PSSI_S2SSecOC]
+              contextKey = [/ara/com/testing/ServiceInstances/PSSI_S2SSecOC]
+              many = false
+              structureAssociation = serviceInstance [1] : SomeipServiceInstance [50] : ARPATH
+              datanodes = {
+                ref = SomeipServiceInstance [/ara/com/testing/ServiceInstances/PSSI_S2SSecOC] : SomeipServiceInstance [50] : ARPATH
+              }
+            }
+          ]
+          containers = {
+            container = {
+              name = signalBasedMappings
+              contextKey = []
+              many = true
+              structureContainer = signalBasedMappings [2] : SignalBasedEventElementToISignalTriggeringMapping [85] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = SignalBasedEventElementToISignalTriggeringMapping
+                  refId = /S2S/ProvidedS2SMapping/Sig1Event1
+                  contextKey = Sig1Event1
+                  structureNode = SignalBasedEventElementToISignalTriggeringMapping [85] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = iSignalTriggering
+                      refIds = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_1]
+                      contextKey = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_1]
+                      many = false
+                      structureAssociation = iSignalTriggering [1] : ISignalTriggering [80] : ARPATH
+                      datanodes = {
+                        ref = ISignalTriggering [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_1] : ISignalTriggering [80] : ARPATH
+                      }
+                    }
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/Test_S2SSecOC/S2SPrimitiveEvent]
+                      contextKey = [/ara/com/testing/Test_S2SSecOC/S2SPrimitiveEvent]
+                      many = false
+                      structureAssociation = event [2] : ServiceInterfaceEvent [34] : ARPATH
+                      datanodes = {
+                        ref = ServiceInterfaceEvent [/ara/com/testing/Test_S2SSecOC/S2SPrimitiveEvent] : ServiceInterfaceEvent [34] : ARPATH
+                      }
+                    }
+                  ]
+                }
+                node = {
+                  name = SignalBasedEventElementToISignalTriggeringMapping
+                  refId = /S2S/ProvidedS2SMapping/Sig2Event2
+                  contextKey = Sig2Event2
+                  structureNode = SignalBasedEventElementToISignalTriggeringMapping [85] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = iSignalTriggering
+                      refIds = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_2]
+                      contextKey = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_2]
+                      many = false
+                      structureAssociation = iSignalTriggering [1] : ISignalTriggering [80] : ARPATH
+                      datanodes = {
+                        ref = ISignalTriggering [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_2] : ISignalTriggering [80] : ARPATH
+                      }
+                    }
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/Test_S2SSecOC/S2SStructEvent]
+                      contextKey = [/ara/com/testing/Test_S2SSecOC/S2SStructEvent]
+                      many = false
+                      structureAssociation = event [2] : ServiceInterfaceEvent [34] : ARPATH
+                      datanodes = {
+                        ref = ServiceInterfaceEvent [/ara/com/testing/Test_S2SSecOC/S2SStructEvent] : ServiceInterfaceEvent [34] : ARPATH
+                      }
+                    }
+                  ]
+                }
+                node = {
+                  name = SignalBasedEventElementToISignalTriggeringMapping
+                  refId = /S2S/ProvidedS2SMapping/Sig3Event2
+                  contextKey = Sig3Event2
+                  structureNode = SignalBasedEventElementToISignalTriggeringMapping [85] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = iSignalTriggering
+                      refIds = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_3]
+                      contextKey = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_3]
+                      many = false
+                      structureAssociation = iSignalTriggering [1] : ISignalTriggering [80] : ARPATH
+                      datanodes = {
+                        ref = ISignalTriggering [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_3] : ISignalTriggering [80] : ARPATH
+                      }
+                    }
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/Test_S2SSecOC/S2SStructEvent]
+                      contextKey = [/ara/com/testing/Test_S2SSecOC/S2SStructEvent]
+                      many = false
+                      structureAssociation = event [2] : ServiceInterfaceEvent [34] : ARPATH
+                      datanodes = {
+                        ref = ServiceInterfaceEvent [/ara/com/testing/Test_S2SSecOC/S2SStructEvent] : ServiceInterfaceEvent [34] : ARPATH
+                      }
+                    }
+                  ]
+                }
+                node = {
+                  name = SignalBasedEventElementToISignalTriggeringMapping
+                  refId = /S2S/ProvidedS2SMapping/Sig4Event2
+                  contextKey = Sig4Event2
+                  structureNode = SignalBasedEventElementToISignalTriggeringMapping [85] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = iSignalTriggering
+                      refIds = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_4]
+                      contextKey = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_4]
+                      many = false
+                      structureAssociation = iSignalTriggering [1] : ISignalTriggering [80] : ARPATH
+                      datanodes = {
+                        ref = ISignalTriggering [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_4] : ISignalTriggering [80] : ARPATH
+                      }
+                    }
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/Test_S2SSecOC/S2SStructEvent]
+                      contextKey = [/ara/com/testing/Test_S2SSecOC/S2SStructEvent]
+                      many = false
+                      structureAssociation = event [2] : ServiceInterfaceEvent [34] : ARPATH
+                      datanodes = {
+                        ref = ServiceInterfaceEvent [/ara/com/testing/Test_S2SSecOC/S2SStructEvent] : ServiceInterfaceEvent [34] : ARPATH
+                      }
+                    }
+                  ]
+                }
+                node = {
+                  name = SignalBasedEventElementToISignalTriggeringMapping
+                  refId = /S2S/ProvidedS2SMapping/Sig5Event2
+                  contextKey = Sig5Event2
+                  structureNode = SignalBasedEventElementToISignalTriggeringMapping [85] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = iSignalTriggering
+                      refIds = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_5]
+                      contextKey = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_5]
+                      many = false
+                      structureAssociation = iSignalTriggering [1] : ISignalTriggering [80] : ARPATH
+                      datanodes = {
+                        ref = ISignalTriggering [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_5] : ISignalTriggering [80] : ARPATH
+                      }
+                    }
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/Test_S2SSecOC/S2SStructEvent]
+                      contextKey = [/ara/com/testing/Test_S2SSecOC/S2SStructEvent]
+                      many = false
+                      structureAssociation = event [2] : ServiceInterfaceEvent [34] : ARPATH
+                      datanodes = {
+                        ref = ServiceInterfaceEvent [/ara/com/testing/Test_S2SSecOC/S2SStructEvent] : ServiceInterfaceEvent [34] : ARPATH
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+        node = {
+          name = ServiceInstanceToSignalMapping
+          refId = /S2S/RequiredS2SMapping
+          contextKey = /S2S/RequiredS2SMapping
+          structureNode = ServiceInstanceToSignalMapping [84] : ARPATH
+          associations = [
+            association = {
+              name = serviceInstance
+              refIds = [/ara/com/testing/ServiceInstances/RSSI_S2SSecOC]
+              contextKey = [/ara/com/testing/ServiceInstances/RSSI_S2SSecOC]
+              many = false
+              structureAssociation = serviceInstance [1] : SomeipServiceInstance [50] : ARPATH
+              datanodes = {
+                ref = SomeipServiceInstance [/ara/com/testing/ServiceInstances/RSSI_S2SSecOC] : SomeipServiceInstance [50] : ARPATH
+              }
+            }
+          ]
+          containers = {
+            container = {
+              name = signalBasedMappings
+              contextKey = []
+              many = true
+              structureContainer = signalBasedMappings [2] : SignalBasedEventElementToISignalTriggeringMapping [85] : SHORTNAME
+              datanodes = {
+                node = {
+                  name = SignalBasedEventElementToISignalTriggeringMapping
+                  refId = /S2S/RequiredS2SMapping/Sig1Event1
+                  contextKey = Sig1Event1
+                  structureNode = SignalBasedEventElementToISignalTriggeringMapping [85] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = iSignalTriggering
+                      refIds = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_1]
+                      contextKey = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_1]
+                      many = false
+                      structureAssociation = iSignalTriggering [1] : ISignalTriggering [80] : ARPATH
+                      datanodes = {
+                        ref = ISignalTriggering [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_1] : ISignalTriggering [80] : ARPATH
+                      }
+                    }
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/Test_S2SSecOC/S2SPrimitiveEvent]
+                      contextKey = [/ara/com/testing/Test_S2SSecOC/S2SPrimitiveEvent]
+                      many = false
+                      structureAssociation = event [2] : ServiceInterfaceEvent [34] : ARPATH
+                      datanodes = {
+                        ref = ServiceInterfaceEvent [/ara/com/testing/Test_S2SSecOC/S2SPrimitiveEvent] : ServiceInterfaceEvent [34] : ARPATH
+                      }
+                    }
+                  ]
+                }
+                node = {
+                  name = SignalBasedEventElementToISignalTriggeringMapping
+                  refId = /S2S/RequiredS2SMapping/Sig2Event2
+                  contextKey = Sig2Event2
+                  structureNode = SignalBasedEventElementToISignalTriggeringMapping [85] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = iSignalTriggering
+                      refIds = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_2]
+                      contextKey = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_2]
+                      many = false
+                      structureAssociation = iSignalTriggering [1] : ISignalTriggering [80] : ARPATH
+                      datanodes = {
+                        ref = ISignalTriggering [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_2] : ISignalTriggering [80] : ARPATH
+                      }
+                    }
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/Test_S2SSecOC/S2SStructEvent]
+                      contextKey = [/ara/com/testing/Test_S2SSecOC/S2SStructEvent]
+                      many = false
+                      structureAssociation = event [2] : ServiceInterfaceEvent [34] : ARPATH
+                      datanodes = {
+                        ref = ServiceInterfaceEvent [/ara/com/testing/Test_S2SSecOC/S2SStructEvent] : ServiceInterfaceEvent [34] : ARPATH
+                      }
+                    }
+                  ]
+                }
+                node = {
+                  name = SignalBasedEventElementToISignalTriggeringMapping
+                  refId = /S2S/RequiredS2SMapping/Sig3Event2
+                  contextKey = Sig3Event2
+                  structureNode = SignalBasedEventElementToISignalTriggeringMapping [85] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = iSignalTriggering
+                      refIds = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_3]
+                      contextKey = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_3]
+                      many = false
+                      structureAssociation = iSignalTriggering [1] : ISignalTriggering [80] : ARPATH
+                      datanodes = {
+                        ref = ISignalTriggering [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_3] : ISignalTriggering [80] : ARPATH
+                      }
+                    }
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/Test_S2SSecOC/S2SStructEvent]
+                      contextKey = [/ara/com/testing/Test_S2SSecOC/S2SStructEvent]
+                      many = false
+                      structureAssociation = event [2] : ServiceInterfaceEvent [34] : ARPATH
+                      datanodes = {
+                        ref = ServiceInterfaceEvent [/ara/com/testing/Test_S2SSecOC/S2SStructEvent] : ServiceInterfaceEvent [34] : ARPATH
+                      }
+                    }
+                  ]
+                }
+                node = {
+                  name = SignalBasedEventElementToISignalTriggeringMapping
+                  refId = /S2S/RequiredS2SMapping/Sig4Event2
+                  contextKey = Sig4Event2
+                  structureNode = SignalBasedEventElementToISignalTriggeringMapping [85] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = iSignalTriggering
+                      refIds = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_4]
+                      contextKey = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_4]
+                      many = false
+                      structureAssociation = iSignalTriggering [1] : ISignalTriggering [80] : ARPATH
+                      datanodes = {
+                        ref = ISignalTriggering [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_4] : ISignalTriggering [80] : ARPATH
+                      }
+                    }
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/Test_S2SSecOC/S2SStructEvent]
+                      contextKey = [/ara/com/testing/Test_S2SSecOC/S2SStructEvent]
+                      many = false
+                      structureAssociation = event [2] : ServiceInterfaceEvent [34] : ARPATH
+                      datanodes = {
+                        ref = ServiceInterfaceEvent [/ara/com/testing/Test_S2SSecOC/S2SStructEvent] : ServiceInterfaceEvent [34] : ARPATH
+                      }
+                    }
+                  ]
+                }
+                node = {
+                  name = SignalBasedEventElementToISignalTriggeringMapping
+                  refId = /S2S/RequiredS2SMapping/Sig5Event2
+                  contextKey = Sig5Event2
+                  structureNode = SignalBasedEventElementToISignalTriggeringMapping [85] : SHORTNAME
+                  associations = [
+                    association = {
+                      name = iSignalTriggering
+                      refIds = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_5]
+                      contextKey = [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_5]
+                      many = false
+                      structureAssociation = iSignalTriggering [1] : ISignalTriggering [80] : ARPATH
+                      datanodes = {
+                        ref = ISignalTriggering [/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/ISignalTriggering_5] : ISignalTriggering [80] : ARPATH
+                      }
+                    }
+                    association = {
+                      name = event
+                      refIds = [/ara/com/testing/Test_S2SSecOC/S2SStructEvent]
+                      contextKey = [/ara/com/testing/Test_S2SSecOC/S2SStructEvent]
+                      many = false
+                      structureAssociation = event [2] : ServiceInterfaceEvent [34] : ARPATH
+                      datanodes = {
+                        ref = ServiceInterfaceEvent [/ara/com/testing/Test_S2SSecOC/S2SStructEvent] : ServiceInterfaceEvent [34] : ARPATH
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

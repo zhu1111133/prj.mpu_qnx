@@ -1,0 +1,1 @@
+../../smoketest/dlt-logstorage-test.sh

@@ -1,0 +1,106 @@
+@startuml
+
+!pragma teoz true
+'skinparam lifelineStrategy solid
+
+skinparam DefaultFontSize 24
+'skinparam ParticipantFontSize 18
+'skinparam note {
+'    FontSize 18}
+
+'hide footbox
+
+box "Overview ExM System Startup\n" #white
+
+participant "main()" as main
+participant ":ExM" as exm
+participant ":ProcessDriver" as prd
+participant "<font color=red>EM_ProcDriverBase" as prd_thr
+participant ":StateNotification" as st_notification
+participant "<font color=brown>EM_StateNotification" as st_notif_thr
+participant ":StateReporter" as st_reporter
+participant "<font color=green>EM_StateReporter" as st_reporter_thr
+participant ":ApplicationWorker" as app_worker
+participant "<font color=blue>EM_AppWorker" as app_worker_thr
+participant ":StartupStateStarter" as startupstarter 
+participant ":FuncGroupManager" as FGmgr
+participant ":FuncGroupController" as FGctr
+participant "<font color=orange>EM_FgControl" as fg_ctr_thr
+
+activate main
+main -> main : execManager:\n create ExM object
+main -> main : ldrctrl:\n get LoaderControl object
+main -> exm : start(ldrctrl)
+
+activate exm
+exm -> exm: em_scheduling(ldrctrl)
+exm -> exm: toutserver.Start()
+exm -> exm: ldrctrl.start(mfeObject)
+
+exm -> prd: ProcessDriverBase::start()
+create prd_thr
+prd -> prd_thr: new thread
+note over prd_thr
+    Thread EM_ProcDriverBase calls waitid()
+    and waits for process termination
+end note
+...
+
+prd -> st_notification: Start()
+create st_notif_thr
+st_notification -> st_notif_thr: new thread
+note over st_notif_thr
+    Thread EM_StateNotification reads messages from
+    the ring buffer and notifies about the status: 
+    UNEXPECTED, RUNNING, TERMINATING, TERMINATED
+end note 
+...
+prd -> st_reporter: Start()
+create st_reporter_thr
+st_reporter -> st_reporter_thr: new thread
+note over st_reporter_thr
+    Thread EM_StateReporter reads messages 
+    from the IPC: RUNNING, TERMINATING 
+    and writes them to the ring buffer.
+    In the current implementation it also
+    reads interrupt messages and adds AppId
+    to the list used by poll() for
+    monitoring incoming state notifications
+end note
+...
+exm -> app_worker: Start()
+create app_worker_thr
+app_worker -> app_worker_thr: new thread
+note over app_worker_thr
+    Thread EM_AppWorker reads state change
+    requests from the pipc and calls,
+    via ApplicationWorkerRequest  
+    and AppInstanceController,
+    FuncGroup::AppInstStatusChanged()
+end note
+... 
+
+exm -> exm: StartEMUserMode()
+exm -> FGctr: StartWaitingForRequests()
+create fg_ctr_thr
+FGctr -> fg_ctr_thr: new thread
+note left fg_ctr_thr
+    Thread EM_FgControl monitors a list
+    of read file descriptors.
+    For each incoming SET or GET state request
+    a corresponding handler is called.
+end note
+... 
+
+exm -> startupstarter: StartServices()->StartTransition()
+startupstarter -> FGmgr: \tSetState()\n\n**MachineFG startup is performed**
+
+deactivate exm
+deactivate main
+
+== Startup finished ==
+...
+end box
+
+@enduml
+

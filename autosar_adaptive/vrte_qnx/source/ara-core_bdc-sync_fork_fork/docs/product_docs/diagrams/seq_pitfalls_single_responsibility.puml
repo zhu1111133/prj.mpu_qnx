@@ -1,0 +1,56 @@
+@startuml
+title Pitfalls when working with the default memory resource\n- Single Responsibilty Principle -
+participant main
+participant "Module 1" as mod1
+participant "Module 2" as mod2
+participant PmrVector1
+participant PmrVector2
+participant "polymorphic_allocator 1" as pm_alloc1
+participant "polymorphic_allocator 2" as pm_alloc2
+participant pmr_util
+participant noisy_memory_resource
+participant safe_memory_resource
+
+autonumber
+main -> mod1: Initialize()
+mod1 -> pmr_util: create_default_memory_resource<noisy_memory_resource>()
+pmr_util -> noisy_memory_resource: Instantiate
+pmr_util <-- noisy_memory_resource
+mod1 <-- pmr_util:
+mod1 -> PmrVector1: Instantiate vector with n elements
+PmrVector1 -> pm_alloc1: Instantiate allocator
+pm_alloc1 -> pmr_util: get_default_resource()
+pmr_util -> pm_alloc1: return noisy_memory_resource instance
+pm_alloc1 -> pm_alloc1: <font color=red><b>Store memory resource pointer
+PmrVector1 <-- pm_alloc1:
+PmrVector1 -> pm_alloc1: allocate()
+pm_alloc1 -> noisy_memory_resource: allocate()
+pm_alloc1 <-- noisy_memory_resource: return pointer to allocated memory
+PmrVector1 <-- pm_alloc1: return pointer to allocated memory
+mod1 <-- PmrVector1:
+mod1 -> main: Initialization completed
+...
+main -> mod2: Initialize()
+mod2 -> pmr_util: <font color=red><b>create_default_memory_resource<safe_memory_resourc>()\n<font color=red><b>The memory resource stored in step 10 has now been destroyed
+pmr_util -> safe_memory_resource: Instantiate
+pmr_util <-- safe_memory_resource
+mod2 <-- pmr_util:
+mod2 -> PmrVector2: Instantiate vector with n elements
+PmrVector2 -> pm_alloc2: Instantiate allocator
+pm_alloc2 -> pmr_util: get_default_resource()
+pmr_util -> pm_alloc2: return safe_memory_resourc instance
+pm_alloc2 -> pm_alloc2: <font color=red><b>Store memory resource pointer
+PmrVector2 <-- pm_alloc2
+PmrVector2 -> pm_alloc2: allocate()
+pm_alloc2 -> safe_memory_resource: allocate()
+pm_alloc2 <-- safe_memory_resource: return pointer to allocated memory
+PmrVector2 <-- pm_alloc2: return pointer to allocated memory
+mod2 <-- PmrVector2:
+mod2 -> main: Initialization completed
+...
+main -> mod1: Deinitialize()
+mod1 -> PmrVector1: ~PmrVector1()
+PmrVector1 -> pm_alloc1: deallocate()
+pm_alloc1 -> noisy_memory_resource: <font color=red><b>deallocate()\n<font color=red><b>Segfault, object has been destroyed in step 19
+
+@enduml

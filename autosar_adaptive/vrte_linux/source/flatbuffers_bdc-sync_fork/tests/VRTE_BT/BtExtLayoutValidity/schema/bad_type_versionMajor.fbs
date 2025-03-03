@@ -1,0 +1,7 @@
+table _ {
+    functionCluster: string;
+    versionMajor: uint;
+    versionMinor: int;
+}
+
+root_type _;

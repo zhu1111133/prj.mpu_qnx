@@ -1,0 +1,132 @@
+@startuml
+
+hide footbox
+
+box "FG_Overview_GetState_WithTimeout" #White
+
+participant ":State Manager" as stateMgr
+participant ":FGCLT" as fgclt
+participant ":FGCTRL" as fgctrl
+participant ":FGM" as fgm
+participant ":MFE" as mfe
+
+stateMgr -> fgclt : GetState(funcGroup, funcGroupState, funcGroupStateMaxSize, notify, timeoutInMs)
+
+activate stateMgr
+activate fgclt
+deactivate stateMgr
+
+fgclt o-> fgclt : TimeoutMonitor(timeoutInMs)
+
+activate fgclt
+
+fgclt ->> fgctrl :IPC()
+
+deactivate fgclt
+
+fgctrl -> mfe : GetFuncGroupId(functionGroup)
+
+activate fgctrl
+activate mfe
+
+mfe --> fgctrl :47=GetFuncGroupId(functionGroup)
+
+deactivate mfe
+deactivate fgctrl
+
+fgctrl -> fgm : GetState(47, state)
+
+activate fgctrl
+activate fgm
+
+fgm --> fgctrl : OK=GetState(47, 3)
+
+deactivate fgm
+deactivate fgctrl
+
+fgclt --> stateMgr :TIMEOUT=GetState(funcGroup, funcGroupState, funcGroupStateMaxSize, notify, timeoutInMs)
+
+deactivate fgclt
+
+fgctrl -> mfe : GetFuncGroupState(47, 3, funcGroupState, 255)
+
+activate fgctrl
+activate mfe
+
+mfe -->fgctrl : 8=GetFuncGroupState(47, 3, "FG-State", 255)
+
+deactivate mfe
+deactivate fgctrl
+
+fgctrl ->>fgclt : IPC()
+stateMgr -> fgclt : GetState(funcGroup, funcGroupState, funcGroupStateMaxSize, notify, timeoutInMs)
+
+activate stateMgr
+activate fgclt
+
+fgclt o-> fgclt : TimeoutMonitor(timeoutInMs)
+
+activate fgclt
+
+fgclt ->> fgctrl : IPC()
+
+activate fgctrl
+
+fgclt --> stateMgr :GetState(funcGroup, funcGroupState, funcGroupStateMaxSize, notify, timeoutInMs)
+
+deactivate stateMgr
+
+fgctrl -> mfe : GetFuncGroupId(functionGroup)
+
+activate mfe
+
+mfe --> fgctrl : 47=GetFuncGroupId(functionGroup)
+
+deactivate mfe
+
+fgctrl -> fgm : GetState(47, state)
+
+activate fgm
+
+fgm -->fgctrl : IN_TRANSITION=GetState(47, state)
+
+deactivate fgm
+deactivate fgctrl
+
+fgctrl ->> fgclt : IPC()
+
+fgclt ->> fgctrl : IPC()
+
+activate fgctrl
+
+fgctrl -> mfe : GetFuncGroupId(functionGroup)
+
+activate mfe
+deactivate mfe
+
+mfe --> fgctrl : 47=GetFuncGroupId(functionGroup)
+fgctrl -> fgm : GetState(47, state)
+
+activate fgm
+deactivate fgm 
+
+fgm --> fgctrl : OK=GetState(47, 3)
+fgctrl -> mfe : GetFuncGroupState(47, 3, funcGroupState, 255)
+
+activate mfe
+
+mfe --> fgctrl : 8=GetFuncGroupState(47, 3, "FG-State", 255)
+
+deactivate mfe
+
+fgctrl ->> fgclt : IPC()
+
+fgclt -> stateMgr : GetStateFinished(OK, funcGroup, fgState)
+
+deactivate fgclt
+deactivate fgclt
+deactivate fgctrl
+
+end box
+
+@enduml

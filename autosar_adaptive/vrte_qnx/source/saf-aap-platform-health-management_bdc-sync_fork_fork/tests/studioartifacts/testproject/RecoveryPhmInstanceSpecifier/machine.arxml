@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="7af72733-553f-49d8-9916-adbbba2817de">
+      <SHORT-NAME>VRTE</SHORT-NAME>
+      <ELEMENTS>
+        <MACHINE>
+          <SHORT-NAME>RecoveryMachine</SHORT-NAME>
+          <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/Generic/MachineDesign_Generic</MACHINE-DESIGN-REF>
+          <MODULE-INSTANTIATIONS>
+            <LOG-AND-TRACE-INSTANTIATION>
+              <SHORT-NAME>LogAndTrace</SHORT-NAME>
+              <DLT-ECU-REF DEST="DLT-ECU">/VRTE/DltEcu</DLT-ECU-REF>
+            </LOG-AND-TRACE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+          <PROCESSORS>
+            <PROCESSOR S="">
+              <SHORT-NAME>Processors</SHORT-NAME>
+              <CORES>
+                <PROCESSOR-CORE>
+                  <SHORT-NAME>Core0</SHORT-NAME>
+                  <CORE-ID>0</CORE-ID>
+                </PROCESSOR-CORE>
+                <PROCESSOR-CORE>
+                  <SHORT-NAME>Core1</SHORT-NAME>
+                  <CORE-ID>1</CORE-ID>
+                </PROCESSOR-CORE>
+              </CORES>
+            </PROCESSOR>
+          </PROCESSORS>
+          <TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>NO-TRUSTED-PLATFORM-SUPPORT</TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>
+        </MACHINE>
+        <PROCESS-TO-MACHINE-MAPPING-SET>
+          <SHORT-NAME>MachineMapping</SHORT-NAME>
+          <PROCESS-TO-MACHINE-MAPPINGS>
+            <PROCESS-TO-MACHINE-MAPPING>
+              <SHORT-NAME>phm_process_deployment</SHORT-NAME>
+              <MACHINE-REF DEST="MACHINE">/VRTE/RecoveryMachine</MACHINE-REF>
+              <PROCESS-REF DEST="PROCESS">/VRTE/PHM/rbphmd_process</PROCESS-REF>
+            </PROCESS-TO-MACHINE-MAPPING>
+            <PROCESS-TO-MACHINE-MAPPING>
+              <SHORT-NAME>recovery_app_process_deployment</SHORT-NAME>
+              <MACHINE-REF DEST="MACHINE">/VRTE/RecoveryMachine</MACHINE-REF>
+              <PROCESS-REF DEST="PROCESS">/VRTE/PHM/recovery_app_process</PROCESS-REF>
+            </PROCESS-TO-MACHINE-MAPPING>
+            <PROCESS-TO-MACHINE-MAPPING>
+              <SHORT-NAME>cp_reporter_process_deployment</SHORT-NAME>
+              <MACHINE-REF DEST="MACHINE">/VRTE/RecoveryMachine</MACHINE-REF>
+              <PROCESS-REF DEST="PROCESS">/VRTE/PHM/cp_reporter_process</PROCESS-REF>
+            </PROCESS-TO-MACHINE-MAPPING>
+          </PROCESS-TO-MACHINE-MAPPINGS>
+        </PROCESS-TO-MACHINE-MAPPING-SET>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>RecoverySwcl</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/ModeDeclaration0/FunctionGroupSet/MachineFG_functionGroup0</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <CONTAINED-PROCESS-REFS>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/VRTE/PHM/cp_reporter_process</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/VRTE/PHM/rbphmd_process</CONTAINED-PROCESS-REF>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/VRTE/PHM/recovery_app_process</CONTAINED-PROCESS-REF>
+          </CONTAINED-PROCESS-REFS>
+          <VENDOR-ID>1000</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/Generic/CryptoServiceCertificate</VENDOR-SIGNATURE-REF>
+          <VERSION>1.0.0-alpha+001</VERSION>
+        </SOFTWARE-CLUSTER>
+        <DLT-ECU>
+          <SHORT-NAME>DltEcu</SHORT-NAME>
+          <ECU-ID>1</ECU-ID>
+        </DLT-ECU>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

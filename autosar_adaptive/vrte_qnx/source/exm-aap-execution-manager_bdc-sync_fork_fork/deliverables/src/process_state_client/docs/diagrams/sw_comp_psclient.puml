@@ -1,0 +1,19 @@
+@startuml
+
+component  [Process State Client] as PSC
+component  [PipcMessage] as PipcMsg #LightGreen
+component  [PHM] as PHM #LightCoral
+
+interface  "IProcessDataBaseClient" as IProcessDataBaseClient
+interface "IProcessStateClient" as IProcessStateClient
+
+
+' -------------- Process State Client ----------------
+
+PSC .> PipcMsg : uses
+PipcMsg .> PHM : uses
+
+PSC --> IProcessStateClient : provides
+PSC --> IProcessDataBaseClient : provides
+
+@enduml

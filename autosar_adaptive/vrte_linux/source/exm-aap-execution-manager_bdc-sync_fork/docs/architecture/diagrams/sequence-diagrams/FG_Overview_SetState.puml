@@ -1,0 +1,138 @@
+@startuml
+
+hide footbox
+
+box "FG_Overview_SetState" #White
+
+participant ":State Manager" as stateMgr
+participant ":FGCLT" as fgclt
+participant ":FGCTRL" as fgctrl
+participant ":FGM" as fgm
+participant ":MFE" as mfe
+participant ":APL" as apl
+
+stateMgr -> fgclt : SetState("FG1", "FG1-State1")
+
+activate stateMgr
+activate fgclt
+
+fgclt -> fgctrl : IPC()
+fgclt -->stateMgr : FuncGroupJob=SetState("FG1", "FG1-State1")
+
+deactivate stateMgr
+deactivate fgclt
+
+fgctrl -> mfe : GetFuncGroupId("FG1")
+
+activate fgctrl
+activate mfe
+
+mfe --> fgctrl : 3=GetFuncGroupId("FG1")
+
+deactivate fgctrl
+deactivate mfe
+
+fgctrl -> mfe : GetFuncGroupStateId(3,"FG1-State1")
+
+activate fgctrl
+activate mfe
+
+mfe --> fgctrl : 1=GetFuncGroupStateId(3, "FG1-State1")
+
+deactivate fgctrl
+deactivate mfe
+
+fgctrl -> fgm : SetState(3, 1, callback)
+
+activate fgctrl
+activate fgm
+deactivate fgctrl
+
+fgm -> mfe : GetListOfAppInstanceIds(3,1, appInstanceIdList, 255)
+
+activate mfe
+
+mfe --> fgm : 1=GetListOfAppInstanceIds(3, 1, appInstanceIdList, 255)
+
+fgm -> mfe : GetAppCurrentStartupConfigurationName(appId, configurationName)
+mfe --> fgm : GetAppCurrentStartupConfigurationName(appId, configurationName)
+fgm -> mfe : GetFuncGroupState(stateId, stateName)
+mfe --> fgm : GetFuncGroupState(stateId, stateName)
+
+deactivate mfe
+deactivate fgm
+
+fgm -> apl : stopAppInst(appInstId, callback)
+
+activate fgm
+activate apl
+
+apl --> fgm : stopAppInst(appInstId, callback)
+
+deactivate apl
+
+fgm -> apl : StartAppInst(appInstId, callback)
+
+activate apl
+
+apl --> fgm : StartAppInst(appInstId, callback)
+
+deactivate apl
+
+fgm --> fgctrl :SetState(3, 1, callback)
+
+deactivate fgm
+
+apl -> fgm : AppInstStatusChanged(appInstId, appInstStatus)
+
+activate apl
+activate fgm
+
+fgm --> apl : AppInstStatusChanged(appInstId, appInstStatus)
+
+deactivate fgm
+
+apl -> fgm : AppInstStatusChanged(appInstId, appInstStatus)
+
+activate fgm
+
+fgm -> fgctrl : Operation_1(3, 1)
+
+activate fgctrl
+
+fgctrl -> mfe : GetFuncGroup(3, funcGroup, 255)
+
+activate mfe
+
+mfe --> fgctrl : 3=GetFuncGroup(3, "FG1", 255)
+
+deactivate mfe
+
+fgctrl -> mfe : GetFuncGroupState(3, 1, funcGroupState, 255)
+
+activate mfe
+
+mfe --> fgctrl : 10=GetFuncGroupState(3, 1, "FG1-State1", 255)
+
+deactivate mfe
+
+fgctrl -> fgclt : IPC()
+
+activate fgclt
+
+fgclt -> stateMgr : SetStatePartFinished()
+fgclt -> stateMgr : SetStateFinished()
+fgctrl --> fgm : Operation_1(3,1)
+
+deactivate fgclt
+deactivate fgctrl
+
+fgm --> apl : AppInstStatusChanged(appInstId, appInstStatus)
+
+deactivate fgm
+deactivate apl
+
+end box
+
+
+@enduml

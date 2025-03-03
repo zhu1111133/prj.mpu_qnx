@@ -1,0 +1,17 @@
+{
+    "name": "@THIS_TEST_NAME@",
+    "type" : "IntegrationTest_Ipc",
+    "outputDir": "@CMAKE_SOURCE_DIR@/_testing",
+    "commonFiles": "@BT_COMMON_FILE@",
+    "provisioning":
+    [
+        {
+            "apps" : 
+            [
+                {"name": "app1", "srcPath": "app1/@THIS_TEST_NAME@@MAIN_TEST_EXE@", "attributes": ["gtest"]},
+                {"name": "app2", "srcPath": "app2/@THIS_TEST_NAME@_app2"},
+                {"name": "app3", "srcPath": "app3/@THIS_TEST_NAME@_app3"}
+            ]
+        }
+    ]
+}

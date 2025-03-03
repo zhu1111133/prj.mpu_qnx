@@ -1,0 +1,59 @@
+import AUTOSAR.StdTypes.bool
+import AUTOSAR.StdTypes.double
+import AUTOSAR.StdTypes.float
+import AUTOSAR.StdTypes.int16_t
+import AUTOSAR.StdTypes.int32_t
+import AUTOSAR.StdTypes.int8_t
+import AUTOSAR.StdTypes.string
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.iFileStorage1
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.iFileStorage2
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.iKeyValueStorage1
+
+package RB.VRTE.PER.APP_DESIGN.APP_SWC_TYPE{
+	component ASWC1 {
+		require KeyValueStorage1 for iKeyValueStorage1{
+			Key1_i8 = -127
+		}
+		require FileStorage1 for iFileStorage1
+		require FileStorage2 for iFileStorage2
+	}
+}
+
+package RB.VRTE.PER.APP_DESIGN.INTERFACES {
+	interface<PerKeyValueStorage> iKeyValueStorage1 {
+		minimumSustainedSize = 0
+		redundancy = NONE	
+		updateStrategy = KEEP_EXISTING
+		dataElement Key1_i8 of int8_t = {
+			updateStrategy = KEEP_EXISTING
+		}
+		dataTypeForSerializationRefs of int8_t
+	}
+	interface<PerFileStorage> iFileStorage1 {
+		fileType = TEXT_FILE
+		minimumSustainedSize = 0
+		redundancy = NONE
+		updateStrategy = KEEP_EXISTING
+		fileElement File1 = {
+			contentURI = "/opt/vrte/apps/BtOpenFileStorage/per/initFiles/incorrectInit",
+			fileName = "IncorrectName",
+			updateStrategy = KEEP_EXISTING
+		}
+		fileElement File2 = {
+			contentURI = "/opt/vrte/apps/BtOpenFileStorage/per/initFiles/init2",
+			fileName = "File2",
+			updateStrategy = OVERWRITE
+		}
+	}
+	interface<PerFileStorage> iFileStorage2 {
+		fileType = TEXT_FILE
+		minimumSustainedSize = 0
+		redundancy = NONE
+		updateStrategy = KEEP_EXISTING
+		fileElement File4 = {
+			contentURI = "/opt/vrte/apps/BtOpenFileStorage/per/initFiles/init4",
+			fileName = "File4",
+			updateStrategy = KEEP_EXISTING
+		}
+	}
+}

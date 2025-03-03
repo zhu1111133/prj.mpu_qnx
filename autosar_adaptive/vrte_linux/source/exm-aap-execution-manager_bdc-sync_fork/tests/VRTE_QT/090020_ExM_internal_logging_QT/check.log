@@ -1,0 +1,12 @@
+Logger type : ARALOG
+SWS_EM_EXT_181284, SWS_EM_EXT_181285
+Get process config for: process_A
+SWS_EM_EXT_181284, SWS_EM_EXT_181285
+ConfigLoader: Process is STM
+SWS_EM_EXT_181284, SWS_EM_EXT_181285
+Scheduling priority could not be retrieved, default value will be used
+SWS_EM_EXT_181284, SWS_EM_EXT_181285
+a critical error is reported with error type POSIX_ERROR
+SWS_EM_EXT_181284, SWS_EM_EXT_181285
+Successful state transition request to Function Group State DefaultFG::'Undefined Function Group State'
+SWS_EM_EXT_181284, SWS_EM_EXT_181285

@@ -1,0 +1,67 @@
+@startuml
+'Copyright (c) 2023 Robert Bosch GmbH. All rights reserved.
+
+title Monitor initialization on EnableConditions and ControlDTCSetting changes
+
+actor "myEventMonitor\n:ASW" as myEventMonitor
+participant "m_monitor\n:ara::diag::Monitor" as m_monitor
+participant "m_monitor->impl\n:CMonitorInternalDebouncing" as monitorInternalDebouncing
+participant "CEnableConditionsProxyManager" as conditionsProxyManager
+boundary "monitorSkeleton\n:CAraComRbDiagMonitorSkeleton" as monitorSkeleton
+
+conditionsProxyManager -> conditionsProxyManager++: handleEnableConditionStateChanged( f_newState )
+    alt m_enableConditionsState != f_newState
+        conditionsProxyManager -> monitorSkeleton++: handleEnableConditionsStateChanged( f_newState )
+            alt true == f_newState
+                alt true == m_isDTCControlEnabled
+                    note over monitorSkeleton: EnableConditions are now fulfilled and ControlDTCSetting is already enabled
+                    monitorSkeleton -> monitorInternalDebouncing++ : initMonitor(kReenabled)
+                        monitorInternalDebouncing -> monitorInternalDebouncing:  m_isDisabled = false
+                        monitorInternalDebouncing -> m_monitor++ : m_initMonitor: lambda function(kReenabled)
+                            m_monitor -> myEventMonitor++ : initMonitor(kReenabled)
+                            return
+                        return
+                    return
+                end
+            else
+                note over monitorSkeleton: EnableConditions are no longer fulfilled
+                monitorSkeleton -> monitorInternalDebouncing++ : initMonitor(kDisabled)
+                    monitorInternalDebouncing -> monitorInternalDebouncing:  m_isDisabled = true
+                    monitorInternalDebouncing -> m_monitor++ : m_initMonitor: lambda function(kDisabled)
+                        m_monitor -> myEventMonitor++ : initMonitor(kDisabled)
+                        return
+                    return
+                return
+            end
+            monitorSkeleton -> monitorSkeleton: m_enableConditionsState = f_newState
+        return
+    end
+return
+
+
+]->> monitorSkeleton++ : ara::com method call handleControlDtcStatusChanged(f_dtcControlEnabled)
+    alt true == f_dtcControlEnabled
+        alt true == m_enableConditionsState
+            note over monitorSkeleton: ControlDTCSetting is now enabled and EnableConditions are already fulfilled
+            monitorSkeleton -> monitorInternalDebouncing++ : initMonitor(kReenabled)
+                monitorInternalDebouncing -> monitorInternalDebouncing:  m_isDisabled = false
+                monitorInternalDebouncing -> m_monitor++ : m_initMonitor: lambda function(kReenabled)
+                    m_monitor -> myEventMonitor++ : initMonitor(kReenabled)
+                    return
+                return
+            return
+        end
+    else
+        note over monitorSkeleton: ControlDTCSetting is no longer enabled
+        monitorSkeleton -> monitorInternalDebouncing++ : initMonitor(kDisabled)
+            monitorInternalDebouncing -> monitorInternalDebouncing:  m_isDisabled = true
+            monitorInternalDebouncing -> m_monitor++ : m_initMonitor: lambda function(kDisabled)
+                m_monitor -> myEventMonitor++ : initMonitor(kDisabled)
+                return
+            return
+        return
+    end
+    monitorSkeleton -> monitorSkeleton: m_isDTCControlEnabled = f_dtcControlEnabled
+note over monitorSkeleton : No ara::com method call return here, because handleControlDtcStatusChanged() is a fire & forget method
+
+@enduml

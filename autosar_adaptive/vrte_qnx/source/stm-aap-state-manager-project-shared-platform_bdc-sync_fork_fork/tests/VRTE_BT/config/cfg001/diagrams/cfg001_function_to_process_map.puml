@@ -1,0 +1,42 @@
+@startuml
+
+title "Process mapped to FunctionGroups different to MachineFG"
+
+  rectangle "FG1" as fg1 <<FunctionGroup>> {
+    rectangle "On" as fg1_On <<FunctionGroupState>>
+  }
+
+  rectangle "process_FG1" as pfg1 <<Process>>
+
+  rectangle "FG2" as fg2 <<FunctionGroup>> {
+    rectangle "On" as fg2_On <<FunctionGroupState>>
+  }
+
+  rectangle "process_FG2" as pfg2 <<Process>>
+
+  rectangle "FG3" as fg3 <<FunctionGroup>> {
+    rectangle "On" as fg3_On <<FunctionGroupState>>
+  }
+
+  rectangle "process_FG3" as pfg3 <<Process>>
+
+  rectangle "DefaultFG" as dfg <<FunctionGroup>> {
+    rectangle "On" as dfg_On <<FunctionGroupState>>
+  }
+
+  rectangle "rb_stm_dummy_app" as dummyapp <<Process>>
+
+  rectangle "PlatformFG" as pfg <<FunctionGroup>> {
+    rectangle "On" as pfg_On <<FunctionGroupState>>
+  }
+
+  rectangle "rb_stm_dummy_platformfg_app" as platformdummyapp <<Process>>
+
+  fg1_On --> pfg1
+  fg2_On --> pfg2
+  fg3_On --> pfg3
+  dfg_On --> dummyapp
+  pfg_On --> platformdummyapp
+
+
+@enduml

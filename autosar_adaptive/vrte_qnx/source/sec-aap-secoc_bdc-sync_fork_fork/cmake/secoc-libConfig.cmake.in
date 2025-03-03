@@ -1,0 +1,74 @@
+# template date 2019/02/28 13:50
+#
+# Connecting Applications to secoc library cmake config
+#
+# Exported variables are:
+# SECOC_LIB_FOUND           	True when SECOC_LIB was found
+# SECOC_LIB_INCLUDE_DIRS    	Include directories of SECOC_LIB and its dependencies
+# SECOC_LIB_LIBRARY_DIRS    	Library directories of SECOC_LIB and its dependencies
+# SECOC_LIB_LIBRARIES       	All required libraries of SECOC_LIB and its dependencies
+# SECOC_LIB_VERSION         	SECOC_LIB version
+#
+# ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION !
+# !                                                                                               !
+# ! DO NOT SET SECOC_LIB_EXPORTS OR SECOC_LIB_LINKER_EXPORTS        							      !
+# ! BECAUSE THEY MAY BE PASSED TO THE WHOLE PROJECT                                               !
+# !                                                                                               !
+# ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION ! ATTENTION !
+ 
+# set version of the offered libs
+set(secoc-lib_VERSION 2.18.8)
+
+# libraries need to come with absolute directories
+# (see link_directories-docu: https://cmake.org/cmake/help/v3.9/command/link_directories.html?highlight=link_directories:
+#  "[..]Note that this command is rarely necessary. Library locations returned by find_package() and find_library() are absolute paths[..]")
+ 
+# build the current directory path
+get_filename_component(secoc-lib_CONFIG_DIR   "${CMAKE_CURRENT_LIST_FILE}" PATH)
+# build include directory path
+get_filename_component(secoc-lib_INCLUDE_DIR  "${secoc-lib_CONFIG_DIR}/../../../include" ABSOLUTE)
+# build lib directory path
+get_filename_component(secoc-lib_LIBRARY_DIRS "${secoc-lib_CONFIG_DIR}/../../" ABSOLUTE)
+ 
+# find the secoc-lib library, usage of find_library to ensure the library is really existing in the file system
+# (get_filename_component only generates a path without testing for existance)
+# the name of the library has to be given without lib and file extension (e.g. libara_exec.so is becoming ara_exec)
+find_library(secoc-lib_LIBRARY NAMES secoc-lib PATHS ${secoc-lib_LIBRARY_DIRS} REQUIRED)
+find_library(fvm-lib_LIBRARY NAMES "@FVM_LIBRARIES@" PATHS ${secoc-lib_LIBRARY_DIRS} REQUIRED)
+
+# find dependencies of secoc-lib
+find_package(core-types REQUIRED)
+find_package(crypto REQUIRED)
+
+# build list of all libraries
+set(secoc-lib_LIBRARIES 
+    ${secoc-lib_LIBRARY}
+    ${fvm-lib_LIBRARY}
+    ${crypto_LIBRARIES}
+    ${core-types_LIBRARIES}
+)
+ 
+# build path of all include directories
+set(secoc-lib_INCLUDE_DIRS 
+    ${secoc-lib_INCLUDE_DIR}
+    ${crypto_INCLUDE_DIRS}
+    ${core-types_INCLUDE_DIRS}
+)
+ 
+# handle the QUIETLY and REQUIRED arguments and set secoc-lib_FOUND to TRUE
+# if all listed variables are TRUE
+include(FindPackageHandleStandardArgs)
+find_package_handle_standard_args(secoc-lib DEFAULT_MSG secoc-lib_LIBRARIES secoc-lib_INCLUDE_DIR)
+
+# support of old style export variables
+set(SECOC_LIB_FOUND ${secoc-lib_FOUND})
+set(SECOC_LIB_CONFIG_DIR ${secoc-lib_CONFIG_DIR})
+set(SECOC_LIB_INCLUDE_DIR ${secoc-lib_INCLUDE_DIR})
+set(SECOC_LIB_INCLUDE_DIRS ${secoc-lib_INCLUDE_DIRS})
+set(SECOC_LIB_LIBRARY_DIRS ${secoc-lib_LIBRARY_DIRS})
+set(SECOC_LIB_LIBRARIES ${secoc-lib_LIBRARIES})
+set(SECOC_LIB_VERSION ${secoc-lib_VERSION})
+
+# set the SECOC_LIB_INCLUDE_DIR SECOC_LIB_LIBRARY variables as advanced
+mark_as_advanced(SECOC_LIB_INCLUDE_DIR SECOC_LIB_LIBRARY)
+

@@ -1,0 +1,44 @@
+@startuml Daemon_ReceiveStartOfferNotification
+!pragma teoz true
+
+title PIPC Daemon: Receive Start Offer Notification\n
+
+box Process A
+participant "PIPC SD Runtime" as SdRuntimeA
+end box
+
+box Daemon
+participant "PIPC SD Server" as SdServer
+participant "SdRegistry" as SdRegistry
+participant "ProcSocketRegistry" as ProcSocketRegistry
+end box
+
+box Process B
+participant "PIPC SD Runtime" as SdRuntimeB
+end box
+
+SdRuntimeA -> SdServer : send(StartOfferNotification msg)
+activate SdServer
+SdServer -> SdServer : lock registryMutex
+SdServer -> SdRegistry : find(msg.providerId)
+activate SdRegistry
+return SdEntry*
+alt SdEntry != nullptr && \nSdEntry->state == SdEntry::State::kRegistered && \nSdEntry->provider.isOffering == false
+    SdServer -> SdServer : SdEntry->provider.isOffering = true
+    SdServer -> SdServer : Create ProviderOnlineNotification \nthat contains SdEntry->providerId and SdEntry->provider.port
+    loop Foreach User in SdRegistry->users
+        alt User->isRegistered
+            SdServer -> ProcSocketRegistry : find(pair{SdEntry->provider.proc, User->proc})
+            activate ProcSocketRegistry
+            return ProcSocketEntry*
+            alt ProcSocketEntry != nullptr
+                SdServer -> SdServer : Update ProviderOnlineNotification.socketId with ProcSocketEntry->socketId
+                SdServer -> SdRuntimeB : send(ProviderOnlineNotification msg)
+            end
+        end
+    end
+end
+
+deactivate SdServer
+
+@enduml

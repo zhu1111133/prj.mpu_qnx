@@ -1,0 +1,3 @@
+#!/bin/sh
+echo "Placeholder some_daemon"
+sleep 30

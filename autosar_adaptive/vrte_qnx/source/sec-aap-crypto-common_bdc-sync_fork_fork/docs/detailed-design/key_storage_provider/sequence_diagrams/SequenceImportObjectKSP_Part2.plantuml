@@ -1,0 +1,198 @@
+@startuml SequenceImportObjectKSP
+
+actor User
+
+box "SVC" 
+participant "//svc::crypto::providers::provider//\n**CryptoProviderImpl**" as CrypPvdr
+participant "//svc::crypto::ksp//\n**KeyStorageProvider**" as KSP
+participant "//svc::crypto::importfmt//\n**Decoder**" as fmtDecode
+participant "//svc::crypto::ksp//\n**KeySlotManager**" as KSManager
+participant "//svc::crypto::ksp//\n**RuntimeKeyContainer**" as RuntimeKeyContainer
+participant "//svc::crypto::ksp//\n**DeploymentManager**" as DepMgr
+participant "//svc::crypto::config//\n**IKeyManagerConfig**" as KsConfig
+participant "//svc::crypto::providers//\n**DeploymentConfig**" as DepConfig
+participant "//svc::crypto::ksp::deployment//\n**IPersistentKeyManager**" as PerKeyMgr
+participant "//svc::crypto::ksp::deployment//\n**IRuntimeObject**" as RunKeyMgr
+end box
+
+
+alt keySlotStatus == KeySlot
+    note right of KSP
+                Check for contentAllowed usage restrictions
+                and get PrototypeProps from configuration
+    end note
+    KSP -> RuntimeKeyContainer : Insert(import.contentProps, importObject.payload, \nimportObject.payloadSize, readOnly)
+    activate RuntimeKeyContainer
+        note right of KSP
+                Before importing the object, the import data is inserted inside the runtime container. 
+                The runtime container for storing the import data has an associated runtime key 
+                handler decided by the container props of the import data
+        end note
+        RuntimeKeyContainer -> RuntimeKeyContainer : AllocateElement(contentProps.ContainerProps, \npayloadSize)
+        activate RuntimeKeyContainer
+            RuntimeKeyContainer -> RuntimeKeyContainer : getNextFreeHandle()
+            note right of RuntimeKeyContainer
+                gets a new resourceId
+            endnote
+            RuntimeKeyContainer -> DepMgr : getRuntimeKeyDeploymentManager(\nContainerProps)
+            activate DepMgr
+                    DepMgr -> DepConfig : GetRuntimeKeyStorageHandler(\nContainerProps.DeploymentType)
+                    note over DepConfig, DepMgr
+                            Instantiate or return the Runtime Key Handler according to the deployment
+                    end note 
+                    alt deployment == FILSYSTEM
+                            DepMgr <-- DepConfig : HeapRuntimeKeyStoreManager
+                    else deployment == HARDWARE
+                            DepMgr <-- DepConfig : HardwareRuntimeKeyStoreManager
+                    else deployment == CUSTOM
+                            DepMgr <-- DepConfig : CustomRuntimeKeyStoreManager
+                    end
+
+                    alt#Gold #PaleGreen Successful case
+                            RuntimeKeyContainer <-- DepMgr : IRuntimeObject
+                    else #LightPink No runtime handler returning error
+                            RuntimeKeyContainer <-- DepMgr : CryptoErrc::kUnreservedResource
+                            User<--RuntimeKeyContainer : CryptoErrc::kUnreservedResource (Finally)
+                    end
+                    
+            deactivate DepMgr
+
+            RuntimeKeyContainer -> RunKeyMgr : AllocateRuntimeHandle(ContainerProps, \nPayLoadSize)
+            alt#Gold #PaleGreen Successful case
+                    RuntimeKeyContainer <-- RunKeyMgr : OK
+            else #LightPink No persistent handler returning error
+                    RuntimeKeyContainer <-- RunKeyMgr : CryptoErrc::kInsufficientResource
+                    User<--RuntimeKeyContainer : CryptoErrc::kInsufficientResource (Finally)
+            end
+            RuntimeKeyContainer ->RuntimeKeyContainer:Update internal map having resourceId and \n ResourceTableRowType by \n inserting new handle and rowdata
+            RuntimeKeyContainer <-- RuntimeKeyContainer : resourceId
+        deactivate
+        RuntimeKeyContainer -> RuntimeKeyContainer : SetKeyObjectData(resourceId, contentProps, data, dataize)
+        activate RuntimeKeyContainer
+            RuntimeKeyContainer -> RunKeyMgr : GetContainerInfo()
+            RuntimeKeyContainer <-- RunKeyMgr : mContainerProps
+
+            RuntimeKeyContainer -> DepMgr : checkCryptoDeploymentCompatibility(\ncontentProps.ContainerProps, mContainerProps)
+            DepMgr -> DepConfig : getDeploymentCompatibility(\ncontentProps.ContainerProps, mContainerProps)
+            DepMgr <-- DepConfig : compatibilityStatus
+            RuntimeKeyContainer <-- DepMgr : compatibilityStatus
+
+            alt#Gold #PaleGreen compatibilityStatus == true
+                    RuntimeKeyContainer -> RunKeyMgr : setDataInRuntimeHandle(data)
+                    RuntimeKeyContainer <-- RuntimeKeyContainer : OK
+            else #LightPink 
+                    RuntimeKeyContainer <-- RuntimeKeyContainer : CryptoErrc::kUsageViolation
+                    User<--RuntimeKeyContainer : CryptoErrc::kUsageViolation (Finally)
+            end
+        deactivate
+
+        RuntimeKeyContainer -> RuntimeKeyContainer : MarkElementReadOnly(resourceId)
+        KSP <-- RuntimeKeyContainer : resourceId
+    deactivate
+
+    alt contentProps.ContainerProps.Format == ksp::CryptoMaterialEncodingFormat::CUSTOM
+        KSP -> KSManager : importToKeySlot(ioi.Id, resourceId)
+        note left of KSManager 
+        API expect the import data to be in a specific format as expected by the 
+        underlying deployment implementation and the provider
+        end note
+        activate KSManager
+            KSManager -> KsConfig : getPrototypeProps(keyslotId)
+            KSManager <-- KsConfig : protoProps
+
+            KSManager -> RuntimeKeyContainer : GetContentProps(cachedHandle)
+            KSManager <-- RuntimeKeyContainer : contentProps
+            
+            KSManager -> DepMgr : checkCryptoDeploymentCompatibility(\ncontentProps.ContainerProps, keySlotId)
+            activate DepMgr
+                DepMgr -> KsConfig : getKeyDeployment(keySlotId)
+                DepMgr -> KsConfig : getAssociatedProviderHandle(keySlotId)
+                DepMgr -> DepConfig : getDeploymentCompatibility(\nContainerProps, keySlotProps)
+                DepMgr <-- DepConfig : compatibilityStatus
+                KSManager <-- DepMgr : compatibilityStatus
+            deactivate
+            
+            note over KSManager
+                Does additional check for compatibility, max updates, 
+                capacity, session, contentType restrictions, etc.
+            end note
+
+            KSManager -> PerKeyMgr : importKey(keyslotId, RuntimeKeyContainer, \nimportHandle, isExportable, updateCntr)
+            alt#Gold #PaleGreen import Successful
+                    KSManager <-- PerKeyMgr : OK
+                    KSP <- KSManager : OK
+            else #LightPink 
+                    KSManager <-- PerKeyMgr : Error
+                    KSP <- KSManager : Error
+                    KSP --> RuntimeKeyContainer : DecrementRefCount(resourceId)
+                    User <-- KSP : Error (Finally)
+            end
+        deactivate
+    else
+        KSP -> KSManager : saveToKeySlot(ioi.Id, resourceId)
+        note left of KSManager  
+        The API expects the importData to be in plaintext form. All the initial steps as in 
+        importToKeySlot are performed except for the PersistentManager API
+        end note
+        KSManager -> PerKeyMgr : updateKeySlot(keyslotId, RuntimeKeyContainer, \nupdateHandle, isExportable, updateCntr)
+        alt#Gold #PaleGreen Update Successful
+                KSManager <-- PerKeyMgr : OK
+                KSP <- KSManager : OK
+        else #LightPink 
+                KSManager <-- PerKeyMgr : Error
+                KSP <- KSManager : Error
+                KSP --> RuntimeKeyContainer : DecrementRefCount(resourceId)
+                User <-- KSP : Error (Finally)
+        end
+    end
+
+    KSP --> RuntimeKeyContainer : DecrementRefCount(resourceId)
+
+else Volatile container
+    KSP -> RuntimeKeyContainer : GetPayloadCapacity(resourceID)
+    KSP <-- RuntimeKeyContainer : capacity
+    alt #LightPink capacity < importObject.payloadSize
+        User <-- KSP : CryptoErrc::kInsufficientCapacity  (Finally)
+    end
+
+    alt #LightPink import.contentProps.mContentAllowedUsage == ara::crypto::kAllowPrototypedOnly
+        User <-- KSP : CryptoErrc::kContentRestrictions  (Finally)
+    end
+
+    alt contentProps.ContainerProps.Format == ksp::CryptoMaterialEncodingFormat::CUSTOM
+        KSP -> RuntimeKeyContainer : ImportData(resourceID, importData)
+        RuntimeKeyContainer -> RunKeyMgr : importToRuntimeHandle(importData)
+        RuntimeKeyContainer <-- RunKeyMgr
+        RuntimeKeyContainer <-- RuntimeKeyContainer
+        KSP <- RuntimeKeyContainer : result
+        alt #LightPink result == ERROR
+            User <-- KSP : ERROR (Finally)
+        end
+    else
+        KSP -> RuntimeKeyContainer : SetKeyObjectData(resourceID, import.contentProps, payload, payloadSize)
+        activate RuntimeKeyContainer
+            RuntimeKeyContainer -> RunKeyMgr : GetContainerInfo()
+            RuntimeKeyContainer <-- RunKeyMgr : mContainerProps
+
+            RuntimeKeyContainer -> DepMgr : checkCryptoDeploymentCompatibility(\ncontentProps.ContainerProps, mContainerProps)
+            DepMgr -> DepConfig : getDeploymentCompatibility(\ncontentProps.ContainerProps, mContainerProps)
+            DepMgr <-- DepConfig : compatibilityStatus
+            RuntimeKeyContainer <-- DepMgr : compatibilityStatus
+
+            alt#Gold #PaleGreen compatibilityStatus == true
+                    RuntimeKeyContainer -> RunKeyMgr : setDataInRuntimeHandle(payload)
+                    KSP <-- RuntimeKeyContainer : OK
+            else #LightPink 
+                    RuntimeKeyContainer <-- RuntimeKeyContainer : CryptoErrc::kUsageViolation
+                    KSP<--RuntimeKeyContainer : CryptoErrc::kUsageViolation
+                    User <-- KSP : CryptoErrc::kUsageViolation (Finally)
+            end
+        deactivate
+    end
+end
+
+CrypPvdr <-- KSP
+
+User <-- CrypPvdr
+
+@enduml

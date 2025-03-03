@@ -1,0 +1,49 @@
+@startuml FileStateInfo_syncListToStorage
+
+title FileStateInfo::syncListToStorage()
+
+start
+:check FileStateInfo file located at the mFileStateInfoFilePath exists;
+if(If file is not exists, create one) then (false)
+  stop
+else (true)
+  if(transaction.start()) then (false)
+  stop
+  else (true)
+    :open FileStateInfo file located at the mFileStateInfoFilePath;
+    if(is_open) then (false)
+      stop
+    else (true)
+    while(fileStateMap has Value and retVal has no error) is (true)
+      :get concated string formed from fileStateMap element;
+      if(calculate crc) then (success)
+        :insert Values
+        (path, stateInfo, crc)
+        into filestream;
+      note left
+        Values are stored in csv format
+        filePath,fileCreationState,fileModificationState,crc
+      end note
+      else(fail)
+        :set error to retVal;
+      endif
+    endwhile (false)
+    if (retVal has error?) then (no)
+      if(flush to write Values) then (fail)
+        :set error to retVal;
+      endif
+    endif
+    :close FileStateInfo file located at the mFileStateInfoFilePath;
+    if (retVal has error?) then (no)
+      if(transaction.Commit)then(fail)
+      :set error to retVal;
+      endif
+    else(yes)
+    :transaction.Rollback;
+    endif
+  endif
+endif
+:return retVal;
+stop
+
+@enduml

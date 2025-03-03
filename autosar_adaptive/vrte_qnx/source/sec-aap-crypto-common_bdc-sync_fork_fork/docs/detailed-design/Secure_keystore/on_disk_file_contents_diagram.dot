@@ -1,0 +1,15 @@
+digraph {
+        h1 [shape="Mrecord" label="plaintext header1"];
+        h2 [shape="Mrecord" label="encrypted header2"];
+
+        ks0 [shape="Mrecord" label="encrypted keyslot"];
+        ks1 [shape="Mrecord" label="encrypted keyslot"];
+        ks2 [shape="Mrecord" label="encrypted keyslot"];
+
+        h1 -> h2;
+        h2 -> ks0;
+        h2 -> ks1;
+        h2 -> ks2;
+
+        notes [shape="record" label="Notes | {AES_GCM encrypted blob = ciphertext(n bytes) + auth tag(16 bytes)}"];
+}

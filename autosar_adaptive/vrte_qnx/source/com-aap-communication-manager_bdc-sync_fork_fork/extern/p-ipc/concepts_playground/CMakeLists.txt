@@ -1,0 +1,1 @@
+link_libraries(pipc pipc_tests_common)

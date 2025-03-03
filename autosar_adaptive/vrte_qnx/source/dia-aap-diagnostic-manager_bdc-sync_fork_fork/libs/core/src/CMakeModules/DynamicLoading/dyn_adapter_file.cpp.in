@@ -1,0 +1,78 @@
+// _____                                                     _           _ _  //
+//|_   _|                                                   | |         | | | //
+//  | |     __ _ _ __ ___     __ _  ___ _ __   ___ _ __ __ _| |_ ___  __| | | //
+//  | |    / _` | '_ ` _ \   / _` |/ _ \ '_ \ / _ \ '__/ _` | __/ _ \/ _` | | //
+// _| |_  | (_| | | | | | | | (_| |  __/ | | |  __/ | | (_| | ||  __/ (_| |_| //
+// \___/   \__,_|_| |_| |_|  \__, |\___|_| |_|\___|_|  \__,_|\__\___|\__,_(_) //
+//                            __/ |                                           //
+//                           |___/                                            //
+//                                                                            //
+////////////////////////////////////////////////////////////////////////////////
+/*!
+ * \file
+ *
+ * \brief      Dynamic Adapter Entry Wrapper -- @PROJECT_NAME@
+ *
+ * \details    Dynamic Adapter Entry Wrapper -- @PROJECT_NAME@
+ *
+ * \component  Diagnostics
+ *
+ * \ingroup    @PROJECT_NAME@
+ *
+ * \copyright  (c) @DYN_WRAPPER_TIME_YEAR@ Robert Bosch GmbH. All rights reserved.
+ */
+#include "@DYN_WRAPPER_FILENAME@.h"
+
+// header of the Plugin which shall be loaded
+#include "@DYN_WRAPPER_PLUGIN_ENTRY_HEADER@"
+
+namespace @DYN_WRAPPER_MAIN_NAMESPACE@ {
+
+namespace @DYN_WRAPPER_NAMESPACE@ {
+
+constexpr char g_adapterName[] { "@PROJECT_NAME@" };
+
+// forward declaration of namespace specific function to retrieve the trace context identifier
+dia::ukernel::LogContextID getTraceContext ();
+
+//! This object is only used for automated registration of this adapter. Inside the constructor of this object we
+//! will setup, install and activate this adapter to replace default functionality inside the uCore.
+Dyn_Adapter o_Proxy;
+
+// ------------------------------------------------------------------------------------------------
+
+Dyn_Adapter::Dyn_Adapter()
+{
+   DIA_TR_SCOPE();
+
+   // ensure that adapter specific trace context is getting created
+   (void) getTraceContext();
+
+   m_adapter_up = std::make_unique<@DYN_WRAPPER_PLUGIN_ENTRY_OBJECT_CLASS_NAME@>( g_adapterName );
+
+   m_adapter_up->setup();
+   m_adapter_up->install();
+   m_adapter_up->activate();
+
+   DIA_TR_MIN( "Adapter: @DYN_WRAPPER_PLUGIN_ENTRY_OBJECT_CLASS_NAME@ loaded." );
+}
+
+// ------------------------------------------------------------------------------------------------
+
+Dyn_Adapter::~Dyn_Adapter() noexcept
+{
+   DIA_TR_SCOPE();
+
+   m_adapter_up->deactivate();
+   m_adapter_up->deinstall();
+   m_adapter_up->shutdown();
+}
+
+// ------------------------------------------------------------------------------------------------
+
+// implementation of the adapter specific function getTraceContext used to retrieve the context id derived from the namespace name, 
+DIA_IMPL_TRACE_CONTEXT("@DYN_WRAPPER_NAMESPACE@")
+
+} // namespace @DYN_WRAPPER_NAMESPACE@
+
+} // namespace @DYN_WRAPPER_MAIN_NAMESPACE@

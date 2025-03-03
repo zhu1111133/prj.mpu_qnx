@@ -1,0 +1,57 @@
+// _____                                                     _           _ _  //
+//|_   _|                                                   | |         | | | //
+//  | |     __ _ _ __ ___     __ _  ___ _ __   ___ _ __ __ _| |_ ___  __| | | //
+//  | |    / _` | '_ ` _ \   / _` |/ _ \ '_ \ / _ \ '__/ _` | __/ _ \/ _` | | //
+// _| |_  | (_| | | | | | | | (_| |  __/ | | |  __/ | | (_| | ||  __/ (_| |_| //
+// \___/   \__,_|_| |_| |_|  \__, |\___|_| |_|\___|_|  \__,_|\__\___|\__,_(_) //
+//                            __/ |                                           //
+//                           |___/                                            //
+//                                                                            //
+////////////////////////////////////////////////////////////////////////////////
+/*!
+ * \file
+ *
+ * \brief      Dynamic Adapter Entry Wrapper -- @PROJECT_NAME@
+ *
+ * \details    Dynamic Adapter Entry Wrapper -- @PROJECT_NAME@
+ *
+ * \component  Diagnostics
+ *
+ * \ingroup    @PROJECT_NAME@
+ *
+ * \copyright  (c) @DYN_WRAPPER_TIME_YEAR@ Robert Bosch GmbH. All rights reserved.
+ */
+#ifndef @DYN_WRAPPER_INCL_GUARD@
+#define @DYN_WRAPPER_INCL_GUARD@
+
+#include <dia_core.h>
+#include <dia_PluginManifest.h>
+
+#include <memory> // for shared pointer
+
+namespace @DYN_WRAPPER_MAIN_NAMESPACE@ {
+
+namespace @DYN_WRAPPER_NAMESPACE@ {
+
+// ----------------------------------------------------------------------------------------------------------------- //
+
+//! Wrapper used for automation registration of the Adapter
+class Dyn_Adapter
+{
+public:
+   //! Constructor
+   //! Will setup, install and activate this adapter <b>during library loading</b>
+   Dyn_Adapter();
+
+   virtual ~Dyn_Adapter() noexcept;
+
+private:
+   //! This will hold this object
+   std::unique_ptr<ukernel::Adapter> m_adapter_up { nullptr };
+};
+
+} // namespace @DYN_WRAPPER_NAMESPACE@
+
+} // namespace @DYN_WRAPPER_MAIN_NAMESPACE@
+
+#endif // @DYN_WRAPPER_INCL_GUARD@

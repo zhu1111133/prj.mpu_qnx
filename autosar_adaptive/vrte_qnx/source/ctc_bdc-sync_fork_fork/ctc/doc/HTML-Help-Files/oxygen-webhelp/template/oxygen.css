@@ -1,0 +1,610 @@
+/*
+ * ==============================================
+ * Skin for oXygen generated WebHelp.
+ * ==============================================
+ */
+
+
+/*
+ * ------------------------------------------------------------------
+ *  
+ * Fonts.
+ *  
+ */
+@font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 100;
+    src: url(resources/fonts/Roboto-Thin.ttf);
+}
+@font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 300;
+    src: url(resources/fonts/Roboto-Light.ttf);
+}
+@font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    src: url(resources/fonts/Roboto-Regular.ttf);
+}
+@font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 700;
+    src: url(resources/fonts/Roboto-Bold.ttf);
+}
+
+html, body {
+    min-width:100%;
+}
+
+body{
+    font-family: 'Roboto', sans-serif;
+}
+
+    /*
+     * ------------------------------------------------------------------
+     *
+     * Fight with bootstrap
+     *
+     */
+.navbar-brand{
+    height:auto;
+}
+.navbar {
+    border:none;
+    border-radius:0;
+    margin:0;
+}
+.wh_header{
+    background: linear-gradient(#0E2D65, #1E3D75);
+    color: #ffffff;
+}
+a,
+a:hover,
+a:visited{
+    color: #202ead;
+}
+a:hover{
+    text-decoration: none;
+}
+
+
+/*
+ * ------------------------------------------------------------------
+ *  
+ * Publication titles
+ *  
+ */
+ .wh_publication_title > a{
+     color:#fff;
+}
+
+
+
+/*
+ * ------------------------------------------------------------------
+ *  
+ * Menu
+ *  
+ */
+.wh_top_menu {
+    margin: .4em 0;
+    font-size: 0.9em;
+}
+.wh_top_menu a{
+    color: #ffffff;
+    line-height: 2em;
+}
+
+/* The submenus */
+.wh_top_menu ul ul {
+    background-color: #082559;
+}
+.wh_top_menu ul li:hover {
+    background-color: #4C699E;
+}
+.wh_top_menu ul ul li a:hover {
+    background: #4C699E;
+}
+.wh_top_menu ul ul li {
+    border-top-color: #8888aa;
+    width: 270px;
+}
+
+/*
+ * ------------------------------------------------------------------
+ *  
+ * Link to the index.
+ * 
+ */
+ .wh_indexterms_link a span{
+    display:none;
+}
+.wh_indexterms_link a:before{
+    color:#fff;
+}
+
+
+/*
+ * ------------------------------------------------------------------
+ *  
+ * Breadcrumb
+ *  
+ */
+.wh_breadcrumb ol {
+    color: #8787AA;
+}
+.wh_breadcrumb ol a {
+    color:inherit;
+}
+.wh_breadcrumb ol .active {
+    color: #202ead;
+}
+
+
+/*
+ * ------------------------------------------------------------------
+ *  
+ * Tools and navigation
+ * 
+ */
+.wh_tools{
+    background-color: #f2f5fd;
+    margin: 1em 0 2em;
+}
+
+.webhelp_expand_collapse_sections,
+.wh_hide_highlight,
+.wh_print_link button,
+.wh_navigation_links a,
+.wh_navigation_links a:hover,
+.wh_navigation_links a:active,
+.wh_navigation_links a:visited,
+.wh_print_link a:before,
+.wh_navigation_links a:before,
+.wh_navigation_links a:hover:before,
+.wh_navigation_links a:active:before,
+.wh_navigation_links a:visited:before{
+    color: #202ead;
+    text-decoration: none;
+}
+
+
+/*
+ * ------------------------------------------------------------------
+ *  
+ * Tiles
+ * 
+ */
+.wh_tile {
+    background-color: #f4f4f4;
+    font-weight: 300;
+}
+.wh_tile_shortdesc{
+    margin-top:1em;
+    text-align: center;
+    color: #0D1A2B;
+    font-size:1.1em;
+}
+.wh_tile_text:after{
+    background: linear-gradient(to bottom, rgba(236, 242, 249, 0), rgba(236, 242, 249, 1) 75%);
+}
+.wh_tile_title{
+    font-size:1.7em;
+    text-align: center;
+    text-decoration: none;
+}
+.wh_tile_title a{
+    color: #202ead;
+}
+@media only screen and (max-width: 767px) {
+    .wh_tile > div {
+        height: auto;
+    }
+}
+
+/* 
+You can style some of the tiles in a special way. 
+.wh_tiles *[data-id='Getting_Started']{
+    background-color:#b5daa4;
+}
+*/
+
+
+/*
+ * ------------------------------------------------------------------
+ *  
+ * Search area
+ * 
+ */
+.wh_search_input{
+    display:block;
+    margin:0;
+    position:relative;
+    padding-top: 0px;
+    padding-bottom: 40px;
+    background:#1E3D75;
+}
+
+.wh_welcome:not(:empty){
+    font-size: 2.9em;
+    margin: 0 auto;
+    font-family: Roboto, sans-serif;
+    padding: 0 0 0.5em 0;
+    text-shadow: none;
+    font-weight: 300;
+    line-height: 1.2em;
+}
+
+.wh_main_page .wh_search_input{
+    padding-top: 0px;
+    padding-bottom: 40px;
+    background:#1E3D75;
+}
+.wh_search_textfield{
+    border: solid 1px #CCC;
+    border-radius: 5px;
+    padding: 0 .5em;
+    position: relative;
+    height: 2.8em;
+}
+.wh_search_button{
+    border: solid 1px #CCC;
+    border-radius: 0 5px 5px 0;
+    padding: 0.6em 1em;
+    color:#fff;
+    background-color: #C93416;
+    height: 2.8em;
+}
+
+/* Search autocomplete icons */
+.search-autocomplete-proposal-type-history a,
+.search-autocomplete-proposal-type-history a:hover,
+.search-autocomplete-proposal-type-history a:visited,
+.search-autocomplete-proposal-type-history a:active{
+    text-decoration: none;
+    color:inherit;
+    font-size: 0.8em;
+}
+.ui-state-active .search-autocomplete-proposal-type-history a,
+.ui-state-active .search-autocomplete-proposal-type-history a:hover,
+.ui-state-active .search-autocomplete-proposal-type-history a:visited,
+.ui-state-active .search-autocomplete-proposal-type-history a:active{
+    color: #fff;
+}
+
+/* Active search page */
+#wh-search-pagination > ul > li.active > a {
+    background-color: #C93416;
+}
+
+/*@media only screen and (max-width: 999px) {*/
+    /*.wh_search_input:after{*/
+        /*display:none;*/
+    /*}*/
+
+/*}*/
+@media only screen and (max-width: 767px) {
+    .wh_main_page .wh_search_input,
+    .wh_search_input {
+        padding: 3em 0;
+    }
+}
+
+
+/*
+ * ------------------------------------------------------------------
+ *  
+ * Publication TOC
+ * 
+ */
+.wh_publication_toc{
+    border-radius: 3px;
+    padding: 1.5em .5em;
+    background-color: #f2f5fd
+}
+.wh_publication_toc .active > .topicref a {
+    color: #202ead;
+}
+.wh_publication_toc span, .wh_publication_toc a, .wh_publication_toc a:visited, .wh_publication_toc a:hover {
+    color: #8787AA;
+}
+.wh_publication_toc a:hover {
+    text-decoration: underline;
+}
+
+.wh_publication_toc ul li, #wh_topic_toc ul li{
+    margin-top: .7em;
+}
+
+@media only screen and (max-width: 767px) {
+    .wh_publication_toc {
+        border-radius: 0;
+        padding: 1em 0.5em;
+        margin-top: 10px;
+        border: 1px solid #e0e0e0;
+    }
+
+    .wh_related_links,
+    .wh_child_links,
+    .wh_topic_content .related-links{
+        border: 1px solid #e0e0e0;
+    }
+}
+
+/* Publication TOC tooltip */
+.wh_breadcrumb .topicref .wh-tooltip,
+.wh_publication_toc .topicref .wh-tooltip {
+    background-color: #1E5B9A;
+    color: #fff;
+    font-size: 1.4rem;
+}
+
+.wh_breadcrumb .topicref .wh-tooltip a,
+.wh_publication_toc .topicref .wh-tooltip a {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* Tooltip arrow. */
+
+[data-tooltip-position="left"] .topicref .wh-tooltip::before {
+    border-left-color: #1E5B9A;
+}
+
+[data-tooltip-position="right"] .topicref .wh-tooltip::before {
+    border-right-color: #1E5B9A;
+}
+
+[data-tooltip-position="bottom"] .topicref .wh-tooltip::before {
+    border-bottom-color: #1E5B9A;
+}
+
+[data-tooltip-position="top"] .topicref .wh-tooltip::before {
+    border-top-color: #1E5B9A;
+}
+
+/*
+ * ------------------------------------------------------------------
+ *
+ * Footer
+ * 
+ */
+.wh_footer{
+    text-align: center;
+    padding: 1em;
+    position:relative;
+    bottom: 0;
+    width: 100%;
+    color: #ffffff;
+    background: #1E3D75;
+    margin-top: 2em;
+}
+
+.wh_footer a{
+    color: #ffffff;
+}
+
+/*
+ * ------------------------------------------------------------------
+ *  
+ * Topic content
+ * 
+ */
+.wh_topic_content,.wh_content_area {
+    color: #000000;
+    line-height: 1.7em;
+    margin-bottom: 80px;
+}
+.wh_main_page .wh_content_area {
+    margin: 40px auto;
+}
+.wh_topic_content .title.topictitle1 {
+    font-size: 2em;
+    line-height: 1.1em;
+}
+
+.topictitle3{
+    font-weight: 400;
+}
+
+.wh_related_links,
+.wh_child_links,
+.wh_topic_content .related-links{
+    border-top: 1px solid #ccc;
+    padding-top: 7px;
+    margin-top: 0;
+}
+
+.wh_related_links,
+.wh_topic_content .related-links{
+    padding: .5em 1.5em ;
+}
+
+.wh_child_links {
+    padding: 1.5em ;
+}
+
+.wh_child_links > nav > ul > li {
+    padding: 0.5em 0em;
+}
+
+.related-links strong{
+    font-weight: 500;
+}
+
+.related-links a,
+.related-links a:visited {
+    color: #202ead;
+    display:inline-block;
+}
+
+.filepath {
+    font-family: Consolas, monospace;
+    color: #000000 !important;
+}
+
+/*
+ * ------------------------------------------------------------------
+ *  
+ * Search results.
+ * 
+ */
+.searchresult {
+    list-style: none;
+}
+
+.searchresult li a {
+    color:#202ead;
+}
+.searchresult .shortdesclink {
+    margin: .3em .5em 0 0;
+}
+.wh_search_expression{
+    font-weight:bold;
+}
+
+/* Search relative path */
+.searchresult li .relativePath a {
+    color: #006621;
+}
+
+/*--------- Search results breadcrumb ----------*/
+.search-breadcrumb li a {
+    background: #f2f5fd;
+}
+.search-breadcrumb li .title:before,
+.search-breadcrumb li .title:after {
+    border-color: #f2f5fd;
+}
+.search-breadcrumb li .title:before {
+    border-left-color: transparent;
+}
+.search-breadcrumb li .title:after {
+    border-color: transparent;
+    border-left-color: #f2f5fd;
+}
+
+
+/*
+ * ------------------------------------------------------------------
+ *  
+ * Index terms.
+ * 
+ */
+.wh_index_terms span.wh_first_letter {
+    color: #202ead;
+}
+.wh_index_terms #indexList{
+    padding:0;
+}
+
+
+
+/*
+ * ------------------------------------------------------------------
+ *  
+ * Tree TOC for the main page.
+ * 
+ */
+.wh_main_page_toc .expanded, .wh_main_page_toc .wh_main_page_toc_accordion_header:hover, .wh_main_page_toc>.wh_main_page_toc_entry:hover, .wh_main_page_toc_accordion_entries{
+    background-color: #F2F8FF;
+}
+
+/**
+ *
+ * Styles used for RTL pages
+ *
+ */
+html[dir='rtl'] .wh_top_menu ul li:hover > ul {
+    max-width: 270px;
+}
+
+
+
+/**
+ *
+ * Testwell Styles Dominator
+ *
+ */
+
+/* Enlarge overall title */
+ .wh_logo_and_publication_title {
+    font-size: 1.4em
+}
+
+.codeblock , .codeph, .filepath {
+    font-family: Consolas, monospace;
+}
+code, codeblock, pre {
+    font-family: Consolas, monospace;
+    font-size: 100%;
+    background-color: #f4f4f4;
+    border-radius: 0px;
+}
+
+/* Avoid multicolumn in tooltip */
+.wh-tooltip-container .wh-tooltip,
+.wh_breadcrumb .topicref .wh-tooltip,
+.wh_publication_toc .topicref .wh-tooltip {
+    display: block;
+}
+
+/* Expand / collapse section title */
+table > caption,
+.topic > .title,
+.sectiontitle:not(.tasklabel),
+.wh_term_group > .wh_first_letter {
+    padding-left: 0em
+}
+
+.wh_expand_btn {
+    left: 0em;
+}
+
+/* Emphasize notes as block */
+div.note{
+    background-color: #f4f4f4;
+    border-color: #1E5B9A;
+    border-left-style: solid;
+    border-left-width: thick;
+    border-left-color: #1E5B9A;
+    padding-left: 12px;
+}
+
+/* Handle notes identifier */
+div.note>span.note__title{
+    background-image:none !important;
+    padding: 0px;
+}
+
+/* Highlighting of Tools like ctc, ctc2html etc. */
+.Tool {
+    color: #333333;
+    font-weight: bold;
+}
+
+/* Highlighting of "Testwell CTC++" */
+.TheOne {
+    font-family: Arial;
+    font-style: italic;
+    color: #181870;
+    font-weight: bold;
+}
+
+/* -- Preserve original Color here */
+.wh_top_menu .Tool,
+.wh_top_menu .TheOne {
+    color: #ffffff;
+}
+.wh_breadcrumb ol .Tool,
+.wh_breadcrumb ol .TheOne {
+    color: #8787AA;
+}
+.wh_breadcrumb ol .active .Tool,
+.wh_breadcrumb ol .active .TheOne {
+    color: #202ead;
+}

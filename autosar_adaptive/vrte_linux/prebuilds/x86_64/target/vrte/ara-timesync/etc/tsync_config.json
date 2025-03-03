@@ -1,0 +1,15 @@
+{
+  "timebases": [
+    {
+      "name": "sysclock",
+      "id": "42",
+      "type": "synchronized"
+    },
+    {
+      "name": "sysclock_offset",
+      "id": "43",
+      "type": "offset",
+      "ref": "sysclock"
+    }
+  ]
+}

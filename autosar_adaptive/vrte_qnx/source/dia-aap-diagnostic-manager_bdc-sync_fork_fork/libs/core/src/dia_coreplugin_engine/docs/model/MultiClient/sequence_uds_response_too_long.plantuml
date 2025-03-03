@@ -1,0 +1,83 @@
+' \copyright  (c) 2022 Robert Bosch GmbH. All rights reserved.
+' \copyright  (c) 2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+@startuml
+
+title
+   <u> Sequence of UDS Processing with Negative Response responseTooLong due to TxBuffer capability </u>
+end title
+
+actor Tester
+
+participant "doip::\nCommChannelDoIP" as CommChannelDoIP
+
+box "UdsEngine-Thread" #LightYellow
+participant "engine::\nEngineUds" as EngineUds
+participant "engine::\nServiceHandler" as ServiceHandler
+endbox
+
+actor AdaptiveApplication
+
+== UDS Processing (request) ==
+
+  ref over EngineUds
+        See UDS handling Sequence about request processing
+  end ref
+
+== Evaluate TxBuffer length and return PRC or NRC 0x14 ==
+
+EngineUds -> EngineUds : vFsmStartProcessing()
+  activate EngineUds
+  EngineUds -> ServiceHandler : ServiceDispatcher::\nvProcessRequest()
+    activate ServiceHandler
+    ServiceHandler ->> AdaptiveApplication
+      activate AdaptiveApplication
+      note right : UDS Processing executed successfully\n with positive response
+      ServiceHandler -> ServiceHandler : vSendPositiveResponse()
+        activate ServiceHandler
+        ServiceHandler -> ServiceHandler : maxMsgLen = f_pMsg->getPropertyUInt64(\n"MaximumMessageLength")
+
+alt If response length <= maxMsgLen
+
+  ServiceHandler -> ServiceHandler : msgBuffer.vSetPosResp()
+  ServiceHandler --> EngineUds
+  note right
+    If the length which shall be filled into the
+    buffer is smaller than the maximum allowed
+    value, we set positive response in MessageBuffer
+  end note
+  ref over EngineUds
+        See UDS handling Sequence about response processing
+  end ref
+  EngineUds -> CommChannelDoIP : send response
+  activate CommChannelDoIP
+  CommChannelDoIP -> Tester : UDS : Positive Response
+  deactivate CommChannelDoIP
+
+else If response length > maxMsgLen
+
+  ServiceHandler -> ServiceHandler : msgBuffer.vSetNegResp(\n DIA_E_U8_UDS_RESPONSE_TOO_LONG )
+  ServiceHandler --> EngineUds
+  note right
+    If the length which shall be filled into the
+    buffer is larger than the maximum allowed
+    value, we set NRC 0x14 in MessageBuffer
+  end note
+  ref over EngineUds
+        See UDS handling Sequence about response processing
+  end ref
+  EngineUds -> CommChannelDoIP : send response
+  activate CommChannelDoIP
+  CommChannelDoIP -> Tester : UDS : NRC14
+  deactivate CommChannelDoIP
+
+end
+    deactivate ServiceHandler
+  deactivate EngineUds
+
+deactivate EngineUds
+
+
+
+
+@enduml

@@ -1,0 +1,70 @@
+@startuml
+'Copyright (c) 2021 Robert Bosch GmbH. All rights reserved.
+
+title External Dependencies of the VRTE-DiagnosticManagement
+
+skinparam linetype ortho
+'skinparam nodesep 50
+skinparam ranksep 100
+
+package VrteExternalLibraries {
+    file libcpp <<library>>
+}
+
+package VRTE_AAP_AraCore {
+    file "libcore-types" as libcoretypes <<library>>
+}
+
+package VRTE_CEN_PSX_SafeJsonParser {
+    file "librb-json-parser" as libjsonparser <<library>>
+}
+
+package "com-aap-communication-manager" {
+    file "libcom-communication-manager" as libcommunicationmanager <<library>>
+}
+
+package "dev-aap-ara-log" {
+    file "librb-aralog-core" as libaralogcore <<library>>
+    file "librb-aralog-if" as libaralogif <<library>>
+}
+
+package "exm-aap-execution-manager" {
+    file "librb-ara-exec" as libaraexec <<library>>
+}
+
+package "str-aap-ara-per" {
+    file "librb-per" as libper <<library>>
+}
+
+package "flatcfg-lib" {
+    file "libflatcfg" as libflatcfg <<library>>
+}
+
+package "ucm-aap-ipc" {
+    file "libucm-aap-ipc_cxx" as libucmipc_dia <<library>>
+}
+
+package "dia-diagnostic-manager" {
+    file "librb-diag" as libdiag <<library>>
+    libcpp <.. libdiag : <<dynamic>>
+    libcoretypes <.. libdiag : <<dynamic>>
+    libjsonparser <.. libdiag : <<dynamic>>
+    libcommunicationmanager <.. libdiag
+    libdiag ..> libaralogcore : <<dynamic>>
+    libdiag ..> libaralogif : <<dynamic>>
+    libdiag ..> libaraexec : <<dynamic>>
+    libdiag ..> libflatcfg: <<dynamic>>
+
+    file "rb-dm" as DM <<executable>>
+    libcpp <.. DM : <<dynamic>>
+    libcoretypes <.. DM : <<dynamic>>
+    libjsonparser <.. DM : <<dynamic>>
+    libcommunicationmanager <.. DM
+    DM ..> libaralogcore : <<dynamic>>
+    DM ..> libaralogif : <<dynamic>>
+    DM ..> libaraexec : <<dynamic>>
+    DM ..> libper : <<dynamic>>
+    DM ..> libucmipc_dia : <<dynamic>>
+}
+
+@enduml

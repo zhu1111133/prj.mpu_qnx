@@ -1,0 +1,366 @@
+@startuml
+
+actor       Publisher   as Publisher
+participant Socket_pimpSocket    as Socket
+participant Listener_Listen_Thread    as Listen_Thread
+participant Listener    as Listener
+participant PublisherH    as PublisherH
+participant TISocket    as TISocket
+participant MsgDispatcher as MsgDispatcher
+participant Provider_IApp as Provider
+participant Message as Message
+participant EndpointBase_PtmpEndpoint as PtmpEndpoint
+participant PublisherPtmpLayer_DefaultLayer    as PublisherPtmpLayer
+participant Protocol    as Protocol
+participant PtpEndpoint    as PtpEndpoint
+participant ProviderPtmpLayer_DefaultLayer  as ProviderPtmpLayer
+
+
+participant Endpoint_Protocol    as Endpoint
+participant EndpointEntry as EndpointEntry
+
+participant ProtocolPtmpEndpoints    as ProtocolPtmpEndpoints
+activate Publisher
+
+Publisher -> Socket : create("sock_a_b") 
+activate Socket
+Socket --> Publisher : create("sock_a_b") 
+deactivate Socket
+
+Publisher -> Listener : start() 
+activate Listener
+
+Listener -> Listen_Thread : thread_.emplace(&Listener::listen, this); 
+activate Listen_Thread
+
+Listener --> Publisher : start() 
+deactivate Listener
+'================================================================================================='
+Loop ListenTread()
+Listen_Thread -> Listener : Listen(); 
+activate Listener
+Listener -> TISocket : socket.wait()
+activate TISocket
+TISocket --> Listener : socket.wait()
+deactivate TISocket
+Listener -> Listener : Poll()
+activate Listener
+Listener -> TISocket : tryReceive()
+activate TISocket
+TISocket --> Listener : tryReceive()
+deactivate TISocket
+
+alt if ReturnCode::kOk
+Listener -> MsgDispatcher : receive()
+activate MsgDispatcher
+MsgDispatcher -> Message : header()
+activate Message
+MsgDispatcher <-- Message : header()
+deactivate Message
+
+MsgDispatcher -> Provider : receive()
+activate Provider
+Provider -> Provider : receive()
+activate Provider
+Provider -> PtmpEndpoint : receive(msg, socket)
+activate PtmpEndpoint
+PtmpEndpoint -> PtmpEndpoint: getNetworkLayer()
+activate PtmpEndpoint
+deactivate PtmpEndpoint
+PtmpEndpoint -> PublisherPtmpLayer: receive<Network>(PtmpEndpoint<NEndpoints>, msg)
+activate PublisherPtmpLayer
+
+PublisherPtmpLayer -> Protocol: Forward<Network>(PtmpEndpoint<NEndpoints>, msg)
+activate Protocol
+Protocol -> PtmpEndpoint: getLayer<Transport>()
+activate PtmpEndpoint
+Protocol <-- PtmpEndpoint: getLayer<Transport>()
+deactivate PtmpEndpoint
+
+
+Protocol -> PublisherPtmpLayer: receive<Transport>(PtmpEndpoint<NEndpoints>, msg)
+activate PublisherPtmpLayer
+PublisherPtmpLayer -> Protocol: Forward<Transport>(endpoint, msg)
+activate Protocol
+
+Protocol -> ProviderPtmpLayer: receive<session>(protocol::PtmpEndpoint<NEndpoints>, msg, socket)
+activate ProviderPtmpLayer
+
+ProviderPtmpLayer -> Protocol : pdu.header()
+activate Protocol
+ProviderPtmpLayer <-- Protocol : pdu.header()
+deactivate Protocol
+ProviderPtmpLayer -> Protocol : pdu.payload()
+activate Protocol
+ProviderPtmpLayer <-- Protocol : pdu.payload()
+deactivate Protocol
+ProviderPtmpLayer   -> ProviderPtmpLayer : processConnectionRequest(endpoint, pdu, socket)
+activate ProviderPtmpLayer
+ProviderPtmpLayer  -> port: GetPort(pdu.template getHeader<protocol::kTransport>().srcPort)
+activate port
+ProviderPtmpLayer  <- port: GetPort(pdu.template getHeader<protocol::kTransport>().srcPort)
+deactivate port
+ProviderPtmpLayer  -> port: GetPort(pdu.template getHeader<protocol::kTransport>().dstPort)
+activate port
+ProviderPtmpLayer  <- port: GetPort(pdu.template getHeader<protocol::kTransport>().dstPort)
+deactivate port
+
+ProviderPtmpLayer -> Protocol : getNetworkLayer()
+activate Protocol
+ProviderPtmpLayer <-- Protocol : getNetworkLayer()
+deactivate Protocol
+ProviderPtmpLayer -> Protocol : getTansportLayer()
+activate Protocol
+ProviderPtmpLayer <-- Protocol : getTansportLayer()
+deactivate Protocol
+ProviderPtmpLayer -> Protocol : pdu.payload()
+activate Protocol
+ProviderPtmpLayer <-- Protocol : pdu.payload()
+deactivate Protocol
+ProviderPtmpLayer -> Protocol : CreateMessage<ProviderMsg, kSession>(Endpoint)
+activate Protocol
+ProviderPtmpLayer <-- Protocol : CreateMessage<ProviderMsg, kSession>(Endpoint)
+deactivate Protocol
+
+ProviderPtmpLayer -> PtmpEndpoint : find<kTransport>(Endpoint, sessionId)
+activate Protocol
+ProviderPtmpLayer <-- PtmpEndpoint : find<kTransport>(Endpoint, sessionId)
+deactivate Protocol
+ProviderPtmpLayer -> Protocol : getSessionLayer()
+activate Protocol
+ProviderPtmpLayer <-- Protocol : getSessionLayer()
+deactivate Protocol
+ProviderPtmpLayer -> Protocol : ForwardNotification<kSession>()
+activate Protocol
+Protocol -> PtmpEndpoint: getLayer<kApp>()
+activate PtmpEndpoint
+Protocol <-- PtmpEndpoint: getLayer<kApp>()
+deactivate PtmpEndpoint
+Protocol -> PublisherPtmpLayer : onNotification<kApp>(PtmpEndpoint<NEndpoints, T0, T1, T2, T3, T4, T5, T6, T7>& endpoint, StateChange, PtpEndpoint<T0, T1, T2, T3>& subscriber)
+activate PublisherPtmpLayer
+PublisherPtmpLayer --> Protocol : onNotification<kApp>()
+deactivate PublisherPtmpLayer
+ProviderPtmpLayer <-- Protocol : ForwardNotification<kSession>()
+deactivate Protocol
+
+autonumber 2 "<font color=red><b>PDU  Order  [000]"
+ProviderPtmpLayer -[#red]> Endpoint : send(pdu)
+activate Endpoint
+autonumber stop
+ProviderPtmpLayer <-[#red]- Endpoint : send(pdu)
+deactivate Endpoint
+deactivate ProviderPtmpLayer
+Protocol <-- ProviderPtmpLayer: receive(protocol::PtmpEndpoint<NEndpoints>, msg, socket)
+deactivate ProviderPtmpLayer
+PublisherPtmpLayer <-- Protocol: Forward<Transport>(endpoint, msg)
+deactivate Protocol
+Protocol <-- PublisherPtmpLayer: receive(PtmpEndpoint<NEndpoints>, msg)
+deactivate PublisherPtmpLayer
+PublisherPtmpLayer <-- Protocol: Forward<Network>(PtmpEndpoint<NEndpoints>, msg)
+deactivate Protocol
+PtmpEndpoint <-- PublisherPtmpLayer: receive(PtmpEndpoint<NEndpoints>, msg)
+deactivate PublisherPtmpLayer
+Provider <-- PtmpEndpoint : receive()
+deactivate PtmpEndpoint
+deactivate Provider
+
+MsgDispatcher <-- Provider : receive()
+deactivate Provider
+
+Listener <-- MsgDispatcher : receive()
+deactivate MsgDispatcher
+end
+Listen_Thread <-- Listener : Listen(); 
+deactivate Listener
+deactivate Listener
+
+end 
+'=================================================================================='
+
+alt SendSDU
+
+Listen_Thread -> Listener : Listen(); 
+activate Listener
+Listener -> TISocket : socket.wait()
+activate TISocket
+TISocket --> Listener : socket.wait()
+deactivate TISocket
+Listener -> Listener : Poll()
+activate Listener
+Listener -> TISocket : tryReceive()
+activate TISocket
+TISocket --> Listener : tryReceive()
+deactivate TISocket
+
+alt if ReturnCode::kOk
+Listener -> MsgDispatcher : receive()
+activate MsgDispatcher
+MsgDispatcher -> Message : header()
+activate Message
+MsgDispatcher <-- Message : header()
+deactivate Message
+
+MsgDispatcher -> Provider : receive()
+activate Provider
+Provider -> PtmpEndpoint : receive(msg, socket)
+activate PtmpEndpoint
+PtmpEndpoint -> PtmpEndpoint: getNetworkLayer()
+activate PtmpEndpoint
+deactivate PtmpEndpoint
+PtmpEndpoint -> PtmpLayer: receive<network>(PtmpEndpoint<NEndpoints>, msg)
+activate PtmpLayer
+
+PtmpLayer -> Protocol: Forward<Network>(PtmpEndpoint<NEndpoints>, msg)
+activate Protocol
+Protocol -> PtmpEndpoint: getLayer<Transport>()
+activate PtmpEndpoint
+Protocol <-- PtmpEndpoint: getLayer<Transport>()
+deactivate PtmpEndpoint
+
+
+Protocol -> PublisherPtmpLayer: receive<Transport>(PtmpEndpoint<NEndpoints>, msg)
+activate PublisherPtmpLayer
+PublisherPtmpLayer -> Protocol: Forward<Transport>(endpoint, msg)
+activate Protocol
+Protocol -> ProviderPtmpLayer: receive<Session>(protocol::PtmpEndpoint<NEndpoints>, msg, socket)
+activate ProviderPtmpLayer
+ProviderPtmpLayer -> Protocol : pdu.payload()
+activate Protocol
+ProviderPtmpLayer <-- Protocol : pdu.payload()
+deactivate Protocol
+
+ProviderPtmpLayer ->PtpEndpoint: receive(pdu, socket)
+activate PtpEndpoint
+
+PtpEndpoint -> NetworkPtpLayer: receive(*this, pdu, std::forward<TArgs>(args)...)
+activate NetworkPtpLayer
+NetworkPtpLayer -> Protocol: Forward<Network>(endpoint, msg)
+activate Protocol
+Protocol -> PtpEndpoint: getLayer<Transport>()
+activate PtpEndpoint
+Protocol <-- PtpEndpoint: getLayer<Transport>()
+deactivate PtpEndpoint
+
+
+Protocol -> TransportPtpLayer: receive<Transport>(*this, pdu, std::forward<TArgs>(args)...)
+activate TransportPtpLayer
+TransportPtpLayer -> Protocol: Forward<Transport>(endpoint, msg)
+activate Protocol
+Protocol -> PtpEndpoint: getLayer<session>()
+activate PtpEndpoint
+Protocol <-- PtpEndpoint: getLayer<session>()
+deactivate PtpEndpoint
+
+Protocol -> ProviderPtmpLayer: receive<session>(protocol::PtpEndpoint<NEndpoints>, msg, socket)
+activate ProviderPtmpLayer
+ProviderPtmpLayer -> Protocol: Forward<session>(endpoint, msg)
+activate Protocol
+
+Protocol -> PublisherPtmpLayer: receive<kApp>(PtmpEndpoint<NEndpoints>, msg)
+activate PublisherPtmpLayer
+PublisherPtmpLayer -> PublisherPtmpLayer: sendSubscriptionAcknowledgement()
+activate PublisherPtmpLayer
+PublisherPtmpLayer -> PublisherPtmpLayer: sendMessage(subscriber, msg);
+activate PublisherPtmpLayer
+
+autonumber 1 "<font color=blue><b>SDU  Order [000]"
+PublisherPtmpLayer -[#blue]> Endpoint : send(sdu)
+activate Endpoint
+autonumber stop
+PublisherPtmpLayer <-[#blue]- Endpoint : send(sdu)
+deactivate Endpoint
+deactivate PublisherPtmpLayer
+deactivate PublisherPtmpLayer
+PublisherPtmpLayer -> PublisherPtmpLayer :activateSubscriber(endpoint, endpoint.idx(subscriber))
+activate PublisherPtmpLayer
+deactivate PublisherPtmpLayer
+Protocol <-- PublisherPtmpLayer: receive(PtmpEndpoint<NEndpoints>, msg)
+deactivate PublisherPtmpLayer
+
+ProviderPtmpLayer <-- Protocol: Forward<session>(endpoint, msg)
+deactivate Protocol
+Protocol <-- ProviderPtmpLayer: receive(protocol::PtpEndpoint<NEndpoints>, msg, socket)
+deactivate ProviderPtmpLayer
+TransportPtpLayer <-- Protocol: Forward<Transport>(endpoint, msg)
+deactivate Protocol
+Protocol <-- TransportPtpLayer: receive(*this, pdu, std::forward<TArgs>(args)...)
+deactivate TransportPtpLayer
+
+NetworkPtpLayer <-- Protocol: Forward<Network>(endpoint, msg)
+deactivate Protocol
+PtpEndpoint <-- NetworkPtpLayer: receive(*this, pdu, std::forward<TArgs>(args)...)
+deactivate NetworkPtpLayer
+ProviderPtmpLayer <--PtpEndpoint: receive(pdu, socket)
+deactivate PtpEndpoint
+Protocol <-- ProviderPtmpLayer: receive(protocol::PtmpEndpoint<NEndpoints>, msg, socket)
+deactivate ProviderPtmpLayer
+PublisherPtmpLayer <-- Protocol: Forward<Transport>(endpoint, msg)
+deactivate Protocol
+Protocol <-- PublisherPtmpLayer: receive(PtmpEndpoint<NEndpoints>, msg)
+deactivate PublisherPtmpLayer
+PtmpLayer <-- Protocol: Forward<Network>(PtmpEndpoint<NEndpoints>, msg)
+deactivate Protocol
+PtmpEndpoint <-- PtmpLayer: receive(PtmpEndpoint<NEndpoints>, msg)
+deactivate PtmpLayer
+Provider <-- PtmpEndpoint : receive()
+deactivate PtmpEndpoint
+MsgDispatcher <-- Provider : receive()
+deactivate Provider
+Listener <-- MsgDispatcher : receive()
+deactivate MsgDispatcher
+Listen_Thread <-- Listener : Listen(); 
+deactivate Listener
+deactivate Listener 
+end
+end
+
+'=================================================================================='
+
+alt SendData
+Publisher -> PublisherH : send(DATA_CONTAINER)
+activate PublisherH
+PublisherH -> PublisherH: send(DATA_CONTAINER, Mutex)
+activate PublisherH
+PublisherH -> PublisherH: getAppLayer()
+activate PublisherH
+deactivate PublisherH
+PublisherH -> PublisherPtmpLayer: sendData()
+activate PublisherPtmpLayer
+PublisherPtmpLayer -> ProtocolPtmpEndpoints: getEndpointEntries()
+activate ProtocolPtmpEndpoints
+PublisherPtmpLayer <-- ProtocolPtmpEndpoints: getEndpointEntries()
+deactivate ProtocolPtmpEndpoints
+
+PublisherPtmpLayer -> EndpointEntry: getEndpoint()
+activate EndpointEntry
+PublisherPtmpLayer <-- EndpointEntry: getEndpoint()
+deactivate EndpointEntry
+
+PublisherPtmpLayer -> Endpoint : sendDatagram(msg)
+activate Endpoint
+Endpoint -> NetworkPtpLayer: send(msg)
+activate NetworkPtpLayer
+NetworkPtpLayer -> Socket: trySend()
+activate Socket
+Socket -> Socket: trySendEmplace()
+activate Socket
+Socket-> Socket: tx_->signal.post()
+activate Socket
+deactivate Socket
+deactivate Socket
+NetworkPtpLayer <-- Socket: trySend()
+deactivate Socket
+Endpoint <-- NetworkPtpLayer: send(msg)
+deactivate NetworkPtpLayer
+PublisherPtmpLayer <-- Endpoint : sendDatagram(msg)
+deactivate Endpoint 
+
+PublisherH <-- PublisherPtmpLayer: sendData()
+deactivate PublisherPtmpLayer
+deactivate PublisherH
+Publisher <-- PublisherH : send(DATA_CONTAINER)
+deactivate PublisherH
+deactivate Publisher
+end
+'=================================================================================='
+@enduml

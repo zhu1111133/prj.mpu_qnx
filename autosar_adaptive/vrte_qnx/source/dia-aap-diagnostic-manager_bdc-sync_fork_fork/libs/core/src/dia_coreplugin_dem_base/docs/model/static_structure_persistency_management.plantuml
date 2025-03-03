@@ -1,0 +1,92 @@
+' \copyright  (c) 2019-2022 Robert Bosch GmbH. All rights reserved.
+' \copyright  (c) 2023-2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+@startuml
+
+class DemEventMemory {
+}
+
+class persistence::PersistenceManager <<Singleton>> {
+   - std::unique_ptr<persistence::IPersistenceModule> m_persistenceModule_up
+   # tDiaResult saveData( std::vector<uint8_t> const& f_db, const std::string& f_fileName, const eSaveMode f_mode = eSaveMode_Unknown );
+   + void setPersistenceModule( std::unique_ptr<persistence::IPersistenceModule> f_evMemPer )
+
+   + virtual tDiaResult load( std::shared_ptr<persistence::IPersistentObject> const f_object_sp, std::string const& f_fileName )
+   + virtual tDiaResult save( std::shared_ptr<persistence::IPersistentObject> const f_object_sp, std::string const& f_fileName, bool f_forceMode = false );
+   + virtual tDiaResult save( std::vector<uint8_t> const& f_db, std::string const& f_fileName );
+}
+
+together {
+
+abstract class persistence::IPersistenceModule <<abstract>> {
+   {abstract} virtual tDiaResult persist( std::vector<uint8_t> const& f_db, const std::string& f_config ) = 0
+   {abstract} virtual tDiaResult restore( std::vector<uint8_t>& f_db, const std::string& f_config ) = 0
+}
+
+note left :  Base class for the module responsible for saving the data within the concrete system environment
+
+class persistence::PersistenceModuleFile {
+   + tDiaResult persist( std::vector<uint8_t> const& f_db, const std::string& f_config ) override
+   + tDiaResult restore( std::vector<uint8_t>& f_db, const std::string& f_config ) override
+}
+
+class DemPersistenceModuleAraPer <<PlatformVRTE>> #Pink {
+   + tDiaResult persist( std::vector<uint8_t> const& f_Db, const std::string& f_config ) override final
+   + tDiaResult restore( std::vector<uint8_t>& f_Db, const std::string& f_config ) override final
+}
+
+}
+
+abstract class DemPersistenceStrategy <<abstract>> {
+   {abstract} void save()
+}
+note right :  Base class for all kind of DEM persistence strategies
+
+class DemPersistenceStrategyDelayOnStartup {
+}
+/'
+note left :  Base class for strategies where the response \nis sent before the reset is performed
+'/
+
+class DemPersistenceStrategyPeriodicAutoSave {
+}
+/'
+note left :  Base class for strategies where the response \nis sent before the reset is performed
+'/
+
+class DemPersistenceStrategyDelayAfterSave {
+}
+/'
+note left :  Base class for strategies where the response \nis sent before the reset is performed
+'/
+
+class DemPersistenceStrategyOther <<placeholder>> #Orchid {
+}
+
+
+/' note bottom: For example a concrete VRTE strategy will know how to store persistent \ndata in the VRTE environment etc. '/
+
+DemEventMemory - PersistenceManager
+
+persistence::PersistenceManager "1" o-- "0..1" persistence::IPersistenceModule
+persistence::IPersistenceModule   <|-- persistence::PersistenceModuleFile
+persistence::IPersistenceModule   <|-- DemPersistenceModuleAraPer
+
+/' PersistenceManager "1" o-- "0..N" DemPersistenceStrategy
+DemPersistenceStrategy <|-- DemPersistenceStrategyDelayOnStartup
+DemPersistenceStrategy <|-- DemPersistenceStrategyPeriodicAutoSave
+DemPersistenceStrategy <|-- DemPersistenceStrategyDelayAfterSave
+DemPersistenceStrategy <|-- DemPersistenceStrategyOther '/
+
+/'
+Class01 <|-- Class02
+Class03 *-- Class04
+Class05 o-- Class06
+Class07 .. Class08
+Class09 -- Class10
+Class11 <|.. Class12
+Class13 --> Class14
+Class15 ..> Class16
+Class17 ..|> Class18
+Class19 <--* Class20
+'/
+@enduml

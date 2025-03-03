@@ -1,0 +1,75 @@
+import AUTOSAR.StdTypes.bool
+import AUTOSAR.StdTypes.uint8_t
+import AUTOSAR.StdTypes.int8_t
+import AUTOSAR.StdTypes.uint16_t
+import AUTOSAR.StdTypes.int16_t
+import AUTOSAR.StdTypes.uint32_t
+import AUTOSAR.StdTypes.int32_t
+import AUTOSAR.StdTypes.uint64_t
+
+package vrte.com.examples {
+	
+	struct Group1 {
+		a of uint8_t
+	}
+
+	struct Group2 {
+		a of uint8_t
+		b of uint16_t
+	}
+
+	struct Group3 {
+		a of bool
+	}
+
+	struct Group4 {
+		a of uint64_t
+	}
+
+	struct Group5 {
+		a of uint8_t
+	}
+
+	struct StructE2E {
+		group1 of Group1
+		group2 of Group2
+		group3 of Group3
+		group4 of Group4
+		group5 of Group5
+		data6 of uint8_t
+	}
+	
+	struct Struct2
+	{
+		a of int8_t
+		b of uint16_t
+	}
+	
+	struct Struct1
+	{
+		Data1 of uint64_t // Signal5
+		Data2 of Struct2 // Data2.a = Signal6,  Data2.b = Signal7
+		Data3 of Struct2 // Data3.a = Signal8,  Data3.b = Signal9
+	}
+	
+	typedef arrayOf10 of array<uint8_t, 10>
+
+	interface S2SExample namespace vrte.com.examples {
+		event eventU8 of uint8_t
+		event eventU32 of uint32_t
+		event eventI16 of int16_t
+		event eventI32 of int32_t
+		event eventStruct of Struct1
+		event eventArray of arrayOf10
+		event eventE2E of StructE2E
+	}
+
+	component app1 {
+		require rp_app1_IExampleService id single for S2SExample
+	}
+	
+	component app3 {
+		provide pp_app3_IExampleService id single for S2SExample
+	}
+	
+}

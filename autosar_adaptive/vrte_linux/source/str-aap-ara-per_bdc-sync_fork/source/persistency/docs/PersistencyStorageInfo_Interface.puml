@@ -1,0 +1,66 @@
+@startuml PersistencyStorageInfo_class
+
+namespace persistency{
+class PersistencyStorageInfo_{
+     __ public __
+     +PersistencyStorageInfo() = delete;
+     +PersistencyStorageInfo(const ara::core::String& storagedir);
+     +PersistencyStorageInfo(const PersistencyStorageInfo&) = delete;
+     +PersistencyStorageInfo& operator=(const PersistencyStorageInfo&) = delete;
+     +PersistencyStorageInfo& operator=(PersistencyStorageInfo&&) = delete;
+
+     +~PersistencyStorageInfo() noexcept = default;
+
+     +ara::core::Result<void> setStorageInfo(const ara::core::InstanceSpecifier& uri,
+                                           ara::core::String exec_vNo,
+                                           ara::core::String swc_vNo) noexcept;
+
+    +ara::core::Result<void> loadListFromStorage();
+
+    +ara::core::Result<void> syncListToStorage();
+
+    +ara::core::Result<void> clear();
+
+    +ara::core::Result<ara::core::Vector<ara::core::String>> getAllListKeys();
+
+    +ara::core::Result<void> remove(const ara::core::InstanceSpecifier& uri);
+
+    +ara::core::Result<ara::core::String> getExecVersion(const ara::core::InstanceSpecifier& uri) const;
+
+    +ara::core::Result<ara::core::String> getSwcVersion(const ara::core::InstanceSpecifier& uri) const;
+
+    +ara::core::Result<ara::core::String> getUri(const ara::core::InstanceSpecifier& uri) const;
+
+    +ara::core::Result<bool> hasStorageInfo(const ara::core::InstanceSpecifier& uri) const;
+
+    +ara::core::StringView getInstalledStoragePath() const;
+
+    __ private __
+    
+    +ara::core::Map<ara::core::String, storageInfo> storageInfoMap;
+
+    +ara::core::String installedStoragesFileName;
+
+    +ara::core::String mSeparator;
+
+    +ara::core::Result<void> isValid;
+
+    +std::shared_ptr<CICrc> mInfoCrc;
+    
+    +static std::shared_ptr<PersistencyStorageInfo> createShared();
+
+    +ara::core::Vector<ara::core::String> lineToElementPair(ara::core::String line);
+
+    +ara::core::String getLineHelper(const ara::core::Vector<ara::core::String>& dataVec) const;
+
+    +ara::core::String getLineHelper(const ara::core::Map<ara::core::String, storageInfo>::iterator& it) const;
+
+    +ara::core::Result<uint64_t> calculateCrc32(ara::core::String& data) const noexcept;
+
+    +static std::shared_ptr<PersistencyStorageInfo> persistencyStorageInfoHdl;
+
+    +mutable std::mutex mutexGuard;
+}
+}
+
+@enduml

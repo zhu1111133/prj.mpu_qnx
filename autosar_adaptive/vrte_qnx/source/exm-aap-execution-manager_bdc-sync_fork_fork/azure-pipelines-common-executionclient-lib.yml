@@ -1,0 +1,78 @@
+#********************************************************************************************************************
+#*                                                                                                                  *
+#* COPYRIGHT RESERVED, Robert Bosch GmbH, 2020. All rights reserved.                                                *
+#* The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+#* others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+#* All rights reserved in the event of the grant of a patent, utility model or design.                              *
+#*                                                                                                                  *
+#********************************************************************************************************************
+name: '[$(Date:yyyyMMdd).$(Rev:r)][$(Build.SourceBranchName)]'
+
+parameters:
+- name: useNewestDeps
+  displayName: Use the latest Conan packages
+  type: boolean
+  default: false
+- name: run_sca
+  displayName: Execute SCA Astree & Coverity on feature branch
+  type: boolean
+  default: true
+# ========================================================================
+#                          Pipeline Triggers
+# ========================================================================
+trigger:
+  batch: true # Batch changes and don't build for each push
+  branches:
+    include:
+    - develop-vrte
+    - feature/F_* # Cross-cutting feature branches
+    - main
+    - release/*
+  paths:
+    exclude:
+    - '*.md'
+
+pr:
+  autoCancel: true # Cancel old builds when new changes are pushed
+
+# ========================================================================
+#                          Template resource
+# ========================================================================
+resources:
+  repositories:
+  - repository: templates # id for reuse in below script code
+    type: git
+    name: VRTE-Infrastructure/azure-pipeline-templates
+    ref: refs/tags/software/swe-aap/11.3.0
+
+# ========================================================================
+#                          Template reference
+# ========================================================================
+extends:
+  template: software/swe-aap/swe-aap-exttemplate.yml@templates # Template reference
+  parameters:
+    # Parameters required to specify the package name in a multi package per repo context
+    # ATTENTION: Do NOT USE these parameters if the repository is only resulting in a single package since the "Comp..." parameters are also an
+    # implicit activation switch for special dependency resolution related behaviour that will fail in a single package per repo context
+    # PackageName=CompClusterName-CompPackageName
+    CompClusterName: exm
+    CompPackageName: executionclient-lib
+    VariantDataPackageVersion: "2.19.37"
+    VariantDataPackageChannel: "stable"
+    #shallEnableVrtebPrePostCommands: false
+    conan_remotes_to_login_regex: ".*(vrte-sol-conan-snapshots-local|vrte-sol-conan-releases-local)"
+    conan_package_user: vrte-ci-prj10
+    shall_download_work_items: false
+    VrtebPrePostCommandsCustomParam: '-Dvrte.output.parser.filter=/tests/,/googletest-vrte/,/codecoverage/'
+    deployment_config_ruleset: './integration/deployment-ruleset-exm-executionclient-lib.yaml'
+    override_conan_dependency_requirements: true
+    ara_dev_config: './ara-dev-config.yml'
+    #Use the newest dependency when explicitly enabled
+    use_newest_deps: ${{ parameters.useNewestDeps }}
+
+    #Run Coverity and Astree on feature branch
+    run_sca: ${{parameters.run_sca}}
+
+    skip_unit_tests: true
+    skip_component_tests: true
+    skip_binary_tests: true    

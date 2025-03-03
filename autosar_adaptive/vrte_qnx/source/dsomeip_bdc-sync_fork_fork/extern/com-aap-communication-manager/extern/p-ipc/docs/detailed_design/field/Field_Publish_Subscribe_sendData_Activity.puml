@@ -1,0 +1,21 @@
+@startuml Detailed_Publish_Subscribe
+!pragma teoz true
+
+title Publisher::sendData
+
+(*) --> if "currentLoanId_.hasValue()?" then
+    -right->[true] "restitute currentLoanId_"
+    --> "get the Creditor and create a new Loan"
+else
+    ->[false] "get the Creditor and create a new Loan"
+    --> "add the FieldPublisher as Debitor of the Creditor Loan"
+    --> "set the Loan as currentLoanId_"
+    if "check whether the field is offered" then
+        -right-> [true] "send the datagram"
+        --> [wait for further activity] (*)
+    else
+        -> [false] (*)
+    endif
+endif
+        
+@enduml

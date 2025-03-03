@@ -1,0 +1,60 @@
+#********************************************************************************************************************
+#*                                                                                                                  *
+#* @copyright 2021 Robert Bosch GmbH. All rights reserved.                                                          *
+#*                                                                                                                  *
+#********************************************************************************************************************
+name: '[$(Date:yyyyMMdd).$(Rev:r)][$(Build.SourceBranchName)]'
+
+# ========================================================================
+#                          Pipeline Triggers
+# ========================================================================
+trigger:
+  batch: true
+  branches:
+    include:
+    - develop-vrte
+    - release/*
+    - main
+pr:
+  branches:
+    include:
+    - "*"
+
+schedules:
+- cron: "0 2 * * *" # time in UTC timezone
+  displayName: Daily midnight build for mainline branches
+  branches:
+    include:
+    - develop-vrte
+  always: true # whether to always run the pipeline or only if there have been source code changes since the last successful scheduled run.
+               # this is required because even if there is no code changes, dependencies may have been changed and a build is required
+
+# ========================================================================
+#                          Template resource
+# ========================================================================
+resources:
+  repositories:
+  - repository: templates # id for reuse in below script code
+    type: git
+    name: VRTE-Infrastructure/azure-pipeline-templates
+    ref: refs/tags/software/conan/6.0.0
+    endpoint: azure-repos-denso-org-service-connection
+
+# ========================================================================
+#                          Template reference
+# ========================================================================
+# NOTE: Build logic [ if available ] can only be done in conanfile.py - build()
+extends:
+  template: software/conan/conan-package-exttemplate.yml@templates # Template reference
+  parameters:
+    #PackageName and PackageVersion can be defined either here or in conanfile.py. If defined in both the files, make sure the corresponding values are equal
+    # PackageVersion is now determined by the git tag on the main branch
+    PackageName: flatbuffers
+    #Set to 'true' if the packages uploaded should be always overwritten
+    ForceUpload: false
+    conan_remotes_to_login_regex: ".*(vrte-sol-conan-snapshots-local|vrte-sol-conan-releases-local)"
+    ConanPackageUser: vrte-ci-prj4
+    RemoteSnapshots: vrte-sol-conan-snapshots-local
+    RemoteReleases: vrte-sol-conan-releases-local
+    override_conan_dependency_requirements: true
+

@@ -1,0 +1,16 @@
+{
+    // File temporarily adjusted for PIPC BTs, clean up later
+    "files":
+    [
+        {"srcPath": "@CMAKE_SOURCE_DIR@/_build/source/someip/gateway/someip_domain_gateway", "tgtPath": "/opt/vrte/bin"},
+        {"srcPath": "@CMAKE_SOURCE_DIR@/_build/source/daemon/arapipcd", "tgtPath": "/opt/vrte/bin"},
+        {"srcPath": "@CONAN_CRYPTO-UDSSHM_ROOT@/crypto_daemon/bin/", "tgtPath": "/opt/vrte/bin"},
+        {"srcPath": "@CMAKE_SOURCE_DIR@/tests/common/keystore", "tgtPath": "/opt/vrte/etc/config"},
+
+        {"srcPath": "@CMAKE_BINARY_DIR@/tests/common/flatcfg/swcl/log_generic_process__SWCL_flatcfg.bin", "tgtPath": "@FLAT_CFG_PATH@"},
+
+        {"srcPath": "@CONAN_LIB_DIRS_WOLFSSL@/libwolfssl.so", "tgtPath": "/opt/vrte/lib"},
+        {"srcPath": "@CONAN_LIB_DIRS_WOLFSSL@/libwolfssl.so.24", "tgtPath": "/opt/vrte/lib"},
+        @bt_link_libs@
+    ]
+}

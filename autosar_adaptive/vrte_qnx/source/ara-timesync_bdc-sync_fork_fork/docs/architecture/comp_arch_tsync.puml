@@ -1,0 +1,88 @@
+@startuml tsync architecture
+
+CFG -[hidden]> OP
+
+folder "Configuration" as CFG {
+[EcuCfg]
+[TSync daemon] as tsdaemon
+
+frame "Adaptive Tooling [arxml]" as atool {
+
+}
+
+database "Config Data" as cfgdata {
+  folder "Timebases" {
+  }
+  folder "Gateways" {
+  }
+  folder "..." {
+  }
+}
+atool -down-> cfgdata : generates
+EcuCfg -up-> cfgdata : reads
+tsdaemon -up-> EcuCfg : use
+
+}
+
+folder "Operation" as OP  {
+  interface SynchronizedTimeBaseConsumer
+  interface SynchronizedTimeBaseProvider
+  interface per as "ara::per"
+  interface log as "ara::log"
+  [TSync Library] as tslib2
+  [Tsync Client\n<<Consumer>>] as tsclient_cons
+  [Tsync Client\n<<Provider>>] as tsclient_prov
+  [TSync daemon] as tsdaemon2
+  [TSync PTP lib] as tsptplib
+  [PTP daemon] as ptpdaemon
+  [Shared Memory] as shmem
+  [Network Stack] as nwstack
+  [TSync Library] as tslib2
+  tsclient_cons .down.> SynchronizedTimeBaseConsumer : use
+  tsclient_prov .down.> SynchronizedTimeBaseProvider : use
+  tslib2 -up- SynchronizedTimeBaseConsumer : provide
+  tslib2 -up- SynchronizedTimeBaseProvider : provide
+  tsdaemon2 -down-> shmem : manage
+  tsdaemon2 -down-> log : use
+  tsdaemon2 -down-> per : use
+  tslib2 -down-> tsptplib : use [TSync_GetCurrentVirtualLocalTime]
+  ptpdaemon -down-> nwstack : use
+  ptpdaemon -up-> tsptplib : use [TSync_GetCurrentVirtualLocalTime\nTSync_BusSetGlobalTime]
+  tsptplib -> shmem : write timebase data
+  tslib2 -down-> shmem : read timebase data
+
+
+  note bottom of per
+  Usecase still unclear
+  end note
+}
+
+
+note right of tsptplib
+  The internal TSync PTP library would be
+  dynamically linked to the PTP Daemon and
+  expose the API that would provide the
+  link between the protocol implementation and
+  the TSync stack.
+  2.
+  Once the TSync Daemon spawns, it will set
+  up/initialize the shared memory IPC regions
+  for the timebase resources.
+  3.
+  When the User Application requests for the
+  timestamp, the ara::TSync library will perform
+  a read of the SHM region, and retrieve the time
+  info for the respective TimeBase.
+  4.
+  Read access to the TimeBases happen in
+  parallel, across multiple applications.
+  5.
+  When timebase data in shared memory is updated -
+  either via a local SynchronizedTimeBaseprovider
+  instance or because of incoming timebase updates
+  received via ethernet - a write operation to shared
+  memory locks the SHM area while ongoing. No reads are
+  permitted in parallel to write operations.
+end note
+
+@enduml

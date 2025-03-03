@@ -1,0 +1,17 @@
+@startuml
+
+!include ../../../../../../docs/architecture/components/_comp-style-sheet.puml
+!include ../../../../../../docs/architecture/components/_comp-default-legend.puml
+
+component Timers
+
+'Exported Interfaces
+Timers .. TimeConversion : provides
+Timers .. OsClock : provides
+Timers .. CycleTimer : provides
+Timers .. CycleTimeValidator : provides
+Timers .. OsClockInterface : provides
+
+'Required Interfaces
+
+@enduml

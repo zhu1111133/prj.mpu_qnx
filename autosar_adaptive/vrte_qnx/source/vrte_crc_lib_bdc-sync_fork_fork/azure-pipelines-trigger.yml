@@ -1,0 +1,36 @@
+# @copyright 2023 ETAS GmbH. All rights reserved.
+name: "[$(Date:yyyyMMdd).$(Rev:r)][$(Build.SourceBranchName)]"
+
+# ========================================================================
+#                          Pipeline Triggers
+# ========================================================================
+trigger: none
+
+schedules:
+  - cron: "0 18 * * *" # time in UTC timezone
+    displayName: Nightly build
+    branches:
+      include:
+        - develop-vrte
+    always:
+      true # whether to always run the pipeline or only if there have been source code changes since the last successful scheduled run
+      # this is required because even if there is no code changes, dependencies may have been changed and a build is required
+
+# ========================================================================
+#                          Template resource
+# ========================================================================
+resources:
+  repositories:
+    - repository: templates # id for reuse in below script code
+      type: git
+      name: VRTE-Infrastructure/azure-pipeline-templates
+      ref: refs/tags/software/swe-aap/11
+
+# ========================================================================
+#                          Template reference
+# ========================================================================
+extends:
+  template: software/swe-aap/swe-aap-trigger-exttemplate.yml@templates
+  parameters:
+    Pipeline: "vrte_crc_lib"
+    AzurePipelineYmlFile: "azure-pipelines.yml"

@@ -1,0 +1,68 @@
+@startuml
+'=============================================================================
+' C O P Y R I G H T
+'-----------------------------------------------------------------------------
+' copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=============================================================================
+
+box "Host Machine / Python " #LightBlue
+    participant binary_test.py as bt
+    participant FlowGenerator as fg
+    participant TedComPhmPlugin as com
+end box
+box "Target / C++ Binary (Test Framework)" #LightGreen
+    participant "Tester Daemon (TED)" as ted
+    participant "phmtest plugin" as plugin
+end box
+box "Target / C++ Binary (Production)" #LightGreen
+    participant phmlib
+    participant phmd
+end box
+
+bt -> fg ++: setup_flow(flow)
+    fg -> com ++: add_checkpoint_to_flow(part_flow_id cp_id)
+        com -> ted ++: socket: phmtest.fd cp <part_flow_id> <cp_id>
+            ted -> plugin ++: execCmd(..)
+            return
+        return
+    return
+    fg -> com ++: add_delay_to_flow(part_flow_id, delay, is_default_delay)
+        com -> ted ++: socket: phmtest.fd dly <part_flow_id> <delay> <is_default_delay>
+            ted -> plugin ++: execCmd(..)
+            return
+        return
+    return
+return
+
+bt -> fg ++: start_flow()
+    fg -> com ++: create_thread()
+        com -> ted ++: socket: phmtest.tc
+            ted -> plugin ++: execCmd(..)
+            return
+        return threadid
+    return
+    fg-> com ++: flow_activate(flow_id, part_flow_id)
+        com -> ted ++ : socket: phmtest.fd act <flow_id> <part_flow_id> 99
+            ted -> plugin ++: execCmd(..)
+            return
+        return
+    return
+    fg -> com ++: start_flow(threadid, flow_id, instance_specifier)
+        com -> ted ++: socket: phmtest.fs <threadid> <flow_id> <instance_index>
+            ted -> plugin ++: execCmd(..)
+            return
+        return
+    return
+loop flow
+    plugin -> phmlib ++: ReportCheckpoint(cpid)
+    phmlib -> phmd ++
+    plugin -> plugin ++: sleep(delay)
+end loop
+
+@enduml

@@ -1,0 +1,151 @@
+@startuml
+skinparam groupInheritance 1
+skinparam linetype polyline
+
+set namespaceSeparator ::
+class exm::FuncGroupController {
+__ Variables __
+__ Methods __
++  FuncGroupController(IFuncGroup& funcGroupManager, fga::IFuncGroupUniqueIdTranslator& translator, msm::ISpecialStateTransitionCheck& itranscheck, rep::ICriticalError& errorReporter_, apl::IAppInstPropertiesAccessor& processProperties_)
++  ~FuncGroupController( )
++  FuncGroupController(const FuncGroupController&)
++ StdReturnType StartWaitingForRequests(FileDesc fdPairs[], uint32_t nrOfDescriptorPairs, utils::Pipe& internalPipe)
++ void FuncGroupStateChanged(FuncGroupId &group, FuncGroupStateId &state)
++ void FuncGroupStateChanged(FuncGroupId &group, FuncGroupStateId &state, bosch::vrte::exm::StateClientResult& cause)
++ void Cancel( )
++ StdReturnType Join( )
+__ Operators __
++ FuncGroupController& = const FuncGroupController&
+}
+exm::IFuncGroupNotificator <|-- exm::FuncGroupController
+utils::IThread <|-- exm::FuncGroupController
+class exm::StateChangedMsg {
+__ Variables __
++ FuncGroupId group
++ FuncGroupStateId state
++ bosch::vrte::exm::StateClientResult cause
+- uint8_t messageId
+- uint8_t msgBuffer
+__ Methods __
++  StateChangedMsg(FuncGroupId fg, FuncGroupStateId fgState)
++  StateChangedMsg(FuncGroupId fg, FuncGroupStateId fgState, bosch::vrte::exm::StateClientResult cause)
++  StateChangedMsg( )
++  ~StateChangedMsg( )
++  StateChangedMsg(const StateChangedMsg&)
++ uint8_t* GetHeaderBuffer( )
++ uint32_t GetHeaderSize( )
++ StdReturnType ParseHeader( )
++ uint8_t* GetPayloadBuffer( )
++ uint32_t GetPayloadSize( )
++ StdReturnType ParsePayload( )
++  GetMessage( )
++ uint32_t GetMessageSize( )
++ StdReturnType PrepareMessage( )
+__ Operators __
++ StateChangedMsg& = const StateChangedMsg&
+}
+exm::IChannelMessage <|-- exm::StateChangedMsg
+StateChangedMsg o-- FuncGroupController
+exm::StateChangedMsg o-- exm::FuncGroupId
+exm::StateChangedMsg o-- exm::FuncGroupStateId
+class exm::NotificationHelper {
+__ Variables __
+- Channel sendToSelf
+- rep::ICriticalError& errorReporter
++ NotificationHelper notificatonHelper
++ IFuncGroup& funcGroupManager
++ fga::IFuncGroupUniqueIdTranslator& translator
++ rep::ICriticalError& errorReporter
++ msm::ISpecialStateTransitionCheck& machineStateManager
++ Channel channels
++ pollfd readDescriptors
++ uint32_t nrOfUsedChannels
++ FuncGroupRequestContainer requestContainer
++ utils::Thread readThread
++ bool finishLoop
++ bool isInitialized
++ apl::IAppInstPropertiesAccessor& processAccessor
+__ Methods __
++  NotificationHelper(rep::ICriticalError& errorReporter_)
++  ~NotificationHelper( )
++  NotificationHelper(const NotificationHelper&)
++ void FuncGroupStateChanged(FuncGroupId &group, FuncGroupStateId &state)
++ void FuncGroupStateChanged(FuncGroupId &group, FuncGroupStateId &state, bosch::vrte::exm::StateClientResult& cause)
++ StdReturnType Initialize(utils::Pipe& internalPipe)
++ void ProcessNotifications(IFuncGroupNotificator& receiver)
++ void routine( )
++ void HandlePendingRequests( )
++ void HandleStateRequests(uint32_t channelNr)
++ void HandleSetStateMessage(FuncGroupMessage& baseMsg, Channel& channel)
++ void HandleGetStateMessage(FuncGroupMessage& baseMsg, Channel& channel)
++  StartReadThread(void* argument)
++ void HandleGetExecutionErrorMessage(FuncGroupMessage& baseMsg, Channel& channel)
++ FuncGroupRequest* FuncGroupStateChangedInternal(FuncGroupId &group)
+__ Operators __
++ NotificationHelper& = const NotificationHelper&
+}
+exm::IFuncGroupNotificator <|-- exm::NotificationHelper
+NotificationHelper o-- FuncGroupController
+exm::NotificationHelper o-- exm::Channel
+exm::NotificationHelper o-- exm::rep::ICriticalError
+exm::NotificationHelper o-- exm::NotificationHelper
+exm::NotificationHelper o-- exm::IFuncGroup
+exm::NotificationHelper o-- exm::fga::IFuncGroupUniqueIdTranslator
+exm::NotificationHelper o-- exm::msm::ISpecialStateTransitionCheck
+exm::NotificationHelper o-- exm::FuncGroupRequestContainer
+exm::NotificationHelper o-- exm::utils::Thread
+exm::NotificationHelper o-- exm::apl::IAppInstPropertiesAccessor
+class exm::FuncGroupRequest {
+__ Variables __
+__ Methods __
++  FuncGroupRequest( )
++  ~FuncGroupRequest( )
++  FuncGroupRequest(FuncGroupRequest &other)
++ StdReturnType SetRequest(FuncGroupId fgId, FuncGroupStateId fgStateId, uint8_t transId, IChannel* channel, fga::IFuncGroupUniqueIdTranslator& translator)
++ void ProcessRequest(IFuncGroup& target, IFuncGroupNotificator& notifier, fga::IFuncGroupUniqueIdTranslator& translator)
++ void FuncGroupStateChanged(FuncGroupStateId &state, fga::IFuncGroupUniqueIdTranslator& translator)
++ void FuncGroupStateChanged(FuncGroupStateId& state_, fga::IFuncGroupUniqueIdTranslator& translator, bosch::vrte::exm::StateClientResult& cause)
++ FuncGroupId GetFunctionGroupId( )
++ FuncGroupStateId GetFunctionGroupStateId( )
++ bool IsUnused( )
++ bool IsWaitingForResult( )
++ bool IsWaitingForProcessing( )
+__ Operators __
++ FuncGroupRequest& = FuncGroupRequest& other
+}
+class exm::State {
+__ Variables __
+- State state
+- uint8_t transactionId
+- IChannel* requestChannel
+- FuncGroupId funcGroupId
+- FuncGroupStateId funcGroupStateId
+__ Methods __
+- State GetState( )
+- void SetState(State state)
+- void SendSetStateResponse(bosch::vrte::exm::StateClientResult result, fga::IFuncGroupUniqueIdTranslator& translator)
+__ Operators __
+}
+uint8_t <|-- exm::State
+State o-- FuncGroupRequest
+exm::State o-- exm::apl::State
+exm::State o-- exm::IChannel
+exm::State o-- exm::FuncGroupId
+exm::State o-- exm::FuncGroupStateId
+class exm::FuncGroupRequestContainer {
+__ Variables __
+- FuncGroupRequest requests
+__ Methods __
++  FuncGroupRequestContainer( )
++  ~FuncGroupRequestContainer( )
++  FuncGroupRequestContainer(const FuncGroupRequestContainer&)
++ StdReturnType GetFreeElement(FuncGroupRequest** request)
++ StdReturnType GetRequest(FuncGroupId fgId, FuncGroupRequest** request)
++ FuncGroupRequest* begin( )
++ FuncGroupRequest* end( )
+- FuncGroupRequest* findRequest(FuncGroupId id)
+__ Operators __
++ FuncGroupRequestContainer& = const FuncGroupRequestContainer&
+}
+exm::FuncGroupRequestContainer o-- exm::FuncGroupRequest
+@enduml

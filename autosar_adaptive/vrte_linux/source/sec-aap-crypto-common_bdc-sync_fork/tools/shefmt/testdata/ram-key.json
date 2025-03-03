@@ -1,0 +1,15 @@
+{
+  "uid": "000000000000000000000000000001",
+  "authkey_id": 0,
+  "authkey": "2b7e151628aed2a6abf7158809cf4f3c",
+  "key_id": 14,
+  "key": "0f0e0d0c0b0a09080706050403020100",
+  "counter": 0,
+  "flags": {
+    "WRITE_PROTECTION": false,
+    "BOOT_PROTECTION": false,
+    "DEBUGGER_PROTECTION": false,
+    "KEY_USAGE": false,
+    "WILDCARD": false
+  }
+}

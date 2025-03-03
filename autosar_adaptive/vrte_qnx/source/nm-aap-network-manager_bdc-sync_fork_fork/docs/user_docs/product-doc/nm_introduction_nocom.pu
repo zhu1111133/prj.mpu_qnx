@@ -1,0 +1,22 @@
+@startuml
+card "Bus-Sleeping" as Anode {
+    frame ECU2 as ecu2 #LightGray {
+        component NM as nm2 #LightGray
+    }
+    frame ECU1 as ecu1 #LightGray {
+        component NM as nm1 #LightGray
+    }
+    frame ECU3 as ecu3 #LightGray {
+        component NM as nm3 #LightGray
+    }
+    interface "eth" as eth #LightGray
+
+    ecu1 - eth
+    ecu2 - eth
+    ecu3 - eth
+
+    nm1 -[hidden]r- nm2
+    nm1 -[hidden]r- nm3
+    nm2 -[hidden]d- nm3
+}
+@enduml

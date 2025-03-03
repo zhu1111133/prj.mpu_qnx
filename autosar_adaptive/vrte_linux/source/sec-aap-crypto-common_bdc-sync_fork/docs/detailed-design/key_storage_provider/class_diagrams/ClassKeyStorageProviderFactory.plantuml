@@ -1,0 +1,13 @@
+@startuml KeyStorageProviderFactory
+
+class svc::crypto::keystore::KeyStorageProviderFactory{
+    + {static} KeyStorageProviderFactory& GetInstance()
+    
+    + bool init()
+
+    + ara::core::Result<std::reference_wrapper<IKeyStorageProvider>> Get(const ara::core::InstanceSpecifier& iSpec, uid_t peerUid) const
+    + ara::core::Result<std::reference_wrapper<IKeyStorageProvider>> Get(KeySlotIdType keySlotId) const
+    + ara::core::Result<std::reference_wrapper<IKeyStorageProvider>> Get(ara::crypto::ipc::crypto_providers::CryptoProviderId cryptoProviderHandle) const
+}
+
+@enduml

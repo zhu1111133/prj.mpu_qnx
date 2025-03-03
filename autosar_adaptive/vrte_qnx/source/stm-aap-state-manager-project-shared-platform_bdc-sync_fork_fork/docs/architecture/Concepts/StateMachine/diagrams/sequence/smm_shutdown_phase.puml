@@ -1,0 +1,141 @@
+@startuml
+
+title Shutdown phase in an Adaptive Machine
+
+actor "App_1" as req1
+box "StateManagement" #LightBlue
+    participant "<<StateMachineService>>\nController" as sms0
+    participant "main" as main
+    participant StateMachineManager as smm
+    participant FGM as fgm
+end box
+participant EXM as exm
+
+activate req1
+activate sms0
+activate main
+activate smm
+activate fgm
+activate exm
+
+== RUNNING ADAPTIVE MACHINE ==
+
+note across #FFFF00 
+    The diagram focuses in the main interactions between components. 
+    Some components like the EventHandler are not showned here.
+end note 
+
+note across : the Adaptive Machine is running normally...
+
+== SHUTDOWN REQUEST TO CONTROLLER ==
+
+req1 -[#blue]>> sms0 : RequestState(Controller::101)
+
+sms0 -[#blue]>> smm : EV_EH_SET_SM_STATE;Controller;101
+
+smm -[#blue]> smm : retrieve Controller look-up table \n transition S_On to S_Shutdown
+note right of smm #FFFF00
+    For this example, the ActionList parsed from 
+    configuration for the StateMachineState S_Shutdown
+    is as follows:
+
+    - Agent_02::stop
+    - Agent_01::stop
+    - SYNC
+    - MachineFG::Shutdown
+    - SYNC
+    - Sleep(600) --> in the scope of AfterrunTimeout
+    - MachineFG::ShutdownOS
+end note 
+
+note right smm : SYNC for stopping Agent_02 and Agent_01 starting
+activate smm #blue
+smm -[#blue]> smm : Agent_02::stop
+
+smm -[#blue]> smm : Agent_01::stop
+
+note over smm 
+    How each Agent and its services is stopped is not part of this diagram.
+    Please refer to the Controller-Agent interaction section for this details.
+end note 
+
+smm -[#blue]> smm : SYNC reached
+deactivate smm
+
+smm -[#blue]> smm : SYNC for MachineFG::Shutdown
+activate smm #LightGreen
+smm -[#blue]>> fgm : EV_EH_SET_FG_STATE;MachineFG;Shutdown
+fgm -[#blue]>> exm : setState(MachineFG;Shutdown)
+
+exm -[#green]> exm : stopping all\n processes\n not in MachineFG::Shutdown
+
+exm --[#blue]>> fgm : return (OK) for MachineFG;Shutdown
+fgm --[#blue]>> smm : EV_FGM_SET_FG_STATE_SUCCESS;MachineFG;Shutdown
+smm -[#blue]> smm : SYNC reached
+deactivate smm
+
+== Afterrun Timeout ==
+
+smm -[#blue]> smm : start SLEEP
+activate smm #Red
+note left smm
+    As example, the timeout afterrun could be set at this point.
+    If during the next 10 minutes the App needs to stop the shutdown
+    sequence, the Controller and its ServiceInterface are still reachable 
+    and could cancel the ongoing StateMachineState transition.
+end note 
+smm -[#blue]> smm : finalize SLEEP
+
+note right smm 
+    Note that the Afterrun can be neglected in some 
+    special cases like via the RapidShutdown API from 
+    Diagnostics. (SWS_SM_00106 and SWS_SM_00107)
+end note 
+deactivate smm
+
+== ShutdownOS ==
+
+smm -[#blue]>> fgm : EV_EH_SET_FG_STATE;\nMachineFG;ShutdownOS
+fgm -[#blue]>> exm : setState(MachineFG;ShutdownOS)
+
+exm -[#blue]> exm : terminating adaptive\n machine processes
+
+exm -[#blue]> req1 : terminate
+deactivate req1
+
+note right of req1 
+    Latest at this point the 
+    requester will be terminated
+end note 
+
+note left of exm 
+    At this moment, a process could
+    be spawned by the EXM daemon, which after some time
+    could terminate the exm daemon as well.
+end note 
+
+exm -> main : SIGTERM
+
+main -> main : start termination\n of stm-daemon
+
+note over main
+    From here on a coordinated termination of the stm-daemon will start.
+    
+    At the end, the response from the MachineFG::ShutdownOS 
+    will no longer be retrieved.
+end note 
+
+main -> fgm : stop
+deactivate fgm 
+main -> smm : stop
+smm -> smm : stop Controller
+smm -> sms0 : terminate\n service
+deactivate sms0
+deactivate smm
+
+note over main : rest of STM components and plugins will be terminated as well
+
+main -> main : exit
+deactivate main
+
+@enduml

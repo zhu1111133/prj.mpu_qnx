@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Machines</SHORT-NAME>
+              <ELEMENTS>
+                <MACHINE>
+                  <SHORT-NAME>FlexibleSafety</SHORT-NAME>
+                  <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/MachineDesigns/MachineDesign</MACHINE-DESIGN-REF>
+                  <MODULE-INSTANTIATIONS>
+                    <LOG-AND-TRACE-INSTANTIATION>
+                      <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation</SHORT-NAME>
+                      <LOG-SINK-REFS>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE_NULL_DLTLogSink</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE__FCM_DLTLogSink_console</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE_ALLM_DLTLogSink_network</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE_ALLM_DLTLogSink_console</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE_N_CM_DLTLogSink_console</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE_N_CM_DLTLogSink_network</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE__N_M_DLTLogSink_network</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE___CM_DLTLogSink_console</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE_FN_M_DLTLogSink_network</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE_ALLM_DLTLogSink_file</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE_F__M_DLTLogSink_file</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE__FCM_DLTLogSink_file</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE_FN_M_DLTLogSink_file</LOG-SINK-REF>
+                      </LOG-SINK-REFS>
+                    </LOG-AND-TRACE-INSTANTIATION>
+                  </MODULE-INSTANTIATIONS>
+                </MACHINE>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>MODE_NULL_DLTLogSink</SHORT-NAME>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                  <PATH>file01</PATH>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>MODE___CM_DLTLogSink_console</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                  <PATH>file02</PATH>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>MODE__N_M_DLTLogSink_network</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                  <PATH>file03</PATH>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>MODE_N_CM_DLTLogSink_network</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                  <PATH>file04</PATH>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>MODE_N_CM_DLTLogSink_console</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                  <PATH>file04</PATH>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>MODE_F__M_DLTLogSink_file</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                  <PATH>file05</PATH>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>MODE__FCM_DLTLogSink_file</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                  <PATH>file06</PATH>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>MODE__FCM_DLTLogSink_console</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                  <PATH>file06</PATH>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>MODE_FN_M_DLTLogSink_file</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                  <PATH>file07</PATH>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>MODE_FN_M_DLTLogSink_network</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                  <PATH>file07</PATH>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>MODE_ALLM_DLTLogSink_file</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                  <PATH>file08</PATH>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>MODE_ALLM_DLTLogSink_network</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                  <PATH>file08</PATH>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>MODE_ALLM_DLTLogSink_console</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                  <PATH>file08</PATH>
+                </DLT-LOG-SINK>
+                <DLT-ECU>
+                  <SHORT-NAME>ECU</SHORT-NAME>
+                  <APPLICATIONS>
+                    <DLT-APPLICATION>
+                      <SHORT-NAME>mode_app</SHORT-NAME>
+                      <APPLICATION-DESCRIPTION>MODE description</APPLICATION-DESCRIPTION>
+                      <APPLICATION-ID>MODE</APPLICATION-ID>
+                    </DLT-APPLICATION>
+                  </APPLICATIONS>
+                </DLT-ECU>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>null_ctx</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>LogChannel without mode</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>NULL</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>cm_ctx</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>LogSink to Console only</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>__CM</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>nm_ctx</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>LogSink to Network only</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>_N_M</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>ncm_ctx</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>LogSink with n|c mode</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>N_CM</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>fm_ctx</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>LogSink to File only</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>F__M</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>fcm_ctx</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>LogSink with f|c mode</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>_FCM</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>fnm_ctx</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>LogSink with n|f mode</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>FN_M</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>allm_ctx</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>LogSink with n|f|c mode</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>ALLM</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-APPLICATION-TO-PROCESS-MAPPING>
+                  <SHORT-NAME>app_proc_map</SHORT-NAME>
+                  <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/RB/VRTE/Machines/ECU/mode_app</DLT-APPLICATION-REF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/disable_network_flatcfg</PROCESS-REF>
+                </DLT-APPLICATION-TO-PROCESS-MAPPING>
+                <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>null_map</SHORT-NAME>
+                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/Machines/null_ctx</DLT-CONTEXT-REF>
+                  <DLT-LOG-SINK-REFS>
+                    <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE_NULL_DLTLogSink</DLT-LOG-SINK-REF>
+                  </DLT-LOG-SINK-REFS>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/disable_network_flatcfg</PROCESS-REF>
+                </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>cnsl_map</SHORT-NAME>
+                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/Machines/cm_ctx</DLT-CONTEXT-REF>
+                  <DLT-LOG-SINK-REFS>
+                    <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE___CM_DLTLogSink_console</DLT-LOG-SINK-REF>
+                  </DLT-LOG-SINK-REFS>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/disable_network_flatcfg</PROCESS-REF>
+                </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>nw_map</SHORT-NAME>
+                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/Machines/nm_ctx</DLT-CONTEXT-REF>
+                  <DLT-LOG-SINK-REFS>
+                    <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE__N_M_DLTLogSink_network</DLT-LOG-SINK-REF>
+                  </DLT-LOG-SINK-REFS>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/disable_network_flatcfg</PROCESS-REF>
+                </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>nc_n_map</SHORT-NAME>
+                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/Machines/ncm_ctx</DLT-CONTEXT-REF>
+                  <DLT-LOG-SINK-REFS>
+                    <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE_N_CM_DLTLogSink_network</DLT-LOG-SINK-REF>
+                  </DLT-LOG-SINK-REFS>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/disable_network_flatcfg</PROCESS-REF>
+                </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>nc_c_map</SHORT-NAME>
+                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/Machines/ncm_ctx</DLT-CONTEXT-REF>
+                  <DLT-LOG-SINK-REFS>
+                    <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE_N_CM_DLTLogSink_console</DLT-LOG-SINK-REF>
+                  </DLT-LOG-SINK-REFS>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/disable_network_flatcfg</PROCESS-REF>
+                </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>f_map</SHORT-NAME>
+                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/Machines/fm_ctx</DLT-CONTEXT-REF>
+                  <DLT-LOG-SINK-REFS>
+                    <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE_F__M_DLTLogSink_file</DLT-LOG-SINK-REF>
+                  </DLT-LOG-SINK-REFS>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/disable_network_flatcfg</PROCESS-REF>
+                </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>fc_f_map</SHORT-NAME>
+                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/Machines/fcm_ctx</DLT-CONTEXT-REF>
+                  <DLT-LOG-SINK-REFS>
+                    <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE__FCM_DLTLogSink_file</DLT-LOG-SINK-REF>
+                  </DLT-LOG-SINK-REFS>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/disable_network_flatcfg</PROCESS-REF>
+                </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>fc_c_map</SHORT-NAME>
+                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/Machines/fcm_ctx</DLT-CONTEXT-REF>
+                  <DLT-LOG-SINK-REFS>
+                    <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE__FCM_DLTLogSink_console</DLT-LOG-SINK-REF>
+                  </DLT-LOG-SINK-REFS>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/disable_network_flatcfg</PROCESS-REF>
+                </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>fn_f_map</SHORT-NAME>
+                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/Machines/fnm_ctx</DLT-CONTEXT-REF>
+                  <DLT-LOG-SINK-REFS>
+                    <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE_FN_M_DLTLogSink_file</DLT-LOG-SINK-REF>
+                  </DLT-LOG-SINK-REFS>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/disable_network_flatcfg</PROCESS-REF>
+                </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>fn_n_map</SHORT-NAME>
+                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/Machines/fnm_ctx</DLT-CONTEXT-REF>
+                  <DLT-LOG-SINK-REFS>
+                    <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE_FN_M_DLTLogSink_network</DLT-LOG-SINK-REF>
+                  </DLT-LOG-SINK-REFS>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/disable_network_flatcfg</PROCESS-REF>
+                </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>all_f_map</SHORT-NAME>
+                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/Machines/allm_ctx</DLT-CONTEXT-REF>
+                  <DLT-LOG-SINK-REFS>
+                    <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE_ALLM_DLTLogSink_file</DLT-LOG-SINK-REF>
+                  </DLT-LOG-SINK-REFS>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/disable_network_flatcfg</PROCESS-REF>
+                </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>all_n_map</SHORT-NAME>
+                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/Machines/allm_ctx</DLT-CONTEXT-REF>
+                  <DLT-LOG-SINK-REFS>
+                    <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE_ALLM_DLTLogSink_network</DLT-LOG-SINK-REF>
+                  </DLT-LOG-SINK-REFS>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/disable_network_flatcfg</PROCESS-REF>
+                </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>all_c_map</SHORT-NAME>
+                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/Machines/allm_ctx</DLT-CONTEXT-REF>
+                  <DLT-LOG-SINK-REFS>
+                    <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/Machines/MODE_ALLM_DLTLogSink_console</DLT-LOG-SINK-REF>
+                  </DLT-LOG-SINK-REFS>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/disable_network_flatcfg</PROCESS-REF>
+                </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

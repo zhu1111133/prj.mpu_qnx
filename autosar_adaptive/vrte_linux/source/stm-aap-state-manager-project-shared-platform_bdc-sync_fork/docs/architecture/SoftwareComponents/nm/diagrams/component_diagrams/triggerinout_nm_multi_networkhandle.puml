@@ -1,0 +1,66 @@
+@startuml
+
+title NetworkManagement subcomponent interaction with TriggerInOut and NetworkState service interface\nMultiple InstanceIDs
+
+skinparam componentStyle uml2
+skinparam interface {
+  backgroundColor #000000
+  borderColor black
+}
+
+component "stm_nm_client\n" as stm_client{
+  component "<<service interface TriggerInOut>>\n<<proxy>>\n\nfor 'DefaultFG'" as service_defaultfg_proxy #f00f0f
+  component "<<service interface TriggerInOut>>\n<<proxy>>\n\nfor 'UpdateFG'" as service_updatefg_proxy #f00f0f
+}
+
+component "STM\n" as stm {
+  component "<<service interface TriggerInOut>>\n<<skeleton>>\n\nfor 'DefaultFG'" as service_defaultfg_skeleton #f00f0f
+  component "<<service interface TriggerInOut>>\n<<skeleton>>\n\nfor 'UpdateFG'" as service_updatefg_skeleton #f00f0f
+
+  component "EventHandler" as eh
+  component "NM subcomponent" as nm_sub
+  component "FlatCfg parser" as ecucfg  #f0ff0f
+
+  component "<<service interface NetworkState>>\n<<proxy>>\n\nfor 'NetworkHandle_PN1::InstanceID 1000'\nfor 'NetworkHandle_PN2::InstanceID 2000'\nfor 'NetworkHandle_VLAN1::InstanceID 3000'" as service_nha_proxy #00ffff
+}
+
+note bottom of nm_sub
+   Here comes the business logic for:
+   - recognizing the incoming event due to a Function Group State request and find the respective NetworkHandle.
+      - send the corresponding event, to be received by the corresponding NetworkState service interace.
+   - get the new state from a Network and select the proper event for requesting a FunctionGroupState transition.
+      - send the corresponding event, to be received by the FGM for requesting the FunctionGroupState transition.
+end note
+
+' TriggerInOut service oriented communication
+service_defaultfg_proxy ..> () DefaultFG_TriggerInOut : use
+DefaultFG_TriggerInOut -- service_defaultfg_skeleton
+
+service_updatefg_proxy ..> () UpdateFG_TriggerInOut : use
+UpdateFG_TriggerInOut -- service_updatefg_skeleton
+
+' Internal event communication
+service_defaultfg_skeleton <-down-> eh : Request\n FunctionGroupState transition /\nget transition result
+service_updatefg_skeleton <-down-> eh : Request\n FunctionGroupState transition /\nget transition result
+
+nm_sub <-up-> eh : Receive/Request FunctionGroupState \n\nRequest/Get NetworkState state
+
+nm_sub <-right- ecucfg : get FunctionGroupState - NetworkHandle mappings\n get NetworkHandle - InstanceId mappings
+service_nha_proxy <-- ecucfg
+
+service_nha_proxy <-left-> eh : Request/Get NetworkState state
+
+component "NM\n" as nm {
+   component "<<service interface NetworkState>>\n<<skeleton>>\n\nfor 'NetworkHandle_PN1::InstanceID 1000'\nfor 'NetworkHandle_PN2::InstanceID 2000'\nfor 'NetworkHandle_VLAN1::InstanceID 3000'" as service_nha_skeleton #00ffff
+}
+
+service_nha_proxy .right.> () NetworkState : use
+NetworkState -- service_nha_skeleton
+
+note bottom of service_nha_skeleton
+   [SWS_ANM_00063] Each port offered by NM shall enable control of 
+   one logical Nm-NetworkHandle which in turn can be mapped to 
+   partial networks or VLANs.
+end note
+
+@enduml

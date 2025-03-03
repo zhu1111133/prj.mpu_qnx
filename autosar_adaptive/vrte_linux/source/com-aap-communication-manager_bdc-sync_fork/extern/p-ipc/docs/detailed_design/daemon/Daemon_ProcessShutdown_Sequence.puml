@@ -1,0 +1,25 @@
+@startuml Daemon_ProcessShutdown_Sequence
+!pragma teoz true
+
+title PIPC Daemon: Process Shutdown\n
+
+box Process_A
+participant "PIPC SD Client" as Runtime_A
+end box
+
+box Daemon
+participant "PIPC SD Server" as SdServer
+end box
+
+activate Runtime_A
+Runtime_A -> Runtime_A : disconnect(socketId)
+Runtime_A -> SdServer : sendMessage(kShutdown)
+deactivate Runtime_A
+activate SdServer
+SdServer -> SdServer : remove ProcEntry
+note right
+    See Daemon_RemoveProcess_Sequence.puml
+end note
+deactivate SdServer
+
+@enduml

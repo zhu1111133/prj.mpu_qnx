@@ -1,0 +1,1262 @@
+{
+  "functionCluster" : "COMCLIENT",
+  "versionMajor" : 1,
+  "versionMinor" : 0,
+  "threadPoolSize" : 25,
+  "providedIpcInstances" : [ {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/IpcProvidedInstance1",
+    "name" : "IpcProvidedInstance1",
+    "instanceId" : 67,
+    "deployment" : "$.ipcDeployments[0]"
+  } ],
+  "ipcDeployments" : [ {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/IpcDeployment1",
+    "serviceInterfaceName" : "ara.com.testing.TestInterface1",
+    "serviceId" : 111,
+    "majorVersion" : 1,
+    "minorVersion" : 0,
+    "events" : [ {
+      "ruleContextKey" : "EventIpc1",
+      "name" : "Event1",
+      "id" : 101,
+      "maxSerializationSize" : 908,
+      "maxPublisherSlots" : 13,
+      "maxSubscriberSlots" : 9
+    } ],
+    "methods" : [ {
+      "ruleContextKey" : "MethodIpc1",
+      "name" : "MethodRR_NoInNoOut",
+      "id" : 102,
+      "requestMaxSerializationSize" : 1123,
+      "responseMaxSerializationSize" : 32,
+      "maxSlots" : 22
+    }, {
+      "ruleContextKey" : "MethodIpc2",
+      "name" : "MethodFF_In",
+      "id" : 202,
+      "requestMaxSerializationSize" : 10240,
+      "responseMaxSerializationSize" : 0,
+      "maxSlots" : 20
+    }, {
+      "ruleContextKey" : "MethodIpc3",
+      "name" : "MethodFF_NoIn",
+      "id" : 203,
+      "requestMaxSerializationSize" : 0,
+      "responseMaxSerializationSize" : 0,
+      "maxSlots" : 20
+    }, {
+      "ruleContextKey" : "MethodIpc4",
+      "name" : "MethodRR_OnlyIn",
+      "id" : 204,
+      "requestMaxSerializationSize" : 10240,
+      "responseMaxSerializationSize" : 32,
+      "maxSlots" : 20
+    }, {
+      "ruleContextKey" : "MethodIpc5",
+      "name" : "MethodRR_OnlyOut",
+      "id" : 205,
+      "requestMaxSerializationSize" : 10240,
+      "responseMaxSerializationSize" : 10240,
+      "maxSlots" : 20
+    }, {
+      "ruleContextKey" : "MethodIpc6",
+      "name" : "MethodRR_InAndOut",
+      "id" : 206,
+      "requestMaxSerializationSize" : 20480,
+      "responseMaxSerializationSize" : 20480,
+      "maxSlots" : 20
+    }, {
+      "ruleContextKey" : "MethodIpc7",
+      "name" : "MethodFF_CustomSize",
+      "id" : 207,
+      "requestMaxSerializationSize" : 100000,
+      "responseMaxSerializationSize" : 0,
+      "maxSlots" : 20
+    } ],
+    "fields" : [ {
+      "ruleContextKey" : "FieldIpc1",
+      "name" : "Field1",
+      "hasNotifier" : true,
+      "hasGetter" : true,
+      "hasSetter" : true,
+      "notifier" : "$.fieldIpcNotifiers[0]",
+      "setter" : "$.fieldIpcMethods[0]",
+      "getter" : "$.fieldIpcMethods[1]"
+    } ]
+  } ],
+  "fieldIpcNotifiers" : [ {
+    "ruleContextKey" : "NotifierIpc1",
+    "name" : "NotifierIpc1",
+    "id" : 103,
+    "maxSerializationSize" : 1122,
+    "maxPublisherSlots" : 14,
+    "maxSubscriberSlots" : 8
+  } ],
+  "fieldIpcMethods" : [ {
+    "ruleContextKey" : "SetterIpc1",
+    "name" : "SetterIpc1",
+    "id" : 105,
+    "requestMaxSerializationSize" : 1122,
+    "responseMaxSerializationSize" : 1122,
+    "maxSlots" : 11
+  }, {
+    "ruleContextKey" : "GetterIpc1",
+    "name" : "GetterIpc1",
+    "id" : 104,
+    "requestMaxSerializationSize" : 1122,
+    "responseMaxSerializationSize" : 1122,
+    "maxSlots" : 11
+  } ],
+  "requiredIpcInstances" : [ {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/IpcRequiredInstance1",
+    "name" : "IpcRequiredInstance1",
+    "instanceId" : 68,
+    "requiredMinVersion" : 4294967295,
+    "minimumMinorVersionFlag" : false,
+    "deployment" : "$.ipcDeployments[0]"
+  } ],
+  "providedSomeipInstances" : [ {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/S2SProvidedInstance",
+    "name" : "S2SProvidedInstance",
+    "instanceId" : 18,
+    "deployment" : "$.someipDeployments[0]",
+    "signalTriggeringToEventMap" : [ {
+      "ruleContextKey" : "Signal1EventMappingProvided",
+      "eventName" : "EventS2S",
+      "iSignalTrigerring" : "$.iSignalTriggerings[0]"
+    }, {
+      "ruleContextKey" : "SignalGroup11EventE2EMappingProvided",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[1]"
+    }, {
+      "ruleContextKey" : "SignalGroup12EventE2EMappingProvided",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[2]"
+    }, {
+      "ruleContextKey" : "SignalGroup13EventE2EMappingProvided",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[3]"
+    }, {
+      "ruleContextKey" : "SignalGroup14EventE2EMappingProvided",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[4]"
+    }, {
+      "ruleContextKey" : "SignalGroup15EventE2EMappingProvided",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[5]"
+    }, {
+      "ruleContextKey" : "Signal11AEventE2EMappingProvided",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[6]"
+    }, {
+      "ruleContextKey" : "Signal12AEventE2EMappingProvided",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[7]"
+    }, {
+      "ruleContextKey" : "Signal12BEventE2EMappingProvided",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[8]"
+    }, {
+      "ruleContextKey" : "Signal13AEventE2EMappingProvided",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[9]"
+    }, {
+      "ruleContextKey" : "Signal14AEventE2EMappingProvided",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[10]"
+    }, {
+      "ruleContextKey" : "Signal15AEventE2EMappingProvided",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[11]"
+    }, {
+      "ruleContextKey" : "Signal16EventE2EMappingProvided",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[12]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/SomeipProvidedInstance1",
+    "name" : "SomeipProvidedInstance1",
+    "instanceId" : 17,
+    "deployment" : "$.someipDeployments[1]",
+    "eventProtectionProps" : [ {
+      "ruleContextKey" : "E2Eevent_E2EProps",
+      "dataId" : 45,
+      "minDataLength" : 522,
+      "maxDataLength" : 528,
+      "componentId" : 6,
+      "profileConfig" : "$.e2eProfileConfigs[5]"
+    }, {
+      "ruleContextKey" : "E2Eevent_Profile_11_1_E2EProps",
+      "dataId" : 46,
+      "componentId" : 14,
+      "profileConfig" : "$.e2eProfileConfigs[6]"
+    }, {
+      "ruleContextKey" : "E2Eevent_Profile_11_2_E2EProps",
+      "dataId" : 47,
+      "componentId" : 15,
+      "profileConfig" : "$.e2eProfileConfigs[7]"
+    }, {
+      "ruleContextKey" : "E2Eevent_Profile_11_3_E2EProps",
+      "dataId" : 48,
+      "componentId" : 16,
+      "profileConfig" : "$.e2eProfileConfigs[8]"
+    } ],
+    "methodProtectionProps" : [ {
+      "ruleContextKey" : "methode2e_provided1",
+      "dataId" : 123,
+      "minDataLength" : 18,
+      "maxDataLength" : 20,
+      "sourceId" : 13,
+      "componentId" : 7,
+      "profileConfig" : "$.e2eProfileConfigs[9]"
+    } ]
+  } ],
+  "someipDeployments" : [ {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/S2SDeployment",
+    "serviceInterfaceName" : "ara.com.testing.TestS2S",
+    "serviceId" : 12,
+    "majorVersion" : 2,
+    "minorVersion" : 3,
+    "events" : [ {
+      "ruleContextKey" : "EventS2S",
+      "name" : "EventS2S",
+      "id" : 1,
+      "maxSerializationSize" : 10240,
+      "maxPublisherSlots" : 20,
+      "maxSubscriberSlots" : 10,
+      "transportProtocol" : "Udp",
+      "segmentLength" : 1404,
+      "signalBased" : true
+    }, {
+      "ruleContextKey" : "EventS2SE2E",
+      "name" : "EventS2SE2E",
+      "id" : 2,
+      "maxSerializationSize" : 10240,
+      "maxPublisherSlots" : 20,
+      "maxSubscriberSlots" : 10,
+      "transportProtocol" : "Udp",
+      "segmentLength" : 1404,
+      "signalBased" : true
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment1",
+    "serviceInterfaceName" : "ara.com.testing.TestInterface1",
+    "serviceId" : 11,
+    "majorVersion" : 2,
+    "minorVersion" : 15,
+    "events" : [ {
+      "ruleContextKey" : "Event1",
+      "name" : "Event1",
+      "id" : 1,
+      "maxSerializationSize" : 908,
+      "maxPublisherSlots" : 13,
+      "maxSubscriberSlots" : 9,
+      "transportProtocol" : "Udp",
+      "segmentLength" : 1000,
+      "signalBased" : false
+    }, {
+      "ruleContextKey" : "E2Eevent",
+      "name" : "E2Eevent",
+      "id" : 6,
+      "maxSerializationSize" : 10240,
+      "maxPublisherSlots" : 20,
+      "maxSubscriberSlots" : 10,
+      "transportProtocol" : "Tcp",
+      "segmentLength" : 1404,
+      "sessionHandling" : true,
+      "signalBased" : false
+    }, {
+      "ruleContextKey" : "E2Eevent_P11_1",
+      "name" : "E2Eevent_P11_1",
+      "id" : 14,
+      "maxSerializationSize" : 10240,
+      "maxPublisherSlots" : 20,
+      "maxSubscriberSlots" : 10,
+      "transportProtocol" : "Tcp",
+      "segmentLength" : 1404,
+      "sessionHandling" : true,
+      "signalBased" : false
+    }, {
+      "ruleContextKey" : "E2Eevent_P11_2",
+      "name" : "E2Eevent_P11_2",
+      "id" : 15,
+      "maxSerializationSize" : 10240,
+      "maxPublisherSlots" : 20,
+      "maxSubscriberSlots" : 10,
+      "transportProtocol" : "Tcp",
+      "segmentLength" : 1404,
+      "sessionHandling" : true,
+      "signalBased" : false
+    }, {
+      "ruleContextKey" : "E2Eevent_P11_3",
+      "name" : "E2Eevent_P11_3",
+      "id" : 16,
+      "maxSerializationSize" : 10240,
+      "maxPublisherSlots" : 20,
+      "maxSubscriberSlots" : 10,
+      "transportProtocol" : "Tcp",
+      "segmentLength" : 1404,
+      "sessionHandling" : true,
+      "signalBased" : false
+    } ],
+    "methods" : [ {
+      "ruleContextKey" : "MethodRR_NoInNoOut",
+      "name" : "MethodRR_NoInNoOut",
+      "id" : 2,
+      "requestMaxSerializationSize" : 1123,
+      "responseMaxSerializationSize" : 32,
+      "maxSlots" : 22
+    }, {
+      "ruleContextKey" : "MethodRR_E2E_NoInNoOut",
+      "name" : "MethodRR_E2E_NoInNoOut",
+      "id" : 7,
+      "requestMaxSerializationSize" : 10240,
+      "responseMaxSerializationSize" : 32,
+      "maxSlots" : 20
+    }, {
+      "ruleContextKey" : "MethodFF_In",
+      "name" : "MethodFF_In",
+      "id" : 8,
+      "requestMaxSerializationSize" : 10240,
+      "responseMaxSerializationSize" : 0,
+      "maxSlots" : 20
+    }, {
+      "ruleContextKey" : "MethodFF_NoIn",
+      "name" : "MethodFF_NoIn",
+      "id" : 9,
+      "requestMaxSerializationSize" : 0,
+      "responseMaxSerializationSize" : 0,
+      "maxSlots" : 20
+    }, {
+      "ruleContextKey" : "MethodRR_OnlyIn",
+      "name" : "MethodRR_OnlyIn",
+      "id" : 10,
+      "requestMaxSerializationSize" : 10240,
+      "responseMaxSerializationSize" : 32,
+      "maxSlots" : 20
+    }, {
+      "ruleContextKey" : "MethodRR_OnlyOut",
+      "name" : "MethodRR_OnlyOut",
+      "id" : 11,
+      "requestMaxSerializationSize" : 10240,
+      "responseMaxSerializationSize" : 10240,
+      "maxSlots" : 20
+    }, {
+      "ruleContextKey" : "MethodRR_InAndOut",
+      "name" : "MethodRR_InAndOut",
+      "id" : 12,
+      "requestMaxSerializationSize" : 20480,
+      "responseMaxSerializationSize" : 20480,
+      "maxSlots" : 20
+    }, {
+      "ruleContextKey" : "MethodFF_CustomSize",
+      "name" : "MethodFF_CustomSize",
+      "id" : 13,
+      "requestMaxSerializationSize" : 100000,
+      "responseMaxSerializationSize" : 0,
+      "maxSlots" : 20
+    } ],
+    "fields" : [ {
+      "ruleContextKey" : "Field1",
+      "name" : "Field1",
+      "hasNotifier" : true,
+      "hasGetter" : true,
+      "hasSetter" : true,
+      "notifier" : "$.fieldSomeipNotifiers[0]",
+      "setter" : "$.fieldSomeipMethods[0]",
+      "getter" : "$.fieldSomeipMethods[1]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInterfaceDeployments/SomeipDeployment2",
+    "serviceInterfaceName" : "ara.com.testing.TestInterface2",
+    "serviceId" : 12,
+    "majorVersion" : 2,
+    "minorVersion" : 15,
+    "events" : [ {
+      "ruleContextKey" : "Event2",
+      "name" : "Event2",
+      "id" : 1,
+      "maxSerializationSize" : 908,
+      "maxPublisherSlots" : 13,
+      "maxSubscriberSlots" : 9,
+      "transportProtocol" : "Udp",
+      "segmentLength" : 1000,
+      "signalBased" : false
+    }, {
+      "ruleContextKey" : "E2Eevent2",
+      "name" : "E2Eevent2",
+      "id" : 6,
+      "maxSerializationSize" : 10240,
+      "maxPublisherSlots" : 20,
+      "maxSubscriberSlots" : 10,
+      "transportProtocol" : "Tcp",
+      "segmentLength" : 1404,
+      "sessionHandling" : true,
+      "signalBased" : false
+    } ],
+    "methods" : [ {
+      "ruleContextKey" : "MethodRR_NoInNoOut2",
+      "name" : "MethodRR_NoInNoOut2",
+      "id" : 2,
+      "requestMaxSerializationSize" : 1123,
+      "responseMaxSerializationSize" : 32,
+      "maxSlots" : 22
+    }, {
+      "ruleContextKey" : "MethodRR_E2E_NoInNoOut2",
+      "name" : "MethodRR_E2E_NoInNoOut2",
+      "id" : 7,
+      "requestMaxSerializationSize" : 10240,
+      "responseMaxSerializationSize" : 32,
+      "maxSlots" : 20
+    }, {
+      "ruleContextKey" : "MethodFF_In2",
+      "name" : "MethodFF_In2",
+      "id" : 8,
+      "requestMaxSerializationSize" : 10240,
+      "responseMaxSerializationSize" : 0,
+      "maxSlots" : 20
+    }, {
+      "ruleContextKey" : "MethodFF_NoIn2",
+      "name" : "MethodFF_NoIn2",
+      "id" : 9,
+      "requestMaxSerializationSize" : 0,
+      "responseMaxSerializationSize" : 0,
+      "maxSlots" : 20
+    }, {
+      "ruleContextKey" : "MethodRR_OnlyIn2",
+      "name" : "MethodRR_OnlyIn2",
+      "id" : 10,
+      "requestMaxSerializationSize" : 10240,
+      "responseMaxSerializationSize" : 32,
+      "maxSlots" : 20
+    }, {
+      "ruleContextKey" : "MethodRR_OnlyOut2",
+      "name" : "MethodRR_OnlyOut2",
+      "id" : 11,
+      "requestMaxSerializationSize" : 10240,
+      "responseMaxSerializationSize" : 10240,
+      "maxSlots" : 20
+    }, {
+      "ruleContextKey" : "MethodRR_InAndOut2",
+      "name" : "MethodRR_InAndOut2",
+      "id" : 12,
+      "requestMaxSerializationSize" : 20480,
+      "responseMaxSerializationSize" : 20480,
+      "maxSlots" : 20
+    }, {
+      "ruleContextKey" : "MethodFF_CustomSize2",
+      "name" : "MethodFF_CustomSize2",
+      "id" : 13,
+      "requestMaxSerializationSize" : 100000,
+      "responseMaxSerializationSize" : 0,
+      "maxSlots" : 20
+    } ],
+    "fields" : [ {
+      "ruleContextKey" : "Field2",
+      "name" : "Field2",
+      "hasNotifier" : true,
+      "hasGetter" : true,
+      "hasSetter" : true,
+      "notifier" : "$.fieldSomeipNotifiers[1]",
+      "setter" : "$.fieldSomeipMethods[2]",
+      "getter" : "$.fieldSomeipMethods[3]"
+    } ]
+  } ],
+  "iSignalTriggerings" : [ {
+    "ruleContextKey" : "/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/Sig1Triggering",
+    "iSignal" : "$.iSignals[0]"
+  }, {
+    "ruleContextKey" : "/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/SigGroup11Trigger",
+    "iSignalGroup" : "$.iSignalGroups[0]"
+  }, {
+    "ruleContextKey" : "/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/SigGroup12Trigger",
+    "iSignalGroup" : "$.iSignalGroups[1]"
+  }, {
+    "ruleContextKey" : "/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/SigGroup13Trigger",
+    "iSignalGroup" : "$.iSignalGroups[2]"
+  }, {
+    "ruleContextKey" : "/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/SigGroup14Trigger",
+    "iSignalGroup" : "$.iSignalGroups[3]"
+  }, {
+    "ruleContextKey" : "/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/SigGroup15Trigger",
+    "iSignalGroup" : "$.iSignalGroups[4]"
+  }, {
+    "ruleContextKey" : "/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/Sig11ATrigger",
+    "iSignal" : "$.iSignals[5]"
+  }, {
+    "ruleContextKey" : "/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/Sig12ATrigger",
+    "iSignal" : "$.iSignals[8]"
+  }, {
+    "ruleContextKey" : "/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/Sig12BTrigger",
+    "iSignal" : "$.iSignals[9]"
+  }, {
+    "ruleContextKey" : "/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/Sig13ATrigger",
+    "iSignal" : "$.iSignals[13]"
+  }, {
+    "ruleContextKey" : "/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/Sig14ATrigger",
+    "iSignal" : "$.iSignals[18]"
+  }, {
+    "ruleContextKey" : "/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/Sig15ATrigger",
+    "iSignal" : "$.iSignals[22]"
+  }, {
+    "ruleContextKey" : "/CommunicationClusters/EthernetCluster_0/EthernetPhysicalChannel_0/Sig16Trigger",
+    "iSignal" : "$.iSignals[23]"
+  } ],
+  "iSignals" : [ {
+    "ruleContextKey" : "/S2S/Signal1",
+    "name" : "Signal1",
+    "type" : "Primitive",
+    "length" : 7,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[0]"
+  }, {
+    "ruleContextKey" : "/S2S/Signal11E2ELength",
+    "name" : "Signal11E2ELength",
+    "type" : "Primitive",
+    "length" : 16,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[1]"
+  }, {
+    "ruleContextKey" : "/S2S/Signal11E2ECounter",
+    "name" : "Signal11E2ECounter",
+    "type" : "Primitive",
+    "length" : 16,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[2]"
+  }, {
+    "ruleContextKey" : "/S2S/Signal11E2EDataId",
+    "name" : "Signal11E2EDataId",
+    "type" : "Primitive",
+    "length" : 32,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[3]"
+  }, {
+    "ruleContextKey" : "/S2S/Signal11E2ECRC",
+    "name" : "Signal11E2ECRC",
+    "type" : "Primitive",
+    "length" : 32,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[4]"
+  }, {
+    "ruleContextKey" : "/S2S/Signal11A",
+    "name" : "Signal11A",
+    "type" : "Primitive",
+    "length" : 8,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[5]"
+  }, {
+    "ruleContextKey" : "/S2S/Signal12E2ECRC",
+    "name" : "Signal12E2ECRC",
+    "type" : "Primitive",
+    "length" : 16,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[6]"
+  }, {
+    "ruleContextKey" : "/S2S/Signal12E2ECounter",
+    "name" : "Signal12E2ECounter",
+    "type" : "Primitive",
+    "length" : 8,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[7]"
+  }, {
+    "ruleContextKey" : "/S2S/Signal12A",
+    "name" : "Signal12A",
+    "type" : "Primitive",
+    "length" : 8,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[8]"
+  }, {
+    "ruleContextKey" : "/S2S/Signal12B",
+    "name" : "Signal12B",
+    "type" : "Primitive",
+    "length" : 16,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[9]"
+  }, {
+    "ruleContextKey" : "/S2S/Signal13E2ECRC",
+    "name" : "Signal13E2ECRC",
+    "type" : "Primitive",
+    "length" : 16,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[10]"
+  }, {
+    "ruleContextKey" : "/S2S/Signal13E2ELength",
+    "name" : "Signal13E2ELength",
+    "type" : "Primitive",
+    "length" : 16,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[11]"
+  }, {
+    "ruleContextKey" : "/S2S/Signal13E2ECounter",
+    "name" : "Signal13E2ECounter",
+    "type" : "Primitive",
+    "length" : 8,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[12]"
+  }, {
+    "ruleContextKey" : "/S2S/Signal13A",
+    "name" : "Signal13A",
+    "type" : "Primitive",
+    "length" : 8,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[13]"
+  }, {
+    "ruleContextKey" : "/S2S/Signal14E2ECRC",
+    "name" : "Signal14E2ECRC",
+    "type" : "Primitive",
+    "length" : 32,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[14]"
+  }, {
+    "ruleContextKey" : "/S2S/Signal14E2ELength",
+    "name" : "Signal14E2ELength",
+    "type" : "Primitive",
+    "length" : 32,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[15]"
+  }, {
+    "ruleContextKey" : "/S2S/Signal14E2ECounter",
+    "name" : "Signal14E2ECounter",
+    "type" : "Primitive",
+    "length" : 32,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[16]"
+  }, {
+    "ruleContextKey" : "/S2S/Signal14E2EDataId",
+    "name" : "Signal14E2EDataId",
+    "type" : "Primitive",
+    "length" : 32,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[17]"
+  }, {
+    "ruleContextKey" : "/S2S/Signal14A",
+    "name" : "Signal14A",
+    "type" : "Primitive",
+    "length" : 64,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[18]"
+  }, {
+    "ruleContextKey" : "/S2S/Signal15E2ECRC",
+    "name" : "Signal15E2ECRC",
+    "type" : "Primitive",
+    "length" : 8,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[19]"
+  }, {
+    "ruleContextKey" : "/S2S/Signal15E2EDataIDNibble",
+    "name" : "Signal15E2EDataIDNibble",
+    "type" : "Primitive",
+    "length" : 4,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[20]"
+  }, {
+    "ruleContextKey" : "/S2S/Signal15E2ECounter",
+    "name" : "Signal15E2ECounter",
+    "type" : "Primitive",
+    "length" : 4,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[21]"
+  }, {
+    "ruleContextKey" : "/S2S/Signal15A",
+    "name" : "Signal15A",
+    "type" : "Primitive",
+    "length" : 8,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[22]"
+  }, {
+    "ruleContextKey" : "/S2S/Signal16",
+    "name" : "Signal16",
+    "type" : "Primitive",
+    "length" : 8,
+    "iSignalIPduMapping" : "$.iSignalIPduMappings[23]"
+  } ],
+  "iSignalIPduMappings" : [ {
+    "ruleContextKey" : "/S2S/Pdu1/ISignalToIPduMapping",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 7,
+    "iSignalIPdu" : "$.iSignalIPdus[0]"
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E/Pdu1Signal11E2ELength",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 0,
+    "iSignalIPdu" : "$.iSignalIPdus[1]"
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E/Pdu1Signal11E2ECounter",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 16,
+    "iSignalIPdu" : "$.iSignalIPdus[1]"
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E/Pdu1Signal11E2EDataId",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 32,
+    "iSignalIPdu" : "$.iSignalIPdus[1]"
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E/Pdu1Signal11E2ECRC",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 64,
+    "iSignalIPdu" : "$.iSignalIPdus[1]"
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E/Pdu1Signal11A",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 96,
+    "iSignalIPdu" : "$.iSignalIPdus[1]"
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E/Pdu1Signal12E2ECRC",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 112,
+    "iSignalIPdu" : "$.iSignalIPdus[1]"
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E/Pdu1Signal12E1ECounter",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 128,
+    "iSignalIPdu" : "$.iSignalIPdus[1]"
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E/Pdu1Signal12A",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 144,
+    "iSignalIPdu" : "$.iSignalIPdus[1]"
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E/Pdu1Signal12B",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 152,
+    "iSignalIPdu" : "$.iSignalIPdus[1]"
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E/Pdu1Signal13E2ECRC",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 184,
+    "iSignalIPdu" : "$.iSignalIPdus[1]"
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E/Pdu1Signal13E2ELength",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 200,
+    "iSignalIPdu" : "$.iSignalIPdus[1]"
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E/Pdu1Signal13E2ECounter",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 208,
+    "iSignalIPdu" : "$.iSignalIPdus[1]"
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E/Pdu1Signal13A",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 224,
+    "iSignalIPdu" : "$.iSignalIPdus[1]"
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E/Pdu1Signal14E2ECRC",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 248,
+    "iSignalIPdu" : "$.iSignalIPdus[1]"
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E/Pdu1Signal14E2ELength",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 280,
+    "iSignalIPdu" : "$.iSignalIPdus[1]"
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E/Pdu1Signal14E2ECounter",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 312,
+    "iSignalIPdu" : "$.iSignalIPdus[1]"
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E/Pdu1Signal14E2EDataId",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 344,
+    "iSignalIPdu" : "$.iSignalIPdus[1]"
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E/Pdu1Signal14A",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 408,
+    "iSignalIPdu" : "$.iSignalIPdus[1]"
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E/Pdu1Signal15E2ECRC",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 472,
+    "iSignalIPdu" : "$.iSignalIPdus[1]"
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E/Pdu1Signal15E2EDataIDNibble",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 480,
+    "iSignalIPdu" : "$.iSignalIPdus[1]"
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E/Pdu1Signal15E2ECounter",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 484,
+    "iSignalIPdu" : "$.iSignalIPdus[1]"
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E/Pdu1Signal15A",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 488,
+    "iSignalIPdu" : "$.iSignalIPdus[1]"
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E/Pdu1Signal16",
+    "packingByteOrder" : "MostSignificantByteLast",
+    "startPosition" : 496,
+    "iSignalIPdu" : "$.iSignalIPdus[1]"
+  } ],
+  "iSignalIPdus" : [ {
+    "ruleContextKey" : "/S2S/Pdu1",
+    "length" : 100,
+    "unusedBitPattern" : 128
+  }, {
+    "ruleContextKey" : "/S2S/PDU1E2E",
+    "length" : 70,
+    "unusedBitPattern" : 85
+  } ],
+  "iSignalGroups" : [ {
+    "ruleContextKey" : "/S2S/SignalGroup11",
+    "iSignals" : [ {
+      "ruleContextKey" : "Signal11E2ELength",
+      "iSignal" : "$.iSignals[1]"
+    }, {
+      "ruleContextKey" : "Signal11E2ECounter",
+      "iSignal" : "$.iSignals[2]"
+    }, {
+      "ruleContextKey" : "Signal11E2EDataId",
+      "iSignal" : "$.iSignals[3]"
+    }, {
+      "ruleContextKey" : "Signal11E2ECRC",
+      "iSignal" : "$.iSignals[4]"
+    }, {
+      "ruleContextKey" : "Signal11A",
+      "iSignal" : "$.iSignals[5]"
+    } ],
+    "s2sProtectionProps" : [ {
+      "ruleContextKey" : "@endToEndTransformationISignalPropsVariants.-1",
+      "dataId" : 101,
+      "dataLength" : 104,
+      "maxDataLength" : 256,
+      "minDataLength" : 96,
+      "componentId" : 0,
+      "profileConfig" : "$.e2eProfileConfigs[0]"
+    } ]
+  }, {
+    "ruleContextKey" : "/S2S/SignalGroup12",
+    "iSignals" : [ {
+      "ruleContextKey" : "Signal12E2ECRC",
+      "iSignal" : "$.iSignals[6]"
+    }, {
+      "ruleContextKey" : "Signal12E2ECounter",
+      "iSignal" : "$.iSignals[7]"
+    }, {
+      "ruleContextKey" : "Signal12A",
+      "iSignal" : "$.iSignals[8]"
+    }, {
+      "ruleContextKey" : "Signal12B",
+      "iSignal" : "$.iSignals[9]"
+    } ],
+    "s2sProtectionProps" : [ {
+      "ruleContextKey" : "@endToEndTransformationISignalPropsVariants.-1",
+      "dataId" : 102,
+      "dataLength" : 56,
+      "maxDataLength" : 256,
+      "minDataLength" : 8,
+      "componentId" : 0,
+      "profileConfig" : "$.e2eProfileConfigs[1]"
+    } ]
+  }, {
+    "ruleContextKey" : "/S2S/SignalGroup13",
+    "iSignals" : [ {
+      "ruleContextKey" : "Signal13E2ECRC",
+      "iSignal" : "$.iSignals[10]"
+    }, {
+      "ruleContextKey" : "Signal13E2ELength",
+      "iSignal" : "$.iSignals[11]"
+    }, {
+      "ruleContextKey" : "Signal13E2ECounter",
+      "iSignal" : "$.iSignals[12]"
+    }, {
+      "ruleContextKey" : "Signal13A",
+      "iSignal" : "$.iSignals[13]"
+    } ],
+    "s2sProtectionProps" : [ {
+      "ruleContextKey" : "@endToEndTransformationISignalPropsVariants.-1",
+      "dataId" : 103,
+      "dataLength" : 48,
+      "maxDataLength" : 256,
+      "minDataLength" : 40,
+      "componentId" : 0,
+      "profileConfig" : "$.e2eProfileConfigs[2]"
+    } ]
+  }, {
+    "ruleContextKey" : "/S2S/SignalGroup14",
+    "iSignals" : [ {
+      "ruleContextKey" : "Signal14E2ECRC",
+      "iSignal" : "$.iSignals[14]"
+    }, {
+      "ruleContextKey" : "Signal14E2ELength",
+      "iSignal" : "$.iSignals[15]"
+    }, {
+      "ruleContextKey" : "Signal14E2ECounter",
+      "iSignal" : "$.iSignals[16]"
+    }, {
+      "ruleContextKey" : "Signal14E2EDataId",
+      "iSignal" : "$.iSignals[17]"
+    }, {
+      "ruleContextKey" : "Signal14A",
+      "iSignal" : "$.iSignals[18]"
+    } ],
+    "s2sProtectionProps" : [ {
+      "ruleContextKey" : "@endToEndTransformationISignalPropsVariants.-1",
+      "dataId" : 104,
+      "dataLength" : 224,
+      "maxDataLength" : 256,
+      "minDataLength" : 224,
+      "componentId" : 0,
+      "profileConfig" : "$.e2eProfileConfigs[3]"
+    } ]
+  }, {
+    "ruleContextKey" : "/S2S/SignalGroup15",
+    "iSignals" : [ {
+      "ruleContextKey" : "Signal15E2ECRC",
+      "iSignal" : "$.iSignals[19]"
+    }, {
+      "ruleContextKey" : "Signal15E2EDataIDNibble",
+      "iSignal" : "$.iSignals[20]"
+    }, {
+      "ruleContextKey" : "Signal15E2ECounter",
+      "iSignal" : "$.iSignals[21]"
+    }, {
+      "ruleContextKey" : "Signal15A",
+      "iSignal" : "$.iSignals[22]"
+    } ],
+    "s2sProtectionProps" : [ {
+      "ruleContextKey" : "@endToEndTransformationISignalPropsVariants.-1",
+      "dataId" : 105,
+      "dataLength" : 24,
+      "maxDataLength" : 24,
+      "minDataLength" : 8,
+      "componentId" : 0,
+      "profileConfig" : "$.e2eProfileConfigs[4]"
+    } ]
+  } ],
+  "e2eProfileConfigs" : [ {
+    "ruleContextKey" : "/S2S/DataTransformationSet11/E2ETransformer",
+    "profileName" : "PROFILE_04",
+    "clearFromValidToInvalid" : false,
+    "maxDeltaCounter" : 1,
+    "dataIdMode" : "All16Bit",
+    "maxErrorStateInit" : 0,
+    "maxErrorStateInvalid" : 0,
+    "maxErrorStateValid" : 0,
+    "minOkStateInit" : 1,
+    "minOkStateInvalid" : 1,
+    "minOkStateValid" : 1,
+    "windowSizeInit" : 1,
+    "windowSizeInvalid" : 1,
+    "windowSizeValid" : 1
+  }, {
+    "ruleContextKey" : "/S2S/DataTransformationSet12/E2ETransformer",
+    "profileName" : "PROFILE_05",
+    "clearFromValidToInvalid" : true,
+    "maxDeltaCounter" : 2,
+    "dataIdMode" : "All16Bit",
+    "maxErrorStateInit" : 2,
+    "maxErrorStateInvalid" : 2,
+    "maxErrorStateValid" : 2,
+    "minOkStateInit" : 2,
+    "minOkStateInvalid" : 2,
+    "minOkStateValid" : 2,
+    "windowSizeInit" : 2,
+    "windowSizeInvalid" : 2,
+    "windowSizeValid" : 4
+  }, {
+    "ruleContextKey" : "/S2S/DataTransformationSet13/E2ETransformer",
+    "profileName" : "PROFILE_06",
+    "clearFromValidToInvalid" : true,
+    "maxDeltaCounter" : 3,
+    "dataIdMode" : "All16Bit",
+    "maxErrorStateInit" : 3,
+    "maxErrorStateInvalid" : 3,
+    "maxErrorStateValid" : 3,
+    "minOkStateInit" : 3,
+    "minOkStateInvalid" : 3,
+    "minOkStateValid" : 3,
+    "windowSizeInit" : 3,
+    "windowSizeInvalid" : 3,
+    "windowSizeValid" : 6
+  }, {
+    "ruleContextKey" : "/S2S/DataTransformationSet14/E2ETransformer",
+    "profileName" : "PROFILE_07",
+    "clearFromValidToInvalid" : true,
+    "maxDeltaCounter" : 4,
+    "dataIdMode" : "All16Bit",
+    "maxErrorStateInit" : 4,
+    "maxErrorStateInvalid" : 4,
+    "maxErrorStateValid" : 4,
+    "minOkStateInit" : 4,
+    "minOkStateInvalid" : 4,
+    "minOkStateValid" : 4,
+    "windowSizeInit" : 4,
+    "windowSizeInvalid" : 4,
+    "windowSizeValid" : 8
+  }, {
+    "ruleContextKey" : "/S2S/DataTransformationSet15/E2ETransformer",
+    "profileName" : "PROFILE_11",
+    "clearFromValidToInvalid" : true,
+    "maxDeltaCounter" : 3,
+    "dataIdMode" : "Lower12Bit",
+    "maxErrorStateInit" : 3,
+    "maxErrorStateInvalid" : 3,
+    "maxErrorStateValid" : 3,
+    "minOkStateInit" : 3,
+    "minOkStateInvalid" : 3,
+    "minOkStateValid" : 3,
+    "windowSizeInit" : 5,
+    "windowSizeInvalid" : 5,
+    "windowSizeValid" : 10
+  }, {
+    "ruleContextKey" : "/RB/VRTE/E2EProfileConfigurationSets/Deployment_E2EProfileConfigurationSet/SomeipProvidedInstance1_E2Eevent_E2EProfile",
+    "profileName" : "PROFILE_06",
+    "clearFromValidToInvalid" : true,
+    "maxDeltaCounter" : 5,
+    "maxErrorStateInit" : 5,
+    "maxErrorStateInvalid" : 5,
+    "maxErrorStateValid" : 5,
+    "minOkStateInit" : 5,
+    "minOkStateInvalid" : 5,
+    "minOkStateValid" : 5,
+    "windowSizeInit" : 5,
+    "windowSizeInvalid" : 5,
+    "windowSizeValid" : 5
+  }, {
+    "ruleContextKey" : "/RB/VRTE/E2EProfileConfigurationSets/Deployment_E2EProfileConfigurationSet/SomeipProvidedInstance_E2Eevent_Profile_11_1_E2EProfile",
+    "profileName" : "PROFILE_11",
+    "clearFromValidToInvalid" : true,
+    "maxDeltaCounter" : 5,
+    "dataIdMode" : "Lower8Bit",
+    "maxErrorStateInit" : 5,
+    "maxErrorStateInvalid" : 5,
+    "maxErrorStateValid" : 5,
+    "minOkStateInit" : 5,
+    "minOkStateInvalid" : 5,
+    "minOkStateValid" : 5,
+    "windowSizeInit" : 5,
+    "windowSizeInvalid" : 5,
+    "windowSizeValid" : 5
+  }, {
+    "ruleContextKey" : "/RB/VRTE/E2EProfileConfigurationSets/Deployment_E2EProfileConfigurationSet/SomeipProvidedInstance_E2Eevent_Profile_11_2_E2EProfile",
+    "profileName" : "PROFILE_11",
+    "clearFromValidToInvalid" : true,
+    "maxDeltaCounter" : 5,
+    "dataIdMode" : "Lower12Bit",
+    "maxErrorStateInit" : 5,
+    "maxErrorStateInvalid" : 5,
+    "maxErrorStateValid" : 5,
+    "minOkStateInit" : 5,
+    "minOkStateInvalid" : 5,
+    "minOkStateValid" : 5,
+    "windowSizeInit" : 5,
+    "windowSizeInvalid" : 5,
+    "windowSizeValid" : 5
+  }, {
+    "ruleContextKey" : "/RB/VRTE/E2EProfileConfigurationSets/Deployment_E2EProfileConfigurationSet/SomeipProvidedInstance_E2Eevent_Profile_11_3_E2EProfile",
+    "profileName" : "PROFILE_11",
+    "clearFromValidToInvalid" : true,
+    "maxDeltaCounter" : 5,
+    "dataIdMode" : "Alternating8Bit",
+    "maxErrorStateInit" : 5,
+    "maxErrorStateInvalid" : 5,
+    "maxErrorStateValid" : 5,
+    "minOkStateInit" : 5,
+    "minOkStateInvalid" : 5,
+    "minOkStateValid" : 5,
+    "windowSizeInit" : 5,
+    "windowSizeInvalid" : 5,
+    "windowSizeValid" : 5
+  }, {
+    "ruleContextKey" : "/RB/VRTE/E2EProfileConfigurationSets/Deployment_E2EProfileConfigurationSet/SomeipProvidedInstance1_E2Emethod_E2EProfile",
+    "profileName" : "PROFILE_04m",
+    "clearFromValidToInvalid" : false,
+    "maxDeltaCounter" : 6,
+    "maxErrorStateInit" : 6,
+    "maxErrorStateInvalid" : 6,
+    "maxErrorStateValid" : 6,
+    "minOkStateInit" : 6,
+    "minOkStateInvalid" : 6,
+    "minOkStateValid" : 6,
+    "windowSizeInit" : 6,
+    "windowSizeInvalid" : 6,
+    "windowSizeValid" : 6
+  }, {
+    "ruleContextKey" : "/RB/VRTE/E2EProfileConfigurationSets/Deployment_E2EProfileConfigurationSet/SomeipRequiredInstance2_E2Eevent_E2EProfile",
+    "profileName" : "PROFILE_05",
+    "clearFromValidToInvalid" : true,
+    "maxDeltaCounter" : 1,
+    "maxErrorStateInit" : 2,
+    "maxErrorStateInvalid" : 3,
+    "maxErrorStateValid" : 4,
+    "minOkStateInit" : 5,
+    "minOkStateInvalid" : 6,
+    "minOkStateValid" : 7,
+    "windowSizeInit" : 8,
+    "windowSizeInvalid" : 9,
+    "windowSizeValid" : 10
+  }, {
+    "ruleContextKey" : "/RB/VRTE/E2EProfileConfigurationSets/Deployment_E2EProfileConfigurationSet/SomeipRequiredInstance2_E2Emethod_E2EProfile",
+    "profileName" : "PROFILE_04m",
+    "clearFromValidToInvalid" : false,
+    "maxDeltaCounter" : 9,
+    "maxErrorStateInit" : 8,
+    "maxErrorStateInvalid" : 7,
+    "maxErrorStateValid" : 6,
+    "minOkStateInit" : 5,
+    "minOkStateInvalid" : 4,
+    "minOkStateValid" : 3,
+    "windowSizeInit" : 1,
+    "windowSizeInvalid" : 2,
+    "windowSizeValid" : 3
+  } ],
+  "requiredSomeipInstances" : [ {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/S2SRequiredInstance",
+    "name" : "S2SRequiredInstance",
+    "instanceId" : 19,
+    "requiredMinVersion" : 20,
+    "minimumMinorVersionFlag" : false,
+    "deployment" : "$.someipDeployments[0]",
+    "signalTriggeringToEventMap" : [ {
+      "ruleContextKey" : "Signal1EventMappingRequired",
+      "eventName" : "EventS2S",
+      "iSignalTrigerring" : "$.iSignalTriggerings[0]"
+    }, {
+      "ruleContextKey" : "SignalGroup11EventE2EMappingRequired",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[1]"
+    }, {
+      "ruleContextKey" : "SignalGroup12EventE2EMappingRequired",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[2]"
+    }, {
+      "ruleContextKey" : "SignalGroup13EventE2EMappingRequired",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[3]"
+    }, {
+      "ruleContextKey" : "SignalGroup14EventE2EMappingRequired",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[4]"
+    }, {
+      "ruleContextKey" : "SignalGroup15EventE2EMappingRequired",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[5]"
+    }, {
+      "ruleContextKey" : "Signal11AEventE2EMappingRequired",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[6]"
+    }, {
+      "ruleContextKey" : "Signal12AEventE2EMappingRequired",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[7]"
+    }, {
+      "ruleContextKey" : "Signal12BEventE2EMappingRequired",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[8]"
+    }, {
+      "ruleContextKey" : "Signal13AEventE2EMappingRequired",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[9]"
+    }, {
+      "ruleContextKey" : "Signal14AEventE2EMappingRequired",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[10]"
+    }, {
+      "ruleContextKey" : "Signal15AEventE2EMappingRequired",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[11]"
+    }, {
+      "ruleContextKey" : "Signal16EventE2EMappingRequired",
+      "eventName" : "EventS2SE2E",
+      "iSignalTrigerring" : "$.iSignalTriggerings[12]"
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstances/SomeipRequiredInstance2",
+    "name" : "SomeipRequiredInstance2",
+    "instanceId" : 29,
+    "requiredMinVersion" : 39,
+    "minimumMinorVersionFlag" : true,
+    "deployment" : "$.someipDeployments[2]",
+    "blacklistVersions" : [ {
+      "ruleContextKey" : "@blacklistedVersions.-1",
+      "minorVersion" : 2
+    }, {
+      "ruleContextKey" : "@blacklistedVersions.-1",
+      "minorVersion" : 3
+    } ],
+    "eventProtectionProps" : [ {
+      "ruleContextKey" : "E2Eevent_E2EProps",
+      "dataId" : 101,
+      "dataLength" : 128,
+      "componentId" : 6,
+      "profileConfig" : "$.e2eProfileConfigs[10]"
+    } ],
+    "methodProtectionProps" : [ {
+      "ruleContextKey" : "methode2e_required1",
+      "dataId" : 222,
+      "minDataLength" : 256,
+      "maxDataLength" : 512,
+      "sourceId" : 14,
+      "componentId" : 7,
+      "profileConfig" : "$.e2eProfileConfigs[11]"
+    } ]
+  } ],
+  "fieldSomeipNotifiers" : [ {
+    "ruleContextKey" : "Field1_event",
+    "name" : "Field1_event",
+    "id" : 3,
+    "transportProtocol" : "Udp",
+    "segmentLength" : 1404,
+    "maxSerializationSize" : 1122,
+    "maxPublisherSlots" : 14,
+    "maxSubscriberSlots" : 8,
+    "sessionHandling" : true
+  }, {
+    "ruleContextKey" : "Field2_event",
+    "name" : "Field2_event",
+    "id" : 3,
+    "transportProtocol" : "Udp",
+    "segmentLength" : 1404,
+    "maxSerializationSize" : 1122,
+    "maxPublisherSlots" : 14,
+    "maxSubscriberSlots" : 8,
+    "sessionHandling" : true
+  } ],
+  "fieldSomeipMethods" : [ {
+    "ruleContextKey" : "Field1_setter",
+    "name" : "Field1_setter",
+    "id" : 5,
+    "requestMaxSerializationSize" : 1122,
+    "responseMaxSerializationSize" : 1122,
+    "maxSlots" : 11
+  }, {
+    "ruleContextKey" : "Field1_getter",
+    "name" : "Field1_getter",
+    "id" : 4,
+    "requestMaxSerializationSize" : 1122,
+    "responseMaxSerializationSize" : 1122,
+    "maxSlots" : 11
+  }, {
+    "ruleContextKey" : "Field2_setter",
+    "name" : "Field2_setter",
+    "id" : 5,
+    "requestMaxSerializationSize" : 1122,
+    "responseMaxSerializationSize" : 1122,
+    "maxSlots" : 11
+  }, {
+    "ruleContextKey" : "Field2_getter",
+    "name" : "Field2_getter",
+    "id" : 4,
+    "requestMaxSerializationSize" : 1122,
+    "responseMaxSerializationSize" : 1122,
+    "maxSlots" : 11
+  } ],
+  "instanceSpecifiers" : [ {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/IpcProvidedMapping1",
+    "name" : "exec1/app1_rootSwComp/pp_TestInterface1",
+    "instanceId" : 67,
+    "serviceId" : 111,
+    "deploymentType" : "IPC"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/IpcRequiredMapping1",
+    "name" : "exec1/app1_rootSwComp/rp_TestInterface1",
+    "instanceId" : 68,
+    "serviceId" : 111,
+    "deploymentType" : "IPC"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/S2SProvidedInstance_pp_TestS2S",
+    "name" : "exec1/app1_rootSwComp/pp_TestS2S",
+    "instanceId" : 18,
+    "serviceId" : 12,
+    "deploymentType" : "SOMEIP"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/S2SRequiredInstance_rp_TestS2S",
+    "name" : "exec1/app1_rootSwComp/rp_TestS2S",
+    "instanceId" : 19,
+    "serviceId" : 12,
+    "deploymentType" : "SOMEIP"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/SomeipProvidedInstance1_pp_TestInterface1",
+    "name" : "exec1/app1_rootSwComp/pp_TestInterface1",
+    "instanceId" : 17,
+    "serviceId" : 11,
+    "deploymentType" : "SOMEIP"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/ServiceInstanceToPortPrototypeMappings/SomeipRequiredInstance2_rp_TestInterface2",
+    "name" : "exec1/app1_rootSwComp/rp_TestInterface2",
+    "instanceId" : 29,
+    "serviceId" : 12,
+    "deploymentType" : "SOMEIP"
+  } ]
+}

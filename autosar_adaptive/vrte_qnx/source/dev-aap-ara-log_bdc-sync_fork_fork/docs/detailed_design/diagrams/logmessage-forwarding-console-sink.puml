@@ -1,0 +1,31 @@
+@startuml
+
+entity "ara-core" as AC
+entity "init_callbacks" as CALLBACK
+entity "LogManager" as LM
+entity "ConsumerThread" as CT
+entity "StreamSink" as SSINK
+entity "LogMessage" as LMESSAGE
+queue "Ring Buffer" as RB
+
+AC -> CALLBACK : ara_core_fcinit()
+CALLBACK -> LM : lm = bosch::vrte::log::GetLogManager()
+CALLBACK -> LM : lm.AddLogConsumer(std::move(consumer))
+CALLBACK -> LM : lm.Initialize()
+LM -> LM : SetupSink(log_channel)
+LM -> CT : consumer->SetLogBuffer(buffer_)
+LM -> CT : consumer->Start()
+CT -> CT : ConsumerThread::run()
+alt RingBuffer does not have logs
+    CT -> RB : buffer_->WaitForNewLogMessageData()
+else RingBuffer has logs
+    group Console Sink
+        CT -> CT : SendMessage()
+        CT -> CT : LogMessageData data = buffer_->Dequeue()
+        CT -> LMESSAGE : sink = data.logger->GetSink()
+        CT -> SSINK : sink->SendMessage(data)
+        SSINK -> SSINK : GenerateLogMessageToConsole()
+    end
+end
+
+@enduml

@@ -1,0 +1,73 @@
+@startuml "Initialize Provider Directory"
+participant "//svc::crypto::config:://\n**EcuCfgKeyManagerConfig**" as EcuCfg
+participant "//svc::crypto::providers:://\n**CryptoProviderRegistry**" as CPR
+
+activate main
+main -> CPR: Init()
+activate CPR
+CPR -> EcuCfg : GetCryptoProviderIdMapping()
+activate EcuCfg
+EcuCfg --> CPR : Providers to ID map
+deactivate EcuCfg
+CPR -> CPR : buildProviderRegistry(providerIdMap)
+
+activate CPR
+CPR -> CPR : readProviderDirectory(providerIdMap)
+
+activate CPR
+    'Read Providers Directory
+    group #LightYellow readProviderDirectory [loop]
+    CPR -> libc: getdirent()
+    activate libc
+    libc--> CPR: libraryname
+    deactivate libc
+    end
+    CPR --> CPR: list of providers
+deactivate CPR
+
+'Load provider library
+group #LightYellow loadProviderLibrary [loop]
+CPR -> CPR: loadProviderLibrary(library,providerIdMap)
+activate CPR
+        CPR -> libc: dlopen()
+        activate libc
+        libc --> CPR: provider_handle
+        CPR -> libc: dlsym ctor
+        libc --> CPR: ctor_function
+        CPR -> libc: dlsym detor
+        libc --> CPR: detor_function
+        deactivate libc
+        CPR -> DynProvider: ctor_function()
+        activate DynProvider
+        DynProvider --> CPR: class_pointer
+        deactivate DynProvider
+        CPR -> DynProvider: class_pointer->GetProviderName()
+        activate DynProvider
+            DynProvider --> CPR: provider name
+        deactivate DynProvider
+        group #LightGreen [alt] provide name configured in providerIdMap
+        CPR -> CPR: update map of providers {index, providername, handle, classpointer}
+        CPR -> DynProvider: SetProviderId(providerId)
+        else skip loading provider name
+            CPR -> DynProvider: detor_function()
+            CPR -> libc: dlclose(provider_handle)
+        end
+        CPR --> CPR
+deactivate CPR
+end
+CPR --> CPR
+deactivate CPR
+CPR --> main : Init result
+deactivate CPR
+
+main -> CPR: Deinit()
+activate CPR
+    group #LightYellow loop
+        CPR -> DynProvider: detor_function()
+        CPR -> libc: dlclose(provider_handle)
+    end
+    CPR -> main
+deactivate CPR
+deactivate main
+
+@enduml

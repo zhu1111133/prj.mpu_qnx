@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>SoftwareClusters2</SHORT-NAME>
+      <ELEMENTS>
+        <SOFTWARE-CLUSTER>
+          <SHORT-NAME>SoftwareCluster2</SHORT-NAME>
+          <CATEGORY>PLATFORM_CORE</CATEGORY>
+          <CLAIMED-FUNCTION-GROUP-REFS>
+            <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/SoftwareClusters2/FunctionGroup_Swcl2/FunctionGroup_Swcl2_0</CLAIMED-FUNCTION-GROUP-REF>
+          </CLAIMED-FUNCTION-GROUP-REFS>
+          <CONTAINED-PROCESS-REFS>
+            <CONTAINED-PROCESS-REF DEST="PROCESS">/SoftwareClusters2/Process2</CONTAINED-PROCESS-REF>
+          </CONTAINED-PROCESS-REFS>
+          <VENDOR-ID>1000</VENDOR-ID>
+          <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/Generic/CryptoServiceCertificate</VENDOR-SIGNATURE-REF>
+          <VERSION>1.0.0-alpha+001</VERSION>
+        </SOFTWARE-CLUSTER>
+        <PROCESS-TO-MACHINE-MAPPING-SET>
+          <SHORT-NAME>Link_machine_via_process_case</SHORT-NAME>
+          <PROCESS-TO-MACHINE-MAPPINGS>
+            <PROCESS-TO-MACHINE-MAPPING>
+              <SHORT-NAME>process2_to_Machine2</SHORT-NAME>
+              <MACHINE-REF DEST="MACHINE">/Machine2/Machine2</MACHINE-REF>
+              <PROCESS-REF DEST="PROCESS">/SoftwareClusters2/Process2</PROCESS-REF>
+            </PROCESS-TO-MACHINE-MAPPING>
+          </PROCESS-TO-MACHINE-MAPPINGS>
+        </PROCESS-TO-MACHINE-MAPPING-SET>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

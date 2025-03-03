@@ -1,0 +1,89 @@
+@startuml
+
+!include ../common/ClassCommonLibrary.plantuml
+
+package CryptoLibrary <<Rectangle>> {
+        interface KeyDerivationFunctionCtx
+        class KeyDerivationFunctionCtxImpl
+        class KeyDerivationFunctionCtxHandler
+        class ErrorHandlerKeyDerivationFunctionCtx
+}
+
+interface KeyDerivationFunctionCtx {
+        +{abstract}ara::core::Result<void> AddSalt(ReadOnlyMemRegion salt)
+        +{abstract}ara::core::Result<void> AddSecretSalt(const SecretSeed& salt)
+        +{abstract}std::uint32_t ConfigIterations(std::uint32_t iterations = 0)
+        +{abstract}ara::core::Result<SymmetricKey::Uptrc> DeriveKey(bool isSession = true, bool isExportable = false)
+        +{abstract}ara::core::Result<SecretSeed::Uptrc> DeriveSeed(bool isSession = true, bool isExportable = false)
+        +{abstract}ExtensionService::Uptr GetExtensionService()
+        +{abstract}std::size_t GetKeyIdSize()
+        +{abstract}AlgId GetTargetAlgId()
+        +{abstract}AllowedUsageFlags GetTargetAllowedUsage()
+        +{abstract}std::size_t GetTargetKeyBitLength()
+        +{abstract}ara::core::Result<void> Init(ReadOnlyMemRegion targetKeyId, AlgId targetAlgId = kAlgIdAny, AllowedUsageFlags allowedUsage = kAllowKdfMaterialAnyUsage, ReadOnlyMemRegion ctxLabel = ReadOnlyMemRegion())
+        +{abstract}ara::core::Result<void> Reset()
+        +{abstract}ara::core::Result<void> SetSourceKeyMaterial(const RestrictedUseObject& sourceKM)
+}
+
+class KeyDerivationFunctionCtxImpl {
+        +KeyDerivationFunctionCtxImpl(AlgId iAlgId, CryptoProvider* cryptoProvider, ipc::Connection::Uptr conn)
+        +bool IsInitialized()
+        +CryptoPrimitiveId::Uptr GetCryptoPrimitiveId()
+        +core::Result<void> AddSalt(ReadOnlyMemRegion salt) noexcept override;
+        +core::Result<void> AddSecretSalt(const SecretSeed& salt) noexcept override;
+        +std::uint32_t ConfigIterations(std::uint32_t iterations = 0)
+        +core::Result<SymmetricKey::Uptrc> DeriveKey(bool isSession = true, bool isExportable = false)
+        +core::Result<SecretSeed::Uptrc> DeriveSeed(bool isSession = true, bool isExportable = false)
+        +ExtensionService::Uptr GetExtensionService()
+        +std::size_t GetKeyIdSize()
+        +AlgId GetTargetAlgId()
+        +AllowedUsageFlags GetTargetAllowedUsage()
+        +std::size_t GetTargetKeyBitLength()
+        core::Result<void> Init(ReadOnlyMemRegion targetKeyId, AlgId targetAlgId = kAlgIdAny, AllowedUsageFlags allowedUsage = kAllowKdfMaterialAnyUsage, ReadOnlyMemRegion ctxLabel = ReadOnlyMemRegion())
+        +core::Result<void> Reset()
+        +core::Result<void> SetSourceKeyMaterial(const RestrictedUseObject& sourceKM)
+        +CryptoProvider& MyProvider()
+        +std::uint64_t GetConnectionID()
+
+        -bool derive(std::uint32_t& keyId, ara::crypto::Guid& generator, std::uint64_t& version)
+        -std::size_t getTargetKeySzFromAlgo(AlgId iTargetAlg) const
+        -bool m_IsInitialized
+        -AlgId m_AlgId
+        -std::uint32_t m_Iterations
+        -ReadOnlyMemRegion m_targetKeyId
+        -AlgId m_targetAlgId
+        -AllowedUsageFlags m_allowedUsage
+        -ReadOnlyMemRegion m_ctxLabel
+        -AllowedUsageFlags m_sourceKMAllowedUsage
+        -std::unique_ptr<ExtensionServiceImpl> m_ExtensionService
+        -std::unique_ptr<CryptoPrimitiveIdImpl> m_PrimitiveId
+        -std::unique_ptr<KeyDerivationFunctionCtxHandler> m_handler
+        -CryptoProvider* m_Provider
+        -ErrorHandlerKeyDerivationFunctionCtx m_ErrorHandler
+}
+
+class KeyDerivationFunctionCtxHandler {
+        +KeyDerivationFunctionCtxHandler(ipc::Connection::Uptr conn)
+        +bool init(CryptoAlgId algId, std::size_t keySize)
+        +bool addSalt(ReadOnlyMemRegion salt)
+        +bool addSecretSalt(const std::uint32_t& saltGuid)
+        +bool configIterations(std::uint32_t iterations)
+        +bool setSourceKeyMaterial(const std::uint32_t& sourceGuid)
+        +bool derive(const std::uint64_t algId, const std::int64_t iterations, const std::uint32_t keySize, std::uint32_t& keyId, ara::crypto::Guid& generator, std::uint64_t& version)
+        +std::uint64_t GetConnectionID()
+}
+
+class ErrorHandlerKeyDerivationFunctionCtx {
+        +ErrorHandlerKeyDerivationFunctionCtx(std::uint32_t algId, AllowedUsageFlags allowedUsage)
+        +template <typename T> core::Result<std::unique_ptr<const T>> ValidateDeriveKey(bool isInit)
+        +core::Result<void> ValidateUsage(AllowedUsageFlags allowedUsage)
+}
+
+ara::crypto::cryp::ErrorHandlerCommon <|-- ErrorHandlerKeyDerivationFunctionCtx
+ara::crypto::cryp::CryptoContext <|-- KeyDerivationFunctionCtx
+KeyDerivationFunctionCtx <|-- KeyDerivationFunctionCtxImpl
+KeyDerivationFunctionCtx o-- KeyDerivationFunctionCtxHandler
+KeyDerivationFunctionCtx *-- ErrorHandlerKeyDerivationFunctionCtx
+ara::crypto::cryp::CryptoHandlerCommon <|-- KeyDerivationFunctionCtxHandler
+
+@enduml

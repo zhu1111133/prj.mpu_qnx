@@ -1,0 +1,9 @@
+meta:
+  schema:
+    version: 1
+
+packages:
+  - name: googletest-vrte
+    software-binaries:
+      conanfile:
+        filename: conanfile.py

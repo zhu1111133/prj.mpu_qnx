@@ -1,0 +1,60 @@
+@startuml AuthenticationManager Lifecycle
+'Copyright (c) 2023 ETAS GmbH. All rights reserved.
+
+participant "dia::vrteplugin::rbdiag::udsservices::\nVrtePluginRbDiagUdsServices" as plugin
+participant "dia::vrteplugin::rbdiag::udsservices::authentication::\nAuthenticationManager" as authenticationManager
+participant "dia::ukernel::\nInterfaceManager" as ifManager
+
+plugin ->plugin++: install( )
+
+   plugin -> plugin: configuration_manager =\nukernel::getInstanceOfConfigurationManager()
+   plugin -> plugin: daemonConfigItem = configuration_manager.queryConfigurationItem( "DAEMON_CFG" ) \nflatbuffer_p = daemonConfigItem.getAttributeById(  "flatbuffer_p"  )
+   plugin -> plugin: udsServicesConfig = flatbuffer_p->dia_vrteplugin_rbdiag_udsservices( )->Get( 0 )
+
+   create authenticationManager
+
+   plugin -> authenticationManager++: m_authenticationManager = AuthenticationManager( *udsServicesConfig )
+      authenticationManager -> authenticationManager++: parseRolesAndRights( f_diaVrtePluginUdsservices )
+      note right
+         Parse the authentication roles and required roles for services.
+      end note
+
+      note right
+         Fill the roles and their attributes in m_authenticationRoles map
+      end note
+      loop role: f_diaVrtePluginUdsservices.authenticationRoles( )
+         authenticationManager -> authenticationManager: m_authenticationRoles.insert{role->name( )->str( ), {role->bitPosition( ), role->isDefault( )}}
+
+         note right
+            Determine the default roles from the configured roles
+         end note
+         opt role->isDefault == true
+            authenticationManager -> authenticationManager: m_defaultRoles |= ( 1 << role.second.bitPosition )
+         end
+      end
+
+      loop rolesForServiceId: f_diaVrtePluginUdsservices.requiredAuthenticationRolesForServiceId( )
+         authenticationManager -> authenticationManager: m_mapServiceIdToRequiredRoles.insert( rolesForServiceId->serviceId( ), rolesForServiceId->requiredRole( ))
+      end
+      note right
+         Fill the map m_mapServiceIdToRequiredRoles with the roles required at SID level
+      end note
+
+      loop rolesForServiceInstance: f_diaVrtePluginUdsservices.requiredAuthenticationRolesForServiceInstance( )
+         authenticationManager -> authenticationManager: m_mapServiceInstanceToRequiredRoles.insert( rolesForServiceInstance->serviceInstanceId( ), rolesForServiceInstance->requiredRole( ))
+      end
+      note right
+         Fill the map m_mapServiceInstanceToRequiredRoles  with the role required at service instance level
+      end note
+
+      authenticationManager -> authenticationManager: m_authenticationTimeout = f_diaVrtePluginUdsservices.authenticationTimeout( 0 )->authenticationTimeout( )
+      note right
+         Initialize the m_authenticationTimeout variable with the authenticationTimeout value configured for authentication timeout in default session.
+      end note
+      return
+
+      authenticationManager -> ifManager++: ukernel::setInterface<IAuthenticationManager>( this )
+      return
+return
+
+@enduml

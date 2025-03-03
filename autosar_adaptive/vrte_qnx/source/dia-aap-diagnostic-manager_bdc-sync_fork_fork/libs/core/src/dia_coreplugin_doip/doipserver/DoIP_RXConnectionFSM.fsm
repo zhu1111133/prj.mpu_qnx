@@ -1,0 +1,66 @@
+FSMName DoIP_RXConnectionFSM
+Context DoIP_RXConnectionFSMContext
+NAMESPACES dia doip
+Initial TopLevel { }
+Version Diagnostics State Machine for one Conversation Instance 0.1 03/2023 *** PROTOTYPE - UNDER CONSTRUCTION ***
+Copyright (c) 2023-2024 Robert Bosch GmbH. All rights reserved.
+{
+//-- trigger ---------------- next state ------------------------ guards -------------------------------- events ---------------------- actions ---------------------------------------------------
+
+    (TopLevel)
+    [
+        default               idle                                                                                                      {}
+    ]
+    {
+    } 
+
+    idle : TopLevel
+    [
+        entry                                                                                                                           {}
+    ]
+    {
+        evReadNextFrameTcp    *                                   {}                                      {}                            { vFsmReadNextFrameTcp }
+        evProcessNextFrame    receiving                           {}                                      { evHandleRxDoipHeader }      { vFsmHandleRxDoipHeaderInStateIdle }
+    } 
+
+    lock : TopLevel
+    [
+        entry                                                                                                                           {}
+    ]
+    { 
+
+    }
+
+    receiving : TopLevel
+    [
+        entry                                                                                                                           {}
+    ]
+    { 
+       evProcessNextFrame     *                                   {}                                      { evProcessNextFrameDone }    { vFsmProcessFrame }
+       evProcessNextFrameDone readyToSend                         { bFsmIsErrorOccurred }                  { evHandleRxMsgComplete }     { vFsmPrepareNACK }
+       evHandleRxDoipHeader   *                                   {}                                      { evHandleRxDoipHeaderDone }  { vFsmHandleRxDoipHeaderInStateReceiving }
+       evHandleRxDoipHeaderDone readyToSend                       { bFsmCheckHeaderFailed }               {}                            { vFsmPrepareNACK }
+       evHandleRxDoipHeaderDone *                                 {}                                      {}                            {}
+    }
+
+    readyToSend : TopLevel
+    [
+        entry                                                                                                                           {}
+    ]
+    {
+        evHandleMessages        waitForConfirmation               {}                                      {evHandleMessages}            {}
+        evHandleRxMsgComplete   *                                 {}                                      {}                            { vFsmHandleRxMsgComplete }
+    }
+
+    waitForConfirmation : TopLevel
+    [
+        entry                                                                                                                           {}
+    ]
+    {
+        evHandleMessages        *                                 {}                                      { evHandleMessagesDone }      { vFsmSendMessage }
+        evHandleMessagesDone    readyToSend                       { bFsmIsErrorOccurred }                  {}                            { vFsmHandleError }
+        evHandleMessagesDone    idle                              { bFsmNextReadLenIsNull }               {}                            {}
+        evHandleMessagesDone    receiving                         {}                                      {}                            { vFsmSetPayloadNACK }
+    }
+
+}

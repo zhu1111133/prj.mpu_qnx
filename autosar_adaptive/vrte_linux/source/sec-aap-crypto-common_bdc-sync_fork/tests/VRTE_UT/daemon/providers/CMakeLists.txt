@@ -1,0 +1,2 @@
+add_subdirectory(wolfcrypt_provider)
+add_subdirectory(Entrypoint_UT)

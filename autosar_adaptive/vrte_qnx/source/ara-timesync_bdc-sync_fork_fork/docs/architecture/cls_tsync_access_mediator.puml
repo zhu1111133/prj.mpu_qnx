@@ -1,0 +1,53 @@
+' =============================================================================
+'  C O P Y R I G H T
+' -----------------------------------------------------------------------------
+'  Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
+'
+'  This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
+'  distribution is an offensive act against international law and may be
+'  prosecuted under federal law. Its content is company confidential.
+' =============================================================================
+
+@startuml
+
+TsyncAccessMediator -- SynchronizedTimeBaseStatus : friend -> private\nmember access
+TsyncAccessMediator -- SynchronizedTimeBaseConsumer : obtain SynchronizedTimeBaseStatus instances\nthrough static TsyncAccessMediator\n'interface'
+
+enum SynchronizationStatus {
+  kNotSynchronizedUntilStartup
+  kTimeOut
+  kSynchronized
+  kSynchToGateway
+}
+
+enum LeapJump {
+  kTimeLeapNone
+  kTimeLeapFuture
+  kTimeLeapPast
+}
+
+class SynchronizedTimeBaseStatus {
+  +SynchronizationStatus GetSynchronizationStatus()
+	+LeapJump GetLeapJump()
+  +ara::tsync::Timestamp GetCreationTime()
+  +ara::core::Span<const ara::core::Byte> GetUserData()
+  -SynchronizedTimeBaseStatus()
+  -SynchronizationStatus _syncStatus
+  -LeapJump _leapJump
+	-ara::tsync::Timestamp _creationTime
+	-ara::core::Span<const ara::core::Byte> _userData
+}
+
+class SynchronizedTimeBaseConsumer {
+  +SynchronizedTimeBaseStatus GetTimeWithStatus()
+}
+
+class TsyncAccessMediator {
+    +SynchronizedTimeBaseStatus GetSynchronizedTimeBaseStatusInstance() {static}
+    +void SetSynchronizedTimeBaseStatusCreationTime(SynchronizedTimeBaseStatus& status, const Timestamp& creationTime) {static}
+	  +void SetSynchronizedTimeBaseStatusUserData(SynchronizedTimeBaseStatus& status, ara::core::Span<const ara::core::Byte> userData) {static}
+	  +void SetSynchronizedTimeBaseStatusLeapJump(SynchronizedTimeBaseStatus& status, LeapJump leapJump) {static}
+	  +void SetSynchronizedTimeBaseStatusSynchronizationStatus(SynchronizedTimeBaseStatus& status, SynchronizationStatus syncStatus) {static}
+}
+
+@enduml

@@ -1,0 +1,122 @@
+@startuml
+'=============================================================================
+' C O P Y R I G H T
+'-----------------------------------------------------------------------------
+' copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=============================================================================
+
+!include _seq-style-sheet.puml
+
+title Construct Worker - Alive Supervisions
+
+box "SC: Daemon"
+    participant SwClusterHandler
+end box
+box "SC: Factory"
+    participant "FlatCfgFactory" as IPhmFactory
+end box
+box "SC: Interface Exeuction Manager"
+    collections ProcessState 
+end box
+box "SC: Interface Application"
+    collections CheckpointObserver
+end box
+box "SC: Supervision"
+    collections Alive
+end box
+box "Package:\nflatbuffers" #LightSteelBlue
+    participant "PublicInterface:\nPHMEcuCfg\n(generated code)" as PHMEcuCfg #LightCyan
+end box
+box "Package:\nexm-processstate-client-lib" #LightSteelBlue
+    participant "PublicInterface:\nIProcessDataBaseClient" as ProcessDataBase #LightCyan
+end box
+
+SwClusterHandler -> IPhmFactory ++ : createAliveSupervisions(\n   vector<Alive>,\n   vector<CheckpointObserver>)
+    group#Gold Construct Alive Supervisions
+
+        IPhmFactory -> IPhmFactory : success = True
+
+        IPhmFactory -> PHMEcuCfg ++ :  flatBuffer->PhmAliveSupervision()->size()
+        return num
+
+        loop for each configured Alive Supervision
+
+            IPhmFactory -> PHMEcuCfg ++ : ruleContextKey()
+            return name
+
+            IPhmFactory -> PHMEcuCfg ++ : aliveReferenceCycle()
+            return aliveReferenceCycle
+
+            IPhmFactory -> PHMEcuCfg ++ : minAliveIndications()
+            return minAliveIndications
+
+            IPhmFactory -> PHMEcuCfg ++ : maxAliveIndications()
+            return maxAliveIndications
+
+            IPhmFactory -> PHMEcuCfg ++ : isMinCheckDisabled()
+            return isMinCheckDisabled
+
+            IPhmFactory -> PHMEcuCfg ++ : isMaxCheckDisabled()
+            return isMaxCheckDisabled
+
+            IPhmFactory -> PHMEcuCfg ++ : failedSupervisionCyclesTolerance()
+            return failedSupervisionCyclesTolerance
+
+            IPhmFactory -> PHMEcuCfg ++ : refCheckPointIndex()
+            return refCheckPointIndex
+
+            IPhmFactory -> PHMEcuCfg ++ : refFunctionGroupStates()
+            return Vector of referenced Function Group States
+
+            loop for each configured Function Group State reference
+                IPhmFactory -> PHMEcuCfg ++ : autosarPath()
+                return Autosar path of Function Group State 
+                IPhmFactory --> IPhmFactory : add Autosar path to vector 'refFunctionGroupStates'
+            end loop
+
+            IPhmFactory -> ProcessDataBase ++ : GetFunctionGroupStateIdsByNames(refFunctionGroupStates)
+            return Vector of referenced Function Group State IDs 'refFunctionGroupStateIds'
+            loop for each referenced FGState ID
+                alt #Pink referenced FGState ID == -1 (invalid)
+                    IPhmFactory -> IPhmFactory : success = False
+                    IPhmFactory -> IPhmFactory : break loop
+                end alt
+            end loop
+            alt #Pink success == False
+                IPhmFactory -> IPhmFactory : break loop
+            end alt
+
+            IPhmFactory -> IPhmFactory : checkpoint = vector<CheckpointObserver>.at(refCheckPointIndex)
+
+            IPhmFactory -> IPhmFactory : create alive config from \n - name\n - aliveReferenceCycle\n - minAliveIndications\n - maxAliveIndications\n - isMinCheckDisabled\n - isMaxCheckDisabled\n - failedSupervisionCyclesTolerance\n - refFunctionGroupStateIds\n - checkpoint\n - checkpointBufferSize
+
+            IPhmFactory -> Alive ** : vector<Alive>.emplace_back(alive config)
+            activate Alive
+                Alive -> CheckpointObserver ++ : attachObserver(checkpoint)
+                return
+            return
+
+            IPhmFactory -> PHMEcuCfg ++ : refProcessIndex()
+            return refProcessIndex
+            IPhmFactory -> IPhmFactory : Get ProcessState object for attaching observer \nvector<ProcessState>.at(refProcessIndex)
+            IPhmFactory -> ProcessState ++  : Attach created Alive Supervision as Observer \nattachObserver(vector<Alive>.back())
+            return
+
+        end loop
+
+        alt #Pink Exception or (success == False)
+            IPhmFactory -> IPhmFactory : success = False
+            IPhmFactory -> Alive !! : vector<Alive>.clear()
+        end alt
+    end group
+return success
+
+footer File: %filename()
+
+@enduml

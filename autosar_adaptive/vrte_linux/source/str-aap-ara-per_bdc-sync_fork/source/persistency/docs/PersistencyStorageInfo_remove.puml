@@ -1,0 +1,10 @@
+@startuml PersistencyStorageInfo_remove
+
+title remove(instanceSpecifier)
+
+start
+   :find instanceSpecifier in storageInfo;
+   :erase it from storageInfoMap;
+stop
+
+@enduml

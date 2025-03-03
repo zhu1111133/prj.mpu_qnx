@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>PersistencyKeyValueStorages</SHORT-NAME>
+              <ELEMENTS>
+                <PERSISTENCY-KEY-VALUE-STORAGE>
+                  <SHORT-NAME>ASWC_KeyValueStorage1_PKVS</SHORT-NAME>
+                  <MINIMUM-SUSTAINED-SIZE>1024</MINIMUM-SUSTAINED-SIZE>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <URI>/opt/vrte/apps/BtPersistentDataLocalToOneProcess/var/key_value_storage</URI>
+                  <VERSION>1.0.0-0</VERSION>
+                </PERSISTENCY-KEY-VALUE-STORAGE>
+                <PERSISTENCY-KEY-VALUE-STORAGE>
+                  <SHORT-NAME>ASWC_KeyValueStorage2_PKVS</SHORT-NAME>
+                  <MINIMUM-SUSTAINED-SIZE>1024</MINIMUM-SUSTAINED-SIZE>
+                  <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+                  <URI>/opt/vrte/apps/BtPersistentDataLocalToOneProcess/var/key_value_storage</URI>
+                  <VERSION>1.0.0-0</VERSION>
+                </PERSISTENCY-KEY-VALUE-STORAGE>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>PersistencyPortPrototypeToKeyValueStorageMappings</SHORT-NAME>
+              <ELEMENTS>
+                <PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                  <SHORT-NAME>ASWC_KeyValueStorage1_MAPPING</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Executable/Executable_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/PER/APP_DESIGN/INTERFACES/APP_SWC_TYPE/ASWC/KeyValueStorage1</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Process1</PROCESS-REF>
+                  <KEY-VALUE-STORAGE-REF DEST="PERSISTENCY-KEY-VALUE-STORAGE">/RB/VRTE/PersistencyKeyValueStorages/ASWC_KeyValueStorage1_PKVS</KEY-VALUE-STORAGE-REF>
+                </PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                <PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                  <SHORT-NAME>ASWC_KeyValueStorage2_MAPPING</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Executable/Executable_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/PER/APP_DESIGN/INTERFACES/APP_SWC_TYPE/ASWC/KeyValueStorage2</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Process2</PROCESS-REF>
+                  <KEY-VALUE-STORAGE-REF DEST="PERSISTENCY-KEY-VALUE-STORAGE">/RB/VRTE/PersistencyKeyValueStorages/ASWC_KeyValueStorage2_PKVS</KEY-VALUE-STORAGE-REF>
+                </PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

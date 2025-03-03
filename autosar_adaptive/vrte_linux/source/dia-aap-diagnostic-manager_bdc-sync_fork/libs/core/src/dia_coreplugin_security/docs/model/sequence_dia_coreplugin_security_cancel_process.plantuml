@@ -1,0 +1,97 @@
+// \copyright  (c) 2022 Robert Bosch GmbH. All rights reserved.
+
+@startuml
+
+title Sequence of Cancellation for SecurityAccess
+
+skinparam wrapWidth 200
+
+participant "engine::\nDiagSessionUds" as DiagSessionUds
+
+box coreplugin security
+participant "security::\nServiceHandlerGenericSecurityAccess" as GenericSecurityAccess
+'participant "security::\nSecurityLevelFSM" as SecurityLevel
+participant "security::\nSecurityManager" as SecurityManager
+participant "security::\nSecurityLevel" as SecurityLevelAccess
+end box
+
+
+== GetSeed ==
+
+DiagSessionUds-> GenericSecurityAccess : vProcessRequest()
+activate GenericSecurityAccess
+  GenericSecurityAccess -> SecurityManager : getSeed()
+  activate SecurityManager
+    SecurityManager -> SecurityLevelAccess : getSeed()
+    activate SecurityLevelAccess
+      SecurityLevelAccess ->> SecurityLevelAccess : acceptEvent(evSeedRequested)
+      SecurityLevelAccess -> SecurityLevelAccess : vFsmCalculateSeed
+        activate SecurityLevelAccess
+          note right:Process Start
+        deactivate SecurityLevelAccess
+    SecurityLevelAccess --> SecurityManager
+    deactivate SecurityLevelAccess
+    SecurityManager --> GenericSecurityAccess
+  deactivate SecurityManager  
+GenericSecurityAccess --> DiagSessionUds
+deactivate GenericSecurityAccess
+
+== CompareKey ==
+
+DiagSessionUds-> GenericSecurityAccess : vProcessRequest()
+activate GenericSecurityAccess
+  GenericSecurityAccess -> SecurityManager : acceptKey()
+  activate SecurityManager
+    SecurityManager -> SecurityLevelAccess : acceptKey()
+    activate SecurityLevelAccess
+      SecurityLevelAccess ->> SecurityLevelAccess : acceptEvent(evKeyReceived)
+      SecurityLevelAccess -> SecurityLevelAccess : vFsmValidateKey
+        activate SecurityLevelAccess
+    deactivate SecurityLevelAccess
+    'note right:Process Start
+    SecurityLevelAccess --> SecurityManager
+    note right:Process Start
+    deactivate SecurityLevelAccess
+    SecurityManager --> GenericSecurityAccess
+  deactivate SecurityManager
+GenericSecurityAccess --> DiagSessionUds
+deactivate GenericSecurityAccess
+
+...
+
+== Cancellation ==
+
+DiagSessionUds-> GenericSecurityAccess : vOnCancel()
+activate GenericSecurityAccess
+  GenericSecurityAccess -> GenericSecurityAccess : mLevelID = 0x00\nmIsSeedRequest = false\nmIsWaitingForSeed = false\nmIsWaitingForKeyValidation = false\nmIsWaitingForCancellation = true
+  GenericSecurityAccess -> SecurityLevelAccess : vOnCancel()
+  activate SecurityLevelAccess
+    SecurityLevelAccess ->> SecurityLevelAccess : acceptEvent(evCancel)
+    SecurityLevelAccess -> SecurityLevelAccess : vFsmCancelProcessing
+      activate SecurityLevelAccess
+        note right:Cancel Start
+      deactivate SecurityLevelAccess
+  SecurityLevelAccess --> GenericSecurityAccess
+  deactivate SecurityLevelAccess
+GenericSecurityAccess --> DiagSessionUds
+deactivate GenericSecurityAccess
+
+...
+
+SecurityLevelAccess ->> SecurityLevelAccess : acceptEvent(evCancellationConfirmed)
+  activate SecurityLevelAccess
+    note right:Process Canceled
+    SecurityLevelAccess -> SecurityLevelAccess : vFsmCancelConfirmed
+      activate SecurityLevelAccess
+      SecurityLevelAccess -> GenericSecurityAccess : onCancellationConfirmed()
+      activate GenericSecurityAccess
+      GenericSecurityAccess -> GenericSecurityAccess : vCancellationConfirmed()
+    activate GenericSecurityAccess
+    GenericSecurityAccess ->> DiagSessionUds : vEmit(\n <b>evCancellationConfirmed</b>)
+    deactivate GenericSecurityAccess
+    GenericSecurityAccess -> GenericSecurityAccess : mIsWaitingForCancellation = false\nmpInstance = 0
+    GenericSecurityAccess --> SecurityLevelAccess
+  deactivate SecurityLevelAccess
+deactivate GenericSecurityAccess
+
+@enduml

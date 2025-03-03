@@ -1,0 +1,9 @@
+import RB.VRTE.Diagnostics.ServiceHandler
+
+package RB.VRTE.StateMangementExampleApps
+{
+    component stmexampleapps_diag_udsservices_required_component
+    {
+        require RP_ServiceHandler_EcuResetRequest for ServiceHandler
+    }
+}

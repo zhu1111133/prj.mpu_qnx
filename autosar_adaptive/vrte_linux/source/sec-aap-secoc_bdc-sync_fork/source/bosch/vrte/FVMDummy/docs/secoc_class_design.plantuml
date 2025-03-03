@@ -1,0 +1,12 @@
+@startuml
+
+set namespaceSeparator ::
+class ara::com::secoc::FVMImpl
+{
+    +Initialize() : ara::core::Result<void>
+    +GetRxFreshness(std::uint16_t SecOCFreshnessValueID, const FVContainer& SecOCTruncatedFreshnessValue, std::uint16_t SecOCAuthVerifyAttempts) : ara::core::Result<FVContainer, SecOcFvmErrc>
+    +GetTxFreshness(std::uint16_t SecOCFreshnessValueID) : ara::core::Result<FVContainer, SecOcFvmErrc>
+    +SetVerificationStatus(std::uint16_t SecOCFreshnessValueID, VerificationStatusResult SecOCVerificationStatusResult) : ara::core::Result<void>                                             
+}
+
+@enduml

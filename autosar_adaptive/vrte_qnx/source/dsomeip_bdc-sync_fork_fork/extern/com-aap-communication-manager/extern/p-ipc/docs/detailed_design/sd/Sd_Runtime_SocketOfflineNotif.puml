@@ -1,0 +1,33 @@
+@startuml Sd_Runtime_SocketOfflineNotif
+!pragma teoz true
+
+title PIPC SD Runtime: Receive Socket Offline Notification\n
+
+box Process A
+participant "Proc Connection Registry" as ProcConRegistry
+participant "App" as App
+participant "PIPC SD Runtime" as SdRuntime
+end box
+
+box Daemon
+participant "PIPC SD Server" as SdServer
+end box
+
+SdServer -> SdRuntime : send(SocketOfflineNotification msg)
+activate SdRuntime 
+SdRuntime -> ProcConRegistry : find(msg.socketId)
+activate ProcConRegistry
+return socketEntry
+alt socketEntry != nullptr
+    SdRuntime -> SdRuntime : lock app container mutex
+    loop For each app in app container
+        alt app->state == kUsed
+            SdRuntime -> App : onSocketOffline(socketEntry->socket)
+            activate App
+            return
+        end
+    end
+end
+deactivate SdRuntime
+
+@enduml

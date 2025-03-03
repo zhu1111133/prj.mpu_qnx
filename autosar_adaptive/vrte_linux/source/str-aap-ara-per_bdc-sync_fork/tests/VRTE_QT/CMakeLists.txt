@@ -1,0 +1,25 @@
+# @copyright 2021 Robert Bosch GmbH. All rights reserved.
+
+add_subdirectory(fs_functionality_QT)
+add_subdirectory(fs_read_QT)
+# migrated >> add_subdirectory(fs_reset_QT)
+# migrated >> add_subdirectory(fs_reset_all_files_QT)
+# migrated >> add_subdirectory(get_current_file_size_QT)
+# migrated >> add_subdirectory(initialize_deinitialize_QT)
+add_subdirectory(installation_callback_QT)
+# add_subdirectory(installation_cfg_preference_QT)  TODO: re-enable once WI 35885 and WI 35888 are resolved
+# migrated >> add_subdirectory(installation_install_QT)
+add_subdirectory(installation_update_QT)
+add_subdirectory(kvs_functionality_QT)
+add_subdirectory(redundancy_recovery_QT)
+# BUG this test does not work anymore
+# add_subdirectory(fs_concurrent_access_QT)
+# migrated >> # add_subdirectory(get_size_of_storages_QT)
+# add_subdirectory(kvs_concurrent_access_QT)
+# migrated >> add_subdirectory(reset_keyvaluestorage_QT)
+# migrated >> add_subdirectory(reset_persistency_QT)
+# migrated >> add_subdirectory(shared_handle_QT)
+# migrated >> add_subdirectory(unique_handle_QT)
+# migrated >> add_subdirectory(cleanup_persistency_QT)
+# migrated >> add_subdirectory(fs_recover_QT)
+add_subdirectory(update_backup_operations_QT)

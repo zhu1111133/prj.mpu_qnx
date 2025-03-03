@@ -1,0 +1,150 @@
+
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:whc="http://www.oxygenxml.com/webhelp/components" xml:lang="en" lang="en" whc:version="21.1">
+    <head><link rel="shortcut icon" href="../favicon.ico"><!----></link><link rel="icon" href="../favicon.ico"><!----></link><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" /><meta charset="UTF-8" /><meta name="copyright" content="(C) Copyright 2022" /><meta name="DC.rights.owner" content="(C) Copyright 2022" /><meta name="DC.type" content="concept" /><meta name="description" content="To generate the reports after a test run directly from Eclipse, an external tool configuration can be done. This configuration will be available for the entire workspace." /><meta name="DC.relation" scheme="URI" content="../source/Integration_in_Eclipse.html" /><meta name="DC.format" content="HTML5" /><meta name="DC.identifier" content="ECLIPSE_Reports" />        
+      <title>Report Generation</title><!--  Generated with Oxygen version 21.1, build number 2019112512.  --><meta name="wh-path2root" content="../" /><meta name="wh-toc-id" content="ECLIPSE_Reports-d62e1140" /><link rel="stylesheet" type="text/css" href="../oxygen-webhelp/lib/bootstrap/css/bootstrap.min.css" /><link rel="stylesheet" href="../oxygen-webhelp/lib/jquery-ui/jquery-ui.min.css" /><link rel="stylesheet" type="text/css" href="../oxygen-webhelp/app/topic-page.css?buildId=2019112512" /><script type="text/javascript" src="../oxygen-webhelp/lib/jquery/jquery-3.4.1.min.js"><!----></script><script data-main="../oxygen-webhelp/app/topic-page.js" src="../oxygen-webhelp/lib/requirejs/require.js"></script><link rel="stylesheet" type="text/css" href="../oxygen-webhelp/template/oxygen.css?buildId=2019112512" /></head>
+
+    <body id="ECLIPSE_Reports" class="wh_topic_page frmBody">
+        <a href="#wh_topic_body" class="sr-only sr-only-focusable">Jump to main content</a>
+        <!-- EXM-36950 - Expand the args.hdr parameter here -->
+        
+        
+        
+        <header class="navbar navbar-default wh_header" whc:version="21.1">
+    <div class="container-fluid">
+        <div class="wh_header_flex_container navbar-nav navbar-expand-md navbar-dark">
+            <div class="wh_logo_and_publication_title_container">
+                <div class="wh_logo_and_publication_title">
+                    
+                    <!--
+                            This component will be generated when the next parameters are specified in the transformation scenario:
+                            'webhelp.logo.image' and 'webhelp.logo.image.target.url'.
+                            See: http://oxygenxml.com/doc/versions/17.1/ug-editor/#topics/dita_webhelp_output.html.
+                    -->
+                    
+                    <div class=" wh_publication_title "><a href="../index.html"><span class="title">Testwell CTC++ Help</span></a></div>
+                    , <span title="Help Build 2022-03-16">Version 9.1.4</span>
+                </div>
+                
+                <!-- The menu button for mobile devices is copied in the output only when the 'webhelp.show.top.menu' parameter is set to 'yes' -->
+                <button type="button" data-target="#wh_top_menu_and_indexterms_link" id="wh_menu_mobile_button" data-toggle="collapse" class="navbar-toggler collapsed wh_toggle_button" aria-expanded="false" aria-label="Toggle menu" aria-controls="wh_top_menu_and_indexterms_link">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="wh_top_menu_and_indexterms_link collapse navbar-collapse" id="wh_top_menu_and_indexterms_link">
+                
+                <nav class=" wh_top_menu "><ul xmlns:xhtml="http://www.w3.org/1999/xhtml" role="menubar" aria-label="Menu"><li role="menuitem" aria-haspopup="true" aria-expanded="false" class="has-children"><span id="Getting_Started-d62e11-mi" data-tocid="Getting_Started-d62e11" data-state="not-ready" class=" topicref " data-id="Getting_Started"><span class="title"><a href="../source/Getting_Started.html">Getting Started</a></span></span></li><li role="menuitem" aria-haspopup="true" aria-expanded="false" class="has-children"><span id="Tools-d62e188-mi" data-tocid="Tools-d62e188" data-state="not-ready" class=" topicref " data-id="Tools"><span class="title"><a href="../source/Tools.html">Tools</a></span></span></li><li role="menuitem" aria-haspopup="true" aria-expanded="false" class="has-children"><span id="How_To-d62e666-mi" data-tocid="How_To-d62e666" data-state="not-ready" class=" topicref " data-id="How_To"><span class="title"><a href="../source/How_To.html">How To...?</a></span></span></li><li role="menuitem" aria-haspopup="true" aria-expanded="false" class="has-children"><span id="Reference-d62e1172-mi" data-tocid="Reference-d62e1172" data-state="not-ready" class=" topicref " data-id="Reference"><span class="title"><a href="../source/Reference.html">Reference and Details</a></span></span></li></ul></nav>
+                
+                
+            </div>
+        </div>
+    </div>
+</header>
+        
+        <div class=" wh_search_input "><form id="searchForm" method="get" role="search" action="../search.html"><div><input type="search" placeholder="Search " class="wh_search_textfield" id="textToSearch" name="searchQuery" aria-label="Search query" required="required" /><button type="submit" class="wh_search_button" aria-label="Search"><span>Search</span></button></div></form></div>
+        
+        <div class="container-fluid" id="wh_topic_container">
+            <div class="row">
+
+                <nav class="wh_tools d-print-none navbar-expand-md">
+                    <div data-tooltip-position="bottom" class=" wh_breadcrumb "><ol xmlns:html="http://www.w3.org/1999/xhtml" class="d-print-none"><li><span class="home"><a href="../index.html"><span>Home</span></a></span></li><li><span class="topicref" data-id="How_To"><span class="title"><a href="../source/How_To.html">How To...?</a><span class="wh-tooltip">Depending on the customer specific environment, <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> is         used for many different testing scenarios, in several build environments, IDEs and tool         chains. In this section, generic instructions are found as well as specific instructions for         these kind of third party software.</span></span></span></li><li><span class="topicref" data-id="Integrations"><span class="title"><a href="../source/Integrations.html">Integrations</a><span class="wh-tooltip">Descriptions how to integrate <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> with third party         tools can be found here.</span></span></span></li><li><span class="topicref" data-id="Integration_in_Eclipse"><span class="title"><a href="../source/Integration_in_Eclipse.html">Integration in Eclipse (CDT)</a><span class="wh-tooltip">The toolchain of <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> can be integrated in Eclipse CDT         by configuration.  After that, it is possible to instrument code directly from Eclipse, and         to generate coverage reports from it.</span></span></span></li><li class="active"><span class="topicref" data-id="ECLIPSE_Reports"><span class="title"><a href="../source/ECLIPSE_Reports.html">Report Generation</a><span class="wh-tooltip">To generate the reports after a test run directly from Eclipse, an external tool         configuration can be done. This configuration will be available for the entire         workspace.</span></span></span></li></ol></div>
+
+                    <div class="wh_right_tools">
+                        <button class="wh_hide_highlight" aria-label="Toggle search highlights" title="Toggle search highlights"></button>
+                        <button class="webhelp_expand_collapse_sections" data-next-state="collapsed" aria-label="Collapse sections" title="Collapse sections"></button>
+                        <div class=" wh_navigation_links "><span id="topic_navigation_links" class="navheader">
+  </span></div>
+                        <div class=" wh_print_link print d-none d-md-inline-block "><button onClick="window.print()" title="Print this page" aria-label="Print this page"></button></div>
+                        
+                        <!-- Expand/Collapse publishing TOC 
+                             The menu button for mobile devices is copied in the output only when the publication TOC is available
+                        -->
+                        <button type="button" data-target="#wh_publication_toc" id="wh_toc_button" data-toggle="collapse" class="custom-toggler navbar-toggler collapsed wh_toggle_button navbar-light" aria-expanded="false" aria-label="Toggle publishing table of content" aria-controls="wh_publication_toc">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="wh_content_area">
+                <div class="row">
+                    
+                        <nav role="navigation" id="wh_publication_toc" class="collapse col-lg-3 col-md-3 col-sm-12 d-md-block">
+                            <div class=" wh_publication_toc " data-tooltip-position="right"><ul role="tree" aria-label="Table of Contents"><span class="expand-button-action-labels"><span id="button-expand-action" aria-label="Expand"></span><span id="button-collapse-action" aria-label="Collapse"></span><span id="button-pending-action" aria-label="Pending"></span></span><li role="treeitem" aria-expanded="true"><span data-tocid="How_To-d62e666" class="topicref" data-id="How_To" data-state="expanded"><span role="button" tabindex="0" aria-labelledby="button-collapse-action How_To-d62e666-link" class="wh-expand-btn"></span><span class="title"><a href="../source/How_To.html" id="How_To-d62e666-link">How To...?</a><span class="wh-tooltip">Depending on the customer specific environment, <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> is         used for many different testing scenarios, in several build environments, IDEs and tool         chains. In this section, generic instructions are found as well as specific instructions for         these kind of third party software.</span></span></span><ul role="group" class="navbar-nav nav-list"><span class="expand-button-action-labels"><span id="button-expand-action" aria-label="Expand"></span><span id="button-collapse-action" aria-label="Collapse"></span><span id="button-pending-action" aria-label="Pending"></span></span><li role="treeitem" aria-expanded="false"><span data-tocid="Workflow_with_Testwell_CTC-d62e680" class="topicref" data-id="Workflow_with_Testwell_CTC" data-state="not-ready"><span role="button" tabindex="0" aria-labelledby="button-expand-action Workflow_with_Testwell_CTC-d62e680-link" class="wh-expand-btn"></span><span class="title"><a href="../source/Workflow_with_Testwell_CTC.html" id="Workflow_with_Testwell_CTC-d62e680-link">Workflows</a><span class="wh-tooltip">Measuring Code Coverage with <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> always works in three         independent steps: instrumentation - testing - report generation. Depending on the         environment, different ways to use the components of <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> are         advantageous. They are described in these chapters.</span></span></span></li><li role="treeitem" aria-expanded="true"><span data-tocid="Integrations-d62e1014" class="topicref" data-id="Integrations" data-state="expanded"><span role="button" tabindex="0" aria-labelledby="button-collapse-action Integrations-d62e1014-link" class="wh-expand-btn"></span><span class="title"><a href="../source/Integrations.html" id="Integrations-d62e1014-link">Integrations</a><span class="wh-tooltip">Descriptions how to integrate <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> with third party         tools can be found here.</span></span></span><ul role="group" class="navbar-nav nav-list"><span class="expand-button-action-labels"><span id="button-expand-action" aria-label="Expand"></span><span id="button-collapse-action" aria-label="Collapse"></span><span id="button-pending-action" aria-label="Pending"></span></span><li role="treeitem"><span data-tocid="Integration_in_Visual_Studio_0-d62e1028" class="topicref" data-id="Integration_in_Visual_Studio_0" data-state="leaf"><span role="button" class="wh-expand-btn"></span><span class="title"><a href="../source/Integration_in_Visual_Studio.html" id="Integration_in_Visual_Studio_0-d62e1028-link">Integration in Visual Studio</a><span class="wh-tooltip">For Visual Studio, a graphical integration of <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> is         provided for instrumentation as well as for report generation.</span></span></span></li><li role="treeitem" aria-expanded="false"><span data-tocid="Integration_in_IAR_Workbench-d62e1042" class="topicref" data-id="Integration_in_IAR_Workbench" data-state="not-ready"><span role="button" tabindex="0" aria-labelledby="button-expand-action Integration_in_IAR_Workbench-d62e1042-link" class="wh-expand-btn"></span><span class="title"><a href="../source/Integration_in_IAR_Workbench.html" id="Integration_in_IAR_Workbench-d62e1042-link">Integration in IAR Embedded Workbench</a><span class="wh-tooltip">On Windows, an integration of <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> is available for         IAR Embedded Workbench. It includes an integration with the IAR build system, several         compiler settings, and a graphical user interface integrated in the IDE.</span></span></span></li><li role="treeitem" aria-expanded="true"><span data-tocid="Integration_in_Eclipse-d62e1101" class="topicref" data-id="Integration_in_Eclipse" data-state="expanded"><span role="button" tabindex="0" aria-labelledby="button-collapse-action Integration_in_Eclipse-d62e1101-link" class="wh-expand-btn"></span><span class="title"><a href="../source/Integration_in_Eclipse.html" id="Integration_in_Eclipse-d62e1101-link">Integration in Eclipse (CDT)</a><span class="wh-tooltip">The toolchain of <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> can be integrated in Eclipse CDT         by configuration.  After that, it is possible to instrument code directly from Eclipse, and         to generate coverage reports from it.</span></span></span><ul role="group" class="navbar-nav nav-list"><span class="expand-button-action-labels"><span id="button-expand-action" aria-label="Expand"></span><span id="button-collapse-action" aria-label="Collapse"></span><span id="button-pending-action" aria-label="Pending"></span></span><li role="treeitem"><span data-tocid="ECLIPSE_Prerequisite-d62e1115" class="topicref" data-id="ECLIPSE_Prerequisite" data-state="leaf"><span role="button" class="wh-expand-btn"></span><span class="title"><a href="../source/ECLIPSE_Prerequisite.html" id="ECLIPSE_Prerequisite-d62e1115-link">Prerequisites and General Considerations</a><span class="wh-tooltip">As Eclipse is a multi IDE platform, it is necessary to install a plugin to be able to create and build C/C++-         projects.</span></span></span></li><li role="treeitem"><span data-tocid="ECLIPSE_Compiler_Linker-d62e1126" class="topicref" data-id="ECLIPSE_Compiler_Linker" data-state="leaf"><span role="button" class="wh-expand-btn"></span><span class="title"><a href="../source/ECLIPSE_Compiler_Linker.html" id="ECLIPSE_Compiler_Linker-d62e1126-link">Configuration of Instrumented Compiler and Linker Calls</a><span class="wh-tooltip">For setting up the managed build system of Eclipse to use <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span>, it is         recommended to create a special configuration for a project, using the release configuration         as a basis. </span></span></span></li><li role="treeitem" class="active"><span data-tocid="ECLIPSE_Reports-d62e1140" class="topicref" data-id="ECLIPSE_Reports" data-state="leaf"><span role="button" class="wh-expand-btn"></span><span class="title"><a href="../source/ECLIPSE_Reports.html" id="ECLIPSE_Reports-d62e1140-link">Report Generation</a><span class="wh-tooltip">To generate the reports after a test run directly from Eclipse, an external tool         configuration can be done. This configuration will be available for the entire         workspace.</span></span></span></li></ul></li><li role="treeitem"><span data-tocid="Integration_with_CMake-d62e1151" class="topicref" data-id="Integration_with_CMake" data-state="leaf"><span role="button" class="wh-expand-btn"></span><span class="title"><a href="../source/Integration_with_CMake.html" id="Integration_with_CMake-d62e1151-link">Integration with CMake</a><span class="wh-tooltip">The following two ways are described how to use <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span>         with CMake: By defining a switch in one of the <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph filepath">CMakeLists.txt</span> files, or         by using <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph Tool">ctclaunch</span> (on Windows).</span></span></span></li></ul></li></ul></li></ul></div>
+                        </nav>
+                    
+                    
+                    <div class="col-lg-7 col-md-9 col-sm-12" id="wh_topic_body">
+                        <div class=" wh_topic_content body "><main role="main"><article role="article" aria-labelledby="ariaid-title1">
+    <h1 class="title topictitle1" id="ariaid-title1">Report Generation</h1>
+    
+    <div class="body conbody"><p class="shortdesc">To generate the reports after a test run directly from Eclipse, an external tool
+        configuration can be done. This configuration will be available for the entire
+        workspace.</p>
+        <section class="section" id="ECLIPSE_Reports__windows"><h2 class="title sectiontitle">Windows</h2>
+            
+            <p class="p">On Windows, the GUI provided by the Visual Studio integration can be used in Eclipse. 
+                Create an external tool configuration in Eclipse IDE as shown below:</p>
+            <div class="p">
+                <br /><div class="imagecenter"><img class="image imagecenter" id="ECLIPSE_Reports__image_emk_ff5_dlb" src="ECLIPSE_ext_tool_win.png" /></div><br />
+            </div>
+            <p class="p">After this is configured once, select the <span class="ph filepath">MON.sym</span> file in the project explorer for which you want to create a report. Start the
+                external tool and configure which reports you want to generate.</p>
+         </section>
+        <section class="section" id="ECLIPSE_Reports__linux"><h2 class="title sectiontitle">Linux</h2>
+            
+            <p class="p">The easiest way to implement a quick report generation of the HTML report, for example, is to write an executable wrapper script,
+                containing the following lines:</p>
+            <pre class="pre codeblock"><code>#!/bin/sh
+ctcpost -p - | ctc2html</code></pre>
+            <p class="p">If the name of this script is <span class="ph filepath">dat2html.sh</span>, set an External Tools Configuration of Eclipse as</p>
+            <div class="p">
+                <br /><div class="imagecenter"><img class="image imagecenter" id="ECLIPSE_Reports__image_npx_cg5_dlb" src="ECLIPSE_report_tool.png" /></div><br />
+            </div>
+            <p class="p">The variable <code class="ph codeph">${container_loc}</code> is used to set the working directory
+                of the running script to the location of the folder containing the resource
+                currently selected.</p>
+            <p class="p">After this configuration is done once, a <span class="ph filepath">MON.sym</span> or <span class="ph filepath">MON.dat</span> can be selected in the project configurator, 
+                and then this external tool configuration will generate
+                an HTML report in the in the directory containing the symbol and data file. </p>
+            
+        </section>
+    </div>
+</article></main></div>
+                        
+                        
+                        
+                        
+                    </div>
+                    
+                        <nav role="navigation" id="wh_topic_toc" class="col-lg-2 d-none d-lg-block navbar d-print-none"> 
+                            <div class=" wh_topic_toc "><div class="wh_topic_label">On this page</div><ul><li class="section-item"><div class="section-title"><a href="#ECLIPSE_Reports__windows" data-tocid="ECLIPSE_Reports__windows">Windows</a></div></li><li class="section-item"><div class="section-title"><a href="#ECLIPSE_Reports__linux" data-tocid="ECLIPSE_Reports__linux">Linux</a></div></li></ul></div>
+                        </nav>
+                    
+                </div>
+            </div>
+        </div> 
+        <footer class="navbar navbar-default wh_footer" whc:version="21.1">
+  <div class=" footer-container mx-auto ">
+    <a class="oxyFooter" href="http://www.verifysoft.com/" target="_blank">© Verifysoft Technology GmbH</a>
+  </div>
+</footer>
+        
+        <div id="go2top">
+            <span class="oxy-icon oxy-icon-up"></span>
+        </div>
+        
+        <!-- The modal container for images -->
+        <div id="modal_img_large" class="modal">
+            <span class="close oxy-icon oxy-icon-remove"></span>
+            <!-- Modal Content (The Image) -->
+            <img class="modal-content" id="modal-img" />
+            <!-- Modal Caption (Image Text) -->
+            <div id="caption"></div>
+        </div>
+        
+        
+    </body>
+</html>

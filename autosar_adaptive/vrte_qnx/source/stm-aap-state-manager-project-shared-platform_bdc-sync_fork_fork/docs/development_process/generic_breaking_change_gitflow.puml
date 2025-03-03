@@ -1,0 +1,131 @@
+@startuml
+title Breaking Change Gitflow Example
+
+box "Other FC"
+    participant "feature/breaking-changes" as FEAT_GEN #99FF99
+    participant "develop-vrte" as DEV_GEN #99FF99
+    participant "release/2.4.0" as REL_OLD_GEN #99FF99
+    participant "release/3.0.0" as REL_NEW_GEN #99FF99
+    participant "main" as MAIN_GEN #99FF99
+end box
+
+box "STM"
+    participant "feature/breaking-changes" as FEAT_PRJ #FF9999
+    participant "develop-vrte" as DEV_PRJ #FF9999
+    participant "release/4.4.0" as REL_OLD_PRJ #FF9999
+    participant "release/4.5.0" as REL_NEW_PRJ #FF9999
+    participant "main" as MAIN_PRJ #FF9999
+end box
+
+== Synchronize starting point for breaking changes  ==
+
+note over MAIN_GEN: 2.4.0
+
+REL_OLD_GEN ->> DEV_GEN : Synchronized and\n based on 2.4.0
+
+note over MAIN_PRJ: 4.4.0
+REL_OLD_PRJ ->> DEV_PRJ : Synchronized and\n based on 4.4.0
+
+DEV_PRJ ->> MAIN_GEN : Depends on stable "other-fc-artifact"\n with ranged version "^2"
+MAIN_PRJ ->> MAIN_GEN : Depends on "stable other-fc-artifact"\n with pinned version "2.4.0"
+
+== Implement breaking changes in other FC ==
+
+DEV_GEN ->> FEAT_GEN : Create feature branch\n from develop-vrte
+note over DEV_GEN
+    Start from same code base of "develop-vrte"
+    on "feature" and new "release" branch
+end note
+DEV_GEN ->> REL_NEW_GEN : Create branch "release/3.0.0"
+note over FEAT_GEN #0099FF
+    Here the other FC introduces
+    the breaking changes
+end note
+FEAT_GEN -> FEAT_GEN : Implement breaking changes
+FEAT_GEN -> FEAT_GEN : Build other FC
+note right
+    Other FC should
+    be buildable
+end note
+FEAT_GEN ->> REL_NEW_GEN : Merge breaking changes
+REL_NEW_GEN -> REL_NEW_GEN : Pipeline creates\n "prerelease" package
+note over REL_NEW_GEN
+    other-fc-artifact/3.0.0@vrte-ci/prerelease
+end note
+
+== Align to breaking changes in STM Project ==
+
+DEV_PRJ ->> FEAT_PRJ : Create feature branch\n from develop-vrte
+note over DEV_PRJ
+    Start from same code base of "develop-vrte"
+    on "feature" and new "release" branch
+end note
+DEV_PRJ ->> REL_NEW_PRJ : Create branch "release/4.5.0"
+FEAT_PRJ ->> MAIN_GEN : Still depends on stable \n"other-fc-artifact" with ranged version "^2"
+FEAT_PRJ -> FEAT_PRJ : In Conanfile change\n dependency to\n prereleased\n "other-fc-artifact"\n with range\n version "^3.0.0-rc"
+FEAT_PRJ ->> REL_NEW_GEN : Feature branch now uses\n "other-fc-artifact" with breaking changes
+note over FEAT_PRJ #0099FF
+    Here the STM Project aligns to the
+    breaking changes of th other FC
+end note
+FEAT_PRJ -> FEAT_PRJ : Align to breaking changes
+FEAT_PRJ -> FEAT_PRJ : Build STM Project
+
+group #LightGreen alt [Build successful]
+  FEAT_PRJ -> FEAT_PRJ : Continue with section\n "Release breaking changes"
+else #Pink Build failed
+  FEAT_PRJ -> FEAT_PRJ : Repeat section "Implement breaking\n changes in other FC"\nuntil build in STM Project is successful
+end
+
+== Release breaking changes ==
+
+REL_NEW_GEN ->> DEV_GEN : Synchronize to be released\n version with develop
+DEV_GEN -> DEV_GEN : Pipeline creates\n "develop" package
+note over DEV_GEN
+    other-fc-artifact/3.0.0-develop.1@vrte-ci/develop
+end note
+
+alt Use pinned (fixed) version on release
+    FEAT_GEN -> FEAT_GEN : In Conan file change ranged\nversions to pinned versions
+    FEAT_GEN ->> REL_NEW_GEN : Merge pinned versions
+    REL_NEW_GEN -> REL_NEW_GEN : Pipeline creates\n "prerelease" package
+    note over REL_NEW_GEN
+        other-fc-artifact/3.0.0-rc.2@vrte-ci/prerelease
+    end note
+end alt
+
+REL_NEW_GEN ->> MAIN_GEN : Merge release/3.0.0\n to main
+MAIN_GEN -> MAIN_GEN : Pipeline creates\n "stable" package
+note over MAIN_GEN #0099FF
+    other-fc-artifact/3.0.0@vrte-ci/stable
+end note
+note over MAIN_GEN: 3.0.0
+
+FEAT_PRJ -> FEAT_PRJ : In Conanfile change dependency\n to stable version of\n "other-fc-artifact" with range\n version "^3.0.0"
+
+FEAT_PRJ ->> DEV_PRJ : Synchronize to be released\n version with develop
+DEV_PRJ -> DEV_PRJ : Pipeline creates\n "develop" package
+note over DEV_PRJ
+    stm-project-daemon/4.4.0-develop.X@vrte-ci/develop
+end note
+
+FEAT_PRJ ->> REL_NEW_PRJ : Merge breaking changes
+
+alt Use pinned (fixed) version on release
+    FEAT_PRJ -> FEAT_PRJ : In Conan file change ranged\nversions to pinned versions
+    FEAT_PRJ ->> REL_NEW_PRJ : Merge pinned versions
+    REL_NEW_PRJ -> REL_NEW_PRJ : Pipeline creates\n "prerelease" package
+    note over REL_NEW_PRJ
+        stm-project-daemon/4.5.0@vrte-ci/prerelease
+    end note
+end alt
+
+REL_NEW_PRJ ->> MAIN_PRJ : Merge\n release/4.5.0 to main
+MAIN_PRJ -> MAIN_PRJ : Pipeline creates\n "stable" package
+note over MAIN_PRJ #0099FF
+    stm-project-daemon/4.5.0@vrte-ci/stable
+end note
+note over MAIN_PRJ: 4.5.0
+
+== Breaking change release finished  ==
+@enduml

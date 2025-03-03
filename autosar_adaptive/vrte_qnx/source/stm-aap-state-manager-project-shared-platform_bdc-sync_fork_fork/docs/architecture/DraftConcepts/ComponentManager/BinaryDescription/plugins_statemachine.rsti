@@ -1,0 +1,12 @@
+-------------
+Statemachines
+-------------
+
+.. toctree::
+    :maxdepth: 1
+
+    
+    librb-sm-plugin-cm-examplecomponent_so.rst
+    librb-sm-plugin-cm-lookupdefault_so.rst
+    
+    

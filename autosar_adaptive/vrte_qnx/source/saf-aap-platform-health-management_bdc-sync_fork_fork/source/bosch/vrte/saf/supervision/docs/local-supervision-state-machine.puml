@@ -1,0 +1,27 @@
+@startuml Local Supervision - State Machine
+footer File: %filename()
+
+state kDeactivated #LightGray : Inactive
+
+state " " as Active #White {
+    state kOk #LightGreen : Error free
+    state kFailed #Yellow : Error in debouncing
+    state kExpired #Pink : Error debounced
+
+    [*] --> kOk
+    [*] -[#red]-> kExpired : Data loss
+
+    kFailed -[#green]-> kOk : __At least ONE__ Checkpoint Supervision __Ok__ \n AND __NO__ Checkpoint Supervision __[Failed|Expired]__
+
+    kOk -[#orange]-> kFailed : __At least ONE__ Checkpoint Supervision __Failed__ \n AND __NO__ Checkpoint Supervision __Expired__
+    kOk -[#red]-> kExpired : __At least ONE__ Checkpoint Supervision __Expired__ \n OR data loss
+
+    kFailed -[#red]-> kExpired : __At least ONE__ Checkpoint Supervision __Expired__ \n OR data loss
+}
+
+[*] --> kDeactivated
+
+kDeactivated --> Active : __At least ONE__ Checkpoint Supervision __[Ok|Failed|Expired]__
+Active --> kDeactivated : __ALL__ Checkpoint Supervisions __Deactivated__
+
+@enduml

@@ -1,0 +1,51 @@
+' \copyright  (c) 2024 ETAS GmbH. All rights reserved.
+'
+@startuml
+
+box "DoIP" #LightBlue
+participant "doip::\nDoIP_Connection" as DoIPConnection
+participant "doip::\nDoIP_Protocol" as DoIPProtocol
+participant "doip::\nDoIP_RoutingActivationStatemachine" as DoIPRoutingActivationStatemachine
+participant "doip::\nCommChannelDoIP" as CommChannelDoIP
+end box
+box "engine" #LightYellow
+participant "engine::\ndia_ConversationManager" as ConversationManager
+participant "engine::\nConversation" as Conversation
+participant "engine::\EngineUds" as EngineUds
+end box
+  
+DoIPConnection -> DoIPRoutingActivationStatemachine : vFsmRxHandleRequest
+activate DoIPRoutingActivationStatemachine
+        DoIPRoutingActivationStatemachine -> DoIPConnection : bIsHigherPriorityTesterExists
+        DoIPConnection -> DoIPProtocol : bIsHigherPriorityTesterExists(this)
+            activate DoIPProtocol
+                loop oDoIP_Connections 
+                    alt *conn != this
+                        alt conn->u16GetTesterAddress != this->u16GetTesterAddress
+                            alt this->u8GetTesterPriority < conn->u8GetTesterPriority
+                                DoIPProtocol->DoIPConnection : vCancelConnection
+                                    activate DoIPConnection
+                                        DoIPConnection -> CommChannelDoIP: vCallCancelEvent
+                                        activate CommChannelDoIP
+                                            CommChannelDoIP->CommChannelDoIP: m_cbNotification( udd::udd_IDriver::eNotification::CANCEL, testerAddress, nullptr )
+                                            CommChannelDoIP -> EngineUds : onCommChannelNotification
+                                            EngineUds -> ConversationManager : handleCommChannelNotification
+                                                activate ConversationManager
+                                                    ConversationManager -> Conversation : postCancelEvent
+                                                deactivate ConversationManager
+                                        deactivate CommChannelDoIP
+                                    deactivate DoIPConnection
+                                DoIPProtocol->DoIPConnection : vConnectionClose
+                                DoIPProtocol->DoIPProtocol: oDoIP_Connections.erase(conn) 
+                            end
+                        end
+                    end
+                end
+            deactivate DoIPProtocol
+        DoIPProtocol -> DoIPConnection : retval
+    DoIPConnection -> DoIPRoutingActivationStatemachine : retval
+    alt retval == true
+        DoIPRoutingActivationStatemachine -> DoIPConnection : vRoutingActivationPrepareResponse(DOIP_RA_RESPCODE_NO_FREE_SOCKET)
+    end
+deactivate DoIPRoutingActivationStatemachine
+             

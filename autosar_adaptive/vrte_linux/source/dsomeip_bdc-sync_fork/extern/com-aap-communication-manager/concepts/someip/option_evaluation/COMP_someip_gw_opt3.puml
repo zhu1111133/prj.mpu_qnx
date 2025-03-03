@@ -1,0 +1,43 @@
+@startuml someip_opt3
+Title "SOME/IP Component Diagram - Option 3:  libsomeip in binding code"
+
+
+
+
+node "server application" {
+  interface "ara::com" as s_ara_com
+    frame "SomeIpSkeleton" as s_someip {
+        [SomeIpEvent]
+        [SomeIpMethod]
+        [SomeIpField]
+        [SomeIpServiceDiscovery]
+
+  }
+  s_ara_com -- s_someip
+  interface "application.h" as dsomeip_app
+  [dsomeip library] as dsomeip_lib
+  dsomeip_app -- dsomeip_lib
+  interface lib_config
+  dsomeip_lib - lib_config
+  SomeIpEvent --> dsomeip_app : uses
+  SomeIpMethod --> dsomeip_app : uses
+  SomeIpField --> dsomeip_app : uses
+  SomeIpServiceDiscovery --> dsomeip_app : uses
+}
+
+
+
+
+node "server side gateway" as s_gw {
+    [dsomeip - service discovery] as sd
+    interface sd_config
+    sd_config - sd
+}
+dsomeip_lib <--> sd : uses
+
+cloud network
+dsomeip_lib --> network : UDP / TCP
+sd --> network : UDP
+
+
+@enduml

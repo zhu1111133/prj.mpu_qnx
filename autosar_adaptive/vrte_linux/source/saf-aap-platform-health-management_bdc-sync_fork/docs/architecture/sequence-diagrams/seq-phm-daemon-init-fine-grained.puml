@@ -1,0 +1,128 @@
+@startuml
+'=============================================================================
+' C O P Y R I G H T
+'-----------------------------------------------------------------------------
+' copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+'
+' The reproduction, distribution and utilization of this file as
+' well as the communication of its contents to others without express
+' authorization is prohibited. Offenders will be held liable for the
+' payment of damages. All rights reserved in the event of the grant
+' of a patent, utility model or design.
+'=============================================================================
+
+!include _seq-style-sheet.puml
+
+title PHM Daemon Initialization
+
+box "SC: Daemon"
+    participant "rb-phmd" <<file>>
+    participant PhmDaemon
+    participant PhmDaemonCmdLineParser
+    participant PhmSignalHandler
+end box
+
+box "SC: Factory"
+    participant MachineConfigFactory
+end box
+
+box "SC: Timers"
+    participant CycleTimer
+    participant CycleTimeValidator
+end box
+
+box "SC: Watchdog"
+    participant IWatchdogIf
+end box
+
+"rb-phmd" -> PhmDaemon ++ : init(argc, argv)
+group#Gold #White Parse arguments and construct (FlatCfgFactory)
+    PhmDaemon -> PhmDaemonCmdLineParser : parseOptions(argc, argv)
+    activate PhmDaemonCmdLineParser
+    return /' parseOptions '/
+
+    alt parsing for help/version info (parsing returns 1)
+        PhmDaemon -> PhmDaemon
+        "rb-phmd" <-- PhmDaemon : return success (init returns EInitCode::kPrintHelpOrVersion)
+
+    else #Pink parsing failure (parsing returns negative)
+         PhmDaemon -> PhmDaemon
+         "rb-phmd" <-- PhmDaemon : return failure (init returns EInitCode::kParsingError)
+
+    else successful parsing result (parsing returns 0)
+         PhmDaemon -> MachineConfigFactory ++ : init()
+         return
+         alt loading machine config succeeded (or no machine config present)
+            PhmDaemon-> MachineConfigFactory ++: isPhmShutdownEnabled()
+            return isPhmShutdownEnabled
+            alt isPhmShutdownEnabled
+                PhmDaemon->PhmSignalHandler ++ : registerHandler()
+                return true/false
+                alt #Pink Failed to register signal handler
+                    "rb-phmd" <-- PhmDaemon : return failure (init returns EInitCode::kSignalHandlerRegistrationFailed)
+                end alt
+            end alt
+
+            PhmDaemon->MachineConfigFactory ++ : getSupervisionBufferConfig()
+            return bufferConfig
+
+            PhmDaemon -> PhmDaemon ++ : construct()
+                group #Gold ref[Construct Workers]
+                    PhmDaemon -[hidden]>PhmDaemon
+                end group
+            return
+
+            alt positive construct
+                PhmDaemon -> MachineConfigFactory ++: getCycleTimeInNs()
+                return cycleTime
+                PhmDaemon -> CycleTimeValidator : adjustCycleTimeOnClockAccuracy(cycleTime)
+                activate CycleTimeValidator
+                return adjustedCycleTime
+                PhmDaemon -> CycleTimer : init(adjustedCycleTime)
+                activate CycleTimer
+                return /' CycleTimer::init() '/
+
+                alt timer initialization success
+
+                    PhmDaemon -> IWatchdogIf : init(adjustedCycleTime, machineConfigFactory)
+                    activate IWatchdogIf
+                    return
+
+                    alt watchdog initialization success
+                        PhmDaemon -> IWatchdogIf : enable()
+                        activate IWatchdogIf
+                        return
+
+                        alt #Pink watchdog enable failure
+                            PhmDaemon -> PhmDaemon
+                            "rb-phmd" <-- PhmDaemon : return failure (init returns EInitCode::kWatchdogEnableFailed)
+                        end
+
+                    else #Pink watchdog initialisation failure
+                        PhmDaemon -> PhmDaemon
+                        "rb-phmd" <-- PhmDaemon : return failure (init returns EInitCode::kWatchdogInitFailed)
+                    end
+
+                else #Pink timer initialization failure
+                    PhmDaemon -> PhmDaemon
+                    "rb-phmd" <-- PhmDaemon : return failure (init returns EInitCode::kCycleTimeInitFailed)
+                end
+
+            else #Pink construct failure
+                PhmDaemon -> PhmDaemon
+                "rb-phmd" <-- PhmDaemon : return failure (init returns EInitCode::kConstructFlatCfgFactoryFailed)
+            end alt
+
+         else #Pink failed loading of machine config
+            "rb-phmd" <-- PhmDaemon : return failure (init returns EInitCode::kMachineConfigInitFailed)
+         end alt
+
+    end
+
+end group
+
+return : init success (init returns EInitCode::kNoError)
+
+footer File: %filename()
+
+@enduml

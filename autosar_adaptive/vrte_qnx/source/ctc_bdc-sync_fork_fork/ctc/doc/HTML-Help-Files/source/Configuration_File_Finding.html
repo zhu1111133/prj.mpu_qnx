@@ -1,0 +1,187 @@
+
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:whc="http://www.oxygenxml.com/webhelp/components" xml:lang="en-us" lang="en-us" whc:version="21.1">
+    <head><link rel="shortcut icon" href="../favicon.ico"><!----></link><link rel="icon" href="../favicon.ico"><!----></link><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" /><meta charset="UTF-8" /><meta name="copyright" content="(C) Copyright 2022" /><meta name="DC.rights.owner" content="(C) Copyright 2022" /><meta name="DC.type" content="concept" /><meta name="description" content="Configurations files are looked up from several locations, and determine the settings in a certain order." /><meta name="DC.relation" scheme="URI" content="../source/Configuration.html" /><meta name="DC.format" content="HTML5" /><meta name="DC.identifier" content="Configuration_File_Finding" /><meta name="DC.language" content="en-us" />        
+      <title>Hierarchy of Configuration Files and Command Blocks</title><!--  Generated with Oxygen version 21.1, build number 2019112512.  --><meta name="wh-path2root" content="../" /><meta name="wh-toc-id" content="Configuration_File_Finding-d62e1366" /><link rel="stylesheet" type="text/css" href="../oxygen-webhelp/lib/bootstrap/css/bootstrap.min.css" /><link rel="stylesheet" href="../oxygen-webhelp/lib/jquery-ui/jquery-ui.min.css" /><link rel="stylesheet" type="text/css" href="../oxygen-webhelp/app/topic-page.css?buildId=2019112512" /><script type="text/javascript" src="../oxygen-webhelp/lib/jquery/jquery-3.4.1.min.js"><!----></script><script data-main="../oxygen-webhelp/app/topic-page.js" src="../oxygen-webhelp/lib/requirejs/require.js"></script><link rel="stylesheet" type="text/css" href="../oxygen-webhelp/template/oxygen.css?buildId=2019112512" /></head>
+
+    <body id="Configuration_File_Finding" class="wh_topic_page frmBody">
+        <a href="#wh_topic_body" class="sr-only sr-only-focusable">Jump to main content</a>
+        <!-- EXM-36950 - Expand the args.hdr parameter here -->
+        
+        
+        
+        <header class="navbar navbar-default wh_header" whc:version="21.1">
+    <div class="container-fluid">
+        <div class="wh_header_flex_container navbar-nav navbar-expand-md navbar-dark">
+            <div class="wh_logo_and_publication_title_container">
+                <div class="wh_logo_and_publication_title">
+                    
+                    <!--
+                            This component will be generated when the next parameters are specified in the transformation scenario:
+                            'webhelp.logo.image' and 'webhelp.logo.image.target.url'.
+                            See: http://oxygenxml.com/doc/versions/17.1/ug-editor/#topics/dita_webhelp_output.html.
+                    -->
+                    
+                    <div class=" wh_publication_title "><a href="../index.html"><span class="title">Testwell CTC++ Help</span></a></div>
+                    , <span title="Help Build 2022-03-16">Version 9.1.4</span>
+                </div>
+                
+                <!-- The menu button for mobile devices is copied in the output only when the 'webhelp.show.top.menu' parameter is set to 'yes' -->
+                <button type="button" data-target="#wh_top_menu_and_indexterms_link" id="wh_menu_mobile_button" data-toggle="collapse" class="navbar-toggler collapsed wh_toggle_button" aria-expanded="false" aria-label="Toggle menu" aria-controls="wh_top_menu_and_indexterms_link">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="wh_top_menu_and_indexterms_link collapse navbar-collapse" id="wh_top_menu_and_indexterms_link">
+                
+                <nav class=" wh_top_menu "><ul xmlns:xhtml="http://www.w3.org/1999/xhtml" role="menubar" aria-label="Menu"><li role="menuitem" aria-haspopup="true" aria-expanded="false" class="has-children"><span id="Getting_Started-d62e11-mi" data-tocid="Getting_Started-d62e11" data-state="not-ready" class=" topicref " data-id="Getting_Started"><span class="title"><a href="../source/Getting_Started.html">Getting Started</a></span></span></li><li role="menuitem" aria-haspopup="true" aria-expanded="false" class="has-children"><span id="Tools-d62e188-mi" data-tocid="Tools-d62e188" data-state="not-ready" class=" topicref " data-id="Tools"><span class="title"><a href="../source/Tools.html">Tools</a></span></span></li><li role="menuitem" aria-haspopup="true" aria-expanded="false" class="has-children"><span id="How_To-d62e666-mi" data-tocid="How_To-d62e666" data-state="not-ready" class=" topicref " data-id="How_To"><span class="title"><a href="../source/How_To.html">How To...?</a></span></span></li><li role="menuitem" aria-haspopup="true" aria-expanded="false" class="has-children"><span id="Reference-d62e1172-mi" data-tocid="Reference-d62e1172" data-state="not-ready" class=" topicref " data-id="Reference"><span class="title"><a href="../source/Reference.html">Reference and Details</a></span></span></li></ul></nav>
+                
+                
+            </div>
+        </div>
+    </div>
+</header>
+        
+        <div class=" wh_search_input "><form id="searchForm" method="get" role="search" action="../search.html"><div><input type="search" placeholder="Search " class="wh_search_textfield" id="textToSearch" name="searchQuery" aria-label="Search query" required="required" /><button type="submit" class="wh_search_button" aria-label="Search"><span>Search</span></button></div></form></div>
+        
+        <div class="container-fluid" id="wh_topic_container">
+            <div class="row">
+
+                <nav class="wh_tools d-print-none navbar-expand-md">
+                    <div data-tooltip-position="bottom" class=" wh_breadcrumb "><ol xmlns:html="http://www.w3.org/1999/xhtml" class="d-print-none"><li><span class="home"><a href="../index.html"><span>Home</span></a></span></li><li><span class="topicref" data-id="Reference"><span class="title"><a href="../source/Reference.html">Reference and Details</a><span class="wh-tooltip">Background information about Code Coverage and all kind of settings like         configuration parameters, pragmas etc. are found here.</span></span></span></li><li><span class="topicref" data-id="Configuration"><span class="title"><a href="../source/Configuration.html">Configuration of <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span></a></span></span></li><li class="active"><span class="topicref" data-id="Configuration_File_Finding"><span class="title"><a href="../source/Configuration_File_Finding.html">Hierarchy of Configuration Files and Command Blocks</a><span class="wh-tooltip">  		Configurations files are looked up from several locations, and determine the settings in a certain order. 	</span></span></span></li></ol></div>
+
+                    <div class="wh_right_tools">
+                        <button class="wh_hide_highlight" aria-label="Toggle search highlights" title="Toggle search highlights"></button>
+                        <button class="webhelp_expand_collapse_sections" data-next-state="collapsed" aria-label="Collapse sections" title="Collapse sections"></button>
+                        <div class=" wh_navigation_links "><span id="topic_navigation_links" class="navheader">
+  </span></div>
+                        <div class=" wh_print_link print d-none d-md-inline-block "><button onClick="window.print()" title="Print this page" aria-label="Print this page"></button></div>
+                        
+                        <!-- Expand/Collapse publishing TOC 
+                             The menu button for mobile devices is copied in the output only when the publication TOC is available
+                        -->
+                        <button type="button" data-target="#wh_publication_toc" id="wh_toc_button" data-toggle="collapse" class="custom-toggler navbar-toggler collapsed wh_toggle_button navbar-light" aria-expanded="false" aria-label="Toggle publishing table of content" aria-controls="wh_publication_toc">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="wh_content_area">
+                <div class="row">
+                    
+                        <nav role="navigation" id="wh_publication_toc" class="collapse col-lg-3 col-md-3 col-sm-12 d-md-block">
+                            <div class=" wh_publication_toc " data-tooltip-position="right"><ul role="tree" aria-label="Table of Contents"><span class="expand-button-action-labels"><span id="button-expand-action" aria-label="Expand"></span><span id="button-collapse-action" aria-label="Collapse"></span><span id="button-pending-action" aria-label="Pending"></span></span><li role="treeitem" aria-expanded="true"><span data-tocid="Reference-d62e1172" class="topicref" data-id="Reference" data-state="expanded"><span role="button" tabindex="0" aria-labelledby="button-collapse-action Reference-d62e1172-link" class="wh-expand-btn"></span><span class="title"><a href="../source/Reference.html" id="Reference-d62e1172-link">Reference and Details</a><span class="wh-tooltip">Background information about Code Coverage and all kind of settings like         configuration parameters, pragmas etc. are found here.</span></span></span><ul role="group" class="navbar-nav nav-list"><span class="expand-button-action-labels"><span id="button-expand-action" aria-label="Expand"></span><span id="button-collapse-action" aria-label="Collapse"></span><span id="button-pending-action" aria-label="Pending"></span></span><li role="treeitem" aria-expanded="false"><span data-tocid="About_CodeCoverage-d62e1183" class="topicref" data-id="About_CodeCoverage" data-state="not-ready"><span role="button" tabindex="0" aria-labelledby="button-expand-action About_CodeCoverage-d62e1183-link" class="wh-expand-btn"></span><span class="title"><a href="../source/About_CodeCoverage.html" id="About_CodeCoverage-d62e1183-link">Code Coverage in <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span></a><span class="wh-tooltip"> Code coverage is a measure on how thoroughly the program code has been exercised during 		test. The definitions of different coverage levels <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> is 		using are described here.</span></span></span></li><li role="treeitem" aria-expanded="false"><span data-tocid="InstrumentationModes_Intro-d62e1279" class="topicref" data-id="InstrumentationModes_Intro" data-state="not-ready"><span role="button" tabindex="0" aria-labelledby="button-expand-action InstrumentationModes_Intro-d62e1279-link" class="wh-expand-btn"></span><span class="title"><a href="../source/InstrumentationModes_Intro.html" id="InstrumentationModes_Intro-d62e1279-link">The Instrumentation Modes of <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph Tool">ctc</span></a><span class="wh-tooltip">  	With the different instrumentation modes for coverage and for timing, different structures of the source code are instrumented.  	</span></span></span></li><li role="treeitem" aria-expanded="true"><span data-tocid="Configuration-d62e1339" class="topicref" data-id="Configuration" data-state="expanded"><span role="button" tabindex="0" aria-labelledby="button-collapse-action Configuration-d62e1339-link" class="wh-expand-btn"></span><span class="title"><a href="../source/Configuration.html" id="Configuration-d62e1339-link">Configuration of <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span></a></span></span><ul role="group" class="navbar-nav nav-list"><span class="expand-button-action-labels"><span id="button-expand-action" aria-label="Expand"></span><span id="button-collapse-action" aria-label="Collapse"></span><span id="button-pending-action" aria-label="Pending"></span></span><li role="treeitem"><span data-tocid="Configuration_File-d62e1349" class="topicref" data-id="Configuration_File" data-state="leaf"><span role="button" class="wh-expand-btn"></span><span class="title"><a href="../source/Configuration_File.html" id="Configuration_File-d62e1349-link">Configuration File</a><span class="wh-tooltip"> Configuration files (<span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph filepath">ctc.ini</span>) store compiler-specific settings and 		a connection string to the license used by <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span>.</span></span></span></li><li role="treeitem" class="active"><span data-tocid="Configuration_File_Finding-d62e1366" class="topicref" data-id="Configuration_File_Finding" data-state="leaf"><span role="button" class="wh-expand-btn"></span><span class="title"><a href="../source/Configuration_File_Finding.html" id="Configuration_File_Finding-d62e1366-link">Hierarchy of Configuration Files and Command Blocks</a><span class="wh-tooltip">  		Configurations files are looked up from several locations, and determine the settings in a certain order. 	</span></span></span></li><li role="treeitem" aria-expanded="false"><span data-tocid="Configuration_Parameters-d62e1377" class="topicref" data-id="Configuration_Parameters" data-state="not-ready"><span role="button" tabindex="0" aria-labelledby="button-expand-action Configuration_Parameters-d62e1377-link" class="wh-expand-btn"></span><span class="title"><a href="../source/Configuration_Parameters.html" id="Configuration_Parameters-d62e1377-link">Configuration Parameters</a><span class="wh-tooltip"> Configuration parameters are used with <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> to achieve 		three general goals: Setting of user/ project depending decisions; configuring a specific 		compiler; adapting to rare language and environment restrictions.  </span></span></span></li></ul></li><li role="treeitem"><span data-tocid="Dynamic_Analysis-d62e2039" class="topicref" data-id="Dynamic_Analysis" data-state="leaf"><span role="button" class="wh-expand-btn"></span><span class="title"><a href="../source/Dynamic_Analysis.html" id="Dynamic_Analysis-d62e2039-link">About Dynamic Analysis in <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span>  </a><span class="wh-tooltip">  		The examination of the run-time behavior of a program is called dynamic analysis. Beyond code coverage, <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> can analyze the execution time of functions. 	</span></span></span></li><li role="treeitem"><span data-tocid="CTCWRAP_hard-d62e2056" class="topicref" data-id="CTCWRAP_hard" data-state="leaf"><span role="button" class="wh-expand-btn"></span><span class="title"><a href="../source/CTCWRAP_hard.html" id="CTCWRAP_hard-d62e2056-link">Special "-hard" Mode of <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph Tool">ctcwrap</span></a><span class="wh-tooltip">There is a special option, <code xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph codeph">-hard</code>, that can be used with <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph Tool">ctcwrap</span> in some situations, changing the behavior of <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph Tool">ctcwrap</span> completely.</span></span></span></li><li role="treeitem" aria-expanded="false"><span data-tocid="Error_Messages-d62e2078" class="topicref" data-id="Error_Messages" data-state="not-ready"><span role="button" tabindex="0" aria-labelledby="button-expand-action Error_Messages-d62e2078-link" class="wh-expand-btn"></span><span class="title"><a href="../source/Error_Messages.html" id="Error_Messages-d62e2078-link">Error Messages</a><span class="wh-tooltip">The error and warning messages of the different tools of <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> can be found here.</span></span></span></li><li role="treeitem"><span data-tocid="Reference_of_Pragmas-d62e2214" class="topicref" data-id="Reference_of_Pragmas" data-state="leaf"><span role="button" class="wh-expand-btn"></span><span class="title"><a href="../source/Reference_of_Pragmas.html" id="Reference_of_Pragmas-d62e2214-link">Reference of Pragmas</a><span class="wh-tooltip">In general, no change in the source code is necessary to use <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span>. In some use cases, specific <code xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph codeph">#pragma</code>         instructions can be used to customize the behavior in detail.</span></span></span></li><li role="treeitem"><span data-tocid="Environment_Variables-d62e2231" class="topicref" data-id="Environment_Variables" data-state="leaf"><span role="button" class="wh-expand-btn"></span><span class="title"><a href="../source/Environment_Variables.html" id="Environment_Variables-d62e2231-link">Environment Variables</a><span class="wh-tooltip"><span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> uses several dedicated environment variables, and         some generic ones. They can be setup  system wide, user specific or temporarily in the         current session as supported by the underlying operating system.</span></span></span></li><li role="treeitem" aria-expanded="false"><span data-tocid="conceptual_limitations_of_instrumentation-d62e2244" class="topicref" data-id="conceptual_limitations_of_instrumentation" data-state="not-ready"><span role="button" tabindex="0" aria-labelledby="button-expand-action conceptual_limitations_of_instrumentation-d62e2244-link" class="wh-expand-btn"></span><span class="title"><a href="../source/Conceptual_Limitations_Of_Instrumentation.html" id="conceptual_limitations_of_instrumentation-d62e2244-link">Conceptual Limitations of Instrumentation</a><span class="wh-tooltip">With the <span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> approach, there are a few language         elements that cannot be instrumented in general. This collection provides the reasons for         these limitations as well as some ways to cope with them.</span></span></span></li><li role="treeitem" aria-expanded="false"><span data-tocid="license_handling-d62e2293" class="topicref" data-id="license_handling" data-state="not-ready"><span role="button" tabindex="0" aria-labelledby="button-expand-action license_handling-d62e2293-link" class="wh-expand-btn"></span><span class="title"><a href="../source/License_Handling.html" id="license_handling-d62e2293-link">License Handling</a><span class="wh-tooltip"><span xmlns:toc="http://www.oxygenxml.com/ns/webhelp/toc" xmlns:xhtml="http://www.w3.org/1999/xhtml" class="ph TheOne">Testwell CTC++</span> uses FlexNet Publisher from revenera for license         management.  Licenses are managed on a license server (floating licenses) or provided in a         license file located at the client side (e.g., evaluation licenses).</span></span></span></li></ul></li></ul></div>
+                        </nav>
+                    
+                    
+                    <div class="col-lg-7 col-md-9 col-sm-12" id="wh_topic_body">
+                        <div class=" wh_topic_content body "><main role="main"><article role="article" aria-labelledby="ariaid-title1">
+
+	<h1 class="title topictitle1" id="ariaid-title1">Hierarchy of Configuration Files and Command Blocks</h1>
+	
+	
+	<div class="body conbody"><p class="shortdesc"> 
+		Configurations files are looked up from several locations, and determine the settings in a certain order.
+	</p>
+		<section class="section" id="Configuration_File_Finding__configuration_files"><h2 class="title sectiontitle">Configuration Files</h2>
+			
+			<p class="p">All configuration files found in the following locations are used by <span class="ph TheOne">Testwell CTC++</span>:</p>
+			<ul class="ul">
+				<li class="li">Windows <ol class="ol">
+						<li class="li"><span class="ph filepath">ctc.ini</span> in the <span class="ph TheOne">Testwell CTC++</span>
+							home directory (environment variable CTCHOME).</li>
+						<li class="li">Files specified by the environment variable CTCINIT.</li>
+						<li class="li"><span class="ph filepath">ctc.ini</span> in the current directory.</li>
+						<li class="li">Configuration files explicitly specified in the command line by the -c
+							option. Multiple files are separated by a semicolon, and they are read
+							in the given order.</li>
+					</ol>
+				</li>
+				<li class="li">Linux/ Unix <ol class="ol">
+						<li class="li"><span class="ph filepath">/usr/local/lib/ctc/ctc.ini</span></li>
+						<li class="li"><span class="ph filepath">lib/ctc/ctc.ini</span> in the user's home directory.</li>
+						<li class="li"><span class="ph filepath">ctc.ini</span> in the <span class="ph TheOne">Testwell CTC++</span>
+							home directory (environment variable CTCHOME).</li>
+						<li class="li">File <span class="ph filepath">.ctc.ini</span> in the user's home directory.</li>
+						<li class="li">Files specified by the environment variable CTCINIT.</li>
+						<li class="li"><span class="ph filepath">.ctc.ini</span> in the current directory.</li>
+						<li class="li">Configuration files explicitly specified in the command line by the -c
+							option. Multiple files are separated by a semicolon, and they are read
+							in the given order.</li>
+					</ol>
+				</li>
+			</ul>
+			<p class="p">Remark: Some cross compiler add-ons from Verifysoft, e.g. for keil, use the command
+				line option to add a compiler specific configuration file in the background
+					(<span class="ph filepath">ctc-keil.ini</span> in this example). </p>
+			<p class="p"> All configuration files found are used, hence it is recommended not to use more of
+				these locations than necessary. The -V option from <span class="ph Tool">ctc</span>
+				or <span class="ph Tool">ctcpost</span> shows which configurations files are used.
+				The settings from the latter files are appended to former settings, or replace them.
+			</p>
+		</section>
+		
+		<section class="section" id="Configuration_File_Finding__command_blocks"><h2 class="title sectiontitle">Command Blocks</h2>
+			
+			<div class="p">
+			In a command block like
+			<pre class="pre codeblock language-ini"><strong class="hl-keyword" style="color:#7f0055">[Microsoft Visual C++]</strong>
+  #VC++ 6.0 compliant at least...
+<span class="hl-attribute" style="color: #ff7935">  COMMAND </span>= cl
+  # Intel compiler
+  COMMAND + icl
+<span class="hl-attribute" style="color: #ff7935">  TYPE    </span>= compiler_linker
+<span class="hl-attribute" style="color: #ff7935">  PREPROC_C   </span>= %COMMAND% /E /nologo /D__CTC__ %FLAGS% %FILE% &gt; %RESULT%
+<span class="hl-attribute" style="color: #ff7935">  PREPROC_CXX </span>= %COMMAND% /E /nologo /D__CTC__ %FLAGS% %FILE% &gt; %RESULT%
+  ...</pre>
+			the options for one or more compiler/ linker (the command) are defined. The parameter "COMMAND" is the determining item in this block.
+			</div>
+			<p class="p">When processing the settings inside some command block, the configuration parameter adaption applies to the settings seen so far in this command block. 
+			If the same command block appears again in another configuration file later, its settings are processed as if they had been at the end of the already processed command block.
+			</p>
+			<p class="p">To specify additional settings for a compiler or linker command in a second configuration file, it is necessary that the command block has the same name.
+			</p>
+			<p class="p">After all configuration files have been read, a [command block] has got selected and all adaptions to the configuration parameters from the .ini files have been set, the configuration parameters are possibly further fine-tuned from command line by -C option of <span class="ph Tool">ctc</span>.
+			</p>
+			
+		</section>
+	</div>
+	
+</article></main></div>
+                        
+                        
+                        
+                        
+                    </div>
+                    
+                        <nav role="navigation" id="wh_topic_toc" class="col-lg-2 d-none d-lg-block navbar d-print-none"> 
+                            <div class=" wh_topic_toc "><div class="wh_topic_label">On this page</div><ul><li class="section-item"><div class="section-title"><a href="#Configuration_File_Finding__configuration_files" data-tocid="Configuration_File_Finding__configuration_files">Configuration Files</a></div></li><li class="section-item"><div class="section-title"><a href="#Configuration_File_Finding__command_blocks" data-tocid="Configuration_File_Finding__command_blocks">Command Blocks</a></div></li></ul></div>
+                        </nav>
+                    
+                </div>
+            </div>
+        </div> 
+        <footer class="navbar navbar-default wh_footer" whc:version="21.1">
+  <div class=" footer-container mx-auto ">
+    <a class="oxyFooter" href="http://www.verifysoft.com/" target="_blank">© Verifysoft Technology GmbH</a>
+  </div>
+</footer>
+        
+        <div id="go2top">
+            <span class="oxy-icon oxy-icon-up"></span>
+        </div>
+        
+        <!-- The modal container for images -->
+        <div id="modal_img_large" class="modal">
+            <span class="close oxy-icon oxy-icon-remove"></span>
+            <!-- Modal Content (The Image) -->
+            <img class="modal-content" id="modal-img" />
+            <!-- Modal Caption (Image Text) -->
+            <div id="caption"></div>
+        </div>
+        
+        
+    </body>
+</html>

@@ -1,0 +1,130 @@
+' \copyright  (c) 2019 Robert Bosch GmbH. All rights reserved.
+'
+@startuml
+
+skinparam dpi 300
+
+skinparam sequenceGroupBackgroundColor red
+skinparam backgroundColor white
+
+title
+    <u>Simplyfied</u> sequence diagram for the handling of cycle state changes.
+ 
+    dia::dem
+end title
+
+actor VRTE_DEM #red
+participant "IDemOperationCycleListener" as IDemOperationCycleListener
+participant "DemOperationCycleManager" << (S,#FF7700) Singleton >> 
+participant "EventMemoryManager" << (S,#FF7700) Singleton >> 
+
+
+== Notification Interface ==
+
+ref over VRTE_DEM, IDemOperationCycleListener : send signal
+
+VRTE_DEM ->o IDemOperationCycleListener : Inform about change of Cycle State
+
+
+
+... queue handler ...
+
+== Handle Cycle State Change ==
+
+IDemOperationCycleListener   -> DemOperationCycleManager : CycleStateChanged ()
+activate DemOperationCycleManager
+
+alt processSystemEvent
+    DemOperationCycleManager -> EventMemoryManager : processSystemEvent (DiaglogSystemState systemEvent)
+
+    loop for all memories
+        note right of EventMemoryManager
+            __Enumerator for EVENT__
+            //DIAGLOG_EVENT_IGNITION_CYCLE_START//
+            //DIAGLOG_EVENT_IGNITION_CYCLE_END//
+            **DIAGLOG_EVENT_OPERATION_CYCLE_START**
+            **DIAGLOG_EVENT_OPERATION_CYCLE_END**
+            //DIAGLOG_EVENT_ACC_CYCLE_START//
+            //DIAGLOG_EVENT_ACC_CYCLE_END//
+            //DIAGLOG_EVENT_CRANK_CYCLE_START//
+            //DIAGLOG_EVENT_CRANK_CYCLE_END //
+        end note
+        EventMemoryManager  -> EventMemory : call_function_for_EVENT ()
+        note right  
+            ""systemEvent"" will be used
+            by DEM::Persistance
+        end note
+
+        loop for all records
+            EventMemory -> EventRecord : process_EVENT ()
+        
+            EventMemory <-- EventRecord : Result
+        end
+    
+        EventMemoryManager  <-- EventMemory  : Ok
+    else
+        EventMemoryManager  <-- EventMemory  : Failure
+    end
+
+    DemOperationCycleManager <-- EventMemoryManager  : Ok
+
+else onOperationCycleStart
+
+    DemOperationCycleManager -> EventMemoryManager : onOperationCycleStart ()
+    
+    loop for all memories
+
+        EventMemoryManager  -> EventMemory : onOperationCycleStart ()
+        note right  
+            ""systemEvent"" will be used
+            by DEM::Persistance
+        end note
+
+        loop for all records
+            EventMemory -> EventRecord : operationCylceStart ()
+        
+            EventMemory <-- EventRecord : **tDiaResult**
+        end
+    
+        EventMemoryManager  <-- EventMemory  : Ok
+    else
+        EventMemoryManager  <-- EventMemory  : Failure
+    end
+
+    DemOperationCycleManager <-- EventMemoryManager  : Ok
+    
+else onOperationCycleEnd
+
+    DemOperationCycleManager -> EventMemoryManager : onOperationCycleEnd ()
+
+    loop for all memories
+
+        EventMemoryManager  -> EventMemory : onOperationCycleEnd ()
+        note right  
+            ""systemEvent"" will be used
+            by DEM::Persistance
+        end note
+
+        loop for all records
+            EventMemory -> EventRecord : operationCylceEnd ()
+        
+            EventMemory <-- EventRecord : **tDiaResult**
+        end
+    
+        EventMemoryManager  <-- EventMemory  : Ok
+    else
+        EventMemoryManager  <-- EventMemory  : Failure
+    end
+
+    DemOperationCycleManager    <-- EventMemoryManager  : Ok
+    
+end
+
+
+IDemOperationCycleListener   <-- DemOperationCycleManager        : Done
+
+deactivate DemOperationCycleManager
+
+@enduml
+
+# tVoid vdl_tclMemoryMaster::processSystemEvent (vdl_teDiaglogSystemEvent systemEvent)

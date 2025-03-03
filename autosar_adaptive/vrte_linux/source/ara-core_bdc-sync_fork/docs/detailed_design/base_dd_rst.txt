@@ -1,0 +1,11 @@
+ara::core::XXX data type
+========================
+
+YYY
+
+.. doxygenclass:: ara::core::XXX
+   :project: ara-core
+   :members:
+   :protected-members:
+   :private-members:
+   :undoc-members:

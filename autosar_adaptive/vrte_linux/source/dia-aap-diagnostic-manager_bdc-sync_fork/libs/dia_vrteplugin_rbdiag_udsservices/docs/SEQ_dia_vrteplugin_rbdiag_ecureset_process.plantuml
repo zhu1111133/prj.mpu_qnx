@@ -1,0 +1,91 @@
+@startuml
+'@copyright 2021-2023 ETAS GmbH. All rights reserved.
+
+title Execution of ara::diag EcuResetRequest based on ara::com
+skinparam wrapWidth 200
+
+participant Tester
+box DM
+participant dia_vrte_flatcfg
+participant "dia::vrteplugin::rbdiag::\nudsservices::Plugin" as plugin
+participant "dia::vrteplugin::rbdiag::\nudsservices::ServiceCreator" as service_creator
+participant "dia::vrteplugin::rbdiag::udsservices::\nAraComUdsServiceFactory" as service_factory
+participant "dia::vrteplugin::rbdiag::udsservices::\nEcuResetRequest" as service_handler
+participant "dia::vrteplugin::rbdiag::udsservices::\nAraComUdsServiceHandlerWrapper" as proxy_wrapper
+participant "bosch::vrte::dia::rb_diag_udsservices::ara_com::servicehandler::\nproxy::ServiceHandlerProxy" as proxy
+end box
+
+== Runtime ==
+Tester->>service_handler: EcuResetRequest
+service_handler->service_handler++: vFsmPreProcessReset
+service_handler->proxy_wrapper++: process(listener=this, araDiagInstanceSpecifier, UdsServiceRequest(UdsServiceRequestType::EcuResetRequest, ara::core::Span<const uint8_t>(request_data)))
+ref over  proxy_wrapper, proxy
+See UDS Service Processing: Runtime
+end ref
+break serviceHandlerProxy not valid
+proxy_wrapper->service_handler++: listener->onServiceResponse({.response_code = kGeneralReject})
+service_handler->service_handler: acceptEvent(ecureset::dia_EcuResetImmediateFSM::evPreProcessingFailed, nullptr, outputProcess.response_code)
+end
+return
+proxy_wrapper->proxy_wrapper: ukernel::setInterfaceListener<IUdsServiceListener>(listener)
+proxy_wrapper->proxy++: process(araDiagInstanceSpecifier, request_id, UdsServiceRequestType::EcuResetRequest, ara::core::Vector<const uint8_t>(request_data), MetaInfoType)
+proxy->>skeleton: ara::com method call
+return
+ref over service_handler, proxy_wrapper
+See UDS Service Processing: Runtime
+end ref
+service_handler-->>Tester: NRC_ResponsePending
+...
+
+skeleton->>proxy: ara::com method return
+...
+ref over service_handler, proxy_wrapper, proxy
+See UDS Service Processing: Runtime
+end ref
+service_handler->service_handler++: onServiceResponse(output_process)
+alt outputProcess.response_code == kPositiveResponse
+service_handler->service_handler: acceptEvent(ecureset::dia_EcuResetImmediateFSM::evPreProcessingDone,\nnullptr, DIA_E_NO_ERROR)
+else
+service_handler->service_handler: acceptEvent(ecureset::dia_EcuResetImmediateFSM::evPreProcessingFailed,\nnullptr, outputProcess.response_code)
+end
+return
+service_handler-->>Tester: Positive Response
+
+...
+[-->>service_handler: TxConfirmation
+service_handler->service_handler++: vFsmExecuteReset
+service_handler->proxy_wrapper++: process(listener=this, araDiagInstanceSpecifier, UdsServiceRequest(UdsServiceRequestType::ExecuteReset, ara::core::Span<const uint8_t>(request_data)))
+ref over  proxy_wrapper, proxy
+See UDS Service Processing: Runtime
+end ref
+break serviceHandlerProxy not valid
+proxy_wrapper->service_handler++: listener->onServiceResponse({.response_code = kGeneralReject})
+service_handler->service_handler: acceptEvent(ecureset::dia_EcuResetImmediateFSM::evProcessingFailed,\nnullptr, outputProcess.response_code)
+end
+proxy_wrapper->proxy_wrapper: ukernel::setInterfaceListener<IUdsServiceListener>(listener)
+proxy_wrapper->proxy++: process(araDiagInstanceSpecifier, request_id, UdsServiceRequestType::ExecuteReset, ara::core::Vector<const uint8_t>(request_data), MetaInfoType)
+proxy->>skeleton: ara::com method call
+return
+ref over service_handler, proxy_wrapper
+See UDS Service Processing: Runtime
+end ref
+
+...
+skeleton->>proxy: ara::com method return
+ref over service_handler, proxy_wrapper, proxy
+See UDS Service Processing: Runtime
+end ref
+service_handler->service_handler++: onServiceResponse(output_process)
+alt outputProcess.response_code == kPositiveResponse
+service_handler->service_handler: acceptEvent(ecureset::dia_EcuResetImmediateFSM::evProcessingDone,\nnullptr, DIA_E_NO_ERROR)
+else
+service_handler->service_handler: acceptEvent(ecureset::dia_EcuResetImmediateFSM::evProcessingFailed,\nnullptr, outputProcess.response_code)
+end
+return
+
+== Cancellation ==
+    service_handler->service_handler++: vFsmCancelProcessing
+    ref over service_handler, proxy_wrapper, proxy
+        See UDS Service Processing: Cancel UDS Request
+    end ref
+@enduml

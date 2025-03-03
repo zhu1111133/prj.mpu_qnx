@@ -1,0 +1,105 @@
+@startuml
+' @copyright 2021-2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+
+title dia_vrteplugin_rbdiag_udsservice - Lifecycle
+skinparam wrapWidth 200
+
+box DM
+participant dia_vrte_flatcfg
+participant "dia::vrteplugin::rbdiag::udsservices::\nPlugin" as plugin
+participant "dia::vrte::rbdiag::diagnosticservices::\nServiceCreator" as service_creator
+participant "dia::vrteplugin::rbdiag::udsservices::\nAraComUdsServiceFactory" as service_factory
+participant "dia::vrteplugin::\nrbdiag::udsservices::\nUDSserviceHandler" as service_handler
+participant "dia::vrte::rbdiag::\ndiagnosticservices::\nAraComUdsServiceHandlerWrapperManager" as proxy_wrapper_mngr
+participant "dia::vrte::rbdiag::\ndiagnosticservices::\nAraComUdsServiceHandlerWrapper" as proxy_wrapper
+end box
+
+== Initialization ==
+[->plugin**
+plugin->service_creator**
+[->dia_vrte_flatcfg++
+dia_vrte_flatcfg->dia_vrte_flatcfg: flatbuffer =\n   get flatbuffer pointer from\n   aradiagd__<SWCL>.bin file
+rnote right dia_vrte_flatcfg
+flatbuffer pointer is pointer to root structure with configuration elements required for plugin dia_vrte_rbdm_flatcfg, dia_vrteplugin_rbdiag_eventmanagement, dia_vrteplugin_rbdiag_udsservices.
+endrnote
+ref over dia_vrte_flatcfg
+refer Get Flatbuffer Pointer : Initialize
+end ref
+rnote right dia_vrte_flatcfg
+flatBufferPointer->dia_vrteplugin_rbdiag_udsservices-><specificService> will provide values of mapping.process.processShortName and mapping.iref.targetPortContextKey
+endrnote
+return
+...
+[->plugin++: install()
+plugin->plugin: ukernel::assignNotifier<IUdsServiceListener, IUdsServiceNotifier>()
+plugin->plugin: configuration_manager =\n    ukernel::getInstanceOfConfigurationManager()
+plugin->plugin: daemonConfigItem = \n    configuration_manager.queryConfigurationItem("DAEMON_CFG")\nflatbufferpointer =\n    daemonConfigItem.getAttributeById( "FlatBufferPointer" )
+note right: flatBuffPointer is pointer to the configuration elements of specific service
+plugin->plugin: udsServicesConfig =\n    flatbufferpointer->dia_vrteplugin_rbdiag_udsservices()->Get(0)
+plugin->plugin: conversationConfig =\n flatBufferPtr->conversation()->Get( 0 )
+ref over plugin
+    Create ConversationAdapters.
+    See ConversationAdapter sequence.
+end ref
+plugin->service_factory**: AraComUdsServiceFactory service_factory;
+plugin->service_creator++: createServices(*udsServicesConfig, service_factory)
+loop services in configuration referred by specific services pointed by udsServicesConfig
+service_creator->service_creator:specificServiceConfig =\n    udsServicesConfig.<Specific_Service>()
+service_creator->service_factory++: specific_service = createSpecificService(\n*specificServiceConfig)
+else
+alt RbdiagProcessIdentifier or RbdiagInstanceSpecifier or any other string pointers returned by flatbuffer APIs are null pointer
+service_factory-->service_creator: Invalid Configuration. Return null pointer
+else
+service_factory->service_factory: processIdentifier = *specificServiceConfig.rbdiagProcessIdentifier()
+service_factory->proxy_wrapper_mngr++: processProxy = getProcessProxy(processIdentifier)
+proxy_wrapper_mngr->proxy_wrapper_mngr: m_processProxies.find(processIdentifier)
+break processProxy for identifier already in map and valid
+proxy_wrapper_mngr->proxy_wrapper_mngr: return processProxy
+end
+proxy_wrapper_mngr->proxy_wrapper**: processProxy =\n    std::make_shared<AraComUdsServiceHandlerWrapper>(processIdentifier)
+proxy_wrapper_mngr->proxy_wrapper_mngr: m_processProxies[processIdentifier] = processProxy
+return process_proxy
+service_factory->service_factory: araDiagInstanceSpecifier = *specificServiceConfig.rbdiagInstanceSpecifier()
+ref over service_factory, service_handler
+    Create specific_service. See service-specific sequence
+end ref
+return specific_service
+end
+
+service_creator->service_creator: activatables.push_back(specific_service)
+end
+return
+plugin->service_factory!!: AraComUdsServiceFactory service_factory;
+return
+
+[->plugin++: activate()
+plugin->service_creator++: activateServices()
+loop for (activatable : activatables)
+service_creator->service_handler++: activatable->activate()
+ref over service_handler
+UDS service specific: Initialization
+end ref
+return
+end
+
+== Destruction ==
+...
+[->plugin++: deactivate()
+plugin->service_creator++: deactivateServices()
+loop !activatables.empty()
+service_creator->service_handler++: activatables.back()->deactivate()
+ref over service_handler
+UDS service specific: Destruction
+end ref
+return
+service_creator->service_creator:activatables.pop_back()
+end
+return
+return
+...
+[->plugin++: deinstall()
+return
+...
+[->plugin!!
+plugin->service_creator!!
+@enduml

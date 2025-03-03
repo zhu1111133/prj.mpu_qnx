@@ -1,0 +1,13 @@
+@startuml Code Generation Sketch
+
+node "Adaptive Application" as app {
+[CryptoAPI library] as crypto_lib
+}
+
+node "Crypto-Service (daemon)" as daemon
+node "WolfSSL library" as libraries
+
+crypto_lib <--> daemon : use IPC library
+libraries  <.. daemon: uses
+
+@enduml

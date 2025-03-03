@@ -1,0 +1,24 @@
+@startuml tlsf-use-diagram
+actor main
+participant TLSF_Control as tc
+
+== initialization ==
+main -> main : create memory pool
+activate tc
+main -> tc : create_from_memory_pool(memory pool)
+tc -> tc : setup Control structure
+tc -> tc : Initialize memory
+tc --> main : Return pointer to Control structure
+
+== runtime ==
+main -> tc : ara::core::tlsf::malloc()
+tc -> tc : find large enough free block in pool
+alt suitable block is found
+tc --> main : return pointer to block
+main -> main : use allocated memory
+main -> tc : ara::core::tlsf::free()
+tc -> tc : insert block back into memory pool
+else no suitable block found
+tc x-> main : ara::core::Abort()
+end
+@enduml

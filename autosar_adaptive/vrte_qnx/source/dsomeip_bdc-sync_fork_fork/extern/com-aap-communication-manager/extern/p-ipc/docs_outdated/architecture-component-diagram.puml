@@ -1,0 +1,44 @@
+@startuml
+
+package "Producer Process" as pub_process {
+    package "Producer" as pub {
+        component "Business Logic\nProducer" as BLP
+        interface "API" as pub_api
+        component "Producer\nPort" as pub_port
+        BLP .> pub_api
+        pub_api - pub_port
+    }
+
+    component some_node
+    interface " " as some_node_api
+    some_node_api - some_node
+    pub_port  --( some_node_api
+}
+
+package "Consumer Process" as sub_process  {
+    package "Consumer 1" as sub_1 {
+        component "Consumer\nPort" as sub1_port
+        interface "API" as sub1_api
+        component "Business Logic\nConsumer 1" as BLS1
+        sub1_port - sub1_api
+        sub1_api <. BLS1
+    }
+
+    package "Consumer 2" as sub_2 {
+        component "Consumer\nPort" as sub2_port
+        interface "API" as sub2_api
+        component "Business Logic\nConsumer 2" as BLS2
+        sub2_port - sub2_api
+        sub2_api <. BLS2
+    }
+
+    component another_node
+    interface " " as another_node_api
+    another_node - another_node_api
+    sub1_port --( another_node_api
+    sub2_port --(  another_node_api
+}
+
+some_node .> another_node : data transport
+
+@enduml

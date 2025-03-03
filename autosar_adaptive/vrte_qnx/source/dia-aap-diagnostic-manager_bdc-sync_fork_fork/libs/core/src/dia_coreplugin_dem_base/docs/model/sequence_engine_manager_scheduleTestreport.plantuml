@@ -1,0 +1,62 @@
+' \copyright  (c) 2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+@startuml
+
+   title DEM Event scheduled for DemEngineManager
+
+   actor Tester #red
+   participant DemEngine
+   participant SnapshotData
+   participant DemEngineManager
+
+
+   Tester -> DemEngine : reportTestResult()
+   DemEngine -> DemEngineManager : postEvent( "EV_DEM_REPORT_TEST_RESULT", &DemEngine::handleReportTestResult )
+
+   ...
+
+   DemEngineManager -> DemEngineManager : vThreadEntrypointObject()
+   activate DemEngineManager
+   DemEngineManager -> DemEngineManager : m_eventQueue_up->getElement( event_sp )
+   note left: Will be event "EV_DEM_REPORT_TEST_RESULT"
+
+   DemEngineManager -> DemEngineManager : event_sp->execute();
+   note left: Calls &DemEngine::handleReportTestResult
+
+   DemEngineManager -> DemEngine : handleReportTestResult()
+   activate DemEngine
+   DemEngine -> DemEngineManager : activateCollectingSnapshotData()
+   DemEngine -> SnapshotData : Async collect SnapshotData
+   activate SnapshotData
+   DemEngineManager <-- DemEngine
+   deactivate DemEngine
+
+   DemEngineManager -> DemEngineManager : vThreadEntrypointObject()
+
+   alt m_collectingSnapshotData.checkSignal( 1U )
+      DemEngineManager -> DemEngineManager : m_collectingSnapshotData.wait( 4, s_collectingSnapshotDataMaxWaitTime )
+      note left
+      We will wait until a timeout or release occurs.
+      endnote
+   end
+   
+   alt m_collectingExtendedData.checkSignal( 1U )
+      DemEngineManager -> DemEngineManager : m_collectingExtendedData.wait( 4, s_collectingExtendedDataMaxWaitTime )
+      note left
+      We will wait until a timeout or release occurs.
+      endnote
+   end
+
+   SnapshotData -> DemEngineManager : deactivateCollectingSnapshotData
+   deactivate SnapshotData
+
+   DemEngineManager -> DemEngineManager : now we can further process the queue
+
+   ' // lock Extended Data and SnapshotData
+
+
+'   case1:
+'      no Exteneded Data -> unlock Exteneded Data
+'      no SnapshotData -> unlock SnapshotData
+
+@enduml

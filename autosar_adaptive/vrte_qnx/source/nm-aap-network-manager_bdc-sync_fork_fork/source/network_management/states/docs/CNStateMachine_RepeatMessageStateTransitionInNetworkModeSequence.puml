@@ -1,0 +1,112 @@
+@startuml Repeat Message State transition in Network Mode Sequence
+title "Repeat Message State transition in Network Mode Sequence"
+
+skinparam backgroundcolor transparent
+skinparam Shadowing false
+participant CNmChannel
+participant CModeFsm
+participant CNetworkModeState
+participant CRepeatMsgSubState
+participant CNormalSubState
+participant CReadyToSleepSubState
+participant CNmPNStateMachine
+participant CNmTimer
+
+CNmPNStateMachine -> CNmChannel : requestedStateUpdateCallback(requestedState)
+
+CNmChannel -> CModeFsm : onNmPnRequestedStateUpdate(requestedState)
+CModeFsm -> CNetworkModeState : onNmPnRequestedStateUpdate(requestedState)
+
+alt nmPnHandleMultipleNetworkRequests is true
+    alt PN substate transitions to REQEUST
+        alt current state is Repeat Message State
+            note over CNetworkModeState
+                Retransition to Repeat Message State
+            end note
+
+            CNetworkModeState -> CRepeatMsgSubState : OnEntry()
+
+            CRepeatMsgSubState -> CNmTimer : isValidId()
+            alt isValidId() == false
+                CRepeatMsgSubState -> CNmTimer : registerTimer()
+                CRepeatMsgSubState -> CNmTimer : startTimer()
+            else
+                CRepeatMsgSubState -> CNmTimer : isRunning()
+                alt isRunning() == false
+                    CRepeatMsgSubState -> CNmTimer : startTimer()
+                else
+                    CRepeatMsgSubState -> CNmTimer : restartTimer()
+                    note over CNmTimer
+                        Restart Repeat Message Timer
+                    end note
+                end
+            end
+
+            note over CNetworkModeState, CReadyToSleepSubState
+                Start sending NM messages (including immediate)
+            end note
+        end
+        alt current state is Normal Operation State
+            note over CNetworkModeState
+                Normal Operation State to Repeat Message State
+            end note
+
+            CNetworkModeState -> CRepeatMsgSubState : OnEntry()
+
+            CRepeatMsgSubState -> CNmTimer : isValidId()
+            alt isValidId() == false
+                CRepeatMsgSubState -> CNmTimer : registerTimer()
+                CRepeatMsgSubState -> CNmTimer : startTimer()
+                note over CNmTimer
+                    Start Repeat Message Timer
+                end note
+            else
+                CRepeatMsgSubState -> CNmTimer : isRunning()
+                alt isRunning() == false
+                    CRepeatMsgSubState -> CNmTimer : startTimer()
+                    note over CNmTimer
+                        Start Repeat Message Timer
+                    end note
+                else
+                    CRepeatMsgSubState -> CNmTimer : restartTimer()
+                end
+            end
+
+            note over CNetworkModeState, CReadyToSleepSubState
+                Start sending NM messages (including immediate)
+            end note
+        end
+        alt current state is Ready Sleep State
+            note over CNetworkModeState
+                Ready Sleep State to Repeat Message State
+            end note
+
+            CNetworkModeState -> CRepeatMsgSubState : OnEntry()
+
+            CRepeatMsgSubState -> CNmTimer : isValidId()
+            alt isValidId() == false
+                CRepeatMsgSubState -> CNmTimer : registerTimer()
+                CRepeatMsgSubState -> CNmTimer : startTimer()
+                note over CNmTimer
+                    Start Repeat Message Timer
+                end note
+            else
+                CRepeatMsgSubState -> CNmTimer : isRunning()
+                alt isRunning() == false
+                    CRepeatMsgSubState -> CNmTimer : startTimer()
+                    note over CNmTimer
+                        Start Repeat Message Timer
+                    end note
+                else
+                    CRepeatMsgSubState -> CNmTimer : restartTimer()
+                end
+            end
+
+            note over CNetworkModeState, CReadyToSleepSubState
+                Start sending NM messages (including immediate)
+            end note
+        end
+    end
+end
+
+@enduml

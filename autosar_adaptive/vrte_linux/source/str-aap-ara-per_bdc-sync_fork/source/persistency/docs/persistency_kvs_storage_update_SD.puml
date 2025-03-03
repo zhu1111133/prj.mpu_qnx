@@ -1,0 +1,154 @@
+@startuml
+
+title PersistencyKvsStorage::update()
+
+Actor User
+
+box Persistency
+participant PersistencyKvsStorage #99FF99
+participant PersistencyCallback
+endbox
+box Config
+participant PersistencyCfg
+participant PersistencyCfgElement
+participant RedundancyHandlingMOutOfN
+endbox
+box Utils
+participant PerElementHelper
+endbox
+box key_value_storage
+participant KvsImpl
+endbox
+box UpdateAndInstall
+participant IVersionPersistency
+participant UpdateStrategyInterface
+endbox
+
+User-->PersistencyKvsStorage : update()
+activate PersistencyKvsStorage
+
+PersistencyKvsStorage-->IVersionPersistency:comparePersistencyVersion(uri)
+activate IVersionPersistency
+return update/install/restore/do_nothing/invalid
+
+PersistencyKvsStorage-->PersistencyCfg:getConfigHandle()
+activate PersistencyCfg
+return configHandle
+
+PersistencyKvsStorage-->PersistencyCfg:getCfgElement(uriString)
+activate PersistencyCfg
+return CfgElementHdl
+
+PersistencyKvsStorage-->PersistencyCfgElement:getRedundancyHandling(e_MoutOfN)
+activate PersistencyCfgElement
+return RedundancyHandling handle 
+
+alt shared_ptr is not null
+    PersistencyKvsStorage-->RedundancyHandlingMOutOfN:getMinimumNumberOfValidRedundantDatabases()
+    activate RedundancyHandlingMOutOfN
+    return m count
+
+    PersistencyKvsStorage-->RedundancyHandlingMOutOfN:getRedundantDatabasesCount()
+    activate RedundancyHandlingMOutOfN
+    return n count
+end
+PersistencyKvsStorage-->PersistencyCfgElement:hasRedundancyHandling(e_CRC)
+activate PersistencyCfgElement
+return crc redundancy exists
+
+alt updateStrategy == install
+     PersistencyKvsStorage-->PerElementHelper:setup(uriPath,N,crc)
+     activate PerElementHelper
+     return success
+end
+PersistencyKvsStorage-->PerElementHelper:verify(uriPath,M,N,crc)
+activate PerElementHelper
+return success
+
+PersistencyKvsStorage-->KvsImpl:ioctl(RESET)
+activate KvsImpl
+return 
+
+PersistencyKvsStorage-->KvsImpl:init()
+activate KvsImpl
+return kvs initialized
+
+PersistencyKvsStorage-->IVersionPersistency:makeUpdateStrategy(uri,kvs)
+activate IVersionPersistency
+return UpdateStrategyKvs handle
+
+alt updateStrategy == update
+    PersistencyKvsStorage-->IVersionPersistency:createBackUp(uri)
+    activate IVersionPersistency
+    return backup created
+
+    alt createBackUp successful
+        PersistencyKvsStorage-->UpdateStrategyInterface:updatePersistentData()
+        activate UpdateStrategyInterface
+        return persistent data updated
+        alt updatePersistentData successful
+            PersistencyKvsStorage-->IVersionPersistency:updatePersistencyStorageInfo(uri)
+            activate IVersionPersistency
+            return storage info updated
+        end
+
+        PersistencyKvsStorage-->PersistencyCallback:CallApplicationDataUpdateCallback()
+        activate PersistencyCallback
+        return
+    end
+else updateStrategy == install
+    PersistencyKvsStorage-->UpdateStrategyInterface:updatePersistentData()
+    activate UpdateStrategyInterface
+    return persistent data updated
+    alt updatePersistentData successful
+        PersistencyKvsStorage-->IVersionPersistency:updatePersistencyStorageInfo(uri)
+        activate IVersionPersistency
+        return storage info updated
+    end
+else updateStrategy == restore
+    PersistencyKvsStorage-->KvsImpl:RemoveAllKeys()
+    activate KvsImpl
+    return all keys removed
+
+    PersistencyKvsStorage-->IVersionPersistency:compareBackupVersion(uri)
+    activate IVersionPersistency
+    return restore / install
+
+    alt backup updateStrategy == restore
+        PersistencyKvsStorage-->IVersionPersistency:restoreBackUp(uri)
+        activate IVersionPersistency
+        return backup data restored
+        alt restoreBackUp successful
+            PersistencyKvsStorage-->KvsImpl:ioctl(REOPEN)
+            activate KvsImpl
+            return 
+            PersistencyKvsStorage-->KvsImpl:init()
+            activate KvsImpl
+            return kvs initialized
+            alt init() successful
+               PersistencyKvsStorage-->IVersionPersistency:updatePersistencyStorageInfo(uri)
+               activate IVersionPersistency
+               return storage info updated
+            end
+        end
+    else 
+        PersistencyKvsStorage-->UpdateStrategyInterface:updatePersistentData()
+        activate UpdateStrategyInterface
+        return persistent data updated
+        alt updatePersistentData successful
+            PersistencyKvsStorage-->IVersionPersistency:updatePersistencyStorageInfo(uri)
+            activate IVersionPersistency
+            return storage info updated
+        end
+    end
+
+else updateStrategy == invalid
+    PersistencyKvsStorage-->PersistencyKvsStorage:set Error
+else updateStrategy == do_nothing
+    PersistencyKvsStorage-->PersistencyKvsStorage: do nothing
+else default 
+    PersistencyKvsStorage-->PersistencyKvsStorage:set Error
+end
+
+return success
+@enduml

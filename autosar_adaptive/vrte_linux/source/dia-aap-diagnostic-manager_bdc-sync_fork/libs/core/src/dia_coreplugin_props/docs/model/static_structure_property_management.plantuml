@@ -1,0 +1,168 @@
+' \copyright  (c) 2021 Robert Bosch GmbH. All rights reserved.
+'
+@startuml
+
+abstract "ukernel::ObjectWithUID" <<abstract>> #application {
+} 
+hide "ukernel::ObjectWithUID" fields
+hide "ukernel::ObjectWithUID" methods
+hide "ukernel::ObjectWithUID" circle
+
+class PropertyManager <<singleton>> {
+    + {method} tDiaResult addPropertyBag ( PropertyBag* pPropBag )
+    + {method} tDiaResult loadProperty ( const PropertyInfo& propData )
+    + {method} tDiaResult loadProperties ( const PropertyInfo propData[], uint16_t numOfProps )
+    + {method} tDiaResult forceFlush () const
+    + {method} tDiaResult queryPropertyBag ( UID, PropertyBag** ppPropBag )
+    + {method} template<class _T> static tDiaResult queryInterface ( _T** pInterface )
+    + {method} virtual uint16_t getSize ( uint32_t propID )
+    + {method} virtual uint16_t getSize ( const std::string& propName )
+    + {method} virtual tDiaResult getProperty ( uint32_t propID, bool& propValue )
+    + {method} virtual tDiaResult getProperty ( uint32_t propID, uint8_t& propValue )
+    + {method} virtual tDiaResult getProperty ( uint32_t propID, uint16_t& propValue )
+    + {method} virtual tDiaResult getProperty ( uint32_t propID, uint32_t& propValue )
+    + {method} virtual tDiaResult getProperty ( uint32_t propID, std::vector<uint8_t>& propValue )
+    + {method} virtual tDiaResult setProperty ( uint32_t propID, uint8_t propValue )
+    + {method} virtual tDiaResult setProperty ( uint32_t propID, uint16_t propValue )
+    + {method} virtual tDiaResult setProperty ( uint32_t propID, uint32_t propValue )
+    + {method} virtual tDiaResult setProperty ( uint32_t propID, uint8_t propValue[], uint16_t propLength )
+    + {method} virtual tDiaResult setProperty ( uint32_t propID, const std::vector<uint8_t>& propData )
+    + {method} PropertyInfo* getPropertyInfo ( uint32_t propID )
+    + {method} tDiaResult addPropertyNotifier ( PropertyNotifier* pNotifier )
+    + {method} tDiaResult removePropertyNotifier ( PropertyNotifier* pNotifier )
+    + {method} tDiaResult clearPropertyNotifiers ()
+    + {method} tDiaResult notifyPropertUpdate ( uint32_t propID )
+    # {method} virtual tDiaResult setup ()
+    # {method} virtual tDiaResult tearDown ()
+    # {field} std::map<UID,PropertyBag*> mPropertyBagRep
+    # {field} std::map<IID,void*> mInterfaceRep
+    # {field} std::map<UID,PropertyInfo> mPropertyRepository
+    # {field} std::map<UID,std::list<PropertyNotifier*> > mNotifierRepository
+}
+hide PropertyManager circle
+
+class PropertyInfo {
+    + {field} uint32_t mPropKey;
+    + {field} dia_enPropType mPropType;
+    + {field} uint16_t mStatusMask;
+    + {field} uint16_t mPropSize;
+    + {field} UID mPropLoc;
+    + {field} intptr_t mPropExtData[DIA_PROP_EXT_DATA_ELEM_MAX];
+}
+hide PropertyInfo circle
+hide PropertyInfo methods
+
+enum dia_enPropType #plum {
+    DIA_PROP_TYPE_UNKNOWN = 0,
+    DIA_PROP_TYPE_BOOL,
+    DIA_PROP_TYPE_U8,
+    DIA_PROP_TYPE_U16,
+    DIA_PROP_TYPE_U32,
+    DIA_PROP_TYPE_STR,
+    DIA_PROP_TYPE_RAW,
+    DIA_PROP_TYPE_COUNT
+}
+hide dia_enPropType circle
+hide dia_enPropType methods
+
+class Property {
+   + {method} uint32_t getID()
+   + {method} dia_enPropType getType()
+   + {method} uint16_t getSize()
+   + {method} UID getLocation()
+   + {method} tDiaResult load()
+   # {field} uint32_t mPropID;
+   # {field} PropertyInfo* mpPropInfo;
+}
+hide Property circle
+
+abstract class PropertyBag <<abstract>> #Application {
+   + {method} abstract virtual tDiaResult open ( void ) = 0
+   + {method} abstract virtual tDiaResult close ( void ) = 0
+   + {method} virtual bool bIsOpen ( void )
+   + {method} virtual uint16_t getSize ( UID propID )
+   + {method} virtual tDiaResult flush ()
+   + {method} virtual bool isDirty ()
+   + {method} virtual tDiaResult getProperty ( UID propID, std::vector<uint8_t>& value )
+   + {method} virtual tDiaResult getPropertyU8 ( UID propID, uint8_t& value )
+   + {method} virtual tDiaResult getPropertyU16 ( UID propID, uint16_t& value )
+   + {method} virtual tDiaResult getPropertyU32 ( UID propID, uint32_t& value )
+   + {method} virtual tDiaResult getPropertyBool ( UID propID, bool& value )
+   + {method} virtual tDiaResult setProperty ( UID propID, const std::vector<uint8_t>& value )
+   + {method} virtual tDiaResult setPropertyU8 ( UID propID, uint8_t value )
+   + {method} virtual tDiaResult setPropertyU16 ( UID propID, uint16_t value )
+   + {method} virtual tDiaResult setPropertyU32 ( UID propID, uint32_t value )
+   + {method} virtual tDiaResult setPropertyBool ( UID propID, bool value )
+   # {method} tDiaResult queryProperty ( UID propID, PropertyInfo& propData )
+   # {method} tDiaResult queryProperties ( UID location, std::list<PropertyInfo*>& props )
+   # {method} tDiaResult updateProperty ( const PropertyInfo& propData )
+   # {method} virtual void markDirty ( UID propID );
+   # {field} bool mIsOpen;
+   # {field} std::list<UID> mDirtyList;
+}
+hide PropertyBag circle
+note right : PropertyBags know how to read/write property \ninformation from/to system resources like files \nor flash memory. Access to concrete property \nbags is transparent to clients. Properties are \nassociated with concrete property bags via \nconfiguration elements that a loaded into the \nPropertyManager. Thus a property can be easily \nrelocated from one property bag to another \nwithout affecting client code just by changing the \nconfiguration     
+
+class PropertyNotifier {
+   + {method} bool queryProperty ( UID propID )
+   + {method} tDiaResult getProperties ( std::vector<uint32_t>& props )
+   + {method} tDiaResult addProperty ( UID propID )
+   + {method} tDiaResult removeProperty ( UID propID )
+   + {method} abstract virtual tDiaResult onPropertyUpdate ( UID propID ) = 0;
+   # {field} std::map<uint32_t,Property> mPropRep;
+}
+hide PropertyNotifier circle
+
+class PropertyBagRAM {
+    + {method} tDiaResult getPropertyU8 ( UID propID, uint8_t&  propValue ) override
+    + {method} tDiaResult getPropertyU16 ( UID propID, uint16_t& propValue ) override
+    + {method} tDiaResult getPropertyU32 ( UID propID, uint32_t& propValue ) override
+    + {method} tDiaResult getPropertyBoolean ( UID propID, bool& propValue ) override
+    + {method} tDiaResult getProperty ( UID propID, std::vector<uint8_t>& propValue ) override
+    + {method} tDiaResult setPropertyU8 ( UID propID, uint8_t propValue ) override
+    + {method} tDiaResult setPropertyU16 ( UID propID, uint16_t propValue ) override
+    + {method} tDiaResult setPropertyU32 ( UID propID, uint32_t propValue ) override
+    + {method} tDiaResult setPropertyBoolean ( UID propID, bool propValue ) override
+    + {method} tDiaResult setProperty  ( UID propID, std::vector<uint8_t>& ) override
+}
+hide PropertyBagRAM circle
+hide PropertyBagRAM fields
+/'hide PropertyBagRAM methods'/
+
+class PropertyBagFileSwitches {
+   + {method} tDiaResult getPropertyBoolean ( UID propID, bool& propValue ) override
+}
+hide PropertyBagFileSwitches circle
+hide PropertyBagFileSwitches fields
+
+class PropertyBagFile {
+   + {method} tDiaResult getProperty ( uint32_t propID, std::vector<uint8_t>& propValue ) override
+   + {method} tDiaResult setProperty ( uint32_t propID, const std::vector<uint8_t>& propValue ) override
+}
+hide PropertyBagFile circle
+hide PropertyBagFile fields
+
+class PropertyBagOther <<place_holder>> #LightGrey {
+}
+hide PropertyBagOther circle
+hide PropertyBagOther fields
+hide PropertyBagOther methods
+
+PropertyManager "1" o-- "*" PropertyBag
+PropertyManager "1" *-- "*" PropertyInfo
+PropertyManager "1" *-- "*" PropertyNotifier
+
+Property o-right-> "1" PropertyInfo
+PropertyInfo *-right-> "1" dia_enPropType
+
+"ukernel::ObjectWithUID" <|-- PropertyBag
+
+PropertyNotifier "1" o-- "*" Property
+
+PropertyBag <|-- PropertyBagRAM
+PropertyBag <|-- PropertyBagFileSwitches
+PropertyBag <|-- PropertyBagFile
+PropertyBag <|-- PropertyBagOther
+
+@enduml
+ 

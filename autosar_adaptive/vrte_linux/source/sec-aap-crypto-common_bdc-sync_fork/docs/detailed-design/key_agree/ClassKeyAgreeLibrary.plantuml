@@ -1,0 +1,50 @@
+@startuml
+
+!include ../common/ClassCommonLibrary.plantuml
+
+class ara::crypto::cryp::KeyAgreementPrivateCtxHandler{
+        + bool getSharedSecret()
+        + bool agreeKey()
+}
+
+interface ara::crypto::cryp::KeyAgreementPrivateCtx {
+        +{abstract} ExtensionService::Uptr GetExtensionService()
+        +{abstract} ara::core::Result<SecretSeed::Uptrc> AgreeSeed()
+        +{abstract} ara::core::Result<SymmetricKey::Uptrc> AgreeKey()
+        +{abstract} ara::core::Result<void> SetKey()
+        +{abstract} ara::core::Result<void> Reset()
+}
+
+class ara::crypto::cryp::KeyAgreementPrivateCtxImpl {
+        + bool IsInitialized()
+        + ExtensionService::Uptr GetExtensionService()
+        + CryptoPrimitiveId::Uptr GetCryptoPrimitiveId()
+        + core::Result<SecretSeed::Uptrc> AgreeSeed()
+        + core::Result<SymmetricKey::Uptrc> AgreeKey()
+        + core::Result<void> SetKey()
+        + core::Result<void> Reset()
+        + CryptoProvider& MyProvider()
+
+        - AlgId m_AlgId
+        - std::unique_ptr<ExtensionServiceImpl> m_ExtensionService
+        - std::unique_ptr<CryptoPrimitiveIdImpl> m_PrimitiveId
+        - std::unique_ptr<KeyAgreementPrivateCtxHandler> m_handler
+        - CryptoProvider* m_Provider
+        - ErrorHandlerKeyAgreementPrivateCtx m_ErrorHandler
+}
+
+class ara::crypto::cryp::ErrorHandlerKeyAgreementPrivateCtx{
+        + core::Result<SecretSeed::Uptrc> ValidateAgreeSeed()
+        + core::Result<SymmetricKey::Uptrc> ValidateAgreeKey()
+        + core::Result<void> ValidateSetKey()
+}
+
+ara::crypto::cryp::ErrorHandlerCommon <|-- ara::crypto::cryp::ErrorHandlerKeyAgreementPrivateCtx
+ara::crypto::cryp::CryptoContext <|-- ara::crypto::cryp::KeyAgreementPrivateCtx
+ara::crypto::cryp::KeyAgreementPrivateCtx <|-- ara::crypto::cryp::KeyAgreementPrivateCtxImpl
+ara::crypto::cryp::KeyAgreementPrivateCtxImpl *-- ara::crypto::cryp::KeyAgreementPrivateCtxHandler
+ara::crypto::cryp::KeyAgreementPrivateCtxImpl *-- ara::crypto::cryp::ErrorHandlerKeyAgreementPrivateCtx
+
+ara::crypto::cryp::CryptoHandlerCommon <|-- ara::crypto::cryp::KeyAgreementPrivateCtxHandler
+
+@enduml

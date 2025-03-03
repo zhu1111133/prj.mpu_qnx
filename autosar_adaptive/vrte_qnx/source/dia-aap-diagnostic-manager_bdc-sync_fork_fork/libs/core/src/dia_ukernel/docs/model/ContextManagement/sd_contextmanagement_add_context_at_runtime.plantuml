@@ -1,0 +1,91 @@
+' \copyright  (c) 2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+@startuml
+
+title
+   Adding a new Context (<u>Simplyfied</u> ContextManagement Sequence Diagram) [Draft]
+end title
+
+actor Client
+participant uCore
+participant ContextManager
+participant Context
+participant ContextConfiguration
+participant "Plugin" as plugin <<place_holder>> #lightgrey
+participant Factory
+participant DataProvider <<place_holder>> #lightgrey
+participant FileSystem <<place_holder>> #lightgrey
+
+note over uCore, Factory #lightsalmon 
+Adding a new context is not yet supported by the current prototype implementation. This diagram needs to be
+updated once an implementation for this use case is available
+end note
+
+Client ->> uCore : evAddContext
+note right : A trigger needs to be sent to uCore in order to add new contexts at run-time
+uCore -> uCore : vFsmCreateContext
+uCore -> ContextManager : getInstance()
+uCore <-- ContextManager : pInstance
+uCore -> ContextManager : addContexts()
+note right : Adding new contexts is delegated to the ContextManager
+ContextManager -> Factory : makeContexts()
+note right
+The way how information about new contexts can be retrieved 
+might differ. Therefore it is assumed that the knowledge is
+encapsulated in a project/platform specific factory. 
+end note
+alt retrieve from other component
+Factory -> DataProvider : getContextInformation
+DataProvider -> DataProvider : collectContextInformation
+Factory <-- DataProvider : listOfContextInfos
+else scan folder with specifications
+Factory -> FileSystem : scanFolderWithSpecifications
+FileSystem -> FileSystem : scan
+Factory <-- FileSystem : listOfContextInfos
+end
+loop every item in listOfContextInfos
+Factory -> ContextConfiguration : create(item)
+Factory <-- ContextConfiguration : ctxtConfig
+Factory -> Context : create(ctxtConfig)
+Factory <-- Context : ctxt
+Factory -> ContextManager : addContext(ctxt)
+note right : Called for every context found
+ContextManager -> ContextManager : queryContext(ctxt)
+note right : Check whether the context already exists
+alt context not existing
+ContextManager -> ContextManager : addToContextRepo(ctxt)
+note right : New context detected and added to the context repo
+Factory <-- ContextManager : SUCESS
+else context already exists
+Factory <-- ContextManager : DIA_E_ALREADY_EXISTS
+end
+end
+ContextManager <-- Factory
+uCore <-- ContextManager
+
+uCore -> ContextManager : install()
+loop over all registered factory methods of the installed plugins for the newly added context
+ContextManager -> plugin : factoryMethodInstall(contextID)
+plugin -> plugin : create objects
+note right
+Instantiate objects associated with the given context,
+e.g. the UDS server engine
+end note
+ContextManager <-- plugin
+end
+uCore <-- ContextManager
+
+uCore -> ContextManager : activate()
+loop over all registered factory methods to activate the created instances for the newly added context
+ContextManager -> plugin : factoryMethodActivate(contextID)
+plugin -> plugin : activate objects
+note right
+Activate the previously created objects associated 
+with the given context, e.g. register and offer their
+interfaces
+end note
+ContextManager <-- plugin
+end
+uCore <-- ContextManager
+
+@enduml

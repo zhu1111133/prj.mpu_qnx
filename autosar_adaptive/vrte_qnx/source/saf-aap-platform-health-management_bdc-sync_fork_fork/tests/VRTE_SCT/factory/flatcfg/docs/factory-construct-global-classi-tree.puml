@@ -1,0 +1,15 @@
+@startuml
+
+@startwbs
+
+*[#LightBlue] ConstructGlobal
+
+**[#LightGreen] SuccessfulConstruction
+***[#LightGreen]< SingleLocalSupervision
+***[#LightGreen]> MultipleLocalSupervisions
+
+**[#Pink] FailedConstruction
+
+@endwbs
+
+@enduml

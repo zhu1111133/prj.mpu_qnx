@@ -1,0 +1,224 @@
+@startuml
+
+hide footbox
+autoactivate on
+
+title Receive SD message sequence
+
+participant "main(COM)" as main
+participant "Gateway(COM)" as Gateway
+participant "Runtime(COM)" as Runtime
+participant "runtime_manager" as runtime_manager
+participant "runtime_application" as runtime_application
+participant "application_gateway" as application_gateway
+participant "someip_map_handler" as someip_map_handler
+participant "someip_handler" as someip_handler
+participant "sd_runtime" as sd_runtime
+participant "sd_runtime_impl" as sd_runtime_impl
+participant "local_gateway" as local_gateway
+participant "service_discovery_manager" as service_discovery_manager
+participant "tx_offer_service" as tx_offer_service
+participant "tx_find_service" as tx_find_service
+participant "tx_subscribe" as tx_subscribe
+participant "udp_handler" as udp_handler
+participant "udp_communicator" as udp_communicator
+participant "tcp_handler" as tcp_handler
+participant "tcp_communicator" as tcp_communicator
+participant "accumulation_handler" as accumulation_handler
+participant "thread_impl" as thread_impl
+
+udp_handler -> udp_handler:receive_cbk
+udp_handler -> udp_communicator:receive_message
+note right udp_communicator:recvfrom (POSIX SOCKET)
+return
+udp_handler -> udp_handler:notify_poll_cbk
+note left udp_handler
+store receive data to msg_queue
+end note
+return
+return
+
+udp_handler -> udp_handler:process_rx_msg
+note left udp_handler
+get receive data from msg_queue
+end note
+udp_handler -> udp_handler:notify_someip_handler
+udp_handler -> service_discovery_manager:lambda of set_msg_handler(=m_msg_handler)
+service_discovery_manager -> service_discovery_manager:on_rx_udp_msg
+service_discovery_manager -> service_discovery_manager:remote_sd_message
+note left service_discovery_manager #SkyBlue
+separate Find, Offer(StopOffer), Sub(StopSub), SubAck(SubNack)
+execute is_valid_offer_service etc
+end note
+alt receive FindService
+  service_discovery_manager -> service_discovery_manager:remote_find_service
+  alt already send OfferService
+  service_discovery_manager -> service_discovery_manager:on_send_unicast_offer
+  service_discovery_manager -> service_discovery_manager:create_unicast_offer
+  service_discovery_manager -> service_discovery_manager:send_sd_message
+  note right service_discovery_manager
+  same as send_sd_message in Send OfferService sequence
+  end note
+  return
+  return
+  return
+  end
+  return
+else receive StopOfferService
+  service_discovery_manager -> service_discovery_manager:remote_stop_offer_service
+  return
+else receive OfferService
+  service_discovery_manager -> service_discovery_manager:remote_offer_service
+  alt already Subscribed
+    service_discovery_manager -> service_discovery_manager:send_offer_response
+    service_discovery_manager -> service_discovery_manager:process_tx_subscribe_message
+    note right service_discovery_manager
+    same as Send Subscribe sequence
+    end note
+    return
+    return
+  end
+  service_discovery_manager -> local_gateway:lambda of set_availability_cbk(=m_lg_availability_cbk)
+  local_gateway -> local_gateway:on_change_availability_status
+  local_gateway -> application_gateway:lambda of register_availability_handler(=m_sd_availability_cbk)
+  alt FindService is expired
+    application_gateway -> application_gateway:on_expiry_find_service
+    application_gateway -> application_gateway:notify_availability_status
+    note over application_gateway
+    call COM handler
+    end note
+    return
+    return
+  else OfferService is expired
+    application_gateway -> application_gateway:on_expiry_offer_service
+    application_gateway -> application_gateway:notify_availability_status
+    note over application_gateway
+    call COM handler
+    end note
+    return
+    application_gateway -> application_gateway:notify_subscription_status
+    note over application_gateway
+    call COM handler
+    end note
+    return
+    return
+  else Receive OfferService
+    application_gateway -> application_gateway:on_rx_offer_service
+    application_gateway -> application_gateway:notify_availability_status
+    note over application_gateway
+    call COM handler
+    end note
+    return
+    return
+  else Receive StopOfferService
+    application_gateway -> application_gateway:on_rx_stop_offer_service
+    application_gateway -> application_gateway:notify_availability_status
+    note over application_gateway
+    call COM handler
+    end note
+    return
+    return
+  end
+  return
+  return
+  return
+  return
+else receive StopSubscribe
+  service_discovery_manager -> service_discovery_manager:remote_unsubscribe_eventgroup
+  service_discovery_manager -> local_gateway:on_change_server_subscriber_status(=m_lg_server_subscribe_cbk)
+  local_gateway -> application_gateway:lambda(=m_sd_subscriber_cbk)
+  application_gateway -> application_gateway:on_rx_unsubscribe
+  return
+  return
+  return
+  return
+else receive Subscribe
+  service_discovery_manager -> service_discovery_manager:remote_subscribe_eventgroup
+  alt Entry is valid
+    service_discovery_manager -> service_discovery_manager:create_subscribe_ack_message
+    service_discovery_manager -> service_discovery_manager:send_suback_nack_message
+    service_discovery_manager -> service_discovery_manager:send_sd_message
+    note right service_discovery_manager
+    same as send_sd_message in Send OfferService sequence
+    end note
+    return
+    return
+    return
+  else
+    service_discovery_manager -> service_discovery_manager:create_subscribe_nack_message
+    service_discovery_manager -> service_discovery_manager:send_suback_nack_message
+    service_discovery_manager -> service_discovery_manager:send_sd_message
+    note right service_discovery_manager
+    same as send_sd_message in Send OfferService sequence
+    end note
+    return
+    return
+    return
+  end
+  return
+else receive invalid Subscribe
+  service_discovery_manager -> service_discovery_manager:create_subscribe_nack_message
+  note right service_discovery_manager
+  same as above sequence
+  end note
+  return
+else receive SubscribeNAck
+  service_discovery_manager -> service_discovery_manager:remote_subnack_eventgroup
+  service_discovery_manager -> local_gateway:lambda of set_client_subscribe_cbk(=m_lg_client_subscribe_cbk)
+  local_gateway -> local_gateway:on_change_client_subscription_status
+  local_gateway -> application_gateway:lambda of register_subscription_handler(=m_sd_subscription_cbk)
+  alt not send Subscribe
+    application_gateway -> application_gateway:on_failure_to_send_subscribe
+    application_gateway -> application_gateway:notify_subscription_status
+    note over application_gateway
+    call COM handler
+    end note
+    return
+    return
+  else SubscribeAck OK case
+    application_gateway -> application_gateway:on_rx_subscribe_ack
+    application_gateway -> application_gateway:notify_subscription_status
+    note over application_gateway
+    call COM handler
+    end note
+    return
+    application_gateway -> someip_handler:process_initial_event_msg
+    return
+    return
+  else Subscribe TTL is expired
+    application_gateway -> application_gateway:on_expiry_tx_subscribe
+    application_gateway -> application_gateway:notify_subscription_status
+    note over application_gateway
+    call COM handler
+    end note
+    return
+    return
+  else SubscribeNAck OK case
+    application_gateway -> application_gateway:on_rx_subscribe_nack
+    application_gateway -> application_gateway:notify_subscription_status
+    note over application_gateway
+    call COM handler
+    end note
+    return
+    return
+  end
+  return
+  return
+  return
+  return
+else receive SubscribeAck
+  service_discovery_manager -> service_discovery_manager:remote_suback_eventgroup
+  service_discovery_manager -> local_gateway:lambda of set_client_subscribe_cbk(=m_lg_client_subscribe_cbk)
+  note right local_gateway
+  same as above receive SubscribeNAck sequence
+  end note
+  return
+  return
+end
+return
+return
+return
+return
+return
+
+@enduml

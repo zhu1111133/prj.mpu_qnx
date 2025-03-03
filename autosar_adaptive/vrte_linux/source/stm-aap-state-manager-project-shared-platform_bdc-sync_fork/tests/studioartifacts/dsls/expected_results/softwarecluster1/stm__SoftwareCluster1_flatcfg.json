@@ -1,0 +1,1006 @@
+{
+  "functionCluster" : "STM",
+  "versionMajor" : 4,
+  "versionMinor" : 4,
+  "Machine" : [ {
+    "ruleContextKey" : "/RB/VRTE/QT/ECUCFG/CheckExtractTool/MachineManifest/Machines/Machine1_EcuA",
+    "shortName" : "Machine1_EcuA",
+    "stmConfigManagement" : [ {
+      "ruleContextKey" : "StmModuleInstantiation1",
+      "shortName" : "StmModuleInstantiation1",
+      "shutdownPreventionTimeout" : "20",
+      "afterRunTimer" : "600",
+      "fgmResponseTimeoutDuration" : "60",
+      "cmResponseTimeoutDuration" : "130",
+      "ecuresetResponseTimeoutDuration" : "10",
+      "prepareshutdownToShutdownTimeoutDuration" : "60",
+      "eventLoopTimeout" : "10",
+      "updateRequestBaseResponseTimeout" : "10",
+      "rejectUpdateFGList" : "MachineFG;PlatformFG",
+      "stmStateMachines" : [ {
+        "ruleContextKey" : "@sdgs.0",
+        "stateMachineName" : "SM_CORE",
+        "stmStateMachine" : [ {
+          "ruleContextKey" : "@sdgs.0",
+          "lookUpTable" : [ {
+            "ruleContextKey" : "@sdgs.0",
+            "stmTriggerEventName" : "ev_Full",
+            "assumedCurrentState" : "S_Basic",
+            "nextState" : "S_Full"
+          }, {
+            "ruleContextKey" : "@sdgs.1",
+            "stmTriggerEventName" : "ev_Basic",
+            "assumedCurrentState" : "S_Full",
+            "nextState" : "S_Basic"
+          }, {
+            "ruleContextKey" : "@sdgs.2",
+            "stmTriggerEventName" : "ev_Shutdown",
+            "assumedCurrentState" : "S_Basic",
+            "nextState" : "S_Shutdown"
+          }, {
+            "ruleContextKey" : "@sdgs.3",
+            "stmTriggerEventName" : "ev_Shutdown",
+            "assumedCurrentState" : "S_Full",
+            "nextState" : "S_Shutdown"
+          }, {
+            "ruleContextKey" : "@sdgs.4",
+            "stmTriggerEventName" : "ev_ShutdownOS",
+            "assumedCurrentState" : "S_Shutdown",
+            "nextState" : "S_ShutdownOS"
+          }, {
+            "ruleContextKey" : "@sdgs.5",
+            "stmTriggerEventName" : "ev_Restart",
+            "assumedCurrentState" : "S_Full",
+            "nextState" : "S_Restart"
+          }, {
+            "ruleContextKey" : "@sdgs.6",
+            "stmTriggerEventName" : "ev_Restart",
+            "assumedCurrentState" : "S_Basic",
+            "nextState" : "S_Restart"
+          }, {
+            "ruleContextKey" : "@sdgs.7",
+            "stmTriggerEventName" : "ev_RestartOS",
+            "assumedCurrentState" : "S_Restart",
+            "nextState" : "S_RestartOS"
+          }, {
+            "ruleContextKey" : "@sdgs.8",
+            "stmTriggerEventName" : "phm_error_1023",
+            "nextState" : "S_Recovery"
+          }, {
+            "ruleContextKey" : "@sdgs.9",
+            "stmTriggerEventName" : "phm_error_56",
+            "nextState" : "S_ForceRestart"
+          } ]
+        }, {
+          "ruleContextKey" : "@sdgs.1",
+          "stmStateMachineStateDefinitions" : [ {
+            "ruleContextKey" : "@sdgs.1",
+            "stateDefinition" : [ {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_Basic"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_Full"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_Shutdown"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_Recovery"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_Restart"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_RestartOS"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_ForceRestart"
+            } ]
+          } ]
+        }, {
+          "ruleContextKey" : "@sdgs.2",
+          "initialMode" : [ {
+            "ruleContextKey" : "@sdgs.2",
+            "stateMachineInitialMode" : "S_Basic"
+          } ]
+        }, {
+          "ruleContextKey" : "@sdgs.3",
+          "stmStateMachineType" : [ {
+            "ruleContextKey" : "@sdgs.3",
+            "stateMachineType" : "FGM"
+          } ]
+        } ]
+      }, {
+        "ruleContextKey" : "@sdgs.1",
+        "stateMachineName" : "SM_1",
+        "stmStateMachine" : [ {
+          "ruleContextKey" : "@sdgs.0",
+          "lookUpTable" : [ {
+            "ruleContextKey" : "@sdgs.0",
+            "stmTriggerEventName" : "ev_On",
+            "assumedCurrentState" : "S_Off",
+            "nextState" : "S_On"
+          }, {
+            "ruleContextKey" : "@sdgs.1",
+            "stmTriggerEventName" : "ev_On",
+            "assumedCurrentState" : "S_Verify",
+            "nextState" : "S_On"
+          }, {
+            "ruleContextKey" : "@sdgs.2",
+            "stmTriggerEventName" : "ev_Off",
+            "assumedCurrentState" : "S_On",
+            "nextState" : "S_Off"
+          }, {
+            "ruleContextKey" : "@sdgs.3",
+            "stmTriggerEventName" : "ev_Off",
+            "assumedCurrentState" : "S_Verify",
+            "nextState" : "S_Off"
+          }, {
+            "ruleContextKey" : "@sdgs.4",
+            "stmTriggerEventName" : "ev_Verify",
+            "assumedCurrentState" : "S_On",
+            "nextState" : "S_Verify"
+          }, {
+            "ruleContextKey" : "@sdgs.5",
+            "stmTriggerEventName" : "ev_Verify",
+            "assumedCurrentState" : "S_Off",
+            "nextState" : "S_Verify"
+          }, {
+            "ruleContextKey" : "@sdgs.6",
+            "stmTriggerEventName" : "ev_On",
+            "assumedCurrentState" : "S_Error",
+            "nextState" : "S_On"
+          }, {
+            "ruleContextKey" : "@sdgs.7",
+            "stmTriggerEventName" : "ev_Off",
+            "assumedCurrentState" : "S_Error",
+            "nextState" : "S_Off"
+          }, {
+            "ruleContextKey" : "@sdgs.8",
+            "stmTriggerEventName" : "ev_FailedOn",
+            "nextState" : "S_Error"
+          }, {
+            "ruleContextKey" : "@sdgs.9",
+            "stmTriggerEventName" : "ev_FailedOff",
+            "nextState" : "S_Error"
+          }, {
+            "ruleContextKey" : "@sdgs.10",
+            "stmTriggerEventName" : "ANY",
+            "nextState" : "S_Error"
+          } ]
+        }, {
+          "ruleContextKey" : "@sdgs.1",
+          "stmStateMachineStateDefinitions" : [ {
+            "ruleContextKey" : "@sdgs.1",
+            "stateDefinition" : [ {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_Off"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_On"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_Verify"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_Error"
+            } ]
+          } ]
+        }, {
+          "ruleContextKey" : "@sdgs.2",
+          "initialMode" : [ {
+            "ruleContextKey" : "@sdgs.2",
+            "stateMachineInitialMode" : "S_Off"
+          } ]
+        }, {
+          "ruleContextKey" : "@sdgs.3",
+          "stmStateMachineType" : [ {
+            "ruleContextKey" : "@sdgs.3",
+            "stateMachineType" : "FGM"
+          } ]
+        } ]
+      }, {
+        "ruleContextKey" : "@sdgs.2",
+        "stateMachineName" : "SM_InternalState",
+        "stmStateMachine" : [ {
+          "ruleContextKey" : "@sdgs.0",
+          "lookUpTable" : [ {
+            "ruleContextKey" : "@sdgs.0",
+            "stmTriggerEventName" : "ev_Start",
+            "assumedCurrentState" : "S_Init",
+            "nextState" : "S_Run"
+          }, {
+            "ruleContextKey" : "@sdgs.1",
+            "stmTriggerEventName" : "evDiagActivityActive",
+            "assumedCurrentState" : "S_Init",
+            "nextState" : "S_Init_with_Diag"
+          }, {
+            "ruleContextKey" : "@sdgs.2",
+            "stmTriggerEventName" : "ev_Start",
+            "assumedCurrentState" : "S_Init_with_Diag",
+            "nextState" : "S_Run_with_Diag"
+          }, {
+            "ruleContextKey" : "@sdgs.3",
+            "stmTriggerEventName" : "evDiagActivityDeactive",
+            "assumedCurrentState" : "S_Init_with_Diag",
+            "nextState" : "S_Init"
+          }, {
+            "ruleContextKey" : "@sdgs.4",
+            "stmTriggerEventName" : "ev_Calibrate",
+            "assumedCurrentState" : "S_Run",
+            "nextState" : "S_Calibrate"
+          }, {
+            "ruleContextKey" : "@sdgs.5",
+            "stmTriggerEventName" : "evDiagActivityActive",
+            "assumedCurrentState" : "S_Run",
+            "nextState" : "S_Run_with_Diag"
+          }, {
+            "ruleContextKey" : "@sdgs.6",
+            "stmTriggerEventName" : "ev_Calibrate",
+            "assumedCurrentState" : "S_Run_with_Diag",
+            "nextState" : "S_Calibrate_with_Diag"
+          }, {
+            "ruleContextKey" : "@sdgs.7",
+            "stmTriggerEventName" : "evDiagActivityDeactive",
+            "assumedCurrentState" : "S_Run_with_Diag",
+            "nextState" : "S_Run"
+          }, {
+            "ruleContextKey" : "@sdgs.8",
+            "stmTriggerEventName" : "ev_Run",
+            "assumedCurrentState" : "S_Calibrate",
+            "nextState" : "S_Run"
+          }, {
+            "ruleContextKey" : "@sdgs.9",
+            "stmTriggerEventName" : "evDiagActivityActive",
+            "assumedCurrentState" : "S_Calibrate",
+            "nextState" : "S_Run_with_Diag"
+          }, {
+            "ruleContextKey" : "@sdgs.10",
+            "stmTriggerEventName" : "ev_Run",
+            "assumedCurrentState" : "S_Calibrate_with_Diag",
+            "nextState" : "S_Run_with_Diag"
+          }, {
+            "ruleContextKey" : "@sdgs.11",
+            "stmTriggerEventName" : "evDiagActivityDeactive",
+            "assumedCurrentState" : "S_Calibrate_with_Diag",
+            "nextState" : "S_Calibrate"
+          }, {
+            "ruleContextKey" : "@sdgs.12",
+            "stmTriggerEventName" : "ev_DiagnosticReset",
+            "assumedCurrentState" : "S_Run",
+            "nextState" : "S_DiagnosticReset"
+          }, {
+            "ruleContextKey" : "@sdgs.13",
+            "stmTriggerEventName" : "ev_DiagnosticResetDone",
+            "assumedCurrentState" : "S_DiagnosticReset",
+            "nextState" : "S_Run"
+          }, {
+            "ruleContextKey" : "@sdgs.14",
+            "stmTriggerEventName" : "evDiagActivityActive",
+            "assumedCurrentState" : "S_DiagnosticReset",
+            "nextState" : "S_DiagnosticReset_with_Diag"
+          }, {
+            "ruleContextKey" : "@sdgs.15",
+            "stmTriggerEventName" : "ev_DiagnosticResetDone",
+            "assumedCurrentState" : "S_DiagnosticReset_with_Diag",
+            "nextState" : "S_Run_with_Diag"
+          }, {
+            "ruleContextKey" : "@sdgs.16",
+            "stmTriggerEventName" : "evDiagActivityDeactive",
+            "assumedCurrentState" : "S_DiagnosticReset_with_Diag",
+            "nextState" : "S_DiagnosticReset"
+          }, {
+            "ruleContextKey" : "@sdgs.17",
+            "stmTriggerEventName" : "ev_DiagnosticReset",
+            "assumedCurrentState" : "S_Diagnostic",
+            "nextState" : "S_DiagnosticReset"
+          }, {
+            "ruleContextKey" : "@sdgs.18",
+            "stmTriggerEventName" : "evDiagActivityActive",
+            "assumedCurrentState" : "S_Diagnostic",
+            "nextState" : "S_Diagnostic_with_Diag"
+          }, {
+            "ruleContextKey" : "@sdgs.19",
+            "stmTriggerEventName" : "ev_DiagnosticReset",
+            "assumedCurrentState" : "S_Diagnostic_with_Diag",
+            "nextState" : "S_DiagnosticReset_with_Diag"
+          }, {
+            "ruleContextKey" : "@sdgs.20",
+            "stmTriggerEventName" : "evDiagActivityDeactive",
+            "assumedCurrentState" : "S_Diagnostic_with_Diag",
+            "nextState" : "S_Diagnostic"
+          }, {
+            "ruleContextKey" : "@sdgs.21",
+            "stmTriggerEventName" : "ev_Diagnostic",
+            "assumedCurrentState" : "S_Run",
+            "nextState" : "S_Diagnostic"
+          }, {
+            "ruleContextKey" : "@sdgs.22",
+            "stmTriggerEventName" : "ev_Run",
+            "assumedCurrentState" : "S_Diagnostic",
+            "nextState" : "S_Run"
+          }, {
+            "ruleContextKey" : "@sdgs.23",
+            "stmTriggerEventName" : "ev_Update",
+            "assumedCurrentState" : "S_Diagnostic",
+            "nextState" : "S_Update"
+          }, {
+            "ruleContextKey" : "@sdgs.24",
+            "stmTriggerEventName" : "ev_Update",
+            "assumedCurrentState" : "S_Run",
+            "nextState" : "S_Update"
+          }, {
+            "ruleContextKey" : "@sdgs.25",
+            "stmTriggerEventName" : "ev_StopUpdate",
+            "assumedCurrentState" : "S_Update",
+            "nextState" : "S_Run"
+          }, {
+            "ruleContextKey" : "@sdgs.26",
+            "stmTriggerEventName" : "evDiagActivityActive",
+            "assumedCurrentState" : "S_Update",
+            "nextState" : "S_Update_with_Diag"
+          }, {
+            "ruleContextKey" : "@sdgs.27",
+            "stmTriggerEventName" : "ev_DiagnosticReset",
+            "assumedCurrentState" : "S_Update_with_Diag",
+            "nextState" : "S_Run_with_Diag"
+          }, {
+            "ruleContextKey" : "@sdgs.28",
+            "stmTriggerEventName" : "evDiagActivityDeactive",
+            "assumedCurrentState" : "S_Update_with_Diag",
+            "nextState" : "S_Update"
+          }, {
+            "ruleContextKey" : "@sdgs.29",
+            "stmTriggerEventName" : "ev_ReqShutdown",
+            "assumedCurrentState" : "S_Init",
+            "nextState" : "S_PrepareShutdown"
+          }, {
+            "ruleContextKey" : "@sdgs.30",
+            "stmTriggerEventName" : "ev_ReqShutdown",
+            "assumedCurrentState" : "S_Run",
+            "nextState" : "S_PrepareShutdown"
+          }, {
+            "ruleContextKey" : "@sdgs.31",
+            "stmTriggerEventName" : "ev_ReqShutdown",
+            "assumedCurrentState" : "S_Calibrate",
+            "nextState" : "S_PrepareShutdown"
+          }, {
+            "ruleContextKey" : "@sdgs.32",
+            "stmTriggerEventName" : "ev_ReqShutdown",
+            "assumedCurrentState" : "S_Diagnostic",
+            "nextState" : "S_PrepareShutdown"
+          }, {
+            "ruleContextKey" : "@sdgs.33",
+            "stmTriggerEventName" : "ev_ReqShutdown",
+            "assumedCurrentState" : "S_DiagnosticReset",
+            "nextState" : "S_PrepareShutdown"
+          }, {
+            "ruleContextKey" : "@sdgs.34",
+            "stmTriggerEventName" : "ev_ReqRestart",
+            "assumedCurrentState" : "S_Run",
+            "nextState" : "S_PrepareShutdown"
+          }, {
+            "ruleContextKey" : "@sdgs.35",
+            "stmTriggerEventName" : "ev_ReqRestart",
+            "assumedCurrentState" : "S_Init",
+            "nextState" : "S_PrepareShutdown"
+          }, {
+            "ruleContextKey" : "@sdgs.36",
+            "stmTriggerEventName" : "ev_ReqRestart",
+            "assumedCurrentState" : "S_Calibrate",
+            "nextState" : "S_PrepareShutdown"
+          }, {
+            "ruleContextKey" : "@sdgs.37",
+            "stmTriggerEventName" : "ev_ReqRestart",
+            "assumedCurrentState" : "S_Diagnostic",
+            "nextState" : "S_PrepareShutdown"
+          }, {
+            "ruleContextKey" : "@sdgs.38",
+            "stmTriggerEventName" : "ev_ReqRestart",
+            "assumedCurrentState" : "S_DiagnosticReset",
+            "nextState" : "S_PrepareShutdown"
+          }, {
+            "ruleContextKey" : "@sdgs.39",
+            "stmTriggerEventName" : "ev_ReqRstMachineFromUpdate",
+            "assumedCurrentState" : "S_Init",
+            "nextState" : "S_PrepareShutdown"
+          }, {
+            "ruleContextKey" : "@sdgs.40",
+            "stmTriggerEventName" : "ev_ReqRstMachineFromUpdate",
+            "assumedCurrentState" : "S_Run",
+            "nextState" : "S_PrepareShutdown"
+          }, {
+            "ruleContextKey" : "@sdgs.41",
+            "stmTriggerEventName" : "ev_ReqRstMachineFromUpdate",
+            "assumedCurrentState" : "S_Calibrate",
+            "nextState" : "S_PrepareShutdown"
+          }, {
+            "ruleContextKey" : "@sdgs.42",
+            "stmTriggerEventName" : "ev_ReqRstMachineFromUpdate",
+            "assumedCurrentState" : "S_Diagnostic",
+            "nextState" : "S_PrepareShutdown"
+          }, {
+            "ruleContextKey" : "@sdgs.43",
+            "stmTriggerEventName" : "ev_ReqRstMachineFromUpdate",
+            "assumedCurrentState" : "S_DiagnosticReset",
+            "nextState" : "S_PrepareShutdown"
+          }, {
+            "ruleContextKey" : "@sdgs.44",
+            "stmTriggerEventName" : "ev_ReqRstMachineFromUpdate",
+            "assumedCurrentState" : "S_Update",
+            "nextState" : "S_PrepareShutdown"
+          }, {
+            "ruleContextKey" : "@sdgs.45",
+            "stmTriggerEventName" : "ev_AllCmpPreparedShutdown",
+            "assumedCurrentState" : "S_PrepareShutdown",
+            "nextState" : "S_Shutdown"
+          }, {
+            "ruleContextKey" : "@sdgs.46",
+            "stmTriggerEventName" : "ev_PrepareShutdownTimeout",
+            "assumedCurrentState" : "S_PrepareShutdown",
+            "nextState" : "S_Shutdown"
+          } ]
+        }, {
+          "ruleContextKey" : "@sdgs.1",
+          "stmStateMachineStateDefinitions" : [ {
+            "ruleContextKey" : "@sdgs.1",
+            "stateDefinition" : [ {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_Init"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_Init_with_Diag"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_Run"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_Run_with_Diag"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_Calibrate"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_Calibrate_with_Diag"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_DiagnosticReset"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_DiagnosticReset_with_Diag"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_Diagnostic"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_Diagnostic_with_Diag"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_Update"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_Update_with_Diag"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_PrepareShutdown"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_Shutdown"
+            } ]
+          } ]
+        }, {
+          "ruleContextKey" : "@sdgs.2",
+          "initialMode" : [ {
+            "ruleContextKey" : "@sdgs.2",
+            "stateMachineInitialMode" : "S_Init"
+          } ]
+        }, {
+          "ruleContextKey" : "@sdgs.3",
+          "stmStateMachineType" : [ {
+            "ruleContextKey" : "@sdgs.3",
+            "stateMachineType" : "OSM"
+          } ]
+        } ]
+      }, {
+        "ruleContextKey" : "@sdgs.3",
+        "stateMachineName" : "SM_CM",
+        "stmStateMachine" : [ {
+          "ruleContextKey" : "@sdgs.0",
+          "lookUpTable" : [ {
+            "ruleContextKey" : "@sdgs.0",
+            "stmTriggerEventName" : "evOsmRun",
+            "assumedCurrentState" : "S_Init",
+            "nextState" : "S_On"
+          }, {
+            "ruleContextKey" : "@sdgs.1",
+            "stmTriggerEventName" : "evOsmRun",
+            "assumedCurrentState" : "S_Off",
+            "nextState" : "S_On"
+          }, {
+            "ruleContextKey" : "@sdgs.2",
+            "stmTriggerEventName" : "evOsmInit",
+            "assumedCurrentState" : "S_On",
+            "nextState" : "S_Off"
+          }, {
+            "ruleContextKey" : "@sdgs.3",
+            "stmTriggerEventName" : "evOsmPrepareShutdown",
+            "assumedCurrentState" : "S_On",
+            "nextState" : "S_Off"
+          }, {
+            "ruleContextKey" : "@sdgs.4",
+            "stmTriggerEventName" : "evOsmPrepareShutdown",
+            "assumedCurrentState" : "S_Update",
+            "nextState" : "S_Off"
+          }, {
+            "ruleContextKey" : "@sdgs.5",
+            "stmTriggerEventName" : "evOsmPrepareShutdown",
+            "assumedCurrentState" : "S_MemoryTest",
+            "nextState" : "S_Off"
+          }, {
+            "ruleContextKey" : "@sdgs.6",
+            "stmTriggerEventName" : "evEhRequestOff",
+            "assumedCurrentState" : "S_On",
+            "nextState" : "S_Off"
+          }, {
+            "ruleContextKey" : "@sdgs.7",
+            "stmTriggerEventName" : "evEhRequestOff",
+            "assumedCurrentState" : "S_Update",
+            "nextState" : "S_Off"
+          }, {
+            "ruleContextKey" : "@sdgs.8",
+            "stmTriggerEventName" : "evEhRequestOff",
+            "assumedCurrentState" : "S_MemoryTest",
+            "nextState" : "S_Off"
+          }, {
+            "ruleContextKey" : "@sdgs.9",
+            "stmTriggerEventName" : "evEhRequestOn",
+            "assumedCurrentState" : "S_Off",
+            "nextState" : "S_On"
+          }, {
+            "ruleContextKey" : "@sdgs.10",
+            "stmTriggerEventName" : "evEhRequestOn",
+            "assumedCurrentState" : "S_Update",
+            "nextState" : "S_On"
+          }, {
+            "ruleContextKey" : "@sdgs.11",
+            "stmTriggerEventName" : "evEhRequestOn",
+            "assumedCurrentState" : "S_MemoryTest",
+            "nextState" : "S_On"
+          }, {
+            "ruleContextKey" : "@sdgs.12",
+            "stmTriggerEventName" : "evEhRequestUpdate",
+            "assumedCurrentState" : "S_Off",
+            "nextState" : "S_Update"
+          }, {
+            "ruleContextKey" : "@sdgs.13",
+            "stmTriggerEventName" : "evEhRequestUpdate",
+            "assumedCurrentState" : "S_On",
+            "nextState" : "S_Update"
+          }, {
+            "ruleContextKey" : "@sdgs.14",
+            "stmTriggerEventName" : "evEhRequestUpdate",
+            "assumedCurrentState" : "S_MemoryTest",
+            "nextState" : "S_Update"
+          }, {
+            "ruleContextKey" : "@sdgs.15",
+            "stmTriggerEventName" : "evEhRequestMemory_Test",
+            "assumedCurrentState" : "S_Off",
+            "nextState" : "S_MemoryTest"
+          }, {
+            "ruleContextKey" : "@sdgs.16",
+            "stmTriggerEventName" : "evEhRequestMemory_Test",
+            "assumedCurrentState" : "S_On",
+            "nextState" : "S_MemoryTest"
+          }, {
+            "ruleContextKey" : "@sdgs.17",
+            "stmTriggerEventName" : "evEhRequestMemory_Test",
+            "assumedCurrentState" : "S_Update",
+            "nextState" : "S_MemoryTest"
+          } ]
+        }, {
+          "ruleContextKey" : "@sdgs.1",
+          "stmStateMachineStateDefinitions" : [ {
+            "ruleContextKey" : "@sdgs.1",
+            "stateDefinition" : [ {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_Off"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_On"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_Update"
+            }, {
+              "ruleContextKey" : "",
+              "stateMachineStateName" : "S_MemoryTest"
+            } ]
+          } ]
+        }, {
+          "ruleContextKey" : "@sdgs.2",
+          "initialMode" : [ {
+            "ruleContextKey" : "@sdgs.2",
+            "stateMachineInitialMode" : "S_Init"
+          } ]
+        }, {
+          "ruleContextKey" : "@sdgs.3",
+          "stmStateMachineType" : [ {
+            "ruleContextKey" : "@sdgs.3",
+            "stateMachineType" : "CM"
+          } ]
+        } ]
+      } ],
+      "actionItemLists" : [ {
+        "ruleContextKey" : "@sdgs.0",
+        "actionListName" : "actionItemList_10",
+        "affectedState" : "SM_CORE/S_Basic",
+        "modeDeclarationGroupReferences" : [ {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "MachineFG/Startup"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "SYNC"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "SM_InternalState/Run"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "PlatformFG/Off"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "DefaultFG/Off"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "UpdateFG/Off"
+        } ]
+      }, {
+        "ruleContextKey" : "@sdgs.1",
+        "actionListName" : "actionItemList_12",
+        "affectedState" : "SM_CORE/S_Full",
+        "modeDeclarationGroupReferences" : [ {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "MachineFG/Startup"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "SYNC"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "SM_InternalState/Run"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "PlatformFG/On"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "SYNC"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "DefaultFG/On"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "UpdateFG/On"
+        } ]
+      }, {
+        "ruleContextKey" : "@sdgs.2",
+        "actionListName" : "actionItemList_13",
+        "affectedState" : "SM_CORE/S_Shutdown",
+        "modeDeclarationGroupReferences" : [ {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "MachineFG/Shutdown"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "SYNC"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "SM_InternalState/Shutdown"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "PlatformFG/Off"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "DefaultFG/Off"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "UpdateFG/Off"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "SM_1/stop"
+        } ]
+      }, {
+        "ruleContextKey" : "@sdgs.3",
+        "actionListName" : "actionItemList_14",
+        "affectedState" : "SM_CORE/S_Recovery",
+        "modeDeclarationGroupReferences" : [ {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "SM_1/stop"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "SYNC"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "MachineFG/Restart"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "PlatformFG/Off"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "UpdateFG/Off"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "DefaultFG/Off"
+        } ]
+      }, {
+        "ruleContextKey" : "@sdgs.4",
+        "actionListName" : "actionItemList_15",
+        "affectedState" : "SM_CORE/S_ForceRestart",
+        "modeDeclarationGroupReferences" : [ {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "MachineFG/Restart"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "SYNC"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "SM_InternalState/Shutdown"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "PlatformFG/Off"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "DefaultFG/Off"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "UpdateFG/Off"
+        } ]
+      }, {
+        "ruleContextKey" : "@sdgs.5",
+        "actionListName" : "actionItemList_20",
+        "affectedState" : "SM_1/S_Off",
+        "modeDeclarationGroupReferences" : [ {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "MachineFG/Startup"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "PlatformFG/Off"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "DefaultFG/Off"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "UpdateFG/Off"
+        } ]
+      }, {
+        "ruleContextKey" : "@sdgs.6",
+        "actionListName" : "actionItemList_21",
+        "affectedState" : "SM_1/S_On",
+        "modeDeclarationGroupReferences" : [ {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "MachineFG/Startup"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "PlatformFG/Off"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "DefaultFG/On"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "UpdateFG/On"
+        } ]
+      }, {
+        "ruleContextKey" : "@sdgs.7",
+        "actionListName" : "actionItemList_22",
+        "affectedState" : "SM_1/S_Verify",
+        "modeDeclarationGroupReferences" : [ {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "MachineFG/Startup"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "PlatformFG/Off"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "DefaultFG/Verify"
+        }, {
+          "ruleContextKey" : "",
+          "modeDeclarationGroupReference" : "UpdateFG/Verify"
+        } ]
+      }, {
+        "ruleContextKey" : "@sdgs.8",
+        "actionListName" : "actionItemList_23",
+        "affectedState" : "SM_InternalState/S_Init"
+      }, {
+        "ruleContextKey" : "@sdgs.9",
+        "actionListName" : "actionItemList_24",
+        "affectedState" : "SM_InternalState/S_Init_with_Diag"
+      }, {
+        "ruleContextKey" : "@sdgs.10",
+        "actionListName" : "actionItemList_25",
+        "affectedState" : "SM_InternalState/S_Run"
+      }, {
+        "ruleContextKey" : "@sdgs.11",
+        "actionListName" : "actionItemList_26",
+        "affectedState" : "SM_InternalState/S_Run_with_Diag"
+      }, {
+        "ruleContextKey" : "@sdgs.12",
+        "actionListName" : "actionItemList_27",
+        "affectedState" : "SM_InternalState/S_Calibrate"
+      }, {
+        "ruleContextKey" : "@sdgs.13",
+        "actionListName" : "actionItemList_28",
+        "affectedState" : "SM_InternalState/S_Calibrate_with_Diag"
+      }, {
+        "ruleContextKey" : "@sdgs.14",
+        "actionListName" : "actionItemList_29",
+        "affectedState" : "SM_InternalState/S_Update"
+      }, {
+        "ruleContextKey" : "@sdgs.15",
+        "actionListName" : "actionItemList_30",
+        "affectedState" : "SM_InternalState/S_Update_with_Diag"
+      }, {
+        "ruleContextKey" : "@sdgs.16",
+        "actionListName" : "actionItemList_31",
+        "affectedState" : "SM_InternalState/S_Shutdown"
+      }, {
+        "ruleContextKey" : "@sdgs.17",
+        "actionListName" : "actionItemList_32",
+        "affectedState" : "SM_InternalState/S_PrepareShutdown"
+      } ]
+    } ],
+    "networkManagement" : [ {
+      "ruleContextKey" : "NM_Inst_EcuA",
+      "shortName" : "NM_Inst_EcuA",
+      "aData" : [ {
+        "ruleContextKey" : "0",
+        "moduleNameGid" : "NM-Config",
+        "mappingTypeGid" : "SERVICE-INSTANCE-ID-TO-NM-NETWORK-HANDLE-MAPPING",
+        "mappingElementGid" : "/RB/VRTE/QT/ECUCFG/CheckExtractTool/MachineManifest/Machines/Machine1_EcuA/NM_Inst_EcuA/NM_NetworkHandle1",
+        "instanceId" : 13
+      } ],
+      "networkHandle" : [ {
+        "ruleContextKey" : "NM_NetworkHandle1",
+        "shortName" : "NM_NetworkHandle1",
+        "Vlans" : "ECCM1"
+      } ]
+    } ]
+  } ],
+  "NmHandlerToFG" : [ {
+    "ruleContextKey" : "/RB/VRTE/QT/ECUCFG/CheckExtractTool/MachineManifest/Machines/fgSet",
+    "shortName" : "fgSet",
+    "nmHandle" : "/RB/VRTE/QT/ECUCFG/CheckExtractTool/MachineManifest/Machines/Machine1_EcuA/NM_Inst_EcuA/NM_NetworkHandle1",
+    "fgSet" : [ {
+      "ruleContextKey" : "@functionGroups.-1",
+      "targetModeDeclaration" : "/RB/RBA/Common/CentralElements/ModeDeclarationGroups/MDG/Off"
+    } ]
+  } ],
+  "NmConfig" : [ {
+    "ruleContextKey" : "/RB/VRTE/QT/ECUCFG/CheckExtractTool/MachineManifest/Machines/NMCfg_EcuA",
+    "shortName" : "NMCfg_EcuA",
+    "udpNmCluster" : [ {
+      "ruleContextKey" : "UDP_NmCluster_EcuA",
+      "udpPort" : 4,
+      "shortName" : "UDP_NmCluster_EcuA",
+      "udpNmNode" : [ {
+        "ruleContextKey" : "UDP_MN1",
+        "shortName" : "UDP_MN1"
+      }, {
+        "ruleContextKey" : "UDP_MN2",
+        "shortName" : "UDP_MN2"
+      } ]
+    } ]
+  } ],
+  "AliveSupervision" : [ {
+    "ruleContextKey" : "AliveSupervision11",
+    "aliveReferenceCycle" : 500,
+    "expectedAliveIndications" : 2
+  } ],
+  "SubSoftwareCluster" : [ {
+    "ruleContextKey" : "/RB/VRTE/QT/ECUCFG/CheckExtractTool/DISTRIBUTION/SoftwareClusters/SoftwareCluster1a",
+    "category" : "APPLICATION_LAYER",
+    "shortName" : "SoftwareCluster1a",
+    "rootSwcl_ARPath" : "/RB/VRTE/QT/ECUCFG/CheckExtractTool/DISTRIBUTION/SoftwareClusters/SoftwareCluster1",
+    "rootSwcl_category" : "APPLICATION_LAYER",
+    "rootSwcl_shortName" : "SoftwareCluster1",
+    "rootSwcl_version" : "1.2.3",
+    "version" : "2.3.4"
+  }, {
+    "ruleContextKey" : "/RB/VRTE/QT/ECUCFG/CheckExtractTool/DISTRIBUTION/SoftwareClusters/SoftwareCluster1b",
+    "category" : "APPLICATION_LAYER",
+    "shortName" : "SoftwareCluster1b",
+    "rootSwcl_ARPath" : "/RB/VRTE/QT/ECUCFG/CheckExtractTool/DISTRIBUTION/SoftwareClusters/SoftwareCluster1",
+    "rootSwcl_category" : "APPLICATION_LAYER",
+    "rootSwcl_shortName" : "SoftwareCluster1",
+    "rootSwcl_version" : "1.2.3",
+    "version" : "3.4.5"
+  } ],
+  "DiagnosticAddress" : [ {
+    "ruleContextKey" : "667",
+    "addressSemantics" : "FUNCTIONAL-ADDRESS",
+    "SWCL" : [ {
+      "ruleContextKey" : "/RB/VRTE/QT/ECUCFG/CheckExtractTool/DISTRIBUTION/SoftwareClusters/SoftwareCluster1a",
+      "category" : "APPLICATION_LAYER",
+      "shortName" : "SoftwareCluster1a",
+      "version" : "2.3.4"
+    } ]
+  }, {
+    "ruleContextKey" : "666",
+    "addressSemantics" : "FUNCTIONAL-ADDRESS",
+    "SWCL" : [ {
+      "ruleContextKey" : "/RB/VRTE/QT/ECUCFG/CheckExtractTool/DISTRIBUTION/SoftwareClusters/SoftwareCluster1",
+      "category" : "APPLICATION_LAYER",
+      "shortName" : "SoftwareCluster1",
+      "version" : "1.2.3"
+    } ]
+  } ],
+  "FunctionGroup" : [ {
+    "ruleContextKey" : "/RB/VRTE/QT/ECUCFG/CheckExtractTool/ExecutionManifest/FunctionGroupSets/FunctionGroupSet2/MachineFG",
+    "shortName" : "MachineFG",
+    "swcl_ARPath" : "/RB/VRTE/QT/ECUCFG/CheckExtractTool/DISTRIBUTION/SoftwareClusters/SoftwareCluster1b",
+    "swcl_category" : "APPLICATION_LAYER",
+    "swcl_shortName" : "SoftwareCluster1b",
+    "swcl_version" : "3.4.5",
+    "onTransitionValue" : 0,
+    "stateMachine_ARPath" : "/RB/RBA/Common/CentralElements/ModeDeclarationGroups/MachineFG",
+    "stateMachine_shortName" : "MachineFG",
+    "state" : [ {
+      "ruleContextKey" : "Off",
+      "value" : 1
+    }, {
+      "ruleContextKey" : "Startup",
+      "value" : 2
+    }, {
+      "ruleContextKey" : "Shutdown",
+      "value" : 3
+    }, {
+      "ruleContextKey" : "Restart",
+      "value" : 4
+    }, {
+      "ruleContextKey" : "Verify",
+      "value" : 666
+    } ]
+  }, {
+    "ruleContextKey" : "/RB/VRTE/QT/ECUCFG/CheckExtractTool/ExecutionManifest/FunctionGroupSets/FunctionGroupSet1/FG1",
+    "shortName" : "FG1",
+    "swcl_ARPath" : "/RB/VRTE/QT/ECUCFG/CheckExtractTool/DISTRIBUTION/SoftwareClusters/SoftwareCluster1",
+    "swcl_category" : "APPLICATION_LAYER",
+    "swcl_shortName" : "SoftwareCluster1",
+    "swcl_version" : "1.2.3",
+    "onTransitionValue" : 0,
+    "stateMachine_ARPath" : "/RB/RBA/Common/CentralElements/ModeDeclarationGroups/MDG",
+    "stateMachine_shortName" : "MDG",
+    "vrte_FGStateInterfaceAvailable" : 1,
+    "vrte_maxRetries" : 12,
+    "vrte_timeout" : 123.0,
+    "recoveryActions" : "0,Off;1,Off;2,Off",
+    "state" : [ {
+      "ruleContextKey" : "Off",
+      "value" : 1
+    }, {
+      "ruleContextKey" : "SHUTDOWN",
+      "value" : 4
+    }, {
+      "ruleContextKey" : "STARTUP",
+      "value" : 2
+    }, {
+      "ruleContextKey" : "UP",
+      "value" : 3
+    }, {
+      "ruleContextKey" : "Verify",
+      "value" : 666
+    } ],
+    "stateTransition" : [ {
+      "ruleContextKey" : "DOWN2STARTUP",
+      "enteredState" : "STARTUP",
+      "exitedState" : "Off"
+    }, {
+      "ruleContextKey" : "SHUTDOWN2DOWN",
+      "enteredState" : "Off",
+      "exitedState" : "SHUTDOWN"
+    }, {
+      "ruleContextKey" : "STARTUP2UP",
+      "enteredState" : "UP",
+      "exitedState" : "STARTUP"
+    }, {
+      "ruleContextKey" : "UP2SHUTDOWN",
+      "enteredState" : "SHUTDOWN",
+      "exitedState" : "UP"
+    } ]
+  } ]
+}

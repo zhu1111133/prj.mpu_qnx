@@ -1,0 +1,171 @@
+' \copyright  (c) 2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+@startuml
+
+   title Start Routine from Tester
+
+   actor "Tester" as Tester
+
+   box "dia::InterfaceManager"
+      participant "InterfaceManager" as InterfaceManager << (S,#FF7700) Singleton >>
+   end box
+
+   box "dia::engine"
+      participant "EngineManagerMessageQueue" as EngineManagerMessageQueue
+      participant "EngineManager" as EngineManager<< (S,#FF7700) Singleton >>
+   end box
+
+   box "dia::routine"
+      actor "1st thread" as Actor
+      participant ServiceHandlerGenericRoutineCtrl
+      entity Routine
+      participant "RoutineCtrlManager" as RoutineCtrlManager << (S,#FF7700) Singleton >>
+   end box
+
+   box "rbdiag"
+      participant RoutineCtrl
+      actor "2nd thread" as Actor2
+   end box
+
+   activate Tester
+      Tester -\ Actor : startRoutine()
+      activate Actor
+         Actor -> ServiceHandlerGenericRoutineCtrl : vProcessRequest()
+         activate ServiceHandlerGenericRoutineCtrl
+            ServiceHandlerGenericRoutineCtrl -> InterfaceManager : setInterfaceListener(this)
+            activate InterfaceManager
+               ServiceHandlerGenericRoutineCtrl <-- InterfaceManager : return
+            deactivate InterfaceManager
+            ServiceHandlerGenericRoutineCtrl -> ServiceHandlerGenericRoutineCtrl : startRoutine(Routine)
+            activate ServiceHandlerGenericRoutineCtrl
+               ServiceHandlerGenericRoutineCtrl -> RoutineCtrlManager : startRoutine(uid, params, timeout, message)
+               activate RoutineCtrlManager
+                  RoutineCtrlManager -> EngineManager : postEvent(evStartRoutine)
+                  activate EngineManager
+                     RoutineCtrlManager <-- EngineManager : return
+                  deactivate EngineManager
+                  ServiceHandlerGenericRoutineCtrl <-- RoutineCtrlManager : return
+               deactivate RoutineCtrlManager
+            deactivate ServiceHandlerGenericRoutineCtrl
+            Actor <- ServiceHandlerGenericRoutineCtrl : vProcessRequest()
+         deactivate ServiceHandlerGenericRoutineCtrl
+      deactivate Actor
+
+      note right of EngineManagerMessageQueue
+         "An event 'evStartRoutine' is in the queue, process it"
+      end note
+      activate EngineManagerMessageQueue
+         EngineManagerMessageQueue -> RoutineCtrlManager : vFsmStartRoutine(nullptr)
+         activate RoutineCtrlManager
+            RoutineCtrlManager -> Routine : setStartIsPending(true)
+            activate Routine
+               RoutineCtrlManager <-- Routine : return
+            deactivate Routine
+            RoutineCtrlManager -> Routine : <font color=red>setStatus( RoutineStatus::IN_PROGRESS )</font>
+            activate Routine
+               RoutineCtrlManager <-- Routine : return
+            deactivate Routine
+            RoutineCtrlManager -> Routine : start( params, timout, message )
+            activate Routine
+               note left of Routine
+                  Starting the routine causes asynchronously
+                  a call of onServiceResponse in rbdiag.
+                  We assume the status of a routine is set
+                  from inside routine itself. In case of
+                  synchronous routine that could be within
+                  start call e.g.
+                  <font color=red>setStatus( RoutineStatus::COMPLETED_AND_OK )</font>
+                  or
+                  <font color=red>setStatus( RoutineStatus::COMPLETED_AND_NOK )</font>
+               end note
+               RoutineCtrlManager <-- Routine : return
+            deactivate Routine
+         EngineManagerMessageQueue <-- RoutineCtrlManager : return
+         deactivate RoutineCtrlManager
+      deactivate EngineManagerMessageQueue
+
+      note right of Actor2
+        "Caused by start of routine"
+      end note
+
+      Actor2 -> RoutineCtrl: onServiceResponse(...)
+
+      activate RoutineCtrl
+         RoutineCtrl -> Routine: setResultReady( true )
+         activate Routine
+            RoutineCtrl <-- Routine: return
+         deactivate Routine
+         RoutineCtrl ->RoutineCtrlManager: vOnRoutineUpdate(this)
+         activate RoutineCtrlManager
+            RoutineCtrlManager -> EngineManager : postEvent(evRoutineUpdate)
+            activate EngineManager
+               RoutineCtrlManager <-- EngineManager : return
+            deactivate EngineManager
+            RoutineCtrl <-- RoutineCtrlManager: return
+         deactivate RoutineCtrlManager
+         RoutineCtrl --> Actor2: return
+      deactivate RoutineCtrl
+
+      note right of EngineManagerMessageQueue
+         "An event 'evRoutineUpdate' is in the queue, process it"
+      end note
+
+      activate EngineManagerMessageQueue
+         EngineManagerMessageQueue -> RoutineCtrlManager : vFsmRoutineUpdate()
+         activate RoutineCtrlManager
+            RoutineCtrlManager -> Routine : setStartIsPending(false)
+            activate Routine
+               RoutineCtrlManager <-- Routine : return
+            deactivate Routine
+            RoutineCtrlManager -> EngineManager : postEvent(evRoutineActivated)
+            activate EngineManager
+               RoutineCtrlManager <-- EngineManager : return
+            deactivate EngineManager
+            RoutineCtrlManager -> EngineManager : postEvent(evInformListener)
+            activate EngineManager
+               RoutineCtrlManager <-- EngineManager : return
+            deactivate EngineManager
+            EngineManagerMessageQueue <-- RoutineCtrlManager : return
+         deactivate RoutineCtrlManager
+
+         note right of EngineManagerMessageQueue
+            "An event 'evRoutineActivated' is in the queue, process it"
+         end note
+         EngineManagerMessageQueue -> RoutineCtrlManager : vFsmAddRoutine()
+         activate RoutineCtrlManager
+            alt synchronous routine
+               RoutineCtrlManager -> Routine : setStatus(COMPLETE_AND_OK)
+               activate Routine
+                  RoutineCtrlManager <-- Routine : return
+               deactivate Routine
+            end
+            EngineManagerMessageQueue <-- RoutineCtrlManager : return
+         deactivate RoutineCtrlManager
+
+         note right of EngineManagerMessageQueue
+            "An event 'evInformListener' is in the queue, process it"
+         end note
+         EngineManagerMessageQueue -> RoutineCtrlManager : vFsmInformListener()
+         activate RoutineCtrlManager
+            RoutineCtrlManager -> InterfaceManager : queryListener()
+            activate InterfaceManager
+               RoutineCtrlManager <-- InterfaceManager : return(ServiceHandlerGenericRoutineCtrl)
+            deactivate InterfaceManager
+
+            RoutineCtrlManager -> ServiceHandlerGenericRoutineCtrl : vOnRoutineUpdate()
+            activate ServiceHandlerGenericRoutineCtrl
+               ServiceHandlerGenericRoutineCtrl -> InterfaceManager : unsetInterfaceListener(this)
+               activate InterfaceManager
+                  ServiceHandlerGenericRoutineCtrl <-- InterfaceManager : return
+               deactivate InterfaceManager
+               ServiceHandlerGenericRoutineCtrl -\ Tester : return (success)
+            deactivate Tester
+                RoutineCtrlManager <-- ServiceHandlerGenericRoutineCtrl : return
+            deactivate ServiceHandlerGenericRoutineCtrl
+
+            EngineManagerMessageQueue <-- RoutineCtrlManager : return
+        deactivate RoutineCtrlManager
+    deactivate EngineManagerMessageQueue
+
+@enduml
+```

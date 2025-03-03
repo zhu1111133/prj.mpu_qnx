@@ -1,0 +1,38 @@
+meta:
+  schema:
+    version: 1
+
+packages:
+  - name: pipc-sa
+    software-binaries:
+      conanfile: 
+        filename: conanfile-sa.py
+    software-tests:
+      unit:
+        conanfile: 
+          filename: tests/VRTE_UT/conanfile-sa.py
+        build-test-environment-command: ${PYTHON} tests/VRTE_UT/scripts/ut_setup_pipc_sa.py -p ${VARIANT_PATH} -d ${DOMAIN} -v ${VARIANT}
+        run-tests-command:
+          command: ${PYTHON} tests/VRTE_UT/scripts/ut_run.py -s _ut/variant-store.tar.gz
+        result-path: _test_reports/_ut_reports
+        runtime-dependencies-descriptor: tests/VRTE_UT/scripts/ut_setup_pipc_sa.py:conan_runtime_dependencies
+      component:
+        conanfile: 
+          filename: tests/VRTE_CT/conanfile-sa.py
+        build-test-environment-command: ${PYTHON} tests/VRTE_CT/scripts/ct_setup_pipc_sa.py -p ${VARIANT_PATH} -d ${DOMAIN} -v ${VARIANT}
+        run-tests-command:
+          command: ${PYTHON} tests/VRTE_CT/scripts/ct_run.py -s _ct/variant-store.tar.gz
+        result-path: _test_reports/_ct_reports
+        runtime-dependencies-descriptor: tests/VRTE_CT/scripts/ct_setup_pipc_sa.py:conan_runtime_dependencies
+      binary:
+        conanfile: 
+          filename: tests/VRTE_BT/conanfile-sa.py
+        build-test-environment-command: ${PYTHON} tests/VRTE_BT/scripts/bt_setup_pipc_sa.py -p ${VARIANT_PATH} -d ${DOMAIN} -v ${VARIANT}
+        run-tests-command:
+          command: ${PYTHON} tests/VRTE_BT/scripts/bt_run.py -s _bt/variant-store.tar.gz
+        result-path: _test_reports/_bt_reports
+        runtime-dependencies-descriptor: tests/VRTE_BT/scripts/bt_setup_pipc_sa.py:conan_runtime_dependencies
+    sca:
+      exclude-directories:
+        - "_build"
+        - "tests"

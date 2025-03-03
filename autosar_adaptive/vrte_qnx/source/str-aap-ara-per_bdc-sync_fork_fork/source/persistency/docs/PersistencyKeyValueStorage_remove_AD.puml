@@ -1,0 +1,15 @@
+
+@startuml
+title PersistencyFileStorage::remove()
+
+note: This is only a draft version and needs to be updated with more details once this is implemented
+partition "FS needs to be locked already" {
+start
+:remove KVS-file;
+:remove redundant copies;
+:remove all other artifacts for that KVS
+ (eg. crc, folders);
+:Remove version entry in PersistencyStorageInfo;
+stop
+}
+@enduml

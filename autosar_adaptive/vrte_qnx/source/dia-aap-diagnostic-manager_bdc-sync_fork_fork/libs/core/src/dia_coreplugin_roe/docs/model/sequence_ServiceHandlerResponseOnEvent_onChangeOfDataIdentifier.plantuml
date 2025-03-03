@@ -1,0 +1,120 @@
+' \copyright (c) 2022 Robert Bosch GmbH. All rights reserved.
+'
+
+@startuml
+
+title Response On Event [onChangeOfDataIdentifier]
+
+actor Tester
+
+box "dia::roe" #AliceBlue
+    participant ServiceHandlerResponseOnEvent as handler
+    participant ResponseOnEventManager as manager
+    participant ResponseOnEventDIDScheduler as scheduler
+    participant ResponseOnEventSchedulerFSM as fsm
+end box
+
+Tester -> handler++: <<TP,UDS>> vProcessRequest()
+note right
+TP layer is used to deliver a UDS message to the ECU.
+A TP stack is encapsulated within a concrete CommChannel  
+end note
+
+    handler -> handler++: validateRequest()
+        ref over handler
+            See Response On Event Service Handler :: validateRequest
+        end ref
+    return result: tDiaResult
+
+    alt DIA_FAILED == result
+        handler --> Tester: NRC depending of the validation issue
+    else
+        handler -> manager++: ROEManager = getInstanceOfResponseOnEventManager()
+        return
+
+        handler -> handler++: ROERequestObject = buildRequestObject( messageBuffer )
+        return result: tDiaResult
+            
+        alt DIA_FAILED == result
+            handler --> Tester: NRC depending of the problem occurred when extracting the message
+        else
+            handler -> manager++: processRequest( ROERequestObject )
+                alt false == m_isSetup
+                    hnote over manager: The manager is not ready for use
+                    manager --> handler: result (DIA_E_CONDITIONS_NOT_CORRECT)
+                else
+                    manager -> manager++: process_onChangeOfDataIdentifier( ROERequestObject )
+
+                        hnote over manager
+                            This condition will cover the usecase when there is a pending start with storeEvent and we do not want
+                            to reset the persisted state when receiving the first onChangeOfDataIdentifier request
+                        end hnote
+                        alt EventWindowType::unknownWindowTime != getWindowTime()
+                            manager -> manager: m_isStoreRequired = false
+                        end
+
+                        manager -> scheduler++: m_schedulerDID_sp->postOnChangeOfDataIdentifierEvent( f_params )
+                            alt true == hasEventConfiguredForDID( f_params.getDID() )
+                                hnote over scheduler: Event(DID) already configured
+                                scheduler --> manager: result (DIA_SUCCESS)
+                            else
+                                scheduler -> scheduler: ++m_changeOfDataIdentifierEventsCount
+                                alt m_changeOfDataIdentifierEventsCount > m_maxNumChangeOfDataIdentifierEvents
+                                    hnote over scheduler: Reached max number of events
+                                    scheduler -> scheduler: --m_changeOfDataIdentifierEventsCount
+                                    scheduler --> manager: result (DIA_E_OUT_OF_RANGE)
+                                else
+                                    scheduler -> scheduler: postEvent( <b>evOnChangeOfDataIdentifier</b>, eventArgs )
+                                end
+                            end
+                        return
+
+                    return
+                end
+            return result: tDiaResult
+        end
+
+        alt DIA_SUCCESS == result
+            handler -> handler++: sendROEPositiveResponse()
+                handler --> Tester: positive response
+            return
+        else
+            handler --> Tester: NRC depending of the processing issue
+        end
+    end
+handler--
+
+...
+
+rnote over scheduler
+    The event object is executed on the EngineManager thread
+    which internally will call acceptEvent( ... ) on the FSM of the scheduler
+end note
+scheduler -> scheduler++: processEvent()
+    scheduler -> fsm++: m_FSM->acceptEvent( <b>evOnChangeOfDataIdentifier</b> )
+        fsm -> scheduler++ : vFsmOnChangeOfDataIdentifier()
+            note over scheduler
+                The new event is added to the 
+                set of event of the scheduler (a new even is configured)
+            end note
+        return
+        alt in Active state
+            alt scheduler is 'marked as pending start'
+                rnote over scheduler
+                    The scheduler is 'marked as pending start' but not actually started,
+                    so now that a new event(first one) was configured we start the scheduler
+                end note
+
+                fsm -> scheduler++: vFsmStartScheduler()
+                    hnote over scheduler: The scheduler is started
+                return
+                
+                fsm -> scheduler++: vFsmUnmarkAsPendingStart()
+                    hnote over scheduler: The scheduler is now started and not 'marked as pending start'
+                return
+            end
+        end
+    return
+return
+
+@enduml

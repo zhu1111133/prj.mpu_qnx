@@ -1,0 +1,27 @@
+import AUTOSAR.StdTypes.bool
+import AUTOSAR.StdTypes.double
+import AUTOSAR.StdTypes.float
+import AUTOSAR.StdTypes.int16_t
+import AUTOSAR.StdTypes.int32_t
+import AUTOSAR.StdTypes.int8_t
+import AUTOSAR.StdTypes.string
+import AUTOSAR.StdTypes.uint16_t
+import AUTOSAR.StdTypes.uint32_t
+import AUTOSAR.StdTypes.uint8_t
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.FileProxyIF1
+import RB.VRTE.PER.APP_DESIGN.INTERFACES.KVSIF1
+
+package RB.VRTE.PER.APP_DESIGN.APP_SWC_TYPE{
+	component ASWC1 {
+		require DB1_R_PORT for KVSIF1
+		require File_R_Port for FileProxyIF1
+	}
+}
+package RB.VRTE.PER.APP_DESIGN.INTERFACES {
+	interface<PerKeyValueStorage> KVSIF1 {
+		minimumSustainedSize = 1024
+		redundancy = REDUNDANT
+		updateStrategy = DELETE
+		dataTypeForSerializationRefs of int8_t
+	}
+}

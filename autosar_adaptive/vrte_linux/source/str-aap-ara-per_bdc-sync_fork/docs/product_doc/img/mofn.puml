@@ -1,0 +1,16 @@
+@startuml
+rectangle "M == 3" as M
+
+rectangle Redundancy {
+  usecase "master" as m0     #palegreen;line:green;
+  rectangle "N == 4" {
+    usecase "copy 1" as c1   #palegreen;line:green;
+    usecase/ "copy 3" as c3  #aliceblue;line:blue;
+    usecase/ "copy 2" as c2  #aliceblue;line:blue;
+    usecase "copy 4" as c4   #palegreen;line:green;
+  }
+}
+m0 <===> M
+c1 <===> M
+c4 <===> M
+@enduml

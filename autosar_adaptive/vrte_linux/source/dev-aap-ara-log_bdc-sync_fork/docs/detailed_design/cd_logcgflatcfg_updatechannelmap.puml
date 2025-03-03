@@ -1,0 +1,16 @@
+@startuml
+actor User
+User -> LogConfigFlatcfg : UpdateLogChannelMap(ctid, mode, cfg_lc)
+LogConfigFlatcfg -> LogConfigFlatcfg : ctx_mode_channels_map_.find(ctid)
+alt ctx_it != ctx_mode_channels_map_.end()
+    LogConfigFlatcfg -> LogConfigFlatcfg : mode_channels_map.find(mode)
+    alt mode_it != mode_channels_map.end()
+        LogConfigFlatcfg -> LogConfigFlatcfg : UpdateExistingLogChannel(mode_it->second, cfg_lc)
+    else        LogConfigFlatcfg -> LogConfigFlatcfg : mode_channels_map.emplace(mode, cfg_lc)
+        LogConfigFlatcfg -> LogConfigFlatcfg : ctx_it->second = mode_channels_map
+    end
+else    LogConfigFlatcfg -> LogConfigFlatcfg : std::unordered_map<LogMode, std::shared_ptr<ILogChannelConfig>> logmode_logchannel
+    LogConfigFlatcfg -> LogConfigFlatcfg : logmode_logchannel.emplace(mode, cfg_lc)
+    LogConfigFlatcfg -> LogConfigFlatcfg : ctx_mode_channels_map_.emplace(ctid, logmode_logchannel)
+end
+@enduml

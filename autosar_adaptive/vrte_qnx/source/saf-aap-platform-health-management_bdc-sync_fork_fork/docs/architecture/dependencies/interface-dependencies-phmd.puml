@@ -1,0 +1,54 @@
+@startuml
+
+package "com-communication-manager" as com {
+    interface "Generated Proxy for RecoveryAction" as Proxy
+}
+
+package core-types {
+    interface "ara::core" as Core
+    interface "InitializationAndShutdown" as Init
+}
+
+package log-framework-if {
+    interface Logger
+}
+
+package flatcfg-lib {
+    interface FlatCfg
+    interface "  PHMEcuCfg\n(generated code)" as PHMFlatBuffer
+}
+
+package EXM {
+    package exm-executionclient-lib {
+        interface ExecutionClient
+    }
+
+    package exm-processstate-client-lib {
+        interface PosixProcess
+        interface ProcessDataBaseClient
+        interface ProcessStateClient
+    }
+
+    package exm-state-client-lib {
+        interface FunctionGroup
+    }
+}
+
+package pipc-sa {
+    interface Socket
+    interface AccessControlList #Gray
+}
+
+artifact "rb-phmd" as PHMD #LightBlue
+
+PHMD ..( FlatCfg : uses
+PHMD ..( PHMFlatBuffer : uses
+PHMD ..( Logger : uses
+PHMD ..( Init : uses
+PHMD ..( Core : uses
+PHMD .right.( EXM : uses
+PHMD ..( Proxy : uses
+PHMD ..( Socket : uses
+PHMD .[#Grey].( AccessControlList  : uses in future
+
+@enduml

@@ -1,0 +1,53 @@
+@startuml
+actor Client
+
+participant StructSerializer
+participant NestedSerializer
+participant PrimitiveSerializer
+
+Client -> StructSerializer: serialize(buffer, maxsize, object)
+StructSerializer -> StructSerializer: computeSerializedSize(object)
+
+activate StructSerializer
+loop for each member
+    StructSerializer -> StructSerializer: computeSerializedSize(member)
+
+    alt Primitive Type?
+        StructSerializer -> PrimitiveSerializer: computeSerializedSize(primitiveMember)
+        activate PrimitiveSerializer
+        PrimitiveSerializer -> PrimitiveSerializer: calculate size
+        deactivate PrimitiveSerializer
+    else
+        StructSerializer -> NestedSerializer: computeSerializedSize(nestedMember)
+        activate NestedSerializer
+        NestedSerializer -> NestedSerializer: compute size of nested member
+        deactivate NestedSerializer
+    end
+end
+StructSerializer -> StructSerializer: complete size computation
+deactivate StructSerializer
+
+ISerializer -> StructSerializer: serialize(buffer, maxsize, object)
+
+activate StructSerializer
+loop for each member
+    StructSerializer -> StructSerializer: compute wire type
+    StructSerializer -> StructSerializer: write TLV tag to buffer
+
+    alt Primitive Type?
+        StructSerializer -> PrimitiveSerializer: serialize(buffer, maxsize, primitiveMember)
+        activate PrimitiveSerializer
+        PrimitiveSerializer -> PrimitiveSerializer: write primitive value to buffer
+        deactivate PrimitiveSerializer
+    else
+        StructSerializer -> NestedSerializer: serialize(buffer, maxsize, nestedMember)
+        activate NestedSerializer
+        NestedSerializer -> NestedSerializer: serialize nested member
+        deactivate NestedSerializer
+    end
+end
+StructSerializer -> StructSerializer: complete serialization
+deactivate StructSerializer
+
+Client <- StructSerializer: serialization result (true/false)
+@enduml

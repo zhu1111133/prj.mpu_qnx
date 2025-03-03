@@ -1,0 +1,22 @@
+@startuml
+title ara::per::ResetKeyValueStorage(instanceSpecifier)
+start
+if (Persistency Initialized?) then (Yes)
+   :Load Configuration;
+   if (Get KVS from instanceSpecifier) then (successful)
+     if (KVS.reset()) then (successful)
+        :Return success;
+        stop
+     else (failed)
+        :Return Error;
+        end
+     endif
+   else (failed)
+      :Return Error;
+      end
+   endif
+else 
+   :ara::core::Abort();
+   end
+endif
+@enduml

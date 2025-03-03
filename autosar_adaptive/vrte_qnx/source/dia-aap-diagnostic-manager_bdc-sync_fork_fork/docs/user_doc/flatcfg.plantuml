@@ -1,0 +1,27 @@
+@startuml
+skinparam rectangle {
+    BorderColor Blue
+    BackgroundColor Blue
+    FontColor White
+}
+
+title Flatcfg flow diagram
+
+rectangle ".arxmls and manifests" as Manifests
+rectangle "ARADIAGD.ecucfgdsl" as Ecucfg
+rectangle "vrte_fs" as VirtualFS
+rectangle "aradiagd_flatcfg.fbs" as FlatBufSchema
+rectangle "aradiagd__prp_class1_SWCL_flatcfg.json" as FlatCfgJSON
+rectangle "flatc compiler" as Compiler
+rectangle "libaradiag_rb_dm__prp_class1_SWCL_flatcfg.bin" as FlatCfgBin
+
+left to right direction
+Manifests --> VirtualFS
+Ecucfg --> VirtualFS
+VirtualFS --> FlatBufSchema
+VirtualFS --> FlatCfgJSON
+FlatBufSchema --> Compiler
+FlatCfgJSON --> Compiler
+Compiler --> FlatCfgBin
+
+@enduml

@@ -1,0 +1,441 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <ADMIN-DATA>
+    <LANGUAGE>EN</LANGUAGE>
+    <USED-LANGUAGES>
+      <L-10 L="EN" xml:space="preserve">English</L-10>
+    </USED-LANGUAGES>
+    <DOC-REVISIONS>
+      <DOC-REVISION>
+        <REVISION-LABEL>2.0.0_CAP_AP_Example;AR20-11</REVISION-LABEL>
+        <ISSUED-BY>RB</ISSUED-BY>
+        <DATE>2020-12-16</DATE>
+      </DOC-REVISION>
+    </DOC-REVISIONS>
+  </ADMIN-DATA>
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>AUTOSAR_Platform</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>ImplementationDataTypes</SHORT-NAME>
+          <LONG-NAME>
+            <L-4 L="EN">AUTOSAR Platform types</L-4>
+          </LONG-NAME>
+          <ELEMENTS>
+            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+              <SHORT-NAME>uint16_t</SHORT-NAME>
+              <CATEGORY>VALUE</CATEGORY>
+              <TYPE-EMITTER>cstdint</TYPE-EMITTER>
+            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+              <SHORT-NAME>uint8_t</SHORT-NAME>
+              <CATEGORY>VALUE</CATEGORY>
+              <TYPE-EMITTER>cstdint</TYPE-EMITTER>
+            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>RBA</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Common</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>CentralElements</SHORT-NAME>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>ApplicationDataTypes</SHORT-NAME>
+                      <ELEMENTS>
+                        <APPLICATION-RECORD-DATA-TYPE>
+                          <SHORT-NAME>Type_AntonStructure4Cpp</SHORT-NAME>
+                          <CATEGORY>STRUCTURE</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="any">
+                              <L-1 L="EN">Example application data type of category STRUCTURE</L-1>
+                              <L-1 L="EN">ARPath /RB/RBA/Common/CentralElements/ApplicationDataTypes/Type_AntonStructure4Cpp</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <SW-DATA-DEF-PROPS>
+                            <SW-DATA-DEF-PROPS-VARIANTS>
+                              <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                <SW-CALIBRATION-ACCESS>READ-ONLY</SW-CALIBRATION-ACCESS>
+                                <SW-IMPL-POLICY>STANDARD</SW-IMPL-POLICY>
+                              </SW-DATA-DEF-PROPS-CONDITIONAL>
+                            </SW-DATA-DEF-PROPS-VARIANTS>
+                          </SW-DATA-DEF-PROPS>
+                          <ELEMENTS>
+                            <APPLICATION-RECORD-ELEMENT>
+                              <SHORT-NAME>Prim8</SHORT-NAME>
+                              <CATEGORY>VALUE</CATEGORY>
+                              <TYPE-TREF DEST="APPLICATION-PRIMITIVE-DATA-TYPE">/RB/RBA/Common/CentralElements/ApplicationDataTypes/Type_Prim8Cpp</TYPE-TREF>
+                            </APPLICATION-RECORD-ELEMENT>
+                            <APPLICATION-RECORD-ELEMENT>
+                              <SHORT-NAME>Prim16</SHORT-NAME>
+                              <CATEGORY>VALUE</CATEGORY>
+                              <TYPE-TREF DEST="APPLICATION-PRIMITIVE-DATA-TYPE">/RB/RBA/Common/CentralElements/ApplicationDataTypes/Type_Prim16Cpp</TYPE-TREF>
+                            </APPLICATION-RECORD-ELEMENT>
+                          </ELEMENTS>
+                        </APPLICATION-RECORD-DATA-TYPE>
+                        <APPLICATION-ARRAY-DATA-TYPE>
+                          <SHORT-NAME>Type_HugoArray4Cpp</SHORT-NAME>
+                          <CATEGORY>ARRAY</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="any">
+                              <L-1 L="EN">Example application data type of category ARRAY</L-1>
+                              <L-1 L="EN">ARPath /RB/RBA/Common/CentralElements/ApplicationDataTypes/Type_HugoArray4Cpp</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <SW-DATA-DEF-PROPS>
+                            <SW-DATA-DEF-PROPS-VARIANTS>
+                              <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                <SW-CALIBRATION-ACCESS>READ-ONLY</SW-CALIBRATION-ACCESS>
+                                <SW-IMPL-POLICY>STANDARD</SW-IMPL-POLICY>
+                              </SW-DATA-DEF-PROPS-CONDITIONAL>
+                            </SW-DATA-DEF-PROPS-VARIANTS>
+                          </SW-DATA-DEF-PROPS>
+                          <ELEMENT>
+                            <SHORT-NAME>Hugo_ArrayElement</SHORT-NAME>
+                            <CATEGORY>VALUE</CATEGORY>
+                            <TYPE-TREF DEST="APPLICATION-PRIMITIVE-DATA-TYPE">/RB/RBA/Common/CentralElements/ApplicationDataTypes/Type_Prim8Cpp</TYPE-TREF>
+                            <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                            <MAX-NUMBER-OF-ELEMENTS SHORT-LABEL="variationPoint">2</MAX-NUMBER-OF-ELEMENTS>
+                          </ELEMENT>
+                        </APPLICATION-ARRAY-DATA-TYPE>
+                        <APPLICATION-PRIMITIVE-DATA-TYPE>
+                          <SHORT-NAME>Type_Prim16Cpp</SHORT-NAME>
+                          <CATEGORY>VALUE</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="any">
+                              <L-1 L="EN">Example application data type of category VALUE</L-1>
+                              <L-1 L="EN">ARPath /RB/RBA/Common/CentralElements/ApplicationDataTypes/Type_Prim16Cpp</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <SW-DATA-DEF-PROPS>
+                            <SW-DATA-DEF-PROPS-VARIANTS>
+                              <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                <SW-CALIBRATION-ACCESS>READ-ONLY</SW-CALIBRATION-ACCESS>
+                                <COMPU-METHOD-REF DEST="COMPU-METHOD">/RB/RBA/Common/CentralElements/CompuMethods/One_To_One</COMPU-METHOD-REF>
+                              </SW-DATA-DEF-PROPS-CONDITIONAL>
+                            </SW-DATA-DEF-PROPS-VARIANTS>
+                          </SW-DATA-DEF-PROPS>
+                        </APPLICATION-PRIMITIVE-DATA-TYPE>
+                        <APPLICATION-PRIMITIVE-DATA-TYPE>
+                          <SHORT-NAME>Type_Prim8Cpp</SHORT-NAME>
+                          <CATEGORY>VALUE</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="any">
+                              <L-1 L="EN">Example application data type of category VALUE</L-1>
+                              <L-1 L="EN">ARPath /RB/RBA/Common/CentralElements/ApplicationDataTypes/Type_Prim8Cpp</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <SW-DATA-DEF-PROPS>
+                            <SW-DATA-DEF-PROPS-VARIANTS>
+                              <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                <SW-CALIBRATION-ACCESS>READ-ONLY</SW-CALIBRATION-ACCESS>
+                                <COMPU-METHOD-REF DEST="COMPU-METHOD">/RB/RBA/Common/CentralElements/CompuMethods/One_To_One</COMPU-METHOD-REF>
+                              </SW-DATA-DEF-PROPS-CONDITIONAL>
+                            </SW-DATA-DEF-PROPS-VARIANTS>
+                          </SW-DATA-DEF-PROPS>
+                        </APPLICATION-PRIMITIVE-DATA-TYPE>
+                        <APPLICATION-PRIMITIVE-DATA-TYPE>
+                          <SHORT-NAME>Type_Text</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="any">
+                              <L-1 L="EN">Example application data type of category STRING</L-1>
+                              <L-1 L="EN">ARPath /RB/RBA/Common/CentralElements/ApplicationDataTypes/Type_Text</L-1>
+                            </P>
+                          </INTRODUCTION>
+                        </APPLICATION-PRIMITIVE-DATA-TYPE>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>CompuMethods</SHORT-NAME>
+                      <ELEMENTS>
+                        <COMPU-METHOD>
+                          <SHORT-NAME>Cylinders</SHORT-NAME>
+                          <CATEGORY>TEXTTABLE</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="any">
+                              <L-1 L="EN">enum fpr 1-4 cylinders in combustion engine (copied from example in TPS Manifest)</L-1>
+                              <L-1 L="EN">ARPath /RB/RBA/Common/CentralElements/CompuMethods/Cylinders</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <COMPU-INTERNAL-TO-PHYS>
+                            <COMPU-SCALES>
+                              <COMPU-SCALE>
+                                <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0</LOWER-LIMIT>
+                                <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0</UPPER-LIMIT>
+                                <COMPU-CONST>
+                                  <VT>Cylinder1</VT>
+                                </COMPU-CONST>
+                              </COMPU-SCALE>
+                              <COMPU-SCALE>
+                                <LOWER-LIMIT INTERVAL-TYPE="CLOSED">1</LOWER-LIMIT>
+                                <UPPER-LIMIT INTERVAL-TYPE="CLOSED">1</UPPER-LIMIT>
+                                <COMPU-CONST>
+                                  <VT>Cylinder2</VT>
+                                </COMPU-CONST>
+                              </COMPU-SCALE>
+                              <COMPU-SCALE>
+                                <LOWER-LIMIT INTERVAL-TYPE="CLOSED">2</LOWER-LIMIT>
+                                <UPPER-LIMIT INTERVAL-TYPE="CLOSED">2</UPPER-LIMIT>
+                                <COMPU-CONST>
+                                  <VT>Cylinder3</VT>
+                                </COMPU-CONST>
+                              </COMPU-SCALE>
+                              <COMPU-SCALE>
+                                <LOWER-LIMIT INTERVAL-TYPE="CLOSED">3</LOWER-LIMIT>
+                                <UPPER-LIMIT INTERVAL-TYPE="CLOSED">3</UPPER-LIMIT>
+                                <COMPU-CONST>
+                                  <VT>Cylinder4</VT>
+                                </COMPU-CONST>
+                              </COMPU-SCALE>
+                            </COMPU-SCALES>
+                          </COMPU-INTERNAL-TO-PHYS>
+                        </COMPU-METHOD>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>DataTypeMappingSets</SHORT-NAME>
+                      <ELEMENTS>
+                        <DATA-TYPE-MAPPING-SET>
+                          <SHORT-NAME>DTMS_rba_Cel4Cpp</SHORT-NAME>
+                          <INTRODUCTION>
+                            <P SI="any">
+                              <L-1 L="EN">Mapping of application to C++ implementation data types</L-1>
+                              <L-1 L="EN">ARPath /RB/RBA/Common/DataTypeMappingSets/DTMS_rba_Cel4Cpp</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <DATA-TYPE-MAPS>
+                            <DATA-TYPE-MAP>
+                              <APPLICATION-DATA-TYPE-REF DEST="APPLICATION-RECORD-DATA-TYPE">/RB/RBA/Common/CentralElements/ApplicationDataTypes/Type_AntonStructure4Cpp</APPLICATION-DATA-TYPE-REF>
+                              <IMPLEMENTATION-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_AntonStructure4Cpp</IMPLEMENTATION-DATA-TYPE-REF>
+                            </DATA-TYPE-MAP>
+                            <DATA-TYPE-MAP>
+                              <APPLICATION-DATA-TYPE-REF DEST="APPLICATION-ARRAY-DATA-TYPE">/RB/RBA/Common/CentralElements/ApplicationDataTypes/Type_HugoArray4Cpp</APPLICATION-DATA-TYPE-REF>
+                              <IMPLEMENTATION-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_HugoArray4Cpp</IMPLEMENTATION-DATA-TYPE-REF>
+                            </DATA-TYPE-MAP>
+                            <DATA-TYPE-MAP>
+                              <APPLICATION-DATA-TYPE-REF DEST="APPLICATION-PRIMITIVE-DATA-TYPE">/RB/RBA/Common/CentralElements/ApplicationDataTypes/Type_Prim16Cpp</APPLICATION-DATA-TYPE-REF>
+                              <IMPLEMENTATION-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_Prim16Cpp</IMPLEMENTATION-DATA-TYPE-REF>
+                            </DATA-TYPE-MAP>
+                            <DATA-TYPE-MAP>
+                              <APPLICATION-DATA-TYPE-REF DEST="APPLICATION-PRIMITIVE-DATA-TYPE">/RB/RBA/Common/CentralElements/ApplicationDataTypes/Type_Prim8Cpp</APPLICATION-DATA-TYPE-REF>
+                              <IMPLEMENTATION-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_Prim8Cpp</IMPLEMENTATION-DATA-TYPE-REF>
+                            </DATA-TYPE-MAP>
+                            <DATA-TYPE-MAP>
+                              <APPLICATION-DATA-TYPE-REF DEST="APPLICATION-PRIMITIVE-DATA-TYPE">/RB/RBA/Common/CentralElements/ApplicationDataTypes/Type_Text</APPLICATION-DATA-TYPE-REF>
+                              <IMPLEMENTATION-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_Text</IMPLEMENTATION-DATA-TYPE-REF>
+                            </DATA-TYPE-MAP>
+                          </DATA-TYPE-MAPS>
+                        </DATA-TYPE-MAPPING-SET>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>ImplementationDataTypes</SHORT-NAME>
+                      <ELEMENTS>
+                        <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                          <SHORT-NAME>Type_AntonStructure4Cpp</SHORT-NAME>
+                          <CATEGORY>STRUCTURE</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="any">
+                              <L-1 L="EN">Example C++ implemention data type of category STRUCTURE</L-1>
+                              <L-1 L="EN">ARPath /RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_AntonStructure4Cpp</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <NAMESPACES>
+                            <SYMBOL-PROPS>
+                              <SHORT-NAME>com</SHORT-NAME>
+                              <SYMBOL>com</SYMBOL>
+                            </SYMBOL-PROPS>
+                            <SYMBOL-PROPS>
+                              <SHORT-NAME>bosch</SHORT-NAME>
+                              <SYMBOL>bosch</SYMBOL>
+                            </SYMBOL-PROPS>
+                            <SYMBOL-PROPS>
+                              <SHORT-NAME>examples</SHORT-NAME>
+                              <SYMBOL>examples</SYMBOL>
+                            </SYMBOL-PROPS>
+                            <SYMBOL-PROPS>
+                              <SHORT-NAME>example2</SHORT-NAME>
+                              <SYMBOL>example2</SYMBOL>
+                            </SYMBOL-PROPS>
+                          </NAMESPACES>
+                          <SUB-ELEMENTS>
+                            <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                              <SHORT-NAME>Prim8</SHORT-NAME>
+                              <CATEGORY>TYPE_REFERENCE</CATEGORY>
+                              <IS-OPTIONAL>false</IS-OPTIONAL>
+                              <TYPE-REFERENCE>
+                                <INPLACE>false</INPLACE>
+                                <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_Prim8Cpp</TYPE-REFERENCE-REF>
+                              </TYPE-REFERENCE>
+                            </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                            <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                              <SHORT-NAME>Prim16</SHORT-NAME>
+                              <CATEGORY>TYPE_REFERENCE</CATEGORY>
+                              <IS-OPTIONAL>false</IS-OPTIONAL>
+                              <TYPE-REFERENCE>
+                                <INPLACE>false</INPLACE>
+                                <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_Prim16Cpp</TYPE-REFERENCE-REF>
+                              </TYPE-REFERENCE>
+                            </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                          </SUB-ELEMENTS>
+                          <TYPE-EMITTER>TYPE-EMITTER-ARA</TYPE-EMITTER>
+                        </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                        <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                          <SHORT-NAME>Type_CylindersCpp</SHORT-NAME>
+                          <CATEGORY>TYPE_REFERENCE</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="any">
+                              <L-1 L="EN">Example C++ implemention data type for an enum (based on std::</L-1>
+                              <L-1 L="EN">ARPath /RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_CylindersCpp</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <SW-DATA-DEF-PROPS>
+                            <SW-DATA-DEF-PROPS-VARIANTS>
+                              <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                <COMPU-METHOD-REF DEST="COMPU-METHOD">/RB/RBA/Common/CentralElements/CompuMethods/Cylinders</COMPU-METHOD-REF>
+                              </SW-DATA-DEF-PROPS-CONDITIONAL>
+                            </SW-DATA-DEF-PROPS-VARIANTS>
+                          </SW-DATA-DEF-PROPS>
+                          <NAMESPACES>
+                            <SYMBOL-PROPS>
+                              <SHORT-NAME>com</SHORT-NAME>
+                              <SYMBOL>com</SYMBOL>
+                            </SYMBOL-PROPS>
+                            <SYMBOL-PROPS>
+                              <SHORT-NAME>bosch</SHORT-NAME>
+                              <SYMBOL>bosch</SYMBOL>
+                            </SYMBOL-PROPS>
+                            <SYMBOL-PROPS>
+                              <SHORT-NAME>examples</SHORT-NAME>
+                              <SYMBOL>examples</SYMBOL>
+                            </SYMBOL-PROPS>
+                            <SYMBOL-PROPS>
+                              <SHORT-NAME>example2</SHORT-NAME>
+                              <SYMBOL>example2</SYMBOL>
+                            </SYMBOL-PROPS>
+                          </NAMESPACES>
+                          <TYPE-EMITTER>TYPE-EMITTER-ARA</TYPE-EMITTER>
+                          <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR_Platform/ImplementationDataTypes/uint8_t</TYPE-REFERENCE-REF>
+                        </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                        <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                          <SHORT-NAME>Type_HugoArray4Cpp</SHORT-NAME>
+                          <CATEGORY>ARRAY</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="any">
+                              <L-1 L="EN">Example C++ implemention data type of category ARRAY</L-1>
+                              <L-1 L="EN">ARPath /RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_HugoArray4Cpp</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <ARRAY-SIZE>2</ARRAY-SIZE>
+                          <NAMESPACES>
+                            <SYMBOL-PROPS>
+                              <SHORT-NAME>com</SHORT-NAME>
+                              <SYMBOL>com</SYMBOL>
+                            </SYMBOL-PROPS>
+                            <SYMBOL-PROPS>
+                              <SHORT-NAME>bosch</SHORT-NAME>
+                              <SYMBOL>bosch</SYMBOL>
+                            </SYMBOL-PROPS>
+                            <SYMBOL-PROPS>
+                              <SHORT-NAME>examples</SHORT-NAME>
+                              <SYMBOL>examples</SYMBOL>
+                            </SYMBOL-PROPS>
+                            <SYMBOL-PROPS>
+                              <SHORT-NAME>example2</SHORT-NAME>
+                              <SYMBOL>example2</SYMBOL>
+                            </SYMBOL-PROPS>
+                          </NAMESPACES>
+                          <TEMPLATE-ARGUMENTS>
+                            <CPP-TEMPLATE-ARGUMENT>
+                              <INPLACE>false</INPLACE>
+                              <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_Prim8Cpp</TEMPLATE-TYPE-REF>
+                            </CPP-TEMPLATE-ARGUMENT>
+                          </TEMPLATE-ARGUMENTS>
+                          <TYPE-EMITTER>TYPE-EMITTER-ARA</TYPE-EMITTER>
+                        </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                        <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                          <SHORT-NAME>Type_Prim16Cpp</SHORT-NAME>
+                          <CATEGORY>TYPE_REFERENCE</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="any">
+                              <L-1 L="EN">Example C++ implemention data type of category TYPE_REFERENCE (points to platform standard implementation type)</L-1>
+                              <L-1 L="EN">ARPath /RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_Prim16Cpp</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <NAMESPACES>
+                            <SYMBOL-PROPS>
+                              <SHORT-NAME>com</SHORT-NAME>
+                              <SYMBOL>com</SYMBOL>
+                            </SYMBOL-PROPS>
+                            <SYMBOL-PROPS>
+                              <SHORT-NAME>bosch</SHORT-NAME>
+                              <SYMBOL>bosch</SYMBOL>
+                            </SYMBOL-PROPS>
+                            <SYMBOL-PROPS>
+                              <SHORT-NAME>examples</SHORT-NAME>
+                              <SYMBOL>examples</SYMBOL>
+                            </SYMBOL-PROPS>
+                            <SYMBOL-PROPS>
+                              <SHORT-NAME>example2</SHORT-NAME>
+                              <SYMBOL>example2</SYMBOL>
+                            </SYMBOL-PROPS>
+                          </NAMESPACES>
+                          <TYPE-EMITTER>TYPE-EMITTER-ARA</TYPE-EMITTER>
+                          <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR_Platform/ImplementationDataTypes/uint16_t</TYPE-REFERENCE-REF>
+                        </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                        <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                          <SHORT-NAME>Type_Prim8Cpp</SHORT-NAME>
+                          <CATEGORY>TYPE_REFERENCE</CATEGORY>
+                          <INTRODUCTION>
+                            <P SI="any">
+                              <L-1 L="EN">Example C++ implemention data type of category TYPE_REFERENCE (points to platform standard implementation type)</L-1>
+                              <L-1 L="EN">ARPath /RB/RBA/Common/CentralElements/ImplementationDataTypes/Type_Prim8Cpp</L-1>
+                            </P>
+                          </INTRODUCTION>
+                          <NAMESPACES>
+                            <SYMBOL-PROPS>
+                              <SHORT-NAME>com</SHORT-NAME>
+                              <SYMBOL>com</SYMBOL>
+                            </SYMBOL-PROPS>
+                            <SYMBOL-PROPS>
+                              <SHORT-NAME>bosch</SHORT-NAME>
+                              <SYMBOL>bosch</SYMBOL>
+                            </SYMBOL-PROPS>
+                            <SYMBOL-PROPS>
+                              <SHORT-NAME>examples</SHORT-NAME>
+                              <SYMBOL>examples</SYMBOL>
+                            </SYMBOL-PROPS>
+                            <SYMBOL-PROPS>
+                              <SHORT-NAME>example2</SHORT-NAME>
+                              <SYMBOL>example2</SYMBOL>
+                            </SYMBOL-PROPS>
+                          </NAMESPACES>
+                          <TYPE-EMITTER>TYPE-EMITTER-ARA</TYPE-EMITTER>
+                          <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR_Platform/ImplementationDataTypes/uint8_t</TYPE-REFERENCE-REF>
+                        </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                        <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                          <SHORT-NAME>Type_Text</SHORT-NAME>
+                          <CATEGORY>STRING</CATEGORY>
+                        </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

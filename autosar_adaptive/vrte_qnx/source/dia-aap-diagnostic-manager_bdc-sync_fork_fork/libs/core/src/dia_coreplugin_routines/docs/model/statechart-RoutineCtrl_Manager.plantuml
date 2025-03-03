@@ -1,0 +1,57 @@
+' \copyright  (c) 2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+'
+@startuml
+
+title Fsm RoutineCtrlManager
+
+state TopLevel {
+    TopLevel : evIdle / / Idle
+    TopLevel : evTimeout / vFsmHandleTimeout / Idle
+    TopLevel : evRoutineUpdate / vFsmRoutineUpdate
+    TopLevel : evInformListener
+    TopLevel : evInformListener / vFsmInformListener
+
+    [*] --> Idle
+
+    ' State Idle
+    '
+    state Idle {
+        Idle : entry / vFsmReset
+        Idle : evTerminateAllRoutines
+        Idle : evIdle
+    }
+    Idle --> StartRoutine : evStartRoutine/\n vFsmStartRoutine
+
+    ' State StartRoutine
+    '
+    state StartRoutine {
+        StartRoutine : defer / evTerminateAllRoutines
+        StartRoutine : defer / evStartRoutine
+    }
+    StartRoutine ----> ActiveIdle : evRoutineUpdate/\n vFsmRoutineUpdate
+    StartRoutine ----> ActiveIdle : evRoutineCanceled/\n vFsmHandleRoutineCanceled
+
+    ' State ActiveIdle
+    '
+    state ActiveIdle {
+        ActiveIdle : evRoutineActivated / vFsmAddRoutine
+    }
+    ActiveIdle ----> TerminateRoutines : evStopRoutine/\n vFsmStopRoutine
+    ActiveIdle ----> TerminateRoutines : evTerminateAllRoutines/\n vFsmCollectRoutines, vFsmStopNextRoutine
+    ActiveIdle ----> StartRoutine : evStartRoutine/\n vFsmStartRoutine
+
+    ' State TerminateRoutines
+    '
+    state TerminateRoutines {
+        TerminateRoutines : evRoutineDeactivated / vFsmRemoveRoutine / evCheckRoutines
+        TerminateRoutines : evCheckRoutines [bFsmIsNoRoutineActive] / evNoRoutineActive
+        TerminateRoutines : evCheckRoutines [!bFsmIsNoRoutineActive] / vFsmStopNextRoutine
+        TerminateRoutines : evNoRoutineActive / vFsmResetCurrentToBeStartedRoutineDelayed
+        TerminateRoutines : evNoRoutineActive / vFsmInit
+        TerminateRoutines : evTimerExpired / vFsmHandleTimerExpired
+    }
+    TerminateRoutines -----> ActiveIdle : evNoRoutineActive/\n [bFsmCurrentToBeRemovedRoutinesEmpty && bFsmCurrentToBeStartedRoutineDelayed]\n / vFsmResetCurrentToBeStartedRoutineDelayed / evStartRoutine
+    TerminateRoutines -----> Idle : evNoRoutineActive/\n [!bFsmCurrentToBeRemovedRoutinesEmpty || !bFsmCurrentToBeStartedRoutineDelayed] \n / vFsmInit
+}
+
+@enduml

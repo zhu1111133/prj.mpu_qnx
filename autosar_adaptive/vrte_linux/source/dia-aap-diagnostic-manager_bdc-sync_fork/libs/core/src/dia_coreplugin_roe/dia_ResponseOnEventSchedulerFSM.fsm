@@ -1,0 +1,40 @@
+FSMName dia_ResponseOnEventSchedulerFSM
+Context dia_ResponseOnEventSchedulerFSMContext
+Initial TopLevel { }
+Version Diagnosis Response On Event State Machine 0.1 06/2022
+Copyright (c) 2022 Robert Bosch GmbH. All rights reserved.
+{
+   (TopLevel)
+   [
+      //<trigger>                  <NextState>            <event>
+      Default                         Idle                  {}
+   ]                                                      
+   {                                       
+      //<trigger>                  <NextState>            <guard>           <event>                         <action>
+      evIdle                          Idle                  {}                {}                               {}
+   }
+                         
+   Idle : TopLevel
+   [ 
+   ]
+   {
+      //<trigger>                <NextState>              <guard>           <event>                         <action>
+      evStart                     Active             { bHasAnyEvents }        {}                      { vFsmStartScheduler }
+      evStart                     Active                    {}                {}                      { vFsmMarkAsPendingStart }
+      evStop                      *                         {}                {}                               {}      
+      evOnChangeOfDataIdentifier  *                         {}                {}                 { vFsmOnChangeOfDataIdentifier }      
+      evClear                     *                         {}                {}                         { vFsmOnClear }      
+   }
+
+   Active : TopLevel
+   [
+   ]
+   {
+      //<trigger>                <NextState>              <guard>                <event>                                            <action>
+      evStart                     *                          {}                     {}                                                 {}
+      evStop                      Idle                       {}                     {}                                        { vFsmStopScheduler }
+      evOnChangeOfDataIdentifier  *                { bIsMarkedAsPendingStart }      {}           { vFsmStartScheduler vFsmUnmarkAsPendingStart vFsmOnChangeOfDataIdentifier }      
+      evOnChangeOfDataIdentifier  *                          {}                     {}                                  { vFsmOnChangeOfDataIdentifier }      
+      evClear                     *                          {}                  { evStop }                                      { vFsmOnClear }      
+   }     
+}

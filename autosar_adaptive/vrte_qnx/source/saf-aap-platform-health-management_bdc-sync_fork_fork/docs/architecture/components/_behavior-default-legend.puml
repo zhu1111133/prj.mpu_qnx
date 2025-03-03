@@ -1,0 +1,14 @@
+@startuml
+
+skinparam legend {
+  backgroundColor #GhostWhite
+  entrySeparator #GhostWhite
+}
+
+legend bottom right
+  <#GhostWhite,#GhostWhite>|     |= Legend |
+  |<#WhiteSmoke>   | lib internal activities|
+  |<#palegreen>  | activities invoked by user|
+endlegend
+
+@enduml

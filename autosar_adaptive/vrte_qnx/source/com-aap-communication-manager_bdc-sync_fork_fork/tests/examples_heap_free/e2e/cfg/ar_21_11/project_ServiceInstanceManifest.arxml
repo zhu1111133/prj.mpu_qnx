@@ -1,0 +1,548 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <ELEMENTS>
+            <SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG>
+              <SHORT-NAME>SomeipSdClientEventGroupTimingConfig</SHORT-NAME>
+              <REQUEST-RESPONSE-DELAY>
+                <MAX-VALUE>0.41</MAX-VALUE>
+                <MIN-VALUE>0.4</MIN-VALUE>
+              </REQUEST-RESPONSE-DELAY>
+              <TIME-TO-LIVE>23</TIME-TO-LIVE>
+            </SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG>
+          </ELEMENTS>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInstanceToMachineMappings</SHORT-NAME>
+              <ELEMENTS>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>FS1_RequiredInstance</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/E2E_RequiredInstance</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS1/Machine_FS1_ECC/FS1_Example_SSITMM_udpPort_27268</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>FS2_ProvidedInstance</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/E2E_ProvidedInstance</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/com/testing/MachineDesigns/MachineDesign_FS2/Machine_FS2_ECC/FS2_Example_SSITMM_udpPort_27268</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInstances</SHORT-NAME>
+              <ELEMENTS>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>E2E_RequiredInstance</SHORT-NAME>
+                  <E-2-E-EVENT-PROTECTION-PROPSS>
+                    <END-2-END-EVENT-PROTECTION-PROPS>
+                      <SHORT-NAME>ProtectMe_Profile4_E2EProps</SHORT-NAME>
+                      <DATA-IDS>
+                        <DATA-ID>1120</DATA-ID>
+                      </DATA-IDS>
+                      <E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/RB/VRTE/E2EProfileConfigurationSets/project_ServiceInstanceManifest_E2EProfileConfigurationSet/Machine_FS2_IDataE2EProtection_PSSI_ProtectMe_Profile4_E2EProfile</E-2-E-PROFILE-CONFIGURATION-REF>
+                      <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/ProtectMe_Profile4_DEP</EVENT-REF>
+                      <MAX-DATA-LENGTH>32768</MAX-DATA-LENGTH>
+                      <MIN-DATA-LENGTH>96</MIN-DATA-LENGTH>
+                    </END-2-END-EVENT-PROTECTION-PROPS>
+                    <END-2-END-EVENT-PROTECTION-PROPS>
+                      <SHORT-NAME>ProtectMe_Profile7_E2EProps</SHORT-NAME>
+                      <DATA-IDS>
+                        <DATA-ID>1121</DATA-ID>
+                      </DATA-IDS>
+                      <E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/RB/VRTE/E2EProfileConfigurationSets/project_ServiceInstanceManifest_E2EProfileConfigurationSet/Machine_FS2_IDataE2EProtection_PSSI_ProtectMe_Profile7_E2EProfile</E-2-E-PROFILE-CONFIGURATION-REF>
+                      <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/ProtectMe_Profile7_DEP</EVENT-REF>
+                      <MAX-DATA-LENGTH>32768</MAX-DATA-LENGTH>
+                      <MIN-DATA-LENGTH>160</MIN-DATA-LENGTH>
+                    </END-2-END-EVENT-PROTECTION-PROPS>
+                    <END-2-END-EVENT-PROTECTION-PROPS>
+                      <SHORT-NAME>ProtectMe_Profile5_E2EProps</SHORT-NAME>
+                      <DATA-IDS>
+                        <DATA-ID>1122</DATA-ID>
+                      </DATA-IDS>
+                      <DATA-LENGTH>520</DATA-LENGTH>
+                      <E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/RB/VRTE/E2EProfileConfigurationSets/project_ServiceInstanceManifest_E2EProfileConfigurationSet/Machine_FS2_IDataE2EProtection_PSSI_ProtectMe_Profile5_E2EProfile</E-2-E-PROFILE-CONFIGURATION-REF>
+                      <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/ProtectMe_Profile5_DEP</EVENT-REF>
+                    </END-2-END-EVENT-PROTECTION-PROPS>
+                    <END-2-END-EVENT-PROTECTION-PROPS>
+                      <SHORT-NAME>ProtectMe_Profile6_E2EProps</SHORT-NAME>
+                      <DATA-IDS>
+                        <DATA-ID>1123</DATA-ID>
+                      </DATA-IDS>
+                      <E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/RB/VRTE/E2EProfileConfigurationSets/project_ServiceInstanceManifest_E2EProfileConfigurationSet/Machine_FS2_IDataE2EProtection_PSSI_ProtectMe_Profile6_E2EProfile</E-2-E-PROFILE-CONFIGURATION-REF>
+                      <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/ProtectMe_Profile6_DEP</EVENT-REF>
+                      <MAX-DATA-LENGTH>32768</MAX-DATA-LENGTH>
+                      <MIN-DATA-LENGTH>504</MIN-DATA-LENGTH>
+                    </END-2-END-EVENT-PROTECTION-PROPS>
+                    <END-2-END-EVENT-PROTECTION-PROPS>
+                      <SHORT-NAME>ProtectMe_Profile11DataModeNibble_E2EProps</SHORT-NAME>
+                      <DATA-IDS>
+                        <DATA-ID>1124</DATA-ID>
+                      </DATA-IDS>
+                      <DATA-LENGTH>512</DATA-LENGTH>
+                      <E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/RB/VRTE/E2EProfileConfigurationSets/project_ServiceInstanceManifest_E2EProfileConfigurationSet/Machine_FS2_IDataE2EProtection_PSSI_ProtectMe_Profile11DataModeNibble_E2EProfile</E-2-E-PROFILE-CONFIGURATION-REF>
+                      <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/ProtectMe_Profile11DataModeNibble_DEP</EVENT-REF>
+                    </END-2-END-EVENT-PROTECTION-PROPS>
+                    <END-2-END-EVENT-PROTECTION-PROPS>
+                      <SHORT-NAME>ProtectMe_Profile11DataModeBoth_E2EProps</SHORT-NAME>
+                      <DATA-IDS>
+                        <DATA-ID>1125</DATA-ID>
+                      </DATA-IDS>
+                      <DATA-LENGTH>512</DATA-LENGTH>
+                      <E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/RB/VRTE/E2EProfileConfigurationSets/project_ServiceInstanceManifest_E2EProfileConfigurationSet/Machine_FS2_IDataE2EProtection_PSSI_ProtectMe_Profile11DataModeBoth_E2EProfile</E-2-E-PROFILE-CONFIGURATION-REF>
+                      <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/ProtectMe_Profile11DataModeBoth_DEP</EVENT-REF>
+                    </END-2-END-EVENT-PROTECTION-PROPS>
+                  </E-2-E-EVENT-PROTECTION-PROPSS>
+                  <E-2-E-METHOD-PROTECTION-PROPSS>
+                    <END-2-END-METHOD-PROTECTION-PROPS>
+                      <SHORT-NAME>Profile4m_E2EProps</SHORT-NAME>
+                      <DATA-IDS>
+                        <DATA-ID>2120</DATA-ID>
+                      </DATA-IDS>
+                      <E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/RB/VRTE/E2EProfileConfigurationSets/project_ServiceInstanceManifest_E2EProfileConfigurationSet/Machine_FS2_IDataE2EProtection_PSSI_ProtectMe_Profile4m_E2EProfile</E-2-E-PROFILE-CONFIGURATION-REF>
+                      <MAX-DATA-LENGTH>32768</MAX-DATA-LENGTH>
+                      <METHOD-REF DEST="SOMEIP-METHOD-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/IsEvenMethod</METHOD-REF>
+                      <MIN-DATA-LENGTH>128</MIN-DATA-LENGTH>
+                    </END-2-END-METHOD-PROTECTION-PROPS>
+                  </E-2-E-METHOD-PROTECTION-PROPSS>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup1</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/SomeipEventGroup1</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/RB/VRTE/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup2</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/SomeipEventGroup2</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/RB/VRTE/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup3</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/SomeipEventGroup3</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/RB/VRTE/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup4</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/SomeipEventGroup4</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/RB/VRTE/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/RB/VRTE/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipRequiredEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/SomeipEventGroup6</EVENT-GROUP-REF>
+                      <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/RB/VRTE/SomeipSdClientEventGroupTimingConfig</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-MINOR-VERSION>0</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>1337</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/RB/VRTE/SomeipSdTimingConfigs/Machine_FS1_IDataE2EProtection_SSDCSIC</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>MINIMUM-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>E2E_ProvidedInstance</SHORT-NAME>
+                  <E-2-E-EVENT-PROTECTION-PROPSS>
+                    <END-2-END-EVENT-PROTECTION-PROPS>
+                      <SHORT-NAME>ProtectMe_Profile4_E2EProps</SHORT-NAME>
+                      <DATA-IDS>
+                        <DATA-ID>1120</DATA-ID>
+                      </DATA-IDS>
+                      <E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/RB/VRTE/E2EProfileConfigurationSets/project_ServiceInstanceManifest_E2EProfileConfigurationSet/Machine_FS2_IDataE2EProtection_PSSI_ProtectMe_Profile4_E2EProfile</E-2-E-PROFILE-CONFIGURATION-REF>
+                      <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/ProtectMe_Profile4_DEP</EVENT-REF>
+                      <MAX-DATA-LENGTH>32768</MAX-DATA-LENGTH>
+                      <MIN-DATA-LENGTH>96</MIN-DATA-LENGTH>
+                    </END-2-END-EVENT-PROTECTION-PROPS>
+                    <END-2-END-EVENT-PROTECTION-PROPS>
+                      <SHORT-NAME>ProtectMe_Profile7_E2EProps</SHORT-NAME>
+                      <DATA-IDS>
+                        <DATA-ID>1121</DATA-ID>
+                      </DATA-IDS>
+                      <E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/RB/VRTE/E2EProfileConfigurationSets/project_ServiceInstanceManifest_E2EProfileConfigurationSet/Machine_FS2_IDataE2EProtection_PSSI_ProtectMe_Profile7_E2EProfile</E-2-E-PROFILE-CONFIGURATION-REF>
+                      <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/ProtectMe_Profile7_DEP</EVENT-REF>
+                      <MAX-DATA-LENGTH>32768</MAX-DATA-LENGTH>
+                      <MIN-DATA-LENGTH>160</MIN-DATA-LENGTH>
+                    </END-2-END-EVENT-PROTECTION-PROPS>
+                    <END-2-END-EVENT-PROTECTION-PROPS>
+                      <SHORT-NAME>ProtectMe_Profile5_E2EProps</SHORT-NAME>
+                      <DATA-IDS>
+                        <DATA-ID>1122</DATA-ID>
+                      </DATA-IDS>
+                      <DATA-LENGTH>520</DATA-LENGTH>
+                      <E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/RB/VRTE/E2EProfileConfigurationSets/project_ServiceInstanceManifest_E2EProfileConfigurationSet/Machine_FS2_IDataE2EProtection_PSSI_ProtectMe_Profile5_E2EProfile</E-2-E-PROFILE-CONFIGURATION-REF>
+                      <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/ProtectMe_Profile5_DEP</EVENT-REF>
+                    </END-2-END-EVENT-PROTECTION-PROPS>
+                    <END-2-END-EVENT-PROTECTION-PROPS>
+                      <SHORT-NAME>ProtectMe_Profile6_E2EProps</SHORT-NAME>
+                      <DATA-IDS>
+                        <DATA-ID>1123</DATA-ID>
+                      </DATA-IDS>
+                      <E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/RB/VRTE/E2EProfileConfigurationSets/project_ServiceInstanceManifest_E2EProfileConfigurationSet/Machine_FS2_IDataE2EProtection_PSSI_ProtectMe_Profile6_E2EProfile</E-2-E-PROFILE-CONFIGURATION-REF>
+                      <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/ProtectMe_Profile6_DEP</EVENT-REF>
+                      <MAX-DATA-LENGTH>32768</MAX-DATA-LENGTH>
+                      <MIN-DATA-LENGTH>504</MIN-DATA-LENGTH>
+                    </END-2-END-EVENT-PROTECTION-PROPS>
+                    <END-2-END-EVENT-PROTECTION-PROPS>
+                      <SHORT-NAME>ProtectMe_Profile11DataModeNibble_E2EProps</SHORT-NAME>
+                      <DATA-IDS>
+                        <DATA-ID>1124</DATA-ID>
+                      </DATA-IDS>
+                      <DATA-LENGTH>512</DATA-LENGTH>
+                      <E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/RB/VRTE/E2EProfileConfigurationSets/project_ServiceInstanceManifest_E2EProfileConfigurationSet/Machine_FS2_IDataE2EProtection_PSSI_ProtectMe_Profile11DataModeNibble_E2EProfile</E-2-E-PROFILE-CONFIGURATION-REF>
+                      <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/ProtectMe_Profile11DataModeNibble_DEP</EVENT-REF>
+                    </END-2-END-EVENT-PROTECTION-PROPS>
+                    <END-2-END-EVENT-PROTECTION-PROPS>
+                      <SHORT-NAME>ProtectMe_Profile11DataModeBoth_E2EProps</SHORT-NAME>
+                      <DATA-IDS>
+                        <DATA-ID>1125</DATA-ID>
+                      </DATA-IDS>
+                      <DATA-LENGTH>512</DATA-LENGTH>
+                      <E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/RB/VRTE/E2EProfileConfigurationSets/project_ServiceInstanceManifest_E2EProfileConfigurationSet/Machine_FS2_IDataE2EProtection_PSSI_ProtectMe_Profile11DataModeBoth_E2EProfile</E-2-E-PROFILE-CONFIGURATION-REF>
+                      <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/ProtectMe_Profile11DataModeBoth_DEP</EVENT-REF>
+                    </END-2-END-EVENT-PROTECTION-PROPS>
+                  </E-2-E-EVENT-PROTECTION-PROPSS>
+                  <E-2-E-METHOD-PROTECTION-PROPSS>
+                    <END-2-END-METHOD-PROTECTION-PROPS>
+                      <SHORT-NAME>Profile4m_E2EProps</SHORT-NAME>
+                      <DATA-IDS>
+                        <DATA-ID>2120</DATA-ID>
+                      </DATA-IDS>
+                      <E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/RB/VRTE/E2EProfileConfigurationSets/project_ServiceInstanceManifest_E2EProfileConfigurationSet/Machine_FS2_IDataE2EProtection_PSSI_ProtectMe_Profile4m_E2EProfile</E-2-E-PROFILE-CONFIGURATION-REF>
+                      <MAX-DATA-LENGTH>32768</MAX-DATA-LENGTH>
+                      <METHOD-REF DEST="SOMEIP-METHOD-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/IsEvenMethod</METHOD-REF>
+                      <MIN-DATA-LENGTH>128</MIN-DATA-LENGTH>
+                    </END-2-END-METHOD-PROTECTION-PROPS>
+                  </E-2-E-METHOD-PROTECTION-PROPSS>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <PROVIDED-EVENT-GROUPS>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipProvidedEventGroup1</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/SomeipEventGroup1</EVENT-GROUP-REF>
+                      <EVENT-MULTICAST-UDP-PORT>0</EVENT-MULTICAST-UDP-PORT>
+                      <MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipProvidedEventGroup2</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/SomeipEventGroup2</EVENT-GROUP-REF>
+                      <EVENT-MULTICAST-UDP-PORT>0</EVENT-MULTICAST-UDP-PORT>
+                      <MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipProvidedEventGroup3</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/SomeipEventGroup3</EVENT-GROUP-REF>
+                      <EVENT-MULTICAST-UDP-PORT>0</EVENT-MULTICAST-UDP-PORT>
+                      <MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipProvidedEventGroup4</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/SomeipEventGroup4</EVENT-GROUP-REF>
+                      <EVENT-MULTICAST-UDP-PORT>0</EVENT-MULTICAST-UDP-PORT>
+                      <MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipProvidedEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/SomeipEventGroup5</EVENT-GROUP-REF>
+                      <EVENT-MULTICAST-UDP-PORT>0</EVENT-MULTICAST-UDP-PORT>
+                      <MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>SomeipProvidedEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/SomeipEventGroup6</EVENT-GROUP-REF>
+                      <EVENT-MULTICAST-UDP-PORT>0</EVENT-MULTICAST-UDP-PORT>
+                      <MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                  </PROVIDED-EVENT-GROUPS>
+                  <SD-SERVER-CONFIG-REF DEST="SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG">/RB/VRTE/SomeipSdTimingConfigs/Machine_FS2_IDataE2EProtection_SSDSSIC</SD-SERVER-CONFIG-REF>
+                  <SERVICE-INSTANCE-ID>1337</SERVICE-INSTANCE-ID>
+                </PROVIDED-SOMEIP-SERVICE-INSTANCE>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInterfaceDeployments</SHORT-NAME>
+              <ELEMENTS>
+                <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>E2E_Interface</SHORT-NAME>
+                  <EVENT-DEPLOYMENTS>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>ProtectMe_Profile4_DEP</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/vrte/com/examples/E2E_Example/event_p4</EVENT-REF>
+                      <EVENT-ID>1</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>ProtectMe_Profile5_DEP</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/vrte/com/examples/E2E_Example/event_p5</EVENT-REF>
+                      <EVENT-ID>3</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>ProtectMe_Profile6_DEP</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/vrte/com/examples/E2E_Example/event_p6</EVENT-REF>
+                      <EVENT-ID>4</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>ProtectMe_Profile7_DEP</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/vrte/com/examples/E2E_Example/event_p7</EVENT-REF>
+                      <EVENT-ID>2</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>ProtectMe_Profile11DataModeNibble_DEP</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/vrte/com/examples/E2E_Example/event_p11_nibble</EVENT-REF>
+                      <EVENT-ID>5</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>ProtectMe_Profile11DataModeBoth_DEP</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/vrte/com/examples/E2E_Example/event_p11_both</EVENT-REF>
+                      <EVENT-ID>6</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                  </EVENT-DEPLOYMENTS>
+                  <METHOD-DEPLOYMENTS>
+                    <SOMEIP-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>IsEvenMethod</SHORT-NAME>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/vrte/com/examples/E2E_Example/isEven</METHOD-REF>
+                      <METHOD-ID>1</METHOD-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-METHOD-DEPLOYMENT>
+                  </METHOD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/vrte/com/examples/E2E_Example</SERVICE-INTERFACE-REF>
+                  <EVENT-GROUPS>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>SomeipEventGroup1</SHORT-NAME>
+                      <EVENT-GROUP-ID>1</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/ProtectMe_Profile4_DEP</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>SomeipEventGroup2</SHORT-NAME>
+                      <EVENT-GROUP-ID>2</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/ProtectMe_Profile7_DEP</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>SomeipEventGroup3</SHORT-NAME>
+                      <EVENT-GROUP-ID>3</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/ProtectMe_Profile5_DEP</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>SomeipEventGroup4</SHORT-NAME>
+                      <EVENT-GROUP-ID>4</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/ProtectMe_Profile6_DEP</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>SomeipEventGroup5</SHORT-NAME>
+                      <EVENT-GROUP-ID>5</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/ProtectMe_Profile11DataModeNibble_DEP</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>SomeipEventGroup6</SHORT-NAME>
+                      <EVENT-GROUP-ID>6</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/E2E_Interface/ProtectMe_Profile11DataModeBoth_DEP</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                  </EVENT-GROUPS>
+                  <SERVICE-INTERFACE-ID>228</SERVICE-INTERFACE-ID>
+                  <SERVICE-INTERFACE-VERSION>
+                    <MAJOR-VERSION>1</MAJOR-VERSION>
+                    <MINOR-VERSION>0</MINOR-VERSION>
+                  </SERVICE-INTERFACE-VERSION>
+                </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>SomeipSdTimingConfigs</SHORT-NAME>
+              <ELEMENTS>
+                <SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG>
+                  <SHORT-NAME>Machine_FS1_IDataE2EProtection_SSDCSIC</SHORT-NAME>
+                  <INITIAL-FIND-BEHAVIOR>
+                    <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+                    <INITIAL-DELAY-MIN-VALUE>0.01</INITIAL-DELAY-MIN-VALUE>
+                  </INITIAL-FIND-BEHAVIOR>
+                  <SERVICE-FIND-TIME-TO-LIVE>10</SERVICE-FIND-TIME-TO-LIVE>
+                </SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG>
+                <SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+                  <SHORT-NAME>Machine_FS2_IDataE2EProtection_SSDSSIC</SHORT-NAME>
+                  <INITIAL-OFFER-BEHAVIOR>
+                    <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+                    <INITIAL-DELAY-MIN-VALUE>0.01</INITIAL-DELAY-MIN-VALUE>
+                  </INITIAL-OFFER-BEHAVIOR>
+                  <OFFER-CYCLIC-DELAY>2.0</OFFER-CYCLIC-DELAY>
+                  <REQUEST-RESPONSE-DELAY>
+                    <MAX-VALUE>1.5</MAX-VALUE>
+                    <MIN-VALUE>1.5</MIN-VALUE>
+                  </REQUEST-RESPONSE-DELAY>
+                  <SERVICE-OFFER-TIME-TO-LIVE>10</SERVICE-OFFER-TIME-TO-LIVE>
+                </SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>E2EProfileConfigurationSets</SHORT-NAME>
+              <ELEMENTS>
+                <E-2-E-PROFILE-CONFIGURATION-SET>
+                  <SHORT-NAME>project_ServiceInstanceManifest_E2EProfileConfigurationSet</SHORT-NAME>
+                  <E-2-E-PROFILE-CONFIGURATIONS>
+                    <E-2-E-PROFILE-CONFIGURATION>
+                      <SHORT-NAME>Machine_FS2_IDataE2EProtection_PSSI_ProtectMe_Profile4_E2EProfile</SHORT-NAME>
+                      <CLEAR-FROM-VALID-TO-INVALID>true</CLEAR-FROM-VALID-TO-INVALID>
+                      <MAX-DELTA-COUNTER>5</MAX-DELTA-COUNTER>
+                      <MAX-ERROR-STATE-INIT>3</MAX-ERROR-STATE-INIT>
+                      <MAX-ERROR-STATE-INVALID>3</MAX-ERROR-STATE-INVALID>
+                      <MAX-ERROR-STATE-VALID>3</MAX-ERROR-STATE-VALID>
+                      <MIN-OK-STATE-INIT>5</MIN-OK-STATE-INIT>
+                      <MIN-OK-STATE-INVALID>5</MIN-OK-STATE-INVALID>
+                      <MIN-OK-STATE-VALID>5</MIN-OK-STATE-VALID>
+                      <PROFILE-NAME>PROFILE_04</PROFILE-NAME>
+                      <WINDOW-SIZE-INIT>30</WINDOW-SIZE-INIT>
+                      <WINDOW-SIZE-INVALID>30</WINDOW-SIZE-INVALID>
+                      <WINDOW-SIZE-VALID>30</WINDOW-SIZE-VALID>
+                    </E-2-E-PROFILE-CONFIGURATION>
+                    <E-2-E-PROFILE-CONFIGURATION>
+                      <SHORT-NAME>Machine_FS2_IDataE2EProtection_PSSI_ProtectMe_Profile7_E2EProfile</SHORT-NAME>
+                      <CLEAR-FROM-VALID-TO-INVALID>true</CLEAR-FROM-VALID-TO-INVALID>
+                      <MAX-DELTA-COUNTER>5</MAX-DELTA-COUNTER>
+                      <MAX-ERROR-STATE-INIT>3</MAX-ERROR-STATE-INIT>
+                      <MAX-ERROR-STATE-INVALID>3</MAX-ERROR-STATE-INVALID>
+                      <MAX-ERROR-STATE-VALID>3</MAX-ERROR-STATE-VALID>
+                      <MIN-OK-STATE-INIT>5</MIN-OK-STATE-INIT>
+                      <MIN-OK-STATE-INVALID>5</MIN-OK-STATE-INVALID>
+                      <MIN-OK-STATE-VALID>5</MIN-OK-STATE-VALID>
+                      <PROFILE-NAME>PROFILE_07</PROFILE-NAME>
+                      <WINDOW-SIZE-INIT>30</WINDOW-SIZE-INIT>
+                      <WINDOW-SIZE-INVALID>30</WINDOW-SIZE-INVALID>
+                      <WINDOW-SIZE-VALID>30</WINDOW-SIZE-VALID>
+                    </E-2-E-PROFILE-CONFIGURATION>
+                    <E-2-E-PROFILE-CONFIGURATION>
+                      <SHORT-NAME>Machine_FS2_IDataE2EProtection_PSSI_ProtectMe_Profile5_E2EProfile</SHORT-NAME>
+                      <CLEAR-FROM-VALID-TO-INVALID>true</CLEAR-FROM-VALID-TO-INVALID>
+                      <MAX-DELTA-COUNTER>5</MAX-DELTA-COUNTER>
+                      <MAX-ERROR-STATE-INIT>3</MAX-ERROR-STATE-INIT>
+                      <MAX-ERROR-STATE-INVALID>3</MAX-ERROR-STATE-INVALID>
+                      <MAX-ERROR-STATE-VALID>3</MAX-ERROR-STATE-VALID>
+                      <MIN-OK-STATE-INIT>5</MIN-OK-STATE-INIT>
+                      <MIN-OK-STATE-INVALID>5</MIN-OK-STATE-INVALID>
+                      <MIN-OK-STATE-VALID>5</MIN-OK-STATE-VALID>
+                      <PROFILE-NAME>PROFILE_05</PROFILE-NAME>
+                      <WINDOW-SIZE-INIT>30</WINDOW-SIZE-INIT>
+                      <WINDOW-SIZE-INVALID>30</WINDOW-SIZE-INVALID>
+                      <WINDOW-SIZE-VALID>30</WINDOW-SIZE-VALID>
+                    </E-2-E-PROFILE-CONFIGURATION>
+                    <E-2-E-PROFILE-CONFIGURATION>
+                      <SHORT-NAME>Machine_FS2_IDataE2EProtection_PSSI_ProtectMe_Profile6_E2EProfile</SHORT-NAME>
+                      <CLEAR-FROM-VALID-TO-INVALID>true</CLEAR-FROM-VALID-TO-INVALID>
+                      <MAX-DELTA-COUNTER>5</MAX-DELTA-COUNTER>
+                      <MAX-ERROR-STATE-INIT>3</MAX-ERROR-STATE-INIT>
+                      <MAX-ERROR-STATE-INVALID>3</MAX-ERROR-STATE-INVALID>
+                      <MAX-ERROR-STATE-VALID>3</MAX-ERROR-STATE-VALID>
+                      <MIN-OK-STATE-INIT>5</MIN-OK-STATE-INIT>
+                      <MIN-OK-STATE-INVALID>5</MIN-OK-STATE-INVALID>
+                      <MIN-OK-STATE-VALID>5</MIN-OK-STATE-VALID>
+                      <PROFILE-NAME>PROFILE_06</PROFILE-NAME>
+                      <WINDOW-SIZE-INIT>30</WINDOW-SIZE-INIT>
+                      <WINDOW-SIZE-INVALID>30</WINDOW-SIZE-INVALID>
+                      <WINDOW-SIZE-VALID>30</WINDOW-SIZE-VALID>
+                    </E-2-E-PROFILE-CONFIGURATION>
+                    <E-2-E-PROFILE-CONFIGURATION>
+                      <SHORT-NAME>Machine_FS2_IDataE2EProtection_PSSI_ProtectMe_Profile11DataModeNibble_E2EProfile</SHORT-NAME>
+                      <CLEAR-FROM-VALID-TO-INVALID>true</CLEAR-FROM-VALID-TO-INVALID>
+                      <DATA-ID-MODE>LOWER-12-BIT</DATA-ID-MODE>
+                      <MAX-DELTA-COUNTER>5</MAX-DELTA-COUNTER>
+                      <MAX-ERROR-STATE-INIT>3</MAX-ERROR-STATE-INIT>
+                      <MAX-ERROR-STATE-INVALID>3</MAX-ERROR-STATE-INVALID>
+                      <MAX-ERROR-STATE-VALID>3</MAX-ERROR-STATE-VALID>
+                      <MIN-OK-STATE-INIT>5</MIN-OK-STATE-INIT>
+                      <MIN-OK-STATE-INVALID>5</MIN-OK-STATE-INVALID>
+                      <MIN-OK-STATE-VALID>5</MIN-OK-STATE-VALID>
+                      <PROFILE-NAME>PROFILE_11</PROFILE-NAME>
+                      <WINDOW-SIZE-INIT>30</WINDOW-SIZE-INIT>
+                      <WINDOW-SIZE-INVALID>30</WINDOW-SIZE-INVALID>
+                      <WINDOW-SIZE-VALID>30</WINDOW-SIZE-VALID>
+                    </E-2-E-PROFILE-CONFIGURATION>
+                    <E-2-E-PROFILE-CONFIGURATION>
+                      <SHORT-NAME>Machine_FS2_IDataE2EProtection_PSSI_ProtectMe_Profile11DataModeBoth_E2EProfile</SHORT-NAME>
+                      <CLEAR-FROM-VALID-TO-INVALID>true</CLEAR-FROM-VALID-TO-INVALID>
+                      <DATA-ID-MODE>ALL-16-BIT</DATA-ID-MODE>
+                      <MAX-DELTA-COUNTER>5</MAX-DELTA-COUNTER>
+                      <MAX-ERROR-STATE-INIT>3</MAX-ERROR-STATE-INIT>
+                      <MAX-ERROR-STATE-INVALID>3</MAX-ERROR-STATE-INVALID>
+                      <MAX-ERROR-STATE-VALID>3</MAX-ERROR-STATE-VALID>
+                      <MIN-OK-STATE-INIT>5</MIN-OK-STATE-INIT>
+                      <MIN-OK-STATE-INVALID>5</MIN-OK-STATE-INVALID>
+                      <MIN-OK-STATE-VALID>5</MIN-OK-STATE-VALID>
+                      <PROFILE-NAME>PROFILE_11</PROFILE-NAME>
+                      <WINDOW-SIZE-INIT>30</WINDOW-SIZE-INIT>
+                      <WINDOW-SIZE-INVALID>30</WINDOW-SIZE-INVALID>
+                      <WINDOW-SIZE-VALID>30</WINDOW-SIZE-VALID>
+                    </E-2-E-PROFILE-CONFIGURATION>
+                    <E-2-E-PROFILE-CONFIGURATION>
+                      <SHORT-NAME>Machine_FS2_IDataE2EProtection_PSSI_ProtectMe_Profile4m_E2EProfile</SHORT-NAME>
+                      <CLEAR-FROM-VALID-TO-INVALID>true</CLEAR-FROM-VALID-TO-INVALID>
+                      <MAX-DELTA-COUNTER>1</MAX-DELTA-COUNTER>
+                      <MAX-ERROR-STATE-INIT>3</MAX-ERROR-STATE-INIT>
+                      <MAX-ERROR-STATE-INVALID>3</MAX-ERROR-STATE-INVALID>
+                      <MAX-ERROR-STATE-VALID>3</MAX-ERROR-STATE-VALID>
+                      <MIN-OK-STATE-INIT>5</MIN-OK-STATE-INIT>
+                      <MIN-OK-STATE-INVALID>5</MIN-OK-STATE-INVALID>
+                      <MIN-OK-STATE-VALID>5</MIN-OK-STATE-VALID>
+                      <PROFILE-NAME>PROFILE_04m</PROFILE-NAME>
+                      <WINDOW-SIZE-INIT>30</WINDOW-SIZE-INIT>
+                      <WINDOW-SIZE-INVALID>30</WINDOW-SIZE-INVALID>
+                      <WINDOW-SIZE-VALID>30</WINDOW-SIZE-VALID>
+                    </E-2-E-PROFILE-CONFIGURATION>
+                  </E-2-E-PROFILE-CONFIGURATIONS>
+                </E-2-E-PROFILE-CONFIGURATION-SET>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInstanceToPortPrototypeMappings</SHORT-NAME>
+              <ELEMENTS>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>app1_RequiredInstance</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/proxy/app1_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/vrte/com/examples/app1/rp_app1_IExampleService</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/e2e_example_proxy</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/E2E_RequiredInstance</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>app3_ProvidedInstance</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/skeleton/app3_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/vrte/com/examples/app3/pp_app3_IExampleService</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/e2e_example_skeleton</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/E2E_ProvidedInstance</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

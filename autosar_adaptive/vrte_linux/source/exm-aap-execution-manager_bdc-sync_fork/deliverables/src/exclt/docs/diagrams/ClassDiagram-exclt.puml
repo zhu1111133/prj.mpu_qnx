@@ -1,0 +1,52 @@
+@startuml
+skinparam groupInheritance 1
+skinparam linetype polyline
+
+set namespaceSeparator ::
+class exm::exclt::ExecutionState {
+__ Variables __
+__ Methods __
+__ Operators __
+}
+uint8_t <|-- exm::exclt::ExecutionState
+class exm::exclt::ExecutionClientImpl {
+__ Variables __
+- exm::FileDesc fd
+- exm::FileDesc fdr
+__ Methods __
++  ~ExecutionClientImpl( )
++  ExecutionClientImpl( )
++  ExecutionClientImpl(const ExecutionClientImpl&)
++ StdReturnType ReportExecutionState(exm::exclt::ExecutionState state)
+__ Operators __
++ ExecutionClientImpl& = const ExecutionClientImpl&
+}
+class bosch::vrte::exm::ExecutionClientExtImpl {
+__ Variables __
+- uint32_t STR_MAX_SIZE
+- exm::utils::String executableVersion
+- exm::utils::String logTraceDefaultLogLevel
+- exm::utils::String logTraceFilePath
+- exm::utils::String logTraceFileSize
+- exm::utils::String logTraceLogMode
+- exm::utils::String logTraceProcessDesc
+- exm::utils::String logTraceProcessId
+- exm::utils::String processIdentifier
+__ Methods __
++  ~ExecutionClientExtImpl( )
++  ExecutionClientExtImpl( )
++  ExecutionClientExtImpl(const ExecutionClientExtImpl&)
++  GetExecutableVersion( )
++  GetlogTraceDefaultLogLevel( )
++  GetLogTraceFilePath( )
++  GetLogTraceFileSize( )
++  GetLogTraceLogMode( )
++  GetLogTraceProcessDesc( )
++  GetlogTraceProcessId( )
++  GetProcessIdentifier( )
+__ Operators __
++ ExecutionClientExtImpl& = const ExecutionClientExtImpl&
+}
+bosch::vrte::exm::IExecutionClientExt <|-- bosch::vrte::exm::ExecutionClientExtImpl
+bosch::vrte::exm::ExecutionClientExtImpl o-- exm::utils::String
+@enduml

@@ -1,0 +1,92 @@
+@startuml
+'title StartupManager CT
+participant "ExtIf" order 1
+box StateManagement #LightBlue
+participant startupmanager_CT order 2
+participant SM order 3
+participant mockStateClient order 4
+participant OSM order 5
+participant FGM order 6
+participant CFsmManagerOSM order 7
+participant EH order 8
+
+end box
+startupmanager_CT -[#Black]> EH : run()
+startupmanager_CT -[#Black]> ExtIf : registerAtEH()
+startupmanager_CT -[#Black]> mockStateClient : Return(GetInitialMachineStateTransitionResult)
+startupmanager_CT -[#Black]> EH : registerClient()
+startupmanager_CT -[#Black]> ExtIf : waitForResponse()
+SM -[#Black]> SM : setUnresolvedFGSyncPoints()
+    note left
+    Set a sync point:
+    {"PlatformFG", kFGActivated}
+    end note
+startupmanager_CT -[#Black]> SM : run()
+SM -[#Black]> EH : EV_SM_GET_INITIAL_MACHINESTATE_TRANSITION_RESULT
+EH -[#Black]> FGM : EV_SM_GET_INITIAL_MACHINESTATE_TRANSITION_RESULT
+FGM -[#Black]> mockStateClient : GetInitialMachineStateTransitionResult
+
+group #LightGreen Response from mockStateClient
+    mockStateClient -[#Black]> FGM: HasValue
+    FGM -[#Black]> EH: EV_FGM_INITIAL_MACHINESTATE_TRANSITION_SUCCESS
+    EH -[#Black]> SM: EV_FGM_INITIAL_MACHINESTATE_TRANSITION_SUCCESS
+    SM -[#Black]> SM : machineStateStartupReached()
+    SM -[#Black]> SM : activateFG()
+    SM -[#Black]> EH : EV_EH_SET_FG_STATE
+    note left
+    <event>:<data>
+    EV_EH_SET_FG_STATE:"PlatformFG;On"
+    EV_EH_SET_FG_STATE:"DefaultFG;On"
+    end note
+    EH -[#Black]> FGM : EV_EH_SET_FG_STATE
+    note left
+    <event>:<data>
+    EV_EH_SET_FG_STATE:"PlatformFG;On"
+    EV_EH_SET_FG_STATE:"DefaultFG;On"
+    end note
+    EH -[#Black]> ExtIf: acceptEventFromEh(event: EV_EH_SET_FG_STATE)
+    FGM -[#Black]> EH: EV_FGM_SET_FG_STATE_SUCCESS
+    note left
+    <event>:<data>
+    EV_EH_SET_FG_STATE:"PlatformFG;On"
+    EV_EH_SET_FG_STATE:"DefaultFG;On"
+    end note
+    EH -[#Black]> ExtIf: acceptEventFromEh(event: EV_FGM_SET_FG_STATE_SUCCESS)
+    EH -[#Black]> SM: EV_FGM_SET_FG_STATE_SUCCESS
+    SM -[#Black]> SM: resolveFGSyncPoint()
+    note left
+    Clear sync point:
+    {"PlatformFG", kFGActivated}
+    end note
+    EH -[#Black]> OSM: EV_FGM_INITIAL_MACHINESTATE_TRANSITION_SUCCESS
+    OSM -[#Black]> CFsmManagerOSM: EV_FGM_INITIAL_MACHINESTATE_TRANSITION_SUCCESS
+    CFsmManagerOSM -[#Black]> CFsmManagerOSM: acceptEvent(evMachineStateStartup
+    note left
+    Transfer state to "RUN"
+    end note
+    ExtIf -[#Black]> startupmanager_CT: response
+    startupmanager_CT -[#Black]> startupmanager_CT : EXPECT_TRUE(response)
+    note right
+    Expect <event><data>:
+    EV_EH_SET_FG_STATE:"PlatformFG;On"
+    EV_EH_SET_FG_STATE:"DefaultFG;On"
+    end note
+    startupmanager_CT -[#Black]> CFsmManagerOSM : getStateName
+    startupmanager_CT -[#Black]> startupmanager_CT : EXPECT_STREQ("RUN")
+    startupmanager_CT -[#Black]> SM : get_sync_point
+    SM -[#Black]> startupmanager_CT : sync_point_list
+    startupmanager_CT -[#Black]> startupmanager_CT: verify_sync_point_is_cleared
+else #Pink Failure
+   mockStateClient -[#Black]> FGM: NoValue
+    FGM -[#Black]> EH: EV_FGM_INITIAL_MACHINESTATE_TRANSITION_FAIL
+    EH -[#Black]> ExtIf: acceptEventFromEh(event: EV_FGM_INITIAL_MACHINESTATE_TRANSITION_FAIL)
+    ExtIf -[#Black]> startupmanager_CT: response
+    startupmanager_CT -[#Black]> startupmanager_CT : EXPECT_TRUE(response)
+    startupmanager_CT -[#Black]> CFsmManagerOSM : getStateName
+    startupmanager_CT -[#Black]> startupmanager_CT : EXPECT_STREQ("INIT")
+    startupmanager_CT -[#Black]> SM : get_sync_point
+    SM -[#Black]> startupmanager_CT : sync_point_list
+    startupmanager_CT -[#Black]> startupmanager_CT: verify_sync_point_is_NOT_cleared
+end
+
+@enduml

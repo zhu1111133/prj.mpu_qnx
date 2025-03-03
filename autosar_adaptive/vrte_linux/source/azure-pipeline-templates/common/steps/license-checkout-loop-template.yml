@@ -1,0 +1,160 @@
+# ********************************************************************************************************************
+# *                                                                                                                  *
+# * COPYRIGHT RESERVED, Robert Bosch GmbH, 2021. All rights reserved.                                                *
+# * The reproduction, distribution and utilization of this document as well as the communication of its contents to  *
+# * others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.   *
+# * All rights reserved in the event of the grant of a patent, utility model or design.                              *
+# *                                                                                                                  *
+# ********************************************************************************************************************
+# Template for License Checkout (focus flexlm license) providing a wait loop for given licenses to avoid pipeline
+# failures due to unavailable licenses. Due to the fact that multiple licenses are used and one could be lost when
+# the first one is acquired, the loop does always check for all license checkout commands to be true. Due to bash 
+# substitution, variables were avoided and commands were wrapped in functions.
+#
+# Uses template:
+#     None
+#
+# Dependencies to pipeline variables:
+#   qnx_sdk_available:      derived from setup-qnx-license.yml. If true, QNX license loop will be started
+#
+# Other dependencies:
+#   CTCHOME:                In case env var CTCHOME is set (derived from conan install of codecoverage),
+#                           CTC license check will be performed
+#
+# Parameters:
+#   maxWaitTime:            Wait time in seconds, default set to 2700 seconds
+#   sleepTime:              Time that loop is put on pause until next iteration, default set to 5 seconds
+#   enableCtcLicenseCheck:  enableCtcLicenseCheck must be true to go into CTC loop. This enables individual FCs to
+#                           disable CTC license checkout for all applicable jobs, whereas default is set to true
+#
+# Sets following Azure pipeline variables:
+#     None
+#
+# Sets following Azure pipeline output variables:
+#     None
+#
+# ========================================================================
+
+---
+# ========================================================================
+#                              Parameters
+# ========================================================================
+parameters:
+  - name: maxWaitTime
+    displayName: Overall wait time in seconds after which the pipeline will abort with an error that no licence could be acquired.
+    type: number
+    default: 2700
+
+  - name: sleepTime
+    displayName: Sleep time in second until retry loop starts next iteration
+    type: number
+    default: 5
+
+  - name: enableCtcLicenseCheck
+    displayName: Enable/Disable CTC license checkout for FCs. True/true for enabling or false/False for disabling CTC license checkout
+    type: boolean
+    default: true
+
+  - name: activateScriptPath
+    type: string
+    default: "activate.sh"
+
+steps:
+  - script: |
+      set -eou pipefail
+
+      if [ -f ${{ parameters.activateScriptPath }} ]; then
+        if [ ! -v PS1 ]; then
+          # set PS1 variable with empty value to avoid unbound error when sourcing activate.sh
+          export PS1=""
+        fi
+        source ${{ parameters.activateScriptPath }}
+      fi
+
+      # QNX License: If respective var is true, checkout command will be set and loop will be entered
+      if [[ -v QNX_SDK_AVAILABLE ]] && [[ "${QNX_SDK_AVAILABLE}" == 'true' ]]; then
+        echo "##[debug] Checkout QNX Licenses, qnx_sdk_available: ${QNX_SDK_AVAILABLE}"
+        # int main(){} is the smallest entity of a C++ program, so we can run qcc check on it
+        qnx_license() {
+          echo "int main(){}" | qcc -E -
+        }
+        skip_qnx=false
+      else
+        echo "##[debug] No license checkout will be performed for QNX."
+        # Mandatory variable not true, therefore checkout loop can be skipped by returning true in function
+        qnx_license() {
+          return 0
+        }
+        skip_qnx=true
+      fi
+
+      # CTC License: If respective env var is false, checkout command will be set and loop will be entered
+      if [[ -v CTCHOME ]] && [[ -n "$CTCHOME" ]]; then
+        if [[ "${{ parameters.enableCtcLicenseCheck }}" == [tT]rue ]]; then
+          echo "##[debug] Checkout CTC Licenses, CTCHOME: $CTCHOME"
+          # Redirect to /dev/null does not work as CTC is recognizing following commands as further input, would fail
+          ctc_license() {
+            ctc -V
+          }
+          skip_ctc=false
+        else
+          echo "##[debug] No license checkout will be performed for CTC! Skipped with enableCtcLicenseCheck: ${{ parameters.enableCtcLicenseCheck }}"
+          # If CTCHOME is set, but CTC license check shall be disabled, enableCtcLicenseCheck is false; return true to not enter loop
+          ctc_license() {
+            return 0
+          }
+          skip_ctc=true
+        fi
+      else
+        echo "##[debug] No license checkout will be performed for CTC."
+        # Mandatory variable not set, therefore checkout loop can be skipped by returning true in function
+        ctc_license() {
+          return 0
+        }
+        skip_ctc=true
+      fi
+
+      # Mark step as skipped if no license is going to be checked out for clearer visibility
+      if [[ "$skip_qnx" == 'true' && "$skip_ctc" == 'true' ]]; then
+        echo "##vso[task.complete result=Skipped;]"
+      fi
+
+      # wait times are in seconds
+      MAX_WAIT_TIME=${{ parameters.maxWaitTime }}
+      WAIT_TIME=${{ parameters.sleepTime }}
+      SUM_WAIT_TIME=0
+
+      echo "##[debug] MAX_WAIT_TIME: ${{ parameters.maxWaitTime }}"
+
+      # Try all available licenses functions until true. If license check not applicable, it's set already to 0 / true by function
+      until (qnx_license && ctc_license && echo "License(s) checked out after $SUM_WAIT_TIME seconds")
+      do
+        if [ $SUM_WAIT_TIME -gt $MAX_WAIT_TIME ]
+        then
+          # If license still unequal true, license checkout has failed
+          if ! qnx_license; then
+            failed_license="QNX"
+          fi
+          # Could affect multiple license, concatenate String if applicable
+          if ! ctc_license; then
+            if [[ -v failed_license ]]; then
+              failed_license+=", CTC"
+            else
+              failed_license="CTC"
+            fi
+          fi
+          echo "##vso[task.logissue type=error]No free license for $failed_license available until the timeout was reached!
+                Please contact System Team to increase amount of available licenses if this happens very frequently."
+          echo "##vso[task.complete result=Failed;]"
+          exit 0
+        fi
+
+        sleep ${WAIT_TIME}
+        SUM_WAIT_TIME=$((SUM_WAIT_TIME + WAIT_TIME))
+        WAIT_TIME=$((WAIT_TIME + ${{ parameters.sleepTime }}))
+        echo "##[debug] Wait time so far: ${SUM_WAIT_TIME}, in case of no success wait time increased to: ${WAIT_TIME}"
+      done
+
+      echo "Exiting License Checkout Loop"
+
+    displayName: 'Checkout Licenses'

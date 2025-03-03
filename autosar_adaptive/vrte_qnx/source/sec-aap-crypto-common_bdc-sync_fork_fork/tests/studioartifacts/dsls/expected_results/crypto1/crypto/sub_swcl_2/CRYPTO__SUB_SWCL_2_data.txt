@@ -1,0 +1,7 @@
+file = {
+  name = null
+  refId = null
+  contextKey = null
+  fileName = sub_swcl_2/CRYPTO__SUB_SWCL_2
+  structureNode = CRYPTO draft: 1.0
+}

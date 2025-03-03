@@ -1,0 +1,28 @@
+@startuml
+
+package core-types {
+    interface "ara::core" as core
+}
+
+package "flatcfg-lib" {
+    interface FlatCfg
+    interface "LOGEcuCfg\n(generated code)" as LOGFlatBuffer
+}
+
+package exm-executionclient-lib {
+    interface ThreadClient
+}
+
+package Operating-System {
+    interface FIFO
+}
+
+artifact "librb-aralog-core.so" as CORELIB #LightBlue
+
+CORELIB ..( FlatCfg : uses
+CORELIB ..( LOGFlatBuffer : uses
+CORELIB ..( ThreadClient : uses
+CORELIB ..( core : uses
+CORELIB ..( FIFO : uses
+
+@enduml

@@ -1,0 +1,31 @@
+** Structure Coverage **
+-----------------------------------------------------------------
+ Node name                      | members | missing | coverage 
+-----------------------------------------------------------------
+ Root                                   2         0    100.00% 
+ GlobalTimeDomain                       9         0    100.00% 
+ EthGlobalTimeDomainProps               5         0    100.00% 
+ CrcFlags                               6         0    100.00% 
+ SynchronizedTimeBaseProvider           3         0    100.00% 
+ SynchronizedTimeBaseConsumer           2         0    100.00% 
+ GlobalTimeEthMaster                    7         0    100.00% 
+ SubTlvConfig                           3         0    100.00% 
+ GlobalTimeEthSlave                     8         0    100.00% 
+ EthernetCommunicationConnector        10         0    100.00% 
+ TimeSyncCorrection                     5         0    100.00% 
+-----------------------------------------------------------------
+ Total                                 58         0    100.00% 
+-----------------------------------------------------------------
+
+** Transform Coverage **
+-----------------------------------------------------------------------------------------------
+ Type           | Node name                      | statements | missing | partial | coverage 
+-----------------------------------------------------------------------------------------------
+ rootentrypoint   Machine                                  15         0         0    100.00% 
+ ondemand         GlobalTimeDomain                         75         0         0    100.00% 
+ ondemand         EthernetCommunicationConnector           11         0         0    100.00% 
+ function         default_bool                              1         0         0    100.00% 
+-----------------------------------------------------------------------------------------------
+ Total                                                    102         0         0    100.00% 
+-----------------------------------------------------------------------------------------------
+

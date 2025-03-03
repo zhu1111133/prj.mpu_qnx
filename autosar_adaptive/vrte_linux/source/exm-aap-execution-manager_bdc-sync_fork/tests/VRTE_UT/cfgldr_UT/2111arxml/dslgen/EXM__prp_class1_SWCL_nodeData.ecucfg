@@ -1,0 +1,631 @@
+{
+  "type" : "http://www.bosch.com/vrte/ecucfg#//DataNodeModel",
+  "structureName" : "EXM",
+  "dataCategory" : "EXTRACTED",
+  "structureMajorVersion" : 4,
+  "structureMinorVersion" : 0,
+  "relatedDataNodeStructureModel" : "EXM",
+  "rootDataNode" : {
+    "relatedDataNodeStructure" : 0,
+    "contextKey" : "ROOT",
+    "dataNodeContainers" : [ {
+      "relatedDataNodeContainerStructure" : 5,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 8,
+        "contextKey" : "/ARPackage_0/PluginMachine",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "PluginMachine"
+        } ],
+        "dataNodeContainers" : [ {
+          "relatedDataNodeContainerStructure" : 2,
+          "dataNodes" : [ {
+            "relatedDataNodeStructure" : 15,
+            "contextKey" : "0",
+            "dataNodeAttributes" : [ {
+              "relatedDataNodeAttributeStructure" : 1,
+              "value" : "1"
+            }, {
+              "relatedDataNodeAttributeStructure" : 0,
+              "value" : "testVar"
+            } ]
+          } ]
+        } ]
+      } ]
+    }, {
+      "relatedDataNodeContainerStructure" : 4,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 10,
+        "contextKey" : "/RB/Process_1_A",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 16,
+          "value" : "/path/to/Executable_1"
+        }, {
+          "relatedDataNodeAttributeStructure" : 11,
+          "value" : "1"
+        }, {
+          "relatedDataNodeAttributeStructure" : 10,
+          "value" : "1"
+        }, {
+          "relatedDataNodeAttributeStructure" : 2,
+          "value" : "Executable_1"
+        }, {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "Process_1_A"
+        } ],
+        "dataNodeContainers" : [ {
+          "relatedDataNodeContainerStructure" : 2,
+          "dataNodes" : [ {
+            "relatedDataNodeStructure" : 17,
+            "contextKey" : "0",
+            "dataNodeAttributes" : [ {
+              "relatedDataNodeAttributeStructure" : 0,
+              "value" : "1"
+            } ]
+          } ]
+        }, {
+          "relatedDataNodeContainerStructure" : 0,
+          "dataNodes" : [ {
+            "relatedDataNodeStructure" : 12,
+            "contextKey" : "0",
+            "dataNodeAttributes" : [ {
+              "relatedDataNodeAttributeStructure" : 2,
+              "value" : "0"
+            }, {
+              "relatedDataNodeAttributeStructure" : 1,
+              "value" : "0"
+            }, {
+              "relatedDataNodeAttributeStructure" : 0,
+              "value" : "Process_1_A_StartupConfigSet_Process_1_A_StartupConfig"
+            } ],
+            "dataNodeContainers" : [ {
+              "relatedDataNodeContainerStructure" : 3,
+              "dataNodes" : [ {
+                "relatedDataNodeStructure" : 16,
+                "contextKey" : "0",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "-x -y \""
+                } ]
+              }, {
+                "relatedDataNodeStructure" : 16,
+                "contextKey" : "1",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "some"
+                } ]
+              }, {
+                "relatedDataNodeStructure" : 16,
+                "contextKey" : "2",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "\\\" value \""
+                } ]
+              }, {
+                "relatedDataNodeStructure" : 16,
+                "contextKey" : "3",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "a\\\"b \""
+                } ]
+              } ]
+            }, {
+              "relatedDataNodeContainerStructure" : 2,
+              "dataNodes" : [ {
+                "relatedDataNodeStructure" : 15,
+                "contextKey" : "0",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 1,
+                  "value" : "1"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "A"
+                } ]
+              }, {
+                "relatedDataNodeStructure" : 15,
+                "contextKey" : "1",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 1,
+                  "value" : "2"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "B"
+                } ]
+              } ]
+            }, {
+              "relatedDataNodeContainerStructure" : 1,
+              "dataNodes" : [ {
+                "relatedDataNodeStructure" : 13,
+                "contextKey" : "0",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 4,
+                  "value" : "0"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 3,
+                  "value" : "SomeFG_State1"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 2,
+                  "value" : "SomeFG"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 1,
+                  "value" : "SomeFG"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "PluginMachineFunctionGroupSet"
+                } ],
+                "dataNodeAssociations" : [ {
+                  "relatedDataNodeAssociationStructure" : 1,
+                  "targetContextKey" : "/ARPackage_0/SomeFG/SomeFG_State1"
+                }, {
+                  "relatedDataNodeAssociationStructure" : 0,
+                  "targetContextKey" : "/ARPackage_0/SomeFG"
+                } ]
+              } ]
+            } ]
+          }, {
+            "relatedDataNodeStructure" : 12,
+            "contextKey" : "0",
+            "dataNodeContainers" : [ {
+              "relatedDataNodeContainerStructure" : 0,
+              "dataNodes" : [ {
+                "relatedDataNodeStructure" : 14,
+                "contextKey" : "Process_1_B",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "Terminated"
+                } ],
+                "dataNodeAssociations" : [ {
+                  "relatedDataNodeAssociationStructure" : 0,
+                  "targetContextKey" : "/RB/Process_1_B"
+                } ]
+              } ]
+            } ]
+          } ]
+        } ]
+      }, {
+        "relatedDataNodeStructure" : 10,
+        "contextKey" : "/RB/Process_1_B",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 16,
+          "value" : "/path/to/Executable_1"
+        }, {
+          "relatedDataNodeAttributeStructure" : 11,
+          "value" : ""
+        }, {
+          "relatedDataNodeAttributeStructure" : 10,
+          "value" : ""
+        }, {
+          "relatedDataNodeAttributeStructure" : 2,
+          "value" : "Executable_1"
+        }, {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "Process_1_B"
+        } ],
+        "dataNodeContainers" : [ {
+          "relatedDataNodeContainerStructure" : 2,
+          "dataNodes" : [ {
+            "relatedDataNodeStructure" : 17,
+            "contextKey" : "0",
+            "dataNodeAttributes" : [ {
+              "relatedDataNodeAttributeStructure" : 0,
+              "value" : "11,22,33,44"
+            } ]
+          } ]
+        }, {
+          "relatedDataNodeContainerStructure" : 0,
+          "dataNodes" : [ {
+            "relatedDataNodeStructure" : 12,
+            "contextKey" : "0",
+            "dataNodeAttributes" : [ {
+              "relatedDataNodeAttributeStructure" : 0,
+              "value" : "Process_1_B_StartupConfigSet_Process_1_B_StartupConfig"
+            } ],
+            "dataNodeAssociations" : [ {
+              "relatedDataNodeAssociationStructure" : 1,
+              "targetContextKey" : "processIsSelfTerminating"
+            } ],
+            "dataNodeContainers" : [ {
+              "relatedDataNodeContainerStructure" : 2,
+              "dataNodes" : [ {
+                "relatedDataNodeStructure" : 15,
+                "contextKey" : "0",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 1,
+                  "value" : "1"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "A"
+                } ]
+              }, {
+                "relatedDataNodeStructure" : 15,
+                "contextKey" : "1",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 1,
+                  "value" : "2"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "B"
+                } ]
+              }, {
+                "relatedDataNodeStructure" : 15,
+                "contextKey" : "2",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 1,
+                  "value" : "3"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "C"
+                } ]
+              } ]
+            }, {
+              "relatedDataNodeContainerStructure" : 1,
+              "dataNodes" : [ {
+                "relatedDataNodeStructure" : 13,
+                "contextKey" : "0",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 4,
+                  "value" : "0"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 3,
+                  "value" : "SomeFG_State2"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 2,
+                  "value" : "SomeFG"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 1,
+                  "value" : "SomeFG"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "PluginMachineFunctionGroupSet"
+                } ],
+                "dataNodeAssociations" : [ {
+                  "relatedDataNodeAssociationStructure" : 1,
+                  "targetContextKey" : "/ARPackage_0/SomeFG/SomeFG_State2"
+                }, {
+                  "relatedDataNodeAssociationStructure" : 0,
+                  "targetContextKey" : "/ARPackage_0/SomeFG"
+                } ]
+              } ]
+            } ]
+          }, {
+            "relatedDataNodeStructure" : 12,
+            "contextKey" : "0",
+            "dataNodeContainers" : [ {
+              "relatedDataNodeContainerStructure" : 0,
+              "dataNodes" : [ {
+                "relatedDataNodeStructure" : 14,
+                "contextKey" : "Process_1_C",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "Running"
+                } ],
+                "dataNodeAssociations" : [ {
+                  "relatedDataNodeAssociationStructure" : 0,
+                  "targetContextKey" : "/RB/Process_1_C"
+                } ]
+              }, {
+                "relatedDataNodeStructure" : 14,
+                "contextKey" : "Process_2",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "Running"
+                } ],
+                "dataNodeAssociations" : [ {
+                  "relatedDataNodeAssociationStructure" : 0,
+                  "targetContextKey" : "/RB/Process_2"
+                } ]
+              } ]
+            } ]
+          } ]
+        } ]
+      }, {
+        "relatedDataNodeStructure" : 10,
+        "contextKey" : "/RB/Process_1_C",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 16,
+          "value" : "/path/to/Executable_1"
+        }, {
+          "relatedDataNodeAttributeStructure" : 11,
+          "value" : "3"
+        }, {
+          "relatedDataNodeAttributeStructure" : 10,
+          "value" : "3"
+        }, {
+          "relatedDataNodeAttributeStructure" : 2,
+          "value" : "Executable_1"
+        }, {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "Process_1_C"
+        } ],
+        "dataNodeContainers" : [ {
+          "relatedDataNodeContainerStructure" : 0,
+          "dataNodes" : [ {
+            "relatedDataNodeStructure" : 12,
+            "contextKey" : "0",
+            "dataNodeAttributes" : [ {
+              "relatedDataNodeAttributeStructure" : 0,
+              "value" : "Process_1_C_StartupConfigSet_Process_1_C_StartupConfig"
+            } ],
+            "dataNodeContainers" : [ {
+              "relatedDataNodeContainerStructure" : 2,
+              "dataNodes" : [ {
+                "relatedDataNodeStructure" : 15,
+                "contextKey" : "0",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 1,
+                  "value" : "value"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "KEY"
+                } ]
+              } ]
+            }, {
+              "relatedDataNodeContainerStructure" : 1,
+              "dataNodes" : [ {
+                "relatedDataNodeStructure" : 13,
+                "contextKey" : "0",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 4,
+                  "value" : "0"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 3,
+                  "value" : "SomeFG_State1"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 2,
+                  "value" : "SomeFG"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 1,
+                  "value" : "SomeFG"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "PluginMachineFunctionGroupSet"
+                } ],
+                "dataNodeAssociations" : [ {
+                  "relatedDataNodeAssociationStructure" : 1,
+                  "targetContextKey" : "/ARPackage_0/SomeFG/SomeFG_State1"
+                }, {
+                  "relatedDataNodeAssociationStructure" : 0,
+                  "targetContextKey" : "/ARPackage_0/SomeFG"
+                } ]
+              } ]
+            } ]
+          } ]
+        } ]
+      }, {
+        "relatedDataNodeStructure" : 10,
+        "contextKey" : "/RB/Process_2",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 16,
+          "value" : "/path/to/Executable_2"
+        }, {
+          "relatedDataNodeAttributeStructure" : 11,
+          "value" : "5678"
+        }, {
+          "relatedDataNodeAttributeStructure" : 10,
+          "value" : "1234"
+        }, {
+          "relatedDataNodeAttributeStructure" : 9,
+          "value" : "1"
+        }, {
+          "relatedDataNodeAttributeStructure" : 8,
+          "value" : "PLATFORM_HEALTH_MANAGEMENT"
+        }, {
+          "relatedDataNodeAttributeStructure" : 2,
+          "value" : "Executable_2"
+        }, {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "Process_2"
+        } ],
+        "dataNodeAssociations" : [ {
+          "relatedDataNodeAssociationStructure" : 2,
+          "targetContextKey" : "doesNotReportExecutionState"
+        } ],
+        "dataNodeContainers" : [ {
+          "relatedDataNodeContainerStructure" : 2,
+          "dataNodes" : [ {
+            "relatedDataNodeStructure" : 17,
+            "contextKey" : "0",
+            "dataNodeAttributes" : [ {
+              "relatedDataNodeAttributeStructure" : 0,
+              "value" : "0,155"
+            } ]
+          } ]
+        }, {
+          "relatedDataNodeContainerStructure" : 0,
+          "dataNodes" : [ {
+            "relatedDataNodeStructure" : 12,
+            "contextKey" : "0",
+            "dataNodeAttributes" : [ {
+              "relatedDataNodeAttributeStructure" : 4,
+              "value" : "SCHED_FIFO"
+            }, {
+              "relatedDataNodeAttributeStructure" : 3,
+              "value" : "5"
+            }, {
+              "relatedDataNodeAttributeStructure" : 2,
+              "value" : "567"
+            }, {
+              "relatedDataNodeAttributeStructure" : 1,
+              "value" : "123"
+            }, {
+              "relatedDataNodeAttributeStructure" : 0,
+              "value" : "Process_2_StartupConfigSet_Process_2_StartupConfig"
+            } ],
+            "dataNodeAssociations" : [ {
+              "relatedDataNodeAssociationStructure" : 1,
+              "targetContextKey" : "processIsSelfTerminating"
+            } ],
+            "dataNodeContainers" : [ {
+              "relatedDataNodeContainerStructure" : 1,
+              "dataNodes" : [ {
+                "relatedDataNodeStructure" : 13,
+                "contextKey" : "0",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 4,
+                  "value" : "0"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 3,
+                  "value" : "Startup"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 2,
+                  "value" : "MachineFG"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 1,
+                  "value" : "MachineFG"
+                }, {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "PluginMachineFunctionGroupSet"
+                } ],
+                "dataNodeAssociations" : [ {
+                  "relatedDataNodeAssociationStructure" : 1,
+                  "targetContextKey" : "/ARPackage_0/MachineFG/Startup"
+                }, {
+                  "relatedDataNodeAssociationStructure" : 0,
+                  "targetContextKey" : "/ARPackage_0/MachineFG"
+                } ]
+              } ]
+            } ]
+          } ]
+        } ]
+      } ]
+    }, {
+      "relatedDataNodeContainerStructure" : 3,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 6,
+        "contextKey" : "/ARPackage_0/MachineFG",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 2,
+          "value" : "0"
+        }, {
+          "relatedDataNodeAttributeStructure" : 1,
+          "value" : "Off"
+        }, {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "MachineFG"
+        } ],
+        "dataNodeContainers" : [ {
+          "relatedDataNodeContainerStructure" : 0,
+          "dataNodes" : [ {
+            "relatedDataNodeStructure" : 7,
+            "contextKey" : "Off",
+            "dataNodeAttributes" : [ {
+              "relatedDataNodeAttributeStructure" : 0,
+              "value" : "0"
+            } ]
+          }, {
+            "relatedDataNodeStructure" : 7,
+            "contextKey" : "Restart",
+            "dataNodeAttributes" : [ {
+              "relatedDataNodeAttributeStructure" : 0,
+              "value" : "0"
+            } ]
+          }, {
+            "relatedDataNodeStructure" : 7,
+            "contextKey" : "Shutdown",
+            "dataNodeAttributes" : [ {
+              "relatedDataNodeAttributeStructure" : 0,
+              "value" : "0"
+            } ]
+          }, {
+            "relatedDataNodeStructure" : 7,
+            "contextKey" : "Startup",
+            "dataNodeAttributes" : [ {
+              "relatedDataNodeAttributeStructure" : 0,
+              "value" : "0"
+            } ]
+          } ]
+        } ]
+      }, {
+        "relatedDataNodeStructure" : 6,
+        "contextKey" : "/ARPackage_0/SomeFG",
+        "dataNodeAttributes" : [ {
+          "relatedDataNodeAttributeStructure" : 2,
+          "value" : "0"
+        }, {
+          "relatedDataNodeAttributeStructure" : 1,
+          "value" : "Off"
+        }, {
+          "relatedDataNodeAttributeStructure" : 0,
+          "value" : "SomeFG"
+        } ],
+        "dataNodeContainers" : [ {
+          "relatedDataNodeContainerStructure" : 0,
+          "dataNodes" : [ {
+            "relatedDataNodeStructure" : 7,
+            "contextKey" : "Off",
+            "dataNodeAttributes" : [ {
+              "relatedDataNodeAttributeStructure" : 0,
+              "value" : "0"
+            } ]
+          }, {
+            "relatedDataNodeStructure" : 7,
+            "contextKey" : "SomeFG_State1",
+            "dataNodeAttributes" : [ {
+              "relatedDataNodeAttributeStructure" : 0,
+              "value" : "0"
+            } ]
+          }, {
+            "relatedDataNodeStructure" : 7,
+            "contextKey" : "SomeFG_State2",
+            "dataNodeAttributes" : [ {
+              "relatedDataNodeAttributeStructure" : 0,
+              "value" : "0"
+            } ]
+          } ]
+        } ]
+      } ]
+    }, {
+      "relatedDataNodeContainerStructure" : 0,
+      "dataNodes" : [ {
+        "relatedDataNodeStructure" : 2,
+        "contextKey" : "ENUMS",
+        "dataNodeContainers" : [ {
+          "relatedDataNodeContainerStructure" : 0,
+          "dataNodes" : [ {
+            "relatedDataNodeStructure" : 3,
+            "contextKey" : "ExecutionStateReportingBehaviorEnum",
+            "dataNodeContainers" : [ {
+              "relatedDataNodeContainerStructure" : 0,
+              "dataNodes" : [ {
+                "relatedDataNodeStructure" : 4,
+                "contextKey" : "doesNotReportExecutionState",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "1"
+                } ]
+              }, {
+                "relatedDataNodeStructure" : 4,
+                "contextKey" : "reportsExecutionState",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "0"
+                } ]
+              } ]
+            } ]
+          }, {
+            "relatedDataNodeStructure" : 3,
+            "contextKey" : "TerminationBehaviorEnum",
+            "dataNodeContainers" : [ {
+              "relatedDataNodeContainerStructure" : 0,
+              "dataNodes" : [ {
+                "relatedDataNodeStructure" : 4,
+                "contextKey" : "processIsNotSelfTerminating",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "0"
+                } ]
+              }, {
+                "relatedDataNodeStructure" : 4,
+                "contextKey" : "processIsSelfTerminating",
+                "dataNodeAttributes" : [ {
+                  "relatedDataNodeAttributeStructure" : 0,
+                  "value" : "1"
+                } ]
+              } ]
+            } ]
+          } ]
+        } ]
+      } ]
+    } ]
+  }
+}

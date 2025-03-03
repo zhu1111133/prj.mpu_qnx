@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>Machine0</SHORT-NAME>
+      <ELEMENTS>
+        <MACHINE>
+          <SHORT-NAME>Machine0</SHORT-NAME>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="xAAP">
+                <SDG-CAPTION>
+                  <SHORT-NAME>xAAP_0</SHORT-NAME>
+                </SDG-CAPTION>
+                <SDG GID="Watchdogs">
+                  <SDG-CAPTION>
+                    <SHORT-NAME>Watchdogs_0</SHORT-NAME>
+                  </SDG-CAPTION>
+                  <SDG GID="Watchdog">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>Watchdog_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SD GID="deviceFilePath">/myFile</SD>
+                    <SD GID="maxTimeout">100</SD>
+                  </SDG>
+                  <SDG GID="Watchdog">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>Watchdog_1</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SD GID="deactivateOnShutdown">true</SD>
+                    <SD GID="deviceFilePath">/dev/watchdog</SD>
+                    <SD GID="maxTimeout">100</SD>
+                  </SDG>
+                  <SDG GID="Watchdog">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>Watchdog_2</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SD GID="deactivateOnShutdown">true</SD>
+                    <SD GID="requireMagicClose">true</SD>
+                    <SD GID="maxTimeout">100</SD>
+                    <SD GID="deviceFilePath">/dev/watchdog2</SD>
+                  </SDG>
+                  <SDG GID="Watchdog">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>Watchdog_3</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SD GID="deactivateOnShutdown">false</SD>
+                    <SD GID="requireMagicClose">false</SD>
+                    <SD GID="deviceFilePath">/dev/watchdog3</SD>
+                    <SD GID="maxTimeout">100</SD>
+                  </SDG>
+                </SDG>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+          <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/Generic/MachineDesign_Generic</MACHINE-DESIGN-REF>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION>
+              <SHORT-NAME>PhmModuleInstantiation</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig0</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="bufferSizeAliveSupervision">12</SD>
+                      <SD GID="bufferSizeDeadlineSupervision">20</SD>
+                      <SD GID="bufferSizeGlobalSupervision">16</SD>
+                      <SD GID="bufferSizeLocalSupervision">15</SD>
+                      <SD GID="bufferSizeLogicalSupervision">50</SD>
+                      <SD GID="bufferSizeSupervisedEntity">100</SD>
+                      <SD GID="periodicity">10</SD>
+                      <SD GID="enableTerminationRequest">true</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+            <OS-MODULE-INSTANTIATION>
+              <SHORT-NAME>OsModuleInstantiation0</SHORT-NAME>
+              <RESOURCE-GROUPS>
+                <RESOURCE-GROUP>
+                  <SHORT-NAME>ResourceGroup0</SHORT-NAME>
+                </RESOURCE-GROUP>
+              </RESOURCE-GROUPS>
+            </OS-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+          <PROCESSORS>
+            <PROCESSOR>
+              <SHORT-NAME>Processor</SHORT-NAME>
+              <CORES>
+                <PROCESSOR-CORE>
+                  <SHORT-NAME>ProcessorCore</SHORT-NAME>
+                  <CORE-ID>0</CORE-ID>
+                </PROCESSOR-CORE>
+              </CORES>
+            </PROCESSOR>
+          </PROCESSORS>
+          <TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>STRICT-MODE</TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>ModeDeclaration0</SHORT-NAME>
+      <ELEMENTS>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>MachineFG_functionGroup1</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/ModeDeclaration0/MachineFG_functionGroup1/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>FG1_StateOn</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>FG1_StatePause</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+        <FUNCTION-GROUP-SET>
+          <SHORT-NAME>FunctionGroupSet</SHORT-NAME>
+          <FUNCTION-GROUPS>
+            <MODE-DECLARATION-GROUP-PROTOTYPE>
+              <SHORT-NAME>MachineFG_functionGroup1</SHORT-NAME>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/ModeDeclaration0/MachineFG_functionGroup1</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+            <MODE-DECLARATION-GROUP-PROTOTYPE>
+              <SHORT-NAME>MachineFG_functionGroup0</SHORT-NAME>
+              <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/ModeDeclaration0/MachineFG_functionGroup0</TYPE-TREF>
+            </MODE-DECLARATION-GROUP-PROTOTYPE>
+          </FUNCTION-GROUPS>
+        </FUNCTION-GROUP-SET>
+        <MODE-DECLARATION-GROUP>
+          <SHORT-NAME>MachineFG_functionGroup0</SHORT-NAME>
+          <INITIAL-MODE-REF DEST="MODE-DECLARATION">/ModeDeclaration0/MachineFG_functionGroup0/Off</INITIAL-MODE-REF>
+          <MODE-DECLARATIONS>
+            <MODE-DECLARATION>
+              <SHORT-NAME>MachineFG_FG0_State0</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>MachineFG_FG0_State1</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>MachineFG_FG0_State2</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>MachineFG_FG0_State3</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>MachineFG_FG0_State4</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>MachineFG_FG0_State5</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>MachineFG_FG0_State6</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>MachineFG_FG0_State7</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>MachineFG_FG0_State8</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Off</SHORT-NAME>
+            </MODE-DECLARATION>
+            <MODE-DECLARATION>
+              <SHORT-NAME>Verify</SHORT-NAME>
+            </MODE-DECLARATION>
+          </MODE-DECLARATIONS>
+        </MODE-DECLARATION-GROUP>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>Machine1</SHORT-NAME>
+      <ELEMENTS>
+        <MACHINE>
+          <SHORT-NAME>Machine1</SHORT-NAME>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="xAAP">
+                <SDG-CAPTION>
+                  <SHORT-NAME>xAAP_0</SHORT-NAME>
+                </SDG-CAPTION>
+                <SDG GID="Watchdogs">
+                  <SDG-CAPTION>
+                    <SHORT-NAME>Watchdogs_0</SHORT-NAME>
+                  </SDG-CAPTION>
+                  <SDG GID="Watchdog">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>Watchdog_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SD GID="deviceFilePath">/dev/watchdog</SD>
+                    <SD GID="maxTimeout">30000</SD>
+                  </SDG>
+                  <SDG GID="Watchdog">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>Watchdog_1</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SD GID="deviceFilePath">/dev/watchdog</SD>
+                    <SD GID="maxTimeout">30000</SD>
+                    <SD GID="requireMagicClose">true</SD>
+                  </SDG>
+                  <SDG GID="Watchdog">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>Watchdog_2</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SD GID="deactivateOnShutdown">true</SD>
+                    <SD GID="deviceFilePath">/dev/watchdog</SD>
+                    <SD GID="maxTimeout">30000</SD>
+                  </SDG>
+                  <SDG GID="Watchdog">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>Watchdog_3</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SD GID="deviceFilePath">/123</SD>
+                    <SD GID="maxTimeout">30000</SD>
+                    <SD GID="requireMagicClose">true</SD>
+                  </SDG>
+                  <SDG GID="Watchdog">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>Watchdog_4</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SD GID="deactivateOnShutdown">false</SD>
+                    <SD GID="requireMagicClose">true</SD>
+                    <SD GID="deviceFilePath">/dev/watchdog</SD>
+                    <SD GID="maxTimeout">30000</SD>
+                  </SDG>
+                </SDG>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+          <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/Generic/MachineDesign_Generic</MACHINE-DESIGN-REF>
+          <MODULE-INSTANTIATIONS>
+            <GENERIC-MODULE-INSTANTIATION>
+              <SHORT-NAME>PhmModuleInstantiation1</SHORT-NAME>
+              <ADMIN-DATA>
+                <SDGS>
+                  <SDG GID="xAAP">
+                    <SDG GID="PhmConfig">
+                      <SDG-CAPTION>
+                        <SHORT-NAME>PhmConfig1</SHORT-NAME>
+                      </SDG-CAPTION>
+                      <SD GID="bufferSizeAliveSupervision">10</SD>
+                      <SD GID="bufferSizeDeadlineSupervision">20</SD>
+                      <SD GID="bufferSizeGlobalSupervision">16</SD>
+                      <SD GID="bufferSizeLocalSupervision">15</SD>
+                      <SD GID="bufferSizeLogicalSupervision">50</SD>
+                      <SD GID="bufferSizeSupervisedEntity">100</SD>
+                      <SD GID="periodicity">30000</SD>
+                    </SDG>
+                  </SDG>
+                </SDGS>
+              </ADMIN-DATA>
+            </GENERIC-MODULE-INSTANTIATION>
+            <OS-MODULE-INSTANTIATION>
+              <SHORT-NAME>OsModuleInstantiation1</SHORT-NAME>
+              <RESOURCE-GROUPS>
+                <RESOURCE-GROUP>
+                  <SHORT-NAME>ResourceGroup1</SHORT-NAME>
+                </RESOURCE-GROUP>
+              </RESOURCE-GROUPS>
+            </OS-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+          <PROCESSORS>
+            <PROCESSOR>
+              <SHORT-NAME>Processor_1</SHORT-NAME>
+              <CORES>
+                <PROCESSOR-CORE>
+                  <SHORT-NAME>ProcessorCore_1</SHORT-NAME>
+                  <CORE-ID>1</CORE-ID>
+                </PROCESSOR-CORE>
+              </CORES>
+            </PROCESSOR>
+          </PROCESSORS>
+          <TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>STRICT-MODE</TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>
+        </MACHINE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>Machine2</SHORT-NAME>
+      <ELEMENTS>
+        <MACHINE>
+          <SHORT-NAME>Machine2</SHORT-NAME>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="xAAP">
+                <SDG-CAPTION>
+                  <SHORT-NAME>xAAP_0</SHORT-NAME>
+                </SDG-CAPTION>
+                <SDG GID="Watchdogs">
+                  <SDG-CAPTION>
+                    <SHORT-NAME>Watchdogs_0</SHORT-NAME>
+                  </SDG-CAPTION>
+                  <SDG GID="Watchdog">
+                    <SDG-CAPTION>
+                      <SHORT-NAME>Watchdog_0</SHORT-NAME>
+                    </SDG-CAPTION>
+                    <SD GID="deviceFilePath">/my/device</SD>
+                    <SD GID="maxTimeout">100</SD>
+                  </SDG>
+                </SDG>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
+          <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/Generic/MachineDesign_Generic</MACHINE-DESIGN-REF>
+          <MODULE-INSTANTIATIONS>
+            <OS-MODULE-INSTANTIATION>
+              <SHORT-NAME>OsModuleInstantiation2</SHORT-NAME>
+              <RESOURCE-GROUPS>
+                <RESOURCE-GROUP>
+                  <SHORT-NAME>ResourceGroup2</SHORT-NAME>
+                </RESOURCE-GROUP>
+              </RESOURCE-GROUPS>
+            </OS-MODULE-INSTANTIATION>
+          </MODULE-INSTANTIATIONS>
+          <PROCESSORS>
+            <PROCESSOR>
+              <SHORT-NAME>Processor_2</SHORT-NAME>
+              <CORES>
+                <PROCESSOR-CORE>
+                  <SHORT-NAME>ProcessorCore_2</SHORT-NAME>
+                  <CORE-ID>2</CORE-ID>
+                </PROCESSOR-CORE>
+              </CORES>
+            </PROCESSOR>
+          </PROCESSORS>
+          <TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>STRICT-MODE</TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>
+        </MACHINE>
+        <PROCESS-TO-MACHINE-MAPPING-SET>
+          <SHORT-NAME>ProcessToMachineMapping</SHORT-NAME>
+          <PROCESS-TO-MACHINE-MAPPINGS>
+            <PROCESS-TO-MACHINE-MAPPING>
+              <SHORT-NAME>Process_exm_Machine2</SHORT-NAME>
+              <MACHINE-REF DEST="MACHINE">/Machine2/Machine2</MACHINE-REF>
+              <PROCESS-REF DEST="PROCESS">/SoftwareClusterExmSupervisionExample/Process_exm</PROCESS-REF>
+            </PROCESS-TO-MACHINE-MAPPING>
+          </PROCESS-TO-MACHINE-MAPPINGS>
+        </PROCESS-TO-MACHINE-MAPPING-SET>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>Generic</SHORT-NAME>
+      <ELEMENTS>
+        <MACHINE-DESIGN>
+          <SHORT-NAME>MachineDesign_Generic</SHORT-NAME>
+        </MACHINE-DESIGN>
+        <CRYPTO-SERVICE-CERTIFICATE>
+          <SHORT-NAME>CryptoServiceCertificate</SHORT-NAME>
+        </CRYPTO-SERVICE-CERTIFICATE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

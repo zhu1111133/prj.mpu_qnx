@@ -1,0 +1,33 @@
+{
+  "DoIp": {
+    "BusNumberEthernet": 0,
+    "DoIpSaLocal": 1863,
+    "Eid": "000000000000",
+    "EthernetName": "vt0",
+    "EthernetNameParent": "vt0",
+    "Gid": "000000000000",
+    "GidVinStatusByteUsed": false,
+    "OemSpecificRoutingActivationResponseBytesUsed": false,
+    "RouteNumberLocal": 0,
+    "Server": {
+      "AliveCheckResponseTimeout": 500,
+      "GeneralInactivityTime": 300000,
+      "InitialInactivityTime": 2000,
+      "InitialVehicleAnnouncementTime": 100,
+      "TcpBufferSize": 131072,
+      "TcpMaxRequestSize": 1048596,
+      "UdpBufferSize": 128,
+      "VehicleAnnouncementInterval": 500,
+      "VehicleAnnouncementRepetition": 3
+    },
+    "Port": 13400,
+    "Vin": "00000000000000000"
+  },
+
+  "Uds":{
+    "Engine" : {
+    },
+    "ConversationManager" : {
+    }
+  }
+}

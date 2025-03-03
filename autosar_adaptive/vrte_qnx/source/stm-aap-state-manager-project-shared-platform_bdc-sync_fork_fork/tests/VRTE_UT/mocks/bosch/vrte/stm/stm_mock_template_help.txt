@@ -1,0 +1,337 @@
+=================================================
+Summary of design rules for the STM mock template
+=================================================
+
+    1.)  The test class of the UT shall derive from class "StateManagementTest".
+    2.)  The test class of the UT shall call StateManagementTest::TearDown() from its own TearDown() method.
+    3.)  The SUT object shall not be implemented as a member of the test class but it shall be
+         explicitely defined within each of the test fixtures.
+    4.)  The implementations for the mocks if a INTERFACE and the mocks of an IMPLEMENTATION shall be separated.
+    6.)  The mock class of the IMPLEMENTATION shall be derived from the mock class of the INTERFACE.
+    7.)  In the headers of the INTERFACE as well as the IMPLEMENTATION mocks the macro CREATE_MOCK_INSTANCE()
+         shall be used to create and initialize a global pointer of the mock object which is added to a
+         global mock container list.
+    8.)  The INTERFACE mocks shall not be used directly but via delegatee object which routes the mock methods to the mock object.
+    9.)  For the INTERFACE mocks it shall be the delegatee class which is derived from the SUT
+         interface class and not the mock class itself.
+    9.)  For the unit test which makes use of an INTERFACE mock an instance of the "delegatee class"
+         shall be created instead of an instance of the "mock class".
+    10.) In the header file of the IMPLEMENTATION mock all methods of the to be mocked SUT class
+         must be defined as a FAKE to mimic the real implementation.
+    11.) For the unit test which makes use of an IMPLEMENTATION mock an instance of the
+         FAKE class must be created instead of an instance of the MOCK class.
+
+    See ...
+
+        # DESIGN RULE 1 ... 11
+    
+    ... in the following chapters to find more details about the background of the design rule.
+
+    STM mock template introcuded with UTs for class fgm::CFunctionGroupManager
+
+        https://dev.azure.com/bosch-denso-common/VRTE-StateManagement/_git/stm-aap-state-manager/commit/d848b05848f63c35b0f303f8c299250f252287a8?refName=refs/heads/develop-vrte&path=/tests/VRTE_UT/mocks/include/bosch/vrte/stm/mock_base.hpp&_a=contents
+
+===========================================================
+Unit test cass must derive from class "StateManagementTest"
+===========================================================
+
+    # DESIGN RULE 1
+    As per a design rule the test class (e.g. <XYZ>_Test) of the UT shall derive from
+    class "StateManagementTest" which is declared in file "mock_base.hpp".
+
+    The file "mock_base.hpp" is located here "VRTE_UT/mocks/include/bosch/vrte/stm/mock_base.hpp" in the STM generic repository.
+
+    It is important to know that the class "StateManagementTest" is derived from class "::testing::Test" which means 
+
+        using namespace bosch::vrte::stm;
+
+        class <XYZ>_Test : public StateManagementTest
+        {
+        public:
+            <XYZ>_Test()
+            {
+            }
+        }
+
+    This is required to let the test class <XYZ>_Test serve as a "mock container" which means all mocks which are created in the context of this test class are added to a list of mocks.
+
+    This list of mocks is used within the class "StateManagementTest" which overrides these standart Google test setup and teardown methods :
+
+        - SetUpTestCase()                 These methods are called once before and after all the test cases in a test suite, respectively.
+        - TearDownTestCase()              They are used to set up and tear down resources that are shared among multiple test cases.
+
+        - SetUp()                         These methods are called before and after each individual test case.
+        - TearDown()                      They are typically used to set up and clean up the test fixture or any other necessary test-specific resources.
+
+        - VerifyAndClearExpectations()    This method is used to verify that all expectations on a mock object have been satisfied and then clear those expectations.
+
+                                            Verification
+                                               The method checks whether all expectations that were set on the mock object have been called with the expected parameters.
+                                               If any expectation is not met, the method will generate an error message indicating the details of the unmet expectations.
+
+                                            Clearing
+                                               Once the verification is complete, the method clears the expectations set on the mock object.
+                                               This is important because it allows you to set new expectations for subsequent test cases or within the same test case.
+
+    The class "StateManagementTest" is performing the following actions on the calls of these methods.
+
+        - SetUpTestCase()            Create an instance of all objects from the global mock list via a call of the new() operator.
+        - TearDownTestCase()         Destroy the instance of all objects from the global mock list via a call of the delete() operator.
+
+        - TearDown()                 Verify and clear the expectations of all mocks from the global mock list via a call of ::testing::Mock::VerifyAndClearExpectations().
+
+            # DESIGN RULE 2
+            To let the TearDown() method of class "StateManagementTest" come into effect and trigger the
+            call of ::testing::Mock::VerifyAndClearExpectations() the test class <XYZ>_Test shall call
+            StateManagementTest::TearDown() from its own TearDown() method.
+
+            class <XYZ>_Test : public StateManagementTest
+            {
+            protected:
+                void TearDown() override
+                {
+                    StateManagementTest::TearDown();
+                    ...
+                }
+            }
+
+================================================================================
+No definition of the SUT object within the test class but with each test fixture
+================================================================================
+
+    # DESIGN RULE 3
+    <POINT-1>
+    The SUT object shall not be implemented as a member of the test class
+    but it shall be explicitely defined within each of the test fixtures.
+
+    <POINT-2>
+    This is required to be able to place EXPECT_CALL() macros in the SetUp()
+    method that set expectations for methods of the mocked objects which are called
+    at their construction and destruction.
+
+        class <XYZ>_Test : public StateManagementTest
+        {
+        public:
+            void SetUp() override
+            {
+                EXPECT_CALL(*<global-mock-object-ABC>, <your-method>(<your-arguments>)).<your-modifiers>;   <POINT-2>
+                EXPECT_CALL(*<global-mock-object-DEF>, <your-method>(<your-arguments>)).<your-modifiers>;
+                EXPECT_CALL(*<global-mock-object-...>, <your-method>(<your-arguments>)).<your-modifiers>;
+                EXPECT_CALL(*<global-mock-object-XYZ>, <your-method>(<your-arguments>)).<your-modifiers>;
+        }
+
+        protected:
+            <SUT-class> m_<SUT-object-name>;                            // wrong <POINT-1>
+        }
+
+        TEST_F(<XYZ>_Test, <test-case-1>)
+        {
+            <SUT-class> <SUT-object-name>(<constructor-parameters>);    // correct <POINT-1>
+
+            EXPECT_CALL(*<global-mock-object->ABC>, <your-method>(<your-arguments>)).<your-modifiers>;
+            ...
+
+            <SUT-object-name>.<method-ABC>();
+        }
+
+        TEST_F(<XYZ>_Test, <test-case-2>)
+        {
+            <SUT-class> <SUT-object-name>(<constructor-parameters>);    // correct <POINT-1>
+
+            EXPECT_CALL(*<global-mock-object-XYZ>, <your-method>(<your-arguments>)).<your-modifiers>;
+            ...
+
+            <SUT-object-name>.<method-XYZ>();
+        }
+
+====================================================================
+Creation of global mock instances via the macro CREATE_MOCK_INSTANCE
+====================================================================
+
+    The header file "mock_base.hpp" contains the following macro which shall be used to create a mock for an INTERFACE or even an IMPLEMENTATION.
+
+        #define CREATE_MOCK_INSTANCE(cl, ptr) bosch::vrte::stm::MockContainer<cl> cl##instance(ptr);
+    
+    With the use of the above macro the created mock is automatically added to the global
+    mock list of the class "StateManagementTest" and thereby considered during the calls of ...
+
+        - SetUpTestCase()
+        - TearDownTestCase()
+        - TearDown()
+
+===================================================================================
+Separation and collaboration model between INTERFACE mocks and IMPLEMENTATION mocks
+===================================================================================
+
+    # DESIGN RULE 4
+    As per a design rule there shall be separate implementations for the mocks if a INTERFACE and the mocks of an IMPLEMENTATION.
+
+    The pattern for the file names of the INTERFACE and the IMPLEMENTATION mocks looks like this :
+
+        mock_i<XYZ>.hpp         - mock of the INTERFACE
+        mock_<XYZ>.hpp          - mock of the IMPLEMENTATION
+
+    # DESIGN RULE 5
+    As per a design rule the mock class of the IMPLEMENTATION shall be derived from the mock class of the INTERFACE.
+
+        class <mock-implementation-class> : public <mock-interface-class>
+        {
+        };
+
+===================================================================================
+Usage of global mock instances which are created via the macro CREATE_MOCK_INSTANCE
+===================================================================================
+
+    # DESIGN RULE 6
+    As per a design rule in the header files for the INTERFACE as well as
+    the IMPLEMENTATION ...
+
+        mock_i<XYZ>.hpp
+        mock_<XYZ>.hpp
+
+    ... a global pointer of the mock object shall be created and initialized via
+    the CREATE_MOCK_INSTANCE() macro. The CREATE_MOCK_INSTANCE() macro adds the mock
+    object to a global mock container list.
+
+        MOCK-INTERFACE-CLASS            => mock_i<XYZ>.hpp
+        --------------------
+
+            <mock-interface-class>* g_<mock-interface-class> = nullptr;
+
+            CREATE_MOCK_INSTANCE(<mock-interface-class>, g_<mock-interface-class>);
+
+        MOCK-IMPLEMENTATION-CLASS       => mock_<XYZ>.hpp
+        -------------------------
+
+            <mock-implementation-class>* g_<mock-implementation-class> = nullptr;
+
+            CREATE_MOCK_INSTANCE(<mock-implementation-class>, g_<mock-implementation-class>);
+
+    The global mock pointer "g_<mock-class>" is intended to be used in the EXPECT_CALL() macros of the respective unit test.
+
+=======================================================
+Indirect usage of INTERFACE mocks via a delegatee class
+========================================================
+
+    # DESIGN RULE 7
+    As per a design rule the INTERFACE mocks shall not be
+    used directly but via delegatee object which routes
+    the mock methods to the mock object.
+
+    # DESIGN RULE 8
+    For the INTERFACE mocks it shall be the delegatee
+    class which is derived from the SUT interface class
+    and not the mock class itself.
+
+        // correct
+            class Mock_<SUT-interface-class>
+            class <SUT-interface-class>MockDelegatee : public <SUT-interface-class>
+
+        // wrong
+            class Mock_<SUT-interface-class> : public <SUT-interface-class>
+            class <SUT-interface-class>MockDelegatee
+
+    The additional level of indirection <Mock-Delegatee> => <Mock> allows to pass the INTERFACE mock object as a std::unique_ptr.
+
+        class Mock_<SUT-interface-class>
+        {
+        public:
+            MOCK_METHOD<n>(<SUT-method-1>, void(1,..,n));
+            MOCK_METHOD<n>(<SUT-method-2>, void(1,..,n));
+            MOCK_METHOD<n>(<SUT-method-x>, int(1,..,n));
+        };
+
+        Mock_<SUT-interface-class>* g_mock<SUT-interface-class> = nullptr;
+
+        CREATE_MOCK_INSTANCE(Mock_<SUT-interface-class>, g_mock<SUT-interface-class>);
+
+        class <SUT-interface-class>MockDelegatee : public <SUT-interface-class>
+        {
+        public:
+            void <SUT-method-1>(1,..,n)
+            {
+                g_mock<SUT-interface-class>-><SUT-method-1>(1,..,n);
+            }
+
+            void <SUT-method-2>(1,..,n)
+            {
+                g_mock<SUT-interface-class>-><SUT-method-2>(1,..,n);
+            }
+
+            int <SUT-method-x>(1,..,n)
+            {
+                return g_mock<SUT-interface-class>-><SUT-method-n>(1,..,n);
+            }
+        };
+
+    # DESIGN RULE 9
+    For the unit test which makes use of an INTERFACE mock this means that an instance
+    of the "delegatee class" shall be created instead of an instance of the "mock class".
+
+        class <XYZ>_Test : public StateManagementTest
+        {
+        protected:
+            <SUT-interface-class>MockDelegatee  m_<SUT-object-name>;               // correct
+            <SUT-interface-class>               m_<SUT-object-name>;               // wrong
+        }
+
+=====================================================================
+In IMPLEMENTATION mocks create FAKES for all methods of the SUT class
+=====================================================================
+
+    # DESIGN RULE 10
+    As per a design rule in the header file of the IMPLEMENTATION mock ...
+
+        mock_<XYZ>.hpp
+    
+    ... all methods of the to be mocked SUT class (including the constructor and destructor)
+    must be defined as a FAKE to mimic the real implementation.
+
+        class Mock_<SUT-class> : public <mock-interface-class>
+        {
+            MOCK_METHOD<n>(mockConstructor,    void(1,..,n));
+            MOCK_METHOD<n>(mock<SUT-method-1>, void(1,..,n));
+            MOCK_METHOD<n>(mock<SUT-method-2>, void(1,..,n));
+            MOCK_METHOD<n>(mock<SUT-method-x>, int(1,..,n));
+            MOCK_METHOD<n>(mockDestructor,     void(1,..,n));
+        };
+
+        Mock_<SUT-class>* g_mock<SUT-class> = nullptr;
+
+        CREATE_MOCK_INSTANCE(Mock_<SUT-class>, g_mock<SUT-class>);
+
+        <SUT-class>::<SUT-class>()
+        {
+            g_mock<SUT-class>->mockConstructor(1,..,n);
+        }
+
+        void <SUT-class>::<SUT-method-1>()
+        {
+            g_mock<SUT-class>->mock<SUT-method-1>(1,..,n);
+        }
+
+        void <SUT-class>::<SUT-method-2>()
+        {
+            g_mock<SUT-class>->mock<SUT-method-2>(1,..,n);
+        }
+
+        int <SUT-class>::<SUT-method-x>()
+        {
+            return g_mock<SUT-class>->mock<SUT-method-x>(1,..,n);
+        }
+
+        <SUT-class>::~<SUT-class>()
+        {
+            g_mock<SUT-class>->mockDestructor(1,..,n);
+        }
+
+    # DESIGN RULE 11
+    For the unit test which makes use of an IMPLEMENTATION mock this means that an instance
+    of the FAKE class must be created instead of an instance of the MOCK class.
+
+        class <XYZ>_Test : public StateManagementTest
+        {
+        protected:
+            <SUT-class>       m_<SUT-object-name>;               // correct
+            Mock_<SUT-class>  m_<SUT-object-name>;               // wrong
+        }

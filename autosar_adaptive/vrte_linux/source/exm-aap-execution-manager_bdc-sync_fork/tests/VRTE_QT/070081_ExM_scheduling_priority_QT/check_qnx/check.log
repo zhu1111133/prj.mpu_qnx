@@ -1,0 +1,10 @@
+initializeIfPossibleInternal() - Not able to spawn app Process process_A
+SWS_EM_01015
+initializeIfPossibleInternal() - Not able to spawn app Process process_F
+SWS_EM_01015
+initializeIfPossibleInternal() - Not able to spawn app Process process_G
+SWS_EM_01015
+Successful state transition request to Function Group State DefaultFG::Off
+SWS_EM_01015
+Successful state transition request to Function Group State DefaultFG::'Undefined Function Group State'
+SWS_EM_01015

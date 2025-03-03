@@ -1,0 +1,48 @@
+@startuml
+' generated file
+' command:
+'     ./scripts/fsm_parser/fsm_parser.py -p -i extras/plugins/fgm/fsmupdatefg/fsmupdatefg.fsm
+' version:
+'     2.4
+' datetime:
+'     2022-06-24 15:02:31.253514
+state TOPLEVEL {
+   state ErrorState {
+      ErrorState : evRequestOn
+      ErrorState --> On : evSetStateSuccessOn
+      ErrorState : evRequestOff
+      ErrorState --> Off : evSetStateSuccessOff
+   }
+
+   state Off {
+      Off : evRequestOn
+      Off : evRequestVerify
+      Off --> On : evSetStateSuccessOn
+      Off --> ErrorState : evSetStateFailedOn
+      Off --> Verify : evSetStateSuccessVerify
+      Off --> ErrorState : evSetStateFailedVerify
+   }
+
+   state On {
+      On : evRequestVerify
+      On : evRequestOff
+      On --> Off : evSetStateSuccessOff
+      On --> ErrorState : evSetStateFailedOff
+      On --> Verify : evSetStateSuccessVerify
+      On --> ErrorState : evSetStateFailedVerify
+   }
+
+   state Verify {
+      Verify : evRequestOn
+      Verify : evRequestOff
+      Verify --> On : evSetStateSuccessOn
+      Verify --> ErrorState : evSetStateFailedOn
+      Verify --> Off : evSetStateSuccessOff
+      Verify --> ErrorState : evSetStateFailedOff
+   }
+
+   [*] --> Off
+   TOPLEVEL --> ErrorState : evSetStateFailed
+}
+
+@enduml

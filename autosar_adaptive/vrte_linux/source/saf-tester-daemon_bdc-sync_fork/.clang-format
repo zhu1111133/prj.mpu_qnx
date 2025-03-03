@@ -1,0 +1,21 @@
+---
+BasedOnStyle: Google
+AccessModifierOffset: '-4'
+AllowShortFunctionsOnASingleLine: 'false'
+BreakBeforeBraces: Allman
+BreakConstructorInitializers: AfterColon
+ConstructorInitializerIndentWidth: '4'
+IndentPPDirectives: AfterHash
+DerivePointerAlignment: 'false'
+ColumnLimit: '120'
+# Do not break Astree comment statements as they need to be in a single line
+CommentPragmas: '^ (RULECHECKER_comment)'
+IndentWidth: '4'
+KeepEmptyLinesAtTheStartOfBlocks: 'true'
+Language: Cpp
+PointerAlignment: Left
+SpaceBeforeParens: ControlStatements
+Standard: Cpp11
+UseTab: Never
+
+...

@@ -1,0 +1,69 @@
+file = {
+  name = null
+  refId = null
+  contextKey = null
+  fileName = swcl_2/STR_P2x__SWCL_2
+  structureNode = STR draft: 6.0
+  containers = {
+    container = {
+      name = ProcessToMachineMapping
+      contextKey = []
+      many = true
+      structureContainer = ProcessToMachineMapping [11] : ProcessToMachineMapping [321] : ARPATH
+      datanodes = {
+        node = {
+          name = ProcessToMachineMapping
+          refId = /bosch/X1/M2_ProcessToMachineMappingSet/M2_P2x
+          contextKey = /bosch/X1/M2_ProcessToMachineMappingSet/M2_P2x
+          structureNode = ProcessToMachineMapping [321] : ARPATH
+          attributes = {
+            attribute = {
+              name = shortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = shortName [0] : string
+              values = [M2_P2x]
+            }
+          }
+          associations = [
+            association = {
+              name = process
+              refIds = [/bosch/P2/P2x]
+              contextKey = [/bosch/P2/P2x]
+              many = false
+              structureAssociation = process [1] : Process [10] : ARPATH
+              datanodes = {
+                ref = Process [/bosch/P2/P2x] : Process [10] : ARPATH
+              }
+            }
+          ]
+        }
+      }
+    }
+    container = {
+      name = Process
+      contextKey = []
+      many = true
+      structureContainer = Process [3] : Process [10] : ARPATH
+      datanodes = {
+        node = {
+          name = Process
+          refId = /bosch/P2/P2x
+          contextKey = /bosch/P2/P2x
+          structureNode = Process [10] : ARPATH
+          attributes = {
+            attribute = {
+              name = shortName
+              datatype = string
+              enumtype = null
+              many = false
+              structureAttribute = shortName [0] : string
+              values = [P2x]
+            }
+          }
+        }
+      }
+    }
+  }
+}

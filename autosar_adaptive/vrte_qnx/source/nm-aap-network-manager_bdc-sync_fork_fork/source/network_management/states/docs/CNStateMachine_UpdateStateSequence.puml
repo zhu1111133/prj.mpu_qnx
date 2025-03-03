@@ -1,0 +1,53 @@
+@startuml Update state Sequence
+title "Update state Sequence"
+
+skinparam backgroundcolor transparent
+skinparam Shadowing false
+participant CNmMain
+participant CNmSkeletonImp
+participant CNmNetworkHandleStateProvider
+participant CNmChannel
+participant CModeFsm
+participant CNmPNStateMachine
+
+loop !g_killSwitch
+    loop number of CNmSkeletonImp
+        CNmMain -> CNmSkeletonImp : updateState()
+        CNmSkeletonImp -> CNmNetworkHandleStateProvider : updateState()
+        loop number of StateMachine
+
+            alt For CN
+                CNmNetworkHandleStateProvider -> CNmChannel : updateState()
+                CNmChannel -> CModeFsm : process(isRequested, isMessageCame)
+
+                opt current mode is NotworkMode
+                    ref over CModeFsm, CNmPNStateMachine
+                        State update in NetworkMode of CN Sequence
+                    end ref
+                end
+
+            else For PN
+                CNmNetworkHandleStateProvider -> CNmPNStateMachine : updateState()
+
+                note over CNmPNStateMachine
+                    Get the PN substate before and after
+                    the PN state update process
+                end note
+
+                opt When transitioning to Requested State or transitioning to other than Requested State
+                    CNmPNStateMachine -> CNmChannel : requestedStateUpdateCallback(requestedState)
+                    note over CNmChannel
+                        (re)transition from each substate of
+                        Network Mode to Repeat Message State
+                    end note
+                    ref over CNmChannel
+                        Repeat Message State transition in Network Mode Sequence
+                    end ref
+                end
+            end
+        end
+    end
+    CNmMain -> CNmMain : Sleep\n(nmMainFunctionPeriod)
+end
+
+@enduml

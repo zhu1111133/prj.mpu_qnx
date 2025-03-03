@@ -1,0 +1,268 @@
+/*
+ *================================================================================
+ * C O P Y R I G H T
+ *--------------------------------------------------------------------------------
+ * Copyright (c) 2024 by ETAS GmbH and and DENSO CORPORATION. All rights reserved.
+ *
+ * This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
+ * distribution is an offensive act against international law and may be
+ * prosecuted under federal law. Its content is company confidential.
+ *================================================================================
+ */
+
+structure(LOG_CORRUPTED, 3.0, "draft") {
+	container<DltSinkDaemon> dltSinksDaemon(1)
+
+    container<UserConfig> userConfig(2)
+    container<DltSinkUser> dltSinksUser(3)
+
+    // DLT Extract parts (referred to by the sinks)
+    container<DltApplication> dltApplication(4)
+    container<DltContext> dltContext(5)
+
+    enum LogStorageOverwriteStrategy {
+        DISCARD_OLD(0, "DISCARD_OLD")
+        DISCARD_NEW(1, "DISCARD_NEW")
+    }
+
+    node DltSinkDaemon(ARPATH, 11) {
+        int category(0)
+        bool nonVerboseMode(1)
+
+        reference<DltApplication> application(2)
+        reference<DltContext> context(3)
+
+        int defaultLogLevel(4)
+
+        // Offline Log Storage
+        string logStoragePath(5)
+        int logStorageMaxFileSizeB(6)
+        int logStorageMaxNoFiles(7)
+        int logStorageSyncBehavior(8)
+        int logStorageSpecificSizeB(9)
+        enum<LogStorageOverwriteStrategy> logStorageOverwriteStrategy(10)
+    }
+
+    // Library/User Types
+    node UserConfig(ARPATH, 20) {
+        int queueSize(1) // Unit here is Log Messages
+        bool sessionIdSupport(2)
+        bool disableLogging(3)
+        reference<DltApplication> application(4)
+
+        // Internal
+        string defaultChannelContextId(10)
+        string defaultChannelContextDescription(11)
+        int defaultLibQueueSize(12)
+        string defaultApplicationId(13)
+        string defaultApplicationDescription(14)
+
+        // IPC
+        string receiverThreadName(20)
+        string ipcPath(21)
+        string ipcUserDirPath(22)
+        int fifoWaitMillisec(23)
+        int fifoAgainWait(24)
+    }
+
+    node DltSinkUser(ARPATH, 21) {
+        int category(0)
+        bool nonVerboseMode(1)
+
+        reference<DltContext> context(3)
+        int defaultLogLevel(4)
+    }
+
+    // DLT Extract Types
+    node DltApplication(ARPATH, 30) {
+        string id(0)
+        string description(1)
+    }
+
+    node DltContext(ARPATH, 31) {
+        string id(0)
+        string description(1)
+    }
+}
+
+transform(LOG_CORRUPTED, 3.0) {
+    // Enum transformation functions:
+    function sink_category_to_enum(string cat) : int {
+        // log_cfg_adaptor.h: defines
+        var LOGCFG_LOG_MODE_CONSOLE = (1 << 0)
+        var LOGCFG_LOG_MODE_FILE    = (1 << 1)
+        var LOGCFG_LOG_MODE_DLT     = (1 << 2)
+        var LOGCFG_LOG_MODE_REMOTE  = (1 << 3)
+
+        if cat == "DLT_LOGSINK_CONSOLE" return LOGCFG_LOG_MODE_CONSOLE
+        if cat == "DLT_LOGSINK_FILE" return LOGCFG_LOG_MODE_FILE
+        if cat == "DLT_LOGSINK_DLT" return LOGCFG_LOG_MODE_DLT
+        if cat == "DLT_LOGSINK_REMOTE" return LOGCFG_LOG_MODE_REMOTE
+        debug
+        warn "Unknown LogSink category: " + cat + ". Using console instead."
+        return LOGCFG_LOG_MODE_CONSOLE
+    }
+
+    function sink_log_level_to_enum(string lvl) : int {
+        // log_cfg_adaptor.h: enum LogCfgLogLevel
+        var LOGCFG_LOG_DEFAULT  = -1
+        var LOGCFG_LOG_OFF      = 0x00
+        var LOGCFG_LOG_FATAL    = 0x01
+        var LOGCFG_LOG_ERROR    = 0x02
+        var LOGCFG_LOG_WARN     = 0x03
+        var LOGCFG_LOG_INFO     = 0x04
+        var LOGCFG_LOG_DEBUG    = 0x05
+        var LOGCFG_LOG_VERBOSE  = 0x06
+
+        if lvl == "OFF" return LOGCFG_LOG_OFF
+        if lvl == "FATAL" return LOGCFG_LOG_FATAL
+        if lvl == "ERROR" return LOGCFG_LOG_ERROR
+        if lvl == "INFO" return LOGCFG_LOG_INFO
+        if lvl == "DEBUG" return LOGCFG_LOG_DEBUG
+        if lvl == "VERBOSE" return LOGCFG_LOG_VERBOSE
+
+        // From vrte_fs 9.0.1, the DEFAULT-LOG-THRESHOLD becomes mandatory parameter, so we don't have Unknown LogLevel anymore
+        return LOGCFG_LOG_WARN
+    }
+
+    function sink_logstorage_sync_to_enum(string sync) : int {
+        // log_cfg_adaptor.h: defines
+        var LOGCFG_LOGSTORAGE_SYNC_ON_ERROR                 = -1
+        var LOGCFG_LOGSTORAGE_SYNC_UNSET                    = 0
+        var LOGCFG_LOGSTORAGE_SYNC_ON_MSG                   = 1
+        var LOGCFG_LOGSTORAGE_SYNC_ON_DAEMON_EXIT           = (1 << 1)
+        var LOGCFG_LOGSTORAGE_SYNC_ON_DEMAND                = (1 << 2)
+        var LOGCFG_LOGSTORAGE_SYNC_ON_DEVICE_DISCONNECT     = (1 << 3)
+        var LOGCFG_LOGSTORAGE_SYNC_ON_SPECIFIC_SIZE         = (1 << 4)
+        var LOGCFG_LOGSTORAGE_SYNC_ON_FILE_SIZE             = (1 << 5)
+
+        if sync == "ON_MSG" return LOGCFG_LOGSTORAGE_SYNC_ON_MSG
+        if sync == "ON_DAEMON_EXIT" return LOGCFG_LOGSTORAGE_SYNC_ON_DAEMON_EXIT
+        if sync == "ON_DEMAND" return LOGCFG_LOGSTORAGE_SYNC_ON_DEMAND
+        if sync == "ON_DEVICE_DISCONNECT" return LOGCFG_LOGSTORAGE_SYNC_ON_DEVICE_DISCONNECT
+        if sync == "ON_SPECIFIC_SIZE" return LOGCFG_LOGSTORAGE_SYNC_ON_SPECIFIC_SIZE
+        if sync == "ON_FILE_SIZE" return LOGCFG_LOGSTORAGE_SYNC_ON_FILE_SIZE
+
+        debug
+        warn "Unknown LogStorage Sync: " + sync
+        return LOGCFG_LOGSTORAGE_SYNC_ON_MSG
+    }
+
+    function default_string(string value, string default) : string {
+        return noempty(value) ? value : default
+    }
+
+    function default_int(int value, int default) : int {
+        return (value) ? value : default
+    }
+
+    function default_enum_literal(string value, string default_text, string enum_name) : any {
+        var enum_literal = enum(value, enum_name)
+        if enum_literal.noempty() {
+            return enum_literal
+        }
+
+        warn "Unknown value for " + enum_name + ": " + value
+        return enum(default_text, enum_name)
+    }
+
+    // main
+    bool is_user_config = false
+    rootentrypoint SoftwareCluster {
+        file(filename(it, "dltd")) {
+            is_user_config = false
+            foreach containedProcess {
+                referredby DltLogSinkToPortPrototypeMapping with process do entrypoint
+            }
+        }
+        foreach containedProcess {
+            file(filename(it.parent(), it)) {
+                is_user_config = true
+                referredby DltLogSinkToPortPrototypeMapping with process do entrypoint
+                referredby DltApplicationToProcessMapping with process do entrypoint
+            }
+        }
+    }
+
+    entrypoint DltLogSinkToPortPrototypeMapping {
+        var ctx = it.dltContext
+
+        var app = null
+        var LOGCFG_LOGSTORAGE_SYNC_ON_MSG = 1
+        on process referredby DltApplicationToProcessMapping as a2p with process {
+            app = a2p.dltApplication
+        }
+
+        if is_user_config == true {
+            foreach dltLogSinks new dltSinksUser {
+                set category = sink_category_to_enum(it.category)
+                set defaultLogLevel = sink_log_level_to_enum(it.defaultLogThreshold)
+                set nonVerboseMode = it.nonVerboseMode
+                set context = ctx
+            }
+        } else {
+            foreach dltLogSinks new dltSinksDaemon {
+                set category = sink_category_to_enum(it.category)
+                set nonVerboseMode = it.nonVerboseMode
+                set context = ctx
+                set application = app
+
+                set defaultLogLevel = sink_log_level_to_enum(it.defaultLogThreshold)
+
+                // Offline Log Storage
+                if it.category == "DLT_LOGSINK_FILE" {
+                    set logStorageSyncBehavior = sink_logstorage_sync_to_enum(it.sdg("syncBehavior"))
+                    set logStorageOverwriteStrategy = default_enum_literal(it.sdg("offlineLogstorageOverwriteStrategy"), "DISCARD_NEW", "LogStorageOverwriteStrategy")
+                    set logStorageMaxFileSizeB = it.sdg("logTraceMaxFileSize")
+                    set logStorageMaxNoFiles = it.sdg("maxNoFiles")
+                    set logStorageSpecificSizeB = it.sdg("specificSize")
+                    set logStoragePath = path
+                } else {
+                    set logStorageSyncBehavior = LOGCFG_LOGSTORAGE_SYNC_ON_MSG
+                    set logStorageOverwriteStrategy = enum("DISCARD_NEW", "LogStorageOverwriteStrategy")
+                    set logStorageMaxFileSizeB = 0
+                    set logStorageMaxNoFiles = 0
+                    set logStorageSpecificSizeB = 0
+                    set logStoragePath = ""
+                }
+            }
+        }
+    }
+
+    // Consumed by `librb-aralog-core.so`
+    entrypoint DltApplicationToProcessMapping new userConfig {
+        set application = it.dltApplication
+        set queueSize = it.process.sdg("libQueueSize")
+        set sessionIdSupport = false
+        set disableLogging = it.process.sdg("disableLogging")
+
+        // Internal - previously in config.h
+        set defaultChannelContextId = "XXXC"
+        set defaultChannelContextDescription = "ERROR: Unconfigured log channel"
+        set defaultLibQueueSize = 50000 // ara::log::kRingbufferDefaultSize
+        set defaultApplicationId = "XXXA"
+        set defaultApplicationDescription = "ERROR: Unconfigured application"
+
+        // IPC
+        set receiverThreadName = "RbLogControl"
+        set ipcPath = "/opt/vrte/dev-aap-dlt/data/dlt-sockets"
+        set ipcUserDirPath = default_string("", "/dltpipes")
+        set fifoWaitMillisec = default_int(0, 100)
+        set fifoAgainWait = 100
+    }
+
+    // misc
+    ondemand DltApplication new dltApplication {
+        set id = default_string(it.applicationId, "XXXA")
+        set description = default_string(it.applicationDescription, "Missing ID")
+    }
+
+    ondemand DltContext new dltContext{
+        set id = default_string(it.contextId, "")
+        set description = default_string(it.contextDescription, "dummy")
+    }
+
+    validate Referrable with "com.bosch.vrte.adaptive.log.constraint" {
+        do check(it)
+    }
+}

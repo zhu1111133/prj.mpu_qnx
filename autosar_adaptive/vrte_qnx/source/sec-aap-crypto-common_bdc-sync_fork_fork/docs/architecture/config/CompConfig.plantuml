@@ -1,0 +1,10 @@
+@startuml CompConfig
+
+    'COMPONENT SC_SVC_CONFIG:
+    component SC_SVC_CONFIG as swcSc
+    interface IKeyManagerConfig as iKmc
+    'Provided Interfaces
+    swcSc -- iKmc : provides
+    note right of swcSc: ConfigFactory provides methods to create IKeyManagerConfig object and Init
+
+@enduml

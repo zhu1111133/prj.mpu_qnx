@@ -1,0 +1,13 @@
+{
+    "metadataVersionNumber": 0,
+    "mObjectUidQwordMs": 473624,
+    "mObjectUidQwordLs": 139360,
+    "mObjectUidVersionStamp": 0,
+    "mObjectSize": 22,
+    "mObjectType": "kSecretSeed",
+    "mAlgId": "AES-192",
+    "mContentAllowedUsage": 65665,
+    "mObjectEncoding": "raw",
+    "mSessionFlag": false,
+    "mObject": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+  }

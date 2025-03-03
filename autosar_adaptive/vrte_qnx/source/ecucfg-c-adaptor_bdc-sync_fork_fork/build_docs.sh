@@ -1,0 +1,22 @@
+#!/bin/sh
+# **************************************************************************************
+# * COPYRIGHT RESERVED, Robert Bosch GmbH, 2020-2023. All rights reserved.
+# * The reproduction, distribution and utilization of this document as well as
+# * the communication of its contents to others without explicit authorization
+# * is prohibited. Offenders will be held liable for the payment of damages.
+# * All rights reserved in the event of the grant of a patent, utility model or design.
+# ***************************************************************************************
+set -eu
+
+# Clean up old stuff
+rm -rf _doc
+mkdir -p  _doc
+
+# Execute Doxygen
+doxygen Doxyfile
+
+# Build sphinx needs
+sphinx-build -j auto -b needs . _doc/needs
+
+# Build sphinx html
+sphinx-build -j auto -b html . _doc/html -w _doc/sphinx_warnings.log
