@@ -1,0 +1,25 @@
+{
+    "parameters": {
+        "DATASTORE_PATH": {
+            "description": "Absolute path to the sca_tools config file.",
+            "cli_option_short": "dp",
+            "list": true,
+            "type": "existing_path"
+        },
+        "DATASTORE_TARGET": {
+            "description": "Project in map which holds the configuration.",
+            "cli_option_short": "dt",
+            "list": true
+        },
+        "PROJECT_ROOT": {
+            "description": "Project root folder where all source files are encountered. Absolute or relative to current working directory path.",
+            "cli_option_short": "pr",
+            "type": "existing_path"
+        },
+        "HELPER_LOGS_PATH": {
+            "description": "Sets the helper logs folder path. Either absolute or relative to PROJECT_ROOT",
+            "cli_option_short": "hlp",
+            "type": "path"
+        }
+    }
+}

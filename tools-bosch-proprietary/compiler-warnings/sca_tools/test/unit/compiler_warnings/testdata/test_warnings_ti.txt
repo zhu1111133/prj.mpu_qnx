@@ -1,0 +1,18 @@
+Scanning dependencies of target cdd
+[  0%] Building C object rpu/delivery/cdd/CMakeFiles/cdd.dir/src/cdd.c.obj
+"/workspaces/prj.hsw_ti_uc/rpu/delivery/cdd/src/cdd.c", line 9: warning: function "printf" declared implicitly
+"/workspaces/prj.hsw_ti_uc/rpu/delivery/cdd/src/cdd.c", line 11: warning: #warning directive: This is a warning with All the special Character !"#$%&'()*+,-./:;<=>?@[\]^_`{|}~ /\n");
+"/workspaces/prj.hsw_ti_uc/rpu/delivery/cdd/src/cdd.c", line 5: warning: variable "a" was declared but never referenced
+[  1%] Linking C static library libcdd.a
+[  1%] Built target cdd
+Scanning dependencies of target Mcal
+[  1%] Building C object rpu/delivery/mcal/CMakeFiles/Mcal.dir/src/Mcal.c.obj
+"/workspaces/prj.hsw_ti_uc/rpu/delivery/mcal/src/Mcal.c", line 12: warning: #warning directive: This is a warning in Mcal.c
+"/workspaces/prj.hsw_ti_uc/rpu/delivery/mcal/src/Mcal.c", line 15: error: expected a ";"
+"/workspaces/prj.hsw_ti_uc/rpu/delivery/mcal/src/Mcal.c", line 14: warning: variable "y" was declared but never referenced
+1 error detected in the compilation of "/workspaces/prj.hsw_ti_uc/rpu/delivery/mcal/src/Mcal.c".
+
+>> Compilation failure
+make[2]: *** [rpu/delivery/mcal/CMakeFiles/Mcal.dir/build.make:75: rpu/delivery/mcal/CMakeFiles/Mcal.dir/src/Mcal.c.obj] Error 1
+make[1]: *** [CMakeFiles/Makefile2:233: rpu/delivery/mcal/CMakeFiles/Mcal.dir/all] Error 2
+make: *** [Makefile:136: all] Error 2

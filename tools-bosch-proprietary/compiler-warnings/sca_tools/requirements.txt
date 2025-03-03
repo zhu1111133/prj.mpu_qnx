@@ -1,0 +1,11 @@
+# Release dependencies
+GitPython
+openpyxl
+pandas<2
+plumbum
+psutil
+requests
+suds-py3
+Jinja2
+jsonschema
+pathvalidate

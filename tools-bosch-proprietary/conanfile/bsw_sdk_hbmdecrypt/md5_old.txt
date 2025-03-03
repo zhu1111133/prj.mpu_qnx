@@ -1,0 +1,6 @@
+8121edc41791658ef8441ea1b2c8185e libfs/include/libfs.h
+04d607f66ea5e03126cac234b68b68a9 libfs/sample/sample.cpp
+f2becba6514ca6ad17a926b06213945a libfs/lib/libfileStorage.so
+8121edc41791658ef8441ea1b2c8185e libfs_x86/include/libfs.h
+04d607f66ea5e03126cac234b68b68a9 libfs_x86/sample/sample.cpp
+b2363bbb1e0dc408e6822a1eea83e9ee libfs_x86/lib/libfileStorage.so

@@ -1,0 +1,4 @@
+include(linux_aarch64_gcc11_debug)
+
+[settings]
+build_type=Release

@@ -1,0 +1,13 @@
+Project configuration has led Helix QAC to issue an incorrect command to a
+component during this operation:
+C:\src\demo\build\ifx\prqa\configs\Initial\config\DATA\GHS_IFX_201815_TC1V162_C++\Script\GHS_IFX_201815_TC1V162_C++.py
+Exit Code: 1 (0x1)
+Website: www.perforce.com/
+Support: www.perforce.com/support/request-support
+
+Project configuration has led Helix QAC to issue an incorrect command to a
+component during this operation:
+C:\src\demo\build\ifx\prqa\configs\Initial\config\DATA\GHS_IFX_201815_TC1V162_C\Script\GHS_IFX_201815_TC1V162_C.py
+Exit Code: 11 (0xb)
+Website: www.perforce.com/
+Support: www.perforce.com/support/request-support

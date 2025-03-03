@@ -1,0 +1,4 @@
+recursive-include swq *_params.json
+include swq/common/report/templates/report.html
+recursive-include swq/compiler/diff_reports/schemas *.json
+include swq/compiler/diff_reports/templates/compiler_diff_report.html

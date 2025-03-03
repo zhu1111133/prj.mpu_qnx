@@ -1,0 +1,299 @@
+{
+    "argparser": {
+        "root": {
+            "description": "Parsers for various compiler logs (Experimental)",
+            "subparser_description": "Parses compiler logs and generates reports based on warnings in them (Experimental)"
+        },
+        "compiler_warnings": {
+            "description": "Compiler warnings parser with excel export possibilities"
+        },
+        "parse_log": {
+            "description": "Compiler warnings parser with excel export possibilities (Experimental)"
+        },
+        "diff_reports": {
+            "description": "Diff warnings reports generated via compiler logs parser (Experimental)"
+        }
+    },
+    "parameters": {
+        "COMPILER_WARNINGS_BLACK_LIST": {
+            "alias": "black_list",
+            "description": "Mention the black list files for which warnings are not be considered",
+            "cli_option_short": "bl",
+            "list": true,
+            "type": "existing_path",
+            "belongs": ["parse_log", "compiler_warnings"]
+        },
+        "COMPILER_WARNINGS_CHANGED_FILES": {
+            "alias": "changed_files",
+            "description": "Files containing a list of changed files",
+            "cli_option_short": "ch",
+            "list": true,
+            "type": "existing_path",
+            "belongs": ["parse_log", "compiler_warnings"]
+        },
+        "CODEOWNERS_FILE": {
+            "description": "Absolute path or relative to PROJECT_ROOT to the codeowners file",
+            "cli_option_short": "cf",
+            "list": true,
+            "type": "existing_path",
+            "belongs": ["parse_log", "compiler_warnings"]
+        },
+        "COMPILER_WARNINGS_COMPILER": {
+            "alias": "compiler",
+            "description": "Compiler",
+            "cli_option_short": "c",
+            "mandatory": ["parse_log", "compiler_warnings"],
+            "choices": ["clang", "greenhills", "msvc", "qcc", "ti", "metaware"],
+            "belongs": ["parse_log", "compiler_warnings"]
+        },
+        "COMPILER_WARNINGS_COMPILER_LOG": {
+            "alias": "compiler_log",
+            "description": "Path to compiler log file to parse the warnings from",
+            "cli_option_short": "cl",
+            "mandatory": ["parse_log", "compiler_warnings"],
+            "type": "existing_path",
+            "belongs": ["parse_log", "compiler_warnings"]
+        },
+        "COMPILER_WARNINGS_IGNORE_TYPES": {
+            "description": "List of warning types to ignore",
+            "cli_option_short": "it",
+            "cli_option": "ignore_types",
+            "list": true,
+            "belongs": ["parse_log", "compiler_warnings"]
+        },
+        "COMPILER_WARNINGS_MAPPING_COLUMN": {
+            "alias": "mapping_column",
+            "description": "Column name for team and component mapping. Usually this is \"File\", \"FilePath\", etc. Default is \"Filename\"",
+            "cli_option": "mapping_column",
+            "cli_option_short": "mc",
+            "belongs": ["parse_log", "compiler_warnings"]
+        },
+        "COMPILER_WARNINGS_REPORT_BASENAME": {
+            "description": "Base name of compiler warnings report",
+            "cli_option": "report_basename",
+            "cli_option_short": "rb",
+            "type": "path",
+            "belongs": ["parse_log", "compiler_warnings"]
+        },
+        "COMPILER_WARNINGS_REPORT_DIR": {
+            "description": "Absolute or relative to project root path where compiler warning reports are generated",
+            "cli_option": "report_dir",
+            "cli_option_short": "rd",
+            "type": "path",
+            "belongs": ["parse_log", "compiler_warnings"]
+        },
+        "EXPORT_FORMATS": {
+            "description": "Set export formats.",
+            "cli_option_short": "ef",
+            "list": true,
+            "choices": ["xlsx", "csv", "json", "all"],
+            "belongs": ["parse_log", "compiler_warnings"]
+        },
+        "GITIGNORE_MAPPING": {
+            "description": "Same as \"-olt / --only_last_team\" argument and is overridden if \"-olt / --only_last_team\" is specified. Keeping for compatibility reasons for lucxbox users",
+            "cli_option_short": "gm",
+            "deprecated": true,
+            "deprecation_message": "\"GITIGNORE_MAPPING\" / -gm / --gitignore_mapping is deprecated. Please use \"ONLY_LAST_TEAM\" / -olt / --only_last_team instead",
+            "type": "bool",
+            "belongs": ["parse_log", "compiler_warnings"]
+        },
+        "COMPILER_WARNINGS_JOBS": {
+            "alias": "jobs",
+            "description": "Number of threads",
+            "cli_option_short": "j",
+            "type": "range(1,)",
+            "belongs": ["parse_log", "compiler_warnings"]
+        },
+        "ONLY_LAST_TEAM": {
+            "description": "Include only the last matched team in the teams report",
+            "cli_option_short": "olt",
+            "type": "bool",
+            "belongs": ["parse_log", "compiler_warnings"]
+        },
+        "COMPILER_WARNINGS_OUTPUT": {
+            "alias": "output",
+            "description": "Output file to log the warnings existing on the changed files",
+            "cli_option_short": "o",
+            "type": "path",
+            "belongs": ["parse_log", "compiler_warnings"]
+        },
+        "COMPILER_WARNINGS_QUIET": {
+            "alias": "quiet",
+            "description": "Print only errors",
+            "cli_option_short": "q",
+            "type": "bool",
+            "belongs": ["parse_log", "compiler_warnings"]
+        },
+        "COMPILER_WARNINGS_TARGET_DIRECTORY": {
+            "alias": "target_directory",
+            "description": "List of paths to include warning only from specified locations",
+            "cli_option_short": "td",
+            "list": true,
+            "type": "path",
+            "belongs": ["parse_log", "compiler_warnings"]
+        },
+        "COMPILER_WARNINGS_THRESHOLD": {
+            "alias": "threshold",
+            "description": "Threshold of allowed overall warnings before script returns non-zero exit code",
+            "cli_option_short": "t",
+            "type": "int",
+            "belongs": ["parse_log", "compiler_warnings"]
+        },
+        "COMPILER_WARNINGS_THRESHOLD_FILE": {
+            "alias": "threshold_file",
+            "description": "Threshold file which lists thresholds for each warning name. Threshold file is a json",
+            "cli_option_short": "tf",
+            "type": "existing_path",
+            "belongs": ["parse_log", "compiler_warnings"]
+        },
+        "COMPILER_WARNINGS_TYPES_DB": {
+            "alias": "types_db",
+            "description": "Compiler warning types database file (json)",
+            "cli_option_short": "tdb",
+            "type": "existing_path",
+            "belongs": ["parse_log", "compiler_warnings"]
+        },
+        "COMPILER_WARNINGS_USE_RELATIVE_PATHS": {
+            "alias": "use_relative_paths",
+            "description": "Generate reports with relative to PROJECT_ROOT file paths",
+            "cli_option_short": "rp",
+            "type": "bool",
+            "belongs": ["parse_log", "compiler_warnings"]
+        },
+        "RELATIVE_TO_CODEOWNERS": {
+            "description": "Use CODEOWNERS file location as root directory for teams/components mapping",
+            "cli_option_short": "rtc",
+            "type": "bool",
+            "belongs": ["parse_log", "compiler_warnings"]
+        },
+        "DIFF_REPORTS_FOR_FILES": {
+            "description": "Path to file that contains a list of files. Only warnings related to these files will be included into generated report",
+            "cli_option_short": "ff",
+            "cli_option": "for_files",
+            "mandatory": ["diff_reports"],
+            "type": "existing_path",
+            "belongs": ["diff_reports"]
+        },
+        "DIFF_REPORTS_OLD": {
+            "description": "Path to compiler old warnings file (baseline)",
+            "cli_option_short": "o",
+            "cli_option": "old",
+            "mandatory": ["diff_reports"],
+            "type": "existing_path",
+            "belongs": ["diff_reports"]
+        },
+        "DIFF_REPORTS_NEW": {
+            "description": "Path to compiler new warnings file to compare with old warnings file",
+            "cli_option_short": "n",
+            "cli_option": "new",
+            "mandatory": ["diff_reports"],
+            "type": "path",
+            "belongs": ["diff_reports"]
+        },
+        "DIFF_REPORTS_COMMIT_ID": {
+            "description": "Path to a file that contains commit id for baseline",
+            "cli_option_short": "ci",
+            "cli_option": "commit_id",
+            "mandatory": ["diff_reports"],
+            "type": "existing_path",
+            "belongs": ["diff_reports"]
+        },
+        "DIFF_REPORTS_EXPORT_FORMATS": {
+            "description": "Specifies export format",
+            "cli_option_short": "ef",
+            "cli_option": "export_formats",
+            "list": true,
+            "choices": ["json", "html", "all"],
+            "belongs": ["diff_reports"]
+        },
+        "DIFF_REPORTS_FAIL_IF_NEW": {
+            "description": "Exit with non-zero exit code if new warnings found in diff",
+            "cli_option_short": "fin",
+            "cli_option": "fail_if_new",
+            "type": "bool",
+            "belongs": ["diff_reports"]
+        },
+        "DIFF_REPORTS_THRESHOLDS": {
+            "description": "Path to warning thresholds file",
+            "cli_option_short": "t",
+            "cli_option": "thresholds",
+            "type": "existing_path",
+            "belongs": ["diff_reports"]
+        },
+        "DIFF_REPORTS_BUILD_VARIANT": {
+            "description": "Build variant name",
+            "cli_option_short": "bv",
+            "cli_option": "build_variant",
+            "mandatory": ["diff_reports"],
+            "belongs": ["diff_reports"]
+        },
+        "DIFF_REPORTS_IGNORE_TYPES": {
+            "description": "List of warning types to remove from comparison",
+            "cli_option_short": "it",
+            "cli_option": "ignore_types",
+            "list": true,
+            "belongs": ["diff_reports"]
+        },
+        "DIFF_REPORTS_PULL_REQUEST_ID": {
+            "description": "ID of pull request",
+            "cli_option_short": "pid",
+            "cli_option": "pull_request_id",
+            "type": "range(1,)",
+            "belongs": ["diff_reports"]
+        },
+        "DIFF_REPORTS_BUILD_NUMBER": {
+            "description": "Build number",
+            "cli_option_short": "bn",
+            "cli_option": "build_number",
+            "type": "range(1,)",
+            "belongs": ["diff_reports"]
+        },
+        "DIFF_REPORTS_SOURCE_BRANCH": {
+            "description": "Current branch or commit id. Default is current HEAD",
+            "cli_option_short": "sb",
+            "cli_option": "source_branch",
+            "belongs": ["diff_reports"]
+        },
+        "DIFF_REPORTS_TARGET_BRANCH": {
+            "description": "Target branch name or commit id",
+            "cli_option_short": "tb",
+            "cli_option": "target_branch",
+            "belongs": ["diff_reports"]
+        },
+        "DIFF_REPORTS_REPORT_DIR": {
+            "description": "Path to diff result reports dir",
+            "cli_option_short": "rd",
+            "cli_option": "report_dir",
+            "type": "path",
+            "belongs": ["diff_reports"]
+        },
+        "DIFF_REPORTS_SUMMARY_REPORT_BASENAME": {
+            "description": "Specifies basename of diff summary result report",
+            "cli_option_short": "sbn",
+            "cli_option": "summary_report_basename",
+            "type": "path",
+            "belongs": ["diff_reports"]
+        },
+        "DIFF_REPORTS_REPORT_BASENAME": {
+            "description": "Specifies basename of diff result report",
+            "cli_option_short": "dbn",
+            "cli_option": "report_basename",
+            "type": "path",
+            "belongs": ["diff_reports"]
+        },
+        "DIFF_REPORTS_WITH_SUMMARY": {
+            "description": "Enables summary report generation",
+            "cli_option": "with_summary",
+            "cli_option_short": "ws",
+            "type": "bool",
+            "belongs": ["diff_reports"]
+        },
+        "DIFF_REPORTS_WITH_WARNINGS": {
+            "description": "Enables diff report generation",
+            "cli_option": "with_warnings",
+            "cli_option_short": "ww",
+            "type": "bool",
+            "belongs": ["diff_reports"]
+        }
+    }
+}

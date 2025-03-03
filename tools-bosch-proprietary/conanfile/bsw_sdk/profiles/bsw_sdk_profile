@@ -1,0 +1,16 @@
+[settings]
+os=Linux
+arch=armv8.3
+os_build=Linux
+arch_build=armv8.3
+compiler=gcc
+compiler.version=12.2
+compiler.libcxx=libstdc++11
+build_type=RelWithDebInfo
+
+[options]
+
+[env]
+
+[build_requires]
+

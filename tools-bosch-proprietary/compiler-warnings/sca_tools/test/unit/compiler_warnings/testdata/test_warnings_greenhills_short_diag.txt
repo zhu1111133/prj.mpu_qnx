@@ -1,0 +1,56 @@
+-- Build files have been written to: D:/repos/gen6/startup_hsw/build/fpga
+[1/37] Building C object test\cmake_hsw\CMakeFiles\TestHsw.dir\test_hsw.o
+[2/37] Building C object src\rbGpio\CMakeFiles\rbGpio.dir\src\rbGpio.o
+[3/37] Building C object src\rbSysLog\CMakeFiles\rbSysLog.dir\src\rbSysLog.o
+[4/37] Building C object test\Main\CMakeFiles\main.dir\src\Taskbodies.o
+[5/37] Building C object src\rbSpi\CMakeFiles\rbSpi.dir\src\rbSpi.o
+[6/37] Building C object test\Main\CMakeFiles\main.dir\src\Main.o
+In file included from D:\repos\gen6\startup_hsw\test\rbMpuTest\inc\rbMpuTest.h:28
+In file included from D:\repos\gen6\startup_hsw\test\Main\src\Main.c:25
+"D:\repos\gen6\startup_hsw\src\rbMpu\inc\rbMpu.h", line 33 (col. 2): warning #1105-D: #warning directive: Nested Warning in Header
+[7/37] Linking C static library lib\librbGpio.a
+[8/37] Building C object test\rbMpuTest\CMakeFiles\rbMpuTest.dir\src\rbMpuTest.o
+In file included from D:\repos\gen6\startup_hsw\test\rbMpuTest\inc\rbMpuTest.h:28
+In file included from D:\repos\gen6\startup_hsw\test\rbMpuTest\src\rbMpuTest.c:23
+"D:\repos\gen6\startup_hsw\src\rbMpu\inc\rbMpu.h", line 33 (col. 2): warning #1105-D: #warning directive: Nested Warning in Header
+[9/37] Building C object test\rbSysLogTest\CMakeFiles\rbSysLogTest.dir\src\rbSysLogTest.o
+[10/37] Linking C static library lib\librbSpi.a
+[11/37] Building C object test\rbFaultTest\CMakeFiles\rbFaultTest.dir\src\rbFaultTest.o
+In file included from D:\repos\gen6\startup_hsw\test\rbMpuTest\inc\rbMpuTest.h:28
+In file included from D:\repos\gen6\startup_hsw\test\rbFaultTest\src\rbFaultTest.c:6
+"D:\repos\gen6\startup_hsw\src\rbMpu\inc\rbMpu.h", line 33 (col. 2): warning #1105-D: #warning directive: Nested Warning in Header
+[12/37] Building C object test\Main\CMakeFiles\main.dir\src\OsHooks.o
+[13/37] Building C object test\Main\CMakeFiles\main.dir\src\Interrupts.o
+[14/37] Building C object src\rbMcu\CMakeFiles\rbMcu.dir\src\rbMcu.o
+[15/37] Building C object src\rbMpu\CMakeFiles\rbMpu.dir\src\rbMpu.o
+In file included from D:\repos\gen6\startup_hsw\src\rbMpu\src\rbMpu.c:26
+"D:\repos\gen6\startup_hsw\src\rbMpu\inc\rbMpu.h", line 33 (col. 2): warning #1105-D: #warning directive: Nested Warning in Header
+[16/37] Building C object src\rbMpu\CMakeFiles\rbMpu.dir\cfg\rbMpu_Config_fpga.o
+In file included from D:\repos\gen6\startup_hsw\src\rbMpu\inc\rbMpu_Config_fpga.h:26
+In file included from D:\repos\gen6\startup_hsw\src\rbMpu\cfg\rbMpu_Config_fpga.c:1
+"D:\repos\gen6\startup_hsw\src\rbMpu\inc\rbMpu.h", line 33 (col. 2): warning #1105-D: #warning directive: Nested Warning in Header
+[17/37] Building C object src\rbStartup\CMakeFiles\rbStartup.dir\src\rbStartup_FpgaM7.o
+[18/37] Linking C static library lib\librbMcu.a
+[19/37] Building C object src\rbSysTick\CMakeFiles\rbSysTick.dir\src\rbSysTick.o
+[20/37] Linking C static library lib\librbMpu.a
+[21/37] Building C object test\rbMcuTest\CMakeFiles\rbMcuTest.dir\src\rbMcuTest.o
+[22/37] Building C object src\rbStartup\CMakeFiles\rbStartup.dir\src\rbStartup_Main.o
+In file included from D:\repos\gen6\startup_hsw\src\rbMpu\inc\rbMpu_Config_fpga.h:26
+In file included from D:\repos\gen6\startup_hsw\src\rbStartup\src\rbStartup_Main.c:45
+"D:\repos\gen6\startup_hsw\src\rbMpu\inc\rbMpu.h", line 33 (col. 2): warning #1105-D: #warning directive: Nested Warning in Header
+"D:\repos\gen6\startup_hsw\src\rbStartup\src\rbStartup_Main.c", line 225 (col. 2): warning #1105-D: #warning directive: This is my short warning.
+[23/37] Building C object test\rbGpioTest\CMakeFiles\rbGpioTest.dir\src\rbGpioTest.o
+[24/37] Linking C static library lib\librbSysLog.a
+[25/37] Linking C static library lib\librbSysTick.a
+[26/37] Linking C static library lib\librbMcuTest.a
+[27/37] Building C object src\rbFaultHandler\CMakeFiles\rbFaultHandler.dir\src\rbFaultHandler.o
+[28/37] Linking C static library lib\librbGpioTest.a
+[29/37] Building C object test\rbSpiTest\CMakeFiles\rbSpiTest.dir\src\rbSpiTest.o
+[30/37] Linking C static library lib\librbSysLogTest.a
+[31/37] Linking C static library lib\librbFaultHandler.a
+[32/37] Linking C static library lib\librbSpiTest.a
+[33/37] Linking C static library lib\librbStartup.a
+[34/37] Linking C static library lib\librbMpuTest.a
+[35/37] Linking C static library lib\librbFaultTest.a
+[36/37] Linking C static library lib\libmain.a
+[37/37] Linking C executable bin\TestHsw.elf

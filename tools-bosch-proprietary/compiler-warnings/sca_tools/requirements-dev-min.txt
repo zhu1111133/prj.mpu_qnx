@@ -1,0 +1,23 @@
+# Release dependencies with minimal supported versions
+GitPython==3.1
+openpyxl==3.0.6
+pandas==1.2
+plumbum==1.7
+psutil==5.8
+requests==2.25
+suds-py3==1.4.4.1
+Jinja2==3.0.3
+jsonschema==3.2
+pathvalidate==2.5
+# Dev dependencies
+coverage==5.4
+pycodestyle==2.6.0
+pylint==2.6.0
+unittest-xml-reporting==3.0.4
+behave==1.2.6
+pyhamcrest==2.0.2
+beautifulsoup4==4.9.3
+nox==2020.12.31
+xlrd==1.2.0
+build==0.7.0
+twine==3.8.0

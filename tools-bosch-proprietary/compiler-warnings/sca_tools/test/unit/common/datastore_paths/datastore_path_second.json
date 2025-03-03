@@ -1,0 +1,8 @@
+{
+    "first": {
+        "extra_parameter1": "not_value1"
+    },
+    "second": {
+        "extra_parameter2": "value2"
+    }
+}
