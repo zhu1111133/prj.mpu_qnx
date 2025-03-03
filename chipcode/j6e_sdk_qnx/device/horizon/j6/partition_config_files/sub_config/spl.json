@@ -1,0 +1,20 @@
+{
+	"spl_common": {
+        "components":["${TARGET_DEPLOY_DIR}/spl/u-boot-spl_ddr.bin:768k"],
+		"pre_cmd": [
+			"merge_bin.py ${TARGET_DEPLOY_DIR}/spl/u-boot-spl.bin ${TARGET_DEPLOY_DIR}/ddr/ddrc_init_a78.bin ${TARGET_DEPLOY_DIR}/spl/u-boot-spl_ddr.bin"
+		],
+		"post_cmd":[
+			"cp ${PRODUCT_IMAGE_DIR}/spl.img ${PRODUCT_IMAGE_DIR}/spl_signed.img",
+			"pack_flash_img.py add_sign --image ${PRODUCT_IMAGE_DIR}/spl_signed.img --img_split_size 2097152 --sign_size 2048 --key ${PART_SIGN_KEY} --is_kms_enabled ${PART_BUILD_WITH_KMS_KEYS}"
+		],
+		"fs_type": null,
+		"medium": "nor",
+		"load_addr": "0x08000000",
+		"entry_addr": "0x08000000",
+		"ota_is_update": true,
+		"part_type": "AB",
+		"magic": "HSPL",
+		"size": "768k"
+	}
+}

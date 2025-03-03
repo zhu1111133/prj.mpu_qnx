@@ -1,0 +1,67 @@
+{
+	"MCU_recovery": {
+		"components":["${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6M_MCU_EVM_V1.0.bin:3584k"],
+		"raw_img_list":[
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_Galaxy/J6_MCU_DEBUG.bin:3584k:J6E_Galaxy_V1.0",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_Brandy/J6M_Brandy_V2.0.bin:6656k:J6M_Brandy_V2.0",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_Starfish/J6E_SIP_Starfish_V2.0.bin:6656k:J6E_SIP_Starfish_V2.0",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_Starfish/J6M_SIP_Starfish_V2.0.bin:6656k:J6M_SIP_Starfish_V2.0",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6M_MCU_Matrix_V1.0.bin:3584k:J6M_Matrix_V1.0",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6M_MCU_Matrix_V2.0.bin:3584k:J6M_Matrix_V2.0",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6M_MCU_EVM_V1.0.bin:3584k:J6M_EVM_V1.0",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6M_MCU_Matrix_V1.1.bin:3584k:J6M_Matrix_V1.1",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6M_MCU_SIP_Matrix_V1.0.bin:3584k:J6M_SIP_Matrix_V1.0",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6M_MCU_SIP_Matrix_V1.1.bin:3584k:J6M_SIP_Matrix_V1.1",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6M_MCU_SIP_Matrix_V2.0.bin:3584k:J6M_SIP_Matrix_V2.0",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6M_MCU_Matrix_GALAXY_V1.1.bin:3584k:J6M_Matrix_GALAXY_V1.1",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6E_MCU_Matrix_V1.0.bin:3584k:J6E_Matrix_V1.0",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6E_MCU_Matrix_V2.0.bin:3584k:J6E_Matrix_V2.0",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6E_MCU_EVM_V1.0.bin:3584k:J6E_EVM_V1.0",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6E_MCU_Matrix_V1.1.bin:3584k:J6E_Matrix_V1.1",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6E_MCU_SIP_Matrix_V1.0.bin:3584k:J6E_SIP_Matrix_V1.0",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6E_MCU_SIP_Matrix_V1.1.bin:3584k:J6E_SIP_Matrix_V1.1",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6E_MCU_SIP_Matrix_V2.0.bin:3584k:J6E_SIP_Matrix_V2.0"
+		],
+		"post_cmd":[],
+		"medium": "nor",
+		"fs_type": null,
+		"load_addr": "0x0c800000",
+        "entry_addr": "0x0c800000",
+		"part_type": "PERMANENT",
+		"magic": "MSOS",
+		"size": "3584k"
+	},
+	"MCU_recovery_midtrim": {
+		"components":["${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6E_Midtrim_A_recovery.bin:3584k"],
+		"raw_img_list":[
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6E_MCU_Matrix_V1.1.bin:3584k:J6E_Matrix_V1.1",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6E_Midtrim_A_recovery.bin:3584k:J6E_Midtrim_A",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6E_Midtrim_A_recovery.bin:3584k:J6E_Midtrim_B",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6E_Midtrim_A_recovery.bin:3584k:J6M_Midtrim_A",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6E_Midtrim_A_recovery.bin:3584k:J6M_Midtrim_B"
+		],
+		"post_cmd":[],
+		"medium": "nor",
+		"fs_type": null,
+		"load_addr": "0x0c800000",
+        "entry_addr": "0x0c800000",
+		"part_type": "PERMANENT",
+		"magic": "MSOS",
+		"size": "3584k"
+	},
+	"MCU_recovery_zeekr": {
+		"components":["${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/rpu_zeekr_cc1e_app_recovery.bin:3584k"],
+		"raw_img_list":[
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/rpu_zeekr_cc1e_app_recovery.bin:3584k:J6M_Zeekr_A",
+			"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/rpu_zeekr_cc1e_app_recovery.bin:3584k:J6M_Zeekr_B"
+		],
+		"post_cmd":[],
+		"medium": "nor",
+		"fs_type": null,
+		"load_addr": "0x0c800000",
+        "entry_addr": "0x0c800000",
+		"part_type": "PERMANENT",
+		"magic": "MSOS",
+		"size": "3584k"
+	}
+}

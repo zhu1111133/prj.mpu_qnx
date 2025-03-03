@@ -1,0 +1,17 @@
+{
+	"help": [
+		"1. This section is help information, don't edit it",
+		"2. Support adding existing scripts, binaries, and kernel modules",
+		"from the normal rootfs to initramfs",
+		"3. For binaries and kernel modules, their dependencies will be automatically added",
+		"4. For kernel modules, fill in the ko name, such as mmc.ko, fill in mmc",
+		"5. This recipe file type is \"initramfs\""
+	],
+	"scripts": [
+		"etc/init.d/by-name.sh"
+	],
+	"binaries": [
+		"usr/bin/ota_tool"
+	],
+	"modules": []
+}

@@ -1,0 +1,16 @@
+{
+	"HSM_FW_common": {
+		"components":["${TARGET_DEPLOY_DIR}/hsm/hsmfw_se.pkg:512k"],
+		"post_cmd":[
+			"cp ${PRODUCT_IMAGE_DIR}/HSM_FW.img ${PRODUCT_IMAGE_DIR}/HSM_FW_signed.img",
+			"pack_flash_img.py add_sign --image ${PRODUCT_IMAGE_DIR}/HSM_FW_signed.img --img_split_size 2097152 --sign_size 2048 --key ${PART_SIGN_KEY} --is_kms_enabled ${PART_BUILD_WITH_KMS_KEYS}"
+		],
+		"fs_type": null,
+		"medium": "nor",
+		"load_addr": "0x01008400",
+		"entry_addr": "0x01008400",
+		"ota_is_update": true,
+		"part_type": "BAK",
+		"size": "512k"
+	}
+}

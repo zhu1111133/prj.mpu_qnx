@@ -1,0 +1,2 @@
+OTA_DEPLOY_DIR=/userdata/ota
+LOG_DEPLOY_DIR=/userdata/log

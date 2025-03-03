@@ -1,0 +1,21 @@
+{
+	"keyimage_common": {
+		"components":["${TARGET_DEPLOY_DIR}/keyimage/keyimage.bin:256k"],
+		"post_cmd":[
+			"cp ${PRODUCT_IMAGE_DIR}/keyimage.img ${PRODUCT_IMAGE_DIR}/keyimage_signed.img",
+			"pack_flash_img.py add_sign --image ${PRODUCT_IMAGE_DIR}/keyimage_signed.img --img_split_size 2097152 --sign_size 2048 --key ${PART_SIGN_KEY} --is_kms_enabled ${PART_BUILD_WITH_KMS_KEYS}",
+			"if [ -f ${PRODUCT_IMAGE_DIR}/keyimage_ohp.img ]; then cp ${PRODUCT_IMAGE_DIR}/keyimage_ohp.img ${PRODUCT_IMAGE_DIR}/keyimage_ohp_signed.img; fi",
+			"if [ -f ${PRODUCT_IMAGE_DIR}/keyimage_ohp.img ]; then pack_flash_img.py add_sign --image ${PRODUCT_IMAGE_DIR}/keyimage_ohp_signed.img --img_split_size 2097152 --sign_size 2048 --key ${PART_SIGN_KEY} --is_kms_enabled ${PART_BUILD_WITH_KMS_KEYS}; fi"
+		],
+		"medium": "nor",
+		"load_addr": "0x0c800000",
+		"ota_is_update": true,
+		"ota_more_image": [
+			"keyimage_ohp"
+		],
+		"ota_update_mode": "image",
+		"encrypt_type": "${PART_KEYIMAGE_ENCRYPT_TYPE}",
+		"part_type": "BAK",
+		"size": "256k"
+	}
+}

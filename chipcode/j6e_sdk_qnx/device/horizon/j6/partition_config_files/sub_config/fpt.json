@@ -1,0 +1,27 @@
+{
+	"fpt_common": {
+		"components":[
+			"${TARGET_DEPLOY_DIR}/fpt/ivt_se.pkg:256",
+			"${TARGET_DEPLOY_DIR}/fpt/xspicp_se.pkg:512",
+			"${TARGET_DEPLOY_DIR}/fpt/flash_key.pkg:256"
+		],
+		"components_nose":[
+			"${TARGET_DEPLOY_DIR}/fpt/ivt_se.pkg:256",
+			"${TARGET_DEPLOY_DIR}/fpt/xspicp_se.pkg:512",
+			"${TARGET_DEPLOY_DIR}/fpt/flash_key.pkg:256",
+			"${TARGET_DEPLOY_DIR}/fpt/ivt_nose.pkg:256"
+		],
+		"post_cmd":[
+			"echo ${PRODUCT_IMAGE_DIR}",
+			"cp ${PRODUCT_IMAGE_DIR}/fpt.img ${PRODUCT_IMAGE_DIR}/fpt_signed.img",
+			"pack_flash_img.py add_sign --image ${PRODUCT_IMAGE_DIR}/fpt_signed.img --img_split_size 2097152 --sign_size 2048 --key ${PART_SIGN_KEY} --is_kms_enabled ${PART_BUILD_WITH_KMS_KEYS}",
+			"cp ${PRODUCT_IMAGE_DIR}/fpt_nose.img ${PRODUCT_IMAGE_DIR}/fpt_nose_signed.img",
+			"pack_flash_img.py add_sign --image ${PRODUCT_IMAGE_DIR}/fpt_nose_signed.img --img_split_size 2097152 --sign_size 2048 --key ${PART_SIGN_KEY} --is_kms_enabled ${PART_BUILD_WITH_KMS_KEYS}"
+		],
+		"medium": "nor",
+		"fs_type": "misc",
+		"nose_support": true,
+		"part_type": "PERMANENT",
+		"size": "256k"
+	}
+}
