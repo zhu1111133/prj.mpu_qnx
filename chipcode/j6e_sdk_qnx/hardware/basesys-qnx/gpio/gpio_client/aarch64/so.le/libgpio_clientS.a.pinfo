@@ -1,0 +1,8 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/lib/
+INSTALLNAME=libgpio_clientS.a
+NAME=libgpio_clientS.a
+USER=skc1kor
+HOST=6dfc307bf402
+DATE=2025/03/03-16:00:12-CST
+DESCRIPTION=GPIO library for J6

@@ -1,0 +1,8 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/sbin/
+INSTALLNAME=optee
+NAME=optee
+USER=skc1kor
+HOST=6dfc307bf402
+DATE=2025/03/03-16:01:33-CST
+DESCRIPTION=Hobot OPTEE Resource Manager.

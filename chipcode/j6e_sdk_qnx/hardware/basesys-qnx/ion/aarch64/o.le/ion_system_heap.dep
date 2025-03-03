@@ -1,0 +1,2 @@
+ion_system_heap.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/ion/ion_system_heap.c

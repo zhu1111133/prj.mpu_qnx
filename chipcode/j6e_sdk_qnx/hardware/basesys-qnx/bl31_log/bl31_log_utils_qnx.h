@@ -1,0 +1,212 @@
+#ifndef BL31_LOG_UTILS_QNX_H
+#define BL31_LOG_UTILS_QNX_H
+
+#if defined __QNX__
+
+#include <stdio.h>
+#include <string.h>
+#include <stdint.h>
+#include <sys/procmgr.h>
+#include <sys/iofunc.h>
+#include <sys/poll.h>
+#include <sys/resmgr.h>
+#include <sys/dispatch.h>
+#include <sys/mman.h>
+#include <hw/inout.h>
+#include <ioctl.h>
+#include <devctl.h>
+#include <hw/sysinfo.h>
+#include <drvr/hwinfo.h>
+#include <of_fdt.h>
+#include "osal.h"
+#include "qnx_cdev.h"
+#include "sysfs.h"
+#include "osal_fifo.h"
+
+
+/* arm_smccc_smc */
+#ifdef __cplusplus
+#define CPP_ASMLINKAGE		extern "C"
+#else
+#define CPP_ASMLINKAGE
+#endif
+
+#ifndef asmlinkage
+#define asmlinkage CPP_ASMLINKAGE
+#endif
+
+struct arm_smccc_res {
+    unsigned long a0;
+    unsigned long a1;
+    unsigned long a2;
+    unsigned long a3;
+};
+
+struct arm_smccc_quirk {
+	int	id;
+	union {
+		unsigned long a6;
+	} state;
+};
+
+asmlinkage void __arm_smccc_smc(unsigned long a0, unsigned long a1,
+            unsigned long a2, unsigned long a3, unsigned long a4,
+            unsigned long a5, unsigned long a6, unsigned long a7,
+            struct arm_smccc_res *res, struct arm_smccc_quirk *quirk);
+asmlinkage void __arm_smccc_hvc(unsigned long a0, unsigned long a1,
+            unsigned long a2, unsigned long a3, unsigned long a4,
+            unsigned long a5, unsigned long a6, unsigned long a7,
+            struct arm_smccc_res *res, struct arm_smccc_quirk *quirk);
+
+/* log */
+
+#define LOG_LEVEL_NONE			(0)
+#define LOG_LEVEL_ERROR			(10)
+#define LOG_LEVEL_NOTICE		(20)
+#define LOG_LEVEL_WARNING		(30)
+#define LOG_LEVEL_INFO			(40)
+#define LOG_LEVEL_VERBOSE		(50)
+
+#define LOG_LEVEL LOG_LEVEL_INFO
+
+#define no_log(fmt, ...)				\
+	do {						\
+		if (false) {				\
+			osal_pr_err(fmt, ##__VA_ARGS__);	\
+		}					\
+	} while (false)
+
+#if LOG_LEVEL >= LOG_LEVEL_ERROR
+#define pr_err(fmt, ...) osal_pr_err("[E:%s:%d] " fmt, __func__, __LINE__, ##__VA_ARGS__)
+#else
+#define pr_err(fmt, ...) no_log(fmt, ##__VA_ARGS__)
+#endif
+
+#if LOG_LEVEL >= LOG_LEVEL_NOTICE
+# define pr_notice(fmt, ...) osal_pr_err("[N:%s:%d] " fmt, __func__, __LINE__, ##__VA_ARGS__)
+#else
+# define pr_notice(fmt, ...) no_log(fmt, ##__VA_ARGS__)
+#endif
+
+#if LOG_LEVEL >= LOG_LEVEL_WARNING
+#define pr_warn(fmt, ...) osal_pr_warn("[W:%s:%d] " fmt, __func__, __LINE__, ##__VA_ARGS__)
+#else
+#define pr_warn(fmt, ...) no_log(fmt, ##__VA_ARGS__)
+#endif
+
+#if LOG_LEVEL >= LOG_LEVEL_INFO
+#define pr_info(fmt, ...) osal_pr_info("[I:%s:%d] " fmt, __func__, __LINE__, ##__VA_ARGS__)
+#else
+#define pr_info(fmt, ...) no_log(fmt, ##__VA_ARGS__)
+#endif
+
+#if LOG_LEVEL >= LOG_LEVEL_VERBOSE
+# define pr_verbose(fmt, ...) osal_pr_err("[V:%s:%d] " fmt, __func__, __LINE__, ##__VA_ARGS__)
+#else
+# define pr_verbose(fmt, ...) no_log(fmt, ##__VA_ARGS__)
+#endif
+
+/* mem alloc/free */
+#if !defined GFP_KERNEL
+#define GFP_KERNEL OSAL_KMALLOC_KERNEL
+#endif
+
+#if !defined kzalloc
+#define kzalloc osal_kzalloc
+#endif
+
+#if !defined kfree
+#define kfree osal_kfree
+#endif
+
+/**
+ * osal_atomic_dec_and_test - decrement and test
+ * @v: pointer of type osal_atomic_t
+ *
+ * Atomically decrements @v by 1 and
+ * returns true if the result is 0, or false for all other
+ * cases.
+ */
+static inline int osal_atomic_dec_and_test(osal_atomic_t *v)
+{
+	return osal_atomic_dec_return(v) == 0;
+}
+
+struct task_struct {
+	osal_thread_t th;
+	osal_thread_attr_t th_attr;
+	//
+	uint64_t pid;
+	unsigned int __state;
+	osal_atomic_t usage;
+};
+
+// task/thread
+#define TASK_RUNNING			0x00000000
+#define TASK_INTERRUPTIBLE		0x00000001
+#define TASK_UNINTERRUPTIBLE		0x00000002
+#define A78_FUSA_FIFO_SIZE		128
+#define TASK_NORMAL			(TASK_INTERRUPTIBLE | TASK_UNINTERRUPTIBLE)
+
+static inline struct task_struct *get_task_struct(struct task_struct *t) {
+	osal_atomic_inc(&t->usage);
+	return t;
+}
+static inline void put_task_struct(struct task_struct *t) {
+	if (0 == osal_atomic_dec_return(&t->usage)) {
+		free(t);
+	}
+}
+
+static inline bool kthread_should_stop(void) {
+	return false;
+}
+
+static inline struct task_struct* kthread_run(int32_t(*threadfn)(void*), void* data, const char *namefmt, ...) {
+	struct task_struct *t = calloc(sizeof(struct task_struct), 1);
+	get_task_struct(t);
+	osal_thread_init(&t->th, &t->th_attr, threadfn, data);
+	pthread_setname_np(t->th.handle, namefmt);
+	t->__state = TASK_RUNNING;
+	osal_thread_start(&t->th);
+	return t;
+}
+
+static inline int kthread_stop(struct task_struct *t) {
+	pthread_join(t->th.handle, NULL);  // not use osal_thread_destory
+	t->__state |= ~TASK_RUNNING;
+	put_task_struct(t);
+	return 0;
+}
+
+static inline int bl31_log_priv_enable(void)
+{
+	int ret;
+
+	ret = ThreadCtl(_NTO_TCTL_IO_LEVEL , (void*)_NTO_IO_LEVEL_2);
+	if(ret != EOK) {
+		printf("res not ok, errno %d\n", errno);
+		return ret;
+	}
+	return ret;
+}
+
+
+static inline unsigned long virt_to_phys(uint64_t address)
+{
+	uint64_t paddr = 0;
+	int ret = 0;
+
+	ret = mem_offset64((void*)address, NOFD, 1, (off64_t *) &paddr, NULL);
+	if (ret) {
+		osal_pr_err("virt_to_phys error:%d\n", ret);
+		return 0;
+	}
+
+	return paddr;
+}
+
+
+#endif
+
+#endif /* BL31_LOG_UTILS_QNX_H */

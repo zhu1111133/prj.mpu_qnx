@@ -1,0 +1,8 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/lib/
+INSTALLNAME=libion-client.so
+NAME=libion-client.so
+USER=skc1kor
+HOST=6dfc307bf402
+DATE=2025/03/03-16:01:23-CST
+DESCRIPTION= Hobot Drirver ion client Library.

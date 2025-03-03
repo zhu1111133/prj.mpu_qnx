@@ -1,0 +1,22 @@
+aid_wrapper.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/src/aid_wrapper.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/aid_wrapper.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/types/aid_error.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/types/aid_reg_id.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/types/aid_types.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/types/aid_wrapper_config.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/types/aid_common_config.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/types/aid_fault.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/types/aid_module.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/types/aid_module_status.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/types/aid_fault.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/isp_io/aid_reg_info.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/isp_io/aid_reg_io.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/param_checks/aid_assert.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/param_checks/aid_register_checks.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/param_checks/aid_wrapper_config_checks.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/param_checks/aid_common_config_checks.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/param_checks/aid_pointer_checks.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/wrapper/aid_rbc.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/camsys/isp/isp_stl/isp_ds/include/arm/aid/wrapper/aid_row.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/camsys/isp/hb_isp/include/hb_comm_isp.h

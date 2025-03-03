@@ -1,0 +1,9 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/lib/
+INSTALLNAME=libled_client.so.1
+NAME=libled_client.so
+USER=skc1kor
+HOST=6dfc307bf402
+DATE=2025/03/03-16:01:36-CST
+SYMLINK=libled_client.so
+DESCRIPTION=LED library for J6

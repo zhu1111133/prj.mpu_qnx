@@ -1,0 +1,8 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/sbin/
+INSTALLNAME=gpio_debug
+NAME=gpio_debug
+USER=skc1kor
+HOST=6dfc307bf402
+DATE=2025/03/03-16:00:18-CST
+DESCRIPTION= Hobot GPIO J6 DEBUG.

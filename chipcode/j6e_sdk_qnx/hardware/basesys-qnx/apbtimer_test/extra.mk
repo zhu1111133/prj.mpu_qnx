@@ -1,0 +1,6 @@
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/
+
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../apbtimer/
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../helper/
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../../osal/qnx/
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../hbre/libhbmem/inc/

@@ -1,0 +1,8 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/sbin/
+INSTALLNAME=leds
+NAME=leds
+USER=skc1kor
+HOST=6dfc307bf402
+DATE=2025/03/03-16:01:38-CST
+DESCRIPTION=J6 led resmgr

@@ -1,0 +1,3 @@
+main.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/ufs/ufs_utils/main.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/ufs/ufs_utils/../libufs_health/include/ufs_health_param.h

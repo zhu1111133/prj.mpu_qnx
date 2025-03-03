@@ -1,0 +1,2 @@
+bl31_log.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/bl31_log/bl31_log.c

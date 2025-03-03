@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Hobot fusa_diag_test_1_stl
+#
+
+comment "Hobot fusa_diag_test_1_stl"
+
+menu "fusa_diag_test_1_stl"
+
+config HB_PKG_FUSA_DIAG_TEST_1_STL
+    depends on  HB_COMP_HARDWARE
+    select HB_PKG_LIBFUSA
+    bool "Build fusa_diag_test_1_stl"
+    default n
+
+config HB_PKG_FUSA_DIAG_TEST_1_STL_PATH
+    depends on HB_PKG_FUSA_DIAG_TEST_1_STL
+    string "Path to fusa_diag_test_1_stl"
+    default "hardware/basesys-qnx/fusa_test/fusa_diag_test_1_stl"
+
+endmenu

@@ -1,0 +1,15 @@
+J2 VIO driver
+
+Syntax
+%C [options] &
+
+Options:
+    -V      Verbose level (default 0) 
+    -v      Verbose level (default 0)
+    -M      Driver mode (SINGLE, DUAL, DDR,	FEEDBACK)
+    -m      Driver mode (SINGLE, DUAL, DDR,	FEEDBACK)
+
+Examples:
+
+    # Start VIO
+    ./vio_drv -m3 -vvvvv &   (IPU-FEEDBACK, verbose lever 5)

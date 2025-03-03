@@ -1,0 +1,8 @@
+Hobot SPI Sample.
+
+Syntax
+%C  &
+
+Examples:
+
+    spi_test

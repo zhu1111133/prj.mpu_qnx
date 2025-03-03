@@ -1,0 +1,16 @@
+comment "Hobot pinctrl_util"
+
+menu "pinctrl_util"
+
+config HB_PKG_PINCTRL_UTIL
+    depends on  HB_COMP_HARDWARE
+    select HB_PKG_GPIO
+    bool "Build pinctrl_util"
+    default y
+
+config HB_PKG_PINCTRL_UTIL_PATH
+    depends on HB_PKG_PINCTRL_UTIL
+    string "Path to pinctrl_util"
+    default "hardware/basesys-qnx/pinctrl_util"
+
+endmenu

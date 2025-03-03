@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: GPL-2.0
+#
+# Hobot ddr_monitor Drivers
+#
+comment "Hobot ddr_monitor Drivers"
+
+menu "ddr_monitor"
+
+config HB_PKG_DDR_MONITOR
+    depends on HB_COMP_HARDWARE
+    tristate "Hobot ddr_monitor"
+    default y
+
+config HB_PKG_DDR_MONITOR_PATH
+    depends on HB_PKG_DDR_MONITOR
+    string "Path to ddr_monitor"
+    default "hardware/basesys-qnx/ddr_monitor"
+
+endmenu

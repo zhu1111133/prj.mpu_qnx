@@ -1,0 +1,14 @@
+menu "libregmap"
+
+config HB_PKG_LIBREGMAP
+    depends on  HB_COMP_HARDWARE
+    select HB_PKG_LIBOF
+    bool "Build regmap driver"
+    default y
+
+config HB_PKG_LIBREGMAP_PATH
+    depends on HB_PKG_LIBREGMAP
+    string "Path to regmap driver"
+    default "hardware/basesys-qnx/libregmap"
+
+endmenu

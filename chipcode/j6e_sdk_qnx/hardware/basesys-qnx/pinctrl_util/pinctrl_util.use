@@ -1,0 +1,55 @@
+peri0 pin range: [480 - 511] PINS [2 - 33]
+peri1 pin range: [474 - 479] PINS [34 - 39]
+cam pin range: [456 - 473] PINS [0 - 17]
+video pin range: [439 - 455] PINS [0 - 16]
+
+pinctrl_util
+  for print all pins status
+
+pinctrl_util <group id> <pin id>
+  for print one pin status
+
+./pinctrl_util <group id> <pin id> <mux cfg> <conf cfg> <pwr cfg (0 means low power mode 1 means high)>
+  for set pinmux
+
+
+Support 5 config type(query which type when you get pin state):
+Type 0:
+  Support driver strength, and musk is 0x7
+  Support set input enable: 0x8
+  Support set pull down: 0x10;
+  Support set pull up: 0x20;
+  Support set schmitt: 0x40;
+  Support set slew rate: 0x80;
+
+Type 1:
+  Support driver strength, and musk is 0xf
+  Support set input enable: 0x10
+  Support set pull down: 0x20;
+  Support set pull up: 0x40;
+  Support set schmitt: 0x80;
+  Not support set slew rate;
+
+Type 2:
+  Support driver strength, and musk is 0x7
+  Support set input enable: 0x10
+  Support set pull down: 0x20;
+  Support set pull up: 0x40;
+  Support set schmitt: 0x80;
+  Support set slew rate: 0x100;
+
+Type 3:
+  Not support drive strength;
+  Support set input enable: 0x10
+  Support set pull down: 0x20;
+  Support set pull up: 0x40;
+  Not support set schmitt;
+  Not support set slew rate;
+
+Type 4:
+  Not support drive strength;
+  Support set input enable: 0x10
+  Support set pull down: 0x20;
+  Support set pull up: 0x40;
+  Not support set schmitt;
+  Not support set slew rate;

@@ -1,0 +1,8 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/sbin/
+INSTALLNAME=led_test
+NAME=led_test
+USER=skc1kor
+HOST=6dfc307bf402
+DATE=2025/03/03-16:01:42-CST
+DESCRIPTION=J6 led_test application

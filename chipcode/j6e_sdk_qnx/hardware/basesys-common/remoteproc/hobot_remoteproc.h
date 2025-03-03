@@ -1,0 +1,260 @@
+/*************************************************************************
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2020-2023, Horizon Robotics Co., Ltd.
+ *                    All rights reserved.
+ *************************************************************************/
+/**
+ * @file hobot_remoteproc.h
+ *
+ * @NO{S05E05C01}
+ * @ASIL{B}
+ */
+#ifndef HOBOT_VDSP_REMOTEPROC_H
+#define HOBOT_VDSP_REMOTEPROC_H
+
+#define WWDT_DISABLE					(0U)
+#define WWDT_ENABLE					(1U)
+#define WWDT_DISABLE_STR				("wdt_off")
+#define WWDT_ENABLE_STR					("wdt_on")
+
+/**
+ * @NO{S05E05C01U}
+ * @ASIL{B}
+ * @brief vdsp boot
+ *
+ * @param[in] dsp_id: vdsp id
+ * @param[in] timeout: timeout
+ * @param[in] total_path: firmware path with name
+ *
+ * @retval "0": succeed
+ * @retval <0: failed
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J5/J6
+ * @compatibility SW: 0.1.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hobot_remoteproc_boot_vdsp(int32_t dsp_id, int32_t timeout, const char *total_path);
+
+/**
+ * @NO{S05E05C01U}
+ * @ASIL{B}
+ * @brief vdsp shutdown
+ *
+ * @param[in] dsp_id: vdsp id
+ *
+ * @retval "0": succeed
+ * @retval <0: failed
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J5/J6
+ * @compatibility SW: 0.1.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hobot_remoteproc_shutdown_vdsp(int32_t dsp_id);
+
+/**
+ * @NO{S05E05C01U}
+ * @ASIL{B}
+ * @brief vdsp set firmware path
+ *
+ * @param[in] dsp_id: vdsp id
+ * @param[in] path: firmware path
+ *
+ * @retval "0": succeed
+ * @retval <0: failed
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J5/J6
+ * @compatibility SW: 0.1.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hb_rproc_set_vdsp_fwpath(int32_t dsp_id, const char *path);
+
+/**
+ * @NO{S05E05C01U}
+ * @ASIL{B}
+ * @brief vdsp set firmware name
+ *
+ * @param[in] dsp_id: vdsp id
+ * @param[in] name: firmware name
+ *
+ * @retval "0": succeed
+ * @retval <0: failed
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J5/J6
+ * @compatibility SW: 0.1.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hb_rproc_set_vdsp_fwname(int32_t dsp_id, const char *name);
+
+/**
+ * @NO{S05E05C01U}
+ * @ASIL{B}
+ * @brief vdsp get status
+ *
+ * @param[in] dsp_id: vdsp id
+ * @param[out] status: state of vdsp running
+ *
+ * @retval "0": succeed
+ * @retval <0: failed
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J5/J6
+ * @compatibility SW: 0.1.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hobot_remoteproc_get_vdsp_status(int32_t dsp_id, uint32_t *status);
+
+/**
+ * @NO{S05E05C01U}
+ * @ASIL{B}
+ * @brief vdsp reset
+ *
+ * @param[in] dsp_id: vdsp id
+ *
+ * @retval "0": succeed
+ * @retval <0: failed
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J5/J6
+ * @compatibility SW: 0.1.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hobot_remoteproc_reset_vdsp(int32_t dsp_id);
+
+/**
+ * @NO{S05E05C01U}
+ * @ASIL{B}
+ * @brief vdsp stl reset
+ *
+ * @param[in] dsp_id: vdsp id
+ * @param[out] rstcnt: count of vdsp reset
+ *
+ * @retval "0": succeed
+ * @retval <0: failed
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J5/J6
+ * @compatibility SW: 0.1.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hobot_remoteproc_stl_reset_vdsp(int32_t dsp_id, uint32_t *rstcnt);
+
+/**
+ * @NO{S05E05C01U}
+ * @ASIL{B}
+ * @brief vdsp async boot done
+ *
+ * @param[in] dsp_id: vdsp id
+ *
+ * @retval "0": not done
+ * @retval "1": done
+ * @retval <0: failed
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J5/J6
+ * @compatibility SW: 0.1.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hobot_vdsp_char_async_boot_work_done(int32_t dsp_id);
+
+/**
+ * @NO{S05E05C01U}
+ * @ASIL{B}
+ * @brief vdsp wait async boot work complete
+ *
+ * @param[in] dsp_id: vdsp id
+ *
+ * @retval "0": not done
+ * @retval "1": done
+ * @retval <0: failed
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ * @compatibility SW: 0.1.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hobot_vdsp_char_wait_async_boot_work(int32_t dsp_id);
+
+/**
+ * @NO{S05E05C01U}
+ * @ASIL{B}
+ * @brief get device_op rpmsg handle
+ *
+ * @param[in] dsp_id: vdsp id
+ *
+ * @retval rpmsg_handle: succeed
+ * @retval NULL: failed
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J5/J6
+ * @compatibility SW: 0.1.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+struct rpmsg_handle *hb_get_rpmsg_handle(int32_t dsp_id);
+
+/**
+ * @NO{S05E05C01U}
+ * @ASIL{B}
+ * @brief vdsp wwdt enable or disable
+ *
+ * @param[in] dsp_id: vdsp id
+ * @param[in] enable: enable or disable
+ *
+ * @retval "0": succeed
+ * @retval <0: failed
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ * @compatibility SW: 0.1.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hobot_remoteproc_wwdt_enable(int32_t dsp_id, uint32_t enable);
+
+#endif /*HOBOT_VDSP_REMOTEPROC_H*/

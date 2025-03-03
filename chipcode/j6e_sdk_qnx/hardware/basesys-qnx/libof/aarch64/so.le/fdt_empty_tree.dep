@@ -1,0 +1,7 @@
+fdt_empty_tree.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/libof/libfdt/fdt_empty_tree.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/libof/libfdt/libfdt_env.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/libof/libfdt/fdt.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/libof/libfdt/libfdt.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/libof/libfdt/fdt.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/libof/libfdt/libfdt_internal.h

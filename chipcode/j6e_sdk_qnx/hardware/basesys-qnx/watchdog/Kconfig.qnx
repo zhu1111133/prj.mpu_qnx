@@ -1,0 +1,17 @@
+menu "watchdog"
+
+config HB_PKG_WATCHDOG
+    depends on  HB_COMP_HARDWARE
+    select HB_PKG_LIBOF
+    select HB_PKG_LIBREGMAP
+    select HB_PKG_LIBFUSA
+    select HB_PKG_LIBINTERRUPT
+    bool "Build watchdog driver"
+    default y
+
+config HB_PKG_WATCHDOG_PATH
+    depends on HB_PKG_WATCHDOG
+    string "Path to watchdog driver"
+    default "hardware/basesys-qnx/watchdog"
+
+endmenu

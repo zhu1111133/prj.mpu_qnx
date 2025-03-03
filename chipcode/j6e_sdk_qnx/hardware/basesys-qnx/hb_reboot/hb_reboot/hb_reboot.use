@@ -1,0 +1,7 @@
+hb_reboot - shutdown the system
+
+hb_reboot [options]
+Options:
+ -S type  Shutdown type. Type: system|reboot (default:reboot).
+ -v       Verbose.
+   

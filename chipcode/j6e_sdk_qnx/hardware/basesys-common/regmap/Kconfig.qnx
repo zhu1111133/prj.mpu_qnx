@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Hobot mailbox drivers
+#
+
+menu "regmap"
+
+config HB_PKG_REGMAP
+    depends on  HB_COMP_HARDWARE
+    select HB_PKG_LIBOF
+    select HB_PKG_LIBREGMAP
+    bool "Build Regmap Driver"
+    default y
+
+config HB_PKG_REGMAP_PATH
+    depends on HB_PKG_REGMAP
+    string "Path to regmap driver"
+    default "hardware/basesys-common/regmap"
+
+endmenu

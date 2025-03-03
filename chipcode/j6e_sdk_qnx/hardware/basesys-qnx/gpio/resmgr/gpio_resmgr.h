@@ -1,0 +1,127 @@
+/***************************************************************************
+ *                      COPYRIGHT NOTICE
+ *             Copyright 2021 Horizon Robotics, Inc.
+ *                     All rights reserved.
+ ***************************************************************************/
+#ifndef SRC_HARDWARE_GPIO_j6_RESMGR_GPIO_RESMGR_j6_H_
+#define SRC_HARDWARE_GPIO_j6_RESMGR_GPIO_RESMGR_j6_H_
+
+#include <sys/resmgr.h>
+#include <sys/iofunc.h>
+#include <sys/dispatch.h>
+#include <hw/inout.h>
+#include <gpio_interface.h>
+
+#include "public/hw/gpio_common.h"
+#include "of_fdt.h"
+#include "osal.h"
+#include "gpio_osdep.h"
+
+typedef struct j6_gpio_qnx {
+	resmgr_connect_funcs_t co_funcs;/* our connect functions */
+	resmgr_io_funcs_t   io_funcs;/* our io functions */
+	resmgr_attr_t       rattr; /* our dispatch, resource manager and iofunc variables */
+	iofunc_attr_t       hdr; /*handle*/
+	dispatch_t          *dpp;
+	dispatch_context_t  *ctp;
+	uint32_t            id; /*id when attouched */
+	iofunc_notify_t     notify[3]; /*notification list only used by iofunc_notify*()*/
+	uint32_t            irq;
+	uint32_t            version;
+	const char          *name;   /*name as who gpio_qnx_t is embeded in*/
+	uint32_t            physbase;
+	uintptr_t           regbase;
+	uint32_t            regsize;
+} gpio_qnx_t;
+
+
+typedef struct gpio_request_head {
+	struct list_head *gpio_requested_head;
+	pthread_spinlock_t lock;
+} gpio_head_t;
+
+typedef struct gpio_ops {
+	int32_t (*get_direction)(void *gpio_res, uint32_t gpio);
+	int32_t (*get_value)(void *gpio_res, uint32_t gpio);
+	int32_t (*get_output_value)(void *gpio_res, uint32_t gpio);
+	int32_t (*set_value)(void *gpio_res, uint32_t gpio, uint32_t val);
+	int32_t (*direction_input)(void *gpio_res, uint32_t gpio);
+	int32_t (*direction_output)(void *gpio_res, uint32_t gpio, uint32_t val);
+	int32_t (*intr_trigger_mode_cfg)(void *gpio_res, uint32_t gpio, uint32_t val);
+	int32_t (*intr_enable)(void *gpio_res, uint32_t gpio, uint32_t enable);
+	int32_t (*intr_enable_get)(void *gpio_res, uint32_t gpio);
+	int32_t (*intrnum_get)(void *gpio_res, uint32_t gpio);
+	int32_t (*intr_mode_get)(void *gpio_res, uint32_t gpio);
+	int32_t (*request)(void *gpio_res, uint32_t gpio, void *gpio_request_head);
+	int32_t (*free)(void *gpio_res, uint32_t gpio, void *gpio_request_head);
+} gpio_ops_t;
+typedef struct child_irq {
+	int32_t	(*handle)(void *data);
+	void *data;
+	int32_t gpio_num;
+} child_irq_t;
+typedef struct gpio_res {
+	struct list_head list;
+	osal_spinlock_t  bank_lock;
+	uint32_t    		base;
+	uint32_t			gpio_nr;
+	uint32_t            size;
+	uint32_t            irq;
+	uint32_t			gpio;
+	uint32_t            gpio_requested_flag[GPIO_PER_PORT];// 1 has been requested; 0 has not been requested.
+	gpio_ops_t			*ops;
+	child_irq_t			*child_irq;
+	void				*parent_gpio_res;
+	uint32_t			gpio_coid[GPIO_PER_PORT];
+	osal_atomic_t		enable_cnt;
+	void				*reserved;
+} gpio_res_t;
+
+typedef struct _gpio_requested {
+	struct list_head list;
+	gpio_res_t *res;
+	uint32_t gpio;
+} gpio_requested_t;
+
+typedef struct gpio_cdev {
+	gpio_qnx_t       qnx_dev;
+	gpio_res_t       *gpio_res;
+	gpio_head_t      *gpio_head;
+	uint32_t            exit_flag;
+} gpio_cdev_t;
+
+typedef struct gpio_file {
+	struct list_head list_h;
+	gpio_cdev_t *cdev;
+} gpio_file_t;
+
+struct gpio_attr {
+	struct _iofunc_attr attr_base;
+	gpio_cdev_t *cdev;
+};
+
+extern osal_list_head_t g_gpio_list;
+
+#define writel(v, a)   out32(a, v)
+#define readl(a)       in32(a)
+
+// max size of a message, should be max(IOBUF, devctl_t)
+#define MAX_MSG_SIZE        IOBUF_SIZE
+// size of io_buffer used to for msg read/write with client
+#define IOBUF_SIZE          (4 * 1024)
+
+int32_t gpio_init(void);
+
+int32_t request_gpio_resource(gpio_qnx_t* dev);
+int32_t release_gpio_resource(gpio_qnx_t *qnx_dev);
+int32_t register_gpio_dev(struct gpio_attr *gpio_attr);
+int32_t unregister_gpio_dev(struct gpio_attr *gpio_attr);
+
+int pca953x_probe(struct platform_device *pdev);
+int pca953x_release(gpio_res_t *gpio_res);
+int gpio_probe(struct platform_device *pdev);
+
+int32_t gpio_debugfs_init(struct dentry *debugfs);
+void gpio_debugfs_remove(struct dentry *dentry);
+#endif // SRC_HARDWARE_GPIO_j6_RESMGR_GPIO_RESMGR_j6_H_
+

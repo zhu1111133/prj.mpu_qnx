@@ -1,0 +1,330 @@
+/***************************************************************************
+ *                      COPYRIGHT NOTICE
+ *             Copyright 2019 Horizon Robotics, Inc.
+ *                     All rights reserved.
+ ***************************************************************************/
+
+#include "hobot_lpwm_dev.h"
+#include "hobot_lpwm_ops.h"
+#include "hobot_lpwm_ops_qnx.h"
+
+/* LPWM global pwm device struct */
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],	## violation reason 8_9_violation
+static struct pwm_device *gpwm_dev[LPWM_ID_MAX];
+
+/*lpwm chr dev ops*/
+static inline struct lpwm_chip_cdev *to_lpwm_chip_cdev(const struct cdev *_cdev)
+{
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18_4_02
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11_8_02
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
+	return container_of(_cdev, struct lpwm_chip_cdev, chip_cdev);
+}
+
+/**
+ * @NO{S10E05C01}
+ * @ASIL{B}
+ * @brief Lpwm char dev open 
+ * @param[in] *pinode: The pointer of inode
+ * @param[in] *pfile: The pointer of file
+ * @retval 0:Success
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ * @compatibility SW: 1.0.0
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int lpwm_chip_open(struct inode *pinode, struct file *pfile)
+{
+	struct lpwm_chip_cdev *lpwm_cdev_p = NULL;
+
+	lpwm_cdev_p = to_lpwm_chip_cdev(pinode->i_cdev);
+	pfile->private_data = lpwm_cdev_p;
+	vio_info("[lpwm%d]%s Char dev open.\n", lpwm_cdev_p->lpwm->dev_idx, __func__);
+
+	return LPWM_RET_OK;
+}
+
+/**
+ * @NO{S10E05C01}
+ * @ASIL{B}
+ * @brief Lpwm char dev release 
+ * @param[in] *pinode: The pointer of inode
+ * @param[in] *pfile: The pointer of file
+ * @retval 0:Success
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ * @compatibility SW: 1.0.0
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int lpwm_chip_release(struct inode *pinode, struct file *pfile)
+{
+	struct lpwm_chip_cdev *lpwm_cdev_p = NULL;
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	lpwm_cdev_p = (struct lpwm_chip_cdev *)pfile->private_data;
+	pfile->private_data = NULL;
+	vio_info("[lpwm%d]%s Char dev release.\n", lpwm_cdev_p->lpwm->dev_idx, __func__);
+
+	return LPWM_RET_OK;
+}
+
+/**
+ * @NO{S10E05C01}
+ * @ASIL{B}
+ * @brief Lpwm char dev ioctl
+ * @param[in] *pfile: The pointer of file
+ * @param[in] cmd: The control cmd
+ * @param[in] args: The pointer of user data
+ * @retval 0:Success <0:Failure
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ * @compatibility SW: 1.0.0
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+long lpwm_chip_ioctl(struct file *pfile, unsigned int cmd, unsigned long args)
+{
+	int ret = LPWM_RET_OK;
+//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+	void __user *user_ptr = (void __user *)args;
+	struct lpwm_chip_cdev *lpwm_cdev_p = NULL;
+	struct hobot_lpwm_ins *lpwm = NULL;
+	uint64_t (* get_timestamp_func)(uint32_t) = NULL;
+	uint64_t frame_s, frame_e;
+	uint32_t channel_id, c_id;
+	struct vio_video_ctx vctx = {0};
+	vin_attr_ex_t vin_attr = {0};
+	struct hobot_lpwm_cdev_config cdev_config = {0};
+	struct hobot_lpwm_cdev_chg_config cdev_chg_config = {0};
+	struct pwm_device *test_device = NULL;
+	char pwm_info[24] = {0};
+	//struct pwm_state state = {0};
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	lpwm_cdev_p = (struct lpwm_chip_cdev *)pfile->private_data;
+	if (NULL != lpwm_cdev_p) {
+		lpwm = lpwm_cdev_p->lpwm;
+	} else {
+		vio_err("%s Ioctl get struct failed\n", __func__);
+		return -EFAULT;
+	}
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	get_timestamp_func = ((struct cim_interface_ops *)
+			(lpwm->cim_cops->cops))->cim_get_lpwm_timestamps;
+
+	switch (cmd) {
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10_3_03
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_03
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10_4_03
+	case LPWM_CDEV_INIT_ENABLE:
+	{
+		if (osal_copy_from_app(&cdev_config, user_ptr, sizeof(cdev_config))) {
+			vio_err("[lpwm%d]%s Copy from user fail\n", lpwm->dev_idx, __func__);
+			return -EFAULT;
+		}
+
+		vctx.file = (void *)&cdev_config.channel_id;
+		ret = lpwm_init(&vctx, (void *)&cdev_config.config);
+		if (ret < 0) {
+			vio_err("[lpwm%d]%s Init enable failed\n", lpwm->dev_idx, __func__);
+			return -EINVAL;
+		}
+		vio_info("[lpwm%d]%s Request init start done\n", lpwm->dev_idx, __func__);
+	}
+	break;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10_3_03
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_03
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10_4_03
+	case LPWM_CDEV_DEINIT_DISABLE:
+	{
+		if (osal_copy_from_app(&channel_id, user_ptr, sizeof(uint32_t))) {
+			vio_err("[lpwm%d]%s Copy from user fail\n", lpwm->dev_idx, __func__);
+			return -EFAULT;
+		}
+		vctx.file = (void *)&channel_id;
+
+		ret = lpwm_close(&vctx);
+		if (ret < 0) {
+			vio_err("[lpwm%d]%s Close disable failed\n", lpwm->dev_idx, __func__);
+			return -EINVAL;
+		}
+		vio_info("[lpwm%d]%s Free deinit stop done\n", lpwm->dev_idx, __func__);
+	}
+	break;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10_3_03
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_03
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10_4_03
+	case LPWM_CDEV_GET_STATE:
+	{
+		if (osal_copy_from_app(&cdev_config, user_ptr, sizeof(cdev_config))) {
+			vio_err("[lpwm%d]%s Copy from user fail\n", lpwm->dev_idx, __func__);
+			return -EFAULT;
+		}
+
+		vctx.file = (void *)&cdev_config.channel_id;
+		ret = lpwm_get_attr(&vctx, (void *)&cdev_config.config);
+		if (ret < 0) {
+			vio_err("[lpwm%d]%s Get state failed\n", lpwm->dev_idx, __func__);
+		}
+
+		if (osal_copy_to_app(user_ptr, &cdev_config, sizeof(cdev_config))) {
+			vio_err("[lpwm%d]%s Copy to user fail\n", lpwm->dev_idx, __func__);
+			return -EFAULT;
+		}
+		vio_info("[lpwm%d]%s Get state done\n", lpwm->dev_idx, __func__);
+		
+	}
+	break;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10_3_03
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_03
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10_4_03
+	case LPWM_CDEV_CHANGE_CONFIG:
+	{
+		if (osal_copy_from_app(&cdev_chg_config, user_ptr, sizeof(cdev_chg_config))) {
+			vio_err("[lpwm%d]%s Copy from user fail\n", lpwm->dev_idx, __func__);
+			return -EFAULT;
+		}
+
+		memcpy(&vin_attr.dynamic_fps_attr, &cdev_chg_config.config, sizeof(lpwm_dynamic_fps_t));
+		vctx.file = (void *)&cdev_chg_config.channel_id;
+		ret = lpwm_change_attr(&vctx, (void *)&vin_attr);
+		if (ret < 0) {
+			vio_err("[lpwm%d]%s Change config failed\n", lpwm->dev_idx, __func__);
+			return -EINVAL;
+		}
+		vio_info("[lpwm%d]%s Change config done\n", lpwm->dev_idx, __func__);
+	}
+	break;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10_3_03
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_03
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10_4_03
+	case LPWM_CDEV_RST:
+	{
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10_4_03
+		channel_id = LPWM_TO_CHANNELID(lpwm->dev_idx, 0U);
+		vctx.file = (void *)&channel_id;
+
+		ret = lpwm_reset(&vctx);
+		if (ret < 0) {
+			vio_err("[lpwm%d]%s Reset failed\n", lpwm->dev_idx, __func__);
+			return -EINVAL;
+		}
+		vio_info("[lpwm%d]%s Reset success\n", lpwm->dev_idx, __func__);
+	}
+	break;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10_3_03
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_03
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10_4_03
+	case LPWM_CDEV_PWM_REQUEST:
+	{
+		if (osal_copy_from_app(&channel_id, user_ptr, sizeof(uint32_t))) {
+			vio_err("[lpwm%d]%s Copy from user fail\n", lpwm->dev_idx, __func__);
+			return -EFAULT;
+		}
+		if (channel_id >= LPWM_ID_MAX) {
+			vio_err("[lpwm%d]%s Request id exceed 16\n", lpwm->dev_idx, __func__);
+			return -EINVAL;
+		}
+
+		snprintf(pwm_info, sizeof(pwm_info), "lpwm_test_%d", channel_id);
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+		//test_device = pwm_request(channel_id, pwm_info);
+		if (IS_ERR(test_device)) {
+			vio_err("[lpwm%d]%s PWM request fail\n", lpwm->dev_idx, __func__);
+			return -ENODEV;
+		}
+
+		gpwm_dev[channel_id] = test_device;
+	}
+	break;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10_3_03
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_03
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10_4_03
+	case LPWM_CDEV_PWM_FREE:
+	{
+		if (osal_copy_from_app(&channel_id, user_ptr, sizeof(uint32_t))) {
+			vio_err("[lpwm%d]%s Copy from user fail\n", lpwm->dev_idx, __func__);
+			return -EFAULT;
+		}
+		if (channel_id >= LPWM_ID_MAX) {
+			vio_err("[lpwm%d]%s Request id exceed 16\n", lpwm->dev_idx, __func__);
+			return -EINVAL;
+		}
+		if (NULL == gpwm_dev[channel_id]) {
+			vio_err("[lpwm%d]%s gpwm_dev null\n", lpwm->dev_idx, __func__);
+			return -EINVAL;
+		}
+		//pwm_free(gpwm_dev[channel_id]);
+		gpwm_dev[channel_id] = NULL;
+	}
+	break;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10_3_03
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_03
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10_4_03
+	case LPWM_CDEV_PWM_APPLY:
+	{
+		if (osal_copy_from_app(&cdev_config, user_ptr, sizeof(cdev_config))) {
+			vio_err("[lpwm%d]%s Copy from user fail\n", lpwm->dev_idx, __func__);
+			return -EFAULT;
+		}
+		c_id = COR_ID(cdev_config.channel_id);
+
+		//state.duty_cycle = cdev_config.config.lpwm_chn_attr[c_id].duty_time;
+		//state.period = cdev_config.config.lpwm_chn_attr[c_id].period;
+		//if (cdev_config.config.lpwm_chn_attr[c_id].offset)
+		//	state.enabled = true;
+		//else
+		//	state.enabled = false;
+
+		//if (NULL == gpwm_dev[cdev_config.channel_id]) {
+		//	vio_err("[lpwm%d]%s gpwm_dev null\n", lpwm->dev_idx, __func__);
+		//	return -EINVAL;
+		//}
+
+		//ret = pwm_apply_state(gpwm_dev[cdev_config.channel_id], &state);
+		if (ret < 0) {
+			vio_err("[lpwm%d]%s apply state failed\n", lpwm->dev_idx, __func__);
+			return -EINVAL;
+		}
+		vio_info("[lpwm%d]%s Apply state done\n", lpwm->dev_idx, __func__);
+	}
+	break;
+//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10_3_03
+//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_03
+//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10_4_03
+	case LPWM_CDEV_SIGNAL_CHECK:
+	{
+		if (osal_copy_from_app(&channel_id, user_ptr, sizeof(uint32_t))) {
+			vio_err("[lpwm%d]%s Copy from user fail\n", lpwm->dev_idx, __func__);
+			return -EFAULT;
+		}
+		frame_s = get_timestamp_func(channel_id);
+		osal_msleep(40u);
+		frame_e = get_timestamp_func(channel_id);
+		if (frame_s != frame_e && frame_s != 0U && frame_e != 0U)
+			ret = LPWM_RET_OK;
+		else
+			ret = -EFAULT;
+	}
+	break;
+	default:
+	{
+		vio_err("[lpwm%d]%s Recognize cmd error\n", lpwm->dev_idx, __func__);
+		ret = -EINVAL;
+	}
+	break;
+	}
+
+	return ret;
+}
