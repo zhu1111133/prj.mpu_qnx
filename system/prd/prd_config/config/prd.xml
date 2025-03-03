@@ -1,0 +1,12 @@
+<!DOCTYPE PRD_system [
+    <!ENTITY Exe_LiteApp SYSTEM 'PRD_Exe_LiteApp.xml'>
+    <!ENTITY Exe_VpkgManager SYSTEM 'PRD_VpkgManager.xml'>
+    <!ENTITY Exe_PkgManager SYSTEM 'PRD_PkgManager.xml'>
+    <!ENTITY Exe_FlashAdapter SYSTEM 'PRD_FlashAdapter.xml'>
+]>
+<system>
+    &Exe_LiteApp;
+    &Exe_VpkgManager;
+    &Exe_PkgManager;
+    &Exe_FlashAdapter;
+</system>

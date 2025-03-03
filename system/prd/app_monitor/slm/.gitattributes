@@ -1,0 +1,10 @@
+# Convert line endings to LF for Unix scripts
+
+*.sh text eol=lf
+*.nsh text eol=lf
+kshrc text eol=lf
+kshrc_mta text eol=lf
+*.pub text eol=lf
+*_key text eol=lf
+*.conf text eol=lf
+*.smmu text eol=lf

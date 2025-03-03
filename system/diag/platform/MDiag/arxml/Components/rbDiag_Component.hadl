@@ -1,0 +1,17 @@
+import RB.Pt.Diag.Interfaces.Svi_Diag_DID
+import RB.Pt.Diag.Interfaces.Svi_Diag_RID
+import RB.Pt.Diag.Interfaces.Svi_Diag_Uds_Service
+
+package RB.Pt.Diag.Components {
+	interface <DiagnosticServiceValidationInterface> Svi_Diag_SV
+	component rbDiag {
+		
+		provide PP_DIAG_DID for Svi_Diag_DID
+		provide PP_DIAG_RID for Svi_Diag_RID
+		/* service validation */
+		provide PP_ServiceValidation for Svi_Diag_SV
+		
+		provide PP_UdsService for Svi_Diag_Uds_Service //Service 
+
+	}
+}

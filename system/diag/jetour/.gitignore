@@ -1,0 +1,11 @@
+MDiag/gtest/build
+MDiag/gtest/UT
+SDiag/gtest/build
+SDiag/gtest/UT
+EvM/gtest/build
+EvM/gtest/UT
+.vscode
+doc/swcdd-diag/build/**
+doc/swcdd-diag/venv/**
+doc/swcdd-evm/build/**
+doc/swcdd-evm/venv/**

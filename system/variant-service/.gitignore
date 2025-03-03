@@ -1,0 +1,26 @@
+/cmake-build-debug/
+/build/
+/linux_build/
+/.idea/
+/compile.log
+/_build/
+/docs/build/
+/doc/build/
+/.project
+__pycache__/
+/examples/_log/
+/.qnx_internal.mk
+/Makefile
+/common.mk
+/.cproject
+/nto/
+/tools/usd_demo_client/.idea/
+/error.log
+/tools/package_generate/.idea/
+.vscode
+/cmake-build-debug-wsl/
+
+# UT ignore
+ut/build/
+ut/scripts/ut_report/
+ut/scripts/utcoverage_html/

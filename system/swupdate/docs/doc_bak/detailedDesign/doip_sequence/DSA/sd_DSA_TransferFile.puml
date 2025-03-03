@@ -1,0 +1,68 @@
+@startuml
+title
+<i>DSA Update sequence
+
+end title
+
+entity "<b>Tester</b>" as Tester
+entity "<b>DiagProvider</b>" as Diag
+
+entity "<b>ComponentsManager" as CM
+entity "<b>FunctionManager" as FM
+participant "<b><color : blue>FuncIdle" as FunI
+participant "<b><color : blue>FuncDownload" as FunD
+
+'participant "<b>FuncSync" as FunS
+
+entity "<b>DataManager" as DM
+
+participant "<b>PackageManager" as PM
+
+
+
+CM->FM ++ :start
+FM->FM ++: buildFunc
+FM-> FunI **:new (FuncId::kIdle)
+return :m_currentFunction
+return
+
+Tester->Diag++:Requesting to Transfer File ($38)
+
+Diag->FM++:Req:kDiagRequestFile
+FM->FM : buildFunc
+FM-> FunD **:new (FuncId::kDownload)
+note over FunD: StsId::kIdle
+FM->FunD ++:Req:kDiagRequestFile
+
+deactivate FM
+
+FunD->FunD  : changeSts(StsId::kDataTransfer)
+note over FunD: StsId::kDataTransfer
+
+FunD-->Diag :Res:kDiagRequestFile
+Diag-->Tester--:
+
+
+loop
+
+Tester->Diag++: Transmitting Data ($36)
+Diag->FM++:Req:kDiagTransferData
+FM->FunD :Req:kDiagTransferData
+deactivate FM
+FunD-->Diag :Res:kDiagTransferData
+Diag-->Tester--:
+
+end
+
+Tester->Diag ++: Requesting to Exit Downloading Mode($37)
+Diag->FM++:Req:kDiagTransferExit
+FM->FunD :Req:kDiagTransferExit
+FunD->FunD  : changeSts(StsId::kTransferExit)
+note over FunD: StsId::kTransferExit
+deactivate FM
+FunD-->Diag :Res:kDiagTransferExit
+Diag-->Tester--:
+
+
+
+@enduml

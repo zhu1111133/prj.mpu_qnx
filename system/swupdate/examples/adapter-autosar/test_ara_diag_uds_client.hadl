@@ -1,0 +1,9 @@
+package ota_app {
+		/* doip update data transfer interface */
+
+		interface <DiagnosticGenericUdsInterface> Svi_Update_DataTransfer
+
+		component Diag_SWC {
+			require PP_Data_Transfer for Svi_Update_DataTransfer
+		}
+}

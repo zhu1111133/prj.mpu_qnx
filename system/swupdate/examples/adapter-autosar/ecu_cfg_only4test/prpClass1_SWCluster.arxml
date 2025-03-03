@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="bf5ca17f-40ab-4121-9693-1e7779cd76c5">
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>SoftwareClusters</SHORT-NAME>
+              <ELEMENTS>
+                <SOFTWARE-CLUSTER>
+                  <SHORT-NAME>prp_class1_SWCL</SHORT-NAME>
+                  <CATEGORY>PLATFORM_CORE</CATEGORY>
+                  <CONTAINED-PROCESS-REFS>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/arapipcd</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/dlt_daemon</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/dlt_qnx_system</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/mq</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_phmd</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_dm</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/crypto_daemon</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/rb_stm_restart_os</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/rb_stm_shutdown_os</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/rb_stm_dummy_app</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/rb_exmd</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_test_ara_per</CONTAINED-PROCESS-REF>
+                  </CONTAINED-PROCESS-REFS>
+                  <MODULE-INSTANTIATION-REFS>
+                    <MODULE-INSTANTIATION-REF DEST="LOG-AND-TRACE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/FlexibleSafety_LogAndTraceInstantiation</MODULE-INSTANTIATION-REF>
+                    <MODULE-INSTANTIATION-REF DEST="CRYPTO-MODULE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1</MODULE-INSTANTIATION-REF>
+                  </MODULE-INSTANTIATION-REFS>
+                  <VERSION>1.0.0.0</VERSION>
+                </SOFTWARE-CLUSTER>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>Processes</SHORT-NAME>
+              <ELEMENTS>
+                <PROCESS>
+                  <SHORT-NAME>rb_exmd</SHORT-NAME>
+                  <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/Executables/rb_exmd</EXECUTABLE-REF>
+                  <STATE-DEPENDENT-STARTUP-CONFIGS>
+                    <STATE-DEPENDENT-STARTUP-CONFIG>
+                      <FUNCTION-GROUP-STATE-IREFS>
+                        <FUNCTION-GROUP-STATE-IREF>
+                          <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/DefaultFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                          <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/DefaultFG/On</TARGET-MODE-DECLARATION-REF>
+                        </FUNCTION-GROUP-STATE-IREF>
+                      </FUNCTION-GROUP-STATE-IREFS>
+                      <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/VRTE/StartupConfigs/rb_exmd_StartupConfig</STARTUP-CONFIG-REF>
+                    </STATE-DEPENDENT-STARTUP-CONFIG>
+                  </STATE-DEPENDENT-STARTUP-CONFIGS>
+                </PROCESS>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>StartupConfigs</SHORT-NAME>
+              <ELEMENTS>
+                <STARTUP-CONFIG>
+                  <SHORT-NAME>rb_exmd_StartupConfig</SHORT-NAME>
+                </STARTUP-CONFIG>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
+

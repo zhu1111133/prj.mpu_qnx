@@ -1,0 +1,117 @@
+@startuml
+title
+<i>OTA Sequence for Flashing Adapter (Draft 0.2)
+end title
+legend top
+Actor color define:
+blue : ota vendor
+green : bosch bsw
+red : bosch vrte
+end legend
+
+actor OTAClient
+actor Tester
+
+
+
+entity "<b><color : green>SM(Master SOC)" as SM
+entity "<b><color : green>DM(Master SOC)" as DM
+
+entity "<b><color : red>DSA" as DSA
+
+entity "<b><color : red>UCM Master" as UCMM
+entity "<b><color : red>UCM(Master SOC)" as UM
+entity "<b><color : red>UCM(Slave SOC)" as US
+
+entity "<b><color : red>Flashing Adapter" as FA
+entity "<b><color : green>MCU(Master)" as MCUM
+entity "<b><color : green>MCU(Slave)" as MCUS
+
+
+note across  #FFFF00:  OTA Prepare Package
+note across #F0F0F0: OTAPreparePackage.puml \n1.Version Read \n2.Package Download into /update/\n3.Trigger All ECU enter Update Mode, \n for Orin is Update mode, for MCU is Bootloader
+group OTA
+note across #F0F0F0:  OTARebootSequence_LCMView.puml
+end
+group DOIP
+note across #F0F0F0:  DoipRebootSequence_LCMView.puml
+end
+
+note across  #FF00FF: All ECUs Reboot (Master/Slave Orin/MCU/Ethernet Switch)
+
+note across  #FFFF00:  OTA Transfer
+note across #F0F0F0: OTATransfer.puml \n1.Transfer Slave SOC package from Master SOC to Slave SOC.\n <color:red>2.MCUs package will transfer to Flashing Adapter?
+
+note across  #FFFF00: OTA Process
+
+par #FFFFF0 Update two mcu bootloader
+
+par #FFFFF0 Update two mcu bootloader
+loop
+FA-->MCUM: Download Master MCU bootloader
+end
+loop
+FA-->MCUS: Download Master MCU bootloader
+end
+
+end
+
+par #FFFFF0 Update two mcu Application
+loop
+FA->MCUM: Download Master MCU Application
+end
+loop
+FA->MCUS: Download Master MCU Application
+end
+end
+
+par #FFFFF0 Update two mcu HSM
+loop
+FA->MCUM: Download Master MCU HSM
+end
+loop
+FA->MCUS: Download Slave MCU HSM
+end
+end
+
+
+
+alt MCUs update finished
+par #FFFFF0 Update two SOC
+UCMM->UM: Update Master SOC inactive chain.
+UM->UM: Change to inactive chain.
+UM->UM: update ethernet switch firmware.
+UCMM->US: Update Slave SOC inactive chain.
+US->US: Change to inactive chain.
+end
+
+end
+
+group OTA
+note across #FF0000: OPL:\n whether OTA client can get the status that all ecu have been installed finished ?
+UCMM-->OTAClient: ???
+OTAClient->SM: Request reboot
+note across #F0F0F0:  OTARebootSequence_LCMView.puml
+
+end
+
+group DOIP
+UCMM-->DSA:??
+DSA->Tester:$22 F0F2 Installation Progress and Result Obtaining
+Tester->DM: Request reboot
+note across #F0F0F0:  DOIPRebootSequence_LCMView.puml
+end
+
+note across  #FF00FF: All ECUs Reboot
+
+note across  #FFFF00:  OTA Activating
+par #FFFFF0 Update two SOC default chain (draft)
+
+UCMM->UM: Update Master SOC default chain.
+UCMM->US: Update Slave SOC default chain.
+end
+
+
+
+
+@enduml

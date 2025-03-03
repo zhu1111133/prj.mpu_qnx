@@ -1,0 +1,16 @@
+@startuml
+
+left to right direction
+
+actor Tester
+
+rectangle "Lifecycle Use Cases" {
+  usecase "    Switch lifecycle to series state through Diagnostic command        " as LC2series
+  usecase "    Switch lifecycle to return state through Diagnostic command        " as LC2return
+}
+
+Tester  -d---> LC2series
+Tester  -d---> LC2return
+
+
+@enduml

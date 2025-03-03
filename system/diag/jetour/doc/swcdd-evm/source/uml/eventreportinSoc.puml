@@ -1,0 +1,136 @@
+@startuml uml
+
+'theme
+skinparam sequence {
+ArrowColor #DarkRed
+ActorBorderColor #DarkRed
+LifeLineBorderColor #DarkRed
+
+ParticipantBorderColor #DarkRed
+ParticipantBackgroundColor #FEFECE
+'PartitionBorderThickness 5
+
+ActorBackgroundColor #FEFECE
+}
+skinparam Shadowing true
+
+'begin
+participant "MCU" as mmcu #DodgerBlue
+
+box SOC_EvM
+'participant "EINC" as inc
+participant "Exe_EvM.cpp" as main
+participant "Monitors" as monitor
+participant "EvM\nevmDispacther" as evmdisp_msoc
+participant "EvM\nrbEvM" as evm_msoc
+participant "EvM\nevmDebounce" as deb_msoc
+participant "ASW" as asw
+end box
+
+
+
+|||
+== Init ==
+|||
+
+main -> evmdisp_msoc : getInstance()
+main -> evm_msoc : getInstance()
+main -> deb_msoc : getInstance()
+
+activate deb_msoc
+deb_msoc -> deb_msoc : LoadCfg()\n fill counter and timer lists\n default status are passed\n default count are 0xff\n default time are 0xff
+create control thread
+deb_msoc -> thread : create and run
+deactivate deb_msoc
+
+|||
+== report event status to evm ==
+|||
+
+monitor -> evm_msoc : setEventStatus(eventid, status)
+
+alt the eventid is in right range and status are valid
+    activate evm_msoc
+    evm_msoc -> evm_msoc : mapping eventid to mcu eventid
+    evm_msoc -> deb_msoc : setEventStatus(eventid, status)
+    deactivate evm_msoc
+end
+
+
+|||
+== count and timer debounce ==
+|||
+
+'activate deb_msoc
+alt <color DarkRed>if this eventid is in mEventCountList</color>
+'count debounce
+    evm_msoc -> deb_msoc : setCountEventStatus()
+    activate deb_msoc
+    opt Event is not reported yet
+    deb_msoc -> deb_msoc: new an object of EventCountStatus
+    end
+
+    alt if status is matured
+        deb_msoc -> deb_msoc: setMaturedStatus() synchronously
+        deb_msoc -> evm_msoc: eventStatusChanged(eventid, status)
+    else
+    alt if status are the same
+        deb_msoc -> deb_msoc: increase count
+    else
+        deb_msoc -> deb_msoc: change status and reset count to 1
+    end
+    opt if count >= limit
+        deb_msoc -> deb_msoc: setMaturedStatus() synchronously
+        deb_msoc -> evm_msoc: eventStatusChanged(eventid, status)
+    end
+    end
+    deactivate deb_msoc
+
+else <color DarkRed>timer debounce just indert the list
+'timer debounce
+evm_msoc -> deb_msoc : setTimerEventStatus()
+    activate deb_msoc
+    opt Event is not reported yet
+    deb_msoc -> deb_msoc: new an object of EventTimerStatus
+    deb_msoc -> thread: getInstance()
+    end
+
+    alt if status is matured
+        deb_msoc -> thread: deleteTask(), if task with key=event exists
+        deb_msoc -> deb_msoc: setMaturedStatus() synchronously
+        deb_msoc -> evm_msoc: eventStatusChanged(eventid, status)
+    else
+    opt if status are not the same
+        deb_msoc -> deb_msoc: addTask() & change status
+    end
+    end
+    deactivate deb_msoc
+
+        thread -> thread: checkAndTrigger() all the time
+    opt if tasks are triggered
+        thread -> deb_msoc:  setMaturedStatus() synchronously
+        deb_msoc -> evm_msoc: eventStatusChanged(eventid, status)
+    end
+end
+'deactivate deb_msoc
+
+' function to set mature event
+opt FUNC:setMaturedStatus(status)
+    alt status != preStatus
+        deb_msoc -> evm_msoc : eventStatusChanged(eventid, status)
+        evm_msoc -> evmdisp_msoc : send to mcu
+        activate evmdisp_msoc
+        evmdisp_msoc -> mmcu : asyncSendMsgtoMCU(msg_type, data) , if failed try 3 times
+        deactivate evmdisp_msoc
+    end
+end
+
+
+|||
+== loop timer debounce list ==
+|||
+
+loop handle timer tasks
+    thread -> deb_msoc : wait for producer producing and handle tasks
+end
+@enduml

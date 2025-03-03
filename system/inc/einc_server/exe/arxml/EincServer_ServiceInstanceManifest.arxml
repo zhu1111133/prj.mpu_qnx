@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00049.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>E2EProfileConfigurationSets</SHORT-NAME>
+              <ELEMENTS>
+                <E-2-E-PROFILE-CONFIGURATION-SET>
+                  <SHORT-NAME>EincServer_ServiceInstanceManifest_E2EProfileConfigurationSet</SHORT-NAME>
+                  <E-2-E-PROFILE-CONFIGURATIONS>
+                    <E-2-E-PROFILE-CONFIGURATION>
+                      <SHORT-NAME>FlexibleSafety_MD_PSSI_EventIncData_E2EProfile</SHORT-NAME>
+                      <PROFILE-NAME>PROFILE_04</PROFILE-NAME>
+                    </E-2-E-PROFILE-CONFIGURATION>
+                    <E-2-E-PROFILE-CONFIGURATION>
+                      <SHORT-NAME>EincServer_S1_EventIncData_E2EProfile</SHORT-NAME>
+                      <PROFILE-NAME>PROFILE_04</PROFILE-NAME>
+                    </E-2-E-PROFILE-CONFIGURATION>
+                  </E-2-E-PROFILE-CONFIGURATIONS>
+                </E-2-E-PROFILE-CONFIGURATION-SET>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInterfaceDeployments</SHORT-NAME>
+              <ELEMENTS>
+                <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>EincServerInterfaceDeploy</SHORT-NAME>
+                  <EVENT-DEPLOYMENTS>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventIncData</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/EincInterfacePackage/EincInterface/EventIncData</EVENT-REF>
+                      <EVENT-ID>1</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventIncStatus</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/EincInterfacePackage/EincInterface/EventIncStatus</EVENT-REF>
+                      <EVENT-ID>2</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                  </EVENT-DEPLOYMENTS>
+                  <METHOD-DEPLOYMENTS>
+                    <SOMEIP-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>MethodSendIncDataAsync</SHORT-NAME>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/EincInterfacePackage/EincInterface/MethodSendIncDataAsync</METHOD-REF>
+                      <METHOD-ID>1</METHOD-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-METHOD-DEPLOYMENT>
+                    <SOMEIP-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>MethodSendIncDataSync</SHORT-NAME>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/EincInterfacePackage/EincInterface/MethodSendIncDataSync</METHOD-REF>
+                      <METHOD-ID>2</METHOD-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-METHOD-DEPLOYMENT>
+                  </METHOD-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/RB/EincInterfacePackage/EincInterface</SERVICE-INTERFACE-REF>
+                  <SERVICE-INTERFACE-ID>88</SERVICE-INTERFACE-ID>
+                  <SERVICE-INTERFACE-VERSION>
+                    <MAJOR-VERSION>1</MAJOR-VERSION>
+                    <MINOR-VERSION>0</MINOR-VERSION>
+                  </SERVICE-INTERFACE-VERSION>
+                </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

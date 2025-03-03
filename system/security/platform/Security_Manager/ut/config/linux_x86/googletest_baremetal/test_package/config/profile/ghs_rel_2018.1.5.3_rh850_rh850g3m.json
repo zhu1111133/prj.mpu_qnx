@@ -1,0 +1,19 @@
+{
+    "build": {
+        "build_dir_name": "ghs_rel_2018.1.5.3_rh850_rh850g3m",
+        "linker_flags": "ghs_rel_rh850.qualification.profile.cmake",
+        "executable_extension": ".elf"
+    },
+    "run": {
+        "machine_type": "trace32",
+        "machine_config": {
+            "cpu": "RH850_G3M",
+            "simulator": {
+                "binary": "t32mv800.exe",
+                "config_file": "config.t32",
+                "cmm_file": "t32.cmm"
+            }
+        }
+    },
+    "supports_options_tests": false
+}

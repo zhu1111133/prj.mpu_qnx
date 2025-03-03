@@ -1,0 +1,89 @@
+@startuml J6E packing process with KMS
+title J6E packing process with KMS
+participant build.sh
+participant partitions.py
+participant pack_flash_img.py
+participant xxx_partition.json
+participant partition_Kconfig
+participant kms_keys.cfg
+participant KMS_SDK_lib
+autonumber
+
+
+
+'alt  build.sh -kms off
+build.sh->partitions.py: partitions.py -m "$1"  ($1 is module)
+
+partitions.py -[#red]>partition_Kconfig:get the local test keys path and \nPART_BUILD_WITH_KMS_KEYS env variable
+
+xxx_partition.json -[#red]> pack_flash_img.py: configure Norflash sign as post cmd \n(pack_flash_img.py add_sign is_kms_enabled...)
+
+kms_keyderive_mcu.py -[#red]> kms_keys.cfg:get the config key info and smart card pw(data dependency)
+kms_sign_mcu.py -[#red]>kms_keys.cfg:get the config key info and smart card pw(data dependency)
+
+partitions.py -> pack_flash_img.py:add_header(part_header_key,part_ia_key，is_kms_enabled...)
+alt  is_kms_enabled==y
+    pack_flash_img.py -> kms_keyderive_mcu.py: do_key_deriving_kms(key_use_case_id):keyimg_encrypt/sbl_encrypt
+    kms_keyderive_mcu.py -> kms_keyderive_mcu.py: get_key_values(f"{key_use_case_id.value}_keyinfo")->return keyinfo
+
+    kms_keyderive_mcu.py -> kms_keyderive_mcu.py: get_key_values("smartcard_info")->return smcard_cfg
+
+    alt KMS Service is PBDP
+        kms_keyderive_mcu.py -> PbdpProxy: new PbdpProxy()
+        kms_keyderive_mcu.py -> PbdpProxy: is_pin_set()
+        PbdpProxy --> kms_keyderive_mcu.py: return false/true
+        opt Condition is false
+            kms_keyderive_mcu.py -> PbdpProxy: set_pin(smart_card_pin)
+        end
+        kms_keyderive_mcu.py -> PbdpProxy: get_password_from_keyid(key_id, label, context, password_len)
+        PbdpProxy --> kms_keyderive_mcu.py: return key
+    else KMS Service is ECUPKI
+        kms_keyderive_mcu.py -> EcupkiProxy: new EcupkiProxy()
+        kms_keyderive_mcu.py -> EcupkiProxy: is_pin_set()
+        EcupkiProxy --> kms_keyderive_mcu.py: return false/true
+        opt Condition is false
+            kms_keyderive_mcu.py -> EcupkiProxy: set_pin(smart_card_pin)
+        end
+        kms_keyderive_mcu.py -> EcupkiProxy: derive_key_from_keyid(key_id, label, context, derivedkey_len)
+        EcupkiProxy --> kms_keyderive_mcu.py: return key
+    end
+    kms_keyderive_mcu.py --> pack_flash_img.py: return key.hex()
+
+    pack_flash_img.py -> kms_sign_mcu.py: do_ecdsa_sign_kms(buf, sha_str, key_use_case_id):\nkey_use_case_id is "ia_sign" or "ota_sign"
+    kms_sign_mcu.py -> kms_sign_mcu.py: get_key_values("sign_keyinfo")->return sig_keyinfo
+
+    kms_sign_mcu.py -> kms_sign_mcu.py: get_key_values("smartcard_info")->return smcard_cfg
+
+    kms_sign_mcu.py -> SigningProxy: new SigningProxy()
+    kms_sign_mcu.py -> SigningProxy: set_pin(smart_card_pin)
+
+    kms_sign_mcu.py -> KmsEcdsaSigner: new KmsEcdsaSigner(key_id, sha_str.upper())
+    kms_sign_mcu.py -> KmsEcdsaSigner: sign_data(buf)
+    KmsEcdsaSigner --> kms_sign_mcu.py: return signature_ans1
+
+    kms_sign_mcu.py -> kms_sign_mcu.py: parse_ecdsa_signature(signature_ans1)->return signature_ef
+
+    kms_sign_mcu.py --> pack_flash_img.py: return signature_ef
+else
+    pack_flash_img.py -> pack_flash_img.py:packing with local keys
+
+end
+pack_flash_img.py --> partitions.py
+partitions.py -> pack_flash_img.py:run pack_flash_img.py add_sign is_kms_enabled...\n(as post cmd for Norflash imgs)
+alt  is_kms_enabled==y
+    pack_flash_img.py -> kms_sign_mcu.py:do_ecdsa_sign_kms(buf,sha_str,key_id: int)\nkey_use_case_id is "ota_sign"
+    kms_sign_mcu.py -> kms_sign_mcu.py: get_key_values("sign_keyinfo")->return sig_keyinfo
+    kms_sign_mcu.py -> kms_sign_mcu.py: get_key_values("smartcard_info")->return smcard_cfg
+    kms_sign_mcu.py -> SigningProxy: new SigningProxy()
+    kms_sign_mcu.py -> SigningProxy: set_pin(smart_card_pin)
+    kms_sign_mcu.py -> KmsEcdsaSigner: new KmsEcdsaSigner(key_id, sha_str.upper())
+    kms_sign_mcu.py -> KmsEcdsaSigner: sign_data(buf)
+    KmsEcdsaSigner --> kms_sign_mcu.py: return signature_ans1
+    kms_sign_mcu.py -> kms_sign_mcu.py: parse_ecdsa_signature(signature_ans1)->return signature_ef
+    kms_sign_mcu.py --> pack_flash_img.py: return signature_ef
+else
+    pack_flash_img.py -> pack_flash_img.py:sign with local keys
+end
+pack_flash_img.py --> partitions.py
+
+@enduml

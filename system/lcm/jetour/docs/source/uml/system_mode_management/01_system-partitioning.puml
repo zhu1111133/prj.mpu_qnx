@@ -1,0 +1,80 @@
+@startuml
+
+title Example SoftwareClusters, StateMachines and FunctionGroups partitioning
+
+
+node "category: PLATFORM_CORE" as SWCL1 <<SoftwareCluster>> {
+
+    folder "Controller" as StateMachine0 <<StateMachine>> {
+        [ExM] as ExM
+
+        folder "MachineFG" <<FunctionGroup>> {
+            [STM] as STM
+            [PHM] as PHM
+            [COM] as COM
+            [CRYPTO] as CRYPTO
+            [...] as extra0
+        }
+    }
+
+    folder "Agent_1" as StateMachine1 <<StateMachine>> {
+
+        folder "PlatformFG" <<FunctionGroup>> {
+            [DIAG] as DIAG
+            [UCM] as UCM
+            [...] as extra1
+        }
+    }
+
+    StateMachine0 -d[hidden]--> StateMachine1
+} 
+
+node "category: PLATFORM" as SWCL2 <<SoftwareCluster>> {
+
+    folder "Agent_2" as StateMachine2 <<StateMachine>> {
+        folder "FG100" <<FunctionGroup>> {
+            [Process1] as proc100
+            [...] as extra2
+        }
+
+        folder "FG400" <<FunctionGroup>> {
+            [Process10] as proc400
+            [...] as extra3
+        }
+    }
+
+    folder "Agent_3" as StateMachine3 <<StateMachine>> {
+        folder "FG500" <<FunctionGroup>> {
+            [Process20] as proc500
+            [...] as extra4
+        }
+    }   
+
+    StateMachine0 -d[hidden]--> StateMachine3
+} 
+
+node "category: APPLICATION_LAYER" as SWCL3 <<SoftwareCluster>> {
+    
+    folder "Agent_4" as StateMachine4 <<StateMachine>> {
+        folder "DefaultFG" <<FunctionGroup>> {
+            [Process100] as proc1
+            [...] as extra5
+        }
+
+        folder "FG200" <<FunctionGroup>> {
+            [Process200] as proc200
+            [...] as extra6
+        }
+    }
+
+    folder "Agent_5" as StateMachine5 <<StateMachine>> {
+        folder "FG300" <<FunctionGroup>> {
+            [Process300] as proc300
+            [...] as extra7
+        }
+    }    
+
+} 
+
+
+@enduml

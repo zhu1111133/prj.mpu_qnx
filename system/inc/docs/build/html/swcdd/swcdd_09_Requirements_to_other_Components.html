@@ -1,0 +1,161 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10. Requirements to Components &mdash; Bosch China DACC BSW 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/bosch.css?v=3f1c34a4" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.csstabs.css" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js?v=359c27e9"></script>
+      <script src="../_static/doctools.js?v=888ff710"></script>
+      <script src="../_static/sphinx_highlight.js?v=4825356b"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="11. Source Code Reference" href="swcdd_10_Source_Code_Reference.html" />
+    <link rel="prev" title="9. Verification, Testing &amp; Debugging" href="swcdd_08_Verification_Testing_Debugging.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #2980b9" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Bosch China DACC BSW
+              <img src="../_static/Bosch-logotype.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">SWCDD</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="swcdd_00_cover.html">1. Software Concept and Design Description: &lt;INC&gt;</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_01_Purpose_of_this_document.html">2. Purpose of this Document</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_02_Introduction_to_the_subsystem.html">3. Introduction to the Subsystem / Component</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_03_List_of_Terms_and_Abbreviations.html">4. List of Terms and Abbreviations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_04_Architecture_Driving_Requirement_Groups.html">5. Architecture Driving Requirement Groups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_05_Usecases.html">6. Use Cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_06_High_Level_Design.html">7. High Level Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_07_Detailed_Design.html">8. Detailed Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_08_Verification_Testing_Debugging.html">9. Verification, Testing &amp; Debugging</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">10. Requirements to Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_10_Source_Code_Reference.html">11. Source Code Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_11_References_and_Related_Documents.html">12. References and Related Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_12_Contacts.html">13. SWCDD Contacts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="swcdd_13_amendments.html">14. Amendments</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980b9" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Bosch China DACC BSW</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">10. </span>Requirements to Components</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="requirements-to-components">
+<span id="swcdd-requirements-to-components"></span><h1><span class="section-number">10. </span>Requirements to Components<a class="headerlink" href="#requirements-to-components" title="Permalink to this heading"></a></h1>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>During development of SWCDD, components and derived requirements are identified.
+It often happens, that new requirements for
+other components or the platform are detected as well. Those will be listed
+here and have to be added additionally to the requirement management
+system (e.g. DOORS). Sometimes also generic requirements will be detected, which
+are not specific to one component. Those shall be discussed with the
+SW-PArc to identify if they should be added as a generic SW
+requirement instead of a component specific requirement to the
+requirement management system.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>This section should be filled more exhaustive if the subsystem is
+complex.</p>
+</div>
+<p>Requirements to other components based on architecture work within this
+document are listed here.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component / Generic</p></th>
+<th class="head"><p>Requirement</p></th>
+<th class="head"><p>RM ID</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="swcdd_08_Verification_Testing_Debugging.html" class="btn btn-neutral float-left" title="9. Verification, Testing &amp; Debugging" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="swcdd_10_Source_Code_Reference.html" class="btn btn-neutral float-right" title="11. Source Code Reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020-2025, Robert Bosch GmbH.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

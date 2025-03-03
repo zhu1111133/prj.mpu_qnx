@@ -1,0 +1,56 @@
+@startuml
+
+left to right direction
+
+actor DIAG
+actor UPDATE
+actor ARACOM_GW as GW
+note top of GW
+1. proxy of ASW activity
+end note
+
+package ComVariantServer{
+    usecase "set vinData" as SETVIN
+    usecase "get vinData" as GETVIN
+    usecase "set SN" as SETSN
+    usecase "get SN" as GETSN
+    usecase "get xxx" as GETX
+    usecase "set xxx" as SETX
+    usecase "get update info" as GETUPDATE
+}
+
+package CalibrationServer{
+    usecase "store calibration data" as SETCALIB
+    usecase "get calibration data" as GETCALIB
+    usecase "store calibration result" as SETCALIBRES
+    usecase "get calibration result" as GETCALIBRES
+}
+
+package PersistencyServer{
+    usecase "set user data" as SETU
+    usecase "get user data" as GETU
+}
+
+DIAG --> SETVIN
+DIAG --> GETVIN
+DIAG --> SETSN
+DIAG --> GETSN
+DIAG --> GETX
+DIAG --> SETX
+
+DIAG --> GETCALIBRES
+
+UPDATE --> GETVIN
+UPDATE --> GETSN
+UPDATE --> GETX
+UPDATE -> GETUPDATE
+
+GW --> GETVIN
+
+GW -right-> SETCALIB
+GW -right-> GETCALIB
+GW -right-> SETCALIBRES
+
+GW --> SETU
+GW --> GETU
+@enduml

@@ -1,0 +1,302 @@
+################################################################################
+VRTE AUTOSAR Adaptive Softwarebuild Version -- R22-08
+################################################################################
+
+INFO: 
+Version check for 'qnx.profile1' compiler SDK: failed !!!
+No correct compiler SDK version in use. Adapt your compiler SDK installation to the expected baseline (import *.plist) or configure the path to the baselined compiler SDK in setting mode ('vrteb setting' for details).
+Example: vrteb setting set sdk.qnx.profile1.path=<path-to-qnx-sdk>
+
+INFO: Build continue cause 'experimental' mode is selected.
+
+INFO: Used vrte sdk at '/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target'
+Call init script: /home/luo8sgh/workspace/wave3/daily/R22.08/w3-up1-bsw/system/vrte/../../driveos/qnx_sdp71/qnxsdp-env.sh
+QNX_HOST=/home/luo8sgh/workspace/wave3/daily/R22.08/w3-up1-bsw/driveos/qnx_sdp71/host/linux/x86_64
+QNX_TARGET=/home/luo8sgh/workspace/wave3/daily/R22.08/w3-up1-bsw/driveos/qnx_sdp71/target/qnx7
+MAKEFLAGS=-I/home/luo8sgh/workspace/wave3/daily/R22.08/w3-up1-bsw/driveos/qnx_sdp71/target/qnx7/usr/include
+call cmake:
+/opt/VRTE/R22-08/Tools/cmake/bin/cmake --build /home/luo8sgh/workspace/wave3/daily/R22.08/w3-up1-bsw/system/dvdiagcmd/build/_build_qnx_aarch64 -j 12 --target install -- DESTDIR=/home/luo8sgh/workspace/wave3/daily/R22.08/w3-up1-bsw/system/dvdiagcmd/build/_bin_qnx_aarch64
+-- CMAKE_CURRENT_SOURCE_DIR=/home/luo8sgh/workspace/wave3/daily/R22.08/w3-up1-bsw/system/dvdiagcmd
+CMake Warning (dev) at /opt/VRTE/R22-08/Tools/cmake/share/cmake-3.20/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args`
+  (SAFE_JSON_PARSER_LIB) does not match the name of the calling package
+  (safe-json-parser-lib).  This can lead to problems in calling code that
+  expects `find_package` result variables (e.g., `_FOUND`) to follow a
+  certain pattern.
+Call Stack (most recent call first):
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/safe-json-parser-lib/safe-json-parser-libConfig.cmake:53 (find_package_handle_standard_args)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/exm-executionclient-lib/exm-executionclient-libConfig.cmake:38 (find_package)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/log-framework-core/log-framework-coreConfig.cmake:22 (find_package)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/log-framework-if/log-framework-ifConfig.cmake:23 (find_package)
+  /opt/VRTE/R22-08/Tools/cmake/share/cmake-3.20/Modules/CMakeFindDependencyMacro.cmake:47 (find_package)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/com-communication-manager/com-communication-managerConfig.cmake:9 (find_dependency)
+  CMakeLists.txt:28 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /opt/VRTE/R22-08/Tools/cmake/share/cmake-3.20/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args`
+  (EXM_EXECUTIONCLIENT_LIB) does not match the name of the calling package
+  (exm-executionclient-lib).  This can lead to problems in calling code that
+  expects `find_package` result variables (e.g., `_FOUND`) to follow a
+  certain pattern.
+Call Stack (most recent call first):
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/exm-executionclient-lib/exm-executionclient-libConfig.cmake:61 (find_package_handle_standard_args)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/log-framework-core/log-framework-coreConfig.cmake:22 (find_package)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/log-framework-if/log-framework-ifConfig.cmake:23 (find_package)
+  /opt/VRTE/R22-08/Tools/cmake/share/cmake-3.20/Modules/CMakeFindDependencyMacro.cmake:47 (find_package)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/com-communication-manager/com-communication-managerConfig.cmake:9 (find_dependency)
+  CMakeLists.txt:28 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found EXM_EXECUTIONCLIENT_LIB: /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-ara-exec.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so  
+-- Found log-framework-core: /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-ara-exec.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-aralog-core.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libflatcfg.so  
+-- Found log-framework-if: /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-aralog-if.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-ara-exec.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-aralog-core.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libflatcfg.so  
+-- Found com-communication-manager: /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-aralog-if.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-ara-exec.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-aralog-core.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libflatcfg.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcom-communication-manager.a;Threads::Threads;$<$<PLATFORM_ID:Linux>:rt>  
+CMake Warning (dev) at /opt/VRTE/R22-08/Tools/cmake/share/cmake-3.20/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args`
+  (SAFE_JSON_PARSER_LIB) does not match the name of the calling package
+  (safe-json-parser-lib).  This can lead to problems in calling code that
+  expects `find_package` result variables (e.g., `_FOUND`) to follow a
+  certain pattern.
+Call Stack (most recent call first):
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/safe-json-parser-lib/safe-json-parser-libConfig.cmake:53 (find_package_handle_standard_args)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/exm-executionclient-lib/exm-executionclient-libConfig.cmake:38 (find_package)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/log-framework-core/log-framework-coreConfig.cmake:22 (find_package)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/log-framework-if/log-framework-ifConfig.cmake:23 (find_package)
+  CMakeLists.txt:31 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /opt/VRTE/R22-08/Tools/cmake/share/cmake-3.20/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args`
+  (EXM_EXECUTIONCLIENT_LIB) does not match the name of the calling package
+  (exm-executionclient-lib).  This can lead to problems in calling code that
+  expects `find_package` result variables (e.g., `_FOUND`) to follow a
+  certain pattern.
+Call Stack (most recent call first):
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/exm-executionclient-lib/exm-executionclient-libConfig.cmake:61 (find_package_handle_standard_args)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/log-framework-core/log-framework-coreConfig.cmake:22 (find_package)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/log-framework-if/log-framework-ifConfig.cmake:23 (find_package)
+  CMakeLists.txt:31 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found EXM_EXECUTIONCLIENT_LIB: /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-ara-exec.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so  
+-- Found log-framework-core: /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-ara-exec.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-aralog-core.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libflatcfg.so  
+-- Found log-framework-if: /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-aralog-if.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-ara-exec.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-aralog-core.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libflatcfg.so  
+CMake Warning (dev) at /opt/VRTE/R22-08/Tools/cmake/share/cmake-3.20/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args`
+  (SAFE_JSON_PARSER_LIB) does not match the name of the calling package
+  (safe-json-parser-lib).  This can lead to problems in calling code that
+  expects `find_package` result variables (e.g., `_FOUND`) to follow a
+  certain pattern.
+Call Stack (most recent call first):
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/safe-json-parser-lib/safe-json-parser-libConfig.cmake:53 (find_package_handle_standard_args)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/exm-executionclient-lib/exm-executionclient-libConfig.cmake:38 (find_package)
+  CMakeLists.txt:34 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /opt/VRTE/R22-08/Tools/cmake/share/cmake-3.20/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args`
+  (EXM_EXECUTIONCLIENT_LIB) does not match the name of the calling package
+  (exm-executionclient-lib).  This can lead to problems in calling code that
+  expects `find_package` result variables (e.g., `_FOUND`) to follow a
+  certain pattern.
+Call Stack (most recent call first):
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/exm-executionclient-lib/exm-executionclient-libConfig.cmake:61 (find_package_handle_standard_args)
+  CMakeLists.txt:34 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found EXM_EXECUTIONCLIENT_LIB: /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-ara-exec.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so  
+CMake Warning (dev) at /opt/VRTE/R22-08/Tools/cmake/share/cmake-3.20/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args`
+  (SAFE_JSON_PARSER_LIB) does not match the name of the calling package
+  (safe-json-parser-lib).  This can lead to problems in calling code that
+  expects `find_package` result variables (e.g., `_FOUND`) to follow a
+  certain pattern.
+Call Stack (most recent call first):
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/safe-json-parser-lib/safe-json-parser-libConfig.cmake:53 (find_package_handle_standard_args)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/exm-executionclient-lib/exm-executionclient-libConfig.cmake:38 (find_package)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/log-framework-core/log-framework-coreConfig.cmake:22 (find_package)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/log-framework-if/log-framework-ifConfig.cmake:23 (find_package)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/per-lib/per-libConfig.cmake:40 (find_package)
+  CMakeLists.txt:37 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /opt/VRTE/R22-08/Tools/cmake/share/cmake-3.20/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args`
+  (EXM_EXECUTIONCLIENT_LIB) does not match the name of the calling package
+  (exm-executionclient-lib).  This can lead to problems in calling code that
+  expects `find_package` result variables (e.g., `_FOUND`) to follow a
+  certain pattern.
+Call Stack (most recent call first):
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/exm-executionclient-lib/exm-executionclient-libConfig.cmake:61 (find_package_handle_standard_args)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/log-framework-core/log-framework-coreConfig.cmake:22 (find_package)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/log-framework-if/log-framework-ifConfig.cmake:23 (find_package)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/per-lib/per-libConfig.cmake:40 (find_package)
+  CMakeLists.txt:37 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found EXM_EXECUTIONCLIENT_LIB: /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-ara-exec.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so  
+-- Found log-framework-core: /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-ara-exec.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-aralog-core.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libflatcfg.so  
+-- Found log-framework-if: /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-aralog-if.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-ara-exec.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-aralog-core.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libflatcfg.so  
+CMake Warning (dev) at /opt/VRTE/R22-08/Tools/cmake/share/cmake-3.20/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args`
+  (SAFE_JSON_PARSER_LIB) does not match the name of the calling package
+  (safe-json-parser-lib).  This can lead to problems in calling code that
+  expects `find_package` result variables (e.g., `_FOUND`) to follow a
+  certain pattern.
+Call Stack (most recent call first):
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/safe-json-parser-lib/safe-json-parser-libConfig.cmake:53 (find_package_handle_standard_args)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/exm-executionclient-lib/exm-executionclient-libConfig.cmake:38 (find_package)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/per-lib/per-libConfig.cmake:41 (find_package)
+  CMakeLists.txt:37 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /opt/VRTE/R22-08/Tools/cmake/share/cmake-3.20/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args`
+  (EXM_EXECUTIONCLIENT_LIB) does not match the name of the calling package
+  (exm-executionclient-lib).  This can lead to problems in calling code that
+  expects `find_package` result variables (e.g., `_FOUND`) to follow a
+  certain pattern.
+Call Stack (most recent call first):
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/exm-executionclient-lib/exm-executionclient-libConfig.cmake:61 (find_package_handle_standard_args)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/per-lib/per-libConfig.cmake:41 (find_package)
+  CMakeLists.txt:37 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found EXM_EXECUTIONCLIENT_LIB: /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-ara-exec.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so  
+CMake Warning (dev) at /opt/VRTE/R22-08/Tools/cmake/share/cmake-3.20/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args`
+  (SAFE_JSON_PARSER_LIB) does not match the name of the calling package
+  (safe-json-parser-lib).  This can lead to problems in calling code that
+  expects `find_package` result variables (e.g., `_FOUND`) to follow a
+  certain pattern.
+Call Stack (most recent call first):
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/safe-json-parser-lib/safe-json-parser-libConfig.cmake:53 (find_package_handle_standard_args)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/ecucfg-lib/ecucfg-libConfig.cmake:43 (find_package)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/per-lib/per-libConfig.cmake:42 (find_package)
+  CMakeLists.txt:37 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /opt/VRTE/R22-08/Tools/cmake/share/cmake-3.20/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args`
+  (SAFE_JSON_PARSER_LIB) does not match the name of the calling package
+  (safe-json-parser-lib).  This can lead to problems in calling code that
+  expects `find_package` result variables (e.g., `_FOUND`) to follow a
+  certain pattern.
+Call Stack (most recent call first):
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/safe-json-parser-lib/safe-json-parser-libConfig.cmake:53 (find_package_handle_standard_args)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/exm-executionclient-lib/exm-executionclient-libConfig.cmake:38 (find_package)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/ecucfg-lib/ecucfg-libConfig.cmake:44 (find_package)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/per-lib/per-libConfig.cmake:42 (find_package)
+  CMakeLists.txt:37 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /opt/VRTE/R22-08/Tools/cmake/share/cmake-3.20/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args`
+  (EXM_EXECUTIONCLIENT_LIB) does not match the name of the calling package
+  (exm-executionclient-lib).  This can lead to problems in calling code that
+  expects `find_package` result variables (e.g., `_FOUND`) to follow a
+  certain pattern.
+Call Stack (most recent call first):
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/exm-executionclient-lib/exm-executionclient-libConfig.cmake:61 (find_package_handle_standard_args)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/ecucfg-lib/ecucfg-libConfig.cmake:44 (find_package)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/per-lib/per-libConfig.cmake:42 (find_package)
+  CMakeLists.txt:37 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found EXM_EXECUTIONCLIENT_LIB: /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-ara-exec.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so  
+CMake Warning (dev) at /opt/VRTE/R22-08/Tools/cmake/share/cmake-3.20/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args` (ECUCFG_LIB)
+  does not match the name of the calling package (ecucfg-lib).  This can lead
+  to problems in calling code that expects `find_package` result variables
+  (e.g., `_FOUND`) to follow a certain pattern.
+Call Stack (most recent call first):
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/ecucfg-lib/ecucfg-libConfig.cmake:72 (find_package_handle_standard_args)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/per-lib/per-libConfig.cmake:42 (find_package)
+  CMakeLists.txt:37 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /opt/VRTE/R22-08/Tools/cmake/share/cmake-3.20/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args`
+  (VRTE_CRC_LIB) does not match the name of the calling package
+  (vrte_crc_lib).  This can lead to problems in calling code that expects
+  `find_package` result variables (e.g., `_FOUND`) to follow a certain
+  pattern.
+Call Stack (most recent call first):
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/vrte_crc_lib/vrte_crc_libConfig.cmake:54 (find_package_handle_standard_args)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/per-lib/per-libConfig.cmake:43 (find_package)
+  CMakeLists.txt:37 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /opt/VRTE/R22-08/Tools/cmake/share/cmake-3.20/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args` (PER_LIB)
+  does not match the name of the calling package (per-lib).  This can lead to
+  problems in calling code that expects `find_package` result variables
+  (e.g., `_FOUND`) to follow a certain pattern.
+Call Stack (most recent call first):
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/per-lib/per-libConfig.cmake:67 (find_package_handle_standard_args)
+  CMakeLists.txt:37 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /opt/VRTE/R22-08/Tools/cmake/share/cmake-3.20/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args`
+  (SAFE_JSON_PARSER_LIB) does not match the name of the calling package
+  (safe-json-parser-lib).  This can lead to problems in calling code that
+  expects `find_package` result variables (e.g., `_FOUND`) to follow a
+  certain pattern.
+Call Stack (most recent call first):
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/safe-json-parser-lib/safe-json-parser-libConfig.cmake:53 (find_package_handle_standard_args)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/exm-executionclient-lib/exm-executionclient-libConfig.cmake:38 (find_package)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/log-framework-core/log-framework-coreConfig.cmake:22 (find_package)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/log-framework-if/log-framework-ifConfig.cmake:23 (find_package)
+  /opt/VRTE/R22-08/Tools/cmake/share/cmake-3.20/Modules/CMakeFindDependencyMacro.cmake:47 (find_package)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/com-communication-manager/com-communication-managerConfig.cmake:9 (find_dependency)
+  /opt/VRTE/R22-08/Tools/vrteb/bin/modules/vrteb_fs_cli.cmake:603 (find_package)
+  CMakeLists.txt:67 (vrteb_generate_comapi)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /opt/VRTE/R22-08/Tools/cmake/share/cmake-3.20/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args`
+  (EXM_EXECUTIONCLIENT_LIB) does not match the name of the calling package
+  (exm-executionclient-lib).  This can lead to problems in calling code that
+  expects `find_package` result variables (e.g., `_FOUND`) to follow a
+  certain pattern.
+Call Stack (most recent call first):
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/exm-executionclient-lib/exm-executionclient-libConfig.cmake:61 (find_package_handle_standard_args)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/log-framework-core/log-framework-coreConfig.cmake:22 (find_package)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/log-framework-if/log-framework-ifConfig.cmake:23 (find_package)
+  /opt/VRTE/R22-08/Tools/cmake/share/cmake-3.20/Modules/CMakeFindDependencyMacro.cmake:47 (find_package)
+  /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/cmake/com-communication-manager/com-communication-managerConfig.cmake:9 (find_dependency)
+  /opt/VRTE/R22-08/Tools/vrteb/bin/modules/vrteb_fs_cli.cmake:603 (find_package)
+  CMakeLists.txt:67 (vrteb_generate_comapi)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found EXM_EXECUTIONCLIENT_LIB: /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-ara-exec.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so  
+-- Found log-framework-core: /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-ara-exec.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-aralog-core.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libflatcfg.so  
+-- Found log-framework-if: /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-aralog-if.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-ara-exec.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-aralog-core.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libflatcfg.so  
+-- Found com-communication-manager: /opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-aralog-if.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-ara-exec.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcore-types.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-json-parser.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/librb-aralog-core.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libflatcfg.so;/opt/VRTE/R22-08/6i/SDKs/qnx_aarch64/fs1/target/opt/vrte/lib/libcom-communication-manager.a;Threads::Threads;$<$<PLATFORM_ID:Linux>:rt>  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/luo8sgh/workspace/wave3/daily/R22.08/w3-up1-bsw/system/dvdiagcmd/build/_build_qnx_aarch64
+[  7%] Create proxy skeletons if required
+[ 14%] Built target proxy_skeleton_gen_1
+Consolidate compiler generated dependencies of target DvDiagService_proxy_lib
+Consolidate compiler generated dependencies of target DvDiagService_skeleton_lib
+[ 28%] Built target DvDiagService_proxy_lib
+[ 50%] Built target DvDiagService_skeleton_lib
+Consolidate compiler generated dependencies of target dvdiag_client
+Consolidate compiler generated dependencies of target Exe_DvDiagService
+[ 57%] Building CXX object CMakeFiles/Exe_DvDiagService.dir/Component/DvDiagService/src/DvDiagService.cpp.o
+[ 64%] Building CXX object CMakeFiles/Exe_DvDiagService.dir/Component/DvDiagService/src/CameraClient.cpp.o
+[ 85%] Built target dvdiag_client
+[ 92%] Building CXX object CMakeFiles/Exe_DvDiagService.dir/Executables/src/Exe_DvDiagService.cpp.o
+[100%] Linking CXX executable Exe_DvDiagService
+[100%] Built target Exe_DvDiagService
+Install the project...
+-- Install configuration: "Debug"
+-- Installing: /home/luo8sgh/workspace/wave3/daily/R22.08/w3-up1-bsw/system/dvdiagcmd/build/_bin_qnx_aarch64/opt/app/Exe_DvDiagService
+-- Set runtime path of "/home/luo8sgh/workspace/wave3/daily/R22.08/w3-up1-bsw/system/dvdiagcmd/build/_bin_qnx_aarch64/opt/app/Exe_DvDiagService" to ""
+-- Installing: /home/luo8sgh/workspace/wave3/daily/R22.08/w3-up1-bsw/system/dvdiagcmd/build/_bin_qnx_aarch64/opt/app/dvdiag_client
+-- Set runtime path of "/home/luo8sgh/workspace/wave3/daily/R22.08/w3-up1-bsw/system/dvdiagcmd/build/_bin_qnx_aarch64/opt/app/dvdiag_client" to ""
+INFO: Processing console output, might take some time .
+INFO: Execution finished without errors

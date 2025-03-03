@@ -1,0 +1,5 @@
+﻿Object Identifier,Object Heading,Object Text,DA_Status_Wave3,DA_CFR_Index,RB_SSLClassification,RB_Component,DA_Wave4_Implemented
+SWRS-239,Platform,,Requirement,Draft,QM,NA,CNWVIII-18610 
+SWRS-240,,"UCM/UCM should meet the design of the Adapter AUTOSAR standard, and if it conflicts with the project requirements, it should be implemented according to the project requirements.
+https://www.autosar.org/nc/document-search/?tx_sysgsearch_pi1%5Bquery%5D=Update+and+Configuration+Management&tx_sysgsearch_pi1%5Bcategory%5D%5B150%5D=150
+",Requirement,Draft,QM,NA,CNWVIII-18610 

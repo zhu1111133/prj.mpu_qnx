@@ -1,0 +1,7 @@
+import com.bosch.wave3.sec_manager.SecManagerInterface
+
+package Test {
+		component Test_SWC {
+			require RP_SecManagerInterfaceDeploy for SecManagerInterface
+			}
+}

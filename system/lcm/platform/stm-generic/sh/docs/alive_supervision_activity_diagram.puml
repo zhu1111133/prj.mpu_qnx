@@ -1,0 +1,44 @@
+@startuml
+start
+:Register at event handler;
+:Start event loop;
+:Start heartbeat timer;
+  fork
+    repeat :acceptEvent<
+      :Push event to eventloop;
+    repeat while (Is destructor called?) is (no) not (yes)
+  fork again
+    repeat :handleEvent<
+      if (received EV_EH_COMPONENT_REGISTERED?) then (yes)
+        :Add component to supervised components list;
+      else (no)
+      endif
+      if (received EV_EH_COMPONENT_DEREGISTERED?) then (yes)
+        :Remove component from supervised components list;
+        :Remove component from unconfirmed components list;
+      else (no)
+      endif
+      if (received EV_SH_ALIVE_TOKEN_RESPONSE, <component-name>?) then (yes)
+        :Remove component from unconfirmed components list;
+          if (Is unconfirmed components list empty?) then (yes)
+          #palegreen:Call reportAliveSupervisionHeartbeat();
+         else (no)
+         endif
+      else (no)
+      endif
+      if (received EV_SH_HEARTBEAT_TIMER_EXPIRED?) then (yes)
+        if (Is unconfirmed components list empty?) then (yes)
+          :Copy all entries from supervised components\nlist to unconfirmed components list;
+          :Start heartbeat timer;
+          :Send EV_SH_ALIVE_TOKEN;
+        else (no)
+          #tomato:Print DLT log for an Alive-Supervision failure\nwith the name(s) of the failed component(s);
+        endif
+      else (no)
+      endif
+    repeat while (received EV_EVENT_THREAD_STOP ?) is (no) not (yes)
+  end fork
+:Stop heartbeat timer;
+:Stop event loop;
+stop
+@enduml

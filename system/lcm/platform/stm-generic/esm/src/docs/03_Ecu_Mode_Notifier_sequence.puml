@@ -1,0 +1,37 @@
+@startuml
+
+participant DIAG
+participant EcuModeHypervisor
+participant MasterESM
+participant MasterEINC
+participant SlaveEINC
+'participant ComponentStateRequest
+participant SlaveESM
+== EINC Comunication OK ==
+DIAG ->> EcuModeHypervisor:getEcuStateValue
+loop waitforresponse/timeout
+EcuModeHypervisor ->> EcuModeHypervisor:startGetSlaveEcuMode  every_1s
+'MasterSOC ->> MasterSOC:reqSlaveECUMode
+MasterESM->>MasterEINC: setSlaveSocMode
+'note left of CComponent: m_requests.push("kOn", kVoluntary, callback)
+MasterEINC->>SlaveEINC:SUBID_SLAVE_ECU_MODE_REQ
+SlaveEINC->>SlaveESM: 
+
+SlaveESM->>SlaveESM:handleMasterMcuMsg:[SUBID_SLAVE_ECU_MODE_REQ]
+SlaveESM->>SlaveEINC:sendEcuModeToMaster
+SlaveEINC->>MasterEINC:SUBID_SLAVE_ECU_MODE_RSP
+MasterEINC->> MasterESM:
+MasterESM->>MasterESM:handleMasterMcuMsg:[SUBID_SLAVE_ECU_MODE_RSP]
+MasterESM->>EcuModeHypervisor:ecuModeGetOk
+
+
+else timeout
+MasterESM->>EcuModeHypervisor:ecuStateGetNOk
+end
+
+== EINC Comunication NOK ==
+DIAG ->> EcuModeHypervisor:getEcuStateValue
+loop  timeout
+MasterESM->>EcuModeHypervisor:ecuStateGetNOk
+end
+@enduml

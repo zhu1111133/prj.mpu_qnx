@@ -1,0 +1,57 @@
+@startuml
+participant "OTA-APP" as otaApp
+participant "UC-Master" as ucMaster
+participant "HMI" as hmi
+participant "Car service" as carService
+participant "OTA Cloud" as otaCloud
+participant "ICC_Upgrade" as iccUpgrade
+participant "Update Hal" as updateHal
+
+otaApp -> otaApp : 启动与初始化
+otaApp -> ucMaster : 初始化成功
+ucMaster -> hmi : 通过 HMI 获取 VIN
+hmi -> carService : 获取 VIN
+carService -> hmi : 返回 VIN
+hmi -> ucMaster : 返回 VIN
+
+ucMaster -> otaCloud : 发起注册
+otaCloud -> ucMaster : 返回注册信息
+ucMaster -> ucMaster : 保存注册信息
+
+ucMaster -> otaCloud : 获取车辆配置信息
+otaCloud -> ucMaster : 返回配置信息
+ucMaster -> ucMaster : 保存配置信息
+
+ucMaster -> hmi : 通过 HMI 获取零件版本信息
+hmi -> carService : 获取零件版本信息
+carService -> hmi : 返回零件版本信息
+hmi -> ucMaster : 返回零件版本信息
+
+hmi -> carService : 验证上电
+carService -> hmi : 车辆上电
+hmi -> ucMaster : 通知发起版本检测流程
+
+ucMaster -> otaCloud : 检测到新版本信息
+otaCloud -> ucMaster : 返回新版本信息
+ucMaster -> ucMaster : 下载版本升级包信息
+ucMaster -> ucMaster : 下载完成
+ucMaster -> hmi : 通知显示新版本信息
+
+hmi -> 用户 : 显示新版本信息
+用户 -> hmi : 点击触发安装
+hmi -> ucMaster : 通知触发安装
+ucMaster -> iccUpgrade : 调用 ICC_Upgrade 模块接口
+iccUpgrade -> hmi : 安装进度和结果回调
+
+iccUpgrade -> updateHal : 获取系统当前 slot
+updateHal -> iccUpgrade : 返回当前 slot
+iccUpgrade -> updateHal : 分区读写更新 SOC
+
+hmi -> ucMaster : 安装进度与结果通知
+ucMaster -> hmi : 控制界面显示
+
+ucMaster -> ucMaster : 发起流程日志收集
+ucMaster -> ucMaster : 打包压缩日志
+ucMaster -> otaCloud : 上报日志到 OTA Cloud
+
+@enduml

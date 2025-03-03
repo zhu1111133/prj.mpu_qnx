@@ -1,0 +1,14 @@
+@startuml
+participant Diagnostic_tool order 30
+box "Target ECU" #white
+participant Diag_RCore order 50
+participant Security_RCore order 55
+end box
+autonumber
+Diagnostic_tool->Diag_RCore:10 60 Enter product session
+Diag_RCore->Diagnostic_tool:50 60
+Diagnostic_tool->Diag_RCore:Get lifecycle diag command
+Diag_RCore->Security_RCore:Get Life cycle state
+Security_RCore->Diag_RCore:Get new Life cycle state response
+Diag_RCore->Diagnostic_tool: Get lifecycle diag response
+@enduml

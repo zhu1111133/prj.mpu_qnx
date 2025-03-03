@@ -1,0 +1,80 @@
+@startuml sequence
+
+skinparam {
+    componentStyle uml2
+    SequenceGroupBodyBackgroundColor #FFFFFF40
+    'DefaultFontName sans
+    'DefaultMonospacedFontName Consolas
+}
+
+hide footbox
+
+Actor "Diagnostics\nTester" as DIAG
+participant "Diagnostic Service\n" as DiagService
+participant "Exe_SecManager\n" as SecService
+
+box "MCU" #LightGreen
+participant "SecurityService\n" as mcu_sec
+end box
+
+box "TEE"  #LightBlue
+    participant "    PTA RNG    " as rng_ta <<TA>>
+    participant "      MD       " as md_ta <<TA>>
+end box
+
+
+
+participant "HSM\n" as hsm
+
+
+DIAG -> DiagService ++: Seed Request\n<b>""27 XX""</b>
+    activate DIAG
+    DiagService -> SecService ++ : <b>""GetSeed""</b>
+        SecService -> mcu_sec ++: <b>""GetSeed""</b>
+        return GetSeedResult
+        alt GetSeedResult.status == success 
+            SecService --> DiagService: GetSeedResult.seed
+        else Failure
+        hnote over SecService: libhb_crypto
+        SecService ->  rng_ta **: hb_get_hwrng
+            hnote over rng_ta: ab7a617c-b8e7-4d8f-8301-d09b61036b64
+            activate rng_ta
+                rng_ta -> hsm ++: generate trng
+                    return seed
+            return seed
+        return seed
+        end
+
+    deactivate rng_ta
+DIAG <--  DiagService: Send Seed\n<b>""67 XX XX....XX: for success""</b>\n<b>""7F 27 XX: for failure""</b>
+deactivate DiagService
+
+DIAG -> DIAG ++: Caculate Token
+deactivate DIAG
+
+DIAG -> DiagService ++: Send Token\n<b>""27 XX XX....XX""</b>
+    DiagService -> SecService ++: <b>""SecAccVerify""</b>
+    alt Lifecycle == Init/Production/Customizing and secure flag is disabled
+        SecService --> DiagService: success
+    else
+        SecService -> mcu_sec ++: <b>""SecAccVerify""</b>
+            return SecAccVerifyResult
+        alt SecAccVerifyResult.status == success 
+            SecService --> DiagService: SecAccVerifyResult.result
+        else Failure
+            hnote over SecService: openssl with hsm_engine
+                SecService ->  md_ta **: Generate CMAC of EVP_DigestSign
+                hnote over md_ta: f1ea903b-847e-4a10-9eb5-ec87a4cf5280
+                activate md_ta
+                    md_ta -> hsm ++: calculate cmac
+                        return cmac value
+                    return cmac value
+                SecService -> SecService ++: compare cmac and token
+                deactivate md_ta
+                return Verify Result
+        end
+    end
+
+DIAG <--  DiagService: <b>""67 12 :for success""</b>\n<b>""7F 27 XX: for failure""</b>
+
+@enduml

@@ -1,0 +1,11 @@
+import RB.EincInterfacePackage.EincInterface
+
+package RB.Pt.Diag.Components {
+	
+	component Dispacther {
+		
+        require RP_EincInterfaceDeploy for EincInterface
+	
+    }	
+	
+}

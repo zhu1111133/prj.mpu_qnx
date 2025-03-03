@@ -1,0 +1,9 @@
+import RB.VRTE.StateManagement.TriggerOut_OsmState
+
+package RB.Pt.Prd.Components
+{	
+    component lcm_client
+    {
+        require RP_TriggerInOut_OsmState for TriggerOut_OsmState
+	}	
+}

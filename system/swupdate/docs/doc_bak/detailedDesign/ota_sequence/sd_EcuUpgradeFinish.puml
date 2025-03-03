@@ -1,0 +1,32 @@
+@startuml
+title
+
+end title
+
+actor user
+entity "<b>ComponentsManager" as CM
+entity "<b>DaProvider" as DA
+entity "<b>FunctionManager" as FM
+
+participant "<b><color : blue>FuncIdle" as FunI
+entity "<b>DiagRequester" as DiagR
+boundary "<b><color : red>DiagService" as Diag
+
+CM->FM ++ :start
+FM->FM ++: buildFunc
+FM-> FunI **:new (FuncId::kIdle)
+return :m_currentFunction
+return
+
+user->DA ++: Post /ecuupgradefinish
+DA->FM ++: Req: kDaEcuUpgradeFinish
+FM->FunI ++: Req: kDaEcuUpgradeFinish
+FunI->DiagR ++: Req: kFuncClearDTC
+DiagR->Diag ++: clearDTC
+return
+return
+return
+return HTTP_OK
+
+
+@enduml

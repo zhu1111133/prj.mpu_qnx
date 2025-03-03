@@ -1,0 +1,66 @@
+@startuml KMS Usercase Diag
+'left to right direction
+title KMS Usercase Diag
+
+actor pack_flash_img.py
+pack_flash_img.py as KeyimagEncrypt
+pack_flash_img.py as SBLEncrypt
+pack_flash_img.py as IASign
+pack_flash_img.py as McuNorfalshSign
+
+actor key_image.sh
+key_image.sh as key_image_getSBLHeaderEncryptKey
+'key_image.sh as key_image_getEfuseMapKey
+key_image.sh as key_image_getKeystoreEncryptKey
+'actor key_image.sh as key_image_getVerifyVerfPubKeyForImagsNextToSBL; not need for public key can get from kms by other means and store in local
+'actor key_image.sh as key_image_getVerifyVerfPubKeyForOemOTA
+'actor key_image.sh as key_image_getSecAcc2701Key: secure access key store in to key store and injected by production line by SDoACD
+'actor key_image.sh as key_image_getSecAcc2711Key
+
+usecase Signning_CVC
+usecase getsymmetric_PBDP_OR_ECUPKI
+usecase Signning_X509
+
+KeyimagEncrypt --> getsymmetric_PBDP_OR_ECUPKI:KeyimagHeaderEncrypt(series KTK to encrypting keyimg for ota flash )
+IASign --> Signning_X509:MCU NorFlash Partitions IASign\n SBL use to boot next images
+McuNorfalshSign --> Signning_X509:MCU NorFlash Partitions OTA Flash Sign
+SBLEncrypt --> getsymmetric_PBDP_OR_ECUPKI:SblHeaderEncrypt
+
+'EfuseBinGeneration --> getsymmetric_PBDP:EfueEncrypt(Efue map key); for no secur key in efuse bin, no need to encrypt
+'efuse_keyregion.json --> getsymmetric_PBDP:Get KTK to generate efuse.bin;injection in product line
+key_image_getKeystoreEncryptKey --> getsymmetric_PBDP_OR_ECUPKI: Get key strorage encrypt key to \ngenerate key imag
+key_image_getSBLHeaderEncryptKey --> getsymmetric_PBDP_OR_ECUPKI:GetSblHeaderEncryptKeyToGengKeyImg
+
+'boundary "ExternalSytem" as ExternalSystem
+
+package "KMSClient" << include >> as KMSClient {
+package "KMS SDK wraper(python used)" as KMSClientWraper
+package "KMS SDK lib" << include >> as KMSClientLib {
+  component "PBDP Client" as PBDP
+  component "ECUPKI Client" as ECUPKI
+  component "Software Signing Client" as SignClient
+  component "KMS Client Utility lib" as UtLib
+  component "CBDP Client" as CBDP
+}
+}
+
+Signning_CVC -up- ECUPKI
+getsymmetric_PBDP_OR_ECUPKI -up- PBDP
+getsymmetric_PBDP_OR_ECUPKI -up- ECUPKI
+Signning_X509 -up- SignClient
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@enduml

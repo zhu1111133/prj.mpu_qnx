@@ -1,0 +1,15 @@
+<component name="thermalnode">
+	<command>/bin/prd_check_path</command>
+	<args>1000 20000 /dev/thermalmgr</args>
+	<depend type="terminated">slm_normal_ready</depend>
+	<oneshot>true</oneshot>
+	<type>default_root_t</type>
+</component>
+<component name="thermal_manager">
+	<command>/bin/on</command>
+	<args>-u 2013:2013,34 /usr/bin/thermal_manager</args>
+	<depend type="terminated">thermalnode</depend>
+	<oneshot>false</oneshot>
+	<reset_level>SERVICE_ONLY</reset_level>
+	<type>thermal_manager_t</type>
+</component>

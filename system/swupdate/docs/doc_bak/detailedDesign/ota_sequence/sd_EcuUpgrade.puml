@@ -1,0 +1,384 @@
+@startuml
+
+title
+
+end title
+
+actor user
+entity "<b>ComponentsManager" as CM
+entity "<b>DaProvider" as DA
+entity "<b>FunctionManager" as FM
+participant "<b><color : blue>FuncIdle" as FunI
+
+
+'participant "<b>FuncSync" as FunS
+participant "<b><color : blue>FuncCampaign" as FunC
+participant "<b><color : green>CampaignPhaseCheck" as CVCK
+entity "<b>DataManager" as DM
+
+entity "<b>StmRequester" as StmR
+participant "<b><color : green>CampaignPhaseVp" as CPVp
+participant "<b><color : green>CampaignPhaseSwp" as CPSwp
+participant "<b><color : green>CampaignPhaseUpdating" as CPUpdating
+participant "<b><color : green>CampaignPhaseCancel" as CPCancel
+participant "<b><color : green>CampaignPhaseActivate" as CPActivate
+entity "<b>OtaPersistence" as OTAP
+participant "<b>PackageManager" as PM
+entity "<b>UCMMRequester" as UCMMR
+entity "<b>MCURequester" as MCUR
+entity "<b>SecurityRequester" as SecR
+
+boundary "<b><color : red>UCM Master" as UCMM
+boundary "<b><color : red>STM Service" as STM
+boundary "<b><color : red>MCU Service" as MCU
+
+CM->FM ++ :start
+FM->FM ++: buildFunc
+FM-> FunI **:new (FuncId::kIdle)
+return :m_currentFunction
+return
+
+user->DA: <color:red > Post /ecuupgrade
+activate DA
+DA->FM ++: Req: kDaUpgradeStart
+FM->FunI ++: Req: kDaUpgradeStart
+FunI->OTAP: setVerifySignIndependentlyFlag(false)
+FunI->OTAP: setRebootIndependentlyAfterUpdateFlag(false)
+FunI->PM : setPackagePath("/data/images/update.zip")
+PM->OTAP: setPackagePath()
+FunI->PM: setSigFilePath("/data/images/xxxx.rsa")
+PM->OTAP: setSigFilePath()
+FunI->DM ++: setVehicleSafeCondition()
+note right
+{
+"cdts": [{
+    "key": "Speed",
+    "operator": "<",
+    "value": "3"
+}, {
+    "key": "Gear",
+    "operator": "=",
+    "value": "P"
+}, {
+    "key": "Battery",
+    "operator": ">",
+    "value": "80"
+}],
+"config": "/data/images/update.zip"
+}
+end note
+return
+
+FunI-->DA: Res: kDaUpgradeStart
+DA-->user: HTTP_OK
+
+'FunI ->FM: Req: kFuncStatusCheck
+'FM ->FunI: Req: kFuncStatusCheck
+'FunI ->FM: Req: kFuncVehiclePackageTransfer
+'FM ->FunI: Req: kFuncVehiclePackageTransfer
+return FuncId::kCampaign
+deactivate DA
+
+FM->FunI !!:  delete
+FM->FunC **: new (FuncId::kCampaign)
+
+FunC->FunC ++: init(PhaseId::kCheck)
+FunC->FunC ++: buildPhase (PhaseId::kCheck)
+FunC-> CVCK ** : new (PhaseId::kCheck)
+note over CVCK: StsId::kIdle
+FunC->CVCK ++: Req: kDaUpgradeStart
+CVCK->DM ++:  getVehicleSafeCondition
+return
+
+CVCK->MCUR ++: Req: kFuncVehicleStatus
+CVCK->CVCK: changeSts(StsId::kChecking)
+note over CVCK: StsId::kChecking
+return Res: kFuncVehicleStatus
+
+CVCK->SecR ++: Req: kSecurityCheck
+CVCK->CVCK: changeSts(StsId::kChecking)
+return Res: kSecurityCheck
+
+
+CVCK->StmR ++: Req: kFuncSystemModeChange
+CVCK->CVCK: changeSts(StsId::kModeChange)
+note over CVCK: StsId::kModeChange
+
+StmR->STM ++: SysModeRequest(kSysModeSWUpdate)
+return
+CVCK->OTAP: setStartUpdateFlag(true)
+return Res: kFuncSystemModeChange
+
+CVCK->CVCK: changeSts(StsId::kDone)
+note over CVCK: StsId::kDone
+
+return PhaseId::kVp
+FunC->CVCK !!: delete
+return delete
+return delete
+deactivate FM
+
+== <color:red >reboot ==
+
+CM->FM ++ :start
+FM->FM ++: buildFunc
+FM-> FunI **:new (FuncId::kIdle)
+return :m_currentFunction
+return
+
+CM->StmR ++: start()
+StmR->StmR: init()
+group loop until get the result
+StmR->StmR --: GetSystemUpdateMode()
+end
+
+StmR->FM++:Req:StmEnterUpdateMode
+
+FM->FunI ++: Req:StmEnterUpdateMode
+FunI->OTAP ++: readStartUpdateFlag
+
+return flag
+
+
+
+alt flag == true
+FunI->FunI: check if Enter Update Mode
+return FuncId::kCampaign
+end
+FM->FunI !!:  delete
+FM->FunC **: new (FuncId::kCampaign)
+
+FunC->FunC ++: init(PhaseId::kCheck)
+FunC->FunC ++: buildPhase (PhaseId::kCheck)
+FunC-> CVCK ** : new (PhaseId::kCheck)
+note over CVCK: StsId::kIdle
+FunC->CVCK ++: Req: StmEnterUpdateMode
+return PhaseId::kVp
+FunC->CVCK !!:  delete
+FunC->FunC ++--: buildPhase (PhaseId::kVp)
+FunC-> CPVp ** : new (PhaseId::kVp)
+note over CPVp: StsId::kIdle
+
+FunC->CPVp ++: Req: kFuncStartVehiclePackage
+CPVp->PM ++: parsePackage
+PM->OTAP: getPackagePath()
+PM->OTAP: getVerifySignIndependentlyFlag()
+PM->PM: verifySignature()
+PM->OTAP: getSigFilePath()
+PM->PM: checkSpace()
+PM->PM: extractPackage()
+return
+
+CPVp->CPVp ++: TransferVehiclePackage
+CPVp->UCMMR ++: Req: kFuncTransferVehiclePackage
+CPVp->CPVp: changeSts(StsId::kWorking)
+note over CPVp: StsId::kWorking
+
+UCMMR->UCMM ++: TransferVehiclePackage
+
+return
+return Res: kFuncTransferVehiclePackage
+return
+return
+
+group #F0FFFF TransferVehiclePackage
+
+UCMM-->UCMMR: <color:red >TransferState: kTransferring
+
+UCMMR->FunC : Req: kUcmmVehiclePackageTransfer
+FunC->CPVp ++: Req: kUcmmVehiclePackageTransfer
+
+CPVp->PM++: readVechilePackageInfo()
+return
+
+
+
+CPVp->UCMMR++ : Req: kFuncTransferVehiclePackageData
+loop Every block data
+UCMMR->UCMM ++: TransferData
+return
+end
+
+UCMMR->UCMM ++: TransferExit
+return
+return Res: kFuncTransferVehiclePackageData
+
+CPVp->CPVp: changeSts(StsId::kDone)
+note over CPVp: StsId::kDone
+return PhaseId::kSwp
+end
+
+FunC->CPVp !!:  delete
+
+FunC->FunC ++--: buildPhase (PhaseId::kSwp)
+FunC-> CPSwp ** : new (PhaseId::kSwp)
+note over CPSwp: StsId::kIdle
+
+par parallel
+== SWCL_AAA ==
+group #FFFFF0 TransferSoftware SWCL_AAA
+UCMM-->UCMMR: <color:red >RequestPackage: SWCL_AAA
+
+UCMMR->FunC : Req: kUcmmSoftwarePackageTransfer(SWCL_AAA)
+FunC->CPSwp ++: Req: kUcmmSoftwarePackageTransfer(SWCL_AAA)
+
+CPSwp->PM++: readSoftwarePackageInfo(SWCL_AAA)
+return
+
+CPSwp->UCMMR ++:Req:kFuncTransferSoftwarePackageData(SWCL_AAA)
+UCMMR->UCMM ++: TransferStart(SWCL_AAA)
+return
+loop Every Data Block
+UCMMR->UCMM ++: TransferData(SWCL_AAA)
+return
+end
+
+UCMMR->UCMM ++: TransferExit(SWCL_AAA)
+return
+return
+return
+end
+
+== SWCL_BBB ==
+group #FFFFF0 TransferSoftware SWCL_BBB
+UCMM-->UCMMR: <color:red >RequestPackage: SWCL_BBB
+
+UCMMR->FunC : Req: kUcmmSoftwarePackageTransfer(SWCL_BBB)
+FunC->CPSwp ++: Req: kUcmmSoftwarePackageTransfer(SWCL_BBB)
+
+CPSwp->PM++: readSoftwarePackageInfo(SWCL_BBB)
+return
+
+CPSwp->UCMMR ++:Req:kFuncTransferSoftwarePackageData(SWCL_BBB)
+UCMMR->UCMM ++: TransferStart(SWCL_BBB)
+return
+loop Every Data Block
+UCMMR->UCMM ++: TransferData(SWCL_BBB)
+return
+end
+
+UCMMR->UCMM ++: TransferExit(SWCL_BBB)
+return
+return
+return
+end
+end
+
+UCMM-->UCMMR: <color:red >TransferState: kUpdating
+UCMMR->FunC : Req: kUcmmStartUpdating
+FunC->CPSwp ++: Req: kUcmmStartUpdating
+return PhaseId::kUpdating
+
+FunC->CPSwp !!:  delete
+
+FunC->FunC ++--: buildPhase (PhaseId::kUpdating)
+FunC-> CPUpdating ** : new (PhaseId::kUpdating)
+note over CPUpdating: StsId::kIdle
+
+FunC->CPUpdating ++: Req: kFuncStartUpdating
+CPUpdating->OTAP: setDoingCampaignFlag(true)
+
+CPUpdating->CPUpdating: changeSts(StsId::kUpdating)
+note over CPUpdating: StsId::kUpdating
+return
+return
+return
+return
+== <color:red > reboot ==
+
+CM->FM ++ :start
+FM->FM ++: buildFunc
+FM-> FunI **:new (FuncId::kIdle)
+return :m_currentFunction
+return
+
+'STM->StmR:<color:red > EcuStateNotifier
+CM->StmR ++: start()
+StmR->StmR: init()
+group loop until get the result
+StmR->StmR --: GetSystemUpdateMode()
+end
+
+StmR->FM++:Req:StmExitUpdateMode
+
+FM->FunI ++: Req:StmExitUpdateMode
+FunI->OTAP ++: getDoingCampaignFlag
+
+return
+opt flag is true
+FunI->FunI: check if Enter Normal Mode
+return FuncId::kCampaign
+end
+FM->FunI !!:  delete
+return
+FM->FunC **: new (FuncId::kCampaign)
+
+FunC->FunC ++: init(PhaseId::kCheck)
+FunC->FunC ++: buildPhase (PhaseId::kCheck)
+FunC-> CVCK ** : new (PhaseId::kCheck)
+note over CVCK: StsId::kIdle
+FunC->CVCK ++: Req: StmExitUpdateMode
+CVCK->CVCK: changeSts(StsId::kModeRestore)
+CVCK->FM : Req: kFuncStartUpdating
+
+note over CVCK: StsId::kModeRestore
+return PhaseId::kUpdating
+
+FunC->CVCK !!:  delete
+
+FunC->FunC ++--: buildPhase (PhaseId::kActivating)
+FunC-> CPActivate ** : new (PhaseId::KActivating)
+note over CPActivate: StsId::kIdle
+FM->CPActivate ++: Req: kFuncStartActivating
+CPActivate->CPActivate: changeSts(StsId::KActivating)
+note over CPActivate: StsId::KActivating
+group #FFF0F0 An error occurred, campaign is being cancelled, reverting changes
+UCMM-->UCMMR: <color:red >TransferState: kCancelling
+UCMMR->FM : Req: kUcmmCancellingUpdate
+FM->FunC ++: Req: kUcmmCancellingUpdate
+FunC->CPActivate ++: Req: kUcmmCancellingUpdate
+CPActivate->CPActivate: changeSts(StsId::kCancelling)
+note over CPActivate: StsId::kCancelling
+return PhaseId::kCancelling
+FunC->CPActivate !!:  delete
+
+FunC->FunC ++--: buildPhase (PhaseId::kCancelling)
+FunC->CPCancel **: new (PhaseId::kCancelling)
+note over CPCancel: StsId::kIdle
+UCMM-->UCMMR: <color:red >TransferState: kIdle
+UCMMR->FM : Req: kUcmmUpdateFinish
+FM->FunC ++: Req: kUcmmUpdateFinish
+FunC->CPCancel ++: Req: kUcmmUpdateFinish
+CPCancel->OTAP: setStartUpdateFlag(false)
+CPCancel->OTAP: setDoingCampaignFlag(false)
+CPCancel->CPCancel: changeSts(StsId::kDone)
+note over CPCancel: StsId::kDone
+return PhaseId::kIdle
+return FuncId::kIdle
+FM->FunC !!:  delete
+FM->FM ++: buildFunc
+FM-> FunI **:new (FuncId::kIdle)
+return :m_currentFunction
+
+
+end
+
+group #F0FFF0 Sucess
+UCMM-->UCMMR: <color:red >TransferState: kIdle
+UCMMR->FM : Req: kUcmmUpdateFinish
+FM->FunC ++: Req: kUcmmUpdateFinish
+FunC->CPActivate ++: Req: kUcmmUpdateFinish
+CPActivate->OTAP: setStartUpdateFlag(false)
+CPActivate->OTAP: setDoingCampaignFlag(false)
+CPActivate->CPActivate: changeSts(StsId::kDone)
+note over CPActivate: StsId::kDone
+return PhaseId::kIdle
+return FuncId::kIdle
+FM->FunC !!:  delete
+FM->FM ++: buildFunc
+FM-> FunI **:new (FuncId::kIdle)
+return :m_currentFunction
+
+end
+
+@enduml

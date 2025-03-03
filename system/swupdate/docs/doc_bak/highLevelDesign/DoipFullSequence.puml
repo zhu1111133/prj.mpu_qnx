@@ -1,0 +1,34 @@
+@startuml
+title
+<i>OTA Full Sequence (Draft 0.1)
+end title
+legend top
+Actor color define:
+blue : ota vendor
+green : bosch bsw
+red : bosch vrte
+end legend
+entity "<b><color : blue>Tester " as T
+entity "<b><color : red>DM" as DM
+entity "<b><color : red>DSA " as DSA
+entity "<b><color : green>Vehicle Driver Interface" as VDI
+entity "<b><color : green>Vehicle State Manager" as VSM
+entity "<b><color : red>UCM Master" as UCMM
+entity "<b><color : red>UCM" as UCM
+
+group #FFFFF0  Doip Pre-Programming
+note over T, DM #F0F0F0: DoipPreProgramming.puml \n1.Version Read \n2.Precondition check\n3.DTC control\n4.Trigger Programming Session.
+end
+
+group #FFFFF0  Doip Transfer
+note over DSA,UCM  #F0F0F0: DoipTransfer.puml \n1.Transfer Slave SOC package from Master SOC to Slave SOC.\n2.Transfer Other Package
+end
+
+group #FFFFF0  Doip Process
+note over DSA,UCM  #F0F0F0: OTAProcess.puml\n1.Install SOC image using DRIVE UPDATE API \n2.Install MCU using UDS sequence. \n3.Install Switch Firmware using ara::com.
+end
+
+group #FFFFF0  Doip Activating
+note over DSA,UCM  #F0F0F0: DoipActivating.puml \n1.Activate the SOC and update the default bootchain, and Activate the MCU to application mode. \n2.Health check after ECUs reset \n3.Update the default bootchain.
+end
+@enduml

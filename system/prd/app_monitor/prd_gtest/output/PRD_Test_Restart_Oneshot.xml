@@ -1,0 +1,8 @@
+<component name="test_restart_oneshot">
+	<command>/usr/bin/cameradiag</command>
+	<depend type="terminated">slm_normal_ready</depend>
+	<oneshot>true</oneshot>
+	<reset_level>SERVICE_ONLY</reset_level>
+	<user>cameradiag:cameradiag</user>
+	<type>cameradiag_t</type>
+</component>

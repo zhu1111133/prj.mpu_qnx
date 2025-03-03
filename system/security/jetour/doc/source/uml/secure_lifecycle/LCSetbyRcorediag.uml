@@ -1,0 +1,50 @@
+@startuml
+title Life Cycle State Set by R core diag interface
+participant KMS order 10
+participant Diagnostic_tool order 30
+box "Target ECU" #white
+participant Diag_RCore order 50
+participant Security_RCore order 55
+participant HSM order 60
+end box
+autonumber
+Diagnostic_tool->Diag_RCore:10 60 Enter product session
+Diag_RCore->Diagnostic_tool:50 60
+Diagnostic_tool->Diag_RCore:Rb Secure Access service request
+Diag_RCore->Security_RCore:Requst challenge
+alt #Pink current_state == series
+    Security_RCore->HSM:Random seed request
+    HSM->Security_RCore:Random seed response
+    Security_RCore->Diag_RCore:Send challenge
+else #LightBlue current_state != series
+    Security_RCore->Diag_RCore:Send dummy challenge
+end
+    Diag_RCore->Diagnostic_tool:Send challenge
+alt #Pink current_state == series
+    Diagnostic_tool->KMS:Relay challenge
+    KMS->Diagnostic_tool:Response
+    Diagnostic_tool->Diag_RCore:Send response
+else #LightBlue current_state != series
+    Diagnostic_tool->Diag_RCore:Send dummy response
+end
+    Diag_RCore->Security_RCore:Send response
+alt #Pink current_state == series
+    Security_RCore->HSM:Response Verify
+    HSM->Security_RCore:Response verify result
+    Security_RCore->Diag_RCore:Secure Accesss Response
+else #LightBlue current_state != series
+    Security_RCore->Diag_RCore:Secure Accesss successfully
+end
+Diag_RCore->Diagnostic_tool:Rb Secure Access service response
+Diagnostic_tool->Diag_RCore:Set lifecycle to series/return diag command
+Diag_RCore->Security_RCore:Set new Life cycle state
+alt #Pink new_state == series
+    Security_RCore->HSM:Write efuse lifecycle bank(bank 112-113)
+else #LightBlue new_state == return
+    Security_RCore->HSM:Set return_flag in efuse(bank81)
+end
+HSM->Security_RCore:Efuse set response
+Security_RCore->Diag_RCore:Set new Life cycle state response
+Diag_RCore->Diagnostic_tool: Set lifecycle diag response
+
+@enduml

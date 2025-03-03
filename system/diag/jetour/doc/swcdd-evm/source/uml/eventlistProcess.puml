@@ -1,0 +1,180 @@
+@startuml
+skinparam sequence {
+ArrowColor #DarkRed
+ActorBorderColor #DarkRed
+LifeLineBorderColor #DarkRed
+
+ParticipantBorderColor #DarkRed
+ParticipantBackgroundColor #FEFECE
+'PartitionBorderThickness 5
+
+ActorBackgroundColor #FEFECE
+}
+skinparam Shadowing true
+
+box MCU
+
+participant "OS" as OS
+participant "rbEvM\nevmEventHandler" as evmEventHandler
+participant "DEM" as DEM
+end box
+
+box MCU
+|||
+== EvM_EventList_Proc ==
+|||
+
+OS -> evmEventHandler : EvM_MainFunction_10ms( )
+activate evmEventHandler
+
+evmEventHandler -> evmEventHandler : EvM_EventHandler_Mainfunction( )
+activate evmEventHandler
+evmEventHandler -> evmEventHandler : EvM_EventList_Proc( )
+activate evmEventHandler
+|||
+evmEventHandler -> evmEventHandler : UpdatedCountPerRound = 0; \nFailCoveredSetPass_Flag = FALSE;
+activate evmEventHandler
+deactivate evmEventHandler
+
+alt EventList_RefreshTrigger != EventList_RefreshTrigger_None
+    note over evmEventHandler
+                EventList trigger on, has something to process
+    end note
+|||
+    loop  while (EventList_ProcessIndex < DEM_EVENTID_COUNT+1)
+|||
+
+    evmEventHandler -> evmEventHandler : EventList_isThisEventMatchTrigger( )
+    activate evmEventHandler
+    deactivate evmEventHandler
+    note right of evmEventHandler
+        return (  (DEM_EVENT_STATUS_INIT != EventList[EventList_ProcessIndex].EventStatus)
+                &&(  (TRUE == EventList_TargetCheck_NewListReceived()) //received event list
+                   ||(TRUE == EventList_TargetCheck_PreConidtionFail()) //precondition.
+                   ||(TRUE == EventList_TargetCheck_NewList_PreCondition()) //received event list mixed with precondition
+                   ||(TRUE == EventList_TargetCheck_FailCovered()) //FailCovered event set to Pass
+                   ||(EventList_RefreshTrigger_RefreshAll == EventList_RefreshTrigger))); //14 triggered.
+    end note
+||| 
+    alt (EventList_isThisEventMatchTrigger( ) return TRUE)
+    note right of evmEventHandler
+        current event should be processed
+    end note
+|||
+    alt (EventList_RefreshTrigger != EventList_RefreshTrigger_ClearFailCover)
+    note right of evmEventHandler
+        normal case
+    end note
+|||
+    alt (EventList[EventList_ProcessIndex].isFailCovered == TRUE)
+|||
+    note right of evmEventHandler
+        set fail for fail-cover case
+    end note
+    evmEventHandler -> evmEventHandler : FailCoveredSetPass_Flag |= EventList_FailCovered_SetFail( )
+    activate evmEventHandler
+    evmEventHandler -> DEM : ret = Dem_SetEventStatus( )
+    activate evmEventHandler
+    activate DEM
+    return
+    deactivate DEM
+    deactivate evmEventHandler
+    evmEventHandler -> evmEventHandler : EventList[EventList_ProcessIndex].PreConditionCheckState = ret; \nreturn    !ret;
+    activate evmEventHandler
+    deactivate evmEventHandler
+    deactivate evmEventHandler
+    else
+    note right of evmEventHandler
+        normal case
+    end note
+    evmEventHandler -> evmEventHandler : EventList_SetCachedStatus( )
+    activate evmEventHandler
+    evmEventHandler -> DEM : EventList[EventList_ProcessIndex].PreConditionCheckState = Dem_SetEventStatus( )
+    activate evmEventHandler
+    activate DEM
+    return
+    deactivate DEM
+    deactivate evmEventHandler
+    deactivate evmEventHandler
+|||
+    end
+|||
+    else
+    note right of evmEventHandler
+        set pass for fail-cover case
+    end note
+    evmEventHandler -> evmEventHandler : EventList_FailCovered_SetPass( )
+    activate evmEventHandler
+    evmEventHandler -> evmEventHandler : EventList[EventList_ProcessIndex].isFailCovered = FALSE;
+    activate evmEventHandler
+    evmEventHandler -> DEM :  EventList[EventList_ProcessIndex].PreConditionCheckState = Dem_SetEventStatus( )
+    activate evmEventHandler
+    activate DEM
+    return
+    deactivate DEM
+    deactivate evmEventHandler
+    deactivate evmEventHandler
+    deactivate evmEventHandler
+|||
+    end
+|||
+    evmEventHandler -> evmEventHandler : EventList[EventList_ProcessIndex].isNewList = FALSE;
+    activate evmEventHandler
+    deactivate evmEventHandler
+    alt (   (++UpdatedCountPerRound) >= MaxNumToUpdatePerRound)
+    note right of evmEventHandler
+        if reaches max pocess num, break
+    end note
+    evmEventHandler -> evmEventHandler : break;
+    activate evmEventHandler
+    deactivate evmEventHandler
+    end
+|||
+    end
+    evmEventHandler -> evmEventHandler : EventList_ProcessIndex++;
+    activate evmEventHandler
+    deactivate evmEventHandler
+    end
+
+    evmEventHandler -> evmEventHandler : EvM_EventList_RefreshFinishCheck (&FailCoveredSetPass_Flag)
+    activate evmEventHandler
+
+    alt (EventList_ProcessIndex >= DEM_EVENTID_COUNT+1)
+
+    alt (*ClearFailCover_Flag == TRUE)
+
+    alt (EventList_RefreshTrigger != EventList_RefreshTrigger_ClearFailCover)
+    note right of evmEventHandler
+        begin fail-cover processing of setting pass
+    end note
+    evmEventHandler -> evmEventHandler : EventList_RefreshTrigger = EventList_RefreshTrigger_ClearFailCover;
+    activate evmEventHandler
+    deactivate evmEventHandler
+    else
+    note right of evmEventHandler
+        finish fail-cover processing
+    end note
+    evmEventHandler -> evmEventHandler : EventList_RefreshTrigger = EventList_RefreshTrigger_None; \n*ClearFailCover_Flag = FALSE;
+    activate evmEventHandler
+    deactivate evmEventHandler
+    end
+    else
+    evmEventHandler -> evmEventHandler : EventList_RefreshTrigger = EventList_RefreshTrigger_None;
+    activate evmEventHandler
+    deactivate evmEventHandler
+    end
+    evmEventHandler -> evmEventHandler : EventList_ProcessIndex = 1u;
+    activate evmEventHandler
+    deactivate evmEventHandler
+    end
+
+    deactivate evmEventHandler
+    end
+
+deactivate evmEventHandler
+deactivate evmEventHandler
+deactivate evmEventHandler
+
+end box
+
+@enduml

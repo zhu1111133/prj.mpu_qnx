@@ -1,0 +1,18 @@
+<ToolCollection>
+  <ToolCollectionName>googletest_mini_demo</ToolCollectionName>
+  <Responsible>patrick.nagel@de.bosch.com</Responsible>
+  <Version>999</Version>
+  <Date>2018-07-05</Date>
+  <!-- optional field to define where to search zip files for a tool. relative to ito. Nothing will be unzipped if this value is missing -->
+  <ZipDirectory>TCC\ZippedTools</ZipDirectory>
+  <!-- directory where to create the indicator files-->
+  <IndicatorDirectory>TCC</IndicatorDirectory>
+  <Tools>
+    <Tool>
+      <ToolName>doxygen</ToolName><!-- Added on 2021-07-29 -->
+      <SourcePath>TCC\Tools\doxygen\1.9.1_WIN64</SourcePath>
+      <Mirror>No</Mirror>
+      <NoExternalDistribution/>
+    </Tool>
+  </Tools>
+</ToolCollection>

@@ -1,0 +1,16 @@
+<component name="test_both_in_self_and_exm">
+	<command>/usr/bin/test_both_in_self_and_exm</command>
+	<oneshot>false</oneshot>
+	<reset_level>SERVICE_ONLY</reset_level>
+	<user>cameradiag:cameradiag</user>
+	<type>cameradiag_t</type>
+</component>
+
+<component name="test_both_in_self_and_exm">
+	<command>/usr/bin/test_both_in_self_and_exm</command>
+	<oneshot>false</oneshot>
+	<reset_level>SERVICE_ONLY</reset_level>
+	<launched_by>Others</launched_by>
+	<user>cameradiag:cameradiag</user>
+	<type>cameradiag_t</type>
+</component>

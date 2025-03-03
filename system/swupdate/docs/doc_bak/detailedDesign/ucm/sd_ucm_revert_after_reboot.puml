@@ -1,0 +1,89 @@
+@startuml
+
+title
+<i>UCM revert after reboot sequence
+
+
+end title
+
+boundary "<b><color : red>UCM Master" as UCMM
+
+entity "<b>UCMProvider" as UCMP
+
+entity "<b>ComponentsManager" as CM
+entity "<b>FunctionManager" as FM
+participant "<b><color : blue>FuncIdle" as FunI
+
+participant "<b><color : blue>FuncCampaign" as FunC
+participant "<b><color : green>CampaignPhaseCheck" as CPCheck
+participant "<b><color : green>CampaignPhaseUpdating" as CPU
+participant "<b><color : green>CampaignPhaseRevert" as CPR
+participant "<b><color : green>CampaignPhaseCancel" as CPCancel
+participant "<b><color : green>DriveUpdateProvider" as DuP
+
+entity "<b>PkgMgr" as PM
+entity "<b>OtaPersistence" as OTAP
+' boundary "<b><color : red>MCU Service" as MCU
+
+== Rollback ==
+== reboot ==
+UCMM ->> UCMP ++: RevertProcessedSwPackages()
+UCMP ->> FM --++: Req: kPmRevert
+FM -> FunI ++: Req: kPmRevert
+FunI -> FM --: changeFunc(FuncId::kCampaign)
+FM -> FunI !!: delete
+
+FM -> FunC **: new (FuncId::kCampaign)
+deactivate FM
+
+activate FunC
+FunC -> FunC ++--: changePhase(PhaseId::kCheck)
+FunC -> CPCheck **: new (PhaseId::kCheck)
+note over CPCheck: StsId::kIdle
+deactivate FunC
+
+note over FM: as FuncId changed, continue to handle the req
+FM -> FunC ++: Req: kPmRevert
+FunC -> CPCheck ++: Req: kPmRevert
+CPCheck ->> FM ++: sendEvent(FM, kPmRevert)
+deactivate FM
+CPCheck -> FunC --: changeSts(StsId::kDone)
+note over FunC: PhaseId::kRevert
+FunC -> CPCheck !!: delete
+
+FunC -> CPR **: new (PhaseId::kRevert)
+note over CPR: StsId::kIdle
+deactivate FunC
+
+FM -> CPR ++: Req: kPmRevert
+deactivate FM
+
+CPR -> PM: parseManifest()
+CPR -> PM: getSocArtifact()
+
+par parallel
+
+group #LightGreen Revert Software
+CPR ->> DuP ++--: Req: kFuncStartReverting
+DuP -> DuP ++--: SetDefaultBootChain(active_bootchain)
+DuP -> DuP ++--: Clone()
+DuP ->> CPR: Res: kFuncStartReverting
+deactivate DuP
+end
+
+end
+
+note over CPR: all finish
+
+CPR ->> UCMP ++: Res: kPmRevert
+CPR -> FunC ++--: changeSts(StsId::kDone)
+
+note over FunC: PhaseId::kIdle
+FunC -> CPR !!: delete
+deactivate FunC
+deactivate CPR
+UCMP ->> UCMM ++: Res: kPmRevert
+deactivate UCMP
+deactivate UCMM
+
+@enduml

@@ -1,0 +1,33 @@
+{
+  "components" : [
+  {
+    "component" : "test_restart_oneshot",
+    "command" : "/usr/bin/cameradiag",
+    "environment" : 
+    {
+            "clear" : 0
+    },
+    "oneshot" : true,
+    "dependencies" : 
+    [
+      {
+        "component" : "slm_normal_ready",
+        "type" : 1
+      }
+    ],
+    "attempts" : 0,
+    "reset_level" : "SERVICE_ONLY",
+    "monitor_timeout_action" : "NO_ACTION",
+    "runmask" : 0,
+    "priority" : -1,
+    "enter" : 2000,
+    "exit" : 2000,
+    "memory" : -1,
+    "heap" : -1,
+    "stack" : -1,
+    "cpu" : -1,
+    "user_group" : "cameradiag:cameradiag",
+    "secpol_type" : "cameradiag_t"
+  }
+  ]
+}

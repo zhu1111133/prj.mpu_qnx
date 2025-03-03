@@ -1,0 +1,7 @@
+import RB.EincInterfacePackage.EincInterface
+
+package Test {
+	component Test_enter_bootloader {
+		require RP_EincInterfaceDeploy for EincInterface
+		}
+}

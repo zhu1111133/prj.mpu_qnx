@@ -1,0 +1,115 @@
+@startuml
+
+skinparam {
+    componentStyle uml2
+    SequenceGroupBodyBackgroundColor #FFFFFF40
+    'DefaultFontName sans
+    'DefaultMonospacedFontName Consolas
+}
+
+hide footbox
+
+Actor "Tester" as tester
+box "SOC" #LightYellow
+participant "Exe_OTAClient\n" as OTA
+participant "Exe_SecManager\n" as SecService
+participant "libkcapi.so\n" as libkcapi
+participant "ARM-CE\n" as CE
+participant "libsecure_storage.so\n" as libsecure_storage
+participant "hb_secure_storage ta\n" as SecStorTA
+participant "hb_secure_save ta\n" as SecSaveTA
+participant "openssl lib\n(libcrypto.so,libssl.so)" as libopenssl
+participant "openssl engine\n(libhsm_engine.so,libhsm_crypto.so)" as openssl_engine
+participant "akcipher ta" as akTA
+end box
+
+participant "HSM\n" as hsm
+
+box "RPMB"  #LightBlue
+participant "Bosch Secure Update Public Key\n" as Bosch_Key
+participant "OEM Secure Update Public Key\n" as OEM_Key
+end box
+
+OTA -> SecService ++ : <b>""GetHash(path_to_update.zip)""</b>
+activate SecService
+SecService -> libkcapi ++: <b>""kcapi_md_init""</b>
+  libkcapi -> CE ++
+  return
+return
+loop Until all the data transferred
+  SecService -> libkcapi ++: <b>""kcapi_md_update""</b>
+    libkcapi -> CE ++
+    return
+  return
+end
+SecService -> libkcapi ++: <b>""kcapi_md_final""</b>
+  libkcapi -> CE ++
+  return
+return
+return sha256 value of update.zip
+OTA -> SecService ++ : <b>""RsaVerify(hash_value, signature_value)""</b>
+  SecService -> libsecure_storage ++ : <b>""hb_st_key_search()""</b>
+    libsecure_storage -> SecSaveTA ++ : <b>""HOBOT_KM_CMD_SEARCH_KEY""</b>
+    hnote over SecSaveTA #LightPink
+        dcc75b9c-4af2-4067-ad6f-b6577be824a
+    end note
+      SecSaveTA -> hsm ++ : <b>""search key""</b>
+      return key_id_hsm
+    return key_id_hsm
+  return key_id_hsm
+    alt key_id_hsm < 0
+      SecService -> libsecure_storage ++ : <b>""hb_st_keydesc_import""</b>
+        libsecure_storage -> SecStorTA ++ : <b>""TA_SECSTOR_CMD_READ""</b>
+          alt Lifecycle >= IFD
+            SecStorTA -> OEM_Key ++ : <b>""hb_secstor_read""</b>
+            return encrypted key data
+          else Lifecycle < IFD
+            SecStorTA -> Bosch_Key ++ : <b>""hb_secstor_read""</b>
+            return encrypted key data
+          end
+        return encrypted key data
+        libsecure_storage -> SecSaveTA ++ : <b>""HOBOT_SECSAVE_CMD_IMPORT_ENC""</b>
+          SecSaveTA -> hsm ++ : <b>""import key""</b>
+          return key_id_hsm
+        return key_id_hsm
+    return key_id_hsm
+    alt key_id_hsm < 0
+      hnote over SecService #LightPink
+        key import into hsm failed
+      end note
+    SecService -> SecService ++ : <b>""rsa_verify_result = failed""</b>
+    else key_id_hsm >= 0
+      SecService -> openssl_engine ++ : <b>""load_hsm_engine""</b>
+        openssl_engine -> hsm ++ : <b>""load hsm engine""</b>
+        return
+      return
+      SecService -> openssl_engine ++ : <b>""ENGINE_load_public_key""</b>
+        openssl_engine -> hsm ++ : <b>""load public key""</b>
+        return
+      return
+      SecService -> openssl_engine ++ : <b>""creates a new EVP_PKEY_CTX context""</b>
+        openssl_engine -> hsm ++ : <b>"" create""</b>
+        return
+      return
+      SecService -> openssl_engine ++ : <b>""EVP_PKEY_verify_init""</b>
+        openssl_engine -> hsm ++ : <b>""initializes a verification operation""</b>
+        return
+      return
+      SecService -> openssl_engine ++ : <b>""EVP_PKEY_CTX_set_rsa_padding""</b>
+        openssl_engine -> hsm ++ : <b>""setting rsa padding mode to rsa pss""</b>
+        return
+      return
+      SecService -> openssl_engine ++ : <b>""EVP_PKEY_verify""</b>
+        openssl_engine -> hsm ++ : <b>""verify the signature""</b>
+        return
+      return EVP_PKEY_verify_result
+      alt EVP_PKEY_verify_result == 1
+        SecService -> SecService : <b>""rsa_verify_result = success""</b>
+      else EVP_PKEY_verify_result != 1
+        SecService -> SecService : <b>""rsa_verify_result = failed""</b>
+      end
+    end
+    SecService -> OTA ++ : <b>""rsa_verify_result""</b>
+
+
+@enduml

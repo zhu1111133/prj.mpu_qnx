@@ -1,0 +1,75 @@
+@startuml
+title: "EincServer Monitor Heartbeat"
+autoactivate on
+
+control EincSafetyHandler
+' entity libNvEpl
+control EincTask
+control EincMonitor
+control IncRouter
+entity HeartbeatUnit
+entity EincUdpTransceiver
+
+note over HeartbeatUnit
+    send_hb_msg: true - sending heartbeat is on
+    timer_work: true - time counting is on
+    time_left: decrement per loop. 
+               If less than 0, it is considered that timeout to receive heartbeat. 
+    counter: fill in the payload of heartbeat frame 
+    
+end note
+
+IncRouter-> HeartbeatUnit: start
+par receive heartbeat and update monitor timer
+    loop receive heartbeat from MCU
+        EincUdpTransceiver->EincUdpTransceiver: recv heartbeat frame
+        IncRouter <- EincUdpTransceiver: HandleUplinkFrame\n(origin,frame_data,frame_size)
+        IncRouter -> IncRouter: Check validation and E2E of the frame
+        opt it is heartbeat frame
+            IncRouter->HeartbeatUnit:resetTimer
+            HeartbeatUnit-->>IncRouter
+            IncRouter->HeartbeatUnit:startTimer
+            HeartbeatUnit-->>IncRouter
+            IncRouter->HeartbeatUnit:startSendHeartbeat
+            HeartbeatUnit-->>IncRouter
+        end
+    end
+else send heartbeat and increment time counter
+    loop every 100ms
+        alt send_hb_msg == true
+            opt #LightBlue time to send heartbeat\n(send heartbeat to mcu every 5s)
+                HeartbeatUnit->IncRouter:sendHeartbeat(remote_node, counter)
+                IncRouter-->>HeartbeatUnit
+                HeartbeatUnit->HeartbeatUnit:incrCounter
+            end
+            HeartbeatUnit->HeartbeatUnit:hb_5s_count ++
+        else
+            HeartbeatUnit->HeartbeatUnit:hb_5s_count = 0
+        end
+
+        opt timer_work == true
+            HeartbeatUnit->HeartbeatUnit:decrTimeleft
+            opt #LightYellow time_left < 0
+                HeartbeatUnit -> EincMonitor: raiseError\n(node_id,msg_id,ch_id,err_code)
+                note left #LightCoral
+                    timeout for receiving heartbeat frame
+                end note
+                ' EincMonitor -> EincTask: sendEventIncStatus(ch_id)
+                ' EincTask ->EincTask: send event
+                ' EincTask -->> EincMonitor
+                ' EincMonitor -->> HeartbeatUnit
+
+                ' HeartbeatUnit -> EincSafetyHandler: raiseSafetyError
+                ' EincSafetyHandler -> EincSafetyHandler: internalToSafetyErr
+                ' opt IF occurrences exceeds threshold 
+                '     EincSafetyHandler -> libNvEpl: NvEpl_ReportError
+                '     libNvEpl -->> EincSafetyHandler
+                ' end
+                ' EincSafetyHandler --> HeartbeatUnit
+
+                HeartbeatUnit->HeartbeatUnit:resetTimer
+                HeartbeatUnit->HeartbeatUnit:startTimer
+            end
+        end
+    end
+end

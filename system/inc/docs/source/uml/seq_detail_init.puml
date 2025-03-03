@@ -1,0 +1,59 @@
+@startuml
+title: "Inc_protocol init"
+autoactivate on
+
+actor User
+boundary Inc_protocol
+entity Inc_router
+entity Logger
+entity heartbeat
+entity Inc_monitor
+
+User -> Inc_protocol: init(config_file_path,logger,receiver)
+
+alt logger != nullptr
+
+Inc_protocol -> Logger : setLogger
+
+else logger == nullptr
+
+Inc_protocol -> User : return ERR_INVALID_PARAM
+
+end
+
+alt receiver != nullptr
+
+create Inc_receiver
+
+Inc_protocol -> Inc_receiver : setIncReceiver
+
+else receiver == nullptr
+
+create Inc_receiver
+Inc_protocol -> Inc_receiver : new
+end
+
+Inc_protocol-> Inc_router : init
+
+alt parse config file failed
+
+Inc_protocol->User : return ERR_FILE_CAN_NOT_OPEN/ERR_INVALID_INC_TYPE/ERR_INVALID_INC_NAME
+
+else parse config file successful
+
+create UdpTransceiver
+
+Inc_protocol-> UdpTransceiver : new
+
+end
+
+Inc_protocol-> Inc_protocol : handshake
+
+Inc_protocol-> heartbeat : start
+
+Inc_protocol-> Inc_monitor : init(inc_usr_name)
+
+Inc_protocol-> Inc_monitor : start
+
+Inc_protocol->User : return result of handshake
+@enduml

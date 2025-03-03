@@ -1,0 +1,42 @@
+@startuml
+title
+<i>Package Process (Draft 0.2)
+end title
+legend top
+Actor color define:
+blue : ota vendor
+green : bosch bsw
+red : bosch vrte
+end legend
+
+
+entity "<b><color : green>OTA Client (Adapter)" as OTA
+entity "<b><color : red>UCM Master" as UCMM
+entity "<b><color : red>UCM" as UCM
+entity "<b><color : green>Vehicle Driver Interface" as VDI
+entity "<b><color : green>Vehicle State Manager" as VSM
+
+group #F0FFFF Package processing
+UCMM->UCMM: ParseVehiclePackageManifest(): CampaignOrchestration, Dependencies
+UCMM->UCMM: CheckVehicleSWCLDependencies (VehiclePackageDependencies)
+
+alt Vehicle Safety condition
+VSM-> UCMM:SafetyState(SafetyStatesVector)
+end
+
+alt Driver notification (ApprovalRequired==False)
+end
+note over  UCMM: NVIDIA's recommended normal update workflow is:\n1.Update all image data to the partitions, with TII metadata similar as the example of installing Orin images;\n2.Switch to the inactive chain temporarily and perform boot health check;\n3.Configure the default bootchain based on the boot health check result.
+note over UCMM #00FF00: Wave3 project team try to split these actions from du_master.puml.\nThese actions is : \n1. Update all image data to the partitions <e.g. du_master.json>.\n2.switch to the inactive chain temporarily. MCU_CommonIf_SetNext_BootChain \n3.reboot system invoke LCM interface SysModeRequest(kSysModeNormal)  \n4.perform boot health check. \n5.Configure the default bootchain based on the boot health check result. MCU_CommonIf_SetDefault_BootChain
+
+note over UCMM: Example Code :\nchar cmd[] = "deploy metadata=/update/install_TA.json content_root==/update/";\ndulinkWrite("/master/cmd", 0, strlen(cmd), cmd, &len);
+UCMM->UCM : ProcessSwPackage()
+UCM->UCM:PackageIntegrityCheck()
+UCM->UCM:ParseActionFromManifest()
+UCM-> UCM: <color blue> 1. Update all image data to the partitions
+
+UCM->UCM: ManifestConsistencyCheck()
+UCM->UCM: CheckSWCLAvailableMemory
+end
+
+@enduml

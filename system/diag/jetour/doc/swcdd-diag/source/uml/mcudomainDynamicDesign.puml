@@ -1,0 +1,91 @@
+@startuml
+skinparam sequence {
+ArrowColor #DarkRed
+ActorBorderColor #DarkRed
+LifeLineBorderColor #DarkRed
+
+ParticipantBorderColor #DarkRed
+ParticipantBackgroundColor #FEFECE
+'PartitionBorderThickness 5
+
+ActorBackgroundColor #FEFECE
+}
+skinparam Shadowing true
+
+box MCU
+participant "CANService" as CANService
+participant "DCM" as DCM
+participant "SWC.Diagnostic " as SWC.Diagnostic 
+participant "DiagServiceHandler " as DiagServiceHandler
+participant "EINC_MCU " as EINC_MCU
+end box
+
+box SOC
+participant "EINC_SOC" as EINC
+participant "MDiag\nDiagDispacther" as DiagDispacther
+participant "MDiag\nDiagHanler" as Diaghandler
+end box
+
+|||
+== Init ==
+|||
+
+SWC.Diagnostic -> DiagServiceHandler : Diag_ServiceHandler_Init()\n Diag_ServiceHandler_DidListReg\n(RDParameter, RDParameter_Num_Max,au8SessionRef, au8SecurityLevel)
+
+Diaghandler -> DiagDispacther : registcallback(MASTER_MCU, READ_DID_REQUEST,\nDID_XXXX, this, &RequestDidXxx)
+
+box MCU
+
+|||
+== a new Did request ==
+|||
+
+CANService -> DCM : New Diag request
+    activate DCM
+DCM -> DCM : Precondition Check
+note right  : Condition like Vehicle speed check can be done here 
+alt read/write DID request
+    DCM -> SWC.Diagnostic : DataServices_DIDRange_DcmDspDidRange\n_0xXXXX_0xXXXX_Read/WriteDidData
+    deactivate DCM
+    activate SWC.Diagnostic
+    SWC.Diagnostic -> DiagServiceHandler : Diag_ServiceHandler_DcmDspDidRange\n_Read/WriteDidData
+
+    alt if specific Did is handler in other domain
+    activate DiagServiceHandler
+    DiagServiceHandler -> DiagServiceHandler : Diag_ServiceHandler_ReadDID_ForwardXXXXXHandle
+    DiagServiceHandler -> EINC_MCU : Diag_IncComTxMsg
+    
+    EINC_MCU -> EINC : einc msg
+    EINC -> DiagDispacther : receiveIncMsg
+    DiagDispacther -> Diaghandler : dispatchIncMsg
+    Diaghandler -> Diaghandler : processMsg
+    Diaghandler -> DiagDispacther : sendIncMsg
+    DiagDispacther  -> EINC : MethodSendIncDataAsync
+    EINC -> EINC_MCU : einc msg
+   
+    EINC_MCU -> DiagServiceHandler : Diag_IncCom_RxMsg : \nmemcpy(&au8DiagIncRxData,au8pubuf, ps16length);
+    loop 10ms
+    DiagServiceHandler -> DiagServiceHandler : Diag_SocDiagMsgHandler
+    alt if bSocResRdy == true
+    DiagServiceHandler -> SWC.Diagnostic : memcpy(respdata, &au8DiagIncRxData[DATA_OFFSET_RID_RESP], \nu16DiagIncRxDataLen-DATA_OFFSET_RID_RESP);
+    else
+    DiagServiceHandler -> SWC.Diagnostic : resp ret == DIAG_REQ_E_PENDING;
+    alt if DIAG_REQ_E_PENDING_COUTER > DIAG_SOC_MSG_PENDING_TIME //500ms
+    DiagServiceHandler -> SWC.Diagnostic :  resp ret == DIAG_REQ_E_INVALID
+    end
+    end
+    end
+    else
+    DiagServiceHandler -> SWC.Diagnostic : ReadDID_0xXXXX_XXXXXX\nWriteDID_0xXXXX_XXXXXX
+    deactivate DiagServiceHandler
+    end
+    SWC.Diagnostic -> DCM : return response
+    deactivate SWC.Diagnostic
+end
+
+DCM -> CANService : Diag response
+end box
+
+
+
+@enduml

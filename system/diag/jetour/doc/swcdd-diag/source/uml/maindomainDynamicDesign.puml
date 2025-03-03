@@ -1,0 +1,93 @@
+@startuml
+skinparam sequence {
+ArrowColor #DarkRed
+ActorBorderColor #DarkRed
+LifeLineBorderColor #DarkRed
+
+ParticipantBorderColor #DarkRed
+ParticipantBackgroundColor #FEFECE
+'PartitionBorderThickness 5
+
+ActorBackgroundColor #FEFECE
+}
+skinparam Shadowing true
+
+box MCU
+
+participant "rbDiag.diagCubasCallouts" as diagCubasCallouts
+participant "OS" as OS
+participant "DCM" as DCM
+participant "PDUR" as PDUR
+participant "diagHandler " as SWC.Diagnostic
+participant "rbDiag.diagServiceHandler " as DiagServiceHandler
+participant "EINC_MCU " as EINC_MCU
+end box
+
+box SOC
+participant "EINC_SOC" as EINC
+participant "MDiag\nDiagDispacther" as DiagDispacther
+participant "MDiag\nDiagHanler" as Diaghandler
+participant "DoIP" as DoIP
+end box
+
+|||
+== Init ==
+|||
+
+OS -> DiagServiceHandler : DiagPF_ServiceHandler_Init(const sDiagCfgInfo_t * pDiagCfg)
+
+Diaghandler -> DiagDispacther : registcallback(MASTER_MCU, READ_DID_REQUEST,\nDID_XXXX, this, &RequestDidXxx)
+
+|||
+== a new  diagnostic request ==
+|||
+
+DoIP -> Diaghandler : new diagnostic request
+
+alt if diagnostic request need procee in MCU
+    Diaghandler -> DiagDispacther : forward diag request to SCC
+    DiagDispacther -> EINC
+    EINC -> EINC_MCU: einc message
+    EINC_MCU -> DiagServiceHandler: Diag_IncCom_RxMsg(...)
+
+    loop 10ms
+    OS -> DiagServiceHandler : Diag_SocDiagMsgHandler
+    activate DiagServiceHandler
+    DiagServiceHandler -> PDUR: PduR_Cdd_Diag_ProxyStartOfReception(...)\nPduR_Cdd_Diag_ProxyCopyRxData(...)\nPduR_Cdd_Diag_ProxyRxIndication(...)
+    deactivate DiagServiceHandler
+    end
+
+    PDUR -> DCM
+    activate DCM
+
+    alt read/write DID or Routine control request
+    DCM -> DiagServiceHandler : DiagPF_Dcm_22_ReadData_Handle\nDiagPF_Dcm_2E_WriteData_Handle\nDiagPF_Dcm_31_RoutineControl_Handle
+    activate DiagServiceHandler
+    DiagServiceHandler -> SWC.Diagnostic : ReadDID_0xXXXX_XXXXXX\nWriteDID_0xXXXX_XXXXXX\nRoutineCtrl_0xXXXX_XXXXXX
+    activate SWC.Diagnostic
+    SWC.Diagnostic -> DiagServiceHandler
+    deactivate SWC.Diagnostic
+    DiagServiceHandler -> DCM : return response
+    deactivate DiagServiceHandler
+
+    else
+    alt need Callout process
+    DCM -> diagCubasCallouts: DCM callout
+    activate diagCubasCallouts
+    diagCubasCallouts -> DCM
+    deactivate diagCubasCallouts
+    end
+    end
+
+    DCM -> DiagServiceHandler: Cdd_Diag_Proxy_Transmit(...)
+    deactivate DCM
+    activate DiagServiceHandler
+    DiagServiceHandler -> EINC_MCU : Diag_IncComTxMsg(...)
+    deactivate DiagServiceHandler
+    EINC_MCU -> EINC: einc message
+    EINC -> DiagDispacther : receiveIncMsg
+    DiagDispacther -> Diaghandler : UDS response
+    end
+    Diaghandler -> DoIP : diagnostic response
+
+@enduml

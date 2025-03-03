@@ -1,0 +1,4 @@
+add_subdirectory(fsmmachinefg)
+add_subdirectory(fsmplatformfg)
+add_subdirectory(fsmsysmodefg)
+add_subdirectory(fsmhlappfg)

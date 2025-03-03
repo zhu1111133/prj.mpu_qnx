@@ -1,0 +1,157 @@
+@startuml
+
+title
+<i>Package Activate (inActive Chain B, Activate Chain A)
+end title
+
+entity "<b><color : green>OTA Client / DSA" as OTA
+entity "<b><color : red>UCM Master" as UCMM
+entity "<b><color : red>UCM (Master SOC)" as UCM1
+entity "<b><color : red>UCM (Slave SOC)" as UCM2
+entity "<b><color : red>UCM (FlashAdapter/Ethernet switch)" as UCM3
+entity "<b><color : red>STM(Master SOC)" as SMM
+entity "<b><color : red>STM(Salve SOC)" as SMS
+entity "<b><color : red>Persist" as Per
+entity "<b><color : blue>NV Common Interface" as CMI
+
+
+group Activation
+
+
+
+par Activations should be performed in parallel
+
+group #F0FFFF [UCM1] Master SOC Package activation
+
+UCMM->UCM1 ++: Activate(ActivationMethod)
+UCM1 -> SMM ++ : StartUpdateSession()
+SMM -->UCM1 --: ReadyForUpdate
+UCM1 -> SMM ++: PrepareUpdate()
+SMM -> UCM1-- : Prepared()
+UCM1->CMI ++:  MCU_CommonIf_GetActive_BootChain
+CMI-->UCM1 : A Chain
+UCM1-> CMI: <color blue>MCU_CommonIf_SetNext_BootChain (B) ==> switch to the inactive chain temporarily.
+UCM1->SMM ++: ResetMachine()
+SMM->SMM: Do nothing
+SMM-->UCM1 --:
+UCM1-->UCMM--:
+end
+
+
+group #FFF0FF [UCM2]Slave SOC Package activation
+
+UCMM->UCM2 ++: Activate(ActivationMethod)
+UCM2 -> SMS ++: StartUpdateSession()
+SMS -->UCM2 --: ReadyForUpdate
+UCM2 -> SMS ++: PrepareUpdate()
+SMS -> UCM2-- : Prepared()
+UCM2->CMI ++:  MCU_CommonIf_GetActive_BootChain
+CMI-->UCM2 : A Chain
+UCM2-> CMI: <color blue>MCU_CommonIf_SetNext_BootChain (B)==> switch to the inactive chain temporarily.
+UCM2-> Per: save the chain(B) info that already update finish
+UCM2->SMS ++: ResetMachine()
+SMS->SMS: Do nothing
+SMS-->UCM2--:
+UCM2-->UCMM--:
+end
+
+group #FFFFF0 [UCM3]FlashAdapter/Ethernet switch
+
+UCMM->UCM3 ++: Activate(ActivationMethod)
+UCM3 -> SMM ++: StartUpdateSession()
+SMM -->UCM3 --: ReadyForUpdate
+UCM3 -> SMM : PrepareUpdate()
+SMM -> UCM3-- : Prepared()
+
+end
+
+end
+
+
+
+
+loop get the upgrade result
+OTA->UCMM ++:GetCampaignHistory()
+UCMM-->OTA--: [UCM1,UCM2,UCM3]
+
+note right
+GetCampaignHistory(startTime, endTime, CampaignHistoryType)
+
+struct CampaignHistoryType
+{
+	//CampaignError CampaignErrorType,
+	struct {
+	CampaignFailure CampaignFailureType, //(enum: kUCMError, kInvalidVehiclePackageManifest, kSubordinateNotAvailableOnTheNetwork, kVehicleStateManagerCommunicationError, kVehicleDriverInterfaceCommunicationError, kCampaignCancelled)
+		//UCMStepError UCMStepErrorType
+		struct {
+		id UCMIdentifierType，
+		SoftwarePackageStep SoftwarePackageStepType，//(enum: kTransfer, kProcess, kPreActivate, kVerify)
+		ReturnedError uint8_t
+		}
+	},
+
+	//HistoryVector HistoryVectorType
+	struct {
+	id UCMIdentifierType,
+	//HistoryVector GetHistoryVectorType
+	vector<GetHistoryType>
+	}
+
+}
+
+struct GetHistoryType {
+Time uint64_t,
+Name SwNameType,// string
+Version StrongRevisionLabelString, // string
+Action ActionType, //(enum: kUpdate, kInstall, kRemove)
+Resolution ResultType, //(enum: kActivated, kActivatedAndRolledBack, kVerificationFailed)
+FailureError uint64_t,
+}
+end note
+
+alt All UCM ResultType is kSuccessfull
+
+OTA->SM: TriggerInOut_SysModeRequest(kSysModeNormal)
+note right
+1. update the flag next Socs mode is (kSysModeNormal)
+2. send message to Mcus exit bootloader
+3. reboot all ecu
+end note
+end
+end
+
+end
+
+== reboot ==
+alt #F0FFF0 Case1 : reboot from B Chain Sucess
+group #F0FFFF [UCM1] Master SOC Package activation
+UCM1->SMM ++:VerifyUpdate
+SMM-->UCM1--:Verified
+UCM1->SMM ++:StopUpdateSession
+SMM->SMM:read the chain info that already update finish
+SMM-->SMM: Chain B
+
+SMM->CMI ++: MCU_CommonIf_GetActive_BootChain
+CMI-->SMM --: B Chain
+SMM->UCM1 --:
+
+end
+
+group #FFF0FF [UCM2]Slave SOC Package activation
+UCM1->SMS ++:VerifyUpdate
+SMS-->UCM1--:Verified
+UCM1->SMS ++:StopUpdateSession
+SMS->SMS:read the chain info that already update finish
+SMS-->SMS: Chain B
+
+SMS->CMI ++: MCU_CommonIf_GetActive_BootChain
+CMI-->SMS --: B Chain
+SMS->UCM1 --:
+end
+
+UCMM-->OTA: <color:red >TransferState: kIdle
+
+end
+
+
+@enduml

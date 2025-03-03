@@ -1,0 +1,57 @@
+// FSMName must be lower case since CC naming convention for files do not allow CamelCase
+FSMName fsmplatformfg
+Context contextapplicationstate
+Initial TOPLEVEL {}
+Version FunctionGroup PlatformFG state machine 10/2021 STM Team
+{
+    (TOPLEVEL)
+    [
+        Default     Off     {}
+    ]
+    {
+        //<event>               <NextState> <guard> <event> <action>
+        evSetStateFailed        ErrorState  {}      {}      {}
+    }
+
+    Off : TOPLEVEL
+    [
+    ]
+    {
+        //<event>                   <NextState> <guard> <event> <action>
+        evSetPlatformFgOn           *           {}      {}      {requestSetStateOn}
+        evSetStateSuccessOn         On          {}      {}      {}
+        evSetStateFailedOn          ErrorState  {}      {}      {}
+        evSetPlatformFgVerify       *           {}      {}      {requestSetStateVerify}
+        evSetStateSuccessVerify     Verify      {}      {}      {}
+        evSetStateFailedVerify      ErrorState  {}      {}      {}
+    }
+
+    On : TOPLEVEL
+    [
+    ]
+    {
+        //<event>                   <NextState> <guard> <event> <action>
+        evSetPlatformFgOff          *           {}      {}      {requestSetStateOff}
+        evSetStateSuccessOff        Off         {}      {}      {}
+        evSetStateFailedOff         ErrorState  {}      {}      {}
+    }
+    Verify : TOPLEVEL
+    [
+    ]
+    {
+        //<event>               <NextState> <guard> <event> <action>
+        evSetPlatformFgOff      *           {}      {}      {requestSetStateOff}
+        evSetStateSuccessOff    Off         {}      {}      {}
+        evSetStateFailedOff     ErrorState  {}      {}      {}
+    }
+    ErrorState : TOPLEVEL
+    [
+    ]
+    {
+        //<event>               <NextState> <guard> <event> <action>
+        evSetPlatformFgOn       *           {}      {}      {requestSetStateOn}
+        evSetStateSuccessOn     On          {}      {}      {}
+        evSetPlatformFgOff      *           {}      {}      {requestSetStateOff}
+        evSetStateSuccessOff    Off         {}      {}      {}
+    }
+}

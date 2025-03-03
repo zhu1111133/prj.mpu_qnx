@@ -1,0 +1,44 @@
+@startuml
+skinparam sequence {
+ArrowColor #DarkRed
+ActorBorderColor #DarkRed
+LifeLineBorderColor #DarkRed
+
+ParticipantBorderColor #DarkRed
+ParticipantBackgroundColor #FEFECE
+'PartitionBorderThickness 5
+
+ActorBackgroundColor #FEFECE
+}
+skinparam Shadowing true
+
+box MCU
+participant "EcuM" as EcuM
+participant "DEM " as DEM
+participant "rbEvM\nevmEventHandler" as evmEventHandler
+end box
+
+
+|||
+== EvM_PreInit ==
+|||
+activate EcuM
+EcuM -> EcuM : EcuM_Init( )
+activate EcuM
+EcuM -> EcuM : EcuM_AL_DriverInitZero( )
+activate EcuM
+EcuM -> evmEventHandler : EvM_PreInit( )
+deactivate EcuM
+deactivate EcuM
+deactivate EcuM
+
+activate evmEventHandler
+activate evmEventHandler
+evmEventHandler -> evmEventHandler : EvM_EventList_Init( )
+evmEventHandler -> DEM : Dem_PreInit( )
+activate DEM
+deactivate DEM
+deactivate evmEventHandler
+deactivate evmEventHandler
+
+@enduml

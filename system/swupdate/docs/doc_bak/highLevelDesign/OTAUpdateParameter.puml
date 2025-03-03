@@ -1,0 +1,71 @@
+@startuml
+
+title
+<i>OTA update parameter sequence
+end title
+
+actor user
+entity "<b><color : green>OTA Client" as OTAC
+entity "<b><color : green>STM Requester" as STMR
+entity "<b><color : green>UCMM" as UCMM
+entity "<b><color : green>UCM" as UCM
+entity "<b><color : green>FLA" as FLA
+entity "<b><color : red> Parameter Manager" as ParaMgr
+
+user -> OTAC: <color : red> Post /ecuupgrade
+OTAC --> STMR: <color : blue>enter update mode
+== reboot ==
+group #F0FFFF update process
+
+UCMM --> OTAC: :TransferState::kUpdating
+UCMM -> UCM ++: processSoftwarePackage()
+UCM -> UCM ++--: installSoftware()
+UCM -> ParaMgr ++: ProcessParameterPackage()
+ParaMgr -> ParaMgr ++--: InstallNewParameter()
+return
+return succeed
+deactivate UCM
+UCMM -> FLA ++: processSoftwarePackage()
+FLA -> FLA ++--: installMasterMcuSoftware()
+FLA -> FLA ++--: installSlaveMcuSoftware()
+FLA -> FLA ++--: installEthernetSoftware()
+FLA -> FLA ++--: installMasterMcuParameter()
+FLA -> FLA ++--: installSlaveMcuParameter()
+return succeed
+deactivate FLA
+
+OTAC -> UCMM ++: getUpgradeResult()
+UCMM --> OTAC : {kInstallSucceed, kInstallSucceed, kInstallSucceed}
+deactivate UCMM
+end
+
+
+OTAC --> STMR: <color : blue>enter normal mode
+== reboot ==
+
+OTAC -> UCMM ++: Activate()
+
+UCMM -> UCM ++: Activate
+UCM -> UCM ++--: setDefaultBootchain(active)
+return succeed
+
+UCMM -> FLA ++: Activate
+FLA -> FLA ++--: do nothing
+return succeed
+
+UCMM -> UCM ++: Finish()
+UCM -> UCM ++--: clone(active->inactive)
+UCM -> ParaMgr ++ : cloneParameter()
+ParaMgr -> ParaMgr ++--: backupNewParameter()
+return
+return succeed
+
+UCMM -> FLA ++: Finish()
+FLA -> FLA ++--: backupParameterPkg()
+FLA -> FLA ++--: removeParameterPkg()
+return succeed
+
+return succeed
+
+
+@enduml

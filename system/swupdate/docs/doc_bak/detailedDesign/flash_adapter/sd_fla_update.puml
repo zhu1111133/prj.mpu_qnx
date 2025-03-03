@@ -1,0 +1,197 @@
+@startuml
+title
+<i>FLA Update sequence
+
+end title
+
+boundary "<b><color : red>UCM Master" as UCMM
+
+entity "<b>FLAUcmProvider" as FLAUCMP
+
+entity "<b>ComponentsManager" as CM
+entity "<b>FunctionManager" as FM
+participant "<b><color : blue>FuncIdle" as FunI
+participant "<b><color : blue>FuncCampaign" as FunC
+participant "<b><color : green>CampaignPhaseCheck" as CPCheck
+participant "<b><color : green>CampaignPhaseActivating" as CPActive
+participant "<b><color : green>CampaignPhaseTransfer" as CPTransfer
+participant "<b><color : green>CampaignPhaseUpdating" as CPUpdating
+
+entity "<b>OtaPersistence" as OTAP
+participant "<b>PackageManager" as PM
+
+entity "<b>EthernetUpdater" as ETHR
+entity "<b>EsmRequester" as ESMR
+entity "<b>EsmInterfaceProxy" as ESMP
+
+entity "<b>MCUUpdater" as MCUR
+participant "<b><color : green>McuUpdateRequest" as MCUUpdateR
+participant "<b><color : green>McuUpdateMessageRequest" as MCUUpdateMsgR
+
+boundary "<b><color : red>DoIP Service" as MCU
+
+
+CM -> FM ++ :start
+FM -> FM ++: buildFunc
+FM -> FunI **:new (FuncId::kIdle)
+return :m_currentFunction
+return
+deactivate FM
+
+== TransferStart ==
+
+UCMM ->> FLAUCMP ++ : TransferStart()
+FLAUCMP ->> FM --++: Req: kPmTransferStart
+FM ->> FunI ++: Req:kPmTransferStart
+deactivate FLAUCMP
+
+FunI -> FM --: changeFunc(FuncId::kCampaign)
+FM -> FunI !!:  delete
+FM -> FunC **: new (FuncId::kCampaign)
+deactivate FM
+
+activate FunC
+FunC -> FunC ++--: changePhase(PhaseId::kCheck)
+FunC -> CPCheck **: new (PhaseId::kCheck)
+note over CPCheck: StsId::kIdle
+deactivate FunC
+
+note over FM: as FuncId changed, continue to handle the req
+FM -> FunC ++: Req: kPmTransferStart
+FunC -> CPCheck ++: Req: kPmTransferStart
+CPCheck ->> FM ++: sendEvent(FM, kPmTransferStart)
+deactivate FM
+
+CPCheck -> FunC --: changeSts(StsId::kDone)
+note over FunC: PhaseId::kTransfer
+FunC -> CPCheck !!: delete
+
+FunC -> CPTransfer **: new (PhaseId::kTransfer)
+note over CPTransfer: StsId::kIdle
+deactivate FunC
+
+FM -> FunC ++: Req: kPmTransferStart
+FunC -> CPTransfer ++: Req: kPmTransferStart
+
+CPTransfer -> CPTransfer ++: ucmTransferStart()
+
+CPTransfer ->> PM ++: prepareDir()
+CPTransfer <<-- PM --:
+
+CPTransfer ->> PM ++: getNormalApp3PackagePath()
+CPTransfer <<-- PM --: 
+
+CPTransfer -> CPTransfer ++--: m_stream.open(otaPackagePath.c_str())
+CPTransfer ->> FLAUCMP --++: Res: kPmTransferStart
+FLAUCMP ->> UCMM --++: Res: kPmTransferStart
+CPTransfer -> FunC: changeSts(StsId::kTransfer)
+note over FunC: PhaseId::kTransfer
+
+deactivate CPTransfer
+deactivate FLAUCMP
+deactivate FunC
+deactivate FLAUCMP
+deactivate UCMM
+
+
+== TransferData ==
+UCMM ->> FLAUCMP ++ : TransferData()
+FLAUCMP ->> CPTransfer --++: Req: kPmTransferData
+deactivate FLAUCMP
+
+CPTransfer -> CPTransfer ++: ucmTransferData()
+CPTransfer -> CPTransfer ++--: m_stream.write()
+CPTransfer ->> FLAUCMP --++: Res: kPmTransferData
+deactivate CPTransfer
+
+FLAUCMP ->> UCMM ++ : Res:kPmTransferData
+deactivate FLAUCMP
+deactivate UCMM
+
+
+== TransferExit ==
+UCMM ->> FLAUCMP ++: TransferExit()
+FLAUCMP ->> CPTransfer --++: Req: kPmTransferExit
+deactivate FLAUCMP
+
+CPTransfer -> CPTransfer ++: ucmTransferExit()
+CPTransfer -> CPTransfer ++--: m_stream.close()
+CPTransfer ->> FLAUCMP --++: Res: kPmTransferExit
+CPTransfer -> FunC ++--: changePhase(PhaseId::kUpdating)
+note over FunC: PhaseId::kUpdating
+FunC -> CPTransfer !!: delete
+
+FunC -> CPUpdating **: new (PhaseId::kUpdating)
+note over CPUpdating: StsId::kIdle
+deactivate FunC
+
+FLAUCMP ->> UCMM ++--: Res: kPmTransferExit
+deactivate UCMM
+
+== GetUpgradeResult ==
+FM ->> FLAUCMP : Evt: kPmCurrentStatus
+activate FLAUCMP
+FLAUCMP ->> UCMM : CurrentStatus.Update(result)
+activate UCMM
+deactivate FLAUCMP
+deactivate UCMM
+
+== ProcessSwPackage ==
+UCMM ->> FLAUCMP ++: ProcessSwPackage()
+FLAUCMP ->> CPUpdating ++:  Req: kPmProcessSwPackage
+deactivate FLAUCMP
+
+CPUpdating ->> PM++: parsePackage(UpdaterPkgType::Normal)
+deactivate PM
+CPUpdating ->> PM++: getEcuUpdatePkgPath(ArtifactType::Ethnet)
+deactivate PM
+
+par parallel
+
+group #LightGreen Install ethernet
+CPUpdating ->> ETHR ++: Req : kFuncStartUpdating
+deactivate CPUpdating
+
+ETHR ->> ESMR ++: Req: kEthFWStartUpdate
+ESMR ->> ESMP ++: GetEsmSwitchFwVersion()
+ESMR ->> ESMP --: SwitchFwUpdate(ethpkg_path)
+deactivate ESMP
+deactivate ESMR
+
+ETHR ->> ESMR ++: Req: kEthFWResultRead
+ESMR ->> ESMP ++: GetSwitchFwUpdateState()
+ESMR <<- ESMP --: Res: kEthFWResultRead
+deactivate ETHR
+
+ETHR <<- ESMR ++--: Res: kEthFWResultRead
+opt if in progress continue call Req: kEthFWResultRead
+ETHR ->> ESMR ++: Req: kEthFWResultRead
+deactivate ESMR
+else call  Res: kFuncStartUpdating
+ETHR ->> CPUpdating ++--: Res: kFuncStartUpdating
+CPUpdating ->> CPUpdating ++--#FFBBBB: updateResult()
+deactivate CPUpdating
+end
+end
+
+end
+
+CPUpdating ->> FunC ++--: Res: kPmProcessSwPackage
+FunC ->> FLAUCMP --++: Res: kPmProcessSwPackage
+FLAUCMP ->> UCMM --++: Res: kPmProcessSwPackage
+CPUpdating ->> FunC ++--: notifyProgress()
+
+CPUpdating ->> FunC ++--: changeSts(StsId::Done)
+note over FunC: PhaseId::kDone
+FunC -> CPUpdating !!: delete
+
+note over FunC: PhaseId::kIdle
+FunC ->> FM --++:  PhaseId::kIdle
+FM -> FunI ++: new (FuncId::kIdle)
+return :m_currentFunction
+deactivate FunC
+deactivate FM
+deactivate UCMM
+
+
+@enduml

@@ -1,0 +1,143 @@
+@startuml
+
+title
+<i>Update Session
+
+
+end title
+
+boundary "<b><color : red>UCM Master" as UCMM
+entity "<b><color : green>UCM" as UCMMaster
+entity "<b>ASW" as ASWM
+entity "<b><color : blue>LCM " as LCMM
+entity "<b>Persist" as PerM
+
+entity "<b><color : green>UCM" as UCMSlave
+entity "<b><color : blue>LCM" as LCMS
+
+entity "<b>ASW" as ASWS
+
+entity "<b>Persist" as PerS
+
+box "SOC Master" #LightYellow
+    participant UCMM
+    participant UCMMaster
+    participant LCMM
+    participant ASWM
+    participant PerM
+end box
+
+box "SOC Slave" #LightPink
+        participant UCMSlave
+        participant LCMS
+        participant ASWS
+        participant PerS
+end box
+
+group UpdateMode
+UCMM->UCMMaster++:processSwPackage()
+UCMMaster->LCMM++: StartUpdateSession()
+LCMM->PerM++: SetUpdateSessionFlag(True)
+return
+return
+return
+
+UCMM->UCMSlave++:processSwPackage()
+UCMSlave->LCMS++: StartUpdateSession()
+LCMS->PerS++: SetUpdateSessionFlag(True)
+return
+return
+return
+
+end
+== reboot ==
+
+group NormalMode
+LCMM->PerM++: GetUpdateSessionFlag
+return True
+alt UpdateFlagSession == True
+alt Mode != UpdateMode
+LCMM->ASWM:<color red> Don't Start ASW
+note over LCMM: make sure next reboot asw enable auto start.
+LCMM->PerM: SetUpdateSessionFlag(False)
+end
+end
+
+LCMS->PerS++: GetUpdateSessionFlag
+return True
+alt UpdateFlagSession == True
+alt Mode != UpdateMode
+    LCMS->ASWS:<color red> Don't Start ASW
+    note over LCMS: make sure next reboot asw enable auto start.
+    LCMS->PerS: SetUpdateSessionFlag(False)
+end
+end
+
+
+UCMM->UCMMaster++:Finish()
+UCMMaster->LCMM++: StopUpdateSession()
+LCMM->PerM++: SetUpdateSessionFlag(False)
+return
+return
+return
+
+UCMM->UCMSlave++:Finish()
+UCMSlave->LCMS++: StopUpdateSession()
+LCMS->PerS++: SetUpdateSessionFlag(False)
+return
+return
+return
+end
+
+
+==normal case:  reboot to still in normal mode ==
+group NormalMode(not UpdateMode)
+LCMM->PerM++: GetUpdateSessionFlag
+return False
+alt UpdateFlagSession == False
+LCMM->ASWM:<color green> Start ASW
+end
+
+LCMS->PerS++: GetUpdateSessionFlag
+return False
+alt UpdateFlagSession == False
+LCMS->ASWS:<color green> Start ASW
+end
+
+end
+
+
+==abnormal case1: reboot to still in update mode (rollback) ==
+group UpdateMode
+UCMM->UCMMaster++:processSwPackage()
+UCMMaster->LCMM++: StartUpdateSession()
+LCMM->PerM++: SetUpdateSessionFlag(True)
+return
+return
+return
+
+UCMM->UCMSlave++:processSwPackage()
+UCMSlave->LCMS++: StartUpdateSession()
+LCMS->PerS++: SetUpdateSessionFlag(True)
+return
+return
+return
+
+
+== abnormal case2: reboot before send StopUpdateSession or lost StopUpdateSession ==
+ group NormalMode(not UpdateMode)
+ LCMM->PerM++: GetUpdateSessionFlag
+ return False
+ alt UpdateFlagSession == False
+ LCMM->ASWM:<color green> Start ASW
+ end
+
+ LCMS->PerS++: GetUpdateSessionFlag
+ return False
+ alt UpdateFlagSession == False
+ LCMS->ASWS:<color green> Start ASW
+ end
+
+ end
+
+@enduml

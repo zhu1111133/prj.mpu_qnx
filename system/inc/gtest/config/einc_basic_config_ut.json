@@ -1,0 +1,175 @@
+{
+    "EincNodes": {
+        "MasterSoc": {
+            "IP": "127.0.0.1",
+            "UDP": {
+                "Server": {
+                    "Port1": 34501
+                }
+            },
+            "TCP": {
+                "Server": {
+                    "Port1": 34601
+                },
+                "Client": {
+                    "PortMasterMcu": 34603,
+                    "PortSlaveMcu": 34605
+                }
+            }
+        },
+        "MasterMcu": {
+            "IP": "127.0.0.1",
+            "UDP": {
+                "Server": {
+                    "Port1": 34502
+                }
+            },
+            "TCP": {
+                "Server": {
+                    "Port1": 34602
+                }
+            }
+        },
+        "SlaveSoc": {
+            "IP": "127.0.0.1",
+            "UDP": {
+                "Server": {
+                    "Port1": 34501
+                }
+            },
+            "TCP": {
+                "Client": {
+                    "PortMasterMcu": 34603,
+                    "PortSlaveMcu": 34605,
+                    "PortMasterSoc": 34607
+                }
+            }
+        },
+        "SlaveMcu": {
+            "IP": "127.0.0.1",
+            "UDP": {
+                "Server": {
+                    "Port1": 34502
+                }
+            },
+            "TCP": {
+                "Server": {
+                    "Port1": 34602
+                }
+            }
+        }
+    },
+    "EincChannels": {
+        "SystemState": {
+            "ChannelId": "0x01",
+            "OnOff": "on",
+            "ServiceIdentifier": "101"
+        },
+        "VehicleData": {
+            "ChannelId": "0x02",
+            "OnOff": "off",
+            "ServiceIdentifier": "102"
+        },
+        "VehicleSet": {
+            "ChannelId": "0x03",
+            "OnOff": "off",
+            "ServiceIdentifier": "103"
+        },
+        "MCULog": {
+            "ChannelId": "0x04",
+            "OnOff": "off",
+            "ServiceIdentifier": "104"
+        },
+        "Diagnostic": {
+            "ChannelId": "0x05",
+            "OnOff": "on",
+            "ServiceIdentifier": "105"
+        },
+        "FM": {
+            "ChannelId": "0x06",
+            "OnOff": "off",
+            "ServiceIdentifier": "106"
+        },
+        "SWUpdate": {
+            "ChannelId": "0x07",
+            "OnOff": "off",
+            "ServiceIdentifier": "107"
+        },
+        "Safety": {
+            "ChannelId": "0x08",
+            "OnOff": "off",
+            "ServiceIdentifier": "108"
+        },
+        "LifeCycle": {
+            "ChannelId": "0x09",
+            "OnOff": "off",
+            "ServiceIdentifier": "109"
+        },
+        "Thermal": {
+            "ChannelId": "0x0a",
+            "OnOff": "off",
+            "ServiceIdentifier": "110"
+        },
+        "SystemInfo": {
+            "ChannelId": "0x0b",
+            "OnOff": "off",
+            "ServiceIdentifier": "111"
+        },
+        "CameraControl": {
+            "ChannelId": "0x0c",
+            "OnOff": "off",
+            "ServiceIdentifier": "112"
+        },
+        "Viper": {
+            "ChannelId": "0x21",
+            "OnOff": "off",
+            "ServiceIdentifier": "121"
+        },
+        "FCT": {
+            "ChannelId": "0x22",
+            "OnOff": "off",
+            "ServiceIdentifier": "122"
+        },
+        "MapLoc": {
+            "ChannelId": "0x23",
+            "OnOff": "off",
+            "ServiceIdentifier": "123"
+        },
+        "ParkingSIT": {
+            "ChannelId": "0x24",
+            "OnOff": "off",
+            "ServiceIdentifier": "124"
+        },
+        "Planning": {
+            "ChannelId": "0x25",
+            "OnOff": "off",
+            "ServiceIdentifier": "125"
+        },
+        "Shadow": {
+            "ChannelId": "0x26",
+            "OnOff": "off",
+            "ServiceIdentifier": "126"
+        },
+        "Liper": {
+            "ChannelId": "0x27",
+            "OnOff": "off",
+            "ServiceIdentifier": "127"
+        },
+        "Radar": {
+            "ChannelId": "0x28",
+            "OnOff": "off",
+            "ServiceIdentifier": "128"
+        },
+        "LoopbackTest": {
+            "ChannelId": "0x51",
+            "OnOff": "on",
+            "ServiceIdentifier": "151"
+        },
+        "EincInternal": {
+            "ChannelId": "0x52",
+            "OnOff": "on",
+            "ServiceIdentifier": "152"
+        }
+    }
+}
+  

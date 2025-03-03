@@ -1,0 +1,62 @@
+@startuml uml
+
+'theme
+skinparam component {
+ArrowColor #DarkRed
+ActorBorderColor #DarkRed
+LifeLineBorderColor #DarkRed
+
+ParticipantBorderColor #DarkRed
+ParticipantBackgroundColor #FEFECE
+ActorBackgroundColor #FEFECE
+
+BackgroundColor<<canModule>> LightYellow
+BackgroundColor<<diagModule>> YellowGreen
+BackgroundColor<<autosarModule>> LightYellow
+BackgroundColor<<Other Module>> LightYellow
+BackgroundColor<<apModule>> LightYellow
+}
+skinparam Shadowing true
+
+title Packages - MCU Diagnostic Component Diagram
+
+skinparam node {
+BackgroundColor #LightBlue
+}
+
+legend top right
+<font color=YellowGreen>■</font> Diagnostic Module
+<font color=LightYellow>■</font> Other Module
+endlegend
+
+node "MCU Domain" {
+    
+    component "DiagServiceHandler " as DiagService <<diagModule>>
+    component "       PDUR       " as PDUR #LightYellow
+    component "Dcm" as Dcm <<diagModule>> 
+    component "Dem" as Dem <<diagModule>> 
+    component "Can Stack" as Can <<canModule>>
+    component "Doip Stack" as Doip <<canModule>>
+    component "        INC Wrapper    " as inc #LightYellow
+    component "DiagAppHandler" as diag <<diagModule>>
+    component "        LCM      " as LCM #LightYellow
+    component "        Serurity      " as Serurity #LightYellow
+    component "        Variant      " as Variant #LightYellow
+    PDUR <-up-> DiagService
+    diag <-right-> DiagService 
+    inc <-up-> DiagService
+    Can <-[dashed]up-> PDUR
+    Doip <-[dashed]up-> PDUR
+    Dcm <-up-> PDUR
+    Dcm <--> DiagService
+    Dcm <-left-> Dem
+    diag <-down-> LCM
+    diag <-down-> Serurity
+    diag <-left-> Variant
+
+}
+
+Tester <-[dashed]up-> Can
+Tester <-[dashed]up-> Doip
+
+@enduml

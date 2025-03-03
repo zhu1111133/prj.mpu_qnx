@@ -1,0 +1,24 @@
+{
+  "UserName": "INC",
+
+  "Nodes" : 
+  [
+    {
+      "Node_id"    : 2,
+      "TargetNode" : "MASTER_MCU",
+      "INC_TYPE"   : "UDP",
+      
+      "Config"     : 
+      {
+        "SouceIP": "10.43.0.28",
+        "SourceAsyncPort": 34505,
+        "SourceSyncPort": 34507,
+
+        "TargetIP": "10.43.0.147",
+        "TargetAsyncPort": 34506,
+        "TargetSyncPort": 34508
+      }
+
+    }
+  ]
+}

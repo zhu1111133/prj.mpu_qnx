@@ -1,0 +1,163 @@
+@startuml
+
+title
+<i>Exe_VariantServer initialize flow
+end title
+
+actor User
+
+entity Exe_VariantServer as Server
+entity "<b><color : green>ComVariantServer" as COM
+entity "<b><color : blue>CalibrationServer" as CALIB
+entity "<b><color : red>PersistencyServer" as PER
+entity variantIncHandler as EINCHANDLE
+actor EINC
+participant NVIDIA
+database "<b><color : green>PER_COM" as PER_COM
+database "<b><color : green>PER_UPDATE" as PER_UPDATE
+database "<b><color : blue>PER_CALIB" as PER_CALIB
+database "<b><color : red>PER_ASW" as PER_ASW
+database BACKUP
+actor MCU
+
+EINCHANDLE->EINCHANDLE: Init()
+activate EINCHANDLE
+EINCHANDLE->EINCHANDLE: findAndSubscribeToEinc()
+EINCHANDLE->EINC: findService()
+deactivate EINCHANDLE
+
+activate Server
+
+Server->Server: ara::core::Initialize()
+activate Server
+Server->PER_COM: Initialize()
+Server->PER_UPDATE: Initialize()
+Server->PER_CALIB: Initialize()
+Server->PER_ASW: Initialize()
+deactivate Server
+
+Server->COM: Init()
+Server->Server: isMaidenInstallation(flag)
+
+group ComVariantServer
+activate COM
+COM->NVIDIA: MCU_CommonIf_GetActive_BootChain()
+activate NVIDIA
+NVIDIA->COM: bootchain type
+deactivate NVIDIA
+
+COM->NVIDIA: nvdt_node_get_prop()
+activate NVIDIA
+NVIDIA->COM: soc boardid
+deactivate NVIDIA
+
+COM->PER_COM: getLogisticSoftwarePartNum()
+activate PER_COM
+PER_COM->COM: logisticSoftwarePartNum
+deactivate PER_COM
+
+COM->PER_COM: getManufactureEcuSoftwareVer()
+activate PER_COM
+PER_COM->COM: manufactureEcuSoftwareVer
+deactivate PER_COM
+
+COM->EINCHANDLE: registDataCallback(this)
+COM->EINCHANDLE : sendIncMsg()
+activate EINCHANDLE
+EINCHANDLE->EINC: MethodSendIncDataAsync()
+activate EINC
+EINC->MCU: request
+deactivate EINC
+deactivate EINCHANDLE
+
+COM->COM: initUpdateInfo()
+activate COM
+COM->PER_UPDATE:update
+deactivate COM
+
+EINC<-MCU: message
+activate EINC
+EINCHANDLE<-EINC: message
+activate EINCHANDLE
+COM<-EINCHANDLE: MCU info
+deactivate EINCHANDLE
+deactivate EINC
+
+COM->User: offerService()
+Server->COM: RecoverData()
+activate COM
+COM->BACKUP: fetch key data
+activate BACKUP
+COM<-BACKUP: data
+deactivate BACKUP
+COM->PER_COM: update
+deactivate COM
+
+deactivate COM
+end
+
+Server->CALIB: Init()
+group CalibrationServer
+activate CALIB
+CALIB->EINCHANDLE: registDataCallback(this)
+CALIB->EINCHANDLE : sendIncMsg()
+activate EINCHANDLE
+EINCHANDLE->EINC: MethodSendIncDataAsync()
+activate EINC
+EINC->MCU: request
+deactivate EINC
+deactivate EINCHANDLE
+
+EINC<-MCU: message
+activate EINC
+EINCHANDLE<-EINC: message
+activate EINCHANDLE
+CALIB<-EINCHANDLE: vehicle config
+deactivate EINCHANDLE
+deactivate EINC
+CALIB->User: OfferService()
+Server->CALIB: RecoverData()
+activate CALIB
+CALIB->BACKUP: fetch calibration data
+activate BACKUP
+CALIB<-BACKUP: data
+deactivate BACKUP
+CALIB->PER_CALIB: update
+deactivate CALIB
+deactivate CALIB
+end
+
+Server->PER: Init()
+group PersistencyServer
+activate PER
+PER->PER: prepareSystemInfo()
+PER->COM: FindService();
+
+activate COM
+PER->COM: GetEcuSerialNumber()
+
+activate COM
+COM->PER_COM: get
+activate PER_COM
+PER_COM->COM: ecuSerialNumber
+deactivate PER_COM
+COM->PER: ecuSerialNumber
+deactivate COM
+
+PER->COM: GetVinDataIdentifier()
+activate COM
+COM->PER_COM: get
+activate PER_COM
+COM<-PER_COM: vinDataIdentifier
+deactivate PER_COM
+COM->PER: vinDataIdentifier
+deactivate COM
+
+deactivate COM
+PER->PER_ASW: update
+PER->User: OfferService()
+deactivate PER
+end
+
+deactivate Server
+@enduml

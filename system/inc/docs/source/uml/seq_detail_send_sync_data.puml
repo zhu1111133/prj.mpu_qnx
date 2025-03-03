@@ -1,0 +1,71 @@
+@startuml
+title: "EincServer Send Sync Data"
+autoactivate on
+
+entity einc_client
+boundary EincSkeletionImpl
+control EincSafetyHandler
+entity libNvEpl
+control EincTask
+control EincMonitor
+control inc_protocol
+entity DataPassage
+entity inc_router
+entity EincFrame
+entity E2eHandler
+entity EincUdpTransceiver
+entity libsocket
+
+
+einc_client -> EincSkeletionImpl: MethodSendIncDataSync\n(dest,channel,msg_id,msg_data)
+EincSkeletionImpl -> inc_protocol: sendSync(ch_id, data_buffer, data_size)
+inc_protocol -> inc_router: handleDownlinkMsg(true, ch_id, data_buffer, data_size)
+
+alt protocol version decided
+    alt channel_id check OK
+        inc_router -> inc_protocol : return ERR_INVALID_CH_ID
+    else channel_id check failed
+        alt create Inc Frame successful
+            create incFrame
+            inc_router -> incFrame: create
+            alt fillPayload successful
+                inc_router -> DataPassage : sendDataSync
+                DataPassage -> EincUdpTransceiver: send(dest,data,size)
+                EincUdpTransceiver->libsocket: sendto
+                libsocket-->>EincUdpTransceiver
+                EincUdpTransceiver-->>DataPassage
+                opt #LightYellow send OK
+                DataPassage-[#Red]>DataPassage: waitSyncAck
+                end
+                note right#LightBlue
+                    only support SYNC transmission of EINC Single Frame
+                end note
+            else create Inc Frame failed
+                inc_router -> inc_protocol : ERR_FILL_FRAME_FAILED
+            end
+        else fillPayload failed
+            inc_router -> inc_protocol : return ERR_CREATE_FRAME_FAILED
+        end
+    end
+
+else protocol version has not decided
+inc_router -> inc_protocol : return ERR_LINK_NOT_SETUP
+end
+
+alt send data successful
+    inc_router -> inc_protocol : returnW data_size
+else send data failed
+    inc_router -> inc_protocol : return OTHER ERR_CODE
+end
+
+inc_protocol->EincSkeletionImpl:return result
+
+alt send successful(return value == data size)
+EincSkeletionImpl -> EincSkeletionImpl : set send num as promise value 
+else send failed(return value != data size)
+EincSkeletionImpl -> inc_protocol : intlToExtErr
+EincSkeletionImpl -> EincSkeletionImpl : set error code as promise value 
+end
+EincSkeletionImpl -> einc_client : return promise value 
+
+@enduml

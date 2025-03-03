@@ -1,0 +1,38 @@
+@startuml
+title
+<i>FLA Sequence (Release 1.0)
+end title
+
+entity "<b><color : green>UCM Master" as UCMM
+entity "<b><color : green>FlashAdapter" as FLA
+entity "<b><color : green>ESM" as ESM
+
+
+==update==
+
+group #FFFFF0  Process (安装)
+UCMM -> FLA ++:开始升级
+FLA->FLA: 升级包处理/安装
+FLA -> ESM: 升级(安装包路径)
+ESM -> ESM: 升级
+return
+return
+end
+
+
+group #FFFFF0  Activating(软件激活)
+alt 升级成功
+UCMM-> FLA ++: activate
+FLA -> FLA: do nothing
+deactivate FLA
+else 升级失败
+UCMM->FLA ++: revert
+FLA -> FLA: 备份安装包处理
+FLA -> ESM: 回滚
+deactivate FLA
+end
+end
+
+==normal==
+
+@enduml

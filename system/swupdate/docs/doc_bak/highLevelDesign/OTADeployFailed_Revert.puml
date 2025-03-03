@@ -1,0 +1,77 @@
+@startuml
+
+title
+<i>OTA revert sequence
+end title
+
+actor user
+entity "<b><color : green>OTA Client" as OTAC
+entity "<b><color : green>STM Requester" as STMR
+entity "<b><color : red>UCMM" as UCMM
+entity "<b><color : red>UCM1" as UCM1
+entity "<b><color : red>UCM2" as UCM2
+entity "<b><color : red>UCM3" as UCM3
+
+user -> OTAC: <color : red> Post /ecuupgrade
+OTAC --> STMR: <color : blue>enter update mode
+== reboot ==
+group #F0FFFF update process
+OTAC -> UCMM ++: TransferVehiclePackage()
+deactivate UCMM
+OTAC -> UCMM ++: TransferSoftwarePackage()
+UCMM -> UCM1 ++: TransferSoftwarePackage()
+deactivate UCM1
+UCMM -> UCM2 ++: TransferSoftwarePackage()
+deactivate UCM2
+UCMM -> UCM3 ++: TransferSoftwarePackage()
+deactivate UCM3
+deactivate UCMM
+
+UCMM --> OTAC: :TransferState::kUpdating
+UCMM -> UCM1 ++: processSoftwarePackage()
+UCM1 -> UCM1 ++--: deploy() failed
+note over UCM1: deploy failed, not set next bootchain, still current activate side
+return failed
+deactivate UCM1
+UCMM -> UCM2 ++: processSoftwarePackage()
+UCM2 -> UCM2 ++--: deploy()
+UCM2 -> UCM2 ++--: setNextBootchain(inactive) failed
+note over UCM2: set next boot chain failed, still current activate side
+return failed
+deactivate UCM2
+UCMM -> UCM3 ++: processSoftwarePackage()
+UCM3 -> UCM3 ++--
+UCM3 -> UCM3 ++--: setNextBootchain(inactive)
+return succeed
+deactivate UCM3
+
+OTAC -> UCMM ++: getUpgradeResult()
+UCMM --> OTAC : <color : red> {kInstallFailed, kInstallFailed, kInstallSucceed}
+deactivate UCMM
+end
+
+
+OTAC -> UCMM ++: Revert()
+UCMM -> UCM1 ++: RevertProcessedSwPackages()
+UCM1 -> UCM1 ++--: setNextBootchain(active)
+UCM1 -> UCM1 ++--: clone(active->inactive)
+return
+
+UCMM -> UCM2 ++: RevertProcessedSwPackages()
+UCM2 -> UCM2 ++--: setNextBootchain(active)
+UCM2 -> UCM2 ++--: clone(active->inactive)
+return
+
+UCMM -> UCM3 ++: RevertProcessedSwPackages()
+UCM3 -> UCM3 ++--: setNextBootchain(active)
+UCM3 -> UCM3 ++--: clone(active->inactive)
+return
+return
+
+OTAC --> STMR: <color : blue>enter normal mode
+note over OTAC: enter normal mode if revert succeed, stay in update mode if revert failed.\n OTA case: otaclient reboot system by sending reset command to lcm.\n DoIP case: Vflash reboot system by sending 1101
+
+== reboot ==
+
+
+@enduml

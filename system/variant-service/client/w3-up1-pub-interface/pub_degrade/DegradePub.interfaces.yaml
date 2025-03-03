@@ -1,0 +1,67 @@
+yaaa_version: 0.5
+
+interfaces:
+
+  - type_name: SensorAbstracionFaultEventListInterfaceType
+    cpp_type: Degrade::SensorAbstracionFaultEventList
+    cpp_include: sensorAbstractionFaultEvent.hpp
+  
+  - type_name: CalibrationFaultEventListInterfaceType
+    cpp_type: Degrade::CalibrationFaultEventList
+    cpp_include: calibrationFaultEvent.hpp
+
+  - type_name: XLocFaultEventListInterfaceType
+    cpp_type: Degrade::xLocFaultEventList
+    cpp_include: xlocFaultEvent.hpp
+
+  - type_name: DrivingMapFaultEventListInterfaceType
+    cpp_type: Degrade::DrivingMapFaultEventList
+    cpp_include: drivingmapFaultEvent.hpp
+
+  - type_name: MotionCtlFaultEventListInterfaceType
+    cpp_type: Degrade::MotionCtlFaultEventList
+    cpp_include: motionctrlFaultEvent.hpp
+
+  - type_name: DynamicfusionFaultEventListInterfaceType
+    cpp_type: Degrade::DynamicfusionFaultEventList
+    cpp_include: dynamicfutionFaultEvent.hpp
+
+  - type_name: HpaplanningFaultEventListInterfaceType
+    cpp_type: Degrade::HpaplanningFaultEventList
+    cpp_include: hpaplanningFaultEvent.hpp
+
+  - type_name: HpapredictionFaultEventListInterfaceType
+    cpp_type: Degrade::HpapredictionFaultEventList
+    cpp_include: hpapredictionFaultEvent.hpp
+
+  - type_name: ParkingMapFaultEventListInterfaceType
+    cpp_type: Degrade::ParkingMapFaultEventList
+    cpp_include: parkingmapFaultEvent.hpp
+
+  - type_name: StaticfusionEventListInterfaceType
+    cpp_type: Degrade::StaticfusionFaultEventList
+    cpp_include: staticfutionFaultEvent.hpp
+
+  - type_name: WerideFaultEventListInterfaceType
+    cpp_type: Degrade::WerideFaultEventList
+    cpp_include: werideFaultEvent.hpp
+
+  - type_name: FidReactionIdListInterfaceType
+    cpp_type: Degrade::FidReactionIdList
+    cpp_include: fid_reactionid.hpp
+
+  - type_name: ParkingViperFaultEventListInterfaceType
+    cpp_type: Degrade::ParkingViperFaultEventList
+    cpp_include: parkingViperFaultEvent.hpp
+
+  - type_name: ApaFaultEventListInterfaceType
+    cpp_type: Degrade::ApaFaultEventList
+    cpp_include: apaFaultEvent.hpp
+
+  - type_name: PlanningSafetyFaultEventListInterfaceType
+    cpp_type: Degrade::PlanningSafetyFaultEventList
+    cpp_include: planningsafetyFaultEvent.hpp
+
+  - type_name: ParkingLiperFaultEventListInterfaceType
+    cpp_type: Degrade::ParkingLiperFaultEventList
+    cpp_include: parkingLiperFaultEvent.hpp

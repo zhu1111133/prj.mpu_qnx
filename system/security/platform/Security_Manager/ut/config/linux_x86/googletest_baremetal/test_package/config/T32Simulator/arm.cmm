@@ -1,0 +1,11 @@
+IF (!CPUIS("CortexA53"))
+(
+  TrOnchip.Set SWI on
+)
+TERM.HEAPINFO
+TERM.METHOD ARMSWI
+WinPOS 0% 0% 50% 100%
+TERM.GATE
+TERM.write "&reportFile"
+WinPOS 50% 0% 50% 100%
+SCREEN.ALways

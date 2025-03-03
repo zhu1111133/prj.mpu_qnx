@@ -1,0 +1,98 @@
+@startuml
+skinparam sequence {
+ArrowColor #DarkRed
+ActorBorderColor #DarkRed
+LifeLineBorderColor #DarkRed
+
+ParticipantBorderColor #DarkRed
+ParticipantBackgroundColor #FEFECE
+'PartitionBorderThickness 5
+
+ActorBackgroundColor #FEFECE
+}
+skinparam Shadowing true
+
+box MCU
+
+participant "OS" as OS
+participant "rbEvM\nevmEventHandler" as evmEventHandler
+participant "DEM" as DEM
+end box
+
+box MCU
+
+|||
+== EvM_EventList_Proc ==
+|||
+
+OS -> evmEventHandler : EvM_MainFunction_10ms( )
+activate evmEventHandler
+
+evmEventHandler -> evmEventHandler : EvM_EventHandler_Mainfunction( )
+activate evmEventHandler
+evmEventHandler -> evmEventHandler : EvM_EventList_SetPass_Proc( )
+activate evmEventHandler
+evmEventHandler -> evmEventHandler : UpdatedCountPerRound = 0u;
+activate evmEventHandler
+
+alt (EventList_SetPass_Trigger < EventList_Source_Max)
+|||
+    loop while(EventList_SetPass_ProcessIndex < DEM_EVENTID_COUNT+1)
+
+    evmEventHandler -> evmEventHandler : EventList_SetPass_isThisEventMatchTrigger( )
+    activate evmEventHandler
+    deactivate evmEventHandler
+    note right of evmEventHandler
+        return (  (DEM_EVENT_STATUS_FAILED == EventList[EventList_SetPass_ProcessIndex].EventStatus) //buffered status is cached
+                &&(  (EventList[EventList_SetPass_ProcessIndex].SourceDomain == EventList_SetPass_Trigger)
+                   ||(  (EventList_Source_2Socs == EventList_SetPass_Trigger)
+                      &&(EventList[EventList_SetPass_ProcessIndex].SourceDomain <= EventList_Source_sSoc))));
+    end note
+|||
+    alt EventList_SetPass_isThisEventMatchTrigger( ) return TRUE
+
+    evmEventHandler -> evmEventHandler : EventList[EventList_SetPass_ProcessIndex].EventStatus = DEM_EVENT_STATUS_PASSED;
+    activate evmEventHandler
+    deactivate evmEventHandler
+    evmEventHandler -> DEM : EventList[EventList_SetPass_ProcessIndex].PreConditionCheckState = Dem_SetEventStatus( )
+    activate evmEventHandler
+    activate DEM
+    return
+    deactivate DEM
+    deactivate evmEventHandler
+
+    alt if((++UpdatedCountPerRound) >= MaxNumToUpdatePerRound)
+|||
+    evmEventHandler -> evmEventHandler : EventList_SetPass_ProcessIndex++; \nbreak;
+    activate evmEventHandler
+    deactivate evmEventHandler
+
+    end
+    end
+
+    evmEventHandler -> evmEventHandler : EventList_SetPass_ProcessIndex++;
+    activate evmEventHandler
+    deactivate evmEventHandler
+
+    end
+|||
+|||
+    evmEventHandler -> evmEventHandler : EventList_SetPass_FinishCheck( )
+    activate evmEventHandler
+    alt (EventList_SetPass_ProcessIndex >= DEM_EVENTID_COUNT+1)
+    evmEventHandler -> evmEventHandler : EventList_SetPass_Trigger = EventList_Source_Max; \nEventList_SetPass_ProcessIndex = 1u;
+    activate evmEventHandler
+    deactivate evmEventHandler
+    end
+    deactivate evmEventHandler
+|||
+end
+
+deactivate evmEventHandler
+deactivate evmEventHandler
+deactivate evmEventHandler
+deactivate evmEventHandler
+
+end box
+
+@enduml

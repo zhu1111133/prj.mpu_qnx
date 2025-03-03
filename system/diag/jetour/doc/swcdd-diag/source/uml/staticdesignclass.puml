@@ -1,0 +1,82 @@
+@startuml uml
+
+'theme
+skinparam sequence {
+ArrowColor #DarkRed
+ActorBorderColor #DarkRed
+LifeLineBorderColor #DarkRed
+
+ParticipantBorderColor #DarkRed
+ParticipantBackgroundColor #FEFECE
+'PartitionBorderThickness 5
+
+ActorBackgroundColor #FEFECE
+}
+skinparam Shadowing true
+
+Package MDiag
+{
+    class DiagServer
+    {
+        Read():Future
+        Write():Future
+        Start():Future
+        Stop():Future
+        RequestResult():Future
+        HandleMessage():Future
+        Validate():Future
+        Confirmation():Future
+    }
+    class Dispatcher
+    {
+        IMessageIdHandler(const T_VdfPayload &vendorRequest,T_VdfPayload &vendorResponse):int32_t {abstract}
+    }
+    class DiagMasterMcuHandlers
+    {
+        {static} Factory<Dispatcher, DiagMasterMcuHandlers> myFactory
+        IMessageIdHandler(const T_VdfPayload &vendorRequest,T_VdfPayload &vendorResponse):int32_t
+    }
+    class Factory <BT, ST>
+    {
+    createInstance():std::unique_ptr<BT>
+    }
+    Package DiagSysInfoHandlers
+    {
+        class ReadSwVersion
+        {
+            {static} Factory<Dispatcher, ReadSwVersion> myFactory
+            IMessageIdHandler(const T_VdfPayload &vendorRequest,T_VdfPayload &vendorResponse):int32_t
+        }
+    }
+    package rbCommon
+    {
+        class DiagVariantClient
+        {
+            getSocVersion():string
+            getHwVersion():string
+            getFBLVersion():string
+            getManufacturerEcuSWVersion():string
+            getManufacturerLogisticSWPartNumber():string
+            getSystemSupplierIdentifier():string
+            getHDMapVersion()
+        }
+    }
+    class DiagIncHandler
+    {
+        {static} getInstance():DiagIncHandler&
+        sendIncMsg(...):SendIncStatus
+    }
+
+    Dispatcher <|.. DiagMasterMcuHandlers : implements
+    DiagMasterMcuHandlers ..> DiagIncHandler : uses
+    DiagMasterMcuHandlers -up-> Factory : has
+    DiagMasterMcuHandlers <.. Factory : creates
+    DiagServer ..> Dispatcher : use
+    DiagServer ..> Factory : use
+    Dispatcher <|.. ReadSwVersion : implements
+    ReadSwVersion -up-> Factory : has
+    ReadSwVersion <.. Factory : creats
+    ReadSwVersion ..> DiagVariantClient : uses
+}
+
+@enduml
