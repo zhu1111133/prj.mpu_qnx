@@ -1,0 +1,3 @@
+pr_cali.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/qualitytest/source/S09_VPS/intergrationtest/src/utils/pr_cali.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/qualitytest/source/S09_VPS/intergrationtest/src/include/pr_comp.h
