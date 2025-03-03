@@ -1,0 +1,5 @@
+patch.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../libHDiffPatch/HPatch/patch.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../libHDiffPatch/HPatch/patch.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../libHDiffPatch/HPatch/patch_types.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/hpatchz/builds/android_ndk_jni_mk/../../libHDiffPatch/HPatch/patch_private.h

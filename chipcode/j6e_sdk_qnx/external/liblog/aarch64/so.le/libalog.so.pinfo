@@ -1,0 +1,9 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/lib/
+INSTALLNAME=libalog.so.1
+NAME=libalog.so
+USER=skc1kor
+HOST=6dfc307bf402
+DATE=2025/03/03-15:59:44-CST
+SYMLINK=libalog.so
+DESCRIPTION=libalog

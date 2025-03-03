@@ -1,0 +1,8 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/sbin/
+INSTALLNAME=tee-supplicant
+NAME=tee-supplicant
+USER=skc1kor
+HOST=6dfc307bf402
+DATE=2025/03/03-16:00:00-CST
+DESCRIPTION=tee-supplicant.

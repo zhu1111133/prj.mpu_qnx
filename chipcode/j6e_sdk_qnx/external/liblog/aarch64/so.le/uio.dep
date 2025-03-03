@@ -1,0 +1,2 @@
+uio.o: /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/liblog/uio.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/liblog/include/uio.h

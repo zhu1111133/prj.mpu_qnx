@@ -1,0 +1,3 @@
+handle.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/handle.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/tee-supplicant/src/handle.h
