@@ -1,0 +1,171 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright (c) 2023 Beijing Horizon Robotics Co., Ltd
+ */
+
+#include "include/hb_reboot_reason.h"
+#include "include/hb_reboot_mode.h"
+#include "include/hb_suspend_mode.h"
+#include "include/hobot_j6e_pd.h"
+#include "include/hb_regmap.h"
+
+/ {
+	reboot_mode {
+		compatible = "j6x,syscon-reboot-mode";
+		fid = <HB_SIP_REBOOT_MODE_CONTROL>;
+		g_cmd = <REBOOT_MODE_GET>;
+		s_cmd = <REBOOT_MODE_SET>;
+		v_cmd = <REBOOT_MODE_VERSION>;
+		version = <REBOOT_MODE_VER_MAJOR REBOOT_MODE_VER_MINOR REBOOT_MODE_VER_PATCH>;
+
+		mode-normal = <BOOT_NORMAL>;
+		mode-recovery = <BOOT_RECOVERY>;
+		mode-bootloader = <BOOT_FASTBOOT>;
+		mode-whole = <BOOT_WHOLE>;
+		mode-osoff = <BOOT_OS_SHUTDOWN>;
+		mode-wholeoff = <BOOT_WHOLE_SHUTDOWN>;
+	};
+
+	reboot-reason {
+		compatible = "j6x,syscon-reboot-reason";
+		version = <REBOOT_REASON_VER_MAJOR REBOOT_REASON_VER_MINOR REBOOT_REASON_VER_PATCH>;
+		fid = <HB_SIP_REBOOT_REASON_CONTROL>;
+		g_cmd = <REBOOT_REASON_GET>;
+		s_cmd = <REBOOT_REASON_SET>;
+		v_cmd = <REBOOT_REASON_VERSION>;
+
+		reboot_magic = <REBOOT_REASON_NORMAL>;
+		panic_magic = <REBOOT_REASON_PANIC>;
+	};
+
+	suspend-mode {
+		compatible = "j6x,suspend-mode";
+		version = <SUSPEND_MODE_VER_MAJOR SUSPEND_MODE_VER_MINOR SUSPEND_MODE_VER_PATCH>;
+		fid = <HB_SIP_SUSPEND_MODE_CONTROL>;
+		g_cmd = <SUSPEND_MODE_GET>;
+		s_cmd = <SUSPEND_MODE_SET>;
+		v_cmd = <SUSPEND_MODE_VERSION>;
+		i_cmd = <SUSPEND_MODE_INFO_GET>;
+	};
+
+	pwr_recovery {
+		compatible = "j6x,pwr-recovery-atf";
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		test {
+			domain_id = <PD_IDX_FAKE_FOR_TEST>;
+			/* test register */
+			/* reg = <0x0 0x3b070000 0x0 0x600>,
+				<0x0 0x3b071800 0x0 0x14>; */
+		};
+		lsperi@39ff5000 {
+			domain_id = <PD_IDX_LSPERI_TOP>;
+			reg = <0x0 0x39ff5000 0x0 0x100>,
+			      <0x0 0x39ff6000 0x0 0x100>;
+		};
+		hsperi {
+			domain_id = <PD_IDX_HSPERI_TOP>;
+		};
+		video@36090000 {
+			domain_id = <PD_IDX_VIDEO_TOP>;
+			reg = <0x0 0x36090000 0x0 0x100>,
+			      <0x0 0x360a0000 0x0 0x100>;
+		};
+		cam@37000000 {
+			domain_id = <PD_IDX_CAM_TOP>;
+			reg = <0x0 0x37000000 0x0 0x6c>,
+			      <0x0 0x370f3000 0x0 0x100>,
+			      <0x0 0x370f4000 0x0 0x100>;
+		};
+		cam_cpe0@37400070 {
+			domain_id = <PD_IDX_CAM_CPE0>;
+			reg =  <0x0 0x37400070 0x0 0x8>;
+		};
+		cam_cpe1@37600070 {
+			domain_id = <PD_IDX_CAM_CPE1>;
+			reg =  <0x0 0x37600070 0x0 0x8>;
+		};
+		bpu {
+			domain_id = <PD_IDX_BPU_CLUST0_TOP>;
+		};
+		vdsp {
+			domain_id = <PD_IDX_VDSP_TOP>;
+		};
+		gpu {
+			domain_id = <PD_IDX_GPU_TOP>;
+		};
+	};
+
+	tee_regmap {
+		compatible = "tee-regmap";
+		#address-cells = <2>;
+		#size-cells = <2>;
+
+		version = <REGMAP_VER_MAJOR REGMAP_VER_MINOR REGMAP_VER_PATCH>;
+
+		cam_regmap@37010000 {
+			reg = <0x00 0x37010000 0x00 0x10000>;
+			permission = <0x3>;
+			passwd = <0x300>;
+		};
+
+		cam_cpe_lite_regmap@37c00000 {
+			reg = <0x0 0x37c00000 0x0 0x10000>;
+			permission = <0x3>;
+			passwd = <0x300>;
+		};
+
+		cam_cpe0_regmap@37400000 {
+			reg = <0x0 0x37400000 0x0 0x10000>;
+			permission = <0x3>;
+			passwd = <0x100>;
+		};
+
+		cam_cpe1_regmap@37600000 {
+			reg = <0x0 0x37600000 0x0 0x10000>;
+			permission = <0x3>;
+			passwd = <0x100>;
+		};
+
+		vdsp0_regmap@35010000 {
+			reg = <0x0 0x35010000 0x0 0x10000>;
+			permission = <0x3>;
+			passwd = <0x3000>;
+		};
+
+		regmap_ipc@29010000 {
+			reg = <0x0 0x29010000 0x0 0x10000>;
+			permission = <0x3>;
+			passwd = <0x300>;
+		};
+
+		regmap_test_mp4@300A0000 {
+			reg = <0x0 0x300A0000 0x0 0x10000>;
+			permission = <0x3>;
+			passwd = <0xA000>;
+		};
+
+		regmap_test_mp2@308A0000 {
+			reg = <0x0 0x308A0000 0x0 0x10000>;
+			permission = <0x3>;
+			passwd = <0xA000>;
+		};
+
+		regmap_mdma_diag@2A250000 {
+			reg = <0x0 0x2A250000 0x0 0x10000>;
+			permission = <0x3>;
+			passwd = <0x300>;
+		};
+
+		acore_boot_fail_count_regmap@23200038 {
+			reg = <0x0 0x23200038 0x0 0x4>;
+			permission = <0x3>;
+		};
+		acore_boot_count_regmap@23200024 {
+			reg = <0x0 0x23200024 0x0 0x4>;
+			permission = <0x3>;
+		};
+	};
+};

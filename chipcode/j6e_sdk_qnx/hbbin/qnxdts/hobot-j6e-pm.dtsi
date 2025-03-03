@@ -1,0 +1,151 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright (c) 2023 Beijing Horizon Robotics Co., Ltd
+ */
+
+#include "include/hb_reboot_reason.h"
+#include "include/hb_reboot_mode.h"
+#include "include/hb_suspend_mode.h"
+#include "include/hb_pwr_recovery.h"
+
+#include "hobot-j6e-scmi.dtsi"
+#include "hobot-j6e-thermal.dtsi"
+
+/ {
+	reboot_mode {
+		compatible = "j6x,syscon-reboot-mode";
+		fid = <HB_SIP_REBOOT_MODE_CONTROL>;
+		g_cmd = <REBOOT_MODE_GET>;
+		s_cmd = <REBOOT_MODE_SET>;
+		v_cmd = <REBOOT_MODE_VERSION>;
+		version = <REBOOT_MODE_VER_MAJOR REBOOT_MODE_VER_MINOR REBOOT_MODE_VER_PATCH>;
+
+		mode-normal = <BOOT_NORMAL>;
+		mode-recovery = <BOOT_RECOVERY>;
+		mode-bootloader = <BOOT_FASTBOOT>;
+		mode-whole = <BOOT_WHOLE>;
+		mode-osoff = <BOOT_OS_SHUTDOWN>;
+		mode-main = <BOOT_OS_REBOOT>;
+		mode-wholeoff = <BOOT_WHOLE_SHUTDOWN>;
+		mode-usb-download = <BOOT_WHOLE_USB>;
+		mode-uart-download = <BOOT_WHOLE_UART>;
+		mode-flash = <BOOT_WHOLE_FLASH>;
+		mode-usb-download-sec = <BOOT_WHOLE_SUSB>;
+		mode-uart-download-sec = <BOOT_WHOLE_SUART>;
+		mode-flash-sec = <BOOT_WHOLE_SFLASH>;
+	};
+
+	reboot-reason {
+		compatible = "j6x,syscon-reboot-reason";
+		version = <REBOOT_REASON_VER_MAJOR REBOOT_REASON_VER_MINOR REBOOT_REASON_VER_PATCH>;
+		fid = <HB_SIP_REBOOT_REASON_CONTROL>;
+		g_cmd = <REBOOT_REASON_GET>;
+		s_cmd = <REBOOT_REASON_SET>;
+		v_cmd = <REBOOT_REASON_VERSION>;
+
+		reboot_magic = <REBOOT_REASON_NORMAL>;
+		panic_magic = <REBOOT_REASON_PANIC>;
+	};
+
+	suspend-mode {
+		compatible = "j6x,suspend-mode";
+		version = <SUSPEND_MODE_VER_MAJOR SUSPEND_MODE_VER_MINOR SUSPEND_MODE_VER_PATCH>;
+		fid = <HB_SIP_SUSPEND_MODE_CONTROL>;
+		g_cmd = <SUSPEND_MODE_GET>;
+		s_cmd = <SUSPEND_MODE_SET>;
+		v_cmd = <SUSPEND_MODE_VERSION>;
+		i_cmd = <SUSPEND_MODE_INFO_GET>;
+		suspend_ready = <SUSPEND_MODE_READY>;
+	};
+
+	pwr_recovery {
+		compatible = "simple-bus";
+		version = <PWR_RECOVERY_VER_MAJOR PWR_RECOVERY_VER_MINOR PWR_RECOVERY_VER_PATCH>;
+		fid = <HB_SIP_PWR_RECOVERY_CONTROL>;
+		s_cmd = <PWR_RECOVERY_SAVE>;
+		r_cmd = <PWR_RECOVERY_RECOVERY>;
+		v_cmd = <PWR_RECOVERY_VERSION>;
+		delay = <10000>;
+
+		test {
+			compatible = "j6x,pwr-recovery";
+			power-domains = <&scmi_devpd PD_IDX_FAKE_FOR_TEST>;
+		};
+		lsperi {
+			compatible = "j6x,pwr-recovery";
+			power-domains = <&scmi_smc_pd PD_IDX_LSPERI_TOP>;
+		};
+		hsperi {
+			compatible = "j6x,pwr-recovery";
+			power-domains = <&scmi_smc_pd PD_IDX_HSPERI_TOP>;
+		};
+		video {
+			compatible = "j6x,pwr-recovery";
+			power-domains = <&scmi_smc_pd PD_IDX_VIDEO_TOP>;
+		};
+		cam {
+			compatible = "j6x,pwr-recovery";
+			power-domains = <&scmi_smc_pd PD_IDX_CAM_TOP>;
+		};
+		cam_cpe0 {
+			compatible = "j6x,pwr-recovery";
+			power-domains = <&scmi_smc_pd PD_IDX_CAM_CPE0>;
+		};
+		cam_cpe1 {
+			compatible = "j6x,pwr-recovery";
+			power-domains = <&scmi_smc_pd PD_IDX_CAM_CPE1>;
+		};
+		bpu {
+			compatible = "j6x,pwr-recovery";
+			power-domains = <&scmi_smc_pd PD_IDX_BPU_CLUST0_TOP>;
+		};
+		vdsp {
+			compatible = "j6x,pwr-recovery";
+			power-domains = <&scmi_smc_pd PD_IDX_VDSP_TOP>;
+		};
+		gpu {
+			compatible = "j6x,pwr-recovery";
+			power-domains = <&scmi_smc_pd PD_IDX_GPU_TOP>;
+		};
+	};
+
+	qga-msgfwd {
+		compatible = "hobot,qga-msgfwd";
+		instance = <12>;
+		mbox_chan_idx = <12>;
+		timeout = <0>;
+		trans_flags = <0>;
+		data_local_addr = /bits/ 64 <0>;
+		data_remote_addr = /bits/ 64 <0>;
+		data_size = <0>;
+		ctrl_local_addr = /bits/ 64 <0>;
+		ctrl_remote_addr = /bits/ 64 <0>;
+		ctrl_size = <0>;
+		num_bufs = /bits/ 16 <1>;
+		buf_size = <512>;
+	};
+};
+
+&cpu0 {
+	clocks = <&scmi_dvfs PERF_IDX_CPU_CLUST0_DFS>;
+};
+
+&cpu1 {
+	clocks = <&scmi_dvfs PERF_IDX_CPU_CLUST0_DFS>;
+};
+
+&cpu2 {
+	clocks = <&scmi_dvfs PERF_IDX_CPU_CLUST0_DFS>;
+};
+
+&cpu3 {
+	clocks = <&scmi_dvfs PERF_IDX_CPU_CLUST0_DFS>;
+};
+
+&cpu4 {
+	clocks = <&scmi_dvfs PERF_IDX_CPU_CLUST1_DFS>;
+};
+
+&cpu5 {
+	clocks = <&scmi_dvfs PERF_IDX_CPU_CLUST1_DFS>;
+};

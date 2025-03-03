@@ -1,0 +1,111 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Horizon Robotics J6E Fusa UIO source tree
+ *
+ * Copyright (C) 2023 Horizon Robotics Co,.Ltd.
+ */
+
+#include "include/uio_diag_id.h"
+/ {
+	soc {
+		//uio 0
+		uiommc0: uio@394E0000 {
+			status = "okay";
+			compatible = "hobot-uio";
+			reg = <0x0 0x394E0000 0x0 0x10000>;
+			tag = "mmc0";
+			module-id = <ModuleId_Emmc0>;
+		};
+		//uio 1
+		uiovdsp0: uio@35010000 {
+			status = "okay";
+			compatible = "hobot-uio";
+			reg = <0x0 0x35010000 0x0 0x10000>;
+			tag = "vdsp0";
+			module-id = <ModuleId_Vdsp0>;
+		};
+		//uio 2
+		uiohwspinlock0: uio@290C0000 {
+			status = "okay";
+			compatible = "hobot-uio";
+			reg = <0x0 0x290C0000 0x0 0x10000>;
+			tag = "hwspinlock0";
+			module-id = <ModuleId_Hwspinlock1>;
+		};
+		//uio 3
+		uiohwspinlock1: uio@290D0000 {
+			status = "okay";
+			compatible = "hobot-uio";
+			reg = <0x0 0x290D0000 0x0 0x10000>;
+			tag = "hwspinlock1";
+			module-id = <ModuleId_Hwspinlock2>;
+		};
+		//uio 4
+		hsi_gmac0: uio@330f0000 {
+			status = "okay";
+			compatible = "hobot-uio";
+			reg = <0x0 0x330f0000 0x0 0x10000>;
+			tag = "hsi_gmac0";
+			module-id = <ModuleId_Gmac1>;
+		};
+		//uio 5
+		hsi_gmac1: uio@33100000 {
+			status = "okay";
+			compatible = "hobot-uio";
+			reg = <0x0 0x33100000 0x0 0x10000>;
+			tag = "hsi_gmac1";
+			module-id = <ModuleId_Gmac2>;
+		};
+		//uio 6
+		uio_peri_gpio0: uio@394f0000 {
+			status = "okay";
+			compatible = "hobot-uio";
+			reg = <0x0 0x394f0000 0x0 0x10000>;
+			tag = "uio_peri_gpio0";
+			module-id = <ModuleId_Gpio0>;
+		};
+		//uio 7
+		uio_peri_gpio1: uio@39500000 {
+			status = "okay";
+			compatible = "hobot-uio";
+			reg = <0x0 0x39500000 0x0 0x10000>;
+			tag = "uio_peri_gpio1";
+			module-id = <ModuleId_Gpio1>;
+		};
+		//uio 8
+		uio_cam_gpio0: uio@370f5000 {
+			status = "okay";
+			compatible = "hobot-uio";
+			// 0x370f5000 off 0x5000
+			reg = <0x0 0x370f0000 0x0 0x10000>;
+			tag = "uio_cam_gpio0";
+			module-id = <ModuleId_Gpio2>;
+		};
+		//uio 9
+		uio_video_gpio0: uio@360b0000 {
+			status = "okay";
+			compatible = "hobot-uio";
+			reg = <0x0 0x360b0000 0x0 0x10000>;
+			tag = "uio_video_gpio0";
+			module-id = <ModuleId_Gpio3>;
+		};
+		//uio 10
+		hsi_xpcs0: uio@33270000 {
+			status = "okay";
+			compatible = "hobot-uio";
+			reg = <0x0 0x33270000 0x0 0x10000>;
+			tag = "hsi_xpcs0";
+			module-id = <ModuleId_Xpcs0>;
+		};
+		//uio 11
+		hsi_xpcs1: uio@332f0000 {
+			status = "okay";
+			compatible = "hobot-uio";
+			reg = <0x0 0x332f0000 0x0 0x10000>;
+			tag = "hsi_xpcs1";
+			module-id = <ModuleId_Xpcs1>;
+		};
+		//uio 18
+	};
+};
+

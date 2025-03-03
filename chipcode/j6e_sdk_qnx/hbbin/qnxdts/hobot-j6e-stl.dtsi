@@ -1,0 +1,222 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Horizon Robotics J6E stl source tree
+ *
+ * Copyright (C) 2023 Horizon Robotics Co,.Ltd.
+ */
+#include "include/uio_diag_id.h"
+#include "include/stl_whitelist_config.h"
+/ {
+    soc {
+        emmc0_stl: emmc0_stl@safety {
+             compatible = "hobot,stl-common-driver";
+             module-id = <ModuleId_Emmc0>;
+             status = EMMC_STL_STATUS;
+        };
+        vdsp0_stl: vdsp0_stl@safety {
+             compatible = "hobot,stl-common-driver";
+             module-id = <ModuleId_Vdsp0>;
+             status = VDSP_STL_STATUS;
+        };
+        hwspinlock0_stl: hwspinlock0_stl@safety {
+             compatible = "hobot,stl-common-driver";
+             module-id = <ModuleId_Hwspinlock1>;
+             status = "okay";
+        };
+        hwspinlock1_stl: hwspinlock1_stl@safety {
+             compatible = "hobot,stl-common-driver";
+             module-id = <ModuleId_Hwspinlock2>;
+             status = "okay";
+        };
+        hsi_gmac0_stl: hsi_gmac0_stl@safety {
+             compatible = "hobot,stl-common-driver";
+             module-id = <ModuleId_Gmac1>;
+             status = "okay";
+        };
+        hsi_gmac1_stl: hsi_gmac1_stl@safety {
+             compatible = "hobot,stl-common-driver";
+             module-id = <ModuleId_Gmac2>;
+             status = "okay";
+        };
+        hsi_xpcs0_stl: hsi_xpcs0_stl@safety {
+             compatible = "hobot,stl-common-driver";
+             module-id = <ModuleId_Xpcs0>;
+             status = "okay";
+        };
+        hsi_xpcs1_stl: hsi_xpcs1_stl@safety {
+             compatible = "hobot,stl-common-driver";
+             module-id = <ModuleId_Xpcs1>;
+             status = "okay";
+        };
+        mailbox0_stl: mailbox0_stl@safety {
+             compatible = "hobot,stl-common-driver";
+             module-id = <ModuleId_Mailbox3>;
+             status = "okay";
+        };
+        mailbox1_stl: mailbox1_stl@safety {
+             compatible = "hobot,stl-common-driver";
+             module-id = <ModuleId_Mailbox4>;
+             status = "okay";
+        };
+        mdma2_stl: mdma2_stl@safety {
+            compatible = "hobot,stl-common-driver";
+            module-id = <ModuleId_Mdma2>;
+            status = "okay";
+        };
+        mdma3_stl: mdma3_stl@safety {
+            compatible = "hobot,stl-common-driver";
+            module-id = <ModuleId_Mdma3>;
+            status = "okay";
+        };
+        peri_gpio0_stl: peri_gpio0_stl@safety {
+            compatible = "hobot,stl-common-driver";
+            module-id = <ModuleId_Gpio0>;
+            status = "okay";
+        };
+        peri_gpio1_stl: peri_gpio1_stl@safety {
+            compatible = "hobot,stl-common-driver";
+            module-id = <ModuleId_Gpio1>;
+            status = "okay";
+        };
+        cam_gpio0_stl: cam_gpio0_stl@safety {
+            compatible = "hobot,stl-common-driver";
+            module-id = <ModuleId_Gpio2>;
+            status = "okay";
+        };
+        video_gpio0_stl: video_gpio0_stl@safety {
+            compatible = "hobot,stl-common-driver";
+            module-id = <ModuleId_Gpio3>;
+            status = "okay";
+        };
+
+//##################################################################################################//
+//########################################## stl_regmap ############################################//
+//##################################################################################################//
+
+        vdsp_regmap0: vdsp_regmap0@safety {
+			status = "okay";
+			ranges;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			compatible = "hobot-regmap";
+			module-id = <ModuleId_Vdsp0>;
+			passwd-offset = <0x0010>;
+			stl_tee_regmap {
+				services = <&tee_regmap>;
+				reg = <0x0 0x35010000 0x0 0x10000>;
+			};
+        };
+
+		hwspinlock_regmap0: hwspinlock_regmap0@safety {
+			status = "okay";
+			ranges;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			compatible = "hobot-regmap";
+			module-id = <ModuleId_Hwspinlock1>;
+			passwd-offset = <0x300>;
+			stl_tee_regmap {
+				services = <&tee_regmap>;
+				reg = <0x0 0x29010000 0x0 0x10000>;
+			};
+		};
+
+		hwspinlock_regmap1: hwspinlock_regmap1@safety {
+			status = "okay";
+			ranges;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			compatible = "hobot-regmap";
+			module-id = <ModuleId_Hwspinlock2>;
+			passwd-offset = <0x300>;
+			stl_tee_regmap {
+				services = <&tee_regmap>;
+				reg = <0x0 0x29010000 0x0 0x10000>;
+			};
+		};
+
+		mailbox_regmap0: mailbox_regmap0@safety {
+			status = "okay";
+			ranges;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			compatible = "hobot-regmap";
+			module-id = <ModuleId_Mailbox3>;
+			passwd-offset = <0x300>;
+			stl_tee_regmap {
+				services = <&tee_regmap>;
+				reg = <0x0 0x29010000 0x0 0x10000>;
+			};
+		};
+
+		mailbox_regmap1: mailbox_regmap1@safety {
+			status = "okay";
+			ranges;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			compatible = "hobot-regmap";
+			module-id = <ModuleId_Mailbox4>;
+			passwd-offset = <0x300>;
+			stl_tee_regmap {
+				services = <&tee_regmap>;
+				reg = <0x0 0x29010000 0x0 0x10000>;
+			};
+		};
+
+		regmap_test_mp4: regmap_test_mp4@safety {
+			status = "okay";
+			ranges;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			compatible = "hobot-regmap";
+			module-id = <ModuleId_AcoreDiag0>;
+			passwd-offset = <0xA000>;
+			stl_tee_regmap {
+				services = <&tee_regmap>;
+				reg = <0x0 0x300A0000 0x0 0x10000>;
+			};
+		};
+
+		regmap_test_mp2: regmap_test_mp2@safety {
+			status = "okay";
+			ranges;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			compatible = "hobot-regmap";
+			module-id = <ModuleId_AcoreDiag1>;
+			passwd-offset = <0xA000>;
+			stl_tee_regmap {
+				services = <&tee_regmap>;
+				reg = <0x0 0x308A0000 0x0 0x10000>;
+			};
+		};
+
+		regmap_mdma2_diag: regmap_mdma2_diag@safety {
+			status = "okay";
+			ranges;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			compatible = "hobot-regmap";
+			module-id = <ModuleId_Mdma2>;
+			passwd-offset = <0x300>;
+			stl_tee_regmap {
+				services = <&tee_regmap>;
+				reg = <0x0 0x2A250000 0x0 0x10000>;
+			};
+		};
+
+		regmap_mdma3_diag: regmap_mdma3_diag@safety {
+			status = "okay";
+			ranges;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			compatible = "hobot-regmap";
+			module-id = <ModuleId_Mdma3>;
+			passwd-offset = <0x300>;
+			stl_tee_regmap {
+				services = <&tee_regmap>;
+				reg = <0x0 0x2A250000 0x0 0x10000>;
+			};
+        };
+	};
+};

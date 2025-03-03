@@ -1,0 +1,2068 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Horizon Robotics J6E SOC device tree source
+ *
+ * Copyright (C) 2023 Horizon Robotics Co,.Ltd.
+ */
+
+/dts-v1/;
+
+#include "include/arm-gic.h"
+#include "include/irq.h"
+#include "include/gpio.h"
+#include "include/uio_diag_id.h"
+#include "include/hobot_j6e_clk.h"
+#include "include/hobot_j6e_mcu_clk.h"
+#include "include/hobot_j6e_pd.h"
+#include "include/hobot_j6e_perf.h"
+#include "include/hobot_j6e_rst.h"
+#include "include/hobot_j6e_mcu_rst.h"
+#include "include/hobot_j6e_sensor.h"
+#include "include/hobot_j6e_volt.h"
+#include "hobot-j6e-irq-r0p9e2.dtsi"
+
+#define SMMU_MSI_ADDR  (0x29c00000 + 0x00010000 + 0x40)
+#define ENABLE_IDLE_TO_ATF 0
+
+/ {
+	interrupt-parent = <&gic>;
+	#address-cells = <2>;
+	#size-cells = <2>;
+
+	aliases {
+		serial0 = &uart0;
+	};
+
+	chosen {
+        stdout-path = "serial0:115200n8";
+	};
+
+	memory@3000000000 {
+		reg = <0x0 0x80000000 0x0 0x80000000>;
+		device_type = "memory";
+    };
+
+	soc: soc {
+		compatible = "simple-bus";
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		timer: timer {
+			compatible = "arm,armv8-timer";
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
+						<GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
+						<GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
+						<GIC_PPI 10 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>;
+			clock-frequency = <40000000>;
+			always-on;
+		};
+
+		gic: interrupt-controller {
+			#interrupt-cells = <3>;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			ranges;
+			compatible = "arm,gic-v3";
+			interrupt-controller;
+			reg = <0x0 0x29C00000 0x0 0x10000>,
+		  		<0x0 0x29C80000 0x0 0x200000>;
+			interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH>;
+			its0: msi-controller@0 {
+				compatible = "arm,gic-v3-its";
+				msi-controller;
+				#msi-cells = <1>;
+				status = "okay";
+				reg = <0x0 0x29c40000 0x0 0x20000>;
+			};
+			its1: msi-controller@1 {
+				compatible = "arm,gic-v3-its";
+				msi-controller;
+				#msi-cells = <1>;
+				status = "disabled";
+				reg = <0x0 0x29c60000 0x0 0x20000>;
+			};
+		};
+
+		uart0: uart0 {
+			power-domains = <&scmi_smc_pd PD_IDX_LSPERI_TOP>;
+			compatible = "snps,dw-apb-uart";
+			reg-shift = <2>;
+			reg-io-width = <4>;
+			u-boot,dm-pre-reloc;
+			reg = <0x0 0x394B0000 0x0 0x10000>;
+			interrupts = <GIC_SPI PERISYS_UART1_INTR PERISYS_UART1_INTR_TRIG_TYPE>;
+			clock-frequency = <200000000>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&peri_uart1>;
+			hobot,disable_baud_set;
+			module-id = <ModuleId_Uart0>;
+		};
+
+		optee {
+			compatible = "linaro,optee-tz";
+			method = "smc";
+		};
+
+		sdei {
+			method = "smc";
+			compatible = "arm,sdei-1.0";
+		};
+
+		boardinfo: boardinfo {
+			compatible = "hobot,boardinfo";
+			soc_gen = "j6";
+			adc_boardid = "-1";
+			chip_id = "0";
+			bootdevice_name = "mmc0";
+			soc_uid = "00000000000000000000000000000000";
+			ddr_type = "-1";
+			ddr_size = "0x100000000";
+		};
+	};
+};
+
+#include "hobot-j6e-ipc.dtsi"
+#include "hobot-pinctrl-j6e.dtsi"
+#include "hobot-j6e-pdma.dtsi"
+#include "hobot-j6e-uio.dtsi"
+#include "hobot-j6e-regmap.dtsi"
+#include "hobot-j6e-fchm.dtsi"
+#include "hobot-j6e-smmu-pmcg.dtsi"
+#include "hobot-j6e-stl.dtsi"
+
+/ {
+	pcie0_bar1_region: pcie0_bar1_region@0 {
+		compatible = "hobot-ep-bar-res-list";
+		#address-cells = <2>;
+		size = <0x0 0x100000>;
+		reg = <0x0 0x34280000 0x0 0x10000>, ///< DMA
+			  <0x0 0x29c50040 0x0 0x1000>; ///< LPI
+	};
+	pcie0_func1_bar4_region: pcie0_func1_bar4_region@0 {
+		compatible = "hobot-ep-bar-res-list";
+		#address-cells = <2>;
+		size = <0x0 0x400000>;
+		//no need map
+	};
+	pcie0_func2_bar4_region: pcie0_func2_bar4_region@0 {
+		compatible = "hobot-ep-bar-res-list";
+		#address-cells = <2>;
+		size = <0x0 0x400000>;
+		reg = <0x0 0x29F00000 0x0 0x1000>, ///< IPC
+			  <0x0 0x29F01000 0x0 0x1000>,
+			  <0x0 0x28109000 0x0 0x2000>,
+			  <0x0 0x28000000 0x0 0x2000>, ///< BPU
+			  <0x0 0x36020000 0x0 0x10000>, ///< VPU
+			  <0x0 0x36030000 0x0 0x10000>, ///< JPU
+			  <0x0 0x37470000 0x0 0x10000>,///< pyramid
+			  <0x0 0x37670000 0x0 0x10000>,
+			  <0x0 0x37ca0000 0x0 0x10000>;
+	};
+	pcie1_bar1_region: pcie1_bar1_region@0 {
+		compatible = "hobot-ep-bar-res-list";
+		#address-cells = <2>;
+		size = <0x0 0x100000>;
+		reg = <0x0 0x34680000 0x0 0x10000>, ///< DMA
+			  <0x0 0x29c70040 0x0 0x1000>; ///< LPI
+	};
+	pcie1_func1_bar4_region: pcie1_func1_bar4_region@0 {
+		compatible = "hobot-ep-bar-res-list";
+		#address-cells = <2>;
+		size = <0x0 0x400000>;
+		//no need map
+	};
+	pcie1_func2_bar4_region: pcie1_func2_bar4_region@0 {
+		compatible = "hobot-ep-bar-res-list";
+		#address-cells = <2>;
+		size = <0x0 0x400000>;
+		reg = <0x0 0x29F00000 0x0 0x1000>, ///< IPC
+			  <0x0 0x29F01000 0x0 0x1000>,
+			  <0x0 0x28109000 0x0 0x2000>,
+			  <0x0 0x28000000 0x0 0x2000>, ///< BPU
+			  <0x0 0x36020000 0x0 0x10000>, ///< VPU
+			  <0x0 0x36030000 0x0 0x10000>, ///< JPU
+			  <0x0 0x37470000 0x0 0x10000>, ///< pyramid
+			  <0x0 0x37670000 0x0 0x10000>,
+			  <0x0 0x37ca0000 0x0 0x10000>;
+	};
+
+	reserved_memory: reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		configure_region@A0000000 {
+			reg = <0x0 0xA0000000 0x0 0x00100000>;
+			no-map;
+		};
+
+		atf_region@A0100000 {
+			reg = <0x0 0xA0100000 0x0 0x00100000>;
+			no-map;
+		};
+
+		smc_scmi_region@A0200000 {
+			reg = <0x0 0xA0200000 0x0 0x00f00000>;
+			no-map;
+		};
+
+		spl@A1100000 {
+			reg = <0x0 0xA1100000 0x0 0x00F00000>;
+			no-map;
+		};
+
+		optee_region@A2000000 {
+			reg = <0x0 0xA2000000 0x0 0x08000000>;
+			no-map;
+		};
+
+		ddr_stl_region@AA000000 {
+			reg = <0x0 0xAA000000 0x0 0x00100000>;
+			no-map;
+			status = "okay";
+		};
+
+		acore_cfg@AB000000 {
+			reg = <0x0 0xAB000000 0x0 0x00100000>;
+			no-map;
+		};
+
+		uboot@AB200000 {
+			reg = <0x0 0xAB200000 0x0 0x00200000>;
+			no-map;
+		};
+
+		pcie0_func0_bar4_reserved: pcie0_func0_bar4_reserved@c0000000 {
+			status = "okay";
+			no-map;
+			reg = <0x0 0xc0000000 0x0 0x2000000>;
+		};
+
+		pcie0_func0_bar2_reserved: pcie0_func0_bar2_reserved@c2000000 {
+			status = "okay";
+			no-map;
+			reg = <0x0 0xc2000000 0x0 0x200000>;
+		};
+		pcie0_func1_bar2_reserved: pcie0_func1_bar2_reserved@c2200000 {
+			status = "disabled";
+			no-map;
+			reg = <0x0 0xc2200000 0x0 0x200000>;
+		};
+		pcie0_func2_bar2_reserved: pcie0_func2_bar2_reserved@c2400000 {
+			status = "disabled";
+			no-map;
+			reg = <0x0 0xc2400000 0x0 0x200000>;
+		};
+		pcie1_func0_bar4_reserved: pcie1_func0_bar4_reserved@c4000000 {
+			status = "disabled";
+			no-map;
+			reg = <0x0 0xc4000000 0x0 0x2000000>;
+		};
+		pcie1_func0_bar2_reserved: pcie1_func0_bar2_reserved@c6000000 {
+			status = "disabled";
+			no-map;
+			reg = <0x0 0xc6000000 0x0 0x200000>;
+		};
+		pcie1_func1_bar2_reserved: pcie1_func1_bar2_reserved@c6200000 {
+			status = "disabled";
+			no-map;
+			reg = <0x0 0xc6200000 0x0 0x200000>;
+		};
+		pcie1_func2_bar2_reserved: pcie1_func2_bar2_reserved@c6400000 {
+			status = "disabled";
+			no-map;
+			reg = <0x0 0xc6400000 0x0 0x200000>;
+		};
+
+		hsm_log@C6800000 {
+			reg = <0x0 0xC6800000 0x0 0x00100000>;
+			no-map;
+			status = "okay";
+		};
+
+		vspiflash_reserved@CF000000 {
+			reg = <0x0 0xCF000000 0x0 0x00500000>;
+			no-map;
+			status = "okay";
+		};
+
+		/*Reserved 4MB memory pstore */
+		ramoops@80000000 {
+			compatible = "ramoops";
+			reg = <0x0 0x80000000 0x0 0x400000>;
+			record-size = <0x10000>;
+			console-size = <0x200000>;
+			ftrace-size = <0x10000>;
+			pmsg-size = <0x10000>;
+			sched-size  = <0x100000>;
+			ecc-size = <0x0>;
+			no-map;
+		};
+
+		bpu_region@9A000000 {
+			reg = <0x0 0x9A000000 0x0 0x06000000>;
+			no-map;
+			status = "okay";
+		};
+
+		ion_reserved: ion_reserved@C80000000 {
+			compatible = "ion-pool";
+			reg = <0x4 0x00000000 0x0 0x68000000>;
+			status = "okay";
+		};
+
+		ion_carveout: ion_carveout@800000000 {
+			compatible = "ion-carveout";
+			reg = <0x8 0x00000000 0x0 0x68000000>;
+			status = "okay";
+		};
+
+		ion_cma: ion_cma@400000000 {
+			compatible = "ion-cma";
+			reg = <0xC 0x80000000 0x0 0x50000000>;
+			status = "okay";
+		};
+
+		dsp0_ddr_reserved: dsp0_ddr_reserved@B0000000 {
+			compatible = "vdsp0-ddr";
+			no-map;
+			reg = <0x0 0xB0000000 0x0 0x04000000>;
+			status = "okay";
+		};
+
+		vpu_ddr_reserved: vpu_ddr_reserved@C0000000 {
+			compatible = "vpu-ddr";
+			no-map;
+			reg = <0x0 0xD0000000 0x0 0x04000000>;
+			status = "okay";
+		};
+	};
+
+	cpus {
+		#size-cells = <0>;
+		#address-cells = <1>;
+
+		cpu-map {
+			socket0 {
+				cluster0 {
+					core0 {
+						cpu = <&cpu0>;
+					};
+					core1 {
+						cpu = <&cpu1>;
+					};
+					core2 {
+						cpu = <&cpu2>;
+					};
+					core3 {
+						cpu = <&cpu3>;
+					};
+				};
+
+				cluster1 {
+					core0 {
+						cpu = <&cpu4>;
+					};
+					core1 {
+						cpu = <&cpu5>;
+					};
+				};
+			};
+		};
+#if ENABLE_IDLE_TO_ATF
+		idle-states {
+			entry-method = "psci";
+
+			CPU_STANDBY: cpu-standby {
+					compatible = "arm,idle-state";
+					arm,psci-suspend-param = <0x00000000>;
+					entry-latency-us = <20>;
+					exit-latency-us = <40>;
+					min-residency-us = <80>;
+			};
+
+			CLUSTER_STANDBY: cluster-standby {
+					compatible = "arm,idle-state";
+					local-timer-stop;
+					arm,psci-suspend-param = <0x00000000>;
+					entry-latency-us = <20>;
+					exit-latency-us = <40>;
+					min-residency-us = <80>;
+			};
+		};
+#endif
+		cpu0: cpu@0 {
+			reg = <0x0>;
+			enable-method = "psci";
+			compatible = "arm,cortex-a78ae";
+			device_type = "cpu";
+			status = "okay";
+#if ENABLE_IDLE_TO_ATF
+			cpu-idle-states = <&CPU_STANDBY>, <&CLUSTER_STANDBY>;
+#endif
+		};
+		cpu1: cpu@100 {
+			reg = <0x100>;
+			enable-method = "psci";
+			compatible = "arm,cortex-a78ae";
+			device_type = "cpu";
+			status = "disabled";
+#if ENABLE_IDLE_TO_ATF
+			cpu-idle-states = <&CPU_STANDBY>, <&CLUSTER_STANDBY>;
+#endif
+		};
+		cpu2: cpu@200 {
+			reg = <0x200>;
+			enable-method = "psci";
+			compatible = "arm,cortex-a78ae";
+			device_type = "cpu";
+			status = "disabled";
+#if ENABLE_IDLE_TO_ATF
+			cpu-idle-states = <&CPU_STANDBY>, <&CLUSTER_STANDBY>;
+#endif
+		};
+		cpu3: cpu@300 {
+			reg = <0x300>;
+			enable-method = "psci";
+			compatible = "arm,cortex-a78ae";
+			device_type = "cpu";
+			status = "disabled";
+#if ENABLE_IDLE_TO_ATF
+			cpu-idle-states = <&CPU_STANDBY>, <&CLUSTER_STANDBY>;
+#endif
+		};
+
+		cpu4: cpu@10000 {
+			reg = <0x10000>;
+			enable-method = "psci";
+			compatible = "arm,cortex-a78ae";
+			device_type = "cpu";
+			status = "disabled";
+#if ENABLE_IDLE_TO_ATF
+			cpu-idle-states = <&CPU_STANDBY>, <&CLUSTER_STANDBY>;
+#endif
+		};
+
+		cpu5: cpu@10100 {
+			reg = <0x10100>;
+			enable-method = "psci";
+			compatible = "arm,cortex-a78ae";
+			device_type = "cpu";
+			status = "disabled";
+#if ENABLE_IDLE_TO_ATF
+			cpu-idle-states = <&CPU_STANDBY>, <&CLUSTER_STANDBY>;
+#endif
+		};
+	};
+
+	psci {
+		compatible = "arm,psci-1.0", "arm,psci-0.2";
+		method = "smc";
+	};
+
+	soc {
+		clk_6m: clk_6m {
+			compatible = "fixed-clock";
+			clock-output-names = "clk6mhz";
+			clock-frequency = <6000000>;
+			#clock-cells = <0>;
+		};
+
+		clk_25m: clk_25m {
+			compatible = "fixed-clock";
+			clock-output-names = "clk25mhz";
+			clock-frequency = <25000000>;
+			#clock-cells = <0>;
+		};
+
+		clk_62p5m: clk_62p5m {
+			compatible = "fixed-clock";
+			clock-output-names = "clk62p5mhz";
+			clock-frequency = <62500000>;
+			#clock-cells = <0>;
+		};
+
+		clk_300m: clk_300m {
+			compatible = "fixed-clock";
+			clock-output-names = "clk300mhz";
+			clock-frequency = <300000000>;
+			#clock-cells = <0>;
+		};
+		clk_400m: clk_400m {
+			compatible = "fixed-clock";
+			clock-output-names = "clk400mhz";
+			clock-frequency = <400000000>;
+			#clock-cells = <0>;
+		};
+		clk_800m: clk_800m {
+			compatible = "fixed-clock";
+			clock-output-names = "clk800mhz";
+			clock-frequency = <800000000>;
+			#clock-cells = <0>;
+		};
+		clk_26m: clk_26m {
+			compatible = "fixed-clock";
+			clock-output-names = "clk26mhz";
+			clock-frequency = <26000000>;
+			#clock-cells = <0>;
+		};
+
+		rtc: rtc@aon {
+			compatible = "hobot,j6-rtc";
+			reg = <0x0 0x2a830000 0x0 0x10>;
+			regmap-reg = <&rtc_ctrl_reg>;
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI CPUSYS_SW0_TRIG_INTR_4 CPUSYS_SW0_TRIG_INTR_4_TRIG_TYPE>;
+			rtc-as-bin-timer;
+			clock-frequency = <32768>;
+			status = "okay";
+			parity;
+			lockstep;
+		};
+		diag: diag@safety {
+		     compatible = "hobot,diag";
+		     status = "okay";
+		};
+
+		diag_dev: diag_dev@safety {
+		     compatible = "hobot,diag_dev";
+		     status = "okay";
+		};
+
+		diag_test: diag_test@safety {
+		     compatible = "hobot,diag_test";
+		     regmap-reg = <&cpu_mp4_sys_reg>;
+		     status = "okay";
+		};
+
+		diag_heart: diag_heart@safety {
+		     compatible = "hobot,acore_mcu_heart";
+		     status = "okay";
+		};
+
+		sample_stl: sample_stl@sample {
+		     compatible = "hobot,sample_stl";
+		     reg = <0x0 0x300a0000 0x0 0xa200>;
+		     status = "okay";
+		};
+
+		hobot_regmap: hobot_regmap@safety {
+		     compatible = "hobot,hobot_fusa_regmap";
+		     status = "okay";
+		};
+
+		globaltime: globaltime {
+			compatible = "hobot,globaltime";
+			globaltime = <2>;   /* 0-systime, 1-phc, 2-rtc */
+			phc-index = <0>;
+			status = "okay";
+		};
+
+		rtc_sync: rtc_sync {
+			compatible = "hobot-pps";
+			status = "okay";
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI MCUSYS_AON_RTC_TRIGGER_PPS_INTR MCUSYS_AON_RTC_TRIGGER_PPS_INTR_TRIG_TYPE>;
+		};
+		pps_sync0: pps_sync0 {
+			compatible = "hobot-pps";
+			status = "okay";
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI MCUSYS_PPS_SYNC_INTR_0 MCUSYS_PPS_SYNC_INTR_0_TRIG_TYPE>;
+		};
+		pps_sync1: pps_sync1 {
+			compatible = "hobot-pps";
+			status = "okay";
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI MCUSYS_PPS_SYNC_INTR_1 MCUSYS_PPS_SYNC_INTR_1_TRIG_TYPE>;
+		};
+		pps_sync2: pps_sync2 {
+			compatible = "hobot-pps";
+			status = "okay";
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI MCUSYS_PPS_SYNC_INTR_2 MCUSYS_PPS_SYNC_INTR_2_TRIG_TYPE>;
+		};
+
+		mcu_eth_sync: mcu_eth_sync {
+			compatible = "hobot-pps";
+			status = "okay";
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI MCUSYS_MCU_EMAC_GPS_PPS_INTR MCUSYS_MCU_EMAC_GPS_PPS_INTR_TRIG_TYPE>;
+		};
+
+		vethernet0: vethernet@0x23560000 {
+			status = "disabled";
+			reg = <0 0x23560000 0 0x10000>;
+			interrupt-parent = <&gic>;
+			compatible = "hobot,hobot_virt_mac";
+			interrupts = <GIC_SPI MCUSYS_ETH_SBD_INTR MCUSYS_ETH_SBD_INTR_TRIG_TYPE>;
+			clocks = <&clk_6m>, <&clk_25m>, <&clk_62p5m>, <&clk_25m>;
+			clock-names = "eth_bus_clk", "eth_tx_clk", "eth_ptp_clk", "eth_mac_clk";
+			max-speed = <100>;
+			hobot,mtl-rx-config {
+					hobot,rx-queues-to-use = <1>;
+					hobot,rx-sched-sp;
+					queue0 {
+							hobot,dcb-algorithm;
+					};
+			};
+			hobot,mtl-tx-config {
+					hobot,tx-queues-to-use = <1>;
+					queue0 {
+							hobot,dcb-algorithm;
+					};
+			};
+			fixed-link {
+				speed = <100>;
+				full-duplex;
+			};
+		};
+
+		hsis0: hsis0 {
+			status = "okay";
+			compatible = "hobot,j6-hsis";
+			hsi-mode = <4>;
+			refclk-mode = <0>; /* 0:internal; 1:external; */
+			/*hsis XPCS0, XPCS1*/
+			reg = <0x0 0x33200000 0x0 0x80000>,
+				<0x0 0x33280000 0x0 0x80000>;
+			regmap-reg = <&hsi_sys_reg &hsi_eth_phy_reg &hsi_pcie_phy_reg>;
+		};
+
+		ethernet0: ethernet@0x330f0000 {
+			status = "okay";
+			compatible = "hobot,hobot_gmac";
+			/*MAC, XPCS, ETH PHY, PCIE PHY, hsis reg*/
+			reg = <0 0x330f0000 0 0x10000>;
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI HSISYS_GMAC0_INTR_0 HSISYS_GMAC0_INTR_0_TRIG_TYPE>;
+			clocks = <&clk_400m>, <&clk_25m>, <&clk_400m>, <&clk_25m>;
+			clock-names = "eth_bus_clk", "eth_tx_clk", "eth_ptp_clk", "eth_mac_clk";
+			power-domains = <&scmi_smc_pd PD_IDX_HSPERI_TOP>;
+			phy-less = <0x0>;
+			phy-mode = "sgmii";
+			local-mac-address = [ 02 50 51 00 00 02 ];
+			hobot,write-requests = <8>;
+			hobot,read-requests = <8>;
+			hobot,txpbl = <4>;
+			hobot,rxpbl = <4>;
+			hobot,pps = <0>;
+			hobot,tso = <1>;
+			hobot,vlan_ins = <1>;
+			//resets = <&rst_safty 0x0 2>;
+			hobot,force_sf_dma_mode = <1>;
+			hobot,mtl-rx-config {
+					hobot,rx-queues-to-use = <8>;
+					hobot,rx-sched-sp;
+					queue0 {
+							hobot,dcb-algorithm;
+					};
+					queue1 {
+							hobot,avb-algorithm;
+							hobot,route-ptp;
+					};
+					queue2 {
+							hobot,dcb-algorithm;
+							hobot,priority = <0x4>;
+					};
+					queue3 {
+							hobot,dcb-algorithm;
+							hobot,priority = <0x8>;
+					};
+					queue4 {
+							hobot,dcb-algorithm;
+							hobot,priority = <0x10>;
+					};
+					queue5 {
+							hobot,dcb-algorithm;
+							hobot,priority = <0x20>;
+					};
+					queue6 {
+							hobot,dcb-algorithm;
+							hobot,priority = <0x40>;
+					};
+					queue7 {
+							hobot,dcb-algorithm;
+							hobot,priority = <0x80>;
+					};
+			};
+			hobot,mtl-tx-config {
+					hobot,tx-queues-to-use = <8>;
+					queue0 {
+							hobot,dcb-algorithm;
+					};
+					queue1 {
+							hobot,avb-algorithm;
+							hobot,priority = <0x2>;
+					};
+					queue2 {
+							hobot,avb-algorithm;
+							hobot,priority = <0x4>;
+					};
+					queue3 {
+							hobot,avb-algorithm;
+							hobot,priority = <0x8>;
+					};
+					queue4 {
+							hobot,dcb-algorithm;
+					};
+					queue5 {
+							hobot,dcb-algorithm;
+					};
+					queue6 {
+							hobot,dcb-algorithm;
+					};
+					queue7 {
+							hobot,dcb-algorithm;
+					};
+			};
+		};
+
+		ethernet1: ethernet@0x33100000 {
+			status = "okay";
+			compatible = "hobot,hobot_gmac";
+			reg = <0 0x33100000 0 0x10000>;
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI HSISYS_GMAC1_INTR_0 HSISYS_GMAC1_INTR_0_TRIG_TYPE>;
+			clocks = <&clk_400m>, <&clk_25m>, <&clk_400m>, <&clk_25m>;
+			clock-names = "eth_bus_clk", "eth_tx_clk", "eth_ptp_clk", "eth_mac_clk";
+			power-domains = <&scmi_smc_pd PD_IDX_HSPERI_TOP>;
+			phy-mode = "sgmii";
+			local-mac-address = [ 02 51 52 00 00 0b ];
+			hobot,write-requests = <8>;
+			hobot,read-requests = <8>;
+			hobot,txpbl = <4>;
+			hobot,rxpbl = <4>;
+			hobot,clk_csr = <2>;
+			hobot,pps = <0>;
+			hobot,tso = <1>;
+			hobot,vlan_ins = <1>;
+			//resets = <&rst_safty 0x0 2>;
+			hobot,force_sf_dma_mode = <1>;
+			hobot,mtl-rx-config {
+					hobot,rx-queues-to-use = <1>;
+					hobot,rx-sched-sp;
+					queue0 {
+							hobot,dcb-algorithm;
+					};
+			};
+			hobot,mtl-tx-config {
+					hobot,tx-queues-to-use = <1>;
+					queue0 {
+							hobot,dcb-algorithm;
+					};
+			};
+			fixed-link {
+				speed = <1000>;
+				full-duplex;
+			};
+		};
+
+		vmmcsd_fixed: fixedregulator {
+			compatible = "regulator-fixed";
+			regulator-name = "vmmcsd_fixed";
+			regulator-min-microvolt = <3300000>;
+			regulator-max-microvolt = <3300000>;
+			regulator-always-on;
+		};
+
+		vmmcsd1_fixed: fixedregulator {
+			compatible = "regulator-fixed";
+			regulator-name = "vmmcsd1_fixed";
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <1800000>;
+			regulator-always-on;
+		};
+
+		pdma0: pdma0@39090000 {
+			status = "okay";
+			compatible = "hobot,hb-pdma-peri-dma";
+			reg = <0x0 0x39090000 0x0 0x10000>;
+			#dma-cells = <1>;
+			clocks = <&scmi_clk CLK_MCU_IDX_GATE_PERI_PDMA_APB>;
+			clock-names = "core-clk";
+			pdma,irq_num = <1>;
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI PERISYS_PDMA_CH_INTR_1 PERISYS_PDMA_CH_INTR_1_TRIG_TYPE>;
+			pdma,data-width = <64>; // 64 bytes
+			pdma,is_fix_width = <1>;
+			pdma,block_size = <4096>;
+			pdma,dma-channels = <&pdma0_channel>;
+			power-domains = <&scmi_smc_pd PD_IDX_LSPERI_TOP>;
+		};
+
+		dmac0: dma-controller@2a2e1000 {
+			status = "okay";
+			compatible = "hobot,hb-dw-axi-dma";
+			reg = <0x0 0x2a2e1000 0x0 0xf000>;
+			#dma-cells = <1>;
+			clocks = <&scmi_smc_clk CLK_IDX_GATE_MEDIA_BOTTOM_DMAC_A_0>;
+			clock-names = "core-clk";
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI 330 IRQ_TYPE_LEVEL_HIGH>, <GIC_SPI 331 IRQ_TYPE_LEVEL_HIGH>;
+			dma-channels = <2>;
+			snps,data-width = <16>; // 128 bits
+			snps,is_fix_width = <1>;
+			snps,block-size = <4194304 4194304>;
+			snps,priority = <0 1>;
+			snps,axi-max-burst-len = <16>;
+			snps,mode = "lli";
+			snps,reg_mode = <1>; //LESS_OR_EQUAL_8_CHANNELS
+		};
+
+		dmac1: dma-controller@2a2f1000 {
+			status = "okay";
+			compatible = "hobot,hb-dw-axi-dma";
+			reg = <0x0 0x2a2f1000 0x0 0xf000>;
+			#dma-cells = <1>;
+			clocks = <&scmi_smc_clk CLK_IDX_GATE_MEDIA_BOTTOM_DMAC_A_1>;
+			clock-names = "core-clk";
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI 333 IRQ_TYPE_LEVEL_HIGH>, <GIC_SPI 334 IRQ_TYPE_LEVEL_HIGH>;
+			dma-channels = <2>;
+			snps,data-width = <16>; // 128 bits
+			snps,is_fix_width = <1>;
+			snps,block-size = <4194304 4194304>;
+			snps,priority = <0 1>;
+			snps,axi-max-burst-len = <16>;
+			snps,mode = "lli";
+			snps,reg_mode = <1>; //LESS_OR_EQUAL_8_CHANNELS
+		};
+
+		mdma_test: mdma_test {
+			compatible = "hobot,hb-mdma-test";
+			status = "okay";
+			dma-num = <2>;
+			dma-channels = <2 2>;
+			dma-node = <&dmac0>, <&dmac1>;
+		};
+
+		i2s0: i2s@39480000 {
+			compatible = "hobot, j6-i2s0";
+			reg = <0x0 0x39480000 0x0 0x10000>;
+			interrupt-parent = <&gic>;
+			interrupts = <0 151 4>;
+			clocks = <&scmi_smc_clk CLK_IDX_TOP_PERI_PERI_PCM0>;
+			clock-names = "i2s-sysclk";
+			status = "disabled";
+			dmas = <&pdma0 12			/* read channel */
+					&pdma0 13	>;		/* write channel */
+			dma-names = "rx", "tx";
+			work_mode = <0>; //hal 0 //fall 1
+			fifo_depth = <32>;
+			peri_clk = <24000000 162000000 216000000 307200000 1300000000>;
+			peri_clk_num = <5>;
+			pcm_ws_len = <0>;
+			#sound-dai-cells = <0>;
+		};
+
+		i2s1: i2s@39490000 {
+			compatible = "hobot, j6-i2s1";
+			reg = <0x0 0x39490000 0x0 0x10000>;
+			interrupt-parent = <&gic>;
+			interrupts = <0 152 4>;
+			clocks = <&scmi_smc_clk CLK_IDX_TOP_PERI_PERI_PCM1>;
+			clock-names = "i2s-sysclk";
+			status = "disabled";
+			dmas = <&pdma0 14			/* read channel */
+					&pdma0 15	>;		/* write channel */
+			dma-names = "rx", "tx";
+			work_mode = <0>; //hal 0 //fall 1
+			fifo_depth = <32>;
+			pcm_ws_len = <0>;
+			#sound-dai-cells = <0>;
+		};
+
+		dummy_codec: dummy_codec {
+			compatible = "hobot,j6-dummy-codec";
+			status = "okay";
+			#sound-dai-cells = <0>;
+		};
+
+		spi0: spi@39800000 {
+			compatible = "hobot,hb-dw-spi";
+			reg-io-width = <4>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			reg = <0x0 0x39800000 0x0 0x1000>;
+			interrupts = <GIC_SPI PERISYS_SPI0_SSI_INTR PERISYS_SPI0_SSI_INTR_TRIG_TYPE>;
+			status = "okay";
+			num-cs = <2>;
+			resets = <&smc_reset RST_IDX_IP_PERI_SPIM0>,
+						<&smc_reset RST_IDX_IP_PERI_SPIM0_APB>;
+			reset-names = "spi_reset";
+			clocks = <&scmi_clk CLK_MCU_IDX_TOP_PERI_SPI_M0>;
+			clock-names = "spi_pclk";
+			power-domains = <&scmi_smc_pd PD_IDX_LSPERI_TOP>;
+			freq-pclk = <200000000>;
+			sample-delay = <1>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&peri_spi0>;
+			dmas = <&pdma0 8			/* read channel */
+					&pdma0 9	>;		/* write channel */
+			dma-names = "rx", "tx";
+			spidev@0 {
+				compatible = "rohm,dh2228fv";
+				spi-max-frequency = <50000000>;
+				reg = <0>;
+			};
+		};
+
+		spi1: spi@39810000 {
+			compatible = "hobot,hb-dw-spi";
+			reg-io-width = <4>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			reg = <0x0 0x39810000 0x0 0x1000>;
+			interrupts = <GIC_SPI PERISYS_SPI1_SSI_INTR PERISYS_SPI1_SSI_INTR_TRIG_TYPE>;
+			status = "okay";
+			num-cs = <2>;
+			resets = <&smc_reset RST_IDX_IP_PERI_SPIM1>,
+						<&smc_reset RST_IDX_IP_PERI_SPIM1_APB>;
+			reset-names = "spi_reset";
+			clocks = <&scmi_clk CLK_MCU_IDX_TOP_PERI_SPI_M1>;
+			clock-names = "spi_pclk";
+			power-domains = <&scmi_smc_pd PD_IDX_LSPERI_TOP>;
+			freq-pclk = <200000000>;
+			sample-delay = <1>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&peri_spi1>;
+			dmas = <&pdma0 10			/* read channel */
+					&pdma0 11	>;		/* write channel */
+			dma-names = "rx", "tx";
+			spidev@0 {
+				compatible = "rohm,dh2228fv";
+				spi-max-frequency = <50000000>;
+				reg = <0>;
+			};
+		};
+
+		uart1: uart@394A0000 {
+			power-domains = <&scmi_smc_pd PD_IDX_LSPERI_TOP>;
+			compatible = "snps,dw-apb-uart";
+			reg = <0x0 0x394A0000 0x0 0x10000>;
+			reg-shift = <2>;
+			reg-io-width = <4>;
+			interrupts = <GIC_SPI PERISYS_UART0_INTR PERISYS_UART0_INTR_TRIG_TYPE>;
+			clock-frequency = <200000000>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&peri_uart0>;
+			dmas = <&pdma0 0>, <&pdma0 1>;
+			dma-names = "rx", "tx";
+			module-id = <ModuleId_Uart1>;
+			status = "okay";
+		};
+
+		uart2: uart@394C0000 {
+			power-domains = <&scmi_smc_pd PD_IDX_LSPERI_TOP>;
+			compatible = "snps,dw-apb-uart";
+			reg = <0x0 0x394C0000 0x0 0x10000>;
+			reg-shift = <2>;
+			reg-io-width = <4>;
+			interrupts = <GIC_SPI PERISYS_UART2_INTR PERISYS_UART2_INTR_TRIG_TYPE>;
+			clock-frequency = <200000000>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&peri_uart2>;
+			module-id = <ModuleId_Uart2>;
+			status = "disabled";
+		};
+
+		uart3: uart@394D0000 {
+			power-domains = <&scmi_smc_pd PD_IDX_LSPERI_TOP>;
+			compatible = "snps,dw-apb-uart";
+			reg = <0x0 0x394D0000 0x0 0x10000>;
+			reg-shift = <2>;
+			reg-io-width = <4>;
+			interrupts = <GIC_SPI PERISYS_UART3_INTR PERISYS_UART3_INTR_TRIG_TYPE>;
+			clock-frequency = <200000000>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&peri_uart3>;
+			module-id = <ModuleId_Uart2>;
+			status = "disabled";
+		};
+
+		clk_sdmain: clk_sdmain {
+			compatible = "fixed-clock";
+			clock-output-names = "sdmain-200mhz";
+			clock-frequency = <200000000>;
+			#clock-cells = <0>;
+		};
+
+		clk_sdm: clk_sdm {
+			compatible = "fixed-clock";
+			clock-output-names = "sdm-200mhz";
+			clock-frequency = <200000000>;
+			#clock-cells = <0>;
+		};
+
+		watchdog0: wdt@30100000 {
+			status = "okay";
+			compatible = "snps,hb_wdt";
+			reg = <0x0 0x30100000 0x0 0x1000>;
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI CPUSYS_CLUSTER_MP4_WWDT_WDT_INTR_0 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI CPUSYS_CLUSTER_MP4_WWDT_SYS_RST_INTR_0 IRQ_TYPE_EDGE_RISING>;
+			clocks = <&scmi_smc_clk CLK_IDX_TOP_CPU0_TIMER_WDT>;
+			resets = <&smc_reset RST_IDX_IP_CPU0_WWDT_PAUSE0>,
+					<&smc_reset RST_IDX_IP_CPU0_WWDT_0>;
+			snps,mode = "sw";
+			usage = "default";
+			timeout = <20648>;
+			moduleid-ofst = <4>;
+			regmap-reg = <&cpu_mp4_sys_reg>;
+		};
+
+		watchdog1: wdt@30110000 {
+			status = "okay";
+			compatible = "snps,hb_wdt";
+			reg = <0x0 0x30110000 0x0 0x1000>;
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI CPUSYS_CLUSTER_MP4_WWDT_WDT_INTR_1 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI CPUSYS_CLUSTER_MP4_WWDT_SYS_RST_INTR_1 IRQ_TYPE_EDGE_RISING>;
+			clocks = <&scmi_smc_clk CLK_IDX_TOP_CPU0_TIMER_WDT>;
+			resets = <&smc_reset RST_IDX_IP_CPU0_WWDT_PAUSE1>,
+					<&smc_reset RST_IDX_IP_CPU0_WWDT_1>;
+			snps,mode = "sw";
+			usage = "irq_mon";
+			timeout = <161>;
+			moduleid-ofst = <5>;
+			regmap-reg = <&cpu_mp4_sys_reg>;
+		};
+
+		watchdog2: wdt@30120000 {
+			status = "okay";
+			compatible = "snps,hb_wdt";
+			reg = <0x0 0x30120000 0x0 0x1000>;
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI CPUSYS_CLUSTER_MP4_WWDT_WDT_INTR_2 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI CPUSYS_CLUSTER_MP4_WWDT_SYS_RST_INTR_2 IRQ_TYPE_EDGE_RISING>;
+			clocks = <&scmi_smc_clk CLK_IDX_TOP_CPU0_TIMER_WDT>;
+			resets = <&smc_reset RST_IDX_IP_CPU0_WWDT_PAUSE2>,
+					<&smc_reset RST_IDX_IP_CPU0_WWDT_2>;
+			snps,mode = "sw";
+			usage = "kthread_mon";
+			timeout = <5162>;
+			moduleid-ofst = <6>;
+			regmap-reg = <&cpu_mp4_sys_reg>;
+		};
+
+		watchdog3: wdt@30130000 {
+			status = "okay";
+			compatible = "snps,hb_wdt";
+			reg = <0x0 0x30130000 0x0 0x1000>;
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI CPUSYS_CLUSTER_MP4_WWDT_WDT_INTR_3 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI CPUSYS_CLUSTER_MP4_WWDT_SYS_RST_INTR_3 IRQ_TYPE_EDGE_RISING>;
+			clocks = <&scmi_smc_clk CLK_IDX_TOP_CPU0_TIMER_WDT>;
+			resets = <&smc_reset RST_IDX_IP_CPU0_WWDT_PAUSE3>,
+					<&smc_reset RST_IDX_IP_CPU0_WWDT_3>;
+			snps,mode = "sw";
+			usage = "default";
+			timeout = <20648>;
+			moduleid-ofst = <7>;
+			regmap-reg = <&cpu_mp4_sys_reg>;
+		};
+
+		watchdog4: wdt@308E0000 {
+			status = "okay";
+			compatible = "snps,hb_wdt";
+			reg = <0x0 0x308E0000 0x0 0x1000>;
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI CPUSYS_CLUSTER_MP2_WWDT_WDT_INTR_0 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI CPUSYS_CLUSTER_MP2_WWDT_SYS_RST_INTR_0 IRQ_TYPE_EDGE_RISING>;
+			clocks = <&scmi_smc_clk CLK_IDX_TOP_CPU1_TIMER_WDT>;
+			resets = <&smc_reset RST_IDX_IP_CPU1_WWDT_PAUSE0>,
+					<&smc_reset RST_IDX_IP_CPU1_WWDT_0>;
+			snps,mode = "sw";
+			usage = "default";
+			timeout = <20648>;
+			moduleid-ofst = <8>;
+			regmap-reg = <&cpu_mp2_sys_reg>;
+		};
+
+		watchdog5: wdt@308F0000 {
+			status = "okay";
+			compatible = "snps,hb_wdt";
+			reg = <0x0 0x308F0000 0x0 0x1000>;
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI CPUSYS_CLUSTER_MP2_WWDT_WDT_INTR_1 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI CPUSYS_CLUSTER_MP2_WWDT_SYS_RST_INTR_1 IRQ_TYPE_EDGE_RISING>;
+			clocks = <&scmi_smc_clk CLK_IDX_TOP_CPU1_TIMER_WDT>;
+			resets = <&smc_reset RST_IDX_IP_CPU1_WWDT_PAUSE1>,
+					<&smc_reset RST_IDX_IP_CPU1_WWDT_1>;
+			snps,mode = "sw";
+			usage = "default";
+			timeout = <20648>;
+			moduleid-ofst = <9>;
+			regmap-reg = <&cpu_mp2_sys_reg>;
+		};
+
+		mmc0: sdhc@0x394E0000 {
+			power-domains = <&scmi_smc_pd PD_IDX_LSPERI_TOP>;
+			status = "okay";
+			compatible = "hobot,sd4hc";
+			reg = <0x0 0x394E0000 0x0 0x10000>;
+			interrupt-parent = <&gic>;
+			interrupts = <0 PERISYS_SDEMMC0_INTR PERISYS_SDEMMC0_INTR_TRIG_TYPE>;
+//			pinctrl-names = "default";
+//			pinctrl-0 = <&peri_sd>;
+			resets = <&scmi_reset RST_MCU_IDX_EXTIO_PREI_RST_O>, <&scmi_reset RST_MCU_IDX_IP_PERI_SDEMMC0_MAIN>, <&scmi_reset RST_MCU_IDX_IP_PERI_SDEMMC0_SDM>;
+			reset-names = "rst_peri_o", "rst_main", "rst_sdm";
+			clocks = <&clk_sdmain>, <&clk_sdm>;
+			clock-names = "clk_main", "clk_sdm";
+			sdhci-caps-mask = <0xffffffff 0xffffffff>;
+			sdhci-caps = <0x00000070 0x546e0000>; //for eMMC
+			max-frequency = <200000000>;
+			clock-frequency = <200000000>;
+			bus-width = <8>; //for eMMC
+			cap-mmc-highspeed;
+//			mmc-ddr-1_8v;
+			mmc-hs200-1_8v;
+			mmc-hs400-1_8v;
+//			supports-cqe;
+			no-sdio;
+			no-sd;
+			non-removable;
+//			wp-inverted; //for FPGA wp active high
+			cdns,phy-input-delay-legacy = <1>;
+			cdns,phy-input-delay-mmc-highspeed = <15>;
+			cdns,phy-input-delay-mmc-ddr = <25>;
+			cdns,phy-dll-delay-strobe = <18>;
+			cdns,phy-dll-delay-sdclk = <53>;
+			cdns,phy-dll-delay-sdclk-hsmmc = <31>;
+			//power-domains = <&pmu PD_PERISYS>;
+			vmmc-supply = <&vmmcsd_fixed>;
+			vqmmc-supply = <&vmmcsd1_fixed>;
+			vddio-supply = <&vmmcsd1_fixed>;
+		};
+
+		ufs: ufs@0x39410000 {
+			power-domains = <&scmi_smc_pd PD_IDX_LSPERI_TOP>;
+			status = "okay";
+			compatible = "hobot,j6-ufshc";
+			reg = <0 0x39410000 0 0x10000>,
+					<0x0 0x39010000 0x0 0x1000>,    // ufs sys reg
+					<0x0 0x39000000 0x0 0x1000>;    // ufs clk top
+			interrupt-parent = <&gic>;
+			interrupts = <0 PERISYS_UFSHC_S_INTR PERISYS_UFSHC_S_INTR_TRIG_TYPE>;
+			ref-clk-freq = <26000000>;
+			lanes-per-direction = <2>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&peri_ufs>;
+		};
+
+		hobot_pcie_rc0: pcie@0x330a0000 {
+			status = "okay";
+			device_type = "pci";
+			compatible = "hobot,pcie-rc";
+			reg = <0x0 0x34000000 0x0 0x400000>, /* dbi registers */
+			      <0x0 0x330a0000 0x0 0x10000>, /* pcie apb */
+			      <0x0 0x330d0000 0x0 0x10000>, /* pcie apb phy */
+			      <0x0 0x33c00000 0x0 0x20000>, /* pcie phy */
+			      <0x0 0x33000000 0x0 0x20000>, /* hsi sys reg */
+			      <0x80 0x0 0x0 0x2000>; /* PCI config space */
+			reg-names = "dbi", "apb", "apb_phy", "phy", "hsi", "config";
+			#address-cells = <3>;
+			#size-cells = <2>;
+			linux,pci-domain = <0>;
+			bus-range = <0x1 0x3f>;
+			ranges = <0x02000000 0 0x80002000 0x80 0x2000 0 0x1fffe000>;
+			interrupts = <0 29 0x4>, <0 30 0x4>, <0 31 0x4>, <0 32 0x4>, /* inta, intb, intc, intd */
+			             <0 33 0x4>, <0 34 0x4>, <0 35 0x4>, <0 36 0x4>, /* edma0 - edma3 */
+			             <0 37 0x4>, <0 38 0x4>, <0 39 0x4>, <0 40 0x4>, /* edma4 - edma7 */
+			             <0 41 0x4>, <0 42 0x4>, <0 43 0x4>, <0 44 0x4>, /* edma8 - edma11 */
+			             <0 45 0x4>, <0 46 0x4>, <0 47 0x4>, <0 48 0x4>; /* edma12 - edma15 */
+			#interrupt-cells = <1>;
+			max-link-speed = <4>;
+			num-lanes = <2>;
+			resets = <&scmi_reset RST_MCU_IDX_IP_HSI_PCIE0_PE>,
+					 <&scmi_reset RST_MCU_IDX_IP_HSI_PCIE0_BUTTON>,
+					 <&scmi_reset RST_MCU_IDX_IP_HSI_PCIE0_POWER_UP>,
+					 <&scmi_reset RST_MCU_IDX_IP_HSI_PCIE0_APB>,
+					 <&scmi_reset RST_MCU_IDX_IP_HSI_PCIE0_NOC>;
+			reset-names = "pe", "button", "powerup", "apb", "noc";
+			clocks = <&scmi_clk CLK_MCU_IDX_TOP_HSI_PCIE0_AUX>;
+			clock-names = "aux";
+			power-domains = <&scmi_smc_pd PD_IDX_HSPERI_TOP>;
+			refclk-mode = <1>; /* 0:internal; 1:CC; 2:SRNS; 3:SRIS; */
+			ctrl-index = <0>;
+			order-control = <0x3>;
+			msi-map = <0x0 &its0 0x0 0x4000>;
+			iommu-map = <0x0 &hsi_smmu 0x0 0x4000>;
+			iommus = <&hsi_smmu 0x101>;
+			its-targets = <0x29c5 0>;
+			stl-bar-region = <&pcie0_func0_bar4_reserved>;
+		};
+
+		hobot_pcie_rc1: pcie@0x330b0000 {
+			status = "disabled";
+			device_type = "pci";
+			compatible = "hobot,pcie-rc";
+			reg = <0x0 0x34400000 0x0 0x400000>, /* dbi registers */
+			      <0x0 0x330b0000 0x0 0x10000>, /* pcie apb */
+			      <0x0 0x33000000 0x0 0x20000>, /* hsi sys reg */
+			      <0xc0 0x0 0x0 0x2000>; /* PCI config space */
+			reg-names = "dbi", "apb", "hsi", "config";
+			#address-cells = <3>;
+			#size-cells = <2>;
+			linux,pci-domain = <0>;
+			bus-range = <0x40 0x7f>;
+			ranges = <0x02000000 0 0xc0002000 0xc0 0x2000 0 0x1fffe000>;
+			interrupts = <0 49 0x4>, <0 50 0x4>, <0 51 0x4>, <0 52 0x4>, /* inta, intb, intc, intd */
+			             <0 53 0x4>, <0 54 0x4>, <0 55 0x4>, <0 56 0x4>, /* edma0 - edma3 */
+			             <0 57 0x4>, <0 58 0x4>, <0 59 0x4>, <0 60 0x4>, /* edma4 - edma7 */
+			             <0 61 0x4>, <0 62 0x4>, <0 63 0x4>, <0 64 0x4>, /* edma8 - edma11 */
+			             <0 65 0x4>, <0 66 0x4>, <0 67 0x4>, <0 68 0x4>; /* edma12 - edma15 */
+			#interrupt-cells = <1>;
+			max-link-speed = <1>;
+			num-lanes = <2>;
+			resets = <&scmi_reset RST_MCU_IDX_IP_HSI_PCIE1_PE>,
+					 <&scmi_reset RST_MCU_IDX_IP_HSI_PCIE1_BUTTON>,
+					 <&scmi_reset RST_MCU_IDX_IP_HSI_PCIE1_POWER_UP>,
+					 <&scmi_reset RST_MCU_IDX_IP_HSI_PCIE1_APB>,
+					 <&scmi_reset RST_MCU_IDX_IP_HSI_PCIE1_NOC>;
+			reset-names = "pe", "button", "powerup", "apb", "noc";
+			clocks = <&scmi_clk CLK_MCU_IDX_TOP_HSI_PCIE1_AUX>;
+			clock-names = "aux";
+			power-domains = <&scmi_smc_pd PD_IDX_HSPERI_TOP>;
+			refclk-mode = <1>; /* 0:internal; 1:CC; 2:SRNS; 3:SRIS; */
+			ctrl-index = <1>;
+			order-control = <0x3>;
+			msi-map = <0x4000 &its1 0x4000 0x4000>;
+			iommu-map = <0x4000 &hsi_smmu 0x4000 0x4000>;
+			iommus = <&hsi_smmu 0x8001>;
+			its-targets = <0x29c7 0>;
+			stl-bar-region = <&pcie1_func0_bar4_reserved>;
+		};
+
+		hobot_pcie_ep0: ep@0x330a0000 {
+			status = "okay";
+			compatible = "hobot,pcie-ep";
+			reg = <0x0 0x34000000 0x0 0x400000>, /* dbi registers */
+			      <0x0 0x330a0000 0x0 0x10000>, /* pcie apb */
+			      <0x0 0x330d0000 0x0 0x10000>, /* apb phy reg */
+			      <0x0 0x33c00000 0x0 0x20000>, /* pcie phy */
+			      <0x0 0x33000000 0x0 0x20000>, /* hsi sys reg */
+			      <0x80 0x0 0x0 0x20000000>; /* PCI address space */
+			reg-names = "dbi", "apb", "apb_phy", "phy", "hsi", "addr_space";
+			interrupts = <0 29 0x4>, <0 30 0x4>, <0 31 0x4>, <0 32 0x4>, /* inta, intb, intc, intd */
+			             <0 33 0x4>, <0 34 0x4>, <0 35 0x4>, <0 36 0x4>, /* edma0 - edma3 */
+			             <0 37 0x4>, <0 38 0x4>, <0 39 0x4>, <0 40 0x4>, /* edma4 - edma7 */
+			             <0 41 0x4>, <0 42 0x4>, <0 43 0x4>, <0 44 0x4>, /* edma8 - edma11 */
+			             <0 45 0x4>, <0 46 0x4>, <0 47 0x4>, <0 48 0x4>; /* edma12 - edma15 */
+			max-link-speed = <4>;
+			num-lanes = <2>;
+			resets = <&scmi_reset RST_MCU_IDX_IP_HSI_PCIE0_PE>,
+					 <&scmi_reset RST_MCU_IDX_IP_HSI_PCIE0_BUTTON>,
+					 <&scmi_reset RST_MCU_IDX_IP_HSI_PCIE0_POWER_UP>,
+					 <&scmi_reset RST_MCU_IDX_IP_HSI_PCIE0_APB>,
+					 <&scmi_reset RST_MCU_IDX_IP_HSI_PCIE0_NOC>;
+			reset-names = "pe", "button", "powerup", "apb", "noc";
+			clocks = <&scmi_clk CLK_MCU_IDX_TOP_HSI_PCIE0_AUX>;
+			clock-names = "aux";
+			power-domains = <&scmi_smc_pd PD_IDX_HSPERI_TOP>;
+			refclk-mode = <1>; /* 0:internal; 1:CC; 2:SRNS; 3:SRIS; */
+			ctrl-index = <0>;
+			order-control = <0x3>;
+			msi-parent = <&its0 0x0>;
+			iommus = <&hsi_smmu 0x100>;
+			its-targets = <0x29c5 0>;
+			stl-bar-region = <&pcie0_func0_bar4_reserved>;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			#reg-cells = <4>;
+			fun0 {
+				status = "okay";
+				compatible = "pcie,function";
+				fun-id = <0>;
+				msi-parent = <&its0 0x101>;
+				iommus = <&hsi_smmu 0x101>;
+				hdma-channels = <0x1f>;
+				bar1-region = <&pcie0_bar1_region>;
+				bar2-region = <&pcie0_func0_bar2_reserved>;
+				bar4-region = <&pcie0_func0_bar4_reserved>;
+			};
+			fun1 {
+				status = "disabled";
+				compatible = "pcie,function";
+				fun-id = <1>;
+				msi-parent = <&its0 0x102>;
+				iommus = <&hsi_smmu 0x102>;
+				hdma-channels = <0x20>;
+				bar1-region = <&pcie0_bar1_region>;
+				bar2-region = <&pcie0_func1_bar2_reserved>;
+				bar4-region = <&pcie0_func1_bar4_region>;
+			};
+			fun2 {
+				status = "disabled";
+				compatible = "pcie,function";
+				fun-id = <2>;
+				msi-parent = <&its0 0x103>;
+				iommus = <&hsi_smmu 0x103>;
+				hdma-channels = <0xc0>;
+				bar1-region = <&pcie0_bar1_region>;
+				bar2-region = <&pcie0_func2_bar2_reserved>;
+				bar4-region = <&pcie0_func2_bar4_region>;
+			};
+		};
+
+		hobot_pcie_ep1: ep@0x330b0000 {
+			status = "disabled";
+			compatible = "hobot,pcie-ep";
+			reg = <0x0 0x34400000 0x0 0x400000>, /* dbi registers */
+			      <0x0 0x330b0000 0x0 0x10000>, /* pcie apb */
+			      <0x0 0x33000000 0x0 0x20000>, /* hsi sys reg */
+			      <0xc0 0x0 0x0 0x20000000>; /* PCI address space */
+			reg-names = "dbi", "apb", "hsi", "addr_space";
+			interrupts = <0 49 0x4>, <0 50 0x4>, <0 51 0x4>, <0 52 0x4>, /* inta, intb, intc, intd */
+			             <0 53 0x4>, <0 54 0x4>, <0 55 0x4>, <0 56 0x4>, /* edma0 - edma3 */
+			             <0 57 0x4>, <0 58 0x4>, <0 59 0x4>, <0 60 0x4>, /* edma4 - edma7 */
+			             <0 61 0x4>, <0 62 0x4>, <0 63 0x4>, <0 64 0x4>, /* edma8 - edma11 */
+			             <0 65 0x4>, <0 66 0x4>, <0 67 0x4>, <0 68 0x4>; /* edma12 - edma15 */
+			max-link-speed = <1>;
+			num-lanes = <1>;
+			resets = <&scmi_reset RST_MCU_IDX_IP_HSI_PCIE1_PE>,
+					 <&scmi_reset RST_MCU_IDX_IP_HSI_PCIE1_BUTTON>,
+					 <&scmi_reset RST_MCU_IDX_IP_HSI_PCIE1_POWER_UP>,
+					 <&scmi_reset RST_MCU_IDX_IP_HSI_PCIE1_APB>,
+					 <&scmi_reset RST_MCU_IDX_IP_HSI_PCIE1_NOC>;
+			reset-names = "pe", "button", "powerup", "apb", "noc";
+			clocks = <&scmi_clk CLK_MCU_IDX_TOP_HSI_PCIE1_AUX>;
+			clock-names = "aux";
+			power-domains = <&scmi_smc_pd PD_IDX_HSPERI_TOP>;
+			refclk-mode = <1>; /* 0:internal; 1:CC; 2:SRNS; 3:SRIS; */
+			ctrl-index = <1>;
+			order-control = <0x3>;
+			msi-parent = <&its1 0x0>;
+			iommus = <&hsi_smmu 0x8000>;
+			its-targets = <0x29c7 0>;
+			stl-bar-region = <&pcie1_func0_bar4_reserved>;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			#reg-cells = <4>;
+			fun0 {
+				status = "disabled";
+				compatible = "pcie,function";
+				fun-id = <0>;
+				msi-parent = <&its1 0x8001>;
+				iommus = <&hsi_smmu 0x8001>;
+				hdma-channels = <0x1f>;
+				bar1-region = <&pcie1_bar1_region>;
+				bar2-region = <&pcie1_func0_bar2_reserved>;
+				bar4-region = <&pcie1_func0_bar4_reserved>;
+			};
+			fun1 {
+				status = "disabled";
+				compatible = "pcie,function";
+				fun-id = <1>;
+				msi-parent = <&its1 0x8002>;
+				iommus = <&hsi_smmu 0x8002>;
+				hdma-channels = <0x20>;
+				bar1-region = <&pcie1_bar1_region>;
+				bar2-region = <&pcie1_func1_bar2_reserved>;
+				bar4-region = <&pcie1_func1_bar4_region>;
+			};
+			fun2 {
+				status = "disabled";
+				compatible = "pcie,function";
+				fun-id = <2>;
+				msi-parent = <&its1 0x8003>;
+				iommus = <&hsi_smmu 0x8003>;
+				hdma-channels = <0xc0>;
+				bar1-region = <&pcie1_bar1_region>;
+				bar2-region = <&pcie1_func2_bar2_reserved>;
+				bar4-region = <&pcie1_func2_bar4_region>;
+			};
+		};
+		usb: usb@39820000 {
+			compatible = "hobot,journey6-dwc3";
+			#address-cells = <2>;
+			#size-cells = <2>;
+			ranges;
+			status = "okay";
+			power-domains = <&scmi_smc_pd PD_IDX_LSPERI_TOP>;
+
+			dwc3: dwc3@39820000 {
+				compatible = "snps,dwc3";
+				reg = <0x0 0x39820000 0x0 0x100000>;
+				power-domains = <&scmi_smc_pd PD_IDX_LSPERI_TOP>;
+				interrupts = <0 PERISYS_USB_INTR PERISYS_USB_INTR_TRIG_TYPE>;
+				/* dr_mode = "host"; */
+				phy_type = "utmi";
+				maximum-speed = "high-speed";
+				snps,dis_u2_susphy_quirk;
+				status = "okay";
+			};
+		};
+
+		usb_phy: usb_phy@39400000 {
+			compatible = "hobot,usb-hs-phy";
+			reg = <0x0 0x39400000 0x0 0x3c>;
+			reg-names = "sysctrl";
+			power-domains = <&scmi_smc_pd PD_IDX_LSPERI_TOP>;
+		};
+		i2c0: i2c@39420000 {
+			power-domains = <&scmi_smc_pd PD_IDX_LSPERI_TOP>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			compatible = "snps,designware-i2c";
+			reg = <0x0 0x39420000 0x0 0x10000>;
+			clocks = <&scmi_clk CLK_MCU_IDX_TOP_PERI_I2C0>;
+			clock-names = "apb_pclk";
+			interrupts = <GIC_SPI PERISYS_I2C0_INTR PERISYS_I2C0_INTR_TRIG_TYPE>;
+			clock-frequency = <400000>;
+			i2c-sda-hold-time-ns = <50>;
+			pinctrl-names = "default", "gpio";
+			pinctrl-0 = <&cam_i2c0>;
+			pinctrl-1 = <&cam_i2c0_gpio>;
+			scl-gpios = <&cam_port0 8 GPIO_ACTIVE_HIGH>;
+			sda-gpios = <&cam_port0 9 GPIO_ACTIVE_HIGH>;
+			i2c-gpios = <464 465>;
+			module-id = <ModuleId_I2c0>;
+			status = "okay";
+		};
+
+		i2c1: i2c@39430000 {
+			power-domains = <&scmi_smc_pd PD_IDX_LSPERI_TOP>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			compatible = "snps,designware-i2c";
+			reg = <0x0 0x39430000 0x0 0x10000>;
+			clocks = <&scmi_clk CLK_MCU_IDX_TOP_PERI_I2C1>;
+			clock-names = "apb_pclk";
+			interrupts = <GIC_SPI PERISYS_I2C1_INTR PERISYS_I2C1_INTR_TRIG_TYPE>;
+			clock-frequency = <400000>;
+			i2c-sda-hold-time-ns = <50>;
+			pinctrl-names = "default", "gpio";
+			pinctrl-0 = <&cam_i2c1>;
+			pinctrl-1 = <&cam_i2c1_gpio>;
+			scl-gpios = <&cam_port0 10 GPIO_ACTIVE_HIGH>;
+			sda-gpios = <&cam_port0 11 GPIO_ACTIVE_HIGH>;
+			i2c-gpios = <466 467>;
+			module-id = <ModuleId_I2c1>;
+			status = "okay";
+		};
+
+		i2c2: i2c@39440000 {
+			power-domains = <&scmi_smc_pd PD_IDX_LSPERI_TOP>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			compatible = "snps,designware-i2c";
+			reg = <0x0 0x39440000 0x0 0x10000>;
+			clocks = <&scmi_clk CLK_MCU_IDX_TOP_PERI_I2C2>;
+			clock-names = "apb_pclk";
+			interrupts = <GIC_SPI PERISYS_I2C2_INTR PERISYS_I2C2_INTR_TRIG_TYPE>;
+			clock-frequency = <400000>;
+			i2c-sda-hold-time-ns = <50>;
+			pinctrl-names = "default", "gpio";
+			pinctrl-0 = <&cam_i2c2>;
+			pinctrl-1 = <&cam_i2c2_gpio>;
+			scl-gpios = <&cam_port0 12 GPIO_ACTIVE_HIGH>;
+			sda-gpios = <&cam_port0 13 GPIO_ACTIVE_HIGH>;
+			i2c-gpios = <468 469>;
+			module-id = <ModuleId_I2c2>;
+			status = "okay";
+		};
+
+		i2c3: i2c@39450000 {
+			power-domains = <&scmi_smc_pd PD_IDX_LSPERI_TOP>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			compatible = "snps,designware-i2c";
+			reg = <0x0 0x39450000 0x0 0x10000>;
+			clocks = <&scmi_clk CLK_MCU_IDX_TOP_PERI_I2C3>;
+			clock-names = "apb_pclk";
+			interrupts = <GIC_SPI PERISYS_I2C3_INTR PERISYS_I2C3_INTR_TRIG_TYPE>;
+			clock-frequency = <400000>;
+			i2c-sda-hold-time-ns = <50>;
+			pinctrl-names = "default", "gpio";
+			pinctrl-0 = <&cam_i2c3>;
+			pinctrl-1 = <&cam_i2c3_gpio>;
+			scl-gpios = <&cam_port0 14 GPIO_ACTIVE_HIGH>;
+			sda-gpios = <&cam_port0 15 GPIO_ACTIVE_HIGH>;
+			i2c-gpios = <470 471>;
+			module-id = <ModuleId_I2c3>;
+			status = "okay";
+		};
+
+		i2c4: i2c@39460000 {
+			power-domains = <&scmi_smc_pd PD_IDX_LSPERI_TOP>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			compatible = "snps,designware-i2c";
+			reg = <0x0 0x39460000 0x0 0x10000>;
+			clocks = <&scmi_clk CLK_MCU_IDX_TOP_PERI_I2C4>;
+			clock-names = "apb_pclk";
+			interrupts = <GIC_SPI PERISYS_I2C4_INTR PERISYS_I2C4_INTR_TRIG_TYPE>;
+			clock-frequency = <400000>;
+			i2c-sda-hold-time-ns = <50>;
+			pinctrl-names = "default", "gpio";
+			pinctrl-0 = <&cam_i2c4>;
+			pinctrl-1 = <&cam_i2c4_gpio>;
+			scl-gpios = <&cam_port0 16 GPIO_ACTIVE_HIGH>;
+			sda-gpios = <&cam_port0 17 GPIO_ACTIVE_HIGH>;
+			i2c-gpios = <472 473>;
+			module-id = <ModuleId_I2c4>;
+			status = "okay";
+		};
+
+		i2c5: i2c@39470000 {
+			power-domains = <&scmi_smc_pd PD_IDX_LSPERI_TOP>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			compatible = "snps,designware-i2c";
+			reg = <0x0 0x39470000 0x0 0x10000>;
+			clocks = <&scmi_clk CLK_MCU_IDX_TOP_PERI_I2C5>;
+			clock-names = "apb_pclk";
+			interrupts = <GIC_SPI PERISYS_I2C5_INTR PERISYS_I2C5_INTR_TRIG_TYPE>;
+			clock-frequency = <400000>;
+			i2c-sda-hold-time-ns = <50>;
+			pinctrl-names = "default", "gpio";
+			pinctrl-0 = <&peri_i2c5>;
+			pinctrl-1 = <&peri_i2c5_gpio>;
+			scl-gpios = <&peri_port0 15 GPIO_ACTIVE_HIGH>;
+			sda-gpios = <&peri_port0 16 GPIO_ACTIVE_HIGH>;
+			i2c-gpios = <495 496>;
+			module-id = <ModuleId_I2c5>;
+			status = "okay";
+		};
+
+		bpu_stl0: bpu_stl@0x28107000 {
+			compatible = "hobot,hobot-bpu-stl";
+			reg = <0x0 0x28106000 0x0 0x02000>,
+				  <0x0 0x2810A000 0x0 0x02000>,
+				  <0x0 0x2810E000 0x0 0x02000>;
+			reg-names = "hp", "role0", "role1";
+			id = <0>;
+			status = "okay";
+		};
+
+		bpu_hp0: bpu_hp@28100000 {
+			compatible = "hobot,hobot-bpu-hp";
+			reg = <0x0 0x28100000 0x0 0x06000>;
+			/*
+			iommus = <&bpu_smmu 0x1>;
+			iommu-cfgs = <0x304>, <0x308>;
+			sid-reg-base = <0x28100000 0x1000>;
+			indirect-reserved-num = <1>;
+			indirect-reserved-iova = <0x0 0x9A000000 0x0 0x6000000>;
+			indirect-reserved-paddr = <0x0 0x9A000000 0x0 0x6000000>;
+			*/
+		};
+
+		bpu0: bpu@28108000 {
+			compatible = "hobot,hobot-bpu";
+			reg = <0x0 0x28108000 0x0 0x01000>;
+			interrupts = <GIC_SPI BPUSYS_BPU30_VM0_HOST_TASK_STATUS_REPORT_INTR_0 BPUSYS_BPU30_VM0_HOST_TASK_STATUS_REPORT_INTR_0_TRIG_TYPE>;
+			id = <0>;
+			reg-io-width = <4>;
+			reg-shift = <2>;
+			iommus = <&bpu_smmu 0x2>;
+			iommu-cfgs = <0x30C>, <0x310>;
+			iommu_same_sid = <1>;
+			sid-reg-base = <0x28100000 0x1000>;
+			power-domains = <&scmi_smc_pd PD_IDX_BPU_CLUST0_TOP>;
+			clocks = <&scmi_clk CLK_IDX_TOP_BPU_BPU_1X_D2>;
+			clock-names = "bpu_clk0";
+			resets = <&scmi_reset RST_MCU_IDX_IP_BPU_BPU_TOP_IP>;
+			reset-names = "bpu_rst";
+			hyper = <&bpu_hp0>;
+			stl = <&bpu_stl0>;
+			mbox-names = "mbox-chan";
+			mboxes = <&mailbox2 0 0 4>;
+			ipc_instance = <32>;
+			status = "okay";
+		};
+
+		bpu1: bpu@2810C000 {
+			compatible = "hobot,hobot-bpu";
+			reg = <0x0 0x2810C000 0x0 0x01000>;
+			interrupts = <GIC_SPI BPUSYS_BPU30_VM1_HOST_TASK_STATUS_REPORT_INTR_0 BPUSYS_BPU30_VM1_HOST_TASK_STATUS_REPORT_INTR_0_TRIG_TYPE>;
+			id = <1>;
+			reg-io-width = <4>;
+			reg-shift = <2>;
+			iommus = <&bpu_smmu 0x3>;
+			iommu-cfgs = <0x314>, <0x318>;
+			iommu_same_sid = <1>;
+			sid-reg-base = <0x28100000 0x1000>;
+			power-domains = <&scmi_smc_pd PD_IDX_BPU_CLUST0_TOP>;
+			clocks = <&scmi_dvfs PERF_IDX_BPU0_DFS>;
+			clock-names = "bpu_clk0";
+			hyper = <&bpu_hp0>;
+			stl = <&bpu_stl0>;
+			mbox-names = "mbox-chan";
+			mboxes = <&mailbox3 0 0 4>;
+			ipc_instance = <33>;
+			status = "disabled";
+		};
+
+		gpu: gpu@26000000 {
+			status = "okay";
+			compatible = "arm,mali-ptm";
+			ranges;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			power-domains = <&scmi_smc_pd PD_IDX_GPU_TOP>;
+
+			/*gpu  bus AXI-A */
+			gpu_interface: gpu_interface@26000000 {
+				status = "okay";
+				compatible = "arm,mali-ptm-interface";
+				ranges = <0x0 0x0 0x0 0x26000000 0x0 0x2e0000>;
+				reg = <0x0 0x26000000 0x0 0x2e0000>;
+				#address-cells = <2>;
+				#size-cells = <2>;
+
+				gpu_system: gpu_system@0 {
+					status = "okay";
+					compatible = "arm,mali-gpu-system";
+					reg = <0x0 0x0 0x0 0x10000>;
+				};
+				gpu_assign: gpu_assign@10000 {
+					status = "okay";
+					compatible = "arm,mali-gpu-assign";
+					reg = <0x0 0x10000 0x0 0x10000>;
+				};
+				gpu_resource_group: gpu_resource_group@a0000 {
+					status = "okay";
+					compatible = "arm,mali-gpu-resource-group";
+					reg = <0x0 0xa0000 0x0 0x10000>;
+					partition_control = <&gpu_partition_control_a_0>;
+					partition_config = <&gpu_partition_config_a_0>;
+					interrupts = <0 16 4>;
+					/* PTM_GROUP_IRQ is a message signalling interrupt
+					* one per group controlled by PTM_GROUP register page */
+					interrupt-names = "PTM_GROUP_IRQ";
+				};
+				gpu_partition_config_a_0: gpu_partition_config@20000 {
+					status = "okay";
+					compatible = "arm,mali-gpu-partition-config";
+					reg = <0x0 0x20000 0x0 0x10000>;
+				};
+				gpu_partition_control_a_0: gpu_partition_control@30000 {
+					status = "okay";
+					compatible = "arm,mali-gpu-partition-control";
+					reg = <0x0 0x30000 0x0 0x10000>;
+					interrupts = <0 17 4>;
+					/* PTM_PARTITION_IRQ is partition error signalling
+					* interrupt one per partition controlled by
+					* PARTITION_CONTROL register page */
+					interrupt-names = "PTM_PARTITION_IRQ";
+				};
+				gpu_mali0: gpu@e0000 {
+					status = "okay";
+					compatible = "arm,mali-midgard";
+					reg = <0x0 0xe0000 0x0 0x1ffc0>;
+					interrupts = <0 0 4>, <0 0 4>, <0 0 4>;
+					interrupt-names = "JOB", "MMU", "GPU";
+					system-coherency = <0>;
+					//system-coherency = <31>;
+					arbiter_if = <&gpu_aw_message_a_0>;
+					clocks = <&clk_800m>;
+					clock-names = "clk_mali";
+					operating-points-v2 = <&gpu_opp_table>;
+				};
+				gpu_aw_message_a_0: gpu_aw_message@fffc0 {
+					status = "okay";
+					compatible = "arm,mali-gpu-aw-message";
+					reg = <0x0 0xfffc0 0x0 0x40>;
+					interrupts = <0 0 4>;
+					interrupt-names = "PTM_MESSAGE";
+				};
+				gpu_opp_table: opp_table0 {
+					status = "okay";
+					compatible = "operating-points-v2";
+
+					opp@800000000 {
+						opp-hz = /bits/ 64 <800000000>;
+						opp-hz-real = /bits/ 64 <800000000>;
+					};
+				};
+			};
+		};
+
+		cam_smmu_pm_cam_top: cam_smmu_pm_cam_top {
+			power-domains = <&scmi_smc_pd PD_IDX_CAM_TOP>;
+			power-domain-names = "cam_smmu_pm_cam_top";
+			status = "okay";
+			compatible = "arm,smmu-v3-pm";
+		};
+
+		cam_smmu_pm_cam_cpe0: cam_smmu_pm_cam_cpe0 {
+			power-domains = <&scmi_smc_pd PD_IDX_CAM_CPE0>;
+			power-domain-names = "cam_smmu_pm_cam_cpe0";
+			status = "okay";
+			compatible = "arm,smmu-v3-pm";
+		};
+
+		cam_smmu_pm_cam_cpe1: cam_smmu_pm_cam_cpe1 {
+			power-domains = <&scmi_smc_pd PD_IDX_CAM_CPE1>;
+			power-domain-names = "cam_smmu_pm_cam_cpe1";
+			status = "okay";
+			compatible = "arm,smmu-v3-pm";
+		};
+
+		cam_smmu: cam_smmu@0x38c00000 {
+			smmu-power-domains = <&cam_smmu_pm_cam_top>,
+								<&cam_smmu_pm_cam_cpe0>,
+								<&cam_smmu_pm_cam_cpe1>;
+			power-domain-names = "cam_smmu_pm_cam_top", "cam_smmu_pm_cam_cpe0", "cam_smmu_pm_cam_cpe1";
+			status = "okay";
+			compatible = "arm,smmu-v3";
+			dma-coherent = <1>;
+			reg = <0x0 0x38c00000 0x0 0x200000>;
+			interrupt-names = "eventq", "gerror";
+			#iommu-cells = <1>;
+			msi-addr = <SMMU_MSI_ADDR>;
+			interrupts = <0 472 1>, <0 473 1>;
+			pm_ctrl = <1>;
+			clk_ctrl = <0>;
+			enable_page_size = <0x10000>;
+			module-id = <ModuleId_Smmu3>;
+		};
+
+		bpu_smmu_pm_clust0_top: bpu_smmu_pm_clust0_top {
+			power-domains = <&scmi_smc_pd PD_IDX_BPU_CLUST0_TOP>;
+			power-domain-names = "bpu_smmu_pm_clust0_top";
+			status = "okay";
+			compatible = "arm,smmu-v3-pm";
+		};
+
+		bpu_smmu: bpu_smmu {
+			status = "okay";
+			compatible = "arm,smmu-v3";
+			dma-coherent = <1>;
+			reg = <0x0 0x28c00000 0x0 0x200000>;
+			interrupt-names = "eventq", "gerror";
+			#iommu-cells = <1>;
+			bypass-sid = <0>;
+			msi-addr = <SMMU_MSI_ADDR>;
+			interrupts = <0 470 1>, <0 471 1>;
+			smmu-power-domains = <&bpu_smmu_pm_clust0_top>;
+			power-domain-names = "bpu_smmu_pm_clust0_top";
+			clocks = <&scmi_clk CLK_MCU_IDX_TOP_BPU_BPU_1X_D2>;
+			clock-names = "bpu_smmu_clk";
+			pm_ctrl = <1>;
+			clk_ctrl = <1>;
+			enable_page_size = <0x10000>;
+			module-id = <ModuleId_Smmu0>;
+		};
+
+		hsi_smmu: hsi_smmu {
+			status = "okay";
+			compatible = "arm,smmu-v3";
+			dma-coherent = <1>;
+			reg = <0x0 0x33900000 0x0 0x200000>;
+			interrupt-names = "eventq", "gerror";
+			#iommu-cells = <1>;
+			bypass-sid = <0>;
+			msi-addr = <SMMU_MSI_ADDR>;
+			interrupts = <0 474 1>, <0 475 1>;
+			clocks = <&scmi_clk CLK_MCU_IDX_GATE_HSI_SMMU_ACLK_S0>,
+					<&scmi_clk CLK_MCU_IDX_GATE_HSI_SMMU_ACLK_S1>,
+					<&scmi_clk CLK_MCU_IDX_GATE_HSI_SMMU_ACLK_M>;
+			clock-names = "hsi_smmu_tbu0_clk", "hsi_smmu_tbu1_clk", "hsi_smmu_tcu_clk";
+			pm_ctrl = <0>;
+			clk_ctrl = <1>;
+			enable_page_size = <0x10000>;
+			module-id = <ModuleId_Smmu2>;
+		};
+
+		a78_stl: a78_stl@a78 {
+			compatible = "hobot,hb_a78_stl";
+			regmap-reg = <&cpu_mp4_sys_reg &cpu_mp2_sys_reg>;
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI MCUSYS_TIMER5_INTR_0 MCUSYS_TIMER5_INTR_0_TRIG_TYPE>,
+			<GIC_SPI MCUSYS_TIMER5_INTR_1 MCUSYS_TIMER5_INTR_1_TRIG_TYPE>;
+		};
+
+		a78_sbist: a78_sbist@a78 {
+			compatible = "hobot,hb_a78_sbist";
+		};
+
+		media_bottom_smmu: media_bottom_smmu {
+			status = "okay";
+			compatible = "arm,smmu-v3";
+			dma-coherent = <1>;
+			reg = <0x0 0x2a000000 0x0 0x200000>;
+			interrupt-names = "eventq", "gerror";
+			#iommu-cells = <1>;
+			bypass-sid = <0>;
+			msi-addr = <SMMU_MSI_ADDR>;
+			interrupts = <0 468 1>, <0 469 1>;
+			pm_ctrl = <0>;
+			clk_ctrl = <0>;
+			enable_page_size = <0x10000>;
+			module-id = <ModuleId_Smmu1>;
+		};
+
+		remoteproc_mcu: remoteproc_mcu {
+			status = "okay";
+			compatible = "hobot,remoteproc-mcu";
+			log-addr = <0x0CDD7400>;
+			log-size = <0x1800>;
+			log-write-index-reg = <0x0CDD8C00>;
+			command-addr = <0x0CDD9000>;
+			command-size = <0x400>;
+			command-write-index-reg = <0x0CDD8C04>;
+			debug_dynamic_base_address = <0x0CDFFF00>;
+			debug_dynamic_control_address = <0x0CDFFFF0>;
+			debug_dynamic_control_length = <0x10>;
+			debug_mcu_testcase_address = <0x0CDF0000>;
+			debug_mcu_testcase_length = <0x10000>;
+			debug_mcu_address = <0x0C800000>;
+			debug_mcu_length = <0x200000>;
+			reset_register = <0x22241370>;
+			vector_table_register = <0x230F005C>;
+			vector_table_base_addr = <0x0C800000>;
+			regmap-reg = <&rm_proc_reg>; //0x23210480
+		};
+
+		remoteproc_vdsp0: remoteproc_vdsp0 {
+			status = "okay";
+			ranges;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			compatible = "hobot,remoteproc-vdsp0";
+			power-domains = <&scmi_smc_pd PD_IDX_VDSP_TOP>;
+			clocks = <&scmi_clk CLK_MCU_IDX_GATE_VDSP_REG_VDSP0>;
+			clock-names = "vdsp0_clk";
+			clock_max_freq = <1000000000>;
+			resets = <&scmi_reset RST_MCU_IDX_IP_VDSP_VDSP0>;
+			reset-names = "vdsp0_reset";
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI VDSPSYS_Q8_EARLY_RESET_REQ_INTR VDSPSYS_Q8_EARLY_RESET_REQ_INTR_TRIG_TYPE>,
+					<GIC_SPI VDSPSYS_Q8_RESET_REQ_INTR VDSPSYS_Q8_RESET_REQ_INTR_TRIG_TYPE>,
+					<GIC_SPI CPUSYS_SW0_TRIG_INTR_3 CPUSYS_SW0_TRIG_INTR_3_TRIG_TYPE>;
+			mboxes = <&mailbox1 15 31 15>, <&mailbox1 14 30 14>, <&mailbox1 13 29 13>;
+			fix-map-mode = <2>;
+			ipc-int-base-addr = <0x43850000 0x300>;
+			vdsp_iram0_map_addr = <0x8080000 0x10000>; //done
+			vdsp_dram0_map_addr = <0x8000000 0x40000>; //done
+			vdsp_dram1_map_addr = <0x8040000 0x40000>; //done
+			vdsp_ddr_addr = <0xB0000000 0x4000000>;
+			log-addr = <0xB3FEE000 0x2000>;
+			shm_log_lock_id = <144>;
+			regmap-reg = <&vdsp_sys_reg>; //0x35010000
+			cvsysapb_reg_regoffset_value_clk_gate_en = <0x00 0xF>;
+			cvsysapb_reg_regoffset_value_altresetvec = <0x08 0x8080000>;
+			cvsysapb_reg_regoffset_value_ctl_status = <0x0C 0x41B>;
+			cvsysapb_reg_bitoffset_ctl_status_runstall = <0>;
+			cvsysapb_fchm_reg_va_vdsp = <0x2001bff0 0x4>;
+			cvsysapb_erm_reg_va_vdsp = <0x4A070000 0x300>;
+			vdsp_tee_regmap {
+				services = <&tee_regmap>;
+				reg = <0x0 0x35010000 0x0 0x10000>;
+			};
+		};
+
+		vdsp0: vdsp0 {
+			status = "okay";
+			compatible = "hobot,vdsp0";
+			iommus = <&media_bottom_smmu 0x03>;    //sid
+			iommu-cfgs = <0x24>;
+			regmap-reg = <&vdsp_sys_reg>; //0x35010000
+			reserved-num = <9>;    //direct map region num
+			reserved-iova = <0x23400000 0x10000>, <0x23410000 0x10000>,
+					<0x394A0000 0x10000>, <0x394B0000 0x10000>,
+					<0x29f00000 0x10000>, <0x290c0000 0x10000>,
+					<0x290d0000 0x10000>, <0x290F0000 0x10000>,
+					<0x2a830000 0x10000>;
+			indirect-reserved-num = <3>;    //indirect map region num
+			indirect-reserved-iova = <0x0 0x08000000 0x0 0x90000>, <0x0 0xF0000000 0x0 0x04000000>, <0x0 0xB5600000 0x0 0x00A00000>;
+			indirect-reserved-paddr = <0x0 0x08000000 0x0 0x90000>, <0x0 0xB0000000 0x0 0x04000000>, <0x0 0xB5600000 0x0 0x00A00000>;
+		};
+
+		mcu_sram: mcu_sram {
+			compatible = "mmio-sram";
+			reg = <0x0 0x0c800000 0x0 0x600000>;
+
+			#address-cells = <1>;
+			#size-cells = <1>;
+			ranges = <0 0x0 0x0c800000 0x600000>;
+		};
+
+		ddr_monitor0: ddr_monitor@3b010000 {
+			compatible = "hobot,j6-ddrmonitor";
+			reg = <0x00 0x3b010000 0x00 0x10000>;
+			interrupts = <GIC_SPI DDRSYS0_PERF_MON0_INTR DDRSYS0_PERF_MON0_INTR_TRIG_TYPE>;
+			core-index = <0x0>;
+		};
+
+		ddr_monitor1: ddr_monitor@3b020000 {
+			compatible = "hobot,j6-ddrmonitor";
+			reg = <0x00 0x3b020000 0x00 0x10000>;
+			interrupts = <GIC_SPI DDRSYS0_PERF_MON1_INTR DDRSYS0_PERF_MON1_INTR_TRIG_TYPE>;
+			core-index = <0x1>;
+		};
+
+		ddr_monitor2: ddr_monitor@3d010000 {
+			compatible = "hobot,j6-ddrmonitor";
+			reg = <0x00 0x3d010000 0x00 0x10000>;
+			interrupts = <GIC_SPI DDRSYS1_PERF_MON0_INTR DDRSYS1_PERF_MON0_INTR_TRIG_TYPE>;
+			core-index = <0x2>;
+		};
+
+		ddr_monitor3: ddr_monitor@3d020000 {
+			compatible = "hobot,j6-ddrmonitor";
+			reg = <0x00 0x3d020000 0x00 0x10000>;
+			interrupts = <GIC_SPI DDRSYS1_PERF_MON1_INTR DDRSYS1_PERF_MON1_INTR_TRIG_TYPE>;
+			core-index = <0x3>;
+		};
+
+		ddr_monitor4: ddr_monitor@3f010000 {
+			compatible = "hobot,j6-ddrmonitor";
+			reg = <0x00 0x3f010000 0x00 0x10000>;
+			interrupts = <GIC_SPI DDRSYS2_PERF_MON0_INTR DDRSYS2_PERF_MON0_INTR_TRIG_TYPE>;
+			core-index = <0x4>;
+		};
+
+		ddr_monitor5: ddr_monitor@3f020000 {
+			compatible = "hobot,j6-ddrmonitor";
+			reg = <0x00 0x3f020000 0x00 0x10000>;
+			interrupts = <GIC_SPI DDRSYS2_PERF_MON1_INTR DDRSYS2_PERF_MON1_INTR_TRIG_TYPE>;
+			core-index = <0x5>;
+		};
+
+		gpusys_router: gpusys_router@26C70000 {
+			compatible = "hobot,irq-router";
+			idx = <0>;
+			reg = <0x0 0x26C70000 0x0 0x7040>;
+		};
+
+		bpusys_router: bpusys_router@28200000 {
+			compatible = "hobot,irq-router";
+			idx = <1>;
+			reg = <0x0 0x28200000 0x0 0x7040>;
+		};
+
+		hsisys_router: hsisys_router@33050000 {
+			compatible = "hobot,irq-router";
+			idx = <2>;
+			reg = <0x0 0x33050000 0x0 0x7040>;
+		};
+
+		vdspsys_router: vdspsys_router@35070000 {
+			compatible = "hobot,irq-router";
+			idx = <3>;
+			reg = <0x0 0x35070000 0x0 0x7040>;
+		};
+
+		videosys_router: videosys_router@36070000 {
+			compatible = "hobot,irq-router";
+			idx = <4>;
+			reg = <0x0 0x36070000 0x0 0x7040>;
+		};
+
+		camerasys_router: camerasys_router@37100000 {
+			compatible = "hobot,irq-router";
+			idx = <5>;
+			reg = <0x0 0x37100000 0x0 0x7040>;
+		};
+
+		perisys_router: perisys_router@39060000 {
+			compatible = "hobot,irq-router";
+			idx = <6>;
+			reg = <0x0 0x39060000 0x0 0x7040>;
+		};
+
+		ddr0sys_router: ddr0sys_router@3B080000 {
+			compatible = "hobot,irq-router";
+			idx = <7>;
+			reg = <0x0 0x3B080000 0x0 0x7040>;
+		};
+
+		ddr1sys_router: ddr1sys_router@3D080000 {
+			compatible = "hobot,irq-router";
+			idx = <8>;
+			reg = <0x0 0x3D080000 0x0 0x7040>;
+		};
+
+		ddr2sys_router: ddr2sys_router@3F080000 {
+			compatible = "hobot,irq-router";
+			idx = <9>;
+			reg = <0x0 0x3F080000 0x0 0x7040>;
+		};
+
+		mcusys_router: mcusys_router@23150000 {
+			compatible = "hobot,irq-router";
+			idx = <10>;
+			reg = <0x0 0x23150000 0x0 0x7040>;
+		};
+
+
+		cpusys_router: cpusys_router@290F0000 {
+			compatible = "hobot,irq-router";
+			idx = <11>;
+			reg = <0x0 0x290F0000 0x0 0x7040>;
+		};
+
+		cmnsys_router: cmnsys_router@2B030000 {
+			compatible = "hobot,irq-router";
+			idx = <12>;
+			reg = <0x0 0x2B030000 0x0 0x7040>;
+		};
+
+		mediatopsys_router: mediatopsys_router@29070000 {
+			compatible = "hobot,irq-router";
+			idx = <13>;
+			reg = <0x0 0x29070000 0x0 0x7040>;
+		};
+
+		mediabotsys_router: mediabotsys_router@2A2C0000 {
+			compatible = "hobot,irq-router";
+			idx = <14>;
+			reg = <0x0 0x2A2C0000 0x0 0x7040>;
+		};
+
+
+		pmu {
+			compatible = "arm,cortex-a78-pmu";
+			interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH>;
+			status = "okay";
+		};
+
+		spe-pmu {
+			compatible = "arm,statistical-profiling-extension-v1";
+			interrupts = <GIC_PPI 5 IRQ_TYPE_LEVEL_HIGH>;
+			status = "okay";
+		};
+
+		dsu0-pmu {
+			compatible = "arm,dsu-pmu";
+			interrupts = <GIC_SPI CPUSYS_CLUSTER_MP4_PERFMU_INTR CPUSYS_CLUSTER_MP4_PERFMU_INTR_TRIG_TYPE>;
+			cpus = <&cpu0>, <&cpu1>, <&cpu2>, <&cpu3>;
+			status = "okay";
+		};
+
+		dsu1-pmu {
+			compatible = "arm,dsu-pmu";
+			interrupts = <GIC_SPI CPUSYS_CLUSTER_MP2_PERFMU_INTR CPUSYS_CLUSTER_MP2_PERFMU_INTR_TRIG_TYPE>;
+			cpus = <&cpu4>, <&cpu5>;
+			status = "okay";
+		};
+
+		router_test: router_test {
+			status = "okay";
+			compatible = "hobot,hobot-router-test";
+			interrupts = <GIC_SPI CPUSYS_SW0_TRIG_INTR_0 CPUSYS_SW0_TRIG_INTR_0_TRIG_TYPE>,
+				     <GIC_SPI CPUSYS_SW0_TRIG_INTR_1 CPUSYS_SW0_TRIG_INTR_1_TRIG_TYPE>,
+				     <GIC_SPI CPUSYS_SW0_TRIG_INTR_2 CPUSYS_SW0_TRIG_INTR_2_TRIG_TYPE>,
+				     <GIC_SPI CPUSYS_SW0_TRIG_INTR_5 CPUSYS_SW0_TRIG_INTR_5_TRIG_TYPE>,
+				     <GIC_SPI CPUSYS_SW0_TRIG_INTR_6 CPUSYS_SW0_TRIG_INTR_6_TRIG_TYPE>,
+				     <GIC_SPI CPUSYS_SW0_TRIG_INTR_7 CPUSYS_SW0_TRIG_INTR_7_TRIG_TYPE>;
+			// router_idx, group_id, irq_idx
+			send-interrupts = <11 0 0
+					   11 0 1
+					   11 0 2>;
+			receive-interrupts = <11 0 0
+					      11 0 1
+					      11 0 2
+					      11 0 5
+					      11 0 6
+					      11 0 7>;
+		};
+	};
+};

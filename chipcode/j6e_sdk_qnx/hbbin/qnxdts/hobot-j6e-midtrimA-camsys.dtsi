@@ -1,0 +1,74 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Hobot J6E RTL0.9 ECO2 FPGA board device tree
+ *
+ * Copyright (C) 2023 Horizon Robotics Co,.Ltd.
+ */
+
+#include "hobot-j6e-camsys.dtsi"
+
+&vin_vcon0 {
+	bus = <0>;
+	gpio_poc = <0 461 476>;
+	gpio_des = <0 461 463 462 0 0 445 446 447 444>;
+	sensor_err = <0 1 2 3>;
+	lpwm_chn = <0>;
+	rx_phy = <2 0>;
+};
+&vin_vcon1 {
+	bus = <1>;
+	gpio_poc = <0 510 506>;
+	gpio_des = <0 510 441 498 0 0 448 449 450 451>;
+	sensor_err = <4 5 6 7>;
+	lpwm_chn = <1>;
+	rx_phy = <2 1>;
+};
+&vin_vcon4 {
+	bus = <2>;
+	gpio_poc = <0 503 443>;
+	gpio_des = <0 503 477 475 0 0 452 453 454 455>;
+	gpio_ser = <0 481 504 505>;
+	sensor_err = <8 9 10 11>;
+	lpwm_chn = <2>;
+	rx_phy = <1 4>;
+};
+&vin_vcon6 {
+        type = <1>;
+        link = <7>;
+	bus = <4>;
+	gpio_ser = <0 430 510 509>;
+	tx_phy = <1 0>;
+};
+&vin_vcon7 {
+        type = <2>;
+        link = <6>;
+        tx_phy = <1 1>;
+};
+
+&lpwm0 {
+	pinctrl-0 = <&cam_lpwm0_dout012>;
+	channel = <1 1 1 0>;
+};
+
+&lpwm1 {
+	pinctrl-0 = <&cam_lpwm1_dout0>;
+	channel = <1 0 0 0>;
+};
+
+&lpwm2 {
+	status = "disabled";
+	channel = <1 0 0 0>;
+};
+
+&csi_host_panel0 {
+	bus = < 4 >;
+	ser_name = "max9295e";
+	ser_addr = < 0x40 >;
+};
+
+&csi_host_panel1 {
+	bus = < 4 >;
+	ser_name = "max9295e";
+	ser_addr = < 0x40 >;
+};
+

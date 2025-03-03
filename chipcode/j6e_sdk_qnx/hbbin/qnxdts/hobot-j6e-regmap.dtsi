@@ -1,0 +1,274 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright (c) 2023 Beijing Horizon Robotics Co., Ltd
+ */
+
+#include "include/hb_regmap.h"
+
+/ {
+	soc {
+		regmap-ipc {
+			compatible = "regmap-ipc";
+			reg = <0 0x29f00000 0 0x1000
+				0x0 0x0CDF0C00 0x0 0x200 >;
+			channel = <31 15>;
+		};
+
+		syscon-ipc-base {
+			compatible = "syscon-ipc-base";
+		};
+
+		tee_regmap: tee_regmap_services {
+			compatible = "syscon-tee", "simple-bus";
+			method = "smc";
+
+			fid = <HB_SIP_REGMAP_CONTROL>;
+			r_cmd = <REGMAP_READ>;
+			w_cmd = <REGMAP_WRITE>;
+			u_cmd = <REGMAP_UPDATE>;
+		};
+
+		regmap-node {
+			ranges;
+			#address-cells = <2>;
+			#size-cells = <2>;
+
+			rtc_ctrl_reg: rtc_ctrl_reg@23207000 {
+				compatible = "syscon";
+				reg = <0x0 0x23207000 0x0 0x1000>;
+			};
+
+			bpu_pwr_sys_reg: bpu_pwr_sys_reg@28F0B000 {
+				compatible = "syscon";
+				reg = <0x0 0x28F0B000 0x0 0x1000>;
+			};
+
+			bpu_sys_reg: bpu_sys_reg@28010000 {
+				compatible = "syscon";
+				reg = <0x0 0x28010000 0x0 0x10000>;
+			};
+
+			cam_ide_reg: cam_ide_reg@37E00000 {
+				compatible = "syscon";
+				reg = <0x0 0x37E00000 0x0 0x10000>;
+			};
+
+			cam_sys_reg: cam_sys_reg@37010000 {
+				compatible = "syscon";
+				reg = <0x0 0x37010000 0x0 0x10000>;
+			};
+
+			cmn_sys_reg: cmn_sys_reg@2B043000 {
+				compatible = "syscon";
+				reg = <0x0 0x2B043000 0x0 0x1000>;
+			};
+
+			cpe_lite_reg: cpe_lite_reg@37C00000 {
+				compatible = "syscon";
+				reg = <0x0 0x37C00000 0x0 0x10000>;
+			};
+
+			cpe0_top_reg: cpe0_top_reg@37400000 {
+				compatible = "syscon";
+				reg = <0x0 0x37400000 0x0 0x10000>;
+			};
+
+			cpe1_top_reg: cpe1_top_reg@37600000 {
+				compatible = "syscon";
+				reg = <0x0 0x37600000 0x0 0x10000>;
+			};
+
+			cpu0_pwr_subsys_reg: cpu0_pwr_subsys_reg@30060000 {
+				compatible = "syscon";
+				reg = <0x0 0x30060000 0x0 0x10000>;
+			};
+
+			cpu_mp4_sys_reg: cpu_mp4_sys_reg@300A0000 {
+				compatible = "syscon";
+				reg = <0x0 0x300A0000 0x0 0x10000>;
+			};
+
+			cpu1_pwr_subsys_reg: cpu1_pwr_subsys_reg@30860000 {
+				compatible = "syscon";
+				reg = <0x0 0x30860000 0x0 0x10000>;
+			};
+
+			cpu_mp2_sys_reg: cpu_mp2_sys_reg@308A0000 {
+				compatible = "syscon";
+				reg = <0x0 0x308A0000 0x0 0x10000>;
+			};
+
+			ddr0_sys_apb_reg: ddr0_sys_apb_reg@3B050000 {
+				compatible = "syscon";
+				reg = <0x0 0x3B050000 0x0 0x10000>;
+			};
+
+			ddr1_sys_apb_reg: ddr1_sys_apb_reg@3D050000 {
+				compatible = "syscon";
+				reg = <0x0 0x3D050000 0x0 0x10000>;
+			};
+
+			ddr2_sys_apb_reg: ddr2_sys_apb_reg@3F050000 {
+				compatible = "syscon";
+				reg = <0x0 0x3F050000 0x0 0x10000>;
+			};
+
+			gpu_sys_reg: gpu_sys_reg@26C10000 {
+				compatible = "syscon";
+				reg = <0x0 0x26C10000 0x0 0x10000>;
+			};
+
+			hsi_sys_reg: hsi_sys_reg@33000000 {
+				compatible = "syscon";
+				reg = <0x0 0x33000000 0x0 0x10000>;
+			};
+
+			media_bottom_sys_reg: media_bottom_sys_reg@2A250000 {
+				compatible = "syscon";
+				reg = <0x0 0x2A250000 0x0 0x10000>;
+			};
+
+			media_bottom_sys_reg2: media_bottom_sys_reg2@2A830000 {
+				compatible = "syscon";
+				reg = <0x0 0x2A830000 0x0 0x10000>;
+			};
+
+			media_top_sys_reg: media_top_sys_reg@29010000 {
+				compatible = "syscon";
+				reg = <0x0 0x29010000 0x0 0x10000>;
+			};
+
+			media_top_sys_reg2: media_top_sys_reg2@29800000 {
+				compatible = "syscon";
+				reg = <0x0 0x29800000 0x0 0x10000>;
+			};
+
+			pcie_eth_ctrl_reg: pcie_eth_ctrl_reg@330C0000 {
+				compatible = "syscon";
+				reg = <0x0 0x330C0000 0x0 0x10000>;
+			};
+
+			peri_sys_reg: peri_sys_reg@39010000 {
+				compatible = "syscon";
+				reg = <0x0 0x39010000 0x0 0x10000>;
+			};
+
+			vdsp_sys_reg: vdsp_sys_reg@35010000 {
+				compatible = "syscon";
+				reg = <0x0 0x35010000 0x0 0x10000>;
+			};
+
+			video_sys_reg: video_sys_reg@36010000 {
+				compatible = "syscon";
+				reg = <0x0 0x36010000 0x0 0x10000>;
+			};
+
+			/* Only for sw test */
+			regmap_test_reg: regmap_test_reg@23217000 {
+				compatible = "syscon";
+				reg = <0x0 0x23217000 0x0 0x1000>;
+			};
+			regmap_test_reg1: regmap_test_reg@23218000 {
+				compatible = "syscon";
+				reg = <0x0 0x23218000 0x0 0x1000>;
+			};
+			regmap_test_reg2: regmap_test_reg@23219000 {
+				compatible = "guest driver";
+				reg = <0x0 0x23219000 0x0 0x1000>;
+			};
+
+			/* remote proc reg on aonsram */
+			rm_proc_reg: rm_proc_reg@23210480 {
+				compatible = "syscon";
+				reg = <0x0 0x23210480 0x0 0xC>;
+			};
+
+			/* hsis eth phy apb */
+			hsi_eth_phy_reg: hsi_eth_phy_reg@330e0000 {
+				compatible = "syscon";
+				reg = <0x0 0x330e0000 0x0 0x10000>;
+			};
+
+			/* hsis pcie phy apb */
+			hsi_pcie_phy_reg: hsi_pcie_phy_reg@330d0000 {
+				compatible = "syscon";
+				reg = <0x0 0x330d0000 0x0 0x10000>;
+			};
+		};
+
+		regmap_sw_test0 {
+			compatible = "regmap_test";
+			regmap-reg = <&regmap_test_reg &regmap_test_reg1>;
+			/* addr size which_range test_mode mask */
+			/**
+			 * testmod:
+			 * 0: read write read
+			 * 1: read update read
+			 */
+			test_region = <	0x0 0x4 0 2 0
+					0x4 0x4 1 1 0xf00
+					0x4 0x4 1 1 0xf000
+					0x4 0x4 1 1 0xf
+					0x4 0x4 1 1 0xf0
+					0x8 0x4 0 0 0
+					0x0 0x4 1 0 0
+					0x8 0x4 1 0 0
+					0x4 0x4 0 1 0xf
+					0x4 0x4 0 1 0xf0
+					>;
+			idx = <0>;
+		};
+
+		regmap_sw_test1 {
+			compatible = "regmap_test";
+			regmap-reg = <&regmap_test_reg &regmap_test_reg1>;
+			/* addr size which_range test_mode mask */
+			/**
+			 * testmod:
+			 * 0: read write read
+			 * 1: read update read
+			 */
+			test_region = <	0x4 0x4 0 1 0xf000
+					0x4 0x4 0 1 0xf00
+					0xc 0x4 0 0 0
+					0xc 0x4 1 0 0
+					>;
+			idx = <1>;
+		};
+
+		regmap_sw_test2 {
+			compatible = "regmap_test";
+			regmap-reg = <&cpu_mp2_sys_reg>;
+			test_region = <	0x4108 0x4 0 1 0xf000
+					0x4108 0x4 0 1 0xf00
+					0x410c 0x4 0 0 0
+					>;
+			idx = <2>;
+		};
+
+		/*only reg node*/
+		regmap_sw_test3 {
+			compatible = "regmap_test";
+			regmap-reg = <&regmap_test_reg2>;
+			test_region = < 0x4 0x4 0 0 0>;
+			idx = <3>;
+		};
+
+		/*error regmap-reg*/
+		regmap_sw_test4 {
+			compatible = "regmap_test";
+			regmapp = <&regmap_test_reg>;
+			test_region = <	0x4 0x4 0 0 0>;
+			idx = <4>;
+		};
+
+		regmap_sw_test5 {
+			compatible = "regmap_test";
+			regmap-reg = <&regmap_test_reg>;
+			test_region = <	0x2000 0x4 0 0 0
+					0x3 0x4 0 0 0
+					0x0 0x5 0 0 0>;
+			idx = <5>;
+		};
+	};
+};
