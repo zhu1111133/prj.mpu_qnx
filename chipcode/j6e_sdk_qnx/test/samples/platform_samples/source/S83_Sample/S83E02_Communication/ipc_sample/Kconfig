@@ -1,0 +1,14 @@
+menu "libipcfhal-sample"
+
+config HB_PKG_LIBIPCFHAL_SAMPLE
+    depends on HB_COMP_SAMPLE
+    select HB_PKG_LIBIPCFHAL
+    bool "Build libipcfhal sample"
+    default y
+
+config HB_PKG_LIBIPCFHAL_SAMPLE_PATH
+    depends on HB_PKG_LIBIPCFHAL_SAMPLE
+    string "Path to libipcfhal sample"
+    default "test/samples/platform_samples/source/S83_Sample/S83E02_Communication/ipc_sample/"
+
+endmenu

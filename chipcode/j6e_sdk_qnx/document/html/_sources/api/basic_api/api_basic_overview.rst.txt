@@ -1,0 +1,19 @@
+概述
+=======
+
+.. 相对于标准的Linux/QNX，新开发部分主要有VIO、BPU、显示以及诊断部分，同时移植安卓log接口。其他功能（网络，文件系统，BSP等），沿用linux
+.. POSIX接口，在此不做赘述。图像及显示系统由单独文档介绍，本文档主要介绍BPU、诊断、PCIe、VDSP、log等系统基础接口。
+
+相对于标准的Linux/QNX，新开发部分主要有VIO、BPU等部分。其他功能（网络，文件系统，BSP等），沿用linux
+POSIX接口，在此不做赘述。本文档主要介绍VIO、BPU等系统基础接口。
+
+basesystem.img发布包挂载到开发板上的库和头文件分布如下：
+
+/include #第三方库头文件
+
+/usr/hobot/include # 地平线自研库头文件
+
+/usr/lib/aarch64-linux-gnu # 第三方库
+
+/usr/hobot/lib # 地平线自研库
+

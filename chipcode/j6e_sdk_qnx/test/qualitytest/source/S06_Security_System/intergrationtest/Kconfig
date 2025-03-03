@@ -1,0 +1,8 @@
+source "test/qualitytest/source/S06_Security_System/intergrationtest/hsm_engine_test/Kconfig"
+source "test/qualitytest/source/S06_Security_System/intergrationtest/hb_crypto_test/Kconfig"
+source "test/qualitytest/source/S06_Security_System/intergrationtest/keymaster_test/Kconfig"
+source "test/qualitytest/source/S06_Security_System/intergrationtest/otfcrc_test/Kconfig"
+source "test/qualitytest/source/S06_Security_System/intergrationtest/hb_hsm_test/Kconfig"
+source "test/qualitytest/source/S06_Security_System/intergrationtest/armce_test/Kconfig"
+source "test/qualitytest/source/S06_Security_System/intergrationtest/optee_test/Kconfig"
+

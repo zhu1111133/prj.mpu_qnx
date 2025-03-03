@@ -1,0 +1,5 @@
+sample_pool.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/libhbmem_sample/src/sample_pool.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/libhbmem_sample/../../../../../../../hbre/libhbmem/inc/hb_mem_mgr.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/libhbmem_sample/../../../../../../../hbre/libhbmem/inc/hb_mem_err.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/libhbmem_sample/src/sample_common.h

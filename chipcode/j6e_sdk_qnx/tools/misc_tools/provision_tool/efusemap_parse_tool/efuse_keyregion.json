@@ -1,0 +1,37 @@
+{
+	"ChipType": "Fips",
+	"KeyRegion_Comment" : "For Index type, it will be written directly to the efuse bank as uint32. For Raw type, it will combine 4 bytes as uint32, and then convert it to little endian before writing",
+	"KeyRegion": [
+		{
+			"RegionName_Comment" : "BDCD",
+			"RegionNum" : 3 ,
+			"RegionType" : "Index" ,
+			"Index0" :"0x0",
+			"Index1" :"0x0",
+			"Index2" :"0x60",
+			"Index3" :"0x0",
+			"Lock" : false
+		}
+	],
+	"ConfRegion": [
+		{ "CustomerConfBank105" :"0x40150", "lock" : false},
+		{ "CustomerConfBank106" :"0x0", "lock" : false},
+		{ "CustomerConfBank107" :"0x0", "lock" : false},
+		{ "CustomerCrcFillStatus" : "Disable", "lock" : false},
+		{ "CustomerCrcMaskStatus" : "Disable", "lock" : false}
+	],
+	"HUKRegion": [
+		{
+			"RegionName_Comment" : "Horizon unique key, type must be KeyRaw, keylen 16bytes",
+			"RegionType" : "KeyStr" ,
+			"KeyStr" : "0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00"
+		}
+	],
+	"FLAGRegion": [
+		{
+			"RegionName_Comment" : "HUK_unique_flag",
+			"RegionType" : "KeyStr" ,
+			"KeyStr" : "0x1"
+		}
+	]
+}

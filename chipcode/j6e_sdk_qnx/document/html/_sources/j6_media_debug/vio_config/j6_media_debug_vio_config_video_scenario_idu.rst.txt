@@ -1,0 +1,6 @@
+IDU配置
+==========
+
+配置文件中带IDU节点的编号，可以两个IDU同时存在，也可以只有其中某一个，可以调用 ``hb_disp_init_dev_cfg``
+指定设备编号进行初始化，也可以调用 ``hb_disp_init_cfg`` 初始化所有设备，具体配置文件说明可参考： :ref:`显示子系统配置文件说明 <idu_config_description>` 。
+

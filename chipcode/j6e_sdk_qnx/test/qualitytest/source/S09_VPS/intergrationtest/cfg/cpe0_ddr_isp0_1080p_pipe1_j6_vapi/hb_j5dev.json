@@ -1,0 +1,29 @@
+{
+    "config_number": 1,
+    "board_name": "j5dvb",
+    "config_0": {
+        "comment": "only for isp raw feedback",
+        "interface_type": "mipi",
+        "port_number": 1,
+        "port_0": {
+            "dev_port": 0,
+            "bus_type": 0,
+            "bus_num": 1,
+            "entry_num": 1,
+            "serial_addr": "0x40",
+            "sensor_addr": "0x18",
+            "sensor_name": "dummy",
+            "reg_width": 16,
+            "extra_mode": 1,
+            "config_index": 2,
+            "sensor_mode": 5,
+            "fps": 30,
+            "format": 268,
+            "resolution": 1080,
+            "deserial_index": 0,
+            "deserial_port": 0,
+            "data_path": "/app/testcase/S09_VPS/testsuite/cfg/ddr_isp0_1080p/cim_config.json",
+            "config_path": "/app/testcase/S09_VPS/testsuite/cfg/ddr_isp0_1080p/hb_dummy.json"
+        }
+    }
+}

@@ -1,0 +1,13 @@
+menu "ufs-test"
+
+config HB_PKG_UFS_TEST
+    depends on HB_COMP_QUALITYTEST
+    bool "Build ufs testcase"
+    default y
+
+config HB_PKG_UFS_TEST_PATH
+    depends on HB_PKG_UFS_TEST
+    string "Path to ufs testcase"
+    default "test/qualitytest/source/S03_Ext_Memory/S03E02_UFS/intergrationtest"
+
+endmenu

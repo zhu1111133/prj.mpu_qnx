@@ -1,0 +1,44 @@
+应用场景
+================
+
+典型场景
+------------------
+
+单路编码
+~~~~~~~~~~~~~~~
+   单路编码场景如下图所示。Scenario0是简单场景，从EMMC中读取YUV视频/图像文件，经过VPU硬件编码输出的H26x码流或JPU硬件编码输出的Jpeg图像，最后保存为文件存储到EMMC。Scenario1是串联前后级模块的复杂场景，将摄像头采集的数据编码压缩后进行保存或通过网络和PCIE传输。
+
+.. image:: ./media/image17.png
+   :align: center
+   :alt: 
+
+
+单路解码
+~~~~~~~~~~~~~~~
+   单路解码场景如下图所示。Scenario0是简单场景，从EMMC中读取H26x码流/Jpeg图像文件，经过VPU或JPU硬件解码输出的YUV数据，最后保存为文件存储到EMMC。Scenario1是串联前后级模块的复杂场景，通过网络或PCIE接收已编码的视频或图像数据，经过VPU或JPU硬件解码后使用IDE显示播放。
+
+.. image:: ./media/image18.png
+   :align: center
+   :alt: 
+
+多路编码
+~~~~~~~~~~~~~~~
+   多路编码场景如下图所示，Scenario0是文件输入的简单场景，Scenario1是串联前后级模块的复杂场景，需要注意的是在Scenario1场景要综合考虑链路中各个模块的能力限制。
+
+.. image:: ./media/image19.png
+   :align: center
+   :alt: 
+
+多路解码
+~~~~~~~~~~~~~~~
+   多路解码场景如下图所示，Scenario0是文件输入的简单场景，Scenario1是串联前后级模块的复杂场景，需要注意的是在Scenario1场景要综合考虑链路中各个模块的能力限制。
+
+.. image:: ./media/image20.png
+   :align: center
+   :alt:
+
+
+编解码sample
+------------------
+
+可参考 :doc:`编解码sample <../../sample_doc/platform_samples/sample_doc_platform_samples_codec_encoder_sample>`

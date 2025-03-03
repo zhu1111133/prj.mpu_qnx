@@ -1,0 +1,9 @@
+.. generated toc file
+
+IVT和XSPICP打包方法
+====================
+
+.. toctree::
+   :caption: Contents:
+
+   ./j6_ivt_xspicp.rst

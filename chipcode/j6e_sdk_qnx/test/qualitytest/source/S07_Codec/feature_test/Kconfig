@@ -1,0 +1,18 @@
+menu "codec-test"
+
+config HB_PKG_CODEC_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_LIBMM
+    select HB_PKG_LIBVIO
+    select HB_PKG_LIBHBMEM
+    select HB_PKG_LIBLOG
+    select HB_PKG_HB_LIBGTEST
+    bool "Build codec testcase"
+    default y
+
+config HB_PKG_CODEC_TEST_PATH
+    depends on HB_PKG_CODEC_TEST
+    string "Path to codec testcase"
+    default "test/qualitytest/source/S07_Codec/feature_test"
+
+endmenu

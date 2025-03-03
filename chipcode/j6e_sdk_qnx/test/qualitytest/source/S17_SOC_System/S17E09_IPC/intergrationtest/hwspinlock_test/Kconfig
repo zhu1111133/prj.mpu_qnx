@@ -1,0 +1,14 @@
+menu "hwspinlock-test"
+
+config HB_PKG_HWSPINLOCK_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_KERNEL
+    bool "Build hwspinlock driver testcase"
+    default y
+
+config HB_PKG_HWSPINLOCK_TEST_PATH
+    depends on HB_PKG_HWSPINLOCK_TEST
+    string "Path to hwspinlock driver testcase"
+    default "test/qualitytest/source/S17_SOC_System/S17E09_IPC/intergrationtest/hwspinlock_test"
+
+endmenu

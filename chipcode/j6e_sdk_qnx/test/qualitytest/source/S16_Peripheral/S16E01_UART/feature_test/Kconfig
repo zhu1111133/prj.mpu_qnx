@@ -1,0 +1,13 @@
+menu "uart-dualport-test"
+
+config HB_PKG_UART_DUALPORT_TEST
+    depends on HB_COMP_QUALIFICATION_TEST
+    bool "Build UART feature testcase"
+    default y
+
+config HB_PKG_UART_DUALPORT_TEST_PATH
+    depends on HB_PKG_UART_DUALPORT_TEST
+    string "Path to UART feature testcase"
+    default "test/qualitytest/source/S16_Peripheral/S16E01_UART/feature_test"
+
+endmenu

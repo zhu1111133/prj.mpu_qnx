@@ -1,0 +1,21 @@
+SPI 硬件说明
+===============
+
+J6X SPI 接口说明
+------------------
+
+.. image:: ./media/image02_01_zh_CN.png
+   :align: center
+
+.. raw:: html
+
+   <html xmlns="http://www.w3.org/1999/xhtml"><head></head><body><center>
+       <p>图2-1 J6X SPI硬件接口说明</p>
+   </center></body></html>
+
+如图2-1为J6X Acore SPI接口示意图：
+
+-  J6X Acore支持2路SPI，且SPI0，SPI1只能做SPI Master。
+
+
+

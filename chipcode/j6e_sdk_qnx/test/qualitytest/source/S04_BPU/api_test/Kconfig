@@ -1,0 +1,16 @@
+menu "bpu-api-test"
+
+config HB_PKG_BPU_API_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_LIBBPU
+	select HB_PKG_LIBHBMEM
+    select HB_PKG_HB_LIBGTEST
+    bool "Build libbpu api testcase"
+    default y
+
+config HB_PKG_BPU_API_TEST_PATH
+    depends on HB_PKG_BPU_API_TEST
+    string "Path to libbpu api testcase"
+    default "test/qualitytest/source/S04_BPU/api_test"
+
+endmenu

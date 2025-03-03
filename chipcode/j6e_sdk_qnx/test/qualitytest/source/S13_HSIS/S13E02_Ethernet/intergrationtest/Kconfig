@@ -1,0 +1,13 @@
+menu "eth-test"
+
+config HB_PKG_ETH_TEST
+    depends on HB_COMP_QUALITYTEST
+    bool "Build eth driver testcase"
+    default y
+
+config HB_PKG_ETH_TEST_PATH
+    depends on HB_PKG_ETH_TEST
+    string "Path to eth testcase"
+    default "test/qualitytest/source/S13_HSIS/S13E02_Ethernet/intergrationtest"
+
+endmenu

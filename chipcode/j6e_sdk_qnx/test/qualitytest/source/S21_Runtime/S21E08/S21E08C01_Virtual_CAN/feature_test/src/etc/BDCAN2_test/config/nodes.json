@@ -1,0 +1,116 @@
+{
+  "nodes" : [
+    {
+      "id" : 0,
+      "enable" : true,
+      "mode_comment" : "value_table: R, W, RW",
+      "mode" : "RW",
+      "target" : "bdcan2",
+      "io_channel" : {
+        "device_type_comment" : "value_table: can, eth, ipcf, spi",
+        "device_type" : "ipcf",
+        "channel_id" : 0,
+        "max_delay" : 10
+      },
+      "raw_protocol" : "built_1.0"
+    },
+    {
+      "id" : 1,
+      "enable" : false,
+      "mode_comment" : "value_table: R, W, RW",
+      "mode" : "RW",
+      "target" : "rdcan1",
+      "io_channel" : {
+        "device_type_comment" : "value_table: can, eth, ipcf, spi",
+        "device_type" : "ipcf",
+        "channel_id" : 1,
+        "max_delay" : 10
+      },
+      "raw_protocol" : "built_1.0"
+    },
+    {
+      "id" : 2,
+      "enable" : false,
+      "mode_comment" : "value_table: R, W, RW",
+      "mode" : "RW",
+      "target" : "ecan",
+      "io_channel" : {
+        "device_type_comment" : "value_table: can, eth, ipcf, spi",
+        "device_type" : "ipcf",
+        "channel_id" : 2,
+        "max_delay" : 10
+      },
+      "raw_protocol" : "built_1.0"
+    },
+    {
+      "id" : 3,
+      "enable" : false,
+      "mode_comment" : "value_table: R, W, RW",
+      "mode" : "RW",
+      "target" : "ican",
+      "io_channel" : {
+        "device_type_comment" : "value_table: can, eth, ipcf, spi",
+        "device_type" : "ipcf",
+        "channel_id" : 3,
+        "max_delay" : 10
+      },
+      "raw_protocol" : "built_1.0"
+    },
+	{
+      "id" : 4,
+      "enable" : false,
+      "mode_comment" : "value_table: R, W, RW",
+      "mode" : "RW",
+      "target" : "rdcan2",
+      "io_channel" : {
+        "device_type_comment" : "value_table: can, eth, ipcf, spi",
+        "device_type" : "ipcf",
+        "channel_id" : 4,
+        "max_delay" : 10
+      },
+      "raw_protocol" : "built_1.0"
+    },
+	{
+      "id" : 5,
+      "enable" : false,
+      "mode_comment" : "value_table: R, W, RW",
+      "mode" : "RW",
+      "target" : "chcan1",
+      "io_channel" : {
+        "device_type_comment" : "value_table: can, eth, ipcf, spi",
+        "device_type" : "ipcf",
+        "channel_id" : 5,
+        "max_delay" : 10
+      },
+      "raw_protocol" : "built_1.0"
+    },
+    {
+      "id" : 6,
+      "enable" : false,
+      "mode_comment" : "value_table: R, W, RW",
+      "mode" : "RW",
+      "target" : "chcan2",
+      "io_channel" : {
+        "device_type_comment" : "value_table: can, eth, ipcf, spi",
+        "device_type" : "ipcf",
+        "channel_id" : 6,
+        "max_delay" : 10
+      },
+      "raw_protocol" : "built_1.0"
+    },
+    {
+      "id" : 7,
+      "enable" : false,
+      "mode_comment" : "value_table: R, W, RW",
+      "mode" : "RW",
+      "target" : "bdcan1",
+      "io_channel" : {
+        "device_type_comment" : "value_table: can, eth, ipcf, spi",
+        "device_type" : "ipcf",
+        "channel_id" : 7,
+        "max_delay" : 10
+      },
+      "raw_protocol" : "built_1.0"
+    }
+  ]
+}

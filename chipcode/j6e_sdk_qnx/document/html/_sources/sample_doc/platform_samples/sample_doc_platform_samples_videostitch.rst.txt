@@ -1,0 +1,149 @@
+videostitch sample
+=====================
+
+功能概述
+--------------
+
+本文介绍了 videostitch sample 的实际使用方法。
+
+J6X 的 stitch 是一个可配置的图像拼接计算单元，可以完成多幅图像之间的融合拼接，主要应用于自动泊车场景下的360度环视图像拼接。stitch基于ROI进行计算，每个ROI可以完成两幅源图像的alpha-beta blending融合，并将其写入目标图像指定的ROI中，这种融合拼接方式可以使得拼接过渡更加自然。同时stitch还支持Y、U、V各通道的增益调节，可以实现源图像间的亮度、色度均衡，进一步提升拼接效果。此外stitch支持用户输入自定义像素级alpha-beta权重值，基此可实现多种融合效果，如背景虚化、图像水印等。
+
+
+范围
+~~~~~~~~
+
+本文档适用范围为Journey 6（J6）系列SOC芯片平台。
+
+基本特性
+~~~~~~~~~~~
+
+1. 支持 8 位 YUV420 和 8 位灰度输入图像格式；
+
+2. 支持图像的最大分辨率为 3840 x 3840；
+
+3. 支持 ROI 的最大分辨率为 2000 x 2000；
+
+4. 使用基于 ROI 的 alpha-beta blending；
+
+软件架构
+~~~~~~~~
+
+.. image:: media/videostitch/videostitch_hal.jpeg
+   :alt: 
+
+
+HAL 模块为上层提供访问底层 videostitch 的接口，通过设备节点访问 videostitch 硬件寄存器和指令控制，目前 videostitch 单独由上层调用，配置字参数通过上层下发，系统层构建出硬件定义的格式，具体包括以下作用：
+
+1. 初始化 videostitch 模块。
+
+2. 反初始化 videostitch 模块。
+
+3. 提供启动触发拼接器接口。
+
+4. 使用内部buf时归还输出buf的接口。
+
+5. 支持输出内存大小计算。
+
+6. 支持配置字内存大小计算。
+
+Driver 模块为 HAL API 模块提供字符设备节点，目前命名为 ``/dev/stitch0_ich0 stitch0_ich1  stitch0_ich2  stitch0_ich3  stitch0_och``\ ，可直接访问和控制 videostitch 硬件。
+
+
+
+代码位置及目录结构
+~~~~~~~~~~~~~~~~~~~~~~
+
+
+本sample的代码位于工程目录：``{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/stitch_sample``；
+
+编译
+-----------
+编译环境
+~~~~~~~~~~~~~~~~~~~~~~
+
+本sample的编译环境使用SDK中的build工具，请参考： :doc:`Build环境建立 <../../j6_sysdev/build/j6_sysdev_build>`。
+
+
+编译说明
+~~~~~~~~~~~~~~~~~~~~~~
+
+本sample编译依赖VPS系统相关的头文件：
+
+.. code:: c
+
+    #include "hb_mem_mgr.h"
+    #include "hb_videostitch_interface.h"
+
+
+编译依赖的库有如下：
+
+.. code:: c
+
+    LIBS += -lvio -lpthread -lalog -lhbmem
+
+编译命令：
+
+.. code:: bash
+
+    # 进入SDK所在目录{sdk_dir}，并source构建环境（参见上）。
+    # 编译本sample:
+    bdm libvio-stitch-sample
+    # 输出文件:
+    {sdk_dir}/out/debug-qnx-64/build/test/samples/platform_samples/source/S83_Sample/S83E04_Module/stitch_sample
+
+
+
+运行
+-----------
+
+平台支持
+~~~~~~~~~~~
+
+-  Matrix 6E/M
+
+板端部署及配置
+~~~~~~~~~~~~~~~~~~~~~~
+
+刷写系统软件镜像后，本sample的可执行文件位于板端：``/app/sample/S83_Sample/S83E04_Module/stitch_sample/bin/libvio_hal_stitch_sample``；
+
+需要用到的stitch配置文件 ``stitch_config.json`` 、lut表文件 ``alpha_lut_apa.bin`` 和参考输入yuv图像位于板端：``/app/sample/S83_Sample/S83E04_Module/stitch_sample/res/``，
+用户也可以通过 ``mount -o rw,remount /app`` 指令将 ``/app`` 分区权限变更为可读写后进行修改。
+
+
+运行指南
+~~~~~~~~~~~
+
+运行方法
+''''''''''''''''''''''''''''''''''''''''
+``/app/sample/S83_Sample/S83E04_Module/stitch_sample/bin/libvio_hal_stitch_sample`` 可以指定测试内容进行 videostitch 测试，使用方式为：
+
+.. code:: bash
+
+   Usage: /app/sample/S83_Sample/S83E04_Module/stitch_sample/bin/libvio_hal_stitch_sample
+    -l --loop             need while/loop   #循环处理次数
+    -d --dump             dump img          #是否将输出保存成文件
+    -s --stitch_cfg       stitch_cfg file   #stitch配置json文件
+    -D --debug            print cfg         #是否开启debug  打印json配置
+
+
+运行结果说明
+''''''''''''''''''''''''''''''''''''''''
+
+运行结束后，会生成并保存 videostitch 的输出结果  ``dst_w896_h896_cnt0.yuv`` （896x896） 到当前目录下。
+
+
+APA场景拼接效果
+''''''''''''''''''''''''''''''''''''''''
+
+测试命令：
+
+.. code:: bash
+
+    /app/sample/S83_Sample/S83E04_Module/stitch_sample/bin/libvio_hal_stitch_sample -s /app/sample/S83_Sample/S83E04_Module/stitch_sample/res/stitch_config.json -l 10 -d 1
+
+拼接效果：
+
+.. image:: media/videostitch/apa.png
+   :alt: 
+
+

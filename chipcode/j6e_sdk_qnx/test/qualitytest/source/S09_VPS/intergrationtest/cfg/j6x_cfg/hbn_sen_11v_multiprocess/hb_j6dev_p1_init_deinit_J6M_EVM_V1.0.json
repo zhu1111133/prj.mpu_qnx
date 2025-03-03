@@ -1,0 +1,74 @@
+{
+	"comment": "2v 3840x2160 ovx8b(lce fov120/fov30) 1v 1920x1280 ovx3c(lce fov60) raw12 -> max96712 sub-board/4v 1920x1280 ovx3c(lce fov100) raw12 -> max96724 sub-board",
+    "deserial_2": {
+        "deserial_name": "max96724",
+        "deserial_addr": "0x27",
+        "deserial_gpio": {
+                "camerr_pin": [6, 7, 8, 3],
+                "trig_pin": [0]
+        },
+        "link_desp": ["isx031std:5@512","isx031std:5@512","isx031std:5@512","isx031std:5@512"],
+        "poc": {
+                "poc_addr": "0x28",
+                "poc_map": "0x0231"
+        }
+    },
+    "port_7": {
+        "sensor_name": "isx031std",
+        "serial_addr": "0x41",
+        "sensor_addr": "0x11",
+        "eeprom_addr": "0x51",
+        "sensor_mode": 1,
+		"fps": 30,
+		"width": 1920,
+		"height": 1536,
+		"extra_mode": 5,
+        "config_index": 512,
+        "deserial_index": 2,
+        "deserial_port": 0
+    },
+    "port_8": {
+        "sensor_name": "isx031std",
+        "serial_addr": "0x45",
+        "sensor_addr": "0x15",
+        "eeprom_addr": "0x55",
+        "sensor_mode": 1,
+        "fps": 30,
+		"width": 1920,
+		"height": 1536,
+		"extra_mode": 5,
+        "config_index": 512,
+        "deserial_index": 2,
+        "deserial_port": 1
+    },
+    "port_9": {
+        "sensor_name": "isx031std",
+        "serial_addr": "0x43",
+        "sensor_addr": "0x13",
+        "eeprom_addr": "0x53",
+        "sensor_mode": 1,
+        "fps": 30,
+		"width": 1920,
+		"height": 1536,
+		"extra_mode": 5,
+        "config_index": 512,
+        "calib_lname": "disable",
+        "deserial_index": 2,
+        "deserial_port": 2
+    },
+    "port_10": {
+        "sensor_name": "isx031std",
+        "serial_addr": "0x44",
+        "sensor_addr": "0x14",
+        "eeprom_addr": "0x54",
+        "sensor_mode": 1,
+        "fps": 30,
+		"width": 1920,
+		"height": 1536,
+		"extra_mode": 5,
+        "config_index": 512,
+        "deserial_index": 2,
+        "calib_lname": "disable",
+        "deserial_port": 3
+    }
+}

@@ -1,0 +1,14 @@
+menu "libhbcanhal-intergrationtest"
+
+config HB_PKG_LIBHBCANHAL_INTERGRATIONTEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_LIBHBCANHAL
+    bool "Build libhbcanhal intergration testcase"
+    default y
+
+config HB_PKG_LIBHBCANHAL_INTERGRATIONTEST_PATH
+    depends on HB_PKG_LIBHBCANHAL_INTERGRATIONTEST
+    string "Path to libhbcanhal intergration testcase"
+    default "test/qualitytest/source/S21_Runtime/S21E08/S21E08C01_Virtual_CAN/intergrationtest/"
+
+endmenu

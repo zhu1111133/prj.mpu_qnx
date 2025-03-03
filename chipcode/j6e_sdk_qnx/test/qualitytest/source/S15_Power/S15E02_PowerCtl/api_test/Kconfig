@@ -1,0 +1,15 @@
+menu "powerctl-api-test"
+
+config HB_PKG_POWERCTL_API_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_HB_LIBGTEST
+    select HB_PKG_LIBHBPOWERCTL
+    bool "Build libpowerctl api testcase"
+    default y
+
+config HB_PKG_POWERCTL_API_TEST_PATH
+    depends on HB_PKG_POWERCTL_API_TEST
+    string "Path to libpowerctl testcase"
+    default "test/qualitytest/source/S15_Power/S15E02_PowerCtl/api_test/"
+
+endmenu

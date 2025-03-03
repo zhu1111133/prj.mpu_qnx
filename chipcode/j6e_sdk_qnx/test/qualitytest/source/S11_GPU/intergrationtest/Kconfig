@@ -1,0 +1,17 @@
+menu "gpu-test"
+
+config HB_PKG_GPU_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_HB_LIBGTEST
+    select HB_PKG_LIBHBMEM
+    select HB_PKG_LIBGPU
+    select HB_PKG_LIBDRM
+    bool "Build gpu testcase"
+    default y
+
+config HB_PKG_GPU_TEST_PATH
+    depends on HB_PKG_GPU_TEST
+    string "Path to gpu testcase"
+    default "test/qualitytest/source/S11_GPU/intergrationtest"
+
+endmenu

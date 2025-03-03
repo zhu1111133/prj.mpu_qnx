@@ -1,0 +1,13 @@
+menu "gps_test"
+
+config HB_PKG_GPS_TEST
+    depends on HB_COMP_QUALIFICATION_TEST
+    bool "Build UART gps testcase"
+    default y
+
+config HB_PKG_GPS_TEST_PATH
+    depends on HB_PKG_UART_DUALPORT_TEST
+    string "Path to UART gps testcase"
+    default "test/qualitytest/source/S16_Peripheral/S16E01_UART/gps_test"
+
+endmenu

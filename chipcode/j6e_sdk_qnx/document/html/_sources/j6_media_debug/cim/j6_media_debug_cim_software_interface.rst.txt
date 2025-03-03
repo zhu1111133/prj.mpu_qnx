@@ -1,0 +1,105 @@
+CIM软件功能
+===========
+
+CIM功能介绍
+---------------
+
+1.	单个CIM最大支持接入4V * 8M * 30fps，支持接入RAW8、RAW10、RAW12、RAW14、RAW16、RAW20、YUV-8Bit、YUV-10Bit图像；
+
+2.	J6E上有3个CIM，CIM0 CIM1可以硬件直连otf输出至ISP、PYM，同时支持离线输出至ddr，CIM4只支持离线输出；
+
+3.	CIM0的IPI0最大接入宽为5696，CIM0其他的IPI和其他CIM中的IPI最大接入宽为4096；
+
+4.	CIM的每一个IPI通路支持生成testpattern数据（仅供调试使用），支持MIPI-RX接入，部分IPI支持DDR回灌；
+
+5.	每个IPI支持三个通道输出，分别为主通道、ROI通道和EMB通道，只有主通路可以硬件直连otf输出，主通路支持同时otf输出、同时ddr输出，其他通道只支持ddr输出；
+
+6.	每个输出通路支持CROP；
+
+7.	主通道集成解压DEC、缩放RAWDS、CPD压缩模块；
+
+8.	EMB通道支持接收sensor输出的IPI类型的embedded data，另外也支持和图像在一起的embedded data。
+
+CIM子模块简介
+---------------
+TPG
+~~~~~~~~~~~~~~
+J6X CIM每个IPI都配置一个独立的TPG，TPG为test pattern generator，可以在不接入sensor的场景下输出pattern数据，方便作通路验证，当前TPG输出的pattern数据为0x0~0xff渐变数据。
+
+ROI
+~~~~~~~~~~~~~~
+J6X CIM每个IPI的三条通路上都配置了ROI模块，可以对图像进行CROP：
+主通路使能ROI之后，输出ddr的图像及online至ISP的图像均会CROP；
+ROI通路使能之后，只能输出ddr，不可以online输出（当输出yuv时，ROI通路硬件自动配置为uv输出，不可以再单独输出ROI图像）；
+EMB通路的ROI用于将嵌入图像内的emb数据作crop，输出至ddr。
+
+EMB
+~~~~~~~~~~~~~~
+J6X CIM每个IPI的最后一个通路为EMB（embedded data）通路，支持ipi类型（0x12）的emb数据和嵌入图像内的emb数据，如果sensor输出的嵌入图像内的emb，需要打开EMB通路的ROI模块，将图像中前几行或者后几行的emb数据crop出来。
+
+RAWDS
+~~~~~~~~~~~~~~
+J6X CIM每个IPI的主通路均配置了RAWDS、Raw scaler模块，RAWDS是raw域的downscaler模块，RAWDS模块可支持2*2 pattern的二倍下采样功能，即宽变为原来的1/2，高变为原来的1/2，权重参数目前仅支持2种模式，模式0的权重参数为9331，模式1的权重参数为4444，可以在CIM json中配置。
+
+RDMA
+~~~~~~~~~~~~~~
+J6X 在CIM0的IPI3配置了RDMA，支持回灌数据，方便调试。
+
+DEC
+~~~~~~~~~~~~~~
+J6X CIM在部分IPI的主通路配置了DEC模块，DEC为decompanding解压缩模块，适用于接入动态范围较大的sensor场景，为了节省带宽图像数据在sensor做了压缩，DEC模块可以将sensor送来压缩数据作解压之后再送给ISP模块。
+DEC的配置未对用户开放，仅支持IQ模块配置。
+
+CPD
+~~~~~~~~~~~~~~
+J6X CIM在部分IPI的主通路配置了CPD模块，CPD为companding压缩模块，可以将高bit数据压回低bit数据，送入ISP处理，在分时复用ISP场景下用以节省ISP带宽。
+CPD的配置未对用户开放，仅支持IQ模块配置。
+
+用户接口
+---------------
+模块初始化及启动
+~~~~~~~~~~~~~~~~~~~~~~~~~
+CIM模块的初始化在VIO链路初始化接口中完成：
+
+.. code:: c
+
+    hb_vio_init(vio_cfg_file)
+    hb_vio_start_pipeline(pipe_id)
+
+    hb_vio_stop_pipeline(pipe_id)
+    hb_vio_deinit()
+
+数据获取
+~~~~~~~~~~~~~~~~~~~~~~~~~
+- 主通道raw数据获取：
+
+.. code:: c
+
+    hb_cam_get_data(pipe_id, HB_CAM_RAW_DATA, &buf)
+    hb_cam_free_data(pipe_id, HB_CAM_RAW_DATA, &buf)
+
+- 主通路yuv数据获取：
+
+.. code:: c
+
+    hb_cam_get_data(pipe_id, HB_CAM_YUV_DATA, &buf)
+    hb_cam_free_data(pipe_id, HB_CAM_YUV_DATA, &buf)
+
+.. note::
+
+    主通路在OTF输出时，支持同时输出DDR，可以通过get data接口获取到中间数据方便调试。
+
+- ROI通道数据获取：
+
+.. code:: c
+
+    hb_cam_get_data(pipe_id, HB_CAM_ROI_DATA, &buf)
+    hb_cam_free_data(pipe_id, HB_CAM_ROI_DATA, &buf)
+
+- EMB通道数据获取：
+
+.. code:: c
+
+    hb_cam_get_data(pipe_id, HB_CAM_EMB_DATA, &buf)
+    hb_cam_free_data(pipe_id, HB_CAM_EMB_DATA, &buf)
+

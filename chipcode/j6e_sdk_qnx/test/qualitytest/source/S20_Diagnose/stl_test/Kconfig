@@ -1,0 +1,13 @@
+menu "stl-test"
+
+config HB_PKG_STL_TEST
+    depends on HB_COMP_QUALITYTEST
+    bool "Build stl testcase"
+    default y
+
+config HB_PKG_STL_TEST_PATH
+    depends on HB_PKG_STL_TEST
+    string "Path to debug testcase"
+    default "test/qualitytest/source/S20_Diagnose/stl_test/"
+
+endmenu

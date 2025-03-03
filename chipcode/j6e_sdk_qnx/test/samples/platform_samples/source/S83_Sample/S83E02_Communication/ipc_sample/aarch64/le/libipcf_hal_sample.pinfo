@@ -1,0 +1,8 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/sample/S83_Sample/S83E02_Communication/ipc_sample/bin/
+INSTALLNAME=libipcf_hal_sample
+NAME=libipcf_hal_sample
+USER=skc1kor
+HOST=6dfc307bf402
+DATE=2025/03/03-16:00:20-CST
+DESCRIPTION= Hobot IPC Test App.

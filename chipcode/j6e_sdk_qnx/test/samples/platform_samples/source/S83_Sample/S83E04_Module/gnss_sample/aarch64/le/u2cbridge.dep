@@ -1,0 +1,4 @@
+u2cbridge.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/u2cbridge.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/platform.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/types.h

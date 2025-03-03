@@ -1,0 +1,18 @@
+# case of api: hbn_camera_destroy
+# api: hbn_camera_destroy
+# 	args: port
+
+# 1. ok
+# 1.1 ok dummy
+0=hbn_camera_create:0,dummy,0,0,0,1,30,3840,2160,0,0;
+0=hbn_camera_destroy:0
+
+# 2. error handle
+-65537=hbn_camera_destroy:0
+
+# 3. loop test
+loop_start:10000
+0=hbn_camera_create:0,dummy,0,0,0,1,30,3840,2160,0,0;
+0=hbn_camera_destroy:0
+loop_end
+

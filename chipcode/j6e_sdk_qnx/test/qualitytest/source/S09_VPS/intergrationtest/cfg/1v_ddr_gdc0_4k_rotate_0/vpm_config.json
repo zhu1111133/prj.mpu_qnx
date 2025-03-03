@@ -1,0 +1,12 @@
+{
+    "pipeline0": {
+        "gdc_node0": {
+            "input_width": 3840,
+            "input_height": 2160,
+            "output_width": 3840,
+            "output_height": 2160,
+            "buf_num": 8,
+            "fb_buf_num": 8
+        }
+    }
+}

@@ -1,0 +1,118 @@
+{
+  "enable" : true,
+  "libipcf_path" : "/usr/hobot/lib/libhbipcfhal.so.1",
+  "channels" : [
+    {
+      "id" : 0,
+      "channel" : {
+        "name" : "bdcan2",
+        "instance": 0,
+        "channel": 0,
+        "fifo_size": 64000,
+        "fifo_type": 0,
+        "pkg_size_max": 4096,
+        "dev_path":"/dev/ipcdrv",
+        "dev_name":"ipcdrv",
+        "recv_timeout" : 4000
+      }
+    },
+        {
+      "id" : 1,
+      "channel" : {
+        "name" : "rdcan1",
+        "instance": 0,
+        "channel": 1,
+        "fifo_size": 64000,
+        "fifo_type": 0,
+        "pkg_size_max": 4096,
+        "dev_path":"/dev/ipcdrv",
+        "dev_name":"ipcdrv",
+        "recv_timeout" : 4000
+      }
+    },
+        {
+      "id" : 2,
+      "channel" : {
+        "name" : "ecan",
+        "instance": 0,
+        "channel": 2,
+        "fifo_size": 64000,
+        "fifo_type": 0,
+        "pkg_size_max": 4096,
+        "dev_path":"/dev/ipcdrv",
+        "dev_name":"ipcdrv",
+        "recv_timeout" : 4000
+      }
+    },
+	{
+      "id" : 3,
+      "channel" : {
+        "name" : "ican",
+        "instance": 0,
+        "channel": 3,
+        "fifo_size": 64000,
+        "fifo_type": 0,
+        "pkg_size_max": 4096,
+        "dev_path":"/dev/ipcdrv",
+        "dev_name":"ipcdrv",
+        "recv_timeout" : 4000
+     }
+      },
+	{
+      "id" : 4,
+	  "channel" : {
+         "name" : "rdcan2",
+         "instance": 0,
+         "channel": 4,
+         "fifo_size": 64000,
+         "fifo_type": 0,
+         "pkg_size_max": 4096,
+         "dev_path":"/dev/ipcdrv",
+         "dev_name":"ipcdrv",
+         "recv_timeout" : 4000
+      }
+	},
+        {
+      "id" : 5,
+          "channel" : {
+         "name" : "chcan1",
+         "instance": 0,
+         "channel": 5,
+         "fifo_size": 64000,
+         "fifo_type": 0,
+         "pkg_size_max": 4096,
+         "dev_path":"/dev/ipcdrv",
+         "dev_name":"ipcdrv",
+         "recv_timeout" : 4000
+      }
+       },
+        {
+      "id" : 6,
+          "channel" : {
+         "name" : "chcan2",
+         "instance": 0,
+         "channel": 6,
+         "fifo_size": 64000,
+         "fifo_type": 0,
+         "pkg_size_max": 4096,
+         "dev_path":"/dev/ipcdrv",
+         "dev_name":"ipcdrv",
+         "recv_timeout" : 4000
+       }
+     },
+        {
+      "id" : 7,
+          "channel" : {
+         "name" : "bdcan1",
+         "instance": 0,
+         "channel": 7,
+         "fifo_size": 64000,
+         "fifo_type": 0,
+         "pkg_size_max": 4096,
+         "dev_path":"/dev/ipcdrv",
+         "dev_name":"ipcdrv",
+         "recv_timeout" : 4000
+       }
+     }
+  ]
+}

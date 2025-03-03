@@ -1,0 +1,30 @@
+# sha224 #
+sha224 test_data_1.txt
+sha224 test_data_16.txt
+sha224 test_data_256.txt
+sha224 test_data_1024.txt
+sha224test_data_2048.txt
+
+# sha256 #
+sha256 test_data_1.txt
+sha256 test_data_16.txt
+sha256 test_data_256.txt
+sha256 test_data_1024.txt
+sha256 test_data_2048.txt
+
+# sha384 #
+sha384 test_data_1.txt
+sha384 test_data_16.txt
+sha384 test_data_256.txt
+sha384 test_data_1024.txt
+sha384 test_data_2048.txt
+
+
+# sha512 #
+sha512 test_data_1.txt
+sha512 test_data_16.txt
+sha512 test_data_256.txt
+sha512 test_data_1024.txt
+sha512 test_data_2048.txt
+
+

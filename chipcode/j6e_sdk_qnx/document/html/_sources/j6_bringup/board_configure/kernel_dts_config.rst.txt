@@ -1,0 +1,16 @@
+System dts的定义和适配
+*************************
+
+$TOPDIR/hbbin/qnxdts/hobot-j6e-soc.dtsi为我们对j6芯片的基本配置，可引用后对有需要的部分进行修改，可以参考已有单板，如下：
+
+.. code:: bash
+
+	/dts-v1/;
+	#include "hobot-j6e-soc.dtsi"
+
+	...
+	/ {
+        compatible = "hobot,j6e-matrixA";
+        model = "Horizon Robotics J6E MatrixA Development Board";
+	...
+

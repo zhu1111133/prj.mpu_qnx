@@ -1,0 +1,14 @@
+menu "watchdog-test"
+
+config HB_PKG_WATCHDOG_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_KERNEL
+    bool "Build watchdog driver testcase"
+    default y
+
+config HB_PKG_WATCHDOG_TEST_PATH
+    depends on HB_PKG_WATCHDOG_TEST
+    string "Path to watchdog driver testcase"
+    default "test/qualitytest/source/S17_SOC_System/S17E05_Watchdog/intergrationtest"
+
+endmenu

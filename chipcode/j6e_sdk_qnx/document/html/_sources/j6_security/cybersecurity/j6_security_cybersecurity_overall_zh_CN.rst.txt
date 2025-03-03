@@ -1,0 +1,689 @@
+引言
+=======
+
+简言
+---------------------
+
+本文将从整体上介绍J6X信息安全软件解决方案，便于用户对J6X网络安全有个全面直观的了解。
+
+术语约定
+---------------------
+
+========================= =================================================
+ 术语/缩写(Term/Acronym)    定义 & 缩写术语(Definition & Abbreviated Terms)
+========================= =================================================
+ TEE                       Trust Execution Environment
+ REE                       Rich Execution Environment
+ HSM                       Hardware Security Module
+ EL0                       Exception Level 0
+ SMC                       Secure Monitor Call
+ CA                        Client Application
+ TA                        Trusted Application
+ PTA                       Pseudo Trusted Application
+ AES                       Advanced Encryption Standard
+ TRNG                      True Random Number Generator
+ ECB                       Electronic Codebook Book
+ CBC                       Cipher Block Chaining
+ CTR                       Counter
+ CFB                       Cipher FeedBack
+ OFB                       Output FeedBack
+ GCM                       Galois/Counter Mode
+ PKCS                      The Public-Key Cryptography Standards
+ AEAD                      Authenticated Encryption with Associated Data
+ ECC                       Elliptic Curve Cryptography
+ FBE                       File-based Encryption
+========================= =================================================
+
+总体介绍
+=========
+
+系统架构
+---------------------
+
+从安全角度，J6的系统架构如下图所示：
+
+.. image:: ./media/image3.png
+   :align: center
+   :alt:
+
+其中，J6分为3个Security等级，从高到低分别定义如下：
+
+.. image:: ./media/secure_level.png
+   :align: center
+   :alt:
+
+详解如下：
+
+.. csv-table::
+    :header: "安全级别", "描述"
+    :widths: 10, 30
+
+    "HSM", "HSM是一个独立的安全子系统，HSM和HSM Firmware是J6的可信根。HSM无法被外部访问，仅通过IPC接受外部安全服务申请。"
+    "Secure Domain", "Secure Domain是HSM外部的secure world。包括处于secure态的A78处理器，MCU的R52+处理器，其他配置为Secure的Master，slave，安全firmware和OS等。"
+    "Non-Secure Domain", "Non-Secure Domain是HSM外部的Normal world。包括处于Non-Secure态的A78处理器，其他配置为Non-Secure的Master，slave，非安全的firmware和OS等。"
+
+
+软件架构
+---------------------
+
+J6X 信息安全整体软件架构如下图所示：
+
+.. image:: ./media/security_overall.png
+   :align: center
+   :alt:
+
+详解上图，如下：
+
+.. csv-table::
+    :header: "Core", "OS", "Description"
+    :widths: 10, 15, 45
+
+    "Acore EL0", "OS Userspace", "支持安全存储、openssl等对外库，客户可以直接通过这些库，调用安全存储、加解密等信息安全相关接口；同时也支持客户定制自己的CA，完成自身定制化功能。"
+    "Acore EL1", "OS Kernel", "OS Kernel支持标准的tee驱动。"
+    "Acore SEL0", "Optee-OS Userspace", "提供安全存储、加解密等TA，客户可以直接使用；同时也支持客户定制自己的TA，完成自身定制化功能。"
+    "Acore SEL1", "Optee-OS Kernel", "Optee Kernel开源代码，同时包含地平线基于hsm实现的加解密驱动、密钥管理驱动、pta等。"
+    "Acore EL2", "NA", "NA"
+    "Acore EL3", "Bl31", "Secure monitor"
+    "Safety R52", "Autosar OS", "Mcal Crypto  Driver支持标准的AutoSar接口，同时也支持休眠唤醒、Ota等非标准AutoSar接口。"
+    "Hsm R52", "Freertos", "HSM通过对外提供服务的方式对ACORE和MCU提供加解密、密钥管理、HSM OTA、Efuse/LifeCycle管理等服务。"
+
+基本功能列表
+---------------------
+
+为实现J6X信息安全落地，地平线提出基于J6X SOC和J6X 操作系统自身安全策略的一整套软件解决方案。
+既包括如下表所述的常规的信息安全软件解决方案，同时也包括操作系统自身安全策略合理使用建议。
+
+.. csv-table::
+    :header: "功能", "描述", "实现方式"
+    :widths: 10, 30, 20
+
+    "安全启动(Secure Boot)", "在启动流程中，系统的secure boot以层级的方式逐级向下校验。", "地平线提供解决方案。"
+    "安全升级(Secure Update)", "Ota升级过程的回滚保护、版本校验、分区校验、数据校验。", "地平线提供解决方案。"
+    "安全存储(Secure Storage)", "安全存储包括：FBE、Acore基于RPMB的安全存储、MCU密钥存储方案。", "地平线提供解决方案。"
+    "安全调试(Secure Debug)", "Secure Debug开启和关闭。", "地平线提供解决方案。"
+    "产线灌装工具(Provision)", "定义产线efuse灌装过程；HsmFw/HsmRca/Keyimage灌装过程；recovery过程。", "地平线提供解决方案。"
+    "TEE", "TEE包括ARM TrustZone、加解密、KeyManager、CA/TA、IPC。", "地平线提供解决方案。"
+    "HSM", "提供基于硬件引擎的加解密、密钥管理、trng、otp、ipc、生命周期、防回滚、hsm freeze等服务。", "地平线提供解决方案。"
+    "MCU Crypto Driver", "在MCU侧提供访问HSM服务的接口，既包括加解密相关的标准Autosar接口，也包括请求Ota/Otp/休眠唤醒等服务的非标准AutoSar接口。", "地平线提供解决方案。"
+    "操作系统安全 (Operating System Security) ", "基于OS系统自身安全策略进行介绍。", "地平线提供解决方案。"
+
+安全启动
+===========
+
+J6X支持多种启动方式，以满足不同阶段需求，可以按照下述两个维度分类，可以通过Bootstrap PIN来进行BootMode的切换，具体内容参照Bootstrap PIN描述。
+同样的，BootMode可以通过customer区域的eFuse bit禁止，具体内容参照eFuse Mapping描述。
+
+Secure Boot可以参考： :doc:`secure_boot <../secure_boot/index>`。
+
+Bootstrap PIN描述可以参考：:doc:`boot_strap_check <../../j6_bringup/board_configure/boot_strap_check>`。
+
+eFuse Mapping可以参考（客户efuse区域介绍章节）：:doc:`provision <../provision/index>`。
+
+启动介质
+-----------
+
+1. 支持基于Nor Flash和Hyper Flash的flash boot模式，flash启动模式是标准的启动方式。
+
+2. 支持基于下载接口的serial boot模式，可选择使用UART或USB接口，将启动镜像下载至J6X内部SRAM，进而启动。
+
+启动模式
+-----------
+
+BootMode1
+~~~~~~~~~~~~~~~~~
+
+.. image:: ./media/image7.png
+   :align: center
+   :alt:
+
+BootMode1是标准的启动方式：
+
+1.HSM Boot ROM引导HSM Firmware。
+
+2.HSM Firmware引导Host SBL。
+
+结合上述启动介质章节内容，BootMode1可细分为BootMode1.F（flash启动）和BootMode1.S（serial启动）。
+
+
+BootMode3
+~~~~~~~~~~~~~~~~~
+
+.. image:: ./media/image8.png
+   :align: center
+   :alt:
+
+BootMode3是一种旁路HSM Firmware的启动方式：
+
+1.HSM Boot ROM引导Host SBL。
+
+结合上述启动介质章节内容，BootMode3可细分为BootMode3.F和BootMode3.S。需要注意的是，由于HSM Firmware被旁路，因此引导Host SBL一定是Non-Secure Mode。
+
+
+各级校验
+-----------
+
+.. image:: ./media/secureboot.png
+   :align: center
+   :alt:
+
+1. HSM ROM CODE负责加载HSM FW，然后通过HRK使用AES/SM4 GCM算法进行解密和验证。
+
+2. HSM FW 使用HUK对key image进行解密和验证。KeyImage包含客户定制的密钥，包括后续image固件的真实性完整性所需要的密钥。
+
+3. HSM FW使用KeyImage中的密钥对SBL进行解密和验证。
+
+4. SBL加载AUTOSAR，并对AUTOSAR固件的完整性和真实性做验证。
+
+5. SBL加载AcoreBoot（BL31/Uboot/ Optee），并对Acore bootloader的完整性和真实性做验证。
+
+分区备份
+-----------
+
+地平线根据不同的fw，分别使用主备和A/B/R两种备份方式。
+
+.. image:: ./media/backup.png
+   :align: center
+   :alt:
+
+1. 主备形式的升级时，首先升级主分区，重启后仍从主分区启动，若可以正常启动，则更新备份分区。若更新主分区后无法正常启动，bootrom会切换到备份分区，启动后将备份分区更新到主分区。
+
+2. AB形式的升级，首先升级对面分区，更新misc分区，从对面分区重新启动。若启动异常，则回退到原分区启动。misc分区使用CRC进行校验。
+
+A/B/R Slot选择
+----------------
+
+启动过程中，对Slot分区的选择：
+
+.. image:: ./media/ab_slot.png
+   :align: center
+   :alt:
+
+1. 使用主备模式的镜像：HsmFw，Keyimage，Sbl。
+
+2. 使用a/b模式的镜像：主备镜像之外的所有镜像。
+
+3. 主备切换条件：
+    
+    Bootrom中通过保存在aon上的重启计数，以是否超过阈值(4)，决定主或备HsmFw启动。
+
+    HsmFw复用aon上的重启计数，以是否超过阈值(4)，决定主或备Sbl启动。
+
+4. 进入recovery条件：
+
+    HsmFw复用aon上的重启计数，以是否超过阈值(6)，决定是否recovery启动。
+
+    HsmFw通过misc分区当中储存的A/B slot信息选择将要启动的slot。当A/B两个slot均不可用时，从recovery启动。
+    
+    通过reboot recovery命令来强制进入recovery模式。
+
+
+产线灌装
+==================
+
+Provision灌装工具使用可以参考 :doc:`Provision-tool使用说明 <../provision/index>`。
+
+灌装前后对比
+--------------------
+
+Provision灌装前：先烧后贴的软件包中各固件的排布。
+
+Provision灌装后：storage上真实烧写的各个固件。
+
+使用Provision工具灌装前后，EMMC和Flash上的数据对比：
+
+.. image:: ./media/provision_fw.png
+   :align: center
+   :alt: 
+
+Provision前后对比，有4个分区发生变化。
+
+1. Acore文件系统中保存provision_tool灌装工具，灌装前后Acore固件保持不变。
+
+2. HsmFw固件：
+    
+    先烧后贴软件包：先烧后贴软件包中的HsmFw是使用HCK6加密后打包的。
+    
+    Provision后：将flash上的HsmFw使用HRK2重加密后再保存到flash中。
+
+3. HsmRca固件：
+    
+    先烧后贴软件包：先烧后贴软件包中的HsmRca是使用HCK6加密后打包的。
+    
+    Provision后：将flash上的HsmRca使用HRK3重加密后再保存到flash中。
+
+4. Keyimage固件：
+    
+    先烧后贴软件包：先烧后贴软件包中的Keyimage是使用ktk={0}加密后打包的。
+    
+    Provision后：将flash上的Keyimage（ktk={灌装好的key}加密过）使用huk2重加密后再保存到flash中。
+    
+    注意：先烧后贴软件包中使用的是全0的ktk加密的Keyimage，所以Keyimage Provision要在灌装客户efuse之后。
+
+5. efuse_map.bin固件：
+
+   客户efuse bank需要烧写的内容统一打包到efuse_map.bin，并通过网络传送到Acore文件系统中，再使用provision_tool工具烧录到efuse上，详见provision下一章节流程。
+
+
+Provision流程
+--------------------
+
+Provision产线灌装流程有专门的文档进行介绍，不再赘述。
+
+J6X产线灌装流程可以参考： :doc:`Provision-tool <../provision/index>`。
+
+一机一密
+--------------------
+
+J6X支持HUK的一机一密，客户可以通过provision-tool工具完成一机一密的刷写。
+
+关于HUK，支持下述生成方式：自定义数据输入或调用HSM内部TRNG生成随机数。客户可根据需求选择HUK是否一芯一密。
+
+Recovery
+--------------------
+
+当刷机错误或其他异常，导致板子变砖的情况出现时，地平线提供变砖恢复的手段。
+
+1. 地平线提供变砖恢复的工具包:hsmfw、cmd_load_hsmfw、cmd_exit_hsmfw。
+
+2. 用usb模式启动变砖恢复的hsmfw，启动到uboot。
+
+3. uboot下用fastboot命令重新升级镜像。
+
+安全升级
+===========
+
+OTA前后对比
+--------------------
+
+OTA前：OTA软件包中各固件的排布。
+OTA后：storage上真实烧写的各个固件。
+
+OTA前后，storage上的数据对比：
+
+.. image:: ./media/ota_fw.png
+   :align: center
+   :alt: 
+
+OTA前后的，有3个分区发生变化。
+
+1. HsmFw固件：
+
+    OTA软件包中：HsmFw是使用HCK6加密的。
+
+    OTA后：OTA软件包中的HsmFw使用hrk2重加密后保存到flash中。
+
+2. HsmRca固件：
+
+    OTA软件包中：HsmRca是使用HCK6加密的。
+
+    OTA后：OTA软件包中的HsmRca使用hrk3重加密后保存到flash中。
+
+3. Keyimage固件：
+
+    OTA软件包中：Keyimage是使用烧录过efuse的ktk加密的。
+
+    OTA后：OTA软件包中的Keyimage使用huk2重加密后保存到flash中。
+
+Hsm OTA流程
+--------------------
+
+本章节主要介绍HsmFw、HsmRca和Keyimage的OTA升级流程。
+
+J6X整个软件包的OTA流程可以参考： :doc:`OTA <../../j6_sysdev/ota/index>`。
+
+注意：Hsm OTA过程是在整包OTA升级过程中完成的，不需要客户参与，但是制作OTA包过程，需要客户在build系统中管理打包过程所涉及的密钥。
+
+.. image:: ./media/ota_stepv2.png
+   :align: center
+   :alt: 
+
+OTA升级HSM、HsmRca和Keyimage的流程，不需要开发工作，客户参考即可。
+
+1. OTA升级HsmRca时，调用Hsm内部的Ota服务，用rca验证签名，用HCK6解密之后，再使用HRK3对HsmRca进行重加密。
+
+2. OTA升级HsmFw时，调用Hsm内部的Ota服务，用rca验证签名后，用HCK6解密之后，再使用HRK2对HsmFw进行重加密。
+
+3. OTA升级Keyimage时，调用Hsm内部的Ota服务，用KTK解密之后，再使用HUK2对Keyimage进行GCM认证加密。
+
+
+安全存储 
+============
+
+RPMB安全存储
+----------------
+
+J6X RPMB安全存储有专门的文档进行介绍，不再赘述。
+
+RPMB安全存储可以参考 :doc:`J6X安全存储方案 <../secure_storage/index>`。
+
+FBE全盘加密
+--------------
+
+FBE是基于qnx的file-level encryption实现的J6 FBE功能。
+
+J6-FBE，在使用者写数据时将数据自动加密并且存储到eMMC中，在用户读数据时又可以自动将数据从eMMC中读出并且解密呈现给使用者。使用者全程不需要去刻意地调用加密算法。
+
+FBE是基于磁盘加密，它只能对某个分区进行保护；FBE可以对ext4文件系统下任意一个文件夹中的内容进行保护，而且它还可以在运行态下选择对某个文件进行加解密。由此可以看出FBE更加灵活。
+
+FBE详细使用方法可以参考 :doc:`FBE文件加密介绍 <../fbe/index>`。
+
+DMVerity完整性校验 
+----------------------
+
+Device-mapper
+是OS内核中的基础设施，它提供了一种创建块设备虚拟层的通用方法。DMVerity是dm构架中用于文件系统验证的模块。Device
+mapper verity target使用内核加密API提供块设备的只读透明完整性检查。
+
+DMVerity使用OS开源方案，一旦开启，对文件系统及其更上层的用户态应用完全做到透明无感知。
+
+J6 开启DMVerity的方法：secure boot模式下dm-verity是默认开启的。
+
+安全调试 
+============
+
+Secure Debug具体流程参考 :doc:`secure_debug <../secure_debug/index>`。
+
+J6开放Host的安全调试，通过HSM DAM模块实现。
+
+Debug Authentication Mode
+--------------------------------
+
+J6支持两种Debug 鉴权模式。分别是基于口令比对和基于对称算法的鉴权方式。客户可通过eFuse中Debug_Method_Select选择具体采用哪种鉴权方式。
+
+Password Comparison Authentication
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+该方式通过JTAG接口输入口令，与固化在eFuse中的口令比对一致则通过鉴权。
+
+Symmetric Challenge-Response Authentication
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+在鉴权流程中，首先由外部调试器导入调试证书，HSM验证调试证书后，调用内部随机数生成并输出Nonce，外部调试器需使用调试私钥对该Nonce签名后输入，HSM使用调试公钥验证该签名。签名验证成功则通过鉴权。
+
+Debug Key
+-------------------------
+
+上述两种鉴权模式的口令/调试密钥存储在eFuse中Debug_Key区域。客户可根据需要在客户产线自行写入。
+
+Debug Permission Control
+-----------------------------
+
+客户可通过eFuse Debug_Disable选择Debug权限。该配置支持下述模式：
+
+1） 2’b00
+
+	RIP生命周期无法开启安全调试
+
+	其他生命周期无需鉴权即可开启安全调试
+
+2）	2’b01
+
+	RIP生命周期无法开启安全调试
+
+	IPD和RMA生命周期需要鉴权才能开启安全调试
+
+	其他生命周期外无需鉴权即可开启安全调试
+
+3）	2’b1X
+
+	所有生命周期无法开启安全调试
+
+建议配置为2’b01。
+
+
+TEE介绍
+==================
+
+ARM TrustZone支持
+--------------------
+
+J6X支持ARM TrustZone技术，对应软件架构如下所示。
+
+.. image:: ./media/tee.png
+   :align: center
+   :alt: 
+
+注：
+
+1. J6X当前支持OS作为normal world 的OS，tee-supplicant、libteec直接采用tee开源方案。
+
+2. J6X当前支持Optee Os作为secure world的Trust Os。
+
+3. J6X支持客户采用CA/TA开发模式，定制自己的TrustApp，REE可通过CA/TA模式通过TEE访问到HSM的密码学算法等服务。
+
+4. J6X支持BL31运行在EL3作为secure monitor：完成firewall、secure ctrl、引导optee启动等功能。
+
+5. J6X TEE开源策略：Bl31闭源，Optee Kernel开源，CA和TA开源。
+
+   TEE开发环境可以参考 :doc:`TEE <../tee/index>`。
+
+密码学算法
+--------------------
+
+J6X的密钥学算法分为两类：
+
+1） 由Arm Cryptographic Extension（下文简称为ARM-CE）提供。
+
+ARM-CE在qnx中提供AES对称加解密和SHA2哈希算法，用户也可以使用libarmce开源库来调用此类算法。
+
+2） 由硬件安全模块（Hardware SecurityModule，下文简称为HSM）提供。
+
+HSM中包含了hsm crypto，支持使用硬件加解密引擎来调用对称算法、哈希算法、非对称算法、密钥协商算法等。
+
+.. image:: ./media/crypto.png
+   :align: center
+   :alt:
+
+TEE密码学算法可以参考 :doc:`密码学算法 <../crypto_algo/index>`。
+
+Secure Memory设置
+--------------------
+
+Host侧的每个Slave也具有自己的Secure属性，即是否允许被Non-Secure的Master访问。该机制是通过Firewall模块实现。Firewall模块识别对每个Slave的访问的安全属性，与Firewall中存储的该Slave访问权限配置值比较。若一个Non-Secure的master试图访问一个Secure的Slave，访问会被Firewall阻止。
+
+BL31中对memory region进行Non-secure/Secure设置，从而实现memory firewall，使REE软件无法访问secure memory。
+
+.. image:: ./media/secure_firewall.png
+   :align: center
+   :alt: 
+
+Secure Memory包括：Secure Rom; Secure SRAM; Secure DRAM等。
+
+Secure IP 设置
+-----------------
+
+Host侧的每个master均具有自己的安全属性。一类是A78 CPU之类的IP，其Secure属性由处理器自行控制和切换。一类是自身不具有安全属性控制的IP，其安全属性取决于AON Domain中Security寄存器。
+
+AON Domain中Security寄存器仅能被安全的master访问，可在配置后被锁住。软件流程需保证每个Master在使用前其安全属性已完成配置。一个常规的流程是在SBL阶段完成所有Master的Security属性配置。
+
+.. image:: ./media/secure_ctrl_ip.png
+   :align: center
+   :alt: 
+
+BL31中可以将IP配置为只能在Secure World进行编程。
+
+
+HSM介绍
+==================
+
+简介
+--------------------
+
+HSM R52 是J6X芯片启动核，包括HSM BootRom和HSM FW两个执行阶段。
+
+1. HSM BootRom是固化到芯片上程序，不能修改。
+
+2. HSM FW对ACORE和MCU提供以密码学算法为主的服务。
+
+3. HSM软件对外闭源，HSM固件对客户密文交付且可以通过OTA升级。
+
+4. 客户只需了解HSM即可，不需要二次开发。
+
+系统架构
+--------------------
+
+.. image:: ./media/image4.png
+   :align: center
+   :alt: 
+
+HSM包含下述组件
+
+1.	Dual Lock R52+：锁步的R52+ CPU核
+
+2.	ROM
+
+3.	RAM
+
+4.	OTP：一次性编程器件
+
+5.	Symmetric Key Engine：对称密码算法引擎
+
+6.	Asymmetric Key Engine：非对称密码算法引擎
+
+7.	TRNG：随机数模块
+
+8.	OSC：振荡器
+
+9. Watch-Dog：看门狗模块
+
+10. CMM: 时钟检测模块
+
+11. T-Sensor：温度检测模块
+
+12. V-Sensor：电压检测模块
+
+13. HSM DAP
+
+14. DAM：Debug鉴权模块
+
+软件架构
+--------------------
+
+.. image:: ./media/hsm_overall.png
+   :align: center
+   :alt: 
+
+HSM以服务的方式对Acore和MCU侧提供服务，诸如：
+
+1. IPC Service：定义HSM与HOST侧通信协议，实现同步/异步Client-Server服务。
+
+2. Crypto Serive：加解密、签名验签、hash、mac、kpp等算法。
+
+3. KM Serivce：密钥注入、导出、key slot管理、kdf、生成销毁、kek管理等。
+
+4. OTA Service：HSM FW/HSM RCA/Keyimage升级。
+
+5. Efuse Service：Efuse读、写、鉴权销毁、lock、权限管理等。
+
+6. LifeCycle：生命周期管理， 包括读、写、鉴权升级等。
+
+7. Freeze Service：休眠唤醒、main reset、power down等。
+
+8. Fusa：上报ncf、错误注入等。
+
+9.  A/B/R Slot：A 、B、 Recovery slot管理切换。
+
+10. secure boot：keyimage加载，引导sbl启动，支持usb、uart 启动。
+
+11. secure debug：hsm和host侧鉴权打开。
+
+12. provision：产线工具，包括：客户efuse灌装、HsmFw/HsmRca/Keyimage升级、变砖恢复。
+
+
+MCU Crypto
+==================
+
+MCU Crypto有专门的文档进行介绍，请参考MCU侧文档介绍。
+
+MCU侧安全存储
+----------------
+
+以MCU侧安全存储为例，简单介绍下MCU访问HSM的过程。
+
+.. image:: ./media/secure_storage_mcu.png
+   :align: center
+   :alt: 
+
+1. 用户可以调用Mcal Crypto Driver接口将密钥注入HSM，同时保存到flash中。
+
+2. 用户可以调用Mcal Crypto Driver接口，以keyid作为密钥参数，调用HSM加解密服务。
+
+操作系统安全
+===============
+
+.. 内核模块安全加载
+.. -------------------
+
+.. 内核模块安全加载可以参考 :doc:`module_sig <../module_sig/index>`。
+
+
+内核CVE审计和安全补丁
+------------------------
+
+地平线在产品研发阶段，将持续关注和维护产品中内核CVE漏洞的修复情况，及时更新内核CVE漏洞patch。并在产品交付前，提供内核CVE漏洞发现和修复报告。
+产品交付后的内核漏洞修复规划，建议根据客户与地平线的具体合作内容协定。
+
+声明：
+
+1.当前地平线对内核漏洞的修复范围为：根据CVSS 3.x评分体系，修复7.0分及以上的内核CVE漏洞，<7.0的内核CVE漏洞暂不做修复。
+
+2.由于产品的内核版本相对固定，地平线在产品开发阶段，将尽量修复发现的内核CVE漏洞(7分及以上)，对于因为特殊原因（例如无官方补丁、官方补丁升级冲突等因素）
+无法修复的漏洞，将提供未修复说明，供客户参考。
+
+3.由于“业内发现漏洞-漏洞扫描工具的数据库更新-产品漏洞扫描和更新”存在时间差异，且不同漏洞扫描工具之间也存在差异，
+因此在产品交付时地平线提供的漏洞修复报告，为交付前某个版本的漏洞修复报告（产品版本由具体项目商定）。该报告中罗列的漏洞清单与产品实际交付时业内公开的漏洞，
+可能存在少量偏差。地平线提供的漏洞修复报告中，将描述该报告对应的产品版本和产品内漏洞修复时间；而偏差的漏洞修复规划，需根据客户与地平线的具体合作内容协定。
+
+三方库CVE审计和安全补丁
+--------------------------
+
+三方库的版本和使用相对灵活。可通过升级三方库版本、或合入官方patch的方式修复漏洞。
+当前地平线内部已经启动对三方库合规性和安全性治理工作，后续会将治理方案落实到项目中，并开展组件漏洞修复工作。
+三方库漏洞的修复规划，客户可以联系地平线方项目对接人，了解地平线内部三方库管理进展，并根据客户与地平线的具体合作内容协定修复规划。
+
+内核ASLR和NX(DEP)支持
+--------------------------
+
+建议：客户稳定量产后开启OS内核支持地址随机化、数据执行保护机制。
+
+OS Kernel配置添加
+------------------------
+
+建议：客户可根据自身需求添加OS Kernel配置。
+
+声明：地平线在修复内核CVE漏洞时，将产品默认没有开启的配置对应的内核CVE漏洞归类在“无需修复”类别中。客户自行增加内核配置时，需重新考虑该配置对应的内核漏洞修复规划。
+
+.. Iptables支持
+.. ----------------
+
+.. 关于Iptable请参考  :doc:`[iptables原理] <../iptables/index>`。
+
+开启PAN和PXN防护
+--------------------
+
+开启PAN和PXN防护，禁止内核访问用户空间的数据，阻止内核执行用户态代码，保证内核执行流程不会被劫持到用户空间。
+
+**PAN**\ ：J6当前支持PAN。kernel和userspace
+不能同时访问一段内存，CONFIG\_ARM64\_PAN=y。
+
+**PXN**\ ：J6当前支持PXN。复查OS
+kernel代码，MMU映射页表项参数(PTE\_PXN)。
+
++---------------------------------------+------------+------------+--------------+---------------------------------+
+| #define PROT\_NORMAL (PROT\_DEFAULT \ | PTE\_PXN \ | PTE\_UXN \ | PTE\_WRITE \ | **PTE\_ATTRINDX**\ (MT\_NORMAL) |
++---------------------------------------+------------+------------+--------------+---------------------------------+
+
+客户稳定量产后应开启以下防护：
+
++-----------------------------------+--------------------------------------+
+|               项目                |                 描述                 |
++===================================+======================================+
+| CONFIG\_STRICT\_DEVMEM            | 内核配置为限制用户态访问内核内存区域 |
++-----------------------------------+--------------------------------------+
+| CONFIG\_IO\_STRICT\_DEVMEM        | 内核配置为禁止用户访问内核的I/O地址  |
++-----------------------------------+--------------------------------------+
+| /proc/sys/kernel/kptr\_restrict=1 | 内核不暴露任何内核函数地址给用户态   |
++-----------------------------------+--------------------------------------+
+| CONFIG\_HARDENED\_USERCOPY        | 内核加固和用户态之间内存拷贝         |
++-----------------------------------+--------------------------------------+
+

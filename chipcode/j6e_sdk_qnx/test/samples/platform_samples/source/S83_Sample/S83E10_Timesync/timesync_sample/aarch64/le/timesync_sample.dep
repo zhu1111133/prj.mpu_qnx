@@ -1,0 +1,14 @@
+timesync_sample.o: \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/src/timesync_sample.c \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/src/timesync_sample.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/../../../../../../../external/liblog/include/logging.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/../../../../../../../external/liblog/include/log.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/../../../../../../../external/liblog/include/uio.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/../../../../../../../external/liblog/include/logd.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/../../../../../../../external/liblog/include/android/log.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/../../../../../../../external/liblog/include/./ratelimit.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/src/gps_time.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/../../../../../../../hbre/libipc/libipcfhal/include/hb_ipcf_hal.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/../../../../../../../hbre/libipc/libipcfhal/include/hb_ipcfhal_interface.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/../../../../../../../hbre/libipc/libipcfhal/include/ipcf_hal_errno.h \
+ /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/../../../../../../../hbre/timesync/include/hobot_clock_hal.h

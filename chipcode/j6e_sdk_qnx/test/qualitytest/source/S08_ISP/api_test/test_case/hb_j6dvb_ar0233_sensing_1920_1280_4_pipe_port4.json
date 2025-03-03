@@ -1,0 +1,78 @@
+{
+    "comment": "4v raw12 1920x1280: 4xar0233(sensing fov216) -> max96712 sub-board",
+    "global": {
+        "init_in_seq": 0
+    },
+    "deserial_0": {
+        "deserial_name": "max96712",
+        "deserial_addr": "0x29",
+        "deserial_gpio": {
+            "camerr_pin": [4, 6, 8, 10],
+            "trig_pin": [14]
+        },
+        "poc": {
+            "poc_addr": "0x28",
+            "poc_map": "0x2310"
+        }
+    },
+    "port_4": {
+        "sensor_name": "ar0233std",
+        "calib_lname": "lib_ar0233RGGB_Pwl12_SY_Fov216.so",
+        "serial_addr": "0x41",
+        "sensor_addr": "0x11",
+        "eeprom_addr": "0x51",
+        "sensor_mode": 5,
+        "fps": 30,
+        "width": 1920,
+        "height": 1280,
+        "extra_mode": 0,
+        "config_index": 0,
+        "deserial_index": 0,
+        "deserial_port": 0
+    },
+    "port_5": {
+        "sensor_name": "ar0233std",
+        "calib_lname": "lib_ar0233RGGB_Pwl12_SY_Fov216.so",
+        "serial_addr": "0x42",
+        "sensor_addr": "0x12",
+        "eeprom_addr": "0x52",
+        "sensor_mode": 5,
+        "fps": 30,
+        "width": 1920,
+        "height": 1280,
+        "extra_mode": 0,
+        "config_index": 0,
+        "deserial_index": 0,
+        "deserial_port": 1
+    },
+    "port_6": {
+        "sensor_name": "ar0233std",
+        "calib_lname": "lib_ar0233RGGB_Pwl12_SY_Fov216.so",
+        "serial_addr": "0x43",
+        "sensor_addr": "0x13",
+        "eeprom_addr": "0x53",
+        "sensor_mode": 5,
+        "fps": 30,
+        "width": 1920,
+        "height": 1280,
+        "extra_mode": 0,
+        "config_index": 0,
+        "deserial_index": 0,
+        "deserial_port": 2
+    },
+    "port_7": {
+        "sensor_name": "ar0233std",
+        "calib_lname": "lib_ar0233RGGB_Pwl12_SY_Fov216.so",
+        "serial_addr": "0x44",
+        "sensor_addr": "0x14",
+        "eeprom_addr": "0x54",
+        "sensor_mode": 5,
+        "fps": 30,
+        "width": 1920,
+        "height": 1280,
+        "extra_mode": 0,
+        "config_index": 0,
+        "deserial_index": 0,
+        "deserial_port": 3
+    }
+}

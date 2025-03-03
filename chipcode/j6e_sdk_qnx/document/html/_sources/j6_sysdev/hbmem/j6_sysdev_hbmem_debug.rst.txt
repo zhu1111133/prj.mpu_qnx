@@ -1,0 +1,31 @@
+debug信息
+================
+
+Hbmem支持通过sys节点查询相关debug信息。
+
+如何查看当前ION内存分配情况
+---------------------------------
+.. code:: shell
+
+  cat /sys/kernel/debug/ion/heaps/all_heap_info
+
+
+如何直接读写内存
+-------------------
+
+直接写入内存
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: shell
+
+    root@hobot:/# devmem 0xE0000000 0x12345678
+    Read back: 0xe0000000=0x12345678
+
+
+读取内存
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: shell
+
+    root@hobot:/# devmem 0xE0000000
+    0xe0000000=0x12345678

@@ -1,0 +1,1127 @@
+{
+	"comment": "4v p3 raw12 1920x1080: 4xovx3c(sensing fov216) -> max9296 sub-board",
+	"deserial_0": {
+		"deserial_name": "max96712",
+		"deserial_addr": "0x29",
+		"deserial_gpio": {
+			"camerr_pin": [4, 6, 8, 10],
+			"trig_pin": [14]
+		},
+		"link_desp": ["ovx3cstd:0","ovx3cstd:0","ovx3cstd:0",""],
+		"poc": {
+			"poc_addr": "0x28",
+			"poc_map": "0x3210"
+		}
+	},
+	"port_3": {
+		"sensor_name": "ovx3cstd",
+		"calib_lname": "disable",
+		"serial_addr": "0x44",
+		"sensor_addr": "0x14",
+		"eeprom_addr": "0x54",
+		"sensor_mode": 5,
+		"fps": 30,
+		"width": 1920,
+		"height": 1080,
+		"extra_mode": 0,
+		"config_index": 0,
+		"deserial_index": 0,
+		"deserial_port": 3
+	},
+
+	"_addtion_config_for_env": "CAM_CONFIG_SELECT",
+
+	"config_of_ovx3cstd________": "--- as separator ---",
+	"config_SENSING_F216_MAX96712": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(sensing fov216) -> max96712 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96712",
+			"deserial_addr": "0x29",
+			"deserial_gpio": {
+				"camerr_pin": [4, 6, 8, 10],
+				"trig_pin": [14]
+			},
+			"link_desp": ["ovx3cstd:0","ovx3cstd:0","ovx3cstd:0",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x3210"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 0,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_GALAXY_F100_MAX96712": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(galaxy fov100) -> max96712 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96712",
+			"deserial_addr": "0x29",
+			"deserial_gpio": {
+				"camerr_pin": [4, 6, 8, 10],
+				"trig_pin": [14]
+			},
+			"link_desp": ["ovx3cstd:1","ovx3cstd:1","ovx3cstd:1",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x3210"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 1,
+			"config_index": 16384,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_SUNNY_F100_MAX96712": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(sunny fov100) -> max96712 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96712",
+			"deserial_addr": "0x29",
+			"deserial_gpio": {
+				"camerr_pin": [4, 6, 8, 10],
+				"trig_pin": [14]
+			},
+			"link_desp": ["ovx3cstd:2","ovx3cstd:2","ovx3cstd:2",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x3210"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 2,
+			"config_index": 16384,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_SUNNY_F60_MAX96712": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(sunny fov60) -> max96712 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96712",
+			"deserial_addr": "0x29",
+			"deserial_gpio": {
+				"camerr_pin": [4, 6, 8, 10],
+				"trig_pin": [14]
+			},
+			"link_desp": ["ovx3cstd:3","ovx3cstd:3","ovx3cstd:3",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x3210"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 3,
+			"config_index": 16384,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_LCE_F103_MAX96712": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(lce fov103) -> max96712 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96712",
+			"deserial_addr": "0x29",
+			"deserial_gpio": {
+				"camerr_pin": [4, 6, 8, 10],
+				"trig_pin": [14]
+			},
+			"link_desp": ["ovx3cstd:4","ovx3cstd:4","ovx3cstd:4",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x3210"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 4,
+			"config_index": 16384,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_SENSING_F106T8_MAX96712": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(sensing fov106 Trig-Pin8) -> max96712 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96712",
+			"deserial_addr": "0x29",
+			"deserial_gpio": {
+				"camerr_pin": [4, 6, 8, 10],
+				"trig_pin": [14]
+			},
+			"link_desp": ["ovx3cstd:5","ovx3cstd:5","ovx3cstd:5",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x3210"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 5,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_OFILM_F106S0_MAX96712": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(ofilm fov106 max9295) -> max96712 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96712",
+			"deserial_addr": "0x29",
+			"deserial_gpio": {
+				"camerr_pin": [4, 6, 8, 10],
+				"trig_pin": [14]
+			},
+			"link_desp": ["ovx3cstd:6","ovx3cstd:6","ovx3cstd:6",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x3210"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 6,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_OFILM_F106S2_MAX96712": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(ofilm fov106 max96717f) -> max96712 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96712",
+			"deserial_addr": "0x29",
+			"deserial_gpio": {
+				"camerr_pin": [4, 6, 8, 10],
+				"trig_pin": [14]
+			},
+			"link_desp": ["ovx3cstd:7","ovx3cstd:7","ovx3cstd:7",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x3210"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 7,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_LCE_F60_MAX96712": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(lce fov60) -> max96712 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96712",
+			"deserial_addr": "0x29",
+			"deserial_gpio": {
+				"camerr_pin": [4, 6, 8, 10],
+				"trig_pin": [14]
+			},
+			"link_desp": ["ovx3cstd:8","ovx3cstd:8","ovx3cstd:8",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x3210"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 8,
+			"config_index": 16384,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_SENSING_F106T7_MAX96712": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(sensing fov106 Trig-Pin7) -> max96712 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96712",
+			"deserial_addr": "0x29",
+			"deserial_gpio": {
+				"camerr_pin": [4, 6, 8, 10],
+				"trig_pin": [14]
+			},
+			"link_desp": ["ovx3cstd:9","ovx3cstd:9","ovx3cstd:9",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x3210"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 9,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_HK_F100_MAX96712": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(hk fov100) -> max96712 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96712",
+			"deserial_addr": "0x29",
+			"deserial_gpio": {
+				"camerr_pin": [4, 6, 8, 10],
+				"trig_pin": [14]
+			},
+			"link_desp": ["ovx3cstd:10","ovx3cstd:10","ovx3cstd:10",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x3210"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 10,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_HK_F60_MAX96712": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(hk fov60) -> max96712 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96712",
+			"deserial_addr": "0x29",
+			"deserial_gpio": {
+				"camerr_pin": [4, 6, 8, 10],
+				"trig_pin": [14]
+			},
+			"link_desp": ["ovx3cstd:11","ovx3cstd:11","ovx3cstd:11",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x3210"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 11,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_GALAXY_F100_MAX96722": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(galaxy fov100) -> max96722 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96722",
+			"deserial_addr": "0x29",
+			"deserial_gpio": {
+				"camerr_pin": [4, 6, 8, 10],
+				"trig_pin": [14]
+			},
+			"link_desp": ["ovx3cstd:1","ovx3cstd:1","ovx3cstd:1",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x3210"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 1,
+			"config_index": 16384,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_SUNNY_F100_MAX96722": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(sunny fov100) -> max96722 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96722",
+			"deserial_addr": "0x29",
+			"deserial_gpio": {
+				"camerr_pin": [4, 6, 8, 10],
+				"trig_pin": [14]
+			},
+			"link_desp": ["ovx3cstd:2","ovx3cstd:2","ovx3cstd:2",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x3210"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 2,
+			"config_index": 16384,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_SUNNY_F60_MAX96722": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(sunny fov60) -> max96722 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96722",
+			"deserial_addr": "0x29",
+			"deserial_gpio": {
+				"camerr_pin": [4, 6, 8, 10],
+				"trig_pin": [14]
+			},
+			"link_desp": ["ovx3cstd:3","ovx3cstd:3","ovx3cstd:3",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x3210"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 3,
+			"config_index": 16384,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_LCE_F103_MAX96722": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(lce fov103) -> max96722 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96722",
+			"deserial_addr": "0x29",
+			"deserial_gpio": {
+				"camerr_pin": [4, 6, 8, 10],
+				"trig_pin": [14]
+			},
+			"link_desp": ["ovx3cstd:4","ovx3cstd:4","ovx3cstd:4",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x3210"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 4,
+			"config_index": 16384,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_OFILM_F106S0_MAX96722": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(ofilm fov106 max9295) -> max96722 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96722",
+			"deserial_addr": "0x29",
+			"deserial_gpio": {
+				"camerr_pin": [4, 6, 8, 10],
+				"trig_pin": [14]
+			},
+			"link_desp": ["ovx3cstd:6","ovx3cstd:6","ovx3cstd:6",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x3210"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 6,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_OFILM_F106S2_MAX96722": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(ofilm fov106 max96717f) -> max96722 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96722",
+			"deserial_addr": "0x29",
+			"deserial_gpio": {
+				"camerr_pin": [4, 6, 8, 10],
+				"trig_pin": [14]
+			},
+			"link_desp": ["ovx3cstd:7","ovx3cstd:7","ovx3cstd:7",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x3210"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 7,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_LCE_F60_MAX96722": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(lce fov60) -> max96722 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96722",
+			"deserial_addr": "0x29",
+			"deserial_gpio": {
+				"camerr_pin": [4, 6, 8, 10],
+				"trig_pin": [14]
+			},
+			"link_desp": ["ovx3cstd:8","ovx3cstd:8","ovx3cstd:8",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x3210"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 8,
+			"config_index": 16384,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_HK_F100_MAX96722": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(hk fov100) -> max96722 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96722",
+			"deserial_addr": "0x29",
+			"deserial_gpio": {
+				"camerr_pin": [4, 6, 8, 10],
+				"trig_pin": [14]
+			},
+			"link_desp": ["ovx3cstd:10","ovx3cstd:10","ovx3cstd:10",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x3210"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 10,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_HK_F60_MAX96722": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(hk fov60) -> max96722 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96722",
+			"deserial_addr": "0x29",
+			"deserial_gpio": {
+				"camerr_pin": [4, 6, 8, 10],
+				"trig_pin": [14]
+			},
+			"link_desp": ["ovx3cstd:11","ovx3cstd:11","ovx3cstd:11",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x3210"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 11,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_SENSING_F216_MAX96724": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(sensing fov216) -> max96724 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96724",
+			"deserial_addr": "0x27",
+			"deserial_gpio": {
+				"camerr_pin": [6, 7, 8, 3],
+				"trig_pin": [0]
+			},
+			"link_desp": ["ovx3cstd:0","ovx3cstd:0","ovx3cstd:0",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x0231"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 0,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_GALAXY_F100_MAX96724": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(galaxy fov100) -> max96724 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96724",
+			"deserial_addr": "0x27",
+			"deserial_gpio": {
+				"camerr_pin": [6, 7, 8, 3],
+				"trig_pin": [0]
+			},
+			"link_desp": ["ovx3cstd:1","ovx3cstd:1","ovx3cstd:1",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x0231"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 1,
+			"config_index": 16384,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_SUNNY_F100_MAX96724": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(sunny fov100) -> max96724 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96724",
+			"deserial_addr": "0x27",
+			"deserial_gpio": {
+				"camerr_pin": [6, 7, 8, 3],
+				"trig_pin": [0]
+			},
+			"link_desp": ["ovx3cstd:2","ovx3cstd:2","ovx3cstd:2",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x0231"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 2,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_SUNNY_F60_MAX96724": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(sunny fov60) -> max96724 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96724",
+			"deserial_addr": "0x27",
+			"deserial_gpio": {
+				"camerr_pin": [6, 7, 8, 3],
+				"trig_pin": [0]
+			},
+			"link_desp": ["ovx3cstd:3","ovx3cstd:3","ovx3cstd:3",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x0231"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 3,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_LCE_F103_MAX96724": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(lce fov103) -> max96724 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96724",
+			"deserial_addr": "0x27",
+			"deserial_gpio": {
+				"camerr_pin": [6, 7, 8, 3],
+				"trig_pin": [0]
+			},
+			"link_desp": ["ovx3cstd:4","ovx3cstd:4","ovx3cstd:4",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x0231"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 4,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_SENSING_F106T8_MAX96724": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(sensing fov106 Trig-Pin8) -> max96724 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96724",
+			"deserial_addr": "0x27",
+			"deserial_gpio": {
+				"camerr_pin": [6, 7, 8, 3],
+				"trig_pin": [0]
+			},
+			"link_desp": ["ovx3cstd:5","ovx3cstd:5","ovx3cstd:5",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x0231"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 5,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_OFILM_F106S0_MAX96724": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(ofilm fov106 max9295) -> max96724 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96724",
+			"deserial_addr": "0x27",
+			"deserial_gpio": {
+				"camerr_pin": [6, 7, 8, 3],
+				"trig_pin": [0]
+			},
+			"link_desp": ["ovx3cstd:6","ovx3cstd:6","ovx3cstd:6",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x0231"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 6,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_OFILM_F106S2_MAX96724": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(ofilm fov106 max96717f) -> max96724 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96724",
+			"deserial_addr": "0x27",
+			"deserial_gpio": {
+				"camerr_pin": [6, 7, 8, 3],
+				"trig_pin": [0]
+			},
+			"link_desp": ["ovx3cstd:7","ovx3cstd:7","ovx3cstd:7",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x0231"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 7,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_LCE_F60_MAX96724": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(lce fov60) -> max96724 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96724",
+			"deserial_addr": "0x27",
+			"deserial_gpio": {
+				"camerr_pin": [6, 7, 8, 3],
+				"trig_pin": [0]
+			},
+			"link_desp": ["ovx3cstd:8","ovx3cstd:8","ovx3cstd:8",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x0231"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 8,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_SENSING_F106T7_MAX96724": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(sensing fov106 Trig-Pin7) -> max96724 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96724",
+			"deserial_addr": "0x27",
+			"deserial_gpio": {
+				"camerr_pin": [6, 7, 8, 3],
+				"trig_pin": [0]
+			},
+			"link_desp": ["ovx3cstd:9","ovx3cstd:9","ovx3cstd:9",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x0231"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 9,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_HK_F100_MAX96724": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(hk fov100) -> max96724 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96724",
+			"deserial_addr": "0x27",
+			"deserial_gpio": {
+				"camerr_pin": [6, 7, 8, 3],
+				"trig_pin": [0]
+			},
+			"link_desp": ["ovx3cstd:10","ovx3cstd:10","ovx3cstd:10",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x0231"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 10,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_HK_F60_MAX96724": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(hk fov60) -> max96724 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96724",
+			"deserial_addr": "0x27",
+			"deserial_gpio": {
+				"camerr_pin": [6, 7, 8, 3],
+				"trig_pin": [0]
+			},
+			"link_desp": ["ovx3cstd:11","ovx3cstd:11","ovx3cstd:11",""],
+			"poc": {
+				"poc_addr": "0x28",
+				"poc_map": "0x0231"
+			}
+		},
+		"port_3": {
+			"sensor_name": "ovx3cstd",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 11,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+
+	"config_of_ovx3________": "--- as separator ---",
+	"config_SENSING_27M_MAX96712": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(sensing 27M) -> max96712 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96712",
+			"deserial_addr": "0x29"
+		},
+		"port_3": {
+			"sensor_name": "ovx3c",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 5,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_WISSEN_25M_MAX96712": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(wisse 25M) -> max96712 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96712",
+			"deserial_addr": "0x29"
+		},
+		"port_3": {
+			"sensor_name": "ovx3c",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 7,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	},
+	"config_GAX3C_MAX96712": {
+		"comment": "4v p3 raw12 1920x1080: 4xovx3c(gax3c) -> max96712 sub-board",
+		"deserial_0": {
+			"deserial_name": "max96712",
+			"deserial_addr": "0x29"
+		},
+		"port_3": {
+			"sensor_name": "ovx3c",
+			"calib_lname": "disable",
+			"serial_addr": "0x44",
+			"sensor_addr": "0x14",
+			"eeprom_addr": "0x54",
+			"sensor_mode": 5,
+			"fps": 30,
+			"width": 1920,
+			"height": 1080,
+			"extra_mode": 14,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 3
+		}
+	}
+}
+

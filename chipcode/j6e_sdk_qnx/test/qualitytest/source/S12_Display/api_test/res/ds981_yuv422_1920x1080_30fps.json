@@ -1,0 +1,16 @@
+{
+	"port_number": 1,
+	"interface_type": 3,
+	"bus_num": [0, 0],
+	"port_0": {
+		"width": 1920,
+		"height": 1080,
+		"fps": 30,
+		"format": "yuv422"
+	},
+	"serial": {
+		"serial_addr": "0x0c",
+		"serial_name": "ds981",
+		"work_mode": 4
+	}
+}

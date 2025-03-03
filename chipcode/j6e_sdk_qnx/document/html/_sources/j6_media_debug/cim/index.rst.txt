@@ -1,0 +1,12 @@
+.. generated toc file
+
+CIM
+====
+
+.. toctree::
+   :caption: Contents:
+
+   ./j6_media_debug_cim_module_description.rst
+   ./j6_media_debug_cim_software_interface.rst
+   ./j6_media_debug_cim_application_scenario_scheme.rst
+   ./j6_media_debug_cim_module_debug.rst

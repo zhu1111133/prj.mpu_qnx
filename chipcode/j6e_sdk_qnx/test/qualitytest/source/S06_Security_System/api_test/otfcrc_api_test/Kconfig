@@ -1,0 +1,16 @@
+menu "otfcrc-api-test"
+
+config HB_PKG_OTFCRC_API_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_LIBOTFCRC
+    select HB_PKG_SECURE_STORAGE
+    select HB_PKG_HB_LIBGTEST
+    bool "Build otfcrc testcase"
+    default y
+
+config HB_PKG_OTFCRC_API_TEST_PATH
+    depends on HB_PKG_OTFCRC_API_TEST
+    string "Path to otfcrc api testcase"
+    default "test/qualitytest/source/S06_Security_System/api_test/otfcrc_api_test"
+
+endmenu

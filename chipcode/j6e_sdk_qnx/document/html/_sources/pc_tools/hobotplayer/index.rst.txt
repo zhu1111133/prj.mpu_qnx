@@ -1,0 +1,9 @@
+.. generated toc file
+
+hbplayer使用介绍
+=================
+
+.. toctree::
+   :caption: Contents:
+
+   ./hbpalyer.rst

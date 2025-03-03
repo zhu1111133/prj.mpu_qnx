@@ -1,0 +1,19 @@
+menu "vin-test"
+
+config HB_PKG_VIN_TEST
+    depends on HB_COMP_QUALIFICATION_TEST
+    select HB_PKG_LIBCAM
+    select HB_PKG_LIBVIO
+    select HB_PKG_LIBVPF
+    select HB_PKG_LIBHBMEM
+    select HB_PKG_LIBHBPLAYER
+    select HB_PKG_LIBHBPOWERCTL
+    bool "Build vin featuretest"
+    default y
+
+config HB_PKG_VIN_TEST_PATH
+    depends on HB_PKG_VIN_TEST
+    string "Path to vps featuretest"
+    default "test/qualitytest/source/S10_Camera/feature_test"
+
+endmenu

@@ -1,0 +1,62 @@
+include Makefile.in
+
+export BUILD_OUTPUT_PATH=${MODULE_OUT_DIR}
+
+USE_PTHREAD      = yes
+INCS += -I${HR_TOP_DIR}/${HB_PKG_SECURE_STORAGE_PATH}/include -I${HR_TOP_DIR}/${HB_PKG_SECURE_STORAGE_PATH}/include/optee
+
+# Set lib files name and path
+#LDFLAGS += -L../lib
+LIBS  += -lgtest -lgtest_main
+LIBS  += -lhb_crypto -lhsm_engine -lhsm_crypto -lsecure_storage -lteec -lcrypto -lalog
+CFLAGS += -g -fPIC
+
+ifeq ($(USE_PTHREAD), yes)
+    LIBS  += -lpthread
+endif
+
+ifneq ($(QEMU),)
+	CFLAGS += -DQEMU_ENV=10
+endif
+
+#SOURCE = $(wildcard *.cpp)
+#TARGETS = $(patsubst %.cpp, ${BUILD_OUTPUT_PATH}/%, $(SOURCE))
+#SH_FILE = ./hb_crypto_test.sh
+
+CFILES = $(wildcard *.c)
+COBJS = $(addprefix ${BUILD_OUTPUT_PATH}/, $(patsubst %.c, %.o, ${CFILES}))
+
+CPPFILES = $(wildcard *.cpp)
+CPPOBJS = $(addprefix ${BUILD_OUTPUT_PATH}/, $(patsubst %.cpp, %.o, ${CPPFILES}))
+
+TARGETS = $(addprefix ${BUILD_OUTPUT_PATH}/, $(patsubst %.cpp, %, ${CPPFILES}))
+
+SH_FILE = ./hb_crypto_test.sh
+
+.PHONY: all clean install
+all: $(TARGETS) install
+
+$(TARGETS): ${BUILD_OUTPUT_PATH}/%:%.cpp $(COBJS)
+	mkdir -p $(abspath $(dir $@))
+	echo CXX $@
+	$(CXX) $(CFLAGS) $(INCS) $^ $(LDFLAGS) $(LIBS) -o $@
+
+$(COBJS) : $(CFILES)
+	mkdir -p $(abspath $(dir $@))
+	echo CC $@
+	$(CC) $(CFLAGS) $(INCS) -c $< $(LDFLAGS) $(LIBS)  -o $@
+
+$(CPPOBJS) : $(CPPFILES)
+	mkdir -p $(abspath $(dir $@))
+	echo CXX $@
+	$(CXX) $(INCS) $(CFLAGS) -c $< $(LDFLAGS) $(LIBS) -o $@
+
+.PHONY : clean
+clean:
+	rm -rf $(COBJS) $(CPPOBJS) $(TARGETS)
+
+install:
+	$(Q)install -d ${TEST_INSTALL_DIR}/testcase/S06_Security_System/bin/
+	install -m 0755 $(TARGETS) ${TEST_INSTALL_DIR}/testcase/S06_Security_System/bin/
+	$(Q)install -d ${TEST_INSTALL_DIR}/testcase/S06_Security_System/testsuite/
+	install -m 0755 ${SH_FILE} ${TEST_INSTALL_DIR}/testcase/S06_Security_System/testsuite/

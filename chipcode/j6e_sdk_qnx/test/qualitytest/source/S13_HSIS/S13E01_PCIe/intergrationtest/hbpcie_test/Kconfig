@@ -1,0 +1,14 @@
+menu "libhbpcie-test"
+
+config HB_PKG_LIBHBPCIE_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_LIBHBPCIE
+    bool "Build libhbpcie testcase"
+    default y
+
+config HB_PKG_LIBHBPCIE_TEST_PATH
+    depends on HB_PKG_LIBHBPCIE_TEST
+    string "Path to libhbpcie testcase"
+    default "test/qualitytest/source/S13_HSIS/S13E01_PCIe/intergrationtest/hbpcie_test"
+
+endmenu

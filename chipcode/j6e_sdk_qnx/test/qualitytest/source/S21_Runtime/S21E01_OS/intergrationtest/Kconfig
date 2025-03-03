@@ -1,0 +1,14 @@
+menu "os-test"
+
+config HB_PKG_OS_TEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_KERNEL
+    bool "Build os testcase"
+    default y
+
+config HB_PKG_OS_TEST_PATH
+    depends on HB_PKG_OS_TEST
+    string "Path to os driver testcase"
+    default "test/qualitytest/source/S21_Runtime/S21E01_OS/intergrationtest"
+
+endmenu

@@ -1,0 +1,13 @@
+menu "debug-test"
+
+config HB_PKG_DEBUG_TEST
+    depends on HB_COMP_QUALITYTEST
+    bool "Build debug testcase"
+    default y
+
+config HB_PKG_DEBUG_TEST_PATH
+    depends on HB_PKG_DEBUG_TEST
+    string "Path to debug testcase"
+    default "test/qualitytest/source/S21_Runtime/S21E10_Debug/intergrationtest"
+
+endmenu

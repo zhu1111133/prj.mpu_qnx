@@ -1,0 +1,14 @@
+menu "S03E01_MMC-intergrationtest"
+
+config HB_PKG_S03E01_MMC_INTERGRATIONTEST
+    depends on HB_COMP_QUALITYTEST
+    select HB_PKG_KERNEL
+    bool "Build S03E01_MMC intergration testcase"
+    default y
+
+config HB_PKG_S03E01_MMC_INTERGRATIONTEST_PATH
+    depends on HB_PKG_S03E01_MMC_INTERGRATIONTEST
+    string "Path to S03E01_MMC intergration testcase"
+    default "test/qualitytest/source/S03_Ext_Memory/S03E01_MMC/intergrationtest/"
+
+endmenu

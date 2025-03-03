@@ -1,0 +1,13 @@
+menu "lib-gflags"
+
+config HB_PKG_LIB_GFLAGS
+    depends on HB_COMP_QUALITYTEST
+    bool "Build gflags lib"
+    default y
+
+config HB_PKG_LIB_GFLAGS_PATH
+    depends on HB_PKG_LIB_GFLAGS
+    string "Path to gflags lib"
+    default "test/qualitytest/thirdparties/gflags"
+
+endmenu

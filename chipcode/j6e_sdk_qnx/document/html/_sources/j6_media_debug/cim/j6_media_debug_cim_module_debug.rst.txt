@@ -1,0 +1,41 @@
+
+调试方法
+===============
+在sysfs中有CIM的调试节点，方便debug，具体目录为：
+
+- cim0：/sys/devices/platform/soc/37430000.cim/
+
+- cim1：/sys/devices/platform/soc/37630000.cim/
+
+- cim4：/sys/devices/platform/soc/37c30000.cim/
+
+主要节点cim_stat：
+
+.. code:: none
+
+    ------------------- flow0 info -------------------                                                                                
+    source_input:   mipi:1 test_pattern:0 ddr_in:0                        #cim接入模式，mipi or tp or ddrin                                                                                   
+                    mipi_rx:1 vc_index:0 ipi_channels:1                   #接入的mipirx索引 ipi索引 ipi个数                                                            
+                    input_size: 640x480 format 0x2c                       #输入尺寸 格式                                                            
+    online_output:  isp_flyby:0 pym_flyby:0                               #是否开启online输出                                                            
+
+    main_channel:   ddr_en:0 rawds_en:0 format:0x0 pack_mode:0 bufnum:0   #主通路是否开启ddr输出及参数                                                            
+                    roi_en:0 x:0 y:0 width:0 height:0                     #主通路是否开启roi通能及roi配置                                                           
+
+    roi_channel:    roi_en:0 x:0 y:0 width:0 height:0                     #ROI通路是否开启及roi配置                                                            
+
+    emb_channel:    emb_en:0 emb_dep:0 emb_width:0 emb_height:0           #EMB通路是否开启及属性                                                               
+                    roi_en:0 x:0 y:0 width:0 height:0                     #EMB通路的roi功能是否开启及roi配置                                                            
+
+    statistics:     fs_cnt:1 fe_cnt:1 ipi_drop_cnt:0 drop_done_cnt:0        #fs fe中断个数 overflow次数
+                    w_err_cnt:0 h_err_cnt:0 emb_size_error_cnt:0            #size error中断情况
+                    main:   dma_done_cnt:0 dma_drop_cnt:0 dma_disable_cnt:0 #主通路dma中断情况
+                            buf queue: free0 request4 process2 done0 used0  #通路buffer队列轮转情况
+                    roi :   dma_done_cnt:0 dma_drop_cnt:0 dma_disable_cnt:0 #ROI通路dma中断情况
+                            buf queue: free0 request4 process2 done0 used0  #通路buffer队列轮转情况
+                    emb :   dma_done_cnt:0 dma_drop_cnt:0 dma_disable_cnt:0 #EMB通路dma中断情况
+                            buf queue: free0 request4 process2 done0 used0  #通路buffer队列轮转情况
+
+    ------------------- flow1 info -------------------                                                                                                                                                             
+    ------------------- flow2 info -------------------                                                                                                                                                             
+    ------------------- flow3 info -------------------      

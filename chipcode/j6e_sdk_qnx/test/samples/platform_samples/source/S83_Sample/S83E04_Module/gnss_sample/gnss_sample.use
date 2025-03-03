@@ -1,0 +1,25 @@
+NAME
+    - BOSCH gnss firmware update and test tool
+    - based on u-blox GNSS receiver firmware update tool v21.05
+
+DESCRIPTION
+    Perform flash firmware update of u-blox GNSS receivers (u-blox A9940 and u-blox D9740).
+    The tool can be also used to do loop test of once polling(for A9) and polling gnss version of 1 Hz frequency(for D9).
+
+SYNOPSIS
+    [--help] [--A/D] [--update] [--test] [--pps]
+
+EXIT STATUS
+    0 on success
+    1 if invalid arguments provided
+    2 if update failed
+
+OPTIONS
+    --help      display help
+[Mandatory]
+    --A         specify gnss device to A9
+    --D         specify gnss device to D9
+[Optional]
+    --update    do gnss firmware flash
+    --test      do gnss version poll test
+    --pps       do sync reset to let timepulse start

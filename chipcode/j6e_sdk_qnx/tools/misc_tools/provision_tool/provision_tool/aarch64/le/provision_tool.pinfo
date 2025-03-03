@@ -1,0 +1,8 @@
+STATE=Desktop
+INSTALLDIR=aarch64le/sbin/
+INSTALLNAME=provision_tool
+NAME=provision_tool
+USER=skc1kor
+HOST=6dfc307bf402
+DATE=2025/03/03-16:00:16-CST
+DESCRIPTION=provision_tool.

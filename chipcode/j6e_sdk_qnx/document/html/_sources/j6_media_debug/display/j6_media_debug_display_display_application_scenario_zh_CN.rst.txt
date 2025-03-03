@@ -1,0 +1,65 @@
+显示应用场景
+===============
+
+前视通过MIPI TX到车机(单路IDU)
+---------------------------------
+
+-  前视不带GDC显示场景如下图所示：
+
+.. image:: ./media/image4_zh_CN.png
+   :align: center
+   :alt:
+
+-  数据流通路如下：
+
+   + 前视输入->Deserializer->MIPI Rx0->ISP0->PYM0->DDR->IDU0->MIPI Tx0->Serializer->车机
+
+   + 8M主前视数据通过CPE0 online处理，由PYM0输出1080P NV12数据到DDR，IDU0从DDR读取YUV数据到Layer0，输出YUV422数据经MIPI CSI TX0发送给车机，车机将前视数据(或前视数据+感知结果)输出到显示屏。
+
+..   + IDU和MIPI CSI TX配置可以参考：:ref:`单路回环sample <display_loopback_sample0-1>`
+
+-  前视带GDC显示场景如下图所示：
+
+.. image:: ./media/image5_zh_CN.png
+   :align: center
+   :alt:
+
+-  数据通路如下：
+
+   + 前视输入->Deserializer->MIPI Rx0->ISP0->PYM0->DDR->GDC->DDR->IDU0->MIPI Tx0->Serializer->车机
+
+   + 车机将去畸变前视数据(或去畸变前视数据+感知结果)输出到显示屏。
+
+两路侧视通过MIPI TX到车机（单路IDU)
+-----------------------------------------
+
+-  侧视显示场景如下图所示：
+
+.. image:: ./media/image7_zh_CN.png
+   :align: center
+   :alt:
+
+-  数据流通路：
+
+   + 4路侧视输入->MIPI Rx1->CIM1->DDR->ISP1->DDR->PYM1->DDR->IDU1->MIPI Tx1->Serializer->车机
+
+   + IDU将左后侧视和右后侧视分别读取到Layer0和Layer1，设置每个Layer的显示位置，使两路数据拼接为1920x2160的图像，通过MIPI CSI TX1发送给车机
+
+..   + IDU和MIPI CSI TX配置可以参考：:ref:`单路回环sample <display_loopback_sample0-1>`
+
+以上两种组合通过MIPI TX到车机(双路IDU)
+---------------------------------------------
+
+-  前视+侧视显示场景如下图所示：
+
+.. image:: ./media/image9_zh_CN.png
+   :align: center
+   :alt:
+
+-  数据流通路描述：
+
+   + 前视：前视输入->Deserializer->MIPI Rx0->ISP0->PYM0->DDR->GDC->DDR->IDU0->MIPI Tx0->Serializer->车机
+
+   + 侧视：4路侧视输入->Deserializer->MIPI Rx1->CIM1->DDR->ISP1->DDR->PYM1->DDR->GDC->DDR->IDU1->MIPI Tx1->Serializer->车机
+
+..   + IDU和MIPI CSI TX配置可以参考：:ref:`两路回环sample <display_loopback_sample01>`
