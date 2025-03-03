@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<manifest>
+
+  <!-- hr baseline J6E repos -->
+  <include name="submanifests/hr-baseline/j6e/QNX-PL4.0-WB-V0.3.0_bosch_static.xml"/>
+
+</manifest>

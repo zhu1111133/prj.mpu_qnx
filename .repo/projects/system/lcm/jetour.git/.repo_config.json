@@ -1,0 +1,29 @@
+{
+  "core.repositoryformatversion": [
+    "1"
+  ],
+  "core.filemode": [
+    "true"
+  ],
+  "filter.lfs.smudge": [
+    "git-lfs smudge --skip -- %f"
+  ],
+  "filter.lfs.process": [
+    "git-lfs filter-process --skip"
+  ],
+  "extensions.preciousobjects": [
+    "true"
+  ],
+  "remote.customer-adcc.url": [
+    "ssh://rbcm-gerrit.de.bosch.com:29418/projects/customer-adcc/system/lcm"
+  ],
+  "remote.customer-adcc.review": [
+    "rbcm-gerrit.de.bosch.com"
+  ],
+  "remote.customer-adcc.projectname": [
+    "system/lcm"
+  ],
+  "remote.customer-adcc.fetch": [
+    "+refs/heads/*:refs/remotes/customer-adcc/*"
+  ]
+}

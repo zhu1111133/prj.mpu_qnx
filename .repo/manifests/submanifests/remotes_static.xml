@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<!-- This manifest contains all remotes used in platform -->
+<manifest>
+
+  <!-- Root path for complete project forest. All repositories are located under this path. -->
+  <remote name="root" fetch="ssh://rbcm-gerrit.de.bosch.com:29418/" review="rbcm-gerrit.de.bosch.com"/>
+
+  <!-- J6E base . -->
+  <!--remote name="hobot" fetch="ssh://rbcm-gerrit.de.bosch.com:29418/android/external/horizonrobotics/hobot-system-ext/rel-j6-ext" review="rbcm-gerrit.de.bosch.com"/-->
+
+  <remote name="hobot" fetch="ssh://rbcm-gerrit.de.bosch.com:29418/external/horizonrobotics/" review="rbcm-gerrit.de.bosch.com"/>
+   
+  <!--platform adcc -->
+  <remote name="platform-adcc" fetch="ssh://rbcm-gerrit.de.bosch.com:29418/components/platform-adcc" review="rbcm-gerrit.de.bosch.com"/>
+
+  <!--platform adcc hr -->
+  <remote name="platform-adcc-hr" fetch="ssh://rbcm-gerrit.de.bosch.com:29418/components/platform-adcc/horizonrobotics" review="rbcm-gerrit.de.bosch.com"/>
+
+  <!--project jetour adcc-->
+  <remote name="jetour-adcc" fetch="ssh://rbcm-gerrit.de.bosch.com:29418/projects/jetour-adcc" review="rbcm-gerrit.de.bosch.com"/>
+
+  <!--project bjev adcc-->
+  <remote name="bjev-adcc" fetch="ssh://rbcm-gerrit.de.bosch.com:29418/projects/bjev-adcc" review="rbcm-gerrit.de.bosch.com"/>
+
+   <remote name="customer-adcc" fetch="ssh://rbcm-gerrit.de.bosch.com:29418/projects/customer-adcc" review="rbcm-gerrit.de.bosch.com"/>
+   
+
+     
+</manifest>

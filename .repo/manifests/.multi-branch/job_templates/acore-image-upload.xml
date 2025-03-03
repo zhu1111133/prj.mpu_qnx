@@ -1,0 +1,58 @@
+<flow-definition plugin="workflow-job@2.41">
+    <description>$${MULTI_BRANCH__JOB_DESCRIPTION}</description>
+    <keepDependencies>false</keepDependencies>
+    <properties>
+        <EnvInjectJobProperty plugin="envinject@2.4.0">
+            <info>
+                <propertiesContent>$${MULTI_BRANCH__VARS}</propertiesContent>
+                <secureGroovyScript plugin="script-security@1.77">
+                    <script/>
+                    <sandbox>true</sandbox>
+                </secureGroovyScript>
+                <loadFilesFromMaster>false</loadFilesFromMaster>
+            </info>
+            <on>true</on>
+            <keepJenkinsSystemVariables>true</keepJenkinsSystemVariables>
+            <keepBuildVariables>true</keepBuildVariables>
+            <overrideBuildParameters>false</overrideBuildParameters>
+        </EnvInjectJobProperty>
+        <org.jenkinsci.plugins.workflow.job.properties.PipelineTriggersJobProperty>
+            <triggers>
+            </triggers>
+        </org.jenkinsci.plugins.workflow.job.properties.PipelineTriggersJobProperty>
+        <hudson.model.ParametersDefinitionProperty>
+        <parameterDefinitions>
+        <io.jenkins.plugins.file__parameters.StashedFileParameterDefinition plugin="file-parameters@339.v4b_cc83e11455">
+        <name>APP_BIN_FILE</name>
+        </io.jenkins.plugins.file__parameters.StashedFileParameterDefinition>
+        <io.jenkins.plugins.file__parameters.StashedFileParameterDefinition plugin="file-parameters@339.v4b_cc83e11455">
+        <name>BL_BIN_FILE</name>
+        </io.jenkins.plugins.file__parameters.StashedFileParameterDefinition>
+    </parameterDefinitions>
+    </hudson.model.ParametersDefinitionProperty>       
+        $${JOB_PROPERTIES_XML}
+    </properties>
+    <definition class="org.jenkinsci.plugins.workflow.cps.CpsScmFlowDefinition" plugin="workflow-cps@2.87">
+        <scm class="hudson.plugins.git.GitSCM" plugin="git@4.3.0">
+            <configVersion>2</configVersion>
+            <userRemoteConfigs>
+                <hudson.plugins.git.UserRemoteConfig>
+                    <refspec>$${MULTI_BRANCH__BRANCH}</refspec>
+                    <url>$${MULTI_BRANCH__REPOSITORY}</url>
+                </hudson.plugins.git.UserRemoteConfig>
+            </userRemoteConfigs>
+            <branches>
+                <hudson.plugins.git.BranchSpec>
+                    <name>FETCH_HEAD</name>
+                </hudson.plugins.git.BranchSpec>
+            </branches>
+            <doGenerateSubmoduleConfigurations>false</doGenerateSubmoduleConfigurations>
+            <submoduleCfg class="list"/>
+            <extensions/>
+        </scm>
+        <scriptPath>$${MULTI_BRANCH__PIPELINE}</scriptPath>
+        <lightweight>false</lightweight>
+    </definition>
+    <triggers/>
+    <disabled>$${MULTI_BRANCH__DISABLE_JOBS}</disabled>
+</flow-definition>

@@ -1,0 +1,49 @@
+[core]
+	repositoryFormatVersion = 1
+	filemode = true
+[filter "lfs"]
+	smudge = git-lfs smudge --skip -- %f
+	process = git-lfs filter-process --skip
+[remote "origin"]
+	url = cm_gerrit:projects/platform/adcc/manifests
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[manifest]
+	platform = auto
+	groups = all,-autosar,-zeekr,-bjev,-dongfeng,platform-linux
+[extensions]
+	preciousObjects = true
+[branch "default"]
+	remote = origin
+	merge = refs/heads/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev
+[repo]
+	existingprojectcount = 185
+	newprojectcount = 0
+[repo "syncstate.main"]
+	synctime = 2025-02-24T12:59:10.839249+00:00
+	version = 1
+[repo "syncstate.sys"]
+	argv = ['/prjdata/qnx_origonal/.repo/repo/main.py', '--repo-dir=/prjdata/qnx_origonal/.repo', '--wrapper-version=2.50', '--wrapper-path=/home/skc1kor/bin/repo', '--', 'sync', '-c', '-q', '-j20', '--force-sync']
+[repo "syncstate.options"]
+	outputmode = false
+	jobs = 20
+	outermanifest = true
+	jobsnetwork = 20
+	jobscheckout = 20
+	forcesync = true
+	mpupdate = true
+	currentbranchonly = true
+	clonebundle = true
+	retryfetches = 0
+	prune = true
+	repoverify = true
+	quiet = true
+	verbose = false
+[repo "syncstate.remote.origin"]
+	url = cm_gerrit:projects/platform/adcc/manifests
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[repo "syncstate.branch.default"]
+	remote = origin
+	merge = refs/heads/rb-platform-adcc-j6-1230-qnx-v0.3.0-maindev
+[repo "syncstate.repo"]
+	existingprojectcount = 185
+	newprojectcount = 0

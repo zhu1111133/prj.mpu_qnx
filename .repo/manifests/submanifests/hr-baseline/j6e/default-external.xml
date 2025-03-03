@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <remote name="gerrit" fetch=".." review="10.9.12.42"/>
+    <default remote="gerrit" revision="Brandy" sync-j="4" sync-c="true"/>
+
+    <project name="ext/libdrm" path="external/libdrm"/>
+    <project name="ext/openwfd" path="external/openwfd"/>
+    <project name="ext/wayland" path="external/wayland"/>
+    <project name="ext/weston" path="external/weston"/>
+    <project name="ext/vulkan_loader" path="external/vulkan_loader"/>
+    <project name="ext/glm" path="external/glm"/>
+    <project name="ext/minizip" path="external/minizip"/>
+    <project name="self/hbre/liblog" path="external/liblog"/>
+</manifest>

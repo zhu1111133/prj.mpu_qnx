@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<manifest>
+
+  <!-- List of remotes. -->
+
+  <!-- Root path for complete project forest. All repositories are located under this path. -->
+  <!--default remote="taiji_root" revision="master" /-->
+
+  <!-- Branch based manifests owned by Bosch -->
+  <include name="submanifests/project-specific/bosch/bosch-taiji/autosar/hydra_static.xml"/>
+  <include name="submanifests/project-specific/bosch/bosch-taiji/autosar/cerberus-autosar_static.xml"/>
+  <include name="submanifests/project-specific/bosch/bosch-taiji/autosar/cnconvbase_static.xml"/>
+  <!--include name="submanifests/project-specific/bosch/bosch-taiji/autosar/cnconv-config-bosch-taiji.xml"/-->
+  <include name="submanifests/project-specific/bosch/bosch-taiji/autosar/fusaConvbase_static.xml"/>
+  <include name="submanifests/project-specific/bosch/bosch-taiji/autosar/fusaCnconvbaseConfig_static.xml"/>
+
+</manifest>

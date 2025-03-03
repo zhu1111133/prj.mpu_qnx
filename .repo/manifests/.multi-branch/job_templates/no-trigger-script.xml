@@ -1,0 +1,31 @@
+<flow-definition plugin="workflow-job@2.41">
+    <description>$${MULTI_BRANCH__JOB_DESCRIPTION}</description>
+    <keepDependencies>false</keepDependencies>
+    <properties>
+        <EnvInjectJobProperty plugin="envinject@2.4.0">
+            <info>
+                <propertiesContent>$${MULTI_BRANCH__VARS}</propertiesContent>
+                <secureGroovyScript plugin="script-security@1.77">
+                    <script/>
+                    <sandbox>true</sandbox>
+                </secureGroovyScript>
+                <loadFilesFromMaster>false</loadFilesFromMaster>
+            </info>
+            <on>true</on>
+            <keepJenkinsSystemVariables>true</keepJenkinsSystemVariables>
+            <keepBuildVariables>true</keepBuildVariables>
+            <overrideBuildParameters>false</overrideBuildParameters>
+        </EnvInjectJobProperty>
+        <org.jenkinsci.plugins.workflow.job.properties.PipelineTriggersJobProperty>
+            <triggers>
+            </triggers>
+        </org.jenkinsci.plugins.workflow.job.properties.PipelineTriggersJobProperty>
+        $${JOB_PROPERTIES_XML}
+    </properties>
+    <definition class="org.jenkinsci.plugins.workflow.cps.CpsFlowDefinition" plugin="workflow-cps@2.87">
+        <script>$${MULTI_BRANCH__PIPELINE_SCRIPT}</script>
+        <sandbox>$${MULTI_BRANCH__SANDBOX}</sandbox>
+    </definition>
+    <triggers/>
+    <disabled>$${MULTI_BRANCH__DISABLE_JOBS}</disabled>
+</flow-definition>

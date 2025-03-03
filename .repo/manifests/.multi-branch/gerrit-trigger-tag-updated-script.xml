@@ -1,0 +1,95 @@
+<flow-definition plugin="workflow-job@2.39">
+    <description>
+Please don't touch, this job is maintained by the built-in_quality multi-branch tooling! Changes will be overwritten.</description>
+    <keepDependencies>false</keepDependencies>
+    <properties>
+        <EnvInjectJobProperty plugin="envinject@2.3.0">
+            <info>
+                <propertiesContent>$${MULTI_BRANCH__VARS}</propertiesContent>
+                <secureGroovyScript plugin="script-security@1.74">
+                    <script/>
+                    <sandbox>false</sandbox>
+                </secureGroovyScript>
+                <loadFilesFromMaster>false</loadFilesFromMaster>
+            </info>
+            <on>true</on>
+            <keepJenkinsSystemVariables>true</keepJenkinsSystemVariables>
+            <keepBuildVariables>true</keepBuildVariables>
+            <overrideBuildParameters>false</overrideBuildParameters>
+        </EnvInjectJobProperty>
+        <org.jenkinsci.plugins.workflow.job.properties.PipelineTriggersJobProperty>
+            <triggers>
+                <com.sonyericsson.hudson.plugins.gerrit.trigger.hudsontrigger.GerritTrigger plugin="gerrit-trigger@2.30.5">
+                    <spec/>
+                    <gerritProjects>
+                        <com.sonyericsson.hudson.plugins.gerrit.trigger.hudsontrigger.data.GerritProject>
+                            <compareType>PLAIN</compareType>
+                            <pattern>$${MULTI_BRANCH__REPOSITORY_NAME}</pattern>
+                            <branches>
+                                <com.sonyericsson.hudson.plugins.gerrit.trigger.hudsontrigger.data.Branch>
+                                    <compareType>REG_EXP</compareType>
+                                    <pattern>refs/tags/$${MULTI_BRANCH__BRANCH}_\d{4}\.\d{2}\.\d+</pattern>
+                                </com.sonyericsson.hudson.plugins.gerrit.trigger.hudsontrigger.data.Branch>
+                            </branches>
+                            <disableStrictForbiddenFileVerification>false</disableStrictForbiddenFileVerification>
+                        </com.sonyericsson.hudson.plugins.gerrit.trigger.hudsontrigger.data.GerritProject>
+                    </gerritProjects>
+                    <skipVote>
+                        <onSuccessful>false</onSuccessful>
+                        <onFailed>false</onFailed>
+                        <onUnstable>false</onUnstable>
+                        <onNotBuilt>false</onNotBuilt>
+                    </skipVote>
+                    <silentMode>true</silentMode>
+                    <notificationLevel/>
+                    <silentStartMode>false</silentStartMode>
+                    <escapeQuotes>true</escapeQuotes>
+                    <nameAndEmailParameterMode>PLAIN</nameAndEmailParameterMode>
+                    <dependencyJobsNames/>
+                    <commitMessageParameterMode>BASE64</commitMessageParameterMode>
+                    <changeSubjectParameterMode>PLAIN</changeSubjectParameterMode>
+                    <commentTextParameterMode>BASE64</commentTextParameterMode>
+                    <buildStartMessage/>
+                    <buildFailureMessage/>
+                    <buildSuccessfulMessage/>
+                    <buildUnstableMessage/>
+                    <buildNotBuiltMessage/>
+                    <buildUnsuccessfulFilepath/>
+                    <customUrl/>
+                    <serverName>$${MULTI_BRANCH__GERRIT_SERVER_NAME}</serverName>
+                    <triggerOnEvents>
+                        <com.sonyericsson.hudson.plugins.gerrit.trigger.hudsontrigger.events.PluginRefUpdatedEvent/>
+                    </triggerOnEvents>
+                    <dynamicTriggerConfiguration>false</dynamicTriggerConfiguration>
+                    <triggerConfigURL/>
+                    <triggerInformationAction/>
+                </com.sonyericsson.hudson.plugins.gerrit.trigger.hudsontrigger.GerritTrigger>
+            </triggers>
+        </org.jenkinsci.plugins.workflow.job.properties.PipelineTriggersJobProperty>
+        $${JOB_PROPERTIES_XML}
+    </properties>
+    <definition class="org.jenkinsci.plugins.workflow.cps.CpsScmFlowDefinition" plugin="workflow-cps@2.87">
+        <scm class="hudson.plugins.git.GitSCM" plugin="git@4.3.0">
+            <configVersion>2</configVersion>
+            <userRemoteConfigs>
+                <hudson.plugins.git.UserRemoteConfig>
+                    <refspec>$${MULTI_BRANCH__BRANCH}</refspec>
+                    <url>$${MULTI_BRANCH__REPOSITORY}</url>
+                </hudson.plugins.git.UserRemoteConfig>
+            </userRemoteConfigs>
+            <branches>
+                <hudson.plugins.git.BranchSpec>
+                    <name>FETCH_HEAD</name>
+                </hudson.plugins.git.BranchSpec>
+            </branches>
+            <doGenerateSubmoduleConfigurations>false</doGenerateSubmoduleConfigurations>
+            <submoduleCfg class="list"/>
+            <extensions/>
+        </scm>
+        <scriptPath>$${MULTI_BRANCH__PIPELINE}</scriptPath>
+        <lightweight>false</lightweight>
+    </definition>
+    <triggers/>
+    <disabled>$${MULTI_BRANCH__DISABLE_JOBS}</disabled>
+</flow-definition>
+

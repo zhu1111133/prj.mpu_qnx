@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- This manifest contains the QNX repositories -->
+<manifest>
+
+
+
+<!-- bosch swupdate -->
+
+<project groups="zeekr" remote="customer-adcc" name="system/swupdate" path="system/swupdate/zeekr" revision="rb-zeekr-adcc-swupdate-maindev"/>
+
+  <!--Audio-->
+
+<project groups="zeekr" remote="customer-adcc" name="system/diag" path="system/diag/zeekr" revision="rb-zeekr-adcc-diagnostics-maindev"/> 
+
+<project groups="zeekr" remote="customer-adcc" name="system/lcm" path="system/lcm/zeekr" revision="rb-zeekr-adcc-lcm-maindev"/>
+
+<project groups="zeekr" remote="customer-adcc" name="customer" path="customers/zeekr_qnx" revision="rb-zeekr-adcc-common-qnx-maindev"/> 
+
+<!-- ipcp -->
+<project groups="zeekr" remote="customer-adcc" name="system/ipcp" path="system/ipcp" revision="rb-zeekr-adcc-ipcp-maindev"/> 
+
+<!-- iplm -->
+<project groups="zeekr" remote="customer-adcc" name="system/iplm" path="system/iplm" revision="rb-zeekr-adcc-ipcp-iplm-maindev"/> 
+
+</manifest>

@@ -1,0 +1,16 @@
+tags
+.*.*sw*
+.sw*
+.project
+ID
+**/CMakeFiles
+**/CMakeCache.txt
+**/*.o
+**/core.*
+**/*core
+**/*.pyc
+.vscode
+?32
+?64
+build
+.cache

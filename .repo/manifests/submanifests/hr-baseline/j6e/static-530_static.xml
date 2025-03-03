@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="gerrit" fetch="ssh://rbcm-gerrit.de.bosch.com:29418/external/horizonrobotics/"/>
+  
+  <default remote="gerrit" revision="rb-platform-adcc-horizonrobotics-j6-530-origin" sync-c="true" sync-j="4"/>
+  
+  <project name="build/build_tools/hobot_tools" path="chipcode/j6e_sdk/build_tools/hobot_tools" revision="e73857d9adf7211957612aa20e1e0eef81aa0eb4" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin">
+    <linkfile dest="chipcode/j6e_sdk/build.sh" src="core/build.sh"/>
+    <linkfile dest="chipcode/j6e_sdk/envsetup.sh" src="core/envsetup.sh"/>
+  </project>
+  <project name="build/build_tools/kbuild_tools" path="chipcode/j6e_sdk/build_tools/kbuild_tools" revision="f6967b41b85b46db4c1982ca1a00d7707480f703" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin">
+    <linkfile dest="chipcode/j6e_sdk/Makefile" src="Makefile"/>
+  </project>
+  <project name="build/debian" path="chipcode/j6e_sdk/debian" revision="401e021ac81b9fbb61f4d40aa93ab6c47e1d763c" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="build/device" path="chipcode/j6e_sdk/device/horizon/j6" revision="4b5691127d1d5625754a82f348c3f91c45b05c1a" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="build/device_common" path="chipcode/j6e_sdk/device/common" revision="5e7956b3eaffa8ab31c9e956c2b4a2f6f036dce2" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="build/hbbin" path="chipcode/j6e_sdk/hbbin" revision="6fe40bdaca15b8763bb56b2d4c8e87c385002c8d" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="build/mcubin" path="chipcode/j6e_sdk/hbbin/mcubin" revision="4b19f72f23e96cb963ae31ca69231740d00c5d56" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="build/prebuilts/deb_package" path="chipcode/j6e_sdk/prebuilts/deb_package" revision="adda189a33c8ebe2d323f3bca8ae221f3c8be8f9" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="build/prebuilts/recovery_rootfs" path="chipcode/j6e_sdk/prebuilts/recovery_rootfs" revision="bdbc2e0448ba2732471fda45acb7cbdfe945d76c" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="build/ubuntu" path="chipcode/j6e_sdk/ubuntu" revision="d26fbcebc05a28de3c3d532bcecb4abd9e9e5c26" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="ext/android-tools" path="chipcode/j6e_sdk/build_tools/android_tools" revision="b6ec84e270715b6d2077ce52ce69255628271016" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="ext/glm" path="chipcode/j6e_sdk/external/glm" revision="121104e4b088a5e308b7b9d26d0bb82b3cd078ab" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="ext/kernel-6.1" path="chipcode/j6e_sdk/kernel" revision="b47f705ee30ae61828dab4001a0dfc3f52dd8f16" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="ext/libdrm" path="chipcode/j6e_sdk/external/libdrm" revision="91fd967260dad59268ae17b29a4f2f90b20317b3" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="ext/minizip" path="chipcode/j6e_sdk/external/minizip" revision="55f6c8d8633447432a7ccc39333b1707404c0043" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="ext/openwfd" path="chipcode/j6e_sdk/external/openwfd" revision="f5685f9be34ac5574897ec1cf6b03822897b887e" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="ext/uboot" path="chipcode/j6e_sdk/uboot" revision="b72f83be66c886918c0781605318adc1a85ea4eb" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="ext/vulkan_loader" path="chipcode/j6e_sdk/external/vulkan_loader" revision="1e023988b4e2b83e059e5a5219612b95ff76a2c8" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="ext/wayland" path="chipcode/j6e_sdk/external/wayland" revision="299597316f057157988f48a7f4b1df26a955fd2b" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="ext/weston" path="chipcode/j6e_sdk/external/weston" revision="80e19c734c5dc70d1d1a242c976c255e8a81b5aa" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="release/document" path="chipcode/j6e_sdk/document" revision="1b3385eaaa47c8fd35fd6605681602b3cb85f855" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="sample/platform_samples" path="chipcode/j6e_sdk/test/samples/platform_samples" revision="ddd7679b3cd3d885e5f88eb902b9fb247f2619e5" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/driver-inter/bpu" path="chipcode/j6e_sdk/hobot-drivers/bpu" revision="228b77f8167e494fc9482de64be6e04f8ace258f" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/driver/basesys" path="chipcode/j6e_sdk/hobot-drivers" revision="466afe5c8efb3e473a19145f06310b8199e31123" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin">
+    <linkfile dest="chipcode/j6e_sdk/hobot-drivers/Makefile" src="build/Makefile"/>
+    <linkfile dest="chipcode/j6e_sdk/hobot-drivers/Kconfig" src="build/Kconfig"/>
+    <linkfile dest="chipcode/j6e_sdk/kernel/arch/arm64/boot/dts/hobot" src="kernel-dts"/>
+  </project>
+  <project name="self/driver/camsys" path="chipcode/j6e_sdk/hobot-drivers/camsys" revision="bb46b87f7b393b48e103b189b51be13db6448c33" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/driver/coordinator" path="chipcode/j6e_sdk/hobot-drivers/coordinator" revision="c70b51abc87c54469d051999836f477ab7bedadf" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/driver/ddr_config" path="chipcode/j6e_sdk/hbbin/ddr" revision="fdf8b0d572feefa79a425fc5cf2bd68029f4d6dd" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/driver/gpu" path="chipcode/j6e_sdk/hobot-drivers/gpu" revision="3d5d65e899031ef94829667291544b3769cd05a8" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/driver/ide" path="chipcode/j6e_sdk/hobot-drivers/ide" revision="58b304a3dc905724712fd6f766019741b89ce06c" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/driver/osal" path="chipcode/j6e_sdk/hobot-drivers/osal" revision="4d9128e2759ff0749a7e038ee7c30db670a2b9c1" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/driver/pcie" path="chipcode/j6e_sdk/hobot-drivers/pcie" revision="624d6e3a9db0af284f68e8967aa9e122082de321" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/driver/vdsp" path="chipcode/j6e_sdk/hobot-drivers/vdsp" revision="9b76fa2b3ee84ff1638c7b200b9500cd4a972cb9" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/driver/videosys" path="chipcode/j6e_sdk/hobot-drivers/videosys" revision="83907a42b375a7a3218e5d31774e796999e8d079" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre-inter/libhbmem" path="chipcode/j6e_sdk/hbre/libhbmem" revision="b1b51183da4b3019decd922cacdee60f43f648b1" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre-inter/secure_storage" path="chipcode/j6e_sdk/hbre/secure_storage" revision="ebf58924f86554ccdfd819f0dd9716b912511601" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/boot-utils" path="chipcode/j6e_sdk/hbre/boot-utils" revision="c36fe624ae90afb57ecdd8fc28dad6561a401d2a" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/camsys" path="chipcode/j6e_sdk/hbre/camsys" revision="ea8b3857e68766c534df8f864d3ab8ccc562ae9a" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/cgroup" path="chipcode/j6e_sdk/hbre/cgroup" revision="176beb9e5bfdddef97c145e5fd3575d4350a363f" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/gpu" path="chipcode/j6e_sdk/hbre/gpu" revision="ecf9a7912dddad427ad96448cd4bfdb1a17a1560" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/hbutils" path="chipcode/j6e_sdk/hbre/hbutils" revision="02793b51047190c1c5d7953ede90f43e066bec54" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/libautosense" path="chipcode/j6e_sdk/hbre/libautosense" revision="4fd1b3368aa7bdd43931646b31a5fff2b362608b" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/libdisp" path="chipcode/j6e_sdk/hbre/libdisp" revision="f89c823efa86e241843de1b1ddfa35693b8facd2" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/libefuse" path="chipcode/j6e_sdk/hbre/libefuse" revision="3113df162e8df87f89a014260af5b134f6603bc6" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/libfusa" path="chipcode/j6e_sdk/hbre/libfusa" revision="10090ee15ac5e04a4b1c33abe0394488f9ae3902" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/libhb_crypto" path="chipcode/j6e_sdk/hbre/libhb_crypto" revision="43d05e0489a8309ff758f41eae032bc7e4630dfc" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/libhbaudio" path="chipcode/j6e_sdk/hbre/libhbaudio" revision="d00085951c1d6879fd67584bad012aa50ecefa17" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/libhbpcie" path="chipcode/j6e_sdk/hbre/libhbpcie" revision="d7d4f98be5e807e614b9d3544bc878320fa0deea" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/libhbpciehl" path="chipcode/j6e_sdk/hbre/libhbpciehl" revision="1532c7451990af2c6b4b1b7e35b23d563e3d9ae6" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/libhost-prov" path="chipcode/j6e_sdk/hbre/libhost-prov" revision="75e169d1b5648a7b82b614275b69ee30fac5c4cb" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/libhsm-prov" path="chipcode/j6e_sdk/hbre/libhsm-prov" revision="ed748577c2eb16d3951d249581e0224f2be26364" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/libhsm-update" path="chipcode/j6e_sdk/hbre/libhsm-update" revision="e3f3df699e4fb843f21834c115b67dd37517c7e1" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/libipc" path="chipcode/j6e_sdk/hbre/libipc" revision="4e75475eb99bda04994e832fd3e226fc82264094" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/liblifecycle" path="chipcode/j6e_sdk/hbre/liblifecycle" revision="e8abe10456044ef94aa3b6ae4b2c3d3b9c7bb1a5" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/libload-hbm" path="chipcode/j6e_sdk/hbre/libload-hbm" revision="566694663802057337044a113c8b8be5cbe6b47c" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/liblog" path="chipcode/j6e_sdk/external/liblog" revision="fa93cad8c9fc5580d0b0b91151578973e4f380d2" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/libmm" path="chipcode/j6e_sdk/hbre/libmm" revision="cfedf6d278fc1b185d67d5cd9c11982bc4b5c8fc" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/libotfcrc" path="chipcode/j6e_sdk/hbre/libotfcrc" revision="bce5683cd8a8d95d203325d540784dd7f66ebc7c" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/libspi" path="chipcode/j6e_sdk/hbre/libspi" revision="18c7c001bacf1124d08d118f17ac0d4260fea62c" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/libsystrace" path="chipcode/j6e_sdk/hbre/libsystrace" revision="56a1242fe8433201a2aa3e366d97d667c8423ca6" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/openssl-engine" path="chipcode/j6e_sdk/hbre/openssl-engine" revision="7dc21a1dede1bc0ad1a45de3cc5a9fc7c87b5c4f" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/otaupdate" path="chipcode/j6e_sdk/hbre/otaupdate" revision="d668fcd29abf8b83639375ecec0435d0c9d7dec3" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/perflock" path="chipcode/j6e_sdk/hbre/perflock" revision="5c7f2bffc8cdd200f0825bdd14f6851c5d734bac" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/power-ctl" path="chipcode/j6e_sdk/hbre/power-ctl" revision="5e559f777beec643b9594ea51c5f25d0657c4e0a" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/selinux" path="chipcode/j6e_sdk/hbre/selinux" revision="795cdb26832992999a281bed8e21f65a25654a5b" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/sensor_calibration" path="chipcode/j6e_sdk/hbre/camsys/libcam/res/sensor_calibration" revision="eb0cb94d4f3aa751be1035a78946c2791105d414" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/stackdump" path="chipcode/j6e_sdk/hbre/stackdump" revision="e920da3217130d01809ad7fbca2cfafca1ce4de1" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/timesync" path="chipcode/j6e_sdk/hbre/timesync" revision="8aada2e08ca815102c53fb97114b5e1c699a368d" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/vdsp" path="chipcode/j6e_sdk/hbre/vdsp" revision="aada744a815fd8c31ba6c7635b318a475a83077b" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/hbre/virt_can" path="chipcode/j6e_sdk/hbre/virt_can" revision="c101f29ae424ae6a253737b48d0265201947a6d5" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/tools/viotool" path="chipcode/j6e_sdk/tools/viotool" revision="68a4c3e2b8e96f644342346a8552bdd162e37e67" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/tools/xmodem-download" path="chipcode/j6e_sdk/tools/misc_tools" revision="2194cba0cd413f874a917c31105c80ccf2762575" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="self/vdsp/vdsp" path="chipcode/j6e_sdk/vdsp" revision="1c323bfa126ea58707c8090b6d4b0cef573ee4d7" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+  <project name="tools/hobot-monitor" path="chipcode/j6e_sdk/tools/hobot-monitor" revision="44d7305f265ac918e899eeb79be6be14a2db52ec" upstream="rb-platform-adcc-horizonrobotics-j6-530-origin"/>
+</manifest>

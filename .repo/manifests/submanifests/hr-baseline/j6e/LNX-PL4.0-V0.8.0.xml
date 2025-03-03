@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote fetch=".." name="gerrit" review="10.9.12.42"/>
+  
+  <default remote="gerrit" revision="rel-j6" sync-c="true" sync-j="4"/>
+  
+  <project name="build/build_tools/hobot_tools" path="build_tools/hobot_tools" revision="02e5f6ead13959c300a8987300f6aa16b0325dbe" upstream="rel-j6">
+    <linkfile dest="build.sh" src="core/build.sh"/>
+    <linkfile dest="envsetup.sh" src="core/envsetup.sh"/>
+  </project>
+  <project name="build/build_tools/kbuild_tools" path="build_tools/kbuild_tools" revision="e8f90cc16639888c0db3c6f989d294deb1ca92a7" upstream="rel-j6">
+    <linkfile dest="Makefile" src="Makefile"/>
+  </project>
+  <project name="build/debian" path="debian" revision="44a6ac1c645ec85306ac774fd6e200d4eca86d98" upstream="rel-j6"/>
+  <project name="build/device" path="device/horizon/j6" revision="745fdf557f3ad32bdb3d5efcf95f5f4fabf7a404" upstream="rel-j6"/>
+  <project name="build/device_common" path="device/common" revision="7e7bef0d276d5339a6faad38909362e8e5aa751f" upstream="rel-j6"/>
+  <project name="build/hbbin" path="hbbin" revision="3b66be11827c58777c06f598f59765d6ce6434eb" upstream="rel-j6"/>
+  <project name="build/mcubin" path="hbbin/mcubin" revision="35f38282b661f12940c168c0fd17d0d98936e79b" upstream="rel-j6"/>
+  <project name="build/prebuilts/deb_package" path="prebuilts/deb_package" revision="3ddc541837d8a059abd009ab4d3a1bcf6e9b5254" upstream="rel-j6"/>
+  <project name="build/prebuilts/recovery_rootfs" path="prebuilts/recovery_rootfs" revision="7677566e72617e95ee6e2ce1e917fcc7084f15be" upstream="rel-j6"/>
+  <project name="build/ubuntu" path="ubuntu" revision="d26fbcebc05a28de3c3d532bcecb4abd9e9e5c26" upstream="rel-j6"/>
+  <project name="ext/android-tools" path="build_tools/android_tools" revision="b6ec84e270715b6d2077ce52ce69255628271016" upstream="rel-j6"/>
+  <project name="ext/glm" path="external/glm" revision="b9f10e176d989c3bbdeed012d47dd3942604e19f" upstream="rel-j6"/>
+  <project name="ext/kernel-6.1" path="kernel" revision="b204b343107d678263e9517e35bdad1b56e755d4" upstream="rel-j6"/>
+  <project name="ext/libdrm" path="external/libdrm" revision="fd812a0881584d319b8eaadc9fa71c50d3d8a289" upstream="rel-j6"/>
+  <project name="ext/minizip" path="external/minizip" revision="55f6c8d8633447432a7ccc39333b1707404c0043" upstream="rel-j6"/>
+  <project name="ext/optee" path="optee" revision="a76b5402a1b0bbfe5e3e3a1411b77f08c13f78ee" upstream="rel-j6"/>
+  <project name="ext/optee_client" path="external/optee_client" revision="d0d8c7b05d5ab6e1de85f90515f04c3169454a02" upstream="rel-j6"/>
+  <project name="ext/uboot" path="uboot" revision="3d4e0cee38eed9b323893577d3835782bd25d7c9" upstream="rel-j6"/>
+  <project name="ext/vulkan_loader" path="external/vulkan_loader" revision="040cd7b5430e03d1ec53c6886ec438b5691648f9" upstream="rel-j6"/>
+  <project name="ext/wayland" path="external/wayland" revision="299597316f057157988f48a7f4b1df26a955fd2b" upstream="rel-j6"/>
+  <project name="release/document" path="document" revision="bd858fb7561902dad39d8dda916499f2b18be65e" upstream="rel-j6"/>
+  <project name="sample/platform_samples" path="test/samples/platform_samples" revision="2dcbe26b5135c348acbc17a26d65a8fc7f7fdc60" upstream="rel-j6"/>
+  <project name="self/driver/bpu" path="hobot-drivers/bpu" revision="dc9f20cb6558d2d43dfc8d295db780f2aaa9cc99" upstream="rel-j6"/>
+  <project name="self/driver/kernel-stl/a78" path="hobot-drivers/cpu/stl" revision="f58a28416890556fd32f2286d1ae7f54497d7405" upstream="rel-j6"/>
+  <project name="self/driver/kernel-stl/bpu" path="hobot-drivers/bpu/stl" revision="20a7d30c46d3b455b33e7502442c198ed31a2535" upstream="rel-j6"/>
+  <project name="self/driver/kernel-stl/camsys" path="hobot-drivers/camsys/stl" revision="0f6da46756955e50cbbc8ddab254db33156d8015" upstream="rel-j6"/>
+  <project name="self/driver/kernel-stl/dma" path="hobot-drivers/dma/stl" revision="50b17e525790f954f586108d3fd3304311fc9d81" upstream="rel-j6"/>
+  <project name="self/driver/kernel-stl/ide" path="hobot-drivers/ide/stl" revision="cf99406b5ea79c128a5bbfab1fe32def54d1b978" upstream="rel-j6"/>
+  <project name="self/driver/kernel-stl/pcie" path="hobot-drivers/pcie/stl" revision="a5ec438adde6afad7741e7c53c9b3d06f9e1c4c8" upstream="rel-j6"/>
+  <project name="self/driver/kernel-stl/pinctrl" path="hobot-drivers/pinctrl/stl" revision="21335803934cadf7c7364ec59685f105f92fcf9e" upstream="rel-j6"/>
+  <project name="self/driver/basesys" path="hobot-drivers" revision="9d4258d84e5d4bcd506fe0671438d35152c0d9ba" upstream="rel-j6">
+    <linkfile dest="hobot-drivers/Makefile" src="build/Makefile"/>
+    <linkfile dest="hobot-drivers/Kconfig" src="build/Kconfig"/>
+    <linkfile dest="kernel/arch/arm64/boot/dts/hobot" src="kernel-dts"/>
+  </project>
+  <project name="self/driver/camsys" path="hobot-drivers/camsys" revision="744afdb8116738cf124f78cc2e0c88732ae8ec5b" upstream="rel-j6"/>
+  <project name="self/driver/coordinator" path="hobot-drivers/coordinator" revision="c70b51abc87c54469d051999836f477ab7bedadf" upstream="rel-j6"/>
+  <project name="self/driver/ddr_config" path="hbbin/ddr" revision="67040cde9bc1e51daa7d4678886c5ff0996fe902" upstream="rel-j6"/>
+  <project name="self/driver/gpu" path="hobot-drivers/gpu" revision="78ea79716396ffb004f7ef50974d36ad912a516a" upstream="rel-j6"/>
+  <project name="self/driver/ide" path="hobot-drivers/ide" revision="776398449f3c678e4c242a4ccbff2f834d04fea4" upstream="rel-j6"/>
+  <project name="self/driver/osal" path="hobot-drivers/osal" revision="56ed434d9609c285fcbc4c2f5183b1a2b7b4dcc2" upstream="rel-j6"/>
+  <project name="self/driver/pcie" path="hobot-drivers/pcie" revision="d9637ab91cf34b94cff539d3b71440b39d7d5f53" upstream="rel-j6"/>
+  <project name="self/driver/vdsp" path="hobot-drivers/vdsp" revision="8d4a2170486e4f47196636e3688159f6740f23b9" upstream="rel-j6"/>
+  <project name="self/driver/videosys" path="hobot-drivers/videosys" revision="811aaa4d108ed7f49b8b0c998831b2aebdc57302" upstream="rel-j6"/>
+  <project name="self/hbre/libhbmem" path="hbre/libhbmem" revision="82d2beb375b022fea0ae169d6b28c4e1e9aee3a7" upstream="rel-j6"/>
+  <project name="self/hbre/secure_storage" path="hbre/secure_storage" revision="d98ce05a669990fa70bcaed55f15ec191c2411fb" upstream="rel-j6"/>
+  <project name="self/hbre/boot-utils" path="hbre/boot-utils" revision="08539e5cc781b1ea3dbf42e4ba549978ecf943bf" upstream="rel-j6"/>
+  <project name="self/hbre/camsys" path="hbre/camsys" revision="116df26b02960678c23eb5be04bfe8bae0ea3591" upstream="rel-j6"/>
+  <project name="self/hbre/cgroup" path="hbre/cgroup" revision="b48ad3d862d45ba762dd41d8e082dc41aac9a6d3" upstream="rel-j6"/>
+  <project name="self/hbre/gpu" path="hbre/gpu" revision="ea51f1876b0461d02a85c65f856e941e6f265e42" upstream="rel-j6"/>
+  <project name="self/hbre/hbutils" path="hbre/hbutils" revision="d3bf16d955fe5d86b6d89eccf3b5d262339d07e8" upstream="rel-j6"/>
+  <project name="self/hbre/libautosense" path="hbre/libautosense" revision="e1fc96b7b4e8ae9efc222458f5241ba28037b800" upstream="rel-j6"/>
+  <project name="self/hbre/libdisp" path="hbre/libdisp" revision="b9c80e586bcccb953dc1d77ace8362838537cd38" upstream="rel-j6"/>
+  <project name="self/hbre/libefuse" path="hbre/libefuse" revision="78654b382f2c692304cad0f89b0248b071bc3817" upstream="rel-j6"/>
+  <project name="self/hbre/libfusa" path="hbre/libfusa" revision="00b2ba6fea5e83f514c9a05ee907ee7376a0e05a" upstream="rel-j6"/>
+  <project name="self/hbre/libhb_crypto" path="hbre/libhb_crypto" revision="bdb19bd81414bb6f27afdfa201263fb8325ada42" upstream="rel-j6"/>
+  <project name="self/hbre/libhbpcie" path="hbre/libhbpcie" revision="7fdc203952c3752cf48f73558e141761b559ac7f" upstream="rel-j6"/>
+  <project name="self/hbre/libhbpciehl" path="hbre/libhbpciehl" revision="5d47a028d83642fe6913c2a782f588a2576ee0ff" upstream="rel-j6"/>
+  <project name="self/hbre/libhost-prov" path="hbre/libhost-prov" revision="f1e4f2d8bff679ed4b393fd8bfbaa306e7b1dc06" upstream="rel-j6"/>
+  <project name="self/hbre/libhsm-prov" path="hbre/libhsm-prov" revision="06c4d178f95f2e88b77ee90c52e638244489d452" upstream="rel-j6"/>
+  <project name="self/hbre/libhsm-update" path="hbre/libhsm-update" revision="474b8aaf8ed211688b914f8f95097ab88130b9e5" upstream="rel-j6"/>
+  <project name="self/hbre/libipc" path="hbre/libipc" revision="ed67daabd3046c66ebe8f475b10043343088897a" upstream="rel-j6"/>
+  <project name="self/hbre/liblifecycle" path="hbre/liblifecycle" revision="aaa06cee9828286bdd64db3b14881d5c5347ab88" upstream="rel-j6"/>
+  <project name="self/hbre/libload-hbm" path="hbre/libload-hbm" revision="1034491ff47ea565a10a858cafa3e590c5777080" upstream="rel-j6"/>
+  <project name="self/hbre/liblog" path="external/liblog" revision="fa93cad8c9fc5580d0b0b91151578973e4f380d2" upstream="rel-j6"/>
+  <project name="self/hbre/libmm" path="hbre/libmm" revision="5fc834ce1dd20f9082fbcacc8a76aa4b7d624caa" upstream="rel-j6"/>
+  <project name="self/hbre/libotfcrc" path="hbre/libotfcrc" revision="aabbda6702f0af79112e7ae9408030cb17897b83" upstream="rel-j6"/>
+  <project name="self/hbre/libsystrace" path="hbre/libsystrace" revision="88650f58c9471f017eeb66b611831704a7bb0582" upstream="rel-j6"/>
+  <project name="self/hbre/openssl-engine" path="hbre/openssl-engine" revision="78f934f6d8dfd7a8af0c6307544572e1fd31852a" upstream="rel-j6"/>
+  <project name="self/hbre/otaupdate" path="hbre/otaupdate" revision="a6ca9925dc225bd44da72dee8625e9b71406faf0" upstream="rel-j6"/>
+  <project name="self/hbre/perflock" path="hbre/perflock" revision="e8f91ed9c06e5f8cd0ab73957a5d63a138b46c56" upstream="rel-j6"/>
+  <project name="self/hbre/power-ctl" path="hbre/power-ctl" revision="2a504c885fde3b35cc2a53c4cfdf379533ed257f" upstream="rel-j6"/>
+  <project name="self/hbre/selinux" path="external/selinux" revision="897cfeb99e496dbfd9b413cac18707d5f01d87ac" upstream="rel-j6"/>
+  <project name="self/hbre/sensor_calibration" path="hbre/camsys/libcam/res/sensor_calibration" revision="305689e914b04205fb6ea51d48636fd4f89d5fb2" upstream="rel-j6"/>
+  <project name="self/hbre/stackdump" path="hbre/stackdump" revision="e920da3217130d01809ad7fbca2cfafca1ce4de1" upstream="rel-j6"/>
+  <project name="self/hbre/timesync" path="hbre/timesync" revision="c04ea271baaad4bb48924ccd77cc7135d3998001" upstream="rel-j6"/>
+  <project name="self/hbre/vdsp" path="hbre/libvdsp" revision="69083d20f9e17bd9cf8b774fe5a5f8fd9f2f7def" upstream="rel-j6"/>
+  <project name="self/hbre/virt_can" path="hbre/virt_can" revision="47f00e20c28a0758369a5fec73525c4d3746e59e" upstream="rel-j6"/>
+  <project name="self/tools/viotool" path="tools/viotool" revision="bf2f9055784f5e9354b0dff4682454803c908074" upstream="rel-j6"/>
+  <project name="self/tools/xmodem-download" path="tools/misc_tools" revision="9697e5793368b5f838ff8c976e417117687bcba1" upstream="rel-j6"/>
+  <project name="self/vdsp/vdsp" path="vdsp_fw" revision="6e96d57ed1708ed9787a5f4fe30a334ac57d111e" upstream="rel-j6"/>
+  <project name="tools/hobot-monitor" path="tools/hobot-monitor" revision="44d7305f265ac918e899eeb79be6be14a2db52ec" upstream="rel-j6"/>
+</manifest>

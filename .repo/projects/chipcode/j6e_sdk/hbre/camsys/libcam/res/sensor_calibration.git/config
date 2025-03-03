@@ -1,0 +1,13 @@
+[core]
+	repositoryFormatVersion = 1
+	filemode = true
+[filter "lfs"]
+	smudge = git-lfs smudge --skip -- %f
+	process = git-lfs filter-process --skip
+[remote "hobot"]
+	url = ssh://rbcm-gerrit.de.bosch.com:29418/external/horizonrobotics/self/hbre/sensor_calibration
+	review = rbcm-gerrit.de.bosch.com
+	projectname = self/hbre/sensor_calibration
+	fetch = +refs/heads/*:refs/remotes/hobot/*
+[extensions]
+	preciousObjects = true

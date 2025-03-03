@@ -1,0 +1,26 @@
+{
+  "core.repositoryformatversion": [
+    "0"
+  ],
+  "core.filemode": [
+    "true"
+  ],
+  "filter.lfs.smudge": [
+    "git-lfs smudge --skip -- %f"
+  ],
+  "filter.lfs.process": [
+    "git-lfs filter-process --skip"
+  ],
+  "remote.hobot.url": [
+    "ssh://rbcm-gerrit.de.bosch.com:29418/external/horizonrobotics/build/prebuilts/recovery_rootfs"
+  ],
+  "remote.hobot.review": [
+    "rbcm-gerrit.de.bosch.com"
+  ],
+  "remote.hobot.projectname": [
+    "build/prebuilts/recovery_rootfs"
+  ],
+  "remote.hobot.fetch": [
+    "+refs/heads/*:refs/remotes/hobot/*"
+  ]
+}

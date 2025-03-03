@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote fetch=".." name="gerrit" review="10.9.12.42"/>
+  
+  <default remote="gerrit" revision="rel-j6" sync-c="true" sync-j="4"/>
+  
+  <project name="mcu/BootLoader" revision="7f0350d582a78e2008eedfd835156d8626d7e4fa" upstream="rel-j6"/>
+  <project name="mcu/Build" revision="cd28ba0a4c9eda7123f4a67c2ed201ab8d764b35" upstream="rel-j6"/>
+  <project name="mcu/Common" revision="e6a6327536d619f779445e6aa207460f7e5167a2" upstream="rel-j6"/>
+  <project name="mcu/Config" revision="3df315f4f549360c3f520c40396e2aec7d1685fa" upstream="rel-j6"/>
+  <project name="mcu/Library" revision="bda86b2cee1247a640c9f585c72e3559d441389d" upstream="rel-j6"/>
+  <project name="mcu/McalCdd" revision="5d7ddddd59af4eff0ed4361b48233b3e27c6335a" upstream="rel-j6"/>
+  <project name="mcu/OpenSource" revision="7d83fcc0cb134072462ebde9050d1e4d3d86792e" upstream="rel-j6"/>
+  <project name="mcu/Os" revision="103ea67a865c3c4b07efb118f59c84f7f2151845" upstream="rel-j6"/>
+  <project name="mcu/Platform" revision="5f8fd4e06defc5e00dc85573941a2aada873bccb" upstream="rel-j6"/>
+  <project name="mcu/PowerLib" path="mcu/McalCdd/Common/Power" revision="ab509f1270121e1629a860d469e08702ecad5c85" upstream="rel-j6"/>
+  <project name="mcu/SafetyLib" revision="30df070a20eb61aca4bcef5fc402d4cda32716b1" upstream="rel-j6"/>
+  <project name="mcu/Service" revision="548bd7575b7102b6729b7aae70d6a5b2dfada3b3" upstream="rel-j6"/>
+  <project name="mcu/Target" revision="afeb6b1fef8a3bc84b3558c04b7210139e475cec" upstream="rel-j6"/>
+  <project name="mcu/Tools" revision="9ae041d9e1347ed7ed7e1511e8a5d74eb933e87b" upstream="rel-j6"/>
+  <project name="mcu/samples" revision="1f4c1951e8ef78847b75f2625150d569e0b7b5f0" upstream="rel-j6"/>
+</manifest>

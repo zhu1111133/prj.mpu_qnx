@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<manifest>
+
+  <!-- Remotes. -->
+  <include name="submanifests/remotes_static.xml"/>
+
+  <!-- J6e Baseline. group hobot -->
+  <include name="submanifests/hr-baseline/j6e-qnx-v0.3.0-1230_static.xml"/> 
+  <include name="submanifests/hr-baseline/j6e-linux-v1.0.0-1230_static.xml"/> 
+
+  <!-- CI Script group boschtools-->
+  <include name="submanifests/ci/build-platform-adcc_static.xml"/>
+  <!--include name="submanifests/ci/build-jetour-adcc-j6.xml"/-->
+
+  <!-- platform adcc group  platform-hr platform -->
+  <include name="submanifests/platform-common/infrastructure_static.xml"/>
+  
+  <!-- Jetour  Project group  group jetour-->
+  <include name="submanifests/project-specific/project_jetour-adcc_static.xml"/>
+  <!-- bjev   Project  group bjev-->
+  <include name="submanifests/project-specific/project_bjev-adcc_static.xml"/>
+  <!-- zeekr   Project  group zeekr-->
+  <include name="submanifests/project-specific/project_zeekr-adcc_static.xml"/>
+  <include name="submanifests/project-specific/project_dongfeng-adcc_static.xml"/>  
+  
+  <include name="submanifests/project-specific/bosch/bosch-taiji/autosar_bosch-taiji_static.xml"/>
+  
+  
+
+
+</manifest>

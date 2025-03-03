@@ -1,0 +1,1 @@
+0000000000000000000000000000000000000000 5e1b9dcaeca3949a48032d0cb162a7e2c57d1a9d Sachin Kumar (MS/EDX3-XC) <Kumar.Sachin@in.bosch.com> 1740395443 +0000	fetch --quiet jetour-adcc --force --prune --recurse-submodules=no --tags +refs/heads/rb-jetour-adcc-common-qnx-maindev:refs/remotes/jetour-adcc/rb-jetour-adcc-common-qnx-maindev +refs/tags/*:refs/tags/*: storing head

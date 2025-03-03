@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<manifest>
+
+  <!-- hr baseline J6E repos -->
+  <include name="submanifests/hr-baseline/j6e/LNX-PL4.0-V0.5.1_bosch.xml"/>
+
+</manifest>

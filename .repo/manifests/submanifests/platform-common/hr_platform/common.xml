@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- This manifest contains the QNX repositories -->
+<manifest>
+<!-- add hr project for v0.2.0 hr did not release this project so add this project to platform common -->      
+<project  groups="hobot_linux,hobot_qnx" remote="hobot"    name="test/qualitytest" path="chipcode/j6e_sdk_qnx/test/qualitytest" revision="rb-platform-adcc-horizonrobotics-j6-1031-qnx-v0.1.0-maindev" />
+ 
+<!-- bosch esm -->
+<project groups="platform-hr" remote="platform-adcc-hr" name="system/esm" path="system/esm" revision="rb-platform-adcc-hr-esm-maindev"/>
+<!-- bosch diag -->
+<project groups="platform-hr" remote="platform-adcc-hr" name="system/diag" path="system/diag/platform" revision="rb-platform-adcc-hr-diagnostics-maindev"/>
+  
+  
+
+
+<!-- bosch psis -->
+<project groups="platform-hr" remote="platform-adcc-hr" name="system/psis" path="system/psis" revision="rb-platform-adcc-hr-psis-maindev"/>
+
+
+
+<!-- bosch swupdate_tool -->
+<!--project groups="qnx" remote="platform-adcc-hr" name="system/swupdate_tool" path="swupdate_tool" revision="rb-platform-adcc-hr-swupdate_tool-maindev"/-->
+
+
+<!-- bosch hw_monitor -->
+<project groups="platform-hr" remote="platform-adcc-hr" name="system/hw_monitor" path="system/hw_monitor" revision="rb-platform-adcc-hr-hw_monitor-maindev"/>
+
+<!-- bosch variant-service -->
+<project groups="platform-hr" remote="platform-adcc-hr" name="system/variant-service" path="system/variant-service" revision="rb-platform-adcc-hr-variant_service-maindev"/>
+
+<!-- bosch timesync -->
+<project groups="platform-hr" remote="platform-adcc-hr" name="system/timesync" path="system/timesync" revision="rb-platform-adcc-hr-timesync-maindev"/>
+
+<!-- bosch thermal -->
+<project groups="platform-hr" remote="platform-adcc-hr" name="system/thermal" path="system/thermal" revision="rb-platform-adcc-hr-thermal-maindev"/>
+  
+<!-- bosch vrte_linux -->
+<project groups="platform-hr-linux" remote="platform-adcc-hr" name="vrte_linux" path="autosar_adaptive/vrte_linux" revision="rb-platform-adcc-hr-architecture-maindev"/>
+<project groups="platform-hr-qnx" remote="platform-adcc-hr" name="vrte_linux" path="autosar_adaptive/vrte_qnx" revision="rb-platform-adcc-hr-architecture-qnx-maindev"/>
+<project groups="platform-hr-linux" remote="platform-adcc-hr" name="vrte_linux/vrte_tool" path="autosar_adaptive/vrte_tool" revision="rb-platform-adcc-hr-architecture-maindev"/>
+<project groups="platform-hr-qnx" remote="platform-adcc-hr" name="vrte_linux/vrte_tool" path="autosar_adaptive/vrte_tool_r2408_qnx8" revision="rb-platform-adcc-hr-architecture-vrte_tool_r2408_qnx8-maindev"/>
+
+<project groups="platform-hr" remote="platform-adcc-hr" name="boschadpter" path="chipcode/j6e_sdk/boschadpter" revision="rb-platform-adcc-hr-architecture-maindev"/>
+<project groups="platform-hr" remote="platform-adcc-hr" name="boschadpter" path="chipcode/j6e_sdk_qnx/boschadpter" revision="rb-platform-adcc-hr-architecture-qnx-v0.2.1-maindev"/>
+<!-- bosch vrte_linux -->
+<!--project groups="qnx" remote="platform-adcc-hr" name="j6_linux_sdk" path="chipcode/j6_linux_sdk_ext" revision="rb-platform-adcc-hr-j6_linux_sdk-maindev"/!-->
+ 
+<!-- bosch com -->
+<project groups="platform-hr" remote="platform-adcc-hr" name="system/com" path="com" revision="rb-platform-adcc-hr-com-maindev"/>
+ 
+<!-- bosch security linux -->
+<project groups="platform-hr-linux" remote="platform-adcc-hr" name="system/security" path="system/security/platform" revision="rb-platform-adcc-hr-security-maindev"/>
+
+<!-- bosch security qnx -->
+<project groups="platform-hr-qnx" remote="platform-adcc-hr" name="system/security" path="system/security/platform_qnx" revision="rb-platform-adcc-hr-security-qnx-maindev">
+  <linkfile dest="kms_build.sh" src="kms_sign/kms_build.sh"/>
+</project>
+
+  <!-- bosch camera -->
+<project groups="platform-hr" remote="platform-adcc-hr" name="system/camera" path="system/camera" revision="rb-platform-adcc-hr-camera-maindev"/>
+  
+</manifest>

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<manifest>
+
+  <!-- Bosch Taiji project repositories -->
+  <include name="submanifests/project-specific/bjev-adcc/bjev-common/rb-bjev-adcc-qnx_static.xml"/>
+
+</manifest>

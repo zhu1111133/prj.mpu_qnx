@@ -1,0 +1,634 @@
+---
+
+# Anchors
+x-artifactory-vars: &artifactory-vars
+    ARTIFACTORY_DOWNLOAD_REPOSITORY: ${ARTIFACTORY_UPLOAD_REPOSITORY}-repos
+    ARTIFACTORY_DOWNLOAD_SITES: szh,fe,sghk
+    ARTIFACTORY_UPLOAD_REPOSITORY: platform-adcc
+    ARTIFACTORY_UPLOAD_SITE: fe,szh # szh as a fallback if fe is down
+    ARTIFACTORY_VERBOSE: true
+
+x-sca-common-vars: &sca-common-vars
+    BUILD_IMAGE: platform-adcc/platform-adcc_osd7:latest_hr_0915
+    DOCKER_REGISTRY: xc-ct-cn-docker-repos.rb-cmbinex-fe-p1.de.bosch.com
+    DOCKER_REGISTRY_CREDENTIALS: cmg1szh
+    CLEAN: true
+    SCA_ARTIFACTORY_CREDENTIALS: jet1sgh_nt_account_password
+    SCA_ARTIFACTORY_URL: https://rb-artifactory.bosch.com:443/artifactory
+    SCA_ARTIFACTORY_REPO: xc-as-pj-mt-j6e-generic-dev-local
+
+x-clone-tiny: &clone-tiny
+    CLONE_CPU_CORES: 2
+    CLONE_MEMORY_GB: 4
+
+x-clone-large: &clone-large
+    CLONE_CPU_CORES: 8
+    CLONE_MEMORY_GB: 32
+
+x-clone-extra-large: &clone-extra-large
+    CLONE_CPU_CORES: 16
+    CLONE_MEMORY_GB: 64
+x-clone-extra2-large: &clone-extra2-large
+    CLONE_CPU_CORES: 20
+    CLONE_MEMORY_GB: 128
+x-clone-extra3-large: &clone-extra3-large
+    CLONE_CPU_CORES: 24
+    CLONE_MEMORY_GB: 192
+
+x-docker-image: &docker-image
+    DOCKER_IMAGE: platform-adcc/platform-adcc_osd7:latest_hr_0915
+    BUILD_IMAGE: platform-adcc/platform-adcc_osd7:latest_hr_0915
+    ARTIFACTORY_SERVER: rb-cmbinex-fe-p1.de.bosch.com 
+    DOCKER_REGISTRY: xc-ct-cn-docker-repos.rb-cmbinex-fe-p1.de.bosch.com
+    FQ_BUILD_IMAGE: xc-ct-cn-docker-repos.rb-cmbinex-fe-p1.de.bosch.com/platform-adcc/platform-adcc_osd7:latest_hr_0915
+    COVERITY_VERSION: 2023.6.2
+    COVERITY_IMAGE: biq/coverity_"${COVERITY_VERSION}"_osd5:0.14
+
+x-acore: &acore
+    biaas-template:
+        create-workspace: true
+        variables:
+            CCACHE: true
+            COMPILER_WARNING: false
+            CREATE_HAL_SDK: false
+            CREATE_KERNEL_SDK: false
+            CREATE_QNX_SDK: false
+            FETCH_SCC: false
+            MULTI_ARCHIVE: false
+            CREATE_QNX_UT: false
+    pipeline: .multi-branch/Jenkinsfile-acore.groovy
+    
+
+
+x-acore-jobs-review: &acore-jobs-review
+  acore_jetour_D01_debug_A0_qnx_standard:
+    <<: *acore
+    variables:
+        <<:
+            - *clone-large
+            - *docker-image
+        NODE: rng-zeng08l025
+        ARCHIVE_DIRS: all_sparse_images_8295,symbols
+        IMAGE_DIR: chipcode/j6e_sdk/out/debug-gcc_11.4-64/target/product/img_packages
+        VERBOSE: true  # remove later
+        INTEGRATION_ENV: true
+        ACORE_CUSTOMER: jetour
+        ACORE_VARIANT: D01
+        BUILD_TYPE: debug
+        ACORE_HARDWARE: A0
+        ACORE_SCENARIO: standard
+        CCACHE: true
+        GCC_VERSION: gcc_12.2
+        NEED_RECOVER_IMG: true
+        NEED_DISK_IMG: false
+        NEED_OTAPKG: false
+        QTD_ENABLE: false
+        TARGET_SYSTEM: qnx
+        BUILD_FIRMWARE: true
+        OTA_PACKAGE: true
+        VEHICLE_MANUFACTURE_ECU_SOFTWARE_VER: 00.02.01
+        SYSTEM_SUPPLIER_IDENTIFIER: 1ME
+        SCA_BUILD_IMAGE: platform-adcc/platform-adcc_osd7:latest_hr_0915
+        SCA_DOCKER_REGISTRY: xc-ct-cn-docker-repos.rb-cmbinex-fe-p1.de.bosch.com
+        SCA_DOCKER_REGISTRY_CREDENTIALS: cmg1szh
+        SCA_ARTIFACTORY_CREDENTIALS: jet1sgh_nt_account_password
+        SCA_ARTIFACTORY_URL: https://rb-artifactory.bosch.com:443/artifactory
+        SCA_ARTIFACTORY_REPO: xc-as-pj-mt-j6e-generic-dev-local
+    manifest-groups: [boschtools,platform-hr-qnx,platform-hr,hobot_qnx,platform,platform-qnx,jetour] # TODO: remove binary?
+  acore_zeekr_cc1e_debug_A0_qnx_standard:
+    <<: *acore
+    variables:
+        <<:
+            - *clone-large
+            - *docker-image
+        NODE: rng-zeng08l025
+        ARCHIVE_DIRS: all_sparse_images_8295,symbols
+        IMAGE_DIR: chipcode/j6e_sdk_qnx/out/debug-gcc_11.4-64/target/product/img_packages
+        VERBOSE: true  # remove later
+        INTEGRATION_ENV: true
+        ACORE_CUSTOMER: zeekr
+        ACORE_VARIANT: CC1E
+        BUILD_TYPE: debug
+        ACORE_HARDWARE: A0
+        ACORE_SCENARIO: standard
+        CCACHE: true
+        GCC_VERSION: gcc_12.2
+        TARGET_SYSTEM: qnx
+        VEHICLE_MANUFACTURE_ECU_SOFTWARE_VER: 00.01.02
+        SYSTEM_SUPPLIER_IDENTIFIER: 1ME
+        SCA_BUILD_IMAGE: platform-adcc/platform-adcc_osd7:latest_hr_0915
+        SCA_DOCKER_REGISTRY: xc-ct-cn-docker-repos.rb-cmbinex-fe-p1.de.bosch.com
+        SCA_DOCKER_REGISTRY_CREDENTIALS: cmg1szh
+        SCA_ARTIFACTORY_CREDENTIALS: jet1sgh_nt_account_password
+        SCA_ARTIFACTORY_URL: https://rb-artifactory.bosch.com:443/artifactory
+        SCA_ARTIFACTORY_REPO: xc-as-pj-mt-j6e-generic-dev-local   
+    manifest-groups: [boschtools,platform-hr-qnx,platform-hr,hobot_qnx,platform,platform-qnx,zeekr] # TODO: remove binary?
+  acore_dongfeng_s73a2_debug_A0_linux_standard:
+    <<: *acore
+    variables:
+        <<:
+            - *clone-large
+            - *docker-image
+        NODE: rng-zeng08l025
+        ARCHIVE_DIRS: all_sparse_images_8295,symbols
+        IMAGE_DIR: chipcode/j6e_sdk_qnx/out/debug-gcc_11.4-64/target/product/img_packages
+        VERBOSE: true  # remove later
+        INTEGRATION_ENV: true
+        ACORE_CUSTOMER: dongfeng
+        ACORE_VARIANT: s73a2
+        BUILD_TYPE: debug
+        ACORE_HARDWARE: A0
+        ACORE_SCENARIO: standard
+        CCACHE: true
+        GCC_VERSION: gcc_12.2
+        TARGET_SYSTEM: linux
+        VEHICLE_MANUFACTURE_ECU_SOFTWARE_VER: 00.01.02
+        SYSTEM_SUPPLIER_IDENTIFIER: 1ME
+        SCA_BUILD_IMAGE: platform-adcc/platform-adcc_osd7:latest_hr_0915
+        SCA_DOCKER_REGISTRY: xc-ct-cn-docker-repos.rb-cmbinex-fe-p1.de.bosch.com
+        SCA_DOCKER_REGISTRY_CREDENTIALS: cmg1szh
+        SCA_ARTIFACTORY_CREDENTIALS: jet1sgh_nt_account_password
+        SCA_ARTIFACTORY_URL: https://rb-artifactory.bosch.com:443/artifactory
+        SCA_ARTIFACTORY_REPO: xc-as-pj-mt-j6e-generic-dev-local   
+    manifest-groups: [boschtools,platform-hr-linux,platform-hr,hobot_linux,platform,platform-linux,dongfeng] # TODO: remove binary?    
+x-acore-jobs-noreview: &acore-jobs-noreview
+  acore_jetour_D01_debug_A0_qnx_qtd_standard:
+    <<: *acore
+    variables:
+        <<:
+            - *clone-large
+            - *docker-image
+        NODE: rng-zeng08l025
+        ARCHIVE_DIRS: all_sparse_images_8295,symbols
+        IMAGE_DIR: chipcode/j6e_sdk/out/debug-gcc_11.4-64/target/product/img_packages
+        VERBOSE: true  # remove later
+        INTEGRATION_ENV: true
+        ACORE_CUSTOMER: jetour
+        ACORE_VARIANT: D01
+        BUILD_TYPE: debug
+        ACORE_HARDWARE: A0
+        ACORE_SCENARIO: standard
+        CCACHE: true
+        GCC_VERSION: gcc_12.2
+        NEED_DISK_IMG: false
+        NEED_RECOVER_IMG: true
+        NEED_OTAPKG: false
+        QTD_ENABLE: true
+        ACORE_KMS_BUILD: true
+        TARGET_SYSTEM: qnx
+        BUILD_FIRMWARE: true
+        OTA_PACKAGE: true
+        VEHICLE_MANUFACTURE_ECU_SOFTWARE_VER: 00.02.01
+        SYSTEM_SUPPLIER_IDENTIFIER: 1ME
+        SCA_BUILD_IMAGE: platform-adcc/platform-adcc_osd7:latest_hr_0915
+        SCA_DOCKER_REGISTRY: xc-ct-cn-docker-repos.rb-cmbinex-fe-p1.de.bosch.com
+        SCA_DOCKER_REGISTRY_CREDENTIALS: cmg1szh
+        SCA_ARTIFACTORY_CREDENTIALS: jet1sgh_nt_account_password
+        SCA_ARTIFACTORY_URL: https://rb-artifactory.bosch.com:443/artifactory
+        SCA_ARTIFACTORY_REPO: xc-as-pj-mt-j6e-generic-dev-local
+    manifest-groups: [boschtools,platform-hr-qnx,platform-hr,hobot_qnx,platform,platform-qnx,jetour] # TODO: remove binary?
+
+x-upload: &upload
+    pipeline: ${MULTI_BRANCH__TEMPLATES_DIR}/pipelines/upload-to-artifactory-Jenkinsfile.groovy
+    variables:
+        ARTIFACTORY_DOWNLOAD_REPOSITORY: ${ARTIFACTORY_UPLOAD_REPOSITORY}-repos
+        ARTIFACTORY_DOWNLOAD_SITES: fe,szh,sghk
+        ARTIFACTORY_SCRIPTS_BRANCH: usr/kuc2hi/no_connect_timeout
+        ARTIFACTORY_UPLOAD_REPOSITORY: platform-adcc
+        ARTIFACTORY_UPLOAD_SITE: fe,szh
+        ARTIFACTORY_VERBOSE: true
+        ARTIFACTS_OPTIONAL: true
+        ENABLE_DOCKER: true
+        BUILD_ON_TEMPLATE: false
+        <<: *clone-tiny
+        NODE: rng-zeng08l025
+x-autosar: &autosar
+    biaas-template:
+        create-workspace: true
+        variables:
+            AUTOSAR_ARCHIVE: false
+            CREATE_AUTOSAR_SDK: false
+            KMS_SIGN: false
+            VERIFY_SDK: false
+            HQAC_ANALYSIS: false
+            HQAC_REPORT: false
+
+    pipeline: .multi-branch/Jenkinsfile-autosar.groovy
+    # TODO: Currently we build autosar builds for multi changes in order to have
+    # autosar artifacts available. These should not be necessary in future.
+    manifest-groups: [autosar, boschtools]
+x-autosar-common: &autosar-common
+    <<: *clone-large
+    ARTIFACT_PREFIX: ZEEKR_ADCC
+    APP_FILE_NAME_PREFIX: ZEEKR_ADCC
+    AUTOSAR_APP: True
+    AUTOSAR_BL: True
+    AUTOSAR_BLU: True
+    AUTOSAR_BM: True
+    AUTOSAR_GEN_DNL: false
+    AUTOSAR_HEX2CM: false
+    AUTOSAR_HSM: false
+    AUTOSAR_HSMU: false
+    AUTOSAR_FULL: false
+    COLLECT_DNL_FILE: false
+    KMS_SIGN_MAX_ATTEMPTS: 10
+    NODE: rng-zeng08w019
+    SHORT_BRANCH_NAME: MASTER
+    AUTOLINK_SCC_VERSION: false
+    KMS_SIGN: false
+
+x-jobs: &jobs
+    autosar_CC1E_release:
+        <<: *autosar
+        variables:
+            APP_VARIANT: CC1E
+            RELEASE_MODE: debug
+            USR_DIAG_SCC_VARIANT: 3
+            <<: *autosar-common
+    <<:
+       - *acore-jobs-review
+       - *acore-jobs-noreview
+    upload:
+        depends-on:
+            - acore_jetour_D01_debug_A0_qnx_standard
+            - acore_zeekr_cc1e_debug_A0_qnx_standard
+            - autosar_CC1E_release
+            - acore_jetour_D01_debug_A0_qnx_qtd_standard
+        <<: *upload
+x-jobs-on-review: &jobs-on-review
+    autosar_CC1E_release:
+        <<: *autosar
+        variables:
+            APP_VARIANT: CC1E
+            RELEASE_MODE: debug
+            USR_DIAG_SCC_VARIANT: 3
+            <<: *autosar-common
+    <<: *acore-jobs-review
+    upload:
+        depends-on:
+            - acore_zeekr_cc1e_debug_A0_qnx_standard
+            - autosar_CC1E_release
+            - acore_jetour_D01_debug_A0_qnx_standard
+        <<: *upload
+x-change-jobs: &change-jobs
+    <<: *jobs-on-review
+#    acore_jetour_D01_debug_A0_qnx_standard_qac:
+#        pipeline: .multi-branch/Jenkinsfile-qac-change.groovy
+#        voting: false 
+#        variables:
+#            DATASTORE_TARGET: acore_jetour_D01_debug_A0_qnx_standard
+#            <<: *sca-common-vars
+#            QNXLM_LICENSE_FILE: 6287@rb-lic-qnxlm-cap.de.bosch.com
+#            NODE: rng-zeng08l025
+#            CLONE_CPU_CORES: 20
+#            CLONE_MEMORY_GB: 96
+#        manifest-groups: [android, boschtools, qnx, binary,hobot,linux,hobot, boschtools,platform-hr, platform, jetour] # TODO: remove binary?
+# Start of configuration
+
+name: platform-adcc
+scm:
+    scm-type: git-repo
+    manifest: rb-platform-adcc.xml
+disable-jobs: false 
+jobs:
+    rtc_harvester:
+        job-template: .multi-branch/gerrit-trigger-tag-updated-script.xml
+        pipeline: .multi-branch/Jenkinsfile-RTC-harvester.groovy
+        variables:
+            LINUX_BUILD_ENV: rng-zeng08l025
+            WINDOWS_BUILD_ENV: rng-zeng08w011
+            TAGS_RE_PARTNER: ${MULTI_BRANCH__BRANCH_MANGLED}_20*
+            CREATE_CHANGELOG: True
+            BUILD_ON_TEMPLATE: true
+    sync_image_to_as_artifactory:
+        job-template: .multi-branch/gerrit-trigger-tag-updated-script.xml
+        pipeline: .multi-branch/Jenkinsfile-sync-image.groovy
+        variables:
+            TAGS_RE_PARTNER: ${MULTI_BRANCH__BRANCH_MANGLED}_20*
+            BUILD_ON: "SGHKVM0037.apac.bosch.com"
+            
+    # daily runs each day when there is a change to the static manifest in the
+    # manifests repository
+    daily:
+        job-template: ${MULTI_BRANCH__TEMPLATES_DIR}/job-configs/poll-scm-script.xml
+        pipeline: ${MULTI_BRANCH__TEMPLATES_DIR}/repo-blueprint/build-job-group-Jenkinsfile.groovy
+        variables:
+            CREATE_TAG: true
+            DEFAULT_RECIPIENTS: git_auto.cm_admin@cn.bosch.com,megan.zhao@cn.bosch.com,sgh_xc_cp_j6e_jetour_hw_plus@bcn.bosch.com,sgh_xc_cp_j6e_bjev_hw_plus@bosch.com
+            ENABLE_CULPRITS: true
+            JOB_GROUP: daily-jobs
+            MAIL_POST_CONDITIONS: always
+            PUBLISH_ARTIFACTORY_LINKS: true
+            TIMER_SPEC: |
+              TZ=Asia/Shanghai
+              15 02 * * *
+            # runs each day at 06:H UTC+8 China Time
+            UPDATE_MANIFESTS_JOB: update_manifests
+
+    # hourly runs when a new manifest static manifest was created
+    hourly:
+        enable: false
+        concurrent-builds: true # builds may take more than one hour, therefore lets build concurrently
+        job-template: ${MULTI_BRANCH__TEMPLATES_DIR}/job-configs/no-trigger-script.xml
+        pipeline: ${MULTI_BRANCH__TEMPLATES_DIR}/repo-blueprint/build-job-group-Jenkinsfile.groovy
+        variables:
+            CREATE_TAG: false
+            DEFAULT_RECIPIENTS: git_auto.cm_admin@cn.bosch.com
+            ENABLE_CULPRITS: true
+            JOB_GROUP: hourly-jobs
+            PUBLISH_ARTIFACTORY_LINKS: true
+
+    # update manifests creates a new static manifest every hour if changes have been made
+    # (provided by multi-branch's repo-blueprint template)
+    update_manifests:
+        job-template: ${MULTI_BRANCH__TEMPLATES_DIR}/repo-blueprint/update_manifests.xml
+        pipeline: ${MULTI_BRANCH__TEMPLATES_DIR}/repo-blueprint/update_manifests-Jenkinsfile.groovy
+        variables:
+            CHANGELOG_TIMEZONE: "Asia/Shanghai"
+            CREATE_CHANGELOG: true
+            CREATE_SW_BOM: false
+            #DOWNSTREAM_JOB: hourly # build the hourly job when a new static manifest is created
+            TIMER_SPEC: "0 * * * *" # run each full hour
+
+    # upload new build_ids to ALM services (triggered by new tag)
+    # (provided by multi-branch's repo-blueprint template)
+    # like https://rb-tracker.bosch.com/tracker08/browse/MTCHJX-656
+    build_id_to_alm:
+        job-template: .multi-branch/job_templates/gerrit-trigger-tag-updated-script.xml
+        pipeline: .multi-branch/build_id_to_alm-Jenkinsfile.groovy
+        variables:
+            JIRA_SERVER: tracker08
+            JIRA_PROJECT: MTCHJX
+    rcore-image-jobs:
+        job-template: .multi-branch/job_templates/acore-image-upload.xml
+        pipeline: .multi-branch/Jenkinsfile-rcore-image.groovy
+        variables:
+            <<:
+            - *clone-large
+            - *docker-image
+            - *artifactory-vars
+            NODE: rng-zeng08l025
+            ARCHIVE_DIRS: all_sparse_images_8295,symbols
+            IMAGE_DIR: chipcode/j6e_sdk/out/debug-gcc_11.4-64/target/product/img_packages
+            VERBOSE: true  # remove later
+            INTEGRATION_ENV: true
+            ACORE_CUSTOMER: jetour
+            ACORE_VARIANT: D01
+            BUILD_TYPE: debug
+            ACORE_HARDWARE: A0
+            ACORE_SCENARIO: standard
+            CCACHE: true
+            rcore_birnary_upload: true  ##upload by developer
+            rcore_birnary_gerrit: true  ##latest from gerrit, birnary 是否有时间戳，一定会改变
+            rcore_birnary_artifactory: true  ##rcore biany downlaod from artifactory
+            rcore_image_upload: true           ##
+            full_image_upload: false           ##
+    bitbucket_sync_to_gerrit:
+        job-template: ${MULTI_BRANCH__TEMPLATES_DIR}/job-configs/time-trigger-scm.xml
+        pipeline: .multi-branch/Jenkinsfile-bitbucket_sync_to_gerrit.groovy
+        variables:
+            BUILD_ON: "SGHKVM0037.apac.bosch.com"            
+            bitbucket_server_name: "ssh://git@sourcecode01.de.bosch.com:7999/middletrim_xccn"
+            bitbucket_branch: "develop"
+            bitbucket_project: "mcubin"
+            
+            bsw_gerrit_server_name: "ssh://rbcm-gerrit.de.bosch.com:29418/components/platform-adcc" ##bsw_gerrit_server_name: "cm_gerrit:"
+            bsw_dev_branch: "rb-platform-adcc-common-v0.6.1-maindev"
+            bsw_project: "mcubin"
+        
+            bitbucket_project2: "ota_tools"
+            bitbucket_branch2: "develop"        
+            bsw_project2: "tools"
+            bsw_dev_branch2: "rb-platform-adcc-common-maindev"
+
+            TIMER_SPEC: "H/15 * * * *"
+            sync_projects:
+                  - mcubin: "sync_to_gerrit,mcubin,rb-platform-adcc-common-qnx-v0.3.0-maindev,mcubin,develop_j6"
+                  - tools: "sync_to_bitbucket,tools,rb-platform-adcc-swupdate_tools-qnx-v0.3.0-maindev,ota_tools,swupdate_tools-qnx-v0.3.0"
+                  - firmware: "sync_to_bitbucket,3rdparty/firmware,rb-platform-adcc-common-maindev,ethernet_firmware,develop"
+    qac:
+        job-template: ${MULTI_BRANCH__TEMPLATES_DIR}/job-configs/gerrit-trigger-tag-updated-script.xml
+        pipeline: ${MULTI_BRANCH__TEMPLATES_DIR}/repo-blueprint/build-job-group-Jenkinsfile.groovy
+        disable: false
+        variables:
+            JOB_GROUP: qac-jobs
+            UPDATE_MANIFESTS_JOB: update_manifests
+            MAIL_POST_CONDITIONS: always
+            DEFAULT_RECIPIENTS: feifei.lan@cn.bosch.com,megan.zhao@cn.bosch.com,external.yanqing.zhang2@cn.bosch.com
+
+    coverity:
+        job-template: ${MULTI_BRANCH__TEMPLATES_DIR}/job-configs/gerrit-trigger-tag-updated-script.xml
+        pipeline: ${MULTI_BRANCH__TEMPLATES_DIR}/repo-blueprint/build-job-group-Jenkinsfile.groovy
+        disable: false
+        variables:
+            JOB_GROUP: coverity-jobs
+            UPDATE_MANIFESTS_JOB: update_manifests
+            MAIL_POST_CONDITIONS: always
+            DEFAULT_RECIPIENTS: feifei.lan@cn.bosch.com,megan.zhao@cn.bosch.com,external.yanqing.zhang2@cn.bosch.com
+
+    unittest:
+        job-template: ${MULTI_BRANCH__TEMPLATES_DIR}/job-configs/gerrit-trigger-tag-updated-script.xml
+        pipeline: ${MULTI_BRANCH__TEMPLATES_DIR}/repo-blueprint/build-job-group-Jenkinsfile.groovy
+        disable: false
+        variables:
+            JOB_GROUP: unittest-jobs
+            UPDATE_MANIFESTS_JOB: update_manifests
+            MAIL_POST_CONDITIONS: always
+            DEFAULT_RECIPIENTS: feifei.lan@cn.bosch.com,megan.zhao@cn.bosch.com,external.yanqing.zhang2@cn.bosch.com
+job-groups:
+
+    daily-jobs:
+        build-discarder:
+            days-to-keep: 90 # 3 month
+            artifact-num-to-keep: 1
+        fail-fast: false # get results of all jobs
+        keep-artifacts: true
+        jobs:
+            <<: *jobs
+        variables:
+            KMS_SIGN: true
+            BUILD_ON_TEMPLATE: false
+            COMPILER_WARNING: true
+            CREATE_HAL_SDK: true
+            CREATE_KERNEL_SDK: true
+            CREATE_QNX_SDK: true
+            FETCH_SCC: true
+            AUTOSAR_ARCHIVE: true
+            MULTI_ARCHIVE: ${UPLOAD}
+            ARTIFACTORY_PATH: builds/${MULTI_BRANCH__BRANCH_MANGLED}/daily
+            ARTIFACTORY_RETENTION_CLASS: 4 # 30 days, see https://inside-docupedia.bosch.com/confluence/display/OneCM/%5BArtifactory%5D+How+To%3A+Handle+retention+period+-+DRAFT
+            CLEAN: true
+            UPLOAD: true
+            UPLOAD_MULTI: false
+            UPLOAD_AUTOSAR: false
+            HQAC_ANALYSIS: false
+            HQAC_REPORT: false
+            BUILD_ANDROID_QNX: true
+            AUTOSAR_UT: false
+            BUILD_META: true
+            BUILD_BOOT: true
+            RUN_KASAN: true
+            CONAN_BSW_SDK: false            
+            SCA_ARTIFACTORY_DOMAIN: J6E_COMPILERWARNING/BSW
+            SPLUNK_REPORT_FILE_NAME: compiler_warnings.csv
+            UPLOAD_SCA_ARTIFACTORY: true
+            NEED_RECOVER_IMG: true
+    hourly-jobs:
+        build-discarder:
+            days-to-keep: 7 # one week
+            artifact-num-to-keep: 3
+        fail-fast: false # get results of all jobs
+        keep-artifacts: true
+        jobs:
+            <<: *jobs
+        variables:
+            AUTOSAR_ARCHIVE: false
+            UPLOAD: false
+            MULTI_ARCHIVE: ${UPLOAD}
+            ARTIFACTORY_PATH: builds/${MULTI_BRANCH__BRANCH_MANGLED}/hourly
+            ARTIFACTORY_RETENTION_CLASS: 5 # 7 days, see https://inside-docupedia.bosch.com/confluence/display/OneCM/%5BArtifactory%5D+How+To%3A+Handle+retention+period+-+DRAFT
+    qac-jobs:
+        concurrent-builds: false
+        build-discarder:
+            days-to-keep: 90
+            num-to-keep: 10
+            artifact-days-to-keep: 90
+            artifact-num-to-keep: 1
+        jobs:
+            acore_jetour_D01_debug_A0_qnx_standard_qac:
+                pipeline: .multi-branch/Jenkinsfile-qac.groovy
+                variables:
+                    DATASTORE_TARGET: acore_jetour_D01_debug_A0_qnx_standard
+                    <<: *sca-common-vars
+                    QNXLM_LICENSE_FILE: 6287@rb-lic-qnxlm-cap.de.bosch.com
+            merge_report:
+                pipeline: .multi-branch/Jenkinsfile-sca_merge_report.groovy
+                variables:
+                    <<: *sca-common-vars
+                    SCA_ARTIFACTORY_DOMAIN: J6E_QAC/BSW
+                    SPLUNK_REPORT_FILE_NAME: qacli-view-analysis.csv
+                    UPLOAD_SCA_ARTIFACTORY: true
+                depends-on:
+                    - name-regex: .*_qac
+            upload:
+                depends-on:
+                    - name-regex: .*_qac|merge_report
+                <<: *upload
+        variables:
+            NODE: rng-zeng08l025
+            CLONE_CPU_CORES: 20
+            CLONE_MEMORY_GB: 96
+            SCA_TYPE: qac
+            ARTIFACTORY_PATH: builds/${MULTI_BRANCH__BRANCH_MANGLED}/daily
+            ARTIFACTORY_RETENTION_CLASS: 4
+            UPLOAD: true
+            UPLOAD_LOGS: false
+            UPLOAD_UPSTREAM_ARTIFACTS: false
+
+    coverity-jobs:
+        concurrent-builds: false
+        keep-artifacts: true
+        build-discarder:
+            days-to-keep: 90
+            num-to-keep: 10
+            artifact-days-to-keep: 90
+            artifact-num-to-keep: 1
+        jobs:
+            acore_jetour_D01_debug_A0_qnx_standard_coverity:
+                pipeline: .multi-branch/Jenkinsfile-coverity.groovy
+                variables:
+                    DATASTORE_TARGET: acore_jetour_D01_debug_A0_qnx_standard
+                    <<: *sca-common-vars
+                    QNXLM_LICENSE_FILE: 6287@rb-lic-qnxlm-cap.de.bosch.com
+            merge_report:
+                pipeline: .multi-branch/Jenkinsfile-sca_merge_report.groovy
+                variables:
+                    <<: 
+                        - *sca-common-vars
+                        - *clone-tiny
+                    SCA_ARTIFACTORY_DOMAIN: J6E_COVERITY/BSW
+                    SPLUNK_REPORT_FILE_NAME: coverity-export-for-splunk.csv
+                    UPLOAD_SCA_ARTIFACTORY: true
+                depends-on:
+                    - name-regex: .*_coverity
+            upload:
+                depends-on:
+                    - name-regex: .*_coverity|merge_report
+                <<: *upload
+        variables:
+            NODE: rng-zeng08l025
+            CLONE_CPU_CORES: 20
+            CLONE_MEMORY_GB: 96
+            SCA_TYPE: coverity
+            ARTIFACTORY_PATH: builds/${MULTI_BRANCH__BRANCH_MANGLED}/daily
+            ARTIFACTORY_RETENTION_CLASS: 4
+            UPLOAD: true
+            UPLOAD_LOGS: false
+            UPLOAD_UPSTREAM_ARTIFACTS: false
+            COVERITY_CREDENTIALS: jet1sgh_nt_account_password
+
+    unittest-jobs:
+        concurrent-builds: false
+        build-discarder:
+            days-to-keep: 90
+            num-to-keep: 10
+            artifact-days-to-keep: 90
+            artifact-num-to-keep: 1
+        jobs:
+            acore_jetour_D01_ut:
+                pipeline: .multi-branch/Jenkinsfile-unittest.groovy
+                variables:
+                    <<: *sca-common-vars
+            upload:
+                depends-on:
+                    - name-regex: .*_ut
+                <<: *upload
+        variables:
+            NODE: rng-zeng08l025
+            CLONE_CPU_CORES: 16
+            CLONE_MEMORY_GB: 64
+            ARTIFACTORY_PATH: builds/${MULTI_BRANCH__BRANCH_MANGLED}/daily
+            ARTIFACTORY_RETENTION_CLASS: 4
+            UPLOAD: true
+            UPLOAD_LOGS: false
+            UPLOAD_UPSTREAM_ARTIFACTS: false
+
+changes:
+    feedback: true
+    voting: true
+    keep-artifacts: true
+    build-discarder:
+        num-to-keep: 5
+        artifact-num-to-keep: 1
+    enable: true
+    fail-fast: true
+    jobs:
+        <<: *change-jobs
+
+    variables:
+        AUTOSAR_ARCHIVE: true
+        MULTI_ARCHIVE: ${UPLOAD}
+        ARTIFACTORY_PATH: builds/${MULTI_BRANCH__BRANCH_MANGLED}/changes/${GERRIT_CHANGE_NUMBER}
+        # set retention class in case UPLOAD is set to true with "verify --var UPLOAD=true"
+        ARTIFACTORY_RETENTION_CLASS: 5 # 7 days, see https://inside-docupedia.bosch.com/confluence/display/OneCM/%5BArtifactory%5D+How+To%3A+Handle+retention+period+-+DRAFT
+        UPLOAD: false
+        COMPILER_WARNING: false
+        UPLOAD_MULTI: false
+        UPLOAD_AUTOSAR: false
+        HQAC_ANALYSIS: false
+        HQAC_REPORT: false
+        CREATE_AUTOSAR_SDK: false
+        CREATE_HAL_SDK: true
+        CREATE_KERNEL_SDK: true
+        CREATE_QNX_SDK: true
+        CREATE_QNX_UT: true
+        FETCH_SCC: false
+        FETCH_SCC_ARTIFACTORY_IN_GROOVY: true
+        BUILD_LEVEL: changes
+        AUTOSAR_UT: false
+        RUN_KASAN: false
+        CLEAN_SHARED_WORKSPACES: false
+        ACORE_KMS_BUILD: false
+        NEED_RECOVER_IMG: true
+        
+                

@@ -1,0 +1,19 @@
+{
+    "build": {
+        "build_dir_name": "ghs_ifx_2018.1.5.7_tricore_tc1v162",
+        "linker_flags": "ghs_ifx_tc1v162.qualification.profile.cmake",
+        "executable_extension": ".elf"
+    },
+    "run": {
+        "machine_type": "trace32",
+        "machine_config": {
+            "cpu": "TC277T",
+            "simulator": {
+                "binary": "t32mtc.exe",
+                "config_file": "config.t32",
+                "cmm_file": "t32.cmm"
+            }
+        }
+    },
+    "supports_options_tests": false
+}

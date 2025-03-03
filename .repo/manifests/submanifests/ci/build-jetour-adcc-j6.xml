@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- This manifest contains the repositories that are used for more than one software stack (Android, Autosar, QNX) -->
+<manifest>
+
+<project groups="boschtools,android,qnx,sig,boschtoolsexternl" remote="root" name="projects/gwm/tools-bosch-proprietary" path="tools-bosch-proprietary" revision="rb-zeekr_hqx424_main_dev"/>
+  <project groups="boschtools,android,qnx,sig" remote="bosch_generic" name="common/built-in_quality" path="built-in_quality" revision="cm_systemteam_master_int" />
+<!-- <project groups="boschtools" remote="root" name="tools/artifactory_scripts" path="artifactory_scripts" revision="cm_systemteam_master_int"/> -->
+
+</manifest>

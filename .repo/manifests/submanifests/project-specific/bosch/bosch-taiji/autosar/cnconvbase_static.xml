@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+        <!-- <remote fetch="ssh://rbcm-gerrit.de.bosch.com:29418/" name="origin" review="https://rbcm-gerrit.de.bosch.com"/> -->
+        <!-- ConvBase autosar -->
+        <project groups="autosar" name="cnconvbase/autosar/customer-diagnostics" path="Autosar/cnconvbase/diagnostic-platform" remote="root" revision="8150a3feaee4ba12bf642e3c853dc73f1aea8db0" upstream="master" dest-branch="master"/>
+        <project groups="autosar" name="cnconvbase/autosar/errorMemory" path="Autosar/cnconvbase/errorMemory" remote="root" revision="2a38fd3c4b2a97eb46ffbd1acc7dd1da13df34e2" upstream="master" dest-branch="master"/>
+        <project groups="autosar" name="cnconvbase/autosar/hsm-keymgr" path="Autosar/cnconvbase/hsm-keymgr" remote="root" revision="ce5251e31ee5a29fc67baf298eead70548f4434e" upstream="master" dest-branch="master"/>
+        <project groups="autosar" name="cnconvbase/autosar/lifecycle" path="Autosar/cnconvbase/lifecycle" remote="root" revision="e07776e10a19cdd744ac8ed068a9bd1e5afed395" upstream="master" dest-branch="master"/>
+        <project groups="autosar" name="cnconvbase/autosar/mocks" path="Autosar/cnconvbase/mocks" remote="root" revision="6a0ff42fa2e46defaabd236c4e7f724fc001d3b3" upstream="master" dest-branch="master"/>
+        <project groups="autosar" name="cnconvbase/autosar/platformivi" path="Autosar/cnconvbase/platformivi" remote="root" revision="7110955a6786b90bfb9090c72a6a7bc01546e8cc" upstream="master" dest-branch="master"/>
+        <project groups="autosar" name="cnconvbase/autosar/safety-applications" path="Autosar/cnconvbase/safety-applications" remote="root" revision="e3f8ccd4115c9b0a8eb3e429f112a20ea2487272" upstream="master" dest-branch="master"/>
+        <project groups="autosar" name="cnconvbase/autosar/security" path="Autosar/cnconvbase/security" remote="root" revision="06a7cc87f7ca814b5a407c05cbaa073ab2b33ec4" upstream="master" dest-branch="master"/>
+        <project groups="autosar" name="cnconvbase/autosar/thermal-mgnt" path="Autosar/cnconvbase/thermal-mgnt" remote="root" revision="70403dcd9e07278c0e47bcb5e5271247babd6dd6" upstream="master" dest-branch="master"/>
+        <project groups="autosar" name="cnconvbase/autosar/variant-handling" path="Autosar/cnconvbase/variant-handling" remote="root" revision="736c1198f0ce48dbdcf5d5abebfdd781d452746b" upstream="master" dest-branch="master"/>
+        <project groups="autosar" name="projects/cnconv/autosar/DLT" path="Autosar/cnconvbase/DLT" remote="root" revision="f7f140455215511b3c3271b41444683bdbd6b365" upstream="master" dest-branch="master"/>
+        <project groups="autosar" name="projects/cnconv/autosar/PncHandler" path="Autosar/cnconvbase/PncHandler" remote="root" revision="9401d456a1f8a95145e76841b6220af65d9670dc" upstream="master" dest-branch="master"/>
+        <project groups="autosar" name="projects/cnconv/autosar/rtmo_RtaOs" path="Autosar/cnconvbase/OsServices_RtaOS" remote="root" revision="05ff68f73ee4923863ec82cb6a2b8f37d8f75d80" upstream="master" dest-branch="master"/>
+        <project groups="autosar" name="projects/cnconvbase/autosar/KDS" path="Autosar/cnconvbase/KDS" remote="root" revision="e1cec6d874c0412494a7050b1ad4d45df25d9a7e" upstream="master" dest-branch="master"/>
+        <project groups="autosar" name="projects/cnconv/autosar/RFW" path="Autosar/cnconvbase/RFW" remote="root" revision="44e6ddb32fac144add509cc043aaed1744e7c952" upstream="master" dest-branch="master"/>
+        <project groups="autosar" remote="root" name="projects/gwm/v35/qnx/bosch/cluster/safetyapps/common-data-types" path="Common/FuSa/common-data-types" revision="00e33b0d62c7fec09421a23a843dc53d115ba5c7" upstream="rb-taiji-common-j6m-zeekr-scc-maindev" dest-branch="rb-taiji-common-j6m-zeekr-scc-maindev"/>
+        <project groups="autosar" name="projects/cnconv/bootloader/bootmanager" path="Bootloader/cnconvbase/BootManager" remote="root" revision="d8be453a0e6d446940ae96475dda201c38cdd42a" upstream="master" dest-branch="master"/>
+        <project groups="autosar" name="projects/cnconv/bootloader/bootloader" path="Bootloader/cnconvbase/Bootloader" remote="root" revision="5b5c3dff80bf29413d37f537e6d914200b61d5f8" upstream="master" dest-branch="master"/>
+</manifest>

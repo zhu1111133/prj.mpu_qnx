@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <remote name="gerrit" fetch=".." review="10.9.12.42" />
+    <default remote="gerrit" revision="Brandy" sync-j="4" sync-c="true" />
+    <project name="build/build_tools/hobot_tools" path="build_tools/hobot_tools">
+        <linkfile src="core/build.sh" dest="build.sh"/>
+        <linkfile src="core/envsetup.sh" dest="envsetup.sh"/>
+    </project>
+    <project name="build/build_tools/kbuild_tools" path="build_tools/kbuild_tools">
+        <linkfile src="Makefile" dest="Makefile"/>
+    </project>
+    <project name="ext/android-tools" path="build_tools/android_tools"/>
+    <project name="build/device" path="device/horizon/j6"/>
+    <project name="build/device_common" path="device/common"/>
+    <project name="build/hbbin" path="hbbin"/>
+    <project name="build/mcubbin" path="hbbin/mcubbin"/>
+    <project name="build/prebuilts/deb_package" path="prebuilts/deb_package"/>
+    <project name="build/prebuilts/recovery_rootfs" path="prebuilts/recovery_rootfs"/>
+    <project name="build/ubuntu" path="ubuntu"/>
+    <project name="build/debian" path="debian"/>
+</manifest>

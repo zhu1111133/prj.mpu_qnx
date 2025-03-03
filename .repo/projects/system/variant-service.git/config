@@ -1,0 +1,11 @@
+[core]
+	repositoryformatversion = 0
+	filemode = true
+[filter "lfs"]
+	smudge = git-lfs smudge --skip -- %f
+	process = git-lfs filter-process --skip
+[remote "platform-adcc-hr"]
+	url = ssh://rbcm-gerrit.de.bosch.com:29418/components/platform-adcc/horizonrobotics/system/variant-service
+	review = rbcm-gerrit.de.bosch.com
+	projectname = system/variant-service
+	fetch = +refs/heads/*:refs/remotes/platform-adcc-hr/*

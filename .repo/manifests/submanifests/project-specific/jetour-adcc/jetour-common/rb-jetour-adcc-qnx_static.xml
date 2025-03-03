@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- This manifest contains the QNX repositories -->
+<manifest>
+
+
+  <!--for display manager .-->
+
+  <!--Bosch BSP Repos-->
+
+  <!--Diag-->
+  <project groups="jetour" remote="customer-adcc" name="system/diag" path="system/diag/jetour" revision="10e64456653a9ac8a5e60347936b3af59e866f0c" upstream="rb-jetour-adcc-diagnostics-maindev" dest-branch="rb-jetour-adcc-diagnostics-maindev"/>
+  
+  <!--security-->
+  <project groups="jetour" remote="jetour-adcc" name="system/security" path="system/security/jetour" revision="d2f86272e9a7286b2c65b63fd6045e4447ae3216" upstream="rb-jetour-adcc-security-maindev" dest-branch="rb-jetour-adcc-security-maindev"/>
+   <!--lcm-->
+  <project groups="jetour" remote="customer-adcc" name="system/lcm" path="system/lcm/jetour" revision="3f4e2be7e90067c3de03d5ee527603899d6cfcc6" upstream="rb-jetour-adcc-lcm-maindev" dest-branch="rb-jetour-adcc-lcm-maindev"/>
+   
+   <!--customer related-->  
+   <project groups="jetour" remote="jetour-adcc" name="jetour" path="customers/jetour" revision="1c6874d7caae7e94822672ecfd5c0a1925bb3bb9" upstream="rb-jetour-adcc-common-maindev" dest-branch="rb-jetour-adcc-common-maindev"/>
+   <project groups="jetour" remote="jetour-adcc" name="jetour" path="customers/jetour_qnx" revision="5e1b9dcaeca3949a48032d0cb162a7e2c57d1a9d" upstream="rb-jetour-adcc-common-qnx-maindev" dest-branch="rb-jetour-adcc-common-qnx-maindev"/>
+
+<!-- bosch swupdate -->
+<project groups="jetour" remote="customer-adcc" name="system/swupdate" path="system/swupdate" revision="b8ac8c219b25b23bbf40460596b453a3e0d71601" upstream="rb-platform-adcc-hr-swupdate-maindev" dest-branch="rb-platform-adcc-hr-swupdate-maindev"/>
+
+
+  <!--Audio-->
+
+  <!--Tuner-->
+
+  <!--remove-project name="bosch/qcom-adapt/build"/-->
+  
+
+</manifest>

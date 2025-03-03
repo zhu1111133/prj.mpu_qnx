@@ -1,0 +1,11 @@
+[core]
+	repositoryformatversion = 0
+	filemode = true
+[filter "lfs"]
+	smudge = git-lfs smudge --skip -- %f
+	process = git-lfs filter-process --skip
+[remote "qnx"]
+	url = ssh://rbcm-gerrit.de.bosch.com:29418/components/platform-adcc/qnx-sdp
+	review = rbcm-gerrit.de.bosch.com
+	projectname = qnx-sdp
+	fetch = +refs/heads/*:refs/remotes/qnx/*

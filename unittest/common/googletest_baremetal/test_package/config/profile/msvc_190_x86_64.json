@@ -1,0 +1,12 @@
+{
+    "build": {
+        "build_dir_name": "msvc_190_x86_64",
+        "linker_flags": "msvc.qualification.profile.cmake",
+        "executable_extension": ".exe"
+    },
+    "run": {
+        "machine_type": "host",
+        "machine_config": {}
+    },
+    "supports_options_tests": true
+}

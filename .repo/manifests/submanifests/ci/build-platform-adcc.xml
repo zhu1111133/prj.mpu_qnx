@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- This manifest contains the repositories that are used for more than one software stack (Android, Autosar, QNX) -->
+<manifest>
+
+<!--project groups="boschtools,android,qnx,sig" remote="root" name="projects/gwm/tools-bosch-proprietary" path="tools-bosch-proprietary" revision="rb-zeekr_hqx424_main_dev"/-->
+  <!--project groups="boschtools,android,qnx,sig" remote="bosch_generic" name="common/built-in_quality" path="built-in_quality" revision="cm_systemteam_master_int" /-->
+<!-- <project groups="boschtools" remote="root" name="tools/artifactory_scripts" path="artifactory_scripts" revision="cm_systemteam_master_int"/> -->
+<project groups="boschtools,boschtoolsexternl,boschtoolsexternal" remote="root" name="projects/platform/adcc/tools-bosch-shared" path="tools-bosch-shared" revision="rb-platform-adcc-j6-0915-v0.8.0-maindev">
+    <linkfile dest="build_docker.sh" src="docker/build_docker.sh"/>
+    <linkfile dest="run_docker_env.sh" src="docker/run_docker_env.sh"/>
+  </project>
+<project groups="boschtools,boschtoolsexternl,boschtoolsexternal" remote="root" name="projects/platform/adcc/tools-bosch-proprietary" path="tools-bosch-proprietary" revision="rb-platform-adcc-maindev">
+    <linkfile dest="CODEOWNERS.txt" src="sca_tools/CODEOWNERS.txt"/>
+  </project>
+  <project groups="boschtools,boschtoolsexternl,boschtoolsexternal" remote="root" name="projects/platform/adcc/unittest" path="unittest" revision="rb-platform-adcc-architecture-maindev"/>
+
+</manifest>

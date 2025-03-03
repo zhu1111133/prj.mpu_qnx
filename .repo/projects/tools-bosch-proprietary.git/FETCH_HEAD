@@ -1,0 +1,4 @@
+df9eb26dd7d16d16dca998288598faa94ddf64d0		branch 'rb-platform-adcc-maindev' of ssh://rbcm-gerrit-lud.emea.bosch.com:29418/projects/platform/adcc/tools-bosch-proprietary
+9812ce7a7d38e9965b5a1a6043772a76397ad6e3		tag 'rb-bjev-adcc_test002' of ssh://rbcm-gerrit-lud.emea.bosch.com:29418/projects/platform/adcc/tools-bosch-proprietary
+817098354295816035034d13889dd7de102f53c7		tag 'rb-bjev-adcc_test003' of ssh://rbcm-gerrit-lud.emea.bosch.com:29418/projects/platform/adcc/tools-bosch-proprietary
+69e75230d7daddcef555c8ee822828a1b7f89a44		tag 'rb-bjev-adcc_test004' of ssh://rbcm-gerrit-lud.emea.bosch.com:29418/projects/platform/adcc/tools-bosch-proprietary

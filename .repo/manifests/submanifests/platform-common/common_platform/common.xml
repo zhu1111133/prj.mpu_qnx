@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This manifest contains the QNX repositories -->
+<manifest>
+	<!-- bosch build -->
+	<!-- bosch doc -->
+	<!-- bosch prd -->
+	<!-- bosch tools -->
+	<project groups="platform" name="3rdparty/firmware" path="3rdparty/firmware" remote="platform-adcc" revision="rb-platform-adcc-common-maindev"/>
+	<project groups="platform" name="build" path="build" remote="platform-adcc" revision="rb-platform-adcc-architecture-v0.8.0-maindev">
+		<linkfile dest="build.sh" src="build.sh"/>
+	</project>
+	<project groups="platform" name="debug" path="debug" remote="platform-adcc" revision="rb-platform-adcc-common-maindev"/>
+	<project groups="platform" name="doc" path="doc" remote="platform-adcc-hr" revision="rb-platform-adcc-hr-common-maindev"/>
+	<project groups="platform" name="system/dvdiagcmd" path="system/dvdiagcmd" remote="platform-adcc" revision="rb-platform-adcc-hw_monitor-maindev"/>
+	<project groups="platform" name="system/prd" path="system/prd" remote="platform-adcc" revision="rb-platform-adcc-prd-maindev"/>
+	<project groups="platform" name="system/rb_mt" path="system/rb_mt" remote="platform-adcc" revision="rb-platform-adcc-bsw_middleware-maindev"/>
+	 <project groups="platform" name="tools" path="tools" remote="platform-adcc" revision="rb-platform-adcc-swupdate_tools-qnx-v0.3.0-maindev"/>
+	<project groups="platform-qnx" remote="platform-adcc" name="mcubin" path="mcubin_qnx" revision="rb-platform-adcc-common-qnx-v0.3.0-maindev"/>
+	<!--project groups="platform-linux" remote="platform-adcc" name="mcubin" path="mcubin" revision="rb-platform-adcc-common-v0.8.0-maindev"/-->
+	 <project groups="platform-linux" remote="platform-adcc" name="mcubin" path="mcubin" revision="rb-platform-adcc-common-qnx-v0.3.0-maindev"/>
+	<project groups="platform" remote="platform-adcc" name="prebuild/fdbus" path="prebuild/fdbus" revision="rb-platform-adcc-fdbus-maindev"/>
+	<project groups="platform" remote="platform-adcc" name="system/rtsp" path="system/rtsp" revision="rb-platform-adcc-rtsp-maindev"/>
+	<project groups="platform" remote="platform-adcc" name="ai-tools" path="ai-tools" revision="rb-platform-adcc-ai"/>
+	<project groups="hobot_linux,hobot_qnx" remote="hobot" name="ext/weston" path="chipcode/j6e_sdk/external/weston" revision="rb-platform-adcc-horizonrobotics-j6-v0.5.1-maindev"/>
+	<project groups="platform" remote="platform-adcc" name="system/inc" path="system/inc" revision="rb-platform-adcc-inc-maindev"/>
+    <!-- bosch logServer -->
+    <project groups="platform" remote="platform-adcc" name="system/logServer" path="system/logServer" revision="rb-platform-adcc-log_server-maindev"/>
+
+<!-- bosch lcm -->
+<project groups="platform" remote="platform-adcc" name="system/lcm" path="system/lcm/platform" revision="rb-platform-adcc-lcm-maindev"/>
+
+</manifest>
