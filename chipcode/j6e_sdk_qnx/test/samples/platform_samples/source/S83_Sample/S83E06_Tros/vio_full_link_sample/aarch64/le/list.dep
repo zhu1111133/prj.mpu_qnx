@@ -1,3 +1,0 @@
-list.o: \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/src/utils/list.c \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/src/include/list.h
