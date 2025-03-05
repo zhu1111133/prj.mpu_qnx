@@ -1,2 +1,0 @@
-reboot.o: \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/hb_reboot/hb_reboot/reboot.c

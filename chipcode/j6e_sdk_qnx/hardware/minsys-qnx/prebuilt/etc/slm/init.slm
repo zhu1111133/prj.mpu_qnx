@@ -78,11 +78,13 @@
         <SLM:command>/system/sbin/pinctrl</SLM:command>
         <SLM:waitfor wait="pathname">/dev/pinctrl</SLM:waitfor>
     </SLM:component>
+<!--	
     <SLM:component name="eth">
         <SLM:command>/system/sbin/io-sock</SLM:command>
         <SLM:args>-m fdt -m phy_fdt -d dwceqos</SLM:args>
         <SLM:waitfor wait="pathname">/dev/io-sock</SLM:waitfor>
     </SLM:component>
+-->
     <SLM:component name="hb_mem_mgr">
         <SLM:command>/system/sbin/hb_mem_mgr</SLM:command>
         <SLM:waitfor wait="pathname">/dev/hbmem</SLM:waitfor>
@@ -107,7 +109,7 @@
     <SLM:component name="optee_setup">
         <SLM:command>/etc/init.d/optee_setup.sh</SLM:command>
         <SLM:depend>optee</SLM:depend>
-        <SLM:depend>eth</SLM:depend>
+        <SLM:waitfor wait="pathname">/dev/io-sock</SLM:waitfor>
         <SLM:depend>ham</SLM:depend>
         <SLM:waitfor wait="exits"></SLM:waitfor>
     </SLM:component>
@@ -116,7 +118,7 @@
     </SLM:component>
     <SLM:component name="ptp">
         <SLM:command>/system/sbin/ptp</SLM:command>
-        <SLM:depend>eth</SLM:depend>
+        <SLM:waitfor wait="pathname">/dev/io-sock</SLM:waitfor>
     </SLM:component>
     <SLM:component name="bl31_log">
         <SLM:command>/system/sbin/bl31_log</SLM:command>

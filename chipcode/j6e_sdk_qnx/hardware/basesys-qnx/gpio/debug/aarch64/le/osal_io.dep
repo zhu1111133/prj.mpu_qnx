@@ -1,8 +1,0 @@
-osal_io.o: \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/gpio/debug/../../../osal/qnx/osal_io.c \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/gpio/debug/../../../osal/qnx/osal_list.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/gpio/debug/../../../osal/qnx/osal_mutex.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/gpio/debug/../../../osal/qnx/osal_alloc.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/gpio/debug/../../../osal/qnx/osal_debug.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/gpio/debug/../../../osal/qnx/osal_debug.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/basesys-qnx/gpio/debug/../../../osal/qnx/osal_io.h

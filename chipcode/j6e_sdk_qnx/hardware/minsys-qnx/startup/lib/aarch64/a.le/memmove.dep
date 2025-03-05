@@ -1,2 +1,0 @@
-memmove.o: \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/minsys-qnx/startup/lib/memmove.c

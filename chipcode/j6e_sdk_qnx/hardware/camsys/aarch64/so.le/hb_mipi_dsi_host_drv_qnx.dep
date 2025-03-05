@@ -1,2 +1,0 @@
-hb_mipi_dsi_host_drv_qnx.o: \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hardware/camsys/../ide/mipi-dsi/hb_mipi_dsi_host_drv_qnx.c

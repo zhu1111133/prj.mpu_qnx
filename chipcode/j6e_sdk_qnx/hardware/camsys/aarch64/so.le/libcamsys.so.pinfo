@@ -1,9 +1,0 @@
-STATE=Desktop
-INSTALLDIR=aarch64le/lib/
-INSTALLNAME=libcamsys.so.1
-NAME=libcamsys.so
-USER=skc1kor
-HOST=6dfc307bf402
-DATE=2025/03/03-16:01:37-CST
-SYMLINK=libcamsys.so
-DESCRIPTION=J6 camsys driver
