@@ -4,7 +4,7 @@ platform_setup()
 {
     echo "Horizon platform setup..." 
     export RB_CUSTOMER_NAME=${CUSTOMER}
-    export PF_SDK_ROOT=$ROOT_PATH/chipcode/j6e_sdk
+    export PF_SDK_ROOT=$ROOT_PATH/chipcode/j6e_sdk_qnx
     pushd $PF_SDK_ROOT > /dev/null
     if [ "$BUILD_TYPE"=="$DEBUG" ]; then
         make CHIP_DIR=j6 j6e_midtrim_defconfig
