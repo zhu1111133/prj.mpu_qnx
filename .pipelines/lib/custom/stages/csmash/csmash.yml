@@ -1,0 +1,84 @@
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+parameters:
+  - name: output_name
+    type: string
+  - name: master
+    type: string
+  - name: csmash
+    type: object
+
+stages:
+  - ${{ if eq(parameters.csmash.mt_gen_enabled, 'true') }}:
+    - stage: csmash_${{ parameters.output_name }}_MT_GEN
+      displayName: CSMASH MT ${{ parameters.output_name }}
+      dependsOn:
+        - build_and_test_${{ parameters.output_name }}
+      variables:
+        - template: ../../../../vars/global_variables.yml
+      jobs:
+        - job: MT_GEN_${{ parameters.output_name }}
+          displayName: MT GEN ${{ parameters.output_name }}
+          pool:
+            name: $(small_pool)
+          workspace:
+            clean: all
+          container: default_image
+          steps:
+            - checkout: self
+              clean: true
+              submodules: recursive
+              lfs: true
+            - template: ../../../sofa/steps/setup_environment.yml
+            - task: DownloadPipelineArtifact@2
+              inputs:
+                artifactName: "${{ parameters.output_name}}_BUILD"
+                targetPath: $(Build.SourcesDirectory)/build
+            - template: ../../../../lib/custom/features/csmash/mt_gen.yml
+              parameters:
+                master: ${{ parameters.master }}
+                output_name: ${{ parameters.output_name}}
+            - template: ../../../../lib/sofa/steps/publish/publish_artifacts.yml
+              parameters:
+                artifact_name: ${{ parameters.output_name }}_RAW_MT
+                path: $(Build.SourcesDirectory)/build/${{ parameters.master }}/mt_artifacts
+                publish_on_fail: false
+
+  - ${{ if eq(parameters.csmash.hwst_enabled, 'true')}}:
+    - stage: csmash_${{ parameters.output_name }}_HWST
+      displayName: CSMASH HWST ${{ parameters.output_name }}
+      dependsOn:
+        - csmash_${{ parameters.output_name }}_MT_GEN
+      variables:
+        - template: ../../../../vars/global_variables.yml
+      jobs:
+        - job: csmash_hwst_${{ parameters.output_name }}
+          displayName: HWST ${{ parameters.output_name }}
+          pool:
+            name: CSMASH
+            demands: ${{parameters.csmash.hwst_sample_label}}
+          workspace:
+            clean: all
+          steps:
+            - checkout: none
+            - task: DownloadPipelineArtifact@2
+              inputs:
+                artifactName: "${{ parameters.output_name }}_RAW_MT"
+                targetPath: $(Build.SourcesDirectory)\build\${{ parameters.master }}
+
+            - script:  |
+                mkdir $(Build.SourcesDirectory)\tools
+                xcopy /s /i /y $(Build.SourcesDirectory)\build\${{ parameters.master}}\project_repo_configs\* $(Build.SourcesDirectory)\tools
+
+            - template: ../../../../lib/custom/features/csmash/hwst.yml
+              parameters:
+                master: ${{ parameters.master }}
+                system_variant_name: ${{ parameters.output_name }}
+                sensor_type: ${{ parameters.csmash.sensor_type}}
+                artifactory_repo: ${{ variables.artifactory_repo }}
+                artifactory_url: ${{ variables.artifactory_url }}

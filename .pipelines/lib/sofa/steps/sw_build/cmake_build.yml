@@ -1,0 +1,57 @@
+# Copyright (C) 2023 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+parameters:
+  - name: build_directory
+    type: string
+    default: .
+
+  - name: config_preset
+    type: string
+
+  - name: variant
+    type: string
+
+  # usually $(Build.ArtifactStagingDirectory)/BUILD/<variant.name>
+  - name: artifacts_target_path
+    type: string
+
+  - name: config_file
+    type: string
+    default: tools/artifact_collector/develop.yaml
+
+steps:
+  - bash: |
+      set -eo pipefail
+      echo "tools/cx-scripts/build-cmake.sh ${{ parameters.build_directory }} ${{ parameters.variant }} ${{ parameters.config_preset }}"
+      tools/cx-scripts/build-cmake.sh ${{ parameters.build_directory }} ${{ parameters.variant }} ${{ parameters.config_preset }}
+    displayName: sw build cmake ${{ parameters.config_preset }}
+    env:
+      CCACHE_DIR: $(CCACHE_DIR)
+      CCACHE_BASEDIR: $(Build.SourcesDirectory)
+      CCACHE_LOGFILE: $(Build.SourcesDirectory)/ccache.log
+
+  - bash: |
+      echo "[INFO] CCACHE_DIR: $(CCACHE_DIR)"
+      ccache -s -v
+      ccache --show-config
+    displayName: Check ccache statistics
+    continueOnError: true
+    env:
+      CCACHE_DIR: $(CCACHE_DIR)
+      CCACHE_BASEDIR: $(Build.SourcesDirectory)
+
+  - bash: |
+      set -exo pipefail
+      sofa-artifact-collector collect-fileset \
+        --config-file ${{ parameters.config_file }} \
+        --file-set build_artifacts \
+        --output-dir ${{parameters.artifacts_target_path}} \
+        --root-directory $(Build.SourcesDirectory) \
+        --replace "build_directory=build/${{parameters.variant}}" \
+        --keep-output
+    displayName: Copy artifacts

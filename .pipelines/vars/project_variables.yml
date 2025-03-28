@@ -1,0 +1,22 @@
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+variables:
+  - template: repo_variables.yml
+  # Default package ID values (to be overwritten in main or repo_variable.yml)
+  - name: conanPkgVersion
+    value: $(Build.SourceVersion)
+  - name: conanPkgUser
+    value: mpc4
+  - name: conanPkgRemote
+    value: mpc4-temp
+  - name: conanPkgChannel
+    value: testing
+  - name: conanPkgIdentifier
+    value: $(conanPkgName)/$(conanPkgVersion)@$(conanPkgUser)/$(conanPkgChannel)
+  - name: conanInterfacePkgIdentifier
+    value: $(conanInterfacePkgName)/$(conanPkgVersion)@$(conanPkgUser)/$(conanPkgChannel)

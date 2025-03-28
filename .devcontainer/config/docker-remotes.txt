@@ -1,0 +1,1 @@
+artifactory-02.boschdevcloud.com

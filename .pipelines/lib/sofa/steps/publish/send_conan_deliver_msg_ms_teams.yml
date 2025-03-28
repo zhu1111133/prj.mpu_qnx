@@ -1,0 +1,44 @@
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+
+parameters:
+  - name: CONAN_PACKAGE_USER
+    type: string
+  - name: CONAN_REMOTE
+    type: string
+  - name: GIT_TAG
+    type: string
+  - name: WEBHOOK_URL
+    type: string
+    default: $(ms-teams-hook-conan-channel)
+  - name: CHANGELOG_REL_PATH
+    type: string
+  - name: RELEASE_NAME
+    type: string
+
+
+steps:
+  - bash: |
+      set -eo pipefail
+      CONAN_REMOTE_URL=$(conan remote list | grep ${{parameters.CONAN_REMOTE}} | grep -oP 'http[s]?://\S+' | sed 's|artifactory/api/conan|ui/repos/tree/General|')/${{parameters.CONAN_PACKAGE_USER}}/${{ parameters.GIT_TAG }}
+
+      package_reference=${{ parameters.GIT_TAG }}@${{parameters.CONAN_PACKAGE_USER}}/__
+
+      python3 tools/cx-scripts/send_conan_delivery_message_ms_teams.py \
+        --sender "$(Build.RequestedFor)" \
+        --webhook-url "${{ parameters.WEBHOOK_URL }}" \
+        --package-reference "${package_reference}" \
+        --tag-name "${{ parameters.GIT_TAG }}" \
+        --release-name "${{ parameters.RELEASE_NAME }}" \
+        --conan-remote "${CONAN_REMOTE_URL}" \
+        --repository-uri "$(Build.Repository.Uri)" \
+        --git-commit "$(Build.SourceVersion)" \
+        --changelog-path "${{parameters.CHANGELOG_REL_PATH}}"
+
+    displayName: 'Send teams message'
+    continueOnError: true

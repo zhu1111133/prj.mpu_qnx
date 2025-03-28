@@ -1,0 +1,120 @@
+# Copyright (C) 2023 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+trigger: none
+pr:
+  autoCancel: true # cancel running builds when a new commit is pushed
+  branches:
+    include:
+    - develop
+    - release/*
+  drafts: false
+  paths:
+    exclude:
+    # Non-code changes
+      - "doc/**"
+      - "arch/doc/**"
+      - ".github/**"
+      - ".vscode/*"
+      - ".dockerignore"
+      - ".gitignore"
+      - "CODEOWNERS"
+      - "**/*.md"
+      - "*.md"
+
+variables:
+  - group: technical-user-credentials
+  - template: ../vars/global_variables.yml
+  - template: ../vars/containers.yml
+  - name: sanitizedBranchName
+    value: $[ replace(variables['Build.SourceBranchName'], '/', '-') ]
+
+name: PR-$(System.PullRequest.PullRequestNumber)-$(Date:yyyyMMdd)$(Rev:.r)
+appendCommitMessageToRunName: true
+
+resources:
+  containers:
+    - container: default_image
+      image: "${{variables.buildContainer}}"
+      endpoint: bdc-artifactory-02-docker-registry
+      env:
+        ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
+        SQUISHCOCO_LICENSE_SERVER: rb-lic-coco-cloud.bosch.tech:49344
+
+stages:
+  - stage: build_mpu
+    displayName: 'MPU Build'
+    jobs:
+      - job: build_job
+        displayName: 'Run build script'
+        pool: vmss-ubuntu-mpc4fw-large
+        steps:
+          - checkout: self
+            lfs: true
+            displayName: "Checkout Repository with Git LFS"
+
+          - script: |git
+              docker --version
+              echo "$(technical-user-token-bdc-artifactory-02)" | docker login artifactory-02.boschdevcloud.com -u "$(technical-user-name-artifactory-02)" --password-stdin
+            displayName: "Docker registry login"
+
+          - script: |
+              echo "Starting the build process..."
+              ./build.sh -P jetour -v D01 -t debug -b A0 -m all -s standard
+            displayName: 'Execute build script'
+
+          - script: |
+              OUTPUT_DIR="$(Build.ArtifactStagingDirectory)/output"
+              BUILD_OUTPUT="$(Build.Repository.LocalPath)/chipcode/j6e_sdk/out/debug-gcc_12.2-64/target/product/img_packages"
+
+              echo "Checking if BUILD_OUTPUT exists: $BUILD_OUTPUT"
+              ls -lah "$(dirname "$BUILD_OUTPUT")"  # List parent directory for debugging
+
+              if [ ! -d "$BUILD_OUTPUT" ]; then
+                  echo "Error: BUILD_OUTPUT directory does not exist."
+                  exit 1
+              fi
+
+              mkdir -p "$OUTPUT_DIR"
+              cp -R "$BUILD_OUTPUT"/* "$OUTPUT_DIR/"
+              echo "Creating tar archive..."
+              tar --warning=no-file-changed -czf "output.tar.gz" -C "$OUTPUT_DIR" .
+
+              mv output.tar.gz "$(Build.ArtifactStagingDirectory)/output.tar.gz"
+
+              rm -rf "$OUTPUT_DIR"/*
+            displayName: 'Prepare build result for artifact upload'
+
+          - task: PublishBuildArtifacts@1
+            inputs:
+              path: '$(Build.ArtifactStagingDirectory)/output.tar.gz'
+              artifact: 'BuildOutput'
+            displayName: 'Publish build artifact'

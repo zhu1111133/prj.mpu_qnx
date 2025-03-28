@@ -1,0 +1,48 @@
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+stages:
+  - stage: cli_config_Check
+    displayName: CLI Config Check
+    dependsOn: []
+
+    jobs:
+      - job: CLI_CONFIG_CHECK
+        pool:
+          name: $(small_pool)
+        workspace:
+          clean: all
+        container: default_image
+
+        steps:
+          - checkout: self
+            clean: true
+            submodules: recursive
+            lfs: true
+            path: $(code_repo_name)
+          - template: ../setup_environment.yml
+          - bash: |
+                set -eo pipefail
+                tools/cx-scripts/cli-config-check.sh
+            displayName: CLI Config Check
