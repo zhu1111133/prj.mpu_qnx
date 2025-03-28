@@ -81,7 +81,7 @@ stages:
             lfs: true
             displayName: "Checkout Repository with Git LFS"
 
-          - script: |git
+          - script: |
               docker --version
               echo "$(technical-user-token-bdc-artifactory-02)" | docker login artifactory-02.boschdevcloud.com -u "$(technical-user-name-artifactory-02)" --password-stdin
             displayName: "Docker registry login"
