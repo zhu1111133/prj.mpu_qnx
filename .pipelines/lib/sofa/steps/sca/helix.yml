@@ -1,0 +1,73 @@
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+parameters:
+  - name: config_preset
+    type: string
+
+  - name: build_preset
+    type: string
+
+  - name: build_directory
+    type: string
+    default: .
+
+  - name: helix_c_enabled
+    type: boolean
+    default: false
+
+  - name: helix_c_continue_on_error
+    type: boolean
+    default: false
+
+  - name: helix_cpp_enabled
+    type: boolean
+    default: false
+
+  - name: helix_cpp_continue_on_error
+    type: boolean
+    default: false
+
+steps:
+  - ${{ if ne(parameters.helix_c_enabled, false) }}:
+    - bash: |
+        set -eo pipefail
+        echo "tools/cx-scripts/helix-c-export.sh ${{ parameters.build_directory }} ${{ parameters.config_preset }} ${{ parameters.build_preset }}"
+        tools/cx-scripts/helix-c-export.sh ${{ parameters.build_directory }} ${{ parameters.config_preset }} ${{ parameters.build_preset }}
+      displayName: Helix C export
+      continueOnError: ${{ parameters.helix_c_continue_on_error }}
+    - task: CopyFiles@2
+      displayName: "Copy helix_c results to publish"
+      inputs:
+        SourceFolder: build/${{ parameters.config_preset }}/sca/c
+        Contents: |
+          config/**
+          sca_tools/**
+        flattenFolders: false
+        TargetFolder: "$(Build.ArtifactStagingDirectory)/c"
+      condition: succeededOrFailed()
+      continueOnError: ${{ parameters.helix_c_continue_on_error }}
+
+  - ${{ if ne(parameters.helix_cpp_enabled, false) }}:
+    - bash: |
+        set -eo pipefail
+        echo "tools/cx-scripts/helix-cpp-export.sh ${{ parameters.build_directory }} ${{ parameters.config_preset }} ${{ parameters.build_preset }}"
+        tools/cx-scripts/helix-cpp-export.sh ${{ parameters.build_directory }} ${{ parameters.config_preset }} ${{ parameters.build_preset }}
+      condition: always()  # execute also in case C analysis filed before
+      displayName: Helix CPP export
+      continueOnError: ${{ parameters.helix_cpp_continue_on_error }}
+    - task: CopyFiles@2
+      displayName: "Copy helix_cpp results to publish"
+      inputs:
+        SourceFolder: build/${{ parameters.config_preset }}/sca/cpp
+        Contents: |
+          config/**
+          sca_tools/**
+        flattenFolders: false
+        TargetFolder: "$(Build.ArtifactStagingDirectory)/cpp"
+      condition: succeededOrFailed()
+      continueOnError: ${{ parameters.helix_cpp_continue_on_error }}

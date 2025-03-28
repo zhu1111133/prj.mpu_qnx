@@ -1,0 +1,24 @@
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+parameters:
+  - name: build_directory
+    type: string
+    default: .
+
+  - name: variant
+    type: string
+
+  - name: config_preset
+    type: string
+
+steps:
+  - bash: |
+      set -eo pipefail
+      echo "tools/cx-scripts/setup_and_configure.sh ${{ parameters.build_directory }} ${{ parameters.variant }} ${{ parameters.config_preset }}"
+      tools/cx-scripts/setup_and_configure.sh ${{ parameters.build_directory }} ${{ parameters.variant }} ${{ parameters.config_preset }}
+    displayName: cmake setup and configure ${{ parameters.config_preset }}

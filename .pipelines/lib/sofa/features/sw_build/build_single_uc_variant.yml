@@ -1,0 +1,48 @@
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+parameters:
+  - name: VARIANT
+    type: object
+
+  - name: update_lockfile_path_url
+    type: string
+    default: ''
+
+  - name: update_lockfile_name
+    type: string
+    default: ''
+
+steps:
+    - template: ../../steps/sw_build/conan_install.yml
+      parameters:
+        update_lockfile_path_url: ${{ parameters.update_lockfile_path_url }}
+        update_lockfile_name: ${{ parameters.update_lockfile_name }}
+        variant: ${{ parameters.VARIANT.name }}
+        conan_profile: ${{ parameters.VARIANT.conan_profile }}
+        ${{ if ne(parameters.VARIANT.conanfile_path, '') }}:
+          conanfile_path: ${{ parameters.VARIANT.conanfile_path }}
+
+    # - ${{ if ne(parameters.VARIANT.check_building_packages, 'false') }}:
+    #   - template: ../../steps/sw_build/conan_check_build_packages.yml
+    #     parameters:
+    #       config_preset: ${{ coalesce(parameters.VARIANT.config_preset, parameters.VARIANT.name) }}
+
+    - template: ../../steps/sw_build/cmake_configure.yml
+      parameters:
+        config_preset: ${{ parameters.VARIANT.config_preset }}
+        variant: ${{ parameters.VARIANT.name }}
+        ${{ if ne(parameters.VARIANT.build_directory, '') }}:
+          build_directory: ${{ parameters.VARIANT.build_directory }}
+
+    - template: ../../steps/sw_build/cmake_build.yml
+      parameters:
+        artifacts_target_path: $(Build.ArtifactStagingDirectory)/BUILD/${{ parameters.VARIANT.name }}
+        config_preset: ${{ parameters.VARIANT.config_preset }}
+        variant: ${{ parameters.VARIANT.name }}
+        ${{ if ne(parameters.VARIANT.build_directory, '') }}:
+          build_directory: ${{ parameters.VARIANT.build_directory }}

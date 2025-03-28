@@ -1,0 +1,38 @@
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+parameters:
+- name: CONTAINER_TARGET_NAME
+  type: string
+  default: ''
+- name: TECHNICAL_USER
+  type: string
+  default: ''
+
+steps:
+- script: |
+    whoami > azure_container_username.txt
+  ${{ if eq(parameters.CONTAINER_TARGET_NAME, '') }}:
+    ${{ if contains(variables['agentName'], 'vmss') }}:
+      target: default_image
+    ${{ else }}:
+      target: onprem_container
+  ${{ else }}:
+    target: ${{ parameters.CONTAINER_TARGET_NAME }}
+  displayName: 'Get container information'
+
+- script: |
+    sudo chmod 777 -R $(hostCacheDirectory)
+  condition: contains(variables['Agent.Name'], 'vmss')
+  target: host
+  displayName: 'Change folder permission for VMSS'
+
+- script: |
+    OLD_USERNAME=$(cat azure_container_username.txt)
+    docker exec -u root $AGENT_CONTAINERID usermod -l ${{ parameters.TECHNICAL_USER }} $OLD_USERNAME
+  target: host
+  displayName: 'Change container user'

@@ -1,0 +1,45 @@
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+parameters:
+  - name: CONAN_VARIANT
+    type: object
+
+  - name: use_interface_pkg
+    type: boolean
+    default: false
+
+  - name: use_conanfile_if_profile
+    type: string
+
+  - name: conanPkgIdentifier
+    type: string
+
+  - name: conanInterfacePkgIdentifier
+    type: string
+
+  - name: conan_interface_profile
+    type: string
+
+  - name: conanPkgRemote
+    type: string
+
+steps:
+  - template: ../../steps/conan_build/conan_build.yml
+    parameters:
+      config_preset: ${{ coalesce(parameters.CONAN_VARIANT.config_preset, parameters.CONAN_VARIANT.name ) }}
+      conan_profile: ${{ coalesce(parameters.CONAN_VARIANT.conan_profile, parameters.CONAN_VARIANT.name) }}
+      ${{ if ne(parameters.CONAN_VARIANT.conanfile_path, '') }}:
+        conanfile_path: ${{ parameters.CONAN_VARIANT.conanfile_path }}
+      ${{ if eq(parameters.CONAN_VARIANT.conan_build.use_interface_pkg, 'true') }}:
+        use_interface_pkg: ${{ parameters.CONAN_VARIANT.conan_build.use_interface_pkg }}
+      use_conanfile_if_profile: ${{ parameters.use_conanfile_if_profile }}
+      conanPkgIdentifier: ${{ parameters.conanPkgIdentifier }}
+      conanInterfacePkgIdentifier: ${{ parameters.conanInterfacePkgIdentifier }}
+      conan_interface_profile: ${{ coalesce(parameters.CONAN_VARIANT.conan_interface_profile, parameters.conan_interface_profile) }}
+      ${{ if ne(parameters.CONAN_VARIANT.conanfile_if_path, '') }}:
+        conanfile_if_path: ${{ parameters.CONAN_VARIANT.conanfile_if_path }}

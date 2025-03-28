@@ -1,0 +1,74 @@
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+parameters:
+  - name: VARIANT
+    type: object
+    default: ''
+
+steps:
+  - task: Cache@2
+    displayName: Cache - Conan packages
+    continueOnError: true
+    condition: |
+      and(
+        succeeded(),
+        contains(variables['Agent.Name'], 'vmss'),
+        eq(variables.isReleaseBranch, false),
+        eq(variables.isTag, false),
+        ne(variables['Build.Reason'], 'Schedule'),
+        or (
+          contains(lower(variables['System.StageName']), 'build_'),
+          contains(lower(variables['System.StageName']), 'sca_')
+          ),
+        eq(variables.USE_CACHE, true)
+        )
+    inputs:
+      key: '"$(CACHE_VERSION)" | conan | $(Agent.OS) | ${{ parameters.VARIANT.name }} | **/conanfile*.py'
+      path: "$(hostCacheDirectory)/conan"
+      restoreKeys: |
+        "$(CACHE_VERSION)" | conan | $(Agent.OS) | ${{ parameters.VARIANT.name }}
+        "$(CACHE_VERSION)" | conan | $(Agent.OS)
+      cacheHitVar: 'CONAN_CACHE_RESTORED'
+
+  - task: Cache@2
+    displayName: Cache - ccache
+    continueOnError: true
+    condition: |
+      and(
+        succeeded(),
+        contains(variables['Agent.Name'], 'vmss'),
+        eq(variables.isReleaseBranch, false),
+        eq(variables.isTag, false),
+        ne(variables['Build.Reason'], 'Schedule'),
+        contains(lower(variables['System.StageName']), 'build_'),
+        eq(variables.USE_CACHE, true)
+        )
+    inputs:
+      key: '"$(CACHE_VERSION)" | ccache | $(Agent.OS) | ${{ parameters.VARIANT.name }} | $(Build.SourceVersion)'
+      path: "$(hostCacheDirectory)/ccache"
+      restoreKeys: |
+        "$(CACHE_VERSION)" | ccache | $(Agent.OS) | ${{ parameters.VARIANT.name }}
+      cacheHitVar: 'CCACHE_RESTORED'
+
+  - bash: |
+      ccache --zero-stats || true
+    displayName: Reset CCache Static
+    condition: |
+      and(
+        succeeded(),
+        contains(variables['Agent.Name'], 'vmss'),
+        eq(variables.isReleaseBranch, false),
+        eq(variables.isTag, false),
+        ne(variables['Build.Reason'], 'Schedule'),
+        contains(lower(variables['System.StageName']), 'build_'),
+        eq(variables.USE_CACHE, true)
+        )
+    continueOnError: true
+    env:
+      CCACHE_DIR: $(CCACHE_DIR)
+      CCACHE_BASEDIR: $(Build.SourcesDirectory)

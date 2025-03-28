@@ -1,0 +1,4 @@
+*
+!user_settings/*
+!Pipfile
+!Pipfile.lock

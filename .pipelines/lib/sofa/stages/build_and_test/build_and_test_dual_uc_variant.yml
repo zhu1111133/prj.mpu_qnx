@@ -1,0 +1,104 @@
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+parameters:
+  - name: DUAL_UC_VARIANT
+    type: object
+
+  - name: update_lockfile_path_url
+    type: string
+    default: ''
+
+  - name: update_lockfile_name
+    type: string
+    default: ''
+
+stages:
+  # This stage will be skipped if all the mentioned parameters in the variant list are disabled. Default is "enabled: true"
+  - ${{ if or( ne( parameters.DUAL_UC_VARIANT.arm.build.enabled , 'false'), ne( parameters.DUAL_UC_VARIANT.dsp.build.enabled , 'false'), ne( parameters.DUAL_UC_VARIANT.arm.unittests.enabled, 'false'), ne( parameters.DUAL_UC_VARIANT.dsp.unittests.enabled, 'false'), ne( parameters.DUAL_UC_VARIANT.arm.sw_int_tests.soft_gate.enabled, 'false'), ne( parameters.DUAL_UC_VARIANT.dsp.sw_int_tests.soft_gate.enabled, 'false'), ne(parameters.DUAL_UC_VARIANT.arm.sw_int_tests.hard_gate.enabled, 'false'), ne(parameters.DUAL_UC_VARIANT.dsp.sw_int_tests.hard_gate.enabled, 'false') )}}:
+    - stage: build_and_test_${{ parameters.DUAL_UC_VARIANT.name }}
+      displayName: Build and test ${{ parameters.DUAL_UC_VARIANT.name }}
+      variables:
+        - template: ../../../../vars/global_variables.yml
+
+      jobs:
+        - job: build_and_test_${{ parameters.DUAL_UC_VARIANT.name }}
+          pool:
+            name: $(medium_pool)
+          workspace:
+            clean: all
+          container: default_image
+
+          steps:
+            - checkout: self
+              clean: true
+              lfs: true
+              submodules: recursive
+              path: $(code_repo_name)
+
+            - template: ../../steps/setup_environment.yml
+              parameters:
+                VARIANT: ${{ parameters.DUAL_UC_VARIANT }}
+
+            - template: ../../features/sw_build/build_dual_uc_variant.yml
+              parameters:
+                DUAL_UC_VARIANT: ${{parameters.DUAL_UC_VARIANT}}
+                update_lockfile_path_url: ${{ parameters.update_lockfile_path_url }}
+                update_lockfile_name: ${{ parameters.update_lockfile_name }}
+                flash_layouts_path: ${{ variables.flash_layouts_path }}
+
+            - template: ../../steps/publish/publish_artifacts.yml
+              parameters:
+                artifact_name: ${{ parameters.DUAL_UC_VARIANT.name }}_BUILD
+                path: $(Build.ArtifactStagingDirectory)/BUILD
+                continue_on_error: ${{ or(parameters.DUAL_UC_VARIANT.dsp.build.continue_on_error, parameters.DUAL_UC_VARIANT.arm.build.continue_on_error, parameters.DUAL_UC_VARIANT.continue_on_error) }}
+
+            # Unittests for ARM and DSP
+            - ${{ if or( ne(parameters.DUAL_UC_VARIANT.arm.unittests.enabled, 'false'), ne(parameters.DUAL_UC_VARIANT.dsp.unittests.enabled, 'false') ) }}:
+              - template: ../../features/ctest/unittest_dual_uc_variant.yml
+                parameters:
+                  DUAL_UC_VARIANT: ${{parameters.DUAL_UC_VARIANT}}
+              - template: ../../steps/publish/publish_artifacts.yml
+                parameters:
+                  artifact_name: ${{ parameters.DUAL_UC_VARIANT.name }}_UNITTEST
+                  path: $(Build.ArtifactStagingDirectory)/UNITTEST
+                  continue_on_error: ${{ or(parameters.DUAL_UC_VARIANT.dsp.unittests.continue_on_error, parameters.DUAL_UC_VARIANT.arm.unittests.continue_on_error, parameters.DUAL_UC_VARIANT.continue_on_error) }}
+
+            # SW_INT_TEST for ARM and DSP
+            - ${{ if or( ne(parameters.DUAL_UC_VARIANT.arm.sw_int_tests.soft_gate.enabled, 'false'), ne(parameters.DUAL_UC_VARIANT.arm.sw_int_tests.hard_gate.enabled, 'false'), ne(parameters.DUAL_UC_VARIANT.dsp.sw_int_tests.soft_gate.enabled, 'false'), ne(parameters.DUAL_UC_VARIANT.dsp.sw_int_tests.hard_gate.enabled, 'false') )}}:
+              - template: ../../features/ctest/sw_int_test_dual_uc_variant.yml
+                parameters:
+                  DUAL_UC_VARIANT: ${{parameters.DUAL_UC_VARIANT}}
+              - template: ../../steps/publish/publish_artifacts.yml
+                parameters:
+                  artifact_name: ${{ parameters.DUAL_UC_VARIANT.name }}_SW_INT_TEST
+                  path: $(Build.ArtifactStagingDirectory)/SW_INT_TEST
+                  continue_on_error: ${{ or(parameters.DUAL_UC_VARIANT.arm.sw_int_tests.soft_gate.continue_on_error, parameters.DUAL_UC_VARIANT.arm.sw_int_tests.hard_gate.continue_on_error, parameters.DUAL_UC_VARIANT.dsp.sw_int_tests.soft_gate.continue_on_error, parameters.DUAL_UC_VARIANT.dsp.sw_int_tests.hard_gate.continue_on_error, parameters.DUAL_UC_VARIANT.continue_on_error) }}
+
+            ### use template to avoid redundancy for doxygen - to be done
+            # Doxygen DSP
+            - ${{ if eq(parameters.DUAL_UC_VARIANT.dsp.doxygen.enabled, 'true') }}:
+              - template: ../../steps/doc/doxygen.yml
+                parameters:
+                  config_preset: ${{ coalesce(parameters.DUAL_UC_VARIANT.dsp.config_preset, parameters.DUAL_UC_VARIANT.dsp.name) }}
+                  build_preset: ${{ coalesce(parameters.DUAL_UC_VARIANT.dsp.build_preset, parameters.DUAL_UC_VARIANT.dsp.name) }}
+                  continue_on_error: ${{ coalesce(parameters.DUAL_UC_VARIANT.dsp.doxygen.continue_on_error, parameters.DUAL_UC_VARIANT.continue_on_error, 'false') }}
+
+            # Doxygen ARM
+            - ${{ if eq(parameters.DUAL_UC_VARIANT.arm.doxygen.enabled, 'true') }}:
+              - template: ../../steps/doc/doxygen.yml
+                parameters:
+                  config_preset: ${{ coalesce(parameters.DUAL_UC_VARIANT.arm.config_preset, parameters.DUAL_UC_VARIANT.arm.name) }}
+                  build_preset: ${{ coalesce(parameters.DUAL_UC_VARIANT.arm.build_preset, parameters.DUAL_UC_VARIANT.arm.name) }}
+                  continue_on_error: ${{ coalesce(parameters.DUAL_UC_VARIANT.arm.doxygen.continue_on_error, parameters.DUAL_UC_VARIANT.continue_on_error, 'false') }}
+
+            - ${{ if or(eq(parameters.DUAL_UC_VARIANT.dsp.doxygen.enabled, 'true'), eq(parameters.DUAL_UC_VARIANT.arm.doxygen.enabled, 'true') )}}:
+              - template: ../../steps/publish/publish_artifacts.yml
+                parameters:
+                  artifact_name: ${{ parameters.DUAL_UC_VARIANT.name }}_Doc
+                  path: $(Build.ArtifactStagingDirectory)/DOC
+                  continue_on_error: ${{ or(parameters.DUAL_UC_VARIANT.dsp.doxygen.continue_on_error, parameters.DUAL_UC_VARIANT.arm.doxygen.continue_on_error, parameters.DUAL_UC_VARIANT.continue_on_error) }}

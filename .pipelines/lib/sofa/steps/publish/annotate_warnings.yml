@@ -1,0 +1,30 @@
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+parameters:
+  - name: CSV_REPORT_PATH
+    type: string
+
+  - name: TYPE
+    type: string
+    values:
+      - compiler
+      - helix
+
+  - name: GH_APP_ID
+    type: string
+    default: $(sofa_reporter_app_id)
+
+steps:
+  - template: ../utils/set_head_commit_id.yml
+  - bash: gh-checkmate annotate ${{parameters.GH_APP_ID}} $(Build.Repository.ID) $(HEAD_COMMIT_ID) ${{parameters.TYPE}} ${{parameters.CSV_REPORT_PATH}}
+    displayName: Annotating compiler warnings
+    condition: succeededOrFailed()
+    continueOnError: true
+    timeoutInMinutes: 15
+    env:
+      GH_CHECKMATE_APP_SECRET: $(sofa-reporter-app-secret)

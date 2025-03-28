@@ -1,0 +1,107 @@
+
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+parameters:
+- name: PIPELINE_ARTIFACT_NAME
+  type: string
+  default: ""
+- name: PIPELINE_ARTIFACT_FOLDER_PATH
+  type: string
+  default: ""
+- name: ARTIFACTORY_FOLDER_PATH
+  type: string
+  default: ""
+- name: FILE_NAME
+  type: string
+  default: ""
+- name: METRIC_NAME
+  type: string
+  default: ""
+- name: TYPE
+  type: string
+  default: ""
+- name: OEM
+  type: string
+  default: ""
+- name: SPLUNK_VARIANT
+  type: string
+  default: ""
+- name: CONTROLLER
+  type: string
+  default: ""
+- name: RELEASE
+  type: string
+  default: $(Build.SourceBranchName)
+- name: REPOURL
+  type: string
+  default: "$(Build.Repository.Uri).git"
+- name: COMMITID
+  type: string
+  default: $(Build.SourceVersion)
+
+jobs:
+- job: ${{ parameters.METRIC_NAME }}${{ parameters.TYPE }}_metrics_upload_${{ parameters.SPLUNK_VARIANT }}
+  displayName: ${{ parameters.METRIC_NAME }} ${{ parameters.TYPE }} metrics upload ${{ parameters.SPLUNK_VARIANT }}
+  pool:
+    name: $(onprem_pool)
+  workspace:
+    clean: all
+  container: onprem_container
+  variables:
+  - name: rb_artifactory_splunk_metric_path
+    value: https://rb-artifactory.bosch.com/artifactory/ra6-generic-develop-bdc-remote/$(Build.DefinitionName)/$(Build.BuildNumber)
+  steps:
+    - checkout: none
+    - task: DownloadPipelineArtifact@2
+      inputs:
+        artifactName: ${{ parameters.PIPELINE_ARTIFACT_NAME }}
+        itemPattern: ${{ parameters.PIPELINE_ARTIFACT_FOLDER_PATH }}/${{ parameters.FILE_NAME }}
+        targetPath: $(Build.SourcesDirectory)/tmp
+    - bash: |
+          set -eo pipefail
+          artifactorylib --url https://artifactory-02.boschdevcloud.com --username $(technical-user-nt-email) \
+          --api-key $(technical-user-key-bdc-artifactory-02) \
+          upload tmp/${{ parameters.PIPELINE_ARTIFACT_FOLDER_PATH }}/${{ parameters.FILE_NAME }} \
+          --to ra6-generic-develop-local/$(Build.DefinitionName)/$(Build.BuildNumber)/${{ parameters.ARTIFACTORY_FOLDER_PATH }} --overwrite
+      displayName: Publish Splunk metrics to Artifactory
+    - bash: |
+          echo ### EPG Jenkins trigger debug info ###
+          echo
+          echo Job URL:
+          echo    https://rb-jmaas.de.bosch.com/PMO_EPG/view/Splunk/job/Splunk_Prod/job/Radar_Generation6_Remote/build?delay=0sec
+          echo
+          echo Parameters:
+          echo    source = ${{ parameters.METRIC_NAME }}
+          echo    FileLink = ${{ variables.rb_artifactory_splunk_metric_path }}/${{ parameters.ARTIFACTORY_FOLDER_PATH }}/${{ parameters.FILE_NAME }}
+          echo    OEM = ${{ parameters.OEM }}
+          echo    Variant = ${{ parameters.SPLUNK_VARIANT }}
+          echo    MicroController = ${{ parameters.CONTROLLER }}
+          echo    type = ARTIFACTORY
+          echo    Release = ${{ parameters.RELEASE }}
+          echo    OptionalColumns = {"repositoryurl": "${{ parameters.REPOURL }}", "commitid": "${{ parameters.COMMITID }}"}
+          echo
+      displayName: Debug jenkins job trigger parameters
+    - task: JenkinsQueueJob@2
+      target: host
+      inputs:
+        serverEndpoint: pmo-epg-jmaas
+        jobName: Splunk_Prod/Radar_Generation6_Remote
+        captureConsole: false
+        capturePipeline: false
+        isParameterizedJob: true
+        # IMPORTANT: If changed the debug output above must be updated accordingly!!
+        jobParameters: |
+          source=${{ parameters.METRIC_NAME }}
+          FileLink=${{ variables.rb_artifactory_splunk_metric_path }}/${{ parameters.ARTIFACTORY_FOLDER_PATH }}/${{ parameters.FILE_NAME }}
+          OEM=${{ parameters.OEM }}
+          Variant=${{ parameters.SPLUNK_VARIANT }}
+          MicroController=${{ parameters.CONTROLLER }}
+          type=ARTIFACTORY
+          Release=${{ parameters.RELEASE }}
+          OptionalColumns={"repositoryurl": "${{ parameters.REPOURL }}", "commitid": "${{ parameters.COMMITID }}"}
+      displayName: Trigger Splunk remote job for ${{ parameters.METRIC_NAME }} metrics
