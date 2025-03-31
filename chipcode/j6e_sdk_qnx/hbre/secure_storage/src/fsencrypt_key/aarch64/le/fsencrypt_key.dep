@@ -1,6 +1,0 @@
-fsencrypt_key.o: \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/fsencrypt_key/fsencrypt_key.c \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/fsencrypt_key/../../include/hb_key_manager.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/fsencrypt_key/../../../../external/optee_client/public/tee_client_api.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/fsencrypt_key/../../include/optee/hb_secure_save_ta.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/secure_storage/src/fsencrypt_key/../../include/hb_st_key_manager.h

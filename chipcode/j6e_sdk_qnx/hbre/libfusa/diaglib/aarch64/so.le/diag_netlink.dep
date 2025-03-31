@@ -1,5 +1,0 @@
-diag_netlink.o: \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libfusa/diaglib/src/diag_netlink.c \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libfusa/diaglib/include/diag_lib_internal.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libfusa/diaglib/include/diag_lib.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libfusa/diaglib/include/diag_lib_id.h

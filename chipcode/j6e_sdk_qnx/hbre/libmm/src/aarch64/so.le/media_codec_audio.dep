@@ -1,8 +1,0 @@
-media_codec_audio.o: \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/media_codec/component/media_codec_audio.c \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/../inc/hb_media_error.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/../inc/hb_media_basic_types.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/media_codec/component/media_codec_audio.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/../inc/hb_media_codec.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/vpuapi/vputypes.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libmm/src/vdi/vdi_osal.h

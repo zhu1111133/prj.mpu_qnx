@@ -1,9 +1,0 @@
-rpmsg_lib.o: \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libipc/librpmsg/src/rpmsg_lib.c \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libipc/librpmsg/../../../external/liblog/include/logging.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libipc/librpmsg/../../../external/liblog/include/log.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libipc/librpmsg/../../../external/liblog/include/uio.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libipc/librpmsg/../../../external/liblog/include/logd.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libipc/librpmsg/../../../external/liblog/include/android/log.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libipc/librpmsg/../../../external/liblog/include/./ratelimit.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/hbre/libipc/librpmsg/include/hb_rpmsg_interface.h

@@ -1,9 +1,0 @@
-STATE=Desktop
-INSTALLDIR=aarch64le/lib/
-INSTALLNAME=libautosense.so.1
-NAME=libautosense.so
-USER=skc1kor
-HOST=6dfc307bf402
-DATE=2025/03/03-16:00:15-CST
-SYMLINK=libautosense.so
-DESCRIPTION= Hobot Autosense Library.
