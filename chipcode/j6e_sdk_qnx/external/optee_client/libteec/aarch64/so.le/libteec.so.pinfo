@@ -1,9 +1,0 @@
-STATE=Desktop
-INSTALLDIR=aarch64le/lib/
-INSTALLNAME=libteec.so.1
-NAME=libteec.so
-USER=skc1kor
-HOST=6dfc307bf402
-DATE=2025/03/03-15:59:59-CST
-SYMLINK=libteec.so
-DESCRIPTION=libteec

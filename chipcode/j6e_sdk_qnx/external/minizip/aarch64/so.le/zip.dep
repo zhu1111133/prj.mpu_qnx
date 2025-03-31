@@ -1,5 +1,0 @@
-zip.o: /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/minizip/zip.c \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/minizip/zip.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/minizip/ioapi.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/minizip/skipset.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/minizip/crypt.h

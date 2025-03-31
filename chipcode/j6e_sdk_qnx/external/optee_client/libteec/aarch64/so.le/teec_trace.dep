@@ -1,3 +1,0 @@
-teec_trace.o: \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/libteec/src/teec_trace.c \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/optee_client/libteec/../public/teec_trace.h

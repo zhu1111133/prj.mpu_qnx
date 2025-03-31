@@ -1,5 +1,0 @@
-unzip.o: \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/minizip/unzip.c \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/minizip/unzip.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/minizip/ioapi.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/external/minizip/crypt.h
