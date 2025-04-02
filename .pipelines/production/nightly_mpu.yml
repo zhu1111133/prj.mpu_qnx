@@ -97,7 +97,7 @@ stages:
               fi
               ln -sf /opt/build-python3-env ~/.local/
               source /opt/build-python3-env/bin/activate
-              ./build.sh -P jetour_qnx -c clean
+              ./build.sh -P jetour_qnx -c
               ./build.sh -P jetour_qnx
             displayName: 'Execute build script'
             env:
