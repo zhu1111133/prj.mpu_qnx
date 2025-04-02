@@ -1,5 +1,0 @@
-flash.o: \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/flash.c \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/flash.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/types.h \
- /prjdata/qnx_origonal/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample/src_a9/platform.h
