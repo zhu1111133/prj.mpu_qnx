@@ -1,0 +1,18 @@
+parameters:
+- name: USER
+  type: string
+  default: $(technical-user-name)
+
+steps:
+  - bash: |
+      set -eo pipefail
+      container_user=$(whoami)
+      echo "##vso[task.setvariable variable=container_user;]$container_user"
+      set -x
+    displayName: 'Get container information'
+
+  - script: |
+      set -eo pipefail
+      docker exec -u root "$AGENT_CONTAINERID" usermod -l ${{ parameters.USER }} $(container_user)
+    target: host
+    displayName: 'Change container user'
