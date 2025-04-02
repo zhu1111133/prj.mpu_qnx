@@ -2,7 +2,7 @@
 set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 echo $SCRIPT_DIR
-IMAGE_TAG="xc-ct-cn-docker.rb-cmbinex-szh-p1.apac.bosch.com/platform-adcc/platform-adcc_osd7:latest_hr_0915"
+IMAGE_TAG="artifactory-02.boschdevcloud.com/mpc4-docker-temp-local/prj-mpu_qnx:latest"
 USER_ID="$(id -u)"
 USER_NAME="$(id -un)"
 GROUP_ID="$(id -g)"

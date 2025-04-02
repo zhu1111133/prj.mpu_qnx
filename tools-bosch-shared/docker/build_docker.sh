@@ -1,13 +1,13 @@
 #!/bin/bash
 set -e
-IMAGE_TAG="xc-ct-cn-docker.rb-cmbinex-szh-p1.apac.bosch.com/platform-adcc/platform-adcc_osd7:latest"
+IMAGE_TAG="artifactory-02.boschdevcloud.com/mpc4-docker-temp-local/prj-mpu_qnx:latest"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 # Check if DOCK_IMAGE is set
 if [ -n "$DOCKER_IMAGE" ]; then
     echo "DOCKER_IMAGE::::$DOCKER_IMAGE"
     IMAGE_TAG="$DOCKER_IMAGE"
 else
-    IMAGE_TAG="xc-ct-cn-docker.rb-cmbinex-szh-p1.apac.bosch.com/platform-adcc/platform-adcc_osd7:latest"
+    IMAGE_TAG="artifactory-02.boschdevcloud.com/mpc4-docker-temp-local/prj-mpu_qnx:latest"
 fi
 
 # Output the value of DOCK
