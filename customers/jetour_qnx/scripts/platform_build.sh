@@ -82,8 +82,8 @@ platform_build()
 		ret=$?
     elif [ "$action" = "clean" ]; then
         if [ "$modulename" = "all" ]; then
-            bd cleanall
-            bd clean_out
+            $HR_TOP_DIR/build.sh cleanall
+            $HR_TOP_DIR/build.sh clean_out
             ret=$?
             if [ $ret -eq 0 ]; then
                 #bd clean_ccache
@@ -108,40 +108,40 @@ platform_build()
                     ret=$?
                 fi
             else
-            $HR_TOP_DIR/build.sh docker allwithvrte
+            $HR_TOP_DIR/build.sh allwithvrte
                 ret=$?
                 if [ $ret -eq 0 ] && $BUILD_HR_OTAPKG; then
                     echo "Build ota pkg $BUILD_HR_OTAPKG"
-                    bd otapackage all
+                    $HR_TOP_DIR/build.sh otapackage all
                     ret=$?           
                 fi
                 if [ $ret -eq 0 ] && $BUILD_DISK_IMG; then
                     echo "Build disk image $BUILD_HR_OTAPKG"
-                    bd img disk
+                    $HR_TOP_DIR/build.sh img disk
                     ret=$?
                 fi
                 if [ $ret -eq 0 ] && $BUILD_RECOVERY_IMG; then
                     echo "Build recovery image $BUILD_RECOVERY_IMG"
-                    bd img recovery
+                    $HR_TOP_DIR/build.sh img recovery
                     ret=$?
                 fi
                 if [ $ret -eq 0 ] && $BUILD_UFS_IMG; then
                     echo "Build ufs_disk image $BUILD_UFS_IMG"
-                    bd img ufs_disk
+                    $HR_TOP_DIR/build.sh img ufs_disk
                     ret=$?
                 fi
                 if [ $ret -eq 0 ] && $BUILD_APPSDK_TAR; then
                     echo "Build appsdk.7z $BUILD_APPSDK_TAR"
-                    bdsdk appsdk
+                    $HR_TOP_DIR/build.sh sdk appsdk
                     ret=$?
                 fi
                 if [ $ret -eq 0 ]; then
-                    $HR_TOP_DIR/build.sh docker installsymbols
+                    $HR_TOP_DIR/build.sh installsymbols
                     ret=$?
                 fi
             fi
         else
-            $HR_TOP_DIR/build.sh docker modulewithvrte $modulename
+            $HR_TOP_DIR/build.sh modulewithvrte $modulename
             ret=$?
         fi
     fi

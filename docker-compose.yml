@@ -87,3 +87,6 @@ services:
             - ${HOME}/coverity-auth-key.txt:${HOME}/coverity-auth-key.txt
             # Mount the local git repos to the container by setting the environment variable DEV_ENV_REPOS_MOUNT
             - ${DEV_ENV_REPOS_MOUNT:-.}:${HOME}/mnt/repos
+            # QNX license
+            - ${HOME}/.flexlmrc:${HOME}/.flexlmrc
+            - ${HOME}/.qnx:${HOME}/.qnx
