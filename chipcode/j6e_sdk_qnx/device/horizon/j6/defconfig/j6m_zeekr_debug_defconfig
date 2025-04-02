@@ -8,7 +8,7 @@
 # Docker configurations
 #
 #export DOCKER_IMG="docker.hobot.cc/systemsoft/devenv/debian-12:latest"
-export DOCKER_IMG="xc-ct-cn-docker.rb-cmbinex-szh-p1.apac.bosch.com/platform-adcc/platform-adcc_osd7:latest_hr_0915"
+export DOCKER_IMG="xartifactory-02.boschdevcloud.com/mpc4-docker-temp-local/prj-mpu_qnx:latest"
 
 #
 # horizon
