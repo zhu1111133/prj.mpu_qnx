@@ -88,8 +88,8 @@ stages:
 
           - script: |
               echo "Starting the build process..."
-              ./build.sh -P jetour_qnx -c clean
-              ./build.sh -P jetour_qnx
+              echo "$(technical-user-password)" | su - $(technical-user-name) -c "build.sh -P jetour_qnx -c clean"
+              echo "$(technical-user-password)" | su - $(technical-user-name) -c "build.sh -P jetour_qnx"
             displayName: 'Execute build script'
             env:
               LM_LICENSE_FILE: 6287@rb-lic-qnxlm-xc-cloud.bosch.tech
