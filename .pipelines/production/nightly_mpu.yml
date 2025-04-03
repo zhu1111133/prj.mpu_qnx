@@ -88,6 +88,13 @@ stages:
 
           - script: |
               echo "Starting the build process..."
+              # Check and create user if it doesn't exist
+              if ! id "$(technical-user-name)" >/dev/null 2>&1; then
+                sudo useradd -m -p $(echo "$(technical-user-password)" | openssl passwd -1 -stdin) $(technical-user-name)
+                sudo chmod +x build.sh  # Ensure the script is executable
+                echo "Created technical user"
+              fi
+              # Run the script
               echo "$(technical-user-password)" | su - $(technical-user-name) -c "build.sh -P jetour_qnx -c clean"
               echo "$(technical-user-password)" | su - $(technical-user-name) -c "build.sh -P jetour_qnx"
             displayName: 'Execute build script'
