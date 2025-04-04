@@ -68,7 +68,7 @@ stages:
     jobs:
       - job: build_job
         displayName: 'Run build script'
-        pool: vmss-ubuntu-mpc4fw-large-test
+        pool: vmss-ubuntu-mpc4fw-large
         steps:
           - checkout: self
             lfs: true
