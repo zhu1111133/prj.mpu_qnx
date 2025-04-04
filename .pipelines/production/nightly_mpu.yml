@@ -83,8 +83,8 @@ stages:
           - script: |
               echo "Download license file"
               curl -H "X-JFrog-Art-Api:$(technical-user-token-bdc-artifactory)" -O https://artifactory.boschdevcloud.com/artifactory/tcc-deb-local/tools/qnx-build-tools-arm/qnx_license_file/licenses
-              mkdir -p /home/AzDevOps/.qnx/license && cp licenses /home/AzDevOps/.qnx/license/
-              ll
+              mkdir -p ~/.qnx/license && cp licenses ~/.qnx/license/
+              ls
               pwd
             displayName: 'Download QNX license'
 
