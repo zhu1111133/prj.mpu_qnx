@@ -100,9 +100,12 @@ stages:
               export LM_LICENSE_FILE=6287@rb-lic-qnxlm-xc-cloud.bosch.tech
               export QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-xc-cloud.bosch.tech
               source chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/qnxsdp-env.sh
-              #qcc
-              ./build.sh -P jetour_qnx -c clean
-              ./build.sh -P jetour_qnx
+              echo $LM_LICENSE_FILE
+              echo $QNXLM_LICENSE_FILE
+              ping -c 5 rb-lic-qnxlm-xc-cloud.bosch.tech
+              qcc
+              #./build.sh -P jetour_qnx -c clean
+              #./build.sh -P jetour_qnx
             displayName: 'Execute build script'
 
           - script: |
