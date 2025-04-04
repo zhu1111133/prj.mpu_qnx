@@ -84,26 +84,15 @@ stages:
               echo "Download license file"
               curl -H "X-JFrog-Art-Api:$(technical-user-token-bdc-artifactory)" -O https://artifactory.boschdevcloud.com/artifactory/tcc-deb-local/tools/qnx-build-tools-arm/qnx_license_file/licenses
               mkdir -p ~/.qnx/license && cp licenses ~/.qnx/license/
-              ls
-              pwd
             displayName: 'Download QNX license'
 
           - script: |
               echo "Starting the build process..."
-              # # Check and create user if it doesn't exist
-              # if ! id "$(technical-user-name)" >/dev/null 2>&1; then
-              #   sudo useradd -m -p $(echo "$(technical-user-password)" | openssl passwd -1 -stdin) $(technical-user-name)
-              #   sudo chmod +x build.sh  # Ensure the script is executable
-              #   echo "Created technical user"
-              # fi
-              # Run the script
               export LM_LICENSE_FILE=6287@rb-lic-qnxlm-xc-cloud.bosch.tech
               export QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-xc-cloud.bosch.tech
               source chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/qnxsdp-env.sh
-              echo $LM_LICENSE_FILE
-              echo $QNXLM_LICENSE_FILE
-              ping -c 5 rb-lic-qnxlm-xc-cloud.bosch.tech
-              # qcc
+              echo LM_LICENSE_FILE: $LM_LICENSE_FILE
+              echo QNXLM_LICENSE_FILE: $QNXLM_LICENSE_FILE
               ./build.sh -P jetour_qnx -c clean
               ./build.sh -P jetour_qnx
             displayName: 'Execute build script'
