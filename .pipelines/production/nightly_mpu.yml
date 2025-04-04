@@ -103,9 +103,9 @@ stages:
               echo $LM_LICENSE_FILE
               echo $QNXLM_LICENSE_FILE
               ping -c 5 rb-lic-qnxlm-xc-cloud.bosch.tech
-              qcc
-              #./build.sh -P jetour_qnx -c clean
-              #./build.sh -P jetour_qnx
+              # qcc
+              ./build.sh -P jetour_qnx -c clean
+              ./build.sh -P jetour_qnx
             displayName: 'Execute build script'
 
           - script: |
