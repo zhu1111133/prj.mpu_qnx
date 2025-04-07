@@ -1,0 +1,94 @@
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+pr: none
+trigger: none
+
+################################################################################################
+# SoFa pipeline template usage:
+# -> Check the documentation of the SoFa pipeline templates in .pipelines/lib/sofa/doc/usage.md
+#
+# Tag pipeline good practice:
+# Do:
+# - Automate only the variants needed for the release.
+# - Ensure the release is built while ensuring release quality
+# - Check and adapt the pipeline after creating the release/* branch
+#
+# Don't:
+# - No checks for variants not relevant for the release
+################################################################################################
+
+parameters:
+  - name: CONAN_REMOTE
+    type: string
+    default: mpc4-temp
+    values:
+    - mpc4-temp
+    - mpc4-develop
+  - name: CONAN_PACKAGE_USER
+    type: string
+    default: ra
+  - name: USER_TAG_CUSTOM
+    type: string
+    default: 'NONE'
+
+  - name: send_message
+    displayName: Notify the conan channel
+    type: boolean
+    default: false
+    values:
+    - true
+    - false
+
+  - name: release_name
+    displayName: Enter a title for the release post
+    type: string
+    default: Release Package Title
+
+  - name: changelog_rel_path
+    displayName: Enter a path to the changelog (e.g., Docupedia link, CHANGELOG.md file path)
+    type: string
+    default: CHANGELOG.md
+
+variables:
+  - group: technical-user-credentials
+  - template: ../vars/global_variables.yml
+  - template: ../vars/containers.yml
+
+resources:
+  containers:
+    - container: default_image
+      image: "${{variables.buildContainer}}"
+      endpoint: bdc-artifactory-02-docker-registry
+      volumes:
+        - ${{variables.hostCacheDirectory}}:${{variables.containerCacheDirectory}}
+      env:
+        ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
+        SQUISHCOCO_LICENSE_SERVER: rb-lic-coco-cloud.bosch.tech:49344
+
+    # Container for onprem
+    - container: onprem_container
+      image: "${{variables.buildContainer}}"
+      endpoint: bdc-artifactory-02-docker-registry
+      env:
+        USER: $(technical-user-name)
+        ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
+        http_proxy: http://rb-proxy-sl.bosch.com:8080
+        https_proxy: http://rb-proxy-sl.bosch.com:8080
+        no_proxy: localhost,127.0.0.1,127.*,172.*,192.168.*,de.bosch.com,apac.bosch.com,emea.bosch.com,us.bosch.com,rb-artifactory.bosch.com,bosch.tech,sourcecode01.de.bosch.com,sourcecode06.dev.bosch.com,sourcecode.socialcoding.bosch.com,bcr-de01.inside.bosch.cloud,abts5340.de.bosch.com,abt-coverity1.de.bosch.com,rb-tracker.bosch.com
+
+stages:
+  - template: ../lib/sofa/stages/build_and_test/create_and_publish_conan_packages.yml
+    parameters:
+      CONAN_REMOTE: ${{ parameters.CONAN_REMOTE }}
+      RELEASE_NAME: ${{ parameters.release_name }}
+      CONAN_PACKAGE_USER: ${{ parameters.CONAN_PACKAGE_USER }}
+      USER_TAG_CUSTOM: ${{ parameters.USER_TAG_CUSTOM }}
+      SEND_MESSAGE: ${{ parameters.send_message }}
+      CHANGELOG_REL_PATH: ${{ parameters.changelog_rel_path }}

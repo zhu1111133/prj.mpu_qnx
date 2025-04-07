@@ -1,0 +1,54 @@
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+parameters:
+  - name: use_interface_pkg
+    type: boolean
+    default: false
+
+  - name: conanPkgIdentifier
+    type: string
+
+  - name: conan_profile
+    type: string
+
+  - name: conanfile_path
+    type: string
+    default: .
+
+  - name: config_preset
+    type: string
+
+  - name: use_conanfile_if_profile
+    type: string
+
+  - name: conan_interface_profile
+    type: string
+
+steps:
+  - bash: |
+      set -eo pipefail
+      export ARTIFACTORY_BDC_TOKEN=$(technical-user-token-bdc-artifactory-02)
+      export GIT_SSH_COMMAND='ssh -o StrictHostKeyChecking=no'
+      export CONAN_V2_MODE=1
+      tools/cx-scripts/setup_bdc_credential.sh
+      pipenv install conan==2.8.0
+      pipenv install --system --deploy --dev
+      .devcontainer/setup_conan.sh
+      conan --version
+      echo "tools/cx-scripts/build-conan2.sh ${{ parameters.conanfile_path }} ${{ parameters.conan_profile }} ${{ parameters.conanPkgIdentifier }}"
+      tools/cx-scripts/build-conan2.sh ${{ parameters.conanfile_path }} ${{ parameters.conan_profile }} ${{ parameters.conanPkgIdentifier }}
+    displayName: Conan2 Build ${{ parameters.config_preset }}
+    condition: eq(${{ parameters.use_interface_pkg }}, false)
+    continueOnError: false
+    env:
+      LOGIN_USER: $(technical-user-name)
+      ARTIFACTORY_BCN_TOKEN: $(technical-user-token-rb-artifactory)
+      ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-oauth)
+      ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+      GITHUB_TOKEN: $(technical-user-token-github)
+      SOCO06_TOKEN: $(technical-user-token-soco06)

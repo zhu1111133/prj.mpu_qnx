@@ -1,0 +1,85 @@
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+parameters:
+  - name: build_directory
+    type: string
+    default: .
+
+  - name: config_preset
+    type: string
+
+  - name: continue_on_error
+    type: boolean
+    default: false
+
+  - name: test_type
+    type: string
+    values:
+    - soft_gate
+    - hard_gate
+
+steps:
+  - ${{ if eq(parameters.test_type, 'hard_gate')}}:
+      - bash: |
+          set -eo pipefail
+          echo "tools/cx-scripts/build-test.sh ${{ parameters.build_directory }} ${{ parameters.config_preset}} "RABBIT_HARD_GATE""
+          tools/cx-scripts/build-test.sh ${{ parameters.build_directory }} ${{ parameters.config_preset}} "RABBIT_HARD_GATE"
+        displayName: SW-INT ${{ parameters.test_type}} test RABBIT_HARD_GATE Label for ${{ parameters.config_preset}}
+        continueOnError: ${{ parameters.continue_on_error }}
+      - bash: |
+          echo "tools/cx-scripts/build-test.sh ${{ parameters.build_directory }} ${{ parameters.config_preset}} ".*" "RABBIT_SOFT_GATE|RABBIT_HARD_GATE|GTEST_RABBIT""
+          tools/cx-scripts/build-test.sh ${{ parameters.build_directory }} ${{ parameters.config_preset}} ".*" "RABBIT_SOFT_GATE|RABBIT_HARD_GATE|GTEST_RABBIT"
+        displayName: SW-INT ${{ parameters.test_type}} test No Label for ${{ parameters.config_preset}}
+        continueOnError: ${{ parameters.continue_on_error }}
+
+  - ${{ if eq(parameters.test_type, 'soft_gate')}}:
+      - bash: |
+          echo "tools/cx-scripts/build-test.sh ${{ parameters.build_directory }} ${{ parameters.config_preset}} "RABBIT_SOFT_GATE" || true"
+          tools/cx-scripts/build-test.sh ${{ parameters.build_directory }} ${{ parameters.config_preset}} "RABBIT_SOFT_GATE" || true
+        displayName: SW-INT ${{ parameters.test_type}} test RABBIT_SOFT_GATE Label for ${{ parameters.config_preset}}
+        continueOnError: ${{ parameters.continue_on_error }}
+
+  - task: CopyFiles@2
+    displayName: Copy SW_INT_TEST JUnit xml
+    inputs:
+      SourceFolder: build/${{ parameters.config_preset}}
+      Contents: |
+        junit/**
+      flattenFolders: false
+      TargetFolder: "$(Build.ArtifactStagingDirectory)/SW_INT_TEST/${{ parameters.config_preset }}/${{ parameters.test_type }}"
+    continueOnError: ${{parameters.continue_on_error}}
+
+  - task: CopyFiles@2
+    displayName: Copy SW_INT_TEST artifacts
+    inputs:
+      SourceFolder: build/${{ parameters.config_preset}}/Testing/Temporary
+      Contents: |
+        **
+      flattenFolders: false
+      TargetFolder: "$(Build.ArtifactStagingDirectory)/SW_INT_TEST/${{ parameters.config_preset }}/${{ parameters.test_type }}/test_reports"
+    continueOnError: ${{parameters.continue_on_error}}
+
+  - task: CopyFiles@2
+    displayName: Copy SW-Int Test Logs
+    inputs:
+      SourceFolder: build/${{ parameters.config_preset}}/int-test
+      Contents: |
+        **
+      flattenFolders: false
+      TargetFolder: "$(Build.ArtifactStagingDirectory)/SW_INT_TEST/${{ parameters.config_preset }}/${{ parameters.test_type }}/test_reports"
+    continueOnError: ${{parameters.continue_on_error}}
+
+  # Remove artifacts from the first soft-gate / hard-gate run
+  - task: DeleteFiles@1
+    inputs:
+      SourceFolder: build/${{ parameters.config_preset}}
+      Contents: |
+         junit/**
+         Testing/**
+         int-test/**
+    displayName: Remove artifacts from first run

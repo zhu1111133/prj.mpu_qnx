@@ -1,0 +1,97 @@
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+parameters:
+  - name: VARIANT
+    type: object
+
+  - name: update_lockfile_path_url
+    type: string
+    default: ''
+
+  - name: update_lockfile_name
+    type: string
+    default: ''
+
+stages:
+  # This stage will be skipped if all the mentioned parameters in the variant list are disabled. Default is "enabled: true"
+  - ${{ if or( ne( parameters.VARIANT.build.enabled , 'false'), ne( parameters.VARIANT.unittests.enabled, 'false'), ne(parameters.VARIANT.sw_int_tests.soft_gate.enabled, 'false'), ne(parameters.VARIANT.sw_int_tests.hard_gate.enabled, 'false')) }}:
+    - stage: build_and_test_${{ parameters.VARIANT.name }}
+      displayName: Build and test ${{ parameters.VARIANT.name }}
+      variables:
+        - template: ../../../../vars/global_variables.yml
+
+      jobs:
+        - job: build_and_test_${{ parameters.VARIANT.name }}
+          pool:
+            name: $(medium_pool)
+          workspace:
+            clean: all
+          container: default_image
+
+          steps:
+            - checkout: self
+              clean: true
+              lfs: true
+              submodules: recursive
+              path: $(code_repo_name)
+
+            - template: ../../steps/setup_environment.yml
+              parameters:
+                VARIANT: ${{ parameters.VARIANT }}
+
+            - template: ../../features/sw_build/build_single_uc_variant.yml
+              parameters:
+                VARIANT: ${{ parameters.VARIANT }}
+                update_lockfile_path_url: ${{ parameters.update_lockfile_path_url }}
+                update_lockfile_name: ${{ parameters.update_lockfile_name }}
+
+            # - template: ../../features/sw_build/compiler_single_uc_variant.yml
+            #   parameters:
+            #     VARIANT: ${{ parameters.VARIANT }}
+
+            - template: ../../steps/publish/publish_artifacts.yml
+              parameters:
+                artifact_name: ${{ parameters.VARIANT.name }}_BUILD
+                path: $(Build.ArtifactStagingDirectory)/BUILD
+                continue_on_error: ${{ or(parameters.VARIANT.build.continue_on_error, parameters.VARIANT.continue_on_error) }}
+
+            # Unittest
+            # - ${{ if ne(parameters.VARIANT.unittests.enabled, 'false') }}:
+            #     - template: ../../features/ctest/unittest_single_uc_variant.yml
+            #       parameters:
+            #         VARIANT: ${{ parameters.VARIANT }}
+            #     - template: ../../../sofa/steps/publish/publish_artifacts.yml
+            #       parameters:
+            #         artifact_name: ${{ parameters.VARIANT.name }}_UNITTEST
+            #         path: $(Build.ArtifactStagingDirectory)/UNITTEST
+            #         continue_on_error: ${{ or(parameters.VARIANT.unittests.continue_on_error, parameters.VARIANT.continue_on_error) }}
+
+            # SW_INT_TEST
+            # - ${{ if or( ne(parameters.VARIANT.sw_int_tests.soft_gate.enabled, 'false'), ne(parameters.VARIANT.sw_int_tests.hard_gate.enabled, 'false') )}}:
+            #     - template: ../../features/ctest/sw_int_test_single_uc_variant.yml
+            #       parameters:
+            #         VARIANT: ${{ parameters.VARIANT }}
+            #     - template: ../../../sofa/steps/publish/publish_artifacts.yml
+            #       parameters:
+            #         artifact_name: ${{ parameters.VARIANT.name }}_SW_INT_TEST
+            #         path: $(Build.ArtifactStagingDirectory)/SW_INT_TEST
+            #         continue_on_error: ${{ or(parameters.VARIANT.sw_int_tests.soft_gate.continue_on_error, parameters.VARIANT.sw_int_tests.hard_gate.continue_on_error, parameters.VARIANT.continue_on_error) }}
+
+            ### use template to avoid redundancy for doxygen - to be done
+            # - ${{ if eq(parameters.VARIANT.doxygen.enabled, 'true') }}:
+            #   - template: ../../steps/doc/doxygen.yml
+            #     parameters:
+            #       config_preset: ${{ coalesce(parameters.VARIANT.config_preset, parameters.VARIANT.name ) }}
+            #       build_preset: ${{ coalesce(parameters.VARIANT.build_preset, parameters.VARIANT.name) }}
+            #       continue_on_error: ${{ coalesce(parameters.VARIANT.doxygen.continue_on_error, parameters.VARIANT.continue_on_error, 'false') }}
+
+            #   - template: ../../steps/publish/publish_artifacts.yml
+            #     parameters:
+            #       artifact_name: ${{ parameters.VARIANT.name }}_DOC
+            #       path: $(Build.ArtifactStagingDirectory)/DOC
+            #       continue_on_error: ${{ or(parameters.VARIANT.doxygen.continue_on_error, parameters.VARIANT.continue_on_error) }}

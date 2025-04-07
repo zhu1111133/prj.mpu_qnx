@@ -1,0 +1,154 @@
+# Copyright (C) 2023 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+parameters:
+  - name: SYSTEM_VARIANTS
+    type: object
+    default: {}
+  - name: REPORT_NAMES
+    type: object
+    default: ['CSMASH']
+
+stages:
+  - stage: GenerateReports
+    displayName: Create and Publish Report to Build Result
+    variables:
+      - template: ../../../vars/global_variables.yml
+    condition: succeededOrFailed()
+    dependsOn:
+      - ${{ each variant in parameters.SYSTEM_VARIANTS }}:
+        - ${{ if eq(variant.csmash.hwst_enabled, 'true') }}:
+          - csmash_${{ variant.name }}_HWST
+    jobs:
+      - job: GenerateReport
+        displayName: Create and Publish Report to Build Result
+        pool:
+          name: $(small_pool)
+        workspace:
+          clean: all
+        container: default_image
+        steps:
+          - checkout: self
+            clean: true
+            submodules: recursive
+            lfs: true
+          - template: ../../sofa/steps/setup_environment.yml
+
+
+          - task: DownloadPipelineArtifact@2
+            inputs:
+              buildType: 'current'
+              itemPattern: '**/*.md' # this pattern matches any markdown files
+              targetPath: '$(Pipeline.Workspace)/downloadedArtifacts'
+
+          - ${{ each REPORT_NAME in parameters.REPORT_NAMES }}:
+            - script: |
+                COMBINED_REPORT_FILE_PATH=$(Build.SourcesDirectory)/.pipelines/${{ REPORT_NAME }}_REPORT.md
+                FINAL_REPORT_FILE=$(Build.SourcesDirectory)/.pipelines/${{ REPORT_NAME }}_REPORT_FINAL.md
+
+                echo "##vso[task.setvariable variable=COMBINED_REPORT_FILE_PATH]$COMBINED_REPORT_FILE_PATH"
+                echo "##vso[task.setvariable variable=FINAL_REPORT_FILE]$FINAL_REPORT_FILE"
+                echo "[INFO] List files downloaded"
+                ls -la $(Pipeline.Workspace)/downloadedArtifacts
+                REPORT_FILES=$(find $(Pipeline.Workspace)/downloadedArtifacts -path '*/${{ REPORT_NAME }}/*' -name '*.md')
+
+                # Concatenate all md files into one markdown file
+                for file in $REPORT_FILES
+                do
+                  echo "[INFO] file: $file"
+                  cat $file >> $COMBINED_REPORT_FILE_PATH
+                done
+
+                echo "[INFO] ${{ REPORT_NAME }}_REPORT.md Content:"
+                cat $COMBINED_REPORT_FILE_PATH
+                # Remove quotation marks and sort
+                sed -i 's/"//g' $COMBINED_REPORT_FILE_PATH | sort -o $COMBINED_REPORT_FILE_PATH $COMBINED_REPORT_FILE_PATH
+
+              displayName: 'Concatenate Markdown Files - ${{ REPORT_NAME }} '
+              continueOnError: true
+
+            - ${{ if eq(REPORT_NAME, 'CSMASH') }}:
+              - script: |
+                  # This awk script extracts the maximum rerun number for each variant from the combined report file.
+                  # It then generates a final report file containing the lines with the maximum rerun number for each variant.
+                  awk -F ' - ' '
+                  {
+                    split($1, variant_parts, "## ");
+                    variant_name = variant_parts[2];
+                    split($2, rerun_parts, ": ");
+                    rerun_number = rerun_parts[2];
+                    sub(/\]$/, "", rerun_number);
+                    if (!rerun_number) rerun_number = 0;
+                    if (!(variant_name in max_rerun) || rerun_number > max_rerun[variant_name])
+                    {
+                      max_rerun[variant_name] = rerun_number;
+                      line[variant_name] = $0
+                    }
+                  }
+                  END {
+                    for (variant in line) print line[variant]
+                  }' $COMBINED_REPORT_FILE_PATH > $FINAL_REPORT_FILE
+                displayName: 'Filter Report for CSMASH'
+                continueOnError: true
+
+
+            - script: |
+                if [ -f "$FINAL_REPORT_FILE" ]; then
+                    FINAL_REPORT_FILE=$FINAL_REPORT_FILE
+                    echo "##vso[task.setvariable variable=FINAL_REPORT_FILE]$FINAL_REPORT_FILE"
+                else
+                    FINAL_REPORT_FILE=$COMBINED_REPORT_FILE_PATH
+                    echo "##vso[task.setvariable variable=FINAL_REPORT_FILE]$COMBINED_REPORT_FILE_PATH"
+                fi
+                FINAL_REPORT_FILE=$(basename "$FINAL_REPORT_FILE")
+                echo "[${{ REPORT_NAME }} Report](./$FINAL_REPORT_FILE)" >> $(Build.SourcesDirectory)/.pipelines/AZURE_PIPELINE_REPORT.md
+              displayName: 'Create Markdown Report for Azure Pipeline'
+              continueOnError: true
+
+            - task: PublishMarkdownReports@1
+              displayName: 'Publish Markdown Report'
+              inputs:
+                contentPath: $(Build.SourcesDirectory)/.pipelines
+                indexFile: AZURE_PIPELINE_REPORT.md
+                headingId: doxybook2
+                latexFormula: true
+              continueOnError: true
+
+            - script: |
+                if grep -q "❌ Failed" "$FINAL_REPORT_FILE"; then
+                  check_conclusion="failure"
+                else
+                  check_conclusion="success"
+                fi
+                echo "CHECK_CONCLUSION=$check_conclusion"
+                echo "##vso[task.setvariable variable=CHECK_CONCLUSION]$check_conclusion"
+              displayName: 'Set CHECK_CONCLUSION - ${{ REPORT_NAME }} '
+              continueOnError: true
+
+            - template: ../../../lib/sofa/steps/publish/create_plain_check_run.yml
+              parameters:
+                MD_REPORT_PATH: $(FINAL_REPORT_FILE)
+                CHECK_NAME: '${{ REPORT_NAME }}'
+                CHECK_TITLE: '${{ REPORT_NAME }}'
+                CHECK_TEXT: ''
+                CHECK_CONCLUSION: '$(CHECK_CONCLUSION)'
+                GH_APP_ID: $(sofa_reporter_app_id)

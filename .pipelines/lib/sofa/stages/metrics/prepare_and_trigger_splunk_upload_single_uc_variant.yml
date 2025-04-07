@@ -1,0 +1,87 @@
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+parameters:
+  - name: VARIANT
+    type: object
+
+stages:
+  # only execute stage if splunk stage is enabled AND at anyone of the stages/jobs producing the metric files is activated
+  - ${{ if ne(parameters.VARIANT.splunk_upload.enabled, 'false') }}:
+    - stage: splunk_upload_${{ parameters.VARIANT.name }}
+      displayName: Splunk upload ${{ parameters.VARIANT.name }}
+      dependsOn:
+      - build_and_test_${{ parameters.VARIANT.name }}
+      - ${{ if or(ne(parameters.VARIANT.helix_c.enabled, 'false'), ne(parameters.VARIANT.helix_cpp.enabled, 'false'), ne(parameters.VARIANT.coverity.enabled, 'false')) }}:
+        - sca_${{ parameters.VARIANT.name }}
+      - ${{ if ne(parameters.VARIANT.sw_int_tests.soft_gate.enabled, 'false') }}:
+        - build_and_test_${{ parameters.VARIANT.name }}
+      condition: succeededOrFailed()
+      variables:
+      - template: ../../../../vars/global_variables.yml
+      jobs:
+        - ${{ if ne(parameters.VARIANT.coverity.enabled, 'false') }}:
+          - template: ../../features/utils/splunk_metric_upload.yml
+            parameters:
+              PIPELINE_ARTIFACT_NAME: ${{ parameters.VARIANT.name }}_COVERITY
+              PIPELINE_ARTIFACT_FOLDER_PATH: sca_tools/export/cov_commit_defects
+              ARTIFACTORY_FOLDER_PATH: ${{ parameters.VARIANT.name}}/metrics/coverity
+              FILE_NAME: preview-report-export.csv
+              METRIC_NAME: Coverity
+              OEM: ${{ parameters.VARIANT.splunk_upload.splunk_oem }}
+              SPLUNK_VARIANT: ${{ coalesce( parameters.VARIANT.splunk_upload.splunk_variant, parameters.VARIANT.name) }}
+              CONTROLLER: ${{ parameters.VARIANT.splunk_upload.controller }}
+
+        - ${{ if ne(parameters.VARIANT.compiler_warnings.enabled, 'false') }}:
+          - template: ../../features/utils/splunk_metric_upload.yml
+            parameters:
+              PIPELINE_ARTIFACT_NAME: ${{ parameters.VARIANT.name }}_BUILD
+              PIPELINE_ARTIFACT_FOLDER_PATH: ${{ parameters.VARIANT.name }}/metrics/compiler
+              ARTIFACTORY_FOLDER_PATH: ${{ parameters.VARIANT.name}}/metrics/compiler
+              FILE_NAME: compiler_linker_warnings.csv
+              METRIC_NAME: Compiler
+              OEM: ${{ parameters.VARIANT.splunk_upload.splunk_oem }}
+              SPLUNK_VARIANT: ${{ coalesce( parameters.VARIANT.splunk_upload.splunk_variant, parameters.VARIANT.name) }}
+              CONTROLLER: ${{ parameters.VARIANT.splunk_upload.controller }}
+
+        - ${{ if ne(parameters.VARIANT.helix_c.enabled, 'false') }}:
+          - template: ../../features/utils/splunk_metric_upload.yml
+            parameters:
+              PIPELINE_ARTIFACT_NAME: ${{ parameters.VARIANT.name }}_HELIX
+              PIPELINE_ARTIFACT_FOLDER_PATH: c/sca_tools/export
+              ARTIFACTORY_FOLDER_PATH: ${{ parameters.VARIANT.name }}/metrics/helix_c
+              FILE_NAME: qacli-view-analysis.csv
+              METRIC_NAME: QAC
+              TYPE: C
+              OEM: ${{ parameters.VARIANT.splunk_upload.splunk_oem }}
+              SPLUNK_VARIANT: ${{ coalesce( parameters.VARIANT.splunk_upload.splunk_variant, parameters.VARIANT.name) }}
+              CONTROLLER: ${{ parameters.VARIANT.splunk_upload.controller }}
+
+        - ${{ if ne(parameters.VARIANT.helix_cpp.enabled, 'false') }}:
+          - template: ../../features/utils/splunk_metric_upload.yml
+            parameters:
+              PIPELINE_ARTIFACT_NAME: ${{ parameters.VARIANT.name }}_HELIX
+              PIPELINE_ARTIFACT_FOLDER_PATH: cpp/sca_tools/export
+              ARTIFACTORY_FOLDER_PATH: ${{ parameters.VARIANT.name }}/metrics/helix_cpp
+              FILE_NAME: qacli-view-analysis.csv
+              METRIC_NAME: QAC
+              TYPE: CPP
+              OEM: ${{ parameters.VARIANT.splunk_upload.splunk_oem }}
+              SPLUNK_VARIANT: ${{ coalesce( parameters.VARIANT.splunk_upload.splunk_variant, parameters.VARIANT.name) }}
+              CONTROLLER: ${{ parameters.VARIANT.splunk_upload.controller }}
+
+        - ${{ if ne(parameters.VARIANT.sw_int_tests.soft_gate.enabled, 'false') }}:
+          - template: ../../features/utils/splunk_metric_upload.yml
+            parameters:
+              PIPELINE_ARTIFACT_NAME: ${{ parameters.VARIANT.name }}_SW_INT_TEST
+              PIPELINE_ARTIFACT_FOLDER_PATH: ${{ parameters.VARIANT.name}}/soft_gate/test_reports/resviz/target
+              ARTIFACTORY_FOLDER_PATH: ${{ parameters.VARIANT.name }}/metrics/ramrom_domain_budgets
+              FILE_NAME: ram_rom_report_main_main.csv
+              METRIC_NAME: RamRom_Domain_Budgets
+              OEM: ${{ parameters.VARIANT.splunk_upload.splunk_oem }}
+              SPLUNK_VARIANT: ${{ coalesce( parameters.VARIANT.splunk_upload.splunk_variant, parameters.VARIANT.name) }}
+              CONTROLLER: ${{ parameters.VARIANT.splunk_upload.controller }}

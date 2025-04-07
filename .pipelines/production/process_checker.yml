@@ -1,0 +1,125 @@
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+#################################################################################
+# This pipeline is intended to execute lightweight and fast checks to ensure
+# compliance with the requirements of the process landscape and
+# project defined rules.
+#
+# After fixing detected violations this pipeline is expected to be re-triggered
+# manually to re-evaluate compliance. Therefore it is important that the feedback
+# time of this pipeline is fast.
+#################################################################################
+
+
+trigger: none
+pr:
+  branches:
+    include:
+      - develop
+      - release/*
+  drafts: false
+
+variables:
+  - group: technical-user-credentials
+  - name: onprem_pool
+    value: onsite_ci_agents_linux
+  - name: small_pool
+    value: vmss-ubuntu-mpc4fw-small
+  - template: ../vars/containers.yml
+
+resources:
+  containers:
+    # Container for onprem
+    - container: onprem_container
+      image: "${{variables.buildContainer}}"
+      endpoint: bdc-artifactory-02-docker-registry
+      env:
+        USER: $(technical-user-name)
+        ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
+        http_proxy: http://rb-proxy-sl.bosch.com:8080
+        https_proxy: http://rb-proxy-sl.bosch.com:8080
+        no_proxy: localhost,127.0.0.1,127.*,172.*,192.168.*,de.bosch.com,apac.bosch.com,emea.bosch.com,us.bosch.com,rb-artifactory.bosch.com,bosch.tech,sourcecode01.de.bosch.com,sourcecode06.dev.bosch.com,sourcecode.socialcoding.bosch.com,bcr-de01.inside.bosch.cloud,abts5340.de.bosch.com,abt-coverity1.de.bosch.com,rb-tracker.bosch.com
+
+    - container: default_image
+      image: "${{variables.buildContainer}}"
+      endpoint: bdc-artifactory-02-docker-registry
+      env:
+        ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+
+stages:
+  - stage: check_branch_pattern
+    displayName: Check branch pattern
+    jobs:
+      - job: check_branch_pattern
+        pool:
+          name: $(small_pool)
+        workspace:
+          clean: all
+        container: default_image
+        steps:
+          - bash: |
+              set -eo pipefail
+              if [[ "$(Build.SourceBranch)" != refs/pull* ]]; then
+                  echo "The Branch/tag build parameter does not match the pattern - refs/pull/<pr-number>/merge"
+                  echo "Please use the parameter following the above pattern for a manual build. You can also rebase your branch so the pipeline can be triggered automatically."
+                  exit 1
+              fi
+            displayName: Check Source Branch Pattern
+          - bash: |
+              echo "##vso[task.logissue type=error;]The Branch/tag build parameter does not match the pattern - refs/pull/<pr-number>/merge"
+            displayName: Throw error message
+            condition: failed()
+
+  - template: ../lib/sofa/stages/check_file_change.yml
+
+  - stage: jira_issue_checker
+    displayName: Run Jira Issue Checker Scan
+    dependsOn: check_branch_pattern
+    condition: succeeded()
+
+    jobs:
+      - job: execute_jira_issue_checker
+        displayName: Jira Issue Checker
+        pool:
+          name: $(onprem_pool)
+        workspace:
+          clean: all
+        container: onprem_container
+        steps:
+          - checkout: self
+            clean: true
+            path: $(code_repo_name)
+          - template: ../lib/sofa/steps/utils/login_github_cli.yml
+          - bash: |
+              set -eo pipefail
+              pullRequestId=$(echo $(Build.SourceBranch) | grep -oP 'refs/pull/\K\d+(?=/merge)')
+              BRANCH_NAME=$(gh pr view ${pullRequestId} --json headRefName -q '.headRefName')
+              jic $BRANCH_NAME tools/jic/config.toml -u $(technical-user-name) -p $(technical-user-wam-password)
+            displayName: Execute Jira Issue Checker
+          - bash: |
+              echo "##vso[task.logissue type=error;]Jira issue does not comply with the project predefined rule sets. Refer: tools/jic/config.toml"
+            displayName: Throw error message
+            condition: failed()

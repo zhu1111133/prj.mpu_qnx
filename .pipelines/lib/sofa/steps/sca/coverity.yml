@@ -1,0 +1,56 @@
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+parameters:
+  - name: build_directory
+    type: string
+    default: .
+
+  - name: config_preset
+    type: string
+
+  - name: build_preset
+    type: string
+
+  - name: continue_on_error
+    type: boolean
+    default: true
+
+steps:
+  # Workaround for Authentication failure issue
+  - bash: |
+        set +e
+        echo "tools/cx-scripts/coverity-export-workaround.sh ${{ parameters.build_directory }} ${{ parameters.config_preset }} ${{ parameters.build_preset }} coverity_ghsarm_preview_report"
+        tools/cx-scripts/coverity-export-workaround.sh ${{ parameters.build_directory }} ${{ parameters.config_preset }} ${{ parameters.build_preset }} coverity_ghsarm_preview_report
+    displayName: Coverity analysis
+    continueOnError: ${{ parameters.continue_on_error }}
+    timeoutInMinutes: 60
+    env:
+      COVERITY_USERNAME: $(technical-user-name)
+      COVERITY_PASSWORD: $(technical-user-password)
+  - bash: |
+        set +e
+        echo "tools/cx-scripts/coverity-export-workaround.sh ${{ parameters.build_directory }} ${{ parameters.config_preset }} ${{ parameters.build_preset }} coverity_ghsarm_upload"
+        tools/cx-scripts/coverity-export-workaround.sh ${{ parameters.build_directory }} ${{ parameters.config_preset }} ${{ parameters.build_preset }} coverity_ghsarm_upload
+    displayName: Coverity upload
+    continueOnError: ${{ parameters.continue_on_error }}
+    timeoutInMinutes: 60
+    env:
+      COVERITY_USERNAME: $(technical-user-name)
+      COVERITY_PASSWORD: $(technical-user-password)
+
+  - task: CopyFiles@2
+    displayName: "Copy artifacts to publish"
+    inputs:
+      SourceFolder: build/${{ parameters.config_preset }}/sca/coverity
+      Contents: |
+        config/**
+        sca_tools/**
+      flattenFolders: false
+      TargetFolder: $(Build.ArtifactStagingDirectory)
+    condition: succeededOrFailed()
+    continueOnError: ${{ parameters.continue_on_error }}

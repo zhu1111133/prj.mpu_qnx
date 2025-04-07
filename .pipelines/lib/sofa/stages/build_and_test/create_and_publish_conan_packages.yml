@@ -1,0 +1,101 @@
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+parameters:
+  - name: CONAN_REMOTE
+    type: string
+  - name: CONAN_PACKAGE_USER
+    type: string
+  - name: USER_TAG_CUSTOM
+    type: string
+
+  - name: RELEASE_NAME
+    type: string
+
+  - name: SEND_MESSAGE
+    type: boolean
+
+  - name: CHANGELOG_REL_PATH
+    type: string
+
+stages:
+  - stage: create_and_publish_conan_packages
+    displayName: Create And Publish Conan Packages
+    variables:
+      - template: ../../../../vars/global_variables.yml
+    dependsOn: []
+
+    jobs:
+      - job: create_and_publish_conan_packages
+        pool:
+          name: $(large_pool)
+        workspace:
+          clean: all
+        container: default_image
+
+        steps:
+          - checkout: self
+            clean: true
+            submodules: recursive
+            lfs: true
+            path: $(code_repo_name)
+          - bash: |
+              set -eo pipefail
+              # Check if USER_TAG_CUSTOM is empty
+              if [ "${{ parameters.USER_TAG_CUSTOM }}" == "NONE" ]; then
+                GIT_TAG=$(echo $(Build.SourceBranch) | sed 's#refs/tags/##')
+                echo "Git Tag: $GIT_TAG"
+                CONAN_PACKAGE_VERSION="$GIT_TAG"
+              else
+                # Generate package version using USER_TAG_CUSTOM and short commit hash
+                SHORT_COMMIT=$(echo "$(Build.SourceVersion)" | cut -c1-8)
+                CONAN_PACKAGE_VERSION="${{ parameters.USER_TAG_CUSTOM }}"_"$SHORT_COMMIT"
+                echo "Package version: $CONAN_PACKAGE_VERSION"
+              fi
+              # Validate the CONAN_PACKAGE_VERSION format
+              if [[ ! "$CONAN_PACKAGE_VERSION" =~ ^[a-zA-Z0-9_]+\/[a-zA-Z0-9_\.\-]+$ ]]; then
+                echo "[ERROR] CONAN_PACKAGE_VERSION is not in the expected format. Please use following format for your tag: package_name/[valid regex], e.g. package_name/1.2.3"
+                exit 1
+              fi
+
+              echo "##vso[task.setvariable variable=GIT_TAG]$CONAN_PACKAGE_VERSION"
+              # Extract package name and version
+              CONAN_PACKAGE_NAME="${CONAN_PACKAGE_VERSION%/*}"
+              CONAN_PACKAGE_VERSION="${CONAN_PACKAGE_VERSION#*/}"
+              echo "##vso[task.setvariable variable=CONAN_PACKAGE_NAME]$CONAN_PACKAGE_NAME"
+              echo "##vso[task.setvariable variable=CONAN_PACKAGE_VERSION]$CONAN_PACKAGE_VERSION"
+            displayName: Validate package version
+
+          - template: ../../steps/setup_environment.yml
+          - template: ../../steps/create_and_publish_conan_packages.yml
+            parameters:
+              CONAN_REMOTE: ${{ parameters.CONAN_REMOTE }}
+              CONAN_PACKAGE_USER: ${{ parameters.CONAN_PACKAGE_USER }}
+          - ${{ if parameters.SEND_MESSAGE }}:
+            - template: ../../steps/publish/send_conan_deliver_msg_ms_teams.yml
+              parameters:
+                CONAN_PACKAGE_USER: ${{ parameters.CONAN_PACKAGE_USER }}
+                CONAN_REMOTE: ${{ parameters.CONAN_REMOTE }}
+                GIT_TAG: $(GIT_TAG)
+                RELEASE_NAME: ${{ parameters.RELEASE_NAME }}
+                CHANGELOG_REL_PATH: ${{ parameters.CHANGELOG_REL_PATH }}
