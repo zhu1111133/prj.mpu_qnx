@@ -90,10 +90,6 @@ stages:
 
           - script: |
               echo "Starting the build process..."
-              export LM_LICENSE_FILE=6287@rb-lic-qnxlm-xc-cloud.bosch.tech
-              export QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-xc-cloud.bosch.tech
-              echo LM_LICENSE_FILE: $LM_LICENSE_FILE
-              echo QNXLM_LICENSE_FILE: $QNXLM_LICENSE_FILE
               ./build.sh -P jetour_qnx -c clean
               ./build.sh -P jetour_qnx
             displayName: 'Execute build script'
