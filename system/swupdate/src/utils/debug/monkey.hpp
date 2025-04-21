@@ -37,7 +37,7 @@ using Int32 = std::int32_t;
 class Monkey
 {
 public:
-    Monkey(const char* _fileName, const char* _functionName, Int32 _line, const char* _module);
+    Monkey(const char* fileName, const char* functionName, Int32 line, const char* module);
     Monkey(Monkey&) = delete;
     Monkey& operator=(const Monkey&) = delete;
     virtual ~Monkey();
@@ -45,13 +45,13 @@ public:
 
 private:
     /* PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724 */
-    inline const char* logComponentName() const { return module.c_str(); }
+    inline const char* logComponentName() const { return m_module.c_str(); }
 
 private:
-    std::string filename;
-    std::string fucntionname;
-    Int32 line;
-    std::string module;
+    std::string m_filename;
+    std::string m_functionname;
+    Int32 m_line;
+    std::string m_module;
 };
 }  // namespace debug
 }  // namespace swupdate

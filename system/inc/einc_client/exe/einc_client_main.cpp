@@ -30,7 +30,8 @@
 #include "einc_log.h"
 #include "einc_config.h"
 #include "einc_channel.h"
-#include "einc_monitor_shared.h"
+#include "monitor/inc_monitor_shared.h"
+#include "config/inc_config.h"
  
 /*PRQA S 5003, 2641, 2519, 2642 EOF*/
 
@@ -68,8 +69,8 @@ typedef struct {
 } MonitorParamT;
 
 typedef struct {
-    uint8_t dir;
-    uint8_t trx_mode;
+    bool dir;
+    bool trx_mode;
     uint8_t node_id;
     uint8_t ch_id;
     uint8_t idx;
@@ -137,7 +138,7 @@ void readFromFileAndSendData(const ArgParamT& param, EincClientHandler* handler)
 {
     std::ifstream ifs(param.send_param.file_name);
     if(ifs.is_open())
-    { 
+    {
         static_cast<void>(ifs.seekg(0, std::ios::end));
         int32_t len = static_cast<int32_t>(ifs.tellg());
         static_cast<void>(ifs.seekg(0, std::ios::beg));
@@ -507,12 +508,7 @@ bool parseTestloopback(int32_t argc, char *argv[], ArgParamT& param)
         C_LOG_ERR("param not enough, argc = %d\n", argc);
         ret = false;
     }
-    else if((strcmp(argv[2], "MasterMcu") != 0) && (strcmp(argv[2], "SlaveMcu") != 0))
-    {
-        C_LOG_ERR("dest node %s is wrong\n", argv[2]);
-        ret = false;
-    }
-    else
+    else if(isValidNode(argv[2]))
     {
         param.testlb_param.node_id = EincConfig::getInstance()->getNodeIdByName(std::string(argv[2]));
 
@@ -536,6 +532,11 @@ bool parseTestloopback(int32_t argc, char *argv[], ArgParamT& param)
             }
         }
     }
+    else
+    {
+        C_LOG_ERR("dest node %s is wrong\n", argv[2]);
+        ret = false;
+    }
 
     return ret;
 }
@@ -554,18 +555,24 @@ bool parseCmdMonitor(int32_t argc, char *argv[], ArgParamT& param)
     else
     {
         ClientMonitorShm::getInstance().init();
+
+        uint8_t node_id = TARGET_NODE_MASTER_MCU;
+        if (argc == 4)
+        {
+            node_id = EincConfig::getInstance()->getNodeIdByName(argv[3]);
+        }
         
         if(memcmp(argv[2], "trans", 5) == 0)
         {
-            ClientMonitorShm::getInstance().qry(MON_CMD_QRY_TRANS_STATUS);
+            ClientMonitorShm::getInstance().qry(platform::inc::MON_CMD_QRY_TRANS_STATUS, node_id);
         }
         else if(memcmp(argv[2], "delay", 5) == 0)
         {
-            ClientMonitorShm::getInstance().qry(MON_CMD_QRY_TRANS_DELAY);
+            ClientMonitorShm::getInstance().qry(platform::inc::MON_CMD_QRY_TRANS_DELAY, node_id);
         }
         else if(memcmp(argv[2], "err", 3) == 0)
         {
-            ClientMonitorShm::getInstance().qry(MON_CMD_QRY_EINC_ERR);
+            ClientMonitorShm::getInstance().qry(platform::inc::MON_CMD_QRY_EINC_ERR, node_id);
         }
         else
         {
@@ -610,9 +617,9 @@ bool parseCmdInject(int32_t argc, char *argv[], ArgParamT& param)
         C_LOG_ERR("trx mode[%s] not sync or async\n", argv[3]);
         ret = false;
     }
-    else if((strcmp(argv[4], "MasterMcu") != 0) && (strcmp(argv[4], "SlaveMcu") != 0))
+    else if(TARGET_NODE_INVALID == EincConfig::getInstance()->getNodeIdByName(std::string(argv[4])))
     {
-        C_LOG_ERR("node[%s] not MasterMcu or SlaveMcu\n", argv[4]);
+        C_LOG_ERR("node[%s] is invalid NODE\n", argv[4]);
         ret = false;
     }
     else if((ch_id = EincConfig::getInstance()->getChannelId(std::string(argv[5]))) == CHAN_ID_INVALID)
@@ -624,20 +631,20 @@ bool parseCmdInject(int32_t argc, char *argv[], ArgParamT& param)
     {
         if(strcmp(argv[2], "dl") == 0)
         {
-            param.inject_param.dir = INJECT_DOWNLINK;
+            param.inject_param.dir = platform::inc::INC_DOWN;
         }
         else
         {
-            param.inject_param.dir = INJECT_UPLINK;
+            param.inject_param.dir = platform::inc::INC_UP;
         }
 
         if(strcmp(argv[3], "async") == 0)
         {
-            param.inject_param.trx_mode = INJECT_ASYNC;
+            param.inject_param.trx_mode = platform::inc::INC_ASYNC;
         }
         else
         {
-            param.inject_param.trx_mode = INJECT_SSYNC;
+            param.inject_param.trx_mode = platform::inc::INC_SYNC;
         }
 
         param.inject_param.node_id = EincConfig::getInstance()->getNodeIdByName(std::string(argv[4]));
@@ -827,6 +834,11 @@ int32_t main(int32_t argc, char *argv[])
         std::vector<uint8_t> msg_data;
         std::string node = "MasterSoc";
 
+        // Instantiate ara runtime with an unique application ID to connect to Com deamon
+        static_cast<void>(ara::core::Initialize());
+        std::string reg_name = "/EincClient";
+        reg_name += std::to_string(time(nullptr));
+        static_cast<void>(ara::Runtime::GetInstance(reg_name.c_str()));
         EincLoggerContext::getInstance().createLogger(std::make_shared<EincAraLogger>("EINC", "EINC Client Log"),
                                                     LOG_LEVEL_DEBUG);
 
@@ -851,11 +863,11 @@ int32_t main(int32_t argc, char *argv[])
 
         if(!parse_ret)
         {
-            //printHelp();
+            printHelp();
+            ara::core::Result<void> rt{ara::core::Deinitialize()};
+            static_cast<void>(rt);
             return(EXIT_SUCCESS);
         }
-
-        static_cast<void>(ara::core::Initialize());
 
         struct sigaction act;
         static_cast<void>(sigemptyset(&act.sa_mask));
@@ -872,12 +884,6 @@ int32_t main(int32_t argc, char *argv[])
             C_LOG_ERR("Calling sigaction() failed");
             return(EXIT_FAILURE);
         }
-
-        //Instantiate ara runtime with an unique application ID to connect to Com deamon
-        // ara::Runtime& l_runtime =
-        std::string reg_name = "/EincClient";
-        reg_name += std::to_string(time(nullptr));
-        static_cast<void>(ara::Runtime::GetInstance(reg_name.c_str()));
 
         if(_map_cmd_handler.find(arg_cmd) != _map_cmd_handler.end())
         {

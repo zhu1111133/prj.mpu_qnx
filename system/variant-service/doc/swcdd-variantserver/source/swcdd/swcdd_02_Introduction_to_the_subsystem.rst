@@ -16,109 +16,25 @@ Introduction to the Subsystem / Component
 Context
 -------
 
-*Provide a first context diagram and a description to show the current
-issue on a higher or more abstract level. If helpful for a better
-understanding also include neighboring systems and the problem-relevant
-external interfaces. Aim is to show and describe the Problem Space or
-Scope of the concept.*
+===============
+VariantServer
+===============
+This is a Adaptive Application running in Adaptive Autosar environment, This module primarily serves to receive calibration information, 
+variable information, and data stored by persistency from other modules, and to write this information to partition. Additionally, 
+it provides the interfaces for other modules to read.
+includeing 3 components: ComVariantServer, CalirationServer and PersistencyServer.
 
-Problem Space
--------------
+===================== =================================================================================================
+Component             MainResponsibility
+===================== =================================================================================================
+ComVariantServer      The R core sends configuration words and other information to the A core, which is sent to the 
+                      Exe_EincServer through the Variant module using INC Wrapper, and then to the Exe_EinServer 
+                      module. Other modules actively obtain from the ComVariantServer module.
+CalirationServer      The Calibration module is the calibration function of the vehicle production line. It sends the 
+                      calibration data to ARACOM_Gateway, forwards it to calirationServer, and calls ARA_PER to write
+                      it to the partition. This part is mainly the storage of the camera’s external parameters.
+                      (The camera’s internal parameter storage is stored by the Camera servers through ARACOM_Gateway).
+PersistencyServer     Storing data to partition, Provide data backup and recovery mechanisms.
+===================== =================================================================================================
 
-*A summary and explanation of the fundamental problem.*
-
-Solution Ideas and Strategy
----------------------------
-
-*A summary and explanation of the fundamental solution ideas and
-strategy.*
-
-*Motivation:*
-
-*Most architectures are based upon some specific solution ideas or
-strategies. These ideas should be familiar to everyone involved into the
-architecture.*
-
-Constraints
------------
-
-This section lists the technical and organizational constraints of the
-subsystem. Further constraints for the overall project are listed in the
-SWAD.
-
-*The subsystem design requires knowledge of all contexts that constrain software architects in their design decisions.
-It must ensure the functionality, performance, and readiness of the data regardless of, for example, the system load condition.
-To ensure an appropriate response to triggers and events and to consider unexpected changes or delays in the data or context,
-it is mandatory that architects identify time-critical events and their functional requirements in this section.*
-
-Technical Constraints
-~~~~~~~~~~~~~~~~~~~~~
-
-All technical constraints are listed in this section. This category
-covers hard- and software infrastructure, applied technologies
-(operating systems, middleware, databases, programming languages …).
-
-================= =====================================================================================
-**Hardware Constraints**
--------------------------------------------------------------------------------------------------------
-<id>                <insert constraint here>
-<id>                <insert constraint here>
-================= =====================================================================================
-
-================= =====================================================================================
-**Software Constraints**
--------------------------------------------------------------------------------------------------------
-<id>                <insert constraint here>
-<id>                <insert constraint here>
-================= =====================================================================================
-
-================= =====================================================================================
-**Operating System Constraints**
--------------------------------------------------------------------------------------------------------
-<id>                <insert constraint here>
-<id>                <insert constraint here>
-================= =====================================================================================
-
-================= =====================================================================================
-**Programming Constraints**
--------------------------------------------------------------------------------------------------------
-<id>                <insert constraint here>
-<id>                <insert constraint here>
-================= =====================================================================================
-
-
-Organizational Constraints
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-All organizational, structural, and resource-related constraints are
-listed in this section. This category also covers standards and legal
-constraints that you must comply with.
-
-================= =====================================================================================
-**Organization and Structure**
--------------------------------------------------------------------------------------------------------
-<id>                <insert constraint here>
-<id>                <insert constraint here>
-================= =====================================================================================
-
-================= =====================================================================================
-**Resources (Budget, Time, Personnel)**
--------------------------------------------------------------------------------------------------------
-<id>                <insert constraint here>
-<id>                <insert constraint here>
-================= =====================================================================================
-
-================= =====================================================================================
-**Organizational Standards**
--------------------------------------------------------------------------------------------------------
-<id>                <insert constraint here>
-<id>                <insert constraint here>
-================= =====================================================================================
-
-================= =====================================================================================
-**Legal Factors**
--------------------------------------------------------------------------------------------------------
-<id>                <insert constraint here>
-<id>                <insert constraint here>
-================= =====================================================================================
-
+See the `Persistency documentation <http://rb-xccp-documentation.apac.bosch.com/middletrim_xccn/architecture/swad/swad_05_architectural_design.html#persistency>`_ and `calibration document <http://rb-xccp-documentation.apac.bosch.com/middletrim_xccn/architecture/swad/swad_05_architectural_design.html#calibration>`_ for more details.

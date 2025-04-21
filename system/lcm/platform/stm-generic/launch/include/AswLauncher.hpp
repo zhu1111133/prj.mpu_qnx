@@ -13,7 +13,7 @@
 #include "pm/IPowerStateObserver.hpp"
 #include "EventHelper.hpp"
 #include "ConditionMetHelper.hpp"
-#include "esm/IEcuModeEventNotifier.hpp"
+#include "esm/ISysModeObserver.hpp"
 #include "launch/IAswLaunchResultObserver.hpp"
 namespace stm
 {

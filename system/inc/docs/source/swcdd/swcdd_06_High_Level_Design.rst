@@ -376,7 +376,7 @@ Interfaces of Inc_Protocol
     // Param : config_file_path : in  ： the paht of config file
     // Param : inc_logger       : out :  used to record inc_protocol log
     // Param : receiver         : out :  used to receive data from other INC node. If use default value,  Data will be print to logger.
-    // Useage           : Parse config file and set up communication env.
+    // Useage                   : Parse config file and set up communication env.
     int32_t init(std::string& config_file_path, std::shared_ptr<inc_logger> logger, std::shared_ptr<inc_receiver> receiver = nullptr);
  
     // Synchronous/Asynchronous : Synchronous
@@ -384,19 +384,31 @@ Interfaces of Inc_Protocol
     void deinit();
  
     // Synchronous/Asynchronous : Synchronous
+    // Param : node_id          : in ： The ID of Inc Node, define in config/inc_config.h
     // Param : ch_id            : in ： The ID of Inc channel, define in config/inc_config.h
     // Param : data_buffer      : in :  Data that needs to be sent
     // Param : data_size        : in :  size of data_buffer
     // Useage                   : Send data to mcu, but mcu will not send an ACK back
-    int32_t sendAsync(uint8_t ch_id, const void* data_buffer, uint32_t data_size);
+    int32_t sendAsync(uint8_t node_id, uint8_t ch_id, const void* data_buffer, uint32_t data_size);
 
 
     // Synchronous/Asynchronous : Synchronous
+    // Param : node_id          : in ： The ID of Inc Node, define in config/inc_config.h
     // Param : ch_id            : in ： The ID of Inc channel, define in config/inc_config.h
     // Param : data_buffer      : in :  Data that needs to be sent
     // Param : data_size        : in :  size of data_buffer
     // Useage                   : Send data to mcu, mcu will send an ACK back
-    int32_t sendSync(uint8_t ch_id, const void* data_buffer, uint32_t data_size);
+    int32_t sendSync(uint8_t node_id, uint8_t ch_id, const void* data_buffer, uint32_t data_size);
+
+    // Synchronous/Asynchronous : Synchronous
+    // Param : node_id          : in ： The ID of Inc Node, define in config/inc_config.h
+    // Param : ch_id            : in ： The ID of Inc channel, define in config/inc_config.h
+    // Param : trans_direction  : in :  UP: False : MCU -> SOC       Down : True : SOC->MCU
+    // Param : data_size        : in :  size of data_buffer
+    // Param : sync_status      : in :  Synchronous/Asynchronous
+    // Param : fault            : in :  some fault define in error/error_code.h
+    // Useage                   : Send data to mcu, mcu will send an ACK back
+    void faultInject(uint8_t node_id, uint8_t ch_id, bool trans_direction, bool sync_status, int32_t fault);
 
 **inc_receiver**
 
@@ -419,13 +431,14 @@ Interfaces of Inc_Protocol
   ~inc_receiver();
 
   // Synchronous/Asynchronous : Synchronous
+  // Param : node_id          : in :  The ID of Inc Node, define in config/inc_config.h
   // Param : ch_id            : in ： The ID of Inc channel, define in config/inc_config.h
   // Param : data_status      : in ： data_status indicates whether the received data contains any errors.
   //         value range      : INC_EXT_ERR_NONE/INC_EXT_ERR_E2E_COUNTER/INC_EXT_ERR_E2E_CRC/INC_EXT_ERR_LINK/INC_EXT_ERR_TRX/INC_EXT_ERR_SYSTEM
   // Param : data_buffer      : in :  Data that needs to be sent
   // Param : data_size        : in :  size of data_buffer
   // Useage                   : Inc_protocl will call this function to recevie data from other INC node
-  virtual void onReceive(uint8_t ch_id, int32_t data_status, const void* data_buffer, uint32_t data_size);
+  virtual void onReceive(uint8_t node_id, uint8_t ch_id, int32_t data_status, const void* data_buffer, uint32_t data_size);
   };
 
 **error_code**

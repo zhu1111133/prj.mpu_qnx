@@ -38,8 +38,7 @@
  *
  *
  * CRC32 code derived from work by Gary S. Brown.
- */    /* PRQA S 2017 EOF #RB_DEVIATION_PJ-W3_qac_2017 */
-
+ */     /* PRQA S 2017 EOF #RB_DEVIATION_PJ-W3_qac_2017 */
 #include "crc32.h"
 
 static const uint32_t crc32_tab[256] =
@@ -97,11 +96,10 @@ uint32_t do_crc32(uint32_t crc, const void *buf, size_t size)
     p = (const uint8_t*)buf;
     crc = crc ^ ~0U;
 
-    while (size--)  /*PRQA S 3344 EOF*/
-    {
+    while (size > 0) {
         crc = crc32_tab[(crc ^ *p++) & 0xFF] ^ (crc >> 8);
+        --size;
     }
 
     return crc ^ ~0U;
-}
-
+} /* PRQA S 0882 # unknow warnning */

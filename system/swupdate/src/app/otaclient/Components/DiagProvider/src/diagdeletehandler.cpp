@@ -33,8 +33,8 @@ using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::com::SeqId;
 /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
 DiagDeleteHandler::DiagDeleteHandler(ComponentParameterRef& paraRef, std::shared_ptr<DiagProvider> providerPtr)
-    : DiagHandlerBase(paraRef)
-    , m_providerPtr(providerPtr)
+    : DiagHandlerBase{paraRef}
+    , m_providerPtr{providerPtr}
 {
     m_providerPtr->registerEventCallback(MsgId::kDiagSlaveFileTransferDelete,
                                          std::bind(&DiagDeleteHandler::slaveFileTransferDeleteRes, this, std::placeholders::_1));
@@ -88,7 +88,7 @@ Future<UDS_36_TransmittingDataAck> DiagDeleteHandler::transferData(UDS_36_Transm
     Future<UDS_36_TransmittingDataAck> f = p.get_future();
     return f;
 }
-Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagDeleteHandler::transferExit(UInt32 size)
+Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagDeleteHandler::transferExit(UInt64 size)
 {
     STUB;
     std::ignore = size;

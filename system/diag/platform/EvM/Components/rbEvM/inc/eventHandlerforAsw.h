@@ -37,7 +37,7 @@ namespace EvM
 
 class eventHandlerforAsw
 {
-    friend void receiveGwMsg(eventHandlerforAsw* pEventHandlerforAsw);
+    friend void receiveGwMsg(eventHandlerforAsw* pEventHandlerforAsw); //PRQA S 2107 #RB_DEVIATION_PJ-W3_qacpp_2107
 private:
     std::unique_ptr<rb::com::mwgw::event::proxy::EventReportProxy> m_EventReportProxy;
     std::atomic_bool isMonitoring;
@@ -59,7 +59,7 @@ public:
     eventHandlerforAsw(const eventHandlerforAsw&&) = delete;
     eventHandlerforAsw& operator=(const eventHandlerforAsw&) = delete;
     eventHandlerforAsw& operator=(eventHandlerforAsw&&) = delete;
-    eventHandlerforAsw(const std::map<EFaultEventId, uint16_t>& evtmap);
+    eventHandlerforAsw(const std::map<EFaultEventId, uint16_t>& evtmap); //PRQA S 2203 #RB_DEVIATION_PJ-W3_qacpp_2203
 
     static void createInstance(const std::map<EFaultEventId, uint16_t>& evtmap);
     ~eventHandlerforAsw() = default;

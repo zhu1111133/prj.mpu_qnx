@@ -28,6 +28,9 @@ public:
     CameraTestServiceImp(option_parser& options);
     /*methods*/
     virtual int32_t DumpCameraYuv(const uint32_t& camera_id, std::string& file_path);
+    virtual std::vector<uint8_t> GetSerDesPinstatus();
+    virtual std::vector<bool>GetFrameLostInfo();
+    virtual std::vector<bool>GetFrameRateInfo();
 
     virtual bool Init() {
         mvcManager = MvcManager::getInstance(mvcOption);

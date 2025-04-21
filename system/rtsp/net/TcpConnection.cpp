@@ -5,7 +5,7 @@
 #include <unistd.h>
 #include <stdlib.h>
 
-TcpConnection::TcpConnection(UsageEnvironment *env, int sockfd)
+TcpConnection::TcpConnection(UsageEnvironment* env, int sockfd)
     : mEnv(env)
     , mSocket(sockfd)
     , mDisconnectionCallback(nullptr)
@@ -15,20 +15,22 @@ TcpConnection::TcpConnection(UsageEnvironment *env, int sockfd)
     mTcpConnIOEvent->setReadCallback(readCallback);
     mTcpConnIOEvent->setWriteCallback(writeCallback);
     mTcpConnIOEvent->setErrorCallback(errorCallback);
-    mTcpConnIOEvent->enableReadHandling(); // open read callback 
+    mTcpConnIOEvent->enableReadHandling(); // open read callback
     mEnv->scheduler()->addIOEvent(mTcpConnIOEvent);
 }
 
 TcpConnection::~TcpConnection()
 {
+    LOG_DEBUG("~TcpConnection ");
     mEnv->scheduler()->removeIOEvent(mTcpConnIOEvent);
     delete mTcpConnIOEvent;
 }
 
-void TcpConnection::setDisconnectionCallback(DisconnectionCallback cb, void *arg)
+void TcpConnection::setDisconnectionCallback(DisconnectionCallback cb, void* arg)
 {
+    LOG_DEBUG("setDisconnectionCallback ");
     mDisconnectionCallback = cb;
-    mArg = arg;
+    mArg                   = arg;
 }
 
 void TcpConnection::enableReadHandling()
@@ -60,9 +62,9 @@ void TcpConnection::enableErrorHandling()
 
 void TcpConnection::disableReadeHandling()
 {
-    if (!mTcpConnIOEvent->isReadHandling())
+    if (!mTcpConnIOEvent->isReadHandling()){
         return;
-
+    }
     mTcpConnIOEvent->disableReadeHandling();
     mEnv->scheduler()->updateIOEvent(mTcpConnIOEvent);
 }
@@ -78,9 +80,9 @@ void TcpConnection::disableWriteHandling()
 
 void TcpConnection::disableErrorHandling()
 {
-    if (!mTcpConnIOEvent->isErrorHandling())
+    if (!mTcpConnIOEvent->isErrorHandling()){
         return;
-
+    }
     mTcpConnIOEvent->disableErrorHandling();
     mEnv->scheduler()->updateIOEvent(mTcpConnIOEvent);
 }
@@ -91,59 +93,59 @@ void TcpConnection::handleRead()
 
     if (ret == 0)
     {
-        printf ("client disconnect\n");
+        LOG_DEBUG("client disconnect");
         handleDisconnection();
         return;
     }
     else if (ret < 0)
     {
-        printf ("read err\n");
+        LOG_DEBUG("read err");
         handleDisconnection();
         return;
     }
-
-    /* 先取消读 */
     // this->disableReadeHandling();
     handleReadBytes();
 }
 
 void TcpConnection::handleReadBytes()
 {
-    printf ("default read handle\n");
+    LOG_DEBUG("default read handle");
     mInputBuffer.retrieveAll();
 }
 
 void TcpConnection::handleWrite()
 {
-    printf ("default wirte handle\n");
+    LOG_DEBUG("default write handle");
     mOutBuffer.retrieveAll();
 }
 
 void TcpConnection::handleError()
 {
-    printf ("default error handle\n");
+    LOG_DEBUG("default error handle");
 }
 
-void TcpConnection::readCallback(void *arg)
+void TcpConnection::readCallback(void* arg)
 {
-    TcpConnection *tcpConnection = (TcpConnection *)arg;
+    TcpConnection* tcpConnection = reinterpret_cast<TcpConnection*>(arg);
     tcpConnection->handleRead();
 }
 
-void TcpConnection::writeCallback(void *arg)
+void TcpConnection::writeCallback(void* arg)
 {
-    TcpConnection *tcpConnection = (TcpConnection *)arg;
+    TcpConnection* tcpConnection = reinterpret_cast<TcpConnection*>(arg);
     tcpConnection->handleWrite();
 }
 
-void TcpConnection::errorCallback(void *arg)
+void TcpConnection::errorCallback(void* arg)
 {
-    TcpConnection *tcpConnection = (TcpConnection *)arg;
+    TcpConnection* tcpConnection = reinterpret_cast<TcpConnection*>(arg);
     tcpConnection->handleError();
 }
 
 void TcpConnection::handleDisconnection()
 {
     if (mDisconnectionCallback)
+    {
         mDisconnectionCallback(mArg, mSocket.fd());
+    }
 }

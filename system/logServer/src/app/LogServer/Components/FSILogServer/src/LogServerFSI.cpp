@@ -35,9 +35,32 @@ LogServerFSI::LogServerFSI()
     , mIsStop(false)
     , m_grabFsiLog()
 {
+    
+    m_p_unprocessedBytes = new uint8_t[FSI_FRAME_SIZE]; //new 4096, actually every frame is up to 502 bytes
+    m_unprocessedBytes = 0;
+}
 
+LogServerFSI::~LogServerFSI()
+{
+	//NvFsiComDeinit(&this->m_fsiComHandler, numChannel);
+    m_logger.LogInfo() << "LogServerFSI destructed";
+    m_bReady = false;
+    if(nullptr != m_p_unprocessedBytes)
+    {
+        delete[] m_p_unprocessedBytes;
+    }
+}
+
+LogServerFSI &LogServerFSI::getInstance()
+{
+    static LogServerFSI instance;     /*PRQA S 2328 EOF*/
+    return instance;
+}
+
+void LogServerFSI::initNvFsiCom()
+{
     int32_t err_code = 0;
-	std::string loginfo;
+	// std::string loginfo;
 
     err_code = NvFsiComGetNodeInfo(&m_fsiComHandler, numChannel, m_compatibleApp.c_str());
     if( err_code < 0 )
@@ -60,25 +83,6 @@ LogServerFSI::LogServerFSI()
     }
     m_logger.LogInfo() << "successful initializing Fsi Com!";
     m_bReady = true;
-    m_p_unprocessedBytes = new uint8_t[FSI_FRAME_SIZE]; //new 4096, actually every frame is up to 502 bytes
-    m_unprocessedBytes = 0;
-}
-
-LogServerFSI::~LogServerFSI()
-{
-	//NvFsiComDeinit(&this->m_fsiComHandler, numChannel);
-    m_logger.LogInfo() << "LogServerFSI destructed";
-    m_bReady = false;
-    if(nullptr != m_p_unprocessedBytes)
-    {
-        delete[] m_p_unprocessedBytes;
-    }
-}
-
-LogServerFSI &LogServerFSI::getInstance()
-{
-    static LogServerFSI instance;     /*PRQA S 2328 EOF*/
-    return instance;
 }
 
 void LogServerFSI::stop()
@@ -94,6 +98,7 @@ void LogServerFSI::stop()
 
 bool LogServerFSI::start()
 {
+    initNvFsiCom();
     mIsStop = false;
     m_logger.LogInfo() << "LogServerFSI::start!";
 
@@ -152,25 +157,16 @@ bool LogServerFSI::receiveMsg()
     }
     else
     {
-        const int32_t MSG_HEAD_SIZE = 28;
-        if(readSize < MSG_HEAD_SIZE)
+        if(0 < m_fd)
         {
-            m_logger.LogError() << "get data too short";
-            return false;
-        }
-        else
-        {
-            if(0 < m_fd)
+            retScoketSend = (int32_t)send(m_fd, buff+2, readSize-2,0);
+            
+            if (retScoketSend < 0) {
+                m_logger.LogError() << "send data to dlt fail";
+            }
+            else
             {
-                retScoketSend = (int32_t)send(m_fd, buff+2, readSize-2,0);
-                
-                if (retScoketSend < 0) {
-                    m_logger.LogError() << "send data to dlt fail";
-                }
-                else
-                {
-                    m_logger.LogInfo() << "send data to dlt sucess!";
-                }
+                // Do nothing
             }
         }
 #if 0

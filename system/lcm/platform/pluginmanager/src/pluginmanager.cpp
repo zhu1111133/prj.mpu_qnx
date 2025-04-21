@@ -65,7 +65,7 @@ void CPluginManager::load(const std::string& f_path)
             }
 
             // Create the plugin object by calling the createPlugin function.
-            plugin_init_func pluginInitFunc =
+            const plugin_init_func pluginInitFunc =
                 reinterpret_cast<plugin_init_func>(dlsym(pluginData.handle, PLUGIN_INIT_SYMBOL));   /*PRQA S 3048*/
             if (pluginInitFunc == nullptr)
             {
@@ -91,10 +91,9 @@ void CPluginManager::load(const std::string& f_path)
 
         }
 
-        auto ret = ::closedir(dir);
-        if (ret < 0)
-        {
-            LOG_ERROR << "Unable to close directory " << f_path;
+        const int ret = ::closedir(dir);
+        if (ret != 0) {
+            LOG_ERROR << "Unable to close directory " << f_path << ": " << std::strerror(errno);
         }
     }
     else
@@ -327,7 +326,7 @@ bool CPluginManager::clear(PluginData& f_pluginData, const std::chrono::millisec
     bool ret{true};
 
     {
-        std::shared_ptr<CIPlugin> ptrCopy{f_pluginData.ptr};
+        const std::shared_ptr<CIPlugin> ptrCopy{f_pluginData.ptr};
         f_pluginData.ptr.reset();
 
         const auto& end = std::chrono::steady_clock::now() + f_timeout;

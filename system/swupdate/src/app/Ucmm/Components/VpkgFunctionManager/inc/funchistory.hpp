@@ -47,7 +47,7 @@ public:
     /// Parameterized constructor.
     /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
     FuncHistory(ComponentParameterRef& paraRef, Event& event)
-        : FunctionBase(paraRef, FuncId::kHistory, event)
+        : FunctionBase{paraRef, FuncId::kHistory, event}
     {
     }
 

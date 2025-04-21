@@ -43,7 +43,7 @@ class MessageFunc : public Message
 {
 public:
     explicit MessageFunc(const MessageInfo& msgInfo)
-        : Message(msgInfo)
+        : Message{msgInfo}
     {
     }
 
@@ -62,7 +62,7 @@ class FuncGetVariantInfoReq : public MessageFunc
 {
 public:
     FuncGetVariantInfoReq()
-        : MessageFunc(MessageInfo(MsgType::kPrcReq, MsgId::kFuncGetVariantInfo))
+        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncGetVariantInfo)}
     {
     }
 };
@@ -71,12 +71,12 @@ class FuncGetVariantInfoRes : public MessageFunc
 {
 public:
     FuncGetVariantInfoRes(const String& softwareVersionNumber, const String& hardwareNumber, const String& serialNumber, const String& sparePartNumber, const String& supplierIdentifier)
-        : MessageFunc(MessageInfo(MsgType::kPrcRes, MsgId::kFuncGetVariantInfo))
-        , m_softwareVersionNumber(softwareVersionNumber)
-        , m_hardwareNumber(hardwareNumber)
-        , m_serialNumber(serialNumber)
-        , m_sparePartNumber(sparePartNumber)
-        , m_supplierIdentifier(supplierIdentifier)
+        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncGetVariantInfo)}
+        , m_softwareVersionNumber{softwareVersionNumber}
+        , m_hardwareNumber{hardwareNumber}
+        , m_serialNumber{serialNumber}
+        , m_sparePartNumber{sparePartNumber}
+        , m_supplierIdentifier{supplierIdentifier}
     {
     }
     String getSoftwareVersionNumber() const
@@ -112,7 +112,7 @@ class FuncGetMCUInfoReq : public MessageFunc
 {
 public:
     FuncGetMCUInfoReq()
-        : MessageFunc(MessageInfo(MsgType::kPrcReq, MsgId::kFuncGetMCUInfo))
+        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncGetMCUInfo)}
     {
     }
 };
@@ -121,7 +121,7 @@ class FuncGetMCUInfoRes : public MessageFunc
 {
 public:
     FuncGetMCUInfoRes()
-        : MessageFunc(MessageInfo(MsgType::kPrcRes, MsgId::kFuncGetMCUInfo))
+        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncGetMCUInfo)}
     {
     }
 };
@@ -130,7 +130,7 @@ class FuncGetVehicleStatusReq : public MessageFunc
 {
 public:
     FuncGetVehicleStatusReq()
-        : MessageFunc(MessageInfo(MsgType::kPrcReq, MsgId::kFuncGetVehicleStatus))
+        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncGetVehicleStatus)}
     {
     }
 };
@@ -139,7 +139,7 @@ class FuncGetVehicleStatusRes : public MessageFunc
 {
 public:
     FuncGetVehicleStatusRes()
-        : MessageFunc(MessageInfo(MsgType::kPrcRes, MsgId::kFuncGetVehicleStatus))
+        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncGetVehicleStatus)}
     {
     }
 };
@@ -152,7 +152,7 @@ public:
         kNormal = 0x01U
     };
     explicit FuncSystemModeChangeReq(SystemModeType sysmode)
-        : MessageFunc(MessageInfo(MsgType::kPrcReq, MsgId::kFuncChangeSystemMode))
+        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncChangeSystemMode)}
         , m_sysMode{sysmode}
     {
     }
@@ -170,7 +170,7 @@ class FuncSystemModeChangeRes : public MessageFunc
 {
 public:
     FuncSystemModeChangeRes()
-        : MessageFunc(MessageInfo(MsgType::kPrcRes, MsgId::kFuncChangeSystemMode))
+        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncChangeSystemMode)}
     {
     }
 };
@@ -179,7 +179,7 @@ class FuncStartVehiclePackageReq : public MessageFunc
 {
 public:
     FuncStartVehiclePackageReq()
-        : MessageFunc(MessageInfo(MsgType::kPrcReq, MsgId::kFuncStartVehiclePackage))
+        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncStartVehiclePackage)}
     {
     }
 };
@@ -188,7 +188,7 @@ class FuncStartVehiclePackageRes : public MessageFunc
 {
 public:
     FuncStartVehiclePackageRes()
-        : MessageFunc(MessageInfo(MsgType::kPrcRes, MsgId::kFuncStartVehiclePackage))
+        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncStartVehiclePackage)}
     {
     }
 };
@@ -197,7 +197,7 @@ class FuncTransferVehiclePackageRes : public MessageFunc
 {
 public:
     explicit FuncTransferVehiclePackageRes(const Array<UInt8, 16>& vehiclePackageId)
-        : MessageFunc(MessageInfo(MsgType::kPrcRes, MsgId::kFuncTransferVehiclePackage))
+        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncTransferVehiclePackage)}
         , m_vehiclePackageId{vehiclePackageId}
     {
     }
@@ -210,7 +210,7 @@ class FuncTransferVehiclePackageDataRes : public MessageFunc
 {
 public:
     FuncTransferVehiclePackageDataRes()
-        : MessageFunc(MessageInfo(MsgType::kPrcRes, MsgId::kFuncTransferVehiclePackageData))
+        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncTransferVehiclePackageData)}
     {
     }
 };
@@ -219,9 +219,9 @@ class FuncStartUpdatingReq : public MessageFunc
 {
 public:
     FuncStartUpdatingReq(ArtifactType artifactType, const Vector<Map<String, String>>& vPkgPath)
-        : MessageFunc(MessageInfo(MsgType::kPrcReq, MsgId::kFuncStartUpdating))
+        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncStartUpdating)}
         , m_artifactType{artifactType}
-        , m_vPkgPath(vPkgPath)
+        , m_vPkgPath{vPkgPath}
     {
     }
     ~FuncStartUpdatingReq() override = default;
@@ -231,6 +231,8 @@ public:
         return m_artifactType;
     }
 
+    /* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678 */
+    /* PRQA S 4287 EOF #RB_DEVIATION_PJ-W3_qacpp_4287 */
     Bool getPkgPath(Vector<Map<String, String>>& vPkgPath) const
     {
         Bool ret{false};
@@ -257,7 +259,7 @@ public:
     };
 
     FuncStartUpdatingRes(ArtifactType artifactType, Result result)
-        : MessageFunc(MessageInfo(MsgType::kPrcRes, MsgId::kFuncStartUpdating))
+        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncStartUpdating)}
         , m_artifactType{artifactType}
         , m_result{result}
     {
@@ -282,7 +284,7 @@ class FuncStartFinishingReq : public MessageFunc
 {
 public:
     FuncStartFinishingReq()
-        : MessageFunc(MessageInfo(MsgType::kPrcReq, MsgId::kFuncStartFinishing))
+        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncStartFinishing)}
     {
     }
     ~FuncStartFinishingReq() override = default;
@@ -292,8 +294,8 @@ class FuncStartFinishingRes : public MessageFunc
 {
 public:
     explicit FuncStartFinishingRes(Bool result)
-        : MessageFunc(MessageInfo(MsgType::kPrcRes, MsgId::kFuncStartFinishing))
-        , m_result(result)
+        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncStartFinishing)}
+        , m_result{result}
     {
     }
     ~FuncStartFinishingRes() override = default;
@@ -311,7 +313,7 @@ class FuncClearDTCReq : public MessageFunc
 {
 public:
     FuncClearDTCReq()
-        : MessageFunc(MessageInfo(MsgType::kPrcReq, MsgId::kFuncClearDTC))
+        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncClearDTC)}
     {
     }
     ~FuncClearDTCReq() override = default;
@@ -321,7 +323,7 @@ class FuncClearDTCRes : public MessageFunc
 {
 public:
     FuncClearDTCRes()
-        : MessageFunc(MessageInfo(MsgType::kPrcRes, MsgId::kFuncClearDTC))
+        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncClearDTC)}
     {
     }
     ~FuncClearDTCRes() override = default;
@@ -331,7 +333,7 @@ class FuncCancelAsRevertReq : public MessageFunc
 {
 public:
     FuncCancelAsRevertReq(ArtifactType artifactType, const Vector<Map<String, String>>& vPkgPath)
-        : MessageFunc(MessageInfo(MsgType::kPrcReq, MsgId::kFuncCancelAsRevert))
+        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncCancelAsRevert)}
         , m_artifactType{artifactType}
         , m_vPkgPath(vPkgPath)
     {
@@ -367,7 +369,7 @@ public:
     };
 
     FuncCancelAsRevertRes(ArtifactType artifactType, Result result)
-        : MessageFunc(MessageInfo(MsgType::kPrcRes, MsgId::kFuncCancelAsRevert))
+        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncCancelAsRevert)}
         , m_artifactType{artifactType}
         , m_result{result}
     {
@@ -391,7 +393,7 @@ class FuncCancelAsRollbackReq : public MessageFunc
 {
 public:
     FuncCancelAsRollbackReq()
-        : MessageFunc(MessageInfo(MsgType::kPrcReq, MsgId::kFuncCancelAsRollback))
+        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncCancelAsRollback)}
     {
     }
 };
@@ -400,7 +402,7 @@ class FuncCancelAsRollbackRes : public MessageFunc
 {
 public:
     FuncCancelAsRollbackRes()
-        : MessageFunc(MessageInfo(MsgType::kPrcRes, MsgId::kFuncCancelAsRollback))
+        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncCancelAsRollback)}
     {
     }
 };
@@ -409,7 +411,7 @@ class FuncEthFuseStatusReadReq : public MessageFunc
 {
 public:
     FuncEthFuseStatusReadReq()
-        : MessageFunc(MessageInfo(MsgType::kPrcReq, MsgId::kFuncEthEfuseStsReadReq))
+        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncEthEfuseStsReadReq)}
     {
     }
 };
@@ -418,7 +420,7 @@ class FuncUpdateResultInd : public MessageFunc
 {
 public:
     explicit FuncUpdateResultInd(swupdate::com::UpgradeResultType result = swupdate::com::UpgradeResultType::kIdle, UInt8 progress = 0u, const String& info = {""}, ErrorCode code = ErrorCode::Ok)
-        : MessageFunc(MessageInfo(MsgType::kEvtInd, MsgId::kFuncUpdateResult))
+        : MessageFunc{MessageInfo(MsgType::kEvtInd, MsgId::kFuncUpdateResult)}
         , m_result{result}
         , m_info{info}
         , m_code{code}

@@ -87,7 +87,7 @@ bool InterfaceManager::createConfigInterfaces(const std::vector<std::string>& f_
     // check if all given FGs are defind in ecucfg
     for (const auto& fgName : f_fgs)
     {
-        auto it = std::find_if(std::cbegin(fgInfoList), std::cend(fgInfoList),
+        const auto it = std::find_if(std::cbegin(fgInfoList), std::cend(fgInfoList),
                                 [&fgName](const ecucfg::FunctionGroupInfo& fgInfo) -> bool { return fgInfo.m_fgName == fgName; });
 
         if (std::end(fgInfoList) == it)
@@ -130,7 +130,7 @@ void InterfaceManager::createInterface(std::weak_ptr<pluginmanager::CIPlugin>& f
     if (plugin != nullptr)
     {
         LOG_DEBUG << "Creating interface from plugin: " << quote(plugin->getName());
-        auto externalInterfacePlugin =
+        const auto externalInterfacePlugin =
                 std::dynamic_pointer_cast<pluginmanager::CIPluginExternalInterfaceBase>(plugin);
         if (externalInterfacePlugin != nullptr)
         {
@@ -153,7 +153,7 @@ void InterfaceManager::destroyInterface(std::weak_ptr<pluginmanager::CIPlugin>& 
     const auto plugin = f_plugin.lock();
     if (plugin != nullptr)
     {
-        auto externalInterfacePlugin =
+        const auto externalInterfacePlugin =
                 std::dynamic_pointer_cast<pluginmanager::CIPluginExternalInterfaceBase>(plugin);
         if (externalInterfacePlugin != nullptr)
         {

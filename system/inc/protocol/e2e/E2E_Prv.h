@@ -34,7 +34,7 @@ namespace inc {
  **********************************************************************************************************************
 */
 
-static const uint8 E2E_BitReverseLookupTable[256U] =
+static constexpr uint8 E2E_BitReverseLookupTable[256U] =
 {
     0x00U, 0x80U, 0x40U, 0xC0U, 0x20U, 0xA0U, 0x60U, 0xE0U, 0x10U, 0x90U, 0x50U, 0xD0U, 0x30U, 0xB0U, 0x70U, 0xF0U,
     0x08U, 0x88U, 0x48U, 0xC8U, 0x28U, 0xA8U, 0x68U, 0xE8U, 0x18U, 0x98U, 0x58U, 0xD8U, 0x38U, 0xB8U, 0x78U, 0xF8U,
@@ -197,7 +197,7 @@ E2E_INLINE void E2E_Prv_IncreaseCounter(uint8 *const Counter_pu8, uint8 Limit_u8
 //[SWS_E2E_00135]
 E2E_INLINE uint8 E2E_Prv_MaxDeltaCounter(uint8 ReceivedCounter_u8, uint8 LastValidCounter_u8, uint16 MaxCounter_u16)
 {
-    uint8 deltaCounter_u8;
+    uint8 deltaCounter_u8 = 0;
 
 
     /* Calculate the Delta of the two Counter, respect the limitation */

@@ -88,7 +88,7 @@ class MessageSubDa : public Message
 {
 public:
     explicit MessageSubDa(const MessageInfo& msgInfo)
-        : Message(msgInfo)
+        : Message{msgInfo}
     {
     }
 };
@@ -97,7 +97,7 @@ class DaGetReadyReq : public MessageSubDa
 {
 public:
     DaGetReadyReq()
-        : MessageSubDa(MessageInfo(MsgType::kPrcReq, MsgId::kDaGetReady))
+        : MessageSubDa{MessageInfo(MsgType::kPrcReq, MsgId::kDaGetReady)}
     {
     }
 };
@@ -106,7 +106,7 @@ class DaGetReadyRes : public MessageSubDa
 {
 public:
     explicit DaGetReadyRes(Bool ready)
-        : MessageSubDa(MessageInfo(MsgType::kPrcRes, MsgId::kDaGetReady))
+        : MessageSubDa{MessageInfo(MsgType::kPrcRes, MsgId::kDaGetReady)}
         , m_ready{ready}
     {
     }
@@ -123,7 +123,7 @@ class DaGetResultReq : public MessageSubDa
 {
 public:
     DaGetResultReq()
-        : MessageSubDa(MessageInfo(MsgType::kPrcReq, MsgId::kDaGetResult))
+        : MessageSubDa{MessageInfo(MsgType::kPrcReq, MsgId::kDaGetResult)}
     {
     }
 };
@@ -141,10 +141,10 @@ public:
     };
     /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
     DaGetResultRes(DaGetResultDef upgradeResultType, String detailinfo, ErrorCode errorcode)
-        : MessageSubDa(MessageInfo(MsgType::kPrcRes, MsgId::kDaGetResult))
-        , m_result(std::move(upgradeResultType))
+        : MessageSubDa{MessageInfo(MsgType::kPrcRes, MsgId::kDaGetResult)}
+        , m_result{std::move(upgradeResultType)}
         , m_detailInfo(std::move(detailinfo))
-        , m_errorCode(std::move(errorcode))
+        , m_errorCode{std::move(errorcode)}
     {
     }
     DaGetResultDef getResult() const
@@ -211,13 +211,13 @@ public:
     };
 
     DaGetResultInd(DaGetResultDef upgradeResultType, String detailinfo, ErrorCode errorcode, UpgradeResultType detailResultType, Percent percent, Bool needNotifyResult)
-        : MessageSubDa(MessageInfo(MsgType::kEvtInd, MsgId::kDaGetResultInd))
-        , m_daResult(upgradeResultType)
+        : MessageSubDa{MessageInfo(MsgType::kEvtInd, MsgId::kDaGetResultInd)}
+        , m_daResult{upgradeResultType}
         , m_detailInfo(std::move(detailinfo))
-        , m_errorCode(std::move(errorcode))
-        , m_detailResultType(std::move(detailResultType))
-        , m_percent(std::move(percent))
-        , m_needNotifyResult(needNotifyResult)
+        , m_errorCode{std::move(errorcode)}
+        , m_detailResultType{std::move(detailResultType)}
+        , m_percent{std::move(percent)}
+        , m_needNotifyResult{needNotifyResult}
     {
     }
 
@@ -327,7 +327,7 @@ class DaGetProgressReq : public MessageSubDa
 {
 public:
     DaGetProgressReq()
-        : MessageSubDa(MessageInfo(MsgType::kPrcReq, MsgId::kDaGetProgress))
+        : MessageSubDa{MessageInfo(MsgType::kPrcReq, MsgId::kDaGetProgress)}
     {
     }
 };
@@ -335,9 +335,9 @@ public:
 class DaGetInfoReq : public MessageSubDa
 {
 public:
-    DaGetInfoReq(UInt16 didKey)
-        : MessageSubDa(MessageInfo(MsgType::kPrcReq, MsgId::kDaGetInfo))
-        , m_didKey(didKey)
+    explicit DaGetInfoReq(UInt16 didKey)
+        : MessageSubDa{MessageInfo(MsgType::kPrcReq, MsgId::kDaGetInfo)}
+        , m_didKey{didKey}
     {
     }
     UInt16 getDidKey() const
@@ -353,8 +353,8 @@ class DaGetInfoRes : public MessageSubDa
 {
 public:
     DaGetInfoRes(UInt16 didKey, const String& softwareVersionNumber, const String& hardwareNumber, const String& bootSoftwareIdentification, const String& serialNumber, const String& sparePartNumber, const String& supplierIdentifier, const String& logisticSoftwarePartNumber, const String& vinDataIdentifier, const String& packageHash)
-        : MessageSubDa(MessageInfo(MsgType::kPrcRes, MsgId::kDaGetInfo))
-        , m_didKey(didKey)
+        : MessageSubDa{MessageInfo(MsgType::kPrcRes, MsgId::kDaGetInfo)}
+        , m_didKey{didKey}
         , m_softwareVersionNumber{softwareVersionNumber}
         , m_hardwareNumber{hardwareNumber}
         , m_bootSoftwareIdentification{bootSoftwareIdentification}
@@ -424,7 +424,7 @@ class DaUpgradeStartReq : public MessageSubDa
 {
 public:
     DaUpgradeStartReq(const String& jsonStr, Bool checkVehicleConditionIndependently, Bool verifySignIndependently, Bool rebootIndependently, Bool rebootAfterActivate, Bool autoFinish)
-        : MessageSubDa(MessageInfo(MsgType::kPrcReq, MsgId::kDaUpgradeStart))
+        : MessageSubDa{MessageInfo(MsgType::kPrcReq, MsgId::kDaUpgradeStart)}
         , m_jsonStr{jsonStr}
         , m_checkVehicleConditionIndependentlyFlag{checkVehicleConditionIndependently}
         , m_verifySignIndependentlyFlag{verifySignIndependently}
@@ -453,7 +453,7 @@ class DaUpgradeStartRes : public MessageSubDa
 {
 public:
     DaUpgradeStartRes()
-        : MessageSubDa(MessageInfo(MsgType::kPrcRes, MsgId::kDaUpgradeStart))
+        : MessageSubDa{MessageInfo(MsgType::kPrcRes, MsgId::kDaUpgradeStart)}
     {
     }
 };
@@ -462,7 +462,7 @@ class DaNotifyFinishReq : public MessageSubDa
 {
 public:
     explicit DaNotifyFinishReq(ActionVectorType actionList)
-        : MessageSubDa(MessageInfo(MsgType::kPrcReq, MsgId::kDaNotifyFininsh))
+        : MessageSubDa{MessageInfo(MsgType::kPrcReq, MsgId::kDaNotifyFininsh)}
         , m_actionList(std::move(actionList))
     {
     }
@@ -481,7 +481,7 @@ class DaNotifyFinishRes : public MessageSubDa
 {
 public:
     DaNotifyFinishRes()
-        : MessageSubDa(MessageInfo(MsgType::kPrcRes, MsgId::kDaNotifyFininsh))
+        : MessageSubDa{MessageInfo(MsgType::kPrcRes, MsgId::kDaNotifyFininsh)}
     {
     }
 };
@@ -490,7 +490,7 @@ class DaGetActiveBootChainReq : public MessageSubDa
 {
 public:
     explicit DaGetActiveBootChainReq()
-        : MessageSubDa(MessageInfo(MsgType::kPrcReq, MsgId::kDaGetActiveBootChain))
+        : MessageSubDa{MessageInfo(MsgType::kPrcReq, MsgId::kDaGetActiveBootChain)}
     {
     }
 };
@@ -499,7 +499,7 @@ class DaGetActiveBootChainRes : public MessageSubDa
 {
 public:
     explicit DaGetActiveBootChainRes(const String& activeBootChain)
-        : MessageSubDa(MessageInfo(MsgType::kPrcRes, MsgId::kDaGetActiveBootChain))
+        : MessageSubDa{MessageInfo(MsgType::kPrcRes, MsgId::kDaGetActiveBootChain)}
         , m_activeBootChain(activeBootChain)
     {
     }
@@ -519,7 +519,7 @@ class DaChangeBootChainReq : public MessageSubDa
 {
 public:
     explicit DaChangeBootChainReq()
-        : MessageSubDa(MessageInfo(MsgType::kPrcReq, MsgId::kDaChangeBootChain))
+        : MessageSubDa{MessageInfo(MsgType::kPrcReq, MsgId::kDaChangeBootChain)}
     {
     }
 };
@@ -528,8 +528,8 @@ class DaChangeBootChainRes : public MessageSubDa
 {
 public:
     explicit DaChangeBootChainRes(Bool result)
-        : MessageSubDa(MessageInfo(MsgType::kPrcRes, MsgId::kDaChangeBootChain))
-        , m_result(result)
+        : MessageSubDa{MessageInfo(MsgType::kPrcRes, MsgId::kDaChangeBootChain)}
+        , m_result{result}
     {
     }
 
@@ -546,7 +546,7 @@ class DaFinishAndRebootReq : public MessageSubDa
 {
 public:
     explicit DaFinishAndRebootReq()
-        : MessageSubDa(MessageInfo(MsgType::kPrcReq, MsgId::kDaFinishAndReboot))
+        : MessageSubDa{MessageInfo(MsgType::kPrcReq, MsgId::kDaFinishAndReboot)}
     {
     }
 };
@@ -555,7 +555,7 @@ class DaFinishAndRebootRes : public MessageSubDa
 {
 public:
     explicit DaFinishAndRebootRes()
-        : MessageSubDa(MessageInfo(MsgType::kPrcRes, MsgId::kDaFinishAndReboot))
+        : MessageSubDa{MessageInfo(MsgType::kPrcRes, MsgId::kDaFinishAndReboot)}
     {
     }
 };
@@ -564,8 +564,8 @@ class DaNotifyResultReq : public MessageSubDa
 {
 public:
     explicit DaNotifyResultReq(DaGetResultInd::DaInstallErrorCode errorCode)
-        : MessageSubDa(MessageInfo(MsgType::kPrcReq, MsgId::kDaNotifyResult))
-        , m_result(errorCode)
+        : MessageSubDa{MessageInfo(MsgType::kPrcReq, MsgId::kDaNotifyResult)}
+        , m_result{errorCode}
     {
     }
 
@@ -582,7 +582,7 @@ class DaNotifyResultRes : public MessageSubDa
 {
 public:
     explicit DaNotifyResultRes()
-        : MessageSubDa(MessageInfo(MsgType::kPrcRes, MsgId::kDaNotifyResult))
+        : MessageSubDa{MessageInfo(MsgType::kPrcRes, MsgId::kDaNotifyResult)}
     {
     }
 };

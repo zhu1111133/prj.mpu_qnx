@@ -1,7 +1,11 @@
 #include <iostream>
 #include <stdio.h>
 #include <stdexcept>
+#if defined(__QNX__)
+#include <process.h>
+#else
 #include <syscall.h>
+#endif
 #include "monitor_utils.hpp"
 #include "file_utils.hpp"
 
@@ -10,7 +14,11 @@ resource_monitor_thread::resource_monitor_thread(bool start_on_create, int32_t t
     , m_monitor_thread_run(true)
 {
     if (m_thread_pid == INVALID_THREAD_ID) {
+#if defined(__QNX__)
+        m_thread_pid = gettid();
+#else
         m_thread_pid = syscall(SYS_gettid);
+#endif
     }
 
     if (start_on_create) {

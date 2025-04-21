@@ -26,12 +26,13 @@ namespace
 {
 inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload)
 {
-    std::ostringstream out;
+    std::ostringstream out{};
     //std::ios::fmtflags ostFlag(out.flags());
     for (auto& byte : payload) {
         out << std::hex << std::setfill('0') << std::setw(2) << static_cast<bosch::bsw::UInt32>(byte) << " ";
     }
     //std::ignore = out.flags(ostFlag);
+    /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
     return out.str();
 }
 }  // namespace
@@ -45,9 +46,9 @@ namespace otaclient
 /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
 /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
 DiagDownloadRequester::DiagDownloadRequester(ComponentParameterRef& paraRef, ara::core::InstanceSpecifier insSpecifier, DiagProvider::Ptr providerPtr)
-    : ara::diag::GenericUDSService(std::move(insSpecifier))
-    , m_paraRef(paraRef)
-    , m_providerPtr(providerPtr)
+    : ara::diag::GenericUDSService{std::move(insSpecifier)}
+    , m_paraRef{paraRef}
+    , m_providerPtr{providerPtr}
 
 {
     Log_Debug(m_paraRef.log) << "DiagDownloadRequester Called";
@@ -66,7 +67,7 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
     // we make a promise of OperationOutput and ErrorCode (default if not written)
     ara::core::Promise<ara::diag::GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
     // Response data of positive respone message
-    ara::diag::GenericUDSService::OperationOutput operationOutput;
+    ara::diag::GenericUDSService::OperationOutput operationOutput{};
 
     const Vector<UInt8> reqData{requestData.begin(), requestData.end()};
     if (nullptr != m_providerPtr) {
@@ -151,7 +152,7 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
             else {
                 ara::diag::DiagUdsNrcErrc udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
                 if (diagRequestingtoExitDownloadingModeAck.getUdsNrcError(udsNrcErrc)) {
-                    Log_Info(m_paraRef.log) << "SID_REQ_EXIT_DOWNLOAD_37 HandleMessage failed! " << UInt32(udsNrcErrc);
+                    Log_Info(m_paraRef.log) << "SID_REQ_EXIT_DOWNLOAD_37 HandleMessage failed! " << static_cast<UInt32>(udsNrcErrc);
                     promise.SetError(udsNrcErrc);
                 }
                 else {

@@ -62,10 +62,11 @@ int32_t main(int32_t argc, char** argv)
         stm::sm::CStartupManager        sm(persistency);
 
         stm::fgm::CFunctionGroupManagerProject fg_mgr(pluginManager, ecucfg);
-
+        stm::msg_loop::EventHelper pm_event_helper{EventId::EventPowerManager};
         stm::pm::EPLReporter   epl_reporter;
-        stm::pm::PowerManager power_mgr{epl_reporter};
-        stm::pm::StartSync start_sync;
+        stm::pm::PowerManager power_mgr{epl_reporter, pm_event_helper};
+        stm::pm::HeartBeat heart_beat{1000,pm_event_helper};
+
         stm::pm::AppInitDoneNotifier notifer;
 
         stm::launch::TriggerOutAppMIf appm_if{};
@@ -108,70 +109,55 @@ int32_t main(int32_t argc, char** argv)
         bsw_condition_met_helper.AddCondition<stm::launch::BswLaunchCondition::MACHINE_FG_STARTUP>();
         launcher.SetConditionMetHelper(bsw_condition_met_helper);
 
-
-        stm::ecu::SocModeInterface soc_mode_interface;
-
-        stm::ecu::ITCReporter itc_reporter;
 #ifdef ECU_EP_MASTER
-        stm::ecu::EcuModeProvider ecu_mode_provider;
-        stm::ecu::EcuModeHypervisor ecu_mode_hypervisor{ecu_mode_provider._getEventHelper(), ecu_mode_provider};
-        ecu_mode_provider.SetHypervisor(&ecu_mode_hypervisor);
-        stm::ecu::EcuModeMgr esm(soc_mode_interface._getEventHelper(), itc_reporter, ecu_mode_hypervisor, 1000, 60, 2000);    /*PRQA S 3143*/
+        stm::msg_loop::EventHelper sysmode_event_helper{EventId::EventEcuModeManager};
+        auto sysmode_mgr_ptr = std::make_shared<stm::ecu::SysModeMgr>(sysmode_event_helper);
+        auto mcu_proxy_ptr   = std::make_shared<stm::ecu::McuSysModeProxy>(sysmode_event_helper,sysmode_mgr_ptr);
+        auto sysModeSetImplPtr = std::make_shared<stm::ecu::SysModeSetImpl>(sysmode_mgr_ptr);
+        auto sysModeGetImplPtr = std::make_shared<stm::ecu::SysModeGetImpl>(sysmode_mgr_ptr);
+        sysmode_mgr_ptr->AddProxy(mcu_proxy_ptr);
+        sysModeGetImplPtr->initialize();
 #endif
-        stm::mcu::McuProxy mcu_proxy{soc_mode_interface._getEventHelper(), esm._getInternal()};
-#ifdef SYS_MODE_HOST_SOC
-        //stm::persistency::CPersistencyHandler persist_sysmode{stm::PER_SYSMODE_RPORT_NAME};
-        //persist_sysmode.Initialize();
-        stm::mcu::SysModeHost sysmode_host{mcu_proxy, persistency};
-        sysmode_host.Init();
-        mcu_proxy.DebugIf_SetHost(&sysmode_host);
-#endif
-        stm::pm::CustomResetRequest custom_req{mcu_proxy};
 
-        soc_mode_interface.SetSysModeReceiver(&mcu_proxy);
+        stm::pm::CustomResetRequest custom_req;
 
-        esm.RegisterEventNotifier(&launcher);
-
-        esm.RegisterEventNotifier(&app_state_collector);
-
+        sysmode_mgr_ptr->addSysModeObserver(launcher);
+        sysmode_mgr_ptr->addSysModeObserver(custom_req);
+        sysmode_mgr_ptr->addSysModeObserver(app_state_collector);
+        //vmstate.SetStartupPhaseNotifier(&asw_launcher);
         stm::ipc::RegisterMsgIds();
         stm::pm::ShutdownTrigger shutdown_trigger{power_mgr};
 
         stm::ipc::IPCMsgHandleCenter center{
-            mcu_proxy,
-            esm._getInternal(),
-            esm,
+            mcu_proxy_ptr,
             power_mgr,
             shutdown_trigger,
-            start_sync};
+            heart_beat};
         center.RegisterIPCMsgHandler();
 
         stm::eh::InterfaceManager           ifm(pluginManager, ecucfg, persistency);
 
-        start_sync.Init();
-
+        heart_beat.Init();
+        sysModeSetImplPtr->Init();
+        sysModeGetImplPtr->Init();
         launcher.Init();
         power_mgr.Init();
         custom_req.Start();
 
-        soc_mode_interface.Init();
-
         app_state_collector.Init();
-#ifdef ECU_EP_MASTER
-        ecu_mode_provider.Init();
-#endif
-        mcu_proxy.Init();
-        esm.Init();
+        mcu_proxy_ptr->Init();
+        sysmode_mgr_ptr->Start();
 
         power_mgr.AddObserver(&app_state_collector);
         power_mgr.AddObserver(&asw_launcher);
+        //power_mgr.AddObserver(&vmstate);
 
         static_cast<void>(shutdown_trigger.Init());
 
         stm::ipc::MessageRouter* msgRouterPtr = stm::ipc::MessageRouter::getInstance();
         stm::ipc::EINCHandler eincHandler{*msgRouterPtr};
-        eincHandler.AddObserver(&mcu_proxy);
-        eincHandler.AddObserver(&start_sync);
+        eincHandler.AddObserver(mcu_proxy_ptr.get());
+        eincHandler.AddObserver(&heart_beat);
         std::ignore = stm::ipc::MessageRouter::getInstance()->RegisterHandler(eincHandler);
         eincHandler.Init();
 
@@ -185,8 +171,8 @@ int32_t main(int32_t argc, char** argv)
 
         fg_mgr.Run();
         sm.Run();
-        esm.Run();
-        //testHandler.run();
+        sysModeSetImplPtr->Start();
+        sysModeGetImplPtr->Start();
         stm::ipc::MessageRouter::getInstance()->Run();
         app_state_collector.Run();
         update_request_skeleton.Start();
@@ -222,27 +208,24 @@ int32_t main(int32_t argc, char** argv)
         {
             std::this_thread::sleep_for(Executable::g_mainLoopSleep);
         }
-
+        sysmode_mgr_ptr->Stop();
         eincHandler.Stop();
         diag_req.Stop();
         fg_mgr.Stop();
         appm_if.Stop();
-
-        mcu_proxy.DeInit();
-
+        sysModeSetImplPtr->Stop();
+        sysModeGetImplPtr->Stop();
         custom_req.Stop();
         update_request_skeleton.Stop();
         supervision.Stop();
-        start_sync.Stop();
+        heart_beat.Stop();
         app_state_collector.Stop();
         shutdown_trigger.Deinit();
-
+        sysModeSetImplPtr->DeInit();
+        sysModeGetImplPtr->DeInit();
         stm::ipc::MessageRouter::getInstance()->Stop();
-#ifdef ECU_EP_MASTER
-        ecu_mode_provider.DeInit();
-#endif
-        soc_mode_interface.DeInit();
-        esm.Stop();
+
+        sysmode_mgr_ptr->Stop();
         launcher.Stop();
         supervision.DeInit();
         // Stop the external interfaces. The interface register themselves with ifm. ifm is

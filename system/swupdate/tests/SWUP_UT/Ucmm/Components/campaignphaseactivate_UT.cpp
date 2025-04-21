@@ -361,7 +361,7 @@ TEST_F(CampaignPhaseActivateTest, vdaDriverApproval_msgerror)
 {
     bool approval_status = true;
     ARATypes::SafetyStatesVectorType safety_states{ARATypes::SafetyStatesType::Safe};
-    auto msgPtr = std::make_unique<VdaDriverApprovalReq>(std::move(approval_status), std::move(safety_states));
+    auto msgPtr = std::make_unique<VdaDriverApprovalReq>(approval_status, std::move(safety_states));
     msgPtr->setErrCode(ErrorCode::InsufficientMemory);
     activate->vdaDriverApproval(*msgPtr);
     sleep(2);

@@ -33,6 +33,12 @@ int EVP_DigestSignUpdate(EVP_MD_CTX *ctx, const void *d, size_t cnt);
 int EVP_DigestSignFinal(EVP_MD_CTX *ctx, unsigned char *sigret, size_t *siglen);
 void EVP_MD_CTX_free(EVP_MD_CTX *ctx);
 EVP_MD_CTX *EVP_MD_CTX_new(void);
+int EVP_MD_size(const EVP_MD *md);
+int EVP_DigestInit_ex(EVP_MD_CTX *ctx, const EVP_MD *type, ENGINE *impl);
+int EVP_DigestUpdate(EVP_MD_CTX *ctx, const void *d, size_t cnt);
+int EVP_DigestFinal_ex(EVP_MD_CTX *ctx, unsigned char *md, unsigned int *s);
+
+
 EVP_PKEY_CTX *EVP_PKEY_CTX_new_id(int id, ENGINE *e);
 void EVP_cleanup();
 void EVP_PKEY_CTX_free(EVP_PKEY_CTX *ctx);
@@ -41,6 +47,8 @@ void EVP_PKEY_free(EVP_PKEY *pkey);
 int EVP_PKEY_keygen_init(EVP_PKEY_CTX *ctx);
 const EVP_CIPHER *EVP_aes_128_cbc(void);
 const EVP_MD *EVP_sha256(void);
+const EVP_MD *EVP_sha512(void);
+
 int EVP_PKEY_verify(EVP_PKEY_CTX *ctx, const unsigned char *sig, size_t siglen,
                     const unsigned char *tbs, size_t tbslen);
 int EVP_PKEY_CTX_set_signature_md(EVP_PKEY_CTX *pkey_ctx, const EVP_MD *md);
@@ -67,6 +75,10 @@ EVP_PKEY *ENGINE_load_public_key(ENGINE *e, const char *key_id,
 class BaseOpenSSLMock {
  public:
     ~BaseOpenSSLMock() = default;
+	
+	virtual int EVP_MD_size(const EVP_MD *md) = 0;
+    virtual int EVP_DigestInit_ex(EVP_MD_CTX *ctx, const EVP_MD *type,
+                                  ENGINE *impl) = 0;
 
     virtual ENGINE *ENGINE_by_id(const char *id) = 0;
     virtual EVP_MD_CTX *EVP_MD_CTX_new(void) = 0;
@@ -95,15 +107,25 @@ class BaseOpenSSLMock {
                                      size_t cnt) = 0;
     virtual int EVP_DigestSignFinal(EVP_MD_CTX *ctx, unsigned char *sigret,
                                     size_t *siglen) = 0;
+    virtual int EVP_DigestUpdate(EVP_MD_CTX *ctx, const void *d,
+                                 size_t cnt) = 0;
+    virtual int EVP_DigestFinal_ex(EVP_MD_CTX *ctx, unsigned char *md,
+                                   unsigned int *s) = 0;
 };
 
 class OpenSSLMock : public BaseOpenSSLMock {
  public:
     OpenSSLMock() = default;
     ~OpenSSLMock() = default;
-
+    MOCK_METHOD(int, EVP_MD_size, (const EVP_MD *md));
+    MOCK_METHOD(int, EVP_DigestInit_ex,
+                (EVP_MD_CTX * ctx, const EVP_MD *type, ENGINE *impl));
     MOCK_METHOD(ENGINE *, ENGINE_by_id, (const char *id));
     MOCK_METHOD(EVP_MD_CTX *, EVP_MD_CTX_new, ());
+    MOCK_METHOD(int, EVP_DigestUpdate,
+                (EVP_MD_CTX * ctx, const void *d, size_t cnt));
+    MOCK_METHOD(int, EVP_DigestFinal_ex,
+                (EVP_MD_CTX * ctx, unsigned char *md, unsigned int *s));
     MOCK_METHOD(EVP_PKEY_CTX *, EVP_PKEY_CTX_new_id, (int id, ENGINE *e));
     MOCK_METHOD(int, EVP_PKEY_verify_init, (EVP_PKEY_CTX * ctx));
     MOCK_METHOD(int, ENGINE_init, (ENGINE * e));

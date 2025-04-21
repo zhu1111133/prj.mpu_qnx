@@ -28,7 +28,7 @@ void EINCHandler::Init()
 {
     _event_loop.Start();
 
-    auto handler = [this] (ara::com::ServiceHandleContainer<EincInterfaceProxy::HandleType> container, ara::com::FindServiceHandle handle) -> void
+    const auto handler = [this] (ara::com::ServiceHandleContainer<EincInterfaceProxy::HandleType> container, ara::com::FindServiceHandle handle) -> void
     {
         std::ignore = handle;
         _event_loop.PostTask(std::bind(&EINCHandler::doFindServiceHandler, this, container));
@@ -173,6 +173,7 @@ void EINCHandler::receiveEINCStatus()
 
 void EINCHandler::doSendEINCMsg(EDomain dest, const std::vector<uint8_t> &msg_pack)
 {
+
     if (msg_pack.empty()) {
         LOG_ERROR << "EINC NO payload, pls check";
         return;
@@ -192,7 +193,15 @@ void EINCHandler::doSendEINCMsg(EDomain dest, const std::vector<uint8_t> &msg_pa
     } else {
         payload.assign(msg_pack.begin()+1, msg_pack.end());
     }
-
+    #if 1
+    if (63 != msg_id)
+    {
+        LOG_INFO << "Send EINC Msg: " << "Domain:" << std::to_string(static_cast<uint8_t>(dest)) << "msgid: " << std::to_string(msg_id) ;
+        for (auto& data : payload) {
+            LOG_INFO << "payload: " << std::to_string(static_cast<int32_t>(data));
+        }
+    }
+    #endif
     if (_state == EincProxyState::OK) {
         _einc_proxy->MethodSendIncDataAsync(static_cast<uint8_t>(dest), LCM_EINC_CHANNEL, msg_id, payload);
         return;

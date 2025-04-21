@@ -44,7 +44,7 @@ CmdLine::Fields CmdLine::getopt(Int32 argc, char** argv)
 {
     Int32 helpflg = 0;
     Int32 errflg = 0;
-    CmdLine::Fields fields;
+    CmdLine::Fields fields{};
 
     constexpr auto usage = []() -> void {
         std::ignore = printf("\t-h             : help\n");

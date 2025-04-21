@@ -1,31 +1,52 @@
 #include "DelayQueue.h"
-
+#include <ctime> 
 
 DelayQueue::DelayQueue()
 {
-
 }
 
-DelayQueue * DelayQueue::createNew()
+DelayQueue *DelayQueue::createNew()
 {
     return new DelayQueue();
 }
 
-void DelayQueue::addTimerTask(ScheduledTask &task)
-{
-    struct timeval now, triggerTime;
-    gettimeofday(&now, nullptr);
-    auto delayMs = task.mTimeInterval;
-    task.mTriggerTime.tv_sec = now.tv_sec + delayMs / 1000;            // 秒
-    task.mTriggerTime.tv_usec = now.tv_usec + (delayMs % 1000) * 1000; // 微秒
+void timespec_to_timeval(const struct timespec &ts, struct timeval &tv) {
+    tv.tv_sec = ts.tv_sec;
+    tv.tv_usec = ts.tv_nsec / 1000; // ns ->millisec
+}
 
-    // 处理微秒进位
+void get_current_time(struct timeval &tv) {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts); 
+    timespec_to_timeval(ts, tv);
+}
+
+void DelayQueue::addTask(ScheduledTask &task)
+{
+    struct timeval now;
+    get_current_time(now);
+    auto delayMs = task.mTimeInterval;
+    task.mTriggerTime.tv_sec = now.tv_sec + delayMs / 1000;            // sec
+    task.mTriggerTime.tv_usec = now.tv_usec + (delayMs % 1000) * 1000; // millisec
+
     if (task.mTriggerTime.tv_usec >= 1000000)
     {
         task.mTriggerTime.tv_sec += task.mTriggerTime.tv_usec / 1000000;
         task.mTriggerTime.tv_usec %= 1000000;
     }
     mTasks.push(task);
+    mTaskMap[task.getTaskToken()] = task;
+}
+
+bool DelayQueue::removeTask(TaskToken token)
+{
+    auto it = mTaskMap.find(token);
+    if (it == mTaskMap.end())
+    {
+        return false;
+    }
+    mTaskMap.erase(it);
+    return true;
 }
 
 struct timeval DelayQueue::timeToNextAlarm()
@@ -33,14 +54,13 @@ struct timeval DelayQueue::timeToNextAlarm()
     struct timeval timeout = {0, 0};
     if (mTasks.empty())
     {
-        timeout.tv_sec = -1; // 队列为空，表示无需等待
+        timeout.tv_sec = -1; // queue is empty
         return timeout;
     }
     struct timeval now;
-    gettimeofday(&now, nullptr);
+    get_current_time(now);
     struct timeval nextTrigger = mTasks.top().mTriggerTime;
 
-    // 计算时间差
     if (timercmp(&now, &nextTrigger, >=))
     {
         timeout.tv_sec = 0;
@@ -53,31 +73,50 @@ struct timeval DelayQueue::timeToNextAlarm()
     return timeout;
 }
 
+// check next task 
+bool DelayQueue::checkTask(const ScheduledTask &task)
+{
+    if (mTaskMap.find(task.getTaskToken()) != mTaskMap.end())
+    {
+        return true;
+    }
+    return false;
+}
+
 void DelayQueue::handleAlarm()
 {
     struct timeval now;
-    gettimeofday(&now, nullptr);
+    get_current_time(now);
     while (!mTasks.empty())
     {
-        ScheduledTask task = mTasks.top(); // 获取队列顶部任务
+        auto task = mTasks.top(); 
+        bool isValid = checkTask(task);
+        if (!isValid)
+        {
+            mTasks.pop();
+            continue;
+        }
         if (timercmp(&now, &task.mTriggerTime, <))
         {
             break;
         }
         if (task.mTimerEvent)
         {
-            task.mTimerEvent->handleEvent();
+            task.mTimerEvent->handleTimeout();
         }
-        task.mTriggerTime.tv_sec += task.mTimeInterval / 1000;            // 周期增加秒
-        task.mTriggerTime.tv_usec += (task.mTimeInterval % 1000) * 1000; // 周期增加微秒
+        task.mTriggerTime.tv_sec += task.mTimeInterval / 1000;           
+        task.mTriggerTime.tv_usec += (task.mTimeInterval % 1000) * 1000;
 
-        // 处理微秒进位
         if (task.mTriggerTime.tv_usec >= 1000000)
         {
             task.mTriggerTime.tv_sec += task.mTriggerTime.tv_usec / 1000000;
             task.mTriggerTime.tv_usec %= 1000000;
         }
-        mTasks.pop(); // 移除旧任务
-        mTasks.push(task);
+        mTasks.pop();
+        if (!task.isOnce()){
+            mTasks.push(task);
+        }
     }
 }
+
+

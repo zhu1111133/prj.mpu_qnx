@@ -8,7 +8,7 @@ DiagOSMStateClient::DiagOSMStateClient()
     , mVecOsmStateNotifiers()
 {
     mVecOsmStateNotifiers.clear();
-    findAndSubscribeToLcm();
+    std::ignore = findAndSubscribeToLcm();
 }
 
 void DiagOSMStateClient::receiveNotifyOsmStateData()
@@ -26,7 +26,7 @@ void DiagOSMStateClient::receiveNotifyOsmStateData()
 
 void DiagOSMStateClient::processOSMStateData(ara::sm::OsmStateType data)
 {
-    DIAG_LOG_I << "data.OsmStateType="<< (uint8_t)data;
+    DIAG_LOG_I << "data.OsmStateType="<< static_cast<uint8_t>(data);
     switch (data)
     {
     case ara::sm::OsmStateType::kOsmPrepareShutdownEntered:

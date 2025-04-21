@@ -17,28 +17,23 @@ namespace stm
     }rbW3SysMgr_RxSiganl_EcuResetType;
 */
 /*reset type */
-constexpr const uint8_t HARD_RESET = 0x01;  /*PRQA S 2300 */
-constexpr const uint8_t SOFT_RESET = 0x00;  /*PRQA S 2300 */
-constexpr const uint8_t INVALID_RESET = 0xFF;   /*PRQA S 2300 */
+constexpr const uint8_t HARD_RESET = 0x01;
+constexpr const uint8_t SOFT_RESET = 0x00;
+constexpr const uint8_t INVALID_RESET = 0xFF;
 
 /*postrun timeout value*/
-constexpr const uint32_t kPostRunTimeoutValue = 7 * 1000uL; /*PRQA S 2300 */
+constexpr const uint32_t kPostRunTimeoutValue = 7 * 1000uL;
 /*prepare shutdown timeout value*/
-constexpr const uint32_t kPrepareShutdownTimeoutValue = 10 * 1000uL;    /*PRQA S 2300 */
+constexpr const uint32_t kPrepareShutdownTimeoutValue = 10 * 1000uL;
 /*machine FG shutdown timeout value*/
-// constexpr const uint32_t kMachineFGShutdownTimeoutValue = 4 * 1000uL;   /*PRQA S 2300 */
-constexpr const uint32_t kMachineFGShutdownTimeoutValue = 14 * 1000uL;   /*PRQA S 2300 */
-constexpr const uint32_t kP2StartTimeoutValue = 2 * 1000uL;   /*PRQA S 2300 */
+constexpr const uint32_t kMachineFGShutdownTimeoutValue = 14 * 1000uL;
+constexpr const uint32_t kP2StartTimeoutValue = 2 * 1000uL;
 
 /*parameter update result timeout value*/
-constexpr const uint32_t kParameterUpdateTimeoutValue = 4 * 1000uL; /*PRQA S 2300 */
+constexpr const uint32_t kParameterUpdateTimeoutValue = 4 * 1000uL;
 /*ecu mode sync timeout value*/
-constexpr const uint32_t kEcuModeSyncTimeoutValue = 60 * 1000uL;    /*PRQA S 2300 */
-template<typename ENUM, typename RET = typename std::underlying_type<ENUM>::type>
-inline constexpr RET Enum2Int(ENUM const value)     /*PRQA S 2000*/
-{
-    return static_cast<RET>(value);
-}
+constexpr const uint32_t kEcuModeSyncTimeoutValue = 60 * 1000uL;
+
 
 struct FunctionGroupCommon
 {
@@ -107,5 +102,8 @@ struct FunctionGroupHlAppFGState
     static constexpr const char *CALIBRATE = "Calibrate";  ///< FG is in state calibrate
 };
 
+constexpr const uint8_t PROXY_MMCU = 0x00;
+constexpr const uint8_t PROXY_SMCU = 0x01;
+constexpr const uint8_t PROXY_SSOC = 0x02;
 } // namespace stm
 #endif // COMMON_GLOBAL_CONFIG_HPP_

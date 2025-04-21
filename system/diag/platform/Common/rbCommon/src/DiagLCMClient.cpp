@@ -1,4 +1,5 @@
-/*PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976*/
+/* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
+/* PRQA S 4212 EOF #RB_DEVIATION_PJ-W3_qacpp_4212 */
 #include "DiagLCMClient.h"
 #include "DiagLog.h"
 #include "DiagType.h"
@@ -13,10 +14,7 @@ std::unique_ptr<ara::sm::sysmode_request::proxy::TriggerInOut_SysModeRequestProx
 std::unique_ptr<ara::sm::proxy::TriggerOut_EcuStateNotifierProxy> DiagLCMClient::m_EcuState_Proxy = nullptr;
 std::unique_ptr<ara::sm::fastsleep_request::proxy::TriggerInOut_FastSleepRequestProxy> DiagLCMClient::m_fastSleepMode_Proxy = nullptr;
 std::unique_ptr<ara::sm::proxy::TriggerIn_Diag_Active_RequestProxy> DiagLCMClient::m_DiagRequestActive_Proxy = nullptr;
-DiagLCMClient::DiagLCMClient()
-    : mVecSysModeNotifiers()
-{
-}
+DiagLCMClient::DiagLCMClient() = default;
 
 DiagLCMClient::~DiagLCMClient()
 {
@@ -256,7 +254,7 @@ void DiagLCMClient::unsubscribeSysMode() const
     }
 }
 
-bool DiagLCMClient::checkModeResult(const ara::sm::EcuModeType& ecuState, ara::sm::SysModeType& targetState) const
+bool DiagLCMClient::checkModeResult(const ara::sm::EcuModeType& ecuState, ara::sm::SysModeType& targetState) const /*PRQA S 4287 #RB_DEVIATION_PJ-W3_qacpp_4287*/ /*PRQA S 4678 #RB_DEVIATION_PJ-W3_qacpp_4678*/
 {
     DIAG_LOG_I << "enter checkModeResult";
     bool ret = false;
@@ -294,7 +292,7 @@ bool DiagLCMClient::checkModeResult(const ara::sm::EcuModeType& ecuState, ara::s
     return ret;
 }
 
-bool DiagLCMClient::getSystemMode(uint8_t& mode)
+bool DiagLCMClient::getSystemMode(uint8_t& mode) /*PRQA S 4287 #RB_DEVIATION_PJ-W3_qacpp_4287*/ /*PRQA S 4678 #RB_DEVIATION_PJ-W3_qacpp_4678*/
 {
     if (!findAndSubscribeEcuState())
     {
@@ -303,7 +301,7 @@ bool DiagLCMClient::getSystemMode(uint8_t& mode)
     }
 
     auto ecuStateFuture = m_EcuState_Proxy->EcuModeTriggerOut.Get();
-    ara::sm::EcuModeType output;
+    ara::sm::EcuModeType output{};
     if(getFutureResult(output, std::move(ecuStateFuture), 20000)) /*PRQA S 3228 ++*/
     {
         const auto res = std::move(output);
@@ -341,34 +339,26 @@ bool DiagLCMClient::setSystemMode(const uint8_t mode)
         DIAG_LOG_D << "RequestData is valid: " << mode;
         const ara::sm::SysModeType req_mode = static_cast<ara::sm::SysModeType>(mode);
 
-        if (ara::sm::SysModeType::kSysModeSWUpdate == req_mode)
+        auto setModeFuture = m_SysMode_Proxy->SysModeRequest.Set(req_mode);
+        ara::sm::SysModeType output = ara::sm::SysModeType::kSysModeReserved;
+        if(getFutureResult(output, std::move(setModeFuture), 20000)) /*PRQA S 3228 ++*/
         {
-            DIAG_LOG_E << "Write(): could not set update mode";
-            ret = false;
-        }
-        else
-        {
-            auto setModeFuture = m_SysMode_Proxy->SysModeRequest.Set(req_mode);
-            ara::sm::SysModeType output = ara::sm::SysModeType::kSysModeReserved;
-            if(getFutureResult(output, std::move(setModeFuture), 20000)) /*PRQA S 3228 ++*/
+            const ara::sm::SysModeType res = output;
+            if (res == req_mode)
             {
-                const ara::sm::SysModeType res = output;
-                if (res == req_mode)
-                {
-                    DIAG_LOG_I << "Write(): SysModeRequest set success";
-                    ret = true;
-                }
-                else
-                {
-                    DIAG_LOG_E << "Write(): SysModeRequest set failure";
-                    ret = false;
-                }
+                DIAG_LOG_I << "Write(): SysModeRequest set success";
+                ret = true;
             }
             else
             {
-                DIAG_LOG_E << "SysModeRequest get timeout";
+                DIAG_LOG_E << "Write(): SysModeRequest set failure";
                 ret = false;
             }
+        }
+        else
+        {
+            DIAG_LOG_E << "SysModeRequest get timeout";
+            ret = false;
         }
     }
     else
@@ -389,7 +379,7 @@ void DiagLCMClient::getEachDamainSystemMode(std::vector<uint8_t>& mode)
     }
 
     auto ecuStateFuture = m_EcuState_Proxy->EcuModeTriggerOut.Get();
-    ara::sm::EcuModeType output;
+    ara::sm::EcuModeType output{};
     if(getFutureResult(output, std::move(ecuStateFuture), 20000)) /*PRQA S 3228 ++*/
     {
         DIAG_LOG_D << "soc mode size is " << output.SysModes.size();
@@ -416,7 +406,7 @@ uint8_t DiagLCMClient::setFastSleepMode()
         return ret;
     }
 
-    const auto mode = ara::sm::FastSleepType::kFastSleepEntry;
+    constexpr auto mode = ara::sm::FastSleepType::kFastSleepEntry;
     auto fastSleepFuture = m_fastSleepMode_Proxy->FastSleepRequest.Set(mode);
     ara::sm::FastSleepType output = ara::sm::FastSleepType::kFastSleepReserved;
     if(getFutureResult(output, std::move(fastSleepFuture), 20000)) /*PRQA S 3228 ++*/

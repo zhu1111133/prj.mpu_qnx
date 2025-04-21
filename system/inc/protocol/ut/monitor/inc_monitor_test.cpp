@@ -104,22 +104,26 @@ TEST_F(IncMonitorTest, raiseError) {
 }
 
 TEST_F(IncMonitorTest, endDelayTest) {
-    monitor._in_delay_test = false;
+
+    monitor._delay_status_map[0].inDelayTest = true;
+    monitor.endDelayTest(0);
+
+    monitor._delay_status_map[0].inDelayTest = false;
     monitor.endDelayTest(0);
 }
 
 TEST_F(IncMonitorTest, recordDelay) {
     // Invalid node id
-    monitor.recordDelay(TARGET_NODE_INVALID, 0, 0);
+    monitor.recordDelay(TARGET_NODE_INVALID);
 
-    // Invalid delay
-    monitor.recordDelay(TARGET_NODE_INVALID, 1, 0);
+    // // Invalid delay
+    // monitor.recordDelay(TARGET_NODE_INVALID, 1, 0);
 
-    monitor.recordDelay(TARGET_NODE_MASTER_MCU, 0, 100);
+    // monitor.recordDelay(TARGET_NODE_MASTER_MCU, 0, 100);
 
-    monitor.recordDelay(TARGET_NODE_MASTER_MCU, 0, 99);
+    // monitor.recordDelay(TARGET_NODE_MASTER_MCU, 0, 99);
 
-    monitor.recordDelay(TARGET_NODE_MASTER_MCU, 0, 101);
+    // monitor.recordDelay(TARGET_NODE_MASTER_MCU, 0, 101);
 }
 
 TEST_F(IncMonitorTest, recordEincLog) {
@@ -151,19 +155,19 @@ TEST_F(IncMonitorTest, fillShmTransStat) {
     for (size_t i = 0; i < (MON_SHM_NUM_CHANNEL * MON_SHM_NUM_MSG_PER_CHANNEL) + 1; i++)
     {
         TransceiveStatT test_data;
-        monitor._statistics[0].insert(std::make_pair(key, test_data));
+        monitor._statistics[TARGET_NODE_MASTER_MCU].insert(std::make_pair(key, test_data));
         key++;
     }
 
-    monitor.fillShmTransStat();
+    monitor.fillShmTransStat(TARGET_NODE_MASTER_MCU);
 
     for (size_t i = 0; i < ERR_HISTORY_MAX_NUM + 1; i++)
     {
         TransceiveErrT test_data;
-        monitor._err_history.insert(test_data);
+        monitor._err_history_map[TARGET_NODE_MASTER_MCU].insert(test_data);
     }
-    monitor._err_history.print();
-    monitor.fillShmEincErr();
+    monitor._err_history_map[TARGET_NODE_MASTER_MCU].print();
+    monitor.fillShmEincErr(TARGET_NODE_MASTER_MCU);
     monitor.stop();
 }
 

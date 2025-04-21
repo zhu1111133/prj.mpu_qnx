@@ -21,7 +21,7 @@ class PowerManager
     , public IMachineFgShutdownStateReceiver
 {
 public:
-    explicit PowerManager(IErrorReporter &error_reporter);
+    PowerManager(IErrorReporter &error_reporter, msg_loop::EventHelper& f_event_helper);
     ~PowerManager() noexcept override
     {
         constexpr uint32_t unused = 0;
@@ -74,7 +74,7 @@ private:
 
 private:
     IErrorReporter &_error_reporter;
-    msg_loop::EventHelper _event_helper;
+    msg_loop::EventHelper& _event_helper;
 
     using OneshotTimer = msg_loop::OneshotTimer<PowerManager>;
     OneshotTimer::Ptr _state_timer{nullptr};

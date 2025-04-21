@@ -31,6 +31,7 @@ using namespace std;
 #include "impl_type_sysinforesult.h"
 #include "impl_type_sysinfo.h"
 #include "impl_type_updateinfo.h"
+#include "impl_type_union_type.h"
 
 namespace ara
 {
@@ -136,6 +137,15 @@ namespace com
     using OutputGetUpdateInfo = struct OutputGetUpdateInfo
     {
         UpdateInfo updateInfo;
+    };
+
+      /** Output structure for GetByDID. **/
+    using OutputGetByDID = struct OutputGetByDID {
+        UNION_Type dataUnion;        
+    };
+    /** Output structure for SetByDID. **/
+    using OutputSetByDID = struct OutputSetByDID {
+        SysInfoResult result;        
     };
 
     class SysInfoInterface

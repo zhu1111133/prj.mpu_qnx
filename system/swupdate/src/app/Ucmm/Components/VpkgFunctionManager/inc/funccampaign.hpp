@@ -46,7 +46,7 @@ public:
     /// Explicit parameterized constructor
     /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
     FuncCampaign(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-        : FunctionBase(paraRef, FuncId::kCampaign, event)
+        : FunctionBase{paraRef, FuncId::kCampaign, event}
         , m_pkgMgr{pkgMgr}
         , m_stepMgr{paraRef}
         , m_subMgr{paraRef}

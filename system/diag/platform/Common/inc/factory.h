@@ -2,7 +2,7 @@
 #define FACTORY_H
 #include <iostream>
 #include <memory>
-
+/* PRQA S 2400 EOF #RB_DEVIATION_PJ-W3_qacpp_2400 */
 template <class BT>
 class FactoryPlant {
 public:

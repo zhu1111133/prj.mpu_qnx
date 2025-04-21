@@ -20,8 +20,7 @@ class PowerManagerTest : public ::testing::Test
 {
 public:
     PowerManagerTest()
-    : epl_reporter{}
-
+    : epl_reporter{}, event_helper{msg_loop::EventId::EventPowerManager}
     {
     }
     ~PowerManagerTest()
@@ -34,7 +33,7 @@ public:
     }
     virtual void SetUp() override
     {
-        power_mgr = new stm::pm::PowerManager(epl_reporter);
+        power_mgr = new stm::pm::PowerManager(epl_reporter, event_helper);
     }
 
     virtual void TearDown() override
@@ -43,6 +42,7 @@ public:
 
 protected:
     stm::pm::TestIErrorReporter epl_reporter;
+    msg_loop::EventHelper event_helper;
     stm::pm::PowerManager* power_mgr;
 };
 

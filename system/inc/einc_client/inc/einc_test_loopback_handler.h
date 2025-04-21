@@ -24,8 +24,7 @@
 #include "com/bosch/wave3/einc/eincinterface_proxy.h"
 #include "com/bosch/wave3/einc/eincinterface_common.h"
 
-#include "einc_monitor_shared.h"
-#include "einc_err_inject_shared.h"
+#include "monitor/inc_monitor_shared.h"
 
 namespace wave3 {
 namespace einc {

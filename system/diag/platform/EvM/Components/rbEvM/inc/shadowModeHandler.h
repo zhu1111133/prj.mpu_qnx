@@ -36,7 +36,7 @@ namespace EvM
 class shadowModeHandler : public shadow::mode::data::skeleton::Svi_ShadowModeDataTransferSkeleton
 {
 private:
-    shadowModeHandler(const ara::com::InstanceIdentifier& f_instance);
+    shadowModeHandler(const ara::com::InstanceIdentifier& f_instance); //PRQA S 2203 #RB_DEVIATION_PJ-W3_qacpp_2203
 
 public:
     ~shadowModeHandler() override = default;

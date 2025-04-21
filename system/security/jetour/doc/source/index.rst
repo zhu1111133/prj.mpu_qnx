@@ -1,4 +1,4 @@
-<Subsystem/Component Name>
+<Subsystem/Security>
 ############################
 
     .. toctree::

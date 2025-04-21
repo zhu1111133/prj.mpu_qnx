@@ -49,7 +49,9 @@ class IncLoggerImpl : public platform::inc::inc_logger
                 break;
             }
             default:
+            {
                 break;
+            }   
         }
     }
 };

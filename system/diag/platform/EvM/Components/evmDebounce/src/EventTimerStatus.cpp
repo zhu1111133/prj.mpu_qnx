@@ -24,17 +24,17 @@ void TimerTaskThread::run()
         while(mDoloop)
         {
             // Acquire lock before accessing mMpTimerTask
-            std::unique_lock<std::mutex> lock(mMtx);
+            std::unique_lock<std::mutex> lock(mMtx);    /*PRQA S 4117 # RB_DEVIATION_PJ-W3_rcma_4117*/
 
             if(mMpTimerTask.empty())
             {
                 break;  // Release lock automatically when going out of scope
             }
 
-            std::vector<int> keyOfTasksDone;
+            std::vector<int32_t> keyOfTasksDone;
 
             // Traverse task list to trigger tasks
-            for(auto iter = mMpTimerTask.begin(); iter != mMpTimerTask.end(); ++iter)
+            for(auto iter = mMpTimerTask.begin(); iter != mMpTimerTask.end(); ++iter) //PRQA S 4687 #RB_DEVIATION_PJ-W3_qacpp_4687
             {
                 if(iter->second.checkAndTrigger())
                 {

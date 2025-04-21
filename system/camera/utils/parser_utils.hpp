@@ -28,12 +28,21 @@ enum class winSysType {
 enum class CameraType {
     HORIZON,
     JTOUR,
+    ZEEKR,
+    DONGFENG,
+};
+
+enum class BoardMode {
+    J6X_TX01,
+    J6X_TX0,
+    J6X_TX1,
 };
 
 enum class BoardType {
-    J6E_TX01,
-    J6E_TX0,
-    J6E_TX1,
+    J6X_BOARD_HORIZON,
+    J6X_BOARD_JTOUR,
+    J6X_BOARD_ZEEKR,
+    J6X_BOARD_DONGFENG,
 };
 
 class option_parser {
@@ -59,6 +68,7 @@ public:
         CAMERA_LIST,
         CAMERA_TYPE,
         BOARD_TYPE,
+        BOARD_MODE,
         MAX_OPTIONS_NUM,
     };
 
@@ -179,8 +189,16 @@ public:
             "--board_type",
             true,
             optionValueType::DOUBLE,
-            (int32_t)BoardType::J6E_TX01,
+            (int32_t)BoardType::J6X_BOARD_JTOUR,
             "--board_type=<n>, you can choose the board type you used",
+            {}
+        },
+        {
+            "--board_mode",
+            true,
+            optionValueType::DOUBLE,
+            (int32_t)BoardMode::J6X_TX01,
+            "--board_mode=<n>, you can choose the board mode you used",
             {}
         }
     };
@@ -188,7 +206,8 @@ public:
     void wait(void);
 
     std::string m_sampleBinpath;
-    std::string m_sampleCfgpath;
+    std::string m_sampleBoardCfgpath;
+    std::string m_sampleCameraCfgpath;
     uint32_t m_totalFrames;
 
     const int32_t info_str_width = 30;

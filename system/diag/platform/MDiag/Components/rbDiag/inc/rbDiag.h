@@ -17,7 +17,7 @@ class DiagServer : public ara::diag::GenericDataIdentifier, ara::diag::GenericRo
 private:
     
     DiagServer(const DiagServer&) = delete;
-    DiagServer& operator=(DiagServer&&) = delete;
+    DiagServer& operator=(const DiagServer&) = delete;
     static DiagServer* mDiagServicePtr;
     std::atomic<bool> invoked_28;               // whether 28 req was handled before
     std::atomic<bool> invoked_85;               // whether 85 req was handled before

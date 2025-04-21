@@ -67,7 +67,8 @@ the content of check_stbmtime.txt as follows:
 */
 void TimesyncHandler::checkStbmTimeConfig(const std::string& path)
 {
-    std::ifstream ifs(path);
+    std::ifstream ifs;
+    ifs.open(path);/*qacpp-6.2.0:4117*/
     if (!ifs.is_open()) {
         mLogger.LogWarn() << path << ", No matched file.";
         return;
@@ -137,7 +138,7 @@ void TimesyncHandler::syncTime2System()
         mLogger.LogWarn() << "send request to MCU at:" << time(nullptr);
 
         std::unique_lock<std::mutex> lck(mtx);
-        if (condVar.wait_until(lck, std::chrono::steady_clock::now() + std::chrono::seconds(this->intervalTime), [&](){
+        if (condVar.wait_until(lck, std::chrono::steady_clock::now() + std::chrono::seconds(this->intervalTime), [this]()->bool{
             return !syncThreadRunning.load(); }))
         {
             return;
@@ -180,10 +181,11 @@ void TimesyncHandler::receiveHandleEvent(const std::vector<uint8_t>& data)
 
     time_t ct = 0;
     time(&ct);
-    const struct tm* localTime = localtime(&ct);
 
-    char timeStr[64]={0};
-    timeStr[63] = '\0';/* qac for qacpp-6.2.0:3137*/
+    struct tm* localTime = nullptr;/*qac for qacpp-6.2.0:4117*/
+    localTime = localtime(&ct);
+
+    char timeStr[64]={'\0'};/* qac for qacpp-6.2.0:3137*/
     strftime(&timeStr[0], sizeof(timeStr), "%Y-%m-%d %H:%M:%S", localTime);/*qac for qacpp-6.2.0:3840*/
 
     struct timespec monotime;

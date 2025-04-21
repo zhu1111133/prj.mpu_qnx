@@ -162,13 +162,13 @@ bool evmIncHandler::sendIncMsg(bool async, uint8_t dest, uint8_t msg_id, const s
         else
         {
             #ifndef UNIT_TEST
-            const auto sendEincDataSync = [this, dest, channel = std::move(channel), msg_id, msg_data]()->bool{
+            const auto sendEincDataSync = [this, dest, channel = channel, msg_id, msg_data]()->bool{
                 int32_t sentLen = -1;
                 int32_t retryCnt = 0;
                 do
                 {
                     auto eincfuture = m_Einc_Proxy->MethodSendIncDataSync(dest, channel, msg_id, msg_data);
-                    com::bosch::wave3::einc::OutputMethodSendIncDataSync output;
+                    com::bosch::wave3::einc::OutputMethodSendIncDataSync output{};
 
                     if(getFutureResult(output, std::move(eincfuture), 50)) /*PRQA S 3228 ++*/
                     {

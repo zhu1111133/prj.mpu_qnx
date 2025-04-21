@@ -25,7 +25,7 @@ Launcher::Launcher(
     msg_loop::EventHelper &event_helper,
     FgStateCollector &fg_state_collector,
     AswLauncher &asw_launcher)
-: IEcuModeEventNotifier()
+: ISysModeObserver()
 , _event_helper{event_helper}
 , _sys_mode{ecu::SysModeType::Reserved}
 , _fg_state_collector{fg_state_collector}
@@ -55,7 +55,7 @@ void Launcher::Init() const
 
     _asw_launcher.Init();
 
-    auto task = [this] () -> void
+    const auto task = [this] () -> void
     {
         _condition_met_helper->Run();
     };
@@ -67,7 +67,7 @@ void Launcher::Stop() const
     _event_helper.Stop();
 }
 
-void Launcher::SyncResult(bool result, ecu::SysModeType sys_mode)
+void Launcher::NotifySyncResult(bool result, ecu::SysModeType sys_mode)
 {
     LOG_DEBUG;
     // ignored
@@ -77,10 +77,10 @@ void Launcher::SyncResult(bool result, ecu::SysModeType sys_mode)
 
 }
 
-void Launcher::SysModeChanged(ecu::SysModeType sys_mode)
+void Launcher::NotifySysModeChanged(ecu::SysModeType sys_mode)
 {
     LOG_DEBUG;
-    auto task = [this, sys_mode] () -> void
+    const auto task = [this, sys_mode] () -> void
     {
         LOG_DEBUG << ecu::SysModeType_Enum_To_String(_sys_mode)
             << " -> "  << ecu::SysModeType_Enum_To_String(sys_mode);
@@ -178,6 +178,12 @@ void Launcher::handleFGStateSetResultMsg(Message &msg)
             {
                 _asw_launcher.sysModeStartResult(false);
             }
+            if (fg_name == FunctionGroupPlatformFG::NAME)
+            {
+                LOG_DEBUG << "| platform start failed ,send platform msg to MCU";
+                ipc::PlatformStartSyncMsg msg(0x00);
+                ipc::MessageRouter::getInstance()->SendMessage(msg);
+            }
         }
     }
     break;
@@ -193,6 +199,13 @@ void Launcher::handleFGStateSetResultMsg(Message &msg)
             if (fg_name == FunctionGroupSysModeFG::NAME)
             {
                 _asw_launcher.sysModeStartResult(true);
+            }
+
+            if ((fg_name == FunctionGroupPlatformFG::NAME) && (fg_state != FunctionGroupCommon::OFF))
+            {
+                LOG_DEBUG << "| platform start successed,send platform msg to MCU";
+                ipc::PlatformStartSyncMsg msg(0x01);
+                ipc::MessageRouter::getInstance()->SendMessage(msg);
             }
         }
     }

@@ -14,7 +14,7 @@
 #include "FaultInjectionManager.h"
 #endif
 
-using namespace bosch::hwmonitor; /*PRQA S 2519,3145,4079 EOF*/
+using namespace bosch::hwmonitor; /*PRQA S 2519,3145,4079,4117 EOF*/
 
 namespace bosch {
 namespace hwmonitor {
@@ -23,12 +23,12 @@ namespace main {
 HWMonitorManager * HWMonitorManager::_ins = nullptr;
 
 HWMonitorManager::HWMonitorManager(IMemoryMonitor *memMonitor,ICpuMonitor *cpuMonitor)
-    : HWMObject("HWMonitorManager")
-    , _stop(false)
-    , _memMonitor(memMonitor)
-    , _cpuMonitor(cpuMonitor)
+    : HWMObject{"HWMonitorManager"}
+    , _stop{false}
+    , _memMonitor{memMonitor}
+    , _cpuMonitor{cpuMonitor}
 #ifdef FAULT_INJECTION
-    , _injectionMgr(nullptr)
+    , _injectionMgr{nullptr}
 #endif
 {
     assert(_ins == nullptr);
@@ -37,7 +37,7 @@ HWMonitorManager::HWMonitorManager(IMemoryMonitor *memMonitor,ICpuMonitor *cpuMo
 }
 
 HWMonitorManager::HWMonitorManager()
-    : HWMonitorManager(new MemoryMonitor(),new CpuMonitor())
+    : HWMonitorManager{new MemoryMonitor(),new CpuMonitor()}
 {}
 
 HWMonitorManager::~HWMonitorManager()
@@ -66,7 +66,7 @@ bool HWMonitorManager::init(const AppContext &cxt)
         }
 #if 0 // here is for Nvidia
         auto r = WARP.epl().w_NvEplInit();
-        if (SS_E_OK != r) {
+        if (SS_ReturnType_t::SS_E_OK != r) {
             LogE() << " Failed to initialize NvEPL. ret: " << r;
             break;
         }
@@ -149,7 +149,7 @@ void HWMonitorManager::exec()
 #ifdef ENABLE_PHM // enable/disable here according to phm module ready status
     using LoopCheckpoints = ara::phm::supervised_entities::loop_if::Checkpoints;
     ara::core::StringView inst_path("Exe_HWMonitor/Exe_HWMonitor_RootSwComponent/Exe_HWMonitor_RootSwComponent/Prototype0");
-    ara::core::InstanceSpecifier loop_if_inst = ara::core::InstanceSpecifier::Create(inst_path).Value();
+    ara::core::InstanceSpecifier loop_if_inst = ara::core::InstanceSpecifier::Create(inst_path).Value(); /* PRQA S 4143 ++ #RB_DEVIATION_qacpp_4143 3rd api, no need to change here */
     ara::phm::SupervisedEntity<LoopCheckpoints> loop_if_0(loop_if_inst);
 #endif
     LogD() << "Begin alive check point reporting ......";

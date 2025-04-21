@@ -79,14 +79,22 @@ std::stringstream& CLogger::getStream() noexcept
 CLogger::~CLogger() noexcept
 {
 
-    m_stream << m_appendix; /*PRQA S 4632 */
+    try {
+        m_stream << m_appendix; /*PRQA S 4632 */
 
-    const std::lock_guard<std::mutex> lock(g_callbackMutex); /*PRQA S 4632 */
-    if (g_callback != nullptr && m_level <= g_minLogLevel)
-    {
-        g_callback(m_context, m_level, m_stream.str()); /*PRQA S 4632 */
+        const std::lock_guard<std::mutex> lock(g_callbackMutex); /*PRQA S 4632 */
+        if (g_callback != nullptr && m_level <= g_minLogLevel)
+        {
+            g_callback(m_context, m_level, m_stream.str()); /*PRQA S 4632 */
+        }
+        // Add the previously calculated appendix.
     }
-    // Add the previously calculated appendix.
+    catch (const std::exception& e) {
+        //std::cerr << e.what() << '\n';
+    }
+    catch (...) {
+        //std::cerr << "Unknown exception caught in destructor.'\n'";
+    }
 }
 
 void log_callback_stdout(std::ostream&      f_stream,
@@ -137,8 +145,7 @@ void log_callback_stdout(std::ostream&      f_stream,
 
     {
         // Protect write to f_stream by a mutex.
-        static std::mutex mutex;      /*PRQA S 2328*/
-        const std::lock_guard<std::mutex> guard(mutex);
+        const std::lock_guard<std::mutex> guard(g_callbackMutex);
         f_stream << prefix << f_message << std::endl;
     }
 }

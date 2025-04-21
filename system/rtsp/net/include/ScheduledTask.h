@@ -5,29 +5,28 @@
 #include "Event.h"
 
 #define MILLION (1000000)
-struct timeval timeval_plus(const timeval& old_val,uint32_t ms);
+struct timeval timeval_plus(const timeval& old_val, uint32_t ms);
+uint64_t generateTaskToken();
+
+using TaskToken = uint64_t;
 
 class ScheduledTask
 {
 public:
-    typedef uint32_t TimeInterval; // 单位 ms 
-    ScheduledTask(TimerEvent *event, TimeInterval val)
-        : mTimerEvent(event), mTimeInterval(val)
-    {
-    }
-    ~ScheduledTask() {}
-    bool operator>(const ScheduledTask &other) const
-    {
-        if (mTriggerTime.tv_sec != other.mTriggerTime.tv_sec)
-        {
-            return mTriggerTime.tv_sec > other.mTriggerTime.tv_sec;
-        }
-        return mTriggerTime.tv_usec > other.mTriggerTime.tv_usec;
-    }
+    typedef uint32_t TimeInterval; // unit ms
+    ScheduledTask() = default;
+    ScheduledTask(TimerEvent* event, TimeInterval val);
+    TaskToken getTaskToken() const;
+    ~ScheduledTask();
+    bool operator>(const ScheduledTask& other) const;
+    inline void setOnceFlag(bool once){mIsOnce = once;}
+    inline bool isOnce(){return mIsOnce;}
     friend class DelayQueue;
-private:
-    TimerEvent *mTimerEvent;
-    struct timeval mTriggerTime;
-    TimeInterval mTimeInterval;
-};
 
+private:
+    TimerEvent*    mTimerEvent;
+    struct timeval mTriggerTime;
+    TimeInterval   mTimeInterval;
+    TaskToken      mTaskToken;
+    bool           mIsOnce = false;
+};

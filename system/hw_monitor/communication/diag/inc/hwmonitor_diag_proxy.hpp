@@ -29,7 +29,7 @@ namespace bosch{
 namespace hwmonitor{
 //namespace communication{
 
-class CommuClient : public common::HWMObject // PRQA S 2118, 2614, 2616, 2617
+class CommuClient : public common::HWMObject // PRQA S 2118, 2614, 2616, 2617, 1800
 {
 public:
     CommuClient();

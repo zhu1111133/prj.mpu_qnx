@@ -13,7 +13,7 @@
 /// ==============================================================================
 
 /// @file         src/app/otaclient/Components/StmRequester/stmrequester.cpp
-/// @brief
+/// @brief53
 /// @copyright    Robert Bosch GmbH 2022
 /// @author       XQU7SGH
 /// @version
@@ -27,7 +27,7 @@ namespace
 {
 inline std::string toString(const ara::sm::SysModeType& sysModeType)
 {
-    std::ostringstream out;
+    std::ostringstream out{};
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
     static bosch::bsw::Map<ara::sm::SysModeType, bosch::bsw::String> sysmodmap =
         {
@@ -49,7 +49,7 @@ inline std::string toString(const ara::sm::SysModeType& sysModeType)
     else {
         out << "need defined in " << __builtin_FILE();
     }
-
+    /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
     return out.str();
 }
 
@@ -86,7 +86,7 @@ using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::com::MsgId;
 
 StmRequester::StmRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
-    : EventService(std::move(eventPtr), "StmRequester")
+    : EventService{std::move(eventPtr), "StmRequester"}
     , m_paraRef{paraRef}
 {
     Log_Debug(m_paraRef.log) << "create StmRequester";
@@ -95,7 +95,7 @@ StmRequester::StmRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     registerEventCallback(MsgId::kFuncSystemReboot,
                           std::bind(&StmRequester::funcSystemRebootReq, this, std::placeholders::_1));
 
-    m_modeType.emplace_back(ModeType::kInvalid);  // soc
+    std::ignore = m_modeType.emplace_back(ModeType::kInvalid);  // soc
 }
 void StmRequester::start()
 {
@@ -342,7 +342,8 @@ void StmRequester::querySystemUpdateMode() /*PRQA S 2755 EOF*/
             Log_Error(m_paraRef.log) << "LCM Mode is not defined, not update or normal";
             break;
         }
-        std::this_thread::sleep_for(std::chrono::seconds(3));
+        // never reach this code now
+        //std::this_thread::sleep_for(std::chrono::seconds(3));
     }
     Log_Info(m_paraRef.log) << "exit querySystemUpdateMode";
 }

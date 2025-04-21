@@ -29,3 +29,10 @@ criticality of the subsystem/SWCDD as identified by the risk management
 and/or SWAD. The use cases will be referenced in later chapters of this
 document (e.g. Dynamic) and can be used as input for test
 specifications.
+
+
+==================================
+Use Case Diagram
+==================================
+
+.. image:: ../img/architecture/_res/use_case.png

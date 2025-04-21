@@ -46,6 +46,10 @@ public:
     {
         return _status == Status::DONE;
     }
+    bool IsProcessing() const
+    {
+        return _status == Status::PROCESSING;
+    }
 private:
     void timeoutRetry();
 private:

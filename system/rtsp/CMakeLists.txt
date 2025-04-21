@@ -30,7 +30,6 @@ file(GLOB SOURCES
     UsageEnvironment/*.cpp
 )
 
-# 添加包含目录
 include_directories(
     media/include
     net/include
@@ -58,7 +57,7 @@ target_link_libraries(rtsp_client_demo rtsp)
 #install header file
 set(LIBRTSP_INSTALL_ARM $ENV{DEPLOY_ASW_DIR}/bsw_arm64)
 #install so 
-set(LIBRTSP_PATH $ENV{OUTPUT_HBROOTFS_DIR}/../build/boschadpter/packages/rtsp/)
+set(LIBRTSP_PATH $ENV{OUTPUT_BUILD_DIR}/boschadpter/packages/rtsp/)
 
 # get file list
 file(GLOB NET_FILES net/include/*)

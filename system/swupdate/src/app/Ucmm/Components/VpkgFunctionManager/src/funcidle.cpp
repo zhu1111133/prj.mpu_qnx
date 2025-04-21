@@ -21,7 +21,6 @@
 
 #include "funcidle.hpp"
 #include "event.hpp"
-#include "message_fun.hpp"
 
 namespace bosch
 {

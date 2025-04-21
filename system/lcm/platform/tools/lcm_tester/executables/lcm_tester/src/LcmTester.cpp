@@ -9,6 +9,7 @@
 
 #include "logging.hpp"
 
+
 #define LOG_TAG "Lcm_Tester"
 #define LOG_ERROR stm::ScopedCout(LOG_TAG)
 #define LOG_INFO stm::ScopedCout(LOG_TAG)
@@ -27,6 +28,14 @@ const std::map<std::string, std::function<std::unique_ptr<ICommand<LcmTester>>(L
     {Cmd_Update_Session,    [](LcmTester *tester){ return createCmd<UpdateSessionCmd>(tester); }},   // update_session set 
     {Cmd_Custom_Reset,      [](LcmTester *tester){ return createCmd<CustomResetCmd>(tester); }},     // custom_reset set 
     {Cmd_Diag_Active,       [](LcmTester *tester){ return createCmd<DiagActiveCmd>(tester); }},      // diag_active set 
+    {Cmd_Diag_Reset_Request,       [](LcmTester *tester){ return createCmd<DiagResetRequestCmd>(tester); }},      // diag_active set 
+};
+
+const std::map<std::string, ara::sm::diagResetType> map_string2ResetType
+{
+    {"1101",ara::sm::diagResetType::Soft_Reset },
+    {"1103",ara::sm::diagResetType::HardReset},
+    {"InvalidReset",ara::sm::diagResetType::Invalid_Reset},
 };
 
 LcmTester::LcmTester()
@@ -108,8 +117,11 @@ bool LcmTester::GetECUState()
     if (ara::core::future_status::kReady == future.wait_for(std::chrono::seconds(3))) {
         LOG_INFO << "Get ECU Mode ok";
         auto res = future.get();
-        LOG_INFO << "master SOC mode : "<< CSysModeHelper::SysMode2Str(res.SysModes[0]);
-        LOG_INFO << "------------------- " ;
+
+        for (size_t index = 0; index < res.SysModes.size(); ++index) {
+            LOG_INFO << "index: " << std::to_string(index) << "mode: " << CSysModeHelper::SysMode2Str(res.SysModes[index]) << " ";
+        }
+        LOG_INFO << "\n------------------- ";
 
         return true;
     } else {
@@ -151,6 +163,50 @@ bool LcmTester::DiagActiveRequest()
 {
     log_info << " DiagActiveRequest";
     _core.DiagActiveRequest();
+    return true;
+}
+
+ara::sm::diagResetType LcmTester::Str2ResetType(const std::string& f_ResetStr)
+{
+    auto it = map_string2ResetType.find(f_ResetStr);
+    if (it != map_string2ResetType.end()) {
+        return it->second; // Key exists
+    } else {
+        // Handle the case where the key is not found
+        return ara::sm::diagResetType::Invalid_Reset;
+    }
+}
+
+bool LcmTester::DiagResetRequest(const std::string &reset_Type)
+{
+    log_info << " DiagResetRequest " << reset_Type;
+
+    if (map_string2ResetType.find(reset_Type) != map_string2ResetType.end()) {
+         LOG_INFO << reset_Type << " is in the map.";
+    } else {
+         LOG_INFO << reset_Type << " is not in the map.";
+         return false;
+    }
+
+    ara::sm::diagResetType ara_reset_type = Str2ResetType(reset_Type);
+
+    auto future = _core.DiagResetRequest(ara_reset_type);
+
+    if (ara::core::future_status::kReady == future.wait_for(std::chrono::seconds(3))) {
+        ara::sm::OutputDiagResetRequest result = future.get();
+        ara::sm::retValuetype soc_mode_set_result = result.retVal; // Access the retVal member
+        if (soc_mode_set_result == ara::sm::retValuetype::Accept) {
+            LOG_INFO << ">>>>>DiagResetRequest : " << reset_Type << " ::success";
+            return true;
+        } else {
+            LOG_ERROR << ">>>>>>DiagResetRequest : " << reset_Type << " ::failure";
+            return false;
+        }
+    } else {
+        LOG_ERROR << ">>>>>>DiagResetRequest : " << reset_Type << " ::timeout";
+        return false;
+    }
+
     return true;
 }
 

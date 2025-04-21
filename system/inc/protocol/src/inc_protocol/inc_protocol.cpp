@@ -64,6 +64,13 @@ int32_t inc_protocol::sendSync(uint8_t node_id, uint8_t ch_id, const void* data_
     }
 }
 
+#ifdef INJECT_FAULT
+void inc_protocol::faultInject(uint8_t node_id, uint8_t ch_id, bool trans_direction, bool sync_status, int32_t fault)
+{
+    IncRouter::getInstance()->faultInject(node_id, ch_id, trans_direction, sync_status, fault);
+}
+#endif
+
 
 }
 }

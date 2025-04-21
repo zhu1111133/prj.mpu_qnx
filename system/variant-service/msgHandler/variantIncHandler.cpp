@@ -36,9 +36,9 @@ bool variantIncHandler::findAndSubscribeToEinc()
     bool ret{false};
     if (m_Einc_Proxy == nullptr)
     {
-        ara::com::InstanceIdentifier insIden(wave3::einc::INST_IDENTIFIER_SYSTEM_INFO);
+        const ara::com::InstanceIdentifier insIden(wave3::einc::INST_IDENTIFIER_SYSTEM_INFO);
         // TODO will give true id
-        auto serviceHandlesResult = com::bosch::wave3::einc::proxy::EincInterfaceProxy::FindService(insIden);
+        const auto serviceHandlesResult = com::bosch::wave3::einc::proxy::EincInterfaceProxy::FindService(insIden);
         if (serviceHandlesResult.HasValue())
         {
             auto serviceHandles = serviceHandlesResult.Value();
@@ -50,15 +50,15 @@ bool variantIncHandler::findAndSubscribeToEinc()
                 //m_Einc_Proxy->EventIncData.SetReceiveHandler(
                 //static_cast<ara::com::EventReceiveHandler>(std::bind(&variantIncHandler::receiveIncMsg, this)));
                 std::ignore = m_Einc_Proxy->EventIncData.Subscribe(5);
-                std::ignore = m_Einc_Proxy->EventIncData.SetReceiveHandler([=]() { variantIncHandler::receiveIncMsg(); }); /*PRQA S 3881 EOF*/
+                std::ignore = m_Einc_Proxy->EventIncData.SetReceiveHandler([this]() { variantIncHandler::receiveIncMsg(); }); /*PRQA S 3881 EOF*/
 
                 //m_Einc_Proxy->EventIncData.Subscribe(1);
                 //m_Einc_Proxy->EventIncData.SetReceiveHandler(
                 //static_cast<ara::com::EventReceiveHandler>(std::bind(&variantIncHandler::receiveIncStatus, this)));
                 std::ignore = m_Einc_Proxy->EventIncStatus.Subscribe(5);
-                std::ignore = m_Einc_Proxy->EventIncStatus.SetReceiveHandler([=]() { variantIncHandler::receiveIncStatus(); });
+                std::ignore = m_Einc_Proxy->EventIncStatus.SetReceiveHandler([this]() { variantIncHandler::receiveIncStatus(); });
 
-                ara::com::SubscriptionState subscriptionState = m_Einc_Proxy->EventIncData.GetSubscriptionState();
+                const ara::com::SubscriptionState subscriptionState = m_Einc_Proxy->EventIncData.GetSubscriptionState();
                 if(subscriptionState == ara::com::SubscriptionState::kNotSubscribed) {
                     m_logger.LogInfo() << "service found substate: 'kNotSubscribed'";
                 } else if (subscriptionState == ara::com::SubscriptionState::kSubscriptionPending) {
@@ -87,7 +87,7 @@ bool variantIncHandler::findAndSubscribeToEinc()
 /*PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009*/
 void variantIncHandler::receiveIncMsg()
 {
-    auto result = m_Einc_Proxy->EventIncData.GetNewSamples([this](const ara::com::SamplePtr<const IncData> l_samples) {
+    const auto result = m_Einc_Proxy->EventIncData.GetNewSamples([this](const ara::com::SamplePtr<const IncData> l_samples) {
         // log the inc data
         m_logger.LogInfo() << "Received Inc data : ";
         processIncMsg(*l_samples);
@@ -101,7 +101,7 @@ void variantIncHandler::receiveIncMsg()
 
 void variantIncHandler::receiveIncStatus()
 {
-    auto result = m_Einc_Proxy->EventIncStatus.GetNewSamples([this](const ara::com::SamplePtr<const IncStatus> l_samples) {
+    const auto result = m_Einc_Proxy->EventIncStatus.GetNewSamples([this](const ara::com::SamplePtr<const IncStatus> l_samples) {
         // log the inc status
         m_logger.LogDebug() << "Received Inc status : " << l_samples->inc_status;
     });
@@ -159,7 +159,7 @@ bool variantIncHandler::sendIncMsg(bool async, uint8_t dest, uint8_t msg_id, con
         {
             m_logger.LogInfo() << "send inc msg Sync";
             auto result = m_Einc_Proxy->MethodSendIncDataSync(dest, channel, msg_id, msg_data);
-            auto output = result.get(); /*PRQA S 0469 EOF*/
+            const auto output = result.get(); /*PRQA S 0469 EOF*/
             if (output.res == 0)
             {
                 ret = true;

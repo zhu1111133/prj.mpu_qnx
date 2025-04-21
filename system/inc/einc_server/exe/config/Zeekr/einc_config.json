@@ -32,8 +32,8 @@
         "SourceSyncPort" : 34519,
 
         "TargetIP": "10.43.0.148",
-        "TargetAsyncPort": 34517,
-        "TargetSyncPort": 34519
+        "TargetAsyncPort": 34521,
+        "TargetSyncPort": 34522
       }
 
     }

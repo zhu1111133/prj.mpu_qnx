@@ -1,8 +1,9 @@
 #include "DiagUtilities.h"
-#include <cstring>
+//#include <cstring>
 #include <iomanip>
 #include <sstream>
 #include <vector>
+#include <stdint.h>
 /*PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976*/
 namespace Diag
 {
@@ -91,11 +92,11 @@ bool Diag::isValidString(const char* ptr, const size_t size)
 
     while (index < size)
     {
-        if (*(ptr + index) == '\0')
+        if (*(ptr + index) == '\0') //PRQA S 3705 #RB_DEVIATION_PJ-W3_qacpp_3705
         {
             nought_flag = true;
         }
-        else if ((*(ptr + index) < ASCII_SP) || (*(ptr + index) > ASCII_DEL))
+        else if ((*(ptr + index) < ASCII_SP) || (*(ptr + index) > ASCII_DEL)) //PRQA S 3705 #RB_DEVIATION_PJ-W3_qacpp_3705
         {
             return false;
         }
@@ -141,7 +142,7 @@ std::string Diag::bin2hexstr(char const* f_pData, size_t f_DataLength, bool f_Ad
     returnValue << std::hex;
     for (size_t currentIndex{0U}; (currentIndex < f_DataLength) && (currentIndex < maxLength); ++currentIndex)
     {
-        returnValue << " " << std::setw(HEX_STR_LEN) << std::setfill('0') << static_cast<int>(f_pData[currentIndex]);
+        returnValue << " " << std::setw(HEX_STR_LEN) << std::setfill('0') << static_cast<int32_t>(f_pData[currentIndex]);
     }
 
     return returnValue.str();
@@ -168,9 +169,9 @@ std::string Diag::bin2hexstr(const std::vector<uint8_t>& f_Data, bool f_AddHexPr
     }
 
     returnValue << std::hex;
-    for (size_t currentIndex{0U}; currentIndex < f_Data.size(); ++currentIndex)
+    for (size_t currentIndex{0U}; currentIndex < f_Data.size(); ++currentIndex) //PRQA S 4687 #RB_DEVIATION_PJ-W3_qacpp_4687
     {
-        returnValue << std::setw(HEX_STR_LEN) << std::setfill('0') << static_cast<int>(f_Data[currentIndex]);
+        returnValue << std::setw(HEX_STR_LEN) << std::setfill('0') << static_cast<int32_t>(f_Data[currentIndex]);
     }
 
     return returnValue.str();
@@ -484,7 +485,7 @@ std::string Diag::hexDataToHexString(std::vector<uint8_t>& data_vec, size_t data
     std::stringstream str_stream;
     for (size_t i = 0; i < data_size; i++)
     {
-        str_stream << "0x" << std::hex << std::setw(2) << std::setfill('0') << (int)data_vec[i] << " ";
+        str_stream << "0x" << std::hex << std::setw(2) << std::setfill('0') << static_cast<int32_t>(data_vec[i]) << " ";
     }
     return str_stream.str();
 }

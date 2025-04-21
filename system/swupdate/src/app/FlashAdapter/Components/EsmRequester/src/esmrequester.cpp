@@ -61,8 +61,8 @@ using swupdate::com::Message;
 using swupdate::log::Logger;
 
 EsmRequester::EsmRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
-    : EventService(std::move(eventPtr), "EsmRequester")
-    , RequesterBase(paraRef.log, ota_const::ESM_PROXY_NAME)
+    : EventService{std::move(eventPtr), "EsmRequester"}
+    , RequesterBase{paraRef.log, ota_const::ESM_PROXY_NAME}
     , m_paraRef{paraRef}
 {
     Log_Debug(m_paraRef.log) << "create EsmRequester";
@@ -196,6 +196,7 @@ void EsmRequester::funcSwitchFwUpdateReq(Message& msg)
 
     if (swupdate::utl::fileExists(reqmsg->getPackagePath())) {
         Log_Info(m_paraRef.log) << "Start SwitchFwUpdate :" << reqmsg->getPackagePath();
+        /* PRQA S 3803 EOF #RB_DEVIATION_PJ-W3_qacpp_3803 */
         m_araproxy->SwitchFwUpdate(reqmsg->getPackagePath());
         Log_Debug(m_paraRef.log) << "End SwitchFwUpdate :" << reqmsg->getPackagePath();
     }

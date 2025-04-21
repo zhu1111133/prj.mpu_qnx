@@ -27,13 +27,16 @@ public:
         return instance;
     }
     bool queryPocStatus(PD_CAMERA_POWER_STATUS& status);
-    bool queryGPIOStatus(PD_CAMERA_GPIO_RESULT& result);
+    bool queryGPIOStatus(PD_CAMERA_GPIO_RESULT& gpioStatus);
 
     bool queryDumpResult(PD_CAMERA_ID cameraId, PD_CAMERA_RESULT& result);
-    bool dumpCameraYuv(PD_CAMERA_ID cameraId, PD_CAMERA_RESULT& result, string& path);
-    bool deleteCameraYuv(string path, PD_CAMERA_RESULT& result);
+    bool dumpCameraYuv(PD_CAMERA_ID cameraId, PD_CAMERA_RESULT& dump_result, string& path);
+    bool deleteCameraYuv(string path, PD_CAMERA_RESULT& delResult);
     //For Camera Test Interface
-    bool dumpCameraYuv(CAMERA_TEST_ID  cameraId, CAMERA_TEST_RESULT & result, string& path);
+    bool dumpCameraYuv(CAMERA_TEST_ID cameraId, CAMERA_TEST_RESULT& dump_result, string& path);
+    void GetSerDesPinStatus(std::vector<uint8_t>& status);
+    void GetFrameLostInfo(std::vector<CAMERA_TEST_RESULT>& result);
+    void GetFrameRateInfo(std::vector<CAMERA_TEST_RESULT>& result);
 };
 } // namespace proxy
 } // namespace rbcommon

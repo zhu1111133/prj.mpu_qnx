@@ -22,13 +22,7 @@
 #include "tar.hpp"
 #include "tarwrapper.hpp"
 
-#if defined(LINUX_X86_64) || defined(LINUX_AARCH64)
 #include <cassert>
-#endif
-
-#if defined(QNX_AARCH64)
-#include <assert.h>
-#endif
 
 namespace bosch
 {

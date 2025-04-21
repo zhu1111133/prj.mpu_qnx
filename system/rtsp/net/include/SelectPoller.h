@@ -12,18 +12,22 @@
 class Poller
 {
 public:
-    virtual ~Poller(){}
+    virtual ~Poller()
+    {
+    }
 
-    virtual bool addIOEvent(IOEvent* event) = 0;
+    virtual bool addIOEvent(IOEvent* event)    = 0;
     virtual bool updateIOEvent(IOEvent* event) = 0;
     virtual bool removeIOEvent(IOEvent* event) = 0;
 
 protected:
-    Poller(){}
+    Poller()
+    {
+    }
 
 protected:
     typedef std::map<int, IOEvent*> IOEventMap;
-    IOEventMap mEventMap;
+    IOEventMap                      mEventMap;
 };
 
 class SelectPoller : public Poller
@@ -36,12 +40,12 @@ public:
     virtual bool addIOEvent(IOEvent* event);
     virtual bool updateIOEvent(IOEvent* event);
     virtual bool removeIOEvent(IOEvent* event);
-    void handleEvent(DelayQueue & queue);
+    void         handleEvent(DelayQueue& queue);
 
 private:
-    fd_set mReadSet;
-    fd_set mWriteSet;
-    fd_set mExceptionSet;
-    int mMaxNumSockets;
+    fd_set                mReadSet;
+    fd_set                mWriteSet;
+    fd_set                mExceptionSet;
+    int                   mMaxNumSockets;
     std::vector<IOEvent*> mEvents;
 };

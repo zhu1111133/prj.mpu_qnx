@@ -339,6 +339,24 @@ public:
 
 //STRING of type string  
 
+
+
+
+
+//STRING of type string  
+
+
+
+
+
+//STRING of type string  
+
+
+
+
+
+//STRING of type string  
+
     //STRUCTURE of type SysInfo
     uint32_t computeSerializedSize(const SysInfo* objectp){
         static_cast<void>(objectp);
@@ -358,6 +376,9 @@ public:
         length = length + computeSerializedSize(&(objectp->hardwareNumber));  //STRING
         length = length + computeSerializedSize(&(objectp->pcba_dmc));  //STRING
         length = length + computeSerializedSize(&(objectp->pcba_dmc_slave));  //STRING
+        length = length + computeSerializedSize(&(objectp->socVariant));  //STRING
+        length = length + computeSerializedSize(&(objectp->versionHDMap));  //STRING
+        length = length + computeSerializedSize(&(objectp->internalBuildId));  //STRING
         return length;
     }
 
@@ -720,6 +741,81 @@ public:
 
         targetbuffer += length;
         total_written += length;
+        //serialize STRING of type string
+        length = computeSerializedSize(&(objectp->socVariant));  //obvious optimization possibility for very deep objects: cache that information
+        if((length + total_written) > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        //only for debugging std::cout<< "serialize"<<"socVariant"<<std::endl;
+        if (!(serialize(targetbuffer, length, &(objectp->socVariant))))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        //only for debugging std::cout<< "serialize"<<"socVariant"<<good<<std::endl;
+
+        targetbuffer += length;
+        total_written += length;
+        //serialize STRING of type string
+        length = computeSerializedSize(&(objectp->versionHDMap));  //obvious optimization possibility for very deep objects: cache that information
+        if((length + total_written) > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        //only for debugging std::cout<< "serialize"<<"versionHDMap"<<std::endl;
+        if (!(serialize(targetbuffer, length, &(objectp->versionHDMap))))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        //only for debugging std::cout<< "serialize"<<"versionHDMap"<<good<<std::endl;
+
+        targetbuffer += length;
+        total_written += length;
+        //serialize STRING of type string
+        length = computeSerializedSize(&(objectp->internalBuildId));  //obvious optimization possibility for very deep objects: cache that information
+        if((length + total_written) > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        //only for debugging std::cout<< "serialize"<<"internalBuildId"<<std::endl;
+        if (!(serialize(targetbuffer, length, &(objectp->internalBuildId))))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        //only for debugging std::cout<< "serialize"<<"internalBuildId"<<good<<std::endl;
+
+        targetbuffer += length;
+        total_written += length;
         
         if(sizeStructLengthField > 0U)
         {
@@ -903,6 +999,21 @@ public:
 
 
 //STRING of type string  
+
+
+
+
+//STRING of type string  
+
+
+
+
+//STRING of type string  
+
+
+
+
+//STRING of type string  
     //STRUCTURE of type SysInfo
     bool deserialize(const uint8_t* receivebuffer, uint32_t length, SysInfo* objectp, uint32_t* readbytes){
         static_cast<void>(objectp);
@@ -1042,6 +1153,36 @@ public:
         }
         readlength += subreadbytes;
         if(!deserialize(&receivebuffer[readlength], length - readlength, &(objectp->pcba_dmc_slave), &subreadbytes))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        readlength += subreadbytes;
+        if(!deserialize(&receivebuffer[readlength], length - readlength, &(objectp->socVariant), &subreadbytes))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        readlength += subreadbytes;
+        if(!deserialize(&receivebuffer[readlength], length - readlength, &(objectp->versionHDMap), &subreadbytes))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        readlength += subreadbytes;
+        if(!deserialize(&receivebuffer[readlength], length - readlength, &(objectp->internalBuildId), &subreadbytes))
         {
             std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
             std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
@@ -1284,6 +1425,24 @@ public:
 
 //STRING of type string  
 
+
+
+
+
+//STRING of type string  
+
+
+
+
+
+//STRING of type string  
+
+
+
+
+
+//STRING of type string  
+
     //STRUCTURE of type SysInfo
     uint32_t computeSerializedSize(const SysInfo* objectp){
         static_cast<void>(objectp);
@@ -1303,6 +1462,9 @@ public:
         length = length + computeSerializedSize(&(objectp->hardwareNumber));  //STRING
         length = length + computeSerializedSize(&(objectp->pcba_dmc));  //STRING
         length = length + computeSerializedSize(&(objectp->pcba_dmc_slave));  //STRING
+        length = length + computeSerializedSize(&(objectp->socVariant));  //STRING
+        length = length + computeSerializedSize(&(objectp->versionHDMap));  //STRING
+        length = length + computeSerializedSize(&(objectp->internalBuildId));  //STRING
         return length;
     }
 
@@ -1665,6 +1827,81 @@ public:
 
         targetbuffer += length;
         total_written += length;
+        //serialize STRING of type string
+        length = computeSerializedSize(&(objectp->socVariant));  //obvious optimization possibility for very deep objects: cache that information
+        if((length + total_written) > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        //only for debugging std::cout<< "serialize"<<"socVariant"<<std::endl;
+        if (!(serialize(targetbuffer, length, &(objectp->socVariant))))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        //only for debugging std::cout<< "serialize"<<"socVariant"<<good<<std::endl;
+
+        targetbuffer += length;
+        total_written += length;
+        //serialize STRING of type string
+        length = computeSerializedSize(&(objectp->versionHDMap));  //obvious optimization possibility for very deep objects: cache that information
+        if((length + total_written) > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        //only for debugging std::cout<< "serialize"<<"versionHDMap"<<std::endl;
+        if (!(serialize(targetbuffer, length, &(objectp->versionHDMap))))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        //only for debugging std::cout<< "serialize"<<"versionHDMap"<<good<<std::endl;
+
+        targetbuffer += length;
+        total_written += length;
+        //serialize STRING of type string
+        length = computeSerializedSize(&(objectp->internalBuildId));  //obvious optimization possibility for very deep objects: cache that information
+        if((length + total_written) > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        //only for debugging std::cout<< "serialize"<<"internalBuildId"<<std::endl;
+        if (!(serialize(targetbuffer, length, &(objectp->internalBuildId))))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        //only for debugging std::cout<< "serialize"<<"internalBuildId"<<good<<std::endl;
+
+        targetbuffer += length;
+        total_written += length;
         
         if(sizeStructLengthField > 0U)
         {
@@ -1848,6 +2085,21 @@ public:
 
 
 //STRING of type string  
+
+
+
+
+//STRING of type string  
+
+
+
+
+//STRING of type string  
+
+
+
+
+//STRING of type string  
     //STRUCTURE of type SysInfo
     bool deserialize(const uint8_t* receivebuffer, uint32_t length, SysInfo* objectp, uint32_t* readbytes){
         static_cast<void>(objectp);
@@ -1987,6 +2239,36 @@ public:
         }
         readlength += subreadbytes;
         if(!deserialize(&receivebuffer[readlength], length - readlength, &(objectp->pcba_dmc_slave), &subreadbytes))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        readlength += subreadbytes;
+        if(!deserialize(&receivebuffer[readlength], length - readlength, &(objectp->socVariant), &subreadbytes))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        readlength += subreadbytes;
+        if(!deserialize(&receivebuffer[readlength], length - readlength, &(objectp->versionHDMap), &subreadbytes))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        readlength += subreadbytes;
+        if(!deserialize(&receivebuffer[readlength], length - readlength, &(objectp->internalBuildId), &subreadbytes))
         {
             std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
             std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
@@ -2382,6 +2664,393 @@ public:
 // Deserializer for result
 
 class Deserializer_SetSparePartNumber_result : public ::com::serializer::IDeserializer<SysInfoResult>
+{
+public:
+         
+
+
+//VALUE of type SysInfoResult with value type SysInfoResult  
+
+    bool deserialize(const uint8_t* receivebuffer, uint32_t length, SysInfoResult* objectp, uint32_t* readbytes){
+        static_cast<void>(objectp);
+        const uint32_t typeSize = static_cast<uint32_t>(sizeof(SysInfoResult));
+        
+        if(length < typeSize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        static_cast<void>(memcpy(objectp, receivebuffer, typeSize));
+        //only for debugging std::cout << "DESERIALIZE " << "SysInfoResult" << std::endl;
+        *readbytes = typeSize;
+        return true;
+    }
+ 
+};
+//_____________________________________
+//_____________________________________
+// Serializer for softwarePartNumber
+
+class Serializer_GetSoftwarePartNumber_softwarePartNumber : public ::com::serializer::ISerializer<string>
+{
+public:
+         
+
+
+
+//STRING of type string  
+    
+    uint32_t computeSerializedSize(const string* objectp){
+        static_cast<void>(objectp);
+        uint32_t length = 0U;
+
+        //string length field size 
+        length += sizeStringLengthField;
+        
+        length += 3U; //utf-8 BOM (2/4 for other coding types)        
+        //data length
+        length = length + static_cast<uint32_t>(objectp->size()) + 1U; //terminating 0-byte added (check for other coding types)
+
+        return length;
+    }
+
+    //In order to serialize we have to know where to put the serialized data, how much data can be written there
+    // and what to serialize; the return value is the success of the serialization (true = success, false = something went wrong)
+    bool serialize(uint8_t* targetbuffer, uint32_t maxsize, const string* objectp){
+        static_cast<void>(objectp);
+        uint32_t length;
+        uint32_t total_written = 0U;
+        bool good = true;
+
+        length = static_cast<uint32_t>(objectp->size()) + 1U; //this length will later be used, thus compare it with the available buffer-size, terminating 0-byte added
+        //utf-8:
+        uint32_t bomsize = 3U;        
+        length += bomsize; //bomsize is included in the length
+        if((length + sizeStringLengthField) > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed - targetbuffer is not large enough"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        if (length > (0xFFFFFFFFUL >> (32U - (sizeStringLengthField * 8U))))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed - size of string does not fit in lengthField"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+
+        writeLengthField(sizeStringLengthField, length, targetbuffer);
+        targetbuffer += sizeStringLengthField;
+        total_written += sizeStringLengthField;
+        
+        //utf-8 BOM
+        *targetbuffer = 239U;
+        targetbuffer = &targetbuffer[1];
+        total_written++;
+        *targetbuffer = 187U;
+        targetbuffer = &targetbuffer[1];
+        total_written++;
+        *targetbuffer = 191U;
+        targetbuffer = &targetbuffer[1];
+        total_written++;
+        
+        static_cast<void>(memcpy(targetbuffer, objectp->data(), (length - bomsize)));
+        targetbuffer += (length - bomsize);
+        total_written += (length - bomsize);
+
+        //only for debugging std::cout<< "SERIALIZE "<<"string"<< std::endl;
+        return good;
+    }
+
+ 
+};
+//_____________________________________
+//_____________________________________
+// Deserializer for softwarePartNumber
+
+class Deserializer_GetSoftwarePartNumber_softwarePartNumber : public ::com::serializer::IDeserializer<string>
+{
+public:
+         
+
+
+
+//STRING of type string  
+
+    bool deserialize(const uint8_t* receivebuffer, uint32_t length, string* objectp, uint32_t* readbytes){
+        static_cast<void>(objectp);
+        uint32_t readlength = 0U;
+        
+        //utf-8:
+        uint32_t bomsize = 3U;        
+        if(length < (sizeStringLengthField + bomsize + 1U))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        uint32_t stringlength = 0U;
+        readLengthField(sizeStringLengthField, stringlength, receivebuffer);
+        readlength += sizeStringLengthField;
+        
+        //check utf-8 BOM:
+        if((receivebuffer[readlength] != 239U)||(receivebuffer[readlength + 1U] != 187U)||(receivebuffer[readlength + 2U] != 191U))
+        {
+            std::cout << "utf-8 BOM wrong.\n";
+            return false;
+        }
+        
+        readlength += bomsize;
+        stringlength -= bomsize; //bomsize is included in the length
+        
+        //Check if string-length fits into buffer:
+        if(length < (readlength + stringlength))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        
+        //check null-termination utf-8 (encoding-specific, one or two null-characters needed)
+        if((receivebuffer[stringlength + readlength - 1U]) != 0U)
+        {
+            std::cout << "Received string not properly terminated.\n";
+            return false;
+        }
+        
+        //We already know that there is a null-termination within buffer size string might be shorter if there is an earlier \0
+        static_cast<void>(objectp->assign(static_cast<const char*>(static_cast<const void*>(&receivebuffer[readlength]))));
+        readlength += stringlength;
+        
+        //only for debugging std::cout << "DESERIALIZE " << "string" << std::endl;
+        *readbytes = readlength;
+        return true;
+    }
+ 
+};
+//_____________________________________
+//_____________________________________
+// Serializer for softwarePartNumber
+
+class Serializer_SetSoftwarePartNumber_softwarePartNumber : public ::com::serializer::ISerializer<string>
+{
+public:
+         
+
+
+
+//STRING of type string  
+    
+    uint32_t computeSerializedSize(const string* objectp){
+        static_cast<void>(objectp);
+        uint32_t length = 0U;
+
+        //string length field size 
+        length += sizeStringLengthField;
+        
+        length += 3U; //utf-8 BOM (2/4 for other coding types)        
+        //data length
+        length = length + static_cast<uint32_t>(objectp->size()) + 1U; //terminating 0-byte added (check for other coding types)
+
+        return length;
+    }
+
+    //In order to serialize we have to know where to put the serialized data, how much data can be written there
+    // and what to serialize; the return value is the success of the serialization (true = success, false = something went wrong)
+    bool serialize(uint8_t* targetbuffer, uint32_t maxsize, const string* objectp){
+        static_cast<void>(objectp);
+        uint32_t length;
+        uint32_t total_written = 0U;
+        bool good = true;
+
+        length = static_cast<uint32_t>(objectp->size()) + 1U; //this length will later be used, thus compare it with the available buffer-size, terminating 0-byte added
+        //utf-8:
+        uint32_t bomsize = 3U;        
+        length += bomsize; //bomsize is included in the length
+        if((length + sizeStringLengthField) > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed - targetbuffer is not large enough"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        if (length > (0xFFFFFFFFUL >> (32U - (sizeStringLengthField * 8U))))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed - size of string does not fit in lengthField"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+
+        writeLengthField(sizeStringLengthField, length, targetbuffer);
+        targetbuffer += sizeStringLengthField;
+        total_written += sizeStringLengthField;
+        
+        //utf-8 BOM
+        *targetbuffer = 239U;
+        targetbuffer = &targetbuffer[1];
+        total_written++;
+        *targetbuffer = 187U;
+        targetbuffer = &targetbuffer[1];
+        total_written++;
+        *targetbuffer = 191U;
+        targetbuffer = &targetbuffer[1];
+        total_written++;
+        
+        static_cast<void>(memcpy(targetbuffer, objectp->data(), (length - bomsize)));
+        targetbuffer += (length - bomsize);
+        total_written += (length - bomsize);
+
+        //only for debugging std::cout<< "SERIALIZE "<<"string"<< std::endl;
+        return good;
+    }
+
+ 
+};
+//_____________________________________
+//_____________________________________
+// Deserializer for softwarePartNumber
+
+class Deserializer_SetSoftwarePartNumber_softwarePartNumber : public ::com::serializer::IDeserializer<string>
+{
+public:
+         
+
+
+
+//STRING of type string  
+
+    bool deserialize(const uint8_t* receivebuffer, uint32_t length, string* objectp, uint32_t* readbytes){
+        static_cast<void>(objectp);
+        uint32_t readlength = 0U;
+        
+        //utf-8:
+        uint32_t bomsize = 3U;        
+        if(length < (sizeStringLengthField + bomsize + 1U))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        uint32_t stringlength = 0U;
+        readLengthField(sizeStringLengthField, stringlength, receivebuffer);
+        readlength += sizeStringLengthField;
+        
+        //check utf-8 BOM:
+        if((receivebuffer[readlength] != 239U)||(receivebuffer[readlength + 1U] != 187U)||(receivebuffer[readlength + 2U] != 191U))
+        {
+            std::cout << "utf-8 BOM wrong.\n";
+            return false;
+        }
+        
+        readlength += bomsize;
+        stringlength -= bomsize; //bomsize is included in the length
+        
+        //Check if string-length fits into buffer:
+        if(length < (readlength + stringlength))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        
+        //check null-termination utf-8 (encoding-specific, one or two null-characters needed)
+        if((receivebuffer[stringlength + readlength - 1U]) != 0U)
+        {
+            std::cout << "Received string not properly terminated.\n";
+            return false;
+        }
+        
+        //We already know that there is a null-termination within buffer size string might be shorter if there is an earlier \0
+        static_cast<void>(objectp->assign(static_cast<const char*>(static_cast<const void*>(&receivebuffer[readlength]))));
+        readlength += stringlength;
+        
+        //only for debugging std::cout << "DESERIALIZE " << "string" << std::endl;
+        *readbytes = readlength;
+        return true;
+    }
+ 
+};
+//_____________________________________
+//_____________________________________
+// Serializer for result
+
+class Serializer_SetSoftwarePartNumber_result : public ::com::serializer::ISerializer<SysInfoResult>
+{
+public:
+         
+
+
+//VALUE of type SysInfoResult with value type SysInfoResult  
+    
+    uint32_t computeSerializedSize(const SysInfoResult* objectp){
+        static_cast<void>(objectp);
+        uint32_t length = 0U;
+
+        //value length
+        length = length + static_cast<uint32_t>(sizeof(SysInfoResult));
+
+        return length;
+    }
+
+    //In order to serialize we have to know where to put the serialized data, how much data can be written there
+    // and what to serialize; the return value is the success of the serialization (true = success, false = something went wrong)
+    bool serialize(uint8_t* targetbuffer, uint32_t maxsize, const SysInfoResult* objectp){
+        static_cast<void>(objectp);
+        uint32_t total_written = 0U;
+        bool good = true;
+        const uint32_t typeSize = static_cast<uint32_t>(sizeof(SysInfoResult));
+
+        if((typeSize + total_written) > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        static_cast<void>(memcpy(targetbuffer, objectp, typeSize));
+        //targetbuffer += typeSize;
+        //total_written += typeSize;
+
+        //only for debugging std::cout<< "SERIALIZE"<<"SysInfoResult"<< std::endl;
+        return good;
+    }
+
+ 
+};
+//_____________________________________
+//_____________________________________
+// Deserializer for result
+
+class Deserializer_SetSoftwarePartNumber_result : public ::com::serializer::IDeserializer<SysInfoResult>
 {
 public:
          
@@ -4346,6 +5015,1399 @@ public:
 };
 //_____________________________________
 //_____________________________________
+// Serializer for DID
+
+class Serializer_GetByDID_DID : public ::com::serializer::ISerializer<string>
+{
+public:
+         
+
+
+
+//STRING of type string  
+    
+    uint32_t computeSerializedSize(const string* objectp){
+        static_cast<void>(objectp);
+        uint32_t length = 0U;
+
+        //string length field size 
+        length += sizeStringLengthField;
+        
+        length += 3U; //utf-8 BOM (2/4 for other coding types)        
+        //data length
+        length = length + static_cast<uint32_t>(objectp->size()) + 1U; //terminating 0-byte added (check for other coding types)
+
+        return length;
+    }
+
+    //In order to serialize we have to know where to put the serialized data, how much data can be written there
+    // and what to serialize; the return value is the success of the serialization (true = success, false = something went wrong)
+    bool serialize(uint8_t* targetbuffer, uint32_t maxsize, const string* objectp){
+        static_cast<void>(objectp);
+        uint32_t length;
+        uint32_t total_written = 0U;
+        bool good = true;
+
+        length = static_cast<uint32_t>(objectp->size()) + 1U; //this length will later be used, thus compare it with the available buffer-size, terminating 0-byte added
+        //utf-8:
+        uint32_t bomsize = 3U;        
+        length += bomsize; //bomsize is included in the length
+        if((length + sizeStringLengthField) > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed - targetbuffer is not large enough"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        if (length > (0xFFFFFFFFUL >> (32U - (sizeStringLengthField * 8U))))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed - size of string does not fit in lengthField"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+
+        writeLengthField(sizeStringLengthField, length, targetbuffer);
+        targetbuffer += sizeStringLengthField;
+        total_written += sizeStringLengthField;
+        
+        //utf-8 BOM
+        *targetbuffer = 239U;
+        targetbuffer = &targetbuffer[1];
+        total_written++;
+        *targetbuffer = 187U;
+        targetbuffer = &targetbuffer[1];
+        total_written++;
+        *targetbuffer = 191U;
+        targetbuffer = &targetbuffer[1];
+        total_written++;
+        
+        static_cast<void>(memcpy(targetbuffer, objectp->data(), (length - bomsize)));
+        targetbuffer += (length - bomsize);
+        total_written += (length - bomsize);
+
+        //only for debugging std::cout<< "SERIALIZE "<<"string"<< std::endl;
+        return good;
+    }
+
+ 
+};
+//_____________________________________
+//_____________________________________
+// Deserializer for DID
+
+class Deserializer_GetByDID_DID : public ::com::serializer::IDeserializer<string>
+{
+public:
+         
+
+
+
+//STRING of type string  
+
+    bool deserialize(const uint8_t* receivebuffer, uint32_t length, string* objectp, uint32_t* readbytes){
+        static_cast<void>(objectp);
+        uint32_t readlength = 0U;
+        
+        //utf-8:
+        uint32_t bomsize = 3U;        
+        if(length < (sizeStringLengthField + bomsize + 1U))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        uint32_t stringlength = 0U;
+        readLengthField(sizeStringLengthField, stringlength, receivebuffer);
+        readlength += sizeStringLengthField;
+        
+        //check utf-8 BOM:
+        if((receivebuffer[readlength] != 239U)||(receivebuffer[readlength + 1U] != 187U)||(receivebuffer[readlength + 2U] != 191U))
+        {
+            std::cout << "utf-8 BOM wrong.\n";
+            return false;
+        }
+        
+        readlength += bomsize;
+        stringlength -= bomsize; //bomsize is included in the length
+        
+        //Check if string-length fits into buffer:
+        if(length < (readlength + stringlength))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        
+        //check null-termination utf-8 (encoding-specific, one or two null-characters needed)
+        if((receivebuffer[stringlength + readlength - 1U]) != 0U)
+        {
+            std::cout << "Received string not properly terminated.\n";
+            return false;
+        }
+        
+        //We already know that there is a null-termination within buffer size string might be shorter if there is an earlier \0
+        static_cast<void>(objectp->assign(static_cast<const char*>(static_cast<const void*>(&receivebuffer[readlength]))));
+        readlength += stringlength;
+        
+        //only for debugging std::cout << "DESERIALIZE " << "string" << std::endl;
+        *readbytes = readlength;
+        return true;
+    }
+ 
+};
+//_____________________________________
+//_____________________________________
+// Serializer for dataUnion
+
+class Serializer_GetByDID_dataUnion : public ::com::serializer::ISerializer<UNION_Type>
+{
+public:
+         
+
+
+
+
+
+//STRING of type string  
+    
+    uint32_t computeSerializedSize(const string* objectp){
+        static_cast<void>(objectp);
+        uint32_t length = 0U;
+
+        //string length field size 
+        length += sizeStringLengthField;
+        
+        length += 3U; //utf-8 BOM (2/4 for other coding types)        
+        //data length
+        length = length + static_cast<uint32_t>(objectp->size()) + 1U; //terminating 0-byte added (check for other coding types)
+
+        return length;
+    }
+
+    //In order to serialize we have to know where to put the serialized data, how much data can be written there
+    // and what to serialize; the return value is the success of the serialization (true = success, false = something went wrong)
+    bool serialize(uint8_t* targetbuffer, uint32_t maxsize, const string* objectp){
+        static_cast<void>(objectp);
+        uint32_t length;
+        uint32_t total_written = 0U;
+        bool good = true;
+
+        length = static_cast<uint32_t>(objectp->size()) + 1U; //this length will later be used, thus compare it with the available buffer-size, terminating 0-byte added
+        //utf-8:
+        uint32_t bomsize = 3U;        
+        length += bomsize; //bomsize is included in the length
+        if((length + sizeStringLengthField) > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed - targetbuffer is not large enough"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        if (length > (0xFFFFFFFFUL >> (32U - (sizeStringLengthField * 8U))))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed - size of string does not fit in lengthField"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+
+        writeLengthField(sizeStringLengthField, length, targetbuffer);
+        targetbuffer += sizeStringLengthField;
+        total_written += sizeStringLengthField;
+        
+        //utf-8 BOM
+        *targetbuffer = 239U;
+        targetbuffer = &targetbuffer[1];
+        total_written++;
+        *targetbuffer = 187U;
+        targetbuffer = &targetbuffer[1];
+        total_written++;
+        *targetbuffer = 191U;
+        targetbuffer = &targetbuffer[1];
+        total_written++;
+        
+        static_cast<void>(memcpy(targetbuffer, objectp->data(), (length - bomsize)));
+        targetbuffer += (length - bomsize);
+        total_written += (length - bomsize);
+
+        //only for debugging std::cout<< "SERIALIZE "<<"string"<< std::endl;
+        return good;
+    }
+
+
+
+
+
+
+
+
+//VALUE of type uint8_t with value type uint8_t  
+    
+    uint32_t computeSerializedSize(const uint8_t* objectp){
+        static_cast<void>(objectp);
+        uint32_t length = 0U;
+
+        //value length
+        length = length + static_cast<uint32_t>(sizeof(uint8_t));
+
+        return length;
+    }
+
+    //In order to serialize we have to know where to put the serialized data, how much data can be written there
+    // and what to serialize; the return value is the success of the serialization (true = success, false = something went wrong)
+    bool serialize(uint8_t* targetbuffer, uint32_t maxsize, const uint8_t* objectp){
+        static_cast<void>(objectp);
+        uint32_t total_written = 0U;
+        bool good = true;
+        const uint32_t typeSize = static_cast<uint32_t>(sizeof(uint8_t));
+
+        if((typeSize + total_written) > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        static_cast<void>(memcpy(targetbuffer, objectp, typeSize));
+        //targetbuffer += typeSize;
+        //total_written += typeSize;
+
+        //only for debugging std::cout<< "SERIALIZE"<<"uint8_t"<< std::endl;
+        return good;
+    }
+
+    //VECTOR with template type uint8_t of category VALUE
+    //Serializer fast path in use for vector
+    uint32_t computeSerializedSize(const ara::core::Vector<uint8_t>* objectp){
+        static_cast<void>(objectp);
+        uint32_t length = 0U;
+
+        //vector length field size
+        length += sizeVectorLengthField;
+        
+        //data size is number of elements of the vector (uint8_t has a size of 1)
+        length += static_cast<uint32_t>(objectp->size());
+
+        return length;
+    }
+
+    //In order to serialize we have to know where to put the serialized data, how much data can be written there
+    // and what to serialize; the return value is the success of the serialization (true = success, false = something went wrong)
+    bool serialize(uint8_t* targetbuffer, uint32_t maxsize, const ara::core::Vector<uint8_t>* objectp){
+        static_cast<void>(objectp);
+        uint32_t length;
+        uint32_t total_written = 0U;
+        bool good = true;
+        
+        if(sizeVectorLengthField > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+		
+        length = static_cast<uint32_t>(objectp->size());
+        writeLengthField(sizeVectorLengthField, length, targetbuffer);
+        targetbuffer += sizeVectorLengthField; 
+        total_written += sizeVectorLengthField;
+        
+        if((total_written + objectp->size()) > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        static_cast<void>(memcpy(targetbuffer, objectp->data(), objectp->size()));
+        
+        return good;
+    }
+    //VARIANT with template type string, uint8_vec
+    
+    uint32_t computeSerializedSize(const ara::core::Variant<string, uint8_vec>* objectp){
+        static_cast<void>(objectp);
+        uint32_t length = sizeUnionLengthField + sizeUnionTypeField;
+        
+        // +1 because we need to satisfy SWS_CM_10098
+        size_t actualType = objectp->index() + 1U;
+        
+        // According to the documentation, a variant always have a set value. To denote that a variant is 
+        // unset, the approach is to use on template 0 boost::blank(monostate), but i dont think boost::blank 
+        // is available in adaptive studio
+        
+        if(actualType == 1U)
+        {
+            length += computeSerializedSize(objectp->get<string>());
+        }
+        if(actualType == 2U)
+        {
+            length += computeSerializedSize(objectp->get<uint8_vec>());
+        }
+        
+        return length;
+    }
+    
+    bool serialize(uint8_t* targetbuffer, uint32_t maxsize, const ara::core::Variant<string, uint8_vec>* objectp){
+        static_cast<void>(objectp);
+        // +1 because we need to satisfy SWS_CM_10098
+        uint32_t actualType = static_cast<uint32_t>(objectp->index()) + 1U;
+        uint32_t length = 0U;
+        const uint32_t sizeOfVariantHeader = sizeUnionLengthField + sizeUnionTypeField;
+        
+        if(sizeOfVariantHeader > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed; targetbuffer to small"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+
+        // We are not adding padding as mentioned in SWS_CM_10099 because it is not clear
+        // how this should work with boost variant. For eg: how should padding work if we have
+        // a variant<uint32_t, string> ?
+        if(actualType == 1U)
+        {
+            auto actualTypePtr = objectp->get<string>();
+            length += computeSerializedSize(actualTypePtr);
+            if(!serialize(&targetbuffer[sizeOfVariantHeader], maxsize - sizeOfVariantHeader, actualTypePtr))
+            {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+                return false;
+            }
+        }
+        if(actualType == 2U)
+        {
+            auto actualTypePtr = objectp->get<uint8_vec>();
+            length += computeSerializedSize(actualTypePtr);
+            if(!serialize(&targetbuffer[sizeOfVariantHeader], maxsize - sizeOfVariantHeader, actualTypePtr))
+            {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+                return false;
+            }
+        }
+        
+        if (length > (0xFFFFFFFFUL >> (32U - (sizeUnionLengthField * 8U))))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed; Lenght field is too small"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+
+        writeLengthField(sizeUnionLengthField, length, targetbuffer);
+        targetbuffer += sizeUnionLengthField;
+        writeLengthField(sizeUnionTypeField, actualType, targetbuffer);
+
+        return true;
+    }
+ 
+};
+//_____________________________________
+//_____________________________________
+// Deserializer for dataUnion
+
+class Deserializer_GetByDID_dataUnion : public ::com::serializer::IDeserializer<UNION_Type>
+{
+public:
+         
+
+
+
+
+
+//STRING of type string  
+
+    bool deserialize(const uint8_t* receivebuffer, uint32_t length, string* objectp, uint32_t* readbytes){
+        static_cast<void>(objectp);
+        uint32_t readlength = 0U;
+        
+        //utf-8:
+        uint32_t bomsize = 3U;        
+        if(length < (sizeStringLengthField + bomsize + 1U))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        uint32_t stringlength = 0U;
+        readLengthField(sizeStringLengthField, stringlength, receivebuffer);
+        readlength += sizeStringLengthField;
+        
+        //check utf-8 BOM:
+        if((receivebuffer[readlength] != 239U)||(receivebuffer[readlength + 1U] != 187U)||(receivebuffer[readlength + 2U] != 191U))
+        {
+            std::cout << "utf-8 BOM wrong.\n";
+            return false;
+        }
+        
+        readlength += bomsize;
+        stringlength -= bomsize; //bomsize is included in the length
+        
+        //Check if string-length fits into buffer:
+        if(length < (readlength + stringlength))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        
+        //check null-termination utf-8 (encoding-specific, one or two null-characters needed)
+        if((receivebuffer[stringlength + readlength - 1U]) != 0U)
+        {
+            std::cout << "Received string not properly terminated.\n";
+            return false;
+        }
+        
+        //We already know that there is a null-termination within buffer size string might be shorter if there is an earlier \0
+        static_cast<void>(objectp->assign(static_cast<const char*>(static_cast<const void*>(&receivebuffer[readlength]))));
+        readlength += stringlength;
+        
+        //only for debugging std::cout << "DESERIALIZE " << "string" << std::endl;
+        *readbytes = readlength;
+        return true;
+    }
+
+
+
+
+
+
+
+//VALUE of type uint8_t with value type uint8_t  
+
+    bool deserialize(const uint8_t* receivebuffer, uint32_t length, uint8_t* objectp, uint32_t* readbytes){
+        static_cast<void>(objectp);
+        const uint32_t typeSize = static_cast<uint32_t>(sizeof(uint8_t));
+        
+        if(length < typeSize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        static_cast<void>(memcpy(objectp, receivebuffer, typeSize));
+        //only for debugging std::cout << "DESERIALIZE " << "uint8_t" << std::endl;
+        *readbytes = typeSize;
+        return true;
+    }
+    //VECTOR with template type uint8_t of category VALUE
+    //Serializer fast path in use for vector
+    bool deserialize(const uint8_t* receivebuffer, uint32_t length, ara::core::Vector<uint8_t>* objectp, uint32_t* readbytes){
+        static_cast<void>(objectp);
+        uint32_t readlength = 0U;
+        
+        if(length < sizeVectorLengthField)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        uint32_t vectorlength = 0U;
+        readLengthField(sizeVectorLengthField, vectorlength, receivebuffer);
+        readlength += sizeVectorLengthField;
+        
+        objectp->resize(vectorlength);
+        if(length < (readlength + vectorlength))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        static_cast<void>(memcpy(objectp->data(), &receivebuffer[readlength], vectorlength));
+        readlength += vectorlength;
+        
+        *readbytes = readlength;
+        return true;
+    }
+    //VARIANT with template type string, uint8_vec
+    bool deserialize(const uint8_t* receivebuffer, uint32_t length, ara::core::Variant<string, uint8_vec>* objectp, uint32_t* readbytes){
+        static_cast<void>(objectp);
+        uint32_t readLength = 0U;
+        uint32_t actualType = 0U;
+        uint32_t variantLength = 0U;
+        const uint32_t sizeOfVariantHeader = sizeUnionLengthField + sizeUnionTypeField;
+        
+        if(sizeOfVariantHeader > length)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed; receivebuffer to small"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+
+        readLengthField(sizeUnionLengthField, variantLength, receivebuffer);
+        receivebuffer += sizeUnionLengthField;
+        readLength += sizeUnionLengthField;
+
+        readLengthField(sizeUnionTypeField, actualType, receivebuffer);
+        receivebuffer += sizeUnionTypeField;
+        readLength += sizeUnionTypeField;
+        
+        // Boost does not support valueless Variant, so SWS_CM_10251 is not fulfilled
+        if(actualType == 0U)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed; NULL Type not supported"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        
+        // Check if actualType is in template range
+        if(actualType > 2U)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed; index is not in template range"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        
+        // We are not handling padding as mentioned in SWS_CM_10099 because it is not clear
+        // how this should work with boost variant. For eg: how should padding work if we have
+        // a variant<uint32_t, string> ?
+        if(actualType == 1U)
+        {
+            string tmp;
+            uint32_t subreadbytes = 0U;
+            if(!deserialize(receivebuffer, length - sizeOfVariantHeader, &tmp, &subreadbytes))
+            {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+                return false;
+            }
+            *objectp = std::move(tmp);
+            readLength += subreadbytes;
+        }
+        if(actualType == 2U)
+        {
+            uint8_vec tmp;
+            uint32_t subreadbytes = 0U;
+            if(!deserialize(receivebuffer, length - sizeOfVariantHeader, &tmp, &subreadbytes))
+            {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+                return false;
+            }
+            *objectp = std::move(tmp);
+            readLength += subreadbytes;
+        }
+        
+        // According to SWS_CM_10227 and SWS_CM_10099, a deserialization with less than variantLength is allowed
+        if((readLength - sizeOfVariantHeader) > variantLength)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed; Read Length missmatch"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        
+        *readbytes = sizeOfVariantHeader + variantLength;
+    
+        return true;
+    }
+ 
+};
+//_____________________________________
+//_____________________________________
+// Serializer for DID
+
+class Serializer_SetByDID_DID : public ::com::serializer::ISerializer<string>
+{
+public:
+         
+
+
+
+//STRING of type string  
+    
+    uint32_t computeSerializedSize(const string* objectp){
+        static_cast<void>(objectp);
+        uint32_t length = 0U;
+
+        //string length field size 
+        length += sizeStringLengthField;
+        
+        length += 3U; //utf-8 BOM (2/4 for other coding types)        
+        //data length
+        length = length + static_cast<uint32_t>(objectp->size()) + 1U; //terminating 0-byte added (check for other coding types)
+
+        return length;
+    }
+
+    //In order to serialize we have to know where to put the serialized data, how much data can be written there
+    // and what to serialize; the return value is the success of the serialization (true = success, false = something went wrong)
+    bool serialize(uint8_t* targetbuffer, uint32_t maxsize, const string* objectp){
+        static_cast<void>(objectp);
+        uint32_t length;
+        uint32_t total_written = 0U;
+        bool good = true;
+
+        length = static_cast<uint32_t>(objectp->size()) + 1U; //this length will later be used, thus compare it with the available buffer-size, terminating 0-byte added
+        //utf-8:
+        uint32_t bomsize = 3U;        
+        length += bomsize; //bomsize is included in the length
+        if((length + sizeStringLengthField) > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed - targetbuffer is not large enough"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        if (length > (0xFFFFFFFFUL >> (32U - (sizeStringLengthField * 8U))))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed - size of string does not fit in lengthField"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+
+        writeLengthField(sizeStringLengthField, length, targetbuffer);
+        targetbuffer += sizeStringLengthField;
+        total_written += sizeStringLengthField;
+        
+        //utf-8 BOM
+        *targetbuffer = 239U;
+        targetbuffer = &targetbuffer[1];
+        total_written++;
+        *targetbuffer = 187U;
+        targetbuffer = &targetbuffer[1];
+        total_written++;
+        *targetbuffer = 191U;
+        targetbuffer = &targetbuffer[1];
+        total_written++;
+        
+        static_cast<void>(memcpy(targetbuffer, objectp->data(), (length - bomsize)));
+        targetbuffer += (length - bomsize);
+        total_written += (length - bomsize);
+
+        //only for debugging std::cout<< "SERIALIZE "<<"string"<< std::endl;
+        return good;
+    }
+
+ 
+};
+//_____________________________________
+//_____________________________________
+// Deserializer for DID
+
+class Deserializer_SetByDID_DID : public ::com::serializer::IDeserializer<string>
+{
+public:
+         
+
+
+
+//STRING of type string  
+
+    bool deserialize(const uint8_t* receivebuffer, uint32_t length, string* objectp, uint32_t* readbytes){
+        static_cast<void>(objectp);
+        uint32_t readlength = 0U;
+        
+        //utf-8:
+        uint32_t bomsize = 3U;        
+        if(length < (sizeStringLengthField + bomsize + 1U))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        uint32_t stringlength = 0U;
+        readLengthField(sizeStringLengthField, stringlength, receivebuffer);
+        readlength += sizeStringLengthField;
+        
+        //check utf-8 BOM:
+        if((receivebuffer[readlength] != 239U)||(receivebuffer[readlength + 1U] != 187U)||(receivebuffer[readlength + 2U] != 191U))
+        {
+            std::cout << "utf-8 BOM wrong.\n";
+            return false;
+        }
+        
+        readlength += bomsize;
+        stringlength -= bomsize; //bomsize is included in the length
+        
+        //Check if string-length fits into buffer:
+        if(length < (readlength + stringlength))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        
+        //check null-termination utf-8 (encoding-specific, one or two null-characters needed)
+        if((receivebuffer[stringlength + readlength - 1U]) != 0U)
+        {
+            std::cout << "Received string not properly terminated.\n";
+            return false;
+        }
+        
+        //We already know that there is a null-termination within buffer size string might be shorter if there is an earlier \0
+        static_cast<void>(objectp->assign(static_cast<const char*>(static_cast<const void*>(&receivebuffer[readlength]))));
+        readlength += stringlength;
+        
+        //only for debugging std::cout << "DESERIALIZE " << "string" << std::endl;
+        *readbytes = readlength;
+        return true;
+    }
+ 
+};
+//_____________________________________
+//_____________________________________
+// Serializer for dataUnion
+
+class Serializer_SetByDID_dataUnion : public ::com::serializer::ISerializer<UNION_Type>
+{
+public:
+         
+
+
+
+
+
+//STRING of type string  
+    
+    uint32_t computeSerializedSize(const string* objectp){
+        static_cast<void>(objectp);
+        uint32_t length = 0U;
+
+        //string length field size 
+        length += sizeStringLengthField;
+        
+        length += 3U; //utf-8 BOM (2/4 for other coding types)        
+        //data length
+        length = length + static_cast<uint32_t>(objectp->size()) + 1U; //terminating 0-byte added (check for other coding types)
+
+        return length;
+    }
+
+    //In order to serialize we have to know where to put the serialized data, how much data can be written there
+    // and what to serialize; the return value is the success of the serialization (true = success, false = something went wrong)
+    bool serialize(uint8_t* targetbuffer, uint32_t maxsize, const string* objectp){
+        static_cast<void>(objectp);
+        uint32_t length;
+        uint32_t total_written = 0U;
+        bool good = true;
+
+        length = static_cast<uint32_t>(objectp->size()) + 1U; //this length will later be used, thus compare it with the available buffer-size, terminating 0-byte added
+        //utf-8:
+        uint32_t bomsize = 3U;        
+        length += bomsize; //bomsize is included in the length
+        if((length + sizeStringLengthField) > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed - targetbuffer is not large enough"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        if (length > (0xFFFFFFFFUL >> (32U - (sizeStringLengthField * 8U))))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed - size of string does not fit in lengthField"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+
+        writeLengthField(sizeStringLengthField, length, targetbuffer);
+        targetbuffer += sizeStringLengthField;
+        total_written += sizeStringLengthField;
+        
+        //utf-8 BOM
+        *targetbuffer = 239U;
+        targetbuffer = &targetbuffer[1];
+        total_written++;
+        *targetbuffer = 187U;
+        targetbuffer = &targetbuffer[1];
+        total_written++;
+        *targetbuffer = 191U;
+        targetbuffer = &targetbuffer[1];
+        total_written++;
+        
+        static_cast<void>(memcpy(targetbuffer, objectp->data(), (length - bomsize)));
+        targetbuffer += (length - bomsize);
+        total_written += (length - bomsize);
+
+        //only for debugging std::cout<< "SERIALIZE "<<"string"<< std::endl;
+        return good;
+    }
+
+
+
+
+
+
+
+
+//VALUE of type uint8_t with value type uint8_t  
+    
+    uint32_t computeSerializedSize(const uint8_t* objectp){
+        static_cast<void>(objectp);
+        uint32_t length = 0U;
+
+        //value length
+        length = length + static_cast<uint32_t>(sizeof(uint8_t));
+
+        return length;
+    }
+
+    //In order to serialize we have to know where to put the serialized data, how much data can be written there
+    // and what to serialize; the return value is the success of the serialization (true = success, false = something went wrong)
+    bool serialize(uint8_t* targetbuffer, uint32_t maxsize, const uint8_t* objectp){
+        static_cast<void>(objectp);
+        uint32_t total_written = 0U;
+        bool good = true;
+        const uint32_t typeSize = static_cast<uint32_t>(sizeof(uint8_t));
+
+        if((typeSize + total_written) > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        static_cast<void>(memcpy(targetbuffer, objectp, typeSize));
+        //targetbuffer += typeSize;
+        //total_written += typeSize;
+
+        //only for debugging std::cout<< "SERIALIZE"<<"uint8_t"<< std::endl;
+        return good;
+    }
+
+    //VECTOR with template type uint8_t of category VALUE
+    //Serializer fast path in use for vector
+    uint32_t computeSerializedSize(const ara::core::Vector<uint8_t>* objectp){
+        static_cast<void>(objectp);
+        uint32_t length = 0U;
+
+        //vector length field size
+        length += sizeVectorLengthField;
+        
+        //data size is number of elements of the vector (uint8_t has a size of 1)
+        length += static_cast<uint32_t>(objectp->size());
+
+        return length;
+    }
+
+    //In order to serialize we have to know where to put the serialized data, how much data can be written there
+    // and what to serialize; the return value is the success of the serialization (true = success, false = something went wrong)
+    bool serialize(uint8_t* targetbuffer, uint32_t maxsize, const ara::core::Vector<uint8_t>* objectp){
+        static_cast<void>(objectp);
+        uint32_t length;
+        uint32_t total_written = 0U;
+        bool good = true;
+        
+        if(sizeVectorLengthField > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+		
+        length = static_cast<uint32_t>(objectp->size());
+        writeLengthField(sizeVectorLengthField, length, targetbuffer);
+        targetbuffer += sizeVectorLengthField; 
+        total_written += sizeVectorLengthField;
+        
+        if((total_written + objectp->size()) > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        static_cast<void>(memcpy(targetbuffer, objectp->data(), objectp->size()));
+        
+        return good;
+    }
+    //VARIANT with template type string, uint8_vec
+    
+    uint32_t computeSerializedSize(const ara::core::Variant<string, uint8_vec>* objectp){
+        static_cast<void>(objectp);
+        uint32_t length = sizeUnionLengthField + sizeUnionTypeField;
+        
+        // +1 because we need to satisfy SWS_CM_10098
+        size_t actualType = objectp->index() + 1U;
+        
+        // According to the documentation, a variant always have a set value. To denote that a variant is 
+        // unset, the approach is to use on template 0 boost::blank(monostate), but i dont think boost::blank 
+        // is available in adaptive studio
+        
+        if(actualType == 1U)
+        {
+            length += computeSerializedSize(objectp->get<string>());
+        }
+        if(actualType == 2U)
+        {
+            length += computeSerializedSize(objectp->get<uint8_vec>());
+        }
+        
+        return length;
+    }
+    
+    bool serialize(uint8_t* targetbuffer, uint32_t maxsize, const ara::core::Variant<string, uint8_vec>* objectp){
+        static_cast<void>(objectp);
+        // +1 because we need to satisfy SWS_CM_10098
+        uint32_t actualType = static_cast<uint32_t>(objectp->index()) + 1U;
+        uint32_t length = 0U;
+        const uint32_t sizeOfVariantHeader = sizeUnionLengthField + sizeUnionTypeField;
+        
+        if(sizeOfVariantHeader > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed; targetbuffer to small"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+
+        // We are not adding padding as mentioned in SWS_CM_10099 because it is not clear
+        // how this should work with boost variant. For eg: how should padding work if we have
+        // a variant<uint32_t, string> ?
+        if(actualType == 1U)
+        {
+            auto actualTypePtr = objectp->get<string>();
+            length += computeSerializedSize(actualTypePtr);
+            if(!serialize(&targetbuffer[sizeOfVariantHeader], maxsize - sizeOfVariantHeader, actualTypePtr))
+            {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+                return false;
+            }
+        }
+        if(actualType == 2U)
+        {
+            auto actualTypePtr = objectp->get<uint8_vec>();
+            length += computeSerializedSize(actualTypePtr);
+            if(!serialize(&targetbuffer[sizeOfVariantHeader], maxsize - sizeOfVariantHeader, actualTypePtr))
+            {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+                return false;
+            }
+        }
+        
+        if (length > (0xFFFFFFFFUL >> (32U - (sizeUnionLengthField * 8U))))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed; Lenght field is too small"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+
+        writeLengthField(sizeUnionLengthField, length, targetbuffer);
+        targetbuffer += sizeUnionLengthField;
+        writeLengthField(sizeUnionTypeField, actualType, targetbuffer);
+
+        return true;
+    }
+ 
+};
+//_____________________________________
+//_____________________________________
+// Deserializer for dataUnion
+
+class Deserializer_SetByDID_dataUnion : public ::com::serializer::IDeserializer<UNION_Type>
+{
+public:
+         
+
+
+
+
+
+//STRING of type string  
+
+    bool deserialize(const uint8_t* receivebuffer, uint32_t length, string* objectp, uint32_t* readbytes){
+        static_cast<void>(objectp);
+        uint32_t readlength = 0U;
+        
+        //utf-8:
+        uint32_t bomsize = 3U;        
+        if(length < (sizeStringLengthField + bomsize + 1U))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        uint32_t stringlength = 0U;
+        readLengthField(sizeStringLengthField, stringlength, receivebuffer);
+        readlength += sizeStringLengthField;
+        
+        //check utf-8 BOM:
+        if((receivebuffer[readlength] != 239U)||(receivebuffer[readlength + 1U] != 187U)||(receivebuffer[readlength + 2U] != 191U))
+        {
+            std::cout << "utf-8 BOM wrong.\n";
+            return false;
+        }
+        
+        readlength += bomsize;
+        stringlength -= bomsize; //bomsize is included in the length
+        
+        //Check if string-length fits into buffer:
+        if(length < (readlength + stringlength))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        
+        //check null-termination utf-8 (encoding-specific, one or two null-characters needed)
+        if((receivebuffer[stringlength + readlength - 1U]) != 0U)
+        {
+            std::cout << "Received string not properly terminated.\n";
+            return false;
+        }
+        
+        //We already know that there is a null-termination within buffer size string might be shorter if there is an earlier \0
+        static_cast<void>(objectp->assign(static_cast<const char*>(static_cast<const void*>(&receivebuffer[readlength]))));
+        readlength += stringlength;
+        
+        //only for debugging std::cout << "DESERIALIZE " << "string" << std::endl;
+        *readbytes = readlength;
+        return true;
+    }
+
+
+
+
+
+
+
+//VALUE of type uint8_t with value type uint8_t  
+
+    bool deserialize(const uint8_t* receivebuffer, uint32_t length, uint8_t* objectp, uint32_t* readbytes){
+        static_cast<void>(objectp);
+        const uint32_t typeSize = static_cast<uint32_t>(sizeof(uint8_t));
+        
+        if(length < typeSize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        static_cast<void>(memcpy(objectp, receivebuffer, typeSize));
+        //only for debugging std::cout << "DESERIALIZE " << "uint8_t" << std::endl;
+        *readbytes = typeSize;
+        return true;
+    }
+    //VECTOR with template type uint8_t of category VALUE
+    //Serializer fast path in use for vector
+    bool deserialize(const uint8_t* receivebuffer, uint32_t length, ara::core::Vector<uint8_t>* objectp, uint32_t* readbytes){
+        static_cast<void>(objectp);
+        uint32_t readlength = 0U;
+        
+        if(length < sizeVectorLengthField)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        uint32_t vectorlength = 0U;
+        readLengthField(sizeVectorLengthField, vectorlength, receivebuffer);
+        readlength += sizeVectorLengthField;
+        
+        objectp->resize(vectorlength);
+        if(length < (readlength + vectorlength))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        static_cast<void>(memcpy(objectp->data(), &receivebuffer[readlength], vectorlength));
+        readlength += vectorlength;
+        
+        *readbytes = readlength;
+        return true;
+    }
+    //VARIANT with template type string, uint8_vec
+    bool deserialize(const uint8_t* receivebuffer, uint32_t length, ara::core::Variant<string, uint8_vec>* objectp, uint32_t* readbytes){
+        static_cast<void>(objectp);
+        uint32_t readLength = 0U;
+        uint32_t actualType = 0U;
+        uint32_t variantLength = 0U;
+        const uint32_t sizeOfVariantHeader = sizeUnionLengthField + sizeUnionTypeField;
+        
+        if(sizeOfVariantHeader > length)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed; receivebuffer to small"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+
+        readLengthField(sizeUnionLengthField, variantLength, receivebuffer);
+        receivebuffer += sizeUnionLengthField;
+        readLength += sizeUnionLengthField;
+
+        readLengthField(sizeUnionTypeField, actualType, receivebuffer);
+        receivebuffer += sizeUnionTypeField;
+        readLength += sizeUnionTypeField;
+        
+        // Boost does not support valueless Variant, so SWS_CM_10251 is not fulfilled
+        if(actualType == 0U)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed; NULL Type not supported"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        
+        // Check if actualType is in template range
+        if(actualType > 2U)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed; index is not in template range"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        
+        // We are not handling padding as mentioned in SWS_CM_10099 because it is not clear
+        // how this should work with boost variant. For eg: how should padding work if we have
+        // a variant<uint32_t, string> ?
+        if(actualType == 1U)
+        {
+            string tmp;
+            uint32_t subreadbytes = 0U;
+            if(!deserialize(receivebuffer, length - sizeOfVariantHeader, &tmp, &subreadbytes))
+            {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+                return false;
+            }
+            *objectp = std::move(tmp);
+            readLength += subreadbytes;
+        }
+        if(actualType == 2U)
+        {
+            uint8_vec tmp;
+            uint32_t subreadbytes = 0U;
+            if(!deserialize(receivebuffer, length - sizeOfVariantHeader, &tmp, &subreadbytes))
+            {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+                return false;
+            }
+            *objectp = std::move(tmp);
+            readLength += subreadbytes;
+        }
+        
+        // According to SWS_CM_10227 and SWS_CM_10099, a deserialization with less than variantLength is allowed
+        if((readLength - sizeOfVariantHeader) > variantLength)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed; Read Length missmatch"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        
+        *readbytes = sizeOfVariantHeader + variantLength;
+    
+        return true;
+    }
+ 
+};
+//_____________________________________
+//_____________________________________
+// Serializer for result
+
+class Serializer_SetByDID_result : public ::com::serializer::ISerializer<SysInfoResult>
+{
+public:
+         
+
+
+//VALUE of type SysInfoResult with value type SysInfoResult  
+    
+    uint32_t computeSerializedSize(const SysInfoResult* objectp){
+        static_cast<void>(objectp);
+        uint32_t length = 0U;
+
+        //value length
+        length = length + static_cast<uint32_t>(sizeof(SysInfoResult));
+
+        return length;
+    }
+
+    //In order to serialize we have to know where to put the serialized data, how much data can be written there
+    // and what to serialize; the return value is the success of the serialization (true = success, false = something went wrong)
+    bool serialize(uint8_t* targetbuffer, uint32_t maxsize, const SysInfoResult* objectp){
+        static_cast<void>(objectp);
+        uint32_t total_written = 0U;
+        bool good = true;
+        const uint32_t typeSize = static_cast<uint32_t>(sizeof(SysInfoResult));
+
+        if((typeSize + total_written) > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        static_cast<void>(memcpy(targetbuffer, objectp, typeSize));
+        //targetbuffer += typeSize;
+        //total_written += typeSize;
+
+        //only for debugging std::cout<< "SERIALIZE"<<"SysInfoResult"<< std::endl;
+        return good;
+    }
+
+ 
+};
+//_____________________________________
+//_____________________________________
+// Deserializer for result
+
+class Deserializer_SetByDID_result : public ::com::serializer::IDeserializer<SysInfoResult>
+{
+public:
+         
+
+
+//VALUE of type SysInfoResult with value type SysInfoResult  
+
+    bool deserialize(const uint8_t* receivebuffer, uint32_t length, SysInfoResult* objectp, uint32_t* readbytes){
+        static_cast<void>(objectp);
+        const uint32_t typeSize = static_cast<uint32_t>(sizeof(SysInfoResult));
+        
+        if(length < typeSize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        static_cast<void>(memcpy(objectp, receivebuffer, typeSize));
+        //only for debugging std::cout << "DESERIALIZE " << "SysInfoResult" << std::endl;
+        *readbytes = typeSize;
+        return true;
+    }
+ 
+};
+//_____________________________________
+//_____________________________________
 // Serializer for updateInfo
 
 class Serializer_GetUpdateInfo_updateInfo : public ::com::serializer::ISerializer<UpdateInfo>
@@ -5352,6 +7414,158 @@ public:
     }
 };
 
+/** Output structure Serializer/Deserializer for GetSoftwarePartNumber (structure called OutputGetSoftwarePartNumber) **/
+class Serializer_Output_GetSoftwarePartNumber : public ::com::serializer::ISerializer<OutputGetSoftwarePartNumber>{
+//Argument-Serializer classes as member-variables:
+    Serializer_GetSoftwarePartNumber_softwarePartNumber arg0s;
+public:
+    //In order to know how much shared memory we have to allocate we have to know how big the serialized object becomes
+    uint32_t computeSerializedSize(const OutputGetSoftwarePartNumber* objectp){
+        static_cast<void>(objectp);
+        uint32_t size = 0U;
+        size += arg0s.computeSerializedSize(&(objectp->softwarePartNumber));
+        return size;
+    }
+
+    //In order to serialize we have to know where to put the serialized data, how much data can be written there
+    // and what to serialize; the return value is the success of the serialization (true = success, false = something went wrong)
+    bool serialize(uint8_t* targetbuffer, uint32_t maxsize, const OutputGetSoftwarePartNumber* objectp){
+        static_cast<void>(objectp);
+        uint32_t length;
+        uint32_t total_written = 0U;
+
+        length = arg0s.computeSerializedSize(&(objectp->softwarePartNumber));
+        if((length + total_written) > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        if (!(arg0s.serialize(targetbuffer, length, &(objectp->softwarePartNumber))))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        total_written += length;
+        targetbuffer += length;
+        //only for debugging std::cout << "SERIALIZE " << "OutputGetSoftwarePartNumber" << std::endl;
+
+        return true;
+    }
+};
+
+class Deserializer_Output_GetSoftwarePartNumber : public ::com::serializer::IDeserializer<OutputGetSoftwarePartNumber>{
+//Argument-Deserializer classes as member-variables:
+    Deserializer_GetSoftwarePartNumber_softwarePartNumber arg0d;
+public:
+    //In order to deserialize we have to know where to put the deserialized object and
+    //how much data can be read from which buffer
+    //the return value is the success of the deserialization (true = success, false = something went wrong)
+    //additionally the number of read bytes is written into the uint32_t pointed to by readbytes
+    bool deserialize(const uint8_t* receivebuffer, uint32_t length, OutputGetSoftwarePartNumber* objectp, uint32_t* readbytes){
+        static_cast<void>(objectp);
+        uint32_t readlength = 0U;
+        uint32_t subreadbytes = 0U;
+        
+        if(!arg0d.deserialize(receivebuffer + readlength, length - readlength, &(objectp->softwarePartNumber), &subreadbytes))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        readlength += subreadbytes;
+        //only for debugging std::cout << "DESERIALIZE " << "OutputGetSoftwarePartNumber" << std::endl;
+        *readbytes = readlength;
+        return true;
+    }
+};
+
+/** Output structure Serializer/Deserializer for SetSoftwarePartNumber (structure called OutputSetSoftwarePartNumber) **/
+class Serializer_Output_SetSoftwarePartNumber : public ::com::serializer::ISerializer<OutputSetSoftwarePartNumber>{
+//Argument-Serializer classes as member-variables:
+    Serializer_SetSoftwarePartNumber_result arg0s;
+public:
+    //In order to know how much shared memory we have to allocate we have to know how big the serialized object becomes
+    uint32_t computeSerializedSize(const OutputSetSoftwarePartNumber* objectp){
+        static_cast<void>(objectp);
+        uint32_t size = 0U;
+        size += arg0s.computeSerializedSize(&(objectp->result));
+        return size;
+    }
+
+    //In order to serialize we have to know where to put the serialized data, how much data can be written there
+    // and what to serialize; the return value is the success of the serialization (true = success, false = something went wrong)
+    bool serialize(uint8_t* targetbuffer, uint32_t maxsize, const OutputSetSoftwarePartNumber* objectp){
+        static_cast<void>(objectp);
+        uint32_t length;
+        uint32_t total_written = 0U;
+
+        length = arg0s.computeSerializedSize(&(objectp->result));
+        if((length + total_written) > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        if (!(arg0s.serialize(targetbuffer, length, &(objectp->result))))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        total_written += length;
+        targetbuffer += length;
+        //only for debugging std::cout << "SERIALIZE " << "OutputSetSoftwarePartNumber" << std::endl;
+
+        return true;
+    }
+};
+
+class Deserializer_Output_SetSoftwarePartNumber : public ::com::serializer::IDeserializer<OutputSetSoftwarePartNumber>{
+//Argument-Deserializer classes as member-variables:
+    Deserializer_SetSoftwarePartNumber_result arg0d;
+public:
+    //In order to deserialize we have to know where to put the deserialized object and
+    //how much data can be read from which buffer
+    //the return value is the success of the deserialization (true = success, false = something went wrong)
+    //additionally the number of read bytes is written into the uint32_t pointed to by readbytes
+    bool deserialize(const uint8_t* receivebuffer, uint32_t length, OutputSetSoftwarePartNumber* objectp, uint32_t* readbytes){
+        static_cast<void>(objectp);
+        uint32_t readlength = 0U;
+        uint32_t subreadbytes = 0U;
+        
+        if(!arg0d.deserialize(receivebuffer + readlength, length - readlength, &(objectp->result), &subreadbytes))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        readlength += subreadbytes;
+        //only for debugging std::cout << "DESERIALIZE " << "OutputSetSoftwarePartNumber" << std::endl;
+        *readbytes = readlength;
+        return true;
+    }
+};
+
 /** Output structure Serializer/Deserializer for GetEcuSerialNumber (structure called OutputGetEcuSerialNumber) **/
 class Serializer_Output_GetEcuSerialNumber : public ::com::serializer::ISerializer<OutputGetEcuSerialNumber>{
 //Argument-Serializer classes as member-variables:
@@ -6107,6 +8321,158 @@ public:
         }
         readlength += subreadbytes;
         //only for debugging std::cout << "DESERIALIZE " << "OutputSetHardwareNumber" << std::endl;
+        *readbytes = readlength;
+        return true;
+    }
+};
+
+/** Output structure Serializer/Deserializer for GetByDID (structure called OutputGetByDID) **/
+class Serializer_Output_GetByDID : public ::com::serializer::ISerializer<OutputGetByDID>{
+//Argument-Serializer classes as member-variables:
+    Serializer_GetByDID_dataUnion arg0s;
+public:
+    //In order to know how much shared memory we have to allocate we have to know how big the serialized object becomes
+    uint32_t computeSerializedSize(const OutputGetByDID* objectp){
+        static_cast<void>(objectp);
+        uint32_t size = 0U;
+        size += arg0s.computeSerializedSize(&(objectp->dataUnion));
+        return size;
+    }
+
+    //In order to serialize we have to know where to put the serialized data, how much data can be written there
+    // and what to serialize; the return value is the success of the serialization (true = success, false = something went wrong)
+    bool serialize(uint8_t* targetbuffer, uint32_t maxsize, const OutputGetByDID* objectp){
+        static_cast<void>(objectp);
+        uint32_t length;
+        uint32_t total_written = 0U;
+
+        length = arg0s.computeSerializedSize(&(objectp->dataUnion));
+        if((length + total_written) > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        if (!(arg0s.serialize(targetbuffer, length, &(objectp->dataUnion))))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        total_written += length;
+        targetbuffer += length;
+        //only for debugging std::cout << "SERIALIZE " << "OutputGetByDID" << std::endl;
+
+        return true;
+    }
+};
+
+class Deserializer_Output_GetByDID : public ::com::serializer::IDeserializer<OutputGetByDID>{
+//Argument-Deserializer classes as member-variables:
+    Deserializer_GetByDID_dataUnion arg0d;
+public:
+    //In order to deserialize we have to know where to put the deserialized object and
+    //how much data can be read from which buffer
+    //the return value is the success of the deserialization (true = success, false = something went wrong)
+    //additionally the number of read bytes is written into the uint32_t pointed to by readbytes
+    bool deserialize(const uint8_t* receivebuffer, uint32_t length, OutputGetByDID* objectp, uint32_t* readbytes){
+        static_cast<void>(objectp);
+        uint32_t readlength = 0U;
+        uint32_t subreadbytes = 0U;
+        
+        if(!arg0d.deserialize(receivebuffer + readlength, length - readlength, &(objectp->dataUnion), &subreadbytes))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        readlength += subreadbytes;
+        //only for debugging std::cout << "DESERIALIZE " << "OutputGetByDID" << std::endl;
+        *readbytes = readlength;
+        return true;
+    }
+};
+
+/** Output structure Serializer/Deserializer for SetByDID (structure called OutputSetByDID) **/
+class Serializer_Output_SetByDID : public ::com::serializer::ISerializer<OutputSetByDID>{
+//Argument-Serializer classes as member-variables:
+    Serializer_SetByDID_result arg0s;
+public:
+    //In order to know how much shared memory we have to allocate we have to know how big the serialized object becomes
+    uint32_t computeSerializedSize(const OutputSetByDID* objectp){
+        static_cast<void>(objectp);
+        uint32_t size = 0U;
+        size += arg0s.computeSerializedSize(&(objectp->result));
+        return size;
+    }
+
+    //In order to serialize we have to know where to put the serialized data, how much data can be written there
+    // and what to serialize; the return value is the success of the serialization (true = success, false = something went wrong)
+    bool serialize(uint8_t* targetbuffer, uint32_t maxsize, const OutputSetByDID* objectp){
+        static_cast<void>(objectp);
+        uint32_t length;
+        uint32_t total_written = 0U;
+
+        length = arg0s.computeSerializedSize(&(objectp->result));
+        if((length + total_written) > maxsize)
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        if (!(arg0s.serialize(targetbuffer, length, &(objectp->result))))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        total_written += length;
+        targetbuffer += length;
+        //only for debugging std::cout << "SERIALIZE " << "OutputSetByDID" << std::endl;
+
+        return true;
+    }
+};
+
+class Deserializer_Output_SetByDID : public ::com::serializer::IDeserializer<OutputSetByDID>{
+//Argument-Deserializer classes as member-variables:
+    Deserializer_SetByDID_result arg0d;
+public:
+    //In order to deserialize we have to know where to put the deserialized object and
+    //how much data can be read from which buffer
+    //the return value is the success of the deserialization (true = success, false = something went wrong)
+    //additionally the number of read bytes is written into the uint32_t pointed to by readbytes
+    bool deserialize(const uint8_t* receivebuffer, uint32_t length, OutputSetByDID* objectp, uint32_t* readbytes){
+        static_cast<void>(objectp);
+        uint32_t readlength = 0U;
+        uint32_t subreadbytes = 0U;
+        
+        if(!arg0d.deserialize(receivebuffer + readlength, length - readlength, &(objectp->result), &subreadbytes))
+        {
+            std::cout<< "-----------------------------------------------------------------------------------"<< std::endl; 
+            std::cout<< "[Error] - (De-)Serialization failed"<< std::endl;    
+            std::cout << "in function: " << std::endl;
+            std::cout << __PRETTY_FUNCTION__ << std::endl;
+            std::cout << "-----------------------------------------------------------------------------------"<< std::endl;
+            return false;
+        }
+        readlength += subreadbytes;
+        //only for debugging std::cout << "DESERIALIZE " << "OutputSetByDID" << std::endl;
         *readbytes = readlength;
         return true;
     }

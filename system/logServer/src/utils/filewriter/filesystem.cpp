@@ -116,8 +116,7 @@ bool FileSystem::write_file(const String& path, const String& content)
 
 bool FileSystem::current_path(String& path)
 {
-    char buffer[PATH_MAX] = {0};
-    buffer[PATH_MAX-1] = '\0';/*qac for  qacpp-6.2.0:3137*/
+    char buffer[PATH_MAX] = {'\0'};/*qac for  qacpp-6.2.0:3137*/
     if (getcwd(&buffer[0], sizeof(buffer)) == nullptr) {
         std::cerr << "Failed to get current directory\n";
         return false;

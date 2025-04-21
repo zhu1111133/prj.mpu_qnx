@@ -19,7 +19,6 @@ int main(int argc, char* argv[])
         return -1;
     }
 
-
     EventScheduler* scheduler = EventScheduler::createNew();
     ThreadPool* threadPool = ThreadPool::createNew(2);
     UsageEnvironment* env = UsageEnvironment::createNew(scheduler, threadPool);
@@ -31,7 +30,7 @@ int main(int argc, char* argv[])
     RtpSink* rtpSink = H264RtpSink::createNew(env, mediaSource);
 
     session->addRtpSink(MediaSession::TrackId0, rtpSink);
-    //session->startMulticast(); //多播
+    //session->startMulticast(); 
 
     server->addMediaSession(session);
     server->start();

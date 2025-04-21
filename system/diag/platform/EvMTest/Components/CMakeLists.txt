@@ -63,6 +63,7 @@ set(ARXML_FILES
 
     # Interfaces
     ${RB_CFG_PATH}/j6e_single_machine/interfaces/Svi_EvM_Event.arxml
+    ${RB_CFG_PATH}/j6e_single_machine/specific_interfaces/evm_types.arxml
 
     ${RB_CFG_PATH}/j6e_single_machine/interfaces/mwgw_event_interface.arxml
 

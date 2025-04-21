@@ -164,4 +164,5 @@ TEST_F(EincClientUnitTest, StopConnectService) {
     std::vector<uint8_t> resp;
     sec_einc_client->SendSyncReqToEinc(1, 1, req, resp);
     sec_einc_client->Stop();
+    sec_einc_client->Stop(); // re_stop
 }

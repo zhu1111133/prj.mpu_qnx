@@ -30,8 +30,8 @@ namespace bsw
 namespace ucmm
 {
 VsmProvider::VsmProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr, const com::InstanceIdentifier& instance, ara::com::MethodCallProcessingMode mode)
-    : EventService(std::move(eventPtr), "VsmProvider")
-    , ara::ucm::pkgmgr::skeleton::VehicleStateManagerSkeleton(instance, mode)
+    : EventService{std::move(eventPtr), "VsmProvider"}
+    , ara::ucm::pkgmgr::skeleton::VehicleStateManagerSkeleton{instance, mode}
     , m_paraRef{paraRef}
 {
     Log_Debug(m_paraRef.log) << "create VsmProvider";
@@ -106,10 +106,9 @@ Future<OutputVehicleCheck> VsmProvider::VehicleCheck(const bool input0)
     ara::core::Promise<VehicleCheckOutput> p;
     ara::core::Future<VehicleCheckOutput> f = p.get_future();
     Log_Debug(m_paraRef.log) << "vsmrequester -> vsmprovider: VehicleCheck(" << VehicleCheckResolution << ")";
-    bool vehicle_res = VehicleCheckResolution;
 
     // issue an internal message
-    auto msgPtr = std::make_unique<VsmVehicleCheckReq>(std::move(vehicle_res));
+    auto msgPtr = std::make_unique<VsmVehicleCheckReq>(VehicleCheckResolution);
     const SeqId id = getEvent().setMsgId(*msgPtr.get());
     safeMapEmplace(id, DoPromiseTypeVsm(std::move(p)));
     getEvent().sendEvent(EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::move(msgPtr)));

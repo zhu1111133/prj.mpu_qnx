@@ -101,10 +101,19 @@ public:
     /// @brief    Destructor
     ~CTriggerInOutWrapper() noexcept
     {
-        //LOG_DEBUG;
-        _trigger_in_out->StopOfferService();/*PRQA S 4632*/
+        try {
+            //LOG_DEBUG;
+            _trigger_in_out->StopOfferService();
 
-        _event_helper.Stop();/*PRQA S 4632*/
+            _event_helper.Stop();
+        }
+        catch (const std::exception& e) {
+            //std::cerr << e.what() << '\n';
+        }
+        catch (...) {
+            //std::cerr << "Unknown exception caught in destructor.'\n'";
+        }
+
     }
 
     DELETE_COPY_MOVE_CONSTRUCTORS_AND_ASSIGNMENT_OPS(CTriggerInOutWrapper);
@@ -192,7 +201,7 @@ public:
     ara::core::Future<TGet> handleGet()
     {
         LOG_INFO << "CTriggerInOutWrapper Notifier Get called for interface " << _interface_name;
-        auto task = [this] (msg_loop::SeqId seq_id) -> void
+        const auto task = [this] (msg_loop::SeqId seq_id) -> void
         {
             auto holder = _event_helper.template Pop<TGet>(seq_id);
             auto* const promise = holder.GetPromise();

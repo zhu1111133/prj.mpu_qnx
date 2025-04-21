@@ -1,13 +1,13 @@
 #include "MemFaultInjection.h"
 
-using namespace ara::log; /*PRQA S 2519, 3840 EOF*/
+using namespace ara::log; /*PRQA S 2519, 3840, 4117 EOF*/
 
 namespace bosch {
 namespace hwmonitor {
 namespace injection {
 
 MemFaultInjection::MemFaultInjection(uint64_t block, uint32_t count)
-: FaultInjection(8, 0, "MemFaultInjection"), _block(block), _count(count)
+: FaultInjection{8, 0, "MemFaultInjection"}, _block{block}, _count{count}
 {
 
 }

@@ -7,14 +7,20 @@
 class TcpSocket
 {
 public:
-    explicit TcpSocket(int sockfd) : mSockfd(sockfd) {}
+    explicit TcpSocket(int sockfd)
+        : mSockfd(sockfd)
+    {
+    }
 
     ~TcpSocket();
 
-    int fd() const { return mSockfd; }
-    bool bind(Ipv4Address &addr);
+    int fd() const
+    {
+        return mSockfd;
+    }
+    bool bind(Ipv4Address& addr);
     bool listen(int backlog);
-    int accept();
+    int  accept();
     void setReuseAddr(int on);
 
 private:

@@ -13,7 +13,7 @@
  */
 
 #ifndef _HWMON_CPU_MONITOR_H_
-#define _HWMON_CPU_MONITOR_H_ /*PRQA S 5003, 0204 , 4079 EOF*/
+#define _HWMON_CPU_MONITOR_H_ /*PRQA S 5003, 0204 , 4079, 1800 EOF*/
 
 #include <string>
 #include <pthread.h>
@@ -48,7 +48,7 @@ struct CpuTimeInfo {
     int64_t steal;
     int64_t guest;
     int64_t guest_nice;
-	int64_t totalTime;
+    int64_t totalTime;
 };
 
 /**
@@ -70,7 +70,7 @@ protected:
     static void * threadRun(void *);
     int32_t calculate_idle_load(const int32_t& calc_interval);
     int32_t get_idle_sutime(uint64_t* const ptime, const int32_t& core_num);
-	int32_t get_idle_sutime(std::vector<CpuTimeInfo>& timeInfo, const int32_t& core_num);
+    int32_t get_idle_sutime(std::vector<CpuTimeInfo>& timeInfo, const int32_t& core_num);
 private:
     bool _stop;
     int32_t _chid;

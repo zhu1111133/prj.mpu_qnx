@@ -42,6 +42,8 @@ PkgMgr::PkgMgr(ComponentParameterRef& paraRef)
 
 //
 //
+/* PRQA S 4287 EOF #RB_DEVIATION_PJ-W3_qacpp_4287 */
+/* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678 */
 Bool PkgMgr::parsePackage(swupdate::com::ErrorCode& errorCode)
 {
     if (m_parsed) {
@@ -368,7 +370,7 @@ Bool PkgMgr::checkSpace() const
         // WORKAROUND: UCM might check space before OTAClient deletes app_1, app_2, app_3 and update.zip, try 3 times, OTAClient should have delete them
         while (diskSpace <= needSpace && counter < 3) {
             Log_Error(m_paraRef.log) << "try " << counter << ", not enough space, left " << diskSpace / (1024 * 1024) << " MB, need " << needSpace / (1024 * 1024) << " MB";
-            sleep(3);
+            std::ignore = sleep(3);
             sync();
             diskSpace = bosch::bsw::swupdate::utl::getDiskSpace(getPackageWorkPath());  // bytes
             counter++;

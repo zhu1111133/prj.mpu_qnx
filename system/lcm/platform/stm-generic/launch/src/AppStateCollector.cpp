@@ -28,7 +28,7 @@ AppStateCollector::AppStateCollector(
     pm::IAppShutdownStateReceiver &app_shutdown_state_receiver,
     launch::IAppMStateBroadcaster &broadcaster)
 : pm::IPowerStateObserver()
-, IEcuModeEventNotifier()
+, ISysModeObserver()
 , IAswLaunchResultObserver()
 , _sys_mode{ecu::SysModeType::Reserved}
 , _init_done_notifier{init_done_notifier}
@@ -72,7 +72,7 @@ void AppStateCollector::Run()
     _event_loop.Start();
     _event_loop.AttachTimer(*_init_done_collect_timer);
 
-    auto task = [this] () -> void
+    const auto task = [this] () -> void
     {
         LOG_INFO << "IDLE -> INIT_DONE";
         _collection_state = CollectionState::INIT_DONE;
@@ -102,15 +102,15 @@ void AppStateCollector::initDoneCollectTimeout()
     _app_not_report_list.clear();
 }
 
-void AppStateCollector::SyncResult(bool result, ecu::SysModeType sys_mode)
+void AppStateCollector::NotifySyncResult(bool result, ecu::SysModeType sys_mode)
 {
     std::ignore = result;
     std::ignore = sys_mode;
 }
 
-void AppStateCollector::SysModeChanged(ecu::SysModeType sys_mode)
+void AppStateCollector::NotifySysModeChanged(ecu::SysModeType sys_mode)
 {
-    auto task = [this, sys_mode] () -> void
+    const auto task = [this, sys_mode] () -> void
     {
         LOG_DEBUG << ecu::SysModeType_Enum_To_String(_sys_mode)
             << " -> "  << ecu::SysModeType_Enum_To_String(sys_mode);
@@ -168,7 +168,7 @@ void AppStateCollector::removeReportersNotIn(ecu::SysModeType sys_mode)
 
 void AppStateCollector::PowerStateNotify(pm::StateNotifyType state_notify_type)
 {
-    auto task = [this, state_notify_type] () -> void
+    const auto task = [this, state_notify_type] () -> void
     {
         if (state_notify_type == pm::StateNotifyType::APP_SHUTDOWN_START) {
             if (_collection_state == CollectionState::DEINIT_DONE_START) {
@@ -202,7 +202,7 @@ void AppStateCollector::AswLaunchResult(bool is_ready_launch)
     LOG_DEBUG;
     std::ignore = is_ready_launch;
 
-    auto task = [this] () -> void
+    const auto task = [this] () -> void
     {
         // if still in init_done collection process, then enable the timer
         if (_collection_state == CollectionState::INIT_DONE) {
@@ -239,7 +239,7 @@ void AppStateCollector::AppStateReported(const std::string &client_name, AppRepo
     }
 
     const AppName enum_app_name = iter->second;
-    auto task = [this, enum_app_name, type] () -> void
+    const auto task = [this, enum_app_name, type] () -> void
     {
         bool valid{false};
         if ((_collection_state == CollectionState::INIT_DONE

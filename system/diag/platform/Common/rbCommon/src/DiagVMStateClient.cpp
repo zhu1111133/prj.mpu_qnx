@@ -1,9 +1,10 @@
 #include "DiagVMStateClient.h"
 #include "DiagLog.h"
+#include <stdint.h>
 /*PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976*/
 using Diag::DiagVMStateClient;
 
-DiagVMStateClient::DiagVMStateClient(std::string appName)
+DiagVMStateClient::DiagVMStateClient(const std::string& appName)
     : mVMSType{ara::sm::VMStateType::NVDVMS_MAX}
     , m_VMState_Proxy{nullptr}
     , mVecVMInitStateNotifiers()
@@ -13,7 +14,7 @@ DiagVMStateClient::DiagVMStateClient(std::string appName)
     std::ignore = appName;
     mVecVMInitStateNotifiers.clear();
     mVecVMDeInitStateNotifiers.clear();
-    findAndSubscribeToLcm();
+    std::ignore = findAndSubscribeToLcm();
 }
 
 void DiagVMStateClient::registVMClient(const std::string& clientName, const uint8_t val)
@@ -21,7 +22,7 @@ void DiagVMStateClient::registVMClient(const std::string& clientName, const uint
     std::ignore = val;
     if(nullptr == m_VMState_Proxy)
     {
-        findAndSubscribeToLcm();
+        std::ignore = findAndSubscribeToLcm();
     }
     if(m_VMState_Proxy)
     {
@@ -41,7 +42,7 @@ void DiagVMStateClient::reportVMClientState(const std::string& clientName, ara::
 {
     if(nullptr == m_VMState_Proxy)
     {
-        findAndSubscribeToLcm();
+        std::ignore = findAndSubscribeToLcm();
     }
     if(m_VMState_Proxy)
     {
@@ -71,8 +72,8 @@ void DiagVMStateClient::receiveNotifyVMStateData()
 
 void DiagVMStateClient::processVMStateData(ara::sm::VMServerNotifyData data)
 {
-    DIAG_LOG_I << "data.notify_vm_state="<< (uint8_t)data.notify_vm_state;
-    switch (data.notify_vm_state)
+    DIAG_LOG_I << "data.notify_vm_state="<< static_cast<uint8_t>(data.notify_vm_state);
+    switch (data.notify_vm_state) //PRQA S 4018 #RB_DEVIATION_PJ-W3_qacpp_4018
     {
     case ara::sm::VMStateType::NVDVMS_OPERATIONAL:
     case ara::sm::VMStateType::NVDVMS_DEINIT_PREPARE:
@@ -92,7 +93,7 @@ void DiagVMStateClient::setVMState(ara::sm::VMStateType vmsType)
     if(mVMSType != vmsType)
     {
         mVMSType = vmsType;
-        notify();
+        std::ignore = notify();
     }
 }
 
@@ -165,8 +166,8 @@ bool DiagVMStateClient::notify()
         DIAG_LOG_I << "DiagVMStateClient report deinit done1";
         for(auto &deinit : mVecVMDeInitStateNotifiers)
         {
-            static int a = 2;
-            DIAG_LOG_I << "DiagVMStateClient report deinit done1" << a++;
+            static int32_t a = 2;
+            DIAG_LOG_I << "DiagVMStateClient report deinit done1" << a++; // PRQA S 3361 #RB_DEVIATION_PJ-W3_qacpp_3361
             ret  = (deinit() && ret);
         }
         DIAG_LOG_I << "DiagVMStateClient report deinit done";

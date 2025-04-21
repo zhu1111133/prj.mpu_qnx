@@ -7,6 +7,14 @@ namespace platform {
 namespace inc {
 namespace test {
 
+class MockIncReceiver : public inc_receiver {
+public:
+    MockIncReceiver() {}
+    ~MockIncReceiver() = default;
+    MOCK_METHOD(void, onReceive, (uint8_t, int32_t, const void*, uint32_t), (override));
+    MOCK_METHOD(void, onReceive, (uint8_t, uint8_t, int32_t, const void*, uint32_t), (override));
+};
+
 // Mock IncRouter for testing
 class MockIncRouter : public IRouter{
 public:
@@ -16,6 +24,8 @@ public:
     MOCK_METHOD(int32_t, init, (const std::string& config_file), (override));
     MOCK_METHOD(void, deinit, (), (override));
     MOCK_METHOD(int32_t, handleDownlinkMsg, (uint8_t  node_id, bool sync, const uint8_t ch_id, const uint8_t* data_buffer, uint32_t data_size), (override));
+    MOCK_METHOD(std::set<uint8_t>, getNodeSet, (), (override));
+    MOCK_METHOD(bool, isValidNode, (uint8_t  node_id), (override));
 };
 
 const uint8_t testHeartbeatNode = 1;
@@ -115,12 +125,16 @@ TEST_F(HeartbeatTest, HeartbeatFrameHandling) {
 // Test loop heartbeat functionality
 TEST_F(HeartbeatTest, LoopHeartbeatFunctionality) {
     auto mock_router = dynamic_cast<MockIncRouter*>(heartbeat_unit->_router.get());
-    // EXPECT_CALL(*mock_router, registerHeartbeatHandleFunc(testing::_))
-    //     .Times(testing::AnyNumber());
+
+    auto mock_receiver = std::make_shared<MockIncReceiver>();
+
+    DataPassage::_receiver = mock_receiver;
 
     EXPECT_CALL(*mock_router, sendHeartbeat(testing::_, testing::_))
         .Times(testing::AtLeast(1))
         .WillRepeatedly(testing::Return(ERR_NONE));
+
+    
     // Start heartbeat in a separate thread
     heartbeat_unit->start();
     

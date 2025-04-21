@@ -24,7 +24,6 @@
 #include "requesthandlerfactory.hpp"
 #include "messageid.hpp"
 #include "message_fun.hpp"
-#include "message_stm.hpp"
 #include "typesdefine.hpp"
 #include "componentParameterRef.hpp"
 #include "eventservice.hpp"
@@ -78,7 +77,7 @@ using swupdate::log::Logger;
 using swupdate::per::Persistence;
 
 DebugRequestHandler::DebugRequestHandler(ComponentParameterRef& paraRef, DaProvider::Ptr providerPtr) /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
-    : HTTPRequestHandler{}, m_providerPtr(providerPtr), m_paraRef(paraRef)
+    : HTTPRequestHandler{}, m_providerPtr{providerPtr}, m_paraRef{paraRef}
 {
 }
 void DebugRequestHandler::handleRequest(HTTPServerRequest& request, HTTPServerResponse& response)

@@ -23,7 +23,6 @@
 #include "event.hpp"
 #include "message_fun.hpp"
 #include "message_da.hpp"
-#include "message_stm.hpp"
 #include "otaclient_const.hpp"
 
 namespace bosch
@@ -152,6 +151,7 @@ FuncId FuncSync::ucmmReset(const Message& msg)
 
 void FuncSync::setSeqIdDidKey(swupdate::com::SeqId seqId, UInt16 didKey)
 {
+    /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
     std::ignore = m_seqIdDidKeyMap.emplace(seqId, didKey);
 }
 

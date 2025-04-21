@@ -7,8 +7,6 @@
 extern int mock_MY_S_ISREG;
 #endif
 
-namespace LIBFS{
-
 #ifdef __x86_64__
 #define WORKING_DIRECTORY  "./"             //for local test
 #else
@@ -16,6 +14,8 @@ namespace LIBFS{
 #endif
 
 #define MAX_FILES 1024
+
+namespace LIBFS{
 
 enum class FileOperResult : uint8_t
 {

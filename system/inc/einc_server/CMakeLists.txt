@@ -103,7 +103,7 @@ add_definitions(-D_W3_DEBUG_)
 
 add_executable(Exe_EincServer exe/einc_server_main.cpp
                             src/einc_skeleton_impl.cpp
-                            src/einc_task.cpp
+                                src/einc_task.cpp
                             ../common/src/einc_config.cpp
                             ../common/src/einc_log.cpp
                             ../einc_safety/src/einc_safety_handler.cpp)
@@ -128,6 +128,52 @@ target_include_directories(${PROJECT_NAME}
         ${CMAKE_CURRENT_SOURCE_DIR}/../protocol/include
 )
 
+# HORIZON
+if (DEFINED ENV{HR_TARGET_VENDOR})
+    if(${CMAKE_SYSTEM_NAME} STREQUAL "QNX")
+    set(HR_TOP_DIR "$ENV{HR_TOP_DIR}")
+    set(HR_SDK_LIBS
+        ${HR_TOP_DIR}/install/aarch64le/lib/libdiaglib.so
+        ${HR_TOP_DIR}/install/aarch64le/lib/libalog.so)
+
+    target_include_directories(${PROJECT_NAME}
+        PRIVATE
+            ${ROOT_PROJECT_PATH}/chipcode/j6e_sdk_qnx/hbre/libfusa/diaglib/include
+    )
+    else()
+    message("OUTPUT_DIR ENV is $ENV{OUTPUT_DIR}")
+    set(HR_SDK_LIBS
+        $ENV{OUTPUT_DIR}/hbrootfs/usr/lib/libdiaglib.so
+        $ENV{OUTPUT_DIR}/hbrootfs/usr/lib/libalog.so)
+    target_include_directories(${PROJECT_NAME}
+        PRIVATE
+            ${ROOT_PROJECT_PATH}/chipcode/j6e_sdk/hbre/libfusa/diaglib/include
+    )
+    endif()
+    list(APPEND AP_LIB_LIST ${HR_SDK_LIBS})
+endif()
+
+
+# ORIN 
+if (DEFINED RB_ADCC_INSTALL_PATH)
+    set(NV_SDK_DIR ${ROOT_PROJECT_PATH}/chipcode/driveos/safety/drive-qnx-safety)
+    set(NV_EPL_DIR ${ROOT_PROJECT_PATH}/chipcode/driveos/safety/drive-qnx-safety/auto-safety/ccplex_sf/SafetyServices)
+    target_link_options(${PROJECT_NAME} PUBLIC "-Wl,-rpath-link,${NV_SDK_DIR}/lib-target")
+    target_link_options(${PROJECT_NAME} PUBLIC "-Wl,-rpath-link,${NV_SDK_DIR}/nvidia-bsp/aarch64le/usr/lib")
+    target_link_directories(
+        ${PROJECT_NAME}
+        PUBLIC
+        "${NV_SDK_DIR}/lib-target"
+        "${NV_SDK_DIR}/nvidia-bsp/aarch64le/usr/lib"
+    )
+    target_include_directories(${PROJECT_NAME}
+        PRIVATE
+            ${NV_SDK_DIR}/include
+            ${NV_EPL_DIR}
+    )
+    list(APPEND AP_LIB_LIST NvEpl)
+endif()
+
 target_link_libraries(${PROJECT_NAME}
     PUBLIC
         ${VSOMEIP_LIBRARIES}
@@ -137,10 +183,12 @@ target_link_libraries(${PROJECT_NAME}
 )
 
 #install the binary
+# orin
 if (DEFINED RB_ADCC_INSTALL_PATH)
 install(TARGETS Exe_EincServer RUNTIME DESTINATION /${RB_ADCC_INSTALL_PATH}/opt/app/einc/bin)
 install(FILES exe/config/Jetour/einc_config.json DESTINATION /${RB_ADCC_INSTALL_PATH}/opt/app/einc/etc/inc_cfg)
 else()
+# J6X
 install(TARGETS Exe_EincServer RUNTIME DESTINATION /opt/app/einc/bin)
 
 

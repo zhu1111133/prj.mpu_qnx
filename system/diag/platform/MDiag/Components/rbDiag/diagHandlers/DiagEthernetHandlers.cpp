@@ -17,7 +17,7 @@ using diag::rbcommon::proxy::SWITCH_REG_ADDR;
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYStatus)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagEthernetHandler] Read PHY Status --";
 
     std::vector<uint8_t> status;
@@ -26,7 +26,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYStatus)
     if (status.size() == 0)
     {
         DIAG_LOG_E << "[DiagEthernetHandler] Read PHY Status size is 0";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
 
@@ -36,7 +36,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYStatus)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSQIValues)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(static_cast<int32_t>(eDiaResult::DIA_SUCCESS));
     DIAG_LOG_V << "----[DiagEthernetHandler] Read SQI values --";
 
     std::vector<uint8_t> resp = {};
@@ -45,7 +45,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSQIValues)
     if (resp.empty())
     {
         DIAG_LOG_E << "[DiagEthernetHandler] Read SQI values size is 0";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
 
@@ -55,7 +55,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSQIValues)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPolarityDetectionStatus)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(static_cast<int32_t>(eDiaResult::DIA_SUCCESS));
     DIAG_LOG_V << "----[DiagEthernetHandler] ReadPolarityDetectionStatus --";
 
     std::vector<uint8_t> resp = {};
@@ -64,7 +64,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPolarityDetectionStatus)
     if (resp.empty())
     {
         DIAG_LOG_E << "[DiagEthernetHandler] ReadPolarityDetectionStatus size is 0";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
 
@@ -74,7 +74,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPolarityDetectionStatus)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYSpeedMode)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(static_cast<int32_t>(eDiaResult::DIA_SUCCESS));
     DIAG_LOG_V << "----[DiagEthernetHandler] ReadPHYSpeedMode --";
 
     std::vector<uint8_t> respSpeed = {};
@@ -84,7 +84,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYSpeedMode)
     if (respSpeed.empty())
     {
         DIAG_LOG_E << "[DiagEthernetHandler] ReadPHYSpeedMode-speed size is 0";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
 
@@ -94,7 +94,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYSpeedMode)
     if (respMode.empty())
     {
         DIAG_LOG_E << "[DiagEthernetHandler] ReadPHYSpeedMode-mode size is 0";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
     std::vector<uint8_t> vecInfo;
@@ -109,7 +109,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPHYSpeedMode)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPingTestStatus)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(static_cast<int32_t>(eDiaResult::DIA_SUCCESS));
     DIAG_LOG_V << "----[DiagEthernetHandler] ReadPingTestStatus --";
 
     EsmResult resp = EsmResult::SUCCESS;
@@ -118,7 +118,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPingTestStatus)
     if (!isSuccess)
     {
         DIAG_LOG_E << "[DiagEthernetHandler] ReadPingTestStatus failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
     vendor_response.push_back(static_cast<uint8_t>(resp));
@@ -127,7 +127,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadPingTestStatus)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSwitchSWVersion)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(static_cast<int32_t>(eDiaResult::DIA_SUCCESS));
     DIAG_LOG_V << "----[DiagEthernetHandler] ReadSwitchSWVersion --";
 
     std::string switch_swVer = DiagEthernetClient::getInstance().getEsmSwitchFwVersion();
@@ -135,7 +135,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSwitchSWVersion)
     if (switch_swVer.size() == 0)
     {
         DIAG_LOG_E << "[DiagEthernetHandler] ReadSwitchSWVersion switch_swVer size is 0";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
     vendor_response.assign(switch_swVer.begin(), switch_swVer.end());
@@ -149,7 +149,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSwitchSWVersion)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSwitchEFuseStatus)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(static_cast<int32_t>(eDiaResult::DIA_SUCCESS));
     DIAG_LOG_V << "----[DiagEthernetHandler] ReadSwitchEFuseStatus --";
 
     EfuseStatus resp = EfuseStatus::NONE_EFUSE;
@@ -158,7 +158,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSwitchEFuseStatus)
     if (!isSuccess)
     {
         DIAG_LOG_E << "[DiagEthernetHandler] ReadSwitchEFuseStatus failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
     vendor_response.push_back(static_cast<uint8_t>(resp));
@@ -167,7 +167,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSwitchEFuseStatus)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSwitchChipID)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(static_cast<int32_t>(eDiaResult::DIA_SUCCESS));
     DIAG_LOG_V << "----[DiagEthernetHandler] ReadSwitchChipID --";
 
     uint32_t resp = 0u;
@@ -176,7 +176,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSwitchChipID)
     if (!isSuccess)
     {
         DIAG_LOG_E << "[DiagEthernetHandler] ReadSwitchChipID failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
     Diag::convertUint32ToUint8Vector(resp, vendor_response);
@@ -185,11 +185,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSwitchChipID)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartPHYTestMode)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(static_cast<int32_t>(eDiaResult::DIA_SUCCESS));
     DIAG_LOG_V << "----[DiagEthernetHandler] StartPHYTestMode --";
     if (vendor_request.size() < 2)
     {
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         DIAG_LOG_I << "[DiagEthernetHandler] StartPHYTestMode failed for vendor_request invalid :size() < 2 ";
         return retCode;
     }
@@ -202,7 +202,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartPHYTestMode)
     if (respStatus.empty())
     {
         DIAG_LOG_E << "[DiagEthernetHandler] StartPHYTestMode return an empty status ";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
@@ -214,11 +214,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartPHYTestMode)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartPHYSpeedAndMasterSlave)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(static_cast<int32_t>(eDiaResult::DIA_SUCCESS));
     DIAG_LOG_V << "----[DiagEthernetHandler] StartPHYSpeedAndMasterSlave --";
     if (vendor_request.size() < 3)
     {
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         DIAG_LOG_I << "[DiagEthernetHandler] StartPHYSpeedAndMasterSlave failed for vendor_request invalid :size() < 3 ";
         return retCode;
     }
@@ -236,7 +236,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartPHYSpeedAndMasterSlave)
     if (respSpeedStatus.empty() || respModeStatus.empty())
     {
         DIAG_LOG_E << "[DiagEthernetHandler] StartPHYSpeedAndMasterSlave return an empty status ";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
@@ -249,11 +249,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartPHYSpeedAndMasterSlave)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartTCPDumpAction)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagEthernetHandler] StartTCPDumpAction --";
     if (vendor_request.size() < 3)
     {
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         DIAG_LOG_I << "[DiagEthernetHandler] StartTCPDumpAction failed for vendor_request invalid :size() < 3 ";
         return retCode;
     }
@@ -264,7 +264,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartTCPDumpAction)
     if (!isSuccess)
     {
         DIAG_LOG_E << "[DiagEthernetHandler] StartTCPDumpAction failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
@@ -276,14 +276,14 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartTCPDumpAction)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StopTCPDumpAction)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(static_cast<int32_t>(eDiaResult::DIA_SUCCESS));
     DIAG_LOG_V << "----[DiagEthernetHandler] StopTCPDumpAction --";
     EsmResult esmResult = EsmResult::SUCCESS;
     const auto isSuccess = DiagEthernetClient::getInstance().disableTcpDump(esmResult);
     if (!isSuccess)
     {
         DIAG_LOG_E << "[DiagEthernetHandler] StopTCPDumpAction failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
@@ -295,11 +295,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StopTCPDumpAction)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartPortMirror)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(static_cast<int32_t>(eDiaResult::DIA_SUCCESS));
     DIAG_LOG_V << "----[DiagEthernetHandler] StartPortMirror --";
     if (vendor_request.size() < 5)
     {
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         DIAG_LOG_I << "[DiagEthernetHandler] StartPortMirror failed for vendor_request invalid :size() < 5 ";
         return retCode;
     }
@@ -311,7 +311,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartPortMirror)
     if (!isSuccess)
     {
         DIAG_LOG_E << "[DiagEthernetHandler] StartPortMirror failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
@@ -323,14 +323,14 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartPortMirror)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StopPortMirror)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagEthernetHandler] StopPortMirror --";
     EsmResult esmResult = EsmResult::SUCCESS;
     const auto isSuccess = DiagEthernetClient::getInstance().disableSwitchPortMirror(esmResult);
     if (!isSuccess)
     {
         DIAG_LOG_E << "[DiagEthernetHandler] StopPortMirror failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
@@ -342,11 +342,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StopPortMirror)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartReadPHYMibStatistics)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagEthernetHandler] StartReadPHYMibStatistics --";
     if (vendor_request.size() < 1)
     {
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         DIAG_LOG_I << "[DiagEthernetHandler] StartReadPHYMibStatistics failed for vendor_request invalid :size() < 1 ";
         return retCode;
     }
@@ -374,14 +374,14 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartReadPHYMibStatistics)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StartReadPHYLineStatus)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagEthernetHandler] StartReadPHYLineStatus --";
     std::vector<uint8_t> status = {};
     DiagEthernetClient::getInstance().getPortLineStatus(ETH_PHY_RB_V, status);
     if (status.empty())
     {
         DIAG_LOG_E << "[DiagEthernetHandler] StartReadPHYLineStatus failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
@@ -393,11 +393,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StartReadPHYLineStatus)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartEsmTest)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagEthernetHandler] StartEsmTest --";
     // if (vendor_request.size() < 1)
     // {
-    //     retCode = eDiaResult::DIA_FAILED;
+    //     retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     //     DIAG_LOG_I << "[DiagEthernetHandler] StartEsmTest failed for vendor_request invalid :size() < 1 ";
     //     return retCode;
     // }
@@ -406,7 +406,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartEsmTest)
     if (result.empty())
     {
         DIAG_LOG_E << "[DiagEthernetHandler] StartEsmTest failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {

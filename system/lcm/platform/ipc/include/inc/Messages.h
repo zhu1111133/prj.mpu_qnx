@@ -7,26 +7,26 @@
 #include "inc/messages/DiagActiveMsg.h"
 #include "inc/messages/ResetReqMsg.h"
 #include "inc/messages/ResetRspMsg.h"
-// #include "inc/messages/SysStsMsg.h"
+#include "inc/messages/ReqPlatformStartSyncMsg.h"
 
 #include "inc/messages/ShutdownP1ReqMsg.h"
 #include "inc/messages/ShutdownP1RspMsg.h"
-#include "inc/messages/ShutdownP2ReqMsg.h"
-#include "inc/messages/ShutdownP2RspMsg.h"
+
 #include "inc/messages/ShutdownP1DoneReqMsg.h"
 #include "inc/messages/ShutdownP1DoneRspMsg.h"
-#include "inc/messages/ShutdownP2DoneReqMsg.h"
-#include "inc/messages/ShutdownP2DoneRspMsg.h"
+
+
+#include "inc/messages/GetProxyMCUModeReqMsg.h"
+#include "inc/messages/GetProxyMCUModeRspMsg.h"
+#include "inc/messages/SetProxyMCUModeReqMsg.h"
+#include "inc/messages/SetProxyMCUModeRspMsg.h"
+
 #include "inc/messages/SysModeSetReqMsg.h"
 #include "inc/messages/SysModeSetRspMsg.h"
 #include "inc/messages/PeerEcuModeReqMsg.h"
-// #include "inc/messages/ResetToSwupdateMsg.h"
+#include "inc/messages/ResetToSwupdateMsg.h"
 #include "inc/messages/StartUpSyncReqMsg.h"
 #include "inc/messages/StartUpSyncRspMsg.h"
-#ifdef ECU_MODE_HAS_SLAVE
-#include "PeerEcuModeRspMsg.h"
-#include "inc/messages/ForwardFromMMcuMsg.h"
-#endif
 
 #include "inc/messages/SysModeReqMsg.h"
 #include "inc/messages/SysModeRspMsg.h"

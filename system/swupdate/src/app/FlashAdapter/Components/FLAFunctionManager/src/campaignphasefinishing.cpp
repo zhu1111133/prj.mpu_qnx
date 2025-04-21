@@ -23,8 +23,6 @@
 #include "message_ucm.hpp"
 #include "message_fun.hpp"
 #include "otapersistence.hpp"
-#include "ucmpath.hpp"
-#include "fileUtility.hpp"
 
 namespace bosch
 {
@@ -35,7 +33,7 @@ namespace flashadapter
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseFinishing::CampaignPhaseFinishing(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-    : CampaignPhaseBase(paraRef, PhaseId::kFinishing, event)
+    : CampaignPhaseBase{paraRef, PhaseId::kFinishing, event}
     , m_pkgMgr{pkgMgr}
 {
 }

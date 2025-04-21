@@ -68,7 +68,7 @@ void EventService::Recv()
             }
             else {
                 std::stringstream ss;
-                ss << std::setw(2) << std::setfill('0') << std::hex << (UInt32)msg->getMsgId();
+                ss << std::setw(2) << std::setfill('0') << std::hex << static_cast<UInt32>(msg->getMsgId());
                 WarnL << "EventService: msg is not registered: 0x" << ss.str();
             }
         }

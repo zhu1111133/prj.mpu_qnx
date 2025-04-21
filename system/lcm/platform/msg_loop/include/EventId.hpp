@@ -2,8 +2,10 @@
 #define MSG_LOOP_INCLUDE_EVENT_ID_HPP
 
 #include <sstream>
-#include <map>
 #include <memory>
+#include <iostream>
+#include <array>
+#include <utility>
 
 namespace stm
 {
@@ -14,9 +16,7 @@ enum class EventId : std::uint16_t
 {
     EventAnonymous,
     EventFgmManager,
-
     EventEcuModeManager,
-
     EventEcuResetRequest,
     EventUpdateRequest,
     EventSuperVision,
@@ -26,35 +26,41 @@ enum class EventId : std::uint16_t
     EventTriggerInOutSysModeFg,
     EventTriggerInOutHlAppFg,
     EventLauncher,
+    Count
 };
 
 using SrcEventId = EventId;
 using DstEventId = EventId;
 
+constexpr std::array<std::pair<EventId, const char*>, static_cast<size_t>(EventId::Count)> eventArray = {{
+    {EventId::EventAnonymous, "EventAnonymous"},
+    {EventId::EventFgmManager, "EventFgmManager"},
+    {EventId::EventEcuModeManager, "EventEcuModeManager"},
+    {EventId::EventEcuResetRequest, "EventEcuResetRequest"},
+    {EventId::EventUpdateRequest, "EventUpdateRequest"},
+    {EventId::EventSuperVision, "EventSuperVision"},
+    {EventId::EventOsmState, "EventOsmState"},
+    {EventId::EventStartUpManager, "EventStartUpManager"},
+    {EventId::EventPowerManager, "EventPowerManager"},
+    {EventId::EventTriggerInOutSysModeFg, "EventTriggerInOutSysModeFg"},
+    {EventId::EventTriggerInOutHlAppFg, "EventTriggerInOutHlAppFg"},
+    {EventId::EventLauncher, "EventLauncher"},
+}};
+
 inline std::ostringstream& operator<<(std::ostringstream& out, const EventId& eventId)
 {
-    static std::map<EventId, std::string> eventmap =         /*PRQA S 2328*/
-        {
-            {EventId::EventAnonymous, "EventAnonymous"},
-            {EventId::EventFgmManager, "EventFgmManager"},
-            {EventId::EventEcuResetRequest, "EventEcuResetRequest"},
-            {EventId::EventUpdateRequest, "EventUpdateRequest"},
-            {EventId::EventSuperVision, "EventSuperVision"},
-            {EventId::EventOsmState, "EventOsmState"},
-            {EventId::EventStartUpManager, "EventStartUpManager"},
-            {EventId::EventPowerManager, "EventPowerManager"},
-            {EventId::EventTriggerInOutSysModeFg, "EventTriggerInOutSysModeFg"},
-            {EventId::EventTriggerInOutHlAppFg,"EventTriggerInOutHlAppFg"},
-            {EventId::EventLauncher,"EventLauncher"},
-        };
+    const std::ios::fmtflags ostFlag(out.flags());
 
-    if (eventmap.count(eventId) != 0) {
-        out << eventmap[eventId];
-    }
-    else {
-        out << "need defined in " << __builtin_FILE();
+    for (const auto& pair : eventArray) {
+        if (pair.first == eventId) {
+            out << pair.second;
+            out.flags(ostFlag);  // Restore original flags
+            return out;
+        }
     }
 
+    out << "need defined in " << __builtin_FILE();
+    out.flags(ostFlag);  // Restore original flags
     return out;
 }
 

@@ -25,7 +25,7 @@ public:
         return instance;
     }
     bool getOverheatStatus(Sensor sensor, OverheatStatus& status);
-    bool getFSITemperature(Sensor sensor, float& fsiTempVal);
+    bool getFSITemperature(Sensor sensor, float& fsiTempVal); /*PRQA S 2446 # RB_DEVIATION_PJ-W3_qacpp_2446*/
     bool getOrinTemperature(vector_OrinTemperatureData& orinTempValue);
 };
 } // namespace proxy

@@ -30,7 +30,14 @@ namespace hexparse
 {
 /* PRQA S 3705 EOF #RB_DEVIATION_PJ-W3_qacpp_3705 */
 HexFileParser_Intel::HexFileParser_Intel(const FileLoader* loader)
-    : HexFileParser(), intel_addr_idx_{0}, intel_walker_{0}, intel_buff_idx0_{0}, intel_buff_idx1_{0}
+    : HexFileParser{}
+    , intel_addr_arr_{}
+    , intel_size_arr_{}
+    , intel_addr_idx_{0}
+    , intel_data_buff_{}
+    , intel_walker_{0}
+    , intel_buff_idx0_{0}
+    , intel_buff_idx1_{0}
 {
     // std::cout << " HexFileParser_Intel(FileLoader*)" << std::endl;
     HexFileParser_Intel::ParseData(loader);
@@ -104,6 +111,7 @@ Int32 HexFileParser_Intel::ParseRecordWithoutData()
         return -1;
     }
 
+    /* PRQA S 4899 EOF # RB_DEVIATION_PJ-W3_dataflow_4899 */
     if (static_cast<IntelHexRecordType>(intel_record_.ihr_record_type) ==
         IntelHexRecordType::INTEL_RT_EXTEND_LINEAR_ADDR) {
         Int32 data_idx = 0; /* PRQA S 3360 EOF #RB_DEVIATION_PJ-W3_qacpp_3360 */
@@ -177,7 +185,9 @@ Int32 HexFileParser_Intel::ParseRecord()
     return 0;
 }
 
-uint8_t* HexFileParser_Intel::GetDataRecord(uint8_t* size)
+/* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678 */
+/* PRQA S 4677 EOF #RB_DEVIATION_PJ-W3_qacpp_4677 */
+uint8_t* HexFileParser_Intel::GetDataRecord(uint8_t* const size)
 {
     std::ignore = ParseRecord();
     while (static_cast<IntelHexRecordType>(intel_record_.ihr_record_type) != IntelHexRecordType::INTEL_RT_DATA) {

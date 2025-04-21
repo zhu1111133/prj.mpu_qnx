@@ -13,12 +13,16 @@ Software Concept and Design Description: <LogServer>
      - **Version**
      - **Status**
    * - SWCDD-LogServer
-     - First-/Lastname(DEPARTMENT)
+     - XU Joe (XC-CP/ESW5-CN)
 
-       email: firstname.lastname@bosch.com
+       email: Joe.XU@cn.bosch.com
+       
+       ZHOU Chenjian(BCSC/EPA2)
+
+       email: Chenjian.ZHOU@cn.bosch.com   
      - 01.13.2024
      - Version 00.01
-     - :red:`DRAFT`
+     - :red:`Release`
 
 Docs-As-Code Source: `Source of Document in Version Control <hyperlink path to git snapshot>`
 
@@ -31,7 +35,7 @@ Docs-As-Code Source: `Source of Document in Version Control <hyperlink path to g
      - Date:
      - Version:
      - Review:
-   * - Firstname Lastname (DEPARTMENT); Software Project Architect
+   * - LI Hongji (XC-CP/ESA-CN)
      - dd.mm.yy
      - Version 00.01
      - Link to collaborator
@@ -43,8 +47,10 @@ Docs-As-Code Source: `Source of Document in Version Control <hyperlink path to g
 
    * - Name / Department
      - Role in project
-   * - Firstname Lastname (DEPARTMENT)
-     - <Solution Manager>
+   * - XU Joe (XC-CP/ESW5-CN)
+     - FO
+   * - ZHOU Chenjian(BCSC/EPA2)
+     - Engineer
 
 .. Note::
     Please check stages for the list of roles in the project that should be notified about releases.
@@ -59,12 +65,15 @@ Docs-As-Code Source: `Source of Document in Version Control <hyperlink path to g
    * - Name / Department
      - Role in project
      - Reviewer or approver
-   * - Firstname Lastname (DEPARTMENT)
-     - <Solution Architect>
-     - <Approver>
-   * - Firstname Lastname (DEPARTMENT)
-     - <Solution  Manager>
-     - <Reviewer>
+   * - LI Hongji (XC-CP/ESA-CN)
+     - System Manager
+     - Approver
+   * - XU Joe (XC-CP/ESW5-CN)
+     - FO
+     - Reviewer
+   * - XU Qi (XC-CP/ESW5-CN)
+     - FO
+     - Reviewer
 
 .. Note::
    Please check stages for the list of required reviewers.
@@ -72,15 +81,14 @@ Docs-As-Code Source: `Source of Document in Version Control <hyperlink path to g
 
 Changes are announced via EPL release notes https://inside-docupedia.bosch.com/confluence/x/q5b2QQ.
 
-+-----------+-----------+-----------+-----------+------------+------------+-----------+-----------+
-| template  | Name of   | Status    | Version   | Date       | Author     | standard  | standard  |
-|           | Doc\-type |           |           |            |            | template  | template  |
-|           |           |           |           |            |            |           | version   |
-|           +-----------+-----------+-----------+------------+------------+-----------+-----------+
-|           |  SWCDD    | Draft     | v07.10    | 05.06.2024 | XC-CP/ESA1,| Standard  | v03.03    |
-|           |           |           |           |            | XC-CP/ESC, | DocTmpl   |           |
-|           |           |           |           |            | XC-CP/ESY1 |           |           |
-+-----------+-----------+-----------+-----------+------------+------------+-----------+-----------+
-| Standard\-|                                                                                     |
-| Directory |                                                                                     |
-+-----------+-------------------------------------------------------------------------------------+
++-----------+-----------+-----------+-----------+------------+-------------+-----------+-----------+
+| template  | Name of   | Status    | Version   | Date       | Author      | standard  | standard  |
+|           | Doc\-type |           |           |            |             | template  | template  |
+|           |           |           |           |            |             |           | version   |
+|           +-----------+-----------+-----------+------------+-------------+-----------+-----------+
+|           |  SWCDD    | Release   | v00.01    | 01.13.2025 |ZHOU Chenjian| Standard  | v03.03    |
+|           |           |           |           |            |(BCSC/EPA2)  | DocTmpl   |           |
++-----------+-----------+-----------+-----------+------------+-------------+-----------+-----------+
+| Standard\-|                                                                                      |
+| Directory |                                                                                      |
++-----------+--------------------------------------------------------------------------------------+

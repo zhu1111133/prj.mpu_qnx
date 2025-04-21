@@ -42,7 +42,7 @@ class MessageDiag : public Message
 {
 public:
     explicit MessageDiag(const MessageInfo& msgInfo)
-        : Message(msgInfo)
+        : Message{msgInfo}
     {
     }
 };
@@ -51,7 +51,7 @@ class DiagRequestFileReq : public MessageDiag /*PRQA S 0204 EOF*/
 {
 public:
     DiagRequestFileReq()
-        : MessageDiag(MessageInfo(MsgType::kPrcReq, MsgId::kDiagRequestFile))
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagRequestFile)}
         , m_fileSize{0}
         , m_filepath{""}
 
@@ -84,7 +84,7 @@ class DiagTransferDataReq : public MessageDiag
 {
 public:
     DiagTransferDataReq()
-        : MessageDiag(MessageInfo(MsgType::kPrcReq, MsgId::kDiagTransferData))
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagTransferData)}
         , m_data{}
 
     {
@@ -119,7 +119,7 @@ class DiagTransferExitReq : public MessageDiag
 {
 public:
     DiagTransferExitReq()
-        : MessageDiag(MessageInfo(MsgType::kPrcReq, MsgId::kDiagTransferExit))
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagTransferExit)}
     {
     }
 };
@@ -128,7 +128,7 @@ class DiagRequestFileRes : public MessageDiag
 {
 public:
     DiagRequestFileRes()
-        : MessageDiag(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFile))
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFile)}
         , m_filepath{""}
 
     {
@@ -150,7 +150,7 @@ class DiagTransferDataRes : public MessageDiag
 {
 public:
     explicit DiagTransferDataRes(UInt8 blockCounter)
-        : MessageDiag(MessageInfo(MsgType::kPrcRes, MsgId::kDiagTransferData))
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagTransferData)}
         , m_data{}
         , m_blockCounter{blockCounter}
 
@@ -182,7 +182,7 @@ class DiagTransferExitRes : public MessageDiag
 {
 public:
     DiagTransferExitRes()
-        : MessageDiag(MessageInfo(MsgType::kPrcRes, MsgId::kDiagTransferExit))
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagTransferExit)}
     {
     }
 };
@@ -192,7 +192,7 @@ class DiagUpgradeStartReq : public MessageDiag
     /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
 public:
     DiagUpgradeStartReq(Bool checkVehicleConditionIndependently, Bool verifySignIndependently, Bool rebootIndependently, Bool rebootAfterActivate, Bool autoFinish, String packagepath)
-        : MessageDiag(MessageInfo(MsgType::kPrcReq, MsgId::kDiagUpgradeStart))
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagUpgradeStart)}
         , m_checkVehicleConditionIndependentlyFlag{checkVehicleConditionIndependently}
         , m_verifySignIndependentlyFlag{verifySignIndependently}
         , m_rebootIndependentlyAfterUpdateFlag{rebootIndependently}
@@ -221,7 +221,7 @@ class DiagUpgradeStartRes : public MessageDiag
 {
 public:
     DiagUpgradeStartRes()
-        : MessageDiag(MessageInfo(MsgType::kPrcRes, MsgId::kDiagUpgradeStart))
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagUpgradeStart)}
     {
     }
 
@@ -242,7 +242,7 @@ public:
         kInvalid = 0xFF,  // invalid value
     };
     DiagGetResultInd(DiagGetResultDef status, UInt8 progress)
-        : MessageDiag(MessageInfo(MsgType::kEvtInd, MsgId::kDiagGetResultInd))
+        : MessageDiag{MessageInfo(MsgType::kEvtInd, MsgId::kDiagGetResultInd)}
         , m_installStatus{status}
         , m_installProgress{progress}
     {
@@ -298,7 +298,7 @@ class DiagVerifyReq : public MessageDiag
 {
 public:
     explicit DiagVerifyReq(const Vector<UInt8>& securitySignatureValue)
-        : MessageDiag(MessageInfo(MsgType::kPrcReq, MsgId::kDiagVerifyCheck))
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagVerifyCheck)}
         , m_securitySignatureValue{securitySignatureValue}
     {
     }
@@ -318,7 +318,7 @@ class DiagVerifyRes : public MessageDiag
 {
 public:
     explicit DiagVerifyRes(Bool verifyResult)
-        : MessageDiag(MessageInfo(MsgType::kPrcRes, MsgId::kDiagVerifyCheck))
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagVerifyCheck)}
         , m_verifyResult{verifyResult}
     {
     }
@@ -335,7 +335,7 @@ class DiagFileTransferUploadReq : public MessageDiag
 {
 public:
     DiagFileTransferUploadReq()
-        : MessageDiag(MessageInfo(MsgType::kPrcReq, MsgId::kDiagSlaveFileTransferUpload))
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagSlaveFileTransferUpload)}
         , m_filepath{""}
 
     {
@@ -357,7 +357,7 @@ class DiagFileTransferUploadRes : public MessageDiag
 {
 public:
     explicit DiagFileTransferUploadRes(UInt64 filesize)
-        : MessageDiag(MessageInfo(MsgType::kPrcRes, MsgId::kDiagSlaveFileTransferUpload))
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagSlaveFileTransferUpload)}
         , m_fileSize{filesize}
     {
     }
@@ -374,7 +374,7 @@ class DiagFileTransferDeleteReq : public MessageDiag
 {
 public:
     DiagFileTransferDeleteReq()
-        : MessageDiag(MessageInfo(MsgType::kPrcReq, MsgId::kDiagSlaveFileTransferDelete))
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagSlaveFileTransferDelete)}
         , m_filepath{""}
 
     {
@@ -396,7 +396,7 @@ class DiagFileTransferDeleteRes : public MessageDiag
 {
 public:
     explicit DiagFileTransferDeleteRes(Bool deleteResult)
-        : MessageDiag(MessageInfo(MsgType::kPrcRes, MsgId::kDiagSlaveFileTransferDelete))
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagSlaveFileTransferDelete)}
         , m_deleteResult{deleteResult}
     {
     }
@@ -413,7 +413,7 @@ class DiagFileTransferDataReq : public MessageDiag
 {
 public:
     DiagFileTransferDataReq()
-        : MessageDiag(MessageInfo(MsgType::kPrcReq, MsgId::kDiagSlaveFileTransferData))
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagSlaveFileTransferData)}
 
     {
     }
@@ -434,7 +434,7 @@ class DiagFileTransferDataRes : public MessageDiag
 {
 public:
     DiagFileTransferDataRes(const Vector<UInt8>& data, UInt64 blockCounter)
-        : MessageDiag(MessageInfo(MsgType::kPrcRes, MsgId::kDiagSlaveFileTransferData))
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagSlaveFileTransferData)}
         , m_data{data}
         , m_blockCounter{blockCounter}
     {
@@ -460,7 +460,7 @@ class DiagFileTransferExitReq : public MessageDiag
 {
 public:
     DiagFileTransferExitReq()
-        : MessageDiag(MessageInfo(MsgType::kPrcReq, MsgId::kDiagSlaveFileTransferExit))
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagSlaveFileTransferExit)}
     {
     }
 };
@@ -469,7 +469,7 @@ class DiagFileTransferExitRes : public MessageDiag
 {
 public:
     explicit DiagFileTransferExitRes(Bool eixtResult)
-        : MessageDiag(MessageInfo(MsgType::kPrcRes, MsgId::kDiagSlaveFileTransferExit))
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagSlaveFileTransferExit)}
         , m_eixtResult{eixtResult}
     {
     }
@@ -486,7 +486,7 @@ class DiagGetActiveBootChainReq : public MessageDiag
 {
 public:
     explicit DiagGetActiveBootChainReq()
-        : MessageDiag(MessageInfo(MsgType::kPrcReq, MsgId::kDiagGetActiveBootChain))
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagGetActiveBootChain)}
     {
     }
 };
@@ -495,7 +495,7 @@ class DiagGetActiveBootChainRes : public MessageDiag
 {
 public:
     explicit DiagGetActiveBootChainRes(const String& activeBootChain)
-        : MessageDiag(MessageInfo(MsgType::kPrcRes, MsgId::kDiagGetActiveBootChain))
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagGetActiveBootChain)}
         , m_activeBootChain(activeBootChain)
     {
     }

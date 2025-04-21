@@ -17,6 +17,7 @@
 #include "einc_config.h"
 #include "einc_task.h"
 
+#include "einc_safety_handler.h"
 #include "inc_protocol/inc_receiver.h"
 #include "error/error_code.h"
 
@@ -40,16 +41,29 @@ public:
             LOGE << "Recv EINC frame from invalid channel wit id = " << ara::log::HexFormat(ch_id);
         }
         else
-        {
-            EincConfig::getInstance()->setChannelStatus(node_id, ch_id, data_status);
-            const uint8_t* data = static_cast<const uint8_t*>(data_buffer);
-            EincTask::getInstance()->sendEventIncData(ch_id,
+        {   if (data_status != 0)
+            {
+                EincSafetyHandler::getInstance()->raiseSafetyError(data_status, node_id, ch_id);
+            }
+            EincConfig::getInstance()->setChannelStatus(ch_id, data_status);
+            if (data_buffer != nullptr)
+            {
+                /*PRQA S 4117 EOF #The is false positive.*/
+                const uint8_t* data = static_cast<const uint8_t*>(data_buffer);
+                EincTask::getInstance()->sendEventIncData(ch_id,
                                                         node_id,
                                                         channel_name,
                                                         data[0], // note, use received frame as payload
                                                         &data[1],
                                                         data_size - 1,
                                                         data_status);
+            }
+            else
+            {
+                LOGE << "Recv Exception EINC frame from Node [" << ara::log::HexFormat(node_id)
+                    << "] Channel : [" << ara::log::HexFormat(ch_id)
+                    << "] data_status : " << ara::log::HexFormat(data_status);
+            }
         }
     }
 };

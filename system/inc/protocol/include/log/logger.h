@@ -28,6 +28,12 @@
 #include <libgen.h>
 #include "inc_protocol/inc_logger.h"
 
+#define WriteL(level) platform::inc::LogContextCapturer(level, basename(const_cast<char*>(std::string(__FILE__).c_str())), __builtin_FUNCTION(), static_cast<uint32_t>(__builtin_LINE()))
+#define INC_LOGD WriteL(platform::inc::LogLevel::LDebug)
+#define INC_LOGI WriteL(platform::inc::LogLevel::LInfo)
+#define INC_LOGW WriteL(platform::inc::LogLevel::LWarn)
+#define INC_LOGE WriteL(platform::inc::LogLevel::LError)
+
 namespace platform {
 namespace inc {
 
@@ -35,7 +41,7 @@ template<typename T>
 std::string HexFormat(T value) {
     static_assert(std::is_integral<T>::value, "Template type must be an integral type");
     
-    bool is_negative = value < 0;
+    const bool is_negative = value < 0;
 
     std::stringstream ss;
     
@@ -91,6 +97,11 @@ public:
     template <typename T>
     LogContextCapturer& operator<<(T&& data)
     {
+        /* PRQA S 3840 EOF # RB_DEVIATION_PJ-W3_qacpp_3840 */
+        if (nullptr == m_context) {
+            return *this;
+        }
+
         (*m_context) << std::forward<T>(data); /*PRQA S 3840 ++*/
         return *this;
     }
@@ -111,18 +122,11 @@ private:
 };
 
 
-const uint32_t PROGRESS_ID_LENGTH = 3;
-const uint32_t THREAD_NAME_LENGTH = 15;
-const uint32_t FILENAME_LENGTH = 20;
-const uint32_t CODE_LINE_LENGTH = 5;
-const uint32_t FUN_NAME_LENGTH = 25;
-
-
-#define WriteL(level) platform::inc::LogContextCapturer(level, basename(const_cast<char*>(std::string(__FILE__).c_str())), __builtin_FUNCTION(), static_cast<uint32_t>(__builtin_LINE()))
-#define INC_LOGD WriteL(platform::inc::LogLevel::LDebug)
-#define INC_LOGI WriteL(platform::inc::LogLevel::LInfo)
-#define INC_LOGW WriteL(platform::inc::LogLevel::LWarn)
-#define INC_LOGE WriteL(platform::inc::LogLevel::LError)
+constexpr uint32_t PROGRESS_ID_LENGTH = 3;
+constexpr uint32_t THREAD_NAME_LENGTH = 15;
+constexpr uint32_t FILENAME_LENGTH    = 20;
+constexpr uint32_t CODE_LINE_LENGTH   = 5;
+constexpr uint32_t FUN_NAME_LENGTH    = 25;
 
 class IncLogUtil {
 public:
@@ -138,7 +142,7 @@ private:
     ~IncLogUtil() = default;
 
     IncLogUtil(const IncLogUtil&);
-    IncLogUtil& operator=(const IncLogUtil&);
+    IncLogUtil& operator=(const IncLogUtil&)&;
 };
 
 }

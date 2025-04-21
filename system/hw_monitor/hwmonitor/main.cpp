@@ -9,7 +9,9 @@
 #include <ara/core/initialization.h>
 #include "HwmManager.h"
 
-using namespace bosch::hwmonitor::main;
+//using namespace bosch::hwmonitor::main;
+using bosch::hwmonitor::main::AppContext;
+using bosch::hwmonitor::main::HWMonitorManager;
 
 static void print_usage()
 {
@@ -29,13 +31,13 @@ static void print_usage()
 
 
 
-void signalHandler(int32_t sigNo)
+static void signalHandler(int32_t sigNo)
 {
     (void)sigNo;
     HWMonitorManager::instance()->exit();
 }
 
-int32_t main(int32_t argc, char *argv[])
+int32_t main(int32_t argc, char *argv[])/* PRQA S 1509, 1510 ++ #RB_DEVIATION_rcma Project has more than 1 precess, so has many main functions. ignore this warning */
 {
     int32_t ret;
     AppContext cxt;

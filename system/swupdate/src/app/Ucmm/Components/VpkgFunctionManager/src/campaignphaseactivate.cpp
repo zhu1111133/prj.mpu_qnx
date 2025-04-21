@@ -356,7 +356,7 @@ PhaseId CampaignPhaseActivate::vdaGetSwProcessProgress(Message& msg)
     const auto seqid = msg.getSeqId();
     m_event.sendEvent(seqid,
                       EventId::EventVdaProvider,
-                      static_cast<std::unique_ptr<Message>>(std::make_unique<VdaGetSwProcessProgressRes>(std::move(0x64))));
+                      static_cast<std::unique_ptr<Message>>(std::make_unique<VdaGetSwProcessProgressRes>(0x64)));
     return changeSts(m_stsId);
 }
 

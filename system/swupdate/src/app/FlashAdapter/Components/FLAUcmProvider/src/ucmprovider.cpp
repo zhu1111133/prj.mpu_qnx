@@ -36,8 +36,8 @@ namespace flashadapter
 using bosch::bsw::swupdate::com::kNewSeqId;
 
 UCMProvider::UCMProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr, const com::InstanceIdentifier& instance, const String& name, ara::com::MethodCallProcessingMode mode)
-    : EventService(std::move(eventPtr), "UCMProvider")
-    , ara::ucm::pkgmgr::skeleton::PackageManagementSkeleton(instance, mode)
+    : EventService{std::move(eventPtr), "UCMProvider"}
+    , ara::ucm::pkgmgr::skeleton::PackageManagementSkeleton{instance, mode}
     , m_paraRef{paraRef}
     , m_name{name}
     , m_id{instance}

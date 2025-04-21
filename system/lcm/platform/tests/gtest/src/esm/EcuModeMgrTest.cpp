@@ -8,7 +8,7 @@
 #include "mocks/esm/MockIEcuModeCustomer.hpp"
 #include "mocks/persistency/MockPersistencyHandler.hpp"
 #include "EcuModeHypervisor.hpp"
-#include "EcuModeMgr.hpp"
+#include "SysModeMgr.hpp"
 #include "ecu_state/EcuState_Enum.hpp"
 #include "global_config.hpp"
 #include "evt/message_osm.hpp"
@@ -39,7 +39,7 @@ public:
 
     virtual void SetUp() override
     {
-        _esm = std::make_unique<ecu::EcuModeMgr>(
+        _esm = std::make_unique<ecu::SysModeMgr>(
             _event_helper_mgr,
             _error_reporter,
             _hypervisor,
@@ -60,7 +60,7 @@ protected:
     NiceMock<ecu::MockIEcuModeUpdateReceiver> _receiver;
 
     ecu::EcuModeHypervisor _hypervisor;
-    std::unique_ptr<ecu::EcuModeMgr> _esm;
+    std::unique_ptr<ecu::SysModeMgr> _esm;
 };
 
 TEST_F(EcuModeMgrTest, InitEcuModeManager)
@@ -81,46 +81,21 @@ TEST_F(EcuModeMgrTest, QueryEcuModeOK)
     _esm->Init();
     _esm->Run();
 
-    _esm->_getInternal().ReceiveSysModeFromHost(sys_mode);
+    _esm->_getInternal().notifySysModeUpdate(sys_mode);
 
-#ifdef ECU_MODE_HAS_SLAVE
-    // receive peer ecu mode
-    _esm->_getInternal().IPC_receivePeerEcuMode(1, sys_mode);
-#endif
+
 
     _esm->Stop();
 
     // expect ecu mode sync success
-    EXPECT_TRUE(_hypervisor._isAllEcuModesReceived());
+    EXPECT_TRUE(_hypervisor.isAllSysModeUpdated());
 
     for (auto& soc : _hypervisor._getSocModes()) {
         EXPECT_NE(soc, ecu::SysModeType::Reserved);
     }
 }
 
-#ifdef ECU_MODE_HAS_SLAVE
-TEST_F(EcuModeMgrTest, QueryEcuModeOKButSocModeNotMatched)
-{
-    _esm->Init();
-    _esm->Run();
 
-    _esm->_getInternal().ReceiveSysModeFromHost(ecu::SysModeType::RCM);
-
-    // receive peer ecu mode
-    _esm->_getInternal().IPC_receivePeerEcuMode(1, ecu::SysModeType::RCM);
-
-    _esm->Stop();
-
-    // expect ecu mode sync success
-    ASSERT_TRUE(_hypervisor._isAllEcuModesReceived());
-
-    for (auto& soc : _hypervisor._getSocModes()) {
-        ASSERT_NE(soc, ecu::SysModeType::Reserved);
-    }
-    auto& soc_modes = _hypervisor._getSocModes();
-    ASSERT_NE(soc_modes[0], soc_modes[1]);
-}
-#endif
 
 TEST_F(EcuModeMgrTest, QueryEcuModeTimeout)
 {
@@ -130,7 +105,7 @@ TEST_F(EcuModeMgrTest, QueryEcuModeTimeout)
     _esm->Stop();
 
     // sync timeout
-    ASSERT_FALSE(_hypervisor._isAllEcuModesReceived());
+    ASSERT_FALSE(_hypervisor.isAllSysModeUpdated());
 }
 
 TEST_F(EcuModeMgrTest, SetSocMode)
@@ -139,7 +114,7 @@ TEST_F(EcuModeMgrTest, SetSocMode)
     _esm->Run();
 
     ASSERT_EQ(_esm->_getInternal()._sys_mode, ecu::SysModeType::Reserved);
-    _esm->_getInternal().ReceiveSysModeFromHost(ecu::SysModeType::RCM);
+    _esm->_getInternal().notifySysModeUpdate(ecu::SysModeType::RCM);
     _esm->Stop();
 
 
@@ -148,21 +123,7 @@ TEST_F(EcuModeMgrTest, SetSocMode)
 
 }
 
-#ifdef ECU_MODE_HAS_SLAVE
-TEST_F(EcuModeMgrTest, PeerRunningEcuModeUpdated)
-{
-    _esm->Init();
-    _esm->Run();
 
-    constexpr uint8_t index = 1;
-    ASSERT_EQ(_hypervisor._getSocModes()[index], ecu::SysModeType::Reserved);
-    _esm->IPC_updateProvidedSocMode(index, ecu::SysModeType::SWUpdate);
-
-    _esm->Stop();
-
-    ASSERT_EQ(_hypervisor._getSocModes()[index], ecu::SysModeType::SWUpdate);
-}
-#endif
 
 TEST_F(EcuModeMgrTest, CurrentRunningEcuModeUpdated)
 {
@@ -170,7 +131,7 @@ TEST_F(EcuModeMgrTest, CurrentRunningEcuModeUpdated)
     _esm->Run();
 
     ASSERT_EQ(_esm->_getInternal()._sys_mode, ecu::SysModeType::Reserved);
-    _esm->_getInternal().ReceiveSysModeFromHost(ecu::SysModeType::SWUpdate);
+    _esm->_getInternal().notifySysModeUpdate(ecu::SysModeType::SWUpdate);
      _esm->Stop();
 
     ASSERT_EQ(_esm->_getInternal()._sys_mode, ecu::SysModeType::SWUpdate);
@@ -186,7 +147,7 @@ TEST_F(EcuModeMgrTest, UpdateEcuModeIndexOutOfRange)
     _esm->Init();
     _esm->Run();
 
-    _hypervisor.UpdateProvidedSysMode(0xFF, ecu::SysModeType::On);
+    _hypervisor.updateProxySysMode(0xFF, ecu::SysModeType::On);
     _esm->Stop();
 }
 
@@ -202,71 +163,10 @@ TEST_F(EcuModeMgrTest, McuModeIsNotReadySocModesReady)
     }
 
     // simulate mcu not ready
-    EXPECT_FALSE(_hypervisor._isAllEcuModesReceived());
+    EXPECT_FALSE(_hypervisor.isAllSysModeUpdated());
 
     _esm->Stop();
 }
-
-// #### no real meaning, for branch coverage ####
-#ifdef ECU_MODE_HAS_SLAVE
-TEST_F(EcuModeMgrTest, IPC_receivePeerEcuModeMoreThanTwice)
-{
-    _esm->Init();
-    _esm->Run();
-
-    _esm->_getInternal().IPC_receivePeerEcuMode(1, ecu::SysModeType::On);
-    _esm->_getInternal().IPC_receivePeerEcuMode(1, ecu::SysModeType::On);
-
-    _esm->Stop();
-}
-TEST_F(EcuModeMgrTest, IPC_receivePeerEcuModeWithObserver)
-{
-    ecu::MockIEcuModeEventNotifier event_notifier;
-    _esm->Init();
-    _esm->Run();
-
-    _esm->RegisterEventNotifier(&event_notifier);
-
-    _esm->_getInternal().IPC_receivePeerEcuMode(1, ecu::SysModeType::On);
-
-    _esm->Stop();
-}
-
-TEST_F(EcuModeMgrTest, IPC_handleRequestEcuModeGeneric)
-{
-    _esm->Init();
-    _esm->Run();
-
-    _esm->_getInternal().IPC_handleRequestEcuMode();
-
-    _esm->Stop();
-}
-
-TEST_F(EcuModeMgrTest, IPC_handleRequestEcuModeWithSocModeReserved)
-{
-    _esm->_getInternal()._sys_mode = ecu::SysModeType::Reserved;
-
-    _esm->Init();
-    _esm->Run();
-
-    _esm->_getInternal().IPC_handleRequestEcuMode();
-
-    _esm->Stop();
-}
-
-TEST_F(EcuModeMgrTest, IPC_handleRequestEcuModeWithMcuMode)
-{
-    _esm->_getInternal()._mcu_mode = 0;
-
-    _esm->Init();
-    _esm->Run();
-
-    _esm->_getInternal().IPC_handleRequestEcuMode();
-
-    _esm->Stop();
-}
-
-#endif
 
 // TEST_F(EcuModeMgrTest, SocModeNotAllowedToSet)
 // {
@@ -291,7 +191,7 @@ TEST_F(EcuModeMgrTest, IPC_handleRequestEcuModeWithMcuMode)
 TEST_F(EcuModeMgrTest, HandleSocModeWithObserver)
 {
     ecu::MockIEcuModeEventNotifier event_notifier;
-    _esm->RegisterEventNotifier(&event_notifier);
+    _esm->addSysModeObserver(&event_notifier);
 
     _esm->Init();
     _esm->Run();
@@ -322,12 +222,12 @@ TEST_F(EcuModeMgrTest, IPC_handleMcuHeartBeat)
 TEST_F(EcuModeMgrTest, IPC_receiveMcuModeWithObserver)
 {
     ecu::MockIEcuModeEventNotifier event_notifier;
-    _esm->RegisterEventNotifier(&event_notifier);
+    _esm->addSysModeObserver(&event_notifier);
 
     _esm->Init();
     _esm->Run();
 
-    _esm->_getInternal().ReceiveSysModeFromHost(ecu::SysModeType::On);
+    _esm->_getInternal().notifySysModeUpdate(ecu::SysModeType::On);
 
     _esm->Stop();
 }
@@ -338,8 +238,8 @@ TEST_F(EcuModeMgrTest, ReceiveMcuModeNotificationMoreThanTwice)
     _esm->Init();
     _esm->Run();
 
-    _esm->_getInternal().ReceiveSysModeFromHost(ecu::SysModeType::On);
-    _esm->_getInternal().ReceiveSysModeFromHost(ecu::SysModeType::On);
+    _esm->_getInternal().notifySysModeUpdate(ecu::SysModeType::On);
+    _esm->_getInternal().notifySysModeUpdate(ecu::SysModeType::On);
 
     _esm->Stop();
 }
@@ -355,13 +255,13 @@ TEST_F(EcuModeMgrTest, RunTriggerHeartbeatManually)
     _esm->Stop();
 }
 
-TEST_F(EcuModeMgrTest, RegisterEventNotifier)
+TEST_F(EcuModeMgrTest, addSysModeObserver)
 {
     ecu::MockIEcuModeEventNotifier event_notifier;
     _esm->Init();
     _esm->Run();
 
-    _esm->RegisterEventNotifier(&event_notifier);
+    _esm->addSysModeObserver(&event_notifier);
 
     _esm->Stop();
 }

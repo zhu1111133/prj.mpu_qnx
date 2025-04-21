@@ -31,6 +31,7 @@ dependencies on other subsystems and system parts or
 (b) a single **component** and their relationships and interdependencies
 with other components to satisfy the requirements.
 
+
 .. CAUTION::
      .. image:: /img/iso_26262.jpg
        :width: 200
@@ -59,6 +60,22 @@ with other components to satisfy the requirements.
       used in the SW component / project)
     * Global variables (name, purpose, range)
     * Constraints including the scope of the architecture and external dependencies
+
+.. _swcdd-static-software-architecture-Variant-Architecture-Overview:
+
+Variant Architecture Overview
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The variable service is primarily used to provide version information, including the version of the SoC, the hardware version, and so on.
+
+.. image:: ../img/variant_static.png
+
+
+Variant Architecture Design
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. image:: ../img/Persistency_Sequence.png
+
+
 
 .. _swcdd-iso-26262-reused-pre-existing-sw-architectural-elements:
 
@@ -92,6 +109,7 @@ with other components to satisfy the requirements.
      -
      -
      -
+
 
 .. _swcdd-iso-26262-configuration-and-calibration-data:
 
@@ -145,7 +163,7 @@ Analyzed alternatives
     decision template is provided here:
     `Ref_decision_template`_.
 
-In this section different design alternatives are provided.
+No different design alternatives.
 
 .. _swcdd-iso-26262-freedom-from-interference:
 
@@ -175,6 +193,10 @@ in this section:
 For subsystems or components that comprise safety-related (ASIL critical) parts and have SW Safety Requirements which ask
 for freedom from interference, it is mandatory to perform a Dependent Failure Analysis
 (see :ref:`swcdd-iso-26262-performing-a-sw-safety-analysis-a-dependent-failure-analysis`).
+
+
+
+
 
 .. _swcdd-provided-interfaces-user-handbook:
 
@@ -233,6 +255,22 @@ Provided Interfaces / User Handbook
     - Link(s) to external interfaces of the SW component; description file(s): *<link>*
     - Link(s) to external interfaces of the embedded SW; description file(s): *<link>*
 
+Interfaces for ComVariantServer
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+`Interfaces for ComVariantServer <https://rbcm-gerrit.de.bosch.com/plugins/gitiles/components/platform-adcc/horizonrobotics/system/com/+/refs/heads/rb-platform-adcc-hr-com-maindev/vrte_r2408/interfaces/system_info_interface.hadl>`_
+
+
+Interfaces for CalibrationServer
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+`Interfaces for CalibrationServer <https://rbcm-gerrit.de.bosch.com/plugins/gitiles/components/platform-adcc/horizonrobotics/system/com/+/refs/heads/rb-platform-adcc-hr-com-maindev/vrte_r2408/interfaces/calibration_data_interface.hadl>`_
+
+
+Interfaces for PersistenceServer
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+`Interfaces for PersistenceServer <https://rbcm-gerrit.de.bosch.com/plugins/gitiles/components/platform-adcc/horizonrobotics/system/com/+/refs/heads/rb-platform-adcc-hr-com-maindev/vrte_r2408/interfaces/persistency_interface.hadl>`_
+
+
+
 .. _swcdd-dynamic-design-on-high-level:
 
 Dynamic Design on High Level
@@ -254,31 +292,6 @@ Dynamic Design on High Level
 This section describes the dynamic interactions between components or
 subsystems.
 
-
-
-
-
-==================================
-Function Overview 
-==================================
-The variable service is primarily used to provide version information, including the version of the SoC, the hardware version, and so on.
-
-
-==================================
-Use Case Diagram
-==================================
-.. uml:: ../uml/usercase.puml
-
-========================================
-Static Architecture Design on High Level
-========================================
-.. image:: ../img/variant_static.png
-
-=========================================
-Dynamic Architecture Design on High Level
-=========================================
-
 AOS Read Version Sequence
------------------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 .. image:: ../img/get_version_dynamic.png
-    

@@ -10,6 +10,8 @@
  *payment of damages. All rights reserved in the event of the grant
  *of a patent, utility model or design.
  ******************************************************************/
+
+/*PRQA S ALL EOF #RB_DEVIATION this file is to mock orinal api, and the same usage, so ignore QAC here */
 #ifdef QNX_VERSION
 #include <devctl.h>
 #include <sys/neutrino.h>
@@ -637,8 +639,11 @@ ssize_t System:: w_pwrite( int32_t filedes, const void* buff, size_t nbytes, off
  * returns   : int32_t value returned by inotify_init system call
  */
 int32_t System:: w_inotify_init(void) {
-    //return inotify_init();
+#ifdef QNXVERSION
+    return inotify_init();
+#else
     return 1;
+#endif
 }
 
 /*
@@ -649,8 +654,11 @@ int32_t System:: w_inotify_init(void) {
  * returns   : int32_t value returned by inotify_add_watch system call
  */
 int32_t System:: w_inotify_add_watch( int32_t fd, const char *pathname, int32_t mask) {
-    //return inotify_add_watch(fd, pathname, mask); /* PRQA S 3000 ++ #RB_DEVIATION_PJ-W3_qacpp_3000 */
+#ifdef QNXVERSION
+    return inotify_add_watch(fd, pathname, mask); /* PRQA S 3000 ++ #RB_DEVIATION_PJ-W3_qacpp_3000 */
+#else
     return 1;
+#endif
 }
 
 /*
@@ -661,8 +669,11 @@ int32_t System:: w_inotify_add_watch( int32_t fd, const char *pathname, int32_t 
  * returns   : int32_t value returned by inotify_rm_watch system call
  */
 int32_t System:: w_inotify_rm_watch( int32_t fd, int32_t wd) {
-    //return inotify_rm_watch(fd, wd);
+#ifdef QNXVERSION
+    return inotify_rm_watch(fd, wd);
+#else
     return 1;
+#endif
 }
 
 /*

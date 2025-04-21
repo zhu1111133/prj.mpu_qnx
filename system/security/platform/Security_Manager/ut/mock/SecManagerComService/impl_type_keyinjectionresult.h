@@ -21,6 +21,7 @@
  * Typedefs
  *
  **********************************************************************************************************************/
+// RULECHECKER_comment(1, 4, check_incomplete_data_member_construction, "This data type is generated from AUTOSAR, init values are neither intended nor applicable", true);
 using KeyInjectionResult = struct KeyInjectionResult {
                               uint8_t key_id;
                               KeyInjectionReturnCode inject_status;

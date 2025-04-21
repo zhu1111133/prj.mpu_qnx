@@ -33,7 +33,6 @@ namespace rb
 namespace vrte
 {
 
-using namespace com::bosch::wave3::calibration; /*PRQA S 2522, 2519 EOF*/
 
 class CalibrationServer : public com::bosch::wave3::calibration::skeleton::CalibrationInterfaceSkeleton
 {
@@ -57,13 +56,13 @@ private:
     int32_t get_uint8_v(const string& key, std::vector<uint8_t>& v);
     int32_t set_double_v(const string& key, const std::vector<double> v);/*PRQA S 2446 EOF*/
     int32_t get_double_v(const string& key, std::vector<double>& v);
-    void print_EolCalibResult(const EolCalibResult& data);
-    void print_SensorXxtrinsic(const SensorXxtrinsic& data);
+    void print_EolCalibResult(const com::bosch::wave3::calibration::EolCalibResult& data);
+    void print_SensorXxtrinsic(const com::bosch::wave3::calibration::SensorXxtrinsic& data);
     int32_t readfromFile(const std::string& path, uint8_t* buffer, uint32_t len);
     int32_t writetoFile(const std::string& path, const uint8_t* buffer, int32_t len);
     void eincDataHandler(IncData data);
-    void onUpdateXxtrinsic(const SensorXxtrinsic& data);
-    void onUpdateOnlineXxtrinsic(const SensorXxtrinsic& data);
+    void onUpdateXxtrinsic(const com::bosch::wave3::calibration::SensorXxtrinsic& data);
+    void onUpdateOnlineXxtrinsic(const com::bosch::wave3::calibration::SensorXxtrinsic& data);
 
 public:
     explicit CalibrationServer(const ara::com::InstanceIdentifier &f_instance, const ara::com::MethodCallProcessingMode& mode = ara::com::MethodCallProcessingMode::kEvent);
@@ -73,17 +72,17 @@ public:
     // virtual ~ComVariantServer(void);
 
     /* virtual method in svi_drvmod_skeleton we need to override */
-    ara::core::Future<OutputEolCalibResultSet> EolCalibResultSet(const EolCalibResult input0) override;
-    ara::core::Future<OutputEolCalibResultGet> EolCalibResultGet(void) override;
-    ara::core::Future<OutputSensorXxtrinsicSet> SensorXxtrinsicSet(const SensorXxtrinsic input0) override;
-    ara::core::Future<OutputSensorXxtrinsicGet> SensorXxtrinsicGet(void) override;
-    ara::core::Future<OutputOnlineSensorXxtrinsicSet> OnlineSensorXxtrinsicSet(const SensorXxtrinsic input0) override;
-    ara::core::Future<OutputOnlineSensorXxtrinsicGet> OnlineSensorXxtrinsicGet(void) override;
-    ara::core::Future<OutputcalibrationFileSet> calibrationFileSet(const string input0) override;
-    ara::core::Future<OutputcalibrationFileGet> calibrationFileGet(void) override;
-    ara::core::Future<OutputprovisionDataGet> provisionDataGet(void) override;
-    ara::core::Future<OutputIMU_Calibrate_ParameterSet> IMU_Calibrate_ParameterSet(const IMU_Calibrate_Parameter input0) override;
-    ara::core::Future<OutputIMU_Calibrate_ParameterGet> IMU_Calibrate_ParameterGet(void) override;
+    ara::core::Future<com::bosch::wave3::calibration::OutputEolCalibResultSet> EolCalibResultSet(const com::bosch::wave3::calibration::EolCalibResult input0) override;
+    ara::core::Future<com::bosch::wave3::calibration::OutputEolCalibResultGet> EolCalibResultGet(void) override;
+    ara::core::Future<com::bosch::wave3::calibration::OutputSensorXxtrinsicSet> SensorXxtrinsicSet(const com::bosch::wave3::calibration::SensorXxtrinsic input0) override;
+    ara::core::Future<com::bosch::wave3::calibration::OutputSensorXxtrinsicGet> SensorXxtrinsicGet(void) override;
+    ara::core::Future<com::bosch::wave3::calibration::OutputOnlineSensorXxtrinsicSet> OnlineSensorXxtrinsicSet(const com::bosch::wave3::calibration::SensorXxtrinsic input0) override;
+    ara::core::Future<com::bosch::wave3::calibration::OutputOnlineSensorXxtrinsicGet> OnlineSensorXxtrinsicGet(void) override;
+    ara::core::Future<com::bosch::wave3::calibration::OutputcalibrationFileSet> calibrationFileSet(const string _input0) override;
+    ara::core::Future<com::bosch::wave3::calibration::OutputcalibrationFileGet> calibrationFileGet(void) override;
+    ara::core::Future<com::bosch::wave3::calibration::OutputprovisionDataGet> provisionDataGet(void) override;
+    ara::core::Future<com::bosch::wave3::calibration::OutputIMU_Calibrate_ParameterSet> IMU_Calibrate_ParameterSet(const com::bosch::wave3::calibration::IMU_Calibrate_Parameter input0) override;
+    ara::core::Future<com::bosch::wave3::calibration::OutputIMU_Calibrate_ParameterGet> IMU_Calibrate_ParameterGet(void) override;
 #if 1
 
 #endif

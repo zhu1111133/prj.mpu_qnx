@@ -15,11 +15,11 @@
 #include <cstdio> /* PRQA S 5188 ++ #RB_DEVIATION_PJ-W3_qacpp_5188 */
 #include "CpuMonitor.h"
 #include "SystemWrap.h"
-#include "EplReporter.h"
-#include <ctime> /* PRQA S 5186 ++ #RB_DEVIATION_PJ-W3_qacpp_5186 */
-#include <sys/types.h>
+//#include "EplReporter.h"
+//#include <ctime> /* PRQA S 5186 ++ #RB_DEVIATION_PJ-W3_qacpp_5186 */
+//#include <sys/types.h>
 #include <sys/procfs.h>
-#include <iostream>
+//#include <iostream>
 #include <iomanip>
 #include <sstream>
 

@@ -27,7 +27,7 @@ int32_t DiagIncHandler::init()
     return 0;
 }
 
-DiagIncHandler::~DiagIncHandler()
+void DiagIncHandler::stop()
 {
     if(nullptr != m_Einc_Proxy)
     {
@@ -279,8 +279,11 @@ DiagIncHandler& DiagIncHandler::getInstance()
 
 SendIncStatus DiagIncHandler::sendIncMsg(uint8_t dest, uint8_t msg_id, const std::vector<uint8_t>& msg_data, std::vector<uint8_t>& responseData, const string channel)  /*PRQA S 2009 # RB_DEVIATION_PJ-W3_qac_2009*/
 {
+    // Add mutex to ensure the request sequence is correct.
+    static std::mutex s_IncMutex;
+    std::lock_guard<std::mutex> lockGuard(s_IncMutex); /*PRQA S 4117 # RB_DEVIATION_PJ-W3_qac_4117*/
     m_sendStatus.store(SendIncStatus::FAILURE);
-    
+
     if(!findAndSubscribeToEinc())
     {
         DIAG_LOG_E << "findAndSubscribeToEinc is failed!";
@@ -290,7 +293,7 @@ SendIncStatus DiagIncHandler::sendIncMsg(uint8_t dest, uint8_t msg_id, const std
         if (0 == m_incStatus)
         {
             DIAG_LOG_I<< "send Inc Msg to Mcu"<< bin2hexstr(msg_data, true);
-            m_Einc_Proxy->MethodSendIncDataAsync(dest, std::move(channel), msg_id, msg_data); /*PRQA S 3803 # RB_DEVIATION_PJ-W3_qac_3803*/
+            m_Einc_Proxy->MethodSendIncDataAsync(dest, channel, msg_id, msg_data); /*PRQA S 3803 # RB_DEVIATION_PJ-W3_qac_3803*/
 
             m_promise = PromiseNoException<std::vector<uint8_t>>();
 

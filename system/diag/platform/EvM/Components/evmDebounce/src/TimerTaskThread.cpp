@@ -24,7 +24,7 @@ TimerTaskThread& TimerTaskThread::getInstance()
     return sInstance;
 }
 
-TimerTaskThread::TimerTaskThread()
+TimerTaskThread::TimerTaskThread() //PRQA S 4207 ++ #RB_DEVIATION_PJ-W3_qacpp_4207
 : mpThread{nullptr}
 , mMtx{}
 , mMpTimerTask()

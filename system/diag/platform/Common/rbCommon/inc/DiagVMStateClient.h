@@ -35,7 +35,7 @@ public:
     void unsubscribevmtate() const;
 
 private:
-    DiagVMStateClient(std::string appName);
+    DiagVMStateClient(const std::string& appName); //PRQA S 2203 #RB_DEVIATION_PJ-W3_qacpp_2203
     bool findAndSubscribeToLcm();
     void receiveNotifyVMStateData();
 

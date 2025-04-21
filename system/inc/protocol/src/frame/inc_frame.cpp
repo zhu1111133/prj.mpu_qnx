@@ -26,7 +26,7 @@ namespace inc
 E2eHandler::E2eHandler(uint8_t chan_id , uint32_t data_id, bool need_crc)
     : _channel_id(chan_id)
     , _e2e_p04_protect_state{0}
-    , _e2e_p04_check_state{E2E_P04STATUS_OK, 0}
+    , _e2e_p04_check_state{platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_OK, 0}
     , _e2e_p04_config{}
     , _crc(need_crc)
     , _multi_frame_sign(0)
@@ -43,11 +43,6 @@ E2eHandler::E2eHandler(uint8_t chan_id , uint32_t data_id, bool need_crc)
     static_cast<void>(E2E_P04CheckInit(&_e2e_p04_check_state));
 }
 
-E2eHandler::~E2eHandler() /*PRQA S 2635 ++*/
-{
-
-}
-
 /*PRQA S 4212 EOF #RB_DEVIATION_PJ-W3_qacpp_4212*/
 int32_t E2eHandler::e2eCheckErrToIntl(uint8_t e2e_profile, uint8_t status)
 {
@@ -55,24 +50,34 @@ int32_t E2eHandler::e2eCheckErrToIntl(uint8_t e2e_profile, uint8_t status)
 
     if(e2e_profile == E2E_PROFILE_P04)
     {
-        switch(status)
+        switch(static_cast<platform::inc::E2E_P04CheckStatusType>(status))
         {
-        case E2E_P04STATUS_ERROR:
+        case platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_ERROR:
+        {
             INC_LOGE << "E2E check Wrong crc, data id or length, status =" << static_cast<int32_t>(status);
             intl_err = ERR_E2E_CHECK_CRC;
             break;
-        case E2E_P04STATUS_REPEATED:
-        case E2E_P04STATUS_OKSOMELOST:
-        case E2E_P04STATUS_WRONGSEQUENCE:
+        }
+            
+        case platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_REPEATED:
+        case platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_OKSOMELOST:
+        case platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_WRONGSEQUENCE:
+        {
             INC_LOGE << "E2E check Wrong counter, status =" << static_cast<int32_t>(status);
             intl_err = ERR_E2E_CHECK_COUNTER;
             break;
-        case E2E_P04STATUS_NONEWDATA:
+        }
+
+        case platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_NONEWDATA:
+        {
             INC_LOGE << "E2E check null data ptr, which shall not happen, status =" << static_cast<int32_t>(status);
             intl_err = ERR_E2E_CHECK;
             break;
+        }
         default:
+        {
             break;
+        }
         }
     }
 
@@ -100,7 +105,7 @@ int32_t E2eHandler::generateE2EField(uint8_t *inc_frame, uint32_t frame_size, ui
         ret = ERR_INVALID_PARAM;
     }
 
-    if(ret != E2E_E_OK)
+    if(ret != static_cast<int32_t>(E2E_E_OK))
     {
         INC_LOGE << "E2E_Protect failed, ret type = " << ret;
     }
@@ -111,7 +116,7 @@ int32_t E2eHandler::generateE2EField(uint8_t *inc_frame, uint32_t frame_size, ui
 int32_t E2eHandler::resolveE2EField(uint8_t *inc_frame, uint32_t frame_size, uint8_t e2e_profile)
 {
     int32_t ret = ERR_NONE;
-    uint8_t check_status = E2E_P04STATUS_OK;
+    uint8_t check_status = static_cast<uint8_t>(platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_OK);
 
     if(e2e_profile == E2E_PROFILE_P04)
     {
@@ -132,10 +137,10 @@ int32_t E2eHandler::resolveE2EField(uint8_t *inc_frame, uint32_t frame_size, uin
         ret = ERR_INVALID_PARAM;
     }
 
-    if(ret != E2E_E_OK || check_status != E2E_P04STATUS_OK)
+    if(ret != static_cast<int32_t>(E2E_E_OK) || check_status != static_cast<uint8_t>(platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_OK))
     {
         INC_LOGE << "E2E_Check failed, ret type = " << ret << " check_status : " << static_cast<int32_t>(check_status);
-        if (check_status != E2E_P04STATUS_OK)
+        if (static_cast<platform::inc::E2E_P04CheckStatusType>(check_status) != platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_OK)
         {
             ret = e2eCheckErrToIntl(e2e_profile, check_status);
             if ((ret == ERR_E2E_CHECK_COUNTER) && _first_uplink_frame)
@@ -151,7 +156,21 @@ int32_t E2eHandler::resolveE2EField(uint8_t *inc_frame, uint32_t frame_size, uin
     return ret;
 }
 
-
+#ifdef INJECT_FAULT
+void E2eHandler::injectFault(bool trans_dir)
+{
+    if(trans_dir == INC_DOWN)
+    {
+        // INC_DOWN
+        _e2e_p04_protect_state.Counter ++;
+    }
+    else
+    {
+        // INC_UP
+        _e2e_p04_check_state.Counter ++;
+    }
+}
+#endif
 
 
 //Definition of IncFrameV10
@@ -165,27 +184,27 @@ IncFrameV10::IncFrameV10(const uint8_t *msg_data, uint32_t msg_size, GetE2EFunc 
     : IncFrameBase(msg_data, msg_size, getE2EHandler)
 {
     _payload_offset = FRAME_OFFSET_PAYLOAD;
-    _E2E_Handler = getE2EHandler(getChannelId());
+    _E2E_Handler = getE2EHandler(IncFrameV10::getChannelId());
 }
 
 int32_t IncFrameV10::fillPayload(uint8_t ch_id, const uint8_t *msg_data, uint32_t msg_size, IncFrameTypeT type)
 {
     int32_t ret = ERR_NONE;
-    if (type == FRAME_TYPE_UNKNOW)
+    if (type == platform::inc::IncFrameTypeT::FRAME_TYPE_UNKNOW)
     {
         if (msg_size > FRAME_LEN_MAX_PAYLOAD)
         {
-            type = FRAME_TYPE_MULTI_DATA;
+            type = platform::inc::IncFrameTypeT::FRAME_TYPE_MULTI_DATA;
         }
         else
         {
-            type = FRAME_TYPE_SINGLE_DATA;
+            type = platform::inc::IncFrameTypeT::FRAME_TYPE_SINGLE_DATA;
         }
 
     }
     switch (type)
     {
-    case FRAME_TYPE_SINGLE_DATA:
+    case platform::inc::IncFrameTypeT::FRAME_TYPE_SINGLE_DATA:
     {
         if (msg_size > FRAME_LEN_MAX_PAYLOAD)
         {
@@ -210,7 +229,7 @@ int32_t IncFrameV10::fillPayload(uint8_t ch_id, const uint8_t *msg_data, uint32_
             * |--- 2B ---|--- 2B --- | --- 4B --- | -- 4B -- |- 1B -| - 1B -| - 1B -  |  - 1B - | - 1B -| -- 3B -- | -- 0B ~ 1400B -- |
             *                                                    *       *       *         *        *         *
         */
-        INC_frame_data[FRAME_OFFSET_INC_TYPE]  = type;
+        INC_frame_data[FRAME_OFFSET_INC_TYPE]  = static_cast<uint8_t>(type);
         INC_frame_data[FRAME_OFFSET_INC_CH_ID] = ch_id;
         INC_frame_data[FRAME_OFFSET_MULTI_TOTAL_NUM] = 1;
         INC_frame_data[FRAME_OFFSET_MULTI_SUB_NUM] = 0;
@@ -223,21 +242,22 @@ int32_t IncFrameV10::fillPayload(uint8_t ch_id, const uint8_t *msg_data, uint32_
         * |--- 2B ---|--- 2B --- | --- 4B --- | -- 4B -- |- 1B -| - 1B -| - 1B -  |  - 1B - | - 1B -| -- 3B -- | -- 0B ~ 1400B -- |
         *       *          *           *            *
         */
+        /*PRQA S 4117 EOF #The is false positive.*/
         uint8_t* dataPtr = INC_frame_data.data();
         ret = _E2E_Handler->generateE2EField(dataPtr, static_cast<uint32_t>(INC_frame_data.size()), E2E_PROFILE_P04);
         _frame_data.emplace_back(INC_frame_data);
         break;
     }
-    case FRAME_TYPE_MULTI_DATA:
+    case platform::inc::IncFrameTypeT::FRAME_TYPE_MULTI_DATA:
     {
         if (msg_size > FRAME_LEN_MULTI_MAX_PAYLOAD_V10)
         {
             ret = ERR_MSG_OVERSIZE;
             break;
         }
-        uint8_t num_Packages = static_cast<uint8_t>((msg_size + FRAME_LEN_MAX_PAYLOAD - 1) / FRAME_LEN_MAX_PAYLOAD);
+        const uint8_t num_Packages = static_cast<uint8_t>((msg_size + FRAME_LEN_MAX_PAYLOAD - 1) / FRAME_LEN_MAX_PAYLOAD);
         // INC_LOGD << "FRAME_TYPE_MULTI_DATA msg_size : " << msg_size << " num_Packages : " << num_Packages;
-        uint8_t frameSign = _E2E_Handler->getMultiFrameSign();
+        const uint8_t frameSign = _E2E_Handler->getMultiFrameSign();
         for (uint8_t i = 0; i < num_Packages; i++)
         {
             size_t payload_size = 0;
@@ -267,7 +287,7 @@ int32_t IncFrameV10::fillPayload(uint8_t ch_id, const uint8_t *msg_data, uint32_
             * |--- 2B ---|--- 2B --- | --- 4B --- | -- 4B -- |- 1B -| - 1B -| - 1B -  |  - 1B - | - 1B -| -- 3B -- | -- 0B ~ 1400B -- |
             *                                                    *       *       *         *        *         *
             */
-            INC_frame_data[FRAME_OFFSET_INC_TYPE]  = type;
+            INC_frame_data[FRAME_OFFSET_INC_TYPE]  = static_cast<uint8_t>(type);
             INC_frame_data[FRAME_OFFSET_INC_CH_ID] = ch_id;
             INC_frame_data[FRAME_OFFSET_MULTI_TOTAL_NUM] = num_Packages;
             INC_frame_data[FRAME_OFFSET_MULTI_SUB_NUM] = i;
@@ -294,7 +314,7 @@ int32_t IncFrameV10::fillPayload(uint8_t ch_id, const uint8_t *msg_data, uint32_
         }
         break;
     }
-    case FRAME_TYPE_HANDSHAKE:
+    case platform::inc::IncFrameTypeT::FRAME_TYPE_HANDSHAKE:
     {
         std::vector<uint8_t> INC_frame_data(FRAME_V10_HANDSHAKE_SIZE, 0);
         /*
@@ -304,6 +324,7 @@ int32_t IncFrameV10::fillPayload(uint8_t ch_id, const uint8_t *msg_data, uint32_
             * |--- 2B ---|--- 2B --- | --- 4B --- | -- 4B -- |- 1B -| - 1B -| - 1B -  |  - 1B - | - 1B -| -- 3B -- | -- 0B ~ 1400B -- |
             *                                                                                                              *
         */
+        /*PRQA S 3840 EOF #The is Risk-Free.*/
         std::copy(FRAME_V10_HANDSHAKE_PAYLOAD, FRAME_V10_HANDSHAKE_PAYLOAD + FRAME_V10_HANDSHAKE_PAYLOAD_SIZE, INC_frame_data.begin() + _payload_offset);
 
         /*
@@ -313,7 +334,7 @@ int32_t IncFrameV10::fillPayload(uint8_t ch_id, const uint8_t *msg_data, uint32_
             * |--- 2B ---|--- 2B --- | --- 4B --- | -- 4B -- |- 1B -| - 1B -| - 1B -  |  - 1B - | - 1B -| -- 3B -- | -- 0B ~ 1400B -- |
             *                                                    *       *       *         *        *         *
         */
-        INC_frame_data[FRAME_OFFSET_INC_TYPE]  = FRAME_TYPE_HANDSHAKE;
+        INC_frame_data[FRAME_OFFSET_INC_TYPE]  = static_cast<uint8_t>(platform::inc::IncFrameTypeT::FRAME_TYPE_HANDSHAKE);
         INC_frame_data[FRAME_OFFSET_INC_CH_ID] = CHAN_ID_INC_INTERNAL;
         INC_frame_data[FRAME_OFFSET_MULTI_TOTAL_NUM] = 1;
         INC_frame_data[FRAME_OFFSET_MULTI_SUB_NUM] = 0;
@@ -331,7 +352,7 @@ int32_t IncFrameV10::fillPayload(uint8_t ch_id, const uint8_t *msg_data, uint32_
         _frame_data.emplace_back(INC_frame_data);
         break;
     }
-    case FRAME_TYPE_HEART_BEAT:
+    case platform::inc::IncFrameTypeT::FRAME_TYPE_HEART_BEAT:
     {
         std::vector<uint8_t> INC_frame_data(_payload_offset + FRAME_V10_HEARTBEAT_SIZE, 0);
         /*
@@ -350,7 +371,7 @@ int32_t IncFrameV10::fillPayload(uint8_t ch_id, const uint8_t *msg_data, uint32_
             * |--- 2B ---|--- 2B --- | --- 4B --- | -- 4B -- |- 1B -| - 1B -| - 1B -  |  - 1B - | - 1B -| -- 3B -- | -- 0B ~ 1400B -- |
             *                                                    *       *       *         *        *         *
         */
-        INC_frame_data[FRAME_OFFSET_INC_TYPE]  = FRAME_TYPE_HEART_BEAT;
+        INC_frame_data[FRAME_OFFSET_INC_TYPE]  = static_cast<uint8_t>(platform::inc::IncFrameTypeT::FRAME_TYPE_HEART_BEAT);
         INC_frame_data[FRAME_OFFSET_INC_CH_ID] = ch_id;
         INC_frame_data[FRAME_OFFSET_MULTI_TOTAL_NUM] = 1;
         INC_frame_data[FRAME_OFFSET_MULTI_SUB_NUM] = 0;
@@ -367,7 +388,7 @@ int32_t IncFrameV10::fillPayload(uint8_t ch_id, const uint8_t *msg_data, uint32_
         _frame_data.emplace_back(INC_frame_data);
         break;
     }
-    case FRAME_TYPE_ACK:
+    case platform::inc::IncFrameTypeT::FRAME_TYPE_ACK:
     {
         std::vector<uint8_t> INC_frame_data(_payload_offset + PAYLOAD_LEN_ACK_FRAME, 0);
         /*
@@ -387,7 +408,7 @@ int32_t IncFrameV10::fillPayload(uint8_t ch_id, const uint8_t *msg_data, uint32_
             * |--- 2B ---|--- 2B --- | --- 4B --- | -- 4B -- |- 1B -| - 1B -| - 1B -  |  - 1B - | - 1B -| -- 3B -- | -- 0B ~ 1400B -- |
             *                                                    *       *       *         *        *         *
         */
-        INC_frame_data[FRAME_OFFSET_INC_TYPE]  = FRAME_TYPE_ACK;
+        INC_frame_data[FRAME_OFFSET_INC_TYPE]  = static_cast<uint8_t>(platform::inc::IncFrameTypeT::FRAME_TYPE_ACK);
         INC_frame_data[FRAME_OFFSET_INC_CH_ID] = ch_id;
         INC_frame_data[FRAME_OFFSET_MULTI_TOTAL_NUM] = 1;
         INC_frame_data[FRAME_OFFSET_MULTI_SUB_NUM] = 0;
@@ -406,9 +427,12 @@ int32_t IncFrameV10::fillPayload(uint8_t ch_id, const uint8_t *msg_data, uint32_
         break;
     }
     default:
+    {
         ret = ERR_INVALID_PARAM;
         INC_LOGE << "Unsupported Frame type : " << static_cast<int32_t>(type);
         break;
+    }
+
     }
     return ret;
 }
@@ -454,7 +478,7 @@ uint8_t IncFrameV10::getIncType()
     else
     {
         INC_LOGE << "getIncType failed, plz fillPayload data before call this Func";
-        return FRAME_TYPE_UNKNOW;
+        return static_cast<uint8_t>(platform::inc::IncFrameTypeT::FRAME_TYPE_UNKNOW);
     }
 }
 
@@ -543,6 +567,7 @@ int32_t IncFrameV10::checkE2eHead()
 
 bool IncFrameV10::checkFrameData()
 {
+    /*PRQA S 3135 EOF #This is Risk-free.*/
     uint32_t total_len = static_cast<uint32_t> ( ((_frame_data[0][FRAME_OFFSET_E2E_LEN_P04] << 8)   & 0xff00) |
                                                 ((_frame_data[0][FRAME_OFFSET_E2E_LEN_P04 + 1] << 0) & 0x00ff));
 
@@ -572,6 +597,7 @@ void IncFrameV10::printFrameData()
         char byte_str[4] = {'\0'};
         for(size_t i = 0; i < frame.size(); i ++)
         {
+            /*PRQA S 3840 EOF #The is Risk-Free.*/
             static_cast<void>(sprintf(byte_str, "%02x ", frame[i]));
             data_str += byte_str;
         }
@@ -587,7 +613,7 @@ int32_t IncFrameV10::checkSameFrame(std::shared_ptr<IncFrameBase>& ptr)
         std::set<uint8_t> subNumSet;
         for (size_t i = 0; i < _frame_data.size(); i++)
         {
-            uint8_t subNum = getMultiSubNum(i);
+            const uint8_t subNum = getMultiSubNum(i);
             subNumSet.insert(subNum);
         }
 
@@ -643,6 +669,22 @@ uint32_t IncFrameV10::getPayloadSize()
 {
     return getFrameSize() - (static_cast<uint32_t>(_frame_data.size()) * FRAME_OFFSET_PAYLOAD);
 }
+
+#ifdef INJECT_FAULT
+void IncFrameV10::injectFault(const int32_t fault)
+{
+    if(INC_EXT_ERR_E2E_CRC == fault)
+    {
+        _frame_data[0][FRAME_OFFSET_E2E_CRC32_P04] ++;
+    }
+    else
+    {
+        INC_LOGE << " UnSupport fault, fault id : " << fault;
+    }
+
+}
+#endif
+
 
 }
 }

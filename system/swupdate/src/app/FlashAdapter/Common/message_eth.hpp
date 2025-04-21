@@ -40,7 +40,7 @@ class MessageEth : public Message
 {
 public:
     explicit MessageEth(const MessageInfo& msgInfo)
-        : Message(msgInfo)
+        : Message{msgInfo}
     {
     }
     /// Copy Semantics
@@ -59,7 +59,7 @@ class EthFWStartUpdateReq : public MessageEth
     /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
 public:
     explicit EthFWStartUpdateReq(String packagePath)
-        : MessageEth(MessageInfo(MsgType::kPrcReq, MsgId::kEthFWStartUpdate))
+        : MessageEth{MessageInfo(MsgType::kPrcReq, MsgId::kEthFWStartUpdate)}
         , m_packagePath(std::move(packagePath))
     {
     }
@@ -77,7 +77,7 @@ class EthFWStartUpdateRes : public MessageEth
 {
 public:
     explicit EthFWStartUpdateRes(Bool result)
-        : MessageEth(MessageInfo(MsgType::kPrcRes, MsgId::kEthFWStartUpdate))
+        : MessageEth{MessageInfo(MsgType::kPrcRes, MsgId::kEthFWStartUpdate)}
         , m_result{result}
     {
     }
@@ -95,7 +95,7 @@ class EthFWResultReadReq : public MessageEth
 {
 public:
     explicit EthFWResultReadReq()
-        : MessageEth(MessageInfo(MsgType::kPrcReq, MsgId::kEthFWResultRead))
+        : MessageEth{MessageInfo(MsgType::kPrcReq, MsgId::kEthFWResultRead)}
     {
     }
 };
@@ -115,7 +115,7 @@ public:
     };
 
     explicit EthFWResultReadRes(UpdateCode code, UInt8 process)
-        : MessageEth(MessageInfo(MsgType::kPrcRes, MsgId::kEthFWResultRead))
+        : MessageEth{MessageInfo(MsgType::kPrcRes, MsgId::kEthFWResultRead)}
         , m_code{code}
         , m_progress{process}
     {
@@ -140,7 +140,7 @@ class EthFuseStatusReadReq : public MessageEth
 {
 public:
     EthFuseStatusReadReq()
-        : MessageEth(MessageInfo(MsgType::kPrcReq, MsgId::kFuncEthEfuseStsReadReq))
+        : MessageEth{MessageInfo(MsgType::kPrcReq, MsgId::kFuncEthEfuseStsReadReq)}
     {
     }
 };
@@ -149,7 +149,7 @@ class EthFuseStatusReadRes : public MessageEth
 {
 public:
     explicit EthFuseStatusReadRes(EfuseStatus sts, Bool result)
-        : MessageEth(MessageInfo(MsgType::kPrcRes, MsgId::kFuncEthEfuseStsReadRes))
+        : MessageEth{MessageInfo(MsgType::kPrcRes, MsgId::kFuncEthEfuseStsReadRes)}
         , m_efuseStatus{sts}
         , m_getResult{result}
     {

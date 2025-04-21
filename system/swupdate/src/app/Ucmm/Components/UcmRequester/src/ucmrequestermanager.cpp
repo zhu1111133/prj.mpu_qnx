@@ -36,8 +36,8 @@ using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::com::SeqId;
 
 UCMRequesterMgr::UCMRequesterMgr(ComponentParameterRef& paraRef, Event::Ptr eventPtr, UInt32 num)
-    : EventService(std::move(eventPtr), "UCMReqMgr")
-    , ProxyManager(paraRef)
+    : EventService{std::move(eventPtr), "UCMReqMgr"}
+    , ProxyManager{paraRef}
     , m_paraRef{paraRef}
     , m_ucmNum{num}
 {
@@ -905,7 +905,7 @@ void UCMRequesterMgr::reqGetSwProcessProgress(Message& msg)
     const ara::core::Result<ara::ucm::pkgmgr::OutputGetSwProcessProgress, ara::core::ErrorCode> result = future.GetResult();
     if (result.HasValue()) {
         std::uint8_t progress = result.Value().progress;
-        getEvent().sendEvent(ucmreq->getSeqId(), EventId::EventFunctionManager, std::make_unique<UcmGetSwProcessProgressRes>(ucmreq->getUcmId(), std::move(progress)));
+        getEvent().sendEvent(ucmreq->getSeqId(), EventId::EventFunctionManager, std::make_unique<UcmGetSwProcessProgressRes>(ucmreq->getUcmId(), progress));
         return;
     }
     else {

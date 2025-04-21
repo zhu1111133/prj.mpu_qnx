@@ -15,7 +15,7 @@ namespace Mcu {
 */
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(DiagMasterMcuHandlers)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     DIAG_LOG_V <<"-- DiagMasterMcuHandler --";
 
@@ -71,14 +71,14 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(DiagMasterMcuHandlers)
         case SendIncStatus::FAILURE:
         {
             DIAG_LOG_E <<"DiagMasterMcuHandler is Failed!";
-            retCode = eDiaResult::DIA_FAILED;
+            retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
             break;
         }
         case SendIncStatus::POSITIVE_RESP:
         {
             DIAG_LOG_D <<"DiagMasterMcuHandler is positive resp!";
             vendor_response.assign(responseData.begin(),responseData.end());
-            retCode = eDiaResult::DIA_SUCCESS;
+            retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
             break;
         }
         case SendIncStatus::NEGATIVE_RESP:
@@ -90,12 +90,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(DiagMasterMcuHandlers)
                 msg_id == DIAG_SID_reportDTCByStatusMask)
             {
                 // nrc content of 19/14/28/85 should be passed to message handler directly
-                retCode = eDiaResult::DIA_SUCCESS;
+                retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
             }
             else
             {
                 // negitive resp 22/2e/31 from mcu will be set to nrc 22 by MDiag
-                retCode = eDiaResult::DIA_FAILED;
+                retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
             }
             vendor_response.assign(responseData.begin(),responseData.end());
             break;
@@ -103,7 +103,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(DiagMasterMcuHandlers)
         default:
         {
             DIAG_LOG_D <<"DiagMasterMcuHandler unrecognized inc status: " << static_cast<uint8_t>(status);
-            retCode = eDiaResult::DIA_FAILED;
+            retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         }
     }
 

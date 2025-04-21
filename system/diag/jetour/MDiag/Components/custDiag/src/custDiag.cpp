@@ -65,14 +65,14 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(DiagCustMasterMcuHandlers)
         case SendIncStatus::FAILURE:
         {
             DIAG_LOG_E <<"DiagMasterMcuHandler is Failed!";
-            retCode = eDiaResult::DIA_FAILED;
+            retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
             break;
         }
         case SendIncStatus::POSITIVE_RESP:
         {
             DIAG_LOG_D <<"DiagMasterMcuHandler is positive resp!";
             vendor_response.assign(responseData.begin(),responseData.end());
-            retCode = eDiaResult::DIA_SUCCESS;
+            retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
             break;
         }
         case SendIncStatus::NEGATIVE_RESP:
@@ -80,13 +80,13 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(DiagCustMasterMcuHandlers)
             DIAG_LOG_D <<"DiagMasterMcuHandler is nagative resp!";
             // if and only if negitive resp 22/2e/31 from mcu will be set to nrc 22 by MDiag
             vendor_response.assign(responseData.begin(),responseData.end());
-            retCode = eDiaResult::DIA_FAILED;
+            retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
             break;
         }
         default:
         {
             DIAG_LOG_D <<"DiagMasterMcuHandler unrecognized inc status: " << static_cast<uint8_t>(status);
-            retCode = eDiaResult::DIA_FAILED;
+            retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         }
     }
 
@@ -96,7 +96,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(DiagCustMasterMcuHandlers)
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(DiagProgrammingSessionCheck)
 {
     std::ignore = vendor_request;
-    int32_t retCode = eDiaResult::DIA_FAILED;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     DIAG_LOG_D << "-- check programming session pre condition --";
     const auto mcuHandler = DiagCustMasterMcuHandlers::myFactory.createInstance();
     if (mcuHandler == nullptr)
@@ -109,7 +109,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(DiagProgrammingSessionCheck)
         std::vector<uint8_t> resp;
         mcuHandler->setMessageId(std::make_tuple(0x31,SSID_ROUTINE_SUB_START,0x0203));
         const auto ret = mcuHandler->IMessageIdHandler(req,resp);
-        if (ret != eDiaResult::DIA_SUCCESS)
+        if (ret != static_cast<int32_t>(eDiaResult::DIA_SUCCESS))
         {
             DIAG_LOG_E << "mcu handler failed";
         }
@@ -118,7 +118,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(DiagProgrammingSessionCheck)
             DIAG_LOG_I << "programming session pre condition: " << Diag::bin2hexstr(resp, true) << " expect status is 0x00";
             if (resp.size() == 1 && resp[0] == 0x00)
             {
-                retCode = eDiaResult::DIA_SUCCESS;
+                retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
             }
             else
             {
@@ -132,7 +132,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(DiagProgrammingSessionCheck)
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(DiagHardResetCheck)
 {
     std::ignore = vendor_request;
-    int32_t retCode = eDiaResult::DIA_FAILED;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     DIAG_LOG_D << "-- check hard reset pre condition --";
     const auto mcuHandler = DiagCustMasterMcuHandlers::myFactory.createInstance();
     if (mcuHandler == nullptr)
@@ -145,7 +145,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(DiagHardResetCheck)
         std::vector<uint8_t> resp;
         mcuHandler->setMessageId(std::make_tuple(0x22,SSID_UNUSED,0x4002));
         const auto ret = mcuHandler->IMessageIdHandler(req,resp);
-        if (ret != eDiaResult::DIA_SUCCESS)
+        if (ret != static_cast<int32_t>(eDiaResult::DIA_SUCCESS))
         {
             DIAG_LOG_E << "mcu handler failed";
         }
@@ -154,10 +154,10 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_RESP(DiagHardResetCheck)
             DIAG_LOG_I << "current speed read is " << Diag::bin2hexstr(resp, true) << " expect below 0x50 (5 km/h)";
             if (resp.size() == 2)
             {
-                const uint16_t speed = (static_cast<uint16_t>(resp[0]) << 8) | static_cast<uint16_t>(resp[1]);
+                const uint16_t speed = (static_cast<uint16_t>(resp[0]) << 8) | static_cast<uint16_t>(resp[1]); //PRQA S 3010 #RB_DEVIATION_PJ-W3_qacpp_3010
                 if (speed <= 0x50u)    // speed should below 5 km/h, there is a conversion between resp and acctual value, so 5/0.0625 = 80
                 {
-                    retCode = eDiaResult::DIA_SUCCESS;
+                    retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
                 }
                 else
                 {
@@ -181,7 +181,7 @@ custDiag::~custDiag()
 {
     if(mDiagServicePtr != nullptr)
     {
-        delete mDiagServicePtr;
+        delete mDiagServicePtr; //PRQA S 1521 #RB_DEVIATION_PJ-W3_rcma_1521
     }
 }
 custDiag* custDiag::createInstance()
@@ -198,7 +198,7 @@ custDiag* custDiag::getInstance()
     return mDiagServicePtr;
 }
 
-void custDiag::start()
+void custDiag::start() // PRQA S 4212 #RB_DEVIATION_PJ-W3_qacpp_4212
 {
     DIAG_LOG_I << "enter custDiag::start()";
     if(nullptr != mDiagServicePtr)
@@ -253,7 +253,7 @@ void custDiag::start()
         //-----------------------------END DiagCSystemInfoHandler---------------------------------
         //-----------------------------START DiagAswInfoHandler---------------------------------
         T_factories.emplace(std::make_tuple(0x22,SSID_UNUSED,0x4007),               &Asw::ReadCalibrationParameter::myFactory);
-        T_factories.emplace(std::make_tuple(0x22,SSID_UNUSED,0x4016),               &Asw::ReadHdMapAccountError::myFactory);
+        T_factories.emplace(std::make_tuple(0x22,SSID_UNUSED,0x4017),               &Asw::ReadHdMapAccountError::myFactory);
         T_factories.emplace(std::make_tuple(0x22,SSID_UNUSED,0x401A),               &Asw::ReadImuCalibrationParameter::myFactory);
         T_factories.emplace(std::make_tuple(0x31,SSID_ROUTINE_SUB_START,0x4081),    &Asw::StartEolAlignment::myFactory);
         T_factories.emplace(std::make_tuple(0x31,SSID_ROUTINE_SUB_RESULT,0x4081),   &Asw::RequestEolAlignmentResult::myFactory);
@@ -294,7 +294,7 @@ void custDiag::start()
     std::ignore = diag::rbcommon::proxy::DiagDMClient::getInstance();
 }
 
-void custDiag::stop()
+void custDiag::stop() // PRQA S 4212 #RB_DEVIATION_PJ-W3_qacpp_4212
 {
     // unsubscribe dm func 3E 80 notify
     DIAG_LOG_I << "custDiag::stop";

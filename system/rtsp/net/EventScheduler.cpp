@@ -7,7 +7,6 @@
 #include "EventScheduler.h"
 #include "SelectPoller.h"
 
-
 EventScheduler* EventScheduler::createNew()
 {
     return new EventScheduler();
@@ -16,8 +15,7 @@ EventScheduler* EventScheduler::createNew()
 EventScheduler::EventScheduler()
     : mQuit(false)
 {
-    mPoller = SelectPoller::createNew();
-    mMutex = Mutex::createNew();
+    mPoller     = SelectPoller::createNew();
     mDelayQueue = DelayQueue::createNew();
 }
 
@@ -25,27 +23,27 @@ EventScheduler::~EventScheduler()
 {
     delete mDelayQueue;
     delete mPoller;
-    delete mMutex;
 }
 
 bool EventScheduler::addTriggerEvent(TriggerEvent* event)
 {
+    LOG_DEBUG("EventScheduler::addTriggerEvent ");
     mTriggerEvents.push_back(event);
-    printf ("EventScheduler::addTriggerEvent \n");
     return true;
 }
 
-void EventScheduler::addTimedEventRunEvery(TimerEvent* event, ScheduledTask::TimeInterval interval)
+TaskToken EventScheduler::addScheduleTask(TimerEvent* event, ScheduledTask::TimeInterval interval)
 {
-    ScheduledTask task{event,interval};
-    mDelayQueue->addTimerTask(task);
+    LOG_DEBUG("EventScheduler::addScheduleTask ");
+    ScheduledTask task{event, interval};
+    mDelayQueue->addTask(task);
+    return task.getTaskToken();
 }
 
-bool EventScheduler::removeTimedEvent(uint32_t timerId)
+bool EventScheduler::removeScheduleTask(TaskToken taskId)
 {
-    printf ("EventScheduler::removeTimedEvent %d\n",timerId);
-    return true;
-    // return mTimerManager->removeTimer(timerId);
+    LOG_DEBUG("EventScheduler::removeScheduleTask %d", taskId);
+    return mDelayQueue->removeTask(taskId);
 }
 
 bool EventScheduler::addIOEvent(IOEvent* event)
@@ -65,42 +63,22 @@ bool EventScheduler::removeIOEvent(IOEvent* event)
 
 void EventScheduler::loop()
 {
-    while(mQuit != true)
+    while (mQuit != true)
     {
         this->handleTriggerEvents();
         mPoller->handleEvent(*mDelayQueue);
-        this->handleOtherEvent();
     }
 }
 
 void EventScheduler::handleTriggerEvents()
 {
-    if(!mTriggerEvents.empty())
+    if (!mTriggerEvents.empty())
     {
-        for(std::vector<TriggerEvent*>::iterator it = mTriggerEvents.begin();
-            it != mTriggerEvents.end(); ++it)
+        for (TriggerEvent* event : mTriggerEvents)
         {
-            (*it)->handleEvent();
-            printf ("%s %p\n",__func__);
+            event->handleEvent();
         }
 
         mTriggerEvents.clear();
-    }
-}
-
-void EventScheduler::runInLocalThread(Callback callBack, void* arg)
-{
-    MutexLockGuard mutexLockGuard(mMutex);
-    mCallBackQueue.push(std::make_pair(callBack, arg));
-}
-
-void EventScheduler::handleOtherEvent()
-{
-    // printf ("%s \n",__func__);
-    MutexLockGuard mutexLockGuard(mMutex);
-    while(!mCallBackQueue.empty())
-    {
-        std::pair<Callback, void*> event = mCallBackQueue.front();
-        event.first(event.second);
     }
 }

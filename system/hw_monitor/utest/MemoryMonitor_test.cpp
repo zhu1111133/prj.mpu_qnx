@@ -7,6 +7,7 @@
 using namespace testing;
 using namespace bosch::hwmonitor;
 using namespace bosch::hwmonitor::utils;
+using namespace bosch::hwmonitor::dosinterface;
 
 class MemoryMonitor_UT : public ::testing::Test
 {
@@ -85,7 +86,7 @@ TEST_F(MemoryMonitor_UT, init_failed_value_notify_add)
 
 TEST_F(MemoryMonitor_UT, actionHandlerThreadFunction_low_mem)
 {
-    EXPECT_CALL(wrapper->_epl, w_NvEpl_ReportError(_)).Times(1).WillRepeatedly(Return(SS_E_OK));
+    EXPECT_CALL(wrapper->_epl, w_NvEpl_ReportError(_)).Times(1).WillRepeatedly(Return(SS_ReturnType_t::SS_E_OK));
     EXPECT_CALL(wrapper->_system, w_ClockCycles()).Times(1).WillRepeatedly(Return(~0));
 
     EXPECT_CALL(wrapper->_ipc, w_procmgr_value_current(_)).Times(2).WillRepeatedly(Return(50));
@@ -106,7 +107,7 @@ TEST_F(MemoryMonitor_UT, actionHandlerThreadFunction_low_mem)
 
 TEST_F(MemoryMonitor_UT, actionHandlerThreadFunction_low_mem_failed)
 {
-    EXPECT_CALL(wrapper->_epl, w_NvEpl_ReportError(_)).Times(1).WillRepeatedly(Return(SS_E_NOK));
+    EXPECT_CALL(wrapper->_epl, w_NvEpl_ReportError(_)).Times(1).WillRepeatedly(Return(SS_ReturnType_t::SS_E_NOK));
     EXPECT_CALL(wrapper->_system, w_ClockCycles()).Times(1).WillRepeatedly(Return(~0));
 
     EXPECT_CALL(wrapper->_ipc, w_procmgr_value_current(_)).Times(2).WillRepeatedly(Return(50));

@@ -6,12 +6,16 @@
 #include <thread>
 #include <sstream>
 #include <iomanip>
+#include <memory>
+#include <chrono>
 #include "ara/core/initialization.h"
 #include "ara/exec/execution_client.h"
 #include "ara/log/logger.h"
 #include "ara/runtime.h"
 #include "pkcs11_rsa_test_data.h"
 #include "persist_handle.hpp"
+#include "key_provision.hpp"
+#include "SecMLog.h"
 
 #include "com/bosch/wave3/sec_manager/secmanagerinterface_proxy.h"
 
@@ -34,7 +38,7 @@ extern const char *path;
 
 class SecManagerTestClient {
  private:
-    ara::log::Logger &myLogger;
+    // ara::log::Logger &myLogger;
     std::unique_ptr<
         com::bosch::wave3::sec_manager::proxy::SecManagerInterfaceProxy>
         m_SecManagerTest_Proxy = nullptr;
@@ -70,5 +74,20 @@ class SecManagerTestClient {
     int CaculateCMAC(std::vector<uint8_t> key, std::vector<uint8_t> message,
                      std::vector<uint8_t> &cmac_result);
     int OemSecuressAccessTest(int level, std::vector<uint8_t> &key);
+    uint8_t InjectOEMKey(const uint8_t key_id, std::string payload_path);
+    uint8_t InjectSWK1K2(std::string swk1_path, const std::string swk2_path);
+    uint8_t GetPublicKeyCheckSum();
+    uint8_t GetKeyStatus(const uint8_t key_id);
+    uint8_t ResetRPAKey(std::string key_path);
+    uint8_t VerifyOEMResponse(const uint8_t oem_id, const uint8_t oem_sa_level,
+                              std::string oem_sa_hex);
+    uint8_t GetOemData(const uint8_t key_id);
+    uint8_t GetTC377Lifecycle();
+    uint8_t SetJtagPflashPassword(std::string jtag_pwd, std::string pflash_pwd,
+                                  uint8_t op_code);
+    uint8_t GetJtagPflashProtectionStatus();
+    uint8_t GetHSMStatus();
+    void PrintHexData(uint8_t *data, uint32_t data_len);
+    std::vector<uint8_t> HexStringToBytes(const std::string &hex);
 };
-#endif // SECMANAGERCLIENT_H
+#endif  // SECMANAGERCLIENT_H

@@ -13,14 +13,14 @@ using diag::rbcommon::proxy::DiagThermalClient;
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSocTemperature)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagThermalHandler] ReadSocTemperature --";
     vector_OrinTemperatureData orinTempValue;
     bool isSuccess = DiagThermalClient::getInstance().getOrinTemperature(orinTempValue);
     if (!isSuccess)
     {
         DIAG_LOG_E << "[DiagThermalHandler] ReadSocTemperature failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
     
@@ -34,12 +34,12 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSocTemperature)
         diagRet.push_back(static_cast<uint8_t>((tmpRet >> 8U) & 0xFFU));
         diagRet.push_back(static_cast<uint8_t>(tmpRet & 0xff));
     }
-    float fsiTempVal = 0.0F;
+    float fsiTempVal = 0.0F; /*PRQA S 2446 #RB_DEVIATION_PJ-W3_qacpp_2446*/
     isSuccess = DiagThermalClient::getInstance().getFSITemperature(Sensor::FSI, fsiTempVal);
     if (!isSuccess)
     {
         DIAG_LOG_E << "[DiagThermalHandler] ReadSocTemperature FSI failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
     DIAG_LOG_D << "[DiagThermalHandler] FSI temperature: " << fsiTempVal;
@@ -53,14 +53,14 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadSocTemperature)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadUSSHeathStatus)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagThermalHandler] ReadUSSHeathStatus --";
     OverheatStatus status = OverheatStatus::NORMAL;
     const auto isSuccess = DiagThermalClient::getInstance().getOverheatStatus(Sensor::TB185, status);
     if (!isSuccess)
     {
         DIAG_LOG_E << "[DiagThermalHandler] ReadUSSHeathStatus failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
     DIAG_LOG_D << "[DiagThermalHandler] ReadUSSHeathStatus successfully";

@@ -266,6 +266,7 @@ FuncId FuncIdle::stmExitUpdateMode(Message& msg) const
             else {
                 // OTA normal case, report kFinalSucceed after customer requests reboot and exit update mode
                 const UInt16 otaState = OtaPersistence::getOTAState(m_paraRef.persistence, 0);
+                /* PRQA S 4899 EOF # RB_DEVIATION_PJ-W3_dataflow_4899 */
                 const DaGetResultInd::DaGetResultDef otaResult = upgradeResultType2DaResult(static_cast<swupdate::com::UpgradeResultType>(otaState), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false));
                 if (otaResult == DaGetResultInd::DaGetResultDef::kWriteDone) {
                     m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(100));

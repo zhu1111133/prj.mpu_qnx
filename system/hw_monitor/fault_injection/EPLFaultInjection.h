@@ -12,11 +12,11 @@ class EplFaultInjection : public FaultInjection
 public:
     struct Error
     {
-        Error() : errorCode(0), attribute(0)
+        Error() : errorCode{0}, attribute{0}
         {}
 
         Error(uint32_t code, uint32_t attr, const std::string &info)
-        : errorCode(code), attribute(attr), desc(info)
+        : errorCode{code}, attribute{attr}, desc{info}
         {}
         uint32_t errorCode;
         uint32_t attribute;

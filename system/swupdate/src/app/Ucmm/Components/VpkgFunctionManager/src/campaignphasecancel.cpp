@@ -37,7 +37,7 @@ using namespace bosch::bsw::ucmm::ARATypes; /*PRQA S 2519 EOF*/
 /*PRQA S 2017 EOF*/
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseCancel::CampaignPhaseCancel(ComponentParameterRef& paraRef, Event& event, StepMgr& stepMgr, SubMgr& subMgr)
-    : CampaignPhaseBase(paraRef, PhaseId::kCancelling, event, stepMgr, subMgr)
+    : CampaignPhaseBase{paraRef, PhaseId::kCancelling, event, stepMgr, subMgr}
     , m_stsId{StsId::kIdle}
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseCancel";

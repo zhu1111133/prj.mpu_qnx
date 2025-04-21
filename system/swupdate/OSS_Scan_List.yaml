@@ -31,7 +31,7 @@ OSS_Scan_no_need:
   - src/app/arxml
   - src/app/lionDemo
   - src/app/lite_app
-  - src/app/Recovery_Linux
+  - src/app/Recovery
   - src/app/ParameterManager
   
 OSS_Scan_no_need_regex:

@@ -19,7 +19,10 @@ private:
 public:
 
     custDiag();
-    ~custDiag(); /*PRQA S 2135 # RB_DEVIATION_PJ-W3_qac_2135*/
+    ~custDiag(); /*PRQA S 2135 #RB_DEVIATION_PJ-W3_qac_2135*/
+    custDiag(const custDiag&) = delete;
+    custDiag& operator=(const custDiag&) = delete;
+
     static custDiag* createInstance();
     static custDiag* getInstance();
     void start();

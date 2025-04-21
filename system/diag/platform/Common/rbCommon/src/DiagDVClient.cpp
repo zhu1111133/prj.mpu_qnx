@@ -3,7 +3,12 @@
 #include "DiagType.h"
 #include "DiagUtilities.h"
 #include "PromiseNoException.h"
-/*PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976*/
+/* PRQA S 2446 EOF #RB_DEVIATION_PJ-W3_qacpp_2446*/
+/* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976*/
+/* PRQA S 3010 EOF #RB_DEVIATION_PJ-W3_qacpp_3010*/
+/* PRQA S 4287 EOF #RB_DEVIATION_PJ-W3_qacpp_4287*/
+/* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678*/
+
 namespace diag {
 namespace rbcommon {
 namespace proxy {
@@ -39,9 +44,7 @@ using com::bosch::wave3::dvdiag::OutputStopBpuLoad;
 
 std::unique_ptr<com::bosch::wave3::dvdiag::proxy::DvDiagCmdProxy> DiagDVClient::m_DvDiagCmd_Proxy = nullptr;
 
-DiagDVClient::DiagDVClient()
-{
-}
+DiagDVClient::DiagDVClient() = default;
 
 DiagDVClient::~DiagDVClient()
 {
@@ -51,7 +54,7 @@ DiagDVClient::~DiagDVClient()
     }
 }
 
-bool DiagDVClient::findAndSubscribeToDvDiagCmd()
+bool DiagDVClient::findAndSubscribeToDvDiagCmd() //PRQA S 4212 #RB_DEVIATION_PJ-W3_qacpp_4212
 {
     DIAG_LOG_I << "enter findAndSubscribeToDvDiagCmd";
     bool ret{false};
@@ -102,7 +105,7 @@ bool DiagDVClient::SetLedState(STATE_OF_LED led_state, RESULT& result)
     }
 
     auto setLedStateFuture = m_DvDiagCmd_Proxy->SetLedState(LED_ID::DMS, led_state);
-    OutputSetLedState output;
+    OutputSetLedState output{};
     if(getFutureResult(output, std::move(setLedStateFuture), 20000)) /*PRQA S 3228 ++*/
     {
         result = output.result;
@@ -135,7 +138,7 @@ bool DiagDVClient::GetLedState(STATE_OF_LED& led_state)
     }
 
     auto ledStateFuture = m_DvDiagCmd_Proxy->GetLedState(LED_ID::DMS);
-    OutputGetLedState output;
+    OutputGetLedState output{};
     if(getFutureResult(output, std::move(ledStateFuture), 20000)) /*PRQA S 3228 ++*/
     {
         led_state = output.led_state;
@@ -161,7 +164,7 @@ bool DiagDVClient::SlayCamera(RESULT& result)
     }
 
     auto slayCameraFuture = m_DvDiagCmd_Proxy->SlayCamera();
-    OutputSlayCamera output;
+    OutputSlayCamera output{};
     if(getFutureResult(output, std::move(slayCameraFuture), 20000))  /*PRQA S 3228 ++*/
     {
         result = output.result;
@@ -187,7 +190,7 @@ bool DiagDVClient::SetCameraTestPattern(CAMERA_ID camera_id, TP_STATE state, RES
     }
 
     auto setCameraTestPatternFuture = m_DvDiagCmd_Proxy->SetCameraTestPattern(camera_id, state);
-    OutputSetCameraTestPattern output;
+    OutputSetCameraTestPattern output{};
     if(getFutureResult(output, std::move(setCameraTestPatternFuture), 20000))  /*PRQA S 3228 ++*/
     {
         result = output.result;
@@ -213,7 +216,7 @@ bool DiagDVClient::ShowCameraOnDisplay(CAMERA_ID camera_id, DISPLAY_ID display_i
     }
 
     auto showCameraFuture = m_DvDiagCmd_Proxy->ShowCameraOnDisplay(camera_id, display_id);
-    OutputShowCameraOnDisplay output;
+    OutputShowCameraOnDisplay output{};
     if(getFutureResult(output, std::move(showCameraFuture), 20000)) /*PRQA S 3228 ++*/
     {
         result = output.result;
@@ -239,7 +242,7 @@ bool DiagDVClient::DumpCameraYuv(CAMERA_ID camera_id, RESULT& result)
     }
 
     auto dvDumpCameraFuture = m_DvDiagCmd_Proxy->DumpCameraYuv(camera_id);
-    OutputDumpCameraYuv output;
+    OutputDumpCameraYuv output{};
     if(getFutureResult(output, std::move(dvDumpCameraFuture), 20000))   /*PRQA S 3228 ++*/
     {
         result = output.result;
@@ -267,7 +270,7 @@ bool DiagDVClient::PullCameraYuv(string path , string user_name, string pass_wor
     }
 
     auto pullDumpFuture = m_DvDiagCmd_Proxy->PullCameraYuv(std::move(path), std::move(user_name), std::move(pass_word), std::move(sftp_ip), sftp_port);
-    OutputPullCameraYuv output;
+    OutputPullCameraYuv output{};
     if(getFutureResult(output, std::move(pullDumpFuture), 20000)) /*PRQA S 3228 ++*/
     {
         result = output.result;
@@ -293,7 +296,7 @@ bool DiagDVClient::DeleteCameraYuv(RESULT& result)
     }
 
     auto deleteDumpFuture = m_DvDiagCmd_Proxy->DeleteCameraYuv();
-    OutputDeleteCameraYuv output;
+    OutputDeleteCameraYuv output{};
     if(getFutureResult(output, std::move(deleteDumpFuture), 20000))  /*PRQA S 3228 ++*/
     {
         result = output.result;
@@ -319,7 +322,7 @@ bool DiagDVClient::CombineAllCamerasToDisplay(DISPLAY_ID display_id, RESULT& res
     }
 
     auto combineAllCameraFuture = m_DvDiagCmd_Proxy->CombineAllCamerasToDisplay(display_id);
-    OutputCombineAllCamerasToDisplay output;
+    OutputCombineAllCamerasToDisplay output{};
     if(getFutureResult(output, std::move(combineAllCameraFuture), 20000)) /*PRQA S 3228 ++*/
     { 
         result = output.result;
@@ -345,7 +348,7 @@ bool DiagDVClient::CombineCameraGroupToDisplay(CAMERA_GROUP_ID camera_group_id, 
     }
 
     auto combineCameraGroupFuture = m_DvDiagCmd_Proxy->CombineCameraGroupToDisplay(camera_group_id, display_id);
-    OutputCombineCameraGroupToDisplay output;
+    OutputCombineCameraGroupToDisplay output{};
     if(getFutureResult(output, std::move(combineCameraGroupFuture), 20000)) /*PRQA S 3228 ++*/
     {  
         result = output.result;
@@ -371,7 +374,7 @@ bool DiagDVClient::StopCameraPreview(RESULT& result)
     }
 
     auto stopCameraFuture = m_DvDiagCmd_Proxy->StopCameraPreview();
-    OutputStopCameraPreview output;
+    OutputStopCameraPreview output{};
     if(getFutureResult(output, std::move(stopCameraFuture), 20000))  /*PRQA S 3228 ++*/
     {
         result = output.result;
@@ -397,7 +400,7 @@ bool DiagDVClient::RequestDumpResult(CAMERA_ID camera_id, DUMP_RESULT& result)
     }
 
     auto dvDumpResultFuture = m_DvDiagCmd_Proxy->RequestDumpResult(camera_id);
-    OutputRequestDumpResult output;
+    OutputRequestDumpResult output{};
     if(getFutureResult(output, std::move(dvDumpResultFuture), 20000))  /*PRQA S 3228 ++*/
     {
         result = output.result;
@@ -423,7 +426,7 @@ bool DiagDVClient::SetDisplayTestPattern(DISPLAY_ID display_id , COLOR color, TP
     }
 
     auto res = m_DvDiagCmd_Proxy->SetDisplayTestPattern(display_id, color, state);
-    OutputSetDisplayTestPattern output;
+    OutputSetDisplayTestPattern output{};
     if(getFutureResult(output, std::move(res), 20000)) /*PRQA S 3228 ++*/
     {
         result = output.result;
@@ -449,7 +452,7 @@ bool DiagDVClient::GnssPpsinStatus(GnssPinResult& gnssPin)
     }
     
     auto res = m_DvDiagCmd_Proxy->GnssPpsinStatus();
-    OutputGnssPpsinStatus output;
+    OutputGnssPpsinStatus output{};
     if(getFutureResult(output, std::move(res), 20000)) /*PRQA S 3228 ++*/
     {
         gnssPin = output.gnssPin;
@@ -476,7 +479,7 @@ bool DiagDVClient::GnssAvailableSatellites(uint32_t& quantities)
     }
 
     auto res = m_DvDiagCmd_Proxy->GnssAvailableSatellites();
-    OutputGnssAvailableSatellites output;
+    OutputGnssAvailableSatellites output{};
     if(getFutureResult(output, std::move(res), 20000)) /*PRQA S 3228 ++*/
     {
         quantities = output.quantities ;
@@ -502,7 +505,7 @@ bool DiagDVClient::GnssPositionInfo(string& info)
     }
 
     auto res = m_DvDiagCmd_Proxy->GnssPositionInfo();
-    OutputGnssPositionInfo output;
+    OutputGnssPositionInfo output{};
     if(getFutureResult(output, std::move(res), 20000)) /*PRQA S 3228 ++*/
     {
         info = output.info;
@@ -528,7 +531,7 @@ bool DiagDVClient::GnssBand(std::vector<uint8_t>& band)
     }
 
     auto future = m_DvDiagCmd_Proxy->GnssBand(); 
-    OutputGnssBand output;
+    OutputGnssBand output{};
     if(getFutureResult(output, std::move(future), 20000)) /*PRQA S 3228 ++*/
     {
         band.push_back(static_cast<uint8_t>(output.band >> 24) & 0xffu);
@@ -555,7 +558,7 @@ bool DiagDVClient::GnssGyro(GnssGyroInfo& gyro)
     }
 
     auto gyroInfoRes = m_DvDiagCmd_Proxy->GnssGyro();
-    OutputGnssGyro output;
+    OutputGnssGyro output{};
     if(getFutureResult(output, std::move(gyroInfoRes), 20000)) /*PRQA S 3228 ++*/
     {
         gyro = output.gyro;
@@ -583,7 +586,7 @@ bool DiagDVClient::GnssAccele(GnssAcceleInfo& accele)
     }
 
     auto accInfoRes = m_DvDiagCmd_Proxy->GnssAccele();
-    OutputGnssAccele output;
+    OutputGnssAccele output{};
     if(getFutureResult(output, std::move(accInfoRes), 20000)) /*PRQA S 3228 ++*/
     {
         accele = output.accele;
@@ -611,7 +614,7 @@ bool DiagDVClient::HsmStatus(uint8_t& status)
     }
 
     auto res = m_DvDiagCmd_Proxy->HsmStatus();
-    OutputHsmStatus output;
+    OutputHsmStatus output{};
     if(getFutureResult(output, std::move(res), 200000))
     {
         status = output.status;
@@ -637,7 +640,7 @@ bool DiagDVClient::SetVlan69Ip(string ip, RESULT& result)
     }
 
     auto res = m_DvDiagCmd_Proxy->SetVlan69Ip(std::move(ip));
-    OutputSetVlan69Ip output;
+    OutputSetVlan69Ip output{};
     if(getFutureResult(output, std::move(res), 20000)) /*PRQA S 3228 ++*/
     {
         result = output.result;
@@ -670,7 +673,7 @@ bool DiagDVClient::GetPocStatus(PocStatus& poc)
     }
 
     auto dvPocStatusFuture = m_DvDiagCmd_Proxy->GetPocStatus();
-    OutputGetPocStatus output;
+    OutputGetPocStatus output{};
     if(getFutureResult(output, std::move(dvPocStatusFuture), 20000)) /*PRQA S 3228 ++*/
     {
         poc = output.poc;
@@ -708,7 +711,7 @@ bool DiagDVClient::SetCpuLoad(LoadVector load, RESULT& result)
     }
 
     auto setCpuLoadFuture = m_DvDiagCmd_Proxy->SetCpuLoad(std::move(load));
-    OutputSetCpuLoad output;
+    OutputSetCpuLoad output{};
     if(getFutureResult(output, std::move(setCpuLoadFuture), 20000)) /*PRQA S 3228 ++*/
     {
         result = output.result;
@@ -733,7 +736,7 @@ bool DiagDVClient::StopCpuLoad(RESULT& result)
     }
 
     auto stopCpuLoadFuture = m_DvDiagCmd_Proxy->StopCpuLoad();
-    OutputStopCpuLoad output;
+    OutputStopCpuLoad output{};
     if(getFutureResult(output, std::move(stopCpuLoadFuture), 20000)) /*PRQA S 3228 ++*/
     {
         result = output.result;
@@ -759,7 +762,7 @@ bool DiagDVClient::SetGpuLoad(LOAD_LEVEL load, RESULT& result)
     }
 
     auto setGpuLoadFuture = m_DvDiagCmd_Proxy->SetGpuLoad(load);
-    OutputSetGpuLoad output;
+    OutputSetGpuLoad output{};
     if(getFutureResult(output, std::move(setGpuLoadFuture), 20000)) /*PRQA S 3228 ++*/
     {
         result = output.result;
@@ -784,7 +787,7 @@ bool DiagDVClient::StopGpuLoad(RESULT& result)
     }
 
     auto stopGpuLoadFuture = m_DvDiagCmd_Proxy->StopGpuLoad();
-    OutputStopGpuLoad output;
+    OutputStopGpuLoad output{};
     if(getFutureResult(output, std::move(stopGpuLoadFuture), 20000)) /*PRQA S 3228 ++*/
     {
         result = output.result;
@@ -810,7 +813,7 @@ bool DiagDVClient::SetBpuLoad(uint8_t load, RESULT& result)
     }
 
     auto setBpuLoadFuture = m_DvDiagCmd_Proxy->SetBpuLoad(load);
-    OutputSetBpuLoad output;
+    OutputSetBpuLoad output{};
     if(getFutureResult(output, std::move(setBpuLoadFuture), 20000)) /*PRQA S 3228 ++*/
     {
         result = output.result;
@@ -835,7 +838,7 @@ bool DiagDVClient::StopBpuLoad(RESULT& result)
     }
 
     auto stopBpuLoadFuture = m_DvDiagCmd_Proxy->StopBpuLoad();
-    OutputStopBpuLoad output;
+    OutputStopBpuLoad output{};
     if(getFutureResult(output, std::move(stopBpuLoadFuture), 20000)) /*PRQA S 3228 ++*/
     {
         result = output.result;

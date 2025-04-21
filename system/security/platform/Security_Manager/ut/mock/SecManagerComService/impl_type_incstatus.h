@@ -20,6 +20,7 @@
  * Typedefs
  *
  **********************************************************************************************************************/
+// RULECHECKER_comment(1, 3, check_incomplete_data_member_construction, "This data type is generated from AUTOSAR, init values are neither intended nor applicable", true);
 using IncStatus = struct IncStatus {
                      int32_t inc_status;
                    };

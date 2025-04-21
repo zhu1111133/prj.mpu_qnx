@@ -31,4 +31,5 @@ document (e.g. Dynamic) and can be used as input for test
 specifications.
 Generally, there's two use cases: store log file and support online log tool debugging.
 Since multiple domains avaiable in our system, so each domain need to consider above two use cases.
+
 .. image:: ../img/log_trace_use_case.drawio.png

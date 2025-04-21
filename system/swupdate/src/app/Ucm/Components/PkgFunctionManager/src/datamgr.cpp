@@ -31,8 +31,8 @@ namespace ucm
 {
 /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
 DataMgr::DataMgr(swupdate::log::Logger::Ptr logger, swupdate::per::Persistence::Ptr persist) noexcept
-    : m_logger(std::move(logger))
-    , m_persist(std::move(persist))
+    : m_logger{std::move(logger)}
+    , m_persist{std::move(persist)}
 {
 }
 

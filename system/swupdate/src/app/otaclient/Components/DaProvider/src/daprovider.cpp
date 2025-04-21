@@ -42,7 +42,7 @@ using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::com::SeqId;
 
 DaProvider::DaProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
-    : EventService(std::move(eventPtr), "DaProvider")
+    : EventService{std::move(eventPtr), "DaProvider"}
     , std::enable_shared_from_this<DaProvider>{}
     , m_httpServer{nullptr}
     , m_paraRef{paraRef}
@@ -330,7 +330,7 @@ Future<NotifyResultOutput> DaProvider::daNotifyResult(Int16 result)
     return f;
 }
 
-void DaProvider::daGetReadyRes(Message& msg)
+void DaProvider::daGetReadyRes(const Message& msg)
 {
     STUB;
     GetReadyOutput out;
@@ -401,13 +401,13 @@ void DaProvider::daGetResultRes(const Message& msg)
     }
 }
 
-void DaProvider::daGetProgressRes(Message& msg)
+void DaProvider::daGetProgressRes(const Message& msg)
 {
     static Percent installProgress{0};
 
     if (installProgress != m_percent) {
         Log_Debug(m_paraRef.log) << "daGetProgress " << static_cast<UInt32>(m_percent) << "% ";
-        installProgress = static_cast<UInt32>(m_percent);
+        installProgress = m_percent;
     }
 
     GetProgressOutput out;
@@ -621,7 +621,7 @@ void DaProvider::daGetActiveBootChainRes(Message& msg)
     }
 }
 
-void DaProvider::daChangeBootChainRes(Message& msg)
+void DaProvider::daChangeBootChainRes(const Message& msg)
 {
     STUB;
     ChangeBootChainOutput out;
@@ -645,7 +645,7 @@ void DaProvider::daChangeBootChainRes(Message& msg)
     }
 }
 
-void DaProvider::daFinishAndRebootRes(Message& msg)
+void DaProvider::daFinishAndRebootRes(const Message& msg)
 {
     STUB;
     FinishAndRebootOutput out;
@@ -669,7 +669,7 @@ void DaProvider::daFinishAndRebootRes(Message& msg)
     }
 }
 
-void DaProvider::notifyResultRes(Message& msg)
+void DaProvider::notifyResultRes(const Message& msg)
 {
     STUB;
     NotifyResultOutput out;

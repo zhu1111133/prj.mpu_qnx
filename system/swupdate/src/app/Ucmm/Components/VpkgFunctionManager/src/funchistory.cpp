@@ -21,7 +21,6 @@
 #include "funchistory.hpp"
 #include "message_ucm.hpp"
 #include "message_vpm.hpp"
-#include "stringhelper.hpp"
 
 namespace bosch
 {

@@ -52,7 +52,7 @@ CFunctionGroup::CFunctionGroup(const std::string&              f_name,
     if (abstractPlugin != nullptr)
     {
         m_plugin = std::dynamic_pointer_cast<CIFunctionGroupPlugin>(abstractPlugin);
-        auto plugin = m_plugin.lock();
+        const auto plugin = m_plugin.lock();
         if (plugin != nullptr)
         {
             plugin->create(event_helper, *this);
@@ -76,11 +76,20 @@ CFunctionGroup::~CFunctionGroup()
 
 void CFunctionGroup::unload() noexcept
 {
-    // unload FSM of FG
-    if (!m_pluginManager.unload(pluginmanager::EServerPlugin::fgm, m_pluginName)) /*PRQA S 4632*/
-    {
-        LOG_ERROR << "Could not unload plugin " << quote(m_pluginName); /*PRQA S 4632*/
+    try {
+        // unload FSM of FG
+        if (!m_pluginManager.unload(pluginmanager::EServerPlugin::fgm, m_pluginName))
+        {
+            LOG_ERROR << "Could not unload plugin " << quote(m_pluginName);
+        }
     }
+    catch (const std::exception& e) {
+        //std::cerr << e.what() << '\n';
+    }
+    catch (...) {
+        //std::cerr << "Unknown exception caught in destructor.'\n'";
+    }
+
 }
 
 const std::string& CFunctionGroup::getName() const
@@ -90,7 +99,7 @@ const std::string& CFunctionGroup::getName() const
 
 void CFunctionGroup::acceptEvent(const uint64_t f_event, const std::string& f_data)
 {
-    auto plugin = m_plugin.lock();
+    const auto plugin = m_plugin.lock();
 
     if (plugin != nullptr)
     {

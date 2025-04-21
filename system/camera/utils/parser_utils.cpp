@@ -1,7 +1,11 @@
 #include <iostream>
 #include <stdio.h>
 #include <stdexcept>
+#if defined(__QNX__)
+#include <process.h>
+#else
 #include <syscall.h>
+#endif
 #include <regex>
 #include "parser_utils.hpp"
 #include "file_utils.hpp"
@@ -17,18 +21,32 @@ option_parser::option_parser()
     int32_t length_back = 0;
     int32_t path_end_index = 0;
 
+#if defined(__QNX__)
+    main_thread_id = gettid();
+#else
     main_thread_id = syscall(SYS_gettid);
+#endif
 
+#if defined(__QNX__)
+    std::ifstream file("/proc/self/exefile");
+    std::getline(file, m_sampleBinpath);
+#else
     length_back = readlink("/proc/self/exe", const_cast<char *>(m_sampleBinpath.c_str()), BIN_PATH_STR_LENGTH);
+#endif
     if (length_back >= BIN_PATH_STR_LENGTH) {
+        std::cout << "length_back: " << length_back << " BIN_PATH_STR_LENGTH: " << BIN_PATH_STR_LENGTH << std::endl;
         throw std::invalid_argument("Parse sample bin path error");
     }
+    std::cout << "m_sampleBinpath 1: " << m_sampleBinpath << std::endl;
 
     path_end_index = m_sampleBinpath.find_last_of(sample_path_sufix);
     if (path_end_index == std::string::npos) {
+        std::cout << m_sampleBinpath << ", can't find " << sample_path_sufix << std::endl;
         throw std::invalid_argument("Parse sample bin path error");
     }
     m_sampleBinpath = m_sampleBinpath.substr(0, path_end_index + BIN_PATH_SUFIX_LENGTH);
+    std::cout << "m_sampleBinpath 2: " << m_sampleBinpath << std::endl;
+
 }
 
 option_parser::option_parser(int32_t argc, char** argv)
@@ -42,18 +60,31 @@ option_parser::option_parser(int32_t argc, char** argv)
     int32_t length_back = 0;
     int32_t path_end_index = 0;
 
+#if defined(__QNX__)
+    main_thread_id = gettid();
+#else
     main_thread_id = syscall(SYS_gettid);
+#endif
 
+#if defined(__QNX__)
+    std::ifstream file("/proc/self/exefile");
+    std::getline(file, m_sampleBinpath);
+#else
     length_back = readlink("/proc/self/exe", const_cast<char *>(m_sampleBinpath.c_str()), BIN_PATH_STR_LENGTH);
     if (length_back >= BIN_PATH_STR_LENGTH) {
+        std::cout << "length_back: " << length_back << " BIN_PATH_STR_LENGTH: " << BIN_PATH_STR_LENGTH << std::endl;
         throw std::invalid_argument("Parse sample bin path error");
     }
+#endif
+    std::cout << "m_sampleBinpath 1: " << m_sampleBinpath << std::endl;
 
     path_end_index = m_sampleBinpath.find_last_of(sample_path_sufix);
     if (path_end_index == std::string::npos) {
+        std::cout << m_sampleBinpath << ", can't find " << sample_path_sufix << std::endl;
         throw std::invalid_argument("Parse sample bin path error");
     }
     m_sampleBinpath = m_sampleBinpath.substr(0, path_end_index + BIN_PATH_SUFIX_LENGTH);
+    std::cout << "m_sampleBinpath 2: " << m_sampleBinpath << std::endl;
 
     for (int32_t i = BIN_PATH_INDEX + 1; i < argc; ++i) {
         for (int32_t j = 0; j < MAX_OPTIONS_NUM; ++j) {
@@ -98,11 +129,13 @@ void option_parser::get_option(int32_t option_index, std::string arg)
                     m_options[option_index].val = std::stod(arg.substr(pos +
                                                 m_options[option_index].option.length()
                                                 + space_str_length));
+                    std::cout << "option index: " << option_index << " val: " << m_options[option_index].val << std::endl;
                 } else if(m_options[option_index].val_type == optionValueType::STRING) {
                     std::string str_val = arg.substr(pos +
                                                 m_options[option_index].option.length()
                                                 + space_str_length);
                     {
+                        std::cout << "option index: " << option_index << " val: " << str_val << std::endl;
                         std::smatch result;
                         std::regex pattern("\\d+");
                         while (regex_search(str_val, result, pattern)) {
@@ -165,12 +198,20 @@ void option_parser::prepare_benchmark()
     if (m_options[MAX_FPS].val > 0) {
         ret = pthread_condattr_init(&attr);
         if (ret != 0) {
-            throw std::system_error();
+            #if defined (__QNX__)
+                throw std::system_error(errno, std::system_category());
+            #else
+                throw std::system_error();
+            #endif
         }
 
         ret = pthread_condattr_setclock(&attr, CLOCK_MONOTONIC);
         if (ret != 0) {
-            throw std::system_error();
+            #if defined (__QNX__)
+                throw std::system_error(errno, std::system_category());
+            #else
+                throw std::system_error();
+            #endif
         }
 
         ret = pthread_cond_init(&m_cond, &attr);
@@ -180,12 +221,20 @@ void option_parser::prepare_benchmark()
 
         ret = pthread_condattr_destroy(&attr);
         if (ret != 0) {
-            throw std::system_error();
+            #if defined (__QNX__)
+                throw std::system_error(errno, std::system_category());
+            #else
+                throw std::system_error();
+            #endif
         }
 
         ret = pthread_mutex_init(&m_mutex, nullptr);
         if (ret != 0) {
-            throw std::system_error();
+            #if defined (__QNX__)
+                throw std::system_error(errno, std::system_category());
+            #else
+                throw std::system_error();
+            #endif
         }
 
         m_benchmark_fps_thread = std::thread(&option_parser::benchmark_fps_limit_thread, this);

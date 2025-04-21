@@ -18,3 +18,17 @@ target_link_libraries(${MCU_PROXY_LIBRARY} PUBLIC
     STM::MSG_LOOP)
 
 add_library(STM::MCU_PROXY ALIAS ${MCU_PROXY_LIBRARY})
+
+############ ut library ###############
+set(MCU_PROXY_UT_LIBRARY mcu_proxy_ut)
+
+add_library(${MCU_PROXY_UT_LIBRARY}
+    McuProxyTest.cpp
+    SysModeHostTest.cpp)
+
+target_include_directories(${MCU_PROXY_UT_LIBRARY} PUBLIC
+    ${STM_CORE_DIR}/utilities/include)
+
+#target_link_libraries(${MCU_PROXY_UT_LIBRARY} PUBLIC STM::MCU_PROXY)
+
+add_library(STM::MCU_PROXY_UT ALIAS ${MCU_PROXY_UT_LIBRARY})

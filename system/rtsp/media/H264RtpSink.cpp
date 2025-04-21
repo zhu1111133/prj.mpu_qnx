@@ -4,7 +4,7 @@
 #include "H264RtpSink.h"
 #include <stdio.h>
 
-H264RtpSink *H264RtpSink::createNew(UsageEnvironment *env, MediaSource *mediaSource)
+H264RtpSink* H264RtpSink::createNew(UsageEnvironment* env, MediaSource* mediaSource)
 {
     if (!mediaSource)
         return nullptr;
@@ -12,9 +12,10 @@ H264RtpSink *H264RtpSink::createNew(UsageEnvironment *env, MediaSource *mediaSou
     return new H264RtpSink(env, mediaSource);
 }
 
-H264RtpSink::H264RtpSink(UsageEnvironment *env, MediaSource *mediaSource) : RtpSink(env, mediaSource, RTP_PAYLOAD_TYPE_H264),
-                                                                            mClockRate(90000),
-                                                                            mFps(mediaSource->getFps())
+H264RtpSink::H264RtpSink(UsageEnvironment* env, MediaSource* mediaSource)
+    : RtpSink(env, mediaSource, RTP_PAYLOAD_TYPE_H264)
+    , mClockRate(90000)
+    , mFps(mediaSource->getFps())
 {
     start(1000 / mFps);
 }
@@ -40,24 +41,24 @@ std::string H264RtpSink::getAttribute()
     return std::string(buf);
 }
 
-void H264RtpSink::doSpecialHandling(RtpPacket *pkt)
+void H264RtpSink::doSpecialHandling(RtpPacket* pkt)
 {
-    if(!mExtension)
+    if (!mExtension)
     {
-        return ;
+        return;
     }
-    uint8_t * specialHeader = pkt->mRtpHeader->payload;
-    uint16_t word_len = (uint16_t)((mExtraHeaderSize - 4) / 4);
-    specialHeader[0]  = 0;
-    specialHeader[1]  = 0;
-    specialHeader[2]  = (uint8_t)((word_len & 0xFF00) >> 8);
-    specialHeader[3]  = (uint8_t)(word_len & 0xff);
+    uint8_t* specialHeader = pkt->mRtpHeader->payload;
+    uint16_t word_len      = (uint16_t)((mExtraHeaderSize - 4) / 4);
+    specialHeader[0]       = 0;
+    specialHeader[1]       = 0;
+    specialHeader[2]       = (uint8_t)((word_len & 0xFF00) >> 8);
+    specialHeader[3]       = (uint8_t)(word_len & 0xff);
 }
 
-void H264RtpSink::handleFrame(AVFrame *frame)
+void H264RtpSink::handleFrame(AVFrame* frame)
 {
-    RtpHeader *rtpHeader = mRtpPacket.mRtpHeader;
-    uint8_t naluType = frame->mFrame[0];
+    RtpHeader* rtpHeader = mRtpPacket.mRtpHeader;
+    uint8_t    naluType  = frame->mFrame[0];
 
     if (frame->mFrameSize <= RTP_MAX_PKT_SIZE)
     {
@@ -66,16 +67,16 @@ void H264RtpSink::handleFrame(AVFrame *frame)
         sendRtpPacket(&mRtpPacket);
         mSeq++;
 
-        if ((naluType & 0x1F) == 7 || (naluType & 0x1F) == 8) // 如果是SPS、PPS就不需要加时间戳
+        if ((naluType & 0x1F) == 7 || (naluType & 0x1F) == 8) // if SPS or PPS  do not need timestamp
             return;
     }
     else
     {
-        int pktNum = frame->mFrameSize / RTP_MAX_PKT_SIZE;        // 有几个完整的包
-        int remainPktSize = frame->mFrameSize % RTP_MAX_PKT_SIZE; // 剩余不完整包的大小
+        int pktNum        = frame->mFrameSize / RTP_MAX_PKT_SIZE; // complete packages number
+        int remainPktSize = frame->mFrameSize % RTP_MAX_PKT_SIZE; // remaining incomplete packages
         int i, pos = 1;
 
-        /* 发送完整的包 */
+        /* Complete data*/
         for (i = 0; i < pktNum; i++)
         {
             /*
@@ -85,7 +86,7 @@ void H264RtpSink::handleFrame(AVFrame *frame)
              *   |F|NRI|  Type   |
              *   +---------------+
              * */
-            rtpHeader->payload[0] = (naluType & 0x60) | 28; //(naluType & 0x60)表示nalu的重要性，28表示为分片
+            rtpHeader->payload[0] = (naluType & 0x60) | 28; //(naluType & 0x60)28 represents fragmentation.
 
             /*
              *      FU Header
@@ -96,9 +97,9 @@ void H264RtpSink::handleFrame(AVFrame *frame)
              * */
             rtpHeader->payload[1] = naluType & 0x1F;
 
-            if (i == 0)                                     // 第一包数据
+            if (i == 0)                                     // first package
                 rtpHeader->payload[1] |= 0x80;              // start
-            else if (remainPktSize == 0 && i == pktNum - 1) // 最后一包数据
+            else if (remainPktSize == 0 && i == pktNum - 1) // last package
                 rtpHeader->payload[1] |= 0x40;              // end
 
             memcpy(rtpHeader->payload + 2, frame->mFrame + pos, RTP_MAX_PKT_SIZE);
@@ -109,7 +110,7 @@ void H264RtpSink::handleFrame(AVFrame *frame)
             pos += RTP_MAX_PKT_SIZE;
         }
 
-        /* 发送剩余的数据 */
+        /* send the remaining data */
         if (remainPktSize > 0)
         {
             rtpHeader->payload[0] = (naluType & 0x60) | 28;

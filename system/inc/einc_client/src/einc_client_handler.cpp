@@ -44,14 +44,16 @@ ClientMonitorShm& ClientMonitorShm::getInstance()
 /*PRQA S 3600 EOF #RB_DEVIATION_PJ-W3_qacpp_3600*/
 void ClientMonitorShm::init()
 {
-    _monitor_sem = sem_open(MON_SEM_NAME.c_str(), O_EXCL);
+    std::string sem_name = "/INC" + MON_SEM_NAME;
+    _monitor_sem = sem_open(sem_name.c_str(), O_EXCL);
     if (_monitor_sem == SEM_FAILED) 
     {
         C_LOG_ERR("unable to open semaphore, error =%s\n", strerror(errno)); /*PRQA S 4751 EOF*/
         return;
     }
 
-    _shm_fd = shm_open(MON_SHM_NAME.c_str(), O_RDWR| O_EXCL, 0666);
+    std::string shm_name = "/INC" + MON_SHM_NAME;
+    _shm_fd = shm_open(shm_name.c_str(), O_RDWR| O_EXCL, 0666);
     if (_shm_fd == -1)
     {
         C_LOG_ERR("shm_open failed, error =%s\n", strerror( errno ));
@@ -90,7 +92,7 @@ void ClientMonitorShm::init()
     return;
 }
 
-void ClientMonitorShm::qry(uint8_t cmd)
+void ClientMonitorShm::qry(uint8_t cmd, uint8_t node_id)
 {
     if(_monitor_sem == SEM_FAILED || _monitor_shm == nullptr)
     {
@@ -115,7 +117,7 @@ void ClientMonitorShm::qry(uint8_t cmd)
     }
 
     _monitor_shm->monitor_cmd.cmd = cmd;
-
+    _monitor_shm->node_id = node_id;
     std::ignore = sem_post(_monitor_sem);
     std::this_thread::sleep_for(std::chrono::milliseconds(500));
     std::ignore = sem_wait(_monitor_sem);
@@ -147,29 +149,40 @@ void ClientMonitorShm::traceTransStatus() const
         return;
     }
 
-    C_LOG_INFO("Print transceive status from_to Master MCU:\n");
+    C_LOG_INFO("Print transceive status:\n");
 
     uint8_t cur_ch_id = CHAN_ID_INVALID;
     /*PRQA S 4687 EOF #RB_DEVIATION_PJ-W3_qacpp_4687*/
     for(int32_t i = 0; i < static_cast<int32_t>(MON_SHM_NUM_CHANNEL * MON_SHM_NUM_MSG_PER_CHANNEL); i ++)
     {
-        uint8_t ch_id = static_cast<uint8_t>(_monitor_shm->trans_stat_master_mcu[i].ch_msg_id >> 8 & 0x00ff);
-
-        if(ch_id == CHAN_ID_INVALID)
+        uint8_t ch_id = static_cast<uint8_t>(_monitor_shm->trans_stat[i].ch_msg_id >> 8 & 0x00ff);
+        if ((_monitor_shm->trans_stat[i].ch_msg_id == 0)
+                && (_monitor_shm->trans_stat[i].up_count == 0)
+                && (_monitor_shm->trans_stat[i].up_err_count == 0)
+                && (_monitor_shm->trans_stat[i].down_count == 0)
+                && (_monitor_shm->trans_stat[i].down_err_count == 0))
         {
-            static_cast<void>(printf("Totally %d in_out statistics\n", i));
             break;
         }
 
-        if(ch_id != cur_ch_id)
+        if(ch_id == CHAN_ID_INVALID)
+        {
+            static_cast<void>(printf("Channel ID [%x], name [%s]\n", ch_id, "CHAN_ID_INVALID"));
+        }else if(ch_id != cur_ch_id)
         {
             std::string ch_name;
             EincConfig::getInstance()->getChannelName(ch_id, ch_name);
             static_cast<void>(printf("Channel ID [%x], name [%s]\n", ch_id, ch_name.c_str()));
             cur_ch_id = ch_id;
         }
-        uint8_t msg_id = static_cast<uint8_t>(_monitor_shm->trans_stat_master_mcu[i].ch_msg_id & 0x00ff);
-        static_cast<void>(printf("\tMsg ID [%x], up count [%lu], down count [%lu]\n", msg_id, _monitor_shm->trans_stat_master_mcu[i].up_count, _monitor_shm->trans_stat_master_mcu[i].down_count));
+        uint8_t msg_id = static_cast<uint8_t>(_monitor_shm->trans_stat[i].ch_msg_id & 0x00ff);
+        static_cast<void>(printf("\tMsg ID [%x], up count [%lu], up error [%lu], down count [%lu], down error [%lu]\n",
+             msg_id,
+             _monitor_shm->trans_stat[i].up_count,
+             _monitor_shm->trans_stat[i].up_err_count,
+             _monitor_shm->trans_stat[i].down_count,
+             _monitor_shm->trans_stat[i].down_err_count
+             ));
     }
 
     return;
@@ -185,8 +198,8 @@ void ClientMonitorShm::traceDelayStatus() const
 
     C_LOG_INFO("Print transceive delay to Master MCU:\n");
 
-    static_cast<void>(printf("\tMin roundtrip delay [%lu]\n", _monitor_shm->delay_master_mcu.min_delay));
-    static_cast<void>(printf("\tMax roundtrip delay [%lu]\n", _monitor_shm->delay_master_mcu.max_delay));
+    static_cast<void>(printf("\tMin roundtrip delay [%lu]\n", _monitor_shm->delay_stat.min_delay));
+    static_cast<void>(printf("\tMax roundtrip delay [%lu]\n", _monitor_shm->delay_stat.max_delay));
 
     return;
 }
@@ -222,9 +235,11 @@ void ClientMonitorShm::clearTransStatus()
 
     for(int32_t i = 0; i < static_cast<int32_t>(MON_SHM_NUM_CHANNEL * MON_SHM_NUM_MSG_PER_CHANNEL); i ++)
     {
-        _monitor_shm->trans_stat_master_mcu[i].ch_msg_id = 0x0000;
-        _monitor_shm->trans_stat_master_mcu[i].up_count = 0;
-        _monitor_shm->trans_stat_master_mcu[i].down_count = 0;
+        _monitor_shm->trans_stat[i].ch_msg_id = 0x0000;
+        _monitor_shm->trans_stat[i].up_count = 0;
+        _monitor_shm->trans_stat[i].up_err_count = 0;
+        _monitor_shm->trans_stat[i].down_count = 0;
+        _monitor_shm->trans_stat[i].down_err_count = 0;
     }
 
     std::ignore = msync(reinterpret_cast<void*>(_monitor_shm), sizeof(MonitorShmT), MS_SYNC);
@@ -240,8 +255,8 @@ void ClientMonitorShm::clearDelayStatus()
         return;
     }
 
-    _monitor_shm->delay_master_mcu.min_delay = 0;
-    _monitor_shm->delay_master_mcu.max_delay = 0;
+    _monitor_shm->delay_stat.min_delay = 0;
+    _monitor_shm->delay_stat.max_delay = 0;
 
     std::ignore = msync(reinterpret_cast<void*>(_monitor_shm), sizeof(MonitorShmT), MS_SYNC);
 
@@ -288,14 +303,16 @@ ClientErrInjectShm& ClientErrInjectShm::getInstance()
 
 void ClientErrInjectShm::init()
 {
-    _inject_sem = sem_open(ERR_INJECT_SEM_NAME.c_str(), O_EXCL);
+    std::string sem_name = "/INC" + INJECT_SEM_NAME; 
+    _inject_sem = sem_open(sem_name.c_str(), O_EXCL);
     if (_inject_sem == SEM_FAILED) 
     {
         C_LOG_ERR("unable to open semaphore, error =%s\n", strerror(errno)); /*PRQA S 4751 EOF*/
         return;
     }
 
-    _shm_fd = shm_open(ERR_INJECT_SHM_NAME.c_str(), O_RDWR| O_EXCL, 0666);
+    std::string shm_name = "/INC" + INJECT_SHM_NAME; 
+    _shm_fd = shm_open(shm_name.c_str(), O_RDWR| O_EXCL, 0666);
     if (_shm_fd == -1)
     {
         C_LOG_ERR("shm_open failed, error =%s\n", strerror( errno ));
@@ -346,19 +363,21 @@ void ClientErrInjectShm::injectErr(uint8_t dir, uint8_t trx_mode, uint8_t node_i
     _inject_shm->inject_trx_mode = trx_mode;
     _inject_shm->inject_node_id = node_id;
     _inject_shm->inject_ch_id = ch_id;
-    _inject_shm->inject_idx = idx;
-    _inject_shm->inject_ret = INJECT_OK;
+    _inject_shm->inject_fault = idx;
+    _inject_shm->inject_ret = INJECT_ERR;
 
-    C_LOG_INFO("einctest injected [dir %d, trx_mode %d, node_id %d, ch_id %d, index %d] resulted in %d\n", 
+    std::ignore = msync(reinterpret_cast<void*>(_inject_shm), sizeof(ErrInjectShmT), MS_SYNC);
+
+    std::ignore = sem_post(_inject_sem);
+    std::this_thread::sleep_for(std::chrono::milliseconds(500));
+    std::ignore = sem_wait(_inject_sem);
+    C_LOG_INFO("einctest injected [dir %d, trx_mode %d, node_id %d, ch_id %d, falut %d] resulted in %d\n", 
                                                 static_cast<int32_t>(_inject_shm->inject_dir),
                                                 static_cast<int32_t>(_inject_shm->inject_trx_mode),
                                                 static_cast<int32_t>(_inject_shm->inject_node_id),
                                                 static_cast<int32_t>(_inject_shm->inject_ch_id),
-                                                static_cast<int32_t>(_inject_shm->inject_idx), 
+                                                static_cast<int32_t>(_inject_shm->inject_fault),
                                                 static_cast<int32_t>(_inject_shm->inject_ret));
-
-    std::ignore = sem_post(_inject_sem);
-    std::ignore = sem_wait(_inject_sem);
 
     return;
 }

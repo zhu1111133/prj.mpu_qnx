@@ -17,7 +17,7 @@ enum class LogLevel : uint8_t
 
 class inc_logger
 {   public:
-    virtual ~inc_logger() {}
+    virtual ~inc_logger()=default;
     virtual void logout(LogLevel level, std::string logstr) = 0;
 };
 

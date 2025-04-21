@@ -148,3 +148,20 @@ ara::core::Future<OutputgetGnssLBandInfo> Testgateway::getGnssLBandInfo(void)
 
     return promise.get_future();
 }
+
+ara::core::Future<OutputgetGnssMEDataInfo> Testgateway::getGnssMEDataInfo(void)
+{
+     DIAG_LOG_D << "getGnssLBandInfo()";
+    ara::core::Promise<OutputgetGnssMEDataInfo> promise;
+
+    OutputgetGnssMEDataInfo info{};
+
+    info.medata.TrackedSats_L1 = 0x64;
+    info.medata.ObsCno_L1 = 0x64;
+    info.medata.TrackedSats_L5 = 0x64;
+    info.medata.ObsCno_L5 = 0x64;
+    
+    promise.set_value(info);
+
+    return promise.get_future();
+}

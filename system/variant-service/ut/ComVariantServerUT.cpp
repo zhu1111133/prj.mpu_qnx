@@ -6,7 +6,7 @@
 #include <memory>
 #include "ara/core/result.h"
 #include "ComVariantServer.hpp"
-
+#include "stub.h"
 using namespace rb::vrte;
 
 
@@ -45,6 +45,48 @@ TEST_F(ComVariantServer_UT, init){
     variantServer.Shutdown();//shutdown again
 }
 
+
+
+TEST_F(ComVariantServer_UT, GETDID){
+    
+    {
+        ara::com::InstanceIdentifier instanceId_variant("17");
+        rb::vrte::ComVariantServer variantServer(instanceId_variant);
+        auto result2 = variantServer.SetByDID("F188", "q2adw");
+        auto result = variantServer.GetByDID("F188");
+    }
+
+    {
+        ara::com::InstanceIdentifier instanceId_variant("17");
+        rb::vrte::ComVariantServer variantServer(instanceId_variant);
+        auto result2 = variantServer.SetByDID("UT_1", "123548");
+        auto result3 = variantServer.GetByDID("UT_1");
+    }
+
+    {
+        ara::com::InstanceIdentifier instanceId_variant("17");
+        rb::vrte::ComVariantServer variantServer(instanceId_variant);
+        uint8_vec input{12,4,5,1};
+        auto result3 = variantServer.SetByDID("UT_2", input);
+        auto result4 = variantServer.GetByDID("UT_2");
+    }
+
+    {
+        ara::com::InstanceIdentifier instanceId_variant("17");
+        rb::vrte::ComVariantServer variantServer(instanceId_variant);
+        auto result2 = variantServer.SetByDID("UT_3", "123548");
+        auto result3 = variantServer.GetByDID("UT_3");
+    }
+
+    {
+        ara::com::InstanceIdentifier instanceId_variant("17");
+        rb::vrte::ComVariantServer variantServer(instanceId_variant);
+        auto result2 = variantServer.SetByDID("UT_4", "123548");
+        auto result3 = variantServer.GetByDID("UT_4");
+    }
+}
+
+
 TEST_F(ComVariantServer_UT, GetSysInfo){
     ara::com::InstanceIdentifier instanceId_variant("17");
     rb::vrte::ComVariantServer variantServer(instanceId_variant);
@@ -63,20 +105,24 @@ TEST_F(ComVariantServer_UT, GetSysInfo){
         variantServer.SetProductSerialNumber("hello");
     }
     {
-        variantServer.m_bootchainType = BOOTCHAIN_TYPEA;
+        variantServer.m_bootchainType = rb::bosch::variant::hu::bootchainType::BOOTCHAIN_TYPEA;
         auto result = variantServer.GetUpdateInfo();
         variantServer.SetSparePartNumber("hello");
         variantServer.SetEcuSerialNumber("hello");
 
-        variantServer.m_bootchainType = BOOTCHAIN_TYPEB;
+        variantServer.m_bootchainType = rb::bosch::variant::hu::bootchainType::BOOTCHAIN_TYPEB;
         auto result1 = variantServer.GetUpdateInfo();
         variantServer.SetSparePartNumber("hello");
         variantServer.SetEcuSerialNumber("hello");
 
-        variantServer.m_bootchainType = BOOTCHAIN_UNKNOWN;
+        variantServer.m_bootchainType = rb::bosch::variant::hu::bootchainType::BOOTCHAIN_UNKNOWN;
         auto result2 = variantServer.GetUpdateInfo();
     }
+    
 }
+
+
+
 
 TEST_F(ComVariantServer_UT, eincDataHandler){
     ara::com::InstanceIdentifier instanceId_variant("17");
@@ -224,10 +270,10 @@ TEST_F(ComVariantServer_UT, initUpdateInfo){
     rb::vrte::ComVariantServer variantServer(instanceId_variant);
 
     
-    variantServer.m_bootchainType = BOOTCHAIN_TYPEA;
+    variantServer.m_bootchainType = rb::bosch::variant::hu::bootchainType::BOOTCHAIN_TYPEA;
     variantServer.initUpdateInfo();
 
-    variantServer.m_bootchainType = BOOTCHAIN_TYPEB;
+    variantServer.m_bootchainType = rb::bosch::variant::hu::bootchainType::BOOTCHAIN_TYPEB;
     variantServer.initUpdateInfo();
 
     std::cout << "****************test body initUpdateInfo  1****************" << std::endl;
@@ -393,9 +439,9 @@ TEST_F(ComVariantServer_UT, init_2){
     variantServer.GetHardwareNumber();
     // mock_psis_flag = 0;
     variantServer.SetHardwareNumber("");
-    variantServer.m_bootchainType = BOOTCHAIN_TYPEA;
+    variantServer.m_bootchainType = rb::bosch::variant::hu::bootchainType::BOOTCHAIN_TYPEA;
     variantServer.SetHardwareNumber("");
-    variantServer.m_bootchainType = BOOTCHAIN_TYPEB;
+    variantServer.m_bootchainType = rb::bosch::variant::hu::bootchainType::BOOTCHAIN_TYPEB;
     variantServer.SetHardwareNumber("");
     mock_psis_SetValue_flag = 1;
     variantServer.SetHardwareNumber("");

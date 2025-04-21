@@ -10,9 +10,15 @@
 #endif
 
 constexpr uint8_t CORE_NUM = 6;
+#ifndef HR_NEW_DEPLOYMENT
 constexpr char* BPU_PATH = "/app/utils/bpu_group_ratio";
+constexpr char* BPU_LIB = "/app/utils/bpu_group_ratio/lib";
 constexpr char* GPU_PATH = "/app/utils/gpu_test";
-
+#else
+constexpr char* BPU_PATH = "/app/utils/bpu_load_tool";
+constexpr char* BPU_LIB = "/app/utils/bpu_load_tool/lib";
+constexpr char* GPU_PATH = "/app/utils/gpu_load_tool";
+#endif
 class LoadUtilsImpl
 {
 
@@ -268,7 +274,7 @@ bool LoadUtilsImpl::GpuLoad(const uint32_t level)
     gputhreadId = threadIds;
     return true;
 }
-
+#ifndef HR_NEW_DEPLOYMENT
 void *LoadUtilsImpl::GpuLoadThread(void *arg)
 {
     std::cout << "enter GpuLoadThread" << std::endl;
@@ -296,7 +302,39 @@ void *LoadUtilsImpl::GpuLoadThread(void *arg)
     }
     return nullptr;
 }
+#else
+void *LoadUtilsImpl::GpuLoadThread(void *arg)
+{
+    std::cout << "enter GpuLoadThread" << std::endl;
 
+    //enter gpu_test path
+    if (chdir(GPU_PATH) != 0)
+    {
+        std::cout << "Failed to enter Gpu directory, error:" << std::strerror(errno) << std::endl;
+    }
+
+    std::string log_path = "/data/dv_gpu_log.txt";
+    std::string cmd = "gles2-gears -interval=0";
+    std::string pre_cmd = "screen -c /system/usr/lib/graphics/j6e/graphics.conf";
+
+    auto result1 = std::system(pre_cmd.c_str());
+    if(result1 != 0)
+    {
+        std::cout << "Gpu pre cmd screen running filed:" << std::strerror(errno) << std::endl;
+    }
+    std::this_thread::sleep_for(std::chrono::seconds(2));
+
+    cmd = cmd + " >> " + log_path;
+
+    auto result2 = std::system(cmd.c_str());
+    if(result2 != 0)
+    {
+        std::cout << "Gpu test running filed:" << std::strerror(errno) << std::endl;
+    }
+    return nullptr;
+}
+
+#endif
 bool LoadUtilsImpl::StopCpu()
 {
     myLogger.LogError() << "Cancle StopCpu thread";
@@ -312,6 +350,7 @@ bool LoadUtilsImpl::StopCpu()
     return true;
 }
 
+#ifndef HR_NEW_DEPLOYMENT
 bool LoadUtilsImpl::StopGpu()
 {
     myLogger.LogError() << "Cancle GpuLoad thread";
@@ -325,7 +364,21 @@ bool LoadUtilsImpl::StopGpu()
 
     return true;
 }
+#else
+bool LoadUtilsImpl::StopGpu()
+{
+    myLogger.LogError() << "Cancle GpuLoad thread";
+    const char* cmd = "killall screen gles2-gears";
 
+    int result = system(cmd);
+    if (result == -1) {
+        myLogger.LogError() << "Error executing StopGpu";
+        return false;
+    }
+
+    return true;
+}
+#endif
 bool LoadUtilsImpl::BpuLoad(const uint8_t level)
 {
     int rs = 0;
@@ -368,7 +421,7 @@ void *LoadUtilsImpl::BpuLoadThread(void *arg)
     uint8_t value_1,value_2,value_3,value_4,value_5,value_6,value_7,value_8;
 
     //setenv
-    const char *script_dir = "/app/utils/bpu_group_ratio/lib";
+    const char *script_dir = BPU_LIB;
     const char *old_ld_library_path = getenv("LD_LIBRARY_PATH");
     char new_ld_library_path[1024];
     snprintf(new_ld_library_path, sizeof(new_ld_library_path), "%s:%s", script_dir, old_ld_library_path);
@@ -434,7 +487,7 @@ void *LoadUtilsImpl::BpuLoadThread(void *arg)
         cmd_append = "-n 2 -r \"" + value_1_str + "," + value_2_str + "," + value_3_str + "," + value_4_str + "," + value_5_str + "," + value_6_str
                      + "\" -g \"1,2,3,4,5,6\" & \n";
     }
-    else if(level >= 90 && level < 100)
+    else if(level >= 90 && level <= 100)
     {
         value_1 = level/8;
         value_2 = value_3 = value_4 = value_5 = value_6 = value_7 = value_1;

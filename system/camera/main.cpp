@@ -3,9 +3,12 @@
 #include <stdint.h>
 #include <unistd.h>
 #include <csignal>  /* PRQA S 5187 #RB_DEVIATION_PJ-W3_ascm_5187 */
+#if defined (__QNX__)
+#else
 #include <sys/syscall.h>
-#include <sys/mman.h>
 #include <libdrm/drm_fourcc.h>
+#endif
+#include <sys/mman.h>
 #include "MvcManager.hpp"
 #include "logger.hpp"
 
@@ -21,6 +24,7 @@ namespace Executable
     static std::atomic<bool> stopMain{false};
     static void signalHandler(std::int32_t signal)
     {
+        LogW << "Signal " << signal << " received";
         static_cast<void>(signal);
         Executable::stopMain = true;
     }
@@ -57,12 +61,16 @@ int main(int argc, char* argv[]) {
         else
         {
             LogW << "[EXM] Could not report execution state RUNNING";
-            LogW << "Error code:"<< ret.Error();
+            LogW << "Error code:"<< ret.Error() << " Error message:" << ret.Error().Message();
         }
 
         LogW << "CameraTest process start successfully";
         option_parser sample_options(argc, argv);
+#if defined (__QNX__)
+        ara::com::InstanceIdentifier l_instance_test("1");
+#else
         ara::com::InstanceIdentifier l_instance_test("CameraTest");
+#endif
         std::unique_ptr<rb::vrte::ComCameraTestService> cameraTestService(new rb::vrte::ComCameraTestService(l_instance_test, sample_options));
 
         if(cameraTestService->Init())

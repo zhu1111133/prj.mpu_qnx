@@ -22,6 +22,7 @@
  * Typedefs
  *
  **********************************************************************************************************************/
+// RULECHECKER_comment(1, 4, check_incomplete_data_member_construction, "This data type is generated from AUTOSAR, init values are neither intended nor applicable", true);
 using getseedresult = struct getseedresult {
                          ara::core::Vector<uint8_t> seed_str;
                          crypresult result;

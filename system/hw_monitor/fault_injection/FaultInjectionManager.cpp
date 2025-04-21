@@ -4,17 +4,17 @@
 #include "pthread_interface.h"
 
 #include "impl_type_testevent.h"
-#include "impl_type_inject_event_id.h"
+//#include "impl_type_inject_event_id.h"
 #include "impl_type_test_exe_result.h"
 #include "com/bosch/wave3/testinject/swtestinject_common.h"
 #include "com/bosch/wave3/testinject/swtestinject_proxy.h"
 
 #include "FaultInjection.h"
 #include "EPLFaultInjection.h"
-#include "MemFaultInjection.h"
+//#include "MemFaultInjection.h"
 #include "ara/log/logger.h"
 
-using namespace ara::log; /*PRQA S 2519, 3881, 2085, 4050, 4060, 1724, 2008  EOF*/
+using namespace ara::log; /*PRQA S 2519, 3881, 2085, 4050, 4060, 1724, 2008, 4117  EOF*/
 
 namespace bosch {
 namespace hwmonitor {
@@ -22,11 +22,11 @@ namespace injection {
 
 
 FaultInjectionMgr::FaultInjectionMgr()
-    : HWMObject("FaultInjectionMgr")
-    , _stop(false)
-    , _thread(0)
-    , _state(ESubscriberStates::SM_WAIT_FOR_SERVICE)
-    , _proxy(nullptr)
+    : HWMObject{"FaultInjectionMgr"}
+    , _stop{false}
+    , _thread{0}
+    , _state{ESubscriberStates::SM_WAIT_FOR_SERVICE}
+    , _proxy{nullptr}
 {
 }
 
@@ -246,6 +246,9 @@ bool FaultInjectionMgr::initialize()
     _injections.push_back(new EplFaultInjection(1, 18, 0x0060, {
         {0x00000001, 2, "MCU_DOMAIN_0x0060_0x00000001"},
     }));
+    _injections.push_back(new EplFaultInjection(1, 19, 0x0039, {
+        {0x00000001, 2, "MCU_DOMAIN_0x0039_0x00000001"},
+    }));
 
     // Software safety mechanism processing
     _injections.push_back(new EplFaultInjection(2, 0, 0x0062, {
@@ -364,7 +367,7 @@ void FaultInjectionMgr::run()
 
     _state = ESubscriberStates::SM_WAIT_FOR_SERVICE;
 
-    ara::com::InstanceIdentifier l_instance("1");
+    ara::core::InstanceSpecifier l_instance("Exe_HWMonitor/Exe_HWMonitor_RootSwComponent/SWTestInject_Client/RP_SWTestInject_Client");
 
 
     // Declaration of find service handler as lambda
@@ -375,7 +378,7 @@ void FaultInjectionMgr::run()
         // iterate through the container, we only expect one "1" instance
         for (auto item : f_container)
         {
-            LogI() << "Found Service Instance Id: [1]";
+            LogI() << "Found Service Instance Id: [Exe_HWMonitor/Exe_HWMonitor_RootSwComponent/SWTestInject_Client/RP_SWTestInject_Client]";
             // we only expect take the first instance
             std::shared_ptr<com::bosch::wave3::testinject::proxy::SWTestInjectProxy> proxy;
             proxy = std::make_shared<com::bosch::wave3::testinject::proxy::SWTestInjectProxy>(item);
@@ -383,7 +386,7 @@ void FaultInjectionMgr::run()
             // publish proxy reference to eventRx thread but only if _proxy is nullptr
             if (std::atomic_load(&_proxy) == nullptr)
             {
-                LogI() << "Set proxy for Service Instance Id: [1]";
+                LogI() << "Set proxy for Service Instance Id: [Exe_HWMonitor/Exe_HWMonitor_RootSwComponent/SWTestInject_Client/RP_SWTestInject_Client]";
                 std::atomic_store(&_proxy, proxy);
             }
             else
@@ -435,8 +438,10 @@ void FaultInjectionMgr::run()
             break;
         }
         default:
+		{
             LogI() << "Invalid Subscribe status" << static_cast<int32_t>(_state);
             break;
+        }
         }
         _preState = _state;
         std::this_thread::sleep_for(std::chrono::milliseconds(1000));
@@ -521,7 +526,7 @@ uint8_t FaultInjectionMgr::handleEvent(uint8_t eventId, uint32_t idx)
             break;
         }
 
-        auto r = injection->handle(idx);
+        ReturnVal r = injection->handle(idx);
         if (ReturnVal::OK != r) {
             LogW() << (ReturnVal::Failed == r ? "Failed to execute Injection." : "Unsupport error code.")
                    << " idx[" << HexFormat(idx) << "]";

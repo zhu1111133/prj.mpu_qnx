@@ -13,7 +13,7 @@ class SysModeReqMsg : public OutEIncMessage
 {
 public:
     SysModeReqMsg()
-    : OutEIncMessage{MessageId::SYSMODE_GET_REQ, EMsgID::REQ_MODE_GET}
+    : OutEIncMessage{MessageId::SYSMODE_GET_REQ, EMsgID::REQ_GET_MASTER_SOC_MODE}
     {
     }
     ~SysModeReqMsg() noexcept override = default;

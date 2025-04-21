@@ -60,6 +60,8 @@ with other components to satisfy the requirements.
     * Global variables (name, purpose, range)
     * Constraints including the scope of the architecture and external dependencies
 
+.. include:: swcdd_architecture.rst
+
 .. _swcdd-iso-26262-reused-pre-existing-sw-architectural-elements:
 
 [ISO 26262] Reused pre-existing SW architectural elements
@@ -233,6 +235,8 @@ Provided Interfaces / User Handbook
     - Link(s) to external interfaces of the SW component; description file(s): *<link>*
     - Link(s) to external interfaces of the embedded SW; description file(s): *<link>*
 
+.. include:: swcdd_lion_ota_oem_upgreade_interface.rst
+
 .. _swcdd-dynamic-design-on-high-level:
 
 Dynamic Design on High Level
@@ -253,3 +257,8 @@ Dynamic Design on High Level
 
 This section describes the dynamic interactions between components or
 subsystems.
+
+.. include:: swcdd_highLevel.rst
+
+
+

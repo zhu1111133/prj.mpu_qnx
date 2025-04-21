@@ -38,12 +38,13 @@ namespace
 {
 inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload)
 {
-    std::ostringstream out;
+    std::ostringstream out{};
     //std::ios::fmtflags ostFlag(out.flags());
     for (auto& byte : payload) {
         out << std::hex << std::setfill('0') << std::setw(2) << static_cast<bosch::bsw::UInt32>(byte) << " ";
     }
     //std::ignore = out.flags(ostFlag);
+    /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
     return out.str();
 }
 }  // namespace
@@ -57,9 +58,9 @@ namespace otaclient
 /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
 /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
 DiagDownloadDid::DiagDownloadDid(ComponentParameterRef& paraRef, ara::core::InstanceSpecifier insSpecifier, DiagProvider::Ptr providerPtr)
-    : ara::diag::GenericDataIdentifier(std::move(insSpecifier))
-    , m_paraRef(paraRef)
-    , m_providerPtr(providerPtr)
+    : ara::diag::GenericDataIdentifier{std::move(insSpecifier)}
+    , m_paraRef{paraRef}
+    , m_providerPtr{providerPtr}
 {
     Log_Debug(m_paraRef.log) << "DiagDownloadDid";
 }
@@ -77,8 +78,10 @@ void DiagDownloadDid::handleFingerPrintReadData(UInt8& year, UInt8& month, UInt8
         day = UDS_F184CMD_DAYS_DEFAULT_VALUE;
     }
     if (data.empty()) {
-        const String fillData(UDS_F184CMD_FINGERPRINT_DEFAULT_FILL_LEN, ' ');  // fingerprint default value is 0x20(space), total(16) - default("BOSCH") = 11
-        data = UDS_F184CMD_FINGERPRINT_DEFAULT_VALUE + fillData;               /*PRQA S 3840 EOF*/
+        //const String fillData(UDS_F184CMD_FINGERPRINT_DEFAULT_FILL_LEN, ' ');  // fingerprint default value is 0x20(space), total(16) - default("BOSCH") = 11
+        //data = UDS_F184CMD_FINGERPRINT_DEFAULT_VALUE + fillData;               /*PRQA S 3840 EOF*/
+        const String fillData(UDS_F184CMD_FINGERPRINT_TOTAL_LEN, ' ');
+        data = fillData;
     }
 }
 
@@ -92,7 +95,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
     //    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read, sid: " << std::hex << Int32(dataIdentifier);
     ara::core::Promise<ara::diag::GenericDataIdentifier::OperationOutput, ara::core::ErrorCode> promise;
     // we make a promise of OperationOutput and ErrorCode (default if not written)
-    ara::diag::GenericDataIdentifier::OperationOutput operationOutput;
+    ara::diag::GenericDataIdentifier::OperationOutput operationOutput{};
     // Response data of positive respone message
     switch (dataIdentifier) {
     case DID_SOFTWARE_FINGERPRINT: {
@@ -278,7 +281,7 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
     Log_Info(m_paraRef.log) << "[DiagDownloadDid] Write, sid: " << std::hex << static_cast<Int32>(dataIdentifier);
     ara::core::Promise<void> promise;
     // we make a promise of OperationOutput and ErrorCode (default if not written)
-    const ara::diag::GenericDataIdentifier::OperationOutput operationOutput;
+    const ara::diag::GenericDataIdentifier::OperationOutput operationOutput{};
     // Response data of positive respone message
 
     const Vector<UInt8> reqData{requestData.begin(), requestData.end()};

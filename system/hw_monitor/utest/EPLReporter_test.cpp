@@ -8,7 +8,7 @@
 using namespace testing;
 using namespace bosch::hwmonitor::utils;
 using namespace bosch::hwmonitor::common;
-
+using namespace bosch::hwmonitor::dosinterface;
 
 
 class EPLReporter_UT : public ::testing::Test
@@ -33,7 +33,7 @@ TEST_F(EPLReporter_UT, report_success)
             EXPECT_EQ(0xb002, err.ErrorCode);
             EXPECT_EQ(0xc003, err.Error_Attribute);
 
-            return SS_E_OK;
+            return SS_ReturnType_t::SS_E_OK;
         }));
 
     EXPECT_CALL(wrapper->_system, w_ClockCycles()).Times(1).WillRepeatedly(Return(~0));
@@ -43,7 +43,7 @@ TEST_F(EPLReporter_UT, report_success)
     uint32_t attr = 0xc003;
 
     EPLReporter reporter(reportId);
-    EXPECT_EQ(SS_E_OK, reporter.report(code, attr));
+    EXPECT_EQ(static_cast<int32_t>(SS_ReturnType_t::SS_E_OK), reporter.report(code, attr));
 
 }
 
@@ -55,7 +55,7 @@ TEST_F(EPLReporter_UT, report_id_code_attr_not_eq)
             EXPECT_NE(0xb002, err.ErrorCode);
             EXPECT_NE(0xc003, err.Error_Attribute);
 
-            return SS_E_OK;
+            return SS_ReturnType_t::SS_E_OK;
         }));
 
     EXPECT_CALL(wrapper->_system, w_ClockCycles()).Times(1).WillRepeatedly(Return(~0));
@@ -65,7 +65,7 @@ TEST_F(EPLReporter_UT, report_id_code_attr_not_eq)
     uint32_t attr = 0xc004;
 
     EPLReporter reporter(reportId);
-    EXPECT_EQ(SS_E_OK, reporter.report(code, attr));
+    EXPECT_EQ(static_cast<int32_t>(SS_ReturnType_t::SS_E_OK), reporter.report(code, attr));
 
 }
 
@@ -73,7 +73,7 @@ TEST_F(EPLReporter_UT, report_id_code_attr_not_eq)
 TEST_F(EPLReporter_UT, report_SS_E_NOK)
 {
     EXPECT_CALL(wrapper->_epl, w_NvEpl_ReportError(_)).Times(1)
-        .WillRepeatedly(Return(SS_E_NOK));
+        .WillRepeatedly(Return(SS_ReturnType_t::SS_E_NOK));
 
     EXPECT_CALL(wrapper->_system, w_ClockCycles()).Times(1).WillRepeatedly(Return(~0));
 
@@ -82,14 +82,14 @@ TEST_F(EPLReporter_UT, report_SS_E_NOK)
     uint32_t attr = 0xc004;
 
     EPLReporter reporter(reportId);
-    EXPECT_EQ(SS_E_NOK, reporter.report(code, attr));
+    EXPECT_EQ(static_cast<int32_t>(SS_ReturnType_t::SS_E_NOK), reporter.report(code, attr));
 
 }
 
 TEST_F(EPLReporter_UT, report_SS_E_PRECON)
 {
     EXPECT_CALL(wrapper->_epl, w_NvEpl_ReportError(_)).Times(1)
-        .WillRepeatedly(Return(SS_E_PRECON));
+        .WillRepeatedly(Return(SS_ReturnType_t::SS_E_PRECON));
 
     EXPECT_CALL(wrapper->_system, w_ClockCycles()).Times(1).WillRepeatedly(Return(~0));
 
@@ -98,7 +98,7 @@ TEST_F(EPLReporter_UT, report_SS_E_PRECON)
     uint32_t attr = 0xc004;
 
     EPLReporter reporter(reportId);
-    EXPECT_EQ(SS_E_PRECON, reporter.report(code, attr));
+    EXPECT_EQ(static_cast<int32_t>(SS_ReturnType_t::SS_E_PRECON), reporter.report(code, attr));
 
 }
 
@@ -115,8 +115,8 @@ TEST_F(EPLReporter_UT, report_invalid_return_value)
     uint32_t attr = 0xc004;
 
     EPLReporter reporter(reportId);
-    EXPECT_NE(SS_E_OK, reporter.report(code, attr));
-    EXPECT_NE(SS_E_NOK, reporter.report(code, attr));
-    EXPECT_NE(SS_E_PRECON, reporter.report(code, attr));
+    EXPECT_NE(static_cast<int32_t>(SS_ReturnType_t::SS_E_OK), reporter.report(code, attr));
+    EXPECT_NE(static_cast<int32_t>(SS_ReturnType_t::SS_E_NOK), reporter.report(code, attr));
+    EXPECT_NE(static_cast<int32_t>(SS_ReturnType_t::SS_E_PRECON), reporter.report(code, attr));
 
 }

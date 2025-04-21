@@ -1,10 +1,13 @@
-/*PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976*/
+/* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976*/
+/* PRQA S 4287 EOF #RB_DEVIATION_PJ-W3_qacpp_4287*/
+/* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678*/
 #include "DiagSecurityClient.h"
 #include "DiagLog.h"
 #include "DiagType.h"
 #include "DiagUtilities.h"
 #include "PromiseNoException.h"
 #include "ara/core/future.h"
+#include <cstdint>
 namespace diag {
 namespace rbcommon {
 namespace proxy {
@@ -20,12 +23,16 @@ using com::bosch::wave3::sec_manager::OutputVerifyRBResponse;
 using com::bosch::wave3::sec_manager::OutputInjectKey;
 using com::bosch::wave3::sec_manager::OutputGetKeyInjectResult;
 using com::bosch::wave3::sec_manager::OutputGetALLKeyInjectResult;
-
+#if defined( __QNX__ )
+using com::bosch::wave3::sec_manager::OutputGetPublicKeyCheckSum;
+using com::bosch::wave3::sec_manager::OutputInjectOEMKey;
+using com::bosch::wave3::sec_manager::OutputGetKeyStatus;
+using com::bosch::wave3::sec_manager::OutputResetRPAKey;
+using com::bosch::wave3::sec_manager::OutputVerifyOEMResponse;
+#endif
 std::unique_ptr<com::bosch::wave3::sec_manager::proxy::SecManagerInterfaceProxy> DiagSecurityClient::m_SecManagerInterface_Proxy = nullptr;
 
-DiagSecurityClient::DiagSecurityClient()
-{
-}
+DiagSecurityClient::DiagSecurityClient() = default;
 
 DiagSecurityClient::~DiagSecurityClient()
 {
@@ -35,7 +42,7 @@ DiagSecurityClient::~DiagSecurityClient()
     }
 }
 
-bool DiagSecurityClient::findAndSubscribeToSecManagerInterface()
+bool DiagSecurityClient::findAndSubscribeToSecManagerInterface() //PRQA S 4212 #RB_DEVIATION_PJ-W3_qacpp_4212
 {
     bool ret{false};
 
@@ -84,7 +91,7 @@ bool DiagSecurityClient::GetSignatureKeyType(SignatureKeyType& keyType)
     else
     {
         auto getResFuture = m_SecManagerInterface_Proxy->GetSignatureKeyType();
-        OutputGetSignatureKeyType output;
+        OutputGetSignatureKeyType output{};
         if(getFutureResult(output, std::move(getResFuture), 20000))
         {
             keyType = output.current_signature_key_type;
@@ -108,7 +115,7 @@ void DiagSecurityClient::GetSeed(const uint32_t seed_len, std::vector<uint8_t>& 
     }
 
     auto getSeedFuture = m_SecManagerInterface_Proxy->GetSeed(seed_len);
-    OutputGetSeed output;
+    OutputGetSeed output{};
 
     if(getFutureResult(output, std::move(getSeedFuture), 20000)) /*PRQA S 3228 ++*/
     {
@@ -139,12 +146,12 @@ void DiagSecurityClient::SecAccVerify(const std::vector<uint8_t>& verifyrequest,
     }
 
     DIAG_LOG_I << "CompareKey(): Call SecAccVerify";
-    secaccverifyrequest verify_key;
+    secaccverifyrequest verify_key{};
     verify_key.sec_level = verifyrequest[0];
     verify_key.cmac_str.assign(verifyrequest.begin()+1, verifyrequest.end());
     DIAG_LOG_D << "CompareKey(): key length: "  << verify_key.cmac_str.size() << " content: " << Diag::bin2hexstr(verify_key.cmac_str, true);
     auto compareFuture = m_SecManagerInterface_Proxy->SecAccVerify(std::move(verify_key));
-    OutputSecAccVerify output;
+    OutputSecAccVerify output{};
 
     if(getFutureResult(output, std::move(compareFuture), 20000)) /*PRQA S 3228 ++*/
     {
@@ -177,7 +184,7 @@ void DiagSecurityClient::GetRBChallenge(std::vector<uint8_t>& rbSeed)
     }
 
     auto getSeedFuture = m_SecManagerInterface_Proxy->GetRBChallenge();
-    OutputGetRBChallenge output;
+    OutputGetRBChallenge output{};
 
     if(getFutureResult(output, std::move(getSeedFuture), 20000)) /*PRQA S 3228 ++*/
     {
@@ -209,7 +216,7 @@ void DiagSecurityClient::VerifyRBResponse(const std::vector<uint8_t>& rbKey, uin
 
     DIAG_LOG_D << "VerifyRBResponse(): key length: "  << rbKey.size() << " content: " << Diag::bin2hexstr(rbKey, true);
     auto compareFuture = m_SecManagerInterface_Proxy->VerifyRBResponse(rbKey);
-    OutputVerifyRBResponse output;
+    OutputVerifyRBResponse output{};
 
     if(getFutureResult(output, std::move(compareFuture), 20000)) /*PRQA S 3228 ++*/
     {
@@ -247,7 +254,7 @@ bool DiagSecurityClient::SetLifecycle(const std::vector<uint8_t>& lifecycle_req)
 
         auto compareFuture = m_SecManagerInterface_Proxy->SetLifecycle(std::move(setlifecyclereq));
 
-        OutputSetLifecycle output;
+        OutputSetLifecycle output{};
 
         if(getFutureResult(output, std::move(compareFuture), 20000)) /*PRQA S 3228 ++*/
         {
@@ -283,7 +290,7 @@ bool DiagSecurityClient::GetLifecycle(uint8_t& lifecycleState)
     else
     {
         auto getlifecycleFuture = m_SecManagerInterface_Proxy->GetLifecycle();
-        OutputGetLifecycle output;
+        OutputGetLifecycle output{};
 
         if(getFutureResult(output, std::move(getlifecycleFuture), 20000)) /*PRQA S 3228 ++*/
         {
@@ -312,7 +319,7 @@ void DiagSecurityClient::InjectKey(const uint8_t& key_id, const std::vector<uint
     keydata.assign(key_payload.begin(),key_payload.end());
 
     auto injectkeyFuture = m_SecManagerInterface_Proxy->InjectKey(key_id, std::move(keydata));
-    OutputInjectKey output;
+    OutputInjectKey output{};
 
     if(getFutureResult(output, std::move(injectkeyFuture), 20000)) /*PRQA S 3228 ++*/
     {
@@ -336,7 +343,7 @@ void DiagSecurityClient::GetKeyInjectResult(const uint8_t& key_id, const uint8_t
     }
 
     auto GetKeyInjectResultFuture = m_SecManagerInterface_Proxy->GetKeyInjectResult(key_id, storage_location);
-    OutputGetKeyInjectResult output;
+    OutputGetKeyInjectResult output{};
 
     if(getFutureResult(output, std::move(GetKeyInjectResultFuture), 20000)) /*PRQA S 3228 ++*/
     {
@@ -364,13 +371,13 @@ bool DiagSecurityClient::GetALLKeyInjectResult(const std::vector<uint8_t>& key_l
         vector_uint8_t keydata;
         keydata.assign(key_list.begin(),key_list.end());
         auto GetALLKeyInjectResultFuture = m_SecManagerInterface_Proxy->GetALLKeyInjectResult(std::move(keydata));
-        OutputGetALLKeyInjectResult output;
+        OutputGetALLKeyInjectResult output{};
 
         if(getFutureResult(output, std::move(GetALLKeyInjectResultFuture), 20000)) /*PRQA S 3228 ++*/
         {
             if(output.keystatus.size() != 0)
             {
-                for(uint8_t i = 0; i < output.keystatus.size(); i++)
+                for(uint8_t i = 0; i < output.keystatus.size(); i++) //PRQA S 4687 #RB_DEVIATION_PJ-W3_qacpp_4687
                 {
                     result.push_back(static_cast<uint8_t>(output.keystatus[i]));
                 }
@@ -390,7 +397,177 @@ bool DiagSecurityClient::GetALLKeyInjectResult(const std::vector<uint8_t>& key_l
     }
     return ret;
 }
+#if defined( __QNX__ )
+bool DiagSecurityClient::GetPublicKeyCheckSum(std::vector<uint8_t>& result)
+{
+    bool ret = false;
 
+    if (!findAndSubscribeToSecManagerInterface())
+    {
+        DIAG_LOG_E << "GetPublicKeyCheckSum can not find service : SecInterface ";
+        return ret;
+    }
+
+    auto GetPublicKeyCheckSumFuture = m_SecManagerInterface_Proxy->GetPublicKeyCheckSum();
+    OutputGetPublicKeyCheckSum output{};
+
+    if(getFutureResult(output, std::move(GetPublicKeyCheckSumFuture), 20000)) /*PRQA S 3228 ++*/
+    {
+        if(output.result.result == op_status::SUCCESS)
+        {
+            result.assign(output.result.pubkey_sum.begin(), output.result.pubkey_sum.end());
+            ret = true;
+        }
+        else 
+        {
+            DIAG_LOG_E << "GetPublicKeyCheckSum result failed : SecInterface " << static_cast<uint8_t>(output.result.result);
+        }  
+    }
+    else
+    {
+        DIAG_LOG_E << "GetPublicKeyCheckSum timeout";
+    }
+
+    return ret;
+}
+
+bool DiagSecurityClient::InjectOEMKey(const uint8_t key_id, const std::vector<uint8_t>& key_data)
+{
+    bool ret = false;
+
+    if (!findAndSubscribeToSecManagerInterface())
+    {
+        DIAG_LOG_E << "InjectOEMKey can not find service : SecInterface ";
+        return ret;
+    }
+    vector_uint8_t key;
+
+    key.assign(key_data.begin(),key_data.end());
+
+    auto InjectOEMKeyFuture = m_SecManagerInterface_Proxy->InjectOEMKey(static_cast<KeyID>(key_id), key);
+    OutputInjectOEMKey output{};
+
+    if(getFutureResult(output, std::move(InjectOEMKeyFuture), 20000)) /*PRQA S 3228 ++*/
+    {
+        if(output.result == op_status::SUCCESS)
+        {
+            ret = true;
+        }
+        else 
+        {
+            DIAG_LOG_E << "InjectOEMKey result failed : SecInterface " << static_cast<uint8_t>(output.result);
+        } 
+    }
+    else
+    {
+        DIAG_LOG_E << "InjectOEMKey timeout";
+    }
+
+    return ret;
+}
+
+bool DiagSecurityClient::GetKeyStatus(const uint8_t key_id, uint8_t& keystatus)
+{
+    bool ret = false;
+    if (!findAndSubscribeToSecManagerInterface())
+    {
+        DIAG_LOG_E << "GetKeyStatus can not find service : SecInterface ";
+        return ret;
+    }
+
+    auto GetKeyStatusFuture = m_SecManagerInterface_Proxy->GetKeyStatus(static_cast<KeyID>(key_id));
+    OutputGetKeyStatus output{};
+
+    if(getFutureResult(output, std::move(GetKeyStatusFuture), 20000)) /*PRQA S 3228 ++*/
+    {
+        if(output.result.result == op_status::SUCCESS)
+        {
+            keystatus = static_cast<uint8_t>(output.result.status);
+            ret =true;
+            DIAG_LOG_I << "GetKeyStatus : " << static_cast<uint8_t>(output.result.status);
+        }
+        else 
+        {
+            DIAG_LOG_E << "GetKeyStatus result failed : SecInterface " << static_cast<uint8_t>(output.result.result);
+        }
+    }
+    else
+    {
+        DIAG_LOG_E << "GetKeyStatus timeout";
+    }
+    return ret;
+}
+
+bool DiagSecurityClient::ResetRPAKey(const std::vector<uint8_t>& rpa_key)
+{
+    bool ret = false;
+    if (!findAndSubscribeToSecManagerInterface())
+    {
+        DIAG_LOG_E << "ResetRPAKey can not find service : SecInterface ";
+        return ret;
+    }
+
+    vector_uint8_t key;
+
+    key.assign(rpa_key.begin(),rpa_key.end());
+
+    auto ResetRPAKeyFuture = m_SecManagerInterface_Proxy->ResetRPAKey(key);
+    OutputResetRPAKey output{};
+
+    if(getFutureResult(output, std::move(ResetRPAKeyFuture), 20000)) /*PRQA S 3228 ++*/
+    {
+       if(output.result == op_status::SUCCESS)
+        {
+            ret =true;
+        }
+        else 
+        {
+            DIAG_LOG_E << "GetKeyStatus result failed : SecInterface " << static_cast<uint8_t>(output.result);
+        }
+    }
+    else
+    {
+        DIAG_LOG_E << "GetKeyStatus timeout";
+    }
+    return ret;
+}
+
+bool DiagSecurityClient::VerifyOEMResponse(const uint8_t key_id, const uint8_t sec_levl,const std::vector<uint8_t>& key_data)
+{
+    bool ret = false;
+    if (!findAndSubscribeToSecManagerInterface())
+    {
+        DIAG_LOG_E << "VerifyOEMResponse can not find service : SecInterface ";
+        return ret;
+    }
+ 
+    OemSAResponse response;
+    response.oem_id = static_cast<OemID>(key_id);
+    response.sec_level = static_cast<SecurityLevel>(sec_levl);
+    response.response_data.assign(key_data.cbegin(),key_data.cend());
+    
+    auto VerifyOEMResponseFuture = m_SecManagerInterface_Proxy->VerifyOEMResponse(response);
+
+    OutputVerifyOEMResponse output{};
+
+    if(getFutureResult(output, std::move(VerifyOEMResponseFuture), 20000)) /*PRQA S 3228 ++*/
+    {
+       if(output.result == op_status::SUCCESS)
+        {
+            ret =true;
+        }
+        else 
+        {
+            DIAG_LOG_E << "VerifyOEMResponse result failed : SecInterface " << static_cast<uint8_t>(output.result);
+        }
+    }
+    else
+    {
+        DIAG_LOG_E << "VerifyOEMResponse timeout";
+    }
+    return ret;
+}
+#endif
 } // namespace proxy
 } // namespace rbcommon
 } // namespace diag

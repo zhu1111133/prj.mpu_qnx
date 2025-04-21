@@ -62,32 +62,32 @@ class MessageInfo
 {
 public:
     ///  constructor
-    MessageInfo(const MsgType _type, const MsgId _id)
-        : msgType(_type)
-        , msgId(_id)
+    MessageInfo(const MsgType type, const MsgId id)
+        : m_msgType{type}
+        , m_msgId{id}
     {
     }
 
     /// Copy Semantics
-    MessageInfo(const MessageInfo& _that)
-        : msgType(_that.getMsgType())
-        , msgId(_that.getMsgId()) {
+    MessageInfo(const MessageInfo& that)
+        : m_msgType{that.getMsgType()}
+        , m_msgId{that.getMsgId()} {
 
         };
     /// Move Semantics
-    MessageInfo(MessageInfo&& _that)
-        : msgType(std::move(_that.getMsgType()))
-        , msgId(std::move(_that.getMsgId()))
+    MessageInfo(MessageInfo&& that)
+        : m_msgType{std::move(that.getMsgType())}
+        , m_msgId{std::move(that.getMsgId())}
     {
     }
     /// Overloaded operator.
-    MessageInfo& operator=(const MessageInfo& _msgInfo) &
+    MessageInfo& operator=(const MessageInfo& msgInfo) &
     {
-        if (&_msgInfo == this) {
+        if (&msgInfo == this) {
             return *this;
         }
-        msgType = _msgInfo.getMsgType();
-        msgId = _msgInfo.getMsgId();
+        m_msgType = msgInfo.getMsgType();
+        m_msgId = msgInfo.getMsgId();
         return *this;
     }
 
@@ -99,16 +99,16 @@ public:
 
     MsgType getMsgType() const
     {
-        return msgType;
+        return m_msgType;
     }
     MsgId getMsgId() const
     {
-        return msgId;
+        return m_msgId;
     }
 
 private:
-    MsgType msgType;  /// variable that holds the type of the message
-    MsgId msgId;      /// variable that holds the ID of the message
+    MsgType m_msgType;  /// variable that holds the type of the message
+    MsgId m_msgId;      /// variable that holds the ID of the message
 };
 
 }  // namespace com

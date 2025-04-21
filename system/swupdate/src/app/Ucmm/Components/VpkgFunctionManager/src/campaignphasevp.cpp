@@ -28,7 +28,6 @@
 #include "ucmmpath.hpp"
 #include "fileUtility.hpp"
 #include <unistd.h>
-#include <sys/types.h>
 #include <sys/stat.h>
 #include <fcntl.h>
 
@@ -45,7 +44,7 @@ using bosch::bsw::swupdate::com::EventId;
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseVp::CampaignPhaseVp(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr, StepMgr& stepMgr, SubMgr& subMgr)
-    : CampaignPhaseBase(paraRef, PhaseId::kVp, event, stepMgr, subMgr)
+    : CampaignPhaseBase{paraRef, PhaseId::kVp, event, stepMgr, subMgr}
     , m_transferId{}
     , m_expectedBytes{0}
     , m_receivedBytes{0}

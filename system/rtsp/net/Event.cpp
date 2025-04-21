@@ -2,7 +2,6 @@
 
 #include "Event.h"
 
-
 TriggerEvent* TriggerEvent::createNew(void* arg)
 {
     return new TriggerEvent(arg);
@@ -13,17 +12,17 @@ TriggerEvent* TriggerEvent::createNew()
     return new TriggerEvent(nullptr);
 }
 
-TriggerEvent::TriggerEvent(void* arg) 
+TriggerEvent::TriggerEvent(void* arg)
     : mArg(arg)
 {
-    printf ("TriggerEvent::TriggerEvent %p\n",mArg);
+    LOG_DEBUG("TriggerEvent::TriggerEvent %p", mArg);
 }
 
 void TriggerEvent::handleEvent()
 {
-    if(mTriggerCallback)
+    if (mTriggerCallback)
     {
-        printf ("TriggerEvent::handleEvent %p\n",mArg);
+        LOG_DEBUG("TriggerEvent::handleEvent %p", mArg);
         mTriggerCallback(mArg);
     }
 }
@@ -38,50 +37,47 @@ TimerEvent* TimerEvent::createNew()
     return new TimerEvent(nullptr);
 }
 
-TimerEvent::TimerEvent(void* arg) 
-    : mArg(arg)
+TimerEvent::TimerEvent(void* arg)
+    : mArg(arg), mTimeoutCallback(nullptr)
 {
-    
 }
-//超时被调用
-void TimerEvent::handleEvent()
+
+void TimerEvent::handleTimeout()
 {
-    if(mTimeoutCallback)
+    if (mTimeoutCallback)
     {
-        // printf ("TimerEvent::handleEvent %p\n",mArg);
         mTimeoutCallback(mArg);
     }
 }
 
 IOEvent* IOEvent::createNew(int fd, void* arg)
 {
-    if(fd < 0)
+    if (fd < 0)
     {
         return nullptr;
     }
-    
+
     return new IOEvent(fd, arg);
 }
 
 IOEvent* IOEvent::createNew(int fd)
 {
-    if(fd < 0)
+    if (fd < 0)
     {
         return nullptr;
     }
     return new IOEvent(fd, nullptr);
 }
 
-IOEvent::IOEvent(int fd, void* arg) :
-    mFd(fd),
-    mArg(arg),
-    mEvent(EVENT_NONE),
-    mREvent(EVENT_NONE),
-    mReadCallback(nullptr),
-    mWriteCallback(nullptr),
-    mErrorCallback(nullptr)
+IOEvent::IOEvent(int fd, void* arg)
+    : mFd(fd)
+    , mArg(arg)
+    , mEvent(EVENT_NONE)
+    , mREvent(EVENT_NONE)
+    , mReadCallback(nullptr)
+    , mWriteCallback(nullptr)
+    , mErrorCallback(nullptr)
 {
-
 }
 
 void IOEvent::handleEvent()
@@ -95,7 +91,7 @@ void IOEvent::handleEvent()
     {
         mWriteCallback(mArg);
     }
-    
+
     if (mErrorCallback && (mREvent & EVENT_ERROR))
     {
         mErrorCallback(mArg);

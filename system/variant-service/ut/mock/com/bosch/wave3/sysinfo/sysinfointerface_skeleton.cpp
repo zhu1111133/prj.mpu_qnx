@@ -1,18 +1,18 @@
 /*
 **********************************************************************************************************************
 *
-* COPYRIGHT RESERVED, Robert Bosch GmbH, 2020. All rights reserved.
-* The reproduction, distribution and utilization of this document as well as the communication of its contents to
-* others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages.
-* All rights reserved in the event of the grant of a patent, utility model or design.
-*
+* COPYRIGHT RESERVED, Robert Bosch GmbH, 2020. All rights reserved. 
+* The reproduction, distribution and utilization of this document as well as the communication of its contents to 
+* others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages. 
+* All rights reserved in the event of the grant of a patent, utility model or design. 
+* 
 **********************************************************************************************************************
 */
 /**
  * \\file   sysinfointerface_skeleton.cpp
  *
- * \\authors  This file was generated with VRTE Flexible Safety - Manifest to Adaptive Runtime API Generator
- *
+ * \\authors  This file was generated with VRTE Flexible Safety - Manifest to Adaptive Runtime API Generator 
+ * 
  * \\brief   Function block model for SysInfoInterface
  *
  */
@@ -26,19 +26,19 @@
 #include "config/Service.hpp"
 #include "utils/Logger.hpp"
 
-namespace com
+namespace com 
 {
 using Logger = ::com::utils::Logger;
 
-namespace bosch
+namespace bosch 
 {
 using Logger = ::com::utils::Logger;
 
-namespace wave3
+namespace wave3 
 {
 using Logger = ::com::utils::Logger;
 
-namespace sysinfo
+namespace sysinfo 
 {
 using Logger = ::com::utils::Logger;
 
@@ -105,6 +105,11 @@ void SysInfoInterfaceSkeleton::init()
     adc0up = std::make_unique<::com::serializer::ArgumentDeserializerCarrier<0>>();
     ara::com::UniquePtr<::com::serializer::IDeserializer<string>> dp_SetSparePartNumber_sparePartNumber(std::make_unique<sysinfointerface_SD::Deserializer_SetSparePartNumber_sparePartNumber>());
     ara::com::UniquePtr<::com::serializer::ArgumentDeserializerCarrier<1, string>> adc1p_SetSparePartNumber(std::make_unique<::com::serializer::ArgumentDeserializerCarrier<1, string>>(std::move(dp_SetSparePartNumber_sparePartNumber), std::move( adc0up)));
+    // (de-)serializers and carriers for SysInfoInterface SetSoftwarePartNumber
+    //due to unique_ptr for all functions:
+    adc0up = std::make_unique<::com::serializer::ArgumentDeserializerCarrier<0>>();
+    ara::com::UniquePtr<::com::serializer::IDeserializer<string>> dp_SetSoftwarePartNumber_softwarePartNumber(std::make_unique<sysinfointerface_SD::Deserializer_SetSoftwarePartNumber_softwarePartNumber>());
+    ara::com::UniquePtr<::com::serializer::ArgumentDeserializerCarrier<1, string>> adc1p_SetSoftwarePartNumber(std::make_unique<::com::serializer::ArgumentDeserializerCarrier<1, string>>(std::move(dp_SetSoftwarePartNumber_softwarePartNumber), std::move( adc0up)));
     // (de-)serializers and carriers for SysInfoInterface SetEcuSerialNumber
     //due to unique_ptr for all functions:
     adc0up = std::make_unique<::com::serializer::ArgumentDeserializerCarrier<0>>();
@@ -130,7 +135,19 @@ void SysInfoInterfaceSkeleton::init()
     adc0up = std::make_unique<::com::serializer::ArgumentDeserializerCarrier<0>>();
     ara::com::UniquePtr<::com::serializer::IDeserializer<string>> dp_SetHardwareNumber_hardwareNumber(std::make_unique<sysinfointerface_SD::Deserializer_SetHardwareNumber_hardwareNumber>());
     ara::com::UniquePtr<::com::serializer::ArgumentDeserializerCarrier<1, string>> adc1p_SetHardwareNumber(std::make_unique<::com::serializer::ArgumentDeserializerCarrier<1, string>>(std::move(dp_SetHardwareNumber_hardwareNumber), std::move( adc0up)));
-
+    // (de-)serializers and carriers for SysInfoInterface GetByDID
+    //due to unique_ptr for all functions:
+    adc0up = std::make_unique<::com::serializer::ArgumentDeserializerCarrier<0>>();
+    ara::com::UniquePtr<::com::serializer::IDeserializer<string>> dp_GetByDID_DID(std::make_unique<sysinfointerface_SD::Deserializer_GetByDID_DID>());
+    ara::com::UniquePtr<::com::serializer::ArgumentDeserializerCarrier<1, string>> adc1p_GetByDID(std::make_unique<::com::serializer::ArgumentDeserializerCarrier<1, string>>(std::move(dp_GetByDID_DID), std::move( adc0up)));
+    // (de-)serializers and carriers for SysInfoInterface SetByDID
+    //due to unique_ptr for all functions:
+    adc0up = std::make_unique<::com::serializer::ArgumentDeserializerCarrier<0>>();
+    ara::com::UniquePtr<::com::serializer::IDeserializer<string>> dp_SetByDID_DID(std::make_unique<sysinfointerface_SD::Deserializer_SetByDID_DID>());
+    ara::com::UniquePtr<::com::serializer::IDeserializer<UNION_Type>> dp_SetByDID_dataUnion(std::make_unique<sysinfointerface_SD::Deserializer_SetByDID_dataUnion>());
+    ara::com::UniquePtr<::com::serializer::ArgumentDeserializerCarrier<1, UNION_Type>> adc1p_SetByDID(std::make_unique<::com::serializer::ArgumentDeserializerCarrier<1, UNION_Type>>(std::move(dp_SetByDID_dataUnion), std::move( adc0up)));
+    ara::com::UniquePtr<::com::serializer::ArgumentDeserializerCarrier<2, string, UNION_Type>> adc2p_SetByDID(std::make_unique<::com::serializer::ArgumentDeserializerCarrier<2, string, UNION_Type>>(std::move(dp_SetByDID_DID), std::move( adc1p_SetByDID)));
+    
     auto& instanceIdentifier = instanceIdContainer_.front();
     auto result = ::com::sd::Runtime::GetInstance().registerSkeleton(instanceIdentifier, SysInfoInterfaceCfg);
     if (!result.HasValue())
@@ -169,6 +186,19 @@ void SysInfoInterfaceSkeleton::init()
             std::move(adc1p_SetSparePartNumber),
             SysInfoInterfaceE2EConfig::getMethodChecker,
             ara::com::UniquePtr<::com::serializer::ISerializer<OutputSetSparePartNumber>>(std::make_unique<sysinfointerface_SD::Serializer_Output_SetSparePartNumber>()),
+            SysInfoInterfaceE2EConfig::getMethodProtector,
+        this->executerInstanceGetSoftwarePartNumber,
+            "GetSoftwarePartNumber",
+            methodQueue_,
+            SysInfoInterfaceE2EConfig::getMethodChecker,
+            ara::com::UniquePtr<::com::serializer::ISerializer<OutputGetSoftwarePartNumber>>(std::make_unique<sysinfointerface_SD::Serializer_Output_GetSoftwarePartNumber>()),
+            SysInfoInterfaceE2EConfig::getMethodProtector,
+        this->executerInstanceSetSoftwarePartNumber,
+            "SetSoftwarePartNumber",
+            methodQueue_,
+            std::move(adc1p_SetSoftwarePartNumber),
+            SysInfoInterfaceE2EConfig::getMethodChecker,
+            ara::com::UniquePtr<::com::serializer::ISerializer<OutputSetSoftwarePartNumber>>(std::make_unique<sysinfointerface_SD::Serializer_Output_SetSoftwarePartNumber>()),
             SysInfoInterfaceE2EConfig::getMethodProtector,
         this->executerInstanceGetEcuSerialNumber,
             "GetEcuSerialNumber",
@@ -235,6 +265,20 @@ void SysInfoInterfaceSkeleton::init()
             SysInfoInterfaceE2EConfig::getMethodChecker,
             ara::com::UniquePtr<::com::serializer::ISerializer<OutputSetHardwareNumber>>(std::make_unique<sysinfointerface_SD::Serializer_Output_SetHardwareNumber>()),
             SysInfoInterfaceE2EConfig::getMethodProtector,
+        this->executerInstanceGetByDID,
+            "GetByDID",
+            methodQueue_,
+            std::move(adc1p_GetByDID),
+            SysInfoInterfaceE2EConfig::getMethodChecker,
+            ara::com::UniquePtr<::com::serializer::ISerializer<OutputGetByDID>>(std::make_unique<sysinfointerface_SD::Serializer_Output_GetByDID>()),
+            SysInfoInterfaceE2EConfig::getMethodProtector,
+        this->executerInstanceSetByDID,
+            "SetByDID",
+            methodQueue_,
+            std::move(adc2p_SetByDID),
+            SysInfoInterfaceE2EConfig::getMethodChecker,
+            ara::com::UniquePtr<::com::serializer::ISerializer<OutputSetByDID>>(std::make_unique<sysinfointerface_SD::Serializer_Output_SetByDID>()),
+            SysInfoInterfaceE2EConfig::getMethodProtector,
         this->executerInstanceGetUpdateInfo,
             "GetUpdateInfo",
             methodQueue_,
@@ -247,6 +291,8 @@ void SysInfoInterfaceSkeleton::init()
     executerInstanceGetSysInfo.RegisterProcessingFunction(std::bind(&SysInfoInterfaceSkeleton::GetSysInfo, this ));
     executerInstanceGetSparePartNumber.RegisterProcessingFunction(std::bind(&SysInfoInterfaceSkeleton::GetSparePartNumber, this ));
     executerInstanceSetSparePartNumber.RegisterProcessingFunction(std::bind(&SysInfoInterfaceSkeleton::SetSparePartNumber, this, std::placeholders::_1  ));
+    executerInstanceGetSoftwarePartNumber.RegisterProcessingFunction(std::bind(&SysInfoInterfaceSkeleton::GetSoftwarePartNumber, this ));
+    executerInstanceSetSoftwarePartNumber.RegisterProcessingFunction(std::bind(&SysInfoInterfaceSkeleton::SetSoftwarePartNumber, this, std::placeholders::_1  ));
     executerInstanceGetEcuSerialNumber.RegisterProcessingFunction(std::bind(&SysInfoInterfaceSkeleton::GetEcuSerialNumber, this ));
     executerInstanceSetEcuSerialNumber.RegisterProcessingFunction(std::bind(&SysInfoInterfaceSkeleton::SetEcuSerialNumber, this, std::placeholders::_1  ));
     executerInstanceGetVinDataIdentifier.RegisterProcessingFunction(std::bind(&SysInfoInterfaceSkeleton::GetVinDataIdentifier, this ));
@@ -257,22 +303,24 @@ void SysInfoInterfaceSkeleton::init()
     executerInstanceSetProductSerialNumber.RegisterProcessingFunction(std::bind(&SysInfoInterfaceSkeleton::SetProductSerialNumber, this, std::placeholders::_1  ));
     executerInstanceGetHardwareNumber.RegisterProcessingFunction(std::bind(&SysInfoInterfaceSkeleton::GetHardwareNumber, this ));
     executerInstanceSetHardwareNumber.RegisterProcessingFunction(std::bind(&SysInfoInterfaceSkeleton::SetHardwareNumber, this, std::placeholders::_1  ));
+    executerInstanceGetByDID.RegisterProcessingFunction(std::bind(&SysInfoInterfaceSkeleton::GetByDID, this, std::placeholders::_1  ));
+    executerInstanceSetByDID.RegisterProcessingFunction(std::bind(&SysInfoInterfaceSkeleton::SetByDID, this, std::placeholders::_1 , std::placeholders::_2  ));
     executerInstanceGetUpdateInfo.RegisterProcessingFunction(std::bind(&SysInfoInterfaceSkeleton::GetUpdateInfo, this ));
 
     // Initialize all components
-    BaseClass::init(this->SysInfoEvent, this->executerInstanceGetSysInfo, this->executerInstanceGetSparePartNumber, this->executerInstanceSetSparePartNumber, this->executerInstanceGetEcuSerialNumber, this->executerInstanceSetEcuSerialNumber, this->executerInstanceGetVinDataIdentifier, this->executerInstanceSetVinDataIdentifier, this->executerInstanceGetProductPartNumber, this->executerInstanceSetProductPartNumber, this->executerInstanceGetProductSerialNumber, this->executerInstanceSetProductSerialNumber, this->executerInstanceGetHardwareNumber, this->executerInstanceSetHardwareNumber, this->executerInstanceGetUpdateInfo);
+    BaseClass::init(this->SysInfoEvent, this->executerInstanceGetSysInfo, this->executerInstanceGetSparePartNumber, this->executerInstanceSetSparePartNumber, this->executerInstanceGetSoftwarePartNumber, this->executerInstanceSetSoftwarePartNumber, this->executerInstanceGetEcuSerialNumber, this->executerInstanceSetEcuSerialNumber, this->executerInstanceGetVinDataIdentifier, this->executerInstanceSetVinDataIdentifier, this->executerInstanceGetProductPartNumber, this->executerInstanceSetProductPartNumber, this->executerInstanceGetProductSerialNumber, this->executerInstanceSetProductSerialNumber, this->executerInstanceGetHardwareNumber, this->executerInstanceSetHardwareNumber, this->executerInstanceGetByDID, this->executerInstanceSetByDID, this->executerInstanceGetUpdateInfo);
 }
 
 SysInfoInterfaceSkeleton::~SysInfoInterfaceSkeleton()
 {
     ::com::sd::Runtime::GetInstance().unregisterSkeleton(instanceIdContainer_.front(), SysInfoInterfaceCfg);
 
-    BaseClass::deinit(this->SysInfoEvent, this->executerInstanceGetSysInfo, this->executerInstanceGetSparePartNumber, this->executerInstanceSetSparePartNumber, this->executerInstanceGetEcuSerialNumber, this->executerInstanceSetEcuSerialNumber, this->executerInstanceGetVinDataIdentifier, this->executerInstanceSetVinDataIdentifier, this->executerInstanceGetProductPartNumber, this->executerInstanceSetProductPartNumber, this->executerInstanceGetProductSerialNumber, this->executerInstanceSetProductSerialNumber, this->executerInstanceGetHardwareNumber, this->executerInstanceSetHardwareNumber, this->executerInstanceGetUpdateInfo);
+    BaseClass::deinit(this->SysInfoEvent, this->executerInstanceGetSysInfo, this->executerInstanceGetSparePartNumber, this->executerInstanceSetSparePartNumber, this->executerInstanceGetSoftwarePartNumber, this->executerInstanceSetSoftwarePartNumber, this->executerInstanceGetEcuSerialNumber, this->executerInstanceSetEcuSerialNumber, this->executerInstanceGetVinDataIdentifier, this->executerInstanceSetVinDataIdentifier, this->executerInstanceGetProductPartNumber, this->executerInstanceSetProductPartNumber, this->executerInstanceGetProductSerialNumber, this->executerInstanceSetProductSerialNumber, this->executerInstanceGetHardwareNumber, this->executerInstanceSetHardwareNumber, this->executerInstanceGetByDID, this->executerInstanceSetByDID, this->executerInstanceGetUpdateInfo);
 }
 
 ara::core::Result<void> SysInfoInterfaceSkeleton::OfferService()
 {
-    ara::core::Result<void> result = BaseClass::startOffer(this->SysInfoEvent, this->executerInstanceGetSysInfo, this->executerInstanceGetSparePartNumber, this->executerInstanceSetSparePartNumber, this->executerInstanceGetEcuSerialNumber, this->executerInstanceSetEcuSerialNumber, this->executerInstanceGetVinDataIdentifier, this->executerInstanceSetVinDataIdentifier, this->executerInstanceGetProductPartNumber, this->executerInstanceSetProductPartNumber, this->executerInstanceGetProductSerialNumber, this->executerInstanceSetProductSerialNumber, this->executerInstanceGetHardwareNumber, this->executerInstanceSetHardwareNumber, this->executerInstanceGetUpdateInfo);
+    ara::core::Result<void> result = BaseClass::startOffer(this->SysInfoEvent, this->executerInstanceGetSysInfo, this->executerInstanceGetSparePartNumber, this->executerInstanceSetSparePartNumber, this->executerInstanceGetSoftwarePartNumber, this->executerInstanceSetSoftwarePartNumber, this->executerInstanceGetEcuSerialNumber, this->executerInstanceSetEcuSerialNumber, this->executerInstanceGetVinDataIdentifier, this->executerInstanceSetVinDataIdentifier, this->executerInstanceGetProductPartNumber, this->executerInstanceSetProductPartNumber, this->executerInstanceGetProductSerialNumber, this->executerInstanceSetProductSerialNumber, this->executerInstanceGetHardwareNumber, this->executerInstanceSetHardwareNumber, this->executerInstanceGetByDID, this->executerInstanceSetByDID, this->executerInstanceGetUpdateInfo);
     if (!result.HasValue())
     {
         return result;
@@ -287,7 +335,7 @@ void SysInfoInterfaceSkeleton::StopOfferService()
 {
     ::com::sd::Runtime::GetInstance().stopOfferService(instanceIdContainer_.front(), SysInfoInterfaceCfg);
 
-    BaseClass::stopOffer(this->SysInfoEvent, this->executerInstanceGetSysInfo, this->executerInstanceGetSparePartNumber, this->executerInstanceSetSparePartNumber, this->executerInstanceGetEcuSerialNumber, this->executerInstanceSetEcuSerialNumber, this->executerInstanceGetVinDataIdentifier, this->executerInstanceSetVinDataIdentifier, this->executerInstanceGetProductPartNumber, this->executerInstanceSetProductPartNumber, this->executerInstanceGetProductSerialNumber, this->executerInstanceSetProductSerialNumber, this->executerInstanceGetHardwareNumber, this->executerInstanceSetHardwareNumber, this->executerInstanceGetUpdateInfo);
+    BaseClass::stopOffer(this->SysInfoEvent, this->executerInstanceGetSysInfo, this->executerInstanceGetSparePartNumber, this->executerInstanceSetSparePartNumber, this->executerInstanceGetSoftwarePartNumber, this->executerInstanceSetSoftwarePartNumber, this->executerInstanceGetEcuSerialNumber, this->executerInstanceSetEcuSerialNumber, this->executerInstanceGetVinDataIdentifier, this->executerInstanceSetVinDataIdentifier, this->executerInstanceGetProductPartNumber, this->executerInstanceSetProductPartNumber, this->executerInstanceGetProductSerialNumber, this->executerInstanceSetProductSerialNumber, this->executerInstanceGetHardwareNumber, this->executerInstanceSetHardwareNumber, this->executerInstanceGetByDID, this->executerInstanceSetByDID, this->executerInstanceGetUpdateInfo);
 }
 
 } // namespace skeleton

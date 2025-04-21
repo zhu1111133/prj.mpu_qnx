@@ -15,7 +15,8 @@
 
 /*PRQA S 2635, 3840, 2519 EOF*/
 
-using namespace wave3::einc; /*PRQA S 2519*/
+namespace wave3 {
+namespace einc {
 
 /* PRQA S 2300 EOF #RB_DEVIATION_PJ-W3_qacpp_2300 */
 /**
@@ -30,6 +31,7 @@ void EincLogUtil::traceMsgData(const uint8_t* msg_buf, uint32_t msg_len)
     char byte_str[4] = {'\0'};
     for(ssize_t i = 0; i < msg_len; i ++)
     {
+        /*PRQA S 3840 EOF #The size of the array is dynamic and cannot be determined in advance.*/
         std::ignore = sprintf(byte_str, "%02x ", msg_buf[i]);
         recv_str += byte_str;
     }
@@ -49,3 +51,6 @@ void EincLogUtil::traceMsgData(const std::vector<uint8_t>& msg_data)
     }
     LOGD << msg_str;
 }
+
+} // namespace einc
+} // namespace wave3

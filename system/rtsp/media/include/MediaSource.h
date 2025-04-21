@@ -3,25 +3,28 @@
 #include <stdint.h>
 
 #include "UsageEnvironment.h"
-#include "Mutex.h"
+#include <mutex>
 
-#define FRAME_MAX_SIZE (1024*500)
+#define FRAME_MAX_SIZE (4096 * 1000)
 #define DEFAULT_FRAME_NUM 4
 
 class AVFrame
 {
 public:
-    AVFrame() :
-        mBuffer(new uint8_t[FRAME_MAX_SIZE]),
-        mFrameSize(0)
-    { }
+    AVFrame()
+        : mBuffer(new uint8_t[FRAME_MAX_SIZE])
+        , mFrameSize(0)
+    {
+    }
 
     ~AVFrame()
-    { delete mBuffer; }
+    {
+        delete mBuffer;
+    }
 
     uint8_t* mBuffer;
     uint8_t* mFrame;
-    int mFrameSize;
+    int      mFrameSize;
 };
 
 class MediaSource
@@ -30,23 +33,28 @@ public:
     virtual ~MediaSource();
 
     AVFrame* getFrame();
-    void putFrame(AVFrame* frame);
-    int getFps() const { return mFps; }
-
+    void     putFrame(AVFrame* frame);
+    int      getFps() const
+    {
+        return mFps;
+    }
 protected:
     MediaSource(UsageEnvironment* env);
     virtual void readFrame() = 0;
-    void setFps(int fps) { mFps = fps; }
+    void         setFps(int fps)
+    {
+        mFps = fps;
+    }
 
 private:
     static void taskCallback(void*);
 
 protected:
-    UsageEnvironment* mEnv;
-    AVFrame mAVFrames[DEFAULT_FRAME_NUM];
+    UsageEnvironment*    mEnv;
+    AVFrame              mAVFrames[DEFAULT_FRAME_NUM];
     std::queue<AVFrame*> mAVFrameInputQueue;
     std::queue<AVFrame*> mAVFrameOutputQueue;
-    Mutex* mMutex;
-    ThreadPool::Task mTask;
-    int mFps;
+    std::mutex           mMutex;
+    ThreadPool::Task     mTask;
+    int                  mFps;
 };

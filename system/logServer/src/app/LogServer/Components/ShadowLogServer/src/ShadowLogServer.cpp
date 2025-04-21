@@ -249,6 +249,7 @@ int32_t ShadowLogServer::Shutdown()
 
 ara::core::Future<OutputgetShadowLogInfo> ShadowLogServer::getShadowLogInfo(const string input0) /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
 {
+#ifdef __LOG_SERVER_ORIN__
     std::string shadow_log_string = R"json(
     {
         "ts": 0,
@@ -259,6 +260,18 @@ ara::core::Future<OutputgetShadowLogInfo> ShadowLogServer::getShadowLogInfo(cons
         }
     }
     )json";
+#else
+std::string shadow_log_string = R"json(
+    {
+        "timestamp": 0,
+        "tid": ,
+        "inf": "LOG File Information ",
+        "extra":{
+            "files": []
+        }
+    }
+    )json";    
+#endif
 #if defined(__LOG_SERVER_UT__)
     const std::string LOGPATH = "/tmp/";
     const std::string LOGPATH_ASW = "/tmp/";

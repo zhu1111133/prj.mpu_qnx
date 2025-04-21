@@ -89,25 +89,15 @@ TEST(DiagPDCameraHandlerTest, ReadCameraGPIOStatus_Success)
 
     T_VdfPayload request;
     T_VdfPayload response;
-    uint8_t mode = static_cast<uint8_t>(ara::sm::SysModeType::kSysModeInvalid);
-    PD_CAMERA_GPIO_RESULT gpioStatus;
-    gpioStatus.soc1_ser1_pd = PD_GPIO_TYPE::HIGH;
-    gpioStatus.soc1_ser2_pd = PD_GPIO_TYPE::HIGH;
-    gpioStatus.soc1_des2_err_local0 = PD_GPIO_TYPE::HIGH;
-    gpioStatus.soc1_des2_err_local1 = PD_GPIO_TYPE::HIGH;
-    gpioStatus.soc1_des2_err_local2 = PD_GPIO_TYPE::HIGH;
-    gpioStatus.soc1_des2_err_local3 = PD_GPIO_TYPE::HIGH;
-    gpioStatus.soc1_des0_lock = PD_GPIO_TYPE::HIGH;
-    gpioStatus.soc1_des1_lock = PD_GPIO_TYPE::HIGH;
-    gpioStatus.soc1_des2_lock = PD_GPIO_TYPE::HIGH;
-    EXPECT_CALL(mockLCMClient, getSystemMode(_)).WillOnce(DoAll(SetArgReferee<0>(mode), Return(true)));
-    EXPECT_CALL(mockPDClient, queryGPIOStatus(_)).WillOnce(DoAll(SetArgReferee<0>(gpioStatus), Return(true)));
+
+    std::vector<uint8_t> status{1, 0, 1, 0, 1};
+    EXPECT_CALL(mockPDClient, GetSerDesPinStatus(_)).WillOnce(DoAll(SetArgReferee<0>(status)));
 
     int retCode = hander.IMessageIdHandler(request, response);
     EXPECT_EQ(retCode, eDiaResult::DIA_SUCCESS);
 }
 
-TEST(DiagPDCameraHandlerTest, ReadCameraGPIOStatus_Fail1)
+TEST(DiagPDCameraHandlerTest, ReadCameraGPIOStatus_Fail)
 {
     ReadCameraGPIOStatus hander;
     DiagPDCameraClient& mockPDClient = DiagPDCameraClient::getInstance();
@@ -115,67 +105,9 @@ TEST(DiagPDCameraHandlerTest, ReadCameraGPIOStatus_Fail1)
 
     T_VdfPayload request;
     T_VdfPayload response;
-    uint8_t mode = static_cast<uint8_t>(ara::sm::SysModeType::kSysModeInvalid);
-    PD_CAMERA_GPIO_RESULT gpioStatus;
-    gpioStatus.soc1_ser1_pd = PD_GPIO_TYPE::HIGH;
-    gpioStatus.soc1_ser2_pd = PD_GPIO_TYPE::HIGH;
-    gpioStatus.soc1_des2_err_local0 = PD_GPIO_TYPE::HIGH;
-    gpioStatus.soc1_des2_err_local1 = PD_GPIO_TYPE::HIGH;
-    gpioStatus.soc1_des2_err_local2 = PD_GPIO_TYPE::HIGH;
-    gpioStatus.soc1_des2_err_local3 = PD_GPIO_TYPE::HIGH;
-    gpioStatus.soc1_des0_lock = PD_GPIO_TYPE::HIGH;
-    gpioStatus.soc1_des1_lock = PD_GPIO_TYPE::HIGH;
-    gpioStatus.soc1_des2_lock = PD_GPIO_TYPE::UNDEFINED;
-    EXPECT_CALL(mockLCMClient, getSystemMode(_)).WillOnce(DoAll(SetArgReferee<0>(mode), Return(true)));
-    EXPECT_CALL(mockPDClient, queryGPIOStatus(_)).WillOnce(DoAll(SetArgReferee<0>(gpioStatus), Return(true)));
 
-    int retCode = hander.IMessageIdHandler(request, response);
-    EXPECT_EQ(retCode, eDiaResult::DIA_FAILED);
-}
-
-TEST(DiagPDCameraHandlerTest, ReadCameraGPIOStatus_Fail2)
-{
-    ReadCameraGPIOStatus hander;
-    DiagPDCameraClient& mockPDClient = DiagPDCameraClient::getInstance();
-    DiagLCMClient& mockLCMClient = DiagLCMClient::getInstance();
-
-    T_VdfPayload request;
-    T_VdfPayload response;
-    uint8_t mode = static_cast<uint8_t>(ara::sm::SysModeType::kSysModeInvalid);
-
-    EXPECT_CALL(mockLCMClient, getSystemMode(_)).WillOnce(DoAll(SetArgReferee<0>(mode), Return(true)));
-    EXPECT_CALL(mockPDClient, queryGPIOStatus(_)).WillOnce(Return(false));
-
-    int retCode = hander.IMessageIdHandler(request, response);
-    EXPECT_EQ(retCode, eDiaResult::DIA_FAILED);
-}
-
-TEST(DiagPDCameraHandlerTest, ReadCameraGPIOStatus_Fail3)
-{
-    ReadCameraGPIOStatus hander;
-    DiagPDCameraClient& mockPDClient = DiagPDCameraClient::getInstance();
-    DiagLCMClient& mockLCMClient = DiagLCMClient::getInstance();
-
-    T_VdfPayload request;
-    T_VdfPayload response;
-    uint8_t mode = static_cast<uint8_t>(ara::sm::SysModeType::kSysModeDV);
-
-    EXPECT_CALL(mockLCMClient, getSystemMode(_)).WillOnce(DoAll(SetArgReferee<0>(mode), Return(true)));
-    // EXPECT_CALL(mockPDClient, queryGPIOStatus(_)).WillOnce(Return(false));
-
-    int retCode = hander.IMessageIdHandler(request, response);
-    EXPECT_EQ(retCode, eDiaResult::DIA_FAILED);
-}
-
-TEST(DiagPDCameraHandlerTest, ReadCameraGPIOStatus_Fail4)
-{
-    ReadCameraGPIOStatus hander;
-    DiagPDCameraClient& mockPDClient = DiagPDCameraClient::getInstance();
-    DiagLCMClient& mockLCMClient = DiagLCMClient::getInstance();
-
-    T_VdfPayload request;
-    T_VdfPayload response;
-    EXPECT_CALL(mockLCMClient, getSystemMode(_)).WillOnce(Return(false));
+    std::vector<uint8_t> status{};
+    EXPECT_CALL(mockPDClient, GetSerDesPinStatus(_)).WillOnce(DoAll(SetArgReferee<0>(status)));
 
     int retCode = hander.IMessageIdHandler(request, response);
     EXPECT_EQ(retCode, eDiaResult::DIA_FAILED);

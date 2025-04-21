@@ -32,6 +32,7 @@ import datetime
 extensions = [
   'sphinxcontrib.plantuml',
 #  'sphinxcontrib.confluencebuilder',
+  'myst_parser',
 ]
 
 plantuml = 'java -jar %s' % os.path.join(os.path.dirname(__file__), "utils", "plantuml.jar")

@@ -88,7 +88,7 @@ public:
         std::unique_lock<std::mutex> lk(mMtx);
         return mVec.size();
     }
-    T operator[](uint32_t n)
+    T operator[](uint32_t n) //PRQA S 2140 #RB_DEVIATION_PJ-W3_qacpp_2140
     {
         std::unique_lock<std::mutex> lk(mMtx);
         return mVec[n];

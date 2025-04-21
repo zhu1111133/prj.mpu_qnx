@@ -32,10 +32,10 @@ namespace platform {
 namespace inc {
 
 const std::string Invalid_IP = "0.0.0.0";
-const int32_t Invalid_Port = 0;
-const int32_t Invalid_FD = -1;
-const uint32_t UDP_BIND_RETRY_TIMES = 5;
-const uint32_t UDP_BIND_RETRY_PERIOD = 200;
+constexpr int32_t Invalid_Port = 0;
+constexpr int32_t Invalid_FD = -1;
+constexpr uint32_t UDP_BIND_RETRY_TIMES = 5;
+constexpr uint32_t UDP_BIND_RETRY_PERIOD = 200;
 
 
 struct UDP_Node
@@ -65,10 +65,11 @@ struct UDP_Node
     {
         std::istringstream iss(ip);
         std::string token;
-        int num;
+        int num = 0;
 
         int count = 0; 
         while (std::getline(iss, token, '.')) {
+            /* PRQA S 3116 EOF # This is Risk-free */
             if (token.empty() || token.size() > 3 || !std::all_of(token.begin(), token.end(), ::isdigit)) {
                 return false;
             }
@@ -87,18 +88,22 @@ struct UDP_Node
 
 const UDP_Node Invalid_Node(Invalid_IP, Invalid_Port);
 
-
+void log_lsof();
 
 class UdpTransceiver : public IncTransceiver {
 public:
     explicit UdpTransceiver(uint8_t node_id, TransceiverType type, const std::string config, TransRecvHandler func = nullptr);
-    ~UdpTransceiver() override;
+    ~UdpTransceiver() noexcept override;
     int32_t init() override;
     void start() override;
     int32_t parseConfigFile(const std::string configData) override;
     int32_t sendData(uint8_t* data_buf, uint32_t data_size) override;
     void recv() override;
 private:
+
+    UdpTransceiver(const UdpTransceiver&);
+    UdpTransceiver& operator=(const UdpTransceiver&)&;
+
     int32_t bind();
     void setSockaddr(sockaddr_in& sockaddr,UDP_Node node);
     bool validateConfig();

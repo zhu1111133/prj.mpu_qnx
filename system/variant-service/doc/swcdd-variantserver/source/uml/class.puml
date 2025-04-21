@@ -1,60 +1,137 @@
 @startuml
 
 class ComVariantServer{
-    int32_t Init()
-    int32_t Run()
-    int32_t Shutdown()
-    void RecoverData()
-    Result GetSysInfo()
-    Result GetSparePartNumber()
-    Result SetSparePartNumber()
-    Result GetEcuSerialNumber()
-    Result SetEcuSerialNumber()
-    Result GetVinDataIdentifier()
-    Result SetVinDataIdentifier()
-    Result GetProductPartNumber()
-    Result SetProductPartNumber()
-    Result GetProductSerialNumber()
-    Result SetProductSerialNumber()
-    Result GetHardwareNumber()
-    Result SetHardwareNumber()
-    Result GetUpdateInfo()
+    -ara::per::KeyValueStorage m_kvsHandle
+    -ara::per::KeyValueStorage m_kvsUpdateHandle
+    -HeadUnit m_HeadUnit
+
+    -void ThreadTx()
+    -int32_t initUpdateInfo()
+    -int32_t getMcuInfo()
+    -int32_t getStringFromKV()
+    -int32_t setStringToKV()
+    -void eincDataHandler()
+    -string getMappedHwVersion()
+    -void stringToVector()
+    +int32_t Init()
+    +int32_t Run()
+    +int32_t Shutdown()
+    +void RecoverData()
+    +Result GetSysInfo()
+    +Result GetSparePartNumber()
+    +Result SetSparePartNumber()
+    +Result GetEcuSerialNumber()
+    +Result SetEcuSerialNumber()
+    +Result GetVinDataIdentifier()
+    +Result SetVinDataIdentifier()
+    +Result GetProductPartNumber()
+    +Result SetProductPartNumber()
+    +Result GetProductSerialNumber()
+    +Result SetProductSerialNumber()
+    +Result GetHardwareNumber()
+    +Result SetHardwareNumber()
+    +Result GetUpdateInfo()
+    +Result GetByDID()
+    +Result SetByDID()
 }
 
 class CalibrationServer{
-    int32_t Init()
-    int32_t Run()
-    int32_t Shutdown()
-    void RecoverData()
-    Result EolCalibResultSet()
-    Result EolCalibResultGet()
-    Result SensorXxtrinsicSet()
-    Result SensorXxtrinsicGet()
-    Result calibrationFileSet()
-    Result calibrationFileGet()
-    Result provisionDataGet()
+    -ara::per::KeyValueStorage m_kvsHandle
+
+    +int32_t Init()
+    +int32_t Run()
+    +int32_t Shutdown()
+    +void RecoverData()
+    +Result EolCalibResultSet()
+    +Result EolCalibResultGet()
+    +Result SensorXxtrinsicSet()
+    +Result SensorXxtrinsicGet()
+    +Result calibrationFileSet()
+    +Result calibrationFileGet()
+    +Result provisionDataGet()
+    +Result IMU_Calibrate_ParameterSet()
+    +Result IMU_Calibrate_ParameterGet()
 }
 
 class PersistencyServer{
-    Result persistencyOperation()
+    ara::per::KeyValueStorage m_kvsHandle
+
+    -int32_t delete_string()
+    -int32_t set_string()
+    -int32_t get_string()
+    -int32_t set_bytes()
+    -int32_t get_bytes()
+    -int32_t parseJson()
+    -int32_t processDeleteCmd()
+    -int32_t processGetCmd()
+    -int32_t processSetCmd()
+    +Result persistencyOperation()
+    +Result psisSetVal()
+    +Result psisGetVal()
+    +Result psisSetByteArray()
+    +Result psisGetByteArray()
 }
 
+class HeadUnit{
+    -string mSocVersion
+    -string mSocVariant
+    -string mInternalBuild
+    -string mHDMapVer
+    -string mVehicleManufactureEcuSoftwareVer
+    -uint32_t mHwVer
+    -BuildInfoMap mBuildInfo
+
+    -bool parseBuildInfo()
+    -bool parseHwVersion()
+    -string getFromBuildInfo()
+    -void parseHDMapVersion()
+    -void parseCacheFirmwareBuildVersion()
+    +int32_t Init()
+    +string getSocVersion()
+    +uint32_t getSocBoardId()
+    +string getLogisticSoftwarePartNum()
+    +string getManufactureEcuSoftwareVer()
+    +string getSystemSupplierIdentifier()
+    +bootchainType getBootChainType()
+    +string getSocVariant()   
+    +string getInternalBuild()
+    +string getHDMapVersion()
+}
+
+
+
 class variantIncHandler{
-    Result getInstance()
-    void registDataCallback()
-    bool sendIncMsg()
+    +eincDataCallback_t eincDataCallback_t
+    
+    -int32_t init()
+    -bool findAndSubscribeToEinc()
+    -void receiveIncMsg()
+    -void receiveIncStatus()
+    -void processIncMsg(IncData data)
+    +Result getInstance()
+    +void registDataCallback()
+    +bool sendIncMsg()
 }
 
 ComVariantServer *-down- variantIncHandler
 CalibrationServer *-down- variantIncHandler
 
 class xcalib_cli{
+    CalibrationInterfaceProxy m_calib_proxy
 }
 xcalib_cli *-down- CalibrationServer: use
 
 class Exe_VariantClient{
+    SysInfoInterfaceProxy m_TqDem_Proxy
+    CalibrationInterfaceProxy m_calib_proxy
+    PersistencyInterfaceProxy m_persist_proxy
 }
 Exe_VariantClient *-down- ComVariantServer: use
+Exe_VariantClient *-down- CalibrationServer: use
+Exe_VariantClient *-down- PersistencyServer: use
+
+ComVariantServer *-down- HeadUnit: use
+
 
 @enduml
 

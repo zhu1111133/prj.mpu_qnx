@@ -23,7 +23,6 @@
 #include "message_ucm.hpp"
 #include "message_fun.hpp"
 #include "otapersistence.hpp"
-#include "ucmpath.hpp"
 #include "fileUtility.hpp"
 #include "message_stm.hpp"
 #include <fstream>
@@ -37,7 +36,7 @@ namespace ucm
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseActivating::CampaignPhaseActivating(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-    : CampaignPhaseBase(paraRef, PhaseId::kActivating, event, pkgMgr)
+    : CampaignPhaseBase{paraRef, PhaseId::kActivating, event, pkgMgr}
 {
     // so ucmm can get the percent immediately after reboot
     m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, 100);

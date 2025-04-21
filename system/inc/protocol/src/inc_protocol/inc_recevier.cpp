@@ -10,11 +10,6 @@ inc_receiver::inc_receiver()
 
 }
 
-inc_receiver::~inc_receiver()
-{
-
-}
-
 void inc_receiver::onReceive(uint8_t ch_id, int32_t data_status, const void* data_buffer, uint32_t data_size)
 {
     INC_LOGI << "Recevice Data from channel : " << HexFormat(ch_id);

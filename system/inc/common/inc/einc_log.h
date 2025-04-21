@@ -34,13 +34,37 @@
 
 /*PRQA S 1034, 2635 EOF*/
 
+#ifndef _UT_
+#ifdef LINUX
+#define LOGD   (wave3::einc::EincLoggerContext::getInstance()._einc_logger->getLogger().LogDebug() )
+#define LOGI   (wave3::einc::EincLoggerContext::getInstance()._einc_logger->getLogger().LogInfo() << "[T" << syscall(SYS_gettid) << "]")
+#define LOGW   (wave3::einc::EincLoggerContext::getInstance()._einc_logger->getLogger().LogWarn() << "[T" << syscall(SYS_gettid) << "]" )
+#define LOGE   (wave3::einc::EincLoggerContext::getInstance()._einc_logger->getLogger().LogError() << "[T" << syscall(SYS_gettid) << "][EincError]" )
+#endif
+
+#ifdef QNX
+#define LOGD   (wave3::einc::EincLoggerContext::getInstance()._einc_logger->getLogger().LogDebug() )
+#define LOGI   (wave3::einc::EincLoggerContext::getInstance()._einc_logger->getLogger().LogInfo() << "[T" << gettid() << "]")
+#define LOGW   (wave3::einc::EincLoggerContext::getInstance()._einc_logger->getLogger().LogWarn() << "[T" << gettid() << "]" )
+#define LOGE   (wave3::einc::EincLoggerContext::getInstance()._einc_logger->getLogger().LogError() << "[T" << gettid() << "][EincError]" )
+#endif
+#else
+#define LOGD   (EincLoggerContext::getInstance()._einc_logger->getLogger().LogDebug() )
+#define LOGI   (std::cout << std::endl << "[EUT][Info] ")
+#define LOGW   (std::cout << std::endl << "[ET][Warn] ")
+#define LOGE   (std::cout << std::endl << "[EUT][Error] ")
+#endif
+
+#define C_LOG_INFO(format, ...) static_cast<void>(printf("[ETest][I]" format, ##__VA_ARGS__))
+#define C_LOG_ERR(format, ...) static_cast<void>(printf("[ETest][E]" format, ##__VA_ARGS__))
+
 namespace wave3 {
 namespace einc {
 
-const uint8_t LOG_LEVEL_DEBUG = 1; 
-const uint8_t LOG_LEVEL_INFO  = 2;
-const uint8_t LOG_LEVEL_WARN  = 3;
-const uint8_t LOG_LEVEL_ERROR = 4;
+constexpr uint8_t LOG_LEVEL_DEBUG = 1; 
+constexpr uint8_t LOG_LEVEL_INFO  = 2;
+constexpr uint8_t LOG_LEVEL_WARN  = 3;
+constexpr uint8_t LOG_LEVEL_ERROR = 4;
 
 class EincAraLogger {
 public:
@@ -65,7 +89,7 @@ public:
     }
 private:
     EincAraLogger(const EincAraLogger&);
-    EincAraLogger& operator=(const EincAraLogger&);
+    EincAraLogger& operator=(const EincAraLogger&)&;
 
     ara::log::Logger &_logger;
     uint8_t _output_level;
@@ -92,32 +116,8 @@ private:
     ~EincLoggerContext() = default;
 
     EincLoggerContext(const EincLoggerContext&);
-    EincLoggerContext& operator=(const EincLoggerContext&);
+    EincLoggerContext& operator=(const EincLoggerContext&)&;
 };
-
-#ifndef _UT_
-#ifdef LINUX
-#define LOGD   (EincLoggerContext::getInstance()._einc_logger->getLogger().LogDebug() )
-#define LOGI   (EincLoggerContext::getInstance()._einc_logger->getLogger().LogInfo() << "[T" << syscall(SYS_gettid) << "]")
-#define LOGW   (EincLoggerContext::getInstance()._einc_logger->getLogger().LogWarn() << "[T" << syscall(SYS_gettid) << "]" )
-#define LOGE   (EincLoggerContext::getInstance()._einc_logger->getLogger().LogError() << "[T" << syscall(SYS_gettid) << "][EincError]" )
-#endif
-
-#ifdef QNX
-#define LOGD   (EincLoggerContext::getInstance()._einc_logger->getLogger().LogDebug() )
-#define LOGI   (EincLoggerContext::getInstance()._einc_logger->getLogger().LogInfo() << "[T" << gettid() << "]")
-#define LOGW   (EincLoggerContext::getInstance()._einc_logger->getLogger().LogWarn() << "[T" << gettid() << "]" )
-#define LOGE   (EincLoggerContext::getInstance()._einc_logger->getLogger().LogError() << "[T" << gettid() << "][EincError]" )
-#endif
-#else
-#define LOGD   (EincLoggerContext::getInstance()._einc_logger->getLogger().LogDebug() )
-#define LOGI   (std::cout << std::endl << "[EUT][Info] ")
-#define LOGW   (std::cout << std::endl << "[ET][Warn] ")
-#define LOGE   (std::cout << std::endl << "[EUT][Error] ")
-#endif
-
-#define C_LOG_INFO(format, ...) static_cast<void>(printf("[ETest][I]" format, ##__VA_ARGS__))
-#define C_LOG_ERR(format, ...) static_cast<void>(printf("[ETest][E]" format, ##__VA_ARGS__))
 
 class EincLogUtil {
 public:
@@ -133,7 +133,7 @@ private:
     ~EincLogUtil() = default;
 
     EincLogUtil(const EincLogUtil&);
-    EincLogUtil& operator=(const EincLogUtil&);
+    EincLogUtil& operator=(const EincLogUtil&)&;
 };
 
 }

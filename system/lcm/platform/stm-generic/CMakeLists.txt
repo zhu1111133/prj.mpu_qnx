@@ -19,6 +19,7 @@ target_include_directories(stm-generic PUBLIC
     ${ARA_PHM_INCLUDE_DIRS}
     ${ARA_PHM_RECOVERY_NOTIFICATION_INCLUDE_DIRS}
     include
+    esm/include
     ${PY_ENUM_GEN_DIR}
     ${COMMON_DIR})
 

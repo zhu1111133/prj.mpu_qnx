@@ -7,7 +7,7 @@
 #include "ara/core/promise.h"
 
 template<typename T>
-bool getFutureResult(T& value, ara::core::Future<T>&& future, uint32_t duration)
+bool getFutureResult(T& value, ara::core::Future<T>&& future, uint32_t duration) /*PRQA S 4287 #RB_DEVIATION_PJ-W3_qacpp_4287*/ /*PRQA S 4678 #RB_DEVIATION_PJ-W3_qacpp_4678*/
 {
     bool retVal{false};
     const auto f_status = future.wait_for(std::chrono::milliseconds(duration));
@@ -30,17 +30,14 @@ template<typename _Res>
 class PromiseNoException
 {
 public:
-    PromiseNoException()
-    :m_promise{}
-    {
-    };
+    PromiseNoException() = default;
 
     PromiseNoException(PromiseNoException&& rhs) noexcept
     : m_promise(std::move(rhs.m_promise))
     {
     };
 
-    PromiseNoException& operator=(PromiseNoException&& rhs) noexcept
+    PromiseNoException& operator=(PromiseNoException&& rhs) & noexcept    /* PRQA S 4619 #RB_DEVIATION_PJ-W3_qacpp_4619 */
     {
         if (this != &rhs) {
             m_promise = std::move(rhs.m_promise);

@@ -1,10 +1,14 @@
+/* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976*/
+/* PRQA S 4287 EOF #RB_DEVIATION_PJ-W3_qacpp_4287*/
+/* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678*/
+
 #include "DiagLogClient.h"
 #include "DiagLog.h"
 #include "DiagType.h"
 #include "DiagUtilities.h"
 #include "PromiseNoException.h"
 #include "ara/core/future.h"
-/*PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976*/
+
 namespace diag {
 namespace rbcommon {
 namespace proxy {
@@ -29,7 +33,7 @@ DiagLogClient::~DiagLogClient()
     }
 }
 
-bool DiagLogClient::findAndSubscribeToLogServerInterface(void)
+bool DiagLogClient::findAndSubscribeToLogServerInterface(void) //PRQA S 4212 #RB_DEVIATION_PJ-W3_qacpp_4212
 {
     DIAG_LOG_I << "[DiagLogClient] enter findAndSubscribeToLogServerInterface";
     bool ret{false};
@@ -69,7 +73,7 @@ bool DiagLogClient::findAndSubscribeToLogServerInterface(void)
     return ret;
 }
 
-bool DiagLogClient::clearLog(operationResult& result, uint32_t waitDuration)
+bool DiagLogClient::clearLog(operationResult& result, uint32_t waitDuration) /*PRQA S 4287*/
 {
     bool isSuccess = false;
     if (!findAndSubscribeToLogServerInterface())
@@ -79,7 +83,7 @@ bool DiagLogClient::clearLog(operationResult& result, uint32_t waitDuration)
     }
     DIAG_LOG_I << "[DiagLogClient]  Start() clear soc log";
     auto logServerFuture = m_LogServerInterface_Proxy->clearLog();
-    OutputclearLog output;
+    OutputclearLog output{};
     if (getFutureResult(output, std::move(logServerFuture), waitDuration)) /*PRQA S 3228 ++*/
     {
         result = output.result;
@@ -103,7 +107,7 @@ bool DiagLogClient::getClearLogResult(operationResult& result, uint32_t waitDura
     }
     DIAG_LOG_I << "[DiagLogClient] RequestResults() get master log clear result";
     auto logServerFuture = m_LogServerInterface_Proxy->getClearLogResult();
-    OutputgetClearLogResult output;
+    OutputgetClearLogResult output{};
     if (getFutureResult(output, std::move(logServerFuture), waitDuration)) /*PRQA S 3228 ++*/
     {
         result = output.result;
@@ -127,7 +131,7 @@ bool DiagLogClient::gatherLog(bool isMaster, operationResult& result, uint32_t w
     }
     DIAG_LOG_I << "[DiagLogClient] Start() gather log from " << (isMaster ? "Master" : "Slave");
     auto logServerFuture = m_LogServerInterface_Proxy->gatherLog(isMaster ? orinInfo::E_MASTER : orinInfo::E_SLAVE);
-    OutputgatherLog output;
+    OutputgatherLog output{};
     if (getFutureResult(output, std::move(logServerFuture), waitDuration)) /*PRQA S 3228 ++*/
     {
         result = output.result;
@@ -151,7 +155,7 @@ bool DiagLogClient::getGatherLogResult(gatherLogRes& result, uint32_t waitDurati
     }
     DIAG_LOG_I << "[DiagLogClient] RequestResults() gather log from soc";
     auto logServerFuture = m_LogServerInterface_Proxy->getGatherLogResult();
-    OutputgetGatherLogResult output;
+    OutputgetGatherLogResult output{};
     if (getFutureResult(output, std::move(logServerFuture), waitDuration)) /*PRQA S 3228 ++*/
     {
         result = output.res;

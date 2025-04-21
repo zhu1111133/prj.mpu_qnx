@@ -15,7 +15,7 @@ which needs to be close to the actual time for easy viewing of subsequent analys
 R core obtains the current time from CAN and passes it to A core.Therefore, the timesync
 module case is shown in the figure.
 
-.. image:: ../img/timesync_usecase.png
+.. image:: ../img/timesync_usecase.drawio.png
 
 
 

@@ -151,7 +151,7 @@ void CFunctionGroupManagerProject::requestNewStateForFG(const std::string& f_fgN
     ///        We might need an abort event that is sent by the UpdateRequestInterface.
     LOG_INFO << "Requesting new state " << quote(f_state) << " for function groups.";
     
-    auto fg = getFunctionGroup(f_fgNames);
+    const auto fg = getFunctionGroup(f_fgNames);
     if (fg != nullptr)
     {
         fg->acceptEvent(evt::EV_EH_SET_FG_STATE, f_state);
@@ -298,7 +298,7 @@ void CFunctionGroupManagerProject::dispatchFGSetToPlugin(uint64_t f_event, const
     {
         for (const auto& fgName : fgNames)
         {
-            auto fg = getFunctionGroup(fgName);
+            const auto fg = getFunctionGroup(fgName);
             if (fg != nullptr)
             {
                 fg->acceptEvent(f_event, state);

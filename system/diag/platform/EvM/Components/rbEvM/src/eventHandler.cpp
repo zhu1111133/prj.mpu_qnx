@@ -14,14 +14,14 @@
 #include "eventHandler.h"
 #include "evmDispacther.h"
 #include "DiagUtilities.h"
-#include "DiagOSMStateClient.h"
+#include "DiagPowerStateClient.h"
 #include "DiagLog.h"
 
 using Diag::EvM::eventHandler;
 using Diag::EvM::EVENT_STATUS;
 
 eventHandler *eventHandler::mInstance = nullptr;
-static  ara::com::InstanceIdentifier evtHandler("1");
+static  ara::com::InstanceIdentifier evtHandler("1"); // PRQA S 2300 #RB_DEVIATION_PJ-W3_qacpp_2300
 // Static method to create an instance
 void eventHandler::createInstance(const std::map<EventID_type, uint16_t>& evtmap) {
     if(nullptr == mInstance)
@@ -38,7 +38,7 @@ eventHandler::~eventHandler()
 {
     if(nullptr != mInstance)
     {
-        delete mInstance;
+        delete mInstance; //PRQA S 1521 #RB_DEVIATION_PJ-W3_rcma_1521
     }
 }
 
@@ -46,7 +46,7 @@ eventHandler& eventHandler::getInstance()
 {
     if (mInstance == nullptr) {
         DIAG_LOG_E << "Instance not created. Call CreateInstance first.";
-        throw std::runtime_error("Instance not created. Call createInstance first.");
+        throw std::runtime_error("Instance not created. Call createInstance first.");      /* PRQA S 3501 # RB_DEVIATION_PJ-W3_qac_3501*/
     }
     return *mInstance;
 }
@@ -54,7 +54,7 @@ eventHandler& eventHandler::getInstance()
 eventHandler::eventHandler(const ara::com::InstanceIdentifier& f_instance, const std::map<EventID_type, uint16_t>& evtmap):
     rb::diag::skeleton::Svi_SocEventDataSkeleton::Svi_SocEventDataSkeleton{f_instance},
     m_preShutDownFlag{false},
-    mEvtSoc2Mcu(std::move(evtmap))
+    mEvtSoc2Mcu(evtmap)
 {
     DIAG_LOG_I << "eventHandler Construct called.";
     // ! init evmDebounce when program starts, because load configure from config file takes long time
@@ -67,7 +67,13 @@ eventHandler::eventHandler(const ara::com::InstanceIdentifier& f_instance, const
         }
         );
     #ifndef UNIT_TEST
-    // std::ignore = DiagOSMStateClient::getInstance().subscribeOsmState([this](bool _flag){this->setPreShutDownFlag(_flag);});    /*PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724*/
+    std::ignore = diag::rbcommon::proxy::DiagPowerStateClient::getInstance().subscribePowerState([this](ara::sm::PowerStateType state){
+        if (state == ara::sm::PowerStateType::kPowerStatePrepareShutdownEntered)
+        {
+            DIAG_LOG_W << "disable send event to mcu";
+            this->setPreShutDownFlag(true);
+        }
+    });
     try
     {
         std::ignore = this->OfferService();
@@ -82,7 +88,7 @@ ara::core::Future<rb::diag::OutputsetEventStatus> eventHandler::setEventStatus(c
 {
     ara::core::Promise<rb::diag::OutputsetEventStatus> promise;
 
-    rb::diag::OutputsetEventStatus ret;
+    rb::diag::OutputsetEventStatus ret{};
 
     DIAG_LOG_W << "setEventStatus. eventid is " << static_cast<uint16_t>(eventId) << " eventStatus is " << static_cast<uint16_t>(eventStatus);
     if(isEventValid(eventId) && isEventStatusValid(eventStatus))
@@ -118,7 +124,7 @@ ara::core::Future<rb::diag::OutputsetEventStatusVector> eventHandler::setEventSt
 {
     ara::core::Promise<rb::diag::OutputsetEventStatusVector> promise;
 
-    rb::diag::OutputsetEventStatusVector ret;
+    rb::diag::OutputsetEventStatusVector ret{};
 
     ret.err_code = 0x00u;
     //add logic
@@ -126,7 +132,7 @@ ara::core::Future<rb::diag::OutputsetEventStatusVector> eventHandler::setEventSt
     std::vector<uint8_t> data;
     v_params.clear();
     data.clear();
-    for(auto iter = event_data.begin();iter != event_data.end();iter++) /*PRQA S 4297 # RB_DEVIATION_PJ-W3_qac_4297*/
+    for(auto iter = event_data.begin();iter != event_data.end();iter++) /*PRQA S 4297 # RB_DEVIATION_PJ-W3_qac_4297*/ /*PRQA S 4687 #RB_DEVIATION_PJ-W3_qacpp_4687*/
     {
         if(isEventValid((*iter).EVENT_ID) && isEventStatusValid((*iter).EVENT_STATUS))
         {
@@ -134,7 +140,7 @@ ara::core::Future<rb::diag::OutputsetEventStatusVector> eventHandler::setEventSt
             {
                 const uint16_t evt_id = static_cast<uint16_t>((*iter).EVENT_ID);
 
-                data.push_back(static_cast<uint8_t>((evt_id)>> 8) & 0xFFu);
+                data.push_back(static_cast<uint8_t>((evt_id)>> 8) & 0xFFu); //PRQA S 3010 #RB_DEVIATION_PJ-W3_qacpp_3010
                 data.push_back(static_cast<uint8_t>((evt_id) & 0xFFu));
                 data.push_back(static_cast<uint8_t>((*iter).EVENT_STATUS));
 
@@ -166,7 +172,7 @@ ara::core::Future<rb::diag::OutputsetEventStatusVector> eventHandler::setEventSt
 
         DIAG_LOG_W << "set event data: " << v_str.substr(i);
         evmDebounce::getInstance().setEventStatus(v_params);
-        ret.err_code = 0x00u;;
+        ret.err_code = 0x00u;
     }
     else
     {
@@ -246,7 +252,7 @@ void eventHandler::sendEvtToMcu()
         std::string status_str{};
         for (uint64_t i = 0; i < v.size(); i += 3)
         {
-            const uint16_t eid = static_cast<uint16_t>(static_cast<uint16_t>(v[i] << 8u) | static_cast<uint16_t>(v[i+1]));    /*PRQA S 3133 # RB_DEVIATION_PJ-W3_qac_3133*/ // this static cast is necessary for compile warning
+            const uint16_t eid = static_cast<uint16_t>(static_cast<uint16_t>(static_cast<uint16_t>(v[i]) << 8u) | static_cast<uint16_t>(v[i+1]));    /*PRQA S 3133 # RB_DEVIATION_PJ-W3_qac_3133*/ // this static cast is necessary for compile warning
             std::ignore = status_str.append(std::to_string(eid) + " " + std::to_string(v[i+2]) + ",");
             if (i % 30 == 27)       // print 10 event in 1 line
             {
@@ -277,7 +283,6 @@ void eventHandler::stop()
 {
     DIAG_LOG_I << "eventHandler stop";
     mTimerToReportEvt.stop();
-    // DiagOSMStateClient::getInstance().unsubscribeOsmState();
     this->StopOfferService();
 }
 #endif

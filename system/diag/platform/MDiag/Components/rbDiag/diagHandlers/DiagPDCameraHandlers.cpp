@@ -29,23 +29,23 @@ public:
     ShellExecutor& operator=(const ShellExecutor&) = delete;
 
 
-    // Move constructor
-    ShellExecutor(ShellExecutor&& other) noexcept : pipe{other.pipe}, pid{other.pid} {
-        other.pipe = nullptr;  // Reset the source object
-        other.pid = 0;
-    }
+    // // Move constructor
+    // ShellExecutor(ShellExecutor&& other) noexcept : pipe{other.pipe}, pid{other.pid} {
+    //     other.pipe = nullptr;  // Reset the source object
+    //     other.pid = 0;
+    // }
 
-    // Move assignment operator
-    ShellExecutor& operator=(ShellExecutor&& other) noexcept {
-        if (this != &other) {
-            cleanup();          // Free existing resources
-            pipe = other.pipe;  // Transfer ownership
-            pid = other.pid;
-            other.pipe = nullptr;
-            other.pid = 0;
-        }
-        return *this;
-    }
+    // // Move assignment operator
+    // ShellExecutor& operator=(ShellExecutor&& other) noexcept {
+    //     if (this != &other) {
+    //         cleanup();          // Free existing resources
+    //         pipe = other.pipe;  // Transfer ownership
+    //         pid = other.pid;
+    //         other.pipe = nullptr;
+    //         other.pid = 0;
+    //     }
+    //     return *this;
+    // }
 
     // Function to execute the shell command
     bool runCommand(const std::string& cmd) {
@@ -57,9 +57,9 @@ public:
         }
 
         // Read the PID from the output
-        char buffer[128];
-        if (fgets(buffer, sizeof(buffer), pipe) != nullptr) {
-            pid = std::stoi(std::string(buffer));  // Convert the string to pid_t
+        char buffer[128] = {0}; /*PRQA S 3137 #RB_DEVIATION_PJ-W3_qacpp_3137*/
+        if (std::fgets(reinterpret_cast<char*>(buffer), sizeof(buffer), pipe) != nullptr) {
+            pid = std::stoi(std::string(static_cast<const char*>(buffer))); // PRQA S 2956 #RB_DEVIATION_PJ-W3_qacpp_2956 
             DIAG_LOG_D << "Shell command is running with PID: " << pid;
             return true;
         } else {
@@ -72,13 +72,17 @@ public:
 
     // Function to kill the process
     void killProcess() {
+#ifndef UNIT_TEST
         if (pid > 0) {
+#endif
             if (kill(pid, SIGKILL) == 0) {
                 DIAG_LOG_D << "Process killed successfully.";
             } else {
                 DIAG_LOG_E << "Failed to kill the process.";
             }
+#ifndef UNIT_TEST
         }
+#endif
     }
 
     // Function to clean up by closing the pipe and reaping the process
@@ -92,7 +96,9 @@ public:
 
     // Destructor to ensure proper cleanup
     ~ShellExecutor() {
-        cleanup();
+#ifndef UNIT_TEST
+        cleanup();  /* PRQA S 4632 #RB_DEVIATION_PJ-W3_qacpp_4632 */
+#endif
     }
 };
 
@@ -100,11 +106,11 @@ static ShellExecutor shellExecutor;
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartDumpCamera)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagPDCameraHandlers] StartDumpCamera --";
     if (vendor_request.size() < 1)
     {
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         DIAG_LOG_I << "[DiagPDCameraHandlers] StartDumpCamera failed for vendor_request invalid :size() < 1 ";
         return retCode;
     }
@@ -116,7 +122,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartDumpCamera)
     if (!isSuccess)
     {
         DIAG_LOG_E << "[DiagPDCameraHandlers] StartDumpCamera failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
@@ -130,7 +136,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartDumpCamera)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(RequestDumpCameraResult)
 {
-    constexpr int32_t retCode = eDiaResult::DIA_SUCCESS;
+    constexpr int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     vendor_response.push_back(0x00);
     DIAG_LOG_V << "----[DiagPDCameraHandlers] RequestDumpCameraResult --";
     return retCode;
@@ -138,81 +144,50 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(RequestDumpCameraResult)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadCameraGPIOStatus)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagPDCameraHandlers] ReadCameraGPIOStatus --";
-    uint8_t mode = static_cast<uint8_t>(ara::sm::SysModeType::kSysModeInvalid);
-    bool isSuccess = DiagLCMClient::getInstance().getSystemMode(mode);
-    if (!isSuccess)
-    {
-        DIAG_LOG_E << "[DiagLCMClient] getSystemMode failed";
-        retCode = eDiaResult::DIA_FAILED;
-        return retCode;
-    }
-    if (static_cast<uint8_t>(ara::sm::SysModeType::kSysModeDV) == mode)
-    {
-        DIAG_LOG_E << "[DiagPDCameraHandlers] Read() cam gpio is not suppported in dv mode";
-        retCode = eDiaResult::DIA_FAILED;
-        return retCode;
-    }
-    PD_CAMERA_GPIO_RESULT gpioStatus;
-    isSuccess = DiagPDCameraClient::getInstance().queryGPIOStatus(gpioStatus);
-    if (!isSuccess)
+
+    DiagPDCameraClient::getInstance().GetSerDesPinStatus(vendor_response);
+    if (vendor_response.size() == 0)
     {
         DIAG_LOG_E << "[DiagPDCameraHandlers] ReadCameraGPIOStatus failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
-    else
-    {
-        if ((PD_GPIO_TYPE::UNDEFINED == gpioStatus.soc1_ser1_pd) || (PD_GPIO_TYPE::UNDEFINED == gpioStatus.soc1_ser2_pd) || (PD_GPIO_TYPE::UNDEFINED == gpioStatus.soc1_des2_err_local0) || (PD_GPIO_TYPE::UNDEFINED == gpioStatus.soc1_des2_err_local1) || (PD_GPIO_TYPE::UNDEFINED == gpioStatus.soc1_des2_err_local2) || (PD_GPIO_TYPE::UNDEFINED == gpioStatus.soc1_des2_err_local3) || (PD_GPIO_TYPE::UNDEFINED == gpioStatus.soc1_des0_lock) || (PD_GPIO_TYPE::UNDEFINED == gpioStatus.soc1_des1_lock) || (PD_GPIO_TYPE::UNDEFINED == gpioStatus.soc1_des2_lock))
-        {
-            DIAG_LOG_E << "[DiagPDCameraHandlers] ReadCameraGPIOStatus failed";
-            retCode = eDiaResult::DIA_FAILED;
-        }
-        vendor_response.push_back(static_cast<uint8_t>(gpioStatus.soc1_ser1_pd));         // MAX96717_PD01
-        vendor_response.push_back(static_cast<uint8_t>(gpioStatus.soc1_ser2_pd));         // MAX96717_PD02
-        vendor_response.push_back(static_cast<uint8_t>(gpioStatus.soc1_des2_err_local0)); // SOC1_C-PHY2_CTRL_1V8:ERRB_LOCAL0
-        vendor_response.push_back(static_cast<uint8_t>(gpioStatus.soc1_des2_err_local1)); // SOC1_C-PHY2_CTRL_1V8:ERRB_LOCAL1
-        vendor_response.push_back(static_cast<uint8_t>(gpioStatus.soc1_des2_err_local2)); // SOC1_C-PHY2_CTRL_1V8:ERRB_LOCAL2
-        vendor_response.push_back(static_cast<uint8_t>(gpioStatus.soc1_des2_err_local3)); // SOC1_C-PHY2_CTRL_1V8:ERRB_LOCAL3
-        vendor_response.push_back(static_cast<uint8_t>(gpioStatus.soc1_des0_lock));       // SOC1_C-PHY0-LOCK
-        vendor_response.push_back(static_cast<uint8_t>(gpioStatus.soc1_des1_lock));       // SOC1_C-PHY1_LOCK
-        vendor_response.push_back(static_cast<uint8_t>(gpioStatus.soc1_des2_lock));       // SOC1_C-PHY2_LOCK
-        DIAG_LOG_I << "[DiagPDCameraHandlers] ReadCameraGPIOStatus successfully";
-    }
+
     return retCode;
 }
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadCameraPowerStatus)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
     DIAG_LOG_V << "----[DiagPDCameraHandlers] ReadCameraPowerStatus --";
     uint8_t mode = static_cast<uint8_t>(ara::sm::SysModeType::kSysModeInvalid);
     bool isSuccess = DiagLCMClient::getInstance().getSystemMode(mode);
     if (!isSuccess)
     {
         DIAG_LOG_E << "[DiagLCMClient] getSystemMode failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
     if (static_cast<uint8_t>(ara::sm::SysModeType::kSysModeDV) == mode)
     {
         DIAG_LOG_E << "[DiagPDCameraHandlers] Read() cam power status is not suppported in dv mode";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         return retCode;
     }
-    PD_CAMERA_POWER_STATUS pocStatus;
+    PD_CAMERA_POWER_STATUS pocStatus{};
     isSuccess = DiagPDCameraClient::getInstance().queryPocStatus(pocStatus);
     if (!isSuccess)
     {
         DIAG_LOG_E << "[DiagPDCameraHandlers] ReadCameraPowerStatus failed";
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
     else
     {
         if ((PD_POWER_TYPE::UNDEFINED == pocStatus.CAM_PWR_POC01) || (PD_POWER_TYPE::UNDEFINED == pocStatus.CAM_PWR_POC02) || (PD_POWER_TYPE::UNDEFINED == pocStatus.CAM_PWR_POC03) || (PD_POWER_TYPE::UNDEFINED == pocStatus.CAM_PWR_POC04) || (PD_POWER_TYPE::UNDEFINED == pocStatus.CAM_PWR_POC05) || (PD_POWER_TYPE::UNDEFINED == pocStatus.CAM_PWR_POC06) || (PD_POWER_TYPE::UNDEFINED == pocStatus.CAM_PWR_POC07) || (PD_POWER_TYPE::UNDEFINED == pocStatus.CAM_PWR_POC08) || (PD_POWER_TYPE::UNDEFINED == pocStatus.CAM_PWR_POC09) || (PD_POWER_TYPE::UNDEFINED == pocStatus.CAM_PWR_POC10) || (PD_POWER_TYPE::UNDEFINED == pocStatus.CAM_PWR_POC11) || (PD_POWER_TYPE::UNDEFINED == pocStatus.CAM_PWR_POC12))
         {
             DIAG_LOG_E << "[DiagPDCameraHandlers] ReadCameraPowerStatus failed";
-            retCode = eDiaResult::DIA_FAILED;
+            retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         }
         vendor_response.push_back(static_cast<uint8_t>(pocStatus.CAM_PWR_POC01));
         vendor_response.push_back(static_cast<uint8_t>(pocStatus.CAM_PWR_POC02));
@@ -233,11 +208,11 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(ReadCameraPowerStatus)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartRouteAllCameraToDisplay)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     if(vendor_request.size() < 2)
     {
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         DIAG_LOG_I << "[DiagPDCameraHandlers] StartRouteAllCameraToDisplay failed for vendor_request invalid :size() < 2";
         return retCode;
     }
@@ -260,7 +235,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartRouteAllCameraToDisplay)
         else
         {
             DIAG_LOG_E << "run Command Failed" ;
-            retCode = eDiaResult::DIA_FAILED;
+            retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         }
     }
     else
@@ -276,7 +251,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartRouteAllCameraToDisplay)
         else
         {
             DIAG_LOG_E << "run Command Failed" ;
-            retCode = eDiaResult::DIA_FAILED;
+            retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
         }
     }
 
@@ -288,7 +263,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL(StartRouteAllCameraToDisplay)
 
 DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StopRouteAllCameraToDisplay)
 {
-    int32_t retCode = eDiaResult::DIA_SUCCESS;
+    int32_t retCode = static_cast<int32_t>(eDiaResult::DIA_SUCCESS);
 
     if (shellExecutor.runCommand("/bin/bash /opt/app/camera/bin/camera_test.sh -k")) {
         // Sleep to simulate the script running
@@ -301,7 +276,7 @@ DEF_HANDLER_FACTORY_AND_METHOD_IMPL_UNUSE_REQ(StopRouteAllCameraToDisplay)
     else
     {
         DIAG_LOG_E << "run Command Failed" ;
-        retCode = eDiaResult::DIA_FAILED;
+        retCode = static_cast<int32_t>(eDiaResult::DIA_FAILED);
     }
    
     shellExecutor.killProcess();

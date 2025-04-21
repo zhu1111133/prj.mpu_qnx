@@ -11,7 +11,7 @@ using Diag::MDiag::DiagSecLevel31;
 using diag::rbcommon::proxy::DiagSecurityClient;
 
 DiagSecLevel31::DiagSecLevel31(const ara::core::InstanceSpecifier& f_instance)
-    : ara::diag::SecurityAccess{std::move(f_instance)}
+    : ara::diag::SecurityAccess{f_instance}
     , m_promise{}
     , mResponseV()
 {

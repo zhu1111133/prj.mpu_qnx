@@ -46,7 +46,7 @@ constexpr UInt8 UDS_36CMD_MAX_SEQUENCE_ID = 0xFF;
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 FuncDownload::FuncDownload(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-    : FunctionBase(paraRef, FuncId::kDownload, event)
+    : FunctionBase{paraRef, FuncId::kDownload, event}
     , m_pkgMgr{pkgMgr}
     , m_fs{nullptr}
     , m_expectedTransferDataSeq{UDS_36CMD_INIT_SEQUENCE_ID}

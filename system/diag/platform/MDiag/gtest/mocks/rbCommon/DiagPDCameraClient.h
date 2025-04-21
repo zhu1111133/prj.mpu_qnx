@@ -95,6 +95,9 @@ public:
     // MOCK_METHOD(bool, dumpCameraYuv, (PD_CAMERA_ID, PD_CAMERA_RESULT&, string&));
     MOCK_METHOD(bool, deleteCameraYuv, (string&, PD_CAMERA_RESULT&));
     MOCK_METHOD(bool, dumpCameraYuv, (CAMERA_TEST_ID, CAMERA_TEST_RESULT&, string&));
+    MOCK_METHOD(void, GetSerDesPinStatus, (std::vector<uint8_t>&));
+    MOCK_METHOD(void, GetFrameLostInfo, (std::vector<CAMERA_TEST_RESULT>&));
+    MOCK_METHOD(void, GetFrameRateInfo, (std::vector<CAMERA_TEST_RESULT>&));
 };
 } // namespace proxy
 } // namespace rbcommon

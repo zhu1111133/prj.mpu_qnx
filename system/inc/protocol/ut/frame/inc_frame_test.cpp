@@ -33,7 +33,7 @@ TEST_F(IncFrameTest, SingleFrameFillPayload) {
     EXPECT_EQ(ret, ERR_NONE);
     
     // Verify frame type
-    EXPECT_EQ(frame.getIncType(), FRAME_TYPE_SINGLE_DATA);
+    EXPECT_EQ(frame.getIncType(), static_cast<uint8_t>(platform::inc::IncFrameTypeT::FRAME_TYPE_SINGLE_DATA));
     
     // Verify channel ID
     EXPECT_EQ(frame.getChannelId(), 1);
@@ -43,7 +43,7 @@ TEST_F(IncFrameTest, SingleFrameFillPayload) {
 
     // Test oversize payload filling for FRAME_TYPE_SINGLE_DATA
     test_data.resize(FRAME_LEN_MAX_PAYLOAD + 1);
-    ret = frame.fillPayload(1, test_data.data(), test_data.size(), FRAME_TYPE_SINGLE_DATA);
+    ret = frame.fillPayload(1, test_data.data(), test_data.size(), platform::inc::IncFrameTypeT::FRAME_TYPE_SINGLE_DATA);
     EXPECT_EQ(ret, ERR_MSG_OVERSIZE);
 }
 
@@ -55,11 +55,11 @@ TEST_F(IncFrameTest, MultiFrameFillPayload) {
     std::vector<uint8_t> test_data(FRAME_LEN_MAX_PAYLOAD + 100, 0x55);
     
     // Test payload filling
-    int32_t ret = frame.fillPayload(1, test_data.data(), test_data.size(), FRAME_TYPE_MULTI_DATA);
+    int32_t ret = frame.fillPayload(1, test_data.data(), test_data.size(), platform::inc::IncFrameTypeT::FRAME_TYPE_MULTI_DATA);
     EXPECT_EQ(ret, ERR_NONE);
     
     // Verify frame type
-    EXPECT_EQ(frame.getIncType(), FRAME_TYPE_MULTI_DATA);
+    EXPECT_EQ(frame.getIncType(),  static_cast<uint8_t>(platform::inc::IncFrameTypeT::FRAME_TYPE_MULTI_DATA));
     
     // Verify total frame count should be 2
     EXPECT_EQ(frame.getMultiTotalNum(), 2);
@@ -73,7 +73,7 @@ TEST_F(IncFrameTest, MultiFrameFillPayload) {
 
     // Test oversize payload filling for FRAME_TYPE_MULTI_DATA
     test_data.resize(FRAME_LEN_MULTI_MAX_PAYLOAD_V10 + 1);
-    ret = frame.fillPayload(1, test_data.data(), test_data.size(), FRAME_TYPE_MULTI_DATA);
+    ret = frame.fillPayload(1, test_data.data(), test_data.size(), platform::inc::IncFrameTypeT::FRAME_TYPE_MULTI_DATA);
     EXPECT_EQ(ret, ERR_MSG_OVERSIZE);
 }
 
@@ -93,7 +93,7 @@ TEST_F(IncFrameTest, MultiFrameFillPayloadGenE2Eerr) {
     std::vector<uint8_t> test_data(FRAME_LEN_MAX_PAYLOAD + 100, 0x55);
 
     // Test payload filling
-    int32_t ret = frame.fillPayload(1, test_data.data(), test_data.size(), FRAME_TYPE_MULTI_DATA);
+    int32_t ret = frame.fillPayload(1, test_data.data(), test_data.size(), platform::inc::IncFrameTypeT::FRAME_TYPE_MULTI_DATA);
     EXPECT_EQ(ret, E2E_E_INPUTERR_WRONG);
     stub.reset(E2E_P04Protect);
 }
@@ -106,11 +106,11 @@ TEST_F(IncFrameTest, HandshakeFrame) {
     int32_t ret = frame.fillPayload(CHAN_ID_INC_INTERNAL, 
                                    FRAME_V10_HANDSHAKE_PAYLOAD,
                                    FRAME_V10_HANDSHAKE_PAYLOAD_SIZE, 
-                                   FRAME_TYPE_HANDSHAKE);
+                                   platform::inc::IncFrameTypeT::FRAME_TYPE_HANDSHAKE);
     EXPECT_EQ(ret, ERR_NONE);
     
     // Verify frame type
-    EXPECT_EQ(frame.getIncType(), FRAME_TYPE_HANDSHAKE);
+    EXPECT_EQ(frame.getIncType(), static_cast<uint8_t>(platform::inc::IncFrameTypeT::FRAME_TYPE_HANDSHAKE));
     
     // Verify channel ID
     EXPECT_EQ(frame.getChannelId(), CHAN_ID_INC_INTERNAL);
@@ -125,11 +125,11 @@ TEST_F(IncFrameTest, HeartbeatFrame) {
     // Test heartbeat frame filling
     int32_t ret = frame.fillPayload(1, heartbeat_data.data(), 
                                    heartbeat_data.size(), 
-                                   FRAME_TYPE_HEART_BEAT);
+                                   platform::inc::IncFrameTypeT::FRAME_TYPE_HEART_BEAT);
     EXPECT_EQ(ret, ERR_NONE);
     
     // Verify frame type
-    EXPECT_EQ(frame.getIncType(), FRAME_TYPE_HEART_BEAT);
+    EXPECT_EQ(frame.getIncType(), static_cast<uint8_t>(platform::inc::IncFrameTypeT::FRAME_TYPE_HEART_BEAT));
 }
 
 // Test ACK frame
@@ -141,11 +141,11 @@ TEST_F(IncFrameTest, AckFrame) {
     // Test ack frame filling
     int32_t ret = frame.fillPayload(1, ack_data.data(),
                                    ack_data.size(),
-                                   FRAME_TYPE_ACK);
+                                   platform::inc::IncFrameTypeT::FRAME_TYPE_ACK);
     EXPECT_EQ(ret, ERR_NONE);
 
     // Verify frame type
-    EXPECT_EQ(frame.getIncType(), FRAME_TYPE_ACK);
+    EXPECT_EQ(frame.getIncType(), static_cast<uint8_t>(platform::inc::IncFrameTypeT::FRAME_TYPE_ACK));
 }
 
 // Test loopback frame
@@ -157,7 +157,7 @@ TEST_F(IncFrameTest, LoopbackFrame) {
     // Test heartbeat frame filling
     int32_t ret = frame.fillPayload(1, loopback_data.data(),
                                    loopback_data.size(),
-                                   FRAME_TYPE_LOOPBACK);
+                                   platform::inc::IncFrameTypeT::FRAME_TYPE_LOOPBACK);
     EXPECT_EQ(ret, ERR_INVALID_PARAM);
 }
 
@@ -216,11 +216,11 @@ TEST_F(IncFrameTest, MultiFrameMerge) {
     std::vector<uint8_t> test_data(FRAME_LEN_MAX_PAYLOAD + 100, 0x55);
     
     // Fill first frame
-    int32_t ret = frame1->fillPayload(1, test_data.data(), test_data.size(), FRAME_TYPE_MULTI_DATA);
+    int32_t ret = frame1->fillPayload(1, test_data.data(), test_data.size(), platform::inc::IncFrameTypeT::FRAME_TYPE_MULTI_DATA);
     EXPECT_EQ(ret, ERR_NONE);
     
     // Fill second frame
-    ret = frame2->fillPayload(1, test_data.data(), test_data.size(), FRAME_TYPE_MULTI_DATA);
+    ret = frame2->fillPayload(1, test_data.data(), test_data.size(), platform::inc::IncFrameTypeT::FRAME_TYPE_MULTI_DATA);
     EXPECT_EQ(ret, ERR_NONE);
     
     // Test frame checking
@@ -330,31 +330,31 @@ TEST_F(IncFrameTest, BoundaryConditions) {
 // Test e2eCheckErrToIntl
 TEST_F(IncFrameTest, e2eCheckErrToIntl) {
     // Check E2E_P04STATUS_OK
-    int32_t ret = e2e_handler->e2eCheckErrToIntl(E2E_PROFILE_P04, E2E_P04STATUS_OK);
+    int32_t ret = e2e_handler->e2eCheckErrToIntl(E2E_PROFILE_P04, static_cast<uint8_t>(platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_OK));
     EXPECT_EQ(ret, ERR_NONE);
 
     // Check E2E_P04STATUS_ERROR
-    ret = e2e_handler->e2eCheckErrToIntl(E2E_PROFILE_P04, E2E_P04STATUS_ERROR);
+    ret = e2e_handler->e2eCheckErrToIntl(E2E_PROFILE_P04, static_cast<uint8_t>(platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_ERROR));
     EXPECT_EQ(ret, ERR_E2E_CHECK_CRC);
 
     // Check E2E_P04STATUS_REPEATED
-    ret = e2e_handler->e2eCheckErrToIntl(E2E_PROFILE_P04, E2E_P04STATUS_REPEATED);
+    ret = e2e_handler->e2eCheckErrToIntl(E2E_PROFILE_P04, static_cast<uint8_t>(platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_REPEATED));
     EXPECT_EQ(ret, ERR_E2E_CHECK_COUNTER);
 
     // Check E2E_P04STATUS_OKSOMELOST
-    ret = e2e_handler->e2eCheckErrToIntl(E2E_PROFILE_P04, E2E_P04STATUS_OKSOMELOST);
+    ret = e2e_handler->e2eCheckErrToIntl(E2E_PROFILE_P04, static_cast<uint8_t>(platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_OKSOMELOST));
     EXPECT_EQ(ret, ERR_E2E_CHECK_COUNTER);
 
     // Check E2E_P04STATUS_OKSOMELOST
-    ret = e2e_handler->e2eCheckErrToIntl(E2E_PROFILE_P04, E2E_P04STATUS_WRONGSEQUENCE);
+    ret = e2e_handler->e2eCheckErrToIntl(E2E_PROFILE_P04, static_cast<uint8_t>(platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_WRONGSEQUENCE));
     EXPECT_EQ(ret, ERR_E2E_CHECK_COUNTER);
 
     // Check E2E_P04STATUS_NONEWDATA
-    ret = e2e_handler->e2eCheckErrToIntl(E2E_PROFILE_P04, E2E_P04STATUS_NONEWDATA);
+    ret = e2e_handler->e2eCheckErrToIntl(E2E_PROFILE_P04, static_cast<uint8_t>(platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_NONEWDATA));
     EXPECT_EQ(ret, ERR_E2E_CHECK);
 
     // Check E2E_PROFILE_P07
-    ret = e2e_handler->e2eCheckErrToIntl(E2E_PROFILE_P07, E2E_P04STATUS_OK);
+    ret = e2e_handler->e2eCheckErrToIntl(E2E_PROFILE_P07, static_cast<uint8_t>(platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_OK));
     EXPECT_EQ(ret, ERR_NONE);
 }
 
@@ -377,7 +377,7 @@ TEST_F(IncFrameTest, generateE2EField)
 static Std_ReturnType E2E_P04Check_Stub(const E2E_P04ConfigType *ConfigPtr, E2E_P04CheckStateType *StatePtr,
                                    const uint8 *DataPtr, uint16 Length)
 {
-    StatePtr->Status = E2E_P04STATUS_REPEATED;
+    StatePtr->Status = platform::inc::E2E_P04CheckStatusType::E2E_P04STATUS_REPEATED;
     return E2E_E_INTERR;
 }
 

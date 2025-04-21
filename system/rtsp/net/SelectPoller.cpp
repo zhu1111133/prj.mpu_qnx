@@ -1,9 +1,6 @@
 #include "SelectPoller.h"
 #include <stdio.h>
 
-
-static const int selectTimeout = 10000;
-
 SelectPoller* SelectPoller::createNew()
 {
     return new SelectPoller();
@@ -18,7 +15,6 @@ SelectPoller::SelectPoller()
 
 SelectPoller::~SelectPoller()
 {
-
 }
 
 bool SelectPoller::addIOEvent(IOEvent* event)
@@ -29,10 +25,10 @@ bool SelectPoller::addIOEvent(IOEvent* event)
 bool SelectPoller::updateIOEvent(IOEvent* event)
 {
     int fd = event->getFd();
-    if(fd < 0)
+    if (fd < 0)
     {
-        printf ("failed to add io event\n");
-        return false;        
+        LOG_DEBUG("failed to add io event");
+        return false;
     }
 
     FD_CLR(fd, &mReadSet);
@@ -40,31 +36,31 @@ bool SelectPoller::updateIOEvent(IOEvent* event)
     FD_CLR(fd, &mExceptionSet);
 
     IOEventMap::iterator it = mEventMap.find(fd);
-    if(it != mEventMap.end()) //先前已经添加则修改
+    if (it != mEventMap.end())
     {
-        if(event->isReadHandling())
+        if (event->isReadHandling())
             FD_SET(fd, &mReadSet);
-        if(event->isWriteHandling())
+        if (event->isWriteHandling())
             FD_SET(fd, &mWriteSet);
-        if(event->isErrorHandling())
+        if (event->isErrorHandling())
             FD_SET(fd, &mExceptionSet);
     }
-    else //先前未添加则添加IO事件
+    else
     {
-        if(event->isReadHandling())
+        if (event->isReadHandling())
             FD_SET(fd, &mReadSet);
-        if(event->isWriteHandling())
+        if (event->isWriteHandling())
             FD_SET(fd, &mWriteSet);
-        if(event->isErrorHandling())
+        if (event->isErrorHandling())
             FD_SET(fd, &mExceptionSet);
 
         mEventMap.insert(std::make_pair(fd, event));
     }
 
-    if(mEventMap.empty())
+    if (mEventMap.empty())
         mMaxNumSockets = 0;
     else
-        mMaxNumSockets = mEventMap.rbegin()->first+1; //更新最大文件描述符+1（map会自动排序）
+        mMaxNumSockets = mEventMap.rbegin()->first + 1; // update max fd
 
     return true;
 }
@@ -72,7 +68,7 @@ bool SelectPoller::updateIOEvent(IOEvent* event)
 bool SelectPoller::removeIOEvent(IOEvent* event)
 {
     int fd = event->getFd();
-    if(fd < 0)
+    if (fd < 0)
         return false;
 
     FD_CLR(fd, &mReadSet);
@@ -80,56 +76,56 @@ bool SelectPoller::removeIOEvent(IOEvent* event)
     FD_CLR(fd, &mExceptionSet);
 
     IOEventMap::iterator it = mEventMap.find(fd);
-    if(it != mEventMap.end())
+    if (it != mEventMap.end())
         mEventMap.erase(it);
 
-    if(mEventMap.empty())
+    if (mEventMap.empty())
         mMaxNumSockets = 0;
     else
-        mMaxNumSockets = mEventMap.rbegin()->first+1;
+        mMaxNumSockets = mEventMap.rbegin()->first + 1;
 
     return true;
 }
 
-void SelectPoller::handleEvent(DelayQueue & queue)
+void SelectPoller::handleEvent(DelayQueue& queue)
 {
-    fd_set readSet = mReadSet;
-    fd_set writeSet = mWriteSet;
+    fd_set readSet      = mReadSet;
+    fd_set writeSet     = mWriteSet;
     fd_set exceptionSet = mExceptionSet;
-    int ret;
-    int rEvent;
+    int    ret;
+    int    rEvent;
 
     struct timeval timeout = queue.timeToNextAlarm();
 
     ret = select(mMaxNumSockets, &readSet, &writeSet, &exceptionSet, &timeout);
-    if(ret < 0)
+    if (ret < 0)
     {
-        printf ("select err\n");
+        LOG_DEBUG("select err");
         return;
     }
-    
-    for(IOEventMap::iterator it = mEventMap.begin(); it != mEventMap.end(); ++it)
+
+    for (IOEventMap::iterator it = mEventMap.begin(); it != mEventMap.end(); ++it)
     {
         rEvent = 0;
-        if(FD_ISSET(it->first, &readSet))
+        if (FD_ISSET(it->first, &readSet))
             rEvent |= IOEvent::EVENT_READ;
 
-        if(FD_ISSET(it->first, &writeSet))
+        if (FD_ISSET(it->first, &writeSet))
             rEvent |= IOEvent::EVENT_WRITE;
 
-        if(FD_ISSET(it->first, &exceptionSet))
+        if (FD_ISSET(it->first, &exceptionSet))
             rEvent |= IOEvent::EVENT_ERROR;
 
-        if(rEvent != 0)
+        if (rEvent != 0)
         {
             it->second->setREvent(rEvent);
             mEvents.push_back(it->second);
         }
     }
 
-    for(std::vector<IOEvent*>::iterator it = mEvents.begin(); it != mEvents.end(); ++it)
+    for (auto iter : mEvents)
     {
-        (*it)->handleEvent();
+        iter->handleEvent();
     }
     queue.handleAlarm();
     mEvents.clear();

@@ -98,6 +98,8 @@ std::map<ServiceId, Dispatcher::DispatcherFactory *>
         {std::make_tuple(0x31,SSID_ROUTINE_SUB_START,0xfe1e),       &Mcu::DiagMasterMcuHandlers::myFactory},
         {std::make_tuple(0x31,SSID_ROUTINE_SUB_START,0xfe40),       &Mcu::DiagMasterMcuHandlers::myFactory},
         {std::make_tuple(0x31,SSID_ROUTINE_SUB_RESULT,0xfe40),      &Mcu::DiagMasterMcuHandlers::myFactory},
+        {std::make_tuple(0x31,SSID_ROUTINE_SUB_START,0xfe41),       &Mcu::DiagMasterMcuHandlers::myFactory},
+        {std::make_tuple(0x31,SSID_ROUTINE_SUB_RESULT,0xfe41),      &Mcu::DiagMasterMcuHandlers::myFactory},
         //-----------------------------END   MasterMcuHandler---------------------------------
 
         //-----------------------------START SysInfoHandler---------------------------------
@@ -110,6 +112,7 @@ std::map<ServiceId, Dispatcher::DispatcherFactory *>
         {std::make_tuple(0x22,SSID_UNUSED,0xfea5), &SysInfo::ReadHDMapVersion::myFactory},
         {std::make_tuple(0x22,SSID_UNUSED,0xfea6), &SysInfo::ReadBSWSwVersion::myFactory},
         {std::make_tuple(0x22,SSID_UNUSED,0xfea3), &SysInfo::ReadSOCSwVersion::myFactory},
+        {std::make_tuple(0x22,SSID_UNUSED,0xfea2), &SysInfo::ReadChipIDAndUID::myFactory},
         //-----------------------------END   SysInfoHandler---------------------------------
 
         //-----------------------------START EthernetHandler---------------------------------
@@ -120,7 +123,6 @@ std::map<ServiceId, Dispatcher::DispatcherFactory *>
         {std::make_tuple(0x22,SSID_UNUSED,0xfde6), &Ethernet::ReadPingTestStatus::myFactory},
         {std::make_tuple(0x22,SSID_UNUSED,0xfde7), &Ethernet::ReadSwitchSWVersion::myFactory},
         {std::make_tuple(0x22,SSID_UNUSED,0xfde8), &Ethernet::ReadSwitchEFuseStatus::myFactory},
-        {std::make_tuple(0x22,SSID_UNUSED,0xfea2), &Ethernet::ReadSwitchChipID::myFactory},
         {std::make_tuple(0x31,SSID_ROUTINE_SUB_START,0xfd00), &Ethernet::StartPHYTestMode::myFactory},
         {std::make_tuple(0x31,SSID_ROUTINE_SUB_RESULT,0xfd00), &Ethernet::StartPHYTestMode::myFactory},
         {std::make_tuple(0x31,SSID_ROUTINE_SUB_START,0xfd01), &Ethernet::StartPHYSpeedAndMasterSlave::myFactory},
@@ -188,6 +190,7 @@ std::map<ServiceId, Dispatcher::DispatcherFactory *>
         {std::make_tuple(0x22,SSID_UNUSED,0xfd82),              &Dv::ReadGPSGyroStatus::myFactory},
         {std::make_tuple(0x22,SSID_UNUSED,0xfd87),              &Dv::ReadGNSSReceiverStatus::myFactory},
         {std::make_tuple(0x22,SSID_UNUSED,0xfd11),              &Dv::ReadSecurityChipStatus::myFactory},
+        {std::make_tuple(0x22,SSID_UNUSED,0xfd6a),              &Dv::ReadCameraFrameCheckResult::myFactory},
         {std::make_tuple(0x31,SSID_ROUTINE_SUB_START,0xfe14),   &Dv::KillCameraUpperService::myFactory},
         {std::make_tuple(0x31,SSID_ROUTINE_SUB_START,0xfe15),   &Dv::StartCameraTestPattern::myFactory},
         {std::make_tuple(0x31,SSID_ROUTINE_SUB_STOP,0xfe15),    &Dv::StopCameraTestPattern::myFactory},

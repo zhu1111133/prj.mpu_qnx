@@ -30,6 +30,9 @@ public:
         QueryDumpResult,
         QueryPocStatus,
         QueryGPIOStatus,
+        GetSerDesPinstatus,
+        GetFrameLostInfo,
+        GetFrameRateInfo,
         INVALID,
     };
 
@@ -46,7 +49,9 @@ public:
         std::cout << "QueryDumpResult camera_id(0-12)            :Get DumpResult\n";
         std::cout << "QueryPocStatus                             :Query the power status of all cameras\n";
         std::cout << "QueryGPIOStatus                            :Query the several special gpio status\n";
-
+        std::cout << "GetSerDesPinstatus                         :Get serdes pin status\n";
+        std::cout << "GetFrameLostInfo                           :Get frame lost info\n";
+        std::cout << "GetFrameRateInfo                           :Get frame rate info\n";
         return;
     }
 
@@ -100,6 +105,18 @@ public:
         else if(!static_cast<bool>(std::string(argv[1]).compare("QueryGPIOStatus")))
         {
             m_cmd = PD_CMD::QueryGPIOStatus;
+        }
+        else if(!static_cast<bool>(std::string(argv[1]).compare("GetSerDesPinstatus")))
+        {
+            m_cmd = PD_CMD::GetSerDesPinstatus;
+        }
+        else if(!static_cast<bool>(std::string(argv[1]).compare("GetFrameLostInfo")))
+        {
+            m_cmd = PD_CMD::GetFrameLostInfo;
+        }
+        else if(!static_cast<bool>(std::string(argv[1]).compare("GetFrameRateInfo")))
+        {
+            m_cmd = PD_CMD::GetFrameRateInfo;
         }
         else
         {

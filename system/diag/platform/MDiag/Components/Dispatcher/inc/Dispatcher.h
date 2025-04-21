@@ -18,6 +18,8 @@
 #include <tuple>
 #include <vector>
 
+/* PRQA S 1030 EOF #RB_DEVIATION_PJ-W3_qacpp_1030 */
+
 namespace Diag {
 namespace MDiag {
 /*SID      sub        id   */
@@ -32,7 +34,7 @@ class Dispatcher
 {
 public:
     virtual ~Dispatcher() = default;
-    Dispatcher(){};
+    Dispatcher() = default;
 
     // The custom payload that give to command specific child class's interface.
     using T_VdfPayload = std::vector<uint8_t>;
@@ -72,7 +74,7 @@ protected:
     }
 private:
     Dispatcher(const Dispatcher&) = delete;
-    Dispatcher& operator = (Dispatcher&&) = delete;
+    Dispatcher& operator = (const Dispatcher&) = delete;
 };
 
 extern std::map<ServiceId, Dispatcher::DispatcherFactory*> T_factories;

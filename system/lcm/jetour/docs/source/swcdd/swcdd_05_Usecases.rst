@@ -31,3 +31,6 @@ document (e.g. Dynamic) and can be used as input for test
 specifications.
 
 .. include:: swcdd_system_mode_management_01_Usecases.rst
+.. include:: swcdd_diag_request_management_01_use_cases.rst
+.. include:: swcdd_mcu_management_01_use_cases.rst
+.. include:: swcdd_software_update_management_01_use_cases.rst

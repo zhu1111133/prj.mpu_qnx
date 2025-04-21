@@ -66,7 +66,7 @@ class RequestCheck
     /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
 protected:
     explicit RequestCheck(Logger::Ptr logger)
-        : m_logger(std::move(logger)) {
+        : m_logger{logger} {
 
         };
     bool isDeviceParamOK(HTTPServerRequest& request, HTTPServerResponse& response);
@@ -80,7 +80,7 @@ class FinishRequestHandler : public HTTPRequestHandler, RequestCheck
 {
 public:
     FinishRequestHandler(Logger::Ptr logger, DaProvider::Ptr providerPtr)
-        : HTTPRequestHandler{}, RequestCheck{logger}, m_providerPtr(providerPtr), m_logger(logger)
+        : HTTPRequestHandler{}, RequestCheck{logger}, m_providerPtr{providerPtr}, m_logger{logger}
     {
     }
     void handleRequest(HTTPServerRequest& request, HTTPServerResponse& response) override;
@@ -98,7 +98,7 @@ class ReadyRequestHandler : public HTTPRequestHandler, RequestCheck
 {
 public:
     ReadyRequestHandler(Logger::Ptr logger, DaProvider::Ptr providerPtr)
-        : HTTPRequestHandler{}, RequestCheck{logger}, m_providerPtr(providerPtr), m_logger(logger)
+        : HTTPRequestHandler{}, RequestCheck{logger}, m_providerPtr{providerPtr}, m_logger{logger}
     {
     }
     void handleRequest(HTTPServerRequest& request, HTTPServerResponse& response) override;
@@ -116,7 +116,7 @@ class ResultRequestHandler : public HTTPRequestHandler, RequestCheck
 {
 public:
     ResultRequestHandler(Logger::Ptr logger, DaProvider::Ptr providerPtr)
-        : HTTPRequestHandler{}, RequestCheck{logger}, m_providerPtr(providerPtr), m_logger(logger)
+        : HTTPRequestHandler{}, RequestCheck{logger}, m_providerPtr{providerPtr}, m_logger{logger}
     {
     }
     void handleRequest(HTTPServerRequest& request, HTTPServerResponse& response) override;
@@ -134,7 +134,7 @@ class UnknownRequestHandler : public HTTPRequestHandler, RequestCheck
 {
 public:
     UnknownRequestHandler(Logger::Ptr logger, DaProvider::Ptr providerPtr)
-        : HTTPRequestHandler{}, RequestCheck{logger}, m_providerPtr(providerPtr), m_logger(logger)
+        : HTTPRequestHandler{}, RequestCheck{logger}, m_providerPtr{providerPtr}, m_logger{logger}
     {
     }
     void handleRequest(HTTPServerRequest& request, HTTPServerResponse& response) override;
@@ -152,7 +152,7 @@ class UpgradeRequestHandler : public HTTPRequestHandler, RequestCheck
 {
 public:
     UpgradeRequestHandler(Logger::Ptr logger, DaProvider::Ptr providerPtr)
-        : HTTPRequestHandler{}, RequestCheck{logger}, m_providerPtr(providerPtr), m_logger(logger)
+        : HTTPRequestHandler{}, RequestCheck{logger}, m_providerPtr{providerPtr}, m_logger{logger}
     {
     }
     void handleRequest(HTTPServerRequest& request, HTTPServerResponse& response) override;
@@ -170,7 +170,7 @@ class ProgressGetRequestHandler : public HTTPRequestHandler, RequestCheck
 {
 public:
     ProgressGetRequestHandler(Logger::Ptr logger, DaProvider::Ptr providerPtr)
-        : HTTPRequestHandler{}, RequestCheck{logger}, m_providerPtr(providerPtr), m_logger(logger)
+        : HTTPRequestHandler{}, RequestCheck{logger}, m_providerPtr{providerPtr}, m_logger{logger}
     {
     }
     void handleRequest(HTTPServerRequest& request, HTTPServerResponse& response) override;
@@ -188,7 +188,7 @@ class DidReadRequestHandler : public HTTPRequestHandler, RequestCheck
 {
 public:
     DidReadRequestHandler(Logger::Ptr logger, DaProvider::Ptr providerPtr)
-        : HTTPRequestHandler{}, RequestCheck{logger}, m_providerPtr(providerPtr), m_logger(logger)
+        : HTTPRequestHandler{}, RequestCheck{logger}, m_providerPtr{providerPtr}, m_logger{logger}
     {
     }
     void handleRequest(HTTPServerRequest& request, HTTPServerResponse& response) override;
@@ -206,7 +206,7 @@ class SlotChangeRequestHandler : public HTTPRequestHandler, RequestCheck
 {
 public:
     SlotChangeRequestHandler(Logger::Ptr logger, DaProvider::Ptr providerPtr)
-        : HTTPRequestHandler{}, RequestCheck{logger}, m_providerPtr(providerPtr), m_logger(logger)
+        : HTTPRequestHandler{}, RequestCheck{logger}, m_providerPtr{providerPtr}, m_logger{logger}
     {
     }
     void handleRequest(HTTPServerRequest& request, HTTPServerResponse& response) override;
@@ -224,7 +224,7 @@ class SlotGetRequestHandler : public HTTPRequestHandler, RequestCheck
 {
 public:
     SlotGetRequestHandler(Logger::Ptr logger, DaProvider::Ptr providerPtr)
-        : HTTPRequestHandler{}, RequestCheck{logger}, m_providerPtr(providerPtr), m_logger(logger)
+        : HTTPRequestHandler{}, RequestCheck{logger}, m_providerPtr{providerPtr}, m_logger{logger}
     {
     }
     void handleRequest(HTTPServerRequest& request, HTTPServerResponse& response) override;
@@ -242,7 +242,7 @@ class RebootRequestHandler : public HTTPRequestHandler, RequestCheck
 {
 public:
     RebootRequestHandler(Logger::Ptr logger, DaProvider::Ptr providerPtr)
-        : HTTPRequestHandler{}, RequestCheck{logger}, m_providerPtr(providerPtr), m_logger(logger)
+        : HTTPRequestHandler{}, RequestCheck{logger}, m_providerPtr{providerPtr}, m_logger{logger}
     {
     }
     void handleRequest(HTTPServerRequest& request, HTTPServerResponse& response) override;
@@ -260,7 +260,7 @@ class NotifyResultRequestHandler : public HTTPRequestHandler, RequestCheck
 {
 public:
     NotifyResultRequestHandler(Logger::Ptr logger, DaProvider::Ptr providerPtr)
-        : HTTPRequestHandler{}, RequestCheck{logger}, m_providerPtr(providerPtr), m_logger(logger)
+        : HTTPRequestHandler{}, RequestCheck{logger}, m_providerPtr{providerPtr}, m_logger{logger}
     {
     }
     void handleRequest(HTTPServerRequest& request, HTTPServerResponse& response) override;
@@ -278,7 +278,7 @@ class RequestHandlerFactory : public HTTPRequestHandlerFactory
 {
 public:
     RequestHandlerFactory(ComponentParameterRef& paraRef, DaProvider::Ptr providerPtr)
-        : HTTPRequestHandlerFactory{}, m_providerPtr(providerPtr), m_paraRef(paraRef)
+        : HTTPRequestHandlerFactory{}, m_providerPtr{providerPtr}, m_paraRef{paraRef}
     {
     }
 

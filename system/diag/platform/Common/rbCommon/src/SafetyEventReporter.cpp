@@ -1,4 +1,5 @@
 #include "SafetyEventReporter.h"
+#include "DiagPowerStateClient.h"
 
 namespace Diag
 {
@@ -6,7 +7,13 @@ namespace Diag
 SafetyEventReporter::SafetyEventReporter()
     : m_enableReport{true}
 {
-    // TODO: subscribe system status (like pre shutdown)
+    std::ignore = diag::rbcommon::proxy::DiagPowerStateClient::getInstance().subscribePowerState([this](ara::sm::PowerStateType state){
+        if (state == ara::sm::PowerStateType::kPowerStatePrepareShutdownEntered)
+        {
+            DIAG_LOG_W << "disable safety event report";
+            this->m_enableReport.store(false);
+        }
+    });
 }
 
 void SafetyEventReporter::reportEvent(uint16_t eventId, uint8_t status)

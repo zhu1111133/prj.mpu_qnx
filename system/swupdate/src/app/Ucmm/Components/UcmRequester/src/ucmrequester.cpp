@@ -22,7 +22,6 @@
 #include "ucmrequester.hpp"
 #include "message_ucm.hpp"
 #include "event.hpp"
-#include "impl_type_applicationerrortype.h"
 
 namespace bosch
 {
@@ -47,8 +46,8 @@ void UCMRequester::stop()
 
 /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
 UCMRequester::UCMRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr, const UcmId& uid, InstanceId sid, std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy)
-    : EventService(std::move(eventPtr), String("UCMReq_") + uid)
-    , m_araproxy(std::move(proxy))
+    : EventService{std::move(eventPtr), String("UCMReq_") + uid}
+    , m_araproxy{std::move(proxy)}
     , m_paraRef{paraRef}
     , m_ucmId{uid}
     , m_instanceId{sid}
