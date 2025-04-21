@@ -1,3 +1,5 @@
+.. include:: /swad/common_includes.txt
+
 EvM
 ~~~~~~~~~~~~
 
@@ -9,6 +11,5 @@ EvM Overview
 EvM Detail Design
 **************************
 
-.. Tip::
-  This section is used to link to relevant swcdd
+  This section is used to link to relevant SWCDD_MidTrim_Evm_ .
 

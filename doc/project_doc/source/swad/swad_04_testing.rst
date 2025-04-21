@@ -1,3 +1,5 @@
+.. include:: common_includes.txt
+
 .. _|docID|-section-testing:
 
 Testing & debugging
@@ -11,7 +13,7 @@ The scope of the Test Suite team is to create test frameworks that could be used
 To test features spread across multiple domains, several combinations of Test Suite needs to be picked up and made to work together to satisfy the test case. This would require an external System Level Test framework running on PC side.
 Below Block diagram shows the different test suite components
 
-.. image:: https://inside-docupedia.bosch.com/confluence2/download/attachments/402560980/Untitled%20Diagram-1733486699873.png
+.. image:: https://inside-docupedia.bosch.com/confluence2/download/attachments/402560980/Test_Suite1.png
    :alt: Camera Overview
    :align: center
    :width: 7.0in
@@ -31,7 +33,7 @@ Based on the architecture, the following RBS Test Suites are envisioned
 
 * CAN/LIN - CANoe based RBS to simulate other ECUs on CAN/LIN
 
-.. image:: https://inside-docupedia.bosch.com/confluence2/download/attachments/402560980/Untitled%20Diagram-1733991365050.png
+.. image:: https://inside-docupedia.bosch.com/confluence2/download/attachments/402560980/Test_Suite2.png
    :alt: Camera Overview
    :align: center
    :width: 7.0in
@@ -45,6 +47,8 @@ Exe_LogService is the core module of log function. We use DLT Demon to collect t
    :alt: Camera Overview
    :align: center
    :width: 7.0in
+
+For more detail design information,please refer to SWCDD_MidTrim_Log_.
 
    
 * R core sends logs through ETH and directly connects to rb_dltd.  

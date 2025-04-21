@@ -70,7 +70,7 @@ different colors meaning the work division between different organizations, and
 the modules are deployed in the domains based on the chosen architecture design 
 strategy.
 
-.. image:: https://inside-docupedia.bosch.com/confluence2/download/attachments/203332667/SW%20Diagram.png
+.. image:: https://inside-docupedia.bosch.com/confluence2/download/attachments/203332667/SW_Diagram.png
 
 It is known that the J6E is a chip with two CPU, one is R core and the other is 
 A Core, meaning that the software system consists of three domain, MCU 
@@ -231,7 +231,7 @@ Inter-domain communication
     common communication pattern for special purpose in the respective
     SWCDDs.
 
-.. image:: https://inside-docupedia.bosch.com/confluence2/download/attachments/311510244/Communication%20Overview.png
+.. image:: https://inside-docupedia.bosch.com/confluence2/download/attachments/311510244/Communication_Overview.png
 
 Above picture describes system level communication view, from the low 
 communication layer view the inter-domain communication includes: 
@@ -252,6 +252,8 @@ INC
 
 INC is an application layer protocol for R core communicating with A core 
 Adaptive AUTOSAR sub-domain applications and quick-start subdomain applications.
+
+For more detail design information, please refer to  SWCDD_MidTrim_EInc_.
 
 .. image:: https://inside-docupedia.bosch.com/confluence2/download/attachments/223349760/INC.png?version=5&api=v2
 
@@ -279,7 +281,7 @@ deployed in application layer of the communication model. It's functionalities i
  - Service publishing and subscription.
  - Remote procedure call.
 
-SomeIP in this system is responsible for Midtrim Driver Assistance System applications 
+SomeIP (refs to SWCDD_MidTrim_SomeIP_) in this system is responsible for Midtrim Driver Assistance System applications 
 communicating with other ECU such as ICC. 
 
 .. _inter-process-communication:

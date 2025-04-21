@@ -1,4 +1,3 @@
-.. |SWAD| replace:: Software Architectur Documentation
 
 .. _Ref_sw_design_process: https://abt-prolib.de.bosch.com/stages/#/workspace/381/_vv/process/activity/_DHk0gOR5FAS7earngfBtMw
 .. _Ref_sw_integration_process: https://abt-prolib.de.bosch.com/stages/#/workspace/381/_vv/process/activity/_l6qYAEGRFAi7earngfBtMw
@@ -8,3 +7,19 @@
 .. _Ref_CCR_template: https://abt-prolib.de.bosch.com/stages/#/workspace/388/_vv/process/guidance/_zQDSwLu0m6Ke95XbFH-Uzw
 .. _Ref_decision_template: https://abt-prolib.de.bosch.com/stages/#/workspace/388/_vv/process/guidance/_yl7YQDgl-2W387yUlOWIjA
 .. _Ref_DDDs: https://inside-docupedia.bosch.com/confluence2/display/XCJ6EHW/03.SW+ARC+DDD
+.. _Vio_driver: http://rb-xccp-documentation.apac.bosch.com/middletrim_xccn/components/vio_driver/swcdd/swcdd_02_Introduction_to_the_subsystem.html
+.. _SWCDD_MidTrim_Security: http://rb-xccp-documentation.apac.bosch.com/middletrim_xccn/components/security/swcdd/swcdd_06_High_Level_Design.html#security-overview
+.. _SWCDD_ESM: http://rb-xccp-documentation.apac.bosch.com/middletrim_xccn/components/esm/swcdd/swcdd_06_High_Level_Design.html#rcore-and-acore-based-on-linux-system
+.. _SWCDD_MidTrim_Diagnostic: http://rb-xccp-documentation.apac.bosch.com/middletrim_xccn/components/diagnostic/swcdd/swcdd_06_High_Level_Design.html#high-level-design
+.. _SWCDD_MidTrim_Evm: http://rb-xccp-documentation.apac.bosch.com/middletrim_xccn/components/evm/swcdd/swcdd_06_High_Level_Design.html#high-level-design
+.. _SWCDD_MidTrim_LCM: http://rb-xccp-documentation.apac.bosch.com/middletrim_xccn/components/lcm/swcdd/swcdd_06_High_Level_Design.html#lcm-architecture-overview
+.. _SWCDD_MidTrim_NetCOM: https://inside-docupedia.bosch.com/confluence2/display/XCJ6EHW/01+Netcom+Gateway#id-01NetcomGateway-4.2.SWCDD
+.. _SWCDD_MidTrim_SWUpdate: http://rb-xccp-documentation.apac.bosch.com/middletrim_xccn/components/swupdate/swcdd/swcdd_06_High_Level_Design.html#high-level-design
+.. _SWCDD_MidTrim_Log: http://rb-xccp-documentation.apac.bosch.com/middletrim_xccn/components/logServer/swcdd/swcdd_06_High_Level_Design.html#high-level-design
+.. _SWCDD_MidTrim_VariantService: http://rb-xccp-documentation.apac.bosch.com/middletrim_xccn/components/variant-service/swcdd/swcdd_06_High_Level_Design.html#high-level-design
+.. _SWCDD_MidTrim_Thermal: https://inside-docupedia.bosch.com/confluence2/display/XCJ6EHW/SM13-Temperature+Monitoring#SM13TemperatureMonitoring-SWDD
+.. _SWCDD_MidTrim_EInc: http://rb-xccp-documentation.apac.bosch.com/middletrim_xccn/components/inc/swcdd/swcdd_06_High_Level_Design.html#high-level-design
+.. _SWCDD_MidTrim_SomeIP: http://rb-xccp-documentation.apac.bosch.com/middletrim_xccn/components/someip-gw/swcdd/swcdd_06_High_Level_Design.html#high-level-design
+.. _SWCDD_MidTrim_TimeSync: http://rb-xccp-documentation.apac.bosch.com/middletrim_xccn/components/timesync/swcdd/swcdd_06_High_Level_Design.html#high-level-design
+.. _SWCDD_MidTrim_RTSP: http://rb-xccp-documentation.apac.bosch.com/middletrim_xccn/components/rtsp/swcdd/swcdd_06_High_Level_Design.html#high-level-design
+

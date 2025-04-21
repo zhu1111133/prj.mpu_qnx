@@ -1,6 +1,6 @@
 .. include:: common_includes.txt
 
-.. _swad-section-architectural-design:
+.. _swad-safety-architectural-design:
 
 Safety
 ====================
@@ -13,56 +13,63 @@ Safety
     meets the technical and the business expectations. Identifies the
     fundamental subsystems, components and their relationships.
 
-BOSCH FUSA
------------------
-
 .. Tip::
 
     TODO
 
-Monitor
-~~~~~~~~~~~~~~~~~
+Monitoring
+------------------
 
-**SW supervision**
+SW supervision
+~~~~~~~~~~~~~~~~~~~
 
  (1) Alive supervision
  (2) deadline supervision
  (3) logical supervision
  (4) Process integrity check
 
-**peripherals monitoring**
+Peripherals Monitoring
+~~~~~~~~~~~~~~~~~~~~~~~
 
- (1) Image chain
+Image chain
+**************
 
-   defines
+POC PMIC
+^^^^^^^^^^^^^^^
 
- (2) Power supplier
- (3) DDR 
+Deserilizer 
+^^^^^^^^^^^^^^^
 
-**SOC IP**
+Camera Head
+^^^^^^^^^^^^^^^
 
-J6 Safety Platform
+Communication
+^^^^^^^^^^^^^^^
 
-.. Tip::
 
-    Significant architectural decisions shall be documented in a comprehensible way.
-    Different architectural alternatives need to be evaluated before selecting
-    the preferred one. Explain the problem, the different solutions and
-    their consequences considering
 
-    - Constraints (:ref:`swad-section-constraints`),
-    - Requirements and use-cases (:ref:`swad-section-requirements-and-use-cases`),
-    - Quality attributes (:ref:`swad-quality-attributes`),
-    - Risks (:ref:`swad-architectural-risks`),
-    - Evaluation criteria (:ref:`swad-sw-architecture-evaluation-criteria`)
+Power Supplier
+*****************
 
-    Notice:
-    In preparation of new SW Generations often Decision Templates of
-    alternative architectures or Concept Slides are created. If
-    available, those documents shall be referenced here. A useful
-    decision template is provided here:
-    `Ref_decision_template`_.
+Thermal
+*****************
 
+DDR
+*****************
+
+eMMC/UFS
+*****************
+
+NOR Flash
+*****************
+
+Time Sync
+***************
+
+A-Core IP
+~~~~~~~~~~~~~~~~~~~~~~~
+
+**J6 Safety Platform**
 
 - Concept
 
@@ -91,10 +98,42 @@ L2SS monitoring: running on the MCU safety island with built-in Lockstep, respon
 
 L3SS monitoring: supports recovery of fatal errors by restarting the SoC, and supports external watchdogs to monitor the software running status on the built-in MCU safety island;
 
-**MCU IP**
 
-FFI
-~~~~~~~~~~~~~~~~~
+Monitoring Scope
+*****************
+Below J6 IP provide the HW monitoring, deliver the fault event to R-Core to handle.
+
+**Internal Clock**
+
+**Thermal**
+
+**DMA**
+
+**BPU**
+
+**DDRCTL**
+
+**GPU**
+
+**ISP**
+
+**MMU**
+
+**MIPI**
+
+**PVT**
+
+**eMMC**
+
+**VDSP**
+
+**RTC**
+
+R-Core IP
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Freedom from Interference
+-------------------------------
 
 **SW unit deployment**
 
@@ -109,15 +148,44 @@ FFI
 
 **Schedule prority**
 
-Communication
-**************************
+Comunication & Data Protection
+---------------------------------
+
+CAN E2E
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Eth E2E
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Communication between A-Core and R-Core
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Peripheral E2E
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Critical Data Storage
+~~~~~~~~~~~~~~~~~~~~~~~
+
+
+BIST
+---------
+
+A-Core BIST
+~~~~~~~~~~~~~~
+
+R-Core BIST
+~~~~~~~~~~~~~~
+
+Peripheral BIST
+~~~~~~~~~~~~~~~~~
+
 
 Fault event & error handle
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+---------------------------
 
 J6x FuSa diagnostic framework
-******************************
-.. image:: https://inside-docupedia.bosch.com/confluence2/download/attachments/239581416/3-2-1-FuSaDiagnoseSWFrame.jpg?version=2&modificationDate=1734341877864&api=v2
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: https://inside-docupedia.bosch.com/confluence2/download/attachments/239581416/3-2-1-FuSaDiagnoseSWFrame.jpg
 
 The J6X FuSa fault diagnosis driver module is a functional safety executor, which cooperates with the functional safety hardware to ensure the functional safety goals of the J6X SOC. The J6X FuSa software mainly includes: Acore functional safety software, MCU functional safety software and IP Safety Testlib Lib (hereinafter referred to as STL). Their descriptions are as follows:
 
@@ -128,7 +196,7 @@ The J6X FuSa fault diagnosis driver module is a functional safety executor, whic
 (3) IP STL: as the software execution unit of the FuSa function of the IP module.
 
 MCU SafetyLib
-*****************
+~~~~~~~~~~~~~~
 
 **Overview**
 
@@ -143,7 +211,7 @@ MCU SafetyLib is the functional safety center of J6X. Together with Acore FuSa s
 
 
 Acore FuSa
-***************
+~~~~~~~~~~~~~~
 
 **Overview**
 
@@ -156,22 +224,26 @@ Acore functional safety software is the functional safety core of Acore. It coop
 
 .. image:: safety/3-4-1-AcoreFuSa.jpg
 
+Reaction for Fail-Indicate
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Reaction for Fail-Silent
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Reaction for Latent Fault
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ARR
-~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+--------
 
-**QNX**
+QNX
+~~~~~~~~
 
-**Linux**
-
-**Drive OS**
-
-**CUBAS**
-
-**VRTE**
+Linux
+~~~~~~~~
 
 Processing
-~~~~~~~~~~~~~~~~~
+------------
 
 .. tip:: 
 

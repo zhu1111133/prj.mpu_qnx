@@ -11,8 +11,9 @@ SWAD Mid Trim
    swad_03_requirements.rst
    swad_04_testing.rst
    swad_05_architectural_design.rst
+   swad_09_safety.rst
    swad_06_references.rst
    swad_07_contacts.rst
    swad_08_revisions.rst
-   swad_09_safety.rst
+
 
