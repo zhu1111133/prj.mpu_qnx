@@ -15,6 +15,16 @@
                   <CONTEXT-DESCRIPTION>This is HWMonitor context with contextid HWMon</CONTEXT-DESCRIPTION>
                   <CONTEXT-ID>HWMo</CONTEXT-ID>
                 </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_HWMonitor_COM</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>HWMonitor context  COM</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>COM</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_HWMonitor_PIPC</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>HWMonitor context PIPC</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>PIPC</CONTEXT-ID>
+                </DLT-CONTEXT>
               </ELEMENTS>
               <AR-PACKAGES>
                 <AR-PACKAGE>
@@ -146,30 +156,14 @@
                           <SDG GID="VRTE">
                             <SD GID="logTraceMaxFileSize">3000000</SD>
                             <SD GID="maxNoFiles">20</SD>
-                            <SD GID="syncBehavior">ON_SPECIFIC_SIZE</SD>
+                            <SD GID="syncBehavior">ON_MSG</SD>
                             <SD GID="offlineLogstorageOverwriteStrategy">DISCARD_OLD</SD>
-                            <SD GID="specificSize">10000</SD>
                           </SDG>
                         </SDGS>
                       </ADMIN-DATA>
                       <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
                       <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
                       <PATH>/tmp</PATH>
-                    </DLT-LOG-SINK>
-                    <DLT-LOG-SINK>
-                      <SHORT-NAME>Exe_HWMonitor_DLTLogChannel</SHORT-NAME>
-                      <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
-                      <ADMIN-DATA>
-                        <SDGS>
-                          <SDG GID="VRTE">
-                            <SD GID="logTraceMaxFileSize">0</SD>
-                            <SD GID="maxNoFiles">1</SD>
-                            <SD GID="syncBehavior">ON_MSG</SD>
-                          </SDG>
-                        </SDGS>
-                      </ADMIN-DATA>
-                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
-                      <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
                     </DLT-LOG-SINK>
                     <DLT-LOG-SINK>
                       <SHORT-NAME>Exe_HWMonitor_DLTLogChannel_Remote</SHORT-NAME>
@@ -200,17 +194,27 @@
                       <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_HWMonitor</PROCESS-REF>
                     </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
                     <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>Exe_HWMonitor_DLTLogChannel_Proc_Exe_HWMonitor_dltMapping</SHORT-NAME>
+                      <SHORT-NAME>Exe_HWMonitor_DLTLogChannel_Remote_Proc_Exe_HWMonitor_dltMapping</SHORT-NAME>
                       <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_HWMonitor</DLT-CONTEXT-REF>
                       <DLT-LOG-SINK-REFS>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/Exe_HWMonitor_DLTLogChannel</DLT-LOG-SINK-REF>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/Exe_HWMonitor_DLTLogChannel_Remote</DLT-LOG-SINK-REF>
                       </DLT-LOG-SINK-REFS>
                       <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_HWMonitor</PROCESS-REF>
                     </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
                     <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>Exe_HWMonitor_DLTLogChannel_Remote_Proc_Exe_HWMonitor_dltMapping</SHORT-NAME>
-                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_HWMonitor</DLT-CONTEXT-REF>
+                      <SHORT-NAME>Exe_HWMonitor_DLTLogChannel_Proc_Exe_HWMonitor_pipc_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_HWMonitor_PIPC</DLT-CONTEXT-REF>
                       <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/Exe_HWMonitor_DLTLogChannel_file</DLT-LOG-SINK-REF>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/Exe_HWMonitor_DLTLogChannel_Remote</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_HWMonitor</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>Exe_HWMonitor_DLTLogChannel_Proc_Exe_HWMonitor_com_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/W3/DltContext_HWMonitor_COM</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/Exe_HWMonitor_DLTLogChannel_file</DLT-LOG-SINK-REF>
                         <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/W3/DltLogSinks/Exe_HWMonitor_DLTLogChannel_Remote</DLT-LOG-SINK-REF>
                       </DLT-LOG-SINK-REFS>
                       <PROCESS-REF DEST="PROCESS">/RB/VRTE/W3/Processes/Proc_Exe_HWMonitor</PROCESS-REF>

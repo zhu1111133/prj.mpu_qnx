@@ -100,6 +100,8 @@
                       <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_SOMEIP</DLT-CONTEXT-REF>
                       <DLT-LOG-SINK-REFS>
                         <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_someip_domain_gateway_DLTLogChannel</DLT-LOG-SINK-REF>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/someip_domain_gateway_DltLogFile</DLT-LOG-SINK-REF>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/someip_domain_gatewat_DltLogRemote</DLT-LOG-SINK-REF>
                       </DLT-LOG-SINK-REFS>
                       <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</PROCESS-REF>
                     </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
@@ -148,6 +150,51 @@
                 </AR-PACKAGE>
                 <AR-PACKAGE>
                   <SHORT-NAME>DltContextToPortPrototypeMappings</SHORT-NAME>
+                  <ELEMENTS>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>DltContext_SOMEIP_FILE_someip_domain_gateway_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_SOMEIP_COM</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/someip_domain_gateway_DltLogFile</DLT-LOG-SINK-REF>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/someip_domain_gatewat_DltLogRemote</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>DltContext_SOMEIP_REMOTE_someip_domain_gateway_dltMapping</SHORT-NAME>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/someip_domain_gatewat_DltLogRemote</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>DltContext_SOMEIP_GGCR_someip_domain_gateway_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_SOMEIP_GGCR</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/someip_domain_gateway_DltLogFile</DLT-LOG-SINK-REF>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/someip_domain_gatewat_DltLogRemote</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>DltContext_SOMEIP_PIPC_someip_domain_gateway_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_SOMEIP_PIPC</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/someip_domain_gateway_DltLogFile</DLT-LOG-SINK-REF>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/someip_domain_gatewat_DltLogRemote</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>DltContext_SOMEIP_SOIP_someip_domain_gateway_dltMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_SOMEIP_SOIP</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/someip_domain_gateway_DltLogFile</DLT-LOG-SINK-REF>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/DltLogSinks/someip_domain_gatewat_DltLogRemote</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  </ELEMENTS>
                 </AR-PACKAGE>
               </AR-PACKAGES>
             </AR-PACKAGE>
@@ -159,6 +206,63 @@
                   <CONTEXT-DESCRIPTION>DltContext for SOMEIP</CONTEXT-DESCRIPTION>
                   <CONTEXT-ID>pSOM</CONTEXT-ID>
                 </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_SOMEIP_COM</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>DltContext for SOMEIP COM</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>COM</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_SOMEIP_GGCR</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>DltContext for SOMEIP GGCR</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>GGCR</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_SOMEIP_PIPC</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>DltContext for SOMEIP PIPC</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>PIPC</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_SOMEIP_SOIP</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>DltContext for SOMEIP SOIP</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>SOIP</CONTEXT-ID>
+                </DLT-CONTEXT>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>DltLogSinks</SHORT-NAME>
+              <ELEMENTS>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>someip_domain_gateway_DltLogFile</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="offlineLogstorageOverwriteStrategy">DISCARD_OLD</SD>
+                        <SD GID="logTraceMaxFileSize">24000000</SD>
+                        <SD GID="syncBehavior">ON_MSG</SD>
+                        <SD GID="maxNoFiles">20</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                  <PATH>/tmp</PATH>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>someip_domain_gatewat_DltLogRemote</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="logTraceMaxFileSize">0</SD>
+                        <SD GID="maxNoFiles">1</SD>
+                        <SD GID="syncBehavior">ON_MSG</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                </DLT-LOG-SINK>
               </ELEMENTS>
             </AR-PACKAGE>
           </AR-PACKAGES>

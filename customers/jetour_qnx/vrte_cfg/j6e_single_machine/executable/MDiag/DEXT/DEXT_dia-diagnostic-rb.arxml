@@ -67,7 +67,7 @@
                           </DATA-ELEMENTS>
                         </DIAGNOSTIC-PARAMETER>
                       </DATA-ELEMENTS>
-                      <DID-SIZE>61</DID-SIZE>
+                      <DID-SIZE>1</DID-SIZE>
                     </DIAGNOSTIC-DATA-IDENTIFIER>
                     <DIAGNOSTIC-DATA-IDENTIFIER>
                       <SHORT-NAME>DID_FD66_Ethernet_SetIpAddress</SHORT-NAME>
@@ -559,7 +559,7 @@
                             <DIAGNOSTIC-DATA-ELEMENT>
                               <SHORT-NAME>DID_FE01_PARAM_0_DDE_0</SHORT-NAME>
                               <ARRAY-SIZE-SEMANTICS>VARIABLE-SIZE</ARRAY-SIZE-SEMANTICS>
-                              <MAX-NUMBER-OF-ELEMENTS>20</MAX-NUMBER-OF-ELEMENTS>
+                              <MAX-NUMBER-OF-ELEMENTS>100</MAX-NUMBER-OF-ELEMENTS>
                               <SW-DATA-DEF-PROPS>
                                 <SW-DATA-DEF-PROPS-VARIANTS>
                                   <SW-DATA-DEF-PROPS-CONDITIONAL>
@@ -871,7 +871,7 @@
                             <DIAGNOSTIC-DATA-ELEMENT>
                               <SHORT-NAME>DID_FEA2_PARAM_0_DDE_0</SHORT-NAME>
                               <ARRAY-SIZE-SEMANTICS>VARIABLE-SIZE</ARRAY-SIZE-SEMANTICS>
-                              <MAX-NUMBER-OF-ELEMENTS>4</MAX-NUMBER-OF-ELEMENTS>
+                              <MAX-NUMBER-OF-ELEMENTS>100</MAX-NUMBER-OF-ELEMENTS>
                               <SW-DATA-DEF-PROPS>
                                 <SW-DATA-DEF-PROPS-VARIANTS>
                                   <SW-DATA-DEF-PROPS-CONDITIONAL>
@@ -1630,6 +1630,11 @@
                       <SHORT-NAME>RoutineControl_Routine_FE40</SHORT-NAME>
                       <ROUTINE-CONTROL-CLASS-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL-CLASS">/Diagnostics/Dcm/ServiceClasses/RoutineControlClass</ROUTINE-CONTROL-CLASS-REF>
                       <ROUTINE-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/RID_FE40_USS_EOL_Test</ROUTINE-REF>
+                    </DIAGNOSTIC-ROUTINE-CONTROL>
+                    <DIAGNOSTIC-ROUTINE-CONTROL>
+                      <SHORT-NAME>RoutineControl_Routine_FE41</SHORT-NAME>
+                      <ROUTINE-CONTROL-CLASS-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RoutineControlClass</ROUTINE-CONTROL-CLASS-REF>
+                      <ROUTINE-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/RID_FE41</ROUTINE-REF>
                     </DIAGNOSTIC-ROUTINE-CONTROL>
                   </ELEMENTS>
                 </AR-PACKAGE>
@@ -3923,6 +3928,75 @@
                             </DATA-ELEMENTS>
                           </DIAGNOSTIC-PARAMETER>
                         </REQUESTS>
+                      </START>
+                    </DIAGNOSTIC-ROUTINE>
+                    <DIAGNOSTIC-ROUTINE>
+                      <SHORT-NAME>RID_FE41</SHORT-NAME>
+                      <ID>65089</ID>
+                      <REQUEST-RESULT>
+                        <SHORT-NAME>Routine_FE41_ReqResult</SHORT-NAME>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Comb_Supplier</ACCESS-PERMISSION-REF>
+                        <RESPONSES>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_FE41_ReqResult_Res_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>VARIABLE-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>150</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/Diagnostics/Common/BaseTypes/uint8_opaq</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </RESPONSES>
+                      </REQUEST-RESULT>
+                      <START>
+                        <SHORT-NAME>Routine_FE41_Start</SHORT-NAME>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Comb_Supplier</ACCESS-PERMISSION-REF>
+                        <REQUESTS>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_FE41_Start_Req_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>2</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/Diagnostics/Common/BaseTypes/uint8_opaq</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </REQUESTS>
+                        <RESPONSES>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_FE41_Start_Res_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>VARIABLE-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>100</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/Diagnostics/Common/BaseTypes/uint8_opaq</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </RESPONSES>
                       </START>
                     </DIAGNOSTIC-ROUTINE>
                   </ELEMENTS>
@@ -8010,6 +8084,15 @@
                 <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
                   <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostics/Common/mapping/DiagnosticServiceGenericMapping_UssEoLTest</DIAGNOSTIC-COMMON-ELEMENT-REF>
                 </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+                <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+                  <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/RID_FE41</DIAGNOSTIC-COMMON-ELEMENT-REF>
+                </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+                <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+                  <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_FE41</DIAGNOSTIC-COMMON-ELEMENT-REF>
+                </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+                <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+                  <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostics/Common/mapping/DiagnosticServiceGenericMapping_FE41</DIAGNOSTIC-COMMON-ELEMENT-REF>
+                </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               </ELEMENTS>
               <SERVICE-TABLES>
                 <DIAGNOSTIC-SERVICE-TABLE-REF-CONDITIONAL>
@@ -9375,6 +9458,16 @@
                 <DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
                   <SHORT-NAME>DiagnosticServiceGenericMapping_UssEoLTest</SHORT-NAME>
                   <DIAGNOSTIC-SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_FE40</DIAGNOSTIC-SERVICE-INSTANCE-REF>
+                  <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/W3/Executables/Exe_MDiag/Exe_MDiag_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/RB/VRTE/W3/Compositions/Exe_MDiag_Composition/rbDiag</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/Pt/Diag/Components/rbDiag/PP_DIAG_RID</TARGET-P-PORT-PROTOTYPE-REF>
+                  </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                  <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/W3/ProcessDesigns/Proc_Exe_MDiag_PD</PROCESS-REF>
+                </DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
+                <DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
+                  <SHORT-NAME>DiagnosticServiceGenericMapping_FE41</SHORT-NAME>
+                  <DIAGNOSTIC-SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_FE41</DIAGNOSTIC-SERVICE-INSTANCE-REF>
                   <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
                     <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/W3/Executables/Exe_MDiag/Exe_MDiag_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
                     <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/RB/VRTE/W3/Compositions/Exe_MDiag_Composition/rbDiag</CONTEXT-COMPONENT-PROTOTYPE-REF>

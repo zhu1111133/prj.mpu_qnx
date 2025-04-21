@@ -103,8 +103,9 @@ file(GLOB_RECURSE OTA_CLIENT "${EXECUTION_TARGET_PREFIX}/executable/otaclient/*.
 file(GLOB_RECURSE SECM "${EXECUTION_TARGET_PREFIX}/executable/sec_manager/*.arxml")
 #include the machine manifest, machine states, prp software cluster
 file(GLOB_RECURSE M_BASE  "${EXECUTION_TARGET_PREFIX}/machine_manifest/*.arxml")
-file(GLOB_RECURSE COMMON "${RB_CFG_PATH}/instances/SWTestInjct_ServiceInstanceManifest.arxml")
+file(GLOB_RECURSE COMMON "${EXECUTION_TARGET_PREFIX}/instances/SWTestInjct_ServiceInstanceManifest.arxml")
 file(GLOB_RECURSE INTERFACES_ALL "${EXECUTION_TARGET_PREFIX}/interfaces/*.arxml")
+file(GLOB_RECURSE SPECIFIC_INTERFACES "${RB_CFG_PATH}/j6e_single_machine/specific_interfaces/evm_types.arxml")
 file(GLOB_RECURSE PKG_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/pkg_manager/*.arxml")
 file(GLOB_RECURSE VPKG_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/vpkg_manager/*.arxml")
 file(GLOB_RECURSE FLASH_ADAPTER "${EXECUTION_TARGET_PREFIX}/executable/flash_adapter/*.arxml")
@@ -119,7 +120,7 @@ file(GLOB_RECURSE DV_DIAG "${EXECUTION_TARGET_PREFIX}/executable/dv_service/*.ar
 #remove all arxml files from stm-aap-state-manager-project
 # This is VERY project specific!
 #set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON} ${INTERFACES_ALL} ${SAMPLEAPP} ${IT_UsrDocMethod} ${MDIAG} ${ESM} ${ESMTEST} ${EVM} ${EVMTest} ${EINC_SERVER} ${LCM} ${APP_MONITOR} ${Timesync} ${Thermal} ${LogServer} ${VARIANT} ${OTA_CLIENT} ${VEHICLE_DRIVER} ${VEHICLE_STATE_MANAGER} ${DSSAD} ${SECM} ${SOMEIP_ETS} ${PKG_MANAGER} ${VPKG_MANAGER} ${FLASH_ADAPTER} ${FDBUS} ${PESME} ${HWMONITOR} ${PESME_IF} ${DV_DIAG})
-set (APPS_ARXML ${PLATFORM} ${PLATFORM_LOG} ${PERSIST} ${M_BASE} ${COMMON} ${LogServer} ${INTERFACES_ALL} ${ESM} ${ESMTEST} ${MDIAG} ${EVM} ${EVMTest} ${OTA_CLIENT} ${Timesync}  ${SECM} ${EINC_SERVER} ${VARIANT} ${PKG_MANAGER} ${VPKG_MANAGER} ${FLASH_ADAPTER} ${APP_MONITOR} ${HWMONITOR} ${FDBUS} ${LCM} ${PESME} ${PESME_IF} ${DV_DIAG} ${PHM_CFG})
+set (APPS_ARXML ${PLATFORM} ${PLATFORM_LOG} ${PERSIST} ${M_BASE} ${COMMON} ${LogServer} ${INTERFACES_ALL} ${SPECIFIC_INTERFACES} ${ESM} ${ESMTEST} ${MDIAG} ${EVM} ${EVMTest} ${OTA_CLIENT} ${Timesync}  ${SECM} ${EINC_SERVER} ${VARIANT} ${PKG_MANAGER} ${VPKG_MANAGER} ${FLASH_ADAPTER} ${APP_MONITOR} ${HWMONITOR} ${FDBUS} ${LCM} ${PESME} ${PESME_IF} ${DV_DIAG} ${PHM_CFG})
 
 #list(REMOVE_ITEM APPS_ARXML "${ROOT_PROJECT_PATH}/com/vrte/interfaces/PHMContributions_W3_Master.arxml")
 #list(REMOVE_ITEM APPS_ARXML "${ROOT_PROJECT_PATH}/com/vrte/interfaces/PhmRecoveryNotificationMapping_W3_Master.arxml")
@@ -169,7 +170,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     )
     add_dependencies(ecu_cfg_build  ${dsomeip_lib_name})
 
-    set(flatcfg_lib flatcfg_com_lib)
+    set(flatcfg_lib flatcfg_comclient_lib)
     vrteb_generate_ecucfg(
         OUTDIR ${CMAKE_CURRENT_BINARY_DIR}/
         ECUCFG_LIB ${flatcfg_lib}
@@ -312,6 +313,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
         ECUCFG_LIB ${flatcfg_dia_lib}
         ARXML ${arxml}
       	TOOL_CMD_OPTIONS "--fbjson"
+        TOOL_OPTIONS "-ic" "TPS_MANI_CONSTR_10062"
         VERBOSE
         #DISABLEFLATC
         DISABLEDEFAULTFLATCFLAGS
@@ -332,6 +334,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
         ECUCFG_LIB ${flatcfg_rbdia_lib}
         ARXML ${arxml}
         VERBOSE
+        TOOL_OPTIONS "-ic" "TPS_MANI_CONSTR_10062"
         TOOL_CMD_OPTIONS "--fbjson"
         #DISABLEFLATC
         DISABLEDEFAULTFLATCFLAGS
@@ -501,8 +504,12 @@ install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/flatc/prp_class1_swcl/
 install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/flatc/prp_class1_swcl/
         DESTINATION ${INSTALL_PATH}/opt/vrte/rb-com/etc/ecu-cfg/
         FILES_MATCHING
-        PATTERN "com__SWCL_1_flatcfg.bin"
         PATTERN "log_someip_domain_gateway__prp_class1_SWCL_flatcfg.bin")
+
+install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/flatc/
+        DESTINATION ${INSTALL_PATH}/opt/vrte/rb-com/etc/ecu-cfg/
+        FILES_MATCHING
+        PATTERN "com__SWCL_1_flatcfg.bin")
 	
 install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/dsomeip/
         DESTINATION ${INSTALL_PATH}/opt/vrte/rb-com/etc/ecu-cfg/
@@ -567,6 +574,7 @@ install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/flatc/prp_class1_swcl/
        PATTERN "log_proc_exe_hwmonitor__prp_class1_SWCL_flatcfg.bin"
        PATTERN "str_proc_exe_hwmonitor__prp_class1_SWCL_flatcfg.bin"
        PATTERN "phm_proc_exe_hwmonitor__prp_class1_SWCL_flatcfg.bin"
+       PATTERN "comclient_proc_exe_hwmonitor__prp_class1_SWCL_flatcfg.bin"
        )
 
 # Install dvServer generated files to the correct location

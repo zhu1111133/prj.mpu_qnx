@@ -32,7 +32,7 @@
                             <SDG-CAPTION>
                               <SHORT-NAME>Watchdog_0</SHORT-NAME>
                             </SDG-CAPTION>
-                            <SD GID="deviceFilePath">/dev/watchdog0</SD>
+                            <SD GID="deviceFilePath">/dev/watchdog4</SD>
                             <SD GID="maxTimeout">645</SD>
                             <SD GID="requireMagicClose">true</SD>
                             <SD GID="deactivateOnShutdown">true</SD>

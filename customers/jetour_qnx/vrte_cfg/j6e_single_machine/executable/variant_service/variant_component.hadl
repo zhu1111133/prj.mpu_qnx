@@ -201,7 +201,7 @@ package rb.vrte{
             sensor_xxtrinsic           = [0,0]
             online_sensor_xxtrinsic    = [0,0]
             //imu data
-            imu_code                   = 0
+            imu_code                   = 3
             imu_roll                   = 0.0
             imu_pitch                  = 0.0
             imu_yaw                    = 0.0
