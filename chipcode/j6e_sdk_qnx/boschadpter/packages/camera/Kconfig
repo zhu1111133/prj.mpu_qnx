@@ -2,12 +2,12 @@ menu "camera"
 
 config HB_PKG_CAMERA
     depends on HB_COMP_VRTES
-    select HB_PKG_LIBDRM
+    # select HB_PKG_LIBDRM
     select HB_PKG_LIBHBMEM
-    select HB_PKG_LIBGLM
+    # select HB_PKG_LIBGLM
     select HB_PKG_LIBGPU
-    select HB_PKG_LIBWAYLAND
-    select HB_PKG_WAYLAND_PROTOCOLS_DEV
+    # select HB_PKG_LIBWAYLAND
+    # select HB_PKG_WAYLAND_PROTOCOLS_DEV
     select HB_PKG_LIBDISP
     select HB_PKG_LIBVIO
     bool "Build package camera"

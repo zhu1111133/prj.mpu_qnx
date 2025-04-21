@@ -32,7 +32,7 @@ source "boschadpter/packages/hwmonitor/Kconfig"
 
 source "boschadpter/packages/dvdiag/Kconfig"
 
-#source "boschadpter/packages/camera/Kconfig"
+source "boschadpter/packages/camera/Kconfig"
 
 source "boschadpter/packages/hbmdecrypt/Kconfig"
 

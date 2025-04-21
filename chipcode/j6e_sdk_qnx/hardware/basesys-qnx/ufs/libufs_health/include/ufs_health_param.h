@@ -163,8 +163,8 @@ struct attr_fields {
 	char *name;
 	char *desc;
 	enum field_width width_in_bytes;
-	enum access_type acc_type;
-	enum acc_mode acc_mode;
+	int acc_type;
+	int acc_mode;
 	enum attr_level device_level;	
 	void (*info)(void*,void*,void*,void*);
 };
@@ -173,8 +173,8 @@ struct attr_fields {
 struct flag_fields {
 	char *name;
 	char *desc;
-	enum access_type acc_type;
-	enum acc_mode acc_mode;
+	int acc_type;
+	int acc_mode;
 	enum attr_level device_level;	
 	void (*info)(void*,void*,void*,void*);
 };

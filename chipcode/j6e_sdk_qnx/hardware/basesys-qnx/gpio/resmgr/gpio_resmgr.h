@@ -63,7 +63,7 @@ typedef struct child_irq {
 typedef struct gpio_res {
 	struct list_head list;
 	osal_spinlock_t  bank_lock;
-	uint32_t    		base;
+	uint64_t    		base;
 	uint32_t			gpio_nr;
 	uint32_t            size;
 	uint32_t            irq;

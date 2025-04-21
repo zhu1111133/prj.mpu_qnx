@@ -278,3 +278,20 @@ int32_t hb_des_get_error_info(uint32_t const index,
     status = hb_vin_get_des_error_info(index, (void*)deserializerErrorInfo, (void*)isRemoteError, (void*)linkErrorMask);
     return status;
 }
+
+/**
+ * @brief Get generic deserializer gpio level
+ *
+ * @param[out] deserializerPinState     Buffer to populate with deserializer Pin level
+ */
+int32_t hb_des_get_pin_state(void *const deserializerPinState)
+{
+    int32_t status = HB_VIO_NO_ERR;
+
+    if(deserializerPinState == NULL) {
+        return -HB_VIO_NULL_POINTER;
+    }
+
+    status = hb_vin_get_des_pin_state((void*)deserializerPinState);
+    return status;
+}

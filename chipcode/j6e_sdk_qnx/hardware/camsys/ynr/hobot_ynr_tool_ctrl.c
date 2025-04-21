@@ -520,7 +520,7 @@ int32_t ynr_set_device_noise_reduction_parameter(u32 flow_id, u32 slave_mode,
 	osal_atomic_set(&subdev->shd_updated, (int32_t)m_choose);
 	vio_x_barrier_irqr(subdev, flags);
 
-	ynr_info("[C%d] nr2d_en %d, nr3d_en %d\n", subdev->ctx_id, data->ch0_nr2d_en, data->ch0_nr3d_en);
+	ynr_dbg("[C%d] nr2d_en %d, nr3d_en %d\n", subdev->ctx_id, data->ch0_nr2d_en, data->ch0_nr3d_en);
 
 	show_channel_data(data);
 	return ret;

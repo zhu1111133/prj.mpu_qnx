@@ -118,5 +118,15 @@ int32_t hb_vin_get_des_error_info(uint32_t const index,
                               void *const linkErrorMask);
 
 
+/**
+ * @brief Get generic deserializer pin level
+ * This method queries the driver for detailed error information and populates a provided buffer
+ * for the deserializer associated with the device index.
+ * The contents, size written, and order are determined by the driver.
+ *
+ * @param[out] deserializerPinState    Buffer to populate with deserializer Pin level
+ */
+int32_t hb_vin_get_des_pin_state(void *const deserializerPinState);
+
 //---------------------------------------------------------
 #endif // J6_BOSCH_VIN_INTERFACE_H

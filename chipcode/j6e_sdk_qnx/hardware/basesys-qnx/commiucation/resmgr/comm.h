@@ -4,6 +4,7 @@
 #include <sys/resmgr.h>
 #include <sys/dispatch.h>
 #include <sys/slog2.h>
+#include <sys/ioctl.h>
 
 #define SHARE_MEM_BASE (0x0CDD7200)
 #define SHARE_MEM_LEN (0x20)
@@ -36,8 +37,8 @@ typedef struct qnx_cdev_comm
 typedef struct comm_device
 {
     struct qnx_cdev_comm cdev;
-    volatile char *str;
-    void *comm_base;
+    void *str;
+    uint64_t comm_base;
     char *dev_name;
     uint32_t size;
     slog2_buffer_set_config_t buffer_config;

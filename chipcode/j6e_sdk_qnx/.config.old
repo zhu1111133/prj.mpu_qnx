@@ -261,7 +261,8 @@ export HB_PKG_UBOOT_PATH="uboot"
 #
 # optee
 #
-# export HB_PKG_OPTEE is not set
+export HB_PKG_OPTEE=y
+export HB_PKG_OPTEE_PATH="optee"
 
 #
 # kernel
@@ -325,6 +326,12 @@ export HB_PKG_LIBVPFHL_PATH="hbre/camsys/libvpfhl"
 #
 export HB_PKG_HRUT_REMOTEPROC=y
 export HB_PKG_HRUT_REMOTEPROC_PATH="hbre/hbutils/hrut_remoteproc_timesync"
+
+#
+# mcu_shell
+#
+export HB_PKG_MCU_SHELL=y
+export HB_PKG_MCU_SHELL_PATH="hbre/hbutils/mcu_shell"
 
 #
 # bpu_group_ratio
@@ -1257,6 +1264,16 @@ export HB_PKG_DVDIAG_DEV_DEB=y
 export HB_PKG_DVDIAG_RUNTIME_DEB=y
 # export HB_PKG_DVDIAG_SRC_TAR is not set
 export HB_PKG_DVDIAG_PATH="boschadpter/packages/dvdiag"
+
+#
+# camera
+#
+export HB_PKG_CAMERA=y
+export HB_PKG_CAMERA_VERSION="1.0.0"
+export HB_PKG_CAMERA_DEV_DEB=y
+export HB_PKG_CAMERA_RUNTIME_DEB=y
+# export HB_PKG_CAMERA_SRC_TAR is not set
+export HB_PKG_CAMERA_PATH="boschadpter/packages/camera"
 
 #
 # hbmdecrypt

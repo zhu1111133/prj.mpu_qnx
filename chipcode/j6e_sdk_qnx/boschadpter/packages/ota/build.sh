@@ -49,6 +49,7 @@ function post_build() {
 	mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/flashadapter/bin/
 	mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/swupdate/
 	mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/liteapp/
+    mkdir -p ${TARGET_DEPLOY_DIR}/recoverytool
 
 	cp -rf ${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/otaclient/bin/*  ${RB_INSTALL_PATH}/opt/app/otaclient/bin/
 	cp -rf ${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/vpkgmanager/bin/*  ${RB_INSTALL_PATH}/opt/app/vpkgmanager/bin/
@@ -56,6 +57,7 @@ function post_build() {
 	cp -rf ${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/flashadapter/bin/*  ${RB_INSTALL_PATH}/opt/app/flashadapter/bin/
 	cp -rf ${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/swupdate/*  ${RB_INSTALL_PATH}/opt/app/swupdate/
 	cp -rf ${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/liteapp/*  ${RB_INSTALL_PATH}/opt/app/liteapp/
+    cp -rf ${OUT_DIR}/_bin_$VRTEB_ARCH/recoverytool/*  ${RB_INSTALL_PATH}/recoverytool/
 }
 
 setup_env

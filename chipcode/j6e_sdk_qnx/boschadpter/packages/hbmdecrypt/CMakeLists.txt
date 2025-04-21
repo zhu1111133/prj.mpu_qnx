@@ -44,7 +44,7 @@ set(INSTALL_PATH ".")
 message(STATUS ">>>> INSTALL_PATH:                     ${INSTALL_PATH}")
 message(STATUS ">>>> CUSTOMER_VARIANT:                 ${CUSTOMER_VARIANT}")
 
-add_subdirectory(${ROOT_PROJECT_PATH}/system/security/platform_qnx/ViPER_decryption_api hbmdecrypt)
+add_subdirectory(${ROOT_PROJECT_PATH}/system/security/platform/ViPER_decryption_api hbmdecrypt)
 
 
 

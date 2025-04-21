@@ -32,7 +32,7 @@
     PATH=/proc/boot:/bin:/usr/bin:/usr/photon/bin:/opt/bin:/sbin:/usr/sbin:/usr/lib:/tmp:/etc:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin:/app/bin:/system/etc
     # [+raw]
     LD_LIBRARY_PATH=/proc/boot:/lib:/usr/lib:/lib/dll:/opt/lib:/usr/photon/lib:/usr/lib:/tmp:/etc:/system/lib:/system/usr/lib:/system/lib/dll:/lib/dll/pci:/system/etc
-	procnto-smp-instr -v -m~r
+	procnto-smp-instr -v -mr
 }
 
 [+script] .script = {
@@ -383,7 +383,7 @@ fi
 [uid=0 gid=0 perms=4755] /usr/sbin/traceroute6=traceroute6
 
 /etc/dhcpcd.conf=../../../install/etc/dhcpcd.conf
-/etc/resolv.conf=../../../install/etc/resolv.conf
+/etc/resolv.conf=../../../install/etc/eth/resolv.conf
 /etc/hosts=../../../install/etc/hosts
 /etc/netconfig=../../../install/etc/netconfig
 /etc/protocols=../../../install/etc/protocols

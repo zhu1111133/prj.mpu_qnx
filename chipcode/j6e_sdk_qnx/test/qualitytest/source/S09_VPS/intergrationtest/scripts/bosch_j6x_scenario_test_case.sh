@@ -231,6 +231,17 @@ elif test "$first_arg" == "4V_4xOVX3C_RX1_SYNC_with_pipe_Jetour_midtrim"; then
 	-r 1000 -d ${p_dump} -S 1 -e 0 -M 15 \
 	--gtest_filter=VpmScenarioTest.multi_streams_pym
 	fi
+elif test "$first_arg" == "4V_4xOVX3J_RX1_SYNC_with_pipe_Zeekr_Desay_midtrim"; then
+	cam_json="/system/tools/S09_VPS/4V_4xOVX3J_RX1_SYNC_with_pipe_Zeekr_Desay_midtrim/hb_j6dev.json"
+	vpm_json="/system/tools/S09_VPS/4V_4xOVX3J_RX1_SYNC_with_pipe_Zeekr_Desay_midtrim/vpm_config.json"
+	if [ "$second_arg" != "n"  ] && [ "$second_arg" != "a"  ] && [ "$second_arg" != "p"  ]  ; then
+	echo "Run $first_arg"
+	func_parse_params "-r=30" "-d=0" "$@"
+	${COMMON_DIR}vpm_gtest -v ${vpm_json}  \
+	-c ${cam_json}  \
+	-r 1000 -d ${p_dump} -S 1 -e 0 -M 15 \
+	--gtest_filter=VpmScenarioTest.multi_streams_pym
+	fi
 #Jetour 3v sensor case： 3V_2xOVX8B_1xOVX3C_RX0_SYNC
 elif test "$first_arg" == "3V_2xOVX8B_1xOVX3C_RX0_SYNC_with_pipe_Jetour_midtrim"; then
 	cam_json="/system/tools/S09_VPS/3V_2xOVX8B_1xOVX3C_RX0_SYNC_with_pipe_Jetour_midtrim/hb_j6dev.json"
@@ -467,9 +478,9 @@ elif test "$first_arg" == "11V_2xOVX8D_1xOVX3C_RX0_4xOVX3C_RX1_4xOVX3J_RX4_SYNC_
 	-r 1000 -d ${p_dump} -S 1 -e 0 -M 2047 -k 0 \
 	--gtest_filter=VpmScenarioTest.multi_streams_pym
 	fi
-elif test "$first_arg" == "11V_2xIMX728_1xOVX3J_RX0_4xOVX3C_RX1_4xOVX3J_RX4_SYNC_with_pipe_Zeekr_Desay_midtrim"; then
-	cam_json="/system/tools/S09_VPS/11V_2xIMX728_1xOVX3J_RX0_4xOVX3C_RX1_4xOVX3J_RX4_SYNC_with_pipe_Zeekr_Desay_midtrim/hb_j6dev.json"
-	vpm_json="/system/tools/S09_VPS/11V_2xIMX728_1xOVX3J_RX0_4xOVX3C_RX1_4xOVX3J_RX4_SYNC_with_pipe_Zeekr_Desay_midtrim/vpm_config.json"
+elif test "$first_arg" == "11V_2xIMX728_1xOVX3J_RX0_4xOVX3J_RX1_4xOVX3J_RX4_SYNC_with_pipe_Zeekr_Desay_midtrim"; then
+	cam_json="/system/tools/S09_VPS/11V_2xIMX728_1xOVX3J_RX0_4xOVX3J_RX1_4xOVX3J_RX4_SYNC_with_pipe_Zeekr_Desay_midtrim/hb_j6dev.json"
+	vpm_json="/system/tools/S09_VPS/11V_2xIMX728_1xOVX3J_RX0_4xOVX3J_RX1_4xOVX3J_RX4_SYNC_with_pipe_Zeekr_Desay_midtrim/vpm_config.json"
 	if [ "$second_arg" != "n"  ] && [ "$second_arg" != "a"  ] && [ "$second_arg" != "p"  ]  ; then
 	echo "Run $first_arg"
 	func_parse_params "-r=30" "-d=0" "$@"

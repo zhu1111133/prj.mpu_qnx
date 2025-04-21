@@ -9,6 +9,7 @@ from getpass import getpass
 from enum import Enum
 import configparser
 import logging
+import subprocess
 
 class SigKey_use_case_id(str, Enum):
     """Supported SigKey  Id."""
@@ -108,3 +109,45 @@ def do_ecdsa_sign_kms(buf,sha_str, key_use_case_id: SigKey_use_case_id):
     #signature_ef_hex=signature_ef.hex()
     #print("sig ef:", signature_ef_hex)
     return signature_ef
+
+def get_pub_key_by_KeyId(key_use_case_id: SigKey_use_case_id):
+    # Create signer instance
+    smart_card_pin = ""
+    if key_use_case_id in ("ia_sign", "ota_sign"):
+        try:
+            sig_keyinfo = get_key_values("sign_keyinfo")
+            key_id = sig_keyinfo[key_use_case_id]
+
+            smcard_cfg = get_key_values("smartcard_info")
+            smart_card_pin = smcard_cfg["smartcard_pw"]
+
+            print(f"Get cert: {key_id}, {key_use_case_id}")
+            #print("smc_pin:", smart_card_pin)
+            #print dest file path for the use case key
+            prj_root_dir=os.getenv('SRC_BUILD_TOOLS_DIR')
+            dest_folder_pub_key=prj_root_dir+"/hobot_tools/keyimage_tools/ecc/"
+            os.makedirs('dest_folder_pub_key', exist_ok=True)
+        except (KeyError, FileNotFoundError) as e:
+            print(e)
+            sys.exit("sig key in key cfg error")
+    else:
+        print("key use case id out of range")
+        sys.exit("sign key use case out of range")
+
+    # Initilize KMS
+    kms = proxy.SigningProxy()
+    # Set Smartcard PIN
+    kms.set_pin(smart_card_pin)
+    sha_str="sha256"
+    signer = KmsEcdsaSigner(key_id=int(key_id), hash_algo=sha_str.upper())
+    # get pem encoded cert
+    cert_pem_encoded = signer.get_public_cert()
+    logging.info("cert gotten:")
+    with open(dest_folder_pub_key + 'EC_P256_for_host_secureboot_verity_cert_kms.crt', 'wb') as pem_file:
+        pem_file.write(cert_pem_encoded)
+    with open(dest_folder_pub_key + 'EC_P256_for_host_secureboot_verity_cert_kms.crt', 'rb') as pem_file:
+        content = pem_file.read()
+        print(content.decode('utf-8'))
+    command = ["openssl", "x509", "-in", dest_folder_pub_key + 'EC_P256_for_host_secureboot_verity_cert_kms.crt', "-pubkey", "-noout"]
+    with open(dest_folder_pub_key + 'EC_P256_for_host_secureboot_verity_pub_kms.pem', "w") as outfile:
+        subprocess.run(command, stdout=outfile, check=True)

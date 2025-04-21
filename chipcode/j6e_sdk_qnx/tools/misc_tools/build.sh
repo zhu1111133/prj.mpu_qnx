@@ -16,6 +16,8 @@ function mk_kds
         if [ "$HR_BASE_BOARD_TYPE" = "zeekr" ]; then
             cpfiles ${SRC_PATH}/mcu_kds_tools/kds_brdid_52.img ${PRODUCT_IMAGE_DIR}/mcu_kds
             cpfiles ${SRC_PATH}/mcu_kds_tools/kds_brdid_54.img ${PRODUCT_IMAGE_DIR}/mcu_kds
+            cpfiles ${SRC_PATH}/mcu_kds_tools/kds_brdid_52_kms.img ${PRODUCT_IMAGE_DIR}/mcu_kds
+            cpfiles ${SRC_PATH}/mcu_kds_tools/kds_brdid_54_kms.img ${PRODUCT_IMAGE_DIR}/mcu_kds
         else
             cpfiles ${SRC_PATH}/mcu_kds_tools/kds_brdid_00.img ${PRODUCT_IMAGE_DIR}/mcu_kds
             cpfiles ${SRC_PATH}/mcu_kds_tools/kds_brdid_44.img ${PRODUCT_IMAGE_DIR}/mcu_kds
@@ -35,10 +37,10 @@ function mk_kds
             cpfiles ${SRC_PATH}/mcu_kds_tools/kds_brdid_4D_kms.img ${PRODUCT_IMAGE_DIR}/mcu_kds
             cpfiles ${SRC_PATH}/mcu_kds_tools/kds_brdid_4E_kms.img ${PRODUCT_IMAGE_DIR}/mcu_kds
             cpfiles ${SRC_PATH}/mcu_kds_tools/kds_brdid_4F_kms.img ${PRODUCT_IMAGE_DIR}/mcu_kds
+            cpfiles ${SRC_PATH}/mcu_kds_tools/kds_brdid_53_kms.img ${PRODUCT_IMAGE_DIR}/mcu_kds
         fi
         cpfiles ${SRC_PATH}/mcu_kds_tools/dfu_flash_disk_secure.bat ${PRODUCT_IMAGE_DIR}/mcu_kds
         cpfiles ${SRC_PATH}/mcu_kds_tools/dfu_flash_kds_nvm_secure.bat ${PRODUCT_IMAGE_DIR}/mcu_kds
-        
         cpfiles ${SRC_PATH}/mcu_kds_tools/dfu_flash_disk_secure.sh ${PRODUCT_IMAGE_DIR}/mcu_kds
         cpfiles ${SRC_PATH}/mcu_kds_tools/dfu_flash_kds_nvm_secure.sh ${PRODUCT_IMAGE_DIR}/mcu_kds
         cpfiles ${SRC_PATH}/mcu_kds_tools/dfu_flash_disk_secure_ohp.bat ${PRODUCT_IMAGE_DIR}/mcu_kds

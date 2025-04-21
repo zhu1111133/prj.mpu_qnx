@@ -197,7 +197,7 @@ export HB_PKG_UBOOT_PATH="uboot"
 #
 # optee
 #
-export HB_PKG_OPTEE=n
+export HB_PKG_OPTEE=y
 export HB_PKG_OPTEE_PATH="optee"
 
 #

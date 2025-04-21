@@ -16,7 +16,7 @@ message(STATUS ">>>> CMAKE_VERSION:                     ${CMAKE_VERSION}")
 message(STATUS ">>>> ------------------------------------------")
 message(STATUS ">>>>                                           ")
 
-
+set(CMAKE_EXPORT_COMPILE_COMMANDS 1)
 set(DEBUG_SYMBOLS_POSTFIX "")
 set(STRIPPED_TARGET_POSTFIX "")
 
@@ -52,7 +52,7 @@ endif()
 
 if(${TARGET} STREQUAL "QNX")
 add_definitions(-DQNX_ENABLED )
-add_compile_options( -fpermissive)
+#add_compile_options( -fpermissive)
   message(STATUS "HR_TARGET ${TARGET}")
 endif()
 
@@ -77,5 +77,9 @@ add_subdirectory(${ROOT_PROJECT_PATH}/system/diag/jetour diag_prj)
 elseif(${CUSTOMER_VARIANT} STREQUAL "zeekr_qnx")
 
 add_subdirectory(${ROOT_PROJECT_PATH}/system/diag/zeekr diag_prj)
+
+elseif(${CUSTOMER_VARIANT} STREQUAL "lynkco_qnx")
+
+add_subdirectory(${ROOT_PROJECT_PATH}/system/diag/lynkco diag_prj)
 
 endif()

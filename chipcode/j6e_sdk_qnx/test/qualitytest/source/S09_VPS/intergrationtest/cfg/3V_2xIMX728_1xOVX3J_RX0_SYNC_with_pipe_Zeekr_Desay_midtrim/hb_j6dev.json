@@ -15,6 +15,7 @@
 	},
     "port_4": {
         "sensor_name": "ovx3jstd",
+        "calib_lname": "lib_OX3C_H100_JetourD01.so",
         "serial_addr": "0x43",
         "sensor_addr": "0x13",
         "eeprom_addr": "0x53",
@@ -23,7 +24,7 @@
         "width": 1920,
         "height": 1536,
         "extra_mode": 2,
-        "config_index": 512,
+        "config_index": 16896,
         "deserial_index": 0,
         "deserial_port": 2
     },

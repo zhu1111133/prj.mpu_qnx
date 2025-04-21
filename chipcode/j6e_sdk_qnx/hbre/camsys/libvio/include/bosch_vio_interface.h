@@ -243,6 +243,16 @@ int32_t hb_des_get_error_info(uint32_t const index,
                               uint8_t *isRemoteError,
                               uint8_t *linkErrorMask);
 
+
+/**
+ * @brief Get generic deserializer error information
+ * This method queries the driver for detailed error information and populates a provided buffer
+ * for the deserializer associated with the device index.
+ * The contents, size written, and order are determined by the driver.
+ *
+ * @param[out] deserializerPinState     Buffer to populate with deserializer Pin level
+ */
+int32_t hb_des_get_pin_state(void *const deserializerPinState);
 #ifdef __cplusplus
 }
 #endif

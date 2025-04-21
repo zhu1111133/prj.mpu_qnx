@@ -167,7 +167,7 @@ function build_docker()
 	export uid="${UID}"
 	proj_dir="${HR_TOP_DIR##*/}"
 
-	export container_name="${username}_${proj_dir}"
+	export container_name="${username}_${proj_dir}_$(openssl rand -hex 3)"
 
 	docker_img="${DOCKER_IMG}"
 
@@ -211,7 +211,8 @@ function build_docker()
 		[[ -e "/var/log/client_library_sdk/signingclient.log" ]] && OPT_VOLUME+=(-v "/var/log/client_library_sdk/signingclient.log:/var/log/client_library_sdk/signingclient.log")
 		[[ -e "/var/log/client_library_sdk/ecupkiclient.log" ]] && OPT_VOLUME+=(-v "/var/log/client_library_sdk/ecupkiclient.log:/var/log/client_library_sdk/ecupkiclient.log")
 	(set -x; docker run "${docker_flags[@]}" --name "${container_name}" -dt -v "${HR_TOP_DIR}/../../":"${HR_TOP_DIR}/../../"  "${OPT_VOLUME[@]}"  -w "${HR_TOP_DIR}" -e CONTAINER_OWNER_UID=${uid} -v "${HOME}":"${HOME}" -e HOME="${HOME}" -e USER_NAME="$(whoami)" -e USER_ID="$(id -u)" -e GROUP_ID="$(id -g)" "${docker_img}" /bin/bash)
-	(set -x; docker exec -t "${container_name}" /bin/bash -c "while [ true ]; do cat /etc/passwd | grep $(whoami) > /dev/null && break; done")
+	sleep 60
+    (set -x; docker exec -t "${container_name}" /bin/bash -c "while [ true ]; do cat /etc/passwd | grep $(whoami) > /dev/null && break; done")
 	(set -x; docker exec -u "$(whoami)" -t "${container_name}" /bin/bash -c "${container_cmd}")
 
 	docker_cleanup
@@ -678,9 +679,6 @@ function build_demo
 	# build misc_tools
 	build_module misc_tools
 
-	[ -d ${TARGET_DEPLOY_DIR}/optee/{HR_TARGET_MODE}/ ] || mkdir -p ${TARGET_DEPLOY_DIR}/optee/${HR_TARGET_MODE}/
-	cp ${HR_TOP_DIR}/prebuilt/tmp/tee-pager_v2.bin ${TARGET_DEPLOY_DIR}/optee/${HR_TARGET_MODE}/
-
 	# make image
 	build_img all
 
@@ -727,9 +725,6 @@ function build_all
 
 	paral_build.py build all
 
-	[ -d ${TARGET_DEPLOY_DIR}/optee/{HR_TARGET_MODE}/ ] || mkdir -p ${TARGET_DEPLOY_DIR}/optee/${HR_TARGET_MODE}/
-	cp ${HR_TOP_DIR}/prebuilt/tmp/tee-pager_v2.bin ${TARGET_DEPLOY_DIR}/optee/${HR_TARGET_MODE}/
-
 	# make image
 	build_img all
 
@@ -772,9 +767,6 @@ function build_disk
 	build_toolchain
 
 	paral_build.py build all
-
-	[ -d ${TARGET_DEPLOY_DIR}/optee/{HR_TARGET_MODE}/ ] || mkdir -p ${TARGET_DEPLOY_DIR}/optee/${HR_TARGET_MODE}/
-	cp ${HR_TOP_DIR}/prebuilt/tmp/tee-pager_v2.bin ${TARGET_DEPLOY_DIR}/optee/${HR_TARGET_MODE}/
 
 	# make image
 	build_img disk

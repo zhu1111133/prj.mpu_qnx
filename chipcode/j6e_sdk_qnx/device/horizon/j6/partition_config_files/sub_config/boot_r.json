@@ -1,10 +1,14 @@
 {
 	"boot_recovery": {
 		"components":[
-			"${TARGET_DEPLOY_DIR}/rootfs_recovery/:25m"
+			"${TARGET_DEPLOY_DIR}/boot_r/:25m"
 		],
 		"pre_cmd": [
-			"rsync -av ${TARGET_DEPLOY_DIR}/boot/ ${TARGET_DEPLOY_DIR}/rootfs_recovery/"
+			"[ -d ${TARGET_DEPLOY_DIR}/boot_r ] || mkdir -p ${TARGET_DEPLOY_DIR}/boot_r",
+			"cp ${SRC_HARDWARE_DIR}/minsys-qnx/images/ifs-hobot-j6e-recovery.bin ${TARGET_DEPLOY_DIR}/boot_r/ifs-hobot-j6e.bin",
+			"[ -d ${TARGET_DEPLOY_DIR}/boot_r/hobot ] || mkdir -p ${TARGET_DEPLOY_DIR}/boot_r/hobot",
+			"cp ${OUTPUT_BUILD_DIR}/hbbin/qnxdts/* ${TARGET_DEPLOY_DIR}/boot_r/hobot",
+			"cp -r ${HR_TOP_DIR}/device/horizon/j6/extlinux/ ${TARGET_DEPLOY_DIR}/boot_r/"
 		],
 		"post_cmd": [
 			"pack_avb_img.sh boot boot_r"

@@ -17,7 +17,7 @@
                 "poc_addr": "0x76",
                 "poc_map": "0x3120"
         },
-		"lane_mode": 64
+		"lane_mode": 128
     },
     "port_6": {
         "sensor_name": "ovx3jstd",

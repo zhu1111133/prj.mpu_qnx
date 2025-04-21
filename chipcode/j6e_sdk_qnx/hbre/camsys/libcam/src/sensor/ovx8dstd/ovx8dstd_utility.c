@@ -272,8 +272,8 @@ static int32_t ovx8d_init(sensor_info_t *sensor_info)
 	bus = deserial_if->bus_num;
 	deserial_addr = deserial_if->deserial_addr;
 	ret = vin_sensor_emode_parse(sensor_info, 'R');
-	if (ret == -FLAG_NOT_FIND) {
-		vin_info("port:%02d reset pin not find, now set software rst\n", sensor_info->port);
+	if (ret == -FLAG_NOT_FIND || 1) {
+		vin_info("port:%02d now set software rst\n", sensor_info->port);
 		setting_size = sizeof(ovx8d_init_setting_rst)/sizeof(uint32_t)/2;
 		ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
 					SENSOR_REG_WIDTH,

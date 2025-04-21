@@ -1384,6 +1384,16 @@ static double double_trans_from_char(uint8_t *raw_data, uint8_t base)
 	return temp.dEeepromDouble;
 }
 
+static double double_trans_from_char_last(uint8_t *raw_data, uint8_t base, uint8_t len)
+{
+	eepromtrans_d temp;
+
+	memset(temp.lEeepromLong, 0, sizeof(double));
+	memcpy(temp.lEeepromLong, raw_data + base, len);
+
+	return temp.dEeepromDouble;
+}
+
 int32_t sensor_intrinsic_params_from_flash_addr0(sensor_info_t *si,
 			sensor_intrinsic_parameter_t *sip)
 {
@@ -1484,7 +1494,8 @@ int32_t sensor_intrinsic_params_from_flash_addr1(sensor_info_t *si,
 	sip->k3 = double_trans_from_char(&intrin_raw_data[0 + 8 * 4], 0);
 	sip->k4 = double_trans_from_char(&intrin_raw_data[0 + 8 * 5], 0);
 	sip->k5 = double_trans_from_char(&intrin_raw_data[0 + 8 * 6], 0);
-	sip->k6 = double_trans_from_char(&intrin_raw_data[0 + 8 * 7], 0);
+	//sip->k6 = double_trans_from_char(&intrin_raw_data[0 + 8 * 7], 0);
+	sip->k6 = double_trans_from_char_last(&intrin_raw_data[0 + 8 * 7], 0, INTRIN_DATA_SIZE - (8 * 7));
 
 	return RET_OK;
 ret_clear:
