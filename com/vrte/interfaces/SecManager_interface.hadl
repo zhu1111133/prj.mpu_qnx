@@ -32,7 +32,7 @@ package com.bosch.wave3.sec_manager{
         SUCCESS = 0,
         FAILURE = 1
     }
-
+    
     enum rsa_public_key_list of uint8_t
     {
         SECURE_FLASH_PUB_KEY = 0
@@ -99,6 +99,29 @@ package com.bosch.wave3.sec_manager{
         result of crypresult
     }
 
+    enum op_status of uint8_t
+    {
+        SUCCESS = 0,
+        GENERAL_ERR = 1,
+        REWRITE_ERR = 2
+    }
+    
+    struct pubkey_sum{
+    	result of op_status
+    	pubkey_sum of vector<uint8_t>
+    }
+
+    enum key_status of uint8_t
+    {
+        NotProvisioned = 0x00,
+        Provisioned = 0x01
+    }
+    
+    struct getkeystate{
+    	result of op_status
+    	status of key_status
+    }
+    
     interface SecManagerInterface namespace com.bosch.wave3.sec_manager{
         @size("1024")
         method InjectKey(in key_id of uint8_t,in key_payload of vector_uint8_t, out inject_result of KeyInjectionResult)
@@ -129,5 +152,19 @@ package com.bosch.wave3.sec_manager{
         method SetSecureFlag(in flag of uint8_t, out result of crypresult)
         @size("100")
         method GetSecureFlag(out result of SecureFlagResult)
+        @size("4096")
+        method InjectOEMKey(in key_id of uint8_t, in key_data of vector_uint8_t, out result of op_status)
+        @size("4096")
+        method InjectSWK1K2(in swk1 of vector_uint8_t, in swk2 of vector_uint8_t, out result of op_status)
+        @size("200")
+        method VerifyBFSignature(in signature of vector_uint8_t, in hash of vector_uint8_t, in algo of rsaalrorithm, out result of op_status)
+        @size("200")
+        method GenerateHash(in data of vector_uint8_t, in algo of hashalgorithm, out result of gethashresult)
+        @size("100")
+        method GetPublicKeyCheckSum(out result of pubkey_sum)
+        @size("100")
+        method GetKeyStatus(in key_id of uint8_t, out result of getkeystate)
+        @size("100")
+        method ResetRPAKey(in rpa_key of vector_uint8_t, out result of op_status)
     }
 }
