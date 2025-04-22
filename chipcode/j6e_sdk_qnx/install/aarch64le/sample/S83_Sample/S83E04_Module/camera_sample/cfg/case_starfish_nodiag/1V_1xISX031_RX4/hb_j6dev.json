@@ -1,0 +1,78 @@
+{
+	"comment": "4v yuv422 1920x1536: isx031(sensing fov190 max9295) -> max96712 sub-board",
+	"deserial_0": {
+		"deserial_name": "max96712",
+		"deserial_addr": "0X4B",		
+		"poc": {
+			"poc_addr": "0x28",
+			"poc_map": "0x3210"
+		}
+	},
+	 "port_0": {
+        "sensor_name": "isx031std",
+        "serial_addr": "0x41",
+        "sensor_addr": "0x11",
+        "eeprom_addr": "0x51",
+        "sensor_mode": 1,
+        "fps": 30,
+        "width": 1920,
+        "height": 1536,
+        "extra_mode": 4,
+        "config_index": 0,
+        "deserial_index": 0,
+        "deserial_port": 0
+    },
+    
+	"_addtion_config_for_env": "CAM_CONFIG_SELECT",
+
+	"config_30fps": {
+		"comment": "4v yuv422 1920x1536: isx031(sensing fov190 max9295) -> max96712 sub-board",
+		"deserial_0": {
+            "deserial_name": "max96712",
+            "deserial_addr": "0X4B",       
+            "poc": {
+                "poc_addr": "0x28",
+                "poc_map": "0x3210"
+            }
+		},
+		"port_0": {
+			"sensor_name": "isx031std",
+			"serial_addr": "0x41",
+			"sensor_addr": "0x11",
+			"eeprom_addr": "0x51",
+			"sensor_mode": 1,
+			"fps": 30,
+			"width": 1920,
+			"height": 1536,
+			"extra_mode": 4,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 0
+		}
+	},
+	"config_25fps": {
+		"comment": "4v yuv422 1920x1536: isx031(sensing fov190 max9295) -> max96712 sub-board",
+		"deserial_0": {
+            "deserial_name": "max96712",
+            "deserial_addr": "0X4B",
+            "poc": {
+                "poc_addr": "0x28",
+                "poc_map": "0x3210"
+            }
+		},
+		"port_0": {
+			"sensor_name": "isx031std",
+			"serial_addr": "0x41",
+			"sensor_addr": "0x11",
+			"eeprom_addr": "0x51",
+			"sensor_mode": 1,
+			"fps": 25,
+			"width": 1920,
+			"height": 1536,
+			"extra_mode": 4,
+			"config_index": 0,
+			"deserial_index": 0,
+			"deserial_port": 0
+		}
+	}
+}

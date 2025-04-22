@@ -1,0 +1,17 @@
+{
+    "pipeline0": {
+        "ynr": {
+            "config": {
+                "source_image": "/app/testcase/S09_VPS/testsuite/res/720p.yuv",
+                "hw_id": 1,
+                "link_mode": 2,
+                "ynr_hbnk_min": 32,
+                "ynr_vbnk_min": 32,
+                "ynr_time_out_cfg": 4294967295,
+                "ch_img_width": 1280,
+                "ch_img_height": 720,
+                "ch_nr3d_pix_out_dma_byps": 1
+            }
+        }
+    }
+}

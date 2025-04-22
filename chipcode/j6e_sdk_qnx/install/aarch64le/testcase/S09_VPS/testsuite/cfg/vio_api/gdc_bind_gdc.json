@@ -1,0 +1,30 @@
+{
+    "pipeline0": {
+        "bind": [
+            {
+                "source": "gdc_node0",
+                "src_out_channel": 0,
+                "destination": "gdc_node1",
+                "dst_input_channel": 0
+            }
+        ],
+        "gdc_node0": {
+            "input_width": 1920,
+            "input_height": 1080,
+            "output_width": 1920,
+            "output_height": 1080,
+            "buf_num": 8,
+            "fb_buf_num": 8,
+            "gdc_pipeline_en": 1
+        },
+        "gdc_node1": {
+            "input_width": 1920,
+            "input_height": 1080,
+            "output_width": 1920,
+            "output_height": 1080,
+            "buf_num": 8,
+            "fb_buf_num": 8,
+            "gdc_pipeline_en": 1
+        }
+    }
+}

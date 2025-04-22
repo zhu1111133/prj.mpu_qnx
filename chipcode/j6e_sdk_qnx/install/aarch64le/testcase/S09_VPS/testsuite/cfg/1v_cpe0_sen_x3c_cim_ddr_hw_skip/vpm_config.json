@@ -1,0 +1,86 @@
+{
+    "pipeline0": {
+        "vin_node0": {
+            "cim": {
+                "input": {
+                    "mipi": {
+                        "enable": 1,
+                        "width": 1920,
+                        "height": 1280,
+                        "format": 44,
+                        "vc_index": 0,
+                        "rx_index": 0,
+                        "channels": 1,
+                        "function": {
+                            "enable_frame_id": 1,
+                            "set_init_frame_id": 1,
+                            "enable_pattern": 0,
+			    "skip_frame": 3,
+			    "input_fps": 30,
+			    "output_fps": 15,
+			    "hw_extract_m": 2,
+			    "hw_extract_n": 1,
+			    "lpwm_trig_sel": 0
+                        }
+                    },
+                    "ddr_in": {
+                        "rdma_en": 0,
+                        "wstride": 0,
+                        "buf_num": 6
+                    }
+                },
+                "output": {
+                    "cim_isp": {
+                        "cim_isp_flyby": 0,
+                        "ddr_enable": 1,
+                        "buf_num": 6,
+                        "format": 44,
+                        "wstride": 0,
+                        "roi": {
+                            "roi_en": 0,
+                            "roi_x": 640,
+                            "roi_y": 480,
+                            "roi_width": 640,
+                            "roi_height": 480
+                        },
+                        "rawds": {
+                            "rawds_en": 0,
+                            "weight_g0": 4921,
+                            "weight_g1": 12691,
+                            "weight_g2": 14611,
+                            "weight_g3": 37681
+                        }
+                    },
+                    "cim_pym": {
+                        "cim_pym_flyby": 0
+                    },
+                    "roi": {
+                        "roi_en": 0,
+                        "roi_x": 12,
+                        "roi_y": 12,
+                        "roi_width": 480,
+                        "roi_height": 2160,
+                        "format": 44,
+                        "wstride": 0
+                    },
+                    "emb": {
+                        "roi": {
+                            "roi_en": 0,
+                            "roi_x": 640,
+                            "roi_y": 480,
+                            "roi_width": 640,
+                            "roi_height": 480
+                        },
+                        "emb_en": 0,
+                        "embeded_dependence": 1,
+                        "embeded_width": 640,
+                        "embeded_height": 2,
+                        "format": 44,
+                        "wstride": 0
+                    }
+                }
+            },
+		"lpwm": "/app/testcase/S09_VPS/testsuite/cfg/1v_cpe0_sen_x3c_cim_ddr_hw_skip/lpwm.json"
+        }
+    }
+}

@@ -1,0 +1,122 @@
+{
+    "pipeline0": {
+        "ynr": {
+            "config": {
+                "source_image": "/app/testcase/S09_VPS/testsuite/res/1440p.yuv",
+                "hw_id": 1,
+                "link_mode": 2,
+                "ynr_hbnk_min": 32,
+                "ynr_vbnk_min": 32,
+                "ynr_time_out_cfg": 4294967295,
+                "ch_img_width": 2560,
+                "ch_img_height": 1440,
+                "ch_nr3d_pix_out_dma_byps": 1
+            }
+        }
+    },
+    "pipeline1": {
+        "ynr": {
+            "config": {
+                "source_image": "/app/testcase/S09_VPS/testsuite/res/1440p.yuv",
+                "hw_id": 1,
+                "link_mode": 2,
+                "ynr_hbnk_min": 32,
+                "ynr_vbnk_min": 32,
+                "ynr_time_out_cfg": 4294967295,
+                "ch_img_width": 2560,
+                "ch_img_height": 1440,
+                "ch_nr3d_pix_out_dma_byps": 1
+            }
+        }
+    },
+    "pipeline2": {
+        "ynr": {
+            "config": {
+                "source_image": "/app/testcase/S09_VPS/testsuite/res/1440p.yuv",
+                "hw_id": 1,
+                "link_mode": 2,
+                "ynr_hbnk_min": 32,
+                "ynr_vbnk_min": 32,
+                "ynr_time_out_cfg": 4294967295,
+                "ch_img_width": 2560,
+                "ch_img_height": 1440,
+                "ch_nr3d_pix_out_dma_byps": 1
+            }
+        }
+    },
+    "pipeline3": {
+        "ynr": {
+            "config": {
+                "source_image": "/app/testcase/S09_VPS/testsuite/res/1440p.yuv",
+                "hw_id": 1,
+                "link_mode": 2,
+                "ynr_hbnk_min": 32,
+                "ynr_vbnk_min": 32,
+                "ynr_time_out_cfg": 4294967295,
+                "ch_img_width": 2560,
+                "ch_img_height": 1440,
+                "ch_nr3d_pix_out_dma_byps": 1
+            }
+        }
+    },
+    "pipeline4": {
+        "ynr": {
+            "config": {
+                "source_image": "/app/testcase/S09_VPS/testsuite/res/1440p.yuv",
+                "hw_id": 1,
+                "link_mode": 2,
+                "ynr_hbnk_min": 32,
+                "ynr_vbnk_min": 32,
+                "ynr_time_out_cfg": 4294967295,
+                "ch_img_width": 2560,
+                "ch_img_height": 1440,
+                "ch_nr3d_pix_out_dma_byps": 1
+            }
+        }
+    },
+    "pipeline5": {
+        "ynr": {
+            "config": {
+                "source_image": "/app/testcase/S09_VPS/testsuite/res/1440p.yuv",
+                "hw_id": 1,
+                "link_mode": 2,
+                "ynr_hbnk_min": 32,
+                "ynr_vbnk_min": 32,
+                "ynr_time_out_cfg": 4294967295,
+                "ch_img_width": 2560,
+                "ch_img_height": 1440,
+                "ch_nr3d_pix_out_dma_byps": 1
+            }
+        }
+    },
+    "pipeline6": {
+        "ynr": {
+            "config": {
+                "source_image": "/app/testcase/S09_VPS/testsuite/res/1440p.yuv",
+                "hw_id": 1,
+                "link_mode": 2,
+                "ynr_hbnk_min": 32,
+                "ynr_vbnk_min": 32,
+                "ynr_time_out_cfg": 4294967295,
+                "ch_img_width": 2560,
+                "ch_img_height": 1440,
+                "ch_nr3d_pix_out_dma_byps": 1
+            }
+        }
+    },
+    "pipeline7": {
+        "ynr": {
+            "config": {
+                "source_image": "/app/testcase/S09_VPS/testsuite/res/1440p.yuv",
+                "hw_id": 1,
+                "link_mode": 2,
+                "ynr_hbnk_min": 32,
+                "ynr_vbnk_min": 32,
+                "ynr_time_out_cfg": 4294967295,
+                "ch_img_width": 2560,
+                "ch_img_height": 1440,
+                "ch_nr3d_pix_out_dma_byps": 1
+            }
+        }
+    }
+}

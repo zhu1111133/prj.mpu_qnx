@@ -12,7 +12,7 @@ container_cmd="build.sh $*"
 if [ -n "$docker_container_name" ]; then
     echo "docker_container_name::::$docker_container_name"
 else
-    docker_container_name="${USER_NAME}_container_name" 
+    docker_container_name="${USER_NAME}_container_name_$(openssl rand -hex 3)" 
 fi
 
 

@@ -30,3 +30,6 @@ add_subdirectory(../../system/prd/gtest/app_monitor prd)
 add_subdirectory(../../system/variant-service/ut variant-service)
 add_subdirectory(../../system/logServer/tests logServer)
 add_subdirectory(../../system/timesync/tests timeSync)
+add_subdirectory(../../system/hw_monitor/utest hwmonitor)
+add_subdirectory(../../system/rtsp/gtest rtsp)
+

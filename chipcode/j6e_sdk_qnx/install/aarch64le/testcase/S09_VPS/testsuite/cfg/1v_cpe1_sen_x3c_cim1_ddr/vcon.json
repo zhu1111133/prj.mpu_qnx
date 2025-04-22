@@ -1,0 +1,26 @@
+{
+	"vcon": {
+		"attr_valid": 449,
+		"bus_main": 0,
+		"bus_second": 0,
+		"gpios_comment": "VGPIO poc gpios( 8): PWREN, EN, INT, ENC0, ENC1, ENC2, ENC3, NC,
+				VGPIO des gpios(12): PWREN, PWDN, LOCK, ERRB, CFG0, CFG1, ERROR0, ERROR1, ERROR2, ERROR3, NC1, NC2,
+				VGPIO ser gpios( 8): PWREN, PWDN, LOCK, ERRB, CFG0, CFG1, CFG2, NC,
+				VGPIO oth gpios( 4): OTH_0, OTH_1, OTH_2, OTH_3",
+	
+		"gpios": 				[0, 1, 2, 3, 4, 5, 6, 7,
+							 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11,
+							 0, 1, 2, 3, 4, 5, 6, 7,
+							 0, 1, 2, 3],
+		"sensor_err": [4, 5, 6, 7],
+		"lpwm" : [4, 5, 6, 7],
+		"rx_phy_mode": 1,
+		"rx_phy_index": 1,
+		"rx_phy_link": 0,
+		"tx_phy_index": 0,
+		"tx_phy_link": 0,
+		"vcon_type": 0,
+		"vcon_link": 0
+	}
+}
+

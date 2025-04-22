@@ -1,0 +1,30 @@
+{
+	"comment": "2v 3840x2160 ovx8b(lce fov120/fov30) 1v 1920x1280 ovx3c(lce fov60) raw12 -> max96712 sub-board/4v 1920x1280 ovx3c(lce fov100) raw12 -> max96724 sub-board",
+    "deserial_0": {
+        "deserial_name": "max96724",
+        "deserial_addr": "0x27",
+        "deserial_gpio": {
+            "camerr_pin": [3, 7, 8, 2],
+            "trig_pin": [0]
+        },
+        "poc": {
+            "poc_addr": "0x75",
+            "poc_map": "0x2310"
+        }
+    },
+    "port_1": {
+        "sensor_name": "ovx3cstd",
+        "calib_lname": "lib_OX3C_H100_JetourD01.so",
+        "serial_addr": "0x44",
+        "sensor_addr": "0x12",
+        "eeprom_addr": "0x52",
+        "sensor_mode": 5,
+        "fps": 30,
+        "width": 1920,
+        "height": 1280,
+        "extra_mode": 12,
+        "config_index": 16896,
+        "deserial_index": 0,
+        "deserial_port": 0
+    }
+}

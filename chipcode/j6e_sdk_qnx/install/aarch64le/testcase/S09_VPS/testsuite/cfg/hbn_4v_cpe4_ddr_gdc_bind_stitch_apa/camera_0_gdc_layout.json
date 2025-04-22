@@ -1,0 +1,44 @@
+{
+    "inputRes": [
+        1920,
+        1376
+    ],
+    "param": {
+        "fov": 192.0,
+        "diameter": 1376,
+        "offsetX": 0,
+        "offsetY": 0
+    },
+    "outputRes": [
+        896,
+        298
+    ],
+    "transformations": [
+        {
+            "transformation": "Custom",
+            "position": [
+                0,
+                0,
+                896,
+                298
+            ],
+            "ptz": [
+                0,
+                0,
+                1
+            ],
+            "roi": {
+                "x": 0,
+                "y": 0,
+                "w": 896,
+                "h": 298
+            },
+            "param": {
+                "customTransformation": "/app/testcase/S09_VPS/testsuite/cfg/hbn_4v_cpe4_ddr_gdc_bind_stitch_apa/camera_0_gdc.txt"
+            }
+        }
+    ],
+    "mode": "semiplanar420",
+    "eccMode": "eccDisabled",
+    "colourspace": "yuv"
+}

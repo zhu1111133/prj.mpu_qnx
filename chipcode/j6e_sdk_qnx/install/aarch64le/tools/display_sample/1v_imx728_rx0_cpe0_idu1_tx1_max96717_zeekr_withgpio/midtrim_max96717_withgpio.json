@@ -1,0 +1,25 @@
+{
+	"port_number": 1,
+	"bus_num": [3, 3],
+	"interface_type": 3,
+	"port_0": {
+		"width": 2560,
+		"height": 1310,
+		"fps": 30,
+		"format": "yuv422"
+	},
+	"serial": {
+		"serial_addr": "0x40",
+		"serial_name": "max96717",
+		"work_mode": 0,
+		"pin_ctrl":[
+                        [
+                                {
+                                        "gpio_pin": 484,
+                                        "gpio_level": 1,
+                                        "power_delay": 100
+                                }
+                        ]
+                ]
+	}
+}
