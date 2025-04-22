@@ -36,8 +36,6 @@ class bsw_sdk(ConanFile):
             self.cpp_info.components["inc"].libdirs = ["bsw_arm64/lib/"]
             self.cpp_info.components["fileStorage"].includedirs = ["bsw_arm64/include/fs_include/"]
             self.cpp_info.components["fileStorage"].libdirs = ["bsw_arm64/lib/"]
-            self.cpp_info.components["rtsp"].includedirs = ["bsw_arm64/include/rtsp_include/"]
-            self.cpp_info.components["rtsp"].libdirs = ["bsw_arm64/lib/"]
 
         if self.settings.arch == "x86_64":
             self.cpp_info.components["inc"].includedirs = ["bsw_x86/include/inc_include/"]
@@ -46,6 +44,5 @@ class bsw_sdk(ConanFile):
             self.cpp_info.components["fileStorage"].libdirs = ["bsw_x86/lib/"]
         self.cpp_info.components["inc"].libs = ["inc"]
         self.cpp_info.components["fileStorage"].libs = ["fileStorage"]
-        self.cpp_info.components["rtsp"].libs = ["rtsp"]
 
 
