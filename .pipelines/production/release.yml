@@ -73,7 +73,7 @@ stages:
 
           - script: |
               echo "Starting the build process..."
-              ./build.sh -P jetour_qnx -c clean
+              # ./build.sh -P jetour_qnx -c clean
               ./build.sh -P jetour_qnx
             displayName: 'Execute build script'
 

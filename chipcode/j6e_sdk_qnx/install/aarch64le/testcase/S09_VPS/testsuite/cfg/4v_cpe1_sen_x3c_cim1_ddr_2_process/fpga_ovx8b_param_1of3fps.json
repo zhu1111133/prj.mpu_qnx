@@ -1,7 +1,0 @@
-{
-    "sensor_debug": {
-        "timing_hts_ratio": 64.5,
-        "timing_vts_ratio_": 1.0,
-        "timing_pll_ratio": 0.74
-    }
-}

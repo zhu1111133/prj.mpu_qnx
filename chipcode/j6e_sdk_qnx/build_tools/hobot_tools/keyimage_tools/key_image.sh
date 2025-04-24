@@ -164,7 +164,7 @@ with open('${out_dir}/temp.txt', 'w') as file:
             echo "recovery:$rec_suffix"
             if [[ "$key_file_basename" == *"AES_256_for_sbl_in_keyimage"* ]] && [[ -n "$rec_suffix" ]]; then
                 key_file="${key_file/AES_256_for_sbl/AES_256_for_sbl_r}"
-                echo "key_file: $key_file"
+                echo"key_file: $key_file"
             fi
             key="$(cat ${key_file})"
         fi
